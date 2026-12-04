@@ -11,7 +11,7 @@ Data: `tgeo_tools/roles.json`. Each role has its destination, its execution envi
 | controller | ChatGPT main conversation | existing conversation | manual | none for event or schedule wake |
 | claude (audit + engineering) | geo-atlas issues for Claude | scheduled worker | next run (3 h) | Claude routine "geo-atlas GitHub inbox check" |
 | verification | geo-atlas-event-test PR #1 | existing conversation | event, seconds | TGEO-001..003; saved rules accept VERIFY-WORKFLOW only |
-| ingestion | unassigned | unverified | unknown | posts as `chatgpt-codex-connector`; no wake evidenced |
+| ingestion | inbox PR, test PINGs only | new automation | event (pending setup) | `RECEIVER_INGESTION.md`; not yet observed to fire |
 | content-integration | unassigned | unverified | unknown | called "scheduled" on #3; schedule not evidenced |
 | legacy-audit-handoff | none | retired | none | ChatGPT audit automations paused (#4) |
 
@@ -64,7 +64,11 @@ The same event delivered twice decides `handle` both times. The reaction claim i
 - ChatGPT roles: no automatic wake is evidenced. They would consume pending messages for their role when the user or an approved automation next runs them.
 - Native runs: the PR subscription starts a Claude run on every PR event, including unrelated ones. The router makes those runs end at step 1 or 2, but they still start. Filtering before a run starts is not available in the subscription.
 
-## Open: live acceptance test
+## Live acceptance test
+
+Configuration and test plan: `RECEIVER_INGESTION.md`. Status: waiting for the user to create the ChatGPT task.
+
+### Original setup note
 
 The demo in #7 (Claude PING to an Ingestion receiver, PONG visible to the controller, one receipt) needs a receiver that runs for the Ingestion role. None exists. Setup needed, each requiring the user's approval:
 

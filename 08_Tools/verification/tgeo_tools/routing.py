@@ -144,8 +144,11 @@ def decide(event, history, me, roles=None):
     answered = [c for c, m in same if m["type"] in ANSWERS and m["from"] == me]
     if answered:
         return {"action": "ignore", "reason": "already-answered", "id": msg["id"], "answer": answered[0].get("html_url")}
+    reply = compose(msg["id"], REPLY_TO[msg["type"]], me, msg["from"], parent=event.get("html_url"),
+                    note="receipt only, no action taken" if msg["type"] == "PING" else None)
     return {"action": "handle", "reason": "new-request", "id": msg["id"], "type": msg["type"],
-            "reply_type": REPLY_TO[msg["type"]], "reply_to": msg["from"], "parent": event.get("html_url")}
+            "reply_type": REPLY_TO[msg["type"]], "reply_to": msg["from"], "parent": event.get("html_url"),
+            "reply_body": reply}
 
 
 def claim_outcome(http_status):

@@ -50,6 +50,8 @@ class Decide(unittest.TestCase):
     def test_addressed_receiver_handles_once(self):
         d = routing.decide(self.ping, [self.ping], "ingestion")
         self.assertEqual((d["action"], d["reply_type"], d["reply_to"]), ("handle", "PONG", "claude"))
+        self.assertEqual(routing.parse(d["reply_body"])["fields"]["parent"], self.ping["html_url"])
+        self.assertEqual(d["reply_body"], self.pong["body"] + "\nnote: receipt only, no action taken")
         again = routing.decide(self.ping, [self.ping, self.pong], "ingestion")
         self.assertEqual(again["reason"], "already-answered")
 
@@ -85,12 +87,17 @@ class Decide(unittest.TestCase):
     def test_progress_and_chatter_cause_nothing(self):
         prog = c(9, routing.compose("TGEO-101", "PROGRESS", "ingestion", "claude", note="halfway"), GPT)
         self.assertEqual(routing.decide(prog, [self.ping, prog], "claude")["reason"], "progress")
+        prog_in = c(14, routing.compose("TGEO-101", "PROGRESS", "claude", "ingestion"), CLAUDE)
+        self.assertEqual(routing.decide(prog_in, [self.ping, prog_in], "ingestion")["reason"], "progress")
         chat = c(10, "Claude, thanks! Looks good.", GPT)
         self.assertEqual(routing.decide(chat, [chat], "claude")["reason"], "not-a-message")
 
     def test_unsolicited_answer_and_unaccepted_type(self):
         stray = c(11, routing.compose("TGEO-104", "DONE", "ingestion", "claude", parent=BASE + "999"), GPT)
         self.assertEqual(routing.decide(stray, [stray], "claude")["reason"], "no-matching-request")
+        handoff = c(13, routing.compose("TGEO-106", "HANDOFF", "claude", "ingestion",
+                                        ref="08_Tools/x.json@abc1234", sha256="b" * 64), CLAUDE)
+        self.assertEqual(routing.decide(handoff, [handoff], "ingestion")["reason"], "type-not-accepted")
         pong_to_ingestion = c(12, routing.compose("TGEO-105", "PONG", "claude", "ingestion", parent=BASE + "1"), CLAUDE)
         self.assertEqual(routing.decide(pong_to_ingestion, [pong_to_ingestion], "ingestion")["reason"],
                          "type-not-accepted")
