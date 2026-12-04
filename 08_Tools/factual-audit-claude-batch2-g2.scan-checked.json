@@ -1,0 +1,2200 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0067-c01",
+        "english_gloss": "Starbucks has about 6,200 stores worldwide and opens three per day.",
+        "evidence": [
+          {
+            "locator": "Store-count table, December 29, 2002 comparison",
+            "support": "Shows 6,193 stores.",
+            "title": "Starbucks SEC Form 10-Q, December 2003",
+            "url": "https://www.sec.gov/Archives/edgar/data/829224/000089102004000134/v96189e10vq.htm"
+          },
+          {
+            "locator": "2003 entry",
+            "support": "Reports 7,225 stores.",
+            "title": "Starbucks company timeline",
+            "url": "https://about.starbucks.com/uploads/2023/02/AboutUs-Company-Timeline-2.6.23.pdf#page=3"
+          }
+        ],
+        "finding": "The count is consistent with an early-2000s historical snapshot. Starbucks reported 6,193 stores on December 29, 2002, and 7,225 at fiscal year-end 2003. The original graphic needs an explicit date if retained. The openings rate needs a defined period and a distinction between gross and net additions.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "The Magic Bean Shop infographic, store-count line",
+        "ocr_note": null,
+        "original_source_text": "6,200 stores worldwide, with three new stores opening daily",
+        "original_thai": null,
+        "page_id": "HUM-02-p0067",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 67,
+        "printed_page": 139,
+        "region_ids": [
+          "HUM-02-p0067-r042"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0067/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพนี้เป็นตัวอย่างเชิงประวัติศาสตร์ ณ ช่วงต้นคริสต์ทศวรรษ 2000 หากเปรียบเทียบจำนวนร้าน ให้ใช้จำนวนร้านจากรายงานบริษัทที่ระบุวันสิ้นงวดอย่างชัดเจน",
+        "uncertainty": "The graphic’s precise reference date and gross daily openings were not independently verified. The store count is broadly consistent with the company filings for the period.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "faf27b5b84f784d70f6aa68b9567a8d286051bead25cf87764a2a974969eca14",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "fbb5ca2d93f07a4d993e9d16cfd9e17ed9aa5ca4dc6641cef5578e98b48f5b6a",
+        "record": {
+          "claim_id": "HUM-02-p0067-c01",
+          "page_id": "HUM-02-p0067",
+          "source_id": "HUM-V02",
+          "pdf_page": 67,
+          "printed_page": 139,
+          "locator": "The Magic Bean Shop infographic, store-count line",
+          "region_ids": [
+            "HUM-02-p0067-r042"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0067/scan.png",
+          "previous_staged_quote": "6,200 stores worldwide, with three new stores opening daily",
+          "scan_excerpt": "6,200 STORES WORLDWIDE, WITH THREE NEW STORES OPENING DAILY",
+          "quote_update_required": true,
+          "original_thai": null,
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Printed in capitals inside the infographic; the audit quote uses sentence case.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Store-count table, December 29, 2002 comparison",
+              "support": "Shows 6,193 stores.",
+              "title": "Starbucks SEC Form 10-Q, December 2003",
+              "url": "https://www.sec.gov/Archives/edgar/data/829224/000089102004000134/v96189e10vq.htm"
+            },
+            {
+              "locator": "2003 entry",
+              "support": "Reports 7,225 stores.",
+              "title": "Starbucks company timeline",
+              "url": "https://about.starbucks.com/uploads/2023/02/AboutUs-Company-Timeline-2.6.23.pdf#page=3"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000041",
+            "label": "Economic geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0067-c01",
+    "locator": "The Magic Bean Shop infographic, store-count line",
+    "page_id": "HUM-02-p0067",
+    "pdf_page": 67,
+    "printed_page": 139,
+    "quote": "6,200 STORES WORLDWIDE, WITH THREE NEW STORES OPENING DAILY",
+    "source_id": "HUM-V02",
+    "statement": "Starbucks has about 6,200 stores worldwide and opens three per day.",
+    "subject": {
+      "id": "G000041",
+      "label": "Economic geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0072-c01",
+        "english_gloss": "Figure 3.32 shows child labour in 2011.",
+        "evidence": [
+          {
+            "locator": "Historical trends table",
+            "support": "Lists 215.2/115.3 million in 2008 and the 2024 estimates.",
+            "title": "ILO and UNICEF, 2024 Global Estimates of Child Labour",
+            "url": "https://www.ilo.org/sites/default/files/2025-06/2024%20Global%20Estimates%20of%20Child%20Labour%20Report.pdf#page=9"
+          },
+          {
+            "locator": "Assessment subject and reporting period",
+            "support": "Annual assessment of country efforts.",
+            "title": "U.S. Department of Labor, 2011 Findings on the Worst Forms of Child Labor",
+            "url": "https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2011/tda2011.pdf"
+          }
+        ],
+        "finding": "The legend codes assessments of governments’ actions, not the prevalence of child labour. It refers to 2011 country assessments published in 2012, but the rounded 215 million and 115 million global counts in the graphic describe child labour and hazardous work in 2008. The 2024 ILO/UNICEF estimates are 138 million and 54 million, respectively.",
+        "issue_types": [
+          "oversimplification",
+          "outdated_figure"
+        ],
+        "locator": "Figure 3.32, map heading and global counts",
+        "ocr_note": null,
+        "original_thai": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+        "page_id": "HUM-02-p0072",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 72,
+        "printed_page": 144,
+        "region_ids": [
+          "HUM-02-p0072-r031"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0072/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพนี้แสดงการประเมินการดำเนินงานของประเทศเพื่อขจัดการใช้แรงงานเด็กรูปแบบที่เลวร้ายที่สุดใน ค.ศ. 2011 ส่วนตัวเลข 215 ล้านและ 115 ล้านคนเป็นค่าประมาณทั่วโลกใน ค.ศ. 2008 สำหรับการใช้แรงงานเด็กและงานอันตรายตามลำดับ",
+        "uncertainty": "No claim about causal contribution from globalization can be inferred from the map. The graphic’s other totals were not checked.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "45a6bdf5408f375cd90967f951573778b88509a55145fdd7b09509ee173f508b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "f4c97bebe22db51332830cba4908263e3b171b37e0619122c4ccadf5f7d7a7f9",
+        "record": {
+          "claim_id": "HUM-02-p0072-c01",
+          "page_id": "HUM-02-p0072",
+          "source_id": "HUM-V02",
+          "pdf_page": 72,
+          "printed_page": 144,
+          "locator": "Figure 3.32, map heading and global counts",
+          "region_ids": [
+            "HUM-02-p0072-r031"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0072/scan.png",
+          "previous_staged_quote": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+          "scan_excerpt": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose reference to Figure 3.32, not the map heading.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Historical trends table",
+              "support": "Lists 215.2/115.3 million in 2008 and the 2024 estimates.",
+              "title": "ILO and UNICEF, 2024 Global Estimates of Child Labour",
+              "url": "https://www.ilo.org/sites/default/files/2025-06/2024%20Global%20Estimates%20of%20Child%20Labour%20Report.pdf#page=9"
+            },
+            {
+              "locator": "Assessment subject and reporting period",
+              "support": "Annual assessment of country efforts.",
+              "title": "U.S. Department of Labor, 2011 Findings on the Worst Forms of Child Labor",
+              "url": "https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2011/tda2011.pdf"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000041",
+            "label": "Economic geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0072-c01",
+    "locator": "Figure 3.32, map heading and global counts",
+    "page_id": "HUM-02-p0072",
+    "pdf_page": 72,
+    "printed_page": 144,
+    "quote": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+    "source_id": "HUM-V02",
+    "statement": "Figure 3.32 shows child labour in 2011.",
+    "subject": {
+      "id": "G000041",
+      "label": "Economic geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0096-c01",
+        "english_gloss": "GNP is defined in terms of the nationality or ownership of the people who own the productive resources.",
+        "evidence": [
+          {
+            "locator": "Long definition and methodology",
+            "support": "GNI accounts for domestic and net foreign earned income and uses the midyear population for the per capita indicator.",
+            "title": "World Bank DataBank Metadata Glossary, GNI per capita",
+            "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GNP.PCAP.CD"
+          }
+        ],
+        "finding": "The corresponding modern national-accounts term, GNI, uses residence of economic units, not nationality. It equals GDP plus primary income receivable from abroad minus primary income payable abroad. GNI per capita divides by population.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "§3.1.2, first paragraph under GNP per capita",
+        "ocr_note": null,
+        "original_thai": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+        "page_id": "HUM-02-p0096",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 96,
+        "printed_page": 168,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-02-p0096/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "รายได้มวลรวมประชาชาติ (GNI) คือ GDP บวกรายได้ปฐมภูมิที่หน่วยเศรษฐกิจถิ่นที่อยู่ได้รับจากต่างประเทศ ลบรายได้ปฐมภูมิที่จ่ายให้ต่างประเทศ คิดต่อหัวโดยหารด้วยจำนวนประชากร",
+        "uncertainty": "Figure 4.8’s underlying World Bank series identifier and unit were not established from the cropped graphic.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "f4474b7e6fdbde59725619a0c296a43f07e6744dde10bd3a5ef1b5d05ed6674e",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9a06cf2fd7e93699b8e52817051b770f9f0d783d6644e15c117ffc66fdcbc414",
+        "record": {
+          "claim_id": "HUM-02-p0096-c01",
+          "page_id": "HUM-02-p0096",
+          "source_id": "HUM-V02",
+          "pdf_page": 96,
+          "printed_page": 168,
+          "locator": "§3.1.2, first paragraph under GNP per capita",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-02-p0096/scan.png",
+          "previous_staged_quote": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+          "scan_excerpt": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+          "quote_update_required": false,
+          "original_thai": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Long definition and methodology",
+              "support": "GNI accounts for domestic and net foreign earned income and uses the midyear population for the per capita indicator.",
+              "title": "World Bank DataBank Metadata Glossary, GNI per capita",
+              "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GNP.PCAP.CD"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000041",
+            "label": "Economic geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0096-c01",
+    "locator": "§3.1.2, first paragraph under GNP per capita",
+    "page_id": "HUM-02-p0096",
+    "pdf_page": 96,
+    "printed_page": 168,
+    "quote": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+    "source_id": "HUM-V02",
+    "statement": "GNP is defined in terms of the nationality or ownership of the people who own the productive resources.",
+    "subject": {
+      "id": "G000041",
+      "label": "Economic geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0097-c01",
+        "english_gloss": "The World Bank raised the global poverty line to $1.90 per day in 2017, using 2011 purchasing power parity.",
+        "evidence": [
+          {
+            "locator": "Prior $1.90 line and its date",
+            "support": "Documents introduction of the $1.90 (2011 PPP) line in 2015.",
+            "title": "World Bank, An Adjustment to Global Poverty Lines",
+            "url": "https://www.worldbank.org/en/news/factsheet/2022/05/02/fact-sheet-an-adjustment-to-global-poverty-lines"
+          },
+          {
+            "locator": "International extreme poverty threshold",
+            "support": "Documents $3.00 in 2021 PPP.",
+            "title": "World Bank, June 2025 Update to Global Poverty Lines",
+            "url": "https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines"
+          }
+        ],
+        "finding": "The $1.90 line in 2011 PPP was introduced in 2015. The 2017 date can refer to map observation, independently of the adoption date. As of the June 2025 update, the Bank uses $3.00 in 2021 PPP for international extreme-poverty comparisons. Preserve the old threshold if retaining the historical map.",
+        "issue_types": [
+          "factual_error",
+          "outdated_figure"
+        ],
+        "locator": "Opening sentence and Figure 4.9 caption",
+        "ocr_note": null,
+        "original_thai": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+        "page_id": "HUM-02-p0097",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 97,
+        "printed_page": 169,
+        "region_ids": [
+          "HUM-02-p0097-r004",
+          "HUM-02-p0097-r025"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0097/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ธนาคารโลกเริ่มใช้เส้นความยากจนขั้นรุนแรงระหว่างประเทศที่ 1.90 ดอลลาร์ต่อคนต่อวันตามอำนาจซื้อปี ค.ศ. 2011 ใน ค.ศ. 2015 ภาพ 4.9 ใช้เกณฑ์เดิมกับข้อมูล ค.ศ. 2017 ปัจจุบันธนาคารโลกใช้เกณฑ์ 3.00 ดอลลาร์ตามอำนาจซื้อปี ค.ศ. 2021 สำหรับการเปรียบเทียบระหว่างประเทศ",
+        "uncertainty": "The different PPP vintages cannot be compared as nominal U.S. dollars. The ranking of individual countries in the map was beyond this check.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "ae6782e91dc9d8683aada86bb8b17e073d872b7206065f06f4f59e8211d4b3a4",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a82389c2d486b896c5e0d96a83fb61eb9a588a26b34b402688d2991fece2b5bb",
+        "record": {
+          "claim_id": "HUM-02-p0097-c01",
+          "page_id": "HUM-02-p0097",
+          "source_id": "HUM-V02",
+          "pdf_page": 97,
+          "printed_page": 169,
+          "locator": "Opening sentence and Figure 4.9 caption",
+          "region_ids": [
+            "HUM-02-p0097-r004",
+            "HUM-02-p0097-r025"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0097/scan.png",
+          "previous_staged_quote": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+          "scan_excerpt": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+          "quote_update_required": false,
+          "original_thai": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Prior $1.90 line and its date",
+              "support": "Documents introduction of the $1.90 (2011 PPP) line in 2015.",
+              "title": "World Bank, An Adjustment to Global Poverty Lines",
+              "url": "https://www.worldbank.org/en/news/factsheet/2022/05/02/fact-sheet-an-adjustment-to-global-poverty-lines"
+            },
+            {
+              "locator": "International extreme poverty threshold",
+              "support": "Documents $3.00 in 2021 PPP.",
+              "title": "World Bank, June 2025 Update to Global Poverty Lines",
+              "url": "https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0097-c01",
+    "locator": "Opening sentence and Figure 4.9 caption",
+    "page_id": "HUM-02-p0097",
+    "pdf_page": 97,
+    "printed_page": 169,
+    "quote": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+    "source_id": "HUM-V02",
+    "statement": "The World Bank raised the global poverty line to $1.90 per day in 2017, using 2011 purchasing power parity.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0099-c01",
+        "english_gloss": "The text assigns Norway’s 0.953 and the Norway–Switzerland–Australia–Ireland–Germany sequence to 2019.",
+        "evidence": [
+          {
+            "locator": "Table 1, HDI for 2017",
+            "support": "Shows the exact top sequence and Norway value.",
+            "title": "UNDP, Human Development Indices and Indicators: 2018 Statistical Update",
+            "url": "https://hdr.undp.org/system/files/documents/2018humandevelopmentstatisticalupdate.pdf#page=32"
+          },
+          {
+            "locator": "Table 2, HDI trends through 2018",
+            "support": "Shows separate 2017 and 2018 entries, with 0.954 in 2018.",
+            "title": "UNDP, Human Development Report 2019",
+            "url": "https://hdr.undp.org/system/files/documents/hdr2019.pdf#page=318"
+          }
+        ],
+        "finding": "The exact score and sequence match the 2018 Statistical Update’s 2017 HDI observations. The 2019 Human Development Report gives Norway 0.954 in its new 2018 observation. State the observation year and edition independently.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§3.2.1, country HDI examples, last paragraph",
+        "ocr_note": null,
+        "original_thai": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+        "page_id": "HUM-02-p0099",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 99,
+        "printed_page": 171,
+        "region_ids": [
+          "HUM-02-p0099-r034"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0099/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามฉบับปรับปรุงสถิติ ค.ศ. 2018 ซึ่งแสดงดัชนีการพัฒนามนุษย์ของ ค.ศ. 2017 นอร์เวย์อยู่ลำดับแรกด้วยค่า 0.953 ตามด้วยสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี",
+        "uncertainty": "The exact top-five fingerprint substantiates the intended edition. Historical HDI estimates may be revised by later editions.",
+        "verdict": "correct"
+      },
+      "record_sha256": "d1eed2fb511adcac9a87ef07a3d436195392c9d48ba6b3d098339fcba232a2c7",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "973bd8cb8118ef334363752edb3215b9b4032d7682f8ccbaaf6df819df2ca619",
+        "record": {
+          "claim_id": "HUM-02-p0099-c01",
+          "page_id": "HUM-02-p0099",
+          "source_id": "HUM-V02",
+          "pdf_page": 99,
+          "printed_page": 171,
+          "locator": "§3.2.1, country HDI examples, last paragraph",
+          "region_ids": [
+            "HUM-02-p0099-r034"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0099/scan.png",
+          "previous_staged_quote": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+          "scan_excerpt": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+          "quote_update_required": false,
+          "original_thai": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Table 1, HDI for 2017",
+              "support": "Shows the exact top sequence and Norway value.",
+              "title": "UNDP, Human Development Indices and Indicators: 2018 Statistical Update",
+              "url": "https://hdr.undp.org/system/files/documents/2018humandevelopmentstatisticalupdate.pdf#page=32"
+            },
+            {
+              "locator": "Table 2, HDI trends through 2018",
+              "support": "Shows separate 2017 and 2018 entries, with 0.954 in 2018.",
+              "title": "UNDP, Human Development Report 2019",
+              "url": "https://hdr.undp.org/system/files/documents/hdr2019.pdf#page=318"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0099-c01",
+    "locator": "§3.2.1, country HDI examples, last paragraph",
+    "page_id": "HUM-02-p0099",
+    "pdf_page": 99,
+    "printed_page": 171,
+    "quote": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+    "source_id": "HUM-V02",
+    "statement": "The text assigns Norway’s 0.953 and the Norway–Switzerland–Australia–Ireland–Germany sequence to 2019.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0101-c01",
+        "english_gloss": "The countries with the lowest scores, South Sudan, Central African Republic, and Afghanistan, are described as being in Africa.",
+        "evidence": [
+          {
+            "locator": "Figure 2.7, Ranking of Happiness 2016–2018",
+            "support": "Shows the last three survey ranks.",
+            "title": "World Happiness Report 2019, Changing World Happiness",
+            "url": "https://www.worldhappiness.report/ed/2019/changing-world-happiness/"
+          },
+          {
+            "locator": "Geographic Regions, Afghanistan",
+            "support": "Classifies Afghanistan in Southern Asia.",
+            "title": "United Nations Statistics Division, M49",
+            "url": "https://unstats.un.org/unsd/methodology/m49/"
+          }
+        ],
+        "finding": "The countries named are the bottom three in the 2019 report’s 2016–2018 life-evaluation ranking. Afghanistan is in Asia. The other two countries are in Africa.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§3.2.2, sentence above Table 4.2, geographical grouping of the lowest three",
+        "ocr_note": null,
+        "original_thai": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+        "page_id": "HUM-02-p0101",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 101,
+        "printed_page": 173,
+        "region_ids": [
+          "HUM-02-p0101-r007"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0101/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "สามประเทศในอันดับท้ายของรายงานฉบับนี้คือ ซูดานใต้และสาธารณรัฐแอฟริกากลางในทวีปแอฟริกา และอัฟกานิสถานในทวีปเอเชีย",
+        "uncertainty": "The ranking is a dated survey result and should not be interpreted as a current ranking.",
+        "verdict": "correct"
+      },
+      "record_sha256": "90eea8347d843bdf220dbef8c8d5df577d7208dbe867be608b502c95cd8d0b89",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0054fb864cb613f03b7a008c475576c61e100753dee3376891286316002004e1",
+        "record": {
+          "claim_id": "HUM-02-p0101-c01",
+          "page_id": "HUM-02-p0101",
+          "source_id": "HUM-V02",
+          "pdf_page": 101,
+          "printed_page": 173,
+          "locator": "§3.2.2, sentence above Table 4.2, geographical grouping of the lowest three",
+          "region_ids": [
+            "HUM-02-p0101-r007"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0101/scan.png",
+          "previous_staged_quote": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+          "scan_excerpt": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+          "quote_update_required": false,
+          "original_thai": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Figure 2.7, Ranking of Happiness 2016–2018",
+              "support": "Shows the last three survey ranks.",
+              "title": "World Happiness Report 2019, Changing World Happiness",
+              "url": "https://www.worldhappiness.report/ed/2019/changing-world-happiness/"
+            },
+            {
+              "locator": "Geographic Regions, Afghanistan",
+              "support": "Classifies Afghanistan in Southern Asia.",
+              "title": "United Nations Statistics Division, M49",
+              "url": "https://unstats.un.org/unsd/methodology/m49/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0101-c01",
+    "locator": "§3.2.2, sentence above Table 4.2, geographical grouping of the lowest three",
+    "page_id": "HUM-02-p0101",
+    "pdf_page": 101,
+    "printed_page": 173,
+    "quote": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+    "source_id": "HUM-V02",
+    "statement": "The countries with the lowest scores, South Sudan, Central African Republic, and Afghanistan, are described as being in Africa.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0101-c02",
+        "english_gloss": "The textbook labels World Happiness Report survey rankings a Gross National Happiness index.",
+        "evidence": [
+          {
+            "locator": "Survey method and Figure 2.7",
+            "support": "Defines life evaluations and reports the scores.",
+            "title": "World Happiness Report 2019, Changing World Happiness",
+            "url": "https://www.worldhappiness.report/ed/2019/changing-world-happiness/"
+          },
+          {
+            "locator": "National measurement of GNH",
+            "support": "Describes a separate Bhutanese GNH Index.",
+            "title": "World Happiness Report 2012, Bhutan GNH index discussion",
+            "url": "https://files.worldhappiness.report/WHR12.pdf#page=134"
+          }
+        ],
+        "finding": "The 2019 World Happiness Report ranking uses Gallup World Poll life evaluations on the 0–10 Cantril ladder. Bhutan’s GNH index is a separate multidimensional national measure. The table values match the life-evaluation rankings.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§3.2.2 and title of Table 4.2",
+        "ocr_note": null,
+        "original_thai": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016–2018",
+        "page_id": "HUM-02-p0101",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 101,
+        "printed_page": 173,
+        "region_ids": [
+          "HUM-02-p0101-r001",
+          "HUM-02-p0101-r009"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0101/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตารางที่ 4.2 ประเทศที่ได้คะแนนการประเมินชีวิตเฉลี่ยสูงสุดและต่ำสุดในช่วง ค.ศ. 2016–2018 ตาม World Happiness Report 2019 โดยใช้มาตรา Cantril 0–10 คะแนน แยกจากดัชนีความสุขมวลรวมประชาชาติของภูฏาน",
+        "uncertainty": "The two indices address related topics and use different instruments and scales.",
+        "verdict": "correct"
+      },
+      "record_sha256": "674f232f78b160eeb5a9652c8190eaddef275894f482823a2d962e1eb8136eec",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0054fb864cb613f03b7a008c475576c61e100753dee3376891286316002004e1",
+        "record": {
+          "claim_id": "HUM-02-p0101-c02",
+          "page_id": "HUM-02-p0101",
+          "source_id": "HUM-V02",
+          "pdf_page": 101,
+          "printed_page": 173,
+          "locator": "§3.2.2 and title of Table 4.2",
+          "region_ids": [
+            "HUM-02-p0101-r001",
+            "HUM-02-p0101-r009"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0101/scan.png",
+          "previous_staged_quote": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016–2018",
+          "scan_excerpt": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016-2018",
+          "quote_update_required": true,
+          "original_thai": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016–2018",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints a hyphen in '2016-2018'; the audit quote has an en dash (read at 3x).",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Survey method and Figure 2.7",
+              "support": "Defines life evaluations and reports the scores.",
+              "title": "World Happiness Report 2019, Changing World Happiness",
+              "url": "https://www.worldhappiness.report/ed/2019/changing-world-happiness/"
+            },
+            {
+              "locator": "National measurement of GNH",
+              "support": "Describes a separate Bhutanese GNH Index.",
+              "title": "World Happiness Report 2012, Bhutan GNH index discussion",
+              "url": "https://files.worldhappiness.report/WHR12.pdf#page=134"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0101-c02",
+    "locator": "§3.2.2 and title of Table 4.2",
+    "page_id": "HUM-02-p0101",
+    "pdf_page": 101,
+    "printed_page": 173,
+    "quote": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016-2018",
+    "source_id": "HUM-V02",
+    "statement": "The textbook labels World Happiness Report survey rankings a Gross National Happiness index.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0102-c01",
+        "english_gloss": "The 2030 Agenda’s implementation period is stated as September 2015 through August 2030.",
+        "evidence": [
+          {
+            "locator": "Preamble and paragraph 21",
+            "support": "Documents the 25 September adoption and 1 January 2016 effective date.",
+            "title": "United Nations General Assembly, A/RES/70/1",
+            "url": "https://sdgs.un.org/2030agenda"
+          }
+        ],
+        "finding": "The UN General Assembly adopted the Agenda on 25 September 2015. Paragraph 21 sets 1 January 2016 as the effective date of the SDGs and their targets. The Agenda guides decisions through 2030 and does not set an August 2030 cutoff.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§4 development in the future, penultimate lines of opening paragraph",
+        "ocr_note": null,
+        "original_thai": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+        "page_id": "HUM-02-p0102",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 102,
+        "printed_page": 174,
+        "region_ids": [
+          "HUM-02-p0102-r014"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0102/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "สมัชชาใหญ่แห่งสหประชาชาติรับรองวาระ ค.ศ. 2030 เมื่อวันที่ 25 กันยายน ค.ศ. 2015 เป้าหมายและเป้าประสงค์เริ่มมีผลวันที่ 1 มกราคม ค.ศ. 2016 และใช้เป็นกรอบการดำเนินงานถึง ค.ศ. 2030",
+        "uncertainty": "The 17 goals and 169 targets on the page are correct. Some individual targets had earlier deadlines.",
+        "verdict": "correct"
+      },
+      "record_sha256": "b93b75f869ddbe060db9fb3bb2e7bf941d56752e2f19f80bdcf0d5b0f3517907",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6dcbaec61cb362fb0974ae4be422101d46fdfbc1a00a30f254ac49d02de1e5a4",
+        "record": {
+          "claim_id": "HUM-02-p0102-c01",
+          "page_id": "HUM-02-p0102",
+          "source_id": "HUM-V02",
+          "pdf_page": 102,
+          "printed_page": 174,
+          "locator": "§4 development in the future, penultimate lines of opening paragraph",
+          "region_ids": [
+            "HUM-02-p0102-r014"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0102/scan.png",
+          "previous_staged_quote": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+          "scan_excerpt": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+          "quote_update_required": false,
+          "original_thai": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Preamble and paragraph 21",
+              "support": "Documents the 25 September adoption and 1 January 2016 effective date.",
+              "title": "United Nations General Assembly, A/RES/70/1",
+              "url": "https://sdgs.un.org/2030agenda"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000053",
+            "label": "Sustainability"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0102-c01",
+    "locator": "§4 development in the future, penultimate lines of opening paragraph",
+    "page_id": "HUM-02-p0102",
+    "pdf_page": 102,
+    "printed_page": 174,
+    "quote": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+    "source_id": "HUM-V02",
+    "statement": "The 2030 Agenda’s implementation period is stated as September 2015 through August 2030.",
+    "subject": {
+      "id": "G000053",
+      "label": "Sustainability"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0102-c02",
+        "english_gloss": "The icon-grid caption labels the Sustainable Development Goals as the Millennium Development Goals.",
+        "evidence": [
+          {
+            "locator": "SDG icons and logo",
+            "support": "Identifies the figure’s icon set as the 17 Sustainable Development Goals.",
+            "title": "United Nations, Sustainable Development Goals communications materials",
+            "url": "https://www.un.org/sustainabledevelopment/news/communications-material/"
+          }
+        ],
+        "finding": "The text inside the figure says Sustainable Development Goals and depicts goals 1–17. The icon grid belongs to the SDGs described in the nearby paragraph.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 4.13 caption under icon grid",
+        "ocr_note": null,
+        "original_thai": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+        "page_id": "HUM-02-p0102",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 102,
+        "printed_page": 174,
+        "region_ids": [
+          "HUM-02-p0102-r042"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0102/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาที่ยั่งยืน 17 เป้าหมาย (SDGs)",
+        "uncertainty": "High confidence from the visible labels and official UN icon set.",
+        "verdict": "correct"
+      },
+      "record_sha256": "4586543b514d86e32fc465991f2ab36c07fb43b797d1d40104b70b7f2a3afb3b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6dcbaec61cb362fb0974ae4be422101d46fdfbc1a00a30f254ac49d02de1e5a4",
+        "record": {
+          "claim_id": "HUM-02-p0102-c02",
+          "page_id": "HUM-02-p0102",
+          "source_id": "HUM-V02",
+          "pdf_page": 102,
+          "printed_page": 174,
+          "locator": "Figure 4.13 caption under icon grid",
+          "region_ids": [
+            "HUM-02-p0102-r042"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0102/scan.png",
+          "previous_staged_quote": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+          "scan_excerpt": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "SDG icons and logo",
+              "support": "Identifies the figure’s icon set as the 17 Sustainable Development Goals.",
+              "title": "United Nations, Sustainable Development Goals communications materials",
+              "url": "https://www.un.org/sustainabledevelopment/news/communications-material/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000053",
+            "label": "Sustainability"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0102-c02",
+    "locator": "Figure 4.13 caption under icon grid",
+    "page_id": "HUM-02-p0102",
+    "pdf_page": 102,
+    "printed_page": 174,
+    "quote": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+    "source_id": "HUM-V02",
+    "statement": "The icon-grid caption labels the Sustainable Development Goals as the Millennium Development Goals.",
+    "subject": {
+      "id": "G000053",
+      "label": "Sustainability"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0004-c01",
+        "english_gloss": "Fewer than 75% of the male population works outside agriculture.",
+        "evidence": [
+          {
+            "locator": "Urban unit definition",
+            "support": "Defines the three criteria and identifies the 2011 basis for the worker and density thresholds.",
+            "title": "Census of India, Census Circular No. 2",
+            "url": "https://censusindia.gov.in/nada/index.php/catalog/40511/download/44143/ORGI_circular002_2021.pdf#page=2"
+          },
+          {
+            "locator": "Definition of Census Town",
+            "support": "Confirms at least 75% of male workers are in non-agricultural pursuits.",
+            "title": "Census of India, District Census Handbook",
+            "url": "https://censusindia.gov.in/nada/index.php/catalog/27722/download/30891/DH_24_2001_MAH.pdf#page=20"
+          }
+        ],
+        "finding": "The threshold direction and denominator are wrong. India's 2011 census-town definition requires at least 75% of male main workers to be engaged in non-agricultural pursuits. The other two stated thresholds, 5,000 inhabitants and 400 inhabitants per square kilometre, agree with the census.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Top paragraph, India’s three census-town criteria",
+        "ocr_note": null,
+        "original_thai": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+        "page_id": "HUM-03-p0004",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 4,
+        "printed_page": 182,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "สำหรับเมืองตามเกณฑ์สำมะโนของอินเดีย ต้องมีประชากรอย่างน้อย 5,000 คน ความหนาแน่นอย่างน้อย 400 คนต่อตารางกิโลเมตร และผู้ทำงานหลักเพศชายอย่างน้อยร้อยละ 75 ประกอบอาชีพนอกภาคเกษตร",
+        "uncertainty": "High confidence. Statutory towns are a distinct census category.",
+        "verdict": "correct"
+      },
+      "record_sha256": "da060441de01b57000b3bdd99d152be3910d58d0ea48f10f624a90de1c20f946",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "42bf6f48cb719de5afafa467fc1ad4bee1dd27432b851e35e41801acf2dfe20e",
+        "record": {
+          "claim_id": "HUM-03-p0004-c01",
+          "page_id": "HUM-03-p0004",
+          "source_id": "HUM-V03",
+          "pdf_page": 4,
+          "printed_page": 182,
+          "locator": "Top paragraph, India’s three census-town criteria",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+          "previous_staged_quote": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+          "scan_excerpt": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+          "quote_update_required": false,
+          "original_thai": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Urban unit definition",
+              "support": "Defines the three criteria and identifies the 2011 basis for the worker and density thresholds.",
+              "title": "Census of India, Census Circular No. 2",
+              "url": "https://censusindia.gov.in/nada/index.php/catalog/40511/download/44143/ORGI_circular002_2021.pdf#page=2"
+            },
+            {
+              "locator": "Definition of Census Town",
+              "support": "Confirms at least 75% of male workers are in non-agricultural pursuits.",
+              "title": "Census of India, District Census Handbook",
+              "url": "https://censusindia.gov.in/nada/index.php/catalog/27722/download/30891/DH_24_2001_MAH.pdf#page=20"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0004-c01",
+    "locator": "Top paragraph, India’s three census-town criteria",
+    "page_id": "HUM-03-p0004",
+    "pdf_page": 4,
+    "printed_page": 182,
+    "quote": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+    "source_id": "HUM-V03",
+    "statement": "Fewer than 75% of the male population works outside agriculture.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0004-c02",
+        "english_gloss": "The U.S. defines urbanized areas as 50,000 or more and urban clusters as 10,000 to 50,000.",
+        "evidence": [
+          {
+            "locator": "Urban Clusters and Urbanized Areas",
+            "support": "Gives the 2,500 and 50,000 population thresholds.",
+            "title": "U.S. Census Bureau, 2010 Census Urban and Rural Classification",
+            "url": "https://cdn.www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural/2010-urban-rural.html"
+          },
+          {
+            "locator": "Comparison of 2020 and 2010 criteria",
+            "support": "Confirms the categories were replaced and gives the revised minimum.",
+            "title": "U.S. Census Bureau, 2020 Census Urban Area FAQs",
+            "url": "https://www2.census.gov/geo/pdfs/reference/ua/Census_UA_CritDiff_2010_2020.pdf#page=1"
+          }
+        ],
+        "finding": "In the 2010 Census, urban clusters had 2,500 to fewer than 50,000 people. Urbanized areas started at 50,000. The 2020 Census eliminated the distinction and uses a minimum of 2,000 housing units or 5,000 people for an urban area, with additional delineation criteria.",
+        "issue_types": [
+          "factual_error",
+          "outdated_terminology"
+        ],
+        "locator": "Top paragraph, United States definitions",
+        "ocr_note": null,
+        "original_thai": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+        "page_id": "HUM-03-p0004",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 4,
+        "printed_page": 182,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "สำมะโนสหรัฐฯ ปี 2010 แบ่งเป็น urbanized area ตั้งแต่ 50,000 คน และ urban cluster ตั้งแต่ 2,500 แต่ไม่ถึง 50,000 คน ส่วนสำมะโนปี 2020 ใช้ urban area เป็นประเภทเดียว โดยกำหนดขั้นต่ำ 2,000 หน่วยที่อยู่อาศัยหรือ 5,000 คน พร้อมหลักเกณฑ์ด้านความหนาแน่นและการกำหนดขอบเขต",
+        "uncertainty": "High confidence. The historical and current census methods should be taught with their dates.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "e1f004af79177fc4e83b1e5cdb4d84350a6cbb35ecfa7039f21982cf2d5e4fb7",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "42bf6f48cb719de5afafa467fc1ad4bee1dd27432b851e35e41801acf2dfe20e",
+        "record": {
+          "claim_id": "HUM-03-p0004-c02",
+          "page_id": "HUM-03-p0004",
+          "source_id": "HUM-V03",
+          "pdf_page": 4,
+          "printed_page": 182,
+          "locator": "Top paragraph, United States definitions",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+          "previous_staged_quote": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+          "scan_excerpt": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+          "quote_update_required": false,
+          "original_thai": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Urban Clusters and Urbanized Areas",
+              "support": "Gives the 2,500 and 50,000 population thresholds.",
+              "title": "U.S. Census Bureau, 2010 Census Urban and Rural Classification",
+              "url": "https://cdn.www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural/2010-urban-rural.html"
+            },
+            {
+              "locator": "Comparison of 2020 and 2010 criteria",
+              "support": "Confirms the categories were replaced and gives the revised minimum.",
+              "title": "U.S. Census Bureau, 2020 Census Urban Area FAQs",
+              "url": "https://www2.census.gov/geo/pdfs/reference/ua/Census_UA_CritDiff_2010_2020.pdf#page=1"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0004-c02",
+    "locator": "Top paragraph, United States definitions",
+    "page_id": "HUM-03-p0004",
+    "pdf_page": 4,
+    "printed_page": 182,
+    "quote": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+    "source_id": "HUM-V03",
+    "statement": "The U.S. defines urbanized areas as 50,000 or more and urban clusters as 10,000 to 50,000.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0004-c03",
+        "english_gloss": "Thailand counts only municipal areas with at least 10,000 inhabitants as urban.",
+        "evidence": [
+          {
+            "locator": "Urban population definitions, Thailand",
+            "support": "Lists municipal areas as the Thai definition.",
+            "title": "UN Statistics Division, 2021 Demographic Yearbook",
+            "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2021/Notes06.pdf#page=4"
+          }
+        ],
+        "finding": "Thailand’s reported census urban definition uses municipal areas, with no blanket 10,000-person floor. Criteria for establishing particular types of municipality are a separate issue.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Top paragraph, example for Thailand",
+        "ocr_note": null,
+        "original_thai": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+        "page_id": "HUM-03-p0004",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 4,
+        "printed_page": 182,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ในการจำแนกประชากรเมืองและชนบทของไทยตามชุดข้อมูลนี้ ให้ใช้เขตเทศบาลเป็นเขตเมือง",
+        "uncertainty": "High confidence for the definition used in the UN Demographic Yearbook. Other agencies may use different urban classifications.",
+        "verdict": "correct"
+      },
+      "record_sha256": "12f463ffebae602b1ce976990e30a1b867ed146e9f162a30f34e0dd4715486c2",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "42bf6f48cb719de5afafa467fc1ad4bee1dd27432b851e35e41801acf2dfe20e",
+        "record": {
+          "claim_id": "HUM-03-p0004-c03",
+          "page_id": "HUM-03-p0004",
+          "source_id": "HUM-V03",
+          "pdf_page": 4,
+          "printed_page": 182,
+          "locator": "Top paragraph, example for Thailand",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+          "previous_staged_quote": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+          "scan_excerpt": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+          "quote_update_required": false,
+          "original_thai": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Urban population definitions, Thailand",
+              "support": "Lists municipal areas as the Thai definition.",
+              "title": "UN Statistics Division, 2021 Demographic Yearbook",
+              "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2021/Notes06.pdf#page=4"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0004-c03",
+    "locator": "Top paragraph, example for Thailand",
+    "page_id": "HUM-03-p0004",
+    "pdf_page": 4,
+    "printed_page": 182,
+    "quote": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+    "source_id": "HUM-V03",
+    "statement": "Thailand counts only municipal areas with at least 10,000 inhabitants as urban.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0004-c04",
+        "english_gloss": "Japan uses contiguous areas with a population density of at least 4,000 per square kilometre.",
+        "evidence": [
+          {
+            "locator": "Densely Inhabited District criteria",
+            "support": "Gives the density and total population thresholds.",
+            "title": "Statistics Bureau of Japan, What Is a Densely Inhabited District?",
+            "url": "https://www.stat.go.jp/english/data/chiri/did/1-1.html"
+          }
+        ],
+        "finding": "The density number is correct in principle for a Japanese Densely Inhabited District. It applies to adjacent constituent census blocks. The contiguous area generally also requires at least 5,000 inhabitants.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Top paragraph, example for Japan",
+        "ocr_note": null,
+        "original_thai": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น … และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+        "page_id": "HUM-03-p0004",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 4,
+        "printed_page": 182,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "เขตประชากรหนาแน่นของญี่ปุ่นโดยหลักประกอบด้วยหน่วยสำมะโนที่ติดกันและมีความหนาแน่นอย่างน้อย 4,000 คนต่อตารางกิโลเมตร โดยพื้นที่ต่อเนื่องนั้นมีประชากรรวมอย่างน้อย 5,000 คน",
+        "uncertainty": "High confidence for the general criteria. The statistical agency allows some facilities and other exceptions.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "c716078f707c8b22cdeb27d513c66d9d053f3ddb8a2daa9b7c2114229de1347a",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "42bf6f48cb719de5afafa467fc1ad4bee1dd27432b851e35e41801acf2dfe20e",
+        "record": {
+          "claim_id": "HUM-03-p0004-c04",
+          "page_id": "HUM-03-p0004",
+          "source_id": "HUM-V03",
+          "pdf_page": 4,
+          "printed_page": 182,
+          "locator": "Top paragraph, example for Japan",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+          "previous_staged_quote": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น … และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+          "scan_excerpt": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น (contiguous areas of densely inhabited districts) และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+          "quote_update_required": true,
+          "original_thai": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น … และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The audit quote's ellipsis is filled with the printed English gloss.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Densely Inhabited District criteria",
+              "support": "Gives the density and total population thresholds.",
+              "title": "Statistics Bureau of Japan, What Is a Densely Inhabited District?",
+              "url": "https://www.stat.go.jp/english/data/chiri/did/1-1.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0004-c04",
+    "locator": "Top paragraph, example for Japan",
+    "page_id": "HUM-03-p0004",
+    "pdf_page": 4,
+    "printed_page": 182,
+    "quote": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น (contiguous areas of densely inhabited districts) และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+    "source_id": "HUM-V03",
+    "statement": "Japan uses contiguous areas with a population density of at least 4,000 per square kilometre.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0004-c05",
+        "english_gloss": "Australia defines urban areas simply by 1,000 inhabitants and 200 inhabitants per square kilometre.",
+        "evidence": [
+          {
+            "locator": "Population density",
+            "support": "Uses 200 persons per square kilometre at the constituent district level.",
+            "title": "ABS, historical Urban Centre–Locality structure",
+            "url": "https://www.abs.gov.au/ausstats/abs%40.nsf/2f762f95845417aeca25706c00834efa/6db91bd08c425487ca256f190012eef4%21OpenDocument"
+          },
+          {
+            "locator": "Urban Centre criteria",
+            "support": "Describes the SA1-based method.",
+            "title": "ABS, Urban Centres and Localities",
+            "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/significant-urban-areas-urban-centres-and-localities-section-state/urban-centres-and-localities"
+          }
+        ],
+        "finding": "The 200-person figure reflects an older census-block delineation criterion. ABS uses combinations of qualifying SA1s for Urban Centres, with at least 1,000 inhabitants and shared urban identity. The block qualification criteria include dwelling density, infrastructure and land use.",
+        "issue_types": [
+          "outdated_terminology",
+          "oversimplification"
+        ],
+        "locator": "Top paragraph, example for Australia",
+        "ocr_note": null,
+        "original_thai": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+        "page_id": "HUM-03-p0004",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 4,
+        "printed_page": 182,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามเกณฑ์ ABS ฉบับปี 2021–2026 ศูนย์กลางเมืองประกอบด้วยพื้นที่สถิติย่อยที่ติดกัน มีประชากรรวมอย่างน้อย 1,000 คน และมีลักษณะร่วมของเมือง โดยพิจารณาความหนาแน่นของที่อยู่อาศัยและลักษณะการใช้พื้นที่ประกอบ",
+        "uncertainty": "High confidence in the old and 2021–2026 methods. This entry corrects the description for the dated 2021 census series.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "478fd8cbf5bfdbbb0ffecfb150981b37eab34759d9ad175875bf722fdeafdf51",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "42bf6f48cb719de5afafa467fc1ad4bee1dd27432b851e35e41801acf2dfe20e",
+        "record": {
+          "claim_id": "HUM-03-p0004-c05",
+          "page_id": "HUM-03-p0004",
+          "source_id": "HUM-V03",
+          "pdf_page": 4,
+          "printed_page": 182,
+          "locator": "Top paragraph, example for Australia",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+          "previous_staged_quote": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+          "scan_excerpt": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+          "quote_update_required": false,
+          "original_thai": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Population density",
+              "support": "Uses 200 persons per square kilometre at the constituent district level.",
+              "title": "ABS, historical Urban Centre–Locality structure",
+              "url": "https://www.abs.gov.au/ausstats/abs%40.nsf/2f762f95845417aeca25706c00834efa/6db91bd08c425487ca256f190012eef4%21OpenDocument"
+            },
+            {
+              "locator": "Urban Centre criteria",
+              "support": "Describes the SA1-based method.",
+              "title": "ABS, Urban Centres and Localities",
+              "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/significant-urban-areas-urban-centres-and-localities-section-state/urban-centres-and-localities"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0004-c05",
+    "locator": "Top paragraph, example for Australia",
+    "page_id": "HUM-03-p0004",
+    "pdf_page": 4,
+    "printed_page": 182,
+    "quote": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+    "source_id": "HUM-V03",
+    "statement": "Australia defines urban areas simply by 1,000 inhabitants and 200 inhabitants per square kilometre.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0005-c01",
+        "english_gloss": "A megacity has strictly more than 10 million inhabitants.",
+        "evidence": [
+          {
+            "locator": "Megacities",
+            "support": "Defines megacities as urban agglomerations with 10 million inhabitants or more.",
+            "title": "UN DESA, World Urbanization Prospects 2018 Revision",
+            "url": "https://population.un.org/wup/assets/Publications/WUP2018-Report.pdf#page=97"
+          }
+        ],
+        "finding": "The UN DESA 2018 report defines megacities as urban agglomerations with 10 million inhabitants or more. An agglomeration can extend beyond municipal limits.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Terminology list, megacity bullet",
+        "ocr_note": null,
+        "original_thai": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+        "page_id": "HUM-03-p0005",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 5,
+        "printed_page": 183,
+        "region_ids": [
+          "HUM-03-p0005-r009"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0005/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "เมกะซิตี (megacity) ตามเกณฑ์ของ UN DESA คือกลุ่มพื้นที่เมืองที่มีประชากรตั้งแต่ 10 ล้านคนขึ้นไป",
+        "uncertainty": "High confidence. The exact boundary of each agglomeration follows the underlying population series.",
+        "verdict": "correct"
+      },
+      "record_sha256": "18723f7bc2771e45b811688e4f070556238a81d5cf4438a7c194b41e5560fff8",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6492f6d1f10c42f9d76b955263dc2345b7d1e7945b5e653a4217567fcd242591",
+        "record": {
+          "claim_id": "HUM-03-p0005-c01",
+          "page_id": "HUM-03-p0005",
+          "source_id": "HUM-V03",
+          "pdf_page": 5,
+          "printed_page": 183,
+          "locator": "Terminology list, megacity bullet",
+          "region_ids": [
+            "HUM-03-p0005-r009"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0005/scan.png",
+          "previous_staged_quote": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+          "scan_excerpt": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+          "quote_update_required": false,
+          "original_thai": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Megacities",
+              "support": "Defines megacities as urban agglomerations with 10 million inhabitants or more.",
+              "title": "UN DESA, World Urbanization Prospects 2018 Revision",
+              "url": "https://population.un.org/wup/assets/Publications/WUP2018-Report.pdf#page=97"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0005-c01",
+    "locator": "Terminology list, megacity bullet",
+    "page_id": "HUM-03-p0005",
+    "pdf_page": 5,
+    "printed_page": 183,
+    "quote": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+    "source_id": "HUM-V03",
+    "statement": "A megacity has strictly more than 10 million inhabitants.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0005-c02",
+        "english_gloss": "A conurbation necessarily exceeds one million people and a megalopolis is the same concept under a U.S. name.",
+        "evidence": [
+          {
+            "locator": "Geddes’s original concept",
+            "support": "Explains con-urbanisation as towns expanding into one another.",
+            "title": "University of Dundee, Geddes Institute, Cities in Evolution exhibition",
+            "url": "https://app.dundee.ac.uk/geddesinstitute/www.dundee.ac.uk/media/dundeewebsite/geddesinstitute/docs/Volume%201%20The%20Exhibition.pdf#page=8"
+          },
+          {
+            "locator": "The Urbanized Northeastern Seaboard of the United States",
+            "support": "Uses megalopolis at the scale of an extensive urbanized region.",
+            "title": "Jean Gottmann, Megalopolis",
+            "url": "https://doi.org/10.7551/mitpress/4537.001.0001"
+          }
+        ],
+        "finding": "The core of conurbation is built-up expansion and joining of previously distinct settlements. The book’s population floor is not intrinsic to Geddes’s concept. Gottmann’s megalopolis describes a broad network or urbanized corridor of metropolitan areas. Terminology can overlap by author.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Terminology bullets for conurbation and megalopolis",
+        "ocr_note": null,
+        "original_thai": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคน … megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+        "page_id": "HUM-03-p0005",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 5,
+        "printed_page": 183,
+        "region_ids": [
+          "HUM-03-p0005-r010",
+          "HUM-03-p0005-r019",
+          "HUM-03-p0005-r020"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0005/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "Conurbation เน้นพื้นที่เมืองหลายแห่งที่ขยายจนเชื่อมต่อกัน ส่วน megalopolis ตามแนวคิดของฌ็อง ก็อตม็อง เน้นแนวหรือเครือข่ายเมืองขนาดใหญ่ระดับภูมิภาค ควรระบุเกณฑ์จำนวนประชากรเฉพาะเมื่อมีแหล่งนิยามกำกับ",
+        "uncertainty": "High confidence about the classic concepts. Individual curricula can adopt explicit size conventions.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "38c8b74aeb37a0dab954590e38ffddb9609e6fbdf7903c0a547fbc9238eba764",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6492f6d1f10c42f9d76b955263dc2345b7d1e7945b5e653a4217567fcd242591",
+        "record": {
+          "claim_id": "HUM-03-p0005-c02",
+          "page_id": "HUM-03-p0005",
+          "source_id": "HUM-V03",
+          "pdf_page": 5,
+          "printed_page": 183,
+          "locator": "Terminology bullets for conurbation and megalopolis",
+          "region_ids": [
+            "HUM-03-p0005-r010",
+            "HUM-03-p0005-r019",
+            "HUM-03-p0005-r020"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0005/scan.png",
+          "previous_staged_quote": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคน … megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+          "scan_excerpt": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคนเช่นเดียวกับ metropolis แต่มีหลายศูนย์กลาง (a polycentric urban area) โดยเมืองเหล่านี้ขยายตัวต่อเนื่องกันจนไม่เห็นพื้นที่ชนบทคั่นกลาง เช่น Ruhr conurbation ประกอบด้วยกลุ่มเมืองอุตสาหกรรมที่มีขนาดใหญ่ที่สุดของประเทศเยอรมนี Randstad conurbation ในประเทศเนเธอร์แลนด์ ประกอบด้วยกลุ่มเมืองใหญ่ 4 เมือง คือ เมืองอัมสเตอร์ดัม (Amsterdam) เมืองรอตเทอร์ดัม (Rotterdam) เดอะ เฮก (The Hague) และเมืองอูเทรกต์ (Utrecht) megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+          "quote_update_required": true,
+          "original_thai": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคน … megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The audit quote's ellipsis spans the rest of the conurbation bullet; filled in with the full printed text across the two bullets. Printed '1 ล้านคนเช่นเดียวกับ' has no space.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Geddes’s original concept",
+              "support": "Explains con-urbanisation as towns expanding into one another.",
+              "title": "University of Dundee, Geddes Institute, Cities in Evolution exhibition",
+              "url": "https://app.dundee.ac.uk/geddesinstitute/www.dundee.ac.uk/media/dundeewebsite/geddesinstitute/docs/Volume%201%20The%20Exhibition.pdf#page=8"
+            },
+            {
+              "locator": "The Urbanized Northeastern Seaboard of the United States",
+              "support": "Uses megalopolis at the scale of an extensive urbanized region.",
+              "title": "Jean Gottmann, Megalopolis",
+              "url": "https://doi.org/10.7551/mitpress/4537.001.0001"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0005-c02",
+    "locator": "Terminology bullets for conurbation and megalopolis",
+    "page_id": "HUM-03-p0005",
+    "pdf_page": 5,
+    "printed_page": 183,
+    "quote": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคนเช่นเดียวกับ metropolis แต่มีหลายศูนย์กลาง (a polycentric urban area) โดยเมืองเหล่านี้ขยายตัวต่อเนื่องกันจนไม่เห็นพื้นที่ชนบทคั่นกลาง เช่น Ruhr conurbation ประกอบด้วยกลุ่มเมืองอุตสาหกรรมที่มีขนาดใหญ่ที่สุดของประเทศเยอรมนี Randstad conurbation ในประเทศเนเธอร์แลนด์ ประกอบด้วยกลุ่มเมืองใหญ่ 4 เมือง คือ เมืองอัมสเตอร์ดัม (Amsterdam) เมืองรอตเทอร์ดัม (Rotterdam) เดอะ เฮก (The Hague) และเมืองอูเทรกต์ (Utrecht) megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+    "source_id": "HUM-V03",
+    "statement": "A conurbation necessarily exceeds one million people and a megalopolis is the same concept under a U.S. name.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0008-c02",
+        "english_gloss": "The text gives 49.4% urban and 50.6% rural for less developed regions. Panel (c) reverses these values using the shared urban and rural colors.",
+        "evidence": [
+          {
+            "locator": "Table A.1, region-level urban population",
+            "support": "Provides separate estimates for less developed regions and least developed countries.",
+            "title": "UN DESA, World Urbanization Prospects 2018 Highlights",
+            "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=27"
+          }
+        ],
+        "finding": "Yellow denotes urban and blue rural. In panel (c), yellow is labelled 50.6 and blue 49.4, the reverse of the prose. UN DESA’s 2018 revision places the less developed regions near 49% urban, consistent with the prose and the direction of the split.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Urban/rural pie chart panel (c), compare third bullet and common legend",
+        "ocr_note": null,
+        "original_thai": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 … อาศัยอยู่ในชนบท",
+        "page_id": "HUM-03-p0008",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 8,
+        "printed_page": 186,
+        "region_ids": [
+          "HUM-03-p0008-r015",
+          "HUM-03-p0008-r020",
+          "HUM-03-p0008-r024"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0008/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "แก้แผนภูมิวงกลมช่อง (c) ให้สีเหลืองซึ่งแทนเขตเมืองเป็นร้อยละ 49.4 และสีน้ำเงินซึ่งแทนเขตชนบทเป็นร้อยละ 50.6 พร้อมใช้ชื่อกลุ่มภูมิภาคตามต้นฉบับ",
+        "uncertainty": "High confidence that the two panel labels are reversed relative to the adjoining data. UN highlights round the percentages.",
+        "verdict": "correct"
+      },
+      "record_sha256": "83e54b2c838d0af17815adf7c92e942086ee44b98012648e547f04dfcc61988f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "c34d5d2a587086ac84ffaa4e6bc12cc6b0589c2d94d51b47c66f85bbbea406ea",
+        "record": {
+          "claim_id": "HUM-03-p0008-c02",
+          "page_id": "HUM-03-p0008",
+          "source_id": "HUM-V03",
+          "pdf_page": 8,
+          "printed_page": 186,
+          "locator": "Urban/rural pie chart panel (c), compare third bullet and common legend",
+          "region_ids": [
+            "HUM-03-p0008-r015",
+            "HUM-03-p0008-r020",
+            "HUM-03-p0008-r024"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0008/scan.png",
+          "previous_staged_quote": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 … อาศัยอยู่ในชนบท",
+          "scan_excerpt": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในชนบท",
+          "quote_update_required": true,
+          "original_thai": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 … อาศัยอยู่ในชนบท",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The audit quote's ellipsis is filled in (third bullet, not the pie-chart panel).",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Table A.1, region-level urban population",
+              "support": "Provides separate estimates for less developed regions and least developed countries.",
+              "title": "UN DESA, World Urbanization Prospects 2018 Highlights",
+              "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=27"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0008-c02",
+    "locator": "Urban/rural pie chart panel (c), compare third bullet and common legend",
+    "page_id": "HUM-03-p0008",
+    "pdf_page": 8,
+    "printed_page": 186,
+    "quote": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในชนบท",
+    "source_id": "HUM-V03",
+    "statement": "The text gives 49.4% urban and 50.6% rural for less developed regions. Panel (c) reverses these values using the shared urban and rural colors.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0037-c01",
+        "english_gloss": "Peak land value intersection means the most accessible intersection.",
+        "evidence": [
+          {
+            "locator": "Original analysis of Chicago’s spatial land values",
+            "support": "Uses the CBD land-value peak as a measured price pattern, distinct from its possible causes.",
+            "title": "Lincoln Institute of Land Policy, Land Values in Chicago, 1913–2010",
+            "url": "https://www.lincolninst.edu/publications/articles/land-values-chicago-1913-2010/"
+          }
+        ],
+        "finding": "The defining measure is peak land value. Accessibility and pedestrian traffic can explain or correlate with the peak, and the next sentence correctly says it is measured by highest land value. The Thai term should match that measure.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 6.1, bold Thai gloss for PLVI",
+        "ocr_note": null,
+        "original_thai": "สี่แยกที่เข้าถึงได้สะดวกที่สุด (peak land value intersection [PLVI])",
+        "page_id": "HUM-03-p0037",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 37,
+        "printed_page": 215,
+        "region_ids": [
+          "HUM-03-p0037-r014",
+          "HUM-03-p0037-r015"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0037/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "จุดตัดถนนที่มีมูลค่าที่ดินสูงสุด (peak land value intersection: PLVI) มักอยู่ในบริเวณที่เข้าถึงได้สะดวกและมีกิจกรรมทางพาณิชย์หนาแน่น",
+        "uncertainty": "High confidence in the distinction. How land value relates to accessibility varies among cities.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "9b08a6563f1542edb24a79725ef396923e15d5f457913d3f973a40f0c723b942",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "8b282b31db2b40a3b0c4ac76ceb9e7bcee2578817adcf2ac7982c9097157f3ad",
+        "record": {
+          "claim_id": "HUM-03-p0037-c01",
+          "page_id": "HUM-03-p0037",
+          "source_id": "HUM-V03",
+          "pdf_page": 37,
+          "printed_page": 215,
+          "locator": "Section 6.1, bold Thai gloss for PLVI",
+          "region_ids": [
+            "HUM-03-p0037-r014",
+            "HUM-03-p0037-r015"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0037/scan.png",
+          "previous_staged_quote": "สี่แยกที่เข้าถึงได้สะดวกที่สุด (peak land value intersection [PLVI])",
+          "scan_excerpt": "“สี่แยกที่เข้าถึงได้สะดวกที่สุด” (peak land value intersection [PLVI])",
+          "quote_update_required": true,
+          "original_thai": "สี่แยกที่เข้าถึงได้สะดวกที่สุด (peak land value intersection [PLVI])",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints curly quotation marks around the Thai term; the audit quote omits them.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Original analysis of Chicago’s spatial land values",
+              "support": "Uses the CBD land-value peak as a measured price pattern, distinct from its possible causes.",
+              "title": "Lincoln Institute of Land Policy, Land Values in Chicago, 1913–2010",
+              "url": "https://www.lincolninst.edu/publications/articles/land-values-chicago-1913-2010/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0037-c01",
+    "locator": "Section 6.1, bold Thai gloss for PLVI",
+    "page_id": "HUM-03-p0037",
+    "pdf_page": 37,
+    "printed_page": 215,
+    "quote": "“สี่แยกที่เข้าถึงได้สะดวกที่สุด” (peak land value intersection [PLVI])",
+    "source_id": "HUM-V03",
+    "statement": "Peak land value intersection means the most accessible intersection.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0041-c01",
+        "english_gloss": "The global slum population was over 1 billion and was projected to reach about 1.4 billion in 2020.",
+        "evidence": [
+          {
+            "locator": "Target 11.1, 2020",
+            "support": "Estimates approximately 1.1 billion urban residents in slums or slum-like conditions.",
+            "title": "UN Statistics Division, Sustainable Development Goals Report 2023",
+            "url": "https://unstats.un.org/sdgs/report/2023/Goal-11/"
+          },
+          {
+            "locator": "Target 11.1, 2022",
+            "support": "Reports the 2022 total at 1.12 billion.",
+            "title": "UN DESA, Goal 11",
+            "url": "https://sdgs.un.org/goals/goal11"
+          }
+        ],
+        "finding": "The passage explicitly presents the 2020 value as a projection. For the historical outcome, the UN SDG report estimates about 1.1 billion urban residents lived in slums or slum-like conditions in 2020. It reports 1.12 billion in 2022.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Section on slums, paragraph below Figure 5.15",
+        "ocr_note": null,
+        "original_thai": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+        "page_id": "HUM-03-p0041",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 41,
+        "printed_page": 219,
+        "region_ids": [
+          "HUM-03-p0041-r066"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0041/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามรายงาน SDG ของสหประชาชาติ ปี ค.ศ. 2020 มีชาวเมืองประมาณ 1.1 พันล้านคนอาศัยในชุมชนแออัดหรือสภาพคล้ายชุมชนแออัด และปี ค.ศ. 2022 มีประมาณ 1.12 พันล้านคน",
+        "uncertainty": "High confidence for UN SDG estimates. The original projection may have used a different statistical scope.",
+        "verdict": "update"
+      },
+      "record_sha256": "3b7ad0f823787cf0a1578fa6765400cc69d722e417ca5dedfd13ecef27f8e62a",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "dfa46b4c9951ac8f4a617c09d507e785eb42dc47c0ce1f8ef4ebea5c2fa3f1ce",
+        "record": {
+          "claim_id": "HUM-03-p0041-c01",
+          "page_id": "HUM-03-p0041",
+          "source_id": "HUM-V03",
+          "pdf_page": 41,
+          "printed_page": 219,
+          "locator": "Section on slums, paragraph below Figure 5.15",
+          "region_ids": [
+            "HUM-03-p0041-r066"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0041/scan.png",
+          "previous_staged_quote": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+          "scan_excerpt": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+          "quote_update_required": false,
+          "original_thai": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "The scan is skewed; read line by line.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Target 11.1, 2020",
+              "support": "Estimates approximately 1.1 billion urban residents in slums or slum-like conditions.",
+              "title": "UN Statistics Division, Sustainable Development Goals Report 2023",
+              "url": "https://unstats.un.org/sdgs/report/2023/Goal-11/"
+            },
+            {
+              "locator": "Target 11.1, 2022",
+              "support": "Reports the 2022 total at 1.12 billion.",
+              "title": "UN DESA, Goal 11",
+              "url": "https://sdgs.un.org/goals/goal11"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0041-c01",
+    "locator": "Section on slums, paragraph below Figure 5.15",
+    "page_id": "HUM-03-p0041",
+    "pdf_page": 41,
+    "printed_page": 219,
+    "quote": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+    "source_id": "HUM-V03",
+    "statement": "The global slum population was over 1 billion and was projected to reach about 1.4 billion in 2020.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "batch": "fact-audit-batch-1 (issue 3): supported claims",
+  "status": "halted_at_step_1_claim_sha256_mismatch",
+  "claims_total": 25,
+  "claims_with_verdict": 0,
+  "skipped_ids_with_reason": {
+    "HUM-04-p0041-c01": "concept_review registry_gap (queue reason unresolved_alias)",
+    "PHYS-03-p0013-c01": "concept_review registry_gap (queue reason unresolved_alias)"
+  },
+  "last_claim_id": null,
+  "blocker": "All 25 claim_sha256 values in 08_Tools/factual-audit-supported-2026-12-02.verifications.json are bound to the claim records in 08_Tools/factual-audit-supported-2026-12-02.scan-checked.json, not to the briefed --claims file factual-audit-supported-2026-12-02.review.json. scan-checked.json = review.json plus audit_handoff.scan_packet on all 25 claims, and a scan-corrected quote on 7. Revisions match on all 25. Per the brief, no verdicts were written.",
+  "queue_saved": {
+    "path": "08_Tools/factual-audit-claude-supported-queue.json",
+    "claims_arg": "08_Tools/factual-audit-supported-2026-12-02.review.json",
+    "sha256": "9996509cf0f46e7886120f5522484462a367d175d759adf8f22efa1966aa91e1",
+    "claim_rows": {"quote_requires_scan_verification": 23, "unresolved_alias": 2}
+  },
+  "diagnostic_not_saved_to_workspace": {
+    "claims_arg": "08_Tools/factual-audit-supported-2026-12-02.scan-checked.json",
+    "sha256": "6e74b2f99323b4320d732b8d0a362079ebe11ec7696ef798d47794aaa2f77f82",
+    "claim_rows": {"scientific_audit_required": 23, "unresolved_alias": 2}
+  },
+  "validation": {
+    "dry_run_review_json": "exit 0",
+    "dry_run_scan_checked_json": "exit 0",
+    "test_atlas_ingest": "Ran 15 tests, OK (baseline, no verdicts)"
+  },
+  "next_action": "Coordinator decision: re-run steps 1-3 with --claims factual-audit-supported-2026-12-02.scan-checked.json, or confirm otherwise."
+}

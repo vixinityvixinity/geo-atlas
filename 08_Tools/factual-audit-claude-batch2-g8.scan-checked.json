@@ -1,0 +1,1730 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0048-c01",
+        "english_gloss": "Use ArcMap to convert GPX waypoints and trackpoints to features.",
+        "evidence": [
+          {
+            "locator": "Usage",
+            "support": "Documents the point-output legacy workflow.",
+            "title": "Esri, ArcMap GPX To Features",
+            "url": "https://desktop.arcgis.com/en/arcmap/10.6/tools/conversion-toolbox/gpx-to-features.htm"
+          },
+          {
+            "locator": "ArcMap retirement",
+            "support": "Confirms March 2026 retirement.",
+            "title": "Esri, A Farewell to ArcMap",
+            "url": "https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/a-farewell-to-arcmap"
+          },
+          {
+            "locator": "Output Type",
+            "support": "Documents direct line output for tracks.",
+            "title": "Esri, ArcGIS Pro GPX To Features",
+            "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/conversion/gpx-to-features.html"
+          }
+        ],
+        "finding": "This describes the legacy ArcMap tool. Esri retired ArcMap in March 2026 and current ArcGIS Pro supports GPX to Features with a choice that can output tracks directly as lines.",
+        "issue_types": [
+          "outdated_software"
+        ],
+        "locator": "Section 7.3.2, ArcMap conversion instructions",
+        "ocr_note": null,
+        "original_thai": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+        "page_id": "TECH-02-p0048",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 48,
+        "printed_page": 140,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-02-p0048/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ใน ArcGIS Pro ค้นหาเครื่องมือ GPX To Features แล้วเลือกผลลัพธ์ชนิดจุด หรือเลือก Tracks as polylines เพื่อสร้างเส้นจากข้อมูลเส้นทาง",
+        "uncertainty": "High confidence for the documented capabilities and retirement. Legacy installations and files may continue to work in context.",
+        "verdict": "update"
+      },
+      "record_sha256": "b8d0e723789c473744fcf414beea543a0be35819b1d865dfd9aed2ac2655ddd2",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ac6829ff6d11aa09317313c0555e2982c30ee621c6f15d1017bed8a57b18ba9c",
+        "record": {
+          "claim_id": "TECH-02-p0048-c01",
+          "page_id": "TECH-02-p0048",
+          "source_id": "TEC-V02",
+          "pdf_page": 48,
+          "printed_page": 140,
+          "locator": "Section 7.3.2, ArcMap conversion instructions",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0048/scan.png",
+          "previous_staged_quote": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+          "scan_excerpt": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+          "quote_update_required": false,
+          "original_thai": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Usage",
+              "support": "Documents the point-output legacy workflow.",
+              "title": "Esri, ArcMap GPX To Features",
+              "url": "https://desktop.arcgis.com/en/arcmap/10.6/tools/conversion-toolbox/gpx-to-features.htm"
+            },
+            {
+              "locator": "ArcMap retirement",
+              "support": "Confirms March 2026 retirement.",
+              "title": "Esri, A Farewell to ArcMap",
+              "url": "https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/a-farewell-to-arcmap"
+            },
+            {
+              "locator": "Output Type",
+              "support": "Documents direct line output for tracks.",
+              "title": "Esri, ArcGIS Pro GPX To Features",
+              "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/conversion/gpx-to-features.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000056",
+            "label": "GIS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0048-c01",
+    "locator": "Section 7.3.2, ArcMap conversion instructions",
+    "page_id": "TECH-02-p0048",
+    "pdf_page": 48,
+    "printed_page": 140,
+    "quote": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+    "source_id": "TEC-V02",
+    "statement": "Use ArcMap to convert GPX waypoints and trackpoints to features.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0048-c02",
+        "english_gloss": "Select all track points and use Points To Line to convert tracks to lines.",
+        "evidence": [
+          {
+            "locator": "Usage and multitrack example",
+            "support": "Shows the Line Field grouping step when converting GPX tracks.",
+            "title": "Esri, ArcMap GPX To Features",
+            "url": "https://desktop.arcgis.com/en/arcmap/10.6/tools/conversion-toolbox/gpx-to-features.htm"
+          },
+          {
+            "locator": "Line Field and Sort Field",
+            "support": "Documents grouping and sequence settings.",
+            "title": "Esri, ArcMap Points To Line",
+            "url": "https://desktop.arcgis.com/en/arcmap/10.3/tools/data-management-toolbox/points-to-line.htm"
+          }
+        ],
+        "finding": "For one track, the legacy workflow is plausible. When there are multiple tracks, an appropriate line/group field is needed to keep them separate, and an order field can ensure points are joined in the intended sequence.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 7.3.3, Points To Line procedure",
+        "ocr_note": null,
+        "original_thai": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+        "page_id": "TECH-02-p0048",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 48,
+        "printed_page": 140,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-02-p0048/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ถ้าต้องใช้ Points To Line กับหลายเส้นทาง ให้กำหนดรหัสแยกแต่ละเส้นทางในช่อง Line Field และกำหนดลำดับจุดในช่อง Sort Field ตามข้อมูลที่มี",
+        "uncertainty": "High confidence for the tool behavior. The source example may contain a single ordered track.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "afd4a934dba0a47fdcc1090cafe053e71c7668cfbb4e7c85ea02e65f8f07a2e9",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ac6829ff6d11aa09317313c0555e2982c30ee621c6f15d1017bed8a57b18ba9c",
+        "record": {
+          "claim_id": "TECH-02-p0048-c02",
+          "page_id": "TECH-02-p0048",
+          "source_id": "TEC-V02",
+          "pdf_page": 48,
+          "printed_page": 140,
+          "locator": "Section 7.3.3, Points To Line procedure",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0048/scan.png",
+          "previous_staged_quote": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+          "scan_excerpt": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+          "quote_update_required": false,
+          "original_thai": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Usage and multitrack example",
+              "support": "Shows the Line Field grouping step when converting GPX tracks.",
+              "title": "Esri, ArcMap GPX To Features",
+              "url": "https://desktop.arcgis.com/en/arcmap/10.6/tools/conversion-toolbox/gpx-to-features.htm"
+            },
+            {
+              "locator": "Line Field and Sort Field",
+              "support": "Documents grouping and sequence settings.",
+              "title": "Esri, ArcMap Points To Line",
+              "url": "https://desktop.arcgis.com/en/arcmap/10.3/tools/data-management-toolbox/points-to-line.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000056",
+            "label": "GIS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0048-c02",
+    "locator": "Section 7.3.3, Points To Line procedure",
+    "page_id": "TECH-02-p0048",
+    "pdf_page": 48,
+    "printed_page": 140,
+    "quote": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+    "source_id": "TEC-V02",
+    "statement": "Select all track points and use Points To Line to convert tracks to lines.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0056-c01",
+        "english_gloss": "Simple random sampling is the sole sampling method for which statistical reliability can be assessed.",
+        "evidence": [
+          {
+            "locator": "Chapters 6–7, sample designs and estimation",
+            "support": "Covers variance estimation under multiple probability designs and the definition of SRS.",
+            "title": "Statistics Canada, Survey Methods and Practices",
+            "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf"
+          }
+        ],
+        "finding": "Other probability designs allow design-based estimation of sampling error when analyzed according to their design. In simple random sampling without replacement each possible sample of the fixed size is equally likely. Equal inclusion probabilities for individuals alone can also arise in systematic sampling.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Item ก. Simple random sampling",
+        "ocr_note": null,
+        "original_thai": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+        "page_id": "TECH-02-p0056",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 56,
+        "printed_page": 148,
+        "region_ids": [
+          "TECH-02-p0056-r023",
+          "TECH-02-p0056-r026"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0056/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "การสุ่มอย่างง่ายแบบไม่คืนหน่วยทำให้ทุกชุดตัวอย่างขนาดเดียวกันมีโอกาสถูกเลือกเท่ากัน การสุ่มแบบแบ่งชั้นและการสุ่มเชิงความน่าจะเป็นแบบอื่นก็ประมาณความคลาดเคลื่อนจากการสุ่มได้โดยใช้วิธีวิเคราะห์ที่เหมาะกับแผนการสุ่ม",
+        "uncertainty": "High confidence. Some particular designs require additional assumptions or replication for variance estimation.",
+        "verdict": "correct"
+      },
+      "record_sha256": "f1fe7e2cad9f911747c602db426fc9f69aa46bc0e67949a12c58dd888ee4199b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "b951651eab469aec6ba45e63f7a3a0515a8aa73eddd06611f1603bf75a19ea8d",
+        "record": {
+          "claim_id": "TECH-02-p0056-c01",
+          "page_id": "TECH-02-p0056",
+          "source_id": "TEC-V02",
+          "pdf_page": 56,
+          "printed_page": 148,
+          "locator": "Item ก. Simple random sampling",
+          "region_ids": [
+            "TECH-02-p0056-r023",
+            "TECH-02-p0056-r026"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0056/scan.png",
+          "previous_staged_quote": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+          "scan_excerpt": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+          "quote_update_required": false,
+          "original_thai": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Chapters 6–7, sample designs and estimation",
+              "support": "Covers variance estimation under multiple probability designs and the definition of SRS.",
+              "title": "Statistics Canada, Survey Methods and Practices",
+              "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0056-c01",
+    "locator": "Item ก. Simple random sampling",
+    "page_id": "TECH-02-p0056",
+    "pdf_page": 56,
+    "printed_page": 148,
+    "quote": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+    "source_id": "TEC-V02",
+    "statement": "Simple random sampling is the sole sampling method for which statistical reliability can be assessed.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0057-c01",
+        "english_gloss": "With a random start of 6 and interval 10, the selected positions are 6, 16, 26, 36 and 46.",
+        "evidence": [
+          {
+            "locator": "Systematic sampling",
+            "support": "Specifies a randomly selected start from the first interval.",
+            "title": "Statistics Canada, Probability sampling",
+            "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm"
+          }
+        ],
+        "finding": "The sequence is correct. The start must be randomly drawn from the first ten positions for this equal-probability design. The following suggestions, such as deliberately starting at the first directory entry, do not by themselves constitute a randomized start.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Systematic sampling example and following suggested starts",
+        "ocr_note": null,
+        "original_thai": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+        "page_id": "TECH-02-p0057",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 57,
+        "printed_page": 149,
+        "region_ids": [
+          "TECH-02-p0057-r185"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0057/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "เมื่อช่วงการเลือกเท่ากับ 10 ให้สุ่มจุดเริ่มต้นจากลำดับที่ 1 ถึง 10 เช่น หากได้ลำดับที่ 6 ให้เลือก 6, 16, 26, 36 และ 46",
+        "uncertainty": "High confidence for the integer-interval example. Other systematic procedures may be valid for a different study design.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "cf5d3fc90936728474d67bcae16e2ea7092987a9e08bda77d804465be9978cfb",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a3da5a7116fa1a892481bd1ea0927fcfa8443f77a499e4050e7d8f8d5b98dc1e",
+        "record": {
+          "claim_id": "TECH-02-p0057-c01",
+          "page_id": "TECH-02-p0057",
+          "source_id": "TEC-V02",
+          "pdf_page": 57,
+          "printed_page": 149,
+          "locator": "Systematic sampling example and following suggested starts",
+          "region_ids": [
+            "TECH-02-p0057-r185"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0057/scan.png",
+          "previous_staged_quote": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+          "scan_excerpt": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+          "quote_update_required": false,
+          "original_thai": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with an omitted span on a skewed page; both parts are checked exactly and the ellipsis is kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Systematic sampling",
+              "support": "Specifies a randomly selected start from the first interval.",
+              "title": "Statistics Canada, Probability sampling",
+              "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0057-c01",
+    "locator": "Systematic sampling example and following suggested starts",
+    "page_id": "TECH-02-p0057",
+    "pdf_page": 57,
+    "printed_page": 149,
+    "quote": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+    "source_id": "TEC-V02",
+    "statement": "With a random start of 6 and interval 10, the selected positions are 6, 16, 26, 36 and 46.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0058-c01",
+        "english_gloss": "The text describes selecting equal proportions from each stratum. Its example draws 5% or 10% of the population of each income stratum.",
+        "evidence": [
+          {
+            "locator": "Section 4, equal and proportional allocation",
+            "support": "Gives both allocation equations.",
+            "title": "Statistics Canada, Survey Methodology",
+            "url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2020002/article/00001/04-eng.htm"
+          },
+          {
+            "locator": "Proportional allocation",
+            "support": "Uses the same 10% of each stratum as an example.",
+            "title": "Australian Bureau of Statistics, Basic Survey Design",
+            "url": "https://www.abs.gov.au/websitedbs/d3310114.nsf/home/Basic%2BSurvey%2BDesign%2B-%2BSample%2BDesign"
+          }
+        ],
+        "finding": "The example is correct. The definition leaves the denominator implicit. In proportional allocation the fraction n_h/N_h is common across strata, up to rounding. Equal allocation gives each stratum the same sample count. For strata of 800 and 200, a 10% allocation gives 80 and 20.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Bottom paragraph, proportional stratified sampling, item 1",
+        "ocr_note": "The priority region’s PaddleOCR output is empty. The scan supplies the wording and the example supplies the denominator.",
+        "original_thai": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+        "page_id": "TECH-02-p0058",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 58,
+        "printed_page": 150,
+        "region_ids": [
+          "TECH-02-p0058-r047",
+          "TECH-02-p0058-r052"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0058/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "กำหนดจำนวนตัวอย่างในแต่ละชั้นให้เป็นสัดส่วนกับขนาดประชากรของชั้นนั้น เช่น ชักร้อยละ 10 ของประชากรในแต่ละชั้น ชั้นที่มีประชากรมากจึงมีจำนวนตัวอย่างมากกว่า",
+        "uncertainty": "High confidence in the reading and method. The example strongly supports interpreting the wording as a common within-stratum sampling fraction.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "5fa43ed79e17f1349efac14b53d407d2ebe3da9fef1ca30f3938259c13feda6e",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "485bd30bd82c68374010884f80462948992883f64cddcc2ce8d0154757e34b81",
+        "record": {
+          "claim_id": "TECH-02-p0058-c01",
+          "page_id": "TECH-02-p0058",
+          "source_id": "TEC-V02",
+          "pdf_page": 58,
+          "printed_page": 150,
+          "locator": "Bottom paragraph, proportional stratified sampling, item 1",
+          "region_ids": [
+            "TECH-02-p0058-r047",
+            "TECH-02-p0058-r052"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0058/scan.png",
+          "previous_staged_quote": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+          "scan_excerpt": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+          "quote_update_required": false,
+          "original_thai": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with an omitted span; both parts are checked exactly and the ellipsis is kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Section 4, equal and proportional allocation",
+              "support": "Gives both allocation equations.",
+              "title": "Statistics Canada, Survey Methodology",
+              "url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2020002/article/00001/04-eng.htm"
+            },
+            {
+              "locator": "Proportional allocation",
+              "support": "Uses the same 10% of each stratum as an example.",
+              "title": "Australian Bureau of Statistics, Basic Survey Design",
+              "url": "https://www.abs.gov.au/websitedbs/d3310114.nsf/home/Basic%2BSurvey%2BDesign%2B-%2BSample%2BDesign"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0058-c01",
+    "locator": "Bottom paragraph, proportional stratified sampling, item 1",
+    "page_id": "TECH-02-p0058",
+    "pdf_page": 58,
+    "printed_page": 150,
+    "quote": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+    "source_id": "TEC-V02",
+    "statement": "The text describes selecting equal proportions from each stratum. Its example draws 5% or 10% of the population of each income stratum.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0059-c01",
+        "english_gloss": "Disproportionate stratification is described as unequal numbers selected from the strata.",
+        "evidence": [
+          {
+            "locator": "Equal and proportional allocation",
+            "support": "Distinguishes equal sample counts from a common sampling fraction.",
+            "title": "Statistics Canada, Survey Methodology",
+            "url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2020002/article/00001/04-eng.htm"
+          }
+        ],
+        "finding": "The defining comparison is each stratum’s sampling fraction relative to its own population. Equal sample counts can be disproportionate when stratum populations differ. The textbook’s 50%, 30%, and 20% example correctly illustrates unequal within-stratum rates.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Item 2, disproportionate stratified sampling and income example",
+        "ocr_note": null,
+        "original_thai": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+        "page_id": "TECH-02-p0059",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 59,
+        "printed_page": 151,
+        "region_ids": [
+          "TECH-02-p0059-r009"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0059/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "การจัดสรรตัวอย่างแบบไม่เป็นสัดส่วนใช้สัดส่วนตัวอย่างต่อประชากรของแต่ละชั้นต่างกัน จำนวนตัวอย่างจริงของแต่ละชั้นอาจเท่ากันหรือต่างกันก็ได้",
+        "uncertainty": "High confidence. The line can also be read as referring to fractions because the example correctly uses within-stratum percentages.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "a9a79fa2ed198d2ab45e8ff3bca1c5c7a96cfcd331150273d7305c0ba2659183",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "45304673206c721949a6644d94f69ec58f3ca36c6c2d8b5abdf5a8d0a1b68e1c",
+        "record": {
+          "claim_id": "TECH-02-p0059-c01",
+          "page_id": "TECH-02-p0059",
+          "source_id": "TEC-V02",
+          "pdf_page": 59,
+          "printed_page": 151,
+          "locator": "Item 2, disproportionate stratified sampling and income example",
+          "region_ids": [
+            "TECH-02-p0059-r009"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0059/scan.png",
+          "previous_staged_quote": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+          "scan_excerpt": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+          "quote_update_required": false,
+          "original_thai": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Equal and proportional allocation",
+              "support": "Distinguishes equal sample counts from a common sampling fraction.",
+              "title": "Statistics Canada, Survey Methodology",
+              "url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2020002/article/00001/04-eng.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0059-c01",
+    "locator": "Item 2, disproportionate stratified sampling and income example",
+    "page_id": "TECH-02-p0059",
+    "pdf_page": 59,
+    "printed_page": 151,
+    "quote": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+    "source_id": "TEC-V02",
+    "statement": "Disproportionate stratification is described as unequal numbers selected from the strata.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0059-c02",
+        "english_gloss": "Studying only some geographic clusters is presented as sufficient to obtain a good population representative.",
+        "evidence": [
+          {
+            "locator": "Cluster sampling",
+            "support": "Describes random cluster selection and the trade-off in precision.",
+            "title": "Statistics Canada, Probability sampling",
+            "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm"
+          }
+        ],
+        "finding": "A cluster sample can support population inference when clusters and units are selected under an appropriate design. The fact that the units were grouped geographically does not establish representativeness. Precision depends in part on the number and similarity of sampled clusters.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Cluster-area sampling paragraph above Figure 6.6",
+        "ocr_note": null,
+        "original_thai": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+        "page_id": "TECH-02-p0059",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 59,
+        "printed_page": 151,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-02-p0059/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ในการสุ่มแบบกลุ่มพื้นที่ให้เลือกกลุ่มตามแผนสุ่มที่กำหนด และใช้วิธีประมาณค่าที่คำนึงถึงการสุ่มแบบกลุ่ม จำนวนกลุ่มและความคล้ายกันภายในกลุ่มมีผลต่อความแม่นยำ",
+        "uncertainty": "High confidence in the methodological qualification. Specific sample precision needs the sampling design and outcome data.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "c4b4be3aafa2f046dfaefa1011d9b88939f5725e97b42b8daf4ce8881ac04096",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "45304673206c721949a6644d94f69ec58f3ca36c6c2d8b5abdf5a8d0a1b68e1c",
+        "record": {
+          "claim_id": "TECH-02-p0059-c02",
+          "page_id": "TECH-02-p0059",
+          "source_id": "TEC-V02",
+          "pdf_page": 59,
+          "printed_page": 151,
+          "locator": "Cluster-area sampling paragraph above Figure 6.6",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0059/scan.png",
+          "previous_staged_quote": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+          "scan_excerpt": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+          "quote_update_required": false,
+          "original_thai": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Cluster sampling",
+              "support": "Describes random cluster selection and the trade-off in precision.",
+              "title": "Statistics Canada, Probability sampling",
+              "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0059-c02",
+    "locator": "Cluster-area sampling paragraph above Figure 6.6",
+    "page_id": "TECH-02-p0059",
+    "pdf_page": 59,
+    "printed_page": 151,
+    "quote": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+    "source_id": "TEC-V02",
+    "statement": "Studying only some geographic clusters is presented as sufficient to obtain a good population representative.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0060-c01",
+        "english_gloss": "The multistage example samples 10 countries, five cities per country, and two universities per city to obtain 100 universities.",
+        "evidence": [
+          {
+            "locator": "Multistage design weights",
+            "support": "Explains selection probabilities and weights with fixed within-cluster samples.",
+            "title": "Statistics Canada, Survey Methods and Practices",
+            "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=133"
+          }
+        ],
+        "finding": "The sample-size multiplication is correct if all selected groups have enough eligible units. Fixed sample counts per country and city generally yield unequal university inclusion probabilities across countries and cities of different sizes. Define the sampling frames and use design weights for university-level population estimates.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Multistage university example above Section 3.1.5",
+        "ocr_note": null,
+        "original_thai": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+        "page_id": "TECH-02-p0060",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 60,
+        "printed_page": 152,
+        "region_ids": [
+          "TECH-02-p0060-r018"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0060/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "จำนวนตัวอย่าง 10 × 5 × 2 เท่ากับ 100 เมื่อทุกกลุ่มมีหน่วยให้เลือกเพียงพอ ต้องกำหนดกรอบตัวอย่างแต่ละขั้นและใช้น้ำหนักตามโอกาสถูกเลือกหากต้องการประมาณค่าสำหรับมหาวิทยาลัยทั้งหมด",
+        "uncertainty": "High confidence in the arithmetic and design caveat. As a demonstration of successive stages it is useful.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "0ad6351fa71a033fc8534a9223d4bac38951a3279b73c8f3e297f62e95dc83c1",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "b64c25638d3448437ab611502516990a088f8b300a76b0d1f9a7444bd7f3b206",
+        "record": {
+          "claim_id": "TECH-02-p0060-c01",
+          "page_id": "TECH-02-p0060",
+          "source_id": "TEC-V02",
+          "pdf_page": 60,
+          "printed_page": 152,
+          "locator": "Multistage university example above Section 3.1.5",
+          "region_ids": [
+            "TECH-02-p0060-r018"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0060/scan.png",
+          "previous_staged_quote": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+          "scan_excerpt": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+          "quote_update_required": false,
+          "original_thai": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Multistage design weights",
+              "support": "Explains selection probabilities and weights with fixed within-cluster samples.",
+              "title": "Statistics Canada, Survey Methods and Practices",
+              "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=133"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0060-c01",
+    "locator": "Multistage university example above Section 3.1.5",
+    "page_id": "TECH-02-p0060",
+    "pdf_page": 60,
+    "printed_page": 152,
+    "quote": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+    "source_id": "TEC-V02",
+    "statement": "The multistage example samples 10 countries, five cities per country, and two universities per city to obtain 100 universities.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0077-c01",
+        "english_gloss": "Multiply the average measured surface velocity by 0.8 to estimate the stream’s mean velocity.",
+        "evidence": [
+          {
+            "locator": "Surface float coefficient",
+            "support": "Gives 0.85 as a common conversion for the mean in a vertical.",
+            "title": "USGS, Measurement and Computation of Streamflow",
+            "url": "https://pubs.usgs.gov/wsp/wsp2175/wsp2175.pdf#page=276"
+          }
+        ],
+        "finding": "The multiplier is an empirical approximation. USGS gives 0.85 as commonly used for converting float velocity to mean velocity in a vertical. A reach-wide mean or discharge estimate also needs cross-sectional coverage and weighting.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Fieldwork, surface float stream velocity",
+        "ocr_note": null,
+        "original_thai": "จึงควรนำค่าเฉลี่ยความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+        "page_id": "TECH-02-p0077",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 77,
+        "printed_page": 169,
+        "region_ids": [
+          "TECH-02-p0077-r069"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0077/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ตัวคูณปรับความเร็วผิวน้ำ เช่น 0.8 เป็นค่าประมาณ ควรเลือกหรือสอบเทียบตามสภาพลำน้ำ หากต้องการอัตราการไหลให้ใช้ข้อมูลความเร็วและพื้นที่ของหน้าตัดลำน้ำด้วย",
+        "uncertainty": "0.8 may be suitable for a given field exercise. A local calibration and error estimate were not provided in the passage.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "f6c80ced4014a91e8cc8ba97db94f24b8b209c171d80de655b4d58b10cfea08f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "df374ffc0d9617735e04548173c45bff32aa980eb5d11f37a1ad8a8b627b6e7f",
+        "record": {
+          "claim_id": "TECH-02-p0077-c01",
+          "page_id": "TECH-02-p0077",
+          "source_id": "TEC-V02",
+          "pdf_page": 77,
+          "printed_page": 169,
+          "locator": "Fieldwork, surface float stream velocity",
+          "region_ids": [
+            "TECH-02-p0077-r069"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0077/scan.png",
+          "previous_staged_quote": "จึงควรนำค่าเฉลี่ยความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+          "scan_excerpt": "จึงควรนำค่าเฉลี่ยของความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+          "quote_update_required": true,
+          "original_thai": "จึงควรนำค่าเฉลี่ยความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints 'ค่าเฉลี่ยของความเร็วของการไหล' (read at 2x, and the OCR agrees); the audit quote omits the first 'ของ' ('ค่าเฉลี่ยความเร็วของการไหล').",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Surface float coefficient",
+              "support": "Gives 0.85 as a common conversion for the mean in a vertical.",
+              "title": "USGS, Measurement and Computation of Streamflow",
+              "url": "https://pubs.usgs.gov/wsp/wsp2175/wsp2175.pdf#page=276"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000060",
+            "label": "Fieldwork"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0077-c01",
+    "locator": "Fieldwork, surface float stream velocity",
+    "page_id": "TECH-02-p0077",
+    "pdf_page": 77,
+    "printed_page": 169,
+    "quote": "จึงควรนำค่าเฉลี่ยของความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+    "source_id": "TEC-V02",
+    "statement": "Multiply the average measured surface velocity by 0.8 to estimate the stream’s mean velocity.",
+    "subject": {
+      "id": "G000060",
+      "label": "Fieldwork"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0091-c01",
+        "english_gloss": "High kurtosis is described as more central concentration and therefore a sharper histogram peak.",
+        "evidence": [
+          {
+            "locator": "Definition and examples",
+            "support": "Defines the fourth-moment statistic and emphasizes tail behavior.",
+            "title": "NIST/SEMATECH e-Handbook, Measures of Skewness and Kurtosis",
+            "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35b.htm"
+          }
+        ],
+        "finding": "Kurtosis is the standardized fourth central moment and is sensitive to extreme standardized deviations. Relative to the normal distribution, high kurtosis indicates greater fourth-moment contribution from the tails. Peak height or shape alone does not diagnose kurtosis.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 7.3 explanatory paragraph, high and low kurtosis",
+        "ocr_note": null,
+        "original_thai": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+        "page_id": "TECH-02-p0091",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 91,
+        "printed_page": 183,
+        "region_ids": [
+          "TECH-02-p0091-r021",
+          "TECH-02-p0091-r025"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0091/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "เคอร์โทซิส (kurtosis) คือโมเมนต์กลางอันดับสี่ที่ปรับมาตรฐาน ใช้พิจารณาน้ำหนักของหางและค่าที่อยู่ไกลจากค่าเฉลี่ยเมื่อเทียบกับการแจกแจงปกติ รูปร่างยอดฮิสโตแกรมเพียงอย่างเดียวบอกค่าเคอร์โทซิสไม่ได้",
+        "uncertainty": "High confidence in the definition. Some illustrative families change both peak shape and kurtosis as parameters vary.",
+        "verdict": "correct"
+      },
+      "record_sha256": "2907ef2895870af63a8f0c44e09c03b2d0e004ff7d5afdc37ef104759317fdde",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "4cd3217081d9056dedaba73eee8d059e96158f328985b426b166e777e14ddf7f",
+        "record": {
+          "claim_id": "TECH-02-p0091-c01",
+          "page_id": "TECH-02-p0091",
+          "source_id": "TEC-V02",
+          "pdf_page": 91,
+          "printed_page": 183,
+          "locator": "Figure 7.3 explanatory paragraph, high and low kurtosis",
+          "region_ids": [
+            "TECH-02-p0091-r021",
+            "TECH-02-p0091-r025"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0091/scan.png",
+          "previous_staged_quote": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+          "scan_excerpt": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+          "quote_update_required": false,
+          "original_thai": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Definition and examples",
+              "support": "Defines the fourth-moment statistic and emphasizes tail behavior.",
+              "title": "NIST/SEMATECH e-Handbook, Measures of Skewness and Kurtosis",
+              "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35b.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0091-c01",
+    "locator": "Figure 7.3 explanatory paragraph, high and low kurtosis",
+    "page_id": "TECH-02-p0091",
+    "pdf_page": 91,
+    "printed_page": 183,
+    "quote": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+    "source_id": "TEC-V02",
+    "statement": "High kurtosis is described as more central concentration and therefore a sharper histogram peak.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0099-c01",
+        "english_gloss": "The diagonal on a Lorenz graph is equated with a phenomenon being uniform across the geographical area.",
+        "evidence": [
+          {
+            "locator": "Lorenz curve section",
+            "support": "Defines cumulative income shares against cumulative ranked population shares and the equality diagonal.",
+            "title": "U.S. Census Bureau, Household Income Inequality Measures Based on ACS Data",
+            "url": "https://www.census.gov/content/dam/Census/library/working-papers/2006/demo/SEHSD-WP2006-07.pdf#page=5"
+          }
+        ],
+        "finding": "In Figure 7.14, the diagonal represents equal cumulative shares of regional income and population. It corresponds to equal mean income across regions for the chosen aggregate, regardless of their area or location. An angle of 45° requires equally scaled axes.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Interpretation under Table 7.4 and above Figure 7.14",
+        "ocr_note": null,
+        "original_thai": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+        "page_id": "TECH-02-p0099",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 99,
+        "printed_page": 191,
+        "region_ids": [
+          "TECH-02-p0099-r084",
+          "TECH-02-p0099-r115"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0099/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ในภาพที่ 7.14 เส้นทแยงมุมแสดงว่าร้อยละสะสมของรายได้เท่ากับร้อยละสะสมของประชากรในทุกจุด จึงหมายถึงรายได้เฉลี่ยต่อคนเท่ากันในแต่ละภาคตามข้อมูลรวมที่ใช้",
+        "uncertainty": "High confidence for the chart axes and interpretation. For another Lorenz-type curve, the interpretation follows the variables and ranking actually plotted.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "ae85b492f42125917322c6921752537e5b953c193eb78f5d679444ed276292b7",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "73b5a96561361133c14c757cb7ef83934a1bbdeecd38263b40513cc30f2b180e",
+        "record": {
+          "claim_id": "TECH-02-p0099-c01",
+          "page_id": "TECH-02-p0099",
+          "source_id": "TEC-V02",
+          "pdf_page": 99,
+          "printed_page": 191,
+          "locator": "Interpretation under Table 7.4 and above Figure 7.14",
+          "region_ids": [
+            "TECH-02-p0099-r084",
+            "TECH-02-p0099-r115"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0099/scan.png",
+          "previous_staged_quote": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+          "scan_excerpt": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+          "quote_update_required": false,
+          "original_thai": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with an omitted span; both parts are checked exactly. The printed typo 'กระการจาย' is in the scan.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Lorenz curve section",
+              "support": "Defines cumulative income shares against cumulative ranked population shares and the equality diagonal.",
+              "title": "U.S. Census Bureau, Household Income Inequality Measures Based on ACS Data",
+              "url": "https://www.census.gov/content/dam/Census/library/working-papers/2006/demo/SEHSD-WP2006-07.pdf#page=5"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0099-c01",
+    "locator": "Interpretation under Table 7.4 and above Figure 7.14",
+    "page_id": "TECH-02-p0099",
+    "pdf_page": 99,
+    "printed_page": 191,
+    "quote": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+    "source_id": "TEC-V02",
+    "statement": "The diagonal on a Lorenz graph is equated with a phenomenon being uniform across the geographical area.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0100-c01",
+        "english_gloss": "The example infers a national individual-income split of roughly 80% of people with 40% of income and 20% with 60%.",
+        "evidence": [
+          {
+            "locator": "Lorenz curve section",
+            "support": "Defines an individual or household distribution using ranks at that unit, clarifying the interpretation of grouped data.",
+            "title": "U.S. Census Bureau, Household Income Inequality Measures Based on ACS Data",
+            "url": "https://www.census.gov/content/dam/Census/library/working-papers/2006/demo/SEHSD-WP2006-07.pdf#page=5"
+          }
+        ],
+        "finding": "Table 7.4 ranks regions by aggregate income per person. Its relevant breakpoint is 76.03% of population and 40.89% of income. It shows a share for the people living in lower-average regions, including within-region variation. It cannot establish individual income ranks or demonstrate that most individuals have low incomes.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Opening paragraph interpreting Figure 7.14, preceding page",
+        "ocr_note": null,
+        "original_thai": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+        "page_id": "TECH-02-p0100",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 100,
+        "printed_page": 192,
+        "region_ids": [
+          "TECH-02-p0100-r001"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0100/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "จากตาราง 7.4 ภาคที่อยู่ในกลุ่มรายได้เฉลี่ยต่อคนต่ำกว่ารวมกันมีประชากรร้อยละ 76.03 และรายได้ร้อยละ 40.89 ของประเทศ ตัวเลขนี้เป็นการเปรียบเทียบข้อมูลรวมรายภาค",
+        "uncertainty": "High confidence in the table breakpoint and the aggregation issue. The primary Thai statistical series underlying the textbook table was not re-extracted.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "08afd17b0fb77597b1e187cf12ddfb234521c7c54fcc48b417a35a0ae349e3f3",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "22c6cb20417ddc791e20169818c4ae385bdc250d3f9f20e91e9c5cf8bfbc585f",
+        "record": {
+          "claim_id": "TECH-02-p0100-c01",
+          "page_id": "TECH-02-p0100",
+          "source_id": "TEC-V02",
+          "pdf_page": 100,
+          "printed_page": 192,
+          "locator": "Opening paragraph interpreting Figure 7.14, preceding page",
+          "region_ids": [
+            "TECH-02-p0100-r001"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0100/scan.png",
+          "previous_staged_quote": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+          "scan_excerpt": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+          "quote_update_required": false,
+          "original_thai": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with an omitted span on a skewed page; both parts are checked exactly and the ellipsis is kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Lorenz curve section",
+              "support": "Defines an individual or household distribution using ranks at that unit, clarifying the interpretation of grouped data.",
+              "title": "U.S. Census Bureau, Household Income Inequality Measures Based on ACS Data",
+              "url": "https://www.census.gov/content/dam/Census/library/working-papers/2006/demo/SEHSD-WP2006-07.pdf#page=5"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0100-c01",
+    "locator": "Opening paragraph interpreting Figure 7.14, preceding page",
+    "page_id": "TECH-02-p0100",
+    "pdf_page": 100,
+    "printed_page": 192,
+    "quote": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+    "source_id": "TEC-V02",
+    "statement": "The example infers a national individual-income split of roughly 80% of people with 40% of income and 20% with 60%.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0100-c02",
+        "english_gloss": "The B.E. 2553 row gives a three-year moving average of 3,835 thousand chickens.",
+        "evidence": [
+          {
+            "locator": "Trailing moving-average equation",
+            "support": "Provides the method used to recompute from the printed table.",
+            "title": "NIST/SEMATECH, Single Moving Average",
+            "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm"
+          }
+        ],
+        "finding": "The three observations for B.E. 2551–2553 are 2,612, 3,228 and 2,644 thousand. Their sum is 8,484 and the mean is 2,828 thousand. Other adjacent rows indicate the trailing convention.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Table 7.5, B.E. 2553 row, three-year moving-average column",
+        "ocr_note": null,
+        "original_source_text": "2553 … 2,644 … 3,835",
+        "original_thai": null,
+        "page_id": "TECH-02-p0100",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 100,
+        "printed_page": 192,
+        "region_ids": [
+          "TECH-02-p0100-r010"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0100/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "แก้ค่าเฉลี่ยเคลื่อนที่ 3 ปีในแถว พ.ศ. 2553 เป็น 2,828 พันตัว จาก (2,612 + 3,228 + 2,644) ÷ 3",
+        "uncertainty": "High confidence based on the rows printed in the textbook and direct recomputation. The original agricultural statistics were not independently checked.",
+        "verdict": "correct"
+      },
+      "record_sha256": "ba8fbb2d8136f64cf1b6137bf5f43d2b932aaccccdf5fe5924b541f87a78f05f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "22c6cb20417ddc791e20169818c4ae385bdc250d3f9f20e91e9c5cf8bfbc585f",
+        "record": {
+          "claim_id": "TECH-02-p0100-c02",
+          "page_id": "TECH-02-p0100",
+          "source_id": "TEC-V02",
+          "pdf_page": 100,
+          "printed_page": 192,
+          "locator": "Table 7.5, B.E. 2553 row, three-year moving-average column",
+          "region_ids": [
+            "TECH-02-p0100-r010"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0100/scan.png",
+          "previous_staged_quote": "2553 … 2,644 … 3,835",
+          "scan_excerpt": "2553 … 2,644 … 3,835",
+          "quote_update_required": false,
+          "original_thai": null,
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Trailing moving-average equation",
+              "support": "Provides the method used to recompute from the printed table.",
+              "title": "NIST/SEMATECH, Single Moving Average",
+              "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0100-c02",
+    "locator": "Table 7.5, B.E. 2553 row, three-year moving-average column",
+    "page_id": "TECH-02-p0100",
+    "pdf_page": 100,
+    "printed_page": 192,
+    "quote": "2553 … 2,644 … 3,835",
+    "source_id": "TEC-V02",
+    "statement": "The B.E. 2553 row gives a three-year moving average of 3,835 thousand chickens.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0100-c03",
+        "english_gloss": "The B.E. 2556 row labels 2,512 thousand as a three-year average although B.E. 2555 is missing.",
+        "evidence": [
+          {
+            "locator": "Advancing one period per observation",
+            "support": "Supplies the moving-window method. The textbook table supplies the calendar labels and data.",
+            "title": "NIST/SEMATECH, Single Moving Average",
+            "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm"
+          }
+        ],
+        "finding": "2,512 is the mean of the last three listed observations, from B.E. 2553, 2554, and 2556. These years are not consecutive. A three-observation moving average and a three-calendar-year average differ on this row.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Table 7.5, final B.E. 2556 row, three-year moving-average column",
+        "ocr_note": null,
+        "original_source_text": "2556 … 2,692 … 2,512",
+        "original_thai": null,
+        "page_id": "TECH-02-p0100",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 100,
+        "printed_page": 192,
+        "region_ids": [
+          "TECH-02-p0100-r010"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0100/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ในแถว พ.ศ. 2556 ให้ระบุว่า 2,512 พันตัวเป็นค่าเฉลี่ยของสามรายการล่าสุดจาก พ.ศ. 2553, 2554 และ 2556 หากต้องการค่าเฉลี่ยสามปีปฏิทินติดต่อกัน ต้องมีข้อมูล พ.ศ. 2555",
+        "uncertainty": "High confidence in the exact arithmetic and gap. The cause of the missing year is unknown.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "2ee90dffe8f3ff43f517025575f61e76b214b26022ea071bffe0d602a52f31c5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "22c6cb20417ddc791e20169818c4ae385bdc250d3f9f20e91e9c5cf8bfbc585f",
+        "record": {
+          "claim_id": "TECH-02-p0100-c03",
+          "page_id": "TECH-02-p0100",
+          "source_id": "TEC-V02",
+          "pdf_page": 100,
+          "printed_page": 192,
+          "locator": "Table 7.5, final B.E. 2556 row, three-year moving-average column",
+          "region_ids": [
+            "TECH-02-p0100-r010"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0100/scan.png",
+          "previous_staged_quote": "2556 … 2,692 … 2,512",
+          "scan_excerpt": "2556 … 2,692 … 2,512",
+          "quote_update_required": false,
+          "original_thai": null,
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Advancing one period per observation",
+              "support": "Supplies the moving-window method. The textbook table supplies the calendar labels and data.",
+              "title": "NIST/SEMATECH, Single Moving Average",
+              "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0100-c03",
+    "locator": "Table 7.5, final B.E. 2556 row, three-year moving-average column",
+    "page_id": "TECH-02-p0100",
+    "pdf_page": 100,
+    "printed_page": 192,
+    "quote": "2556 … 2,692 … 2,512",
+    "source_id": "TEC-V02",
+    "statement": "The B.E. 2556 row labels 2,512 thousand as a three-year average although B.E. 2555 is missing.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0101-c01",
+        "english_gloss": "The given curve is presented as a time trend without defining x on an axis labelled in calendar years.",
+        "evidence": [
+          {
+            "locator": "Transformations of explanatory variables",
+            "support": "Provides the regression transformation context. Coefficients were independently recalculated using the scan-verified Table 7.5.",
+            "title": "NIST/SEMATECH, Transformations to Improve Fit and Equalize Variances",
+            "url": "https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd624.htm"
+          }
+        ],
+        "finding": "The coefficients reproduce the least-squares fit of the 12 printed counts on ln(observation index 1–12): 350.8437 and 1728.6343. B.E. 2555 is missing and the chart spaces 2554 and 2556 one category apart. A model based on time elapsed should use actual time offsets. The thin line plots raw observations, not three-year means.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Figure 7.15 and first paragraph, logarithmic line",
+        "ocr_note": null,
+        "original_thai": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+        "page_id": "TECH-02-p0101",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 101,
+        "printed_page": 193,
+        "region_ids": [
+          "TECH-02-p0101-r003",
+          "TECH-02-p0101-r016"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0101/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ระบุในคำอธิบายว่า x คือดัชนีลำดับข้อมูล 1–12 และเส้นข้อมูลแสดงจำนวนไก่รายปี หากต้องการแสดงแนวโน้มตามเวลาจริง ให้ใช้แกนปีที่เว้นช่องสำหรับ พ.ศ. 2555 และประมาณสมการด้วยระยะเวลาที่ผ่านจริง",
+        "uncertainty": "High confidence in the numerical reproduction and axis markings. The intended use of the fitted line for prediction is not specified.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "0ff2d845167b6502505255334f9d34113036060dfc395fd721acd9cba114ba1a",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "624cc62bfb860746ada39adb63890f4c2d4677b6f42763c634e912910854a27b",
+        "record": {
+          "claim_id": "TECH-02-p0101-c01",
+          "page_id": "TECH-02-p0101",
+          "source_id": "TEC-V02",
+          "pdf_page": 101,
+          "printed_page": 193,
+          "locator": "Figure 7.15 and first paragraph, logarithmic line",
+          "region_ids": [
+            "TECH-02-p0101-r003",
+            "TECH-02-p0101-r016"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0101/scan.png",
+          "previous_staged_quote": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+          "scan_excerpt": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+          "quote_update_required": false,
+          "original_thai": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Taken from the prose. The Figure 7.15 label prints a rounded form, 'y = 350.8ln(x) + 1728.6'.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Transformations of explanatory variables",
+              "support": "Provides the regression transformation context. Coefficients were independently recalculated using the scan-verified Table 7.5.",
+              "title": "NIST/SEMATECH, Transformations to Improve Fit and Equalize Variances",
+              "url": "https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd624.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0101-c01",
+    "locator": "Figure 7.15 and first paragraph, logarithmic line",
+    "page_id": "TECH-02-p0101",
+    "pdf_page": 101,
+    "printed_page": 193,
+    "quote": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+    "source_id": "TEC-V02",
+    "statement": "The given curve is presented as a time trend without defining x on an axis labelled in calendar years.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0101-c02",
+        "english_gloss": "No relationship is presented as equivalent to zero correlation.",
+        "evidence": [
+          {
+            "locator": "Figure 1.29 and cautions",
+            "support": "Gives a curved perfect relationship with Pearson r equal to zero.",
+            "title": "Penn State, Simple Linear Regression",
+            "url": "https://online.stat.psu.edu/stat501/Lesson01"
+          }
+        ],
+        "finding": "A Pearson correlation of zero means no linear association as measured by that coefficient. A strong nonlinear relationship can still have zero Pearson correlation. For x values −1, 0, 1 and y=x², the sample Pearson correlation is exactly zero.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Scatterplot section, panel (c) and its definition",
+        "ocr_note": null,
+        "original_thai": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+        "page_id": "TECH-02-p0101",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 101,
+        "printed_page": 193,
+        "region_ids": [
+          "TECH-02-p0101-r068"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0101/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ค่าสหสัมพันธ์เพียร์สันเท่ากับศูนย์หมายถึงไม่พบความสัมพันธ์เชิงเส้นจากค่าสัมประสิทธิ์นี้ ตัวแปรทั้งสองยังอาจมีความสัมพันธ์แบบไม่เชิงเส้นได้",
+        "uncertainty": "High confidence in the mathematical distinction. The paragraph does not name Pearson, which is the standard interpretation in this introductory scatterplot context.",
+        "verdict": "correct"
+      },
+      "record_sha256": "668da94c03cafc887793388ed9c77dc56bf605ffb001a3748ab45c4274fd2833",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "624cc62bfb860746ada39adb63890f4c2d4677b6f42763c634e912910854a27b",
+        "record": {
+          "claim_id": "TECH-02-p0101-c02",
+          "page_id": "TECH-02-p0101",
+          "source_id": "TEC-V02",
+          "pdf_page": 101,
+          "printed_page": 193,
+          "locator": "Scatterplot section, panel (c) and its definition",
+          "region_ids": [
+            "TECH-02-p0101-r068"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0101/scan.png",
+          "previous_staged_quote": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+          "scan_excerpt": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+          "quote_update_required": false,
+          "original_thai": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Figure 1.29 and cautions",
+              "support": "Gives a curved perfect relationship with Pearson r equal to zero.",
+              "title": "Penn State, Simple Linear Regression",
+              "url": "https://online.stat.psu.edu/stat501/Lesson01"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0101-c02",
+    "locator": "Scatterplot section, panel (c) and its definition",
+    "page_id": "TECH-02-p0101",
+    "pdf_page": 101,
+    "printed_page": 193,
+    "quote": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+    "source_id": "TEC-V02",
+    "statement": "No relationship is presented as equivalent to zero correlation.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "reviewer": "Claude (visual scan check)",
+  "date": "2026-12-05",
+  "method": "Read from crops of 02_OCR/outputs/ocr/batch/300dpi/<page_id>/scan.png at 0.45x-2.5x. Printed line breaks are joined with no space inside a word or clause, and with a space where the text has a word gap. Where an audit quote joins separate table cells or text separated by a figure, its ellipses are kept and each part is checked exactly.",
+  "skipped": {"PHYS-01-p0018-c01": "concept mapping is null; left unresolved"},
+  "transcripts": {
+    "HUM-04-p0058-c01": {"scan_excerpt": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก", "note": null},
+    "HUM-04-p0063-c01": {"scan_excerpt": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013", "note": null},
+    "PHYS-01-p0020-c01": {"scan_excerpt": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)", "note": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries."},
+    "PHYS-01-p0020-c02": {"scan_excerpt": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01", "note": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries."},
+    "PHYS-01-p0020-c03": {"scan_excerpt": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)", "note": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries."},
+    "PHYS-01-p0023-c01": {"scan_excerpt": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน", "note": null},
+    "PHYS-01-p0023-c02": {"scan_excerpt": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่", "note": null},
+    "PHYS-01-p0026-c01": {"scan_excerpt": "เปลือกโลกส่วนมหาสมุทร (continental crust)", "note": "Figure 1.10(a) label, printed exactly as in the audit."},
+    "PHYS-01-p0031-c01": {"scan_excerpt": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำๆ ของผิวโลก", "note": "The scan prints 'ต่ำๆ' with no space before mai yamok (read at 2.5x); the audit quote has 'ต่ำ ๆ'. The scan is skewed."},
+    "PHYS-01-p0039-c01": {"scan_excerpt": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป", "note": "Table 1.2 title and cells; each part is checked exactly and the ellipses mark cell boundaries."},
+    "PHYS-01-p0043-c01": {"scan_excerpt": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด", "note": "The scan is skewed."},
+    "PHYS-01-p0044-c01": {"scan_excerpt": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อยๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้", "note": "From the Figure 1.22 caption. The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'."},
+    "PHYS-01-p0050-c01": {"scan_excerpt": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป", "note": "The scan is skewed."},
+    "PHYS-01-p0052-c01": {"scan_excerpt": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ", "note": null},
+    "PHYS-01-p0052-c02": {"scan_excerpt": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5", "note": null},
+    "PHYS-02-p0005-c01": {"scan_excerpt": "น้ำใต้ดินหรือน้ำบาดาล (groundwater หรือ underground water) นับว่าเป็นแหล่งทรัพยากรธรรมชาติที่สำคัญ มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก", "note": "The audit quote's ellipsis is filled in."},
+    "PHYS-02-p0005-c02": {"scan_excerpt": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน", "note": null},
+    "PHYS-02-p0009-c01": {"scan_excerpt": "Riptides can occur when waves approach parallel to a beach", "note": "Figure 1.40 panel heading, on two lines."},
+    "PHYS-02-p0017-c01": {"scan_excerpt": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อยๆ จากการละลายมากกว่าการสะสมตัว", "note": "The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'."}
+  }
+}

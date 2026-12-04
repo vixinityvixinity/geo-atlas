@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 2 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 20,
+  "claims_with_verdict": 19,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {
+    "qualify": 6,
+    "correct_and_update": 3,
+    "correct": 9,
+    "update": 1
+  },
+  "skipped_ids_with_reason": {
+    "HUM-02-p0046-c02": "concept mapping is null; left unresolved"
+  },
+  "last_claim_id": "HUM-03-p0041-c01",
+  "flagged_scan_vs_original_thai": {
+    "HUM-02-p0067-c01": "Printed in capitals inside the infographic; the audit quote uses sentence case.",
+    "HUM-02-p0101-c02": "The scan prints a hyphen in '2016-2018'; the audit quote has an en dash (read at 3x).",
+    "HUM-03-p0004-c04": "The audit quote's ellipsis is filled with the printed English gloss.",
+    "HUM-03-p0005-c02": "The audit quote's ellipsis spans the rest of the conurbation bullet; filled in with the full printed text across the two bullets. Printed '1 ล้านคนเช่นเดียวกับ' has no space.",
+    "HUM-03-p0008-c02": "The audit quote's ellipsis is filled in (third bullet, not the pie-chart panel).",
+    "HUM-03-p0037-c01": "The scan prints curly quotation marks around the Thai term; the audit quote omits them."
+  },
+  "hash_validation": "verification rows copy claim_sha256/revision from the fresh queue; on re-run, all claims reach scientific_audit_required; the verdict builder stops on any mismatch (none occurred)",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-g2.transcripts.json": "55c10dd77bd836772a59aae66fa3333035ff9f59ce63c7d961d66ad646b4e291",
+    "08_Tools/factual-audit-claude-batch2-g2.scan-checked.json": "3c50e1fc76aefb36c1625591abacd7d2307926d907aba59ee845477d0129dd6e",
+    "08_Tools/factual-audit-claude-batch2-g2-queue.json": "546c71839491300264d00bf784e7b3c7e69dcc80547f46bcb960a00fc778fe80",
+    "08_Tools/factual-audit-claude-batch2-g2.verifications.json": "77281682fb7c4651490ade426c39bcb8b3882f516bb05d1c99185e4cfa998fa8",
+    "08_Tools/factual-audit-claude-batch2-g2.verdicts.json": "f16562fc35205b92f874924b1027cc0b36b57ae14435dd293e7133b7f28dd21b",
+    "08_Tools/factual-audit-claude-batch2-g2-dryrun.json": "0003708c9913f55b08d637434f641bbb9bb3b66f937581855fd6cc8606f67497"
+  },
+  "validation": {
+    "with_verdicts_dry_run": "exit 0; claim rows remaining 0"
+  },
+  "script": "08_Tools/factual-audit-claude-batch2-build.py"
+}

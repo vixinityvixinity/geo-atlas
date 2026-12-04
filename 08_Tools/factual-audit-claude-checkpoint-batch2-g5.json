@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 5 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 20,
+  "claims_with_verdict": 19,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {
+    "correct": 12,
+    "qualify": 6,
+    "correct_and_update": 1
+  },
+  "skipped_ids_with_reason": {
+    "PHYS-03-p0039-c01": "concept mapping is null; left unresolved"
+  },
+  "last_claim_id": "PHYS-03-p0039-c02",
+  "flagged_scan_vs_original_thai": {
+    "PHYS-02-p0047-c01": "The scan prints hyphens in '30-50' and '10-20'; the audit quote has en dashes (read at 2.5x, compared with the en dash on PHYS-02-p0035).",
+    "PHYS-03-p0039-c02": "scan excerpt differs from original_thai"
+  },
+  "hash_validation": "verification rows copy claim_sha256/revision from the fresh queue; on re-run, all claims reach scientific_audit_required; the verdict builder stops on any mismatch (none occurred)",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-g5.transcripts.json": "e2349afe7ca7c58aa016cd2f174524bff94ea84f43413ddb605e7e2c64006362",
+    "08_Tools/factual-audit-claude-batch2-g5.scan-checked.json": "6f416ee06dc6dc22cc0515cc00af16c6b724ec874f437dde767e57a4d1d4cfe0",
+    "08_Tools/factual-audit-claude-batch2-g5-queue.json": "519bd5f0f1c64bb1cc9d9ddf48f41b0d9f62711aaef1e0d85e1db676b51c9676",
+    "08_Tools/factual-audit-claude-batch2-g5.verifications.json": "56e6c997949f8adf0e8e034051209b7488fe75fb280874bd04edf0ad9242d701",
+    "08_Tools/factual-audit-claude-batch2-g5.verdicts.json": "010a8aaa2e7b019e378c973404c3087e239dab2da07ed5a135b430a092f88fba",
+    "08_Tools/factual-audit-claude-batch2-g5-dryrun.json": "f05743db2c98d7767654c73cd101ecf94f246692c95d7ce3619de3dbc6b7c15b"
+  },
+  "validation": {
+    "with_verdicts_dry_run": "exit 0; claim rows remaining 0"
+  },
+  "script": "08_Tools/factual-audit-claude-batch2-build.py"
+}

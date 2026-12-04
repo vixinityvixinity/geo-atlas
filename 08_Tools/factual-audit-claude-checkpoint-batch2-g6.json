@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 6 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 20,
+  "claims_with_verdict": 16,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {
+    "correct": 12,
+    "qualify": 4
+  },
+  "skipped_ids_with_reason": {
+    "PHYS-03-p0063-c01": "concept mapping is null; left unresolved",
+    "PHYS-03-p0063-c02": "concept mapping is null; left unresolved",
+    "PHYS-03-p0065-c01": "concept mapping is null; left unresolved",
+    "PHYS-03-p0080-c04": "concept mapping is null; left unresolved"
+  },
+  "last_claim_id": "PHYS-03-p0106-c02",
+  "flagged_scan_vs_original_thai": {},
+  "hash_validation": "verification rows copy claim_sha256/revision from the fresh queue; on re-run, all claims reach scientific_audit_required; the verdict builder stops on any mismatch (none occurred)",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-g6.transcripts.json": "3d7413803ecacd4e3be1c48bacf4802af37d74134fdf412a1dfd661a55cca512",
+    "08_Tools/factual-audit-claude-batch2-g6.scan-checked.json": "1a83d5df4d8d5631118296833b4e068920d2797ebf374c6864c56654611c2b91",
+    "08_Tools/factual-audit-claude-batch2-g6-queue.json": "0490eefa3f8480e42db3512e059166c2e54ec7699616b0dbca12afd0753255d2",
+    "08_Tools/factual-audit-claude-batch2-g6.verifications.json": "d3e90f7a4c5dbff82c5d3d8f94a2565205f480f4c161331ae18ecc16056a202d",
+    "08_Tools/factual-audit-claude-batch2-g6.verdicts.json": "c6f3e09848ddc7759e592810e6414dea4076eff98def07ded428bc6a5837416b",
+    "08_Tools/factual-audit-claude-batch2-g6-dryrun.json": "8aef55712c8eaec4384b42cb9052fb6872d1d94b25e298903bde76f3ae204bf3"
+  },
+  "validation": {
+    "with_verdicts_dry_run": "exit 0; claim rows remaining 0"
+  },
+  "script": "08_Tools/factual-audit-claude-batch2-build.py"
+}
