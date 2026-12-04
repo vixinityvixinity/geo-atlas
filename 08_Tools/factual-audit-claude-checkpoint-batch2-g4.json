@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 4 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 20,
+  "claims_with_verdict": 19,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {
+    "correct": 11,
+    "update": 1,
+    "qualify": 6,
+    "correct_and_update": 1
+  },
+  "skipped_ids_with_reason": {
+    "PHYS-01-p0018-c01": "concept mapping is null; left unresolved"
+  },
+  "last_claim_id": "PHYS-02-p0017-c01",
+  "flagged_scan_vs_original_thai": {
+    "PHYS-01-p0031-c01": "The scan prints 'ต่ำๆ' with no space before mai yamok (read at 2.5x); the audit quote has 'ต่ำ ๆ'. The scan is skewed.",
+    "PHYS-01-p0044-c01": "From the Figure 1.22 caption. The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'.",
+    "PHYS-02-p0005-c01": "The audit quote's ellipsis is filled in.",
+    "PHYS-02-p0009-c01": "Figure 1.40 panel heading, on two lines.",
+    "PHYS-02-p0017-c01": "The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'."
+  },
+  "hash_validation": "verification rows copy claim_sha256/revision from the fresh queue; on re-run, all claims reach scientific_audit_required; the verdict builder stops on any mismatch (none occurred)",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-g4.transcripts.json": "f966e36f05397b786b5a451f746f2a494d03fc3c17d9db02909097016dd28eed",
+    "08_Tools/factual-audit-claude-batch2-g4.scan-checked.json": "9c7e371745c82cda86becdcdc378b1a0c95a9616ba25f64a9cbe3bf575c309d1",
+    "08_Tools/factual-audit-claude-batch2-g4-queue.json": "34b6618ccf357b4419b7b6135683caca8d40222d01218e8694821bbc56ea49a8",
+    "08_Tools/factual-audit-claude-batch2-g4.verifications.json": "a00ac1c4c0431406a8e62ef65c9f14a2c5a40dad93bddb582e0ac426da37b7ee",
+    "08_Tools/factual-audit-claude-batch2-g4.verdicts.json": "0a5aabaa71d967f579046a10054ac9220b48ba5ce80770272bf0f15e55f73677",
+    "08_Tools/factual-audit-claude-batch2-g4-dryrun.json": "5ab76bfb057f052c2447cf0bf59970aa20b3a6e021c955e274d875ba9111d2e4"
+  },
+  "validation": {
+    "with_verdicts_dry_run": "exit 0; claim rows remaining 0"
+  },
+  "script": "08_Tools/factual-audit-claude-batch2-build.py"
+}

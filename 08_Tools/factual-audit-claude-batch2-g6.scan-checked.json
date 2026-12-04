@@ -1,0 +1,1906 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0057-c01",
+        "english_gloss": "Infiltrating water is described as flowing within the soil but labelled with Thai wording for surface runoff and English wording for subsurface runoff.",
+        "evidence": [
+          {
+            "locator": "Water movement below ground",
+            "support": "Describes soil storage and subsequent subsurface pathways.",
+            "title": "USGS, Infiltration and the Water Cycle",
+            "url": "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"
+          }
+        ],
+        "finding": "The Thai label describes surface flow, in conflict with both the surrounding explanation and the English. Infiltrated water can be retained as soil moisture, percolate deeper or flow laterally below ground.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Water cycle paragraph, infiltration and the next line",
+        "ocr_note": null,
+        "original_thai": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+        "page_id": "PHYS-03-p0057",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 57,
+        "printed_page": 191,
+        "region_ids": [
+          "PHYS-03-p0057-r079"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0057/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "น้ำที่ซึมผ่านผิวดินบางส่วนอาจไหลด้านข้างใต้ผิวดิน (subsurface runoff หรือ interflow) บางส่วนคงอยู่เป็นความชื้นในดินหรือซึมลึกลงไปเติมน้ำใต้ดิน",
+        "uncertainty": "High confidence in the scan and distinction. Terminology for specific subsurface flow pathways depends on the hydrological model.",
+        "verdict": "correct"
+      },
+      "record_sha256": "6d6a96a71f1f3694c16509b04848aa9bf468763c7b60223cea18eb028311ea05",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "e6a8918220be537c0e5b2e9ce0e5e7ff96389b13798298841db13cbbdfa209c4",
+        "record": {
+          "claim_id": "PHYS-03-p0057-c01",
+          "page_id": "PHYS-03-p0057",
+          "source_id": "PHY-V03",
+          "pdf_page": 57,
+          "printed_page": 191,
+          "locator": "Water cycle paragraph, infiltration and the next line",
+          "region_ids": [
+            "PHYS-03-p0057-r079"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0057/scan.png",
+          "previous_staged_quote": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+          "scan_excerpt": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+          "quote_update_required": false,
+          "original_thai": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Water movement below ground",
+              "support": "Describes soil storage and subsequent subsurface pathways.",
+              "title": "USGS, Infiltration and the Water Cycle",
+              "url": "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0057-c01",
+    "locator": "Water cycle paragraph, infiltration and the next line",
+    "page_id": "PHYS-03-p0057",
+    "pdf_page": 57,
+    "printed_page": 191,
+    "quote": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+    "source_id": "PHY-V03",
+    "statement": "Infiltrating water is described as flowing within the soil but labelled with Thai wording for surface runoff and English wording for subsurface runoff.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0062-c01",
+        "english_gloss": "The text assigns Figure 4.24’s carbon emissions to 2014.",
+        "evidence": [
+          {
+            "locator": "Footer",
+            "support": "Explicitly dates the underlying EIA data to 2007.",
+            "title": "Stanford Kay, original Tracking Carbon Emissions graphic (archived copy)",
+            "url": "https://sciencebasedlife.wordpress.com/wp-content/uploads/2011/05/mmw_co2footprint_111510.pdf#page=1"
+          },
+          {
+            "locator": "Uncropped chart and footer",
+            "support": "Retains the 2007 data note.",
+            "title": "Oregon Legislature, submitted copy of same original graphic",
+            "url": "https://apps.oregonlegislature.gov/liz/2019R1/Downloads/CommitteeMeetingDocument/160428#page=1"
+          }
+        ],
+        "finding": "The chart matches Stanford Kay’s Tracking Carbon Emissions by labels, footprints, colors and callouts. The uncropped original graphic states that it is based on 2007 data from the U.S. Energy Information Administration. The textbook points to a December 2014 repost and omits the original chart footer.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 4.24 and the paragraph above it",
+        "ocr_note": null,
+        "original_thai": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+        "page_id": "PHYS-03-p0062",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 62,
+        "printed_page": 196,
+        "region_ids": [
+          "PHYS-03-p0062-r001",
+          "PHYS-03-p0062-r013",
+          "PHYS-03-p0062-r289",
+          "PHYS-03-p0062-r351"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0062/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ภาพที่ 4.24 การปล่อยคาร์บอนไดออกไซด์รวมและต่อหัว จำแนกตามประเทศและดินแดน โดยใช้ข้อมูล ค.ศ. 2007",
+        "uncertainty": "High confidence in the original figure match and data year. The regional and per-capita rankings were not independently recomputed.",
+        "verdict": "correct"
+      },
+      "record_sha256": "f5a07d60fa0bb04ece522008ac2c1f62a5a79dc25ad431ed95e618bf9fae3a53",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "37fd179368a45d8d9fd9bf23b16157ec73d26f65dc9e07d7b98c3a03b34e9689",
+        "record": {
+          "claim_id": "PHYS-03-p0062-c01",
+          "page_id": "PHYS-03-p0062",
+          "source_id": "PHY-V03",
+          "pdf_page": 62,
+          "printed_page": 196,
+          "locator": "Figure 4.24 and the paragraph above it",
+          "region_ids": [
+            "PHYS-03-p0062-r001",
+            "PHYS-03-p0062-r013",
+            "PHYS-03-p0062-r289",
+            "PHYS-03-p0062-r351"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0062/scan.png",
+          "previous_staged_quote": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+          "scan_excerpt": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Footer",
+              "support": "Explicitly dates the underlying EIA data to 2007.",
+              "title": "Stanford Kay, original Tracking Carbon Emissions graphic (archived copy)",
+              "url": "https://sciencebasedlife.wordpress.com/wp-content/uploads/2011/05/mmw_co2footprint_111510.pdf#page=1"
+            },
+            {
+              "locator": "Uncropped chart and footer",
+              "support": "Retains the 2007 data note.",
+              "title": "Oregon Legislature, submitted copy of same original graphic",
+              "url": "https://apps.oregonlegislature.gov/liz/2019R1/Downloads/CommitteeMeetingDocument/160428#page=1"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000052",
+            "label": "Climate change"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0062-c01",
+    "locator": "Figure 4.24 and the paragraph above it",
+    "page_id": "PHYS-03-p0062",
+    "pdf_page": 62,
+    "printed_page": 196,
+    "quote": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+    "source_id": "PHY-V03",
+    "statement": "The text assigns Figure 4.24’s carbon emissions to 2014.",
+    "subject": {
+      "id": "G000052",
+      "label": "Climate change"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0080-c01",
+        "english_gloss": "Thailand signed the UNFCCC in June 1992 and is said to have ratified in August 1992.",
+        "evidence": [
+          {
+            "locator": "Thailand row",
+            "support": "Records all three dates.",
+            "title": "UNFCCC, State of Ratification",
+            "url": "https://unfccc.int/cop3/fccc/climate/fc1__017.htm"
+          },
+          {
+            "locator": "National chronology",
+            "support": "Independently confirms the dates from Thailand's report.",
+            "title": "Thailand’s Initial National Communication to the UNFCCC",
+            "url": "https://unfccc.int/sites/default/files/resource/Thailand%2520NC.pdf#page=22"
+          }
+        ],
+        "finding": "The signature month is correct. The UNFCCC records signature on 12 June 1992, ratification on 28 December 1994, and entry into force for Thailand on 28 March 1995.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 6.1.3, final two lines, Thailand accession chronology",
+        "ocr_note": null,
+        "original_thai": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+        "page_id": "PHYS-03-p0080",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 80,
+        "printed_page": 214,
+        "region_ids": [
+          "PHYS-03-p0080-r017"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0080/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ประเทศไทยลงนามเมื่อ 12 มิถุนายน ค.ศ. 1992 ให้สัตยาบันเมื่อ 28 ธันวาคม ค.ศ. 1994 และอนุสัญญามีผลใช้บังคับสำหรับประเทศไทยเมื่อ 28 มีนาคม ค.ศ. 1995",
+        "uncertainty": "Dates distinguish signing, ratification and entry into force.",
+        "verdict": "correct"
+      },
+      "record_sha256": "2e91ea7b0e7ff5493e5b95e7543d8b10e48c72d7ac6badf60fa88aa7853d2bcf",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0cbb98bb9424891ac89223b76035293a02c5c112eccfe558ca0ad046bcf896a6",
+        "record": {
+          "claim_id": "PHYS-03-p0080-c01",
+          "page_id": "PHYS-03-p0080",
+          "source_id": "PHY-V03",
+          "pdf_page": 80,
+          "printed_page": 214,
+          "locator": "Section 6.1.3, final two lines, Thailand accession chronology",
+          "region_ids": [
+            "PHYS-03-p0080-r017"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0080/scan.png",
+          "previous_staged_quote": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+          "scan_excerpt": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+          "quote_update_required": false,
+          "original_thai": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Thailand row",
+              "support": "Records all three dates.",
+              "title": "UNFCCC, State of Ratification",
+              "url": "https://unfccc.int/cop3/fccc/climate/fc1__017.htm"
+            },
+            {
+              "locator": "National chronology",
+              "support": "Independently confirms the dates from Thailand's report.",
+              "title": "Thailand’s Initial National Communication to the UNFCCC",
+              "url": "https://unfccc.int/sites/default/files/resource/Thailand%2520NC.pdf#page=22"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000052",
+            "label": "Climate change"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0080-c01",
+    "locator": "Section 6.1.3, final two lines, Thailand accession chronology",
+    "page_id": "PHYS-03-p0080",
+    "pdf_page": 80,
+    "printed_page": 214,
+    "quote": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+    "source_id": "PHY-V03",
+    "statement": "Thailand signed the UNFCCC in June 1992 and is said to have ratified in August 1992.",
+    "subject": {
+      "id": "G000052",
+      "label": "Climate change"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0080-c02",
+        "english_gloss": "The CBD signature date for Thailand is given as 12 June 1993, with ratification and entry into force in 2003 and 2004.",
+        "evidence": [
+          {
+            "locator": "Thailand row",
+            "support": "Lists signature on 12 June 1992, ratification on 31 October 2003 and party status on 29 January 2004.",
+            "title": "Convention on Biological Diversity, List of Parties",
+            "url": "https://www.cbd.int/convention/parties/list"
+          }
+        ],
+        "finding": "Thailand signed the CBD on 12 June 1992. The stated ratification and entry-into-force dates agree with the official register.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 6.1.4, final three lines, Thailand signature",
+        "ocr_note": null,
+        "original_thai": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+        "page_id": "PHYS-03-p0080",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 80,
+        "printed_page": 214,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-03-p0080/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ประเทศไทยลงนามเมื่อ 12 มิถุนายน ค.ศ. 1992 ให้สัตยาบันเมื่อ 31 ตุลาคม ค.ศ. 2003 และอนุสัญญามีผลใช้บังคับสำหรับประเทศไทยเมื่อ 29 มกราคม ค.ศ. 2004",
+        "uncertainty": "Official registry dates resolve all three values.",
+        "verdict": "correct"
+      },
+      "record_sha256": "6a5297fd2fa37ca56c66b122265914c432fc26c39b845e2e6efc3106d3c6e023",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0cbb98bb9424891ac89223b76035293a02c5c112eccfe558ca0ad046bcf896a6",
+        "record": {
+          "claim_id": "PHYS-03-p0080-c02",
+          "page_id": "PHYS-03-p0080",
+          "source_id": "PHY-V03",
+          "pdf_page": 80,
+          "printed_page": 214,
+          "locator": "Section 6.1.4, final three lines, Thailand signature",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0080/scan.png",
+          "previous_staged_quote": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+          "scan_excerpt": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+          "quote_update_required": false,
+          "original_thai": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Thailand row",
+              "support": "Lists signature on 12 June 1992, ratification on 31 October 2003 and party status on 29 January 2004.",
+              "title": "Convention on Biological Diversity, List of Parties",
+              "url": "https://www.cbd.int/convention/parties/list"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000032",
+            "label": "Biogeography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0080-c02",
+    "locator": "Section 6.1.4, final three lines, Thailand signature",
+    "page_id": "PHYS-03-p0080",
+    "pdf_page": 80,
+    "printed_page": 214,
+    "quote": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+    "source_id": "PHY-V03",
+    "statement": "The CBD signature date for Thailand is given as 12 June 1993, with ratification and entry into force in 2003 and 2004.",
+    "subject": {
+      "id": "G000032",
+      "label": "Biogeography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0080-c03",
+        "english_gloss": "The UNFCCC objective is presented as stabilizing the release of greenhouse gases into the atmosphere.",
+        "evidence": [
+          {
+            "locator": "Article 2",
+            "support": "Specifies stabilization of concentrations in the atmosphere.",
+            "title": "UNFCCC, Convention text",
+            "url": "https://unfccc.int/sites/default/files/convention_text_with_annexes_english_for_posting.pdf#page=5"
+          }
+        ],
+        "finding": "Article 2 makes stabilization of atmospheric greenhouse-gas concentrations the objective. Emissions are the rate of addition and differ from atmospheric concentration.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 6.1.3, objective paragraph above Thailand dates",
+        "ocr_note": null,
+        "original_thai": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+        "page_id": "PHYS-03-p0080",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 80,
+        "printed_page": 214,
+        "region_ids": [
+          "PHYS-03-p0080-r017"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0080/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "อนุสัญญามีวัตถุประสงค์สูงสุดเพื่อทำให้ความเข้มข้นของก๊าซเรือนกระจกในบรรยากาศคงตัวในระดับที่ป้องกันการรบกวนระบบภูมิอากาศอย่างเป็นอันตรายจากกิจกรรมมนุษย์",
+        "uncertainty": "The wording follows the treaty objective. This entry does not evaluate any party's emissions obligations.",
+        "verdict": "correct"
+      },
+      "record_sha256": "8dedeef916382cc64b690d5b395939e7aaaf00595a4151817c83e51bae249c3b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0cbb98bb9424891ac89223b76035293a02c5c112eccfe558ca0ad046bcf896a6",
+        "record": {
+          "claim_id": "PHYS-03-p0080-c03",
+          "page_id": "PHYS-03-p0080",
+          "source_id": "PHY-V03",
+          "pdf_page": 80,
+          "printed_page": 214,
+          "locator": "Section 6.1.3, objective paragraph above Thailand dates",
+          "region_ids": [
+            "PHYS-03-p0080-r017"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0080/scan.png",
+          "previous_staged_quote": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+          "scan_excerpt": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+          "quote_update_required": false,
+          "original_thai": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Article 2",
+              "support": "Specifies stabilization of concentrations in the atmosphere.",
+              "title": "UNFCCC, Convention text",
+              "url": "https://unfccc.int/sites/default/files/convention_text_with_annexes_english_for_posting.pdf#page=5"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000052",
+            "label": "Climate change"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0080-c03",
+    "locator": "Section 6.1.3, objective paragraph above Thailand dates",
+    "page_id": "PHYS-03-p0080",
+    "pdf_page": 80,
+    "printed_page": 214,
+    "quote": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+    "source_id": "PHY-V03",
+    "statement": "The UNFCCC objective is presented as stabilizing the release of greenhouse gases into the atmosphere.",
+    "subject": {
+      "id": "G000052",
+      "label": "Climate change"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0081-c01",
+        "english_gloss": "The Convention on Wetlands is said to have entered into force on 21 December 1971.",
+        "evidence": [
+          {
+            "locator": "Document summary and dates",
+            "support": "Gives 2 February 1971 and 21 December 1975.",
+            "title": "Convention on Wetlands Secretariat, Present text",
+            "url": "https://www.ramsar.org/document/present-text-convention-wetlands"
+          },
+          {
+            "locator": "Chronology of adoption and entry into force",
+            "support": "Independently distinguishes 1971 and 1975.",
+            "title": "Convention on Wetlands Secretariat, History of the Convention",
+            "url": "https://www.ramsar.org/history-convention"
+          }
+        ],
+        "finding": "The Convention was adopted in Ramsar on 2 February 1971 and entered into force on 21 December 1975. The textbook’s following reference to 2 February as World Wetlands Day is consistent with the adoption anniversary.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 6.1.5 continuation, first paragraph, sentence before World Wetlands Day",
+        "ocr_note": null,
+        "original_thai": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+        "page_id": "PHYS-03-p0081",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 81,
+        "printed_page": 215,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-03-p0081/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "อนุสัญญาว่าด้วยพื้นที่ชุ่มน้ำได้รับการรับรองที่เมืองแรมซาร์เมื่อวันที่ 2 กุมภาพันธ์ ค.ศ. 1971 และมีผลใช้บังคับเมื่อวันที่ 21 ธันวาคม ค.ศ. 1975",
+        "uncertainty": "The dates refer to international adoption and entry into force, rather than Thailand’s accession dates.",
+        "verdict": "correct"
+      },
+      "record_sha256": "67b182f1b116f0dd420b2f0ae675207e2936b4e97b3bff5b714882c3907f6fd9",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "cdf9da2d1b52716f5f0e7b1e4f16c8914e0985179fdc0fee36b32239fdf6a732",
+        "record": {
+          "claim_id": "PHYS-03-p0081-c01",
+          "page_id": "PHYS-03-p0081",
+          "source_id": "PHY-V03",
+          "pdf_page": 81,
+          "printed_page": 215,
+          "locator": "Section 6.1.5 continuation, first paragraph, sentence before World Wetlands Day",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0081/scan.png",
+          "previous_staged_quote": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+          "scan_excerpt": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+          "quote_update_required": false,
+          "original_thai": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Document summary and dates",
+              "support": "Gives 2 February 1971 and 21 December 1975.",
+              "title": "Convention on Wetlands Secretariat, Present text",
+              "url": "https://www.ramsar.org/document/present-text-convention-wetlands"
+            },
+            {
+              "locator": "Chronology of adoption and entry into force",
+              "support": "Independently distinguishes 1971 and 1975.",
+              "title": "Convention on Wetlands Secretariat, History of the Convention",
+              "url": "https://www.ramsar.org/history-convention"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000048",
+            "label": "Integrated geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0081-c01",
+    "locator": "Section 6.1.5 continuation, first paragraph, sentence before World Wetlands Day",
+    "page_id": "PHYS-03-p0081",
+    "pdf_page": 81,
+    "printed_page": 215,
+    "quote": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+    "source_id": "PHY-V03",
+    "statement": "The Convention on Wetlands is said to have entered into force on 21 December 1971.",
+    "subject": {
+      "id": "G000048",
+      "label": "Integrated geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0091-c01",
+        "english_gloss": "Moment magnitude is said to require seismic moment, fault length, depth and slip distance as separate inputs.",
+        "evidence": [
+          {
+            "locator": "Moment magnitude equations",
+            "support": "Shows moment as rigidity × area × slip and magnitude as a function of moment.",
+            "title": "USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity",
+            "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+          }
+        ],
+        "finding": "Mw is calculated from the logarithm of seismic moment M0. Seismic moment can be described as rigidity times slipped area times mean slip, and can be estimated from waveforms. Focal depth does not enter the Mw conversion as a separate variable.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Green box, ขนาดโมเมนต์",
+        "ocr_note": null,
+        "original_thai": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+        "page_id": "PHYS-03-p0091",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 91,
+        "printed_page": 225,
+        "region_ids": [
+          "PHYS-03-p0091-r004"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0091/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ขนาดโมเมนต์ (Mw) คำนวณจากลอการิทึมของโมเมนต์แผ่นดินไหว (M₀) ซึ่งสัมพันธ์กับความแข็งเฉือนของหิน พื้นที่ส่วนของรอยเลื่อนที่แตกเลื่อน และระยะเลื่อนเฉลี่ย",
+        "uncertainty": "Depth can matter in locating and modeling an earthquake, separate from the mathematical conversion from moment to Mw.",
+        "verdict": "correct"
+      },
+      "record_sha256": "5a88945ffde4ae8eb800d5fa4a9cfd0a38cf4427fb3fada918521980461e9923",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "7490f3a4399c920cf0c2a5dbb8653e681a941c898a7c5fcf0ff61d77ff3282de",
+        "record": {
+          "claim_id": "PHYS-03-p0091-c01",
+          "page_id": "PHYS-03-p0091",
+          "source_id": "PHY-V03",
+          "pdf_page": 91,
+          "printed_page": 225,
+          "locator": "Green box, ขนาดโมเมนต์",
+          "region_ids": [
+            "PHYS-03-p0091-r004"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0091/scan.png",
+          "previous_staged_quote": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+          "scan_excerpt": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+          "quote_update_required": false,
+          "original_thai": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Moment magnitude equations",
+              "support": "Shows moment as rigidity × area × slip and magnitude as a function of moment.",
+              "title": "USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity",
+              "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0091-c01",
+    "locator": "Green box, ขนาดโมเมนต์",
+    "page_id": "PHYS-03-p0091",
+    "pdf_page": 91,
+    "printed_page": 225,
+    "quote": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+    "source_id": "PHY-V03",
+    "statement": "Moment magnitude is said to require seismic moment, fault length, depth and slip distance as separate inputs.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0091-c02",
+        "english_gloss": "The rate of occurrence is called the return period.",
+        "evidence": [
+          {
+            "locator": "Annual exceedance probability",
+            "support": "Explains the inverse relationship and probabilistic meaning.",
+            "title": "USGS, Floods and Recurrence Intervals",
+            "url": "https://www.usgs.gov/water-science-school/science/floods-and-recurrence-intervals"
+          }
+        ],
+        "finding": "Frequency is a rate or probability, while the return period is an interval. The standard annual-exceedance interpretation uses T = 1/p, such that a 10-year flood level has a 10% chance of being equaled or exceeded in any given year under a stable model.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section ข. ความถี่, paragraph below green box",
+        "ocr_note": null,
+        "original_thai": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+        "page_id": "PHYS-03-p0091",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 91,
+        "printed_page": 225,
+        "region_ids": [
+          "PHYS-03-p0091-r012",
+          "PHYS-03-p0091-r017"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0091/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ความถี่การเกิดและคาบอุบัติซ้ำเป็นคนละปริมาณ เช่น ระดับน้ำท่วมที่มีคาบอุบัติซ้ำ 10 ปีมีโอกาสเกิดถึงหรือเกินระดับนั้นร้อยละ 10 ในแต่ละปีตามแบบจำลองที่ใช้",
+        "uncertainty": "The example concerns annual exceedance with stable probabilities. A return period does not give the calendar interval between individual floods.",
+        "verdict": "correct"
+      },
+      "record_sha256": "b41fa275ad794d4a66d0b8e839f46c6aefd5f465c00290dce92a3a73b432358c",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "7490f3a4399c920cf0c2a5dbb8653e681a941c898a7c5fcf0ff61d77ff3282de",
+        "record": {
+          "claim_id": "PHYS-03-p0091-c02",
+          "page_id": "PHYS-03-p0091",
+          "source_id": "PHY-V03",
+          "pdf_page": 91,
+          "printed_page": 225,
+          "locator": "Section ข. ความถี่, paragraph below green box",
+          "region_ids": [
+            "PHYS-03-p0091-r012",
+            "PHYS-03-p0091-r017"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0091/scan.png",
+          "previous_staged_quote": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+          "scan_excerpt": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+          "quote_update_required": false,
+          "original_thai": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Annual exceedance probability",
+              "support": "Explains the inverse relationship and probabilistic meaning.",
+              "title": "USGS, Floods and Recurrence Intervals",
+              "url": "https://www.usgs.gov/water-science-school/science/floods-and-recurrence-intervals"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0091-c02",
+    "locator": "Section ข. ความถี่, paragraph below green box",
+    "page_id": "PHYS-03-p0091",
+    "pdf_page": 91,
+    "printed_page": 225,
+    "quote": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+    "source_id": "PHY-V03",
+    "statement": "The rate of occurrence is called the return period.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0097-c01",
+        "english_gloss": "A tropical storm is defined as winds around the center from 62 to 117 km/h.",
+        "evidence": [
+          {
+            "locator": "Tropical Storm, Hurricane and Maximum Sustained Surface Wind",
+            "support": "Gives the threshold and the one-minute averaging convention.",
+            "title": "NOAA National Hurricane Center, Glossary",
+            "url": "https://www.nhc.noaa.gov/aboutgloss.shtml"
+          },
+          {
+            "locator": "Intensity classification",
+            "support": "Separates tropical storm and severe tropical storm.",
+            "title": "Japan Meteorological Agency, Tropical Cyclone Information",
+            "url": "https://www.data.jma.go.jp/multi/cyclone/cyclone_caplink.html?lang=en"
+          }
+        ],
+        "finding": "For the NHC convention, a tropical storm has maximum sustained surface wind of 34–63 kt, roughly 63–117 km/h. Regional warning centers use differing averaging periods and categories. JMA separates tropical storm and severe tropical storm below typhoon strength.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section ข. พายุโซนร้อน, first line after the numbered basin list",
+        "ocr_note": null,
+        "original_thai": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+        "page_id": "PHYS-03-p0097",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 97,
+        "printed_page": 231,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-03-p0097/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ตามเกณฑ์ NHC พายุโซนร้อนมีลมผิวพื้นสูงสุดเฉลี่ย 1 นาทีที่ 34–63 นอต หรือประมาณ 63–117 กิโลเมตรต่อชั่วโมง ศูนย์พยากรณ์ในแต่ละภูมิภาคอาจใช้ช่วงเวลาเฉลี่ยและระดับการจัดชั้นต่างกัน",
+        "uncertainty": "A one-kilometre rounding difference is minor. The missing ‘maximum sustained surface wind’ and regional scope are the substantive issues.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "a28aeb8ae103ef1526e04cf25872061be7fa978e9529ddada7e2404c93c11be3",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "54acb7ae829bffcc9482c05bee7e1bb7c307bc4c9f59f3eef1133fb4f2812b83",
+        "record": {
+          "claim_id": "PHYS-03-p0097-c01",
+          "page_id": "PHYS-03-p0097",
+          "source_id": "PHY-V03",
+          "pdf_page": 97,
+          "printed_page": 231,
+          "locator": "Section ข. พายุโซนร้อน, first line after the numbered basin list",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0097/scan.png",
+          "previous_staged_quote": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+          "scan_excerpt": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+          "quote_update_required": false,
+          "original_thai": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Tropical Storm, Hurricane and Maximum Sustained Surface Wind",
+              "support": "Gives the threshold and the one-minute averaging convention.",
+              "title": "NOAA National Hurricane Center, Glossary",
+              "url": "https://www.nhc.noaa.gov/aboutgloss.shtml"
+            },
+            {
+              "locator": "Intensity classification",
+              "support": "Separates tropical storm and severe tropical storm.",
+              "title": "Japan Meteorological Agency, Tropical Cyclone Information",
+              "url": "https://www.data.jma.go.jp/multi/cyclone/cyclone_caplink.html?lang=en"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000029",
+            "label": "Meteorology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0097-c01",
+    "locator": "Section ข. พายุโซนร้อน, first line after the numbered basin list",
+    "page_id": "PHYS-03-p0097",
+    "pdf_page": 97,
+    "printed_page": 231,
+    "quote": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+    "source_id": "PHY-V03",
+    "statement": "A tropical storm is defined as winds around the center from 62 to 117 km/h.",
+    "subject": {
+      "id": "G000029",
+      "label": "Meteorology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0098-c01",
+        "english_gloss": "Heavy rainfall from the storm can make sea level rise rapidly and flood low-lying areas.",
+        "evidence": [
+          {
+            "locator": "Causes of storm surge",
+            "support": "Explains wind as the primary mechanism.",
+            "title": "NOAA National Hurricane Center, Introduction to Storm Surge",
+            "url": "https://preview.weather.gov/media/safety/surge_intro.pdf#page=2"
+          },
+          {
+            "locator": "Storm surge and rainfall flooding",
+            "support": "Describes the mechanisms as distinct hazards.",
+            "title": "NOAA National Hurricane Center, Hurricane Hazards",
+            "url": "https://www.nhc.noaa.gov/prepare/hazards.php"
+          }
+        ],
+        "finding": "As a general storm-surge mechanism the bullet conflates rainfall flooding with wind-driven coastal surge. Low atmospheric pressure contributes to surge. Heavy rain, runoff and surge can coincide and compound flooding, especially around estuaries.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Storm-surge mechanisms, rainfall bullet",
+        "ocr_note": null,
+        "original_thai": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+        "page_id": "PHYS-03-p0098",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 98,
+        "printed_page": 232,
+        "region_ids": [
+          "PHYS-03-p0098-r022",
+          "PHYS-03-p0098-r026"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0098/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "คลื่นพายุซัดฝั่งเกิดจากลมพายุที่ดันน้ำทะเลเข้าหาฝั่งเป็นหลัก โดยความกดอากาศต่ำมีส่วนเสริม ส่วนฝนหนักทำให้น้ำท่วมจากฝนและน้ำไหลบ่าได้ และอาจซ้ำเติมน้ำท่วมชายฝั่งเมื่อเกิดพร้อมกัน",
+        "uncertainty": "High confidence in the mechanism. Local total water levels can reflect several interacting processes.",
+        "verdict": "correct"
+      },
+      "record_sha256": "e89ebdf184cbbd4d4fc3fbd19d2df303a3e31353f2db1d8a9ec750d3f2ca51ff",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "b1ed64525545bf1566a343f74b3e2904a161f0a53551c9d125087fd1988618b3",
+        "record": {
+          "claim_id": "PHYS-03-p0098-c01",
+          "page_id": "PHYS-03-p0098",
+          "source_id": "PHY-V03",
+          "pdf_page": 98,
+          "printed_page": 232,
+          "locator": "Storm-surge mechanisms, rainfall bullet",
+          "region_ids": [
+            "PHYS-03-p0098-r022",
+            "PHYS-03-p0098-r026"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0098/scan.png",
+          "previous_staged_quote": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+          "scan_excerpt": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+          "quote_update_required": false,
+          "original_thai": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Causes of storm surge",
+              "support": "Explains wind as the primary mechanism.",
+              "title": "NOAA National Hurricane Center, Introduction to Storm Surge",
+              "url": "https://preview.weather.gov/media/safety/surge_intro.pdf#page=2"
+            },
+            {
+              "locator": "Storm surge and rainfall flooding",
+              "support": "Describes the mechanisms as distinct hazards.",
+              "title": "NOAA National Hurricane Center, Hurricane Hazards",
+              "url": "https://www.nhc.noaa.gov/prepare/hazards.php"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0098-c01",
+    "locator": "Storm-surge mechanisms, rainfall bullet",
+    "page_id": "PHYS-03-p0098",
+    "pdf_page": 98,
+    "printed_page": 232,
+    "quote": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+    "source_id": "PHY-V03",
+    "statement": "Heavy rainfall from the storm can make sea level rise rapidly and flood low-lying areas.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0099-c01",
+        "english_gloss": "Flash floods usually occur within six hours after rain begins or within two hours after heavy rain.",
+        "evidence": [
+          {
+            "locator": "Flash Flood entry",
+            "support": "Defines rapid flooding beginning within six hours of the causative event.",
+            "title": "NOAA National Weather Service Glossary, Flash Flood",
+            "url": "https://forecast.weather.gov/glossary.php?word=flash+flood"
+          }
+        ],
+        "finding": "The NOAA National Weather Service definition measures onset from the causative event, with intense rainfall, dam failure and ice jams among the examples. An additional two-hour limit is unsupported as a general NOAA definition by the operative glossary.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 2.4, second paragraph, onset timing",
+        "ocr_note": null,
+        "original_thai": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+        "page_id": "PHYS-03-p0099",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 99,
+        "printed_page": 233,
+        "region_ids": [
+          "PHYS-03-p0099-r021"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0099/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "น้ำท่วมฉับพลันเกิดขึ้นอย่างรวดเร็ว โดยตามนิยามของกรมอุตุนิยมวิทยาสหรัฐฯ จะเริ่มภายใน 6 ชั่วโมงหลังเหตุที่ทำให้เกิดน้ำท่วม เช่น ฝนตกหนัก เขื่อนพัง หรือการอุดกั้นจากน้ำแข็ง",
+        "uncertainty": "The exact 2014 item cited by the textbook was not located. The two-hour figure could reflect a narrower description or example.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "63654bf7d493c1658449df5199d0dcf27ba1f4ee131f62bb7365ff6950a7cae0",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "e13ed8653a82ddae0928b20f824f6343bfa5c32654a55c8380a03ce1bad3c5e7",
+        "record": {
+          "claim_id": "PHYS-03-p0099-c01",
+          "page_id": "PHYS-03-p0099",
+          "source_id": "PHY-V03",
+          "pdf_page": 99,
+          "printed_page": 233,
+          "locator": "Section 2.4, second paragraph, onset timing",
+          "region_ids": [
+            "PHYS-03-p0099-r021"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0099/scan.png",
+          "previous_staged_quote": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+          "scan_excerpt": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+          "quote_update_required": false,
+          "original_thai": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Flash Flood entry",
+              "support": "Defines rapid flooding beginning within six hours of the causative event.",
+              "title": "NOAA National Weather Service Glossary, Flash Flood",
+              "url": "https://forecast.weather.gov/glossary.php?word=flash+flood"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0099-c01",
+    "locator": "Section 2.4, second paragraph, onset timing",
+    "page_id": "PHYS-03-p0099",
+    "pdf_page": 99,
+    "printed_page": 233,
+    "quote": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+    "source_id": "PHY-V03",
+    "statement": "Flash floods usually occur within six hours after rain begins or within two hours after heavy rain.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0101-c01",
+        "english_gloss": "Volcanic eruptions are described as frequent following Richter earthquakes above 6.5.",
+        "evidence": [
+          {
+            "locator": "Conditional triggering",
+            "support": "Cites only a few cases and describes a volcano already poised to erupt.",
+            "title": "USGS, Can earthquakes trigger volcanic eruptions?",
+            "url": "https://www.usgs.gov/faqs/can-earthquakes-trigger-volcanic-eruptions"
+          }
+        ],
+        "finding": "Only some nearby large earthquakes are associated with eruption or unrest. The volcano needs to be in a state where it can erupt, and magnitude 6.5 alone is not a predictive threshold. The Chile and Hawaii examples illustrate specific events rather than a general frequency.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 3.1, paragraph on volcanic responses to earthquakes",
+        "ocr_note": null,
+        "original_thai": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+        "page_id": "PHYS-03-p0101",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 101,
+        "printed_page": 235,
+        "region_ids": [
+          "PHYS-03-p0101-r014"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0101/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "แผ่นดินไหวขนาดใหญ่ใกล้ภูเขาไฟอาจกระตุ้นการปะทุได้ในบางกรณี โดยเฉพาะเมื่อระบบแมกมาอยู่ในสภาพพร้อมจะปะทุ ขนาดแผ่นดินไหวเพียงอย่างเดียวใช้ทำนายการปะทุไม่ได้",
+        "uncertainty": "The source supports a conditional relationship. The exact global proportion depends on definitions and catalog criteria.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "0ac5f2dd1cea4e0580f7b788732281be2befbd6eb33df0488ca090f496c3d93b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "d61647d2b3493e4d6f44462c67e8b8d91d6dd38b187ec73cd5a13481c4980a0e",
+        "record": {
+          "claim_id": "PHYS-03-p0101-c01",
+          "page_id": "PHYS-03-p0101",
+          "source_id": "PHY-V03",
+          "pdf_page": 101,
+          "printed_page": 235,
+          "locator": "Section 3.1, paragraph on volcanic responses to earthquakes",
+          "region_ids": [
+            "PHYS-03-p0101-r014"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0101/scan.png",
+          "previous_staged_quote": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+          "scan_excerpt": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+          "quote_update_required": false,
+          "original_thai": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Conditional triggering",
+              "support": "Cites only a few cases and describes a volcano already poised to erupt.",
+              "title": "USGS, Can earthquakes trigger volcanic eruptions?",
+              "url": "https://www.usgs.gov/faqs/can-earthquakes-trigger-volcanic-eruptions"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0101-c01",
+    "locator": "Section 3.1, paragraph on volcanic responses to earthquakes",
+    "page_id": "PHYS-03-p0101",
+    "pdf_page": 101,
+    "printed_page": 235,
+    "quote": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+    "source_id": "PHY-V03",
+    "statement": "Volcanic eruptions are described as frequent following Richter earthquakes above 6.5.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0101-c02",
+        "english_gloss": "The 1975 Kīlauea eruption reportedly followed a Richter-7.5 earthquake by 30 minutes.",
+        "evidence": [
+          {
+            "locator": "Preferred magnitude",
+            "support": "Gives Mw 7.7.",
+            "title": "USGS Earthquake Catalog, 1975 Kalapana",
+            "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp0000dsc"
+          },
+          {
+            "locator": "November 29, 1975 Kalapana Earthquake",
+            "support": "Records 4:48 a.m. and the eruption beginning at 5:32 a.m.",
+            "title": "USGS, Fault Database for the Systems on the Island of Hawaiʻi",
+            "url": "https://pubs.usgs.gov/of/2007/1284/pdf/OF7-1284_508.pdf#page=82"
+          }
+        ],
+        "finding": "USGS catalogs the Kalapana earthquake at Mw 7.7. Its fault database gives 4:48 a.m. for the earthquake and 5:32 a.m. for the eruption's start, a gap of 44 minutes.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 3.1, 1975 Kalapana and Kīlauea example",
+        "ocr_note": null,
+        "original_thai": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+        "page_id": "PHYS-03-p0101",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 101,
+        "printed_page": 235,
+        "region_ids": [
+          "PHYS-03-p0101-r016"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0101/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "วันที่ 29 พฤศจิกายน ค.ศ. 1975 แผ่นดินไหวคาลาปานาขนาดโมเมนต์ Mw 7.7 เกิดเวลา 04.48 น. ตามเวลาท้องถิ่น และพบการปะทุในแอ่งยอดภูเขาไฟคีลาเวอาเริ่มราว 05.32 น. หรือประมาณ 44 นาทีต่อมา",
+        "uncertainty": "Historical magnitude estimates vary with scale and method. The modern USGS catalog is used for Mw, and the USGS chronology for times.",
+        "verdict": "correct"
+      },
+      "record_sha256": "2d776c4f90156a22df73e7186a01999bbffdc6d5bd95e28c197ce239696519e5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "d61647d2b3493e4d6f44462c67e8b8d91d6dd38b187ec73cd5a13481c4980a0e",
+        "record": {
+          "claim_id": "PHYS-03-p0101-c02",
+          "page_id": "PHYS-03-p0101",
+          "source_id": "PHY-V03",
+          "pdf_page": 101,
+          "printed_page": 235,
+          "locator": "Section 3.1, 1975 Kalapana and Kīlauea example",
+          "region_ids": [
+            "PHYS-03-p0101-r016"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0101/scan.png",
+          "previous_staged_quote": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+          "scan_excerpt": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+          "quote_update_required": false,
+          "original_thai": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Preferred magnitude",
+              "support": "Gives Mw 7.7.",
+              "title": "USGS Earthquake Catalog, 1975 Kalapana",
+              "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp0000dsc"
+            },
+            {
+              "locator": "November 29, 1975 Kalapana Earthquake",
+              "support": "Records 4:48 a.m. and the eruption beginning at 5:32 a.m.",
+              "title": "USGS, Fault Database for the Systems on the Island of Hawaiʻi",
+              "url": "https://pubs.usgs.gov/of/2007/1284/pdf/OF7-1284_508.pdf#page=82"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0101-c02",
+    "locator": "Section 3.1, 1975 Kalapana and Kīlauea example",
+    "page_id": "PHYS-03-p0101",
+    "pdf_page": 101,
+    "printed_page": 235,
+    "quote": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+    "source_id": "PHY-V03",
+    "statement": "The 1975 Kīlauea eruption reportedly followed a Richter-7.5 earthquake by 30 minutes.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0101-c03",
+        "english_gloss": "Cordón Caulle erupted two days after the 22 May 1960 magnitude-9.5 Chile earthquake, described as Richter.",
+        "evidence": [
+          {
+            "locator": "1960 eruption caption",
+            "support": "Dates the eruption to 24 May and gives the approximate time since the earthquake.",
+            "title": "Smithsonian Global Volcanism Program, Cordón Caulle eruption photograph",
+            "url": "https://volcano.si.edu/gallery/ShowImage.cfm?photo=GVP-06980"
+          },
+          {
+            "locator": "Largest documented earthquake",
+            "support": "Identifies the May 22, 1960 Chile event as Mw 9.5.",
+            "title": "USGS, Cool Earthquake Facts",
+            "url": "https://www.usgs.gov/programs/earthquake-hazards/cool-earthquake-facts"
+          }
+        ],
+        "finding": "The chronology is documented. The quake's reported 9.5 is moment magnitude Mw, rather than Richter/local magnitude.",
+        "issue_types": [
+          "outdated_terminology"
+        ],
+        "locator": "Section 3.1, 1960 Cordón Caulle example",
+        "ocr_note": null,
+        "original_thai": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+        "page_id": "PHYS-03-p0101",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 101,
+        "printed_page": 235,
+        "region_ids": [
+          "PHYS-03-p0101-r017"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0101/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ภูเขาไฟกอร์ดอนกาอูเยปะทุวันที่ 24 พฤษภาคม ค.ศ. 1960 ประมาณสองวันหลังแผ่นดินไหวชิลีวันที่ 22 พฤษภาคม ซึ่งมีขนาดโมเมนต์ Mw 9.5",
+        "uncertainty": "The elapsed time is established. This record does not infer a deterministic trigger from the timing alone.",
+        "verdict": "correct"
+      },
+      "record_sha256": "fd2ce1c7753660e83271e08e39349cfbc7a170743bc8452d89be1189554673f5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "d61647d2b3493e4d6f44462c67e8b8d91d6dd38b187ec73cd5a13481c4980a0e",
+        "record": {
+          "claim_id": "PHYS-03-p0101-c03",
+          "page_id": "PHYS-03-p0101",
+          "source_id": "PHY-V03",
+          "pdf_page": 101,
+          "printed_page": 235,
+          "locator": "Section 3.1, 1960 Cordón Caulle example",
+          "region_ids": [
+            "PHYS-03-p0101-r017"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0101/scan.png",
+          "previous_staged_quote": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+          "scan_excerpt": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+          "quote_update_required": false,
+          "original_thai": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "1960 eruption caption",
+              "support": "Dates the eruption to 24 May and gives the approximate time since the earthquake.",
+              "title": "Smithsonian Global Volcanism Program, Cordón Caulle eruption photograph",
+              "url": "https://volcano.si.edu/gallery/ShowImage.cfm?photo=GVP-06980"
+            },
+            {
+              "locator": "Largest documented earthquake",
+              "support": "Identifies the May 22, 1960 Chile event as Mw 9.5.",
+              "title": "USGS, Cool Earthquake Facts",
+              "url": "https://www.usgs.gov/programs/earthquake-hazards/cool-earthquake-facts"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0101-c03",
+    "locator": "Section 3.1, 1960 Cordón Caulle example",
+    "page_id": "PHYS-03-p0101",
+    "pdf_page": 101,
+    "printed_page": 235,
+    "quote": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+    "source_id": "PHY-V03",
+    "statement": "Cordón Caulle erupted two days after the 22 May 1960 magnitude-9.5 Chile earthquake, described as Richter.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0106-c01",
+        "english_gloss": "Sudden vertical seafloor displacement is attributed to tectonic forces or currents of molten rock in the mantle.",
+        "evidence": [
+          {
+            "locator": "Sudden fault slip and seafloor displacement",
+            "support": "Explains earthquake-generated tsunamis.",
+            "title": "NOAA JetStream, Tsunami Generation: Earthquakes",
+            "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"
+          },
+          {
+            "locator": "Causes of tsunami",
+            "support": "Lists rapid water displacement and alternative triggering mechanisms.",
+            "title": "Australian Bureau of Meteorology, What is a tsunami?",
+            "url": "https://www.bom.gov.au/resources/learn-and-explore/tsunami-knowledge-centre/what-is-a-tsunami"
+          }
+        ],
+        "finding": "Earthquake-generated tsunamis generally begin when sudden fault slip lifts or lowers the seabed and displaces the water column. Mantle convection operates on geologic timescales and is neither a distinct direct tsunami trigger nor a current of wholly molten rock. Eruptions and submarine or coastal landslides can directly displace water.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 3.2, first paragraph",
+        "ocr_note": null,
+        "original_thai": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+        "page_id": "PHYS-03-p0106",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 106,
+        "printed_page": 240,
+        "region_ids": [
+          "PHYS-03-p0106-r002",
+          "PHYS-03-p0106-r006"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0106/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "สึนามิจากแผ่นดินไหวมักเริ่มเมื่อรอยเลื่อนขยับฉับพลัน ทำให้พื้นทะเลยกหรือลดระดับและแทนที่มวลน้ำ สึนามิยังอาจเกิดจากดินถล่มหรือการปะทุของภูเขาไฟที่แทนที่มวลน้ำได้",
+        "uncertainty": "The printed page correctly describes vertical seafloor motion and also lists landslides. Its explanation via a molten mantle current is the point corrected.",
+        "verdict": "correct"
+      },
+      "record_sha256": "be4ffaffa070736ca462ec6f33d0caae8336f9ed253fcc90430ea621c8b6585f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9358ef1f6b2c8a8586f2c5afbb19a691e9569c239409ac64d0c1217560bd41f8",
+        "record": {
+          "claim_id": "PHYS-03-p0106-c01",
+          "page_id": "PHYS-03-p0106",
+          "source_id": "PHY-V03",
+          "pdf_page": 106,
+          "printed_page": 240,
+          "locator": "Section 3.2, first paragraph",
+          "region_ids": [
+            "PHYS-03-p0106-r002",
+            "PHYS-03-p0106-r006"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0106/scan.png",
+          "previous_staged_quote": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+          "scan_excerpt": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+          "quote_update_required": false,
+          "original_thai": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Sudden fault slip and seafloor displacement",
+              "support": "Explains earthquake-generated tsunamis.",
+              "title": "NOAA JetStream, Tsunami Generation: Earthquakes",
+              "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes"
+            },
+            {
+              "locator": "Causes of tsunami",
+              "support": "Lists rapid water displacement and alternative triggering mechanisms.",
+              "title": "Australian Bureau of Meteorology, What is a tsunami?",
+              "url": "https://www.bom.gov.au/resources/learn-and-explore/tsunami-knowledge-centre/what-is-a-tsunami"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0106-c01",
+    "locator": "Section 3.2, first paragraph",
+    "page_id": "PHYS-03-p0106",
+    "pdf_page": 106,
+    "printed_page": 240,
+    "quote": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+    "source_id": "PHY-V03",
+    "statement": "Sudden vertical seafloor displacement is attributed to tectonic forces or currents of molten rock in the mantle.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0106-c02",
+        "english_gloss": "The tsunami crest in the open ocean is said to be about one metre and to move at 500–800 km/h, slowing near shore.",
+        "evidence": [
+          {
+            "locator": "Tsunami speed and wave height",
+            "support": "Relates speed to water depth and describes height changes near shore.",
+            "title": "Australian Bureau of Meteorology, What is a tsunami?",
+            "url": "https://www.bom.gov.au/resources/learn-and-explore/tsunami-knowledge-centre/what-is-a-tsunami"
+          }
+        ],
+        "finding": "The speed range and slowing are plausible for a deep-ocean example. Long-wave speed scales with the square root of water depth. Offshore heights vary greatly with source and trajectory and can be much less than a metre.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 3.2, paragraph above Table 5.2",
+        "ocr_note": null,
+        "original_thai": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+        "page_id": "PHYS-03-p0106",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 106,
+        "printed_page": 240,
+        "region_ids": [
+          "PHYS-03-p0106-r021"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0106/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ในทะเลลึกสึนามิอาจเคลื่อนที่ได้หลายร้อยกิโลเมตรต่อชั่วโมง เช่น ประมาณ 700 กิโลเมตรต่อชั่วโมงที่ความลึกมาก ความเร็วลดลงในน้ำตื้น ส่วนความสูงของคลื่นกลางมหาสมุทรแปรตามเหตุการณ์และอาจต่ำกว่า 1 เมตรมาก",
+        "uncertainty": "The text gives an approximate example. The correction avoids making the crest height sound fixed.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "9ba69d1eb7b3249845f6673bcc39d371c010d7cc9362528b03a5a6f16f7d38bc",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9358ef1f6b2c8a8586f2c5afbb19a691e9569c239409ac64d0c1217560bd41f8",
+        "record": {
+          "claim_id": "PHYS-03-p0106-c02",
+          "page_id": "PHYS-03-p0106",
+          "source_id": "PHY-V03",
+          "pdf_page": 106,
+          "printed_page": 240,
+          "locator": "Section 3.2, paragraph above Table 5.2",
+          "region_ids": [
+            "PHYS-03-p0106-r021"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0106/scan.png",
+          "previous_staged_quote": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+          "scan_excerpt": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+          "quote_update_required": false,
+          "original_thai": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Tsunami speed and wave height",
+              "support": "Relates speed to water depth and describes height changes near shore.",
+              "title": "Australian Bureau of Meteorology, What is a tsunami?",
+              "url": "https://www.bom.gov.au/resources/learn-and-explore/tsunami-knowledge-centre/what-is-a-tsunami"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000031",
+            "label": "Oceanography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0106-c02",
+    "locator": "Section 3.2, paragraph above Table 5.2",
+    "page_id": "PHYS-03-p0106",
+    "pdf_page": 106,
+    "printed_page": 240,
+    "quote": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+    "source_id": "PHY-V03",
+    "statement": "The tsunami crest in the open ocean is said to be about one metre and to move at 500–800 km/h, slowing near shore.",
+    "subject": {
+      "id": "G000031",
+      "label": "Oceanography"
+    }
+  }
+]

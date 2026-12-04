@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-1 (issue 3): supported claims, rerun on scan-checked claims",
+  "status": "dry_run_validated",
+  "supersedes_halt": "08_Tools/factual-audit-claude-checkpoint.json (kept unchanged)",
+  "claims_source": "08_Tools/factual-audit-supported-2026-12-02.scan-checked.json",
+  "claims_total": 25,
+  "claims_with_verdict": 23,
+  "skipped_ids_with_reason": {
+    "HUM-04-p0041-c01": "concept_review registry_gap; left unresolved (queue reason unresolved_alias)",
+    "PHYS-03-p0013-c01": "concept_review registry_gap; left unresolved (queue reason unresolved_alias)"
+  },
+  "last_claim_id": "TECH-02-p0044-c01",
+  "hash_validation": "All 23 verdict claim_sha256 values copied from the queue; each equals the verification file's claim_sha256 and revision (builder aborts otherwise). Ingest re-checks them in reconcile().",
+  "files": {
+    "08_Tools/factual-audit-claude-supported-scan-checked-queue.json": "6e74b2f99323b4320d732b8d0a362079ebe11ec7696ef798d47794aaa2f77f82",
+    "08_Tools/factual-audit-claude-build-verdicts.py": "58b7f2c7d8bc3774f54d2ef3713b516fa4b3fef915373d21ff6a41602658f93b",
+    "08_Tools/factual-audit-claude-supported-scan-checked.verdicts.json": "6a277f0bd1c2e10ff39147f42922a5098e511a5d0ea5b0234aa8d932bd168c21",
+    "08_Tools/factual-audit-claude-supported-scan-checked-dryrun.json": "af1e2953da425d5d08f14f03be6c20133b6909fe2c30b7535208a6d86eb59c30"
+  },
+  "validation": {
+    "queue_dry_run": "exit 0; claim rows: scientific_audit_required 23, unresolved_alias 2",
+    "verdicts_dry_run": "exit 0; graph claims 0 -> 23, relationships 0; remaining claim rows: unresolved_alias 2; OCR rows unchanged (conflicting_ocr 819, ocr_review_required 7)",
+    "test_atlas_ingest": "Ran 15 tests, OK"
+  },
+  "not_done": "No snapshot, --state import or Core/website change. Verdict rationales are assembled from audit records only; no independent scientific re-review."
+}

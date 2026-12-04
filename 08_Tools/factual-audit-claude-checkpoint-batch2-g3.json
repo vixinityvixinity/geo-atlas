@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 3 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 20,
+  "claims_with_verdict": 16,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {
+    "correct_and_update": 2,
+    "qualify": 1,
+    "correct": 10,
+    "update": 3
+  },
+  "skipped_ids_with_reason": {
+    "HUM-04-p0042-c01": "concept mapping is null; left unresolved",
+    "HUM-04-p0055-c01": "concept mapping is null; left unresolved",
+    "HUM-04-p0055-c02": "concept mapping is null; left unresolved",
+    "HUM-04-p0055-c03": "concept mapping is null; left unresolved"
+  },
+  "last_claim_id": "HUM-04-p0054-c01",
+  "flagged_scan_vs_original_thai": {
+    "HUM-03-p0041-c02": "The audit quote's ellipsis is filled in. The scan is skewed; lines were checked against OCR line boxes."
+  },
+  "hash_validation": "verification rows copy claim_sha256/revision from the fresh queue; on re-run, all claims reach scientific_audit_required; the verdict builder stops on any mismatch (none occurred)",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-g3.transcripts.json": "8014e6d494fd1e4d359f551dbe7597625c230aca4b03baa6614e4109a3aee526",
+    "08_Tools/factual-audit-claude-batch2-g3.scan-checked.json": "51bfbae9ee2e3280841f0cd240e14b1be722348f0169981f4440f9c2c9d55dd8",
+    "08_Tools/factual-audit-claude-batch2-g3-queue.json": "7d23331d91010b16cf90c1d5211296ada3c993f890352aaf4dfd46f0306fb18b",
+    "08_Tools/factual-audit-claude-batch2-g3.verifications.json": "f39e19d9065df5d16029287ea4a4e63e64b31799b543ac4410f98c1af5dabb4b",
+    "08_Tools/factual-audit-claude-batch2-g3.verdicts.json": "30b8c56fdfb403c7938633a5bd3ad0418deec330102f55d186aa4d92ca1454fa",
+    "08_Tools/factual-audit-claude-batch2-g3-dryrun.json": "191460ed55af0061ad3209c60177fd715a5cd8cdd8022408f4f770a0ee092cbb"
+  },
+  "validation": {
+    "with_verdicts_dry_run": "exit 0; claim rows remaining 0"
+  },
+  "script": "08_Tools/factual-audit-claude-batch2-build.py"
+}

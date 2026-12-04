@@ -1,0 +1,1819 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0041-c02",
+        "english_gloss": "Approximately 70% of sub-Saharan Africa’s urban population lives in slums, and most of the world’s slum population is in Africa.",
+        "evidence": [
+          {
+            "locator": "Target 11.1, regional shares and totals",
+            "support": "Gives regional prevalence in 2020 and 2022 and regional population counts in 2022.",
+            "title": "UN Statistics Division, Sustainable Development Goals Report 2024",
+            "url": "https://unstats.un.org/sdgs/report/2024/Goal-11"
+          }
+        ],
+        "finding": "The UN SDG series estimates the sub-Saharan share at 50.2% in 2020 and 53.6% in 2022. Eastern and South-Eastern Asia and Central and Southern Asia together accounted for 696 million of the 1.12 billion global slum population in 2022, compared with 265 million for sub-Saharan Africa. The regional prevalence and the absolute regional counts answer different questions.",
+        "issue_types": [
+          "outdated_figure",
+          "factual_error"
+        ],
+        "locator": "Section on slums, sub-Saharan Africa percentage and global geographic conclusion",
+        "ocr_note": null,
+        "original_thai": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 … ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+        "page_id": "HUM-03-p0041",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 41,
+        "printed_page": 219,
+        "region_ids": [
+          "HUM-03-p0041-r066"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0041/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ปี 2022 ชาวเมืองในแอฟริกาตอนใต้ของทะเลทรายซาฮาราประมาณร้อยละ 53.6 อยู่ในชุมชนแออัดหรือการตั้งถิ่นฐานนอกระบบ ส่วนจำนวนผู้อยู่อาศัยรวมกันในเอเชียตะวันออกและเอเชียตะวันออกเฉียงใต้ กับเอเชียกลางและเอเชียใต้ คิดเป็นมากกว่าครึ่งของจำนวนทั่วโลก",
+        "uncertainty": "High confidence for the dated SDG series. The original 70% figure lacks a date and may reflect older data or scope.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "640140d900dd812028f35e33728794d451ec7936060304b065cc82e149a97c07",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "dfa46b4c9951ac8f4a617c09d507e785eb42dc47c0ce1f8ef4ebea5c2fa3f1ce",
+        "record": {
+          "claim_id": "HUM-03-p0041-c02",
+          "page_id": "HUM-03-p0041",
+          "source_id": "HUM-V03",
+          "pdf_page": 41,
+          "printed_page": 219,
+          "locator": "Section on slums, sub-Saharan Africa percentage and global geographic conclusion",
+          "region_ids": [
+            "HUM-03-p0041-r066"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0041/scan.png",
+          "previous_staged_quote": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 … ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+          "scan_excerpt": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 ภาพที่ 5.16 และ ภาพที่ 5.17 แสดงข้อมูลเปรียบเทียบจำนวนประชากรที่อาศัยอยู่ในประเทศต่าง ๆ และการกระจายของชาวเมืองที่อาศัยอยู่ในสลัมในประเทศต่าง ๆ ตามลำดับ ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+          "quote_update_required": true,
+          "original_thai": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 … ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The audit quote's ellipsis is filled in. The scan is skewed; lines were checked against OCR line boxes.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Target 11.1, regional shares and totals",
+              "support": "Gives regional prevalence in 2020 and 2022 and regional population counts in 2022.",
+              "title": "UN Statistics Division, Sustainable Development Goals Report 2024",
+              "url": "https://unstats.un.org/sdgs/report/2024/Goal-11"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0041-c02",
+    "locator": "Section on slums, sub-Saharan Africa percentage and global geographic conclusion",
+    "page_id": "HUM-03-p0041",
+    "pdf_page": 41,
+    "printed_page": 219,
+    "quote": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 ภาพที่ 5.16 และ ภาพที่ 5.17 แสดงข้อมูลเปรียบเทียบจำนวนประชากรที่อาศัยอยู่ในประเทศต่าง ๆ และการกระจายของชาวเมืองที่อาศัยอยู่ในสลัมในประเทศต่าง ๆ ตามลำดับ ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+    "source_id": "HUM-V03",
+    "statement": "Approximately 70% of sub-Saharan Africa’s urban population lives in slums, and most of the world’s slum population is in Africa.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0047-c01",
+        "english_gloss": "The passage characterizes gentrification through renovation and restoration of inner-city housing.",
+        "evidence": [
+          {
+            "locator": "Research definition",
+            "support": "Defines the process through income and demographic change, rising costs and physical reinvestment.",
+            "title": "University of Texas at Austin, Uprooted Project",
+            "url": "https://sites.utexas.edu/gentrificationproject/understanding-gentrification-and-displacement/"
+          }
+        ],
+        "finding": "Physical reinvestment is one part of gentrification. Neighborhood socioeconomic change, rising housing costs and displacement pressure distinguish it from ordinary building restoration. Displacement can occur in different forms.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Paragraph on urban renewal after the reference to Figure 5.23",
+        "ocr_note": null,
+        "original_thai": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+        "page_id": "HUM-03-p0047",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 47,
+        "printed_page": 225,
+        "region_ids": [
+          "HUM-03-p0047-r063"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0047/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "การเปลี่ยนแปลงย่านที่เรียกว่า gentrification มักเกี่ยวข้องกับการลงทุนปรับปรุงพื้นที่ การเข้ามาของผู้มีรายได้สูงขึ้น และค่าที่อยู่อาศัยที่เพิ่มขึ้น ซึ่งอาจกดดันให้ผู้อยู่อาศัยเดิมต้องย้ายออก",
+        "uncertainty": "High confidence in the distinction. This entry checks the definition, independently of the Baltimore example.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "d5f55b002534e281b11a1ca16856ed236bdde9ee0bdbf1d03716f65cd9e1a5f9",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "2c7ed5d4e377b907acfc4197fcfdb389f7478c437fad8f5a8ed875e8449d22e2",
+        "record": {
+          "claim_id": "HUM-03-p0047-c01",
+          "page_id": "HUM-03-p0047",
+          "source_id": "HUM-V03",
+          "pdf_page": 47,
+          "printed_page": 225,
+          "locator": "Paragraph on urban renewal after the reference to Figure 5.23",
+          "region_ids": [
+            "HUM-03-p0047-r063"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0047/scan.png",
+          "previous_staged_quote": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+          "scan_excerpt": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+          "quote_update_required": false,
+          "original_thai": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "The scan is skewed; read line by line.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Research definition",
+              "support": "Defines the process through income and demographic change, rising costs and physical reinvestment.",
+              "title": "University of Texas at Austin, Uprooted Project",
+              "url": "https://sites.utexas.edu/gentrificationproject/understanding-gentrification-and-displacement/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0047-c01",
+    "locator": "Paragraph on urban renewal after the reference to Figure 5.23",
+    "page_id": "HUM-03-p0047",
+    "pdf_page": 47,
+    "printed_page": 225,
+    "quote": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+    "source_id": "HUM-V03",
+    "statement": "The passage characterizes gentrification through renovation and restoration of inner-city housing.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0068-c01",
+        "english_gloss": "The figure dates world tourist travel mode shares to 2019; the prose gives 2018.",
+        "evidence": [
+          {
+            "locator": "International tourist arrivals by mode of transport, 2017",
+            "support": "Displays the same 57/37/4/2 split with the correct year.",
+            "title": "ICAO, Aviation Benefits Report 2019",
+            "url": "https://www.icao.int/sites/default/files/sp-files/sustainability/Documents/AVIATION-BENEFITS-2019-web.pdf#page=21"
+          },
+          {
+            "locator": "2018 mode share",
+            "support": "Confirms 58% by air in 2018.",
+            "title": "UNWTO, tourism highlights launch",
+            "url": "https://www.untourism.int/global/press-release/2019-08-29/tourism-enjoys-continued-growth-generating-usd-5-billion-day"
+          }
+        ],
+        "finding": "The figure’s 57% air, 37% road, 4% water and 2% rail exactly match UNWTO’s 2017 international tourist-arrival split. The report year 2018 is the publication year of the matching edition; the later 2019 edition gives 58% air for 2018.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 6.6 caption and immediately preceding paragraph",
+        "ocr_note": null,
+        "original_thai": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+        "page_id": "HUM-03-p0068",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 68,
+        "printed_page": 246,
+        "region_ids": [
+          "HUM-03-p0068-r008",
+          "HUM-03-p0068-r019",
+          "HUM-03-p0068-r022"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0068/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพที่ 6.6 สัดส่วนการเดินทางเข้ามาของนักท่องเที่ยวระหว่างประเทศ จำแนกตามรูปแบบการเดินทาง ค.ศ. 2017: อากาศร้อยละ 57 ถนนร้อยละ 37 ทางน้ำร้อยละ 4 และรถไฟร้อยละ 2",
+        "uncertainty": "High confidence in the four-value match and data year.",
+        "verdict": "correct"
+      },
+      "record_sha256": "887966a0fe6f84453cd5ee18b2c262c1ff63b98dbc5cc0eef2999f474fb3869f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "25195cb6a56ef79ab0643dcca3bdd0d13092262bd32c24b4d517c3a16ee640f6",
+        "record": {
+          "claim_id": "HUM-03-p0068-c01",
+          "page_id": "HUM-03-p0068",
+          "source_id": "HUM-V03",
+          "pdf_page": 68,
+          "printed_page": 246,
+          "locator": "Figure 6.6 caption and immediately preceding paragraph",
+          "region_ids": [
+            "HUM-03-p0068-r008",
+            "HUM-03-p0068-r019",
+            "HUM-03-p0068-r022"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0068/scan.png",
+          "previous_staged_quote": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+          "scan_excerpt": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "International tourist arrivals by mode of transport, 2017",
+              "support": "Displays the same 57/37/4/2 split with the correct year.",
+              "title": "ICAO, Aviation Benefits Report 2019",
+              "url": "https://www.icao.int/sites/default/files/sp-files/sustainability/Documents/AVIATION-BENEFITS-2019-web.pdf#page=21"
+            },
+            {
+              "locator": "2018 mode share",
+              "support": "Confirms 58% by air in 2018.",
+              "title": "UNWTO, tourism highlights launch",
+              "url": "https://www.untourism.int/global/press-release/2019-08-29/tourism-enjoys-continued-growth-generating-usd-5-billion-day"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000046",
+            "label": "Tourism geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0068-c01",
+    "locator": "Figure 6.6 caption and immediately preceding paragraph",
+    "page_id": "HUM-03-p0068",
+    "pdf_page": 68,
+    "printed_page": 246,
+    "quote": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+    "source_id": "HUM-V03",
+    "statement": "The figure dates world tourist travel mode shares to 2019; the prose gives 2018.",
+    "subject": {
+      "id": "G000046",
+      "label": "Tourism geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0069-c01",
+        "english_gloss": "The historical UNWTO forecast projects 1.4 billion international tourist arrivals in 2020 and 1.8 billion in 2030.",
+        "evidence": [
+          {
+            "locator": "2018 estimate",
+            "support": "Confirms 1.4 billion arrivals and the old 2020 forecast.",
+            "title": "UN Tourism, International Tourist Arrivals Reach 1.4 Billion Two Years Ahead of Forecasts",
+            "url": "https://www.untourism.int/global/press-release/2019-01-21/international-tourist-arrivals-reach-14-billion-two-years-ahead-forecasts"
+          },
+          {
+            "locator": "2020 tourism outcome",
+            "support": "Reports a 72% drop.",
+            "title": "UN Tourism, Impact assessment of the COVID-19 outbreak",
+            "url": "https://www.untourism.int/impact-assessment-of-the-covid-19-outbreak-on-international-tourism"
+          }
+        ],
+        "finding": "The 1.4 billion figure was a forecast and was reached in 2018. In 2020, COVID-19 reduced international arrivals by around 72% against 2019, or about 1.1 billion fewer trips. Keep the 2030 value labelled as the earlier projection if preserving the graphic. Arrivals count trips, so the same person may be counted repeatedly.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Paragraph immediately above Figure 6.8 and chart projection band",
+        "ocr_note": null,
+        "original_thai": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+        "page_id": "HUM-03-p0069",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 69,
+        "printed_page": 247,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0069/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "กราฟแสดงประมาณการเดิมของ UNWTO สำหรับปี 2020 และ 2030 ในทางสถิติ จำนวนการเดินทางเข้ามาของนักท่องเที่ยวระหว่างประเทศแตะ 1.4 พันล้านครั้งในปี 2018 แต่ในปี 2020 ลดลงราวร้อยละ 72 จากปี 2019 เนื่องจากโควิด-19",
+        "uncertainty": "High confidence for 2018 and the relative 2020 decline. UN Tourism may revise aggregate counts.",
+        "verdict": "update"
+      },
+      "record_sha256": "c20fe15492e889a8eb04dd45c69d58864ec0e72daa7e2f742e21336027a1fe21",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "87f3d557c12c759e4bdf4ec56f59d39ff5e853239dea17eb806f5dd369d791bc",
+        "record": {
+          "claim_id": "HUM-03-p0069-c01",
+          "page_id": "HUM-03-p0069",
+          "source_id": "HUM-V03",
+          "pdf_page": 69,
+          "printed_page": 247,
+          "locator": "Paragraph immediately above Figure 6.8 and chart projection band",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0069/scan.png",
+          "previous_staged_quote": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+          "scan_excerpt": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+          "quote_update_required": false,
+          "original_thai": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "2018 estimate",
+              "support": "Confirms 1.4 billion arrivals and the old 2020 forecast.",
+              "title": "UN Tourism, International Tourist Arrivals Reach 1.4 Billion Two Years Ahead of Forecasts",
+              "url": "https://www.untourism.int/global/press-release/2019-01-21/international-tourist-arrivals-reach-14-billion-two-years-ahead-forecasts"
+            },
+            {
+              "locator": "2020 tourism outcome",
+              "support": "Reports a 72% drop.",
+              "title": "UN Tourism, Impact assessment of the COVID-19 outbreak",
+              "url": "https://www.untourism.int/impact-assessment-of-the-covid-19-outbreak-on-international-tourism"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000046",
+            "label": "Tourism geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0069-c01",
+    "locator": "Paragraph immediately above Figure 6.8 and chart projection band",
+    "page_id": "HUM-03-p0069",
+    "pdf_page": 69,
+    "printed_page": 247,
+    "quote": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+    "source_id": "HUM-V03",
+    "statement": "The historical UNWTO forecast projects 1.4 billion international tourist arrivals in 2020 and 1.8 billion in 2030.",
+    "subject": {
+      "id": "G000046",
+      "label": "Tourism geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0070-c01",
+        "english_gloss": "Europe’s 2018 tourism receipts were 39.3% or US$483 billion, alongside the paragraph’s US$1,451 billion world total.",
+        "evidence": [
+          {
+            "locator": "International Tourist Arrivals and Tourism Receipts by (Sub)region",
+            "support": "Identifies the official edition covering 2018.",
+            "title": "UNWTO, International Tourism Highlights 2019",
+            "url": "https://www.untourism.int/publication/international-tourism-highlights-2019-edition"
+          },
+          {
+            "locator": "Regional table, US$ and euro columns",
+            "support": "Shows 570.5 versus 483.0 for Europe and corresponding currency pairs for the other regions.",
+            "title": "UNWTO 2019 tourism highlights, report copy hosted by Silesian University",
+            "url": "https://is.slu.cz/el/opf/zima2021/CVABACTA/um/Tourism_UNWTO_2019.pdf#page=17"
+          }
+        ],
+        "finding": "The regional amounts 483, 368.7 and 282.5 are billions of euros. The corresponding US dollar values are 570.5, 435.5 and 333.6 billion for Europe, Asia-Pacific and the Americas. The percentage shares are consistent. The prose also says Table 6.2 extends through 2018, while the reproduced table ends with provisional 2017.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Paragraph preceding Table 6.2, 2018 tourism receipts",
+        "ocr_note": null,
+        "original_thai": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+        "page_id": "HUM-03-p0070",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 70,
+        "printed_page": 248,
+        "region_ids": [
+          "HUM-03-p0070-r008",
+          "HUM-03-p0070-r009"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0070/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ปี ค.ศ. 2018 รายรับจากการท่องเที่ยวระหว่างประเทศทั่วโลกอยู่ที่ประมาณ 1,451 พันล้านดอลลาร์สหรัฐ โดยยุโรปอยู่ที่ 570.5 พันล้าน (ร้อยละ 39.3) เอเชียและแปซิฟิก 435.5 พันล้าน (ร้อยละ 30.0) และทวีปอเมริกา 333.6 พันล้าน (ร้อยละ 23.0)",
+        "uncertainty": "High confidence for the 2019 edition’s currency columns and scope.",
+        "verdict": "correct"
+      },
+      "record_sha256": "d38fd847c4013502d73fb72a8f1be304a46b411eb69bb418fd95423a3dadddcd",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6c18c210334aabb4e65ebc6a3d7d5b948a2bab769ab23198793dc813028b03ef",
+        "record": {
+          "claim_id": "HUM-03-p0070-c01",
+          "page_id": "HUM-03-p0070",
+          "source_id": "HUM-V03",
+          "pdf_page": 70,
+          "printed_page": 248,
+          "locator": "Paragraph preceding Table 6.2, 2018 tourism receipts",
+          "region_ids": [
+            "HUM-03-p0070-r008",
+            "HUM-03-p0070-r009"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0070/scan.png",
+          "previous_staged_quote": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+          "scan_excerpt": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+          "quote_update_required": false,
+          "original_thai": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "International Tourist Arrivals and Tourism Receipts by (Sub)region",
+              "support": "Identifies the official edition covering 2018.",
+              "title": "UNWTO, International Tourism Highlights 2019",
+              "url": "https://www.untourism.int/publication/international-tourism-highlights-2019-edition"
+            },
+            {
+              "locator": "Regional table, US$ and euro columns",
+              "support": "Shows 570.5 versus 483.0 for Europe and corresponding currency pairs for the other regions.",
+              "title": "UNWTO 2019 tourism highlights, report copy hosted by Silesian University",
+              "url": "https://is.slu.cz/el/opf/zima2021/CVABACTA/um/Tourism_UNWTO_2019.pdf#page=17"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000046",
+            "label": "Tourism geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0070-c01",
+    "locator": "Paragraph preceding Table 6.2, 2018 tourism receipts",
+    "page_id": "HUM-03-p0070",
+    "pdf_page": 70,
+    "printed_page": 248,
+    "quote": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+    "source_id": "HUM-V03",
+    "statement": "Europe’s 2018 tourism receipts were 39.3% or US$483 billion, alongside the paragraph’s US$1,451 billion world total.",
+    "subject": {
+      "id": "G000046",
+      "label": "Tourism geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0070-c02",
+        "english_gloss": "Table 6.2 gives regional international tourist-arrival growth through 2018.",
+        "evidence": [
+          {
+            "locator": "Report scope",
+            "support": "Identifies the later 2018 edition of data for readers wanting a 2018 comparison.",
+            "title": "UNWTO, International Tourism Highlights 2019",
+            "url": "https://www.untourism.int/publication/international-tourism-highlights-2019-edition"
+          }
+        ],
+        "finding": "The reproduced table’s last year is 2017, marked provisional; the Thai table title itself reads 1995–2017. The 2019 UNWTO edition provides a different table containing 2018 arrivals and receipts.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Opening paragraph and title/data headers of Table 6.2",
+        "ocr_note": null,
+        "original_thai": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+        "page_id": "HUM-03-p0070",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 70,
+        "printed_page": 248,
+        "region_ids": [
+          "HUM-03-p0070-r001"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0070/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตารางที่ 6.2 แสดงข้อมูลระหว่าง ค.ศ. 1995–2017 โดยข้อมูลปี 2017 เป็นข้อมูลเบื้องต้น",
+        "uncertainty": "High confidence in the printed year range.",
+        "verdict": "correct"
+      },
+      "record_sha256": "0407023c4f0ee9d4f1b93b33c00ddd5421d18531f158de7d14bc693e5ff69c87",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6c18c210334aabb4e65ebc6a3d7d5b948a2bab769ab23198793dc813028b03ef",
+        "record": {
+          "claim_id": "HUM-03-p0070-c02",
+          "page_id": "HUM-03-p0070",
+          "source_id": "HUM-V03",
+          "pdf_page": 70,
+          "printed_page": 248,
+          "locator": "Opening paragraph and title/data headers of Table 6.2",
+          "region_ids": [
+            "HUM-03-p0070-r001"
+          ],
+          "scan_path": "batch/300dpi/HUM-03-p0070/scan.png",
+          "previous_staged_quote": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+          "scan_excerpt": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+          "quote_update_required": false,
+          "original_thai": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Report scope",
+              "support": "Identifies the later 2018 edition of data for readers wanting a 2018 comparison.",
+              "title": "UNWTO, International Tourism Highlights 2019",
+              "url": "https://www.untourism.int/publication/international-tourism-highlights-2019-edition"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000046",
+            "label": "Tourism geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-03-p0070-c02",
+    "locator": "Opening paragraph and title/data headers of Table 6.2",
+    "page_id": "HUM-03-p0070",
+    "pdf_page": 70,
+    "printed_page": 248,
+    "quote": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+    "source_id": "HUM-V03",
+    "statement": "Table 6.2 gives regional international tourist-arrival growth through 2018.",
+    "subject": {
+      "id": "G000046",
+      "label": "Tourism geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0023-c01",
+        "english_gloss": "The seed drill is attributed to a person whose name is printed as Jetro Tull.",
+        "evidence": [
+          {
+            "locator": "Collection catalogue",
+            "support": "Identifies Jethro Tull and his design.",
+            "title": "Science Museum Group, seed drill model",
+            "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077"
+          }
+        ],
+        "finding": "Museum collection records spell the inventor’s name Jethro Tull. They identify the drill design with him around 1701.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Paragraph introducing Figure 7.4",
+        "ocr_note": null,
+        "original_thai": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+        "page_id": "HUM-04-p0023",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 23,
+        "printed_page": 281,
+        "region_ids": [
+          "HUM-04-p0023-r111"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0023/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "เครื่องหยอดเมล็ดแบบที่เจโทร ทัลล์ (Jethro Tull) พัฒนาขึ้นราว ค.ศ. 1701",
+        "uncertainty": "High confidence in spelling and approximate date. Global priority of seed-drill inventions was outside this check.",
+        "verdict": "correct"
+      },
+      "record_sha256": "1277fc60c03ce80eb180ba11b4432933e56d419b53b9e2d9e3477836e158ddec",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "2716752523cfd222f5ffd4d5bce2046044789b21f1961e9a1e49fcead92e5f11",
+        "record": {
+          "claim_id": "HUM-04-p0023-c01",
+          "page_id": "HUM-04-p0023",
+          "source_id": "HUM-V04",
+          "pdf_page": 23,
+          "printed_page": 281,
+          "locator": "Paragraph introducing Figure 7.4",
+          "region_ids": [
+            "HUM-04-p0023-r111"
+          ],
+          "scan_path": "batch/300dpi/HUM-04-p0023/scan.png",
+          "previous_staged_quote": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+          "scan_excerpt": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+          "quote_update_required": false,
+          "original_thai": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Collection catalogue",
+              "support": "Identifies Jethro Tull and his design.",
+              "title": "Science Museum Group, seed drill model",
+              "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0023-c01",
+    "locator": "Paragraph introducing Figure 7.4",
+    "page_id": "HUM-04-p0023",
+    "pdf_page": 23,
+    "printed_page": 281,
+    "quote": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+    "source_id": "HUM-V04",
+    "statement": "The seed drill is attributed to a person whose name is printed as Jetro Tull.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0032-c01",
+        "english_gloss": "Western Europe and North America made about 150 million and 105 million kilograms of milk, or 22% and 15% of the 2015 world total.",
+        "evidence": [
+          {
+            "locator": "Figure 1, Milk production by region",
+            "support": "Shows scale in millions of tonnes, not kilograms.",
+            "title": "FAO, Climate change and the global dairy cattle sector",
+            "url": "https://www.fao.org/4/ca2929en/ca2929en.pdf#page=17"
+          },
+          {
+            "locator": "Trends in milk production and production efficiency",
+            "support": "Confirms the 22% and 15% shares of the dairy cattle sector.",
+            "title": "FAO, Global dairy cattle sector",
+            "url": "https://www.fao.org/4/ca2929en/ca2929en.pdf#page=16"
+          }
+        ],
+        "finding": "The scale is millions of tonnes, not millions of kilograms. The matching FAO source’s text confirms the 22% and 15% shares of dairy cattle production; the chart indicates roughly 147 and 102 million tonnes for Western Europe and North America.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Commercial dairying, last paragraph above the bottom margin",
+        "ocr_note": null,
+        "original_thai": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+        "page_id": "HUM-04-p0032",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 32,
+        "printed_page": 290,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-04-p0032/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ปี ค.ศ. 2015 ยุโรปตะวันตกและอเมริกาเหนือผลิตนมโคประมาณ 147 ล้านตันและ 102 ล้านตัน ตามลำดับ คิดเป็นราวร้อยละ 22 และ 15 ของผลผลิตนมโคในชุดข้อมูลนี้",
+        "uncertainty": "High confidence on the unit and regional shares. Values read from the graph are approximate.",
+        "verdict": "correct"
+      },
+      "record_sha256": "35c0d22b23bbc3cd4f9c3784ac80a7b92e577cdd48f934369ee02e4f4030f276",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "99beaa2068a1d8107153900cc45f6f16690238298755a8d77f6820cf81510447",
+        "record": {
+          "claim_id": "HUM-04-p0032-c01",
+          "page_id": "HUM-04-p0032",
+          "source_id": "HUM-V04",
+          "pdf_page": 32,
+          "printed_page": 290,
+          "locator": "Commercial dairying, last paragraph above the bottom margin",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0032/scan.png",
+          "previous_staged_quote": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+          "scan_excerpt": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+          "quote_update_required": false,
+          "original_thai": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Figure 1, Milk production by region",
+              "support": "Shows scale in millions of tonnes, not kilograms.",
+              "title": "FAO, Climate change and the global dairy cattle sector",
+              "url": "https://www.fao.org/4/ca2929en/ca2929en.pdf#page=17"
+            },
+            {
+              "locator": "Trends in milk production and production efficiency",
+              "support": "Confirms the 22% and 15% shares of the dairy cattle sector.",
+              "title": "FAO, Global dairy cattle sector",
+              "url": "https://www.fao.org/4/ca2929en/ca2929en.pdf#page=16"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0032-c01",
+    "locator": "Commercial dairying, last paragraph above the bottom margin",
+    "page_id": "HUM-04-p0032",
+    "pdf_page": 32,
+    "printed_page": 290,
+    "quote": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+    "source_id": "HUM-V04",
+    "statement": "Western Europe and North America made about 150 million and 105 million kilograms of milk, or 22% and 15% of the 2015 world total.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0039-c01",
+        "english_gloss": "Figure 7.23. Major world producers of vegetables and fruit, 2015. The source panel dates the data to 2012–13.",
+        "evidence": [
+          {
+            "locator": "Printed p. 34, tables 7.1–7.2, especially the World row of 7.2",
+            "support": "Both tables are headed 2012–13. Table 7.2 gives 1,159,179 thousand metric tonnes and 19.7 metric tonnes per hectare for the world.",
+            "title": "Government of India, Ministry of Agriculture, Hand Book on Horticulture Statistics 2014",
+            "url": "https://www.nhb.gov.in/statistics/Publication/handbook2014_0.pdf#page=48"
+          }
+        ],
+        "finding": "The caption assigns the wrong data period. Both series in the cited handbook are headed 2012–13. The World vegetable row in the scan reads 11,59,179 in thousands of metric tonnes (1,159,179,000 tonnes) and 19.7 tonnes per hectare, matching the handbook.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 7.23 caption beneath infographic and source note at lower right",
+        "ocr_note": "Both OCR outputs retain 2015 in the caption. In the source panel Tesseract corrupts the date separator. The scan and official tables establish the discrepancy.",
+        "original_thai": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+        "page_id": "HUM-04-p0039",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 39,
+        "printed_page": 297,
+        "region_ids": [
+          "HUM-04-p0039-r097",
+          "HUM-04-p0039-r099",
+          "HUM-04-p0039-r104"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0039/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพที่ 7.23 ประเทศผู้ผลิตผักและผลไม้ที่สำคัญของโลก ข้อมูล ค.ศ. 2012–2013",
+        "uncertainty": "High confidence in the data period and World row. The reason the textbook caption says 2015 is unknown. The remaining graphic and accompanying prose were outside this claim check.",
+        "verdict": "correct"
+      },
+      "record_sha256": "5d70be9fd6ddefece5107b01d4a25f26488ef3bea7d50157db44f9030c79eb08",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a9c5d4d4e1193eb628a99b5268688ad7123cf67a729689af218109cd4b409409",
+        "record": {
+          "claim_id": "HUM-04-p0039-c01",
+          "page_id": "HUM-04-p0039",
+          "source_id": "HUM-V04",
+          "pdf_page": 39,
+          "printed_page": 297,
+          "locator": "Figure 7.23 caption beneath infographic and source note at lower right",
+          "region_ids": [
+            "HUM-04-p0039-r097",
+            "HUM-04-p0039-r099",
+            "HUM-04-p0039-r104"
+          ],
+          "scan_path": "batch/300dpi/HUM-04-p0039/scan.png",
+          "previous_staged_quote": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+          "scan_excerpt": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Printed p. 34, tables 7.1–7.2, especially the World row of 7.2",
+              "support": "Both tables are headed 2012–13. Table 7.2 gives 1,159,179 thousand metric tonnes and 19.7 metric tonnes per hectare for the world.",
+              "title": "Government of India, Ministry of Agriculture, Hand Book on Horticulture Statistics 2014",
+              "url": "https://www.nhb.gov.in/statistics/Publication/handbook2014_0.pdf#page=48"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0039-c01",
+    "locator": "Figure 7.23 caption beneath infographic and source note at lower right",
+    "page_id": "HUM-04-p0039",
+    "pdf_page": 39,
+    "printed_page": 297,
+    "quote": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+    "source_id": "HUM-V04",
+    "statement": "Figure 7.23. Major world producers of vegetables and fruit, 2015. The source panel dates the data to 2012–13.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0040-c01",
+        "english_gloss": "East and Southeast Asia led 2010 livestock output at roughly 14 million tonnes.",
+        "evidence": [
+          {
+            "locator": "Reproduced FAO GLEAM 2.0 map",
+            "support": "Independently preserves the same values, unit and regional groupings.",
+            "title": "WFP, Climate Change in Southern Africa",
+            "url": "https://executiveboard.wfp.org/es/document_download/WFP-0000129015#page=21"
+          },
+          {
+            "locator": "Model description",
+            "support": "Explains the model’s livestock production scope.",
+            "title": "FAO GLEAM model",
+            "url": "https://www.fao.org/family-farming/detail/en/c/1542535/"
+          }
+        ],
+        "finding": "The FAO GLEAM 2.0 graphic gives 19.4 million tonnes of protein for East and Southeast Asia. South Asia is 9.7, Western Europe 10.4, North America 10.1, and Latin America and the Caribbean 12.2, also inconsistent with the paragraph’s values. The figure measures protein contained in livestock products rather than total livestock product mass.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 2.2 first paragraph and Figure 7.24",
+        "ocr_note": null,
+        "original_thai": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+        "page_id": "HUM-04-p0040",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 40,
+        "printed_page": 298,
+        "region_ids": [
+          "HUM-04-p0040-r006"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0040/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามภาพที่ 7.24 เอเชียตะวันออกและเอเชียตะวันออกเฉียงใต้ผลิตโปรตีนจากปศุสัตว์มากที่สุด ประมาณ 19.4 ล้านตัน รองลงมาคือลาตินอเมริกาและแคริบเบียน 12.2 ล้านตัน ยุโรปตะวันตก 10.4 ล้านตัน อเมริกาเหนือ 10.1 ล้านตัน และเอเชียใต้ 9.7 ล้านตัน",
+        "uncertainty": "High confidence for figures and unit in the original reproduced graphic. The text may have drawn its other values from a different GLEAM version or series.",
+        "verdict": "correct"
+      },
+      "record_sha256": "af64a894fc27b700060ef51540ec25a54957d83f9bfe34b484adc4a8da313c1b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "42f1384872ca83174e9aff0dfa9c94d50638571dfcaa51e7a16701a16682d011",
+        "record": {
+          "claim_id": "HUM-04-p0040-c01",
+          "page_id": "HUM-04-p0040",
+          "source_id": "HUM-V04",
+          "pdf_page": 40,
+          "printed_page": 298,
+          "locator": "Section 2.2 first paragraph and Figure 7.24",
+          "region_ids": [
+            "HUM-04-p0040-r006"
+          ],
+          "scan_path": "batch/300dpi/HUM-04-p0040/scan.png",
+          "previous_staged_quote": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+          "scan_excerpt": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+          "quote_update_required": false,
+          "original_thai": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Reproduced FAO GLEAM 2.0 map",
+              "support": "Independently preserves the same values, unit and regional groupings.",
+              "title": "WFP, Climate Change in Southern Africa",
+              "url": "https://executiveboard.wfp.org/es/document_download/WFP-0000129015#page=21"
+            },
+            {
+              "locator": "Model description",
+              "support": "Explains the model’s livestock production scope.",
+              "title": "FAO GLEAM model",
+              "url": "https://www.fao.org/family-farming/detail/en/c/1542535/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0040-c01",
+    "locator": "Section 2.2 first paragraph and Figure 7.24",
+    "page_id": "HUM-04-p0040",
+    "pdf_page": 40,
+    "printed_page": 298,
+    "quote": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+    "source_id": "HUM-V04",
+    "statement": "East and Southeast Asia led 2010 livestock output at roughly 14 million tonnes.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0040-c02",
+        "english_gloss": "Global meat production was approximately 330 million tonnes in 2007.",
+        "evidence": [
+          {
+            "locator": "2017 world meat output",
+            "support": "Estimates 330 million tonnes in 2017.",
+            "title": "FAO, Meat market archive",
+            "url": "https://www.fao.org/markets-and-trade/publications/meat-archive/2/en"
+          }
+        ],
+        "finding": "FAO Market and Trade reports world meat output around 330 million tonnes in 2017. The textbook’s own Figure 7.25 ends in 2017 with the plotted volume near 330 million tonnes. The prose’s 2007 is inconsistent with that scale and date.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 2.2 final paragraph and Figure 7.25 on next page",
+        "ocr_note": null,
+        "original_thai": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+        "page_id": "HUM-04-p0040",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 40,
+        "printed_page": 298,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-04-p0040/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ผลผลิตเนื้อสัตว์ทั่วโลกอยู่ที่ประมาณ 330 ล้านตันใน ค.ศ. 2017",
+        "uncertainty": "High confidence in the decade correction. Exact tonnage varies by dataset scope and revision.",
+        "verdict": "correct"
+      },
+      "record_sha256": "3ddd3b8621caa91835f9081a719ca798d77c5c26d8668cc6401d135e5face61e",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "42f1384872ca83174e9aff0dfa9c94d50638571dfcaa51e7a16701a16682d011",
+        "record": {
+          "claim_id": "HUM-04-p0040-c02",
+          "page_id": "HUM-04-p0040",
+          "source_id": "HUM-V04",
+          "pdf_page": 40,
+          "printed_page": 298,
+          "locator": "Section 2.2 final paragraph and Figure 7.25 on next page",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0040/scan.png",
+          "previous_staged_quote": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+          "scan_excerpt": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+          "quote_update_required": false,
+          "original_thai": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "2017 world meat output",
+              "support": "Estimates 330 million tonnes in 2017.",
+              "title": "FAO, Meat market archive",
+              "url": "https://www.fao.org/markets-and-trade/publications/meat-archive/2/en"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0040-c02",
+    "locator": "Section 2.2 final paragraph and Figure 7.25 on next page",
+    "page_id": "HUM-04-p0040",
+    "pdf_page": 40,
+    "printed_page": 298,
+    "quote": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+    "source_id": "HUM-V04",
+    "statement": "Global meat production was approximately 330 million tonnes in 2007.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0044-c01",
+        "english_gloss": "More than one billion people worldwide are currently hungry.",
+        "evidence": [
+          {
+            "locator": "Prevalence of undernourishment and number affected",
+            "support": "Provides 2025 totals and differentiates food insecurity indicators.",
+            "title": "FAO, SDG 2 indicators",
+            "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/2.1.1-prevalence-of-undernourishment/sdg-2-indicators-of-hunger-and-severity-of-food-insecurity/"
+          }
+        ],
+        "finding": "For the standard chronic-hunger indicator, the 2026 SOFI report estimates 645 million people, or 7.8%, in 2025. Other measures such as food insecurity and inability to afford a healthy diet use different populations and definitions.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Section 3.2, opening paragraph near the foot of the page",
+        "ocr_note": null,
+        "original_thai": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+        "page_id": "HUM-04-p0044",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 44,
+        "printed_page": 302,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-04-p0044/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "รายงาน SOFI ฉบับปี 2026 ประมาณว่าในปี ค.ศ. 2025 มีประชากรทั่วโลกราว 645 ล้านคน หรือร้อยละ 7.8 เผชิญภาวะขาดสารอาหารเรื้อรังตามตัวชี้วัดความชุกของภาวะขาดสารอาหาร",
+        "uncertainty": "High confidence for the SOFI estimate. The undated textbook claim does not define its metric or base year.",
+        "verdict": "update"
+      },
+      "record_sha256": "c80d2d47dba214a3dda6408b0cc4b24a4f54abba8bc321e0ad7c058c6cab31a4",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "2fe8760996246b25bdf0932c2deddd4740877df01fec1efd7b68fde4b5cb61ea",
+        "record": {
+          "claim_id": "HUM-04-p0044-c01",
+          "page_id": "HUM-04-p0044",
+          "source_id": "HUM-V04",
+          "pdf_page": 44,
+          "printed_page": 302,
+          "locator": "Section 3.2, opening paragraph near the foot of the page",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0044/scan.png",
+          "previous_staged_quote": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+          "scan_excerpt": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+          "quote_update_required": false,
+          "original_thai": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Prevalence of undernourishment and number affected",
+              "support": "Provides 2025 totals and differentiates food insecurity indicators.",
+              "title": "FAO, SDG 2 indicators",
+              "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/2.1.1-prevalence-of-undernourishment/sdg-2-indicators-of-hunger-and-severity-of-food-insecurity/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0044-c01",
+    "locator": "Section 3.2, opening paragraph near the foot of the page",
+    "page_id": "HUM-04-p0044",
+    "pdf_page": 44,
+    "printed_page": 302,
+    "quote": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+    "source_id": "HUM-V04",
+    "statement": "More than one billion people worldwide are currently hungry.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0045-c01",
+        "english_gloss": "The map compares 2014 and 2050 agricultural output and shows output declining in every region.",
+        "evidence": [
+          {
+            "locator": "Map 3.3 and methodology note",
+            "support": "Gives comparison periods, crop count, scenario assumptions and positive and negative changes.",
+            "title": "World Bank, World Development Report 2010",
+            "url": "https://documents1.worldbank.org/curated/en/201001468159913657/pdf/530770WDR02010101Official0Use0Only1.pdf#page=169"
+          },
+          {
+            "locator": "Food production impacts",
+            "support": "Documents regional and crop-specific differences.",
+            "title": "IPCC AR6 WGII, Chapter 5",
+            "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-5/"
+          }
+        ],
+        "finding": "The World Bank original projects changes in yield for 11 crops in 2046–2055 compared with 1996–2005, averaging three emissions scenarios across five climate models and omitting CO₂ fertilization. Some mapped areas show positive yield changes. The variable is yield rather than total agricultural production.",
+        "issue_types": [
+          "factual_error",
+          "oversimplification"
+        ],
+        "locator": "Figure 7.28 caption and paragraph above the map",
+        "ocr_note": null,
+        "original_thai": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+        "page_id": "HUM-04-p0045",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 45,
+        "printed_page": 303,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-04-p0045/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพนี้แสดงแบบจำลองการเปลี่ยนแปลงผลผลิตต่อหน่วยพื้นที่ของพืชหลัก 11 ชนิดในช่วง ค.ศ. 2046–2055 เทียบกับ ค.ศ. 1996–2005 ผลผลิตต่อพื้นที่มีแนวโน้มลดลงในหลายพื้นที่ แต่เพิ่มขึ้นได้ในบางพื้นที่ภายใต้สมมติฐานของแบบจำลอง",
+        "uncertainty": "High confidence for the source baseline and mapped indicator. Percent changes are conditional projections, not observed changes.",
+        "verdict": "correct"
+      },
+      "record_sha256": "6cd31e62fe5d35f97211dae04f9e2a5e51abc4de5c3c27226574bf0e355e9e93",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "868d3f2ae4989ca0282c6f3c3c1776fbe6cc33ada6366f8a79db2c677fd3203f",
+        "record": {
+          "claim_id": "HUM-04-p0045-c01",
+          "page_id": "HUM-04-p0045",
+          "source_id": "HUM-V04",
+          "pdf_page": 45,
+          "printed_page": 303,
+          "locator": "Figure 7.28 caption and paragraph above the map",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0045/scan.png",
+          "previous_staged_quote": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+          "scan_excerpt": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+          "quote_update_required": false,
+          "original_thai": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Not contiguous: the first part is in the prose above the map and the second is in the Figure 7.28 caption below it. Both parts are verified exactly; the audit quote's ellipsis is kept to mark the omitted span (rest of the paragraph and the figure).",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Map 3.3 and methodology note",
+              "support": "Gives comparison periods, crop count, scenario assumptions and positive and negative changes.",
+              "title": "World Bank, World Development Report 2010",
+              "url": "https://documents1.worldbank.org/curated/en/201001468159913657/pdf/530770WDR02010101Official0Use0Only1.pdf#page=169"
+            },
+            {
+              "locator": "Food production impacts",
+              "support": "Documents regional and crop-specific differences.",
+              "title": "IPCC AR6 WGII, Chapter 5",
+              "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-5/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000052",
+            "label": "Climate change"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0045-c01",
+    "locator": "Figure 7.28 caption and paragraph above the map",
+    "page_id": "HUM-04-p0045",
+    "pdf_page": 45,
+    "printed_page": 303,
+    "quote": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+    "source_id": "HUM-V04",
+    "statement": "The map compares 2014 and 2050 agricultural output and shows output declining in every region.",
+    "subject": {
+      "id": "G000052",
+      "label": "Climate change"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0053-c01",
+        "english_gloss": "The caption describes a 2019 hunger ranking.",
+        "evidence": [
+          {
+            "locator": "Map title, legend, and headline",
+            "support": "Dates country prevalence to 2016–2018 and gives 821 million in the map headline.",
+            "title": "World Food Programme, Hunger Map 2019",
+            "url": "https://docs.wfp.org/api/documents/52c3c66390dc436da192ea782a2bdb3d/download/"
+          }
+        ],
+        "finding": "Hunger Map 2019 is the publication title. The countries are shaded with prevalence bands based on their total population over 2016–2018. It is not a rank-ordered list or a map for the 2019 observation year. The 821 million statement is the historical estimate reported on the map.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 7.39 legend and caption",
+        "ocr_note": null,
+        "original_thai": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+        "page_id": "HUM-04-p0053",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 53,
+        "printed_page": 311,
+        "region_ids": [
+          "HUM-04-p0053-r008"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0053/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพที่ 7.39 ความชุกของภาวะขาดสารอาหารของประชากรรายประเทศในช่วง ค.ศ. 2016–2018 ตามแผนที่ Hunger Map ฉบับปี 2019 ของโครงการอาหารโลก",
+        "uncertainty": "High confidence in the printed legend and official source. The map’s dated overall 821 million headline uses the estimate available at publication.",
+        "verdict": "correct"
+      },
+      "record_sha256": "946be77f8e771f0e8bf4d090c6f0fa800641fc402eb23f10dfbbca9aaf89b641",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "234eaecb2cc0914e1e6fa37c2b23980d8a9ea44f0e0231b97d23a823c4a75013",
+        "record": {
+          "claim_id": "HUM-04-p0053-c01",
+          "page_id": "HUM-04-p0053",
+          "source_id": "HUM-V04",
+          "pdf_page": 53,
+          "printed_page": 311,
+          "locator": "Figure 7.39 legend and caption",
+          "region_ids": [
+            "HUM-04-p0053-r008"
+          ],
+          "scan_path": "batch/300dpi/HUM-04-p0053/scan.png",
+          "previous_staged_quote": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+          "scan_excerpt": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+          "quote_update_required": false,
+          "original_thai": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Map title, legend, and headline",
+              "support": "Dates country prevalence to 2016–2018 and gives 821 million in the map headline.",
+              "title": "World Food Programme, Hunger Map 2019",
+              "url": "https://docs.wfp.org/api/documents/52c3c66390dc436da192ea782a2bdb3d/download/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0053-c01",
+    "locator": "Figure 7.39 legend and caption",
+    "page_id": "HUM-04-p0053",
+    "pdf_page": 53,
+    "printed_page": 311,
+    "quote": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+    "source_id": "HUM-V04",
+    "statement": "The caption describes a 2019 hunger ranking.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0053-c02",
+        "english_gloss": "The Global Hunger Index uses population undernourishment, number of underweight children, and under-five mortality.",
+        "evidence": [
+          {
+            "locator": "Appendix A, GHI formula",
+            "support": "Explicitly lists four components and their respective weights.",
+            "title": "2019 Global Hunger Index",
+            "url": "https://www.globalhungerindex.org/pdf/en/2019.pdf#page=52"
+          }
+        ],
+        "finding": "The 2019 methodology already used four indicators: population undernourishment, under-five wasting, under-five stunting, and under-five mortality. Wasting and stunting replaced the older single child-underweight measure. The child components are prevalence shares rather than absolute counts.",
+        "issue_types": [
+          "outdated_terminology",
+          "factual_error"
+        ],
+        "locator": "Yellow information box below Figure 7.39",
+        "ocr_note": null,
+        "original_thai": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+        "page_id": "HUM-04-p0053",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 53,
+        "printed_page": 311,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-04-p0053/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ดัชนีความอดอยากโลก (GHI) ใช้ 4 ตัวชี้วัด ได้แก่ ความชุกของภาวะขาดสารอาหารของประชากร ภาวะผอมในเด็กอายุต่ำกว่าห้าปี ภาวะเตี้ยในเด็กอายุต่ำกว่าห้าปี และการเสียชีวิตก่อนอายุห้าปี",
+        "uncertainty": "High confidence for the methodology in use by the report year, 2019.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "125885e52ee616a54407051e6610263c3c44fd027bd41ba865eed7bee95e125f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "234eaecb2cc0914e1e6fa37c2b23980d8a9ea44f0e0231b97d23a823c4a75013",
+        "record": {
+          "claim_id": "HUM-04-p0053-c02",
+          "page_id": "HUM-04-p0053",
+          "source_id": "HUM-V04",
+          "pdf_page": 53,
+          "printed_page": 311,
+          "locator": "Yellow information box below Figure 7.39",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0053/scan.png",
+          "previous_staged_quote": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+          "scan_excerpt": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+          "quote_update_required": false,
+          "original_thai": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Appendix A, GHI formula",
+              "support": "Explicitly lists four components and their respective weights.",
+              "title": "2019 Global Hunger Index",
+              "url": "https://www.globalhungerindex.org/pdf/en/2019.pdf#page=52"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0053-c02",
+    "locator": "Yellow information box below Figure 7.39",
+    "page_id": "HUM-04-p0053",
+    "pdf_page": 53,
+    "printed_page": 311,
+    "quote": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+    "source_id": "HUM-V04",
+    "statement": "The Global Hunger Index uses population undernourishment, number of underweight children, and under-five mortality.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0054-c01",
+        "english_gloss": "A 2017 example reports that Singapore imports about 90% of its food needs from 170 countries.",
+        "evidence": [
+          {
+            "locator": "Import diversification",
+            "support": "Describes more than 90% from about 170 countries and regions.",
+            "title": "SFA, Levelling up Singapore’s food supply resilience",
+            "url": "https://www.sfa.gov.sg/food-for-thought/article/detail/levelling-up-singapore-s-food-supply-resilience/1000"
+          },
+          {
+            "locator": "Food import sources",
+            "support": "Gives more than 180 possible source countries and regions and over 90% import reliance.",
+            "title": "SFA, Our Singapore Food Story 2",
+            "url": "https://www.sfa.gov.sg/about-us/our-singapore-food-story-2"
+          }
+        ],
+        "finding": "The broad point still holds. An earlier Singapore Food Agency article describes over 90% from about 170 countries and regions. Its more recent food strategy says over 90% and more than 180 countries and regions it can import from. Actual suppliers and permitted source markets may be counted differently.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Food-import paragraph before Figure 7.41",
+        "ocr_note": null,
+        "original_thai": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+        "page_id": "HUM-04-p0054",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 54,
+        "printed_page": 312,
+        "region_ids": [
+          "HUM-04-p0054-r042"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0054/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "สิงคโปร์นำเข้าอาหารมากกว่าร้อยละ 90 และตามข้อมูลของสำนักงานอาหารสิงคโปร์ สามารถนำเข้าอาหารจากกว่า 180 ประเทศและเขตเศรษฐกิจ ควรระบุช่วงเวลาหากเปรียบเทียบกับตัวเลขในอดีต",
+        "uncertainty": "The SFA sources establish the general pattern, an earlier approximate figure, and the more recent number of available source markets. The textbook’s exact 2017 denominator and counting rule were not reproduced.",
+        "verdict": "update"
+      },
+      "record_sha256": "e01dec5f03eb41e99d9b90322b3064873b950a660502853108581472ee625139",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "93260fc39039172b9a3c9ad075af6b88992bf23c9801a5ef73a4480a038ae1d3",
+        "record": {
+          "claim_id": "HUM-04-p0054-c01",
+          "page_id": "HUM-04-p0054",
+          "source_id": "HUM-V04",
+          "pdf_page": 54,
+          "printed_page": 312,
+          "locator": "Food-import paragraph before Figure 7.41",
+          "region_ids": [
+            "HUM-04-p0054-r042"
+          ],
+          "scan_path": "batch/300dpi/HUM-04-p0054/scan.png",
+          "previous_staged_quote": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+          "scan_excerpt": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+          "quote_update_required": false,
+          "original_thai": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Import diversification",
+              "support": "Describes more than 90% from about 170 countries and regions.",
+              "title": "SFA, Levelling up Singapore’s food supply resilience",
+              "url": "https://www.sfa.gov.sg/food-for-thought/article/detail/levelling-up-singapore-s-food-supply-resilience/1000"
+            },
+            {
+              "locator": "Food import sources",
+              "support": "Gives more than 180 possible source countries and regions and over 90% import reliance.",
+              "title": "SFA, Our Singapore Food Story 2",
+              "url": "https://www.sfa.gov.sg/about-us/our-singapore-food-story-2"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000041",
+            "label": "Economic geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0054-c01",
+    "locator": "Food-import paragraph before Figure 7.41",
+    "page_id": "HUM-04-p0054",
+    "pdf_page": 54,
+    "printed_page": 312,
+    "quote": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+    "source_id": "HUM-V04",
+    "statement": "A 2017 example reports that Singapore imports about 90% of its food needs from 170 countries.",
+    "subject": {
+      "id": "G000041",
+      "label": "Economic geography"
+    }
+  }
+]

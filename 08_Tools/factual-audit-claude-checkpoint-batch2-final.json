@@ -1,0 +1,452 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2, scan-check groups 1-8 (issue 3)",
+  "status": "dry_run_validated",
+  "totals": {
+    "claims": 156,
+    "verdicts": 144,
+    "skipped": 12,
+    "audit_verdicts": {
+      "correct": 76,
+      "qualify": 50,
+      "update": 9,
+      "correct_and_update": 9
+    },
+    "quote_changed_by_scan": 23,
+    "ellipsis_kept": 22
+  },
+  "per_group": [
+    {
+      "group": 1,
+      "claims": 20,
+      "verdicts": 19,
+      "audit_verdicts": {
+        "correct": 10,
+        "qualify": 8,
+        "update": 1
+      },
+      "skipped": 1,
+      "flagged": 6,
+      "last_claim_id": "HUM-02-p0027-c02",
+      "dry_run": {
+        "queue_dry_run": "exit 0; claim rows quote_requires_scan_verification 19",
+        "with_verifications": "exit 0; claim rows scientific_audit_required 19",
+        "with_verdicts": "exit 0; claim rows 0 (19 accepted as scientific_findings, validate_findings passed); OCR rows unchanged",
+        "test_atlas_ingest": "Ran 15 tests, OK"
+      }
+    },
+    {
+      "group": 2,
+      "claims": 20,
+      "verdicts": 19,
+      "audit_verdicts": {
+        "qualify": 6,
+        "correct_and_update": 3,
+        "correct": 9,
+        "update": 1
+      },
+      "skipped": 1,
+      "flagged": 6,
+      "last_claim_id": "HUM-03-p0041-c01",
+      "dry_run": "exit 0; claim rows remaining 0"
+    },
+    {
+      "group": 3,
+      "claims": 20,
+      "verdicts": 16,
+      "audit_verdicts": {
+        "correct_and_update": 2,
+        "qualify": 1,
+        "correct": 10,
+        "update": 3
+      },
+      "skipped": 4,
+      "flagged": 1,
+      "last_claim_id": "HUM-04-p0054-c01",
+      "dry_run": "exit 0; claim rows remaining 0"
+    },
+    {
+      "group": 4,
+      "claims": 20,
+      "verdicts": 19,
+      "audit_verdicts": {
+        "correct": 11,
+        "update": 1,
+        "qualify": 6,
+        "correct_and_update": 1
+      },
+      "skipped": 1,
+      "flagged": 5,
+      "last_claim_id": "PHYS-02-p0017-c01",
+      "dry_run": "exit 0; claim rows remaining 0"
+    },
+    {
+      "group": 5,
+      "claims": 20,
+      "verdicts": 19,
+      "audit_verdicts": {
+        "correct": 12,
+        "qualify": 6,
+        "correct_and_update": 1
+      },
+      "skipped": 1,
+      "flagged": 2,
+      "last_claim_id": "PHYS-03-p0039-c02",
+      "dry_run": "exit 0; claim rows remaining 0"
+    },
+    {
+      "group": 6,
+      "claims": 20,
+      "verdicts": 16,
+      "audit_verdicts": {
+        "correct": 12,
+        "qualify": 4
+      },
+      "skipped": 4,
+      "flagged": 0,
+      "last_claim_id": "PHYS-03-p0106-c02",
+      "dry_run": "exit 0; claim rows remaining 0"
+    },
+    {
+      "group": 7,
+      "claims": 20,
+      "verdicts": 20,
+      "audit_verdicts": {
+        "qualify": 8,
+        "correct": 8,
+        "correct_and_update": 2,
+        "update": 2
+      },
+      "skipped": 0,
+      "flagged": 4,
+      "last_claim_id": "TECH-02-p0039-c01",
+      "dry_run": "exit 0; claim rows remaining 0"
+    },
+    {
+      "group": 8,
+      "claims": 16,
+      "verdicts": 16,
+      "audit_verdicts": {
+        "update": 1,
+        "qualify": 11,
+        "correct": 4
+      },
+      "skipped": 0,
+      "flagged": 3,
+      "last_claim_id": "TECH-02-p0101-c02",
+      "dry_run": "exit 0; claim rows remaining 0"
+    }
+  ],
+  "skipped_ids_with_reason": {
+    "HUM-02-p0046-c01": {
+      "group": 1,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "HUM-02-p0046-c02": {
+      "group": 2,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "HUM-04-p0042-c01": {
+      "group": 3,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "HUM-04-p0055-c01": {
+      "group": 3,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "HUM-04-p0055-c02": {
+      "group": 3,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "HUM-04-p0055-c03": {
+      "group": 3,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "PHYS-01-p0018-c01": {
+      "group": 4,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "PHYS-03-p0039-c01": {
+      "group": 5,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "PHYS-03-p0063-c01": {
+      "group": 6,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "PHYS-03-p0063-c02": {
+      "group": 6,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "PHYS-03-p0065-c01": {
+      "group": 6,
+      "reason": "concept mapping is null; left unresolved"
+    },
+    "PHYS-03-p0080-c04": {
+      "group": 6,
+      "reason": "concept mapping is null; left unresolved"
+    }
+  },
+  "discrepancies": {
+    "scan_vs_audit_quote": {
+      "HUM-01-p0052-c01": {
+        "group": 1,
+        "audit_quote": "เรเวนสไตน์ … ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+        "scan_excerpt": "เรเวนสไตน์ (Ernst George Ravenstein) นักภูมิศาสตร์ชาวเยอรมัน ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+        "note": "The audit quote has an ellipsis; the excerpt fills in the omitted printed words. The passage is in the §11.3 prose, not in an attribution under Figure 1.29."
+      },
+      "HUM-01-p0079-c02": {
+        "group": 1,
+        "audit_quote": "กลุ่มฮามิโต … เช่น ภาษาคนเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+        "scan_excerpt": "กลุ่มฮามิโตเป็นภาษาของชนกลุ่มน้อยที่ตั้งถิ่นฐานกระจายอยู่ทางตอนเหนือและทางตะวันออกของทวีปแอฟริกา เช่น ภาษาเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+        "note": "The scan prints 'ภาษาเบอร์เบอร์'; the audit quote reads 'ภาษาคนเบอร์เบอร์' ('คน' is not printed). The audit quote's ellipsis is filled in."
+      },
+      "HUM-02-p0025-c01": {
+        "group": 1,
+        "audit_quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น … ศาสนาซินโตในประเทศญี่ปุ่น",
+        "scan_excerpt": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน ศาสนาซินโตในประเทศญี่ปุ่น",
+        "note": "The audit quote's ellipsis is filled in. Printed 'เช่นศาสนา' has no space. The scan's 'ขงจื๊อ' has mai tri (๊); the audit quote and OCR have mai tho ('ขงจื้อ'). Read at 3x; confidence medium-high."
+      },
+      "HUM-02-p0025-c02": {
+        "group": 1,
+        "audit_quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น ศาสนาขงจื้อ เต๋า ในประเทศจีน",
+        "scan_excerpt": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน",
+        "note": "Printed 'เช่นศาสนา' has no space. The scan's 'ขงจื๊อ' has mai tri (๊); the audit quote has mai tho ('ขงจื้อ'). Read at 3x; confidence medium-high."
+      },
+      "HUM-02-p0027-c01": {
+        "group": 1,
+        "audit_quote": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ. 1840",
+        "scan_excerpt": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ.1840",
+        "note": "Printed 'ค.ศ.1840' has no space; the audit quote has 'ค.ศ. 1840'."
+      },
+      "HUM-02-p0027-c02": {
+        "group": 1,
+        "audit_quote": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+        "scan_excerpt": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+        "note": "The scan prints the doubled 'เข้าเข้าสู่'; the audit quote has 'เข้าสู่'."
+      },
+      "HUM-02-p0067-c01": {
+        "group": 2,
+        "audit_quote": "6,200 stores worldwide, with three new stores opening daily",
+        "scan_excerpt": "6,200 STORES WORLDWIDE, WITH THREE NEW STORES OPENING DAILY",
+        "note": "Printed in capitals inside the infographic; the audit quote uses sentence case."
+      },
+      "HUM-02-p0101-c02": {
+        "group": 2,
+        "audit_quote": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016–2018",
+        "scan_excerpt": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016-2018",
+        "note": "The scan prints a hyphen in '2016-2018'; the audit quote has an en dash (read at 3x)."
+      },
+      "HUM-03-p0004-c04": {
+        "group": 2,
+        "audit_quote": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น … และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+        "scan_excerpt": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น (contiguous areas of densely inhabited districts) และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+        "note": "The audit quote's ellipsis is filled with the printed English gloss."
+      },
+      "HUM-03-p0005-c02": {
+        "group": 2,
+        "audit_quote": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคน … megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+        "scan_excerpt": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคนเช่นเดียวกับ metropolis แต่มีหลายศูนย์กลาง (a polycentric urban area) โดยเมืองเหล่านี้ขยายตัวต่อเนื่องกันจนไม่เห็นพื้นที่ชนบทคั่นกลาง เช่น Ruhr conurbation ประกอบด้วยกลุ่มเมืองอุตสาหกรรมที่มีขนาดใหญ่ที่สุดของประเทศเยอรมนี Randstad conurbation ในประเทศเนเธอร์แลนด์ ประกอบด้วยกลุ่มเมืองใหญ่ 4 เมือง คือ เมืองอัมสเตอร์ดัม (Amsterdam) เมืองรอตเทอร์ดัม (Rotterdam) เดอะ เฮก (The Hague) และเมืองอูเทรกต์ (Utrecht) megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+        "note": "The audit quote's ellipsis spans the rest of the conurbation bullet; filled in with the full printed text across the two bullets. Printed '1 ล้านคนเช่นเดียวกับ' has no space."
+      },
+      "HUM-03-p0008-c02": {
+        "group": 2,
+        "audit_quote": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 … อาศัยอยู่ในชนบท",
+        "scan_excerpt": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในชนบท",
+        "note": "The audit quote's ellipsis is filled in (third bullet, not the pie-chart panel)."
+      },
+      "HUM-03-p0037-c01": {
+        "group": 2,
+        "audit_quote": "สี่แยกที่เข้าถึงได้สะดวกที่สุด (peak land value intersection [PLVI])",
+        "scan_excerpt": "“สี่แยกที่เข้าถึงได้สะดวกที่สุด” (peak land value intersection [PLVI])",
+        "note": "The scan prints curly quotation marks around the Thai term; the audit quote omits them."
+      },
+      "HUM-03-p0041-c02": {
+        "group": 3,
+        "audit_quote": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 … ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+        "scan_excerpt": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 ภาพที่ 5.16 และ ภาพที่ 5.17 แสดงข้อมูลเปรียบเทียบจำนวนประชากรที่อาศัยอยู่ในประเทศต่าง ๆ และการกระจายของชาวเมืองที่อาศัยอยู่ในสลัมในประเทศต่าง ๆ ตามลำดับ ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+        "note": "The audit quote's ellipsis is filled in. The scan is skewed; lines were checked against OCR line boxes."
+      },
+      "PHYS-01-p0031-c01": {
+        "group": 4,
+        "audit_quote": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำ ๆ ของผิวโลก",
+        "scan_excerpt": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำๆ ของผิวโลก",
+        "note": "The scan prints 'ต่ำๆ' with no space before mai yamok (read at 2.5x); the audit quote has 'ต่ำ ๆ'. The scan is skewed."
+      },
+      "PHYS-01-p0044-c01": {
+        "group": 4,
+        "audit_quote": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อย ๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+        "scan_excerpt": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อยๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+        "note": "From the Figure 1.22 caption. The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'."
+      },
+      "PHYS-02-p0005-c01": {
+        "group": 4,
+        "audit_quote": "น้ำใต้ดินหรือน้ำบาดาล … มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+        "scan_excerpt": "น้ำใต้ดินหรือน้ำบาดาล (groundwater หรือ underground water) นับว่าเป็นแหล่งทรัพยากรธรรมชาติที่สำคัญ มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+        "note": "The audit quote's ellipsis is filled in."
+      },
+      "PHYS-02-p0017-c01": {
+        "group": 4,
+        "audit_quote": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อย ๆ จากการละลายมากกว่าการสะสมตัว",
+        "scan_excerpt": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อยๆ จากการละลายมากกว่าการสะสมตัว",
+        "note": "The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'."
+      },
+      "PHYS-02-p0047-c01": {
+        "group": 5,
+        "audit_quote": "พื้นที่ป่าร้อยละ 30–50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10–20 หรือน้อยกว่านั้น",
+        "scan_excerpt": "พื้นที่ป่าร้อยละ 30-50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10-20 หรือน้อยกว่านั้น",
+        "note": "The scan prints hyphens in '30-50' and '10-20'; the audit quote has en dashes (read at 2.5x, compared with the en dash on PHYS-02-p0035)."
+      },
+      "TECH-01-p0095-c01": {
+        "group": 7,
+        "audit_quote": "ระบบ TM 7 แบนด์ … 6) 100.40–12.05",
+        "scan_excerpt": "ระบบ TM 7 แบนด์ … 6) 100.40-12.05",
+        "note": "Table 3.3 cells. The scan prints '100.40-12.05' with a hyphen (read at 2.5x); the audit quote has an en dash. The heading is printed with a trailing colon ('แบนด์:')."
+      },
+      "TECH-01-p0097-c02": {
+        "group": 7,
+        "audit_quote": "500 เมตร (แบนด์ 3–4)",
+        "scan_excerpt": "500 เมตร (แบนด์ 3-4)",
+        "note": "Table 3.4, MODIS column. The scan prints '3-4' with a hyphen, as in the other band ranges of the table; the audit quote has an en dash. This is the middle line of the pixel-size cell (followed by '1 กม. (แบนด์ 8-36)'), not the last."
+      },
+      "TECH-02-p0032-c01": {
+        "group": 7,
+        "audit_quote": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเว็บไซต์นี้ http://www.arcgis.com/explorer/",
+        "scan_excerpt": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเวบไซต์นี้ http://www.arcgis.com/explorer/",
+        "note": "The scan prints 'เวบไซต์' without mai taikhu (read at 2.5x); the audit quote has 'เว็บไซต์'."
+      },
+      "TECH-02-p0036-c03": {
+        "group": 7,
+        "audit_quote": "อยู่ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+        "scan_excerpt": "ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+        "note": "The scan does not print 'อยู่' at the start: the clause reads '... ภาคพื้นดินหลัก ภายใต้การควบคุมของ...'. The audit quote begins 'อยู่ภายใต้'."
+      },
+      "TECH-02-p0077-c01": {
+        "group": 8,
+        "audit_quote": "จึงควรนำค่าเฉลี่ยความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+        "scan_excerpt": "จึงควรนำค่าเฉลี่ยของความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+        "note": "The scan prints 'ค่าเฉลี่ยของความเร็วของการไหล' (read at 2x, and the OCR agrees); the audit quote omits the first 'ของ' ('ค่าเฉลี่ยความเร็วของการไหล')."
+      }
+    },
+    "scan_vs_original_thai_only": {
+      "PHYS-02-p0009-c01": {
+        "group": 4,
+        "reason": "the audit record has no original_thai; the scan matches the audit quote",
+        "note": "Figure 1.40 panel heading, on two lines."
+      },
+      "PHYS-03-p0039-c02": {
+        "group": 5,
+        "reason": "the audit record has no original_thai; the scan matches the audit quote",
+        "note": null
+      },
+      "TECH-02-p0100-c02": {
+        "group": 8,
+        "reason": "the audit record has no original_thai; the scan matches the audit quote",
+        "note": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly."
+      },
+      "TECH-02-p0100-c03": {
+        "group": 8,
+        "reason": "the audit record has no original_thai; the scan matches the audit quote",
+        "note": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly."
+      }
+    },
+    "non_contiguous_ellipsis_kept": {
+      "HUM-04-p0045-c01": "Not contiguous: the first part is in the prose above the map and the second is in the Figure 7.28 caption below it. Both parts are verified exactly; the audit quote's ellipsis is kept to mark the omitted span (rest of the paragraph and the figure).",
+      "PHYS-01-p0020-c01": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries.",
+      "PHYS-01-p0020-c02": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries.",
+      "PHYS-01-p0020-c03": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries.",
+      "PHYS-01-p0039-c01": "Table 1.2 title and cells; each part is checked exactly and the ellipses mark cell boundaries.",
+      "PHYS-02-p0018-c01": "Not contiguous: the two parts are four printed lines apart in the same paragraph. Both are checked exactly, and the audit quote's ellipsis is kept.",
+      "PHYS-02-p0092-c01": "Table 3.2 cells (cloud name, description); each part is checked exactly and the ellipsis marks the cell boundary.",
+      "TECH-01-p0025-c01": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept.",
+      "TECH-01-p0027-c02": "Prose with an omitted span; both parts are checked exactly and the audit quote's ellipsis is kept.",
+      "TECH-01-p0095-c01": "Table 3.3 cells. The scan prints '100.40-12.05' with a hyphen (read at 2.5x); the audit quote has an en dash. The heading is printed with a trailing colon ('แบนด์:').",
+      "TECH-01-p0096-c01": "Table 3.3 cells; each part is checked exactly and the ellipsis marks the cell boundary.",
+      "TECH-01-p0096-c02": "Table 3.3 cells. The multiplication sign was read at 3x and matches the OCR; the glyph could also be a Latin x.",
+      "TECH-01-p0097-c03": "Table 3.4 cells; each part is checked exactly and the ellipsis marks the cell boundary.",
+      "TECH-02-p0039-c01": "Prose with omitted spans; the scan is skewed, so lines were checked against OCR line boxes. Each part is checked exactly and the ellipses are kept.",
+      "TECH-02-p0048-c02": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept.",
+      "TECH-02-p0057-c01": "Prose with an omitted span on a skewed page; both parts are checked exactly and the ellipsis is kept.",
+      "TECH-02-p0058-c01": "Prose with an omitted span; both parts are checked exactly and the ellipsis is kept.",
+      "TECH-02-p0060-c01": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept.",
+      "TECH-02-p0099-c01": "Prose with an omitted span; both parts are checked exactly. The printed typo 'กระการจาย' is in the scan.",
+      "TECH-02-p0100-c01": "Prose with an omitted span on a skewed page; both parts are checked exactly and the ellipsis is kept.",
+      "TECH-02-p0100-c02": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly.",
+      "TECH-02-p0100-c03": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly."
+    }
+  },
+  "hash_validation": "each group: verifications copy claim_sha256/revision from a fresh dry-run queue; every claim reached scientific_audit_required; no hash mismatch and no dry-run error in any group",
+  "tests": "08_Tools/test_atlas_ingest.py: Ran 15 tests, OK (after group 8)",
+  "last_claim_id": "TECH-02-p0101-c02",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-mapping.json": "57bd5c2540111eb0783876994c4f713b63f97526c7ab533eeaa27c9e92c6ad35",
+    "08_Tools/factual-audit-claude-batch2-g1.transcripts.json": "2e5d6053f065b72e1dd5aea899571c922115925ee61f241f22d2304ed502bbcf",
+    "08_Tools/factual-audit-claude-batch2-g1-build.py": "42062b6086b3ba75161320701977e2a4c0107ae491dec9730f189e5678783ad7",
+    "08_Tools/factual-audit-claude-batch2-g1.scan-checked.json": "4dbc91fc1b848004eb0eb75423d90cbdcd00358caa4f34b0301145b35eae4265",
+    "08_Tools/factual-audit-claude-batch2-g1-queue.json": "106430365766658673df7846c5776c849864f0664c6687a530a1ffc96640d1ff",
+    "08_Tools/factual-audit-claude-batch2-g1.verifications.json": "cd3bff1888dcc9b4d8281dec997124efe2f554aa721db94789742d99ab2bf50c",
+    "08_Tools/factual-audit-claude-batch2-g1.verdicts.json": "f7e16f8e8f6a54d576d913f700e320a84bc82ab3c704eff4f5264e641250f972",
+    "08_Tools/factual-audit-claude-batch2-g1-dryrun.json": "333360f1284ecd494a06b2925b76e8fca6898146c63c969ed7ee60da35d721d5",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g1.json": "a17fd03a66c019b79b4760a01043ba2bd1225853d56dc8eb9ea4296a305736a6",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g1-comment.md": "a5e07a8b71ecbed5c1fae9ca58823807bdf191b717419d6d936c4a66d4205bea",
+    "08_Tools/factual-audit-claude-batch2-g2.transcripts.json": "55c10dd77bd836772a59aae66fa3333035ff9f59ce63c7d961d66ad646b4e291",
+    "08_Tools/factual-audit-claude-batch2-g2.scan-checked.json": "3c50e1fc76aefb36c1625591abacd7d2307926d907aba59ee845477d0129dd6e",
+    "08_Tools/factual-audit-claude-batch2-g2-queue.json": "546c71839491300264d00bf784e7b3c7e69dcc80547f46bcb960a00fc778fe80",
+    "08_Tools/factual-audit-claude-batch2-g2.verifications.json": "77281682fb7c4651490ade426c39bcb8b3882f516bb05d1c99185e4cfa998fa8",
+    "08_Tools/factual-audit-claude-batch2-g2.verdicts.json": "f16562fc35205b92f874924b1027cc0b36b57ae14435dd293e7133b7f28dd21b",
+    "08_Tools/factual-audit-claude-batch2-g2-dryrun.json": "0003708c9913f55b08d637434f641bbb9bb3b66f937581855fd6cc8606f67497",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g2.json": "3a7bd23176a5a30a765391ece9d10c3524b3a0e4f90bc6f5dd93a34db70fd72b",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g2-comment.md": "0b1b82f7c43fca611255cd3bc63c5ead80784404d5aca87c2b872af6f12e67b6",
+    "08_Tools/factual-audit-claude-batch2-g3.transcripts.json": "8014e6d494fd1e4d359f551dbe7597625c230aca4b03baa6614e4109a3aee526",
+    "08_Tools/factual-audit-claude-batch2-g3.scan-checked.json": "51bfbae9ee2e3280841f0cd240e14b1be722348f0169981f4440f9c2c9d55dd8",
+    "08_Tools/factual-audit-claude-batch2-g3-queue.json": "7d23331d91010b16cf90c1d5211296ada3c993f890352aaf4dfd46f0306fb18b",
+    "08_Tools/factual-audit-claude-batch2-g3.verifications.json": "f39e19d9065df5d16029287ea4a4e63e64b31799b543ac4410f98c1af5dabb4b",
+    "08_Tools/factual-audit-claude-batch2-g3.verdicts.json": "30b8c56fdfb403c7938633a5bd3ad0418deec330102f55d186aa4d92ca1454fa",
+    "08_Tools/factual-audit-claude-batch2-g3-dryrun.json": "191460ed55af0061ad3209c60177fd715a5cd8cdd8022408f4f770a0ee092cbb",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g3.json": "4ea1021ef6e00f42f78c3ba34375dbeed060392a3a4d47d161fe81bd0e6fdc47",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g3-comment.md": "91b8cf0e9be0bc0547e63b581088a1e632a26e7d00b7e91c83df93ad454f6e2d",
+    "08_Tools/factual-audit-claude-batch2-g4.transcripts.json": "f966e36f05397b786b5a451f746f2a494d03fc3c17d9db02909097016dd28eed",
+    "08_Tools/factual-audit-claude-batch2-g4.scan-checked.json": "9c7e371745c82cda86becdcdc378b1a0c95a9616ba25f64a9cbe3bf575c309d1",
+    "08_Tools/factual-audit-claude-batch2-g4-queue.json": "34b6618ccf357b4419b7b6135683caca8d40222d01218e8694821bbc56ea49a8",
+    "08_Tools/factual-audit-claude-batch2-g4.verifications.json": "a00ac1c4c0431406a8e62ef65c9f14a2c5a40dad93bddb582e0ac426da37b7ee",
+    "08_Tools/factual-audit-claude-batch2-g4.verdicts.json": "0a5aabaa71d967f579046a10054ac9220b48ba5ce80770272bf0f15e55f73677",
+    "08_Tools/factual-audit-claude-batch2-g4-dryrun.json": "5ab76bfb057f052c2447cf0bf59970aa20b3a6e021c955e274d875ba9111d2e4",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g4.json": "edab63ed133baa7170cd757b0712ac730475d94021afd0d8ff2e82a8640e6949",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g4-comment.md": "614fa85922e79d8ca31503a3b36b25213ba285ba20f298db2b4ed5398fe59e62",
+    "08_Tools/factual-audit-claude-batch2-g5.transcripts.json": "e2349afe7ca7c58aa016cd2f174524bff94ea84f43413ddb605e7e2c64006362",
+    "08_Tools/factual-audit-claude-batch2-g5.scan-checked.json": "6f416ee06dc6dc22cc0515cc00af16c6b724ec874f437dde767e57a4d1d4cfe0",
+    "08_Tools/factual-audit-claude-batch2-g5-queue.json": "519bd5f0f1c64bb1cc9d9ddf48f41b0d9f62711aaef1e0d85e1db676b51c9676",
+    "08_Tools/factual-audit-claude-batch2-g5.verifications.json": "56e6c997949f8adf0e8e034051209b7488fe75fb280874bd04edf0ad9242d701",
+    "08_Tools/factual-audit-claude-batch2-g5.verdicts.json": "010a8aaa2e7b019e378c973404c3087e239dab2da07ed5a135b430a092f88fba",
+    "08_Tools/factual-audit-claude-batch2-g5-dryrun.json": "f05743db2c98d7767654c73cd101ecf94f246692c95d7ce3619de3dbc6b7c15b",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g5.json": "f5eb88d28534b0c6e4e9aafebc5b2147b5864a1fcd0ab3915be02f121ed1566b",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g5-comment.md": "7183af224ccde3c095b781bd35caf54c2e115e1cbc52c717ef2d207c1e3b9a5b",
+    "08_Tools/factual-audit-claude-batch2-g6.transcripts.json": "3d7413803ecacd4e3be1c48bacf4802af37d74134fdf412a1dfd661a55cca512",
+    "08_Tools/factual-audit-claude-batch2-g6.scan-checked.json": "1a83d5df4d8d5631118296833b4e068920d2797ebf374c6864c56654611c2b91",
+    "08_Tools/factual-audit-claude-batch2-g6-queue.json": "0490eefa3f8480e42db3512e059166c2e54ec7699616b0dbca12afd0753255d2",
+    "08_Tools/factual-audit-claude-batch2-g6.verifications.json": "d3e90f7a4c5dbff82c5d3d8f94a2565205f480f4c161331ae18ecc16056a202d",
+    "08_Tools/factual-audit-claude-batch2-g6.verdicts.json": "c6f3e09848ddc7759e592810e6414dea4076eff98def07ded428bc6a5837416b",
+    "08_Tools/factual-audit-claude-batch2-g6-dryrun.json": "8aef55712c8eaec4384b42cb9052fb6872d1d94b25e298903bde76f3ae204bf3",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g6.json": "7e0111f2f3dccd304fc4df4295e9ce7a681dcc12c6c8661b841c8f7b6c8154b7",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g6-comment.md": "81aaf5bc1a26e414ce37a80fe024d55ef00e446fe1000f261e45c7d82e5b810e",
+    "08_Tools/factual-audit-claude-batch2-g7.transcripts.json": "427f47369bb7393a624634ca58042d0e371a00d68a11e7ed3656a70b164178be",
+    "08_Tools/factual-audit-claude-batch2-g7.scan-checked.json": "a6c50ee90b0255b7b5b14d6beac35ba77e1b14d27732c486ae330c2c2dc3f25c",
+    "08_Tools/factual-audit-claude-batch2-g7-queue.json": "763dfbc59ffbaf1d826704a22be309db3dc8af06eaffc2df187e5f708ab2970a",
+    "08_Tools/factual-audit-claude-batch2-g7.verifications.json": "9963ea99b7e4e93dcfe9aeef3e70507df84d8e49c6e6484d2e267e71a179b60f",
+    "08_Tools/factual-audit-claude-batch2-g7.verdicts.json": "dec65a8249db647bd0e0104f71b0409b3371b61e7aeb6f96ee70039edb8f6257",
+    "08_Tools/factual-audit-claude-batch2-g7-dryrun.json": "564aac157fc920ea2627eb268602baa4b385b9d04d19b783877a0100c7d57cd3",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g7.json": "171cb3e57c13880b1dab64ec996ed61196722b438779646db41a4a5361578192",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g7-comment.md": "951778039853fe2a6f68ad3fa0e37ab78fbeed443ee20f42c710b52dc41f1ad3",
+    "08_Tools/factual-audit-claude-batch2-g8.transcripts.json": "4c4f2253befb5fd0a5e1e5957344fbb9757cf6a29e850793cf86c107722934c4",
+    "08_Tools/factual-audit-claude-batch2-g8.scan-checked.json": "2802320c6239ca91d4c2f037d609bf0cabf73653ca6c422c7e7d546bb0797a02",
+    "08_Tools/factual-audit-claude-batch2-g8-queue.json": "cf6cb7eef03995918721d0a6ffee8009675ce02b921f9b2ad1b7651e36b9a562",
+    "08_Tools/factual-audit-claude-batch2-g8.verifications.json": "be0a86f72731f2211276d944f8b5aa2981ae8f2f7b3017f1545e50f0f61c16b0",
+    "08_Tools/factual-audit-claude-batch2-g8.verdicts.json": "0b7dd22ddec40b2135f45a2c29562f9b3f16b327d6b967df9f9e6c298b720d69",
+    "08_Tools/factual-audit-claude-batch2-g8-dryrun.json": "102026aa9c9020b0b78c73a403b3804c3659ddda491a3510af11756b53b13235",
+    "08_Tools/factual-audit-claude-checkpoint-batch2-g8.json": "8ee74f0d80084486eb88c9716902eb6ff16ed8424fb507b872b370bfbdbe301e",
+    "08_Tools/factual-audit-claude-issue-3-batch2-g8-comment.md": "13414394f7773bd79415f5bfa0870c9d7d3d1441e5f77f5efd119580a93a1aeb",
+    "08_Tools/factual-audit-claude-batch2-build.py": "cd4b2e1a85adf73acd1de8e9e34f928fd1ff866c16491980718175e056e18c62",
+    "08_Tools/factual-audit-claude-batch2-scan-check-groups.json": "85a8438c3b4fcefbb36b1d90414bc26ce8f4cc7433d09e5f3326773b126a95e5"
+  },
+  "not_done": "no --state import, no snapshot, no Core or website changes; GitHub issue comments not posted (no gh/git or signed-in browser on this machine)"
+}

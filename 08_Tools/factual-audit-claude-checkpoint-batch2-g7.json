@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 7 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 20,
+  "claims_with_verdict": 20,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {
+    "qualify": 8,
+    "correct": 8,
+    "correct_and_update": 2,
+    "update": 2
+  },
+  "skipped_ids_with_reason": {},
+  "last_claim_id": "TECH-02-p0039-c01",
+  "flagged_scan_vs_original_thai": {
+    "TECH-01-p0095-c01": "Table 3.3 cells. The scan prints '100.40-12.05' with a hyphen (read at 2.5x); the audit quote has an en dash. The heading is printed with a trailing colon ('แบนด์:').",
+    "TECH-01-p0097-c02": "Table 3.4, MODIS column. The scan prints '3-4' with a hyphen, as in the other band ranges of the table; the audit quote has an en dash. This is the middle line of the pixel-size cell (followed by '1 กม. (แบนด์ 8-36)'), not the last.",
+    "TECH-02-p0032-c01": "The scan prints 'เวบไซต์' without mai taikhu (read at 2.5x); the audit quote has 'เว็บไซต์'.",
+    "TECH-02-p0036-c03": "The scan does not print 'อยู่' at the start: the clause reads '... ภาคพื้นดินหลัก ภายใต้การควบคุมของ...'. The audit quote begins 'อยู่ภายใต้'."
+  },
+  "hash_validation": "verification rows copy claim_sha256/revision from the fresh queue; on re-run, all claims reach scientific_audit_required; the verdict builder stops on any mismatch (none occurred)",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-g7.transcripts.json": "427f47369bb7393a624634ca58042d0e371a00d68a11e7ed3656a70b164178be",
+    "08_Tools/factual-audit-claude-batch2-g7.scan-checked.json": "a6c50ee90b0255b7b5b14d6beac35ba77e1b14d27732c486ae330c2c2dc3f25c",
+    "08_Tools/factual-audit-claude-batch2-g7-queue.json": "763dfbc59ffbaf1d826704a22be309db3dc8af06eaffc2df187e5f708ab2970a",
+    "08_Tools/factual-audit-claude-batch2-g7.verifications.json": "9963ea99b7e4e93dcfe9aeef3e70507df84d8e49c6e6484d2e267e71a179b60f",
+    "08_Tools/factual-audit-claude-batch2-g7.verdicts.json": "dec65a8249db647bd0e0104f71b0409b3371b61e7aeb6f96ee70039edb8f6257",
+    "08_Tools/factual-audit-claude-batch2-g7-dryrun.json": "564aac157fc920ea2627eb268602baa4b385b9d04d19b783877a0100c7d57cd3"
+  },
+  "validation": {
+    "with_verdicts_dry_run": "exit 0; claim rows remaining 0"
+  },
+  "script": "08_Tools/factual-audit-claude-batch2-build.py"
+}

@@ -1,0 +1,2249 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0018-c01",
+        "english_gloss": "The second erosion process is called striation, while the resultant scratch is later also called a glacial striation.",
+        "evidence": [
+          {
+            "locator": "How glacial scratches form",
+            "support": "Describes rock and sediment leaving scratches on bedrock.",
+            "title": "U.S. National Park Service, Glacial Striations",
+            "url": "https://www.nps.gov/articles/glacialstriations.htm"
+          },
+          {
+            "locator": "Glacial striations",
+            "support": "Describes linear scratches formed by fragments dragged across bedrock.",
+            "title": "USGS, Extent of the Last Glacial Maximum in Yosemite",
+            "url": "https://pubs.usgs.gov/sim/3414/sim3414_pamphlet.pdf#page=23"
+          }
+        ],
+        "finding": "Abrasion is the process of ice-entrained rock fragments scraping and grinding bedrock. Striations are linear scratches produced by that process. They can indicate former flow orientation, and other indicators can resolve the direction along the line.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 3.6.1, middle of first paragraph and terminology near its end",
+        "ocr_note": null,
+        "original_thai": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+        "page_id": "PHYS-02-p0018",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 18,
+        "printed_page": 54,
+        "region_ids": [
+          "PHYS-02-p0018-r024"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0018/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "กระบวนการที่สองคือการขัดสีหรือครูดถู (abrasion) โดยเศษหินที่มากับธารน้ำแข็ง ส่วนรอยขีดบนหินที่เกิดจากการครูดถูเรียกว่า รอยครูดธารน้ำแข็ง (glacial striations)",
+        "uncertainty": "The process is described recognizably in the text. Its first English label needs correction.",
+        "verdict": "correct"
+      },
+      "record_sha256": "7ea3298052f30bff24439a0db41dbb9c3b102b4acd4ebb9a38165251a9c766d0",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "7c606b0d10fc6085afc810942a83c094e2903dfb5e405e6f1bb5b594f14ddbc1",
+        "record": {
+          "claim_id": "PHYS-02-p0018-c01",
+          "page_id": "PHYS-02-p0018",
+          "source_id": "PHY-V02",
+          "pdf_page": 18,
+          "printed_page": 54,
+          "locator": "Section 3.6.1, middle of first paragraph and terminology near its end",
+          "region_ids": [
+            "PHYS-02-p0018-r024"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0018/scan.png",
+          "previous_staged_quote": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+          "scan_excerpt": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+          "quote_update_required": false,
+          "original_thai": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Not contiguous: the two parts are four printed lines apart in the same paragraph. Both are checked exactly, and the audit quote's ellipsis is kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "How glacial scratches form",
+              "support": "Describes rock and sediment leaving scratches on bedrock.",
+              "title": "U.S. National Park Service, Glacial Striations",
+              "url": "https://www.nps.gov/articles/glacialstriations.htm"
+            },
+            {
+              "locator": "Glacial striations",
+              "support": "Describes linear scratches formed by fragments dragged across bedrock.",
+              "title": "USGS, Extent of the Last Glacial Maximum in Yosemite",
+              "url": "https://pubs.usgs.gov/sim/3414/sim3414_pamphlet.pdf#page=23"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000035",
+            "label": "Erosion"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0018-c01",
+    "locator": "Section 3.6.1, middle of first paragraph and terminology near its end",
+    "page_id": "PHYS-02-p0018",
+    "pdf_page": 18,
+    "printed_page": 54,
+    "quote": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+    "source_id": "PHY-V02",
+    "statement": "The second erosion process is called striation, while the resultant scratch is later also called a glacial striation.",
+    "subject": {
+      "id": "G000035",
+      "label": "Erosion"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0033-c01",
+        "english_gloss": "Renewable and inexhaustible natural resources are treated as synonyms.",
+        "evidence": [
+          {
+            "locator": "Depletion of renewable fish stocks",
+            "support": "Defines depletion where harvest exceeds sustainable use.",
+            "title": "FAO/UN Statistical Division handbook on environmental and economic accounting for fisheries",
+            "url": "https://www.fao.org/fishery/docs/DOCUMENT/UNhandbook/UNhandbook.pdf#page=62"
+          },
+          {
+            "locator": "Renewable energy resources",
+            "support": "Defines naturally replenishing but flow-limited energy resources.",
+            "title": "U.S. EIA, Renewable energy glossary",
+            "url": "https://www.eia.gov/tools/glossary/index.php?id=Renewable+energy"
+          }
+        ],
+        "finding": "Some renewable resources are replenishable stocks. Forests and fisheries can be depleted if use exceeds regeneration, unlike sustained energy flows such as sunlight. The page acknowledges deterioration but its heading suggests inexhaustibility.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 2 heading and classification paragraph",
+        "ocr_note": null,
+        "original_thai": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+        "page_id": "PHYS-02-p0033",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 33,
+        "printed_page": 69,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-02-p0033/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ทรัพยากรหมุนเวียนหรือทดแทนได้คือทรัพยากรที่สามารถฟื้นคืนตามธรรมชาติ เช่น ป่าไม้และสัตว์น้ำ แต่ปริมาณอาจลดลงหรือหมดไปในพื้นที่หากใช้เร็วกว่าการฟื้นตัว ส่วนแสงอาทิตย์และลมเป็นตัวอย่างทรัพยากรแบบกระแส",
+        "uncertainty": "What counts as effectively inexhaustible depends on the scale and time horizon. Distinguish renewable stocks from flows.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "8adef9bc5a2490250d255aa2c102d7c59def7ea6fc90148e741d3684445362eb",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ac1e3ee4c12a037be09b4b478a3e3bd7b2e4d637fcee39e597c1e10d2b0c5cd8",
+        "record": {
+          "claim_id": "PHYS-02-p0033-c01",
+          "page_id": "PHYS-02-p0033",
+          "source_id": "PHY-V02",
+          "pdf_page": 33,
+          "printed_page": 69,
+          "locator": "Section 2 heading and classification paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-02-p0033/scan.png",
+          "previous_staged_quote": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+          "scan_excerpt": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+          "quote_update_required": false,
+          "original_thai": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Depletion of renewable fish stocks",
+              "support": "Defines depletion where harvest exceeds sustainable use.",
+              "title": "FAO/UN Statistical Division handbook on environmental and economic accounting for fisheries",
+              "url": "https://www.fao.org/fishery/docs/DOCUMENT/UNhandbook/UNhandbook.pdf#page=62"
+            },
+            {
+              "locator": "Renewable energy resources",
+              "support": "Defines naturally replenishing but flow-limited energy resources.",
+              "title": "U.S. EIA, Renewable energy glossary",
+              "url": "https://www.eia.gov/tools/glossary/index.php?id=Renewable+energy"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000050",
+            "label": "Resources"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0033-c01",
+    "locator": "Section 2 heading and classification paragraph",
+    "page_id": "PHYS-02-p0033",
+    "pdf_page": 33,
+    "printed_page": 69,
+    "quote": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+    "source_id": "PHY-V02",
+    "statement": "Renewable and inexhaustible natural resources are treated as synonyms.",
+    "subject": {
+      "id": "G000050",
+      "label": "Resources"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0033-c02",
+        "english_gloss": "Water is 0.2% of Earth's mass and three quarters of surface water is saline.",
+        "evidence": [
+          {
+            "locator": "Opening paragraph and global water distribution table",
+            "support": "Gives the water inventory, ocean share and surface coverage.",
+            "title": "USGS, How Much Water is There on Earth?",
+            "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+          },
+          {
+            "locator": "Bulk parameters",
+            "support": "Gives Earth's mass as approximately 5.9722 × 10^24 kg.",
+            "title": "NASA, Earth Fact Sheet",
+            "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+          }
+        ],
+        "finding": "The USGS water inventory of about 1.386 billion km³ and NASA Earth mass imply an approximate mass share of 0.023% for the reservoirs counted in that inventory. Oceans alone hold about 96.5% of that water, and oceans cover about 71% of Earth’s surface area. A roughly three-quarter share fits area coverage more closely than it fits salinity by volume.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 2.1, first paragraph, global water fractions",
+        "ocr_note": null,
+        "original_thai": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+        "page_id": "PHYS-02-p0033",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 33,
+        "printed_page": 69,
+        "region_ids": [
+          "PHYS-02-p0033-r032"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0033/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "น้ำในมหาสมุทร ธารน้ำแข็ง น้ำใต้ดิน และแหล่งน้ำอื่นที่รวมในประมาณการของ USGS มีมวลรวมคิดเป็นประมาณร้อยละ 0.023 ของมวลโลก มหาสมุทรเก็บน้ำไว้ประมาณร้อยละ 96.5 ของปริมาตรน้ำในประมาณการนั้น และครอบคลุมราวร้อยละ 71 ของพื้นที่ผิวโลก",
+        "uncertainty": "Mass calculation uses 1,000 kg per cubic metre as an approximate water density. It excludes water chemically bound in deep Earth minerals. The textbook does not specify any deep-interior inventory.",
+        "verdict": "correct"
+      },
+      "record_sha256": "033c4fbe234f3bb5f0d7226e59724ddb2c55c93c0c2ce4d79a9f5fb3c40498ca",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ac1e3ee4c12a037be09b4b478a3e3bd7b2e4d637fcee39e597c1e10d2b0c5cd8",
+        "record": {
+          "claim_id": "PHYS-02-p0033-c02",
+          "page_id": "PHYS-02-p0033",
+          "source_id": "PHY-V02",
+          "pdf_page": 33,
+          "printed_page": 69,
+          "locator": "Section 2.1, first paragraph, global water fractions",
+          "region_ids": [
+            "PHYS-02-p0033-r032"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0033/scan.png",
+          "previous_staged_quote": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+          "scan_excerpt": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+          "quote_update_required": false,
+          "original_thai": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Opening paragraph and global water distribution table",
+              "support": "Gives the water inventory, ocean share and surface coverage.",
+              "title": "USGS, How Much Water is There on Earth?",
+              "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+            },
+            {
+              "locator": "Bulk parameters",
+              "support": "Gives Earth's mass as approximately 5.9722 × 10^24 kg.",
+              "title": "NASA, Earth Fact Sheet",
+              "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0033-c02",
+    "locator": "Section 2.1, first paragraph, global water fractions",
+    "page_id": "PHYS-02-p0033",
+    "pdf_page": 33,
+    "printed_page": 69,
+    "quote": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+    "source_id": "PHY-V02",
+    "statement": "Water is 0.2% of Earth's mass and three quarters of surface water is saline.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0034-c01",
+        "english_gloss": "Unconfined and confined aquifers are said to be divided according to flow through unit cross-section, described as hydraulic conductivity.",
+        "evidence": [
+          {
+            "locator": "Darcy’s law",
+            "support": "Relates specific discharge to hydraulic gradient.",
+            "title": "USGS, Introduction to Ground-Water Hydraulics",
+            "url": "https://water.usgs.gov/ogw/pubs/TWRI3-B2/TWRI3-B2-with-links.pdf#page=30"
+          },
+          {
+            "locator": "Unconfined and confined aquifers",
+            "support": "Defines the boundary and pressure conditions.",
+            "title": "USGS, Groundwater Levels and Aquifers",
+            "url": "https://pubs.usgs.gov/circ/circ1217/html/boxa.html"
+          }
+        ],
+        "finding": "Hydraulic conductivity is the coefficient relating specific discharge to hydraulic gradient. Confinement is defined by hydrogeologic boundary conditions: an unconfined aquifer has a water table, while a confined aquifer is bounded above by a layer of much lower permeability and remains saturated under it.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Groundwater paragraph, hydraulic conductivity and aquifer types",
+        "ocr_note": null,
+        "original_thai": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+        "page_id": "PHYS-02-p0034",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 34,
+        "printed_page": 70,
+        "region_ids": [
+          "PHYS-02-p0034-r082"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0034/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "สภาพมีแรงดันหรือไม่มีแรงดันจำแนกจากขอบเขตของชั้นหินอุ้มน้ำ ชั้นน้ำแบบไม่มีแรงดันมีระดับน้ำใต้ดินเป็นขอบเขตด้านบน ส่วนชั้นน้ำแบบมีแรงดันมีชั้นที่น้ำไหลผ่านได้ยากปิดทับ ค่าสัมประสิทธิ์การนำชลศาสตร์แสดงความสัมพันธ์ระหว่างอัตราการไหลต่อหน่วยพื้นที่กับความลาดชันชลศาสตร์",
+        "uncertainty": "High confidence in the classification and Darcy relation. The textbook compresses both concepts into one sentence.",
+        "verdict": "correct"
+      },
+      "record_sha256": "c72899271ad13e1bbb5f55ccbbf365424f0d9592d4635a6dbe5e491d2b21fcbe",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1016b537050ae86a1000921c54bd7a8546195c0e41944c921cd99d1e8ae40a40",
+        "record": {
+          "claim_id": "PHYS-02-p0034-c01",
+          "page_id": "PHYS-02-p0034",
+          "source_id": "PHY-V02",
+          "pdf_page": 34,
+          "printed_page": 70,
+          "locator": "Groundwater paragraph, hydraulic conductivity and aquifer types",
+          "region_ids": [
+            "PHYS-02-p0034-r082"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0034/scan.png",
+          "previous_staged_quote": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+          "scan_excerpt": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+          "quote_update_required": false,
+          "original_thai": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Darcy’s law",
+              "support": "Relates specific discharge to hydraulic gradient.",
+              "title": "USGS, Introduction to Ground-Water Hydraulics",
+              "url": "https://water.usgs.gov/ogw/pubs/TWRI3-B2/TWRI3-B2-with-links.pdf#page=30"
+            },
+            {
+              "locator": "Unconfined and confined aquifers",
+              "support": "Defines the boundary and pressure conditions.",
+              "title": "USGS, Groundwater Levels and Aquifers",
+              "url": "https://pubs.usgs.gov/circ/circ1217/html/boxa.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0034-c01",
+    "locator": "Groundwater paragraph, hydraulic conductivity and aquifer types",
+    "page_id": "PHYS-02-p0034",
+    "pdf_page": 34,
+    "printed_page": 70,
+    "quote": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+    "source_id": "PHY-V02",
+    "statement": "Unconfined and confined aquifers are said to be divided according to flow through unit cross-section, described as hydraulic conductivity.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0034-c02",
+        "english_gloss": "An aquitard is defined as a rock layer with no water in it.",
+        "evidence": [
+          {
+            "locator": "Glossary, Aquitard",
+            "support": "Defines a poorly permeable saturated bed that may transmit water and provide storage.",
+            "title": "USGS, Mechanics of aquifer systems",
+            "url": "https://pubs.usgs.gov/wsp/2025/report.pdf#page=7"
+          }
+        ],
+        "finding": "An aquitard is a low-permeability layer that slows groundwater flow. It can contain stored water and can transmit water slowly to or from adjacent aquifers.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Groundwater paragraph, sentence following aquifer types",
+        "ocr_note": null,
+        "original_thai": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+        "page_id": "PHYS-02-p0034",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 34,
+        "printed_page": 70,
+        "region_ids": [
+          "PHYS-02-p0034-r082"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0034/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ชั้นหินต้านน้ำ (aquitard) เป็นชั้นวัสดุที่น้ำไหลผ่านได้ยาก จึงชะลอการไหลของน้ำใต้ดิน แต่สามารถกักเก็บน้ำและให้น้ำไหลผ่านอย่างช้า ๆ ได้",
+        "uncertainty": "High confidence in the functional definition. Real leakance varies by layer.",
+        "verdict": "correct"
+      },
+      "record_sha256": "d44a8b2595a89fa26b49bcfc7125e6f54578ed778cdcca2e47be5d74a64851ec",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1016b537050ae86a1000921c54bd7a8546195c0e41944c921cd99d1e8ae40a40",
+        "record": {
+          "claim_id": "PHYS-02-p0034-c02",
+          "page_id": "PHYS-02-p0034",
+          "source_id": "PHY-V02",
+          "pdf_page": 34,
+          "printed_page": 70,
+          "locator": "Groundwater paragraph, sentence following aquifer types",
+          "region_ids": [
+            "PHYS-02-p0034-r082"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0034/scan.png",
+          "previous_staged_quote": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+          "scan_excerpt": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+          "quote_update_required": false,
+          "original_thai": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Glossary, Aquitard",
+              "support": "Defines a poorly permeable saturated bed that may transmit water and provide storage.",
+              "title": "USGS, Mechanics of aquifer systems",
+              "url": "https://pubs.usgs.gov/wsp/2025/report.pdf#page=7"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0034-c02",
+    "locator": "Groundwater paragraph, sentence following aquifer types",
+    "page_id": "PHYS-02-p0034",
+    "pdf_page": 34,
+    "printed_page": 70,
+    "quote": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+    "source_id": "PHY-V02",
+    "statement": "An aquitard is defined as a rock layer with no water in it.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0035-c01",
+        "english_gloss": "Two-thirds, or 60–70%, of all freshwater is used for agriculture, 20% for industry, and 10% for households.",
+        "evidence": [
+          {
+            "locator": "Water use and thematic discussion",
+            "support": "Defines withdrawal and reports the approximate global sector breakdown.",
+            "title": "FAO, AQUASTAT water-use methodology",
+            "url": "https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html"
+          },
+          {
+            "locator": "Key results, 2023 global sector figures",
+            "support": "Reports 72% agriculture, 15% industry and 13% services.",
+            "title": "FAO, SDG indicator 6.4.2",
+            "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/642-water-stress/"
+          }
+        ],
+        "finding": "The wording implies a share of all freshwater. Comparable FAO statistics measure the sectoral breakdown of water withdrawals. The undated figures resemble the approximate global breakdown in AQUASTAT’s methodology discussion (69% agriculture, 19% industry, 12% municipal including domestic). FAO’s dated 2023 global freshwater withdrawal breakdown is 72% agriculture, 15% industry and 13% services.",
+        "issue_types": [
+          "factual_error",
+          "outdated_figure",
+          "oversimplification"
+        ],
+        "locator": "Section 2.1.3 การใช้ประโยชน์, first paragraph",
+        "ocr_note": "PaddleOCR garbles the priority region. The scan confirms the denominator, all three percentages and the household label.",
+        "original_thai": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+        "page_id": "PHYS-02-p0035",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 35,
+        "printed_page": 71,
+        "region_ids": [
+          "PHYS-02-p0035-r024"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ในปี ค.ศ. 2023 ปริมาณน้ำจืดที่นำมาใช้ทั่วโลกแบ่งตามภาคเศรษฐกิจเป็นภาคเกษตรร้อยละ 72 ภาคอุตสาหกรรมร้อยละ 15 และภาคบริการร้อยละ 13 ตามข้อมูลของ FAO",
+        "uncertainty": "High confidence in the printed wording and the 2023 figures. The original percentages’ year, source and category definitions are unspecified, so their historical accuracy cannot be determined. FAO’s services and municipal categories should retain their respective source labels.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "617f084c07b501d57e2a1c23db8c8c2aec5c3e125aa7938e342e056c4146ed8e",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "df3252de3a0d89db7deb0e3ebef7bd52fbbf031b0237b8bd678bf5feeb24a351",
+        "record": {
+          "claim_id": "PHYS-02-p0035-c01",
+          "page_id": "PHYS-02-p0035",
+          "source_id": "PHY-V02",
+          "pdf_page": 35,
+          "printed_page": 71,
+          "locator": "Section 2.1.3 การใช้ประโยชน์, first paragraph",
+          "region_ids": [
+            "PHYS-02-p0035-r024"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0035/scan.png",
+          "previous_staged_quote": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+          "scan_excerpt": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+          "quote_update_required": false,
+          "original_thai": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "The scan prints an en dash in '60–70', as the audit quote does (read at 2.5x).",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Water use and thematic discussion",
+              "support": "Defines withdrawal and reports the approximate global sector breakdown.",
+              "title": "FAO, AQUASTAT water-use methodology",
+              "url": "https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html"
+            },
+            {
+              "locator": "Key results, 2023 global sector figures",
+              "support": "Reports 72% agriculture, 15% industry and 13% services.",
+              "title": "FAO, SDG indicator 6.4.2",
+              "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/642-water-stress/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0035-c01",
+    "locator": "Section 2.1.3 การใช้ประโยชน์, first paragraph",
+    "page_id": "PHYS-02-p0035",
+    "pdf_page": 35,
+    "printed_page": 71,
+    "quote": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+    "source_id": "PHY-V02",
+    "statement": "Two-thirds, or 60–70%, of all freshwater is used for agriculture, 20% for industry, and 10% for households.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0035-c02",
+        "english_gloss": "In a well drilled into the confined aquifer, pressure pushes the water up without pumping.",
+        "evidence": [
+          {
+            "locator": "Box A, confined aquifers and potentiometric surfaces",
+            "support": "States the condition for water to flow at the surface.",
+            "title": "USGS, Groundwater Levels and Aquifers",
+            "url": "https://pubs.usgs.gov/circ/circ1217/html/boxa.html"
+          }
+        ],
+        "finding": "Pressure can raise water above the top of a confined aquifer. Natural discharge at the well opening requires the potentiometric surface to be above the outlet. Figure 2.4 itself depicts flowing and nonflowing artesian wells.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 2.1.3, paragraph above Figure 2.4",
+        "ocr_note": null,
+        "original_thai": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+        "page_id": "PHYS-02-p0035",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 35,
+        "printed_page": 71,
+        "region_ids": [
+          "PHYS-02-p0035-r041",
+          "PHYS-02-p0035-r051"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "น้ำในบ่อที่เจาะถึงชั้นหินอุ้มน้ำแบบมีแรงดันจะสูงขึ้นถึงระดับศักย์น้ำ และจะไหลออกเองเมื่อระดับศักย์น้ำสูงกว่าปากบ่อ",
+        "uncertainty": "High confidence. The original wording allows a literal reading that water rises inside the well, while its contrast with pumping implies discharge.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "334630f5846f26403b47f5ce5638d9257b80b6e2c7c3796147824ccd06c2f1c9",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "df3252de3a0d89db7deb0e3ebef7bd52fbbf031b0237b8bd678bf5feeb24a351",
+        "record": {
+          "claim_id": "PHYS-02-p0035-c02",
+          "page_id": "PHYS-02-p0035",
+          "source_id": "PHY-V02",
+          "pdf_page": 35,
+          "printed_page": 71,
+          "locator": "Section 2.1.3, paragraph above Figure 2.4",
+          "region_ids": [
+            "PHYS-02-p0035-r041",
+            "PHYS-02-p0035-r051"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0035/scan.png",
+          "previous_staged_quote": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+          "scan_excerpt": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+          "quote_update_required": false,
+          "original_thai": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Box A, confined aquifers and potentiometric surfaces",
+              "support": "States the condition for water to flow at the surface.",
+              "title": "USGS, Groundwater Levels and Aquifers",
+              "url": "https://pubs.usgs.gov/circ/circ1217/html/boxa.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0035-c02",
+    "locator": "Section 2.1.3, paragraph above Figure 2.4",
+    "page_id": "PHYS-02-p0035",
+    "pdf_page": 35,
+    "printed_page": 71,
+    "quote": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+    "source_id": "PHY-V02",
+    "statement": "In a well drilled into the confined aquifer, pressure pushes the water up without pumping.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0040-c01",
+        "english_gloss": "Land makes up one quarter of Earth's surface.",
+        "evidence": [
+          {
+            "locator": "Opening explanation",
+            "support": "NOAA gives 71% ocean cover. The approximate 29% land share is the complementary standard estimate.",
+            "title": "NOAA National Ocean Service, How many oceans are there?",
+            "url": "https://oceanservice.noaa.gov/facts/howmanyoceans.html"
+          }
+        ],
+        "finding": "The ocean covers about 71% of Earth's surface, implying the standard rounded land share of about 29%. A quarter understates it by about four percentage points.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 2.2.1, opening clause",
+        "ocr_note": null,
+        "original_thai": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+        "page_id": "PHYS-02-p0040",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 40,
+        "printed_page": 76,
+        "region_ids": [
+          "PHYS-02-p0040-r065"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0040/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "พื้นดินมีประมาณร้อยละ 29 ของพื้นที่ผิวโลก",
+        "uncertainty": "This correction concerns Earth's surface cover. The adjoining 10% soil usability figure needs its own definition and evidence.",
+        "verdict": "correct"
+      },
+      "record_sha256": "b31aedda2a57a2dfe6a88cab8702dd790ccbb30249e5b24181d9f6831c006890",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "10de7452d8b256ed20d18042116cd11be0a6ed0a65ef68019f5f39cc47b3c07e",
+        "record": {
+          "claim_id": "PHYS-02-p0040-c01",
+          "page_id": "PHYS-02-p0040",
+          "source_id": "PHY-V02",
+          "pdf_page": 40,
+          "printed_page": 76,
+          "locator": "Section 2.2.1, opening clause",
+          "region_ids": [
+            "PHYS-02-p0040-r065"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0040/scan.png",
+          "previous_staged_quote": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+          "scan_excerpt": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+          "quote_update_required": false,
+          "original_thai": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Opening explanation",
+              "support": "NOAA gives 71% ocean cover. The approximate 29% land share is the complementary standard estimate.",
+              "title": "NOAA National Ocean Service, How many oceans are there?",
+              "url": "https://oceanservice.noaa.gov/facts/howmanyoceans.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000031",
+            "label": "Oceanography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0040-c01",
+    "locator": "Section 2.2.1, opening clause",
+    "page_id": "PHYS-02-p0040",
+    "pdf_page": 40,
+    "printed_page": 76,
+    "quote": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+    "source_id": "PHY-V02",
+    "statement": "Land makes up one quarter of Earth's surface.",
+    "subject": {
+      "id": "G000031",
+      "label": "Oceanography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0047-c01",
+        "english_gloss": "The book puts Paraguay and Ecuador in the 30–50% forest bracket. The subsequent 10–20% or less range is for the remaining cases.",
+        "evidence": [
+          {
+            "locator": "FAO-sourced series for Ecuador and Paraguay",
+            "support": "Provides comparable country observations over time.",
+            "title": "World Bank, forest area (% of land area)",
+            "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=EC-PY"
+          }
+        ],
+        "finding": "The upstream review note misattached the 10–20% range to Paraguay and Ecuador. Preserve 30–50% for those countries when transcribing, and give a year, forest definition, and country-specific values if updating the textbook. A later FAO-sourced series puts Ecuador near 50%, so the printed band should be treated as approximate and time-dependent.",
+        "issue_types": [
+          "ocr_problem"
+        ],
+        "locator": "Forest-area paragraph beneath Figure 2.12",
+        "ocr_note": "The upstream priority-review note incorrectly placed the named countries in the next numerical band.",
+        "original_thai": "พื้นที่ป่าร้อยละ 30–50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10–20 หรือน้อยกว่านั้น",
+        "page_id": "PHYS-02-p0047",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 47,
+        "printed_page": 83,
+        "region_ids": [
+          "PHYS-02-p0047-r024"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0047/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ถอดความว่าปารากวัยและเอกวาดอร์อยู่ในช่วงร้อยละ 30–50 ตามข้อความเดิม หากปรับตัวเลขให้ระบุปีและนิยามพื้นที่ป่าด้วย",
+        "uncertainty": "High confidence in the corrected reading. The scan does not substantiate the reference year or the broad claim about the remaining countries.",
+        "verdict": "correct"
+      },
+      "record_sha256": "da238d2c81183750084e923456704de291d35184ed30609be6cb8fbec2cd5be3",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "8bbb720329866b2881481a5d7b2991ecb96e2d656ac3ce614187b6baa4b751c2",
+        "record": {
+          "claim_id": "PHYS-02-p0047-c01",
+          "page_id": "PHYS-02-p0047",
+          "source_id": "PHY-V02",
+          "pdf_page": 47,
+          "printed_page": 83,
+          "locator": "Forest-area paragraph beneath Figure 2.12",
+          "region_ids": [
+            "PHYS-02-p0047-r024"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0047/scan.png",
+          "previous_staged_quote": "พื้นที่ป่าร้อยละ 30–50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10–20 หรือน้อยกว่านั้น",
+          "scan_excerpt": "พื้นที่ป่าร้อยละ 30-50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10-20 หรือน้อยกว่านั้น",
+          "quote_update_required": true,
+          "original_thai": "พื้นที่ป่าร้อยละ 30–50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10–20 หรือน้อยกว่านั้น",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints hyphens in '30-50' and '10-20'; the audit quote has en dashes (read at 2.5x, compared with the en dash on PHYS-02-p0035).",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "FAO-sourced series for Ecuador and Paraguay",
+              "support": "Provides comparable country observations over time.",
+              "title": "World Bank, forest area (% of land area)",
+              "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=EC-PY"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000013",
+            "label": "Vegetation cover"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0047-c01",
+    "locator": "Forest-area paragraph beneath Figure 2.12",
+    "page_id": "PHYS-02-p0047",
+    "pdf_page": 47,
+    "printed_page": 83,
+    "quote": "พื้นที่ป่าร้อยละ 30-50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10-20 หรือน้อยกว่านั้น",
+    "source_id": "PHY-V02",
+    "statement": "The book puts Paraguay and Ecuador in the 30–50% forest bracket. The subsequent 10–20% or less range is for the remaining cases.",
+    "subject": {
+      "id": "G000013",
+      "label": "Vegetation cover"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0055-c01",
+        "english_gloss": "Paper may be reprocessed for reuse at a rate of 100%.",
+        "evidence": [
+          {
+            "locator": "Recovered fibers and recycling cycles",
+            "support": "Distinguishes 100% recovered content in certain products and limited fiber lifetimes.",
+            "title": "U.S. EPA, Paper Making and Recycling",
+            "url": "https://archive.epa.gov/wastes/conserve/materials/paper/web/html/papermaking.html"
+          }
+        ],
+        "finding": "Some products can be manufactured from 100% recovered fiber. This differs from recovering all used paper or all fibers indefinitely. The same paragraph’s description of fiber shortening after several cycles is broadly supported.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Paper paragraph, final line",
+        "ocr_note": null,
+        "original_thai": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+        "page_id": "PHYS-02-p0055",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 55,
+        "printed_page": 91,
+        "region_ids": [
+          "PHYS-02-p0055-r017"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0055/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ผลิตภัณฑ์กระดาษบางชนิดผลิตจากเส้นใยกู้คืนทั้งหมดได้ แต่สัดส่วนการเก็บกลับและปริมาณเส้นใยที่นำไปใช้ได้จริงขึ้นอยู่กับชนิดกระดาษ การปนเปื้อน และระบบรีไซเคิล เส้นใยจะสั้นลงเมื่อผ่านการรีไซเคิลหลายครั้ง",
+        "uncertainty": "The original could intend 100% recyclability as a property of suitable paper. Clarify the numerator and scope rather than assigning all paper a fixed rate.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "dbafcff54371a8d42220c13b659cbc1acb181f9b499546300ab4092d6de0f302",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "36aa378dff357485483580f8bee0b536089d53e5d02e831b35d6fd73548070dc",
+        "record": {
+          "claim_id": "PHYS-02-p0055-c01",
+          "page_id": "PHYS-02-p0055",
+          "source_id": "PHY-V02",
+          "pdf_page": 55,
+          "printed_page": 91,
+          "locator": "Paper paragraph, final line",
+          "region_ids": [
+            "PHYS-02-p0055-r017"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0055/scan.png",
+          "previous_staged_quote": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+          "scan_excerpt": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+          "quote_update_required": false,
+          "original_thai": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Recovered fibers and recycling cycles",
+              "support": "Distinguishes 100% recovered content in certain products and limited fiber lifetimes.",
+              "title": "U.S. EPA, Paper Making and Recycling",
+              "url": "https://archive.epa.gov/wastes/conserve/materials/paper/web/html/papermaking.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000053",
+            "label": "Sustainability"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0055-c01",
+    "locator": "Paper paragraph, final line",
+    "page_id": "PHYS-02-p0055",
+    "pdf_page": 55,
+    "printed_page": 91,
+    "quote": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+    "source_id": "PHY-V02",
+    "statement": "Paper may be reprocessed for reuse at a rate of 100%.",
+    "subject": {
+      "id": "G000053",
+      "label": "Sustainability"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0055-c02",
+        "english_gloss": "Germany’s 65% rate is presented as applying to 353 million tonnes of waste, with 152.8 million tonnes recycled.",
+        "evidence": [
+          {
+            "locator": "Matching original chart and definition",
+            "support": "Labels 65% as municipal waste recycled or composted.",
+            "title": "Statista, The Countries Winning the Recycling Race",
+            "url": "https://www.statista.com/chart/4470/the-countries-winning-the-recycling-race/"
+          },
+          {
+            "locator": "Indicator definition",
+            "support": "Defines municipal waste separately from all waste.",
+            "title": "OECD, Municipal waste",
+            "url": "https://www.oecd.org/en/data/indicators/municipal-waste.html"
+          }
+        ],
+        "finding": "In the 2013 comparison, 65% counts municipal waste recycled or composted. The adjoining 353-million-tonne total cannot be used as that denominator. On the textbook numbers alone, 152.8 divided by 353 is about 43.3%.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Final paragraph referring to Figure 2.16, with figure on PDF page PHYS-02-p0056",
+        "ocr_note": null,
+        "original_thai": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+        "page_id": "PHYS-02-p0055",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 55,
+        "printed_page": 91,
+        "region_ids": [
+          "PHYS-02-p0055-r037"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0055/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ในแผนภูมิปี ค.ศ. 2013 เยอรมนีมีสัดส่วนขยะมูลฝอยชุมชนที่นำไปรีไซเคิลหรือทำปุ๋ยหมักร้อยละ 65 ให้อ้างปีและประเภทขยะให้ชัดเจน และแยกจากตัวเลขของเสียทั้งหมด",
+        "uncertainty": "No independent match was established for the origin, year or categories of 353 and 152.8 million tonnes. The figure's actual denominator is explicit in its subtitle.",
+        "verdict": "correct"
+      },
+      "record_sha256": "b0758914f25d4acb3a00c80bfa3db643bc8a4310afeb238b151dfd672fb6bab4",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "36aa378dff357485483580f8bee0b536089d53e5d02e831b35d6fd73548070dc",
+        "record": {
+          "claim_id": "PHYS-02-p0055-c02",
+          "page_id": "PHYS-02-p0055",
+          "source_id": "PHY-V02",
+          "pdf_page": 55,
+          "printed_page": 91,
+          "locator": "Final paragraph referring to Figure 2.16, with figure on PDF page PHYS-02-p0056",
+          "region_ids": [
+            "PHYS-02-p0055-r037"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0055/scan.png",
+          "previous_staged_quote": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+          "scan_excerpt": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+          "quote_update_required": false,
+          "original_thai": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Matching original chart and definition",
+              "support": "Labels 65% as municipal waste recycled or composted.",
+              "title": "Statista, The Countries Winning the Recycling Race",
+              "url": "https://www.statista.com/chart/4470/the-countries-winning-the-recycling-race/"
+            },
+            {
+              "locator": "Indicator definition",
+              "support": "Defines municipal waste separately from all waste.",
+              "title": "OECD, Municipal waste",
+              "url": "https://www.oecd.org/en/data/indicators/municipal-waste.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000053",
+            "label": "Sustainability"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0055-c02",
+    "locator": "Final paragraph referring to Figure 2.16, with figure on PDF page PHYS-02-p0056",
+    "page_id": "PHYS-02-p0055",
+    "pdf_page": 55,
+    "printed_page": 91,
+    "quote": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+    "source_id": "PHY-V02",
+    "statement": "Germany’s 65% rate is presented as applying to 353 million tonnes of waste, with 152.8 million tonnes recycled.",
+    "subject": {
+      "id": "G000053",
+      "label": "Sustainability"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0065-c01",
+        "english_gloss": "Alternative energy is defined as including unconventional fossil resources within a division of energy replacing fossil fuels.",
+        "evidence": [
+          {
+            "locator": "Nonrenewable and renewable designations",
+            "support": "Classifies fossil fuels as nonrenewable.",
+            "title": "U.S. EIA, Sources of energy",
+            "url": "https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php"
+          },
+          {
+            "locator": "Renewable energy resources",
+            "support": "Defines renewable energy as naturally replenishing and flow-limited.",
+            "title": "U.S. EIA, Glossary: renewable energy",
+            "url": "https://www.eia.gov/tools/glossary/index.php?id=Renewable+energy"
+          }
+        ],
+        "finding": "Oil shale and other unconventional fossil resources remain nonrenewable fossil resources. The term alternative energy can have different policy definitions. In a resource classification, keep conventional and unconventional fossil sources together and classify renewable resources by natural replenishment.",
+        "issue_types": [
+          "factual_error",
+          "outdated_terminology"
+        ],
+        "locator": "Section 3.2.4, energy sources definition above Figure 2.24",
+        "ocr_note": null,
+        "original_thai": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+        "page_id": "PHYS-02-p0065",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 65,
+        "printed_page": 101,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-02-p0065/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "หินน้ำมันและเชื้อเพลิงฟอสซิลจากแหล่งผลิตนอกรูปแบบยังเป็นทรัพยากรพลังงานฟอสซิลที่ไม่หมุนเวียน ควรแยกจากพลังงานหมุนเวียน เช่น แสงอาทิตย์ ลม และพลังน้ำ",
+        "uncertainty": "‘Alternative’ can depend on what fuel or technology is being replaced. The issue is the incompatible categories within the textbook’s own definition.",
+        "verdict": "correct"
+      },
+      "record_sha256": "117d846c93d09772a28f2bc66d029cfd82803543eff6f3a08bb65147436a9a25",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "c980988793f8193d80709579338695f3e4dcf89cd4bb8f3ea4d1bb30e25db312",
+        "record": {
+          "claim_id": "PHYS-02-p0065-c01",
+          "page_id": "PHYS-02-p0065",
+          "source_id": "PHY-V02",
+          "pdf_page": 65,
+          "printed_page": 101,
+          "locator": "Section 3.2.4, energy sources definition above Figure 2.24",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-02-p0065/scan.png",
+          "previous_staged_quote": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+          "scan_excerpt": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+          "quote_update_required": false,
+          "original_thai": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Nonrenewable and renewable designations",
+              "support": "Classifies fossil fuels as nonrenewable.",
+              "title": "U.S. EIA, Sources of energy",
+              "url": "https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php"
+            },
+            {
+              "locator": "Renewable energy resources",
+              "support": "Defines renewable energy as naturally replenishing and flow-limited.",
+              "title": "U.S. EIA, Glossary: renewable energy",
+              "url": "https://www.eia.gov/tools/glossary/index.php?id=Renewable+energy"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000050",
+            "label": "Resources"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0065-c01",
+    "locator": "Section 3.2.4, energy sources definition above Figure 2.24",
+    "page_id": "PHYS-02-p0065",
+    "pdf_page": 65,
+    "printed_page": 101,
+    "quote": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+    "source_id": "PHY-V02",
+    "statement": "Alternative energy is defined as including unconventional fossil resources within a division of energy replacing fossil fuels.",
+    "subject": {
+      "id": "G000050",
+      "label": "Resources"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0065-c02",
+        "english_gloss": "Renewable energy types are said to have no effect on the environment.",
+        "evidence": [
+          {
+            "locator": "Energy has environmental impact",
+            "support": "Separates effects by energy type.",
+            "title": "U.S. EIA, Energy and the environment explained",
+            "url": "https://www.eia.gov/energyexplained/energy-and-the-environment/"
+          },
+          {
+            "locator": "Manufacturing and disposal",
+            "support": "Explains effects that can occur even for solar technologies.",
+            "title": "U.S. EIA, Solar energy and the environment",
+            "url": "https://www.eia.gov/energyexplained/solar/solar-energy-and-the-environment.php"
+          }
+        ],
+        "finding": "Some renewable technologies produce little pollution while generating electricity. Life-cycle effects can still arise from manufacturing, siting, installation, operation or disposal. For example, large hydropower can alter river systems.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 3.2.4, last paragraph above Figure 2.24",
+        "ocr_note": null,
+        "original_thai": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+        "page_id": "PHYS-02-p0065",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 65,
+        "printed_page": 101,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-02-p0065/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "พลังงานหมุนเวียนหลายชนิดปล่อยมลพิษน้อยขณะผลิตไฟฟ้า แต่ยังอาจส่งผลกระทบต่อสิ่งแวดล้อมจากการผลิตอุปกรณ์ การใช้พื้นที่ การดำเนินงาน และการจัดการเมื่อหมดอายุ",
+        "uncertainty": "Effects depend on technology, site and boundary of assessment.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "c9e739df4c9564cba5a4973bae58c65dda2572ebd7a40e7b997005249dd35523",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "c980988793f8193d80709579338695f3e4dcf89cd4bb8f3ea4d1bb30e25db312",
+        "record": {
+          "claim_id": "PHYS-02-p0065-c02",
+          "page_id": "PHYS-02-p0065",
+          "source_id": "PHY-V02",
+          "pdf_page": 65,
+          "printed_page": 101,
+          "locator": "Section 3.2.4, last paragraph above Figure 2.24",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-02-p0065/scan.png",
+          "previous_staged_quote": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+          "scan_excerpt": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+          "quote_update_required": false,
+          "original_thai": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Energy has environmental impact",
+              "support": "Separates effects by energy type.",
+              "title": "U.S. EIA, Energy and the environment explained",
+              "url": "https://www.eia.gov/energyexplained/energy-and-the-environment/"
+            },
+            {
+              "locator": "Manufacturing and disposal",
+              "support": "Explains effects that can occur even for solar technologies.",
+              "title": "U.S. EIA, Solar energy and the environment",
+              "url": "https://www.eia.gov/energyexplained/solar/solar-energy-and-the-environment.php"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000053",
+            "label": "Sustainability"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0065-c02",
+    "locator": "Section 3.2.4, last paragraph above Figure 2.24",
+    "page_id": "PHYS-02-p0065",
+    "pdf_page": 65,
+    "printed_page": 101,
+    "quote": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+    "source_id": "PHY-V02",
+    "statement": "Renewable energy types are said to have no effect on the environment.",
+    "subject": {
+      "id": "G000053",
+      "label": "Sustainability"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0065-c03",
+        "english_gloss": "Wind energy is attributed to a temperature difference of 2°.",
+        "evidence": [
+          {
+            "locator": "Pressure and temperature differences",
+            "support": "Explains air movement driven by pressure gradients and the effect of uneven heating.",
+            "title": "NOAA NESDIS, Why Does Wind Blow?",
+            "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-wind-blow"
+          }
+        ],
+        "finding": "Wind arises from pressure gradients. Unequal heating can generate such gradients, and flow is also influenced by rotation, friction and terrain. A fixed two-degree threshold does not define wind formation.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Wind energy item ข., first line",
+        "ocr_note": null,
+        "original_thai": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+        "page_id": "PHYS-02-p0065",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 65,
+        "printed_page": 101,
+        "region_ids": [
+          "PHYS-02-p0065-r058"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0065/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ลมเกิดจากความแตกต่างของความกดอากาศ ซึ่งอาจเป็นผลจากการได้รับความร้อนไม่เท่ากัน ทิศทางและความเร็วของลมยังได้รับอิทธิพลจากการหมุนของโลก ความฝืด และภูมิประเทศ",
+        "uncertainty": "The degree sign is visible in the scan without a stated temperature scale. It may have originated as a numerical example, but is framed as the definition.",
+        "verdict": "correct"
+      },
+      "record_sha256": "48cb3367ad6d49807f7313855724db8eda30288b8fb29d9f2c502fb2eaf6391a",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "c980988793f8193d80709579338695f3e4dcf89cd4bb8f3ea4d1bb30e25db312",
+        "record": {
+          "claim_id": "PHYS-02-p0065-c03",
+          "page_id": "PHYS-02-p0065",
+          "source_id": "PHY-V02",
+          "pdf_page": 65,
+          "printed_page": 101,
+          "locator": "Wind energy item ข., first line",
+          "region_ids": [
+            "PHYS-02-p0065-r058"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0065/scan.png",
+          "previous_staged_quote": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+          "scan_excerpt": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+          "quote_update_required": false,
+          "original_thai": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Pressure and temperature differences",
+              "support": "Explains air movement driven by pressure gradients and the effect of uneven heating.",
+              "title": "NOAA NESDIS, Why Does Wind Blow?",
+              "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-wind-blow"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000003",
+            "label": "Wind"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0065-c03",
+    "locator": "Wind energy item ข., first line",
+    "page_id": "PHYS-02-p0065",
+    "pdf_page": 65,
+    "printed_page": 101,
+    "quote": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+    "source_id": "PHY-V02",
+    "statement": "Wind energy is attributed to a temperature difference of 2°.",
+    "subject": {
+      "id": "G000003",
+      "label": "Wind"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0079-c01",
+        "english_gloss": "The book says the stratosphere has little change in air temperature.",
+        "evidence": [
+          {
+            "locator": "Stratosphere",
+            "support": "Explains the ozone layer and warming with height.",
+            "title": "NASA, Earth's Atmosphere: A Multi-layered Cake",
+            "url": "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/"
+          },
+          {
+            "locator": "Stratospheric temperature",
+            "support": "Attributes the rise to UV absorption.",
+            "title": "NASA, Why Do We Really Need Pressure Suits?",
+            "url": "https://www.nasa.gov/wp-content/uploads/2023/05/dressing-for-altitude-nov-2017.pdf#page=6"
+          }
+        ],
+        "finding": "The lower stratosphere has a relatively weak temperature gradient in the standard profile. Across much of the stratosphere the temperature rises with height, owing principally to ultraviolet absorption by ozone.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Atmospheric layers, ข. สแตรโทสเฟียร์",
+        "ocr_note": null,
+        "original_thai": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+        "page_id": "PHYS-02-p0079",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 79,
+        "printed_page": 115,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-02-p0079/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "อุณหภูมิในสแตรโทสเฟียร์ตอนล่างอาจเปลี่ยนแปลงน้อย แต่โดยทั่วไปจะสูงขึ้นตามระดับความสูงในช่วงส่วนใหญ่ของชั้นนี้ เพราะโอโซนดูดกลืนรังสีอัลตราไวโอเลต",
+        "uncertainty": "The concern is the unqualified characterization of the whole layer. Real profiles vary by latitude, season and altitude.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "310ebf3527b14d2d6672ea1999571d555dcae0006a530a27ab6d176c14726c89",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "99ceeebc599d185999ed1bf017f341d326dfcc33d3ee5953a8a94d48390fbcb7",
+        "record": {
+          "claim_id": "PHYS-02-p0079-c01",
+          "page_id": "PHYS-02-p0079",
+          "source_id": "PHY-V02",
+          "pdf_page": 79,
+          "printed_page": 115,
+          "locator": "Atmospheric layers, ข. สแตรโทสเฟียร์",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-02-p0079/scan.png",
+          "previous_staged_quote": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+          "scan_excerpt": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+          "quote_update_required": false,
+          "original_thai": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Stratosphere",
+              "support": "Explains the ozone layer and warming with height.",
+              "title": "NASA, Earth's Atmosphere: A Multi-layered Cake",
+              "url": "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/"
+            },
+            {
+              "locator": "Stratospheric temperature",
+              "support": "Attributes the rise to UV absorption.",
+              "title": "NASA, Why Do We Really Need Pressure Suits?",
+              "url": "https://www.nasa.gov/wp-content/uploads/2023/05/dressing-for-altitude-nov-2017.pdf#page=6"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000029",
+            "label": "Meteorology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0079-c01",
+    "locator": "Atmospheric layers, ข. สแตรโทสเฟียร์",
+    "page_id": "PHYS-02-p0079",
+    "pdf_page": 79,
+    "printed_page": 115,
+    "quote": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+    "source_id": "PHY-V02",
+    "statement": "The book says the stratosphere has little change in air temperature.",
+    "subject": {
+      "id": "G000029",
+      "label": "Meteorology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0079-c02",
+        "english_gloss": "Solar radiation takes about nine minutes to reach Earth's surface.",
+        "evidence": [
+          {
+            "locator": "Light travel time from Sun",
+            "support": "Gives approximately 8 minutes 20 seconds.",
+            "title": "NASA, Voyager 1: What Is a Light-Day?",
+            "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+          }
+        ],
+        "finding": "Light takes about eight minutes and 20 seconds from Sun to Earth at the average distance. The distinction between surface and near-Earth space makes negligible difference at the textbook's precision.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 2.1, fourth line",
+        "ocr_note": null,
+        "original_thai": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+        "page_id": "PHYS-02-p0079",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 79,
+        "printed_page": 115,
+        "region_ids": [
+          "PHYS-02-p0079-r022"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0079/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "แสงจากดวงอาทิตย์ใช้เวลาเดินทางถึงโลกประมาณ 8 นาที 20 วินาทีที่ระยะเฉลี่ย",
+        "uncertainty": "The Earth–Sun distance and thus travel time vary slightly over the year.",
+        "verdict": "correct"
+      },
+      "record_sha256": "0c4a0f714cc49035112bf79159bcf3321d3fd9a5b6a3d1c70926d5ee125e3e46",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "99ceeebc599d185999ed1bf017f341d326dfcc33d3ee5953a8a94d48390fbcb7",
+        "record": {
+          "claim_id": "PHYS-02-p0079-c02",
+          "page_id": "PHYS-02-p0079",
+          "source_id": "PHY-V02",
+          "pdf_page": 79,
+          "printed_page": 115,
+          "locator": "Section 2.1, fourth line",
+          "region_ids": [
+            "PHYS-02-p0079-r022"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0079/scan.png",
+          "previous_staged_quote": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+          "scan_excerpt": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+          "quote_update_required": false,
+          "original_thai": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Light travel time from Sun",
+              "support": "Gives approximately 8 minutes 20 seconds.",
+              "title": "NASA, Voyager 1: What Is a Light-Day?",
+              "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000027",
+            "label": "Physical geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0079-c02",
+    "locator": "Section 2.1, fourth line",
+    "page_id": "PHYS-02-p0079",
+    "pdf_page": 79,
+    "printed_page": 115,
+    "quote": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+    "source_id": "PHY-V02",
+    "statement": "Solar radiation takes about nine minutes to reach Earth's surface.",
+    "subject": {
+      "id": "G000027",
+      "label": "Physical geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0079-c03",
+        "english_gloss": "The solar constant is described as incident solar irradiance on the ground normal to the beam.",
+        "evidence": [
+          {
+            "locator": "Incoming sunlight at the top of the atmosphere",
+            "support": "Gives about 1,360 W/m² at average distance for a surface facing the Sun.",
+            "title": "NASA, Climate and Earth’s Energy Budget",
+            "url": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/"
+          }
+        ],
+        "finding": "Solar constant means total solar irradiance at the mean Earth–Sun distance on a plane normal to the Sun's rays outside the atmosphere. Ground-level irradiance varies with atmospheric absorption, scattering, clouds and angle.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 2.1.1(a), solar constant definition",
+        "ocr_note": null,
+        "original_thai": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+        "page_id": "PHYS-02-p0079",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 79,
+        "printed_page": 115,
+        "region_ids": [
+          "PHYS-02-p0079-r028"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0079/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ค่าคงตัวพลังงานดวงอาทิตย์คือค่าการแผ่รังสีรวมจากดวงอาทิตย์ต่อหน่วยพื้นที่ตั้งฉากกับรังสี ณ ขอบบนของบรรยากาศและระยะเฉลี่ยระหว่างโลกกับดวงอาทิตย์ มีค่าประมาณ 1,361 วัตต์ต่อตารางเมตร",
+        "uncertainty": "The textbook's traditional calorie-based rounded value is close in magnitude. The important correction is its reference to the surface.",
+        "verdict": "correct"
+      },
+      "record_sha256": "403585c06a8201be22821d08c429b1df34bc73ade0f34354c29f38a8a5e9a020",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "99ceeebc599d185999ed1bf017f341d326dfcc33d3ee5953a8a94d48390fbcb7",
+        "record": {
+          "claim_id": "PHYS-02-p0079-c03",
+          "page_id": "PHYS-02-p0079",
+          "source_id": "PHY-V02",
+          "pdf_page": 79,
+          "printed_page": 115,
+          "locator": "Section 2.1.1(a), solar constant definition",
+          "region_ids": [
+            "PHYS-02-p0079-r028"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0079/scan.png",
+          "previous_staged_quote": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+          "scan_excerpt": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+          "quote_update_required": false,
+          "original_thai": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Incoming sunlight at the top of the atmosphere",
+              "support": "Gives about 1,360 W/m² at average distance for a surface facing the Sun.",
+              "title": "NASA, Climate and Earth’s Energy Budget",
+              "url": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000029",
+            "label": "Meteorology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0079-c03",
+    "locator": "Section 2.1.1(a), solar constant definition",
+    "page_id": "PHYS-02-p0079",
+    "pdf_page": 79,
+    "printed_page": 115,
+    "quote": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+    "source_id": "PHY-V02",
+    "statement": "The solar constant is described as incident solar irradiance on the ground normal to the beam.",
+    "subject": {
+      "id": "G000029",
+      "label": "Meteorology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0092-c01",
+        "english_gloss": "Nimbostratus is listed with a single height of about 3,000 m.",
+        "evidence": [
+          {
+            "locator": "Cloud levels and nimbostratus",
+            "support": "Provides regional height ranges and notes cross-level extent.",
+            "title": "WMO, International Cloud Atlas",
+            "url": "https://cloudatlas.wmo.int/en/some-useful-concepts-levels.html"
+          }
+        ],
+        "finding": "Nimbostratus is usually associated with the middle level but often extends into other levels. WMO gives different height ranges by climatic region. A single 3,000 m value is a rough example.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Table 3.2, nimbostratus row",
+        "ocr_note": null,
+        "original_thai": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+        "page_id": "PHYS-02-p0092",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 92,
+        "printed_page": 128,
+        "region_ids": [
+          "PHYS-02-p0092-r001",
+          "PHYS-02-p0092-r018"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0092/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "เมฆนิมโบสเตรตัสมักอยู่ในระดับกลางและอาจแผ่ลงไประดับต่ำหรือสูงขึ้นไป ระดับความสูงของเมฆเปลี่ยนไปตามภูมิภาคและสภาพบรรยากาศ",
+        "uncertainty": "High confidence in WMO classification. The table leaves unclear whether its example height refers to the base or another reference point.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "23d18c3e51e13404775f22135b90acb2d919d51a8a759cfcd674ddaebc2c68dc",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "bd15f4d4d6aac826302a2586620a140a6865b1b44f88c9093462e2fa8bfb983c",
+        "record": {
+          "claim_id": "PHYS-02-p0092-c01",
+          "page_id": "PHYS-02-p0092",
+          "source_id": "PHY-V02",
+          "pdf_page": 92,
+          "printed_page": 128,
+          "locator": "Table 3.2, nimbostratus row",
+          "region_ids": [
+            "PHYS-02-p0092-r001",
+            "PHYS-02-p0092-r018"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0092/scan.png",
+          "previous_staged_quote": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+          "scan_excerpt": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+          "quote_update_required": false,
+          "original_thai": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 3.2 cells (cloud name, description); each part is checked exactly and the ellipsis marks the cell boundary.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Cloud levels and nimbostratus",
+              "support": "Provides regional height ranges and notes cross-level extent.",
+              "title": "WMO, International Cloud Atlas",
+              "url": "https://cloudatlas.wmo.int/en/some-useful-concepts-levels.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000029",
+            "label": "Meteorology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0092-c01",
+    "locator": "Table 3.2, nimbostratus row",
+    "page_id": "PHYS-02-p0092",
+    "pdf_page": 92,
+    "printed_page": 128,
+    "quote": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+    "source_id": "PHY-V02",
+    "statement": "Nimbostratus is listed with a single height of about 3,000 m.",
+    "subject": {
+      "id": "G000029",
+      "label": "Meteorology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0039-c02",
+        "english_gloss": "The answer spells the tree’s common name baobob.",
+        "evidence": [
+          {
+            "locator": "African baobab species entry",
+            "support": "Uses the common name baobab.",
+            "title": "Royal Botanic Gardens, Kew, Plants of the World Online",
+            "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A558628-1/general-information"
+          }
+        ],
+        "finding": "The established English spelling is baobab.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Answer key, item 38. Exercise asks for the name of the large tree in the photograph",
+        "ocr_note": null,
+        "original_source_text": "baobob",
+        "original_thai": null,
+        "page_id": "PHYS-03-p0039",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 39,
+        "printed_page": 173,
+        "region_ids": [
+          "PHYS-03-p0039-r031"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0039/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "baobab (เบาบับ)",
+        "uncertainty": "High confidence in the common-name spelling. The species shown by the exercise photograph was outside this check.",
+        "verdict": "correct"
+      },
+      "record_sha256": "00e209c4cf7100453dbef1d41c68ac4c676242b3ec8b2ad75f18d6040b6786f5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "de62941eb8e2913458e7137e59ef56ef2b4bf1242334db4ad3844893a4b81278",
+        "record": {
+          "claim_id": "PHYS-03-p0039-c02",
+          "page_id": "PHYS-03-p0039",
+          "source_id": "PHY-V03",
+          "pdf_page": 39,
+          "printed_page": 173,
+          "locator": "Answer key, item 38. Exercise asks for the name of the large tree in the photograph",
+          "region_ids": [
+            "PHYS-03-p0039-r031"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0039/scan.png",
+          "previous_staged_quote": "baobob",
+          "scan_excerpt": "baobob",
+          "quote_update_required": false,
+          "original_thai": null,
+          "scan_differs_from_original_thai": true,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "African baobab species entry",
+              "support": "Uses the common name baobab.",
+              "title": "Royal Botanic Gardens, Kew, Plants of the World Online",
+              "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A558628-1/general-information"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000032",
+            "label": "Biogeography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0039-c02",
+    "locator": "Answer key, item 38. Exercise asks for the name of the large tree in the photograph",
+    "page_id": "PHYS-03-p0039",
+    "pdf_page": 39,
+    "printed_page": 173,
+    "quote": "baobob",
+    "source_id": "PHY-V03",
+    "statement": "The answer spells the tree’s common name baobob.",
+    "subject": {
+      "id": "G000032",
+      "label": "Biogeography"
+    }
+  }
+]

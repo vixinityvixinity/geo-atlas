@@ -1,0 +1,371 @@
+[
+  {
+    "claim_id": "HUM-04-p0058-c01",
+    "claim_sha256": "c41b7875422358fc26ebfea1a95c5f415a4b992c36f68b26e0530c0f6c918ef6",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The widely cited 2011 FAO study estimates about 1.3 billion tonnes lost or wasted per year across the supply chain, around one third of food produced for human consumption. This is a factor-of-1,000 error, and the estimate covers food loss as well as consumer waste.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/4/mb060e/mb060e.pdf#page=6",
+        "locator": "Executive summary",
+        "title": "FAO, Global Food Losses and Food Waste"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence on the quantity and scope of the historical estimate. The estimate is annual; the source does not establish the textbook’s year-specific label as an observed 2010 total. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0063-c01",
+    "claim_sha256": "ad531b626d6d1350c2d957900299e69499c7a933383d39738a8f23b13c6c3ea7",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The matching ISAAA table gives those acreage values and ranks for 2014. It also gives Pakistan 2.9 million hectares, whereas the graphic prints 2.6. ISAAA's Pakistan number places it above South Africa's 2.7 million, maintaining the stated ranks.",
+    "scientific_sources": [
+      {
+        "url": "https://www.isaaa.org/resources/publications/briefs/49/download/isaaa-brief-49-2014.pdf#page=23",
+        "locator": "Country ranks and hectarage",
+        "title": "ISAAA Brief 49, Global Status of Commercialized Biotech/GM Crops 2014"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the year and Pakistan figure because the other top-ten acreage entries align with the report. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0020-c01",
+    "claim_sha256": "a4bcdb92118e5904d629c65cc40b2bc7a2352d7386eedeb902e1392cbb99a96b",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "On the ICS chart, Precambrian is a collective label. Its three eons are Hadean, Archean and Proterozoic. The current chart dates the base of the Archean to about 4,031 Ma.",
+    "scientific_sources": [
+      {
+        "url": "https://stratigraphy.org/chart/",
+        "locator": "Precambrian and the eon/eonothem column",
+        "title": "International Commission on Stratigraphy, International Chronostratigraphic Chart"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, outdated_terminology. Uncertainty: Numerical boundary ages can be revised. This check addresses hierarchy and the placement of the Archean, independent of the exact age of Earth. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0020-c02",
+    "claim_sha256": "13be1c13cceaa96e3112dd6a3773de6a6b9fbf31b5ba758b162f574e06fca0dc",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "ICS assigns starts of 2.58 Ma to the Quaternary and Pleistocene, and 0.0117 Ma to the Holocene. The Holocene value in the textbook may be intended as a rough rounding (10,000 years), while the Pleistocene value materially differs.",
+    "scientific_sources": [
+      {
+        "url": "https://stratigraphy.org/chart/",
+        "locator": "Quaternary, Pleistocene and Holocene",
+        "title": "International Commission on Stratigraphy, International Chronostratigraphic Chart"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_figure. Uncertainty: The textbook column says ‘time interval’ but gives one value per row, consistent with reading these as start ages. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0020-c03",
+    "claim_sha256": "0e4558dd687f5c7c290bf594379f6055d7856f38d310b78d7eaa7024178525f4",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Smithsonian dates Homo erectus from around 1.89 million years ago, in the Pleistocene under current boundaries. It dates the origin of Homo sapiens to roughly 300,000 years ago, likewise in the Pleistocene.",
+    "scientific_sources": [
+      {
+        "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-erectus",
+        "locator": "When lived",
+        "title": "Smithsonian Human Origins Program, Homo erectus"
+      },
+      {
+        "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens",
+        "locator": "When lived",
+        "title": "Smithsonian Human Origins Program, Homo sapiens"
+      },
+      {
+        "url": "https://stratigraphy.org/chart/",
+        "locator": "Quaternary",
+        "title": "ICS, International Chronostratigraphic Chart"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: Approximate species origins depend on the fossil evidence and taxonomic interpretation. Mere presence of Homo sapiens in the Holocene is correct. The concern is its placement as a key event in a time-scale progression. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0023-c01",
+    "claim_sha256": "ec85686149b7303e724425f95f457b84d7bcdf702f3b3f9d24bb8ed5e1541995",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The asthenosphere is principally solid mantle that can deform and flow over geologic time. Small amounts of melt may occur in some places. The depth varies with the thickness of the overlying lithosphere and the region.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/pp/1862/a/pp1862a.pdf#page=18",
+        "locator": "Footnote 5",
+        "title": "USGS and Saudi Geological Survey, Styles, Rates, Causes, and Hazards of Volcanism"
+      },
+      {
+        "url": "https://pubs.usgs.gov/gip/dynamic/inside.html",
+        "locator": "Lithosphere and asthenosphere",
+        "title": "USGS, Inside the Earth"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The original says some melting, which can occur locally. The concern is presenting melting and a fixed depth range as general defining properties. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0023-c02",
+    "claim_sha256": "be4e2bc54392f27aef4f09227484877b6dc9204dc5d8b22a14119714e078c3f5",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The mantle consists mainly of silicate minerals. Oxygen and silicon are major constituents, and mantle silicates are enriched in magnesium and iron compared with many crustal rocks.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/bul/2195/b2195.pdf#page=24",
+        "locator": "Ultramafic rocks",
+        "title": "USGS Bulletin 2195, geologic rock classification"
+      },
+      {
+        "url": "https://www.usgs.gov/media/audio/what-do-we-know-about-interior-earth",
+        "locator": "Mantle composition",
+        "title": "USGS, What do we know about the interior of the Earth?"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The page later mentions lower-mantle oxides and silicates. The correction concerns the initial bulk-composition statement. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0026-c01",
+    "claim_sha256": "c2f773bbc919ff77f9774df04ea0d2fa19c6e65df9aabd3665c2af61734753d1",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The Thai and the indicated location identify oceanic crust. The English repeats the term for the separate continental crust label.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/gip/dynamic/tectonic.html",
+        "locator": "Oceanic and continental crust",
+        "title": "USGS, What is a tectonic plate?"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The mismatch is visible in the printed figure. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0031-c01",
+    "claim_sha256": "2c42f1e1a21b566ca8bf969598f13d9869cce3797cf93e23e21a390a36b0e90b",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Compaction and cementation explain many clastic rocks. Some sedimentary rocks form by chemical precipitation or by biogenic accumulation, so the clastic sequence does not explain all cases.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/faqs/what-are-sedimentary-rocks",
+        "locator": "Sedimentary formation",
+        "title": "USGS, What are sedimentary rocks?"
+      },
+      {
+        "url": "https://pubs.usgs.gov/gip/collect1/collectgip.html",
+        "locator": "Sedimentary rocks",
+        "title": "USGS, Collecting Rocks"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the main formation pathways. The example image identifications were outside this check. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0039-c01",
+    "claim_sha256": "3e3c2b674acb3740e6e6971106d7edce27c0382ee877c8e29dd4456b9b659ea0",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Moment magnitude Mw is used for large earthquakes. Magnitude measures earthquake size at the source. Local intensity and damage depend on depth, distance, geology and building vulnerability. The 10-plus band has no recorded case and needs to be distinguished from observed classes.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+        "locator": "Magnitude and intensity",
+        "title": "USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity"
+      },
+      {
+        "url": "https://www.usgs.gov/faqs/can-megaquakes-really-happen-a-magnitude-10-or-larger",
+        "locator": "Magnitude 10 threshold and largest recorded event",
+        "title": "USGS, Can MegaQuakes really happen?"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: factual_error, oversimplification, outdated_terminology. Uncertainty: The table's global frequencies were not re-estimated. The strongest documented event is Mw 9.5 in 1960, so the 10-plus band is not an observed frequency class. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0043-c01",
+    "claim_sha256": "9e13ee0108164575c1cda1c55631b73cf036089f0e99b140eff19e85a9742e6c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A staged landscape cycle is the Davisian historical model. Erosion and uplift can act concurrently, and the observed terrain can depend on rock type, climate and tectonic history.",
+    "scientific_sources": [
+      {
+        "url": "https://geomorphology.sese.asu.edu/Papers/Davis_1899.pdf",
+        "locator": "Original paper",
+        "title": "William Morris Davis, The Geographical Cycle (1899)"
+      },
+      {
+        "url": "https://earth.geology.yale.edu/~ajs/1960/ajs_258A_11.pdf/80.pdf",
+        "locator": "Original paper",
+        "title": "John T. Hack, Interpretation of Erosional Topography (1960)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the interpretation. The register concerns the universal phrasing in this passage. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0044-c01",
+    "claim_sha256": "46c1366b886f04fc15733ee9446f563bc14cdc267323d1874d08156f94cabcfc",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Deflation can produce a coarse lag. Research in the Mojave also documents stone pavement development associated with accumulation of windblown fines and soil formation. The figure illustrates one formation pathway.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/gip/deserts/eolian/",
+        "locator": "Deflation",
+        "title": "USGS, Eolian Processes"
+      },
+      {
+        "url": "https://pubs.usgs.gov/publication/70015238",
+        "locator": "Abstract",
+        "title": "Wells et al., Eastern Mojave desert piedmont study"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence on the two processes. The figure’s particular pavement cannot be assigned a formation mechanism from its image alone. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0050-c01",
+    "claim_sha256": "0568a2942f157572e52cd6f0be575f5044563453fdb54128ba7e6e5485daf1fa",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The shelf break is identified by the transition to the steeper continental slope. Shelf width, gradient and shelf-break depth vary considerably worldwide. The printed values are illustrative rather than universal boundaries.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/of/1986/0333a/report.pdf#page=66",
+        "locator": "Continental shelf and slope definition",
+        "title": "USGS, Ideal Continental Shelf, Slope and Deep Sea Floor"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The published figures are introduced as approximate. The recommendation is to teach the morphological criterion explicitly. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0052-c01",
+    "claim_sha256": "98254c57f96ae0ad8c744e17242b95f5366e4e0046e82159cf35aba3d10336d3",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Yellow jarosite is one possible indicator of already oxidized acid sulfate soil. Oxidized acid sulfate soil can lack observable jarosite. Potential acid sulfate soil may become strongly acidic after exposure and oxidation.",
+    "scientific_sources": [
+      {
+        "url": "https://www.qld.gov.au/environment/land/management/soil/acid-sulfate/identified",
+        "locator": "Field pH table",
+        "title": "Queensland Government, Identifying acid sulfate soils"
+      },
+      {
+        "url": "https://www.waterquality.gov.au/sites/default/files/documents/sampling-identification-methods_1.pdf#page=54",
+        "locator": "Interpretation of field tests",
+        "title": "Australian national acid sulfate soils sampling and identification manual"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence that visible jarosite is optional. Specific thresholds depend on testing method and classification system. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0052-c02",
+    "claim_sha256": "cde70a85ddca091340410292f908c09cae653adf4051a3d0c7d48607a2641836",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Salt accumulation can affect plant growth. Saline soils are identified primarily by the electrical conductivity of the saturated soil extract. A pH around 8.5 is not a defining or representative value by itself, and salinity differs from sodicity.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/4/x5871e/x5871e04.htm",
+        "locator": "Definition based on conductivity",
+        "title": "FAO, Saline soils and their management"
+      },
+      {
+        "url": "https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf#page=30",
+        "locator": "Table 2.2",
+        "title": "FAO Global Soil Partnership technical manual"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the diagnostic distinction. Numerical classification thresholds can vary by framework and crops respond at different salinities. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0005-c01",
+    "claim_sha256": "76ce5eab5687f1b9acc661c6aa2b8f9de606242599e3289235d1988c968cb570",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "This approximation needs a defined numerator and denominator. The classic USGS table estimates fresh groundwater at about 0.76% of all Earth's water and 30.1% of Earth's freshwater, and fresh plus saline groundwater at about 1.69% of all Earth's water. Other estimates include additional deeper groundwater.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+        "locator": "Global water distribution",
+        "title": "USGS, How Much Water is There on Earth?"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The book may use a rounded freshwater groundwater estimate. It refers generically to groundwater and does not specify a salinity split or depth range. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0005-c02",
+    "claim_sha256": "4bfcf5b499fbf81187acb9998fce04755747d421331e1f5434f12d5e87c06e79",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Water-bearing depth depends on the geological setting and salinity. Research estimates a substantial deep groundwater volume between 2 and 10 km, largely saline, and fresh water can also circulate deeper than a universal 750-m cutoff.",
+    "scientific_sources": [
+      {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021GL093549",
+        "locator": "Abstract and continental groundwater estimate",
+        "title": "Ferguson et al., Geophysical Research Letters, Crustal Groundwater Volumes Greater Than Previously Thought"
+      },
+      {
+        "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020GL090461",
+        "locator": "Overview of deep water circulation",
+        "title": "Ferguson et al., Deep Meteoric Water Circulation in Earth's Crust"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The research estimates deep groundwater volume. It should not be interpreted as an estimate of potable or readily extractable water. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0009-c01",
+    "claim_sha256": "4ee3afa04da9d9828d90776ecefa2041d8fc820a3077d47604d0a43965929d0c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Use rip current for the narrow seaward flow driven mainly by breaking waves. A rip tide is a tidal flow through an inlet, estuary mouth or similar constriction. Sandbar gaps and structures can localize rip currents, and the arrows in the diagram show converging feeders then seaward flow.",
+    "scientific_sources": [
+      {
+        "url": "https://oceanservice.noaa.gov/facts/ripcurrent.html",
+        "locator": "Rip current versus rip tide",
+        "title": "NOAA Ocean Service, What is a rip current?"
+      },
+      {
+        "url": "https://www.noaa.gov/jetstream/ocean/rip-currents",
+        "locator": "Formation",
+        "title": "NOAA JetStream, Rip Currents"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, outdated_terminology. Uncertainty: The left panel already uses the correct English term. This correction is for the right panel heading and any caption that implies simple wave reflection is sufficient. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0017-c01",
+    "claim_sha256": "02e64b2c9a1956cf870d196dec6a3f0df7101114531b2d24a4dfaf265e6c365c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Glacier ablation is mass loss from the glacier. It includes melting, sublimation and sometimes other mechanisms, whereas glacial erosion concerns wearing or removing bedrock. The ablation zone has negative net mass balance over the reference period.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/of/2004/1216/a/a.html",
+        "locator": "Ablation and ablation area",
+        "title": "USGS Glossary of Glacier Terminology"
+      },
+      {
+        "url": "https://pubs.usgs.gov/pp/p1386a/gallery2-fig72.html",
+        "locator": "Glacier mass balance",
+        "title": "USGS Satellite Image Atlas of Glaciers of the World, Figure 72"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, oversimplification. Uncertainty: Melting is often the main alpine mechanism. The distinction from bedrock erosion remains important. Original textbook statement kept separately in the claim record."
+  }
+]
