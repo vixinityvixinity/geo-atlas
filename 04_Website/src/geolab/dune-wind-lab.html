@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Dune Wind Lab · TGeo Atlas</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#24372e;background:#f7f5ec;--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:76rem;padding:clamp(1rem,3vw,2.5rem);margin:auto}
+header{padding:0 0 1rem}
+h1{font:clamp(2.65rem,8vw,5rem)/1 Georgia,serif;letter-spacing:-.055em;color:var(--ink);margin:.25rem 0 .6rem}
+h2,h3,p,dl{margin:0}
+h2{font-size:1.25rem} h3{font-size:1rem}
+.brand{font-size:.78rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:750}
+.intro,.note,figcaption{color:var(--muted)}
+.layout,.visuals,.controls,.metric-grid{display:grid;gap:.75rem;min-width:0}
+.layout{grid-template-columns:minmax(0,1fr)}
+.visuals{grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.card,fieldset,figure{margin:0;border:1px solid var(--line);border-radius:1rem;background:var(--paper);min-width:0}
+.card,fieldset,figure{padding:1rem}
+.outputs{display:grid;gap:.75rem;align-content:start}
+.controls{align-content:start}
+.note,figcaption{font-size:.88rem}
+.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:.55rem}
+dt{font-size:.8rem;color:var(--muted)} dd{margin:0;font-size:1.35rem;font-weight:700;font-variant-numeric:tabular-nums} dd small{font-size:.75rem}
+canvas{display:block;width:100%;height:auto;margin:.5rem 0}
+figcaption{min-height:3em}
+.sliders{display:grid;gap:.12rem}
+label{display:block;font-size:.91rem;font-weight:620}
+.sliders label{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline}
+.value{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);touch-action:pan-y}
+select,button,summary{min-height:44px;font:inherit}
+select,button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .65rem;background:white;color:var(--ink)}
+select{width:100%;margin-top:.25rem} button{cursor:pointer}
+summary{cursor:pointer;display:list-item;padding:.55rem 0;color:var(--teal);font-weight:650}
+:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+.winds{display:grid;gap:.5rem}
+.wind-picker{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.wind-picker button[aria-pressed=true]{background:var(--ink);color:white}
+legend{padding:0 .35rem;font-weight:700}
+.challenge p,.methods p{margin:.4rem 0 .7rem}
+.challenge button{margin:.4rem 0}
+[hidden]{display:none!important}
+a{color:var(--teal)}
+@media(min-width:58rem){.layout{grid-template-columns:minmax(19rem,.72fr) minmax(0,1.3fr)}.controls{grid-column:1;grid-row:1}.outputs{grid-column:2;grid-row:1}.metric-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">TGeo Atlas / GeoLab</div><h1>Dune Wind Lab</h1><p class="intro">Build a wind regime and see how potential sand transport changes.</p></header>
+<div class="layout">
+  <section class="controls" aria-labelledby="controls-title">
+    <div class="card">
+      <h2 id="controls-title">Wind and sand</h2>
+      <label for="preset">Starting regime</label>
+      <select id="preset">
+        <option value="cross">Two crossing winds</option><option value="single">One prevailing wind</option>
+        <option value="oppose">Two opposing winds</option><option value="spread">Three directions</option>
+        <option value="calm">Below threshold</option><option value="custom" hidden>Custom winds</option>
+      </select>
+      <label for="sand">Sand availability</label>
+      <select id="sand">
+        <option value="bed">Continuous erodible sand bed</option>
+        <option value="source">Localized source on firm ground</option>
+        <option value="none">No mobile sand</option>
+      </select>
+    </div>
+    <div class="card">
+      <h3 id="winds-title">Wind classes</h3>
+      <p class="note" id="shares">Shares are percentages of the full period. The remainder is calm or unmodeled.</p>
+      <div class="wind-picker" id="wind-picker" role="group" aria-label="Wind class to edit"></div>
+      <div class="winds" id="winds" aria-labelledby="winds-title"></div>
+      <p class="note" id="balance"></p>
+    </div>
+  </section>
+  <section class="outputs" aria-labelledby="transport-title">
+    <div class="card">
+      <h2 id="transport-title">Potential transport</h2>
+      <dl class="metric-grid">
+        <div><dt>Total drift potential</dt><dd id="dp"></dd></div>
+        <div><dt>Resultant drift potential</dt><dd id="rdp"></dd></div>
+        <div><dt>Resultant direction</dt><dd id="rdd"></dd></div>
+        <div><dt>RDP / DP</dt><dd id="ratio"></dd></div>
+      </dl>
+      <p class="note">Transport threshold at 10 m is 12 kn (about 6.17 m/s).</p>
+    </div>
+    <div class="visuals">
+      <figure><h3>Transport rose</h3><canvas id="rose" width="480" height="340" role="img"></canvas><figcaption id="rose-caption"></figcaption></figure>
+      <figure><h3>Candidate dune pattern</h3><canvas id="shape" width="480" height="340" role="img"></canvas><figcaption id="shape-caption"></figcaption></figure>
+    </div>
+    <details class="card challenge">
+      <summary>Optional challenges</summary>
+      <label for="challenge">Choose a challenge</label>
+      <select id="challenge"><option value="cancel">Strong winds, weak resultant</option><option value="east">Guide transport east</option><option value="threshold">Stop transport with wind still blowing</option></select>
+      <p id="goal"></p><button type="button" id="check">Check my setup</button><p id="feedback" role="status"></p>
+    </details>
+    <details class="card methods">
+      <summary>Model, assumptions and sources</summary>
+      <p>Each wind class contributes <b>V² × max(V − 12, 0) × f</b>. V is wind speed in knots at 10 m. The time share f is the whole-period fraction (percent divided by 100). This pilot reports conventional vector units (VU) on that scale. These values are a transport index rather than a mass, volume or measured sediment flux.</p>
+      <p>DP adds the class contributions. RDP is the magnitude of their vector sum, and RDD is the compass bearing of that sum. Wind inputs are bearings <b>from</b> which winds blow. The rose and RDD point <b>toward</b> potential sand drift. RDP/DP measures how much directional transport survives cancellation. With zero DP the ratio is undefined. With zero RDP the direction is undefined.</p>
+      <p>The threshold is a historical representative value for dry, loose sand under particular conditions. Grain size, moisture and surface roughness can change it. The three wind classes are a teaching abstraction and each uses one speed, so real wind series with variable speeds can yield different totals.</p>
+      <p>The shape panel uses two idealizations. For a sand bed it maximizes summed absolute transport across a candidate crest, ignoring crest flow acceleration. At a localized source it shows a possible finger aligned with the flat-bed resultant and a crescent under strongly directed transport. The crescent switch at RDP/DP 0.8 is a teaching heuristic. These are static sketches. They have no time evolution, sediment budget, vegetation or terrain, and do not predict an actual dune. Changing sand supply affects the sketch while the wind-only indices remain the same.</p>
+      <ul><li><a href="https://pubs.usgs.gov/publication/ofr78405">Fryberger, 1978 · USGS wind-data method</a></li>
+      <li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0169555X04002880">Pearce &amp; Walker, 2005 · Biases in the Fryberger model</a></li>
+      <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4588573/">Gao et al., 2015 · Dune shape and sand availability</a></li></ul>
+    </details>
+  </section>
+</div>
+</main>
+<script id="model">
+const threshold = 12;
+const radians = degrees => degrees * Math.PI / 180;
+const bearing = degrees => (degrees % 360 + 360) % 360;
+const angularDistance = (a, b) => Math.abs(bearing(a - b + 180) - 180);
+
+function transport(winds) {
+  let dp = 0;
+  let east = 0;
+  let north = 0;
+  const classes = winds.map(({from, speed, share}) => {
+    const to = bearing(from + 180);
+    const weight = speed ** 2 * Math.max(speed - threshold, 0) * share / 100;
+    dp += weight;
+    east += weight * Math.sin(radians(to));
+    north += weight * Math.cos(radians(to));
+    return {to, weight};
+  });
+  const length = Math.hypot(east, north);
+  const rdp = length > dp * 1e-12 ? Math.min(length, dp) : 0;
+  return {
+    classes, dp, rdp,
+    rdd: rdp ? bearing(Math.atan2(east, north) * 180 / Math.PI) : null,
+    ratio: dp ? rdp / dp : null
+  };
+}
+
+function bedAxes({classes, dp}) {
+  const score = axis => classes.reduce((sum, wind) =>
+    sum + wind.weight * Math.abs(Math.sin(radians(wind.to - axis))), 0);
+  const scores = Array.from({length:180}, (_, axis) => score(axis));
+  const best = Math.max(...scores);
+  return scores.flatMap((value, axis) => {
+    const localMaximum = value >= scores[(axis + 179) % 180] && value >= scores[(axis + 1) % 180];
+    return localMaximum && best - value <= dp * .0001 ? [axis] : [];
+  });
+}
+</script>
+<script>
+const el = id => document.getElementById(id);
+const presets = {
+  cross: [[270,22,34],[0,20,31],[120,10,0]],
+  single: [[270,22,65],[0,9,0],[120,10,0]],
+  oppose: [[270,22,40],[90,22,40],[120,10,0]],
+  spread: [[0,21,29],[120,21,29],[240,21,29]],
+  calm: [[270,10,60],[0,12,20],[120,10,0]]
+};
+const colors = ['#176b60','#895018','#62508b'];
+const controls = colors.map((color,index) => {
+  const field = document.createElement('fieldset');
+  const picker = document.createElement('button');
+  picker.type = 'button';
+  picker.id = 'edit-' + index;
+  picker.textContent = 'Wind ' + (index + 1);
+  field.id = 'wind-' + index;
+  picker.setAttribute('aria-controls',field.id);
+  picker.addEventListener('click', () => selectWind(index));
+  el('wind-picker').append(picker);
+  field.innerHTML = '<legend>Wind ' + (index + 1) + '</legend><div class="sliders"></div>';
+  const sliders = field.querySelector('.sliders');
+  const result = {};
+  for (const [key, label, max, unit] of [
+    ['from','From bearing',359,'°'], ['speed','Speed at 10 m',45,' kn'], ['share','Share of period',100,'%']
+  ]) {
+    const id = key + index;
+    sliders.insertAdjacentHTML('beforeend','<label for="' + id + '">' + label +
+      ' <span class="value" id="' + id + '-value" aria-hidden="true"></span></label>' +
+      '<input id="' + id + '" type="range" min="0" max="' + max + '" step="1">');
+    const input = field.querySelector('#' + id);
+    if (key === 'share') input.setAttribute('aria-describedby','shares');
+    result[key] = {input, display: field.querySelector('#' + id + '-value'), unit};
+    input.addEventListener('input', () => { el('preset').value = 'custom'; update(); });
+  }
+  field.querySelector('legend').style.color = color;
+  el('winds').append(field);
+  return result;
+});
+function selectWind(index) {
+  controls.forEach((row,i) => {
+    el('wind-' + i).hidden = i !== index;
+    el('edit-' + i).setAttribute('aria-pressed',String(i === index));
+  });
+}
+const angle = value => (Math.round(value) % 360).toString().padStart(3,'0') + '°';
+const number = value => value.toLocaleString('en',{maximumFractionDigits:2});
+
+function plot(id) {
+  const canvas = el(id);
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#f0eee2';
+  ctx.fillRect(0,0,480,340);
+  return ctx;
+}
+function line(ctx, points, color, width) {
+  ctx.beginPath();
+  points.forEach(([x,y],i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+  ctx.strokeStyle = color;
+  ctx.lineWidth = width;
+  ctx.lineCap = 'round';
+  ctx.stroke();
+}
+function arrow(ctx, x, y, heading, size, color, width) {
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(radians(heading));
+  line(ctx,[[0,0],[0,-size]],color,width);
+  const head = Math.min(13,size*.45);
+  line(ctx,[[-head*.65,-size+head],[0,-size],[head*.65,-size+head]],color,width);
+  ctx.restore();
+}
+function describe(id, caption) {
+  el(id + '-caption').textContent = caption;
+  el(id).setAttribute('aria-label',caption);
+}
+function rose(model) {
+  const ctx = plot('rose');
+  for (const radius of [42,84,126]) {
+    ctx.beginPath(); ctx.arc(240,170,radius,0,2*Math.PI);
+    ctx.strokeStyle = '#bdc6b8'; ctx.lineWidth = 1; ctx.stroke();
+  }
+  line(ctx,[[114,170],[366,170]],'#bdc6b8',1);
+  line(ctx,[[240,44],[240,296]],'#bdc6b8',1);
+  ctx.textAlign = 'center'; ctx.font = '21px system-ui'; ctx.fillStyle = '#29443a';
+  for (const [label,x,y] of [['N',240,30],['E',387,178],['S',240,325],['W',92,178]]) ctx.fillText(label,x,y);
+  model.classes.forEach(({to,weight},i) => {
+    if (weight) arrow(ctx,240,170,to,123*weight/model.dp,colors[i],5);
+  });
+  if (model.rdp) {
+    ctx.setLineDash([7,6]);
+    arrow(ctx,240,170,model.rdd,123*model.rdp/model.dp,'#182b21',3);
+  }
+  const parts = model.classes.flatMap(({to,weight},i) => weight ?
+    ['Wind ' + (i+1) + ' ' + angle(to) + ' (' + number(weight) + ' VU)'] : []);
+  describe('rose',parts.length ? parts.join(' · ') + '. ' +
+    (model.rdp ? 'Dashed arrow is the resultant. ' : 'The resultant cancels. ') +
+    'Outer ring equals total DP.' : 'No wind class contributes transport.');
+}
+function pattern(model, supply) {
+  const ctx = plot('shape');
+  if (!model.dp || supply === 'none') {
+    describe('shape', supply === 'none' ? 'No mobile sand is available to build a dune.' :
+      'No modeled transport. The sketch shows no dune growth for these winds.');
+    return;
+  }
+  let caption;
+  if (supply === 'bed') {
+    const axes = bedAxes(model);
+    const samples = axes.slice(0,3);
+    samples.forEach((axis,i) => {
+      ctx.save();
+      ctx.translate(480*(i+.5)/samples.length,170);
+      ctx.scale(samples.length > 1 ? .66 : 1,samples.length > 1 ? .66 : 1);
+      ctx.rotate(radians(axis));
+      for (const offset of [-55,0,55]) {
+        line(ctx,[[offset+9,-87],[offset,-35],[offset+4,18],[offset-8,87]],'#bd884a',16);
+        line(ctx,[[offset+14,-87],[offset+5,-35],[offset+9,18],[offset-3,87]],'#e0bd82',4);
+      }
+      ctx.restore();
+    });
+    caption = 'Sand-bed crest ' + (axes.length === 1 ? 'axis ' : 'axes ') +
+      samples.map(angle).join(' / ') + (axes.length > samples.length ? ' (among other near-ties)' : '') +
+      '. Each bearing also represents its opposite. ' +
+      (axes.length > 1 ? 'Several orientations score nearly equally. ' : '') +
+      'North is up.';
+  } else if (!model.rdp) {
+    caption = 'The resultant cancels. The localized-source sketch has no preferred extension direction.';
+  } else {
+    ctx.save();
+    ctx.translate(240,170); ctx.rotate(radians(model.rdd)); ctx.scale(1,-1);
+    if (model.ratio >= .8) {
+      ctx.beginPath(); ctx.moveTo(-79,64); ctx.quadraticCurveTo(-72,-74,0,-69);
+      ctx.quadraticCurveTo(72,-74,79,64); ctx.quadraticCurveTo(38,-3,0,-5);
+      ctx.quadraticCurveTo(-38,-3,-79,64); ctx.fillStyle = '#bd884a'; ctx.fill();
+      line(ctx,[[-54,10],[-39,-24],[0,-39],[39,-24],[54,10]],'#f4d89c',4);
+      caption = 'Crescent example under strongly directed transport. The horns point downwind (' + angle(model.rdd) + ').';
+    } else {
+      line(ctx,[[0,-86],[0,82]],'#bd884a',22);
+      line(ctx,[[4,-78],[4,77]],'#eed09b',5);
+      ctx.beginPath(); ctx.arc(0,-86,20,0,2*Math.PI); ctx.fillStyle = '#945f30'; ctx.fill();
+      caption = 'Possible finger extending from a localized source toward ' + angle(model.rdd) + '. North is up.';
+    }
+    ctx.restore();
+  }
+  describe('shape',caption + ' Schematic view.');
+}
+const challenges = {
+  cancel: ['Reach at least 1,000 VU of DP with RDP/DP at or below 0.10.',
+    m => m.dp >= 1000 && m.ratio <= .10,
+    'Try two equally strong winds with equal time shares blowing from opposite bearings.'],
+  east: ['Reach at least 500 VU of RDP pointing within 10° of east.',
+    m => m.rdp >= 500 && angularDistance(m.rdd,90) <= 10,
+    'Wind from the west drives sand east. Raise its speed or time share.'],
+  threshold: ['Reach zero DP while at least one wind blows for a positive share of the period.',
+    (m,winds) => !m.dp && winds.some(w => w.share > 0 && w.speed > 0),
+    'Keep a positive time share and lower each active wind to 12 kn or less.']
+};
+let latest;
+let winds;
+function update() {
+  winds = controls.map(row => Object.fromEntries(Object.entries(row).map(([key,c]) => [key,Number(c.input.value)])));
+  const total = winds.reduce((sum,w) => sum + w.share,0);
+  controls.forEach((row,i) => {
+    row.share.input.max = winds[i].share + 100 - total;
+    for (const [key,c] of Object.entries(row)) {
+      const value = key === 'from' ? angle(winds[i][key]) : winds[i][key] + c.unit;
+      c.display.textContent = value;
+      c.input.setAttribute('aria-valuetext',value);
+    }
+  });
+  el('balance').textContent = (100-total) + '% calm or unmodeled.';
+  latest = transport(winds);
+  el('dp').innerHTML = number(latest.dp) + ' <small>VU</small>';
+  el('rdp').innerHTML = number(latest.rdp) + ' <small>VU</small>';
+  el('rdd').textContent = latest.rdd === null ? '—' : angle(latest.rdd);
+  el('ratio').textContent = latest.ratio === null ? '—' : latest.ratio.toFixed(2);
+  rose(latest);
+  pattern(latest,el('sand').value);
+  el('feedback').textContent = '';
+}
+function applyPreset() {
+  const preset = presets[el('preset').value];
+  controls.forEach(({from,speed,share},i) => {
+    share.input.max = 100;
+    [from.input.value,speed.input.value,share.input.value] = preset[i];
+  });
+  update();
+}
+el('preset').addEventListener('change',applyPreset);
+el('sand').addEventListener('change',update);
+function setGoal() {
+  el('goal').textContent = challenges[el('challenge').value][0];
+  el('feedback').textContent = '';
+}
+el('challenge').addEventListener('change',setGoal);
+el('check').addEventListener('click',() => {
+  const [,passes,hint] = challenges[el('challenge').value];
+  el('feedback').textContent = passes(latest,winds) ? 'Goal reached.' : hint;
+});
+setGoal();
+selectWind(0);
+applyPreset();
+</script>
+</body>
+</html>

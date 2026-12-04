@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "project": "TGeo Atlas",
+  "workspace": "C:\\Users\\vijir\\Documents\\TGeo Atlas",
+  "initialized": "2026-12-03",
+  "directories": [
+    "00_Master",
+    "01_Textbooks",
+    "02_OCR",
+    "03_Atlas_Core",
+    "04_Website",
+    "05_Renderer",
+    "06_GeoLab",
+    "07_Visual_Assets",
+    "08_Tools",
+    "09_Archives"
+  ],
+  "website": {
+    "url": "https://geography-concept-space.cladant8.chatgpt.site/",
+    "hosting": "04_Website/.openai/hosting.json",
+    "projectId": "appgprj_6b0f00112b748191927c716d344d77cb",
+    "entry": "04_Website/dist/index.html",
+    "renderer": {
+      "layout": "weighted-semantic",
+      "model": "04_Website/src/atlas-semantic.js",
+      "tests": "04_Website/check-atlas.cjs",
+      "importanceStatus": "provisional",
+      "examRelevance": "optional concepts[].exam_relevance"
+    }
+  },
+  "entries": {
+    "project": "PROJECT.md",
+    "changelog": "CHANGELOG.md",
+    "appleDesign": "00_Master/Skills/apple-design/SKILL.md",
+    "appleDesignUpstream": "https://agenticskills.io/skills/apple-design",
+    "appleDesignSource": "https://github.com/emilkowalski/skills/tree/main/skills/apple-design",
+    "textbooks": "01_Textbooks/OCR source set",
+    "ocr": "02_OCR/outputs/ocr/README.md",
+    "ocrReview": "02_OCR/outputs/ocr/review/index.html",
+    "core": "03_Atlas_Core/data/manifest.json",
+    "ingestion": "08_Tools/atlas_ingest.py",
+    "ingestionWorkflow": "08_Tools/atlas_workflow.py",
+    "ingestionContract": "03_Atlas_Core/INGESTION.md",
+    "verification": "08_Tools/verification/README.md",
+    "verificationGate": "08_Tools/verification/tgeo.py",
+    "verificationTests": "08_Tools/verification/run_tests.py",
+    "coordination": "00_Master/COORDINATION.md",
+    "repository": "https://github.com/vixinityvixinity/geo-atlas",
+    "renderer": "05_Renderer/index.html",
+    "duneLab": "06_GeoLab/Dune Wind Lab/outputs/dune-wind-lab.html",
+    "weightedLayout": "04_Website/src/atlas-semantic.js"
+  }
+}

@@ -1,0 +1,27 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests and workspace gate
+        run: python -B -X utf8 08_Tools/verification/run_tests.py
+      - name: Full gate report
+        run: python -B -X utf8 08_Tools/verification/tgeo.py all --gate
+      - name: Atlas ingestion tests
+        run: python -B -X utf8 -m unittest discover -s 08_Tools -p "test_atlas_ingest.py"

@@ -1,0 +1,208 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TGeo Core 0.2 record schemas (structural only; reference checks are separate)",
+  "definitions": {
+    "conceptId": {"type": "string", "pattern": "^G[0-9]{6}$"},
+    "text": {"type": "string", "minLength": 1},
+    "evidence": {
+      "type": "object",
+      "required": ["source_id", "pdf_page", "locator", "method"],
+      "properties": {
+        "source_id": {"$ref": "#/definitions/text"},
+        "pdf_page": {"type": "integer", "minimum": 1},
+        "printed_page": {"type": ["integer", "null"], "minimum": 1},
+        "locator": {"$ref": "#/definitions/text"},
+        "method": {"$ref": "#/definitions/text"}
+      }
+    },
+    "evidenceList": {"type": "array", "items": {"$ref": "#/definitions/evidence"}},
+    "manifest": {
+      "type": "object",
+      "required": ["schema_version", "dataset_id", "files"],
+      "properties": {
+        "schema_version": {"type": "string", "pattern": "^[0-9]+[.][0-9]+[.][0-9]+$"},
+        "dataset_id": {"$ref": "#/definitions/text"},
+        "files": {"type": "object", "additionalProperties": {"type": "string", "pattern": "[.]json$"}},
+        "default_relationship_visibility": {"type": "array", "items": {"type": "string"}},
+        "explore_mode_relationship_visibility": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "concepts": {
+      "type": "object",
+      "required": ["id", "label", "aliases", "type", "origin", "evidence", "review"],
+      "properties": {
+        "id": {"$ref": "#/definitions/conceptId"},
+        "label": {
+          "type": "object",
+          "required": ["en"],
+          "properties": {"en": {"$ref": "#/definitions/text"}, "th": {"type": ["string", "null"]}}
+        },
+        "label_status": {"type": "string"},
+        "aliases": {"type": "array", "items": {"type": ["string", "object"]}},
+        "type": {"$ref": "#/definitions/text"},
+        "origin": {"$ref": "#/definitions/text"},
+        "record_origin": {"type": "string"},
+        "evidence": {"$ref": "#/definitions/evidenceList"},
+        "review": {
+          "type": "object",
+          "required": ["transcription", "scientific"],
+          "properties": {"transcription": {"type": "string"}, "scientific": {"type": "string"}}
+        },
+        "summary": {"type": ["string", "null"]},
+        "exam_relevance": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    },
+    "id_aliases": {
+      "type": "object",
+      "required": ["namespace", "legacy_id", "concept_id"],
+      "properties": {
+        "namespace": {"$ref": "#/definitions/text"},
+        "legacy_id": {"$ref": "#/definitions/text"},
+        "concept_id": {"$ref": "#/definitions/conceptId"}
+      }
+    },
+    "categories": {
+      "type": "object",
+      "required": ["id", "label", "parents", "anchor"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^cat-"},
+        "label": {"$ref": "#/definitions/text"},
+        "parents": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "anchor": {"$ref": "#/definitions/conceptId"}
+      }
+    },
+    "memberships": {
+      "type": "object",
+      "required": ["concept_id", "category_id", "role"],
+      "properties": {
+        "concept_id": {"$ref": "#/definitions/conceptId"},
+        "category_id": {"type": "string"},
+        "role": {"enum": ["primary", "secondary"]},
+        "origin": {"type": "string"}
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "required": ["parent", "child"],
+      "properties": {
+        "parent": {"$ref": "#/definitions/conceptId"},
+        "child": {"$ref": "#/definitions/conceptId"},
+        "origin": {"type": "string"}
+      }
+    },
+    "relationships": {
+      "type": "object",
+      "required": ["id", "from", "to", "type", "evidence", "origin", "scientific_status", "visibility"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^R[0-9]{6}$"},
+        "from": {"$ref": "#/definitions/conceptId"},
+        "to": {"$ref": "#/definitions/conceptId"},
+        "type": {"$ref": "#/definitions/text"},
+        "legacy_label": {"type": "string"},
+        "legacy_active": {"type": "boolean"},
+        "evidence": {"$ref": "#/definitions/evidenceList"},
+        "origin": {"$ref": "#/definitions/text"},
+        "scientific_status": {"$ref": "#/definitions/text"},
+        "strength": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "visibility": {"enum": ["verified", "provisional", "hidden"]}
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": ["id", "subject", "statement", "evidence", "status"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^C[0-9]{6}$"},
+        "subject": {"$ref": "#/definitions/conceptId"},
+        "related": {"anyOf": [{"$ref": "#/definitions/conceptId"}, {"type": "null"}]},
+        "statement": {"$ref": "#/definitions/text"},
+        "evidence": {"$ref": "#/definitions/evidenceList"},
+        "status": {"$ref": "#/definitions/text"},
+        "reason": {"type": "string"},
+        "graph_policy": {"type": "string"}
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["id", "kind", "nodes", "file", "display", "status"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^V[0-9]{6}$"},
+        "kind": {"$ref": "#/definitions/text"},
+        "caption_en": {"type": "string"},
+        "evidence": {"$ref": "#/definitions/evidence"},
+        "nodes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/definitions/conceptId"}},
+        "file": {"type": ["string", "null"]},
+        "display": {"type": "string"},
+        "status": {"$ref": "#/definitions/text"},
+        "legacy_target": {
+          "type": "object",
+          "required": ["namespace", "legacy_id"],
+          "properties": {"namespace": {"type": "string"}, "legacy_id": {"type": "string"}}
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "required": ["concept_id", "x", "y"],
+      "properties": {
+        "concept_id": {"$ref": "#/definitions/conceptId"},
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "pinned": {"type": "boolean"}
+      }
+    },
+    "clusters": {
+      "type": "object",
+      "required": ["id", "anchor", "label", "parent_cluster"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^cluster-"},
+        "anchor": {"$ref": "#/definitions/conceptId"},
+        "label": {"$ref": "#/definitions/text"},
+        "parent_cluster": {"type": ["string", "null"]},
+        "category_hint": {"type": ["string", "null"]}
+      }
+    },
+    "spatial_memberships": {
+      "type": "object",
+      "required": ["concept_id", "cluster_id"],
+      "properties": {
+        "concept_id": {"$ref": "#/definitions/conceptId"},
+        "cluster_id": {"type": "string"},
+        "placement": {"type": "string"}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "required": ["id", "filename", "pdf_page_count"],
+      "properties": {
+        "id": {"$ref": "#/definitions/text"},
+        "filename": {"$ref": "#/definitions/text"},
+        "book": {"type": "string"},
+        "volume": {"type": "integer"},
+        "pdf_page_count": {"type": "integer", "minimum": 1},
+        "ocr_import_state": {"type": "string"}
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["source_id", "pdf_pages", "state"],
+      "properties": {
+        "source_id": {"$ref": "#/definitions/text"},
+        "pdf_pages": {"type": "array", "uniqueItems": true, "items": {"type": "integer", "minimum": 1}},
+        "printed_pages": {"type": "array", "items": {"type": ["integer", "null"]}},
+        "scope": {"type": "string"},
+        "state": {"$ref": "#/definitions/text"},
+        "ocr_available": {"type": "boolean"}
+      }
+    },
+    "vocabulary": {
+      "type": "object",
+      "required": ["node_types", "relationship_types", "origin", "asset_types"],
+      "properties": {
+        "node_types": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "relationship_types": {"type": "object", "additionalProperties": {"type": "string"}},
+        "origin": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "asset_types": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
+      }
+    }
+  }
+}

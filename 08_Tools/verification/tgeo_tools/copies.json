@@ -1,0 +1,33 @@
+{
+  "note": "Folders or files that should stay identical. The first path of each group is the reference. Line-ending differences are ignored.",
+  "groups": [
+    {
+      "name": "Core data",
+      "paths": [
+        "03_Atlas_Core/data",
+        "05_Renderer/data",
+        "04_Website/src/data"
+      ]
+    },
+    {
+      "name": "Core validator",
+      "paths": [
+        "03_Atlas_Core/validate.py",
+        "04_Website/src/validate-core.py"
+      ]
+    },
+    {
+      "name": "Dune Wind Lab bundle",
+      "paths": [
+        "06_GeoLab/Dune Wind Lab/outputs",
+        "04_Website/src/geolab",
+        "04_Website/dist/geolab"
+      ],
+      "only": [
+        "dune-wind-lab.html",
+        "simulation-assets.json",
+        "simulation-assets.schema.json"
+      ]
+    }
+  ]
+}

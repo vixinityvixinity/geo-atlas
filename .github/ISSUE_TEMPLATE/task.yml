@@ -1,0 +1,31 @@
+name: Task
+description: Assign a unit of work to one agent
+labels: []
+body:
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Assigned agent
+      options: [Claude, ChatGPT, User]
+    validations: {required: true}
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be true when this is done.
+    validations: {required: true}
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and files
+      description: Paths that may change, and paths that must not.
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance
+      description: Checks that prove completion (commands, gate results, reviewer).
+    validations: {required: true}
+  - type: textarea
+    id: context
+    attributes:
+      label: Context

@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ee">
+<meta name="description" content="An interactive atlas of 47 concepts across six branches of geography.">
+<title>Geography Atlas · Concept Space</title>
+<script>
+try {
+  if (localStorage.getItem('geography-atlas-theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+    document.querySelector('meta[name="theme-color"]').content = '#111b1b';
+  }
+} catch {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  font: 100%/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --paper: #f5f4ee;
+  --ink: #202d24;
+  --muted: #4c6355;
+  --green: #294f3c;
+  --border: #d4dcd0;
+  --glass: #f8faf3ed;
+  --radius: 26px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: transparent; cursor: pointer; touch-action: manipulation; }
+button:active { background-color: #dce9da; }
+button:focus-visible, input:focus-visible, #map:focus-visible { outline: 2px solid #2b694d; outline-offset: -3px; }
+button[hidden] { display: none; }
+h1, h2, h3, p { margin: 0; }
+.glass {
+  background: var(--glass);
+  border: 1px solid #ffffffbf;
+  box-shadow: 0 2px 5px #243a2512, 0 10px 32px #253b2310;
+}
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  .glass {
+    background: #f9faf1d9;
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+}
+.masthead { flex: none; }
+.masthead-inner {
+  max-width: 1700px;
+  margin: auto;
+  padding: 1.8rem 2.4rem 1.3rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .65rem;
+}
+h1 {
+  font: 500 clamp(2.2rem, 5vw, 4.2rem)/.96 Georgia, "Times New Roman", serif;
+  letter-spacing: -.065em;
+}
+.masthead p { color: var(--muted); font-size: .8rem; margin-top: .7rem; letter-spacing: .015em; }
+.search-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 46px;
+  padding: .35rem .72rem .35rem .85rem;
+  border-radius: 14px;
+  font-weight: 650;
+  border-color: var(--border);
+}
+kbd { font: inherit; font-size: .8rem; font-weight: 500; color: var(--muted); background: #e7ebe2; padding: .12rem .42rem; border-radius: 5px; }
+.icon { display: inline-block; position: relative; flex: none; width: 17px; height: 17px; }
+.search-icon::before {
+  content: ""; position: absolute; inset: 1px 4px 4px 1px; border: 1.75px solid currentColor; border-radius: 50%;
+}
+.search-icon::after {
+  content: ""; position: absolute; right: 0; bottom: 3px; width: 7px; height: 1.75px;
+  border-radius: 1px; background: currentColor; transform: rotate(45deg);
+}
+.workspace {
+  --dock: 0px;
+  --surface-bottom: 0px;
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(275px, 25vw, 345px);
+  gap: .85rem;
+  padding: 0 2.4rem 1.4rem;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  isolation: isolate;
+  border-radius: var(--radius);
+  border: 1px solid #cbdace;
+  background: #e3ebe0;
+}
+.atmosphere, .contours { position: absolute; pointer-events: none; inset: 0; }
+.atmosphere {
+  background:
+    radial-gradient(ellipse at 14% 22%, #b4d9cfb3 0%, transparent 55%),
+    radial-gradient(ellipse at 84% 17%, #f3ddb3bf 0%, transparent 51%),
+    radial-gradient(ellipse at 77% 91%, #bbcadca3 0%, transparent 53%), #e5ecdf;
+}
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 5% 13%;
+  background: radial-gradient(ellipse at 42% 52%, #f5ecc4b0, transparent 61%);
+  animation: drift 48s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate(13%, -8%) scale(1.13); opacity: .55; } }
+.contours {
+  background-image: radial-gradient(#3e69583d .65px, transparent .8px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse at center, #0008 12%, #000 76%);
+}
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.map-heading {
+  position: absolute;
+  top: .9rem;
+  left: .9rem;
+  max-width: calc(100% - 1.8rem);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .72rem;
+  border-radius: 999px;
+  color: var(--green);
+  font-size: .82rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.status-dot { flex: none; width: .5rem; height: .5rem; background: var(--green); border-radius: 50%; }
+.map-tools {
+  position: absolute; bottom: .85rem; left: .85rem; right: .85rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .35rem; pointer-events: none;
+}
+.map-tools > * { pointer-events: auto; }
+.tool { min-width: 46px; min-height: 44px; display: grid; place-items: center; font-weight: 600; }
+.reset-position { border-radius: 14px; display: flex; gap: .38rem; padding: 0 .58rem; font-size: .79rem; white-space: nowrap; }
+.reset-position span { font-size: 1.15rem; line-height: 1; }
+.legend-line { display: inline-block; width: 1.15rem; height: 0; border-top: 2px solid #446853; }
+.legend-line.dashed { border-top-style: dashed; }
+.zoom-controls { display: flex; border-radius: 14px; overflow: hidden; }
+.zoom-controls .tool { font-size: 1.35rem; }
+.fit { border-left: 1px solid #c6d3c7; background: #e1e9dc85; }
+.fit-icon {
+  background:
+    linear-gradient(currentColor 0 0) left top/6px 1.6px,
+    linear-gradient(currentColor 0 0) left top/1.6px 6px,
+    linear-gradient(currentColor 0 0) right top/6px 1.6px,
+    linear-gradient(currentColor 0 0) right top/1.6px 6px,
+    linear-gradient(currentColor 0 0) left bottom/6px 1.6px,
+    linear-gradient(currentColor 0 0) left bottom/1.6px 6px,
+    linear-gradient(currentColor 0 0) right bottom/6px 1.6px,
+    linear-gradient(currentColor 0 0) right bottom/1.6px 6px;
+  background-repeat: no-repeat;
+}
+.halo, .edge { pointer-events: none; }
+.ring { vector-effect: non-scaling-stroke; stroke-width: .8; }
+.edge { vector-effect: non-scaling-stroke; }
+.node { cursor: grab; outline: none; }
+.node text, .node .marker, .node .badge { pointer-events: none; }
+.node text { fill: #263c2d; }
+.node .marker { display: none; }
+.node:focus-visible .plate, .node.grabbed .plate, .node.selected .plate { stroke-width: 2.4; stroke: #253c2d; }
+.node.grabbed .plate { fill: #d1e4d1; cursor: grabbing; }
+.node.selected .plate { fill: #e6f0e1; }
+.node:focus-visible .marker, .node.grabbed .marker, .node.selected .marker { stroke: #f8fbef; stroke-width: 2; }
+.point-view .node .plate, .point-view .node text, .point-view .node .badge { visibility: hidden; }
+.point-view .node .marker { display: block; }
+.point-view .node.root .marker { stroke: #f8faf1; stroke-width: 1.4; }
+.graph-title { cursor: pointer; }
+.graph-title:active rect { fill: #dcebd8; }
+.graph-title text { pointer-events: none; }
+.graph-title text { font-weight: 700; text-anchor: middle; fill: #25372b; }
+.graph-title rect { fill: #f8faed; fill-opacity: .95; stroke-width: 1; }
+.dim { opacity: .32; }
+.edge.dim { opacity: .16; }
+.inspector {
+  border-radius: var(--radius);
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-color: #dbe1d5;
+}
+.sheet-top { display: none; }
+.panel { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1.25rem; }
+.panel h2 { font: 500 clamp(1.8rem, 3.4vw, 2.5rem)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.05em; margin-bottom: 1rem; }
+.cluster-list, .concept-list { display: grid; gap: .35rem; }
+.list-button {
+  min-height: 47px; width: 100%; display: flex; align-items: center; gap: .65rem; text-align: left;
+  background: #edf1e8; border-radius: 12px; padding: .52rem .62rem; font-size: .91rem; font-weight: 650; line-height: 1.15;
+}
+.list-button:hover, .list-button:active { background: #e2ecdf; }
+.list-button small { display: block; color: var(--muted); font-weight: 500; line-height: 1.25; font-size: .76rem; margin-top: .22rem; }
+.cluster-dot { flex: none; width: .58rem; height: .58rem; border-radius: 50%; background: var(--cluster); }
+.list-next { margin-left: auto; color: #3f6650; font-size: 1.2rem; }
+.cluster-list .list-button { padding-block: .7rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .45rem 1rem; color: var(--muted); font-size: .74rem; margin: 1rem 0 .35rem; }
+.legend span { display: flex; align-items: center; gap: .38rem; }
+.back { min-height: 44px; color: var(--green); font-weight: 650; text-align: left; border-radius: 9px; padding: 0 .35rem; }
+.setting-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  width: 100%; min-height: 44px; padding: .3rem .65rem; margin-top: .55rem;
+  border-radius: 10px; background: #e8eee3; color: var(--green); font-weight: 650; font-size: .85rem;
+}
+.setting-toggle span { flex: none; display: flex; align-items: center; width: 1.95rem; height: 1.15rem; border-radius: 1rem; padding: .14rem; background: #6a786e; }
+.setting-toggle[aria-pressed="true"] span { justify-content: flex-end; background: #3f7556; }
+.setting-toggle span::before { content: ""; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.back { margin-bottom: .45rem; }
+.back span { margin-right: .25rem; font-size: 1.1rem; }
+.eyebrow { display: flex; align-items: center; gap: .4rem; color: var(--muted); margin-bottom: .6rem; font-size: .79rem; font-weight: 650; }
+.definition { margin: 0 0 .9rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .85rem; }
+.actions button { min-height: 44px; padding: .25rem .65rem; border-radius: 10px; background: #e3ebdf; color: #244333; font-weight: 650; font-size: .83rem; }
+.actions button:active { background: #cadfc9; }
+.connections-title { margin: 1rem 0 .55rem; font-size: .86rem; }
+.visual { margin: .8rem 0; border: 1px solid #dce6da; border-radius: 12px; background: #e8efe5; padding: .6rem; }
+.visual svg { width: 100%; height: auto; display: block; background: #435952; border-radius: 8px; }
+.visual small { display: block; font-size: .73rem; color: var(--muted); margin-top: .35rem; }
+.search-field {
+  display: flex; align-items: center; gap: .42rem;
+  padding: 0 .6rem; border: 1px solid #b5cbb9; border-radius: 12px; background: #fff;
+}
+.search-field:focus-within { outline: 2px solid #3a7052; }
+.search-field input { width: 100%; min-width: 0; font-size: 1rem; min-height: 44px; padding: 0; background: transparent; border: 0; outline: none; }
+.result-status { color: var(--muted); font-size: .8rem; margin: .7rem 0; }
+@media (max-width: 779px) {
+  .masthead-inner { padding: .95rem .9rem .82rem; align-items: center; }
+  h1 { font-size: clamp(1.85rem, 8.25vw, 3rem); }
+  .masthead p { font-size: .7rem; margin-top: .4rem; }
+  .search-trigger { border-radius: 12px; font-size: .86rem; gap: .4rem; padding: 0 .62rem; }
+  kbd { display: none; }
+  .workspace { --dock: 51px; grid-template-columns: 1fr; padding: 0 .52rem .45rem; }
+  .stage { border-radius: 22px; }
+  .map-heading { top: .65rem; left: .65rem; }
+  .stage[data-overview="true"] .map-heading { display: none; }
+  .map-tools { left: .55rem; right: .55rem; bottom: calc(var(--dock) + 1.05rem); }
+  .inspector {
+    position: absolute; z-index: 2; left: .9rem; right: .9rem; bottom: calc(.82rem + var(--surface-bottom));
+    height: min(58dvh, calc(100% - var(--surface-bottom) - .85rem)); min-height: var(--dock);
+    border-radius: 19px;
+  }
+  .sheet-top { display: block; flex: none; }
+  .sheet-toggle {
+    width: 100%; min-height: var(--dock); touch-action: none; position: relative; border-radius: 18px 18px 0 0;
+    display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+    padding: .65rem 1rem .25rem; text-align: left; font-size: .94rem; font-weight: 700;
+  }
+  .grabber { position: absolute; width: 2rem; height: 3px; border-radius: 3px; background: #76917d; top: 6px; left: 50%; transform: translateX(-50%); }
+  #sheetTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chevron { width: 9px; height: 9px; border-top: 2px solid #54735c; border-left: 2px solid #54735c; transform: translateY(2px) rotate(45deg); }
+  [aria-expanded="true"] .chevron { transform: translateY(-2px) rotate(225deg); }
+  .panel { padding: .35rem .95rem 1rem; }
+  .panel h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); margin-bottom: .75rem; }
+  .panel[inert] { visibility: hidden; }
+  .inspector.closed { clip-path: inset(0 0 calc(100% - var(--dock) - 2px) 0 round 19px); }
+  [aria-expanded="true"] #sheetTitle { opacity: 0; }
+}
+@media (max-height: 500px) and (max-width: 779px) {
+  .masthead-inner { padding-block: .45rem; }
+  .masthead p { margin-top: .15rem; }
+  .inspector { height: min(72dvh, calc(100% - var(--surface-bottom) - .85rem)); }
+}
+@media (prefers-reduced-motion: reduce) { .atmosphere::after { animation: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass { background: #fafbf4; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: #7e9585; }
+  .contours { opacity: .35; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111b1b;
+  --ink: #eef3ee;
+  --muted: #adbfba;
+  --green: #b4dfcb;
+  --border: #405853;
+  --surface: #253632;
+  --surface-active: #314942;
+  --cluster-core: #adbfab;
+  --cluster-physical: #83c9a7;
+  --cluster-human: #ecb28c;
+  --cluster-integrated: #e4a0ba;
+  --cluster-technical: #9abfe9;
+  --cluster-regional: #c5afe9;
+  --cross-link: #afc7bb;
+}
+[data-theme="dark"] .glass { background: #1d2b29ee; border-color: var(--border); box-shadow: 0 6px 22px #03090855; }
+[data-theme="dark"] .stage { background: #192526; border-color: #314946; }
+[data-theme="dark"] .atmosphere {
+  background:
+    radial-gradient(ellipse at 16% 18%, #315d51 0%, transparent 57%),
+    radial-gradient(ellipse at 87% 27%, #594233b0 0%, transparent 52%),
+    radial-gradient(ellipse at 74% 90%, #374668 0%, transparent 52%), #1b292c;
+}
+[data-theme="dark"] .atmosphere::after { background: radial-gradient(ellipse at 42% 52%, #58705a55, transparent 61%); }
+[data-theme="dark"] .contours { background-image: radial-gradient(#d3eedd40 .65px, transparent .8px); }
+[data-theme="dark"] :is(kbd, .fit, .list-button, .actions button, .setting-toggle, .visual) { background: var(--surface); }
+[data-theme="dark"] :is(button:active, .list-button:hover, .list-button:active, .actions button:active) { background: var(--surface-active); }
+[data-theme="dark"] .list-next, [data-theme="dark"] .actions button { color: var(--green); }
+[data-theme="dark"] :is(.fit, .legend-line, .visual, .chevron) { border-color: #77938a; }
+[data-theme="dark"] .search-field { background: #121e1d; border-color: var(--border); }
+[data-theme="dark"] :is(button:focus-visible, input:focus-visible, #map:focus-visible, .search-field:focus-within) { outline-color: #a6d9c2; }
+[data-theme="dark"] :is(.node text, .graph-title text) { fill: var(--ink); }
+[data-theme="dark"] :is(.node .plate, .graph-title rect) { fill: #1c302d; }
+[data-theme="dark"] :is(.node.grabbed .plate, .node.selected .plate, .graph-title:active rect) { fill: #3b564c; }
+[data-theme="dark"] :is(.node:focus-visible .plate, .node.grabbed .plate, .node.selected .plate) { stroke: #def1e3; }
+[data-theme="dark"] .point-view .node.root .marker { stroke: #132723; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-theme="dark"] .glass { background: #1d2b29; border-color: #829a90; }
+}
+
+.atlas-simulation{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .65rem;border:1px solid currentColor;border-radius:10px;color:var(--green);font-weight:650;font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Geography Atlas</h1>
+      <p><span id="count"></span></p>
+    </div>
+    <button class="search-trigger glass" id="searchTrigger" type="button">
+      <span class="icon search-icon" aria-hidden="true"></span><span>Search</span><kbd aria-hidden="true">/</kbd>
+    </button>
+  </div>
+</header>
+<main class="workspace" id="workspace">
+  <section class="stage" id="stage" aria-label="Geography concept map">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="contours" aria-hidden="true"></div>
+    <svg id="map" tabindex="0" role="group" aria-label="Interactive map. Drag to pan. Pinch or use plus and minus to zoom. Press zero to fit the map." xmlns="http://www.w3.org/2000/svg">
+      <g id="world"><g id="halos"></g><g id="edges"></g><g id="nodes"></g><g id="labels"></g></g>
+    </svg>
+    <div class="map-heading glass" id="mapHeading" aria-hidden="true"><span class="status-dot"></span><span id="mapTitle">All clusters</span></div>
+    <div class="map-tools">
+      <button id="reset" type="button" class="glass tool reset-position"><span aria-hidden="true">↺</span> Reset position</button>
+      <div class="glass zoom-controls" role="group" aria-label="Map view">
+        <button class="tool" id="zoomout" type="button" aria-label="Zoom out">−</button>
+        <button class="tool" id="zoomin" type="button" aria-label="Zoom in">+</button>
+        <button class="tool fit" id="fit" type="button" aria-label="Fit map" title="Fit map to screen"><span class="icon fit-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+  <aside id="inspector" class="inspector glass" aria-label="Explore geography">
+    <div class="sheet-top">
+      <button id="sheetToggle" type="button" class="sheet-toggle" aria-controls="panel" aria-expanded="false">
+        <span class="grabber" aria-hidden="true"></span>
+        <span id="sheetTitle">Browse clusters</span>
+        <span class="chevron" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="panel" id="panel">
+      <button id="browseBack" class="back" type="button" hidden><span aria-hidden="true">‹</span> All clusters</button>
+      <div id="panelContent"></div>
+    </div>
+  </aside>
+</main>
+<template id="browseTemplate">
+  <h2 tabindex="-1">Explore</h2>
+  <div class="cluster-list"></div>
+  <div class="legend" aria-label="Relationship legend">
+    <span><i class="legend-line"></i>Parent and subtopic</span>
+    <span><i class="legend-line dashed"></i>Cross-link</span>
+  </div>
+  <button class="setting-toggle" id="cross" type="button" aria-pressed="true">Show cross-links<span aria-hidden="true"></span></button>
+  <button class="setting-toggle" id="darkMode" type="button" aria-pressed="false">Dark mode<span aria-hidden="true"></span></button>
+</template>
+<template id="searchTemplate">
+  <h2 tabindex="-1">Search concepts</h2>
+  <label class="search-field"><span class="icon search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Try monsoon or GIS" aria-label="Search concepts" autocomplete="off"></label>
+  <p id="resultStatus" class="result-status" role="status"></p>
+  <div class="concept-list"></div>
+</template>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const clusters={physical:{label:'Physical geography',c:'#74c2a3',x:298,y:255,rx:260,ry:206},human:{label:'Human geography',c:'#edb779',x:900,y:245,rx:255,ry:190},integrated:{label:'Integrated geography',c:'#e28f91',x:597,y:420,rx:200,ry:128},technical:{label:'Geographical techniques',c:'#85b8ec',x:260,y:640,rx:224,ry:128},regional:{label:'Regional geography',c:'#b2a1e9',x:928,y:650,rx:211,ry:112},core:{label:'Core concepts',c:'#a4b7bd',x:600,y:95,rx:195,ry:74}};
+const data=[
+['physical','Physical geography','Discipline',298,255,null,'Study of natural spatial systems.'],['geomorph','Geomorphology','Discipline',169,190,'physical','Study of landforms and the processes that shape them.'],['climate','Climatology','Discipline',350,143,'physical','Study of climate patterns, processes and variability.'],['meteo','Meteorology','Discipline',180,92,'physical','Study of atmospheric processes and weather.'],['hydro','Hydrology','Discipline',430,250,'physical','Study of water movement, storage and distribution.'],['ocean','Oceanography','Discipline',355,348,'physical','Study of the oceans and their physical, chemical and biological systems.'],['bio','Biogeography','Discipline',125,300,'physical','Study of the distribution of organisms and ecosystems.'],['soil','Soil geography','Discipline',245,365,'physical','Study of spatial patterns, properties and formation of soils.'],['geo','Geology','Discipline',56,136,'physical','Study of Earth materials, structure and history; an adjacent Earth science.'],['erosion','Erosion','Process',52,242,'geomorph','Removal of material by transporting agents such as water, wind or ice.'],['dunes','Dunes','Morphology',102,52,'geomorph','Depositional landforms formed by mobile sediment, commonly sand.'],['delta','Delta','Morphology',465,330,'geomorph','Sediment accumulation at the mouth of a river, where deposition builds a landform.'],['monsoon','Monsoon','Phenomenon',460,76,'climate','Seasonally reversing circulation, often associated with contrasting wet and dry periods.'],['human','Human geography','Discipline',900,245,null,'Study of human spatial patterns, processes and relationships.'],['population','Population','Discipline',780,165,'human','Spatial distribution and demographic change of human populations.'],['culture','Cultural geography','Discipline',927,113,'human','Spatial dimensions of culture, identity and cultural landscapes.'],['economic','Economic geography','Discipline',1035,184,'human','Spatial organization of economic activities.'],['urban','Urban geography','Discipline',1034,295,'human','Study of urban settlements, land use and urban systems.'],['political','Political geography','Discipline',1111,105,'human','Spatial dimensions of political power and territory.'],['development','Development','Discipline',932,352,'human','Spatial patterns and processes of socioeconomic development.'],['agriculture','Agricultural geography','Discipline',764,299,'human','Spatial organization of farming and agricultural land use.'],['tourism','Tourism geography','Discipline',1123,382,'human','Spatial patterns and impacts of tourism.'],['migration','Migration','Process',666,205,'population','Movement of people between places involving a change of residence.'],['integrated','Integrated geography','Discipline',597,420,null,'Study of interactions between human and physical geographical systems.'],['hazard','Disaster risk','Concept',749,417,'integrated','Potential adverse consequences of hazards interacting with exposure and vulnerability.'],['resources','Resources','Concept',505,464,'integrated','Materials and environmental capacities valued or used by societies.'],['landuse','Land-use change','Process',664,510,'integrated','Transformation of the ways in which people use land.'],['climatechange','Climate change','Process',599,355,'integrated','Long-term change in climate patterns.'],['sustain','Sustainability','Concept',445,405,'integrated','Maintaining environmental and social systems over time.'],['technical','Geographical techniques','Discipline',260,640,null,'Methods for observing, measuring, representing and analyzing geographical information.'],['carto','Cartography','Technique',107,568,'technical','Design and production of maps.'],['gis','GIS','Technique',410,600,'technical','Systems for storing, analyzing and visualizing spatial data.'],['rs','Remote sensing','Technique',250,534,'technical','Obtaining information about objects or areas from a distance.'],['gnss','GNSS','Technique',85,681,'technical','Satellite systems for determining position, navigation and time.'],['stats','Spatial statistics','Technique',385,722,'technical','Statistical methods for geographically referenced observations.'],['field','Fieldwork','Technique',235,746,'technical','Direct observation and measurement in the field.'],['ndvi','NDVI','Index',423,510,'rs','Normalized Difference Vegetation Index, calculated from near-infrared and red reflectance.'],['regional','Regional geography','Discipline',928,650,null,'Study of particular regions through integrated geographical perspectives.'],['thailand','Thailand','Region',830,575,'regional','Regional application of physical and human geography.'],['sea','Southeast Asia','Region',1051,580,'regional','Regional geographical framework spanning mainland and maritime Southeast Asia.'],['mekong','Mekong basin','Region',787,726,'regional','A transboundary river basin in Southeast Asia.'],['sahara','Sahara','Region',1080,726,'regional','A vast desert region in North Africa.'],['core','Core concepts','Concept',600,95,null,'Foundational ideas shared across geographical disciplines.'],['space','Space','Concept',536,39,'core','Spatial arrangement and relationships among phenomena.'],['place','Place','Concept',668,39,'core','Location understood through its attributes, meanings and experiences.'],['scale','Scale','Concept',565,155,'core','Spatial or temporal extent and level of analysis.'],['system','System','Concept',705,126,'core','Interacting components and relationships forming a whole.']];
+const groupOf={}; const nodes=data.map(([id,name,type,x,y,parent,desc])=>{const g=clusters[id]?id:groupOf[parent];groupOf[id]=g;return{id,name,type,x,y,hx:x,hy:y,vx:0,vy:0,parent,desc,group:g}});const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const links=nodes.filter(n=>n.parent).map(n=>({a:n.parent,b:n.id,kind:'contains',cross:false}));
+[['hydro','delta','influences formation'],['ocean','delta','modifies'],['delta','agriculture','provides land for'],['delta','hazard','may increase exposure to'],['monsoon','agriculture','influences'],['monsoon','hydro','influences'],['monsoon','sea','occurs in'],['migration','urban','influences'],['urban','landuse','drives'],['landuse','rs','observed using'],['ndvi','bio','supports observation of'],['climatechange','climate','studied by'],['resources','economic','supports'],['soil','agriculture','influences'],['hydro','mekong','exemplified by'],['mekong','thailand','partly overlaps'],['dunes','sahara','occur in'],['hazard','gis','analyzed using'],['system','integrated','foundational to'],['scale','stats','influences'],['carto','space','represents']].forEach(([a,b,kind])=>links.push({a,b,kind,cross:true}));
+function visual(id){if(id==='delta')return `<div class="visual"><svg viewBox="0 0 210 130"><rect width="210" height="130" rx="4" fill="#405a70"/><path d="M0 0H210V37Q166 38 146 77L106 109L57 80Q44 53 0 43Z" fill="#ab9c66"/><g fill="none" stroke="#70a9c7" stroke-width="6" stroke-linecap="round"><path d="M106 0V42L73 71L57 80M106 42L127 71L147 79M106 42L107 106"/></g><text x="110" y="16" fill="#fff" font-size="10">River</text><text x="8" y="120" fill="#fff" font-size="10">Receiving water</text></svg><small>Schematic delta and distributaries (not to scale).</small></div>`;if(id==='dunes')return `<div class="visual"><svg viewBox="0 0 210 130"><path d="M40 108Q22 48 77 38Q105 26 133 38Q188 48 170 108Q143 75 105 72Q67 75 40 108Z" fill="#c9aa73" stroke="#edd6a4"/><path d="M40 108Q80 45 105 46Q130 45 170 108Q143 75 105 72Q67 75 40 108Z" fill="#8d6d40"/><path d="M18 25V66M12 59L18 66L24 59" stroke="#c5d8df" fill="none" stroke-width="2"/><text x="8" y="17" fill="#fff" font-size="10">Wind</text></svg><small>Barchan example: horns point downwind.</small></div>`;if(id==='ndvi')return `<div class="visual"><p style="color:#e9efef;font-size:16px;text-align:center">(NIR − Red) / (NIR + Red)</p><small>Band wavelengths, not sensor-specific band numbers.</small></div>`;return ''}
+function advance() {
+  const grabbed = drag && drag.n;
+  for (const n of nodes) {
+    if (n === grabbed) continue;
+    n.vx += (n.hx - n.x) * .008;
+    n.vy += (n.hy - n.y) * .008;
+    if (grabbed) {
+      const distance = Math.hypot(n.hx - grabbed.hx, n.hy - grabbed.hy);
+      const influence = Math.max(0, 1 - distance / 240) ** 2 * .008;
+      n.vx += (grabbed.x - grabbed.hx) * influence;
+      n.vy += (grabbed.y - grabbed.hy) * influence;
+    }
+  }
+  for (const l of links) {
+    if (l.cross && !showCross) continue;
+    const a = by[l.a], b = by[l.b];
+    const strength = l.cross ? .0008 : .0036;
+    const fx = ((b.x - b.hx) - (a.x - a.hx)) * strength;
+    const fy = ((b.y - b.hy) - (a.y - a.hy)) * strength;
+    if (a !== grabbed) { a.vx += fx; a.vy += fy; }
+    if (b !== grabbed) { b.vx -= fx; b.vy -= fy; }
+  }
+  for (let i = 0; i < nodes.length; i++) for (let j = i + 1; j < nodes.length; j++) {
+    const a = nodes[i], b = nodes[j], dx = b.x - a.x, dy = b.y - a.y;
+    const shape = portrait ? .73 : 1;
+    const gapX = (a.w+b.w)*shape/2 + 3, gapY = (a.h+b.h)*shape/2 + 3;
+    const initialOverlap = Math.max(0, Math.min(gapX-Math.abs(a.hx-b.hx), gapY-Math.abs(a.hy-b.hy)));
+    const overlapX = gapX-Math.abs(dx), overlapY = gapY-Math.abs(dy);
+    const f = (Math.min(overlapX, overlapY) - initialOverlap) * .026;
+    if (f <= 0) continue;
+    if (overlapX < overlapY) {
+      const force = Math.sign(dx || b.hx-a.hx || 1) * f;
+      if (a !== grabbed) a.vx -= force;
+      if (b !== grabbed) b.vx += force;
+    } else {
+      const force = Math.sign(dy || b.hy-a.hy || 1) * f;
+      if (a !== grabbed) a.vy -= force;
+      if (b !== grabbed) b.vy += force;
+    }
+  }
+  let moving = false;
+  for (const n of nodes) {
+    if (n === grabbed) continue;
+    n.vx *= .86;
+    n.vy *= .86;
+    n.x += n.vx;
+    n.y += n.vy;
+    if (Math.abs(n.x-n.hx) + Math.abs(n.y-n.hy) + Math.abs(n.vx) + Math.abs(n.vy) > .1) moving = true;
+  }
+  return moving || Boolean(grabbed);
+}
+
+function clusterContour(id, zoom, atHome = false) {
+  const overview = pointMode(zoom);
+  const shape = portrait ? .73 : 1;
+  const unit = 1 / Math.max(.18, zoom);
+  const band = 4.2 * unit;
+  const blend = 7.5 * unit;
+  const padding = 9 * unit;
+  const tube = 7.5 * unit;
+  const primitives = [];
+  const center = n => atHome ? {x:n.hx, y:n.hy} : {x:n.x, y:n.y};
+  for (const n of members[id]) {
+    const {x,y} = center(n);
+    if (overview) {
+      const radius = (n.id === id ? 5.2 : 3) / zoom + padding;
+      primitives.push({
+        left:x-radius, right:x+radius, top:y-radius, bottom:y+radius,
+        distance:(px,py) => Math.hypot(px-x,py-y)-radius
+      });
+    } else {
+      const w = n.w*shape/2+2, h = n.h*shape/2+(shownVisual.has(n.id) ? 4 : 2);
+      const corner = Math.min(w,h,8*shape);
+      primitives.push({
+        left:x-w-padding, right:x+w+padding, top:y-h-padding, bottom:y+h+padding,
+        distance:(px,py) => {
+          const dx = Math.abs(px-x)-w+corner, dy = Math.abs(py-y)-h+corner;
+          return Math.hypot(Math.max(dx,0),Math.max(dy,0)) + Math.min(Math.max(dx,dy),0) - corner - padding;
+        }
+      });
+    }
+    if (n.parent && by[n.parent].group === id) {
+      const parent = center(by[n.parent]);
+      const dx = x-parent.x, dy = y-parent.y, length = dx*dx+dy*dy || 1;
+      primitives.push({
+        left:Math.min(x,parent.x)-tube, right:Math.max(x,parent.x)+tube,
+        top:Math.min(y,parent.y)-tube, bottom:Math.max(y,parent.y)+tube,
+        distance:(px,py) => {
+          const vx = px-parent.x, vy = py-parent.y;
+          const t = clamp((vx*dx+vy*dy)/length,0,1);
+          return Math.hypot(vx-t*dx,vy-t*dy)-tube;
+        }
+      });
+    }
+  }
+  // Include the two outer bands and the extra width at blended junctions.
+  const margin = 2*band+blend+3*unit;
+  return {
+    primitives, band, blend, unit, margin,
+    left:Math.min(...primitives.map(p => p.left))-margin,
+    right:Math.max(...primitives.map(p => p.right))+margin,
+    top:Math.min(...primitives.map(p => p.top))-margin,
+    bottom:Math.max(...primitives.map(p => p.bottom))+margin
+  };
+}
+
+function rasterContour({left,right,top,bottom,unit,band,blend,margin,primitives}) {
+  const step = Math.max(3*unit,(right-left)/85,(bottom-top)/85);
+  const x0 = left-step, y0 = top-step;
+  const cols = Math.ceil((right-x0)/step)+2, rows = Math.ceil((bottom-y0)/step)+2;
+  const field = new Float32Array(cols*rows).fill(2*band+blend+step);
+  // Sample only near each topic or branch, then blend where their footprints meet.
+  for (const p of primitives) {
+    const xs = clamp(Math.floor((p.left-margin-x0)/step),0,cols-1);
+    const xe = clamp(Math.ceil((p.right+margin-x0)/step),0,cols-1);
+    const ys = clamp(Math.floor((p.top-margin-y0)/step),0,rows-1);
+    const ye = clamp(Math.ceil((p.bottom+margin-y0)/step),0,rows-1);
+    for (let y = ys; y <= ye; y++) {
+      for (let x = xs, i = y*cols+xs; x <= xe; x++, i++) {
+        const a = field[i], b = p.distance(x0+x*step,y0+y*step);
+        const overlap = Math.max(0,blend-Math.abs(a-b));
+        field[i] = Math.min(a,b)-overlap*overlap/(4*blend);
+      }
+    }
+  }
+  return {field,cols,rows,x0,y0,step};
+}
+
+function traceContour({field,cols,rows,x0,y0,step}, level) {
+  const offset = cols*rows;
+  const arcs = new Map();
+  function link(a,b) {
+    if (!arcs.has(a)) arcs.set(a,[]);
+    if (!arcs.has(b)) arcs.set(b,[]);
+    arcs.get(a).push(b);
+    arcs.get(b).push(a);
+  }
+  // Marching squares joins crossings using shared grid edges, so each outline closes.
+  for (let y = 0; y < rows-1; y++) {
+    for (let x = 0, i = y*cols; x < cols-1; x++, i++) {
+      const a = field[i], b = field[i+1], c = field[i+cols+1], d = field[i+cols];
+      const top = (a < level) !== (b < level), right = (b < level) !== (c < level);
+      const bottom = (d < level) !== (c < level), left = (a < level) !== (d < level);
+      if (!top && !right && !bottom && !left) continue;
+      const crossings = [];
+      if (top) crossings.push(i);
+      if (right) crossings.push(offset+i+1);
+      if (bottom) crossings.push(i+cols);
+      if (left) crossings.push(offset+i);
+      if (crossings.length === 2) link(crossings[0],crossings[1]);
+      if (crossings.length === 4) {
+        if (((a+b+c+d)/4 < level) === (a < level)) {
+          link(crossings[0],crossings[1]);
+          link(crossings[2],crossings[3]);
+        } else {
+          link(crossings[0],crossings[3]);
+          link(crossings[1],crossings[2]);
+        }
+      }
+    }
+  }
+  function crossing(key) {
+    const vertical = key >= offset;
+    const i = vertical ? key-offset : key;
+    const t = (level-field[i])/(field[i+(vertical ? cols : 1)]-field[i]);
+    return [x0+(i%cols+(vertical ? 0 : t))*step,y0+(Math.floor(i/cols)+(vertical ? t : 0))*step];
+  }
+  const pair = (x,y) => x.toFixed(1)+' '+y.toFixed(1);
+  const midpoint = (a,b) => pair((a[0]+b[0])/2,(a[1]+b[1])/2);
+  const seen = new Set();
+  let path = '';
+  for (const start of arcs.keys()) {
+    if (seen.has(start)) continue;
+    const points = [];
+    let prev = null, next = start;
+    while (next !== undefined && !seen.has(next)) {
+      seen.add(next);
+      points.push(crossing(next));
+      const current = next;
+      next = arcs.get(current).find(edge => edge !== prev);
+      prev = current;
+    }
+    if (next !== start || points.length < 4) continue;
+    path += 'M'+midpoint(points[points.length-1],points[0]);
+    for (let i = 0; i < points.length; i++) {
+      path += 'Q'+pair(...points[i])+' '+midpoint(points[i],points[(i+1)%points.length]);
+    }
+    path += 'Z';
+  }
+  return path;
+}
+
+const $ = selector => document.querySelector(selector);
+const svg = $('#map');
+const world = $('#world');
+const stage = $('#stage');
+const workspace = $('#workspace');
+const inspector = $('#inspector');
+const sheetToggle = $('#sheetToggle');
+const panel = $('#panel');
+const panelContent = $('#panelContent');
+const mobile = matchMedia('(max-width: 779px)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const palette = {
+  core: 'var(--cluster-core, #546658)', physical: 'var(--cluster-physical, #34785d)',
+  human: 'var(--cluster-human, #9c5e3e)', integrated: 'var(--cluster-integrated, #9b4c68)',
+  technical: 'var(--cluster-technical, #3c6993)', regional: 'var(--cluster-regional, #6d579c)'
+};
+const shortNames = {
+  core: 'Core concepts', physical: 'Physical', human: 'Human',
+  integrated: 'Integrated', technical: 'Techniques', regional: 'Regional'
+};
+const portraitCenters = {
+  core: [380, 105], physical: [203, 340], human: [569, 405],
+  integrated: [394, 560], technical: [183, 745], regional: [550, 775]
+};
+const clusterOrder = ['physical', 'human', 'integrated', 'technical', 'regional', 'core'];
+const members = Object.fromEntries(clusterOrder.map(id => [id, nodes.filter(n => n.group === id)]));
+const shownVisual = new Set(['dunes', 'delta', 'ndvi']);
+let filter = 'all', selected = null, showCross = true, query = '', mode = 'browse', drag = null;
+let width = 0, height = 0, fitScale = 1, bounds, fitBounds, portrait, fitted = true;
+const camera = {x:0, y:0, z:1, vx:0, vy:0, vz:0, target:null};
+const sheet = {open:false, y:0, vy:0, target:0, frame:0, time:0, grab:null};
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+function make(tag, attrs, parent) {
+  const el = document.createElementNS(NS, tag);
+  for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+  if (parent) parent.appendChild(el);
+  return el;
+}
+for (const id of clusterOrder) {
+  const cluster = clusters[id], color = palette[id];
+  const halo = make('g', {class:'halo', 'aria-hidden':'true'}, $('#halos'));
+  cluster.halo = halo;
+  cluster.contours = [2,1,0].map(band => make('path', {
+    fill:band === 1 ? color : 'none', 'fill-opacity':'.095', 'fill-rule':'evenodd',
+    stroke:color, 'stroke-opacity':band === 0 ? .36 : .19, class:'ring'
+  },halo)).reverse();
+  const label = make('g', {class:'graph-title', 'data-node':id, 'aria-hidden':'true'}, $('#labels'));
+  cluster.labelEl = label;
+  const labelWidth = shortNames[id].length * 7.1 + 20;
+  make('rect', {x:-labelWidth/2, y:-13, width:labelWidth, height:26, rx:13, stroke:color}, label);
+  make('text', {y:4, 'font-size':12.5}, label).textContent = shortNames[id];
+}
+for (const l of links) {
+  l.el = make('line', {
+    stroke:l.cross ? 'var(--cross-link, #536f63)' : palette[by[l.a].group], 'stroke-opacity':l.cross ? .42 : .55,
+    'stroke-width':l.cross ? .8 : 1.2, 'stroke-dasharray':l.cross ? '3 4' : 'none', class:'edge'
+  }, $('#edges'));
+  make('title', {}, l.el).textContent = l.kind;
+}
+for (const n of nodes) {
+  const root = n.id === n.group, color = palette[n.group];
+  n.originalX = n.hx;
+  n.originalY = n.hy;
+  n.w = Math.max(root ? 138 : 66, n.name.length * (root ? 7.6 : 6.35) + 24);
+  n.h = root ? 36 : 26;
+  n.el = make('g', {class:'node' + (root ? ' root' : ''), tabindex:'0', role:'button',
+    'data-node':n.id, 'aria-label':n.name, 'aria-pressed':'false'}, $('#nodes'));
+  n.shape = make('g', {}, n.el);
+  make('rect', {x:-n.w/2, y:-n.h/2, width:n.w, height:n.h, rx:root ? 12 : 8,
+    fill:root ? '#f5f7ec' : '#f0f5e9', stroke:color, 'stroke-width':root ? 1.8 : 1.1, class:'plate'}, n.shape);
+  n.hit = make('circle', {r:8, fill:'transparent', class:'hit', 'aria-hidden':'true'}, n.el);
+  n.marker = make('circle', {r:5, fill:color, class:'marker', 'aria-hidden':'true'}, n.el);
+  const name = make('text', {'text-anchor':'middle', 'dominant-baseline':'central',
+    'font-size':root ? 13 : 11, 'font-weight':root ? 700 : 550}, n.shape);
+  name.textContent = n.name;
+  if (shownVisual.has(n.id)) {
+    make('circle', {cx:n.w/2-3, cy:-n.h/2+2, r:3.8, fill:'#ad692e', stroke:'#fafbf4', class:'badge'}, n.shape);
+  }
+  make('title', {}, n.el).textContent = n.name;
+  n.el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openConcept(n, {center:true, focus:true});
+    }
+  });
+}
+
+function layoutNodes(isPortrait) {
+  for (const id of clusterOrder) {
+    const c = clusters[id];
+    const [x, y] = isPortrait ? portraitCenters[id] : [c.x, c.y];
+    const sx = isPortrait ? .6 : 1, sy = isPortrait ? .61 : 1;
+    for (const n of members[id]) {
+      n.hx = x + (n.originalX - c.x) * sx;
+      n.hy = y + (n.originalY - c.y) * sy;
+      n.x = n.hx;
+      n.y = n.hy;
+      n.vx = n.vy = 0;
+      n.shape.setAttribute('transform', isPortrait ? 'scale(.73)' : '');
+    }
+  }
+  const shape = isPortrait ? .73 : 1;
+  bounds = {
+    left:Math.min(...nodes.map(n => n.hx - n.w * shape / 2 - 12)),
+    right:Math.max(...nodes.map(n => n.hx + n.w * shape / 2 + 12)),
+    top:Math.min(...nodes.map(n => n.hy - n.h * shape / 2 - 13)),
+    bottom:Math.max(...nodes.map(n => n.hy + n.h * shape / 2 + 12))
+  };
+  draw();
+}
+function mapArea(aboveSheet = false) {
+  const top = height < 330 ? 34 : 47;
+  const bottom = aboveSheet && mobile.matches && sheet.open ?
+    Math.min(inspector.offsetHeight + 15, height - top - 52) :
+    (mobile.matches ? Math.min(123, height * .40) : 62);
+  return {x:width / 2, y:(height - bottom + top) / 2, validHeight:Math.max(20, height - bottom - top)};
+}
+function fitTarget() {
+  const area = mapArea();
+  return {z:fitScale, x:area.x - (fitBounds.left+fitBounds.right)/2*fitScale,
+    y:area.y - (fitBounds.top+fitBounds.bottom)/2*fitScale};
+}
+function sizeOverview() {
+  const usable = mapArea().validHeight;
+  const scaleFor = b => Math.min((width-26)/(b.right-b.left), usable/(b.bottom-b.top));
+  fitScale = scaleFor(bounds);
+  for (let pass = 0; pass < 4; pass++) {
+    fitBounds = {...bounds};
+    for (const id of clusterOrder) {
+      const region = clusterContour(id,fitScale,true);
+      fitBounds.left = Math.min(fitBounds.left,region.left);
+      fitBounds.right = Math.max(fitBounds.right,region.right);
+      fitBounds.top = Math.min(fitBounds.top,region.top);
+      fitBounds.bottom = Math.max(fitBounds.bottom,region.bottom);
+    }
+    fitScale = Math.min(fitScale,scaleFor(fitBounds));
+  }
+}
+function resize() {
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const isPortrait = mobile.matches && rect.width < rect.height * .92;
+  const relZoom = camera.z / fitScale;
+  const centerX = (width/2 - camera.x) / camera.z;
+  const centerY = (height/2 - camera.y) / camera.z;
+  const layoutChanged = portrait !== isPortrait;
+  if (!layoutChanged && rect.width === width && rect.height === height) {
+    resizeSheet();
+    return;
+  }
+  stopCamera();
+  width = rect.width;
+  height = rect.height;
+  svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+  if (layoutChanged) {
+    cancelGesture();
+    portrait = isPortrait;
+    layoutNodes(portrait);
+  }
+  sizeOverview();
+  resizeSheet();
+  if (fitted) fitMap(true);
+  else if (layoutChanged) {
+    if (selected) showNode(by[selected], true);
+    else if (filter !== 'all') showCluster(filter, true);
+    else fitMap(true);
+  } else {
+    setCamera({z:fitScale*relZoom, x:width/2-centerX*fitScale*relZoom,
+      y:height/2-centerY*fitScale*relZoom}, true);
+  }
+}
+function renderCamera() {
+  world.setAttribute('transform', 'translate(' + camera.x + ' ' + camera.y + ') scale(' + camera.z + ')');
+  const overview = pointMode(camera.z);
+  svg.classList.toggle('point-view', overview);
+  for (const n of nodes) {
+    n.marker.setAttribute('r', (n.id === n.group ? 4.4 : 2.65)/camera.z);
+    n.hit.setAttribute('r', (overview ? 9 : 6)/camera.z);
+  }
+  for (const id of clusterOrder) clusters[id].labelEl.style.display = overview ? '' : 'none';
+  shapeHalos();
+  positionLabels();
+}
+function pointMode(zoom) { return zoom < (portrait ? .66 : .59); }
+function shapeHalos() {
+  for (const id of clusterOrder) {
+    const c = clusters[id];
+    const positions = members[id].flatMap(n => [n.x,n.y]);
+    const previous = c.contourState;
+    if (previous?.zoom === camera.z && previous.portrait === portrait &&
+        positions.every((value,index) => value === previous.positions[index])) continue;
+    const geometry = clusterContour(id,camera.z);
+    const raster = rasterContour(geometry);
+    c.contours.forEach((path,index) => path.setAttribute('d',traceContour(raster,index*geometry.band)));
+    c.contourState = {zoom:camera.z,portrait,positions};
+  }
+}
+function positionLabels() {
+  if (!svg.classList.contains('point-view')) return;
+  for (const id of clusterOrder) {
+    const n = by[id], c = clusters[id];
+    const y = n.y - c.ry * (portrait ? .61 : 1) - 14/camera.z;
+    c.labelEl.setAttribute('transform', 'translate(' + n.x + ' ' + y + ') scale(' + 1/camera.z + ')');
+  }
+}
+function spring(value, velocity, target, dt, omega) {
+  const error = value - target, b = velocity + omega * error, decay = Math.exp(-omega * dt);
+  return [target + (error + b * dt) * decay, (velocity - omega * b * dt) * decay];
+}
+let cameraFrame = 0, cameraTime = 0;
+function moveCamera(now) {
+  const dt = cameraTime ? Math.min(.05, (now-cameraTime)/1000) : 1/60;
+  cameraTime = now;
+  const t = camera.target;
+  [camera.x, camera.vx] = spring(camera.x, camera.vx, t.x, dt, 16);
+  [camera.y, camera.vy] = spring(camera.y, camera.vy, t.y, dt, 16);
+  [camera.z, camera.vz] = spring(camera.z, camera.vz, t.z, dt, 16);
+  if (Math.abs(t.x-camera.x)+Math.abs(t.y-camera.y)+100*Math.abs(t.z-camera.z) < .15 &&
+      Math.abs(camera.vx)+Math.abs(camera.vy)+100*Math.abs(camera.vz) < 1) {
+    setCamera(t, true);
+    return;
+  }
+  renderCamera();
+  cameraFrame = requestAnimationFrame(moveCamera);
+}
+function stopCamera() {
+  cancelAnimationFrame(cameraFrame);
+  cameraFrame = cameraTime = 0;
+  camera.target = null;
+  camera.vx = camera.vy = camera.vz = 0;
+}
+function setCamera(t, immediate = false) {
+  if (immediate || reduced.matches) {
+    stopCamera();
+    Object.assign(camera, t);
+    renderCamera();
+  } else {
+    camera.target = t;
+    if (!cameraFrame) cameraFrame = requestAnimationFrame(moveCamera);
+  }
+}
+function fitMap(immediate = false) {
+  if (!width) return;
+  fitted = true;
+  setCamera(fitTarget(), immediate);
+}
+function showNode(n, immediate = false) {
+  if (!width) return;
+  const area = mapArea(true);
+  const z = clamp(Math.max(camera.z, portrait ? 1.05 : .84), fitScale, fitScale*9);
+  fitted = false;
+  setCamera({z, x:area.x-n.x*z, y:area.y-n.y*z}, immediate);
+}
+function showCluster(id, immediate = false) {
+  if (!width) return;
+  const area = mapArea(true), list = members[id];
+  const left = Math.min(...list.map(n => n.hx-n.w*.48)), right = Math.max(...list.map(n => n.hx+n.w*.48));
+  const top = Math.min(...list.map(n => n.hy-n.h/2)), bottom = Math.max(...list.map(n => n.hy+n.h/2));
+  const z = clamp(Math.min((width-30)/(right-left), area.validHeight/(bottom-top), fitScale*2.9),
+    fitScale, fitScale*9);
+  fitted = false;
+  setCamera({z, x:area.x-(left+right)/2*z, y:area.y-(top+bottom)/2*z}, immediate);
+}
+function zoomAt(z, x, y, fromX = x, fromY = y, animate = false) {
+  z = clamp(z, fitScale*.72, fitScale*9);
+  fitted = false;
+  setCamera({z, x:x-(fromX-camera.x)*z/camera.z, y:y-(fromY-camera.y)*z/camera.z}, !animate);
+}
+function zoomButton(scale) {
+  const area = mapArea();
+  zoomAt((camera.target?.z || camera.z)*scale, area.x, area.y, area.x, area.y, true);
+}
+$('#zoomout').onclick = () => zoomButton(.78);
+$('#zoomin').onclick = () => zoomButton(1.28);
+$('#fit').onclick = () => fitMap();
+$('#reset').onclick = () => {
+  cancelGesture();
+  restoreNodes();
+  fitMap();
+};
+svg.addEventListener('wheel', e => {
+  e.preventDefault();
+  const p = pointerPosition(e, svg);
+  zoomAt(camera.z*Math.exp(-e.deltaY*(e.deltaMode === 1 ? .024 : .0014)), p.x, p.y);
+}, {passive:false});
+svg.addEventListener('keydown', e => {
+  if (!['+', '=', '-', '0'].includes(e.key)) return;
+  e.preventDefault();
+  if (e.key === '0') fitMap();
+  else zoomButton(e.key === '-' ? .78 : 1.28);
+});
+
+function sample(list, x, y, t) {
+  list.push({x,y,t});
+  if (list.length > 10) list.shift();
+}
+function velocity(list, t) {
+  const last = list[list.length-1];
+  const first = list.find(p => last.t-p.t <= 95);
+  const d = last.t-first.t;
+  return d >= 5 && t-last.t < 75 ? {x:(last.x-first.x)*1000/d, y:(last.y-first.y)*1000/d} : {x:0,y:0};
+}
+function sheetDistance() { return Math.max(0, inspector.offsetHeight-sheetToggle.offsetHeight-1); }
+function renderSheet() {
+  inspector.style.transform = mobile.matches ? 'translateY(' + sheet.y + 'px)' : '';
+  inspector.classList.toggle('closed', !sheet.open && !sheet.frame && !sheet.grab);
+}
+function moveSheet(now) {
+  const dt = sheet.time ? Math.min(.05, (now-sheet.time)/1000) : 1/60;
+  sheet.time = now;
+  [sheet.y, sheet.vy] = spring(sheet.y, sheet.vy, sheet.target, dt, 19);
+  if (Math.abs(sheet.y-sheet.target) < .25 && Math.abs(sheet.vy) < 4) {
+    sheet.y = sheet.target;
+    sheet.frame = sheet.time = sheet.vy = 0;
+  } else sheet.frame = requestAnimationFrame(moveSheet);
+  renderSheet();
+}
+function setSheet(open, immediate = false) {
+  const closing = mobile.matches && !open;
+  if (closing && panel.contains(document.activeElement)) sheetToggle.focus({preventScroll:true});
+  sheet.open = open;
+  sheetToggle.setAttribute('aria-expanded', open);
+  panel.inert = closing;
+  panel.setAttribute('aria-hidden', String(closing));
+  sheet.target = open ? 0 : sheetDistance();
+  if (!mobile.matches || immediate || reduced.matches) {
+    cancelAnimationFrame(sheet.frame);
+    sheet.y = sheet.target;
+    sheet.frame = sheet.time = sheet.vy = 0;
+    renderSheet();
+  } else if (!sheet.frame) {
+    sheet.frame = requestAnimationFrame(moveSheet);
+  }
+}
+function resizeSheet() {
+  const viewport = window.visualViewport;
+  const keyboard = mobile.matches && viewport ?
+    Math.max(0, workspace.getBoundingClientRect().bottom - viewport.height - viewport.offsetTop) : 0;
+  workspace.style.setProperty('--surface-bottom', keyboard + 'px');
+  if (!sheet.grab) setSheet(sheet.open, !sheet.frame);
+}
+function soften(offset, size) {
+  return offset*size*.43/(size+.43*Math.abs(offset));
+}
+sheetToggle.addEventListener('pointerdown', e => {
+  if (!mobile.matches || e.button !== 0 || sheet.grab) return;
+  cancelAnimationFrame(sheet.frame);
+  sheet.frame = sheet.time = 0;
+  sheet.grab = {id:e.pointerId, start:e.clientY, origin:sheet.y, samples:[], moved:false};
+  sample(sheet.grab.samples, 0, e.clientY, e.timeStamp);
+  sheetToggle.setPointerCapture(e.pointerId);
+});
+sheetToggle.addEventListener('pointermove', e => {
+  const g = sheet.grab;
+  if (!g || g.id !== e.pointerId) return;
+  const delta = e.clientY-g.start;
+  if (!g.moved && Math.abs(delta) < 6) return;
+  g.moved = true;
+  sample(g.samples, 0, e.clientY, e.timeStamp);
+  const travel = sheetDistance(), raw = g.origin+delta, hard = clamp(raw,0,travel);
+  sheet.y = hard + soften(raw-hard, 85);
+  renderSheet();
+});
+let suppressSheetClick = false;
+function releaseSheet(e) {
+  const g = sheet.grab;
+  if (!g || g.id !== e.pointerId) return;
+  sheet.grab = null;
+  const cancelled = e.type !== 'pointerup';
+  if (g.moved && !cancelled) {
+    const speed = clamp(velocity(g.samples, e.timeStamp).y,-1500,1500);
+    sheet.vy = speed;
+    setSheet(sheet.y + speed*.17 < sheetDistance()/2);
+    suppressSheetClick = true;
+    setTimeout(() => { suppressSheetClick = false; }, 0);
+  } else setSheet(sheet.open);
+}
+for (const event of ['pointerup','pointercancel','lostpointercapture']) sheetToggle.addEventListener(event, releaseSheet);
+sheetToggle.onclick = () => { if (!suppressSheetClick) setSheet(!sheet.open); };
+
+const pointers = new Map();
+let gesture = null;
+function pointerPosition(e, target) {
+  const r = target.getBoundingClientRect();
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+function pinch() {
+  const [a,b] = pointers.values();
+  return {x:(a.x+b.x)/2, y:(a.y+b.y)/2, span:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+}
+function releaseNode(e) {
+  if (gesture?.n) gesture.n.el.classList.remove('grabbed');
+  if (drag) {
+    if (e?.type === 'pointerup' && !reduced.matches) {
+      const speed = velocity(drag.samples, e.timeStamp);
+      drag.n.vx = clamp(speed.x/(60*camera.z),-18,18);
+      drag.n.vy = clamp(speed.y/(60*camera.z),-18,18);
+    }
+    drag = null;
+    if (reduced.matches) restoreNodes();
+    else wake();
+  }
+}
+function cancelGesture() {
+  releaseNode();
+  pointers.clear();
+  gesture = null;
+}
+function limitedPan(x, y, elastic) {
+  const edge = Math.min(85, width*.2), top = 60, bottom = height-(mobile.matches ? 90 : 55);
+  const hardX = clamp(x, edge-bounds.right*camera.z, width-edge-bounds.left*camera.z);
+  const hardY = clamp(y, top-bounds.bottom*camera.z, bottom-bounds.top*camera.z);
+  return {x:hardX+(elastic ? soften(x-hardX,width*.33) : 0),
+    y:hardY+(elastic ? soften(y-hardY,height*.29) : 0), z:camera.z};
+}
+svg.addEventListener('pointerdown', e => {
+  if (e.button !== 0 || pointers.size >= 2 || (pointers.size && e.pointerType === 'mouse')) return;
+  const p = pointerPosition(e, svg);
+  stopCamera();
+  pointers.set(e.pointerId,p);
+  svg.setPointerCapture(e.pointerId);
+  if (pointers.size === 2) {
+    releaseNode();
+    gesture = {mode:'pinch', ...pinch()};
+    return;
+  }
+  const target = e.target.closest('[data-node]');
+  const n = target && by[target.dataset.node];
+  if (n) n.el.classList.add('grabbed');
+  gesture = {mode:'pending', n, start:p, baseX:camera.x, baseY:camera.y, samples:[]};
+  sample(gesture.samples,p.x,p.y,e.timeStamp);
+});
+svg.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  const p = pointerPosition(e, svg);
+  pointers.set(e.pointerId,p);
+  if (gesture.mode === 'pinch') {
+    const next = pinch();
+    zoomAt(camera.z*next.span/gesture.span, next.x, next.y, gesture.x, gesture.y);
+    Object.assign(gesture,next);
+    return;
+  }
+  const dx = p.x-gesture.start.x, dy = p.y-gesture.start.y;
+  if (gesture.mode === 'pending') {
+    if (Math.hypot(dx,dy) < (e.pointerType === 'mouse' ? 4 : 7)) return;
+    gesture.mode = gesture.n ? 'node' : 'pan';
+    if (gesture.n) {
+      const n = gesture.n;
+      drag = {n, offsetX:n.x-(gesture.start.x-camera.x)/camera.z,
+        offsetY:n.y-(gesture.start.y-camera.y)/camera.z, samples:gesture.samples};
+    }
+  }
+  sample(gesture.samples,p.x,p.y,e.timeStamp);
+  if (drag) {
+    drag.n.x = (p.x-camera.x)/camera.z+drag.offsetX;
+    drag.n.y = (p.y-camera.y)/camera.z+drag.offsetY;
+    drag.n.vx = drag.n.vy = 0;
+    wake();
+  } else {
+    fitted = false;
+    setCamera(limitedPan(gesture.baseX+dx,gesture.baseY+dy,true),true);
+  }
+});
+function endPointer(e) {
+  if (!pointers.delete(e.pointerId)) return;
+  const up = e.type === 'pointerup';
+  const tapped = up && gesture.mode === 'pending' && gesture.n;
+  if (gesture.mode === 'pan') {
+    const v = up && !reduced.matches ? velocity(gesture.samples,e.timeStamp) : {x:0,y:0};
+    const target = limitedPan(camera.x+clamp(v.x*.14,-155,155),camera.y+clamp(v.y*.14,-155,155),false);
+    camera.vx = clamp(v.x,-1050,1050);
+    camera.vy = clamp(v.y,-1050,1050);
+    setCamera(target);
+  }
+  releaseNode(e);
+  const [remaining] = pointers.values();
+  gesture = remaining ? {mode:'pan', start:remaining, baseX:camera.x, baseY:camera.y,
+    samples:[{...remaining,t:e.timeStamp}]} : null;
+  if (tapped) {
+    if (tapped.id === tapped.group && svg.classList.contains('point-view')) openCluster(tapped.id);
+    else openConcept(tapped, {center:mobile.matches});
+  }
+}
+for (const name of ['pointerup','pointercancel','lostpointercapture']) svg.addEventListener(name,endPointer);
+
+function draw() {
+  for (const n of nodes) n.el.setAttribute('transform', 'translate(' + n.x + ' ' + n.y + ')');
+  for (const l of links) {
+    l.el.setAttribute('x1', by[l.a].x);
+    l.el.setAttribute('y1', by[l.a].y);
+    l.el.setAttribute('x2', by[l.b].x);
+    l.el.setAttribute('y2', by[l.b].y);
+  }
+  shapeHalos();
+  positionLabels();
+}
+function restoreNodes() {
+  for (const n of nodes) { n.x=n.hx; n.y=n.hy; n.vx=n.vy=0; }
+  draw();
+}
+let frame = 0, previous = 0, elapsed = 0;
+const step = 1000/60;
+function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+function tick(now) {
+  if (reduced.matches) {
+    frame = previous = elapsed = 0;
+    draw();
+    return;
+  }
+  elapsed += previous ? Math.min(50,now-previous) : step;
+  previous = now;
+  let moving = true;
+  while (elapsed >= step && moving) {
+    moving = advance();
+    elapsed -= step;
+  }
+  if (moving) {
+    draw();
+    frame = requestAnimationFrame(tick);
+  } else {
+    frame = previous = elapsed = 0;
+    restoreNodes();
+  }
+}
+
+function matches(n) {
+  return !query || (n.name + ' ' + n.type + ' ' + clusters[n.group].label).toLowerCase().includes(query);
+}
+function updateGraph() {
+  const neighbor = new Set([selected]);
+  if (selected) for (const l of links) {
+    if (l.cross && !showCross) continue;
+    if (l.a === selected) neighbor.add(l.b);
+    if (l.b === selected) neighbor.add(l.a);
+  }
+  for (const n of nodes) {
+    const inside = filter === 'all' || n.group === filter;
+    const active = n.id === selected;
+    n.el.classList.toggle('selected', active);
+    n.el.setAttribute('aria-pressed', active);
+    n.el.classList.toggle('dim', !active && (query ? !matches(n) : selected ? !neighbor.has(n.id) : !inside));
+  }
+  for (const l of links) {
+    l.el.style.display = l.cross && !showCross ? 'none' : '';
+    l.el.classList.toggle('dim', Boolean(query) || (selected ? l.a !== selected && l.b !== selected :
+      filter !== 'all' && (by[l.a].group !== filter || by[l.b].group !== filter)));
+  }
+  for (const id of clusterOrder) {
+    const dimmed = filter !== 'all' && filter !== id;
+    clusters[id].halo.classList.toggle('dim',dimmed);
+    clusters[id].labelEl.classList.toggle('dim',dimmed);
+  }
+  const id = selected ? by[selected].group : filter;
+  stage.dataset.overview = String(!selected && filter === 'all');
+  $('#mapTitle').textContent = selected ? by[selected].name : filter === 'all' ? 'All clusters' : clusters[filter].label;
+  $('.status-dot').style.background = palette[id] || 'var(--green)';
+  $('#cross')?.setAttribute('aria-pressed',showCross);
+}
+function setContent(template) {
+  panelContent.replaceChildren(template ? $(template).content.cloneNode(true) : document.createDocumentFragment());
+  $('#browseBack').hidden = mode === 'browse';
+  panel.scrollTop = 0;
+}
+function textElement(tag, content, css, parent) {
+  const el = document.createElement(tag);
+  el.textContent = content;
+  if (css) el.className = css;
+  parent.append(el);
+  return el;
+}
+function listButton(parent, title, subtitle, id, handler) {
+  const b = textElement('button', '', 'list-button', parent);
+  b.type = 'button';
+  const dot = textElement('span', '', 'cluster-dot', b);
+  dot.style.setProperty('--cluster',palette[id]);
+  dot.setAttribute('aria-hidden','true');
+  const copy = textElement('span', title, '', b);
+  if (subtitle) textElement('small', subtitle, '', copy);
+  const next = textElement('span','›','list-next',b);
+  next.setAttribute('aria-hidden','true');
+  b.onclick = handler;
+  return b;
+}
+function titleForSheet(text) { $('#sheetTitle').textContent = text; }
+function focusHeading() { panelContent.querySelector('h2')?.focus({preventScroll:true}); }
+function browse({fit = false, focus = false} = {}) {
+  filter = 'all';
+  selected = null;
+  query = '';
+  mode = 'browse';
+  setContent('#browseTemplate');
+  titleForSheet('Browse clusters');
+  const list = $('.cluster-list');
+  for (const id of clusterOrder) listButton(list,clusters[id].label,members[id].length+' concepts',id,() => openCluster(id,true));
+  $('#cross').onclick = () => { showCross = !showCross; updateGraph(); };
+  const theme = document.documentElement.dataset;
+  const themeButton = $('#darkMode');
+  themeButton.setAttribute('aria-pressed',theme.theme === 'dark');
+  themeButton.onclick = () => {
+    const dark = theme.theme !== 'dark';
+    theme.theme = dark ? 'dark' : 'light';
+    themeButton.setAttribute('aria-pressed',dark);
+    $('meta[name="theme-color"]').content = dark ? '#111b1b' : '#f5f4ee';
+    try { localStorage.setItem('geography-atlas-theme',theme.theme); } catch {}
+  };
+  updateGraph();
+  if (fit) fitMap();
+  if (focus) focusHeading();
+}
+function openCluster(id, focus = false) {
+  filter = id;
+  selected = null;
+  query = '';
+  mode = 'cluster';
+  setContent();
+  titleForSheet(clusters[id].label);
+  const h = textElement('h2', clusters[id].label, '', panelContent);
+  h.tabIndex = -1;
+  const list = textElement('div', '', 'concept-list', panelContent);
+  for (const n of members[id]) listButton(list,n.name,n.type,id,() => openConcept(n,{center:true,focus:true}));
+  setSheet(true);
+  showCluster(id);
+  updateGraph();
+  if (focus) focusHeading();
+}
+const atlasSimulations = [{"id":"geolab.dune-wind-regime","title":"Dune Wind Lab","entry":"dune-wind-lab.html","nodes":["dunes"]}];
+function openConcept(n, {center=false, focus=false} = {}) {
+  if (filter !== 'all' && n.group !== filter) filter = n.group;
+  selected = n.id;
+  query = '';
+  mode = 'detail';
+  setContent();
+  titleForSheet(n.name);
+  textElement('p',clusters[n.group].label+' · '+n.type,'eyebrow',panelContent);
+  const h = textElement('h2',n.name,'',panelContent);
+  h.tabIndex = -1;
+  textElement('p',n.desc,'definition',panelContent);
+  panelContent.insertAdjacentHTML('beforeend', visual(n.id));
+  for (const asset of atlasSimulations) {
+    if (!asset.nodes.includes(n.id)) continue;
+    const row = textElement('div','','actions',panelContent);
+    const launch = textElement('a',asset.title + ' · Simulation','atlas-simulation',row);
+    launch.href = asset.entry;
+    launch.dataset.assetId = asset.id;
+  }
+  const formula = panelContent.querySelector('.visual p');
+  if (formula) formula.style.color = 'var(--green)';
+  const actions = textElement('div','','actions',panelContent);
+  const centerButton = textElement('button','Center on map','',actions);
+  centerButton.onclick = () => showNode(n);
+  const clusterButton = textElement('button','Browse cluster','',actions);
+  clusterButton.onclick = () => openCluster(n.group,true);
+  const clear = textElement('button','Clear focus','',actions);
+  clear.onclick = () => browse({focus:true});
+  const neighbors = links.filter(l => l.a === n.id || l.b === n.id);
+  textElement('h3','Connections ('+neighbors.length+')','connections-title',panelContent);
+  const list = textElement('div','','concept-list',panelContent);
+  for (const l of neighbors) {
+    const other = by[l.a === n.id ? l.b : l.a];
+    listButton(list,other.name,l.a === n.id ? l.kind : '← '+l.kind,other.group,
+      () => openConcept(other,{center:true,focus:true}));
+  }
+  setSheet(true);
+  if (center) showNode(n);
+  updateGraph();
+  if (focus) focusHeading();
+}
+function openSearch() {
+  if (mode !== 'search') {
+    mode = 'search';
+    query = '';
+    setContent('#searchTemplate');
+    titleForSheet('Search concepts');
+    const input = $('#search');
+    const list = $('.concept-list');
+    let results = [];
+    function render() {
+      query = input.value.trim().toLowerCase();
+      results = nodes.filter(matches).sort((a,b) =>
+        Number(b.name.toLowerCase().startsWith(query))-Number(a.name.toLowerCase().startsWith(query)) ||
+        a.name.localeCompare(b.name));
+      $('#resultStatus').textContent = results.length ? results.length+' '+(results.length === 1 ? 'concept' : 'concepts') : 'No concepts found';
+      list.replaceChildren();
+      for (const n of results) listButton(list,n.name,clusters[n.group].label,n.group,
+        () => openConcept(n,{center:true,focus:true}));
+      updateGraph();
+    }
+    input.oninput = render;
+    input.onkeydown = e => {
+      if (e.key === 'Enter' && results.length) {
+        e.preventDefault();
+        openConcept(results[0],{center:true,focus:true});
+      }
+      if (e.key === 'ArrowDown' && results.length) {
+        e.preventDefault();
+        list.querySelector('button').focus();
+      }
+    };
+    render();
+  }
+  setSheet(true, mobile.matches);
+  $('#search').focus({preventScroll:true});
+}
+const searchTrigger = $('#searchTrigger');
+let searchTouch = null;
+searchTrigger.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'touch') searchTouch = {id:e.pointerId, x:e.clientX, y:e.clientY};
+});
+searchTrigger.addEventListener('pointercancel', () => { searchTouch = null; });
+searchTrigger.addEventListener('pointerup', e => {
+  const start = searchTouch;
+  searchTouch = null;
+  if (start?.id === e.pointerId && Math.hypot(e.clientX-start.x,e.clientY-start.y) < 10) openSearch();
+});
+searchTrigger.onclick = openSearch;
+$('#browseBack').onclick = () => browse({fit:true,focus:true});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (mobile.matches && sheet.open) setSheet(false);
+    else if (mode !== 'browse') { browse({fit:true}); $('#searchTrigger').focus(); }
+  } else if (e.key === '/' && !e.altKey && !e.metaKey && !e.ctrlKey && !e.target.matches('input,textarea,[contenteditable]')) {
+    e.preventDefault();
+    openSearch();
+  }
+});
+$('#count').textContent = nodes.length+' concepts · '+clusterOrder.length+' clusters · '+links.length+' links';
+browse();
+resize();
+if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
+window.addEventListener('resize',resize);
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize',resizeSheet);
+  window.visualViewport.addEventListener('scroll',resizeSheet);
+}
+mobile.addEventListener('change',() => { setSheet(false,true); resize(); });
+reduced.addEventListener('change', () => {
+  if (!reduced.matches) return;
+  if (camera.target) setCamera(camera.target,true);
+  if (!sheet.grab) setSheet(sheet.open,true);
+  if (!drag) restoreNodes();
+});
+
+</script>
+</body>
+</html>

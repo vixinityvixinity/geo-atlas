@@ -1,0 +1,119 @@
+[
+  {
+    "id": "V000001",
+    "kind": "diagram",
+    "caption_en": "Wind-shaped landscape and dune forms",
+    "evidence": {
+      "source_id": "PHY-V02",
+      "pdf_page": 13,
+      "printed_page": 49,
+      "locator": "Figure 1.46",
+      "method": "visual_scan"
+    },
+    "nodes": [
+      "G000002",
+      "G000024"
+    ],
+    "file": null,
+    "display": "thumbnail_on_focus",
+    "status": "source_reference_only"
+  },
+  {
+    "id": "V000002",
+    "kind": "mixed",
+    "caption_en": "Desert pavement and wind transport modes",
+    "evidence": {
+      "source_id": "PHY-V02",
+      "pdf_page": 14,
+      "printed_page": 50,
+      "locator": "Figure 1.47",
+      "method": "visual_scan"
+    },
+    "nodes": [
+      "G000004",
+      "G000005",
+      "G000006",
+      "G000007",
+      "G000008"
+    ],
+    "file": null,
+    "display": "thumbnail_on_focus",
+    "status": "source_reference_only"
+  },
+  {
+    "id": "V000003",
+    "kind": "diagram",
+    "caption_en": "Blowout and dune diagrams",
+    "evidence": {
+      "source_id": "PHY-V02",
+      "pdf_page": 15,
+      "printed_page": 51,
+      "locator": "Figure 1.48",
+      "method": "visual_scan"
+    },
+    "nodes": [
+      "G000009",
+      "G000012",
+      "G000014",
+      "G000015"
+    ],
+    "file": null,
+    "display": "thumbnail_on_focus",
+    "status": "source_reference_only"
+  },
+  {
+    "id": "V000004",
+    "kind": "photographs",
+    "caption_en": "Dune and bajada photographs",
+    "evidence": {
+      "source_id": "PHY-V02",
+      "pdf_page": 16,
+      "printed_page": 52,
+      "locator": "Figure 1.49",
+      "method": "visual_scan"
+    },
+    "nodes": [
+      "G000015",
+      "G000017"
+    ],
+    "file": null,
+    "display": "thumbnail_on_focus",
+    "status": "source_reference_only"
+  },
+  {
+    "id": "V000005",
+    "kind": "photographs",
+    "caption_en": "Loess landscape and exposure",
+    "evidence": {
+      "source_id": "PHY-V02",
+      "pdf_page": 16,
+      "printed_page": 52,
+      "locator": "Figure 1.50",
+      "method": "visual_scan"
+    },
+    "nodes": [
+      "G000016"
+    ],
+    "file": null,
+    "display": "thumbnail_on_focus",
+    "status": "source_reference_only"
+  },
+  {
+    "id": "V000006",
+    "kind": "simulation",
+    "caption_en": "Dune Wind Lab",
+    "nodes": [
+      "G000015"
+    ],
+    "file": "geolab/dune-wind-lab.html",
+    "display": "launch_on_focus",
+    "status": "integrated",
+    "legacy_target": {
+      "namespace": "viewer-v01",
+      "legacy_id": "dunes"
+    },
+    "note": "Bundled simulation. See its manifest for model assumptions and limitations.",
+    "simulation_id": "geolab.dune-wind-regime",
+    "manifest": "geolab/simulation-assets.json"
+  }
+]

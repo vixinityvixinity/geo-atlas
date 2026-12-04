@@ -1,0 +1,1625 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f4ee">
+<meta name="description" content="An interactive atlas of concepts across six branches of geography.">
+<title>Geography Atlas · Concept Space</title>
+<script>
+try {
+  if (localStorage.getItem('geography-atlas-theme') === 'dark') {
+    document.documentElement.dataset.theme = 'dark';
+    document.querySelector('meta[name="theme-color"]').content = '#111b1b';
+  }
+} catch {}
+</script>
+<style>
+:root {
+  color-scheme: light;
+  font: 100%/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --paper: #f5f4ee;
+  --ink: #202d24;
+  --muted: #4c6355;
+  --green: #294f3c;
+  --border: #d4dcd0;
+  --glass: #f8faf3ed;
+  --radius: 26px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button, input { font: inherit; color: inherit; }
+button { border: 0; background: transparent; cursor: pointer; touch-action: manipulation; }
+button:active { background-color: #dce9da; }
+button:focus-visible, input:focus-visible, #map:focus-visible { outline: 2px solid #2b694d; outline-offset: -3px; }
+button[hidden] { display: none; }
+h1, h2, h3, p { margin: 0; }
+.glass {
+  background: var(--glass);
+  border: 1px solid #ffffffbf;
+  box-shadow: 0 2px 5px #243a2512, 0 10px 32px #253b2310;
+}
+@supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+  .glass {
+    background: #f9faf1d9;
+    -webkit-backdrop-filter: blur(18px) saturate(125%);
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+}
+.masthead { flex: none; }
+.masthead-inner {
+  max-width: 1700px;
+  margin: auto;
+  padding: 1.8rem 2.4rem 1.3rem;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: .65rem;
+}
+h1 {
+  font: 500 clamp(2.2rem, 5vw, 4.2rem)/.96 Georgia, "Times New Roman", serif;
+  letter-spacing: -.065em;
+}
+.masthead p { color: var(--muted); font-size: .8rem; margin-top: .7rem; letter-spacing: .015em; }
+.search-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65rem;
+  min-height: 46px;
+  padding: .35rem .72rem .35rem .85rem;
+  border-radius: 14px;
+  font-weight: 650;
+  border-color: var(--border);
+}
+kbd { font: inherit; font-size: .8rem; font-weight: 500; color: var(--muted); background: #e7ebe2; padding: .12rem .42rem; border-radius: 5px; }
+.icon { display: inline-block; position: relative; flex: none; width: 17px; height: 17px; }
+.search-icon::before {
+  content: ""; position: absolute; inset: 1px 4px 4px 1px; border: 1.75px solid currentColor; border-radius: 50%;
+}
+.search-icon::after {
+  content: ""; position: absolute; right: 0; bottom: 3px; width: 7px; height: 1.75px;
+  border-radius: 1px; background: currentColor; transform: rotate(45deg);
+}
+.workspace {
+  --dock: 0px;
+  --surface-bottom: 0px;
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(275px, 25vw, 345px);
+  gap: .85rem;
+  padding: 0 2.4rem 1.4rem;
+}
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  isolation: isolate;
+  border-radius: var(--radius);
+  border: 1px solid #cbdace;
+  background: #e3ebe0;
+}
+.atmosphere, .contours { position: absolute; pointer-events: none; inset: 0; }
+.atmosphere {
+  background:
+    radial-gradient(ellipse at 14% 22%, #b4d9cfb3 0%, transparent 55%),
+    radial-gradient(ellipse at 84% 17%, #f3ddb3bf 0%, transparent 51%),
+    radial-gradient(ellipse at 77% 91%, #bbcadca3 0%, transparent 53%), #e5ecdf;
+}
+.atmosphere::after {
+  content: "";
+  position: absolute;
+  inset: 5% 13%;
+  background: radial-gradient(ellipse at 42% 52%, #f5ecc4b0, transparent 61%);
+  animation: drift 48s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate(13%, -8%) scale(1.13); opacity: .55; } }
+.contours {
+  background-image: radial-gradient(#3e69583d .65px, transparent .8px);
+  background-size: 16px 16px;
+  mask-image: radial-gradient(ellipse at center, #0008 12%, #000 76%);
+}
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.map-heading {
+  position: absolute;
+  top: .9rem;
+  left: .9rem;
+  max-width: calc(100% - 1.8rem);
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .72rem;
+  border-radius: 999px;
+  color: var(--green);
+  font-size: .82rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+.status-dot { flex: none; width: .5rem; height: .5rem; background: var(--green); border-radius: 50%; }
+.map-tools {
+  position: absolute; bottom: .85rem; left: .85rem; right: .85rem;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .35rem; pointer-events: none;
+}
+.map-tools > * { pointer-events: auto; }
+.tool { min-width: 46px; min-height: 44px; display: grid; place-items: center; font-weight: 600; }
+.reset-position { border-radius: 14px; display: flex; gap: .38rem; padding: 0 .58rem; font-size: .79rem; white-space: nowrap; }
+.reset-position span { font-size: 1.15rem; line-height: 1; }
+.legend-line { display: inline-block; width: 1.15rem; height: 0; border-top: 2px solid #446853; }
+.legend-line.dashed { border-top-style: dashed; }
+.zoom-controls { display: flex; border-radius: 14px; overflow: hidden; }
+.zoom-controls .tool { font-size: 1.35rem; }
+.fit { border-left: 1px solid #c6d3c7; background: #e1e9dc85; }
+.fit-icon {
+  background:
+    linear-gradient(currentColor 0 0) left top/6px 1.6px,
+    linear-gradient(currentColor 0 0) left top/1.6px 6px,
+    linear-gradient(currentColor 0 0) right top/6px 1.6px,
+    linear-gradient(currentColor 0 0) right top/1.6px 6px,
+    linear-gradient(currentColor 0 0) left bottom/6px 1.6px,
+    linear-gradient(currentColor 0 0) left bottom/1.6px 6px,
+    linear-gradient(currentColor 0 0) right bottom/6px 1.6px,
+    linear-gradient(currentColor 0 0) right bottom/1.6px 6px;
+  background-repeat: no-repeat;
+}
+.halo, .edge { pointer-events: none; }
+.ring { vector-effect: non-scaling-stroke; stroke-width: .8; }
+.edge { vector-effect: non-scaling-stroke; }
+.node { cursor: grab; outline: none; }
+.node text, .node .marker, .node .badge { pointer-events: none; }
+.node text { fill: #263c2d; }
+.node .marker { display: none; }
+.node:focus-visible .plate, .node.grabbed .plate, .node.selected .plate { stroke-width: 2.4; stroke: #253c2d; }
+.node.grabbed .plate { fill: #d1e4d1; cursor: grabbing; }
+.node.selected .plate { fill: #e6f0e1; }
+.node:focus-visible .marker, .node.grabbed .marker, .node.selected .marker { stroke: #f8fbef; stroke-width: 2; }
+.point-view .node .plate, .point-view .node text, .point-view .node .badge { visibility: hidden; }
+.point-view .node .marker { display: block; }
+.point-view .node.root .marker { stroke: #f8faf1; stroke-width: 1.4; }
+.graph-title { cursor: pointer; }
+.graph-title:active rect { fill: #dcebd8; }
+.graph-title text { pointer-events: none; }
+.graph-title text { font-weight: 700; text-anchor: middle; fill: #25372b; }
+.graph-title rect { fill: #f8faed; fill-opacity: .95; stroke-width: 1; }
+.dim { opacity: .32; }
+.edge.dim { opacity: .16; }
+.inspector {
+  border-radius: var(--radius);
+  min-height: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  border-color: #dbe1d5;
+}
+.sheet-top { display: none; }
+.panel { min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 1.25rem; }
+.panel h2 { font: 500 clamp(1.8rem, 3.4vw, 2.5rem)/.98 Georgia, "Times New Roman", serif; letter-spacing: -.05em; margin-bottom: 1rem; }
+.cluster-list, .concept-list { display: grid; gap: .35rem; }
+.list-button {
+  min-height: 47px; width: 100%; display: flex; align-items: center; gap: .65rem; text-align: left;
+  background: #edf1e8; border-radius: 12px; padding: .52rem .62rem; font-size: .91rem; font-weight: 650; line-height: 1.15;
+}
+.list-button:hover, .list-button:active { background: #e2ecdf; }
+.list-button small { display: block; color: var(--muted); font-weight: 500; line-height: 1.25; font-size: .76rem; margin-top: .22rem; }
+.cluster-dot { flex: none; width: .58rem; height: .58rem; border-radius: 50%; background: var(--cluster); }
+.list-next { margin-left: auto; color: #3f6650; font-size: 1.2rem; }
+.cluster-list .list-button { padding-block: .7rem; }
+.legend { display: flex; flex-wrap: wrap; gap: .45rem 1rem; color: var(--muted); font-size: .74rem; margin: 1rem 0 .35rem; }
+.legend span { display: flex; align-items: center; gap: .38rem; }
+.back { min-height: 44px; color: var(--green); font-weight: 650; text-align: left; border-radius: 9px; padding: 0 .35rem; }
+.setting-toggle {
+  display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  width: 100%; min-height: 44px; padding: .3rem .65rem; margin-top: .55rem;
+  border-radius: 10px; background: #e8eee3; color: var(--green); font-weight: 650; font-size: .85rem;
+}
+.setting-toggle span { flex: none; display: flex; align-items: center; width: 1.95rem; height: 1.15rem; border-radius: 1rem; padding: .14rem; background: #6a786e; }
+.setting-toggle[aria-pressed="true"] span { justify-content: flex-end; background: #3f7556; }
+.setting-toggle span::before { content: ""; height: 100%; aspect-ratio: 1; border-radius: 50%; background: #fff; }
+.back { margin-bottom: .45rem; }
+.back span { margin-right: .25rem; font-size: 1.1rem; }
+.eyebrow { display: flex; align-items: center; gap: .4rem; color: var(--muted); margin-bottom: .6rem; font-size: .79rem; font-weight: 650; }
+.definition { margin: 0 0 .9rem; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .85rem; }
+.actions button { min-height: 44px; padding: .25rem .65rem; border-radius: 10px; background: #e3ebdf; color: #244333; font-weight: 650; font-size: .83rem; }
+.actions button:active { background: #cadfc9; }
+.connections-title { margin: 1rem 0 .55rem; font-size: .86rem; }
+.visual { margin: .8rem 0; border: 1px solid #dce6da; border-radius: 12px; background: #e8efe5; padding: .6rem; }
+.visual svg { width: 100%; height: auto; display: block; background: #435952; border-radius: 8px; }
+.visual small { display: block; font-size: .73rem; color: var(--muted); margin-top: .35rem; }
+.search-field {
+  display: flex; align-items: center; gap: .42rem;
+  padding: 0 .6rem; border: 1px solid #b5cbb9; border-radius: 12px; background: #fff;
+}
+.search-field:focus-within { outline: 2px solid #3a7052; }
+.search-field input { width: 100%; min-width: 0; font-size: 1rem; min-height: 44px; padding: 0; background: transparent; border: 0; outline: none; }
+.result-status { color: var(--muted); font-size: .8rem; margin: .7rem 0; }
+@media (max-width: 779px) {
+  .masthead-inner { padding: .95rem .9rem .82rem; align-items: center; }
+  h1 { font-size: clamp(1.85rem, 8.25vw, 3rem); }
+  .masthead p { font-size: .7rem; margin-top: .4rem; }
+  .search-trigger { border-radius: 12px; font-size: .86rem; gap: .4rem; padding: 0 .62rem; }
+  kbd { display: none; }
+  .workspace { --dock: 51px; grid-template-columns: 1fr; padding: 0 .52rem .45rem; }
+  .stage { border-radius: 22px; }
+  .map-heading { top: .65rem; left: .65rem; }
+  .stage[data-overview="true"] .map-heading { display: none; }
+  .map-tools { left: .55rem; right: .55rem; bottom: calc(var(--dock) + 1.05rem); }
+  .inspector {
+    position: absolute; z-index: 2; left: .9rem; right: .9rem; bottom: calc(.82rem + var(--surface-bottom));
+    height: min(58dvh, calc(100% - var(--surface-bottom) - .85rem)); min-height: var(--dock);
+    border-radius: 19px;
+  }
+  .sheet-top { display: block; flex: none; }
+  .sheet-toggle {
+    width: 100%; min-height: var(--dock); touch-action: none; position: relative; border-radius: 18px 18px 0 0;
+    display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+    padding: .65rem 1rem .25rem; text-align: left; font-size: .94rem; font-weight: 700;
+  }
+  .grabber { position: absolute; width: 2rem; height: 3px; border-radius: 3px; background: #76917d; top: 6px; left: 50%; transform: translateX(-50%); }
+  #sheetTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .chevron { width: 9px; height: 9px; border-top: 2px solid #54735c; border-left: 2px solid #54735c; transform: translateY(2px) rotate(45deg); }
+  [aria-expanded="true"] .chevron { transform: translateY(-2px) rotate(225deg); }
+  .panel { padding: .35rem .95rem 1rem; }
+  .panel h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); margin-bottom: .75rem; }
+  .panel[inert] { visibility: hidden; }
+  .inspector.closed { clip-path: inset(0 0 calc(100% - var(--dock) - 2px) 0 round 19px); }
+  [aria-expanded="true"] #sheetTitle { opacity: 0; }
+}
+@media (max-height: 500px) and (max-width: 779px) {
+  .masthead-inner { padding-block: .45rem; }
+  .masthead p { margin-top: .15rem; }
+  .inspector { height: min(72dvh, calc(100% - var(--surface-bottom) - .85rem)); }
+}
+@media (prefers-reduced-motion: reduce) { .atmosphere::after { animation: none; } }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .glass { background: #fafbf4; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: #7e9585; }
+  .contours { opacity: .35; }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #111b1b;
+  --ink: #eef3ee;
+  --muted: #adbfba;
+  --green: #b4dfcb;
+  --border: #405853;
+  --surface: #253632;
+  --surface-active: #314942;
+  --cluster-core: #adbfab;
+  --cluster-physical: #83c9a7;
+  --cluster-human: #ecb28c;
+  --cluster-integrated: #e4a0ba;
+  --cluster-technical: #9abfe9;
+  --cluster-regional: #c5afe9;
+  --cross-link: #afc7bb;
+}
+[data-theme="dark"] .glass { background: #1d2b29ee; border-color: var(--border); box-shadow: 0 6px 22px #03090855; }
+[data-theme="dark"] .stage { background: #192526; border-color: #314946; }
+[data-theme="dark"] .atmosphere {
+  background:
+    radial-gradient(ellipse at 16% 18%, #315d51 0%, transparent 57%),
+    radial-gradient(ellipse at 87% 27%, #594233b0 0%, transparent 52%),
+    radial-gradient(ellipse at 74% 90%, #374668 0%, transparent 52%), #1b292c;
+}
+[data-theme="dark"] .atmosphere::after { background: radial-gradient(ellipse at 42% 52%, #58705a55, transparent 61%); }
+[data-theme="dark"] .contours { background-image: radial-gradient(#d3eedd40 .65px, transparent .8px); }
+[data-theme="dark"] :is(kbd, .fit, .list-button, .actions button, .setting-toggle, .visual) { background: var(--surface); }
+[data-theme="dark"] :is(button:active, .list-button:hover, .list-button:active, .actions button:active) { background: var(--surface-active); }
+[data-theme="dark"] .list-next, [data-theme="dark"] .actions button { color: var(--green); }
+[data-theme="dark"] :is(.fit, .legend-line, .visual, .chevron) { border-color: #77938a; }
+[data-theme="dark"] .search-field { background: #121e1d; border-color: var(--border); }
+[data-theme="dark"] :is(button:focus-visible, input:focus-visible, #map:focus-visible, .search-field:focus-within) { outline-color: #a6d9c2; }
+[data-theme="dark"] :is(.node text, .graph-title text) { fill: var(--ink); }
+[data-theme="dark"] :is(.node .plate, .graph-title rect) { fill: #1c302d; }
+[data-theme="dark"] :is(.node.grabbed .plate, .node.selected .plate, .graph-title:active rect) { fill: #3b564c; }
+[data-theme="dark"] :is(.node:focus-visible .plate, .node.grabbed .plate, .node.selected .plate) { stroke: #def1e3; }
+[data-theme="dark"] .point-view .node.root .marker { stroke: #132723; }
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  [data-theme="dark"] .glass { background: #1d2b29; border-color: #829a90; }
+}
+
+#labDialog {
+  width: min(100% - 1rem, 74rem);
+  height: min(100% - 1rem, 56rem);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--paper, #f5f4ee);
+  color: var(--ink);
+}
+#labDialog[open] { display: flex; flex-direction: column; }
+#labDialog::backdrop { background: #0b1714b8; }
+.lab-bar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .5rem .8rem; background: var(--surface, #e9eee4); }
+.lab-bar h2 { margin: 0; font-size: 1rem; }
+.lab-bar button { min-height: 44px; padding: .3rem .6rem; background: #365b4b; color: #fff; border-radius: 8px; }
+#labFrame { flex: 1; width: 100%; border: 0; }
+[data-theme="dark"] .lab-bar { background: #20352f; }
+
+
+/* The translated touch drawer must not create document-level scroll space. */
+html, body, .workspace { overflow: clip; }
+
+.setting-hint { margin: -.2rem .25rem .6rem; color: var(--muted); font-size: .77rem; }
+
+.classification-tag {
+  display: inline-block;
+  margin: 0 0 .7rem;
+  padding: .24rem .62rem;
+  border: 1px solid var(--tag-color);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tag-color) 22%, var(--paper));
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Geography Atlas</h1>
+      <p><span id="count"></span></p>
+    </div>
+    <button class="search-trigger glass" id="searchTrigger" type="button">
+      <span class="icon search-icon" aria-hidden="true"></span><span>Search</span><kbd aria-hidden="true">/</kbd>
+    </button>
+  </div>
+</header>
+<main class="workspace" id="workspace">
+  <section class="stage" id="stage" aria-label="Geography concept map">
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="contours" aria-hidden="true"></div>
+    <canvas id="map" tabindex="0" aria-label="Interactive geography map. Pinch or use plus and minus to zoom. Use Explore for keyboard browsing."></canvas>
+    <div class="map-heading glass" id="mapHeading" aria-hidden="true"><span class="status-dot"></span><span id="mapTitle">All clusters</span></div>
+    <div class="map-tools">
+      <button id="reset" type="button" class="glass tool reset-position"><span aria-hidden="true">↺</span> Reset position</button>
+      <div class="glass zoom-controls" role="group" aria-label="Map view">
+        <button class="tool" id="zoomout" type="button" aria-label="Zoom out">−</button>
+        <button class="tool" id="zoomin" type="button" aria-label="Zoom in">+</button>
+        <button class="tool fit" id="fit" type="button" aria-label="Fit map" title="Fit map to screen"><span class="icon fit-icon" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </section>
+  <aside id="inspector" class="inspector glass" aria-label="Explore geography">
+    <div class="sheet-top">
+      <button id="sheetToggle" type="button" class="sheet-toggle" aria-controls="panel" aria-expanded="false">
+        <span class="grabber" aria-hidden="true"></span>
+        <span id="sheetTitle">Browse clusters</span>
+        <span class="chevron" aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="panel" id="panel">
+      <button id="browseBack" class="back" type="button" hidden><span aria-hidden="true">‹</span> All clusters</button>
+      <div id="panelContent"></div>
+    </div>
+  </aside>
+</main>
+<template id="browseTemplate">
+  <h2 tabindex="-1">Explore</h2>
+  <div class="cluster-list"></div>
+  <div class="legend" aria-label="Relationship legend">
+    <span><i class="legend-line"></i>Parent and subtopic</span>
+    <span><i class="legend-line dashed"></i>Provisional cross-link</span>
+  </div>
+  <button class="setting-toggle" id="cross" type="button" aria-pressed="false">Show provisional cross-links<span aria-hidden="true"></span></button>
+  <button class="setting-toggle" id="lightweightOverview" type="button" aria-pressed="false" aria-describedby="overviewHint">Lightweight overview<span aria-hidden="true"></span></button>
+  <p class="setting-hint" id="overviewHint">Show only the main branches for smoother navigation.</p>
+  <button class="setting-toggle" id="darkMode" type="button" aria-pressed="false">Dark mode<span aria-hidden="true"></span></button>
+</template>
+<template id="searchTemplate">
+  <h2 tabindex="-1">Search concepts</h2>
+  <label class="search-field"><span class="icon search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Try monsoon or GIS" aria-label="Search concepts" autocomplete="off"></label>
+  <p id="resultStatus" class="result-status" role="status"></p>
+  <div class="concept-list"></div>
+</template>
+<dialog id="labDialog" aria-labelledby="labTitle">
+  <header class="lab-bar"><h2 id="labTitle">Dune Wind Lab</h2><form method="dialog"><button type="submit">Back to atlas</button></form></header>
+  <iframe id="labFrame" title="Dune Wind Lab"></iframe>
+</dialog>
+<script id="atlas-data" type="application/json">{"concepts":[{"id":"G000001","label":{"en":"Geomorphology","th":"ธรณีสัณฐานวิทยา"},"label_status":"editorial_normalization","aliases":["Geomorphology"],"type":"discipline","origin":"context","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of landforms and the processes that shape them.","record_origin":"pilot_context"},{"id":"G000002","label":{"en":"Aeolian geomorphology","th":"ภูมิลักษณ์จากลม"},"label_status":"editorial_normalization","aliases":[],"type":"system","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":13,"printed_page":49,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000003","label":{"en":"Wind","th":"ลม"},"label_status":"editorial_normalization","aliases":[],"type":"phenomenon","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":13,"printed_page":49,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000004","label":{"en":"Sediment transport","th":"การพัดพาตะกอน"},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000005","label":{"en":"Suspension","th":"ตะกอนแขวนลอย"},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(b), Suspension label","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000006","label":{"en":"Saltation","th":"การกระโดดเป็นช่วง"},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(b), Saltation label and text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000007","label":{"en":"Surface creep","th":"การคืบ"},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(b), Creep label and text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000008","label":{"en":"Desert pavement","th":"ลานกรวดทะเลทราย"},"label_status":"editorial_normalization","aliases":[],"type":"landform","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(a) and paragraph","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000009","label":{"en":"Aeolian erosion","th":"การกร่อนโดยลม"},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000010","label":{"en":"Deflation","th":"การพัดพาตะกอนออกโดยลม"},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000011","label":{"en":"Deflated area","th":"พื้นที่ที่ถูกพัดกร่อน"},"label_status":"editorial_normalization","aliases":[],"type":"landform","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000012","label":{"en":"Blowout","th":"แอ่งลมหอบ"},"label_status":"editorial_normalization","aliases":[],"type":"landform","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.1; Figure 1.48(a)","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000013","label":{"en":"Vegetation cover","th":"สิ่งปกคลุมที่เป็นพืช"},"label_status":"editorial_normalization","aliases":[],"type":"property","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000014","label":{"en":"Aeolian deposition","th":"การสะสมตัวโดยลม"},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000015","label":{"en":"Dune","th":"เนินทราย"},"label_status":"editorial_normalization","aliases":["Dunes"],"type":"landform","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.2; Figure 1.48(b); see also Figure 1.49(a), p.52","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":"Depositional landforms formed by mobile sediment, commonly sand.","record_origin":"pilot_source"},{"id":"G000016","label":{"en":"Loess","th":"ดินลมหอบ"},"label_status":"editorial_normalization","aliases":[],"type":"deposit","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.2; Figure 1.50, p.52","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000017","label":{"en":"Bajada","th":"บาฮาดา"},"label_status":"editorial_normalization","aliases":[],"type":"landform","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":16,"printed_page":52,"locator":"Figure 1.49(b), bajada","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000018","label":{"en":"Sediment cohesion","th":"การยึดเกาะของตะกอน"},"label_status":"editorial_normalization","aliases":[],"type":"property","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000019","label":{"en":"Grain size","th":"ขนาดเม็ดตะกอน"},"label_status":"editorial_normalization","aliases":[],"type":"variable","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000020","label":{"en":"Wind speed","th":"ความเร็วลม"},"label_status":"editorial_normalization","aliases":[],"type":"variable","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":13,"printed_page":49,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000021","label":{"en":"Desert","th":"ทะเลทราย"},"label_status":"editorial_normalization","aliases":[],"type":"environment","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":13,"printed_page":49,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000022","label":{"en":"Sand","th":"ทราย"},"label_status":"editorial_normalization","aliases":[],"type":"material","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000023","label":{"en":"Silt","th":"ตะกอนทรายแป้ง"},"label_status":"editorial_normalization","aliases":[],"type":"material","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5, body text","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000024","label":{"en":"Wind erosion and deposition","th":"การกร่อนและการสะสมตัวโดยลม"},"label_status":"editorial_normalization","aliases":[],"type":"system","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":13,"printed_page":49,"locator":"Figure 1.46","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000025","label":{"en":"Detrital sediment","th":"ตะกอนเศษหิน"},"label_status":"editorial_normalization","aliases":[],"type":"material","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"first paragraph, English term","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000026","label":{"en":"Dissolved sediment","th":"ตะกอนละลาย"},"label_status":"editorial_normalization","aliases":[],"type":"material","origin":"source","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"first paragraph, English term","method":"visual_scan"}],"review":{"transcription":"visually_inspected","scientific":"pending"},"summary":null,"record_origin":"pilot_source"},{"id":"G000027","label":{"en":"Physical geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of natural spatial systems."},{"id":"G000028","label":{"en":"Climatology","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of climate patterns, processes and variability."},{"id":"G000029","label":{"en":"Meteorology","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of atmospheric processes and weather."},{"id":"G000030","label":{"en":"Hydrology","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of water movement, storage and distribution."},{"id":"G000031","label":{"en":"Oceanography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of the oceans and their physical, chemical and biological systems."},{"id":"G000032","label":{"en":"Biogeography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of the distribution of organisms and ecosystems."},{"id":"G000033","label":{"en":"Soil geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of spatial patterns, properties and formation of soils."},{"id":"G000034","label":{"en":"Geology","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of Earth materials, structure and history; an adjacent Earth science."},{"id":"G000035","label":{"en":"Erosion","th":null},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Removal of material by transporting agents such as water, wind or ice."},{"id":"G000036","label":{"en":"Delta","th":null},"label_status":"editorial_normalization","aliases":[],"type":"landform","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Sediment accumulation at the mouth of a river, where deposition builds a landform."},{"id":"G000037","label":{"en":"Monsoon","th":null},"label_status":"editorial_normalization","aliases":[],"type":"phenomenon","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Seasonally reversing circulation, often associated with contrasting wet and dry periods."},{"id":"G000038","label":{"en":"Human geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of human spatial patterns, processes and relationships."},{"id":"G000039","label":{"en":"Population","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial distribution and demographic change of human populations."},{"id":"G000040","label":{"en":"Cultural geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial dimensions of culture, identity and cultural landscapes."},{"id":"G000041","label":{"en":"Economic geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial organization of economic activities."},{"id":"G000042","label":{"en":"Urban geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of urban settlements, land use and urban systems."},{"id":"G000043","label":{"en":"Political geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial dimensions of political power and territory."},{"id":"G000044","label":{"en":"Development","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial patterns and processes of socioeconomic development."},{"id":"G000045","label":{"en":"Agricultural geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial organization of farming and agricultural land use."},{"id":"G000046","label":{"en":"Tourism geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial patterns and impacts of tourism."},{"id":"G000047","label":{"en":"Migration","th":null},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Movement of people between places involving a change of residence."},{"id":"G000048","label":{"en":"Integrated geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of interactions between human and physical geographical systems."},{"id":"G000049","label":{"en":"Disaster risk","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Potential adverse consequences of hazards interacting with exposure and vulnerability."},{"id":"G000050","label":{"en":"Resources","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Materials and environmental capacities valued or used by societies."},{"id":"G000051","label":{"en":"Land-use change","th":null},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Transformation of the ways in which people use land."},{"id":"G000052","label":{"en":"Climate change","th":null},"label_status":"editorial_normalization","aliases":[],"type":"process","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Long-term change in climate patterns."},{"id":"G000053","label":{"en":"Sustainability","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Maintaining environmental and social systems over time."},{"id":"G000054","label":{"en":"Geographical techniques","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Methods for observing, measuring, representing and analyzing geographical information."},{"id":"G000055","label":{"en":"Cartography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"technique","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Design and production of maps."},{"id":"G000056","label":{"en":"GIS","th":null},"label_status":"editorial_normalization","aliases":[],"type":"technique","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Systems for storing, analyzing and visualizing spatial data."},{"id":"G000057","label":{"en":"Remote sensing","th":null},"label_status":"editorial_normalization","aliases":[],"type":"technique","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Obtaining information about objects or areas from a distance."},{"id":"G000058","label":{"en":"GNSS","th":null},"label_status":"editorial_normalization","aliases":[],"type":"technique","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Satellite systems for determining position, navigation and time."},{"id":"G000059","label":{"en":"Spatial statistics","th":null},"label_status":"editorial_normalization","aliases":[],"type":"technique","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Statistical methods for geographically referenced observations."},{"id":"G000060","label":{"en":"Fieldwork","th":null},"label_status":"editorial_normalization","aliases":[],"type":"technique","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Direct observation and measurement in the field."},{"id":"G000061","label":{"en":"NDVI","th":null},"label_status":"editorial_normalization","aliases":[],"type":"index","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Normalized Difference Vegetation Index, calculated from near-infrared and red reflectance."},{"id":"G000062","label":{"en":"Regional geography","th":null},"label_status":"editorial_normalization","aliases":[],"type":"discipline","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Study of particular regions through integrated geographical perspectives."},{"id":"G000063","label":{"en":"Thailand","th":null},"label_status":"editorial_normalization","aliases":[],"type":"region","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Regional application of physical and human geography."},{"id":"G000064","label":{"en":"Southeast Asia","th":null},"label_status":"editorial_normalization","aliases":[],"type":"region","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Regional geographical framework spanning mainland and maritime Southeast Asia."},{"id":"G000065","label":{"en":"Mekong basin","th":null},"label_status":"editorial_normalization","aliases":[],"type":"region","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"A transboundary river basin in Southeast Asia."},{"id":"G000066","label":{"en":"Sahara","th":null},"label_status":"editorial_normalization","aliases":[],"type":"region","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"A vast desert region in North Africa."},{"id":"G000067","label":{"en":"Core concepts","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Foundational ideas shared across geographical disciplines."},{"id":"G000068","label":{"en":"Space","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial arrangement and relationships among phenomena."},{"id":"G000069","label":{"en":"Place","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Location understood through its attributes, meanings and experiences."},{"id":"G000070","label":{"en":"Scale","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Spatial or temporal extent and level of analysis."},{"id":"G000071","label":{"en":"System","th":null},"label_status":"editorial_normalization","aliases":[],"type":"concept","origin":"context","record_origin":"viewer_demo","evidence":[],"review":{"transcription":"not_applicable","scientific":"pending"},"summary":"Interacting components and relationships forming a whole."}],"id_aliases":[{"namespace":"viewer-v01","legacy_id":"physical","concept_id":"G000027"},{"namespace":"viewer-v01","legacy_id":"geomorph","concept_id":"G000001"},{"namespace":"viewer-v01","legacy_id":"climate","concept_id":"G000028"},{"namespace":"viewer-v01","legacy_id":"meteo","concept_id":"G000029"},{"namespace":"viewer-v01","legacy_id":"hydro","concept_id":"G000030"},{"namespace":"viewer-v01","legacy_id":"ocean","concept_id":"G000031"},{"namespace":"viewer-v01","legacy_id":"bio","concept_id":"G000032"},{"namespace":"viewer-v01","legacy_id":"soil","concept_id":"G000033"},{"namespace":"viewer-v01","legacy_id":"geo","concept_id":"G000034"},{"namespace":"viewer-v01","legacy_id":"erosion","concept_id":"G000035"},{"namespace":"viewer-v01","legacy_id":"dunes","concept_id":"G000015"},{"namespace":"viewer-v01","legacy_id":"delta","concept_id":"G000036"},{"namespace":"viewer-v01","legacy_id":"monsoon","concept_id":"G000037"},{"namespace":"viewer-v01","legacy_id":"human","concept_id":"G000038"},{"namespace":"viewer-v01","legacy_id":"population","concept_id":"G000039"},{"namespace":"viewer-v01","legacy_id":"culture","concept_id":"G000040"},{"namespace":"viewer-v01","legacy_id":"economic","concept_id":"G000041"},{"namespace":"viewer-v01","legacy_id":"urban","concept_id":"G000042"},{"namespace":"viewer-v01","legacy_id":"political","concept_id":"G000043"},{"namespace":"viewer-v01","legacy_id":"development","concept_id":"G000044"},{"namespace":"viewer-v01","legacy_id":"agriculture","concept_id":"G000045"},{"namespace":"viewer-v01","legacy_id":"tourism","concept_id":"G000046"},{"namespace":"viewer-v01","legacy_id":"migration","concept_id":"G000047"},{"namespace":"viewer-v01","legacy_id":"integrated","concept_id":"G000048"},{"namespace":"viewer-v01","legacy_id":"hazard","concept_id":"G000049"},{"namespace":"viewer-v01","legacy_id":"resources","concept_id":"G000050"},{"namespace":"viewer-v01","legacy_id":"landuse","concept_id":"G000051"},{"namespace":"viewer-v01","legacy_id":"climatechange","concept_id":"G000052"},{"namespace":"viewer-v01","legacy_id":"sustain","concept_id":"G000053"},{"namespace":"viewer-v01","legacy_id":"technical","concept_id":"G000054"},{"namespace":"viewer-v01","legacy_id":"carto","concept_id":"G000055"},{"namespace":"viewer-v01","legacy_id":"gis","concept_id":"G000056"},{"namespace":"viewer-v01","legacy_id":"rs","concept_id":"G000057"},{"namespace":"viewer-v01","legacy_id":"gnss","concept_id":"G000058"},{"namespace":"viewer-v01","legacy_id":"stats","concept_id":"G000059"},{"namespace":"viewer-v01","legacy_id":"field","concept_id":"G000060"},{"namespace":"viewer-v01","legacy_id":"ndvi","concept_id":"G000061"},{"namespace":"viewer-v01","legacy_id":"regional","concept_id":"G000062"},{"namespace":"viewer-v01","legacy_id":"thailand","concept_id":"G000063"},{"namespace":"viewer-v01","legacy_id":"sea","concept_id":"G000064"},{"namespace":"viewer-v01","legacy_id":"mekong","concept_id":"G000065"},{"namespace":"viewer-v01","legacy_id":"sahara","concept_id":"G000066"},{"namespace":"viewer-v01","legacy_id":"core","concept_id":"G000067"},{"namespace":"viewer-v01","legacy_id":"space","concept_id":"G000068"},{"namespace":"viewer-v01","legacy_id":"place","concept_id":"G000069"},{"namespace":"viewer-v01","legacy_id":"scale","concept_id":"G000070"},{"namespace":"viewer-v01","legacy_id":"system","concept_id":"G000071"}],"categories":[{"id":"cat-physical","label":"Physical geography","parents":[],"anchor":"G000027"},{"id":"cat-geomorph","label":"Geomorphology","parents":["cat-physical"],"anchor":"G000001"},{"id":"cat-climate","label":"Climatology","parents":["cat-physical"],"anchor":"G000028"},{"id":"cat-meteo","label":"Meteorology","parents":["cat-physical"],"anchor":"G000029"},{"id":"cat-hydro","label":"Hydrology","parents":["cat-physical"],"anchor":"G000030"},{"id":"cat-ocean","label":"Oceanography","parents":["cat-physical"],"anchor":"G000031"},{"id":"cat-bio","label":"Biogeography","parents":["cat-physical"],"anchor":"G000032"},{"id":"cat-soil","label":"Soil geography","parents":["cat-physical"],"anchor":"G000033"},{"id":"cat-geo","label":"Geology","parents":["cat-physical"],"anchor":"G000034"},{"id":"cat-human","label":"Human geography","parents":[],"anchor":"G000038"},{"id":"cat-population","label":"Population","parents":["cat-human"],"anchor":"G000039"},{"id":"cat-culture","label":"Cultural geography","parents":["cat-human"],"anchor":"G000040"},{"id":"cat-economic","label":"Economic geography","parents":["cat-human"],"anchor":"G000041"},{"id":"cat-urban","label":"Urban geography","parents":["cat-human"],"anchor":"G000042"},{"id":"cat-political","label":"Political geography","parents":["cat-human"],"anchor":"G000043"},{"id":"cat-development","label":"Development","parents":["cat-human"],"anchor":"G000044"},{"id":"cat-agriculture","label":"Agricultural geography","parents":["cat-human"],"anchor":"G000045"},{"id":"cat-tourism","label":"Tourism geography","parents":["cat-human"],"anchor":"G000046"},{"id":"cat-integrated","label":"Integrated geography","parents":[],"anchor":"G000048"},{"id":"cat-technical","label":"Geographical techniques","parents":[],"anchor":"G000054"},{"id":"cat-carto","label":"Cartography","parents":["cat-technical"],"anchor":"G000055"},{"id":"cat-gis","label":"GIS","parents":["cat-technical"],"anchor":"G000056"},{"id":"cat-rs","label":"Remote sensing","parents":["cat-technical"],"anchor":"G000057"},{"id":"cat-gnss","label":"GNSS","parents":["cat-technical"],"anchor":"G000058"},{"id":"cat-stats","label":"Spatial statistics","parents":["cat-technical"],"anchor":"G000059"},{"id":"cat-field","label":"Fieldwork","parents":["cat-technical"],"anchor":"G000060"},{"id":"cat-regional","label":"Regional geography","parents":[],"anchor":"G000062"},{"id":"cat-core","label":"Core concepts","parents":[],"anchor":"G000067"},{"id":"cat-aeolian","label":"Aeolian geomorphology","parents":["cat-geomorph"],"anchor":"G000002"}],"memberships":[{"concept_id":"G000027","category_id":"cat-physical","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000001","category_id":"cat-geomorph","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000028","category_id":"cat-climate","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000029","category_id":"cat-meteo","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000030","category_id":"cat-hydro","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000031","category_id":"cat-ocean","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000032","category_id":"cat-bio","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000033","category_id":"cat-soil","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000034","category_id":"cat-geo","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000035","category_id":"cat-geomorph","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000015","category_id":"cat-geomorph","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000036","category_id":"cat-geomorph","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000037","category_id":"cat-climate","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000038","category_id":"cat-human","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000039","category_id":"cat-population","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000040","category_id":"cat-culture","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000041","category_id":"cat-economic","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000042","category_id":"cat-urban","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000043","category_id":"cat-political","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000044","category_id":"cat-development","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000045","category_id":"cat-agriculture","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000046","category_id":"cat-tourism","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000047","category_id":"cat-population","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000048","category_id":"cat-integrated","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000049","category_id":"cat-integrated","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000050","category_id":"cat-integrated","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000051","category_id":"cat-integrated","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000052","category_id":"cat-integrated","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000053","category_id":"cat-integrated","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000054","category_id":"cat-technical","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000055","category_id":"cat-carto","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000056","category_id":"cat-gis","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000057","category_id":"cat-rs","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000058","category_id":"cat-gnss","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000059","category_id":"cat-stats","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000060","category_id":"cat-field","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000061","category_id":"cat-rs","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000062","category_id":"cat-regional","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000063","category_id":"cat-regional","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000064","category_id":"cat-regional","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000065","category_id":"cat-regional","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000066","category_id":"cat-regional","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000067","category_id":"cat-core","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000068","category_id":"cat-core","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000069","category_id":"cat-core","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000070","category_id":"cat-core","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000071","category_id":"cat-core","role":"primary","origin":"viewer_navigation"},{"concept_id":"G000002","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000003","category_id":"cat-meteo","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000004","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000005","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000006","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000007","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000008","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000009","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000010","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000011","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000012","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000013","category_id":"cat-bio","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000014","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000016","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000017","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000018","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000019","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000020","category_id":"cat-meteo","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000021","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000022","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000023","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000024","category_id":"cat-aeolian","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000025","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000026","category_id":"cat-geomorph","role":"primary","origin":"provisional_editorial"},{"concept_id":"G000015","category_id":"cat-aeolian","role":"secondary","origin":"provisional_editorial"},{"concept_id":"G000003","category_id":"cat-aeolian","role":"secondary","origin":"provisional_editorial"},{"concept_id":"G000013","category_id":"cat-aeolian","role":"secondary","origin":"provisional_editorial"},{"concept_id":"G000020","category_id":"cat-aeolian","role":"secondary","origin":"provisional_editorial"}],"navigation":[{"parent":"G000001","child":"G000002","origin":"pilot_navigation"},{"parent":"G000002","child":"G000003","origin":"pilot_navigation"},{"parent":"G000002","child":"G000004","origin":"pilot_navigation"},{"parent":"G000004","child":"G000005","origin":"pilot_navigation"},{"parent":"G000004","child":"G000006","origin":"pilot_navigation"},{"parent":"G000004","child":"G000007","origin":"pilot_navigation"},{"parent":"G000002","child":"G000008","origin":"pilot_navigation"},{"parent":"G000002","child":"G000009","origin":"pilot_navigation"},{"parent":"G000009","child":"G000010","origin":"pilot_navigation"},{"parent":"G000009","child":"G000011","origin":"pilot_navigation"},{"parent":"G000009","child":"G000012","origin":"pilot_navigation"},{"parent":"G000002","child":"G000014","origin":"pilot_navigation"},{"parent":"G000002","child":"G000015","origin":"pilot_navigation"},{"parent":"G000002","child":"G000016","origin":"pilot_navigation"},{"parent":"G000002","child":"G000024","origin":"pilot_navigation"},{"parent":"G000027","child":"G000001","origin":"viewer_navigation"},{"parent":"G000027","child":"G000028","origin":"viewer_navigation"},{"parent":"G000027","child":"G000029","origin":"viewer_navigation"},{"parent":"G000027","child":"G000030","origin":"viewer_navigation"},{"parent":"G000027","child":"G000031","origin":"viewer_navigation"},{"parent":"G000027","child":"G000032","origin":"viewer_navigation"},{"parent":"G000027","child":"G000033","origin":"viewer_navigation"},{"parent":"G000027","child":"G000034","origin":"viewer_navigation"},{"parent":"G000001","child":"G000035","origin":"viewer_navigation"},{"parent":"G000001","child":"G000015","origin":"viewer_navigation"},{"parent":"G000001","child":"G000036","origin":"viewer_navigation"},{"parent":"G000028","child":"G000037","origin":"viewer_navigation"},{"parent":"G000038","child":"G000039","origin":"viewer_navigation"},{"parent":"G000038","child":"G000040","origin":"viewer_navigation"},{"parent":"G000038","child":"G000041","origin":"viewer_navigation"},{"parent":"G000038","child":"G000042","origin":"viewer_navigation"},{"parent":"G000038","child":"G000043","origin":"viewer_navigation"},{"parent":"G000038","child":"G000044","origin":"viewer_navigation"},{"parent":"G000038","child":"G000045","origin":"viewer_navigation"},{"parent":"G000038","child":"G000046","origin":"viewer_navigation"},{"parent":"G000039","child":"G000047","origin":"viewer_navigation"},{"parent":"G000048","child":"G000049","origin":"viewer_navigation"},{"parent":"G000048","child":"G000050","origin":"viewer_navigation"},{"parent":"G000048","child":"G000051","origin":"viewer_navigation"},{"parent":"G000048","child":"G000052","origin":"viewer_navigation"},{"parent":"G000048","child":"G000053","origin":"viewer_navigation"},{"parent":"G000054","child":"G000055","origin":"viewer_navigation"},{"parent":"G000054","child":"G000056","origin":"viewer_navigation"},{"parent":"G000054","child":"G000057","origin":"viewer_navigation"},{"parent":"G000054","child":"G000058","origin":"viewer_navigation"},{"parent":"G000054","child":"G000059","origin":"viewer_navigation"},{"parent":"G000054","child":"G000060","origin":"viewer_navigation"},{"parent":"G000057","child":"G000061","origin":"viewer_navigation"},{"parent":"G000062","child":"G000063","origin":"viewer_navigation"},{"parent":"G000062","child":"G000064","origin":"viewer_navigation"},{"parent":"G000062","child":"G000065","origin":"viewer_navigation"},{"parent":"G000062","child":"G000066","origin":"viewer_navigation"},{"parent":"G000067","child":"G000068","origin":"viewer_navigation"},{"parent":"G000067","child":"G000069","origin":"viewer_navigation"},{"parent":"G000067","child":"G000070","origin":"viewer_navigation"},{"parent":"G000067","child":"G000071","origin":"viewer_navigation"}],"relationships":[{"id":"R000001","from":"G000004","to":"G000005","type":"includes","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(b)","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.8,"legacy_active":true,"visibility":"provisional"},{"id":"R000002","from":"G000004","to":"G000006","type":"includes","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(b)","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.8,"legacy_active":true,"visibility":"provisional"},{"id":"R000003","from":"G000004","to":"G000007","type":"includes","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(b)","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.8,"legacy_active":true,"visibility":"provisional"},{"id":"R000004","from":"G000003","to":"G000004","type":"drives","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(b)","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.8,"legacy_active":true,"visibility":"provisional"},{"id":"R000005","from":"G000009","to":"G000010","type":"includes","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.1","method":"visual_scan"}],"origin":"inferred","scientific_status":"pending","strength":0.8,"legacy_active":true,"visibility":"provisional"},{"id":"R000006","from":"G000010","to":"G000011","type":"contributes_to","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.1","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000007","from":"G000009","to":"G000012","type":"contributes_to","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.1; Figure 1.48(a)","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000008","from":"G000013","to":"G000009","type":"modulates","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.1","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000009","from":"G000018","to":"G000009","type":"modulates","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.1","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000010","from":"G000019","to":"G000004","type":"modulates","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"section 3.5, body text","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000011","from":"G000020","to":"G000004","type":"modulates","evidence":[{"source_id":"PHY-V02","pdf_page":13,"printed_page":49,"locator":"section 3.5, body text","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000012","from":"G000014","to":"G000015","type":"contributes_to","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.2","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000013","from":"G000014","to":"G000016","type":"contributes_to","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.2","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000014","from":"G000022","to":"G000015","type":"composes","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.2","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.8,"legacy_active":true,"visibility":"provisional"},{"id":"R000015","from":"G000023","to":"G000016","type":"composes","evidence":[{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"section 3.5.2","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.8,"legacy_active":true,"visibility":"provisional"},{"id":"R000016","from":"G000021","to":"G000008","type":"associated_with","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47(a)","method":"visual_scan"}],"origin":"source","scientific_status":"pending","strength":0.6,"legacy_active":true,"visibility":"provisional"},{"id":"R000017","from":"G000030","to":"G000036","type":"contributes_to","legacy_label":"influences formation","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000018","from":"G000031","to":"G000036","type":"modulates","legacy_label":"modifies","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000019","from":"G000036","to":"G000045","type":"contributes_to","legacy_label":"provides land for","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000020","from":"G000036","to":"G000049","type":"contributes_to","legacy_label":"may increase exposure to","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000021","from":"G000037","to":"G000045","type":"modulates","legacy_label":"influences","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000022","from":"G000037","to":"G000030","type":"modulates","legacy_label":"influences","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000023","from":"G000037","to":"G000064","type":"occurs_in","legacy_label":"occurs in","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000024","from":"G000047","to":"G000042","type":"modulates","legacy_label":"influences","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000025","from":"G000042","to":"G000051","type":"drives","legacy_label":"drives","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000026","from":"G000051","to":"G000057","type":"observed_using","legacy_label":"observed using","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000027","from":"G000061","to":"G000032","type":"associated_with","legacy_label":"supports observation of","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000028","from":"G000052","to":"G000028","type":"studied_by","legacy_label":"studied by","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000029","from":"G000050","to":"G000041","type":"associated_with","legacy_label":"supports","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000030","from":"G000033","to":"G000045","type":"modulates","legacy_label":"influences","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000031","from":"G000030","to":"G000065","type":"exemplified_by","legacy_label":"exemplified by","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000032","from":"G000065","to":"G000063","type":"overlaps","legacy_label":"partly overlaps","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000033","from":"G000015","to":"G000066","type":"occurs_in","legacy_label":"occur in","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000034","from":"G000049","to":"G000056","type":"observed_using","legacy_label":"analyzed using","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000035","from":"G000071","to":"G000048","type":"associated_with","legacy_label":"foundational to","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000036","from":"G000070","to":"G000059","type":"modulates","legacy_label":"influences","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5},{"id":"R000037","from":"G000055","to":"G000068","type":"maps","legacy_label":"represents","evidence":[],"origin":"context","scientific_status":"pending","visibility":"provisional","strength":0.5}],"sources":[{"id":"PHY-V01","filename":"ภูมิศาสตร์กายภาพ 1(1).pdf","book":"Physical Geography","volume":1,"pdf_page_count":52,"ocr_import_state":"awaiting_files"},{"id":"PHY-V02","filename":"ภูมิศาสตร์กายภาพ 2(1).pdf","book":"Physical Geography","volume":2,"pdf_page_count":98,"ocr_import_state":"awaiting_files"},{"id":"PHY-V03","filename":"ภูมิศาสตร์กายภาพ 3(1).pdf","book":"Physical Geography","volume":3,"pdf_page_count":116,"ocr_import_state":"awaiting_files"},{"id":"HUM-V01","filename":"ภูมิศาสตร์มนุษย์ 1.pdf","book":"Human Geography","volume":1,"pdf_page_count":90,"ocr_import_state":"awaiting_files"},{"id":"HUM-V02","filename":"ภูมิศาสตร์มนุษย์ 2.pdf","book":"Human Geography","volume":2,"pdf_page_count":106,"ocr_import_state":"awaiting_files"},{"id":"HUM-V03","filename":"ภูมิศาสตร์มนุษย์ 3.pdf","book":"Human Geography","volume":3,"pdf_page_count":80,"ocr_import_state":"awaiting_files"},{"id":"HUM-V04","filename":"ภูมิศาสตร์มนุษย์4.pdf","book":"Human Geography","volume":4,"pdf_page_count":74,"ocr_import_state":"awaiting_files"},{"id":"TEC-V01","filename":"ภูมิศาสตร์เทคนิค 1.pdf","book":"Geographical Techniques","volume":1,"pdf_page_count":104,"ocr_import_state":"awaiting_files"},{"id":"TEC-V02","filename":"ภูมิศาสตร์เทคนิค 2.pdf","book":"Geographical Techniques","volume":2,"pdf_page_count":106,"ocr_import_state":"awaiting_files"}],"coverage":[{"source_id":"PHY-V02","pdf_pages":[13,14,15,16],"printed_pages":[49,50,51,52],"scope":"section 3.5 only; excludes section 3.6 on page 52","state":"sample_extraction","ocr_available":false,"note":"Visual extraction of selected concepts, not a complete transcript or verified inventory."}],"claims":[{"id":"C000001","subject":"G000017","related":"G000014","statement":"Figure 1.49(b) places the bajada example within the aeolian deposition subsection.","evidence":[{"source_id":"PHY-V02","pdf_page":16,"printed_page":52,"locator":"Figure 1.49(b), under section 3.5.2","method":"visual_scan"}],"status":"flagged","reason":"Potential category mismatch; do not infer wind deposition from figure placement.","graph_policy":"exclude_until_review"},{"id":"C000002","subject":"G000025","related":"G000004","statement":"The passage categorizes suspended sediment and detrital sediment as two types transported by wind.","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"first paragraph","method":"visual_scan"}],"status":"flagged","reason":"Check whether categories are mutually exclusive and whether transport mode is being conflated with sediment origin.","graph_policy":"exclude_until_review"},{"id":"C000003","subject":"G000026","related":"G000004","statement":"The paragraph contrasts dissolved sediment with sediment carried by wind.","evidence":[{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"first paragraph","method":"visual_scan"}],"status":"pending","reason":"Retain wording and context for scientific review; do not assign a wind transport mode.","graph_policy":"exclude_until_review"}],"assets":[{"id":"V000001","kind":"diagram","caption_en":"Wind-shaped landscape and dune forms","evidence":{"source_id":"PHY-V02","pdf_page":13,"printed_page":49,"locator":"Figure 1.46","method":"visual_scan"},"nodes":["G000002","G000024"],"file":null,"display":"thumbnail_on_focus","status":"source_reference_only"},{"id":"V000002","kind":"mixed","caption_en":"Desert pavement and wind transport modes","evidence":{"source_id":"PHY-V02","pdf_page":14,"printed_page":50,"locator":"Figure 1.47","method":"visual_scan"},"nodes":["G000004","G000005","G000006","G000007","G000008"],"file":null,"display":"thumbnail_on_focus","status":"source_reference_only"},{"id":"V000003","kind":"diagram","caption_en":"Blowout and dune diagrams","evidence":{"source_id":"PHY-V02","pdf_page":15,"printed_page":51,"locator":"Figure 1.48","method":"visual_scan"},"nodes":["G000009","G000012","G000014","G000015"],"file":null,"display":"thumbnail_on_focus","status":"source_reference_only"},{"id":"V000004","kind":"photographs","caption_en":"Dune and bajada photographs","evidence":{"source_id":"PHY-V02","pdf_page":16,"printed_page":52,"locator":"Figure 1.49","method":"visual_scan"},"nodes":["G000015","G000017"],"file":null,"display":"thumbnail_on_focus","status":"source_reference_only"},{"id":"V000005","kind":"photographs","caption_en":"Loess landscape and exposure","evidence":{"source_id":"PHY-V02","pdf_page":16,"printed_page":52,"locator":"Figure 1.50","method":"visual_scan"},"nodes":["G000016"],"file":null,"display":"thumbnail_on_focus","status":"source_reference_only"},{"id":"V000006","kind":"simulation","caption_en":"Dune Wind Lab","nodes":["G000015"],"file":"geolab/dune-wind-lab.html","display":"launch_on_focus","status":"integrated","legacy_target":{"namespace":"viewer-v01","legacy_id":"dunes"},"note":"Bundled simulation. See its manifest for model assumptions and limitations.","simulation_id":"geolab.dune-wind-regime","manifest":"geolab/simulation-assets.json"}],"layout":[{"concept_id":"G000027","x":298,"y":255,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000001","x":169,"y":190,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000028","x":350,"y":143,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000029","x":180,"y":92,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000030","x":430,"y":250,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000031","x":355,"y":348,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000032","x":125,"y":300,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000033","x":245,"y":365,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000034","x":56,"y":136,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000035","x":52,"y":242,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000015","x":102,"y":52,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000036","x":465,"y":330,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000037","x":460,"y":76,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000038","x":900,"y":245,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000039","x":780,"y":165,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000040","x":927,"y":113,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000041","x":1035,"y":184,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000042","x":1034,"y":295,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000043","x":1111,"y":105,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000044","x":932,"y":352,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000045","x":764,"y":299,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000046","x":1123,"y":382,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000047","x":666,"y":205,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000048","x":597,"y":420,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000049","x":749,"y":417,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000050","x":505,"y":464,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000051","x":664,"y":510,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000052","x":599,"y":355,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000053","x":445,"y":405,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000054","x":260,"y":640,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000055","x":107,"y":568,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000056","x":410,"y":600,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000057","x":250,"y":534,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000058","x":85,"y":681,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000059","x":385,"y":722,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000060","x":235,"y":746,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000061","x":423,"y":510,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000062","x":928,"y":650,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000063","x":830,"y":575,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000064","x":1051,"y":580,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000065","x":787,"y":726,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000066","x":1080,"y":726,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000067","x":600,"y":95,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000068","x":536,"y":39,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000069","x":668,"y":39,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000070","x":565,"y":155,"origin":"legacy_viewer","pinned":false},{"concept_id":"G000071","x":705,"y":126,"origin":"legacy_viewer","pinned":false}],"clusters":[{"id":"cluster-physical","anchor":"G000027","label":"Physical geography","parent_cluster":null,"placement":"provisional","category_hint":"cat-physical"},{"id":"cluster-geomorph","anchor":"G000001","label":"Geomorphology","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-geomorph"},{"id":"cluster-climate","anchor":"G000028","label":"Climatology","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-climate"},{"id":"cluster-meteo","anchor":"G000029","label":"Meteorology","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-meteo"},{"id":"cluster-hydro","anchor":"G000030","label":"Hydrology","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-hydro"},{"id":"cluster-ocean","anchor":"G000031","label":"Oceanography","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-ocean"},{"id":"cluster-bio","anchor":"G000032","label":"Biogeography","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-bio"},{"id":"cluster-soil","anchor":"G000033","label":"Soil geography","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-soil"},{"id":"cluster-geo","anchor":"G000034","label":"Geology","parent_cluster":"cluster-physical","placement":"provisional","category_hint":"cat-geo"},{"id":"cluster-human","anchor":"G000038","label":"Human geography","parent_cluster":null,"placement":"provisional","category_hint":"cat-human"},{"id":"cluster-population","anchor":"G000039","label":"Population","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-population"},{"id":"cluster-culture","anchor":"G000040","label":"Cultural geography","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-culture"},{"id":"cluster-economic","anchor":"G000041","label":"Economic geography","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-economic"},{"id":"cluster-urban","anchor":"G000042","label":"Urban geography","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-urban"},{"id":"cluster-political","anchor":"G000043","label":"Political geography","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-political"},{"id":"cluster-development","anchor":"G000044","label":"Development","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-development"},{"id":"cluster-agriculture","anchor":"G000045","label":"Agricultural geography","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-agriculture"},{"id":"cluster-tourism","anchor":"G000046","label":"Tourism geography","parent_cluster":"cluster-human","placement":"provisional","category_hint":"cat-tourism"},{"id":"cluster-integrated","anchor":"G000048","label":"Integrated geography","parent_cluster":null,"placement":"provisional","category_hint":"cat-integrated"},{"id":"cluster-technical","anchor":"G000054","label":"Geographical techniques","parent_cluster":null,"placement":"provisional","category_hint":"cat-technical"},{"id":"cluster-carto","anchor":"G000055","label":"Cartography","parent_cluster":"cluster-technical","placement":"provisional","category_hint":"cat-carto"},{"id":"cluster-gis","anchor":"G000056","label":"GIS","parent_cluster":"cluster-technical","placement":"provisional","category_hint":"cat-gis"},{"id":"cluster-rs","anchor":"G000057","label":"Remote sensing","parent_cluster":"cluster-technical","placement":"provisional","category_hint":"cat-rs"},{"id":"cluster-gnss","anchor":"G000058","label":"GNSS","parent_cluster":"cluster-technical","placement":"provisional","category_hint":"cat-gnss"},{"id":"cluster-stats","anchor":"G000059","label":"Spatial statistics","parent_cluster":"cluster-technical","placement":"provisional","category_hint":"cat-stats"},{"id":"cluster-field","anchor":"G000060","label":"Fieldwork","parent_cluster":"cluster-technical","placement":"provisional","category_hint":"cat-field"},{"id":"cluster-regional","anchor":"G000062","label":"Regional geography","parent_cluster":null,"placement":"provisional","category_hint":"cat-regional"},{"id":"cluster-core","anchor":"G000067","label":"Core concepts","parent_cluster":null,"placement":"provisional","category_hint":"cat-core"},{"id":"cluster-aeolian","anchor":"G000002","label":"Aeolian geomorphology","parent_cluster":"cluster-geomorph","placement":"provisional","category_hint":"cat-aeolian","legacy_cluster_id":"aeolian-pilot"}],"spatial_memberships":[{"concept_id":"G000027","cluster_id":"cluster-physical","placement":"primary"},{"concept_id":"G000001","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000028","cluster_id":"cluster-climate","placement":"primary"},{"concept_id":"G000029","cluster_id":"cluster-meteo","placement":"primary"},{"concept_id":"G000030","cluster_id":"cluster-hydro","placement":"primary"},{"concept_id":"G000031","cluster_id":"cluster-ocean","placement":"primary"},{"concept_id":"G000032","cluster_id":"cluster-bio","placement":"primary"},{"concept_id":"G000033","cluster_id":"cluster-soil","placement":"primary"},{"concept_id":"G000034","cluster_id":"cluster-geo","placement":"primary"},{"concept_id":"G000035","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000015","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000036","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000037","cluster_id":"cluster-climate","placement":"primary"},{"concept_id":"G000038","cluster_id":"cluster-human","placement":"primary"},{"concept_id":"G000039","cluster_id":"cluster-population","placement":"primary"},{"concept_id":"G000040","cluster_id":"cluster-culture","placement":"primary"},{"concept_id":"G000041","cluster_id":"cluster-economic","placement":"primary"},{"concept_id":"G000042","cluster_id":"cluster-urban","placement":"primary"},{"concept_id":"G000043","cluster_id":"cluster-political","placement":"primary"},{"concept_id":"G000044","cluster_id":"cluster-development","placement":"primary"},{"concept_id":"G000045","cluster_id":"cluster-agriculture","placement":"primary"},{"concept_id":"G000046","cluster_id":"cluster-tourism","placement":"primary"},{"concept_id":"G000047","cluster_id":"cluster-population","placement":"primary"},{"concept_id":"G000048","cluster_id":"cluster-integrated","placement":"primary"},{"concept_id":"G000049","cluster_id":"cluster-integrated","placement":"primary"},{"concept_id":"G000050","cluster_id":"cluster-integrated","placement":"primary"},{"concept_id":"G000051","cluster_id":"cluster-integrated","placement":"primary"},{"concept_id":"G000052","cluster_id":"cluster-integrated","placement":"primary"},{"concept_id":"G000053","cluster_id":"cluster-integrated","placement":"primary"},{"concept_id":"G000054","cluster_id":"cluster-technical","placement":"primary"},{"concept_id":"G000055","cluster_id":"cluster-carto","placement":"primary"},{"concept_id":"G000056","cluster_id":"cluster-gis","placement":"primary"},{"concept_id":"G000057","cluster_id":"cluster-rs","placement":"primary"},{"concept_id":"G000058","cluster_id":"cluster-gnss","placement":"primary"},{"concept_id":"G000059","cluster_id":"cluster-stats","placement":"primary"},{"concept_id":"G000060","cluster_id":"cluster-field","placement":"primary"},{"concept_id":"G000061","cluster_id":"cluster-rs","placement":"primary"},{"concept_id":"G000062","cluster_id":"cluster-regional","placement":"primary"},{"concept_id":"G000063","cluster_id":"cluster-regional","placement":"primary"},{"concept_id":"G000064","cluster_id":"cluster-regional","placement":"primary"},{"concept_id":"G000065","cluster_id":"cluster-regional","placement":"primary"},{"concept_id":"G000066","cluster_id":"cluster-regional","placement":"primary"},{"concept_id":"G000067","cluster_id":"cluster-core","placement":"primary"},{"concept_id":"G000068","cluster_id":"cluster-core","placement":"primary"},{"concept_id":"G000069","cluster_id":"cluster-core","placement":"primary"},{"concept_id":"G000070","cluster_id":"cluster-core","placement":"primary"},{"concept_id":"G000071","cluster_id":"cluster-core","placement":"primary"},{"concept_id":"G000002","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000003","cluster_id":"cluster-meteo","placement":"primary"},{"concept_id":"G000004","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000005","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000006","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000007","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000008","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000009","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000010","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000011","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000012","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000013","cluster_id":"cluster-bio","placement":"primary"},{"concept_id":"G000014","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000016","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000017","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000018","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000019","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000020","cluster_id":"cluster-meteo","placement":"primary"},{"concept_id":"G000021","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000022","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000023","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000024","cluster_id":"cluster-aeolian","placement":"primary"},{"concept_id":"G000025","cluster_id":"cluster-geomorph","placement":"primary"},{"concept_id":"G000026","cluster_id":"cluster-geomorph","placement":"primary"}],"vocabulary":{"version":"0.2.0","node_types":["discipline","system","entity","process","mechanism","landform","deposit","material","property","variable","classification","theory","model","index","technique","region","event","phenomenon","environment","concept"],"relationship_types":{"includes":"whole to member or subprocess","is_type_of":"subtype to broader class","part_of":"component to whole","drives":"driving factor to process","contributes_to":"factor or process to outcome","modulates":"variable to affected process","composes":"material to entity","measures":"metric to measured property","maps":"technique to mapped phenomenon","exemplifies":"example to concept","occurs_in":"phenomenon to location","depends_on":"dependent concept to prerequisite","contrasts_with":"symmetric contrast","associated_with":"symmetric noncausal association","observed_using":"phenomenon to observation technique","studied_by":"phenomenon to discipline","exemplified_by":"concept to example","overlaps":"symmetric overlap"},"origin":["source","inferred","context","supplemental"],"note":"Primary parent is a navigation placement, not an assertion of is-type-of. Relationship strength is a provisional layout hint, not scientific evidence.","asset_types":["diagram","mixed","photographs","map","graph","animation","simulation","challenge","photograph","table"]},"manifest":{"schema_version":"0.2.0","dataset_id":"tgeo-core","files":{"concepts":"concepts.json","id_aliases":"id_aliases.json","categories":"categories.json","memberships":"memberships.json","navigation":"navigation.json","relationships":"relationships.json","sources":"sources.json","coverage":"coverage.json","claims":"claims.json","assets":"assets.json","layout":"layout.json","clusters":"clusters.json","spatial_memberships":"spatial_memberships.json","vocabulary":"vocabulary.json"},"coverage_note":"Pilot sample only; legacy viewer data is demonstration context, not extracted textbook coverage.","default_relationship_visibility":["verified"],"explore_mode_relationship_visibility":["verified","provisional"]}}</script>
+<script>
+/* TGeo Concept Space renderer. No dependencies. Atlas Core v0.2 input. */
+'use strict';
+const $=s=>document.getElementById(s), canvas=$('map'), ctx=canvas.getContext('2d');
+const original=JSON.parse($('atlas-data').textContent), LIMIT=96, CELL=180, TAU=2*Math.PI, palette=['#8bc0a9','#d3aa74','#cc8e91','#8db8da','#b3a0dc','#a9bd84'];
+let data,concepts,clusters,children,members,primary,aliases,adj,assets,searchRows,rootColor,focus=null,band=null,nodes=[],links=[],grid=new Map(),camera={x:0,y:0,z:1},W=1,H=1,DPR=1,selected=null,drag=null,pointers=new Map(),gesture=null,raf=0,last=0,moving=new Set(),showProvisional=false,viewBounds,visibleCount=0,frames=0,renderMs=0;
+const en=c=>c?.label?.en||c?.id||'', key=(x,y)=>`${x},${y}`, add=(map,k,v)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(v)}, hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const defaultFullAtlas = true;
+let fullAtlas = defaultFullAtlas;
+const overviewTileWidths = [45,90,180,360,720];
+let overviewTiles = [];
+let sceneNodes = new Map(), sceneEdges = new Map(), paintedNodes = [];
+const legacyIds = new Map();
+function install(d){legacyIds.clear();data=d;concepts=new Map(d.concepts.map(c=>[c.id,c]));clusters=new Map(d.clusters.map(c=>[c.id,c]));children=new Map();members=new Map();primary=new Map();aliases=new Map();adj=new Map();assets=new Map();rootColor=new Map();for(const c of d.clusters)add(children,c.parent_cluster||null,c);for(const m of d.spatial_memberships){if(!primary.has(m.concept_id)||m.placement==='primary')primary.set(m.concept_id,m.cluster_id)}for(const [id,c] of primary)add(members,c,concepts.get(id));for(const a of d.id_aliases||[]) {
+  if(a.namespace !== 'viewer-v01') continue;
+  aliases.set(a.legacy_id,a.concept_id);
+  legacyIds.set(a.concept_id,a.legacy_id);
+}for(const a of d.assets||[])for(const id of a.nodes)add(assets,id,a);for(const r of d.relationships||[]){if(r.visibility==='verified'&&r.scientific_status==='verified'||r.visibility==='provisional'){add(adj,r.from,r);add(adj,r.to,r)}}for(const [i,c] of (children.get(null)||[]).entries())rootColor.set(c.id,palette[i%palette.length]);searchRows=d.concepts.map(c=>({id:c.id,text:[en(c),c.label?.th,...(c.aliases||[]),c.id,legacyIds.get(c.id)].filter(Boolean).join(' ').toLocaleLowerCase()}));focus=null;band=null;selected=null;calcCounts();semantic=buildSemanticModel(d);buildView()}
+function color(c){let i=0;while(c&&!rootColor.has(c)&&i++<100)c=clusters.get(c)?.parent_cluster;return rootColor.get(c)||'#93acae'}
+function descendantsCount(id){return counts.get(id)||0}let counts=new Map();function calcCounts(){counts=new Map();for(const [id,c] of primary){let k=c,seen=new Set();while(k&&!seen.has(k)){seen.add(k);counts.set(k,(counts.get(k)||0)+1);k=clusters.get(k)?.parent_cluster}}}
+function makeNode(id,label,kind,cluster,count=0){return {id,label,kind,cluster,count,color:color(cluster),x:0,y:0,hx:0,hy:0,vx:0,vy:0,r:kind==='cluster'?30:kind==='band'?23:kind==='anchor'?23:8}}
+function boundsOf(ns){if(!ns.length)return {minX:-100,maxX:100,minY:-100,maxY:100};return {minX:Math.min(...ns.map(n=>n.x-95)),maxX:Math.max(...ns.map(n=>n.x+95)),minY:Math.min(...ns.map(n=>n.y-65)),maxY:Math.max(...ns.map(n=>n.y+65))}}
+function eligible(r){return r.visibility==='verified'&&r.scientific_status==='verified'||showProvisional&&r.visibility==='provisional'}
+function buildView({keepCamera=false, redrawPanel=true}={}){nodes=[];links=[];grid.clear();moving.clear();drag=null;gesture=null; pointers.clear(); if (focus === null) {
+  for (const c of children.get(null) || []) nodes.push(makeNode(c.anchor,c.label,'cluster',c.id,descendantsCount(c.id)));
+  if (fullAtlas) {
+    const anchors = new Set(nodes.map(n => n.id));
+    for (const concept of concepts.values()) {
+      if (!anchors.has(concept.id)) nodes.push(makeNode(concept.id,en(concept),'concept',primary.get(concept.id)));
+    }
+  }
+} else{const c=clusters.get(focus);if(!c){focus=null;return buildView()}const own=(members.get(focus)||[]).filter(v=>v&&v.id!==c.anchor),sub=children.get(focus)||[];nodes.push(makeNode(c.anchor,en(concepts.get(c.anchor)),'anchor',focus));if(band!==null){for(const v of own.slice(band*LIMIT,(band+1)*LIMIT))nodes.push(makeNode(v.id,en(v),'concept',focus))}else{for(const s of sub)nodes.push(makeNode(s.anchor,s.label,'cluster',s.id,descendantsCount(s.id)));if(own.length>LIMIT){for(let i=0;i<own.length;i+=LIMIT)nodes.push(makeNode(`band:${i/LIMIT}`,`Concepts ${i+1}–${Math.min(i+LIMIT,own.length)}`,'band',focus,Math.min(LIMIT,own.length-i)))}else for(const v of own)nodes.push(makeNode(v.id,en(v),'concept',focus))}}
+layoutScene();
+const byId=new Map(nodes.map(n=>[n.id,n]));sceneNodes=byId;
+for (const n of nodes) n.color=color(semantic.classification.get(n.id)||n.cluster);const anchor=nodes.find(n=>n.kind==='anchor');const authored = new Set();
+for (const edge of data.navigation) {
+  const a = byId.get(edge.parent), b = byId.get(edge.child);
+  if (a && b && a !== b) { links.push({a,b,kind:'navigation'}); authored.add(b); }
+}
+if (isFullView()) {
+  const branches = new Map(nodes.filter(n => n.kind === 'cluster').map(n => [n.cluster,n]));
+  for (const n of nodes) {
+    const branch = branches.get(rootBranch(n.cluster));
+    if (branch && branch !== n && !authored.has(n)) links.push({a:branch,b:n,kind:'navigation'});
+  }
+}
+if(anchor)for(const n of nodes)if(n!==anchor&&!authored.has(n))links.push({a:anchor,b:n,kind:'navigation'});const representatives=new Map(nodes.filter(n=>n.kind==='cluster').map(n=>[n.cluster,n]));function representative(id){if(byId.has(id))return byId.get(id);let k=primary.get(id),guard=0;while(k&&guard++<100){if(representatives.has(k))return representatives.get(k);k=clusters.get(k)?.parent_cluster}return null}const pairs = new Map();
+for (const r of semantic.relationships) {
+  if (!eligible(r)) continue;
+  const a=representative(r.from), b=representative(r.to);
+  if (!a || !b || a===b) continue;
+  const pair=JSON.stringify([...[a.id,b.id].sort(),r.visibility]);
+  const strength=assessedWeight(r);
+  const existing=pairs.get(pair);
+  if (existing) {
+    existing.count++;
+    if (strength!==null && (existing.strength===null || strength>existing.strength)) existing.strength=strength;
+  } else pairs.set(pair,{a,b,kind:r.visibility,strength,count:1});
+}
+links.push(...pairs.values());
+sceneEdges = new Map();
+for (const e of links) {add(sceneEdges,e.a.id,e);add(sceneEdges,e.b.id,e);}
+for (const edges of sceneEdges.values()) edges.sort((a,b)=>(b.strength??-1)-(a.strength??-1));
+refreshGeometry();
+if (!keepCamera) fit();
+if (redrawPanel) renderBrowse();
+invalidate();
+}
+
+function updateGrid(n) {
+  const x=Math.floor(n.x/CELL), y=Math.floor(n.y/CELL), cell=key(x,y);
+  if (cell===n.cell) return;
+  const previous=grid.get(n.cell);
+  if (previous) {
+    previous.nodes.delete(n);
+    if (!previous.nodes.size) grid.delete(n.cell);
+  }
+  if (!grid.has(cell)) grid.set(cell,{x,y,nodes:new Set()});
+  grid.get(cell).nodes.add(n);
+  n.cell=cell;
+}
+
+function regrid() {
+  grid.clear();
+  for (const n of nodes) {n.cell=null;updateGrid(n);}
+  overviewTiles=[];
+  if (!isFullView() || nodes.length<=520) return;
+  const ordered=[...nodes].sort((a,b)=>
+    Number(b.kind==='cluster')-Number(a.kind==='cluster') || sceneImportance(b)-sceneImportance(a));
+  for (const width of overviewTileWidths) {
+    const tiles=new Map();
+    for (const n of ordered) {
+      const x=Math.floor(n.hx/width), y=Math.floor(n.hy/width), cell=key(x,y);
+      if (!tiles.has(cell)) tiles.set(cell,{x,y,nodes:[n]});
+    }
+    overviewTiles.push({width,tiles});
+  }
+}
+
+function viewportBounds(pad=0) {
+  const a=world(-pad,-pad), b=world(W+pad,H+pad);
+  return {minX:a.x,minY:a.y,maxX:b.x,maxY:b.y};
+}
+
+function inBounds(n,b) {
+  return n.x>=b.minX && n.x<=b.maxX && n.y>=b.minY && n.y<=b.maxY;
+}
+
+function visitTiles(index,width,b,visit) {
+  const x0=Math.floor(b.minX/width), x1=Math.floor(b.maxX/width);
+  const y0=Math.floor(b.minY/width), y1=Math.floor(b.maxY/width);
+  if ((x1-x0+1)*(y1-y0+1)>index.size*3+20) {
+    for (const {x,y,nodes} of index.values()) {
+      if (x>=x0 && x<=x1 && y>=y0 && y<=y1) visit(nodes);
+    }
+    return;
+  }
+  for (let x=x0;x<=x1;x++) for (let y=y0;y<=y1;y++) {
+    const tile=index.get(key(x,y));
+    if (tile) visit(tile.nodes);
+  }
+}
+
+function candidates(pad=56,{overview=false}={}) {
+  const bounds=viewportBounds(pad), visible=new Set();
+  const collect=items=>{
+    for (const n of items) if (inBounds(n,bounds)) visible.add(n);
+  };
+  // Far away, use cached representatives at the resolution supported by the
+  // screen. Zooming in switches to the live index of individual concepts.
+  const level=overview ? overviewTiles.find(l=>l.width*camera.z>=10) : null;
+  if (level && camera.z<.22) {
+    visitTiles(level.tiles,level.width,bounds,collect);
+    collect(moving);
+    const active=sceneNodes.get(selected);
+    if (active) collect([active]);
+  } else visitTiles(grid,CELL,bounds,collect);
+  return [...visible];
+}
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  const width = Math.max(1,rect.width), height = Math.max(1,rect.height);
+  const dpr = Math.min(window.devicePixelRatio || 1,2);
+  if (width === W && height === H && dpr === DPR && canvas.width === Math.round(W*DPR)) return;
+  const relayout = (W < H*.92) !== (width < height*.92);
+  W=width; H=height; DPR=dpr;
+  canvas.width=Math.round(W*DPR);
+  canvas.height=Math.round(H*DPR);
+  if (relayout) buildView({redrawPanel:false});
+  else fit();
+  resizeSheet();
+}
+function fit(){if(!viewBounds)return;const b=viewBounds;camera.x=(b.minX+b.maxX)/2;camera.y=(b.minY+b.maxY)/2;const dock=isFullView()&&mobile.matches?106:0;camera.z=Math.min(1.25,Math.max(.035,Math.min((W-20)/(b.maxX-b.minX),(H-48-dock)/(b.maxY-b.minY))));camera.y+=dock/2/camera.z;contourUnit=1/Math.max(.25,Math.min(1,camera.z));invalidate()}
+function world(x,y){return {x:(x-W/2)/camera.z+camera.x,y:(y-H/2)/camera.z+camera.y}}function screen(n){return {x:(n.x-camera.x)*camera.z+W/2,y:(n.y-camera.y)*camera.z+H/2}}function zoomAt(f,x=W/2,y=H/2){const before=world(x,y);camera.z=Math.min(5,Math.max(.035,camera.z*f));const after=world(x,y);camera.x+=before.x-after.x;camera.y+=before.y-after.y;invalidate()}
+function invalidate() { if (!raf) raf=requestAnimationFrame(draw); }
+function physics(dt) {
+  if (reduced.matches) { if (moving.size) resetMotion(); return; }
+  const step=Math.min(2,dt/16.67), damping=Math.pow(.82,step);
+  for (const n of moving) {
+    if (drag?.n===n) continue;
+    // Interaction has a fixed return stiffness, independent of relationship weights.
+    n.vx=(n.vx+(n.hx-n.x)*.013*step)*damping;
+    n.vy=(n.vy+(n.hy-n.y)*.013*step)*damping;
+    n.x+=n.vx*step; n.y+=n.vy*step;
+    if (Math.hypot(n.x-n.hx,n.y-n.hy)<.3 && Math.hypot(n.vx,n.vy)<.08) {
+      n.x=n.hx;n.y=n.hy;n.vx=n.vy=0;moving.delete(n);
+    }
+    updateGrid(n);
+  }
+}
+
+function drawEdges(shown,dark) {
+  const ids = new Set(shown.map(n=>n.id)), drawn = new Set();
+  for (const n of shown) {
+    for (const edge of sceneEdges.get(n.id)||[]) {
+      if (drawn.size>=1250) break;
+      if (drawn.has(edge) || (isFullView() && nodes.length>520 &&
+          (!ids.has(edge.a.id) || !ids.has(edge.b.id)))) continue;
+      drawn.add(edge);
+      const a=screen(edge.a), b=screen(edge.b);
+      const navigation=edge.kind==='navigation', weight=edge.strength;
+      ctx.strokeStyle=navigation?(dark?'#9ab6ad':'#648479'):
+        edge.kind==='provisional'?(dark?'#efc891':'#956442'):'#388a79';
+      ctx.lineWidth=navigation?.8:weight===null?.85:.65+2.25*weight;
+      ctx.globalAlpha=navigation?.43:weight===null?.25:.24+.65*weight;
+      ctx.setLineDash(navigation||edge.kind==='verified' ? [] : weight===null?[1,4]:[4,4]);
+      ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
+    }
+  }
+  ctx.globalAlpha=1;
+  ctx.setLineDash([]);
+}
+
+function draw(t) {
+  raf=0;
+  const start=performance.now();
+  physics(last?Math.min(34,t-last):16.7); last=t;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  ctx.clearRect(0,0,W,H);
+  const dark=document.documentElement.dataset.theme==='dark';
+  paintBranchContours(dark);
+  const shown=progressiveNodes(candidates(56,{overview:true}));
+  paintedNodes=shown;
+  visibleCount=shown.length;
+  drawEdges(shown,dark);
+  const labels=[];
+  for (const n of shown) {
+    const p=screen(n), r=nodeRadius(n);
+    const active=selected===n.id || drag?.n===n;
+    ctx.beginPath();ctx.arc(p.x,p.y,r,0,TAU);
+    const paint=dotPaint(n);
+    ctx.fillStyle=paint.fill;
+    ctx.globalAlpha=paint.alpha*(n.kind==='concept'||isFullView()?1:.32);
+    ctx.fill();
+    ctx.strokeStyle=active?(dark?'#fff':'#203c33'):paint.fill;
+    ctx.globalAlpha=active?1:paint.alpha;
+    ctx.lineWidth=active?2:1;
+    ctx.stroke();
+    ctx.globalAlpha=1;
+    if (!isFullView() && (n.kind==='cluster'||n.kind==='band')) {
+      ctx.fillStyle=dark?'#fff':'#263c2d';
+      ctx.font='11px system-ui';
+      ctx.textAlign='center';
+      ctx.fillText(String(n.count),p.x,p.y+4);
+    }
+    labels.push({n,p,r});
+  }
+  const occupied=[];
+  branchLabelHits.length=0;
+  labels.sort((a,b)=>Number(b.n.id===selected)-Number(a.n.id===selected) ||
+    Number(b.n.kind!=='concept')-Number(a.n.kind!=='concept') || sceneImportance(b.n)-sceneImportance(a.n));
+  for (const {n,p,r} of labels) {
+    const importance=sceneImportance(n);
+    if (n.kind==='concept' && n.id!==selected && camera.z < (isFullView()?1.31:.66)-importance*.78) continue;
+    const title=isFullView()&&n.kind==='cluster' ? legacyBranchNames[legacyIds.get(n.id)]?.label||n.label : n.label;
+    const label=title.length>32?title.slice(0,30)+'…':title;
+    ctx.font=(importance>.52?'600 ':'')+(n.kind==='concept'?'12px':'13px')+' system-ui';
+    const width=ctx.measureText(label).width+12, x=p.x-width/2;
+    const y=isFullView()&&n.kind==='cluster' ?
+      (branchLabelTop.get(n.cluster)-camera.y)*camera.z+H/2-17 : p.y+r+4;
+    const b={x,y,w:width,h:19};
+    if (x<0||x+width>W||y<0||y+b.h>H ||
+        occupied.some(o=>x<o.x+o.w&&x+width>o.x&&y<o.y+o.h&&y+b.h>o.y)) continue;
+    occupied.push(b);
+    if (isFullView()&&n.kind==='cluster') branchLabelHits.push({box:b,n});
+    const channels=rgbChannels(n.color).join(',');
+    ctx.fillStyle=dark?'#142322':'#fafbf6';
+    ctx.beginPath();ctx.roundRect(x,y,width,b.h,8);ctx.fill();
+    ctx.fillStyle='rgba('+channels+','+(dark?.19:.24)+')';
+    ctx.fill();
+    ctx.strokeStyle='rgba('+channels+','+(dark?.75:.9)+')';
+    ctx.lineWidth=1;
+    ctx.stroke();
+    ctx.fillStyle=dark?'#e3ebec':'#263c2d';
+    ctx.textAlign='center';
+    ctx.fillText(label,p.x,y+13);
+  }
+  frames++;
+  renderMs=performance.now()-start;
+  if (moving.size && (!drag || moving.size>1)) invalidate();
+}
+function go(id, group = null) {
+  focus = id;
+  band = group;
+  selected = null;
+  buildView();
+}
+function up() {
+  if (band !== null) go(focus);
+  else if (focus) go(clusters.get(focus)?.parent_cluster || null);
+}
+function activate(n) {
+  if (!n) return;
+  if (n.kind === 'cluster') { go(n.cluster); setSheet(true); }
+  else if (n.kind === 'band') { go(n.cluster, Number(n.id.split(':')[1])); setSheet(true); }
+  else detail(n.id);
+}
+function locate(id, {collapseSheet=false} = {}) {
+  id = aliases.get(id) || id;
+  const cluster = primary.get(id);
+  if (!cluster) return;
+  const anchor = clusters.get(cluster).anchor;
+  const own = members.get(cluster).filter(c => c.id !== anchor);
+  const offset = own.findIndex(c => c.id === id);
+  if (!isFullView()) go(cluster,own.length > LIMIT && offset >= 0 ? Math.floor(offset/LIMIT) : null);
+  const node = nodes.find(n => n.id === id);
+  if (node) {
+    camera.z = Math.max(camera.z,.85);
+    camera.x = node.x;
+    camera.y = node.y + (mobile.matches ? 68/camera.z : 0);
+  }
+  if (collapseSheet && mobile.matches) setSheet(false,true);
+  else detail(id);
+  selected = id;
+  invalidate();
+}
+function hit(x,y){for (const {box,n} of branchLabelHits) {
+  if (x>=box.x && x<=box.x+box.w && y>=box.y && y<=box.y+box.h) return n;
+}
+let best=null,dist=Infinity;for(const n of (isFullView() && nodes.length>520 ? paintedNodes : candidates(50))){const p=screen(n),d=Math.hypot(p.x-x,p.y-y),r=n.kind==='concept'?23:Math.max(25,Math.min(46,n.r*camera.z+10));if(d<(isFullView() ? Math.min(r,15) : r)&&d<dist){dist=d;best=n}}return best}function pos(e){const r=canvas.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}function tug(n,dx,dy) {
+  updateGrid(n);
+  if (reduced.matches) return;
+  for (const edge of sceneEdges.get(n.id)||[]) {
+    const other=edge.a===n?edge.b:edge.a;
+    if (!moving.has(other) && moving.size>=24) break;
+    const factor=edge.kind==='navigation'?.05:edge.strength===null?.025:.045+.17*edge.strength;
+    other.x+=clamp(dx*factor,-12,12);
+    other.y+=clamp(dy*factor,-12,12);
+    updateGrid(other);
+    moving.add(other);
+  }
+}
+canvas.addEventListener('pointerdown',e=>{if(e.button!==0||pointers.size>=2)return;const p=pos(e);canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,p);if(pointers.size===2){const [a,b]=[...pointers.values()];gesture={d:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x:(a.x+b.x)/2,y:(a.y+b.y)/2};if(drag?.n)moving.add(drag.n);drag=null;invalidate();return}if(pointers.size!==1)return;const n=hit(p.x,p.y);drag={id:e.pointerId,n,start:p,last:p,moved:false,samples:[]};if(n){n.vx=n.vy=0;moving.add(n);sample(drag.samples,p.x,p.y,e.timeStamp);invalidate()}});
+canvas.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return;const p=pos(e);pointers.set(e.pointerId,p);if(pointers.size===2&&gesture){const [a,b]=[...pointers.values()],d=Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),x=(a.x+b.x)/2,y=(a.y+b.y)/2;camera.x-=(x-gesture.x)/camera.z;camera.y-=(y-gesture.y)/camera.z;zoomAt(d/gesture.d,x,y);gesture={d,x,y};return}if(!drag||drag.id!==e.pointerId)return;const prior=drag.moved?drag.last:drag.start;const dx=p.x-prior.x,dy=p.y-prior.y;if(Math.hypot(p.x-drag.start.x,p.y-drag.start.y)>5)drag.moved=true;if(drag.n)sample(drag.samples,p.x,p.y,e.timeStamp);if(drag.moved){if(drag.n){const n=drag.n;n.x+=dx/camera.z;n.y+=dy/camera.z;tug(n,dx/camera.z,dy/camera.z)}else{camera.x-=dx/camera.z;camera.y-=dy/camera.z}invalidate()}drag.last=p});
+function end(e,cancel=false){pointers.delete(e.pointerId);if(gesture){if(pointers.size<2){
+  gesture=null;
+  const [remaining]=pointers;
+  if(remaining)drag={id:remaining[0],n:null,start:remaining[1],last:remaining[1],moved:true};
+}invalidate();return}if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;if(d.n){
+  if (!cancel && d.moved && !reduced.matches) {
+    const speed=velocity(d.samples,e.timeStamp);
+    d.n.vx=clamp(speed.x/(60*camera.z),-12,12);
+    d.n.vy=clamp(speed.y/(60*camera.z),-12,12);
+  }
+  moving.add(d.n);
+}if(!cancel&&!d.moved){if(d.n)activate(d.n);else{selected=null;renderBrowse()}}invalidate()}canvas.addEventListener('pointerup',e=>end(e));canvas.addEventListener('pointercancel',e=>end(e,true));canvas.addEventListener('lostpointercapture',e=>{if(pointers.has(e.pointerId))end(e,true)});canvas.addEventListener('wheel',e=>{e.preventDefault();let p=pos(e);zoomAt(Math.exp(-e.deltaY*.0015),p.x,p.y)},{passive:false});
+
+
+function rasterContour({left,right,top,bottom,unit,band,blend,margin,primitives}) {
+  const step = Math.max(3*unit,(right-left)/85,(bottom-top)/85);
+  const x0 = left-step, y0 = top-step;
+  const cols = Math.ceil((right-x0)/step)+2, rows = Math.ceil((bottom-y0)/step)+2;
+  const field = new Float32Array(cols*rows).fill(2*band+blend+step);
+  // Sample only near each topic or branch, then blend where their footprints meet.
+  for (const p of primitives) {
+    const xs = clamp(Math.floor((p.left-margin-x0)/step),0,cols-1);
+    const xe = clamp(Math.ceil((p.right+margin-x0)/step),0,cols-1);
+    const ys = clamp(Math.floor((p.top-margin-y0)/step),0,rows-1);
+    const ye = clamp(Math.ceil((p.bottom+margin-y0)/step),0,rows-1);
+    for (let y = ys; y <= ye; y++) {
+      for (let x = xs, i = y*cols+xs; x <= xe; x++, i++) {
+        const a = field[i], b = p.distance(x0+x*step,y0+y*step);
+        const overlap = Math.max(0,blend-Math.abs(a-b));
+        field[i] = Math.min(a,b)-overlap*overlap/(4*blend);
+      }
+    }
+  }
+  return {field,cols,rows,x0,y0,step};
+}
+
+function traceContour({field,cols,rows,x0,y0,step}, level) {
+  const offset = cols*rows;
+  const arcs = new Map();
+  function link(a,b) {
+    if (!arcs.has(a)) arcs.set(a,[]);
+    if (!arcs.has(b)) arcs.set(b,[]);
+    arcs.get(a).push(b);
+    arcs.get(b).push(a);
+  }
+  // Marching squares joins crossings using shared grid edges, so each outline closes.
+  for (let y = 0; y < rows-1; y++) {
+    for (let x = 0, i = y*cols; x < cols-1; x++, i++) {
+      const a = field[i], b = field[i+1], c = field[i+cols+1], d = field[i+cols];
+      const top = (a < level) !== (b < level), right = (b < level) !== (c < level);
+      const bottom = (d < level) !== (c < level), left = (a < level) !== (d < level);
+      if (!top && !right && !bottom && !left) continue;
+      const crossings = [];
+      if (top) crossings.push(i);
+      if (right) crossings.push(offset+i+1);
+      if (bottom) crossings.push(i+cols);
+      if (left) crossings.push(offset+i);
+      if (crossings.length === 2) link(crossings[0],crossings[1]);
+      if (crossings.length === 4) {
+        if (((a+b+c+d)/4 < level) === (a < level)) {
+          link(crossings[0],crossings[1]);
+          link(crossings[2],crossings[3]);
+        } else {
+          link(crossings[0],crossings[3]);
+          link(crossings[1],crossings[2]);
+        }
+      }
+    }
+  }
+  function crossing(key) {
+    const vertical = key >= offset;
+    const i = vertical ? key-offset : key;
+    const t = (level-field[i])/(field[i+(vertical ? cols : 1)]-field[i]);
+    return [x0+(i%cols+(vertical ? 0 : t))*step,y0+(Math.floor(i/cols)+(vertical ? t : 0))*step];
+  }
+  const pair = (x,y) => x.toFixed(1)+' '+y.toFixed(1);
+  const midpoint = (a,b) => pair((a[0]+b[0])/2,(a[1]+b[1])/2);
+  const seen = new Set();
+  let path = '';
+  for (const start of arcs.keys()) {
+    if (seen.has(start)) continue;
+    const points = [];
+    let prev = null, next = start;
+    while (next !== undefined && !seen.has(next)) {
+      seen.add(next);
+      points.push(crossing(next));
+      const current = next;
+      next = arcs.get(current).find(edge => edge !== prev);
+      prev = current;
+    }
+    if (next !== start || points.length < 4) continue;
+    path += 'M'+midpoint(points[points.length-1],points[0]);
+    for (let i = 0; i < points.length; i++) {
+      path += 'Q'+pair(...points[i])+' '+midpoint(points[i],points[(i+1)%points.length]);
+    }
+    path += 'Z';
+  }
+  return path;
+}
+
+const legacyBranchNames = {
+  core:{label:'Core concepts',x:380,y:105}, physical:{label:'Physical',x:203,y:340},
+  human:{label:'Human',x:569,y:405}, integrated:{label:'Integrated',x:394,y:560},
+  technical:{label:'Techniques',x:183,y:745}, regional:{label:'Regional',x:550,y:775}
+};
+const branchLabelHits = [];
+const branchLabelTop = new Map();
+let contourGroups = [], contourUnit = 1;
+
+function isFullView() { return fullAtlas && focus === null; }
+
+function rootBranch(id) {
+  while (clusters.get(id)?.parent_cluster) id = clusters.get(id).parent_cluster;
+  return id;
+}
+
+function arrangeGlobal(items, portrait) {
+  const seeds = new Map(data.layout.map(seed => [seed.concept_id,seed]));
+  const branches = new Map();
+  for (const node of items) add(branches,rootBranch(node.cluster),node);
+  let branchIndex = 0;
+  for (const branch of branches.values()) {
+    const root = branch[0];
+    const name = legacyIds.get(root.id);
+    const origin = seeds.get(root.id) || {x:300+branchIndex*350,y:350};
+    const center = portrait ? legacyBranchNames[name] || origin : origin;
+    branchIndex++;
+    const unplaced = [];
+    const used = [];
+    for (const n of branch) {
+      const seed = seeds.get(n.id);
+      if (!seed && n !== root) { unplaced.push(n); continue; }
+      n.x = n.hx = center.x + ((seed?.x ?? origin.x)-origin.x)*(portrait?.63:1);
+      n.y = n.hy = center.y + ((seed?.y ?? origin.y)-origin.y)*(portrait?.66:1);
+      used.push(n);
+    }
+    // Unseeded concepts stay near their own branch and clear space for seeded dots.
+    let slot = 0;
+    for (const n of unplaced) {
+      let x, y;
+      do {
+        const angle = slot*2.399963;
+        const radius = 26*Math.sqrt(++slot);
+        x = center.x+Math.cos(angle)*radius;
+        y = center.y+Math.sin(angle)*radius;
+      } while (unplaced.length < 150 && used.some(p => Math.hypot(p.x-x,p.y-y)<21));
+      n.x=n.hx=x; n.y=n.hy=y;
+      used.push(n);
+    }
+  }
+}
+
+function refreshGeometry() {
+  viewBounds = boundsOf(nodes);
+  regrid();
+  contourGroups = [];
+  branchLabelTop.clear();
+  const groups = new Map();
+  for (const n of nodes) {
+    const id = isFullView() ? rootBranch(n.cluster) : focus || n.cluster;
+    add(groups,id,n);
+    branchLabelTop.set(id,Math.min(branchLabelTop.get(id) ?? Infinity,n.y));
+  }
+  const byBranch = new Map();
+  for (const [id,items] of groups) {
+    if (items.length < 2 || items.length > 350) continue;
+    const group = {items, edges:[], color:items[0].color, path:null, bounds:boundsOf(items), wasMoving:false};
+    contourGroups.push(group);
+    for (const n of items) byBranch.set(n,group);
+  }
+  for (const edge of links) {
+    const group = byBranch.get(edge.a);
+    if (edge.kind === 'navigation' && group && group === byBranch.get(edge.b)) group.edges.push(edge);
+  }
+}
+
+function contourGeometry(group, unit) {
+  const primitives = [];
+  function capsule(x,y,ex,ey,radius) {
+    const dx = ex-x, dy = ey-y, length = dx*dx+dy*dy || 1;
+    primitives.push({
+      left:Math.min(x,ex)-radius,right:Math.max(x,ex)+radius,
+      top:Math.min(y,ey)-radius,bottom:Math.max(y,ey)+radius,
+      distance(px,py) {
+        const t = clamp(((px-x)*dx+(py-y)*dy)/length,0,1);
+        return Math.hypot(px-x-t*dx,py-y-t*dy)-radius;
+      }
+    });
+  }
+  for (const n of group.items) capsule(n.x,n.y,n.x,n.y,(7+12*sceneImportance(n))*unit);
+  for (const {a,b} of group.edges) capsule(a.x,a.y,b.x,b.y,5.5*unit);
+  const band = 3*unit, blend = 7*unit, margin = 17*unit;
+  const field = rasterContour({
+    left:Math.min(...primitives.map(p=>p.left))-margin,
+    right:Math.max(...primitives.map(p=>p.right))+margin,
+    top:Math.min(...primitives.map(p=>p.top))-margin,
+    bottom:Math.max(...primitives.map(p=>p.bottom))+margin,
+    unit,band,blend,margin,primitives
+  });
+  return new Path2D(traceContour(field,band));
+}
+
+function contourPigment(group,paints,unit) {
+  const b=group.bounds, padding=45*unit;
+  const left=b.minX-padding, top=b.minY-padding;
+  const width=b.maxX-b.minX+2*padding, height=b.maxY-b.minY+2*padding;
+  // Cache a small world-space color field. The contour itself stays a vector path.
+  const scale=Math.min(1,512/Math.max(width,height));
+  const surface=group.pigmentSurface || document.createElement('canvas');
+  group.pigmentSurface=surface;
+  const rasterWidth=Math.ceil(width*scale), rasterHeight=Math.ceil(height*scale);
+  if (surface.width!==rasterWidth) surface.width=rasterWidth;
+  if (surface.height!==rasterHeight) surface.height=rasterHeight;
+  const buffer=surface.getContext('2d');
+  buffer.setTransform(1,0,0,1,0,0);
+  buffer.clearRect(0,0,rasterWidth,rasterHeight);
+  buffer.setTransform(scale,0,0,scale,-left*scale,-top*scale);
+
+  group.items.forEach((node,index)=>{
+    const paint=paints[index];
+    const core=(7+12*sceneImportance(node))*unit;
+    const radius=core+29*unit;
+    const gradient=buffer.createRadialGradient(node.x,node.y,0,node.x,node.y,radius);
+    gradient.addColorStop(0,paint.fill);
+    gradient.addColorStop(.25+core/radius/2,paint.fill);
+    gradient.addColorStop(1,'transparent');
+    buffer.globalAlpha=paint.alpha;
+    buffer.fillStyle=gradient;
+    buffer.fillRect(node.x-radius,node.y-radius,2*radius,2*radius);
+  });
+
+  const pattern=ctx.createPattern(surface,'no-repeat');
+  pattern?.setTransform(new DOMMatrix().translate(left,top).scale(1/scale));
+  return pattern;
+}
+
+function paintBranchContours(dark) {
+  // Keep the world-space curves stable when panning. Only moving or resized
+  // branches need fresh geometry; the cache survives ordinary camera movement.
+  const unit = contourUnit;
+  ctx.save();
+  ctx.translate(W/2-camera.x*camera.z,H/2-camera.y*camera.z);
+  ctx.scale(camera.z,camera.z);
+  ctx.lineWidth = .9/camera.z;
+  const viewport=viewportBounds(56);
+  for (const group of contourGroups) {
+    const isMoving=group.items.some(n=>moving.has(n));
+    if (isMoving || group.wasMoving) group.bounds=boundsOf(group.items);
+    group.wasMoving=isMoving;
+    const b=group.bounds, padding=32*unit;
+    if (b.maxX+padding<viewport.minX || b.minX-padding>viewport.maxX ||
+        b.maxY+padding<viewport.minY || b.minY-padding>viewport.maxY) continue;
+    const positions = group.items.flatMap(n => [n.x,n.y]);
+    const reshaped=!group.path || group.unit!==unit ||
+      positions.some((value,i)=>value!==group.positions[i]);
+    if (reshaped) {
+      group.path=contourGeometry(group,unit);
+      group.unit=unit;
+      group.positions=positions;
+    }
+    const paints=group.items.map(dotPaint);
+    const recolored=paints.some((paint,i)=>paint.fill!==group.paints?.[i]?.fill ||
+      paint.alpha!==group.paints?.[i]?.alpha);
+    if (reshaped || recolored) {
+      group.pigment=contourPigment(group,paints,unit);
+      group.paints=paints;
+    }
+    ctx.fillStyle=group.color+(dark?'0f':'12');
+    ctx.fill(group.path,'evenodd');
+    ctx.strokeStyle=group.color+(dark?'65':'60');
+    ctx.stroke(group.path);
+    if (group.pigment) {
+      ctx.fillStyle=group.pigment;
+      ctx.globalAlpha=dark?.28:.25;
+      ctx.fill(group.path,'evenodd');
+      ctx.strokeStyle=group.pigment;
+      ctx.globalAlpha=dark?.84:.82;
+      ctx.stroke(group.path);
+      ctx.globalAlpha=1;
+    }
+  }
+  ctx.restore();
+}
+
+/* Semantic scores and equilibrium are derived from Core once per dataset. */
+const taxonomicBase = {
+  discipline:.72, system:.68, concept:.52, process:.49, technique:.43,
+  phenomenon:.42, environment:.40, region:.37, variable:.36
+};
+const prerequisiteTypes = new Set(['drives','modulates','contributes_to','foundational_to']);
+let semantic = null;
+
+function assessedWeight(edge) {
+  const value = edge.strength;
+  return typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1 ? value : null;
+}
+
+function buildSemanticModel(dataset) {
+  const category = new Map(dataset.categories.map(c=>[c.id,c]));
+  const clusterByCategory = new Map(dataset.clusters.filter(c=>c.category_hint).map(c=>[c.category_hint,c.id]));
+  const primaryCategory = new Map(dataset.memberships.filter(m=>m.role==='primary').map(m=>[m.concept_id,m.category_id]));
+  const classification = new Map();
+  const inherited = new Map();
+  function classificationBranch(id, seen = new Set()) {
+    if (inherited.has(id)) return inherited.get(id);
+    if (seen.has(id)) return null;
+    const record = category.get(id);
+    if (!record) return null;
+    seen.add(id);
+    for (const parent of record.parents) {
+      const branch = classificationBranch(parent,seen);
+      if (branch) { inherited.set(id,branch); return branch; }
+    }
+    const branch = clusterByCategory.get(id);
+    return branch ? rootBranch(branch) : null;
+  }
+  for (const concept of dataset.concepts) {
+    classification.set(concept.id,classificationBranch(primaryCategory.get(concept.id)) ||
+      rootBranch(primary.get(concept.id)));
+  }
+
+  const relationships = dataset.relationships.filter(r => r.visibility === 'provisional' ||
+    r.visibility === 'verified' && r.scientific_status === 'verified');
+  const anchors = new Set(dataset.categories.map(c=>c.anchor));
+  const colorContacts = new Map();
+  const topAnchors = new Set((children.get(null)||[]).map(c=>c.anchor));
+  const stats = new Map(dataset.concepts.map(c=>[c.id,{connections:[],facets:new Map(),prerequisites:0,children:0}]));
+  for (const link of dataset.navigation) {
+    const source = stats.get(link.parent);
+    if (source) source.children++;
+  }
+  for (const edge of relationships) {
+    const weight = assessedWeight(edge);
+    if (weight === null || weight === 0) continue;
+    for (const [id,other] of [[edge.from,edge.to],[edge.to,edge.from]]) {
+      const entry = stats.get(id);
+      if (!entry || !stats.has(other)) continue;
+      entry.connections.push(weight);
+      const branch = classification.get(other);
+      if (branch && branch !== classification.get(id)) {
+        if (!colorContacts.has(id)) colorContacts.set(id,new Map());
+        const contacts = colorContacts.get(id);
+        if (weight > (contacts.get(branch)?.weight ?? 0)) contacts.set(branch,{id:other,branch,weight});
+      }
+      const facet = primaryCategory.get(other) || classification.get(other);
+      if (facet && facet !== (primaryCategory.get(id)||classification.get(id))) {
+        entry.facets.set(facet,Math.max(entry.facets.get(facet)||0,weight));
+      }
+    }
+    if (prerequisiteTypes.has(edge.type) && stats.has(edge.from)) {
+      stats.get(edge.from).prerequisites += weight;
+    }
+  }
+  const scores = new Map(), clusterRanges = new Map();
+  for (const c of dataset.concepts) {
+    const entry = stats.get(c.id);
+    const strongest = entry.connections.sort((a,b)=>b-a).slice(0,4).reduce((a,b)=>a+b*b,0);
+    const interdisciplinary = [...entry.facets.values()].sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b*b,0);
+    const foundation = Math.min(1,(taxonomicBase[c.type]??.32)+
+      (anchors.has(c.id)?.12:0)+(topAnchors.has(c.id)?.12:0));
+    const global = .64*foundation + .15*Math.min(1,strongest/2) +
+      .14*Math.min(1,(entry.prerequisites+.18*Math.log2(1+entry.children))/1.6) +
+      .07*Math.min(1,interdisciplinary/1.4);
+    const exam = typeof c.exam_relevance === 'number' && c.exam_relevance>=0 && c.exam_relevance<=1 ?
+      c.exam_relevance : null;
+    scores.set(c.id,{global,local:global,exam,status:'provisional'});
+    const id = primary.get(c.id);
+    const range = clusterRanges.get(id)||{min:Infinity,max:-Infinity};
+    range.min=Math.min(range.min,global); range.max=Math.max(range.max,global);
+    clusterRanges.set(id,range);
+  }
+  for (const [id,score] of scores) {
+    const {min,max} = clusterRanges.get(primary.get(id));
+    if (max > min) score.local = .62*score.global+.38*(score.global-min)/(max-min);
+  }
+  for (const [id,contacts] of colorContacts) {
+    colorContacts.set(id,[...contacts.values()].sort((a,b)=>b.weight-a.weight).slice(0,3));
+  }
+  const categoryLabels = new Map();
+  for (const [id,categoryId] of primaryCategory) {
+    const name=category.get(categoryId)?.label;
+    if (name) categoryLabels.set(id,name);
+  }
+  return {scores,classification,categoryLabels,colorContacts,relationships,topAnchors,layouts:new Map()};
+}
+
+function equilibriumDistance(weight) {
+  return weight === null ? null : 52+118*(1-weight);
+}
+
+function semanticPositions(portrait) {
+  if (semantic.layouts.has(portrait)) return semantic.layouts.get(portrait);
+  const anchors = (children.get(null)||[]).map(c=>({id:c.anchor,cluster:c.id}));
+  const items = [...anchors];
+  for (const c of concepts.values()) {
+    if (!semantic.topAnchors.has(c.id)) items.push({id:c.id,cluster:primary.get(c.id)});
+  }
+  arrangeGlobal(items,portrait);
+  const positions = new Map(items.map(p=>[p.id,p]));
+
+  // Scoped relaxation on known assessments. Fixed anchors give each scene and
+  // zoom level the same coordinates. Editorial seed positions remain springs.
+  const constraints = semantic.relationships.flatMap(edge=>{
+    const weight = assessedWeight(edge);
+    const a=positions.get(edge.from), b=positions.get(edge.to);
+    return weight>0 && a && b && a!==b ? [{a,b,weight,target:equilibriumDistance(weight)}] : [];
+  });
+  const affected = new Set(constraints.flatMap(({a,b})=>[a,b]));
+  for (let step=0;step<14;step++) {
+    for (const p of affected) {
+      p.dx=(p.hx-p.x)*.065;
+      p.dy=(p.hy-p.y)*.065;
+    }
+    for (const {a,b,weight,target} of constraints) {
+      const dx=b.x-a.x, dy=b.y-a.y, length=Math.hypot(dx,dy)||1;
+      const difference=(length-target)*(.035+.17*weight*weight);
+      const shift=clamp(difference,-11,11)/length;
+      a.dx+=dx*shift; a.dy+=dy*shift;
+      b.dx-=dx*shift; b.dy-=dy*shift;
+    }
+    for (const p of affected) {
+      if (semantic.topAnchors.has(p.id)) continue;
+      const dx=p.x+clamp(p.dx,-17,17)-p.hx, dy=p.y+clamp(p.dy,-17,17)-p.hy;
+      const bound=Math.min(1,138/(Math.hypot(dx,dy)||1));
+      p.x=p.hx+dx*bound; p.y=p.hy+dy*bound;
+    }
+  }
+  semantic.layouts.set(portrait,positions);
+  return positions;
+}
+
+function layoutScene() {
+  const positions = semanticPositions(W<H*.92);
+  for (const n of nodes) {
+    let p = positions.get(n.id);
+    if (n.kind==='band') {
+      const anchor=positions.get(clusters.get(n.cluster).anchor);
+      const index=Number(n.id.split(':')[1]);
+      const angle=index*2.399963, radius=62*Math.sqrt(index+1);
+      p={x:anchor.x+Math.cos(angle)*radius,y:anchor.y+Math.sin(angle)*radius};
+    }
+    if (!p) continue;
+    n.x=n.hx=p.x; n.y=n.hy=p.y;
+  }
+}
+
+function sceneImportance(n) {
+  const score=semantic.scores.get(n.id);
+  return score ? (focus===null?score.global:score.local) : .45;
+}
+
+function nodeRadius(n) {
+  const importance=sceneImportance(n);
+  if (n.kind==='cluster' && !isFullView()) return 12+15*importance;
+  if (n.kind==='band') return 12;
+  return (n.kind==='anchor'||n.kind==='cluster'?5:2.5) + importance*(3+Math.min(2,camera.z));
+}
+
+function progressiveNodes(items) {
+  if (items.length<=520) return items;
+  const cells=new Map();
+  for (const n of items) {
+    const p=screen(n);
+    const id=key(Math.floor(p.x/11),Math.floor(p.y/11));
+    const prior=cells.get(id);
+    if (!prior || sceneImportance(n)>sceneImportance(prior)) cells.set(id,n);
+  }
+  const priority = items.filter(n=>n.kind==='cluster' || n.id===selected);
+  const ordered = [...new Set([...priority,...[...cells.values()].sort((a,b)=>sceneImportance(b)-sceneImportance(a))])];
+  return ordered.slice(0,520);
+}
+
+
+const colorChannels = new Map();
+function rgbChannels(hex) {
+  if (!colorChannels.has(hex)) {
+    colorChannels.set(hex,[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)));
+  }
+  return colorChannels.get(hex);
+}
+
+function dotPaint(n) {
+  if (!moving.size && n.dotPaint) return n.dotPaint;
+  if (n.kind==='band' || semantic.topAnchors.has(n.id)) return {fill:n.color,alpha:1};
+
+  const branch=semantic.classification.get(n.id) || rootBranch(n.cluster);
+  const world=semanticPositions(W<H*.92);
+  const anchorId=clusters.get(branch)?.anchor;
+  const anchor=sceneNodes.get(anchorId) || world.get(anchorId);
+  const distance=anchor ? Math.hypot(n.x-anchor.x,n.y-anchor.y) : 0;
+  // Fade in atlas coordinates so zooming alone does not change the color.
+  const alpha=.60+.40/(1+(distance/115)**2);
+  let fill=n.color;
+  const contacts=semantic.colorContacts.get(n.id);
+  if (contacts?.length) {
+    const rgb=[...rgbChannels(n.color)];
+    let combined=1;
+    for (const contact of contacts) {
+      const other=sceneNodes.get(contact.id) || world.get(contact.id);
+      if (!other) continue;
+      const gap=Math.hypot(n.x-other.x,n.y-other.y);
+      const influence=.95*contact.weight/(1+(gap/128)**2);
+      const tint=rgbChannels(color(contact.branch));
+      for (let i=0;i<rgb.length;i++) rgb[i]+=tint[i]*influence;
+      combined+=influence;
+    }
+    fill='rgb('+rgb.map(channel=>Math.round(channel/combined)).join(',')+')';
+  }
+  const paint={fill,alpha};
+  if (!moving.size) n.dotPaint=paint;
+  return paint;
+}
+
+function visual(id){if(id==='delta')return `<div class="visual"><svg viewBox="0 0 210 130"><rect width="210" height="130" rx="4" fill="#405a70"/><path d="M0 0H210V37Q166 38 146 77L106 109L57 80Q44 53 0 43Z" fill="#ab9c66"/><g fill="none" stroke="#70a9c7" stroke-width="6" stroke-linecap="round"><path d="M106 0V42L73 71L57 80M106 42L127 71L147 79M106 42L107 106"/></g><text x="110" y="16" fill="#fff" font-size="10">River</text><text x="8" y="120" fill="#fff" font-size="10">Receiving water</text></svg><small>Schematic delta and distributaries (not to scale).</small></div>`;if(id==='dunes')return `<div class="visual"><svg viewBox="0 0 210 130"><path d="M40 108Q22 48 77 38Q105 26 133 38Q188 48 170 108Q143 75 105 72Q67 75 40 108Z" fill="#c9aa73" stroke="#edd6a4"/><path d="M40 108Q80 45 105 46Q130 45 170 108Q143 75 105 72Q67 75 40 108Z" fill="#8d6d40"/><path d="M18 25V66M12 59L18 66L24 59" stroke="#c5d8df" fill="none" stroke-width="2"/><text x="8" y="17" fill="#fff" font-size="10">Wind</text></svg><small>Barchan example: horns point downwind.</small></div>`;if(id==='ndvi')return `<div class="visual"><p style="color:#e9efef;font-size:16px;text-align:center">(NIR − Red) / (NIR + Red)</p><small>Band wavelengths, not sensor-specific band numbers.</small></div>`;return ''}
+
+const mobile = matchMedia('(max-width: 779px)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const workspace = $('workspace');
+const inspector = $('inspector');
+const sheetToggle = $('sheetToggle');
+const panel = $('panel');
+const panelContent = $('panelContent');
+const sheet = {open:false,y:0,vy:0,target:0,frame:0,time:0,grab:null};
+const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+
+function element(tag, value, parent, className) {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  if (className) item.className = className;
+  parent.append(item);
+  return item;
+}
+
+function button(label, action, parent, className) {
+  const item = element('button',label,parent,className);
+  item.type = 'button';
+  item.addEventListener('click',action);
+  return item;
+}
+
+function listButton(list, label, subtitle, action) {
+  const item = button('',action,list,'list-button');
+  const body = element('span','',item);
+  element('strong',label,body);
+  if (subtitle) element('small',subtitle,body);
+  return item;
+}
+
+function pageList(list, entries, append) {
+  const size = 60;
+  function show(start) {
+    list.replaceChildren();
+    const end = Math.min(start+size,entries.length);
+    for (const entry of entries.slice(start,end)) append(entry);
+    if (entries.length <= size) return;
+    const controls = element('div','',list,'actions');
+    button('Previous',() => {show(start-size); list.firstElementChild?.focus()},controls).disabled = start === 0;
+    button('Next',() => {show(start+size); list.firstElementChild?.focus()},controls).disabled = end === entries.length;
+    element('span',(start+1)+'–'+end+' of '+entries.length,controls);
+  }
+  show(0);
+}
+
+function setPanel(title, template) {
+  panelContent.replaceChildren();
+  $('sheetTitle').textContent = title;
+  $('browseBack').hidden = !focus && !selected && !template;
+  if (template) panelContent.append($(template).content.cloneNode(true));
+}
+
+function renderBrowse(open = false, headingFocus = false) {
+  const cluster = clusters.get(focus);
+  $('mapTitle').textContent = cluster?.label || (isFullView() ? 'Full atlas' : 'All clusters');
+  $('count').textContent = concepts.size+' concepts · '+children.get(null).length+' branches';
+  setPanel(cluster?.label || 'Browse clusters');
+  if (!cluster) {
+    panelContent.append($('browseTemplate').content.cloneNode(true));
+  } else {
+    element('h2',band === null ? cluster.label : cluster.label+' · Group '+(band+1),panelContent).tabIndex = -1;
+    const controls = element('div','',panelContent,'actions');
+    button('Up one level',() => {up(); panelContent.querySelector('h2').focus()},controls);
+  }
+  const list = panelContent.querySelector('.cluster-list') || element('div','',panelContent,'concept-list');
+  pageList(list,isFullView() ? nodes.filter(n => n.kind==='cluster') : nodes,n => listButton(list,n.label,n.count ? n.count+' concepts' :
+    concepts.get(n.id)?.label?.th || concepts.get(n.id)?.type,() => {
+      if (n.kind === 'anchor' || n.kind === 'concept') locate(n.id);
+      else { activate(n); setSheet(true); panelContent.querySelector('h2').focus(); }
+    }));
+  if (!cluster) {
+    const cross = $('cross'), mode = $('darkMode'), overview = $('lightweightOverview');
+    overview.setAttribute('aria-pressed',!fullAtlas);
+    overview.onclick = () => {
+      fullAtlas = !fullAtlas;
+      selected = null;
+      buildView();
+      if (mobile.matches && fullAtlas) setSheet(false);
+      else $('lightweightOverview').focus({preventScroll:true});
+    };
+    cross.setAttribute('aria-pressed',showProvisional);
+    mode.setAttribute('aria-pressed',document.documentElement.dataset.theme === 'dark');
+    cross.onclick = () => {
+      showProvisional = !showProvisional;
+      cross.setAttribute('aria-pressed',showProvisional);
+      buildView({keepCamera:true,redrawPanel:false});
+    };
+    mode.onclick = () => {
+      const theme = document.documentElement.dataset;
+      const dark = theme.theme !== 'dark';
+      theme.theme = dark ? 'dark' : 'light';
+      mode.setAttribute('aria-pressed',dark);
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#111b1b' : '#f5f4ee';
+      try { localStorage.setItem('geography-atlas-theme',theme.theme); } catch {}
+      invalidate();
+    };
+  }
+  if (open) setSheet(true);
+  if (headingFocus) panelContent.querySelector('h2')?.focus({preventScroll:true});
+}
+
+function detail(id) {
+  const concept = concepts.get(id);
+  if (!concept) return;
+  selected = id;
+  setPanel(en(concept));
+  element('p',[concept.label.th,concept.type,concept.id].filter(Boolean).join(' · '),panelContent,'eyebrow');
+  const heading = element('h2',en(concept),panelContent);
+  heading.tabIndex = -1;
+  const classification=semantic.categoryLabels.get(id);
+  if (classification) {
+    const tag=element('span',classification,panelContent,'classification-tag');
+    tag.style.setProperty('--tag-color',color(semantic.classification.get(id)));
+  }
+  element('p',concept.summary || 'No description available.',panelContent,'definition');
+  if (concept.review?.scientific) element('p','Scientific review: '+concept.review.scientific,panelContent,'eyebrow');
+  panelContent.insertAdjacentHTML('beforeend',visual(legacyIds.get(id)));
+
+  const actions = element('div','',panelContent,'actions');
+  button('Center on map',() => locate(id,{collapseSheet:true}),actions);
+  button('Browse cluster',() => {selected=null;renderBrowse(true,true);invalidate()},actions);
+  for (const asset of assets.get(id) || []) {
+    if (asset.kind === 'simulation' && asset.status === 'integrated' &&
+        /^geolab\/[\w-]+\.html$/.test(asset.file)) {
+      button('Open '+asset.caption_en,() => openLab(asset),actions);
+    } else if (asset.caption_en) {
+      element('p',asset.caption_en,panelContent,'eyebrow');
+    }
+  }
+
+  const parentAndChildren = navigationByConcept.get(id) || [];
+  if (parentAndChildren.length) {
+    element('h3','Parent and subtopics',panelContent,'connections-title');
+    const list = element('div','',panelContent,'concept-list');
+    pageList(list,parentAndChildren,edge => {
+      const parent = edge.child === id;
+      const other = parent ? edge.parent : edge.child;
+      listButton(list,en(concepts.get(other)),parent?'Parent topic':'Subtopic',() => locate(other));
+    });
+  }
+  const relations = (adj.get(id) || []).filter(eligible);
+  if (relations.length) {
+    element('h3','Connections',panelContent,'connections-title');
+    const list = element('div','',panelContent,'concept-list');
+    pageList(list,relations,edge => {
+      const other = edge.from === id ? edge.to : edge.from;
+      const status = edge.visibility === 'provisional' ? ' · Provisional' : '';
+      listButton(list,en(concepts.get(other)),edge.type.replaceAll('_',' ')+status,() => locate(other));
+    });
+  }
+  setSheet(true,true);
+  heading.focus({preventScroll:true});
+  invalidate();
+}
+
+function openSearch() {
+  if (!$('search')) {
+    setPanel('Search concepts','searchTemplate');
+    $('browseBack').hidden = false;
+    const input = $('search'), list = panelContent.querySelector('.concept-list');
+    function update() {
+      const query = input.value.trim().toLocaleLowerCase();
+      const results = (query ? searchRows.filter(row => row.text.includes(query)) : searchRows)
+        .map(row => concepts.get(row.id));
+      results.sort((a,b) => Number(en(b).toLocaleLowerCase().startsWith(query)) -
+        Number(en(a).toLocaleLowerCase().startsWith(query)) || en(a).localeCompare(en(b)));
+      $('resultStatus').textContent = results.length ? results.length+' concepts' : 'No concepts found';
+      pageList(list,results,c => listButton(list,en(c),c.label.th || c.type,() => locate(c.id)));
+    }
+    input.addEventListener('input',update);
+    input.addEventListener('keydown',event => {
+      if (event.key === 'Enter' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (event.key === 'Enter') list.firstElementChild?.click();
+        else list.firstElementChild?.focus();
+      }
+    });
+    update();
+  }
+  setSheet(true,true);
+  $('search').focus({preventScroll:true});
+}
+
+function openLab(asset) {
+  $('labFrame').src = asset.file;
+  $('labDialog').showModal();
+}
+$('labDialog').addEventListener('close',() => $('labFrame').removeAttribute('src'));
+
+function resetMotion() {
+  for (const n of moving) {
+    if (drag?.n === n) continue;
+    n.x=n.hx; n.y=n.hy; n.vx=n.vy=0;
+    moving.delete(n);
+    
+  }
+}
+function resetPosition() {
+  fullAtlas = defaultFullAtlas;
+  if (location.hash) history.replaceState(null,'',location.pathname+location.search);
+  go(null);
+  setSheet(false,true);
+}
+
+$('searchTrigger').onclick = openSearch;
+$('browseBack').onclick = () => {go(null);setSheet(true);panelContent.querySelector('h2')?.focus()};
+$('reset').onclick = resetPosition;
+$('fit').onclick = fit;
+$('zoomin').onclick = () => zoomAt(1.28);
+$('zoomout').onclick = () => zoomAt(1/1.28);
+canvas.addEventListener('keydown',event => {
+  const action = {'+':$('zoomin').onclick,'=':$('zoomin').onclick,'-':$('zoomout').onclick,'0':fit}[event.key];
+  if (action) {event.preventDefault(); action();}
+});
+document.addEventListener('keydown',event => {
+  if ($('labDialog').open) return;
+  if (event.key === 'Escape') {
+    if (mobile.matches && sheet.open) setSheet(false);
+    else if ($('search') || selected) {selected=null;renderBrowse(true);invalidate();}
+  } else if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
+      !event.target.matches('input,textarea,[contenteditable]')) {
+    event.preventDefault();
+    openSearch();
+  }
+});
+mobile.addEventListener('change',() => {setSheet(false,true);resize()});
+window.visualViewport?.addEventListener('resize',resizeSheet);
+
+const navigationByConcept = new Map();
+for (const edge of original.navigation) {
+  add(navigationByConcept,edge.parent,edge);
+  add(navigationByConcept,edge.child,edge);
+}
+
+
+
+
+
+function spring(value, velocity, target, dt, omega) {
+  const error = value - target, b = velocity + omega * error, decay = Math.exp(-omega * dt);
+  return [target + (error + b * dt) * decay, (velocity - omega * b * dt) * decay];
+}
+function sample(list, x, y, t) {
+  list.push({x,y,t});
+  if (list.length > 10) list.shift();
+}
+function velocity(list, t) {
+  const last = list[list.length-1];
+  const first = list.find(p => last.t-p.t <= 95);
+  const d = last.t-first.t;
+  return d >= 5 && t-last.t < 75 ? {x:(last.x-first.x)*1000/d, y:(last.y-first.y)*1000/d} : {x:0,y:0};
+}
+function sheetDistance() { return Math.max(0, inspector.offsetHeight-sheetToggle.offsetHeight-1); }
+function renderSheet() {
+  inspector.style.transform = mobile.matches ? 'translateY(' + sheet.y + 'px)' : '';
+  inspector.classList.toggle('closed', !sheet.open && !sheet.frame && !sheet.grab);
+}
+function moveSheet(now) {
+  const dt = sheet.time ? Math.min(.05, (now-sheet.time)/1000) : 1/60;
+  sheet.time = now;
+  [sheet.y, sheet.vy] = spring(sheet.y, sheet.vy, sheet.target, dt, 19);
+  if (Math.abs(sheet.y-sheet.target) < .25 && Math.abs(sheet.vy) < 4) {
+    sheet.y = sheet.target;
+    sheet.frame = sheet.time = sheet.vy = 0;
+  } else sheet.frame = requestAnimationFrame(moveSheet);
+  renderSheet();
+}
+function setSheet(open, immediate = false) {
+  const closing = mobile.matches && !open;
+  if (closing && panel.contains(document.activeElement)) sheetToggle.focus({preventScroll:true});
+  sheet.open = open;
+  sheetToggle.setAttribute('aria-expanded', open);
+  panel.inert = closing;
+  panel.setAttribute('aria-hidden', String(closing));
+  sheet.target = open ? 0 : sheetDistance();
+  if (!mobile.matches || immediate || reduced.matches) {
+    cancelAnimationFrame(sheet.frame);
+    sheet.y = sheet.target;
+    sheet.frame = sheet.time = sheet.vy = 0;
+    renderSheet();
+  } else if (!sheet.frame) {
+    sheet.frame = requestAnimationFrame(moveSheet);
+  }
+}
+function resizeSheet() {
+  const viewport = window.visualViewport;
+  const keyboard = mobile.matches && viewport ?
+    Math.max(0, workspace.getBoundingClientRect().bottom - viewport.height - viewport.offsetTop) : 0;
+  workspace.style.setProperty('--surface-bottom', keyboard + 'px');
+  if (!sheet.grab) setSheet(sheet.open, !sheet.frame);
+}
+function soften(offset, size) {
+  return offset*size*.43/(size+.43*Math.abs(offset));
+}
+sheetToggle.addEventListener('pointerdown', e => {
+  if (!mobile.matches || e.button !== 0 || sheet.grab) return;
+  cancelAnimationFrame(sheet.frame);
+  sheet.frame = sheet.time = 0;
+  sheet.grab = {id:e.pointerId, start:e.clientY, origin:sheet.y, samples:[], moved:false};
+  sample(sheet.grab.samples, 0, e.clientY, e.timeStamp);
+  sheetToggle.setPointerCapture(e.pointerId);
+});
+sheetToggle.addEventListener('pointermove', e => {
+  const g = sheet.grab;
+  if (!g || g.id !== e.pointerId) return;
+  const delta = e.clientY-g.start;
+  if (!g.moved && Math.abs(delta) < 6) return;
+  g.moved = true;
+  sample(g.samples, 0, e.clientY, e.timeStamp);
+  const travel = sheetDistance(), raw = g.origin+delta, hard = clamp(raw,0,travel);
+  sheet.y = hard + soften(raw-hard, 85);
+  renderSheet();
+});
+let suppressSheetClick = false;
+function releaseSheet(e) {
+  const g = sheet.grab;
+  if (!g || g.id !== e.pointerId) return;
+  sheet.grab = null;
+  const cancelled = e.type !== 'pointerup';
+  if (g.moved && !cancelled) {
+    const speed = clamp(velocity(g.samples, e.timeStamp).y,-1500,1500);
+    sheet.vy = speed;
+    setSheet(sheet.y + speed*.17 < sheetDistance()/2);
+    suppressSheetClick = true;
+    setTimeout(() => { suppressSheetClick = false; }, 0);
+  } else setSheet(sheet.open);
+}
+for (const event of ['pointerup','pointercancel','lostpointercapture']) sheetToggle.addEventListener(event, releaseSheet);
+sheetToggle.onclick = () => { if (!suppressSheetClick) setSheet(!sheet.open); };
+
+install(original);
+resize();
+new ResizeObserver(resize).observe(canvas);
+
+function followAtlasLink() {
+  const id = location.hash.slice(1);
+  if (concepts.has(id) || aliases.has(id)) locate(id);
+}
+window.addEventListener('hashchange',followAtlasLink);
+followAtlasLink();
+
+</script>
+</body>
+</html>

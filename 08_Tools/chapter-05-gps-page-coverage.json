@@ -1,0 +1,798 @@
+{
+  "schema_version": 1,
+  "chapter": {
+    "number": 5,
+    "title_th": "ระบบกำหนดตำแหน่งบนโลก",
+    "title_en": "Global Positioning System",
+    "source_id": "TEC-V02",
+    "volume_id": "TECH-02",
+    "pdf_filename": "ภูมิศาสตร์เทคนิค 2.pdf",
+    "pdf_page_range_inclusive": [
+      34,
+      50
+    ],
+    "boundary_checks": {
+      "33": "Previous chapter bibliography",
+      "51": "Blank separator outside chapter",
+      "52": "Chapter 6 cover"
+    },
+    "not_printed": [
+      34,
+      35
+    ]
+  },
+  "page_count": 17,
+  "item_counts_by_kind": {
+    "concept": 23,
+    "figure": 13,
+    "terminology": 47,
+    "example": 40,
+    "classification": 5,
+    "formula": 3
+  },
+  "scientific_review_counts": {
+    "source_supported": 56,
+    "source_index": 9,
+    "qualified_general_only": 6,
+    "requires_independent_evidence": 8,
+    "qualified": 28,
+    "correction_needed": 7,
+    "correct_and_update": 1,
+    "supported": 2,
+    "update": 2,
+    "quantitative_check": 10,
+    "qualify": 2
+  },
+  "existing_claim_ids": [
+    "TECH-02-p0036-c01",
+    "TECH-02-p0036-c02",
+    "TECH-02-p0036-c03",
+    "TECH-02-p0039-c01",
+    "TECH-02-p0044-c01",
+    "TECH-02-p0048-c01",
+    "TECH-02-p0048-c02"
+  ],
+  "full_transcript_note": "Verification applies to the recorded excerpts and page walk. Use current OCR revisions and claim or item hashes from the ingestion report for independent decisions.",
+  "pages": [
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0034",
+      "pdf_page": 34,
+      "printed_page": null,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0034\\scan.png",
+          "sha256": "9f4f51c702b303fbf18cc1b51ab5967f62e2da8cc77752ab877e40bbbd5a02d9"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0034\\paddle.txt",
+          "sha256": "26d1b03afd3e173af5d5c346712d1e38b0fc2a7b4fdca8905248da8989885a77"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0034\\tesseract.txt",
+          "sha256": "0f8fc547da60d154d52121f886c4c6ed447d6f6eb05014aaa8f40fa63150bb07"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0034-i001",
+        "TECH-02-p0034-i002"
+      ],
+      "item_counts_by_kind": {
+        "concept": 1,
+        "figure": 1
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0035",
+      "pdf_page": 35,
+      "printed_page": null,
+      "disposition": "reviewed_with_open_scientific_items",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0035\\scan.png",
+          "sha256": "a4d76f3ecc1ff95f66a53ad9b3356491c73e20a6474c0a1643bdaba482958c10"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0035\\paddle.txt",
+          "sha256": "1034c86e4516f430e6ab967423945bd4a79bcbf6cc400942918d826ef54babfb"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0035\\tesseract.txt",
+          "sha256": "3c67f1b09352039a3e7690e7c1841be319ba49345fecee33433c11e81f9f0bd7"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 5,
+      "inventory_ids": [
+        "TECH-02-p0035-i001",
+        "TECH-02-p0035-i002",
+        "TECH-02-p0035-i003",
+        "TECH-02-p0035-i004",
+        "TECH-02-p0035-i005",
+        "TECH-02-p0035-i006",
+        "TECH-02-p0035-i007",
+        "TECH-02-p0035-i008",
+        "TECH-02-p0035-i009",
+        "TECH-02-p0035-i010",
+        "TECH-02-p0035-i011",
+        "TECH-02-p0035-i012"
+      ],
+      "item_counts_by_kind": {
+        "terminology": 5,
+        "example": 4,
+        "concept": 2,
+        "classification": 1
+      },
+      "scientific_evidence_pending_inventory_ids": [
+        "TECH-02-p0035-i004",
+        "TECH-02-p0035-i005"
+      ]
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0036",
+      "pdf_page": 36,
+      "printed_page": 128,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0036\\scan.png",
+          "sha256": "59aae632a00a68fafdda67b18861d76d8a3a88acaddf22127df15ee85337918b"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0036\\paddle.txt",
+          "sha256": "3dce08a21e2f21b7aef9efc5d088f721b5666fa082b49ea3d111c151b3420177"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0036\\tesseract.txt",
+          "sha256": "ef1860df9528781890d17a42002a117520e7f95fe0943bdacd56b9fe6d1bc2d1"
+        }
+      },
+      "screening_status": "no_saved_screening_record; reviewed directly",
+      "screening_candidate_count": 0,
+      "inventory_ids": [
+        "TECH-02-p0036-i001",
+        "TECH-02-p0036-i002",
+        "TECH-02-p0036-i003",
+        "TECH-02-p0036-i004",
+        "TECH-02-p0036-i005",
+        "TECH-02-p0036-i006",
+        "TECH-02-p0036-i007",
+        "TECH-02-p0036-i008",
+        "TECH-02-p0036-i009",
+        "TECH-02-p0036-i010",
+        "TECH-02-p0036-i011",
+        "TECH-02-p0036-i012",
+        "TECH-02-p0036-i013"
+      ],
+      "item_counts_by_kind": {
+        "classification": 1,
+        "terminology": 4,
+        "example": 3,
+        "concept": 4,
+        "figure": 1
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0037",
+      "pdf_page": 37,
+      "printed_page": 129,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0037\\scan.png",
+          "sha256": "2fe23314affdc9834ec4005c62d9f5b6c65a603ad5d13b8fb382c28d1e60f053"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0037\\paddle.txt",
+          "sha256": "4df1883bd349d722136540f1e73ca4719c76aaadf4aa9c665c070c9efd01967d"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0037\\tesseract.txt",
+          "sha256": "fa9bf6704c7a633a0769d055793706bb78127b494ab00e9bf87c75c9aec1fb5f"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0037-i001",
+        "TECH-02-p0037-i002",
+        "TECH-02-p0037-i003",
+        "TECH-02-p0037-i004",
+        "TECH-02-p0037-i005",
+        "TECH-02-p0037-i006",
+        "TECH-02-p0037-i007",
+        "TECH-02-p0037-i008",
+        "TECH-02-p0037-i009"
+      ],
+      "item_counts_by_kind": {
+        "concept": 1,
+        "example": 4,
+        "terminology": 2,
+        "figure": 2
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0038",
+      "pdf_page": 38,
+      "printed_page": 130,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0038\\scan.png",
+          "sha256": "21626299cf6b3b6f3a9d96392f1b73c31fa923d71ae689d30a9b07a9937078a0"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0038\\paddle.txt",
+          "sha256": "a152766aabd109169bc9acf57383564f051ca9e020d09c269dec7170f804f4b6"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0038\\tesseract.txt",
+          "sha256": "5934c558dfe2a00d8af9c71f0a0c0fb805fa0bb5fb14a4ed2db0081c5dd653af"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0038-i001",
+        "TECH-02-p0038-i002",
+        "TECH-02-p0038-i003",
+        "TECH-02-p0038-i004",
+        "TECH-02-p0038-i005",
+        "TECH-02-p0038-i006",
+        "TECH-02-p0038-i007",
+        "TECH-02-p0038-i008",
+        "TECH-02-p0038-i009"
+      ],
+      "item_counts_by_kind": {
+        "terminology": 3,
+        "formula": 1,
+        "concept": 2,
+        "figure": 1,
+        "example": 2
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0039",
+      "pdf_page": 39,
+      "printed_page": 131,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0039\\scan.png",
+          "sha256": "fecce48eed64c3c3212d70ecf9d690597c864ccbfef5757c114ac92b02834ee7"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0039\\paddle.txt",
+          "sha256": "6b9478e44601fd9841d71380e13c6550462997fb2c80f4f86afc92d93fceddae"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0039\\tesseract.txt",
+          "sha256": "3b790fbee78a8f69a98db5a9925fb96d477fb9a3551ae1a6bd8e02ec1695de47"
+        }
+      },
+      "screening_status": "no_saved_screening_record; reviewed directly",
+      "screening_candidate_count": 0,
+      "inventory_ids": [
+        "TECH-02-p0039-i001",
+        "TECH-02-p0039-i002",
+        "TECH-02-p0039-i003",
+        "TECH-02-p0039-i004",
+        "TECH-02-p0039-i005",
+        "TECH-02-p0039-i006"
+      ],
+      "item_counts_by_kind": {
+        "concept": 2,
+        "figure": 1,
+        "example": 1,
+        "terminology": 1,
+        "formula": 1
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0040",
+      "pdf_page": 40,
+      "printed_page": 132,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0040\\scan.png",
+          "sha256": "6856e157f5f77f24b1213d85277ff87d264339f859f8ff5326f893d587b2310e"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0040\\paddle.txt",
+          "sha256": "142d23e27aeff547a0a908dc8c5f7137fd5fd7f63c7f0546d188953983dff0ef"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0040\\tesseract.txt",
+          "sha256": "079a541ba5fa33966d9218d41545716d2563db06dbf044e1ab1700a6b3743898"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0040-i001",
+        "TECH-02-p0040-i002",
+        "TECH-02-p0040-i003",
+        "TECH-02-p0040-i004",
+        "TECH-02-p0040-i005",
+        "TECH-02-p0040-i006"
+      ],
+      "item_counts_by_kind": {
+        "figure": 2,
+        "example": 2,
+        "terminology": 2
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0041",
+      "pdf_page": 41,
+      "printed_page": 133,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0041\\scan.png",
+          "sha256": "ed85936eb949f7d3abd30cd21f3460c8268385d265dd8f49d9b4de905acecdac"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0041\\paddle.txt",
+          "sha256": "af792e1c43485c8b4aee9d2783dcc69b66a04dd695b521c964eb8731dadee1af"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0041\\tesseract.txt",
+          "sha256": "dfa2b5ad922c964180fb4438fcf0e07c909ea608fdb9c04647214ae95c191c1d"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0041-i001",
+        "TECH-02-p0041-i002",
+        "TECH-02-p0041-i003",
+        "TECH-02-p0041-i004",
+        "TECH-02-p0041-i005",
+        "TECH-02-p0041-i006",
+        "TECH-02-p0041-i007",
+        "TECH-02-p0041-i008",
+        "TECH-02-p0041-i009"
+      ],
+      "item_counts_by_kind": {
+        "terminology": 6,
+        "example": 1,
+        "concept": 1,
+        "figure": 1
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0042",
+      "pdf_page": 42,
+      "printed_page": 134,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0042\\scan.png",
+          "sha256": "3e20096c26df61a61dda07cffd549882b911faa23d8e873e7b49f50ce74cd1be"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0042\\paddle.txt",
+          "sha256": "ca1ee2a2827a2ff7b06fb61c2a4fb1ab4e2408d30f3633b1db3ab9e52846add7"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0042\\tesseract.txt",
+          "sha256": "a8d18756d0575b3623d20ec6f3f542be2a55ace60ff85d3970568e18f9bb2abf"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0042-i001",
+        "TECH-02-p0042-i002",
+        "TECH-02-p0042-i003",
+        "TECH-02-p0042-i004",
+        "TECH-02-p0042-i005",
+        "TECH-02-p0042-i006",
+        "TECH-02-p0042-i007",
+        "TECH-02-p0042-i008",
+        "TECH-02-p0042-i009",
+        "TECH-02-p0042-i010",
+        "TECH-02-p0042-i011"
+      ],
+      "item_counts_by_kind": {
+        "figure": 1,
+        "terminology": 3,
+        "concept": 3,
+        "example": 4
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0043",
+      "pdf_page": 43,
+      "printed_page": 135,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0043\\scan.png",
+          "sha256": "ab4a631bb10f30fb85bf8e9e441e675cde380f856f99d1118f0dedc2d52ba626"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0043\\paddle.txt",
+          "sha256": "92523981feb102296897dbd2067bbedc64ebc3b5f42284f42e056dd16bb0f084"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0043\\tesseract.txt",
+          "sha256": "9250b1786e871797b237a9bfc89eedc622df8e11ad0678b941eed6b050d6ee97"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0043-i001",
+        "TECH-02-p0043-i002",
+        "TECH-02-p0043-i003"
+      ],
+      "item_counts_by_kind": {
+        "figure": 2,
+        "concept": 1
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0044",
+      "pdf_page": 44,
+      "printed_page": 136,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0044\\scan.png",
+          "sha256": "b387d64788051d94e39736ceb7d09f66570ef4e4fedd9ab0142f920391c58600"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0044\\paddle.txt",
+          "sha256": "23375bb03bcfed4cc422422b0f9748fcb8c09d1c5a227157bb650b0489ce6706"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0044\\tesseract.txt",
+          "sha256": "b6634458112d7095651f50864c7e3f200401a26e4f3868d93943a9648a13d2b1"
+        }
+      },
+      "screening_status": "no_saved_screening_record; reviewed directly",
+      "screening_candidate_count": 0,
+      "inventory_ids": [
+        "TECH-02-p0044-i001",
+        "TECH-02-p0044-i002",
+        "TECH-02-p0044-i003",
+        "TECH-02-p0044-i004",
+        "TECH-02-p0044-i005",
+        "TECH-02-p0044-i006",
+        "TECH-02-p0044-i007",
+        "TECH-02-p0044-i008",
+        "TECH-02-p0044-i009",
+        "TECH-02-p0044-i010",
+        "TECH-02-p0044-i011",
+        "TECH-02-p0044-i012",
+        "TECH-02-p0044-i013",
+        "TECH-02-p0044-i014"
+      ],
+      "item_counts_by_kind": {
+        "concept": 3,
+        "terminology": 7,
+        "example": 3,
+        "classification": 1
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0045",
+      "pdf_page": 45,
+      "printed_page": 137,
+      "disposition": "reviewed_with_open_scientific_items",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0045\\scan.png",
+          "sha256": "1a34fa1b2966eb82100ac86ebbac75f86d166e6edd805195685cc8425db56278"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0045\\paddle.txt",
+          "sha256": "f1910d3898e0e1c9051dd9218fdb0c13eab21e296411229e97127943be587ff5"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0045\\tesseract.txt",
+          "sha256": "bd7051cb522cda10bde07d976e50712defbcdb0342f39d56c3201d33ff242d27"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 5,
+      "inventory_ids": [
+        "TECH-02-p0045-i001",
+        "TECH-02-p0045-i002",
+        "TECH-02-p0045-i003",
+        "TECH-02-p0045-i004",
+        "TECH-02-p0045-i005",
+        "TECH-02-p0045-i006",
+        "TECH-02-p0045-i007",
+        "TECH-02-p0045-i008",
+        "TECH-02-p0045-i009",
+        "TECH-02-p0045-i010",
+        "TECH-02-p0045-i011",
+        "TECH-02-p0045-i012",
+        "TECH-02-p0045-i013",
+        "TECH-02-p0045-i014",
+        "TECH-02-p0045-i015",
+        "TECH-02-p0045-i016"
+      ],
+      "item_counts_by_kind": {
+        "classification": 1,
+        "terminology": 7,
+        "example": 6,
+        "concept": 1,
+        "formula": 1
+      },
+      "scientific_evidence_pending_inventory_ids": [
+        "TECH-02-p0045-i013"
+      ]
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0046",
+      "pdf_page": 46,
+      "printed_page": 138,
+      "disposition": "reviewed_with_open_scientific_items",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0046\\scan.png",
+          "sha256": "155e9c12b9c432d190a76a8883bfb1c264405639c391218387e45aceee773741"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0046\\paddle.txt",
+          "sha256": "26e9426b7a4a6aba494aae7a5f768ca541242b31138dd4585dd89c6af973f8ce"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0046\\tesseract.txt",
+          "sha256": "4f09090739d9d738a4fd396b3d2973c988f57ec31a7788d47c6f5a829de5867f"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0046-i001",
+        "TECH-02-p0046-i002",
+        "TECH-02-p0046-i003",
+        "TECH-02-p0046-i004",
+        "TECH-02-p0046-i005",
+        "TECH-02-p0046-i006",
+        "TECH-02-p0046-i007",
+        "TECH-02-p0046-i008",
+        "TECH-02-p0046-i009",
+        "TECH-02-p0046-i010"
+      ],
+      "item_counts_by_kind": {
+        "example": 6,
+        "concept": 1,
+        "terminology": 2,
+        "classification": 1
+      },
+      "scientific_evidence_pending_inventory_ids": [
+        "TECH-02-p0046-i001",
+        "TECH-02-p0046-i002",
+        "TECH-02-p0046-i003",
+        "TECH-02-p0046-i005"
+      ]
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0047",
+      "pdf_page": 47,
+      "printed_page": 139,
+      "disposition": "reviewed_with_open_scientific_items",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0047\\scan.png",
+          "sha256": "6cb47468ae80683381b086eb5151af6805ca90cd5667e9ce7dead089de0128d1"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0047\\paddle.txt",
+          "sha256": "642c0260e6996958f28c0b2a5f2b44ea731a56243b9d300ba83498a86facedb6"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0047\\tesseract.txt",
+          "sha256": "cfbf1f0bd149ab1af906f16db633bfd62a4d4163944d7de81fb36c54982eb150"
+        }
+      },
+      "screening_status": "used_as_leads",
+      "screening_candidate_count": 6,
+      "inventory_ids": [
+        "TECH-02-p0047-i001",
+        "TECH-02-p0047-i002",
+        "TECH-02-p0047-i003",
+        "TECH-02-p0047-i004",
+        "TECH-02-p0047-i005",
+        "TECH-02-p0047-i006"
+      ],
+      "item_counts_by_kind": {
+        "figure": 1,
+        "example": 2,
+        "concept": 1,
+        "terminology": 2
+      },
+      "scientific_evidence_pending_inventory_ids": [
+        "TECH-02-p0047-i005"
+      ]
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0048",
+      "pdf_page": 48,
+      "printed_page": 140,
+      "disposition": "reviewed",
+      "inventory_review": "page_walk_completed",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0048\\scan.png",
+          "sha256": "ac6829ff6d11aa09317313c0555e2982c30ee621c6f15d1017bed8a57b18ba9c"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0048\\paddle.txt",
+          "sha256": "766579c69c5dee33886ae987c914da7a252b3c9c8b4ad09d7b7818da9cb43f66"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0048\\tesseract.txt",
+          "sha256": "31e77307ea131303e23f692ebdb4a7df960ad5b536dc4fce6f5b6e4bd18a6c69"
+        }
+      },
+      "screening_status": "no_saved_screening_record; reviewed directly",
+      "screening_candidate_count": 0,
+      "inventory_ids": [
+        "TECH-02-p0048-i001",
+        "TECH-02-p0048-i002",
+        "TECH-02-p0048-i003",
+        "TECH-02-p0048-i004",
+        "TECH-02-p0048-i005"
+      ],
+      "item_counts_by_kind": {
+        "example": 2,
+        "terminology": 3
+      },
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0049",
+      "pdf_page": 49,
+      "printed_page": 141,
+      "disposition": "references_only_out_of_scope",
+      "inventory_review": "bibliography_only",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0049\\scan.png",
+          "sha256": "959295de552ec634ec0aa8b5bf5508d818d1c65047633c03edd18d714fcab4d8"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0049\\paddle.txt",
+          "sha256": "b48ef9e34f332b5761bc4c61f0ac78e59c735c34c8cd3a8962633b306410bf34"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0049\\tesseract.txt",
+          "sha256": "8b1250ad22766a9d21995e26c884a14f7b1c2eedf23943f365e9474ee2c1c821"
+        }
+      },
+      "screening_status": "no_saved_screening_record; reviewed directly",
+      "screening_candidate_count": 0,
+      "inventory_ids": [],
+      "item_counts_by_kind": {},
+      "scientific_evidence_pending_inventory_ids": []
+    },
+    {
+      "source_id": "TEC-V02",
+      "volume_id": "TECH-02",
+      "page_id": "TECH-02-p0050",
+      "pdf_page": 50,
+      "printed_page": 142,
+      "disposition": "references_only_out_of_scope",
+      "inventory_review": "bibliography_only",
+      "scan_and_both_ocr_reviewed": true,
+      "full_transcript_verified": false,
+      "artifacts": {
+        "scan": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0050\\scan.png",
+          "sha256": "787c8e2271b56fe6d5d7b764ab7a4a1b4576fac71b8920a65ff67775ba3405b9"
+        },
+        "paddle": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0050\\paddle.txt",
+          "sha256": "5ecb01d1c8bacb7f37bf53f9102bfdb9f06a00b3e80ca8fc6a3f76d9f3e81dcf"
+        },
+        "tesseract": {
+          "atlas_path": "02_OCR\\outputs\\ocr\\batch\\300dpi\\TECH-02-p0050\\tesseract.txt",
+          "sha256": "2d6c816772f9b14415a215a65dc6a7fd8ba97c73d7b07982e244401490e15c37"
+        }
+      },
+      "screening_status": "no_saved_screening_record; reviewed directly",
+      "screening_candidate_count": 0,
+      "inventory_ids": [],
+      "item_counts_by_kind": {},
+      "scientific_evidence_pending_inventory_ids": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Scope: code, Core data and docs only. This file also works if the local
+# workspace (Documents\TGeo Atlas) is turned into a git working tree.
+
+# Large or binary material stays on the local workspace only
+01_Textbooks/
+07_Visual_Assets/
+09_Archives/
+*.pdf
+*.zip
+*.tar
+*.tar.gz
+*.png
+*.jpg
+*.jpeg
+*.sqlite
+*.sqlite3
+*.dll
+*.exe
+
+# OCR: keep only the pipeline scripts, docs and source list
+02_OCR/*
+!02_OCR/outputs/
+02_OCR/outputs/*
+!02_OCR/outputs/ocr/
+02_OCR/outputs/ocr/*
+!02_OCR/outputs/ocr/*.py
+!02_OCR/outputs/ocr/*.md
+!02_OCR/outputs/ocr/*.txt
+!02_OCR/outputs/ocr/sources.json
+
+# Local state and caches
+08_Tools/atlas-snapshots/
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

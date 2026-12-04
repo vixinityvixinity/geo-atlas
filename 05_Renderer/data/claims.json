@@ -1,0 +1,56 @@
+[
+  {
+    "id": "C000001",
+    "subject": "G000017",
+    "related": "G000014",
+    "statement": "Figure 1.49(b) places the bajada example within the aeolian deposition subsection.",
+    "evidence": [
+      {
+        "source_id": "PHY-V02",
+        "pdf_page": 16,
+        "printed_page": 52,
+        "locator": "Figure 1.49(b), under section 3.5.2",
+        "method": "visual_scan"
+      }
+    ],
+    "status": "flagged",
+    "reason": "Potential category mismatch; do not infer wind deposition from figure placement.",
+    "graph_policy": "exclude_until_review"
+  },
+  {
+    "id": "C000002",
+    "subject": "G000025",
+    "related": "G000004",
+    "statement": "The passage categorizes suspended sediment and detrital sediment as two types transported by wind.",
+    "evidence": [
+      {
+        "source_id": "PHY-V02",
+        "pdf_page": 14,
+        "printed_page": 50,
+        "locator": "first paragraph",
+        "method": "visual_scan"
+      }
+    ],
+    "status": "flagged",
+    "reason": "Check whether categories are mutually exclusive and whether transport mode is being conflated with sediment origin.",
+    "graph_policy": "exclude_until_review"
+  },
+  {
+    "id": "C000003",
+    "subject": "G000026",
+    "related": "G000004",
+    "statement": "The paragraph contrasts dissolved sediment with sediment carried by wind.",
+    "evidence": [
+      {
+        "source_id": "PHY-V02",
+        "pdf_page": 14,
+        "printed_page": 50,
+        "locator": "first paragraph",
+        "method": "visual_scan"
+      }
+    ],
+    "status": "pending",
+    "reason": "Retain wording and context for scientific review; do not assign a wind transport mode.",
+    "graph_policy": "exclude_until_review"
+  }
+]

@@ -1,0 +1,1737 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0043-c01",
+        "english_gloss": "64,785,909 residents divided by 513,115 km² gives 126.26 residents per km².",
+        "evidence": [
+          {
+            "locator": "2013 registration count",
+            "support": "Confirms the numerator.",
+            "title": "Thailand NSO, Quarterly Bulletin of Statistics, Q2 2014",
+            "url": "https://www.nso.go.th/public/e-book/Bulletin-of-Statistics/bulletin-2-57/files/assets/basic-html/page56.html"
+          },
+          {
+            "locator": "Country profile",
+            "support": "Reports 513,119 km².",
+            "title": "Thailand NSO, Statistical Yearbook 2013",
+            "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2013/15/"
+          }
+        ],
+        "finding": "Division gives 126.2600177. The numerator matches the 2013 registration count. The NSO yearbook separately lists 513,119 km², which also gives 126.26 when rounded to two decimals.",
+        "issue_types": [],
+        "locator": "Worked arithmetic density example",
+        "ocr_note": null,
+        "original_thai": "64,785,909 ÷ 513,115 = 126.26 คน ต่อตารางกิโลเมตร",
+        "page_id": "HUM-01-p0043",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 43,
+        "printed_page": 25,
+        "region_ids": [
+          "HUM-01-p0043-r045"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0043/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "จากจำนวนประชากรตามทะเบียนปี พ.ศ. 2556 และพื้นที่ประเทศ ตัวอย่างนี้ได้ความหนาแน่นประมาณ 126.26 คนต่อตารางกิโลเมตร",
+        "uncertainty": "High confidence in the arithmetic and registration count. The year printed in parentheses may refer to source publication. The origin of the 4 km² difference was not established.",
+        "verdict": "supported"
+      },
+      "record_sha256": "58526bfb2dfb2a9a67767d1c9baab1ddf0d8a3c723aa11705fed495093cc719d",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Arithmetic for population density"
+      }
+    },
+    "id": "HUM-01-p0043-c01",
+    "locator": "Worked arithmetic density example",
+    "page_id": "HUM-01-p0043",
+    "pdf_page": 43,
+    "printed_page": 25,
+    "quote": "64,785,909 ÷ 513,115 = 126.26 คน ต่อตารางกิโลเมตร",
+    "source_id": "HUM-V01",
+    "statement": "64,785,909 residents divided by 513,115 km² gives 126.26 residents per km².",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0041-c01",
+        "english_gloss": "Alpine herders can use permanent settlements and move livestock seasonally between pastures.",
+        "evidence": [
+          {
+            "locator": "Practice description",
+            "support": "Describes the seasonal movement of sheep.",
+            "title": "Austrian Commission for UNESCO, Ötztal Alps transhumance",
+            "url": "https://www.unesco.at/en/culture/intangible-cultural-heritage/inventory/element/article/transhumance-migratory-herding-of-sheep-in-the-oetztal-alps"
+          }
+        ],
+        "finding": "Seasonal alpine livestock movement is documented in the Ötztal Alps and other Alpine areas. Transhumance is the specific term for the example.",
+        "issue_types": [],
+        "locator": "Animal husbandry, item (2), Alpine example",
+        "ocr_note": null,
+        "original_thai": "ผู้เลี้ยงสัตว์มีการตั้งถิ่นฐานถาวร แต่มีการย้ายเคลื่อนย้ายสัตว์ที่เลี้ยงไปตามฤดูกาล",
+        "page_id": "HUM-02-p0041",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 41,
+        "printed_page": 113,
+        "region_ids": [
+          "HUM-02-p0041-r060"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0041/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "การย้ายฝูงสัตว์ตามฤดูกาลระหว่างทุ่งเลี้ยงสัตว์ เช่น การต้อนฝูงแกะขึ้นไปเลี้ยงบนเทือกเขาแอลป์ในฤดูร้อน เรียกว่า transhumance",
+        "uncertainty": "High confidence in the example. Dates, routes and herding arrangements vary locally.",
+        "verdict": "supported"
+      },
+      "record_sha256": "1430cceebad01996b0eba4a7fdb274fedc964da82679e09797dd1a787161af05",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Transhumance as a pastoral practice"
+      }
+    },
+    "id": "HUM-02-p0041-c01",
+    "locator": "Animal husbandry, item (2), Alpine example",
+    "page_id": "HUM-02-p0041",
+    "pdf_page": 41,
+    "printed_page": 113,
+    "quote": "ผู้เลี้ยงสัตว์มีการตั้งถิ่นฐานถาวร แต่มีการย้ายเคลื่อนย้ายสัตว์ที่เลี้ยงไปตามฤดูกาล",
+    "source_id": "HUM-V02",
+    "statement": "Alpine herders can use permanent settlements and move livestock seasonally between pastures.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0004-c06",
+        "english_gloss": "Canada uses at least 1,000 people and at least 400 people per square kilometre.",
+        "evidence": [
+          {
+            "locator": "Population centre (POPCTR)",
+            "support": "Gives the stated population and density thresholds.",
+            "title": "Statistics Canada, Census Dictionary 2021",
+            "url": "https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/98-301-x2021001-eng.pdf#page=107"
+          }
+        ],
+        "finding": "The figures match Statistics Canada’s headline 2021 population-centre definition. The method includes additional delineation rules and preserves some previously defined population centres.",
+        "issue_types": [],
+        "locator": "Top paragraph, example for Canada",
+        "ocr_note": null,
+        "original_thai": "ประเทศแคนาดากำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานอยู่ตั้งแต่ 1,000 คนขึ้นไป และมีความหนาแน่นประชากรตั้งแต่ 400 คนต่อตารางกิโลเมตรขึ้นไป",
+        "page_id": "HUM-03-p0004",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 4,
+        "printed_page": 182,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0004/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามนิยามสำมะโนแคนาดาปี 2021 ศูนย์กลางประชากรโดยทั่วไปมีประชากรตั้งแต่ 1,000 คน และความหนาแน่นตั้งแต่ 400 คนต่อตารางกิโลเมตร",
+        "uncertainty": "High confidence for the 2021 statistical definition.",
+        "verdict": "supported"
+      },
+      "record_sha256": "de3fa7756214da9854858ddea52a56558304349084569bdd61cc6e6bf836afa9",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Criteria for classifying population centres"
+      }
+    },
+    "id": "HUM-03-p0004-c06",
+    "locator": "Top paragraph, example for Canada",
+    "page_id": "HUM-03-p0004",
+    "pdf_page": 4,
+    "printed_page": 182,
+    "quote": "ประเทศแคนาดากำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานอยู่ตั้งแต่ 1,000 คนขึ้นไป และมีความหนาแน่นประชากรตั้งแต่ 400 คนต่อตารางกิโลเมตรขึ้นไป",
+    "source_id": "HUM-V03",
+    "statement": "Canada uses at least 1,000 people and at least 400 people per square kilometre.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0008-c01",
+        "english_gloss": "55.3% of the world’s population is urban and 44.7% rural, in the cited UN estimate.",
+        "evidence": [
+          {
+            "locator": "Table I.8, 2018 world counts",
+            "support": "Reports world urban, rural, and total counts.",
+            "title": "UN DESA, World Urbanization Prospects 2018",
+            "url": "https://population.un.org/wup/assets/Publications/WUP2018-Report.pdf#page=45"
+          },
+          {
+            "locator": "Methodology",
+            "support": "Documents the harmonized geospatial methodology.",
+            "title": "UN DESA, World Urbanization Prospects 2025 FAQ",
+            "url": "https://population.un.org/wup/faqs"
+          }
+        ],
+        "finding": "UN DESA’s 2018 revision puts 4.220 billion of 7.633 billion people in urban areas in 2018, equivalent to approximately 55.3%. The newer 2025 publication offers a harmonized method alongside national definitions. Figures labelled cities in that method should be compared using like definitions.",
+        "issue_types": [],
+        "locator": "Urban–rural proportions, first bullet",
+        "ocr_note": null,
+        "original_thai": "ในภาพรวม ร้อยละ 55.3 ของประชากรโลกอาศัยอยู่ในเมือง และ ร้อยละ 44.7 ของประชากรโลกอาศัยอยู่ในชนบท",
+        "page_id": "HUM-03-p0008",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 8,
+        "printed_page": 186,
+        "region_ids": [
+          "HUM-03-p0008-r012"
+        ],
+        "scan_path": "batch/300dpi/HUM-03-p0008/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามประมาณการของสหประชาชาติฉบับปี ค.ศ. 2018 ในปีนั้นประชากรโลกร้อยละ 55.3 อาศัยอยู่ในเขตเมือง และร้อยละ 44.7 อาศัยอยู่ในเขตชนบท",
+        "uncertainty": "High confidence in this historical world estimate. The grouped subpopulation estimates in the other bullets were outside this claim check.",
+        "verdict": "supported"
+      },
+      "record_sha256": "63920b59fbc11da58c10b3f94dbd4d4bd4e299fab5511858b75dc5d065ec7a9d",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Share of the population classified as urban in the cited estimate"
+      }
+    },
+    "id": "HUM-03-p0008-c01",
+    "locator": "Urban–rural proportions, first bullet",
+    "page_id": "HUM-03-p0008",
+    "pdf_page": 8,
+    "printed_page": 186,
+    "quote": "ในภาพรวม ร้อยละ 55.3 ของประชากรโลกอาศัยอยู่ในเมือง และ ร้อยละ 44.7 ของประชากรโลกอาศัยอยู่ในชนบท",
+    "source_id": "HUM-V03",
+    "statement": "55.3% of the world’s population is urban and 44.7% rural, in the cited UN estimate.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0012-c01",
+        "english_gloss": "Tokyo was ranked first in 2018 and Delhi was projected to rank first in 2030.",
+        "evidence": [
+          {
+            "locator": "Population size and ranking of urban agglomerations",
+            "support": "Lists Tokyo first in 2018 and Delhi first in the 2030 projection.",
+            "title": "UN DESA, World Urbanization Prospects 2018 Highlights",
+            "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=35"
+          },
+          {
+            "locator": "Effects of city definitions",
+            "support": "Explains how using harmonized versus country-specific definitions changes results.",
+            "title": "UN DESA, World Urbanization Prospects 2025",
+            "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wup2025_summary_of_results.pdf#page=47"
+          }
+        ],
+        "finding": "Both statements match the 2018 UN DESA revision for urban agglomerations. The 2025 revision introduces a harmonized geospatial city definition and puts Jakarta first in 2025. The revised estimate does not directly disprove a ranking based on earlier, different boundaries.",
+        "issue_types": [],
+        "locator": "Table 5.1 rank 1 and paragraph below the table",
+        "ocr_note": null,
+        "original_thai": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+        "page_id": "HUM-03-p0012",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 12,
+        "printed_page": 190,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0012/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามนิยามกลุ่มพื้นที่เมืองของ UN DESA ฉบับปี 2018 โตเกียวอยู่ที่อันดับหนึ่งในปี 2018 และเดลีถูกคาดการณ์ให้ขึ้นอันดับหนึ่งในปี 2030 ควรระบุฉบับและเกณฑ์ขอบเขตทุกครั้งเมื่อเปรียบเทียบกับฉบับปี 2025",
+        "uncertainty": "High confidence for the historical estimate and forecast. This record does not test the 2030 outcome.",
+        "verdict": "supported"
+      },
+      "record_sha256": "5f11fd1c62a4441b2b9c2363e6859f86839b3bdfb690f2fb7c2ac04af49338d8",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Rank and projection for urban agglomerations"
+      }
+    },
+    "id": "HUM-03-p0012-c01",
+    "locator": "Table 5.1 rank 1 and paragraph below the table",
+    "page_id": "HUM-03-p0012",
+    "pdf_page": 12,
+    "printed_page": 190,
+    "quote": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+    "source_id": "HUM-V03",
+    "statement": "Tokyo was ranked first in 2018 and Delhi was projected to rank first in 2030.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0041-c01",
+        "english_gloss": "In 2016 fish output was 171 million tonnes, 47% from aquaculture, with a total value of US$362 billion and US$232 billion from aquaculture.",
+        "evidence": [
+          {
+            "locator": "Overview",
+            "support": "Gives the 2016 volume, aquaculture share and first-sale values.",
+            "title": "FAO, The State of World Fisheries and Aquaculture 2018",
+            "url": "https://www.fao.org/3/i9540en/i9540en.pdf#page=18"
+          }
+        ],
+        "finding": "The figures match FAO’s 2018 report, which identifies the values as estimated first-sale values. The figure excludes seaweeds and other aquatic plants, and 47% refers to volume, not first-sale value.",
+        "issue_types": [],
+        "locator": "Section 2.3, paragraph above Figure 7.26",
+        "ocr_note": null,
+        "original_thai": "ค.ศ. 2016 พบว่ามีปริมาณรวม 171 ล้านตัน แบ่งเป็นการประมงแบบเพาะเลี้ยง (aquaculture) ร้อยละ 47 … มูลค่ารวมประมาณ 362 พันล้านดอลลาร์สหรัฐ การประมงแบบเพาะเลี้ยงมีมูลค่าประมาณ 232 พันล้านดอลลาร์สหรัฐ",
+        "page_id": "HUM-04-p0041",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 41,
+        "printed_page": 299,
+        "region_ids": [
+          "HUM-04-p0041-r016"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0041/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ปี ค.ศ. 2016 ผลผลิตสัตว์น้ำทั่วโลกมีประมาณ 171 ล้านตัน โดยเพาะเลี้ยงร้อยละ 47 ของปริมาณ มูลค่าขายครั้งแรกทั้งสองภาคประมาณ 362 พันล้านดอลลาร์สหรัฐ โดยการเพาะเลี้ยงมีมูลค่าประมาณ 232 พันล้านดอลลาร์สหรัฐ",
+        "uncertainty": "High confidence for the dated FAO fish series. Wider aquaculture totals including aquatic plants differ.",
+        "verdict": "supported"
+      },
+      "record_sha256": "c8f979c7a40f51d58bbf8913018dc52f40d90d498ad9c17a6d07ea2690c63aa3",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "registry_gap",
+        "rationale": "The registry has no fisheries or aquaculture concept for these sector statistics."
+      }
+    },
+    "id": "HUM-04-p0041-c01",
+    "locator": "Section 2.3, paragraph above Figure 7.26",
+    "page_id": "HUM-04-p0041",
+    "pdf_page": 41,
+    "printed_page": 299,
+    "quote": "ค.ศ. 2016 พบว่ามีปริมาณรวม 171 ล้านตัน แบ่งเป็นการประมงแบบเพาะเลี้ยง (aquaculture) ร้อยละ 47 … มูลค่ารวมประมาณ 362 พันล้านดอลลาร์สหรัฐ การประมงแบบเพาะเลี้ยงมีมูลค่าประมาณ 232 พันล้านดอลลาร์สหรัฐ",
+    "source_id": "HUM-V04",
+    "statement": "In 2016 fish output was 171 million tonnes, 47% from aquaculture, with a total value of US$362 billion and US$232 billion from aquaculture.",
+    "subject": {
+      "id": "HUM-04-p0041-c01",
+      "label": "Human geography",
+      "namespace": "factual-audit-unmapped"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0074-c01",
+        "english_gloss": "Desertification can reduce the productivity of existing agricultural land and may make cropping infeasible in some places.",
+        "evidence": [
+          {
+            "locator": "Definitions of desertification and land degradation",
+            "support": "Specifies loss of productivity in rainfed and irrigated cropland, among other land types.",
+            "title": "UN Convention to Combat Desertification, Article 1",
+            "url": "https://www.unccd.int/article-1-use-terms"
+          }
+        ],
+        "finding": "The international definition explicitly includes reductions or losses of biological or economic productivity in dryland cropland. Food-security outcomes vary with the degree of degradation, adaptation and food access.",
+        "issue_types": [],
+        "locator": "Activity answer below the desertification risk map",
+        "ocr_note": null,
+        "original_thai": "พื้นที่การเกษตรเดิม มีศักยภาพในการเพาะปลูกพืชลดลงและในบางพื้นที่ก็ไม่สามารถทำการเพาะปลูกพืชอาหารได้เลย",
+        "page_id": "HUM-04-p0074",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 74,
+        "printed_page": 332,
+        "region_ids": [
+          "HUM-04-p0074-r059"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0074/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "การแปรสภาพเป็นทะเลทรายคือความเสื่อมโทรมของที่ดินในเขตแห้งแล้งและกึ่งแห้งแล้งหรือเขตกึ่งชื้นที่แห้ง ซึ่งอาจลดศักยภาพในการผลิตอาหารและกระทบความมั่นคงทางอาหาร",
+        "uncertainty": "High confidence for the general mechanism. This does not validate the map’s specific geographic risk zones.",
+        "verdict": "supported"
+      },
+      "record_sha256": "ab1ed4fdb811b0cedc566d7b8cd73e24c9b24de203a562d76d4aed899ffb5d2f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Effect of desertification on agricultural land productivity"
+      }
+    },
+    "id": "HUM-04-p0074-c01",
+    "locator": "Activity answer below the desertification risk map",
+    "page_id": "HUM-04-p0074",
+    "pdf_page": 74,
+    "printed_page": 332,
+    "quote": "พื้นที่การเกษตรเดิม มีศักยภาพในการเพาะปลูกพืชลดลงและในบางพื้นที่ก็ไม่สามารถทำการเพาะปลูกพืชอาหารได้เลย",
+    "source_id": "HUM-V04",
+    "statement": "Desertification can reduce the productivity of existing agricultural land and may make cropping infeasible in some places.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0096-c01",
+        "english_gloss": "Moist air rises up the windward slope, cools, and can produce rain.",
+        "evidence": [
+          {
+            "locator": "Moist air rising on a windward slope",
+            "support": "Describes uplift, condensation and precipitation.",
+            "title": "NOAA National Ocean Service, windward and leeward",
+            "url": "https://oceanservice.noaa.gov/facts/windward-leeward.html"
+          }
+        ],
+        "finding": "Orographic uplift and cooling can produce condensation and precipitation. The textbook describes the standard windward mechanism.",
+        "issue_types": [],
+        "locator": "Section 2.9.1, windward mechanism",
+        "ocr_note": null,
+        "original_thai": "เมื่อมาปะทะภูเขาจะลอยตัวขึ้นตามลาดเขา อุณหภูมิของมวลอากาศลดลงจนไอน้ำในมวลอากาศเกิดกลั่นตัวเป็นหยดน้ำและฝนบริเวณด้านหน้าภูเขา",
+        "page_id": "PHYS-02-p0096",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 96,
+        "printed_page": 132,
+        "region_ids": [
+          "PHYS-02-p0096-r044"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0096/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "เมื่ออากาศชื้นถูกยกตัวตามลาดเขาด้านรับลม อากาศจะเย็นลงและอาจเกิดเมฆและฝนเมื่อมีความชื้นเพียงพอ",
+        "uncertainty": "High confidence for the physical mechanism. Actual precipitation depends on moisture and atmospheric conditions.",
+        "verdict": "supported"
+      },
+      "record_sha256": "02f1eb6057701a539b499e65e24350fa167f262f3d2c71e12ae0ebd2d82ef1ae",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Orographic precipitation mechanism"
+      }
+    },
+    "id": "PHYS-02-p0096-c01",
+    "locator": "Section 2.9.1, windward mechanism",
+    "page_id": "PHYS-02-p0096",
+    "pdf_page": 96,
+    "printed_page": 132,
+    "quote": "เมื่อมาปะทะภูเขาจะลอยตัวขึ้นตามลาดเขา อุณหภูมิของมวลอากาศลดลงจนไอน้ำในมวลอากาศเกิดกลั่นตัวเป็นหยดน้ำและฝนบริเวณด้านหน้าภูเขา",
+    "source_id": "PHY-V02",
+    "statement": "Moist air rises up the windward slope, cools, and can produce rain.",
+    "subject": {
+      "id": "G000029",
+      "label": "Meteorology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0013-c01",
+        "english_gloss": "The Japanese daily-average SPM standard is at most 100 micrograms per cubic metre.",
+        "evidence": [
+          {
+            "locator": "Suspended particulate matter",
+            "support": "Lists 0.10 mg/m³ daily and 0.20 mg/m³ hourly.",
+            "title": "Ministry of the Environment, Government of Japan, Environmental Quality Standards",
+            "url": "https://www.env.go.jp/en/air/aq/aq.html"
+          }
+        ],
+        "finding": "Japan’s environment ministry lists a daily average of 0.10 mg/m³ and a separate hourly cap of 0.20 mg/m³. The 100 μm figure elsewhere in the graphic is the diameter limit of its example estimate, a different measure from the Japanese SPM standard.",
+        "issue_types": [],
+        "locator": "Figure 3.50, Japan standards annotation",
+        "ocr_note": null,
+        "original_source_text": "The daily average of hourly values shall not exceed 100 μg/m³.",
+        "original_thai": null,
+        "page_id": "PHYS-03-p0013",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 13,
+        "printed_page": 147,
+        "region_ids": [
+          "PHYS-03-p0013-r174",
+          "PHYS-03-p0013-r185"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0013/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "มาตรฐานญี่ปุ่นสำหรับฝุ่นละอองแขวนลอย (SPM) กำหนดค่าเฉลี่ยรายวันจากค่ารายชั่วโมงไม่เกิน 100 ไมโครกรัมต่อลูกบาศก์เมตร และค่ารายชั่วโมงไม่เกิน 200 ไมโครกรัมต่อลูกบาศก์เมตร",
+        "uncertainty": "High confidence for the daily and hourly values. The modeled dust concentration values were outside this check.",
+        "verdict": "supported"
+      },
+      "record_sha256": "93d4746b1825290dfd796c41039aff84b2be3dc192070c0e14e2890efc8d20a0",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "registry_gap",
+        "rationale": "The registry has no air pollution or particulate matter concept for this standard."
+      }
+    },
+    "id": "PHYS-03-p0013-c01",
+    "locator": "Figure 3.50, Japan standards annotation",
+    "page_id": "PHYS-03-p0013",
+    "pdf_page": 13,
+    "printed_page": 147,
+    "quote": "The daily average of hourly values shall not exceed 100 μg/m³.",
+    "source_id": "PHY-V03",
+    "statement": "The Japanese daily-average SPM standard is at most 100 micrograms per cubic metre.",
+    "subject": {
+      "id": "PHYS-03-p0013-c01",
+      "label": "Physical geography",
+      "namespace": "factual-audit-unmapped"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0058-c01",
+        "english_gloss": "Rainfall exceeding infiltration can lead to downslope overland flow.",
+        "evidence": [
+          {
+            "locator": "Horton overland flow",
+            "support": "Specifies the rainfall intensity condition.",
+            "title": "USGS, hydrologic-process assessment",
+            "url": "https://pubs.usgs.gov/sir/2004/5191/report.pdf#page=106"
+          },
+          {
+            "locator": "Appendix 1, runoff generation",
+            "support": "Distinguishes saturation and infiltration excess.",
+            "title": "USGS, rainfall-runoff modelling",
+            "url": "https://pubs.usgs.gov/sir/2010/5202/pdf/sir2010-5202.pdf#page=73"
+          }
+        ],
+        "finding": "This is a valid description of infiltration-excess overland flow. Saturation-excess overland flow is another mechanism.",
+        "issue_types": [],
+        "locator": "Water cycle paragraph defining overland flow",
+        "ocr_note": null,
+        "original_thai": "เมื่ออัตราฝนตกมีค่าสูงกว่าอัตราการซึมลงดิน … แล้วรวมตัวกันไหลลงสู่ที่ต่ำเรียกว่า overland flow",
+        "page_id": "PHYS-03-p0058",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 58,
+        "printed_page": 192,
+        "region_ids": [
+          "PHYS-03-p0058-r040"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0058/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "เมื่อน้ำฝนตกเร็วกว่าที่ดินจะรับน้ำได้ น้ำส่วนเกินอาจไหลบ่าบนผิวดิน สภาพดินอิ่มตัวก็ทำให้เกิดน้ำไหลบ่าบนผิวดินได้เช่นกัน",
+        "uncertainty": "High confidence in the stated mechanism. The passage gives a mechanism rather than an explicit claim that it is the sole mechanism.",
+        "verdict": "supported"
+      },
+      "record_sha256": "6ec17fb75afcd688ff2df375309e34a7a704230dd63ad362bbbcdcd88919ad61",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Infiltration-excess runoff"
+      }
+    },
+    "id": "PHYS-03-p0058-c01",
+    "locator": "Water cycle paragraph defining overland flow",
+    "page_id": "PHYS-03-p0058",
+    "pdf_page": 58,
+    "printed_page": 192,
+    "quote": "เมื่ออัตราฝนตกมีค่าสูงกว่าอัตราการซึมลงดิน … แล้วรวมตัวกันไหลลงสู่ที่ต่ำเรียกว่า overland flow",
+    "source_id": "PHY-V03",
+    "statement": "Rainfall exceeding infiltration can lead to downslope overland flow.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0107-c01",
+        "english_gloss": "A tsunami disturbance propagates across the ocean and later may inundate coastal areas.",
+        "evidence": [
+          {
+            "locator": "Three-stage tsunami illustration",
+            "support": "Separates generation, propagation and coastal inundation.",
+            "title": "NOAA Pacific Marine Environmental Laboratory, Numerical Techniques",
+            "url": "https://nctr.pmel.noaa.gov/ComMIT/docs/NumericalTechniques.pdf#page=61"
+          }
+        ],
+        "finding": "Generation, propagation and inundation are standard descriptive stages. The Thai for propagation could more precisely describe the wave spreading, since the label can be read as water expanding.",
+        "issue_types": [],
+        "locator": "Three tsunami stages",
+        "ocr_note": null,
+        "original_thai": "ขั้นตอนที่ 2 การขยายตัวของน้ำ (propagation) … ขั้นตอนที่ 3 การท่วมท้น (inundation)",
+        "page_id": "PHYS-03-p0107",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 107,
+        "printed_page": 241,
+        "region_ids": [
+          "PHYS-03-p0107-r017",
+          "PHYS-03-p0107-r018"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0107/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ขั้นที่ 2 การแผ่กระจายของคลื่นสึนามิในมหาสมุทร ขั้นที่ 3 น้ำทะเลไหลเข้าท่วมพื้นที่ชายฝั่งในบริเวณที่คลื่นขึ้นถึง",
+        "uncertainty": "High confidence in the stages. The check is limited to the stages and their names.",
+        "verdict": "supported"
+      },
+      "record_sha256": "e7dbe8c8b25afc57623e4dd369cd36017667ebea2f9084fa69b9c34f5056d0f6",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Tsunami propagation and coastal inundation as a hazard"
+      }
+    },
+    "id": "PHYS-03-p0107-c01",
+    "locator": "Three tsunami stages",
+    "page_id": "PHYS-03-p0107",
+    "pdf_page": 107,
+    "printed_page": 241,
+    "quote": "ขั้นตอนที่ 2 การขยายตัวของน้ำ (propagation) … ขั้นตอนที่ 3 การท่วมท้น (inundation)",
+    "source_id": "PHY-V03",
+    "statement": "A tsunami disturbance propagates across the ocean and later may inundate coastal areas.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0114-c01",
+        "english_gloss": "Floodplain settlements are an example of high exposure to flooding.",
+        "evidence": [
+          {
+            "locator": "Floodplain activation and impacts",
+            "support": "Describes hydrologic linkage between river channels and floodplains.",
+            "title": "USGS, Floodplains and climate change",
+            "url": "https://www.usgs.gov/publications/floodplains-and-climate-change"
+          }
+        ],
+        "finding": "Floodplains can be inundated when rivers exceed their channels. The level of risk to a particular community depends on flood frequency, protection and socioeconomic vulnerability.",
+        "issue_types": [],
+        "locator": "Discussion of social exposure to natural hazards",
+        "ocr_note": null,
+        "original_thai": "การมีชุมชนที่อยู่ในที่ราบน้ำท่วมถึง ซึ่งเป็นการง่ายต่อการเกิดอุทกภัยเป็นอย่างมาก",
+        "page_id": "PHYS-03-p0114",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 114,
+        "printed_page": 248,
+        "region_ids": [
+          "PHYS-03-p0114-r006"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0114/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ชุมชนที่อยู่ในที่ราบน้ำท่วมถึงมีโอกาสได้รับผลกระทบเมื่อน้ำล้นตลิ่ง ระดับความเสี่ยงขึ้นอยู่กับความถี่และความรุนแรงของน้ำท่วม ตลอดจนมาตรการป้องกันและความเปราะบางของชุมชน",
+        "uncertainty": "High confidence in the broad exposure point. No numerical risk was inferred for any location.",
+        "verdict": "supported"
+      },
+      "record_sha256": "bc936889f9cddad7ead799fde30c15566d9dabd8195255a3bdd574bedd840586",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Floodplain settlement as hazard exposure"
+      }
+    },
+    "id": "PHYS-03-p0114-c01",
+    "locator": "Discussion of social exposure to natural hazards",
+    "page_id": "PHYS-03-p0114",
+    "pdf_page": 114,
+    "printed_page": 248,
+    "quote": "การมีชุมชนที่อยู่ในที่ราบน้ำท่วมถึง ซึ่งเป็นการง่ายต่อการเกิดอุทกภัยเป็นอย่างมาก",
+    "source_id": "PHY-V03",
+    "statement": "Floodplain settlements are an example of high exposure to flooding.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0018-c01",
+        "english_gloss": "The first digit in L7018 denotes the scale group between 1:70,000 and 1:35,000.",
+        "evidence": [
+          {
+            "locator": "Series number explanation",
+            "support": "Defines 7 as the code for the stated range.",
+            "title": "Office of the Royal Development Projects Board, map-use training manual",
+            "url": "https://www.rdpb.go.th/MediaUploader/File/10176/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8.pdf#page=23"
+          },
+          {
+            "locator": "Dataset title and series index",
+            "support": "Identifies L7018 as a 1:50,000 map series.",
+            "title": "Royal Thai Survey Department, L7018 index, Thailand Open Government Data",
+            "url": "https://data.go.th/dataset/l7018_index"
+          }
+        ],
+        "finding": "Thai mapping references support the range as a scale classification, and the official Royal Thai Survey Department series index identifies the actual map scale as 1:50,000.",
+        "issue_types": [],
+        "locator": "Blue map-series sidebar, second digit and Figure 1.6",
+        "ocr_note": null,
+        "original_thai": "7 แทนมาตราส่วน ระหว่าง 1:70,000 กับ 1:35,000",
+        "page_id": "TECH-01-p0018",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 18,
+        "printed_page": 6,
+        "region_ids": [
+          "TECH-01-p0018-r005"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0018/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ในรหัส L7018 เลข 7 ระบุกลุ่มมาตราส่วน 1:70,000 ถึง 1:35,000 โดยแผนที่ชุด L7018 ใช้มาตราส่วน 1:50,000",
+        "uncertainty": "This verification covers the scale code and actual series scale. The other elements of the series code were outside this check.",
+        "verdict": "supported"
+      },
+      "record_sha256": "be313a7ea47557cf71efbac10b96d850cedabd3dce608cf1367b19c389540483",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Map-series identifier and scale"
+      }
+    },
+    "id": "TECH-01-p0018-c01",
+    "locator": "Blue map-series sidebar, second digit and Figure 1.6",
+    "page_id": "TECH-01-p0018",
+    "pdf_page": 18,
+    "printed_page": 6,
+    "quote": "7 แทนมาตราส่วน ระหว่าง 1:70,000 กับ 1:35,000",
+    "source_id": "TEC-V01",
+    "statement": "The first digit in L7018 denotes the scale group between 1:70,000 and 1:35,000.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0019-c01",
+        "english_gloss": "The grid reference should include the 100,000-m square identifier when the location is across a 100,000-m line.",
+        "evidence": [
+          {
+            "locator": "Military Grid Reference System",
+            "support": "Shows easting and northing measured within the 100,000-m square.",
+            "title": "NGA Geomatics, Coordinate Systems",
+            "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys"
+          }
+        ],
+        "finding": "The MGRS grid uses a square identifier followed by easting and northing digits within that square. A complete reference includes the grid zone designation, square identifier and numeric part.",
+        "issue_types": [],
+        "locator": "Map marginal grid-reference instructions, right inset",
+        "ocr_note": null,
+        "original_source_text": "WHEN REPORTING ACROSS A 100,000 METER LINE, PREFIX THE 100,000 METER SQUARE IDENTIFICATION IN WHICH THE POINT LIES.",
+        "original_thai": null,
+        "page_id": "TECH-01-p0019",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 19,
+        "printed_page": 7,
+        "region_ids": [
+          "TECH-01-p0019-r059"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0019/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "การรายงานพิกัดแบบ MGRS ที่สมบูรณ์ให้ระบุเขตกริด ตามด้วยรหัสจัตุรัส 100,000 เมตรของจุดนั้นและค่าพิกัดตะวันออก–เหนือภายในจัตุรัส",
+        "uncertainty": "High confidence for the notation. The scan’s map-specific zone and datum were outside this check.",
+        "verdict": "supported"
+      },
+      "record_sha256": "dc4dc5199a1bac9fa1355a13b73fbec2f7a18e5edcf236fbffe6941efb6df5b1",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Grid-reference convention"
+      }
+    },
+    "id": "TECH-01-p0019-c01",
+    "locator": "Map marginal grid-reference instructions, right inset",
+    "page_id": "TECH-01-p0019",
+    "pdf_page": 19,
+    "printed_page": 7,
+    "quote": "WHEN REPORTING ACROSS A 100,000 METER LINE, PREFIX THE 100,000 METER SQUARE IDENTIFICATION IN WHICH THE POINT LIES.",
+    "source_id": "TEC-V01",
+    "statement": "The grid reference should include the 100,000-m square identifier when the location is across a 100,000-m line.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0028-c01",
+        "english_gloss": "Areas above 84°N and below 80°S use Universal Polar Stereographic coordinates.",
+        "evidence": [
+          {
+            "locator": "Universal Polar Stereographic",
+            "support": "Describes the polar extension of UTM by UPS.",
+            "title": "U.S. National Geospatial-Intelligence Agency, Coordinate Systems",
+            "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys"
+          }
+        ],
+        "finding": "This matches the standard transition from UTM to UPS in the global grid system.",
+        "issue_types": [],
+        "locator": "Knowledge box above the UTM grid map",
+        "ocr_note": null,
+        "original_thai": "พื้นที่ที่อยู่เหนือ ละติจูด 84 องศาเหนือ และ อยู่ใต้ 80 องศาใต้ จะใช้ระบบพิกัดที่เรียกว่า universal polar stereographic (UPS)",
+        "page_id": "TECH-01-p0028",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 28,
+        "printed_page": 16,
+        "region_ids": [
+          "TECH-01-p0028-r017"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0028/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": null,
+        "uncertainty": "High confidence for the normal limits. This check covers the knowledge box only.",
+        "verdict": "supported"
+      },
+      "record_sha256": "60e319d08f9ea4e21b984e58f2b0b72b3e90caf978bd81808f9b7f28d6944684",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Polar coordinate system for mapping"
+      }
+    },
+    "id": "TECH-01-p0028-c01",
+    "locator": "Knowledge box above the UTM grid map",
+    "page_id": "TECH-01-p0028",
+    "pdf_page": 28,
+    "printed_page": 16,
+    "quote": "พื้นที่ที่อยู่เหนือ ละติจูด 84 องศาเหนือ และ อยู่ใต้ 80 องศาใต้ จะใช้ระบบพิกัดที่เรียกว่า universal polar stereographic (UPS)",
+    "source_id": "TEC-V01",
+    "statement": "Areas above 84°N and below 80°S use Universal Polar Stereographic coordinates.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0030-c01",
+        "english_gloss": "A contour joins places at equal elevation.",
+        "evidence": [
+          {
+            "locator": "Contour lines",
+            "support": "Defines a contour through points of equal elevation.",
+            "title": "USGS, US Topo Map Symbol Guide",
+            "url": "https://www.usgs.gov/ngp-standards-and-specifications/us-topo-map-symbol-guide"
+          }
+        ],
+        "finding": "This accords with the standard topographic definition. Elevations use a common reference datum.",
+        "issue_types": [],
+        "locator": "Contour-construction paragraph by Figure 1.21",
+        "ocr_note": null,
+        "original_thai": "ลากเส้นเชื่อมบริเวณที่มีความสูงเท่า ๆ กัน",
+        "page_id": "TECH-01-p0030",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 30,
+        "printed_page": 18,
+        "region_ids": [
+          "TECH-01-p0030-r020"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0030/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": null,
+        "uncertainty": "High confidence. This check addresses the contour definition.",
+        "verdict": "supported"
+      },
+      "record_sha256": "102aaeaa59d125705f03d6e3b12b812539b749346a5687ab0604e282d253c6fd",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Contour lines on a map"
+      }
+    },
+    "id": "TECH-01-p0030-c01",
+    "locator": "Contour-construction paragraph by Figure 1.21",
+    "page_id": "TECH-01-p0030",
+    "pdf_page": 30,
+    "printed_page": 18,
+    "quote": "ลากเส้นเชื่อมบริเวณที่มีความสูงเท่า ๆ กัน",
+    "source_id": "TEC-V01",
+    "statement": "A contour joins places at equal elevation.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0050-c01",
+        "english_gloss": "Successive aerial photographs overlap by about 50–60% in the illustrated conventional survey and can be viewed stereoscopically.",
+        "evidence": [
+          {
+            "locator": "Flight planning",
+            "support": "Describes typical 60% along-track overlap for stereo viewing.",
+            "title": "USGS, Aerial Photography and Image Processing",
+            "url": "https://www.umesc.usgs.gov/mapping/resource_mapping_ltrmp_aerial_photography.html"
+          }
+        ],
+        "finding": "Conventional aerial stereo projects commonly used about 60% forward overlap. Modern image acquisition can use greater overlap when required by the terrain, sensor, or processing method.",
+        "issue_types": [],
+        "locator": "Aerial acquisition, paragraph below Figure 2.2",
+        "ocr_note": null,
+        "original_thai": "ส่วนซ้อนกัน (endlap หรือ overlap) ประมาณร้อยละ 50–60 … มีประโยชน์ในการดูภาพสามมิติ",
+        "page_id": "TECH-01-p0050",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 50,
+        "printed_page": 38,
+        "region_ids": [
+          "TECH-01-p0050-r039"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0050/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": null,
+        "uncertainty": "High confidence in 60% as conventional practice. The quoted range is a teaching example and not a universal acquisition threshold.",
+        "verdict": "supported"
+      },
+      "record_sha256": "605714473222face51a98bc078a3ace45925b7bec33d0a20783815b25eac11d5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Aerial imagery acquisition and stereoscopy"
+      }
+    },
+    "id": "TECH-01-p0050-c01",
+    "locator": "Aerial acquisition, paragraph below Figure 2.2",
+    "page_id": "TECH-01-p0050",
+    "pdf_page": 50,
+    "printed_page": 38,
+    "quote": "ส่วนซ้อนกัน (endlap หรือ overlap) ประมาณร้อยละ 50–60 … มีประโยชน์ในการดูภาพสามมิติ",
+    "source_id": "TEC-V01",
+    "statement": "Successive aerial photographs overlap by about 50–60% in the illustrated conventional survey and can be viewed stereoscopically.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0052-c01",
+        "english_gloss": "The adjacent flight lines in the aerial photograph example overlap laterally by about 30%.",
+        "evidence": [
+          {
+            "locator": "Aerial Photography and Image Processing",
+            "support": "Describes 30% lateral overlap as typical for the program.",
+            "title": "USGS Upper Midwest Environmental Sciences Center",
+            "url": "https://www.umesc.usgs.gov/mapping/resource_mapping_ltrmp_aerial_photography.html"
+          }
+        ],
+        "finding": "Thirty percent is a typical sidelap value in conventional aerial stereo photography. Specify the type of survey if reusing the number, since the required overlap depends on acquisition and processing.",
+        "issue_types": [],
+        "locator": "Side lap explanation above Figure 2.6",
+        "ocr_note": null,
+        "original_thai": "ส่วนเกย (side lap) ดังภาพที่ 2.6 ประมาณร้อยละ 30 ของแต่ละแนวบิน",
+        "page_id": "TECH-01-p0052",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 52,
+        "printed_page": 40,
+        "region_ids": [
+          "TECH-01-p0052-r003"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0052/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ในงานถ่ายภาพทางอากาศแบบสเตอริโอ มักวางแนวบินให้ภาพแนวบินข้างเคียงซ้อนทับกันด้านข้างประมาณร้อยละ 30 โดยปรับตามลักษณะงาน",
+        "uncertainty": "High confidence for conventional flight planning. This check does not interpret the separate 70% label in the diagram.",
+        "verdict": "supported"
+      },
+      "record_sha256": "2dedce2e3cb8613a6629783adefadd96c4d6aba4b967ed72549951b8c03853a4",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Flight-line geometry in an aerial survey"
+      }
+    },
+    "id": "TECH-01-p0052-c01",
+    "locator": "Side lap explanation above Figure 2.6",
+    "page_id": "TECH-01-p0052",
+    "pdf_page": 52,
+    "printed_page": 40,
+    "quote": "ส่วนเกย (side lap) ดังภาพที่ 2.6 ประมาณร้อยละ 30 ของแต่ละแนวบิน",
+    "source_id": "TEC-V01",
+    "statement": "The adjacent flight lines in the aerial photograph example overlap laterally by about 30%.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0090-c01",
+        "english_gloss": "Relative to green, healthy leaves absorb strongly in the visible blue and red and show a green reflectance maximum.",
+        "evidence": [
+          {
+            "locator": "Visible pigments",
+            "support": "Describes green peak near 0.55 μm and lower visible reflectance outside it.",
+            "title": "USGS, Spectral Analysis of Absorption Features for Mapping Vegetation Cover",
+            "url": "https://pubs.usgs.gov/pp/1717/downloads/pdf/p1717N.pdf#page=6"
+          }
+        ],
+        "finding": "This is a valid description of the visible spectrum. USGS gives approximate visible peak reflectance at 0.55 μm. Exact wavelengths and curve shapes vary with leaf characteristics and the measurement.",
+        "issue_types": [],
+        "locator": "Spectral reflectance paragraph on healthy leaves",
+        "ocr_note": null,
+        "original_thai": "คลื่นตามองเห็นสีน้ำเงิน (0.45 μm) และคลื่นตามองเห็นสีแดง (0.67 μm) ถูกดูดกลืนมากที่สุด และมีการสะท้อนสูงสุดในช่วงคลื่นตามองเห็นสีเขียว (0.54 μm)",
+        "page_id": "TECH-01-p0090",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 90,
+        "printed_page": 78,
+        "region_ids": [
+          "TECH-01-p0090-r094"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0090/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ในช่วงคลื่นแสงที่ตามองเห็น ใบพืชสีเขียวดูดกลืนแสงสีน้ำเงินและสีแดงได้มาก และมักสะท้อนในช่วงสีเขียวสูงกว่าช่วงอื่นของแสงที่ตามองเห็น",
+        "uncertainty": "High confidence for the visible-spectrum pattern. The entry does not treat the cited wavelengths as universal exact maxima.",
+        "verdict": "supported"
+      },
+      "record_sha256": "e8ab1d878b1d2379aca8f59bc8f2becfda7f1d9a107d8c9f2de9b57fbe11dbd1",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Visible spectral signature of healthy vegetation"
+      }
+    },
+    "id": "TECH-01-p0090-c01",
+    "locator": "Spectral reflectance paragraph on healthy leaves",
+    "page_id": "TECH-01-p0090",
+    "pdf_page": 90,
+    "printed_page": 78,
+    "quote": "คลื่นตามองเห็นสีน้ำเงิน (0.45 μm) และคลื่นตามองเห็นสีแดง (0.67 μm) ถูกดูดกลืนมากที่สุด และมีการสะท้อนสูงสุดในช่วงคลื่นตามองเห็นสีเขียว (0.54 μm)",
+    "source_id": "TEC-V01",
+    "statement": "Relative to green, healthy leaves absorb strongly in the visible blue and red and show a green reflectance maximum.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0095-c02",
+        "english_gloss": "Thaichote, also called THEOS, was Thailand’s first Earth observation satellite.",
+        "evidence": [
+          {
+            "locator": "Mission history",
+            "support": "Confirms the category, date, and mission.",
+            "title": "GISTDA, Thaichote",
+            "url": "https://demoweb.gistda.or.th/news_view.php?lang=EN&n_id=2426"
+          }
+        ],
+        "finding": "GISTDA confirms it as Thailand’s first operational Earth observation satellite, launched on 1 October 2008. Preserve “Earth observation” to describe the scope of the first.",
+        "issue_types": [],
+        "locator": "Section 5.3.2 preceding Table 3.3 and table note",
+        "ocr_note": null,
+        "original_thai": "Thaichote ที่เป็นดาวเทียมสำรวจทรัพยากรธรรมชาติดวงแรกของประเทศไทย",
+        "page_id": "TECH-01-p0095",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 95,
+        "printed_page": 83,
+        "region_ids": [
+          "TECH-01-p0095-r023"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0095/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ดาวเทียมไทยโชต (THEOS) เป็นดาวเทียมสำรวจโลกดวงแรกของประเทศไทย ขึ้นสู่วงโคจรเมื่อวันที่ 1 ตุลาคม ค.ศ. 2008",
+        "uncertainty": "High confidence in the historical priority within the stated category. It does not claim priority among Thai satellites of other kinds.",
+        "verdict": "supported"
+      },
+      "record_sha256": "8d4a662478e4c61d38674c79717009487f4cb44435ab370d92225b855016e05b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Historical Earth-observation satellite"
+      }
+    },
+    "id": "TECH-01-p0095-c02",
+    "locator": "Section 5.3.2 preceding Table 3.3 and table note",
+    "page_id": "TECH-01-p0095",
+    "pdf_page": 95,
+    "printed_page": 83,
+    "quote": "Thaichote ที่เป็นดาวเทียมสำรวจทรัพยากรธรรมชาติดวงแรกของประเทศไทย",
+    "source_id": "TEC-V01",
+    "statement": "Thaichote, also called THEOS, was Thailand’s first Earth observation satellite.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0097-c01",
+        "english_gloss": "Terra and Aqua carry MODIS instruments.",
+        "evidence": [
+          {
+            "locator": "MODIS fundamentals",
+            "support": "Confirms the two platforms and band-dependent resolutions.",
+            "title": "NASA Earthdata, Creating Reprojected True Color",
+            "url": "https://www.earthdata.nasa.gov/s3fs-public/2022-02/MODIS_True_Color.pdf#page=5"
+          }
+        ],
+        "finding": "Both spacecraft carry a MODIS instrument. Their spectral bands have different native spatial resolutions: 250 m, 500 m or 1 km, depending on band.",
+        "issue_types": [],
+        "locator": "Section 5.3.3, MODIS instrument platforms",
+        "ocr_note": null,
+        "original_thai": "เครื่องรับรู้ระบบ MODIS บนดาวเทียม TERRA และ AQUA",
+        "page_id": "TECH-01-p0097",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 97,
+        "printed_page": 85,
+        "region_ids": [
+          "TECH-01-p0097-r004"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0097/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": null,
+        "uncertainty": "High confidence for platform and native resolutions. The other sensor examples and satellite operational statuses are outside this claim.",
+        "verdict": "supported"
+      },
+      "record_sha256": "18d3cea7d5e8937af4625c8c37494d8f8ab25d664595c0e3f944b6707880febb",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Satellite instrument and its platforms"
+      }
+    },
+    "id": "TECH-01-p0097-c01",
+    "locator": "Section 5.3.3, MODIS instrument platforms",
+    "page_id": "TECH-01-p0097",
+    "pdf_page": 97,
+    "printed_page": 85,
+    "quote": "เครื่องรับรู้ระบบ MODIS บนดาวเทียม TERRA และ AQUA",
+    "source_id": "TEC-V01",
+    "statement": "Terra and Aqua carry MODIS instruments.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0017-c02",
+        "english_gloss": "Vector data uses coordinates to represent point, line and polygon features.",
+        "evidence": [
+          {
+            "locator": "Data architecture and geometry",
+            "support": "Defines the coordinate-based representation of point, line and polygon features.",
+            "title": "Esri GIS Dictionary, Vector",
+            "url": "https://support.esri.com/en-us/gis-dictionary/vector"
+          }
+        ],
+        "finding": "Points, lines and polygons are the usual vector geometries for representing geographic features in this introductory GIS context.",
+        "issue_types": [],
+        "locator": "Section 3.1.1, definition of vector data",
+        "ocr_note": null,
+        "original_thai": "ข้อมูลเชิงพื้นที่ที่จัดเก็บค่าพิกัดในรูปแบบจุด (point) เส้น (line) และพื้นที่ (polygon)",
+        "page_id": "TECH-02-p0017",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 17,
+        "printed_page": 109,
+        "region_ids": [
+          "TECH-02-p0017-r039"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0017/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": null,
+        "uncertainty": "High confidence. The wording is appropriate as an introductory description.",
+        "verdict": "supported"
+      },
+      "record_sha256": "1a82c1c829bd34e0efe4de13c4e7ea67d56dfa37f3d3fc7e8381bd08f7370ee7",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Coordinate geometry in vector data"
+      }
+    },
+    "id": "TECH-02-p0017-c02",
+    "locator": "Section 3.1.1, definition of vector data",
+    "page_id": "TECH-02-p0017",
+    "pdf_page": 17,
+    "printed_page": 109,
+    "quote": "ข้อมูลเชิงพื้นที่ที่จัดเก็บค่าพิกัดในรูปแบบจุด (point) เส้น (line) และพื้นที่ (polygon)",
+    "source_id": "TEC-V02",
+    "statement": "Vector data uses coordinates to represent point, line and polygon features.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0018-c01",
+        "english_gloss": "Vector and raster formats can be converted in both directions, with potential changes or errors during conversion.",
+        "evidence": [
+          {
+            "locator": "Usage and parameters",
+            "support": "Documents rule-based cell assignment and output cell size.",
+            "title": "Esri, Polygon To Raster",
+            "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/conversion/polygon-to-raster.html"
+          },
+          {
+            "locator": "Usage",
+            "support": "Documents vectorizing cell values and choices for resulting boundaries.",
+            "title": "Esri, Raster To Polygon",
+            "url": "https://doc.esri.com/en-us/arcgis-pro/latest/tool-reference/conversion/raster-to-polygon.html"
+          }
+        ],
+        "finding": "Both operations are supported. Raster output depends on grid resolution and how cell values are assigned. Vectorizing the result cannot generally reconstruct details lost at rasterization.",
+        "issue_types": [],
+        "locator": "Paragraph directly above Table 4.1, vector and raster conversion",
+        "ocr_note": null,
+        "original_thai": "ข้อมูลเวกเตอร์สามารถแปลงเป็นข้อมูลแรสเตอร์และข้อมูลแรสเตอร์สามารถแปลงเป็นข้อมูลเวกเตอร์ได้เช่นกัน แต่อาจจะมีความคลาดเคลื่อนหรือข้อผิดพลาดของข้อมูลเกิดขึ้นระหว่างการแปลงข้อมูล",
+        "page_id": "TECH-02-p0018",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 18,
+        "printed_page": 110,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-02-p0018/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": null,
+        "uncertainty": "High confidence for conversion capability and dependence on options. This entry does not assess the separate storage and editing generalizations in Table 4.1.",
+        "verdict": "supported"
+      },
+      "record_sha256": "69f8587daf9dd3d40e5c82732d31fd4ff1d54244f2a415464769f604cd47672d",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Raster and vector data conversion"
+      }
+    },
+    "id": "TECH-02-p0018-c01",
+    "locator": "Paragraph directly above Table 4.1, vector and raster conversion",
+    "page_id": "TECH-02-p0018",
+    "pdf_page": 18,
+    "printed_page": 110,
+    "quote": "ข้อมูลเวกเตอร์สามารถแปลงเป็นข้อมูลแรสเตอร์และข้อมูลแรสเตอร์สามารถแปลงเป็นข้อมูลเวกเตอร์ได้เช่นกัน แต่อาจจะมีความคลาดเคลื่อนหรือข้อผิดพลาดของข้อมูลเกิดขึ้นระหว่างการแปลงข้อมูล",
+    "source_id": "TEC-V02",
+    "statement": "Vector and raster formats can be converted in both directions, with potential changes or errors during conversion.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0036-c02",
+        "english_gloss": "GPS satellites orbit at about 12,500 miles, given as 20,110 km.",
+        "evidence": [
+          {
+            "locator": "Signal path delay discussion",
+            "support": "Gives orbital altitude of about 20,200 km.",
+            "title": "NIST, Evaluation of Dependencies of Critical Infrastructure Timing Systems on GPS",
+            "url": "https://www.gps.gov/sites/default/files/2025-07/NIST.TN_.2189.pdf#page=24"
+          }
+        ],
+        "finding": "The mileage conversion is correct to the shown precision, and the magnitude is close to the usual GPS orbital altitude of about 20,200 km. Use rounded values rather than implying all satellites are always at one exact height.",
+        "issue_types": [],
+        "locator": "Section 2.1, orbital altitude on line after constellation count",
+        "ocr_note": null,
+        "original_thai": "โคจรที่ความสูงเหนือพื้นดิน 12,500 ไมล์ หรือ 20,110 กิโลเมตร",
+        "page_id": "TECH-02-p0036",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 36,
+        "printed_page": 128,
+        "region_ids": [
+          "TECH-02-p0036-r007"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0036/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ดาวเทียม GPS อยู่ในวงโคจรระดับกลางที่ระดับความสูงประมาณ 20,200 กิโลเมตรเหนือพื้นโลก",
+        "uncertainty": "High confidence in the order and reference figure. Actual altitude varies along individual orbits.",
+        "verdict": "supported"
+      },
+      "record_sha256": "efee7d9dc5b1b05cb72ca3a5d7f42fbd023b1935e778ac499df349829d63a816",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Orbital altitude of GPS satellites"
+      }
+    },
+    "id": "TECH-02-p0036-c02",
+    "locator": "Section 2.1, orbital altitude on line after constellation count",
+    "page_id": "TECH-02-p0036",
+    "pdf_page": 36,
+    "printed_page": 128,
+    "quote": "โคจรที่ความสูงเหนือพื้นดิน 12,500 ไมล์ หรือ 20,110 กิโลเมตร",
+    "source_id": "TEC-V02",
+    "statement": "GPS satellites orbit at about 12,500 miles, given as 20,110 km.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0044-c01",
+        "english_gloss": "GPS uses WGS 84 and the underlying GNSS height is relative to the ellipsoid.",
+        "evidence": [
+          {
+            "locator": "Reference frame",
+            "support": "Defines latitude, longitude, and height in WGS 84.",
+            "title": "NGA Geomatics, WGS 84",
+            "url": "https://earth-info.nga.mil/?action=wgs84&dir=wgs84"
+          },
+          {
+            "locator": "Ellipsoidal, orthometric and geoid heights",
+            "support": "Defines the conversion components.",
+            "title": "NOAA National Geodetic Survey, GPS height conversion",
+            "url": "https://www.ngs.noaa.gov/PUBS_LIB/gislis96.html"
+          }
+        ],
+        "finding": "WGS 84 is a three-dimensional reference frame with a reference ellipsoid. Raw ellipsoidal height differs from orthometric height. Receiver output can already apply a geoid correction, consistent with the textbook advising users to check their equipment.",
+        "issue_types": [],
+        "locator": "Opening paragraph, WGS84 and receiver heights",
+        "ocr_note": null,
+        "original_thai": "ระบบ GPS ใช้ระดับอ้างอิงชื่อ WGS84 … ค่าความสูง หรือค่า z ที่ได้จากระบบ GPS จะเป็นค่าระดับเหนือทรงรี WGS84",
+        "page_id": "TECH-02-p0044",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 44,
+        "printed_page": 136,
+        "region_ids": [
+          "TECH-02-p0044-r002"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0044/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": null,
+        "uncertainty": "High confidence in the distinction. The vertical datum and model must fit the intended area and application.",
+        "verdict": "supported"
+      },
+      "record_sha256": "48708a117bf55e0d7d086a88fd0df1e7fd78f2e892b6a7103fcd6f4b15f83274",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Reference frame and ellipsoidal height for GPS"
+      }
+    },
+    "id": "TECH-02-p0044-c01",
+    "locator": "Opening paragraph, WGS84 and receiver heights",
+    "page_id": "TECH-02-p0044",
+    "pdf_page": 44,
+    "printed_page": 136,
+    "quote": "ระบบ GPS ใช้ระดับอ้างอิงชื่อ WGS84 … ค่าความสูง หรือค่า z ที่ได้จากระบบ GPS จะเป็นค่าระดับเหนือทรงรี WGS84",
+    "source_id": "TEC-V02",
+    "statement": "GPS uses WGS 84 and the underlying GNSS height is relative to the ellipsoid.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    }
+  }
+]

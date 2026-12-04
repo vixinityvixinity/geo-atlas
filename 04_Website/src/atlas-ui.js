@@ -1,0 +1,240 @@
+const mobile = matchMedia('(max-width: 779px)');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const workspace = $('workspace');
+const inspector = $('inspector');
+const sheetToggle = $('sheetToggle');
+const panel = $('panel');
+const panelContent = $('panelContent');
+const sheet = {open:false,y:0,vy:0,target:0,frame:0,time:0,grab:null};
+const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
+
+function element(tag, value, parent, className) {
+  const item = document.createElement(tag);
+  item.textContent = value;
+  if (className) item.className = className;
+  parent.append(item);
+  return item;
+}
+
+function button(label, action, parent, className) {
+  const item = element('button',label,parent,className);
+  item.type = 'button';
+  item.addEventListener('click',action);
+  return item;
+}
+
+function listButton(list, label, subtitle, action) {
+  const item = button('',action,list,'list-button');
+  const body = element('span','',item);
+  element('strong',label,body);
+  if (subtitle) element('small',subtitle,body);
+  return item;
+}
+
+function pageList(list, entries, append) {
+  const size = 60;
+  function show(start) {
+    list.replaceChildren();
+    const end = Math.min(start+size,entries.length);
+    for (const entry of entries.slice(start,end)) append(entry);
+    if (entries.length <= size) return;
+    const controls = element('div','',list,'actions');
+    button('Previous',() => {show(start-size); list.firstElementChild?.focus()},controls).disabled = start === 0;
+    button('Next',() => {show(start+size); list.firstElementChild?.focus()},controls).disabled = end === entries.length;
+    element('span',(start+1)+'–'+end+' of '+entries.length,controls);
+  }
+  show(0);
+}
+
+function setPanel(title, template) {
+  panelContent.replaceChildren();
+  $('sheetTitle').textContent = title;
+  $('browseBack').hidden = !focus && !selected && !template;
+  if (template) panelContent.append($(template).content.cloneNode(true));
+}
+
+function renderBrowse(open = false, headingFocus = false) {
+  const cluster = clusters.get(focus);
+  $('mapTitle').textContent = cluster?.label || (isFullView() ? 'Full atlas' : 'All clusters');
+  $('count').textContent = concepts.size+' concepts · '+children.get(null).length+' branches';
+  setPanel(cluster?.label || 'Browse clusters');
+  if (!cluster) {
+    panelContent.append($('browseTemplate').content.cloneNode(true));
+  } else {
+    element('h2',band === null ? cluster.label : cluster.label+' · Group '+(band+1),panelContent).tabIndex = -1;
+    const controls = element('div','',panelContent,'actions');
+    button('Up one level',() => {up(); panelContent.querySelector('h2').focus()},controls);
+  }
+  const list = panelContent.querySelector('.cluster-list') || element('div','',panelContent,'concept-list');
+  pageList(list,isFullView() ? nodes.filter(n => n.kind==='cluster') : nodes,n => listButton(list,n.label,n.count ? n.count+' concepts' :
+    concepts.get(n.id)?.label?.th || concepts.get(n.id)?.type,() => {
+      if (n.kind === 'anchor' || n.kind === 'concept') locate(n.id);
+      else { activate(n); setSheet(true); panelContent.querySelector('h2').focus(); }
+    }));
+  if (!cluster) {
+    const cross = $('cross'), mode = $('darkMode'), overview = $('lightweightOverview');
+    overview.setAttribute('aria-pressed',!fullAtlas);
+    overview.onclick = () => {
+      fullAtlas = !fullAtlas;
+      selected = null;
+      buildView();
+      if (mobile.matches && fullAtlas) setSheet(false);
+      else $('lightweightOverview').focus({preventScroll:true});
+    };
+    cross.setAttribute('aria-pressed',showProvisional);
+    mode.setAttribute('aria-pressed',document.documentElement.dataset.theme === 'dark');
+    cross.onclick = () => {
+      showProvisional = !showProvisional;
+      cross.setAttribute('aria-pressed',showProvisional);
+      buildView({keepCamera:true,redrawPanel:false});
+    };
+    mode.onclick = () => {
+      const theme = document.documentElement.dataset;
+      const dark = theme.theme !== 'dark';
+      theme.theme = dark ? 'dark' : 'light';
+      mode.setAttribute('aria-pressed',dark);
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#111b1b' : '#f5f4ee';
+      try { localStorage.setItem('geography-atlas-theme',theme.theme); } catch {}
+      invalidate();
+    };
+  }
+  if (open) setSheet(true);
+  if (headingFocus) panelContent.querySelector('h2')?.focus({preventScroll:true});
+}
+
+function detail(id) {
+  const concept = concepts.get(id);
+  if (!concept) return;
+  selected = id;
+  setPanel(en(concept));
+  element('p',[concept.label.th,concept.type,concept.id].filter(Boolean).join(' · '),panelContent,'eyebrow');
+  const heading = element('h2',en(concept),panelContent);
+  heading.tabIndex = -1;
+  const classification=semantic.categoryLabels.get(id);
+  if (classification) {
+    const tag=element('span',classification,panelContent,'classification-tag');
+    tag.style.setProperty('--tag-color',color(semantic.classification.get(id)));
+  }
+  element('p',concept.summary || 'No description available.',panelContent,'definition');
+  if (concept.review?.scientific) element('p','Scientific review: '+concept.review.scientific,panelContent,'eyebrow');
+  panelContent.insertAdjacentHTML('beforeend',visual(legacyIds.get(id)));
+
+  const actions = element('div','',panelContent,'actions');
+  button('Center on map',() => locate(id,{collapseSheet:true}),actions);
+  button('Browse cluster',() => {selected=null;renderBrowse(true,true);invalidate()},actions);
+  for (const asset of assets.get(id) || []) {
+    if (asset.kind === 'simulation' && asset.status === 'integrated' &&
+        /^geolab\/[\w-]+\.html$/.test(asset.file)) {
+      button('Open '+asset.caption_en,() => openLab(asset),actions);
+    } else if (asset.caption_en) {
+      element('p',asset.caption_en,panelContent,'eyebrow');
+    }
+  }
+
+  const parentAndChildren = navigationByConcept.get(id) || [];
+  if (parentAndChildren.length) {
+    element('h3','Parent and subtopics',panelContent,'connections-title');
+    const list = element('div','',panelContent,'concept-list');
+    pageList(list,parentAndChildren,edge => {
+      const parent = edge.child === id;
+      const other = parent ? edge.parent : edge.child;
+      listButton(list,en(concepts.get(other)),parent?'Parent topic':'Subtopic',() => locate(other));
+    });
+  }
+  const relations = (adj.get(id) || []).filter(eligible);
+  if (relations.length) {
+    element('h3','Connections',panelContent,'connections-title');
+    const list = element('div','',panelContent,'concept-list');
+    pageList(list,relations,edge => {
+      const other = edge.from === id ? edge.to : edge.from;
+      const status = edge.visibility === 'provisional' ? ' · Provisional' : '';
+      listButton(list,en(concepts.get(other)),edge.type.replaceAll('_',' ')+status,() => locate(other));
+    });
+  }
+  setSheet(true,true);
+  heading.focus({preventScroll:true});
+  invalidate();
+}
+
+function openSearch() {
+  if (!$('search')) {
+    setPanel('Search concepts','searchTemplate');
+    $('browseBack').hidden = false;
+    const input = $('search'), list = panelContent.querySelector('.concept-list');
+    function update() {
+      const query = input.value.trim().toLocaleLowerCase();
+      const results = (query ? searchRows.filter(row => row.text.includes(query)) : searchRows)
+        .map(row => concepts.get(row.id));
+      results.sort((a,b) => Number(en(b).toLocaleLowerCase().startsWith(query)) -
+        Number(en(a).toLocaleLowerCase().startsWith(query)) || en(a).localeCompare(en(b)));
+      $('resultStatus').textContent = results.length ? results.length+' concepts' : 'No concepts found';
+      pageList(list,results,c => listButton(list,en(c),c.label.th || c.type,() => locate(c.id)));
+    }
+    input.addEventListener('input',update);
+    input.addEventListener('keydown',event => {
+      if (event.key === 'Enter' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        if (event.key === 'Enter') list.firstElementChild?.click();
+        else list.firstElementChild?.focus();
+      }
+    });
+    update();
+  }
+  setSheet(true,true);
+  $('search').focus({preventScroll:true});
+}
+
+function openLab(asset) {
+  $('labFrame').src = asset.file;
+  $('labDialog').showModal();
+}
+$('labDialog').addEventListener('close',() => $('labFrame').removeAttribute('src'));
+
+function resetMotion() {
+  for (const n of moving) {
+    if (drag?.n === n) continue;
+    n.x=n.hx; n.y=n.hy; n.vx=n.vy=0;
+    moving.delete(n);
+    
+  }
+}
+function resetPosition() {
+  fullAtlas = defaultFullAtlas;
+  if (location.hash) history.replaceState(null,'',location.pathname+location.search);
+  go(null);
+  setSheet(false,true);
+}
+
+$('searchTrigger').onclick = openSearch;
+$('browseBack').onclick = () => {go(null);setSheet(true);panelContent.querySelector('h2')?.focus()};
+$('reset').onclick = resetPosition;
+$('fit').onclick = fit;
+$('zoomin').onclick = () => zoomAt(1.28);
+$('zoomout').onclick = () => zoomAt(1/1.28);
+canvas.addEventListener('keydown',event => {
+  const action = {'+':$('zoomin').onclick,'=':$('zoomin').onclick,'-':$('zoomout').onclick,'0':fit}[event.key];
+  if (action) {event.preventDefault(); action();}
+});
+document.addEventListener('keydown',event => {
+  if ($('labDialog').open) return;
+  if (event.key === 'Escape') {
+    if (mobile.matches && sheet.open) setSheet(false);
+    else if ($('search') || selected) {selected=null;renderBrowse(true);invalidate();}
+  } else if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
+      !event.target.matches('input,textarea,[contenteditable]')) {
+    event.preventDefault();
+    openSearch();
+  }
+});
+mobile.addEventListener('change',() => {setSheet(false,true);resize()});
+window.visualViewport?.addEventListener('resize',resizeSheet);
+
+const navigationByConcept = new Map();
+for (const edge of original.navigation) {
+  add(navigationByConcept,edge.parent,edge);
+  add(navigationByConcept,edge.child,edge);
+}
+
+
+
+
