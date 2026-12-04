@@ -1,5 +1,6 @@
 # Changelog
 
+- Added a proposal and offline router for role-addressed agent messages (08_Tools/verification/ROUTING.md, `tgeo.py route`, role directory in tgeo_tools/roles.json) with tests. No watcher or trigger was changed (#7).
 - Mirrored workspace code, Core data and docs to the shared GitHub repository (vixinityvixinity/geo-atlas) as the ChatGPT-Claude coordination channel. Added 00_Master/COORDINATION.md (labels, handoff format, rules), a .gitignore that keeps PDFs, OCR runtime, visual assets and archives local, issue and PR templates, and a GitHub Actions workflow that runs the verification gate on every push.
 - Added deterministic verification tools in 08_Tools/verification for Core schema, duplicates, broken references, source traceability and coverage, Core copy drift, build reproducibility and atlas_ingest.py idempotence, with unit tests and a workspace gate (run_tests.py). The first run found no errors and recorded 9 known warnings in its baseline.
 - Made Full atlas the opening view. Distant views use cached map cells, and close zoom draws nearby concepts while keeping their positions stable. Explore retains the compact overview.

@@ -1,5 +1,9 @@
 # 08_Tools/verification changelog
 
+## Unreleased (2026-12-04)
+
+- `route`: offline router for role-addressed agent messages (`TGEO-MSG`), with a role directory (`tgeo_tools/roles.json`) and 9 tests covering wrong destination, wrong sender, duplicate delivery, progress messages and receipts. Design in `ROUTING.md` (#7). Not wired to any watcher.
+
 ## 0.1.0 (2026-12-04)
 
 Added deterministic verification tools and tests, standard library only.
