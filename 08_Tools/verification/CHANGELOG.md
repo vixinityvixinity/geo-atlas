@@ -1,5 +1,9 @@
 # 08_Tools/verification changelog
 
+## 0.2.0 (2026-12-04)
+
+- Added `tgeo.py handoff generate | preflight | ingest-dry-run | record` (issue #5): versioned audit handoff manifests with file digests and `atlas_ingest.py`-compatible claim hashes, stage-specific requirements, a fail-closed preflight, and an optional replay ledger. 33 tests, including the incident (the review file supplied instead of the scan-checked file: 25 mismatches) and the 25-claim supported batch (23 mapped, 2 unresolved).
+
 ## 0.1.0 (2026-12-04)
 
 Added deterministic verification tools and tests, standard library only.
