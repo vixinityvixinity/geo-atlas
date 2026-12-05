@@ -1,5 +1,6 @@
 # Changelog
 
+- Added a proposal and offline router for role-addressed agent messages (08_Tools/verification/ROUTING.md, `tgeo.py route`, role directory in tgeo_tools/roles.json) with tests. Receivers claim a request with a CLAIM comment (smallest comment id wins), validated live with TGEO-907 and four negative cases. No watcher or trigger was changed (#7).
 - Fact Audit phase C batches C32-C33 (2026-12-05): last 37 pages; 8 register claims, 5 ingested, 3 quarantined; all 638 pages done (283 register claims, 212 ingested + 1 phase A, 71 quarantined); newest inactive snapshot v1-84e80051..., CURRENT pinned to v1-6925f129... for Content Integration.
 - Fact Audit phase C batches C25-C31 (2026-12-05): 128 pages through TECH-02-p0027; 51 register claims, 41 ingested, 10 quarantined; CURRENT.json re-pointed to pinned v1-6925f129... for Content Integration (see 08_Tools/factual-audit-claude-pointer-log.json); C29 and C31 delivered inactive, newest v1-8d365f8d...; all snapshots in 08_Tools/factual-audit-claude-snapshot-index.json.
 - Fact Audit phase C batches C21, C23, C24 and C18 remap (2026-12-05): 60 pages of PHYS-03; 34 register claims, 28 ingested, 6 quarantined; C18 forest claims remapped to G000032 and redelivered; active snapshot v1-598be09d...; rollback via atlas_ingest --select-version with the previous version in each delivery.json.

@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from tgeo_tools import artifacts, core_checks, handoff, ingest_idempotence, workspace  # noqa: E402
+from tgeo_tools import artifacts, core_checks, handoff, ingest_idempotence, routing, workspace  # noqa: E402
 from tgeo_tools.loader import DEFAULT_WORKSPACE, core_source, discover_core  # noqa: E402
 from tgeo_tools.report import Report  # noqa: E402
 
@@ -184,6 +184,13 @@ def cmd_baseline(args):
     return 0
 
 
+def cmd_route(args):
+    event = json.loads(Path(args.event).read_text(encoding="utf-8"))
+    history = json.loads(Path(args.history).read_text(encoding="utf-8")) if args.history else [event]
+    print(json.dumps(routing.decide(event, history, args.role), indent=2, ensure_ascii=False))
+    return 0
+
+
 def main(argv=None):
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE,
@@ -246,6 +253,11 @@ def main(argv=None):
     s.add_argument("--gate", action="store_true", help="also fail on warnings not in tests/workspace-baseline.json")
     s.set_defaults(fn=cmd_all)
     sub.add_parser("baseline", parents=[common], help="accept the current warnings (refused while errors remain)").set_defaults(fn=cmd_baseline)
+    s = sub.add_parser("route", help="decide what a role does with one GitHub comment (no network, no writes)")
+    s.add_argument("--role", required=True, help="the receiving worker's role in tgeo_tools/roles.json")
+    s.add_argument("--event", required=True, help="the triggering comment, as GitHub REST JSON")
+    s.add_argument("--history", help="JSON list of all comments on the same issue or PR")
+    s.set_defaults(fn=cmd_route)
     args = p.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         try:
