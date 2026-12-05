@@ -1,0 +1,192 @@
+{
+  "title": "Claude Fact Audit register, batch C28",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C28",
+    "reader_output_sha256": "63c71b2b5124a75e92662559ee3cc92b615ea99cc7bd4e8879ff6a3c04becf8d",
+    "pages": [
+      "TECH-01-p0054",
+      "TECH-01-p0055",
+      "TECH-01-p0056",
+      "TECH-01-p0057",
+      "TECH-01-p0058",
+      "TECH-01-p0059",
+      "TECH-01-p0060",
+      "TECH-01-p0061",
+      "TECH-01-p0062",
+      "TECH-01-p0063",
+      "TECH-01-p0064",
+      "TECH-01-p0065",
+      "TECH-01-p0066",
+      "TECH-01-p0067",
+      "TECH-01-p0068",
+      "TECH-01-p0069",
+      "TECH-01-p0070",
+      "TECH-01-p0071",
+      "TECH-01-p0072",
+      "TECH-01-p0073"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "TECH-01-p0056-c01",
+      "subject": "Remote sensing / aerial photograph interpretation",
+      "page_id": "TECH-01-p0056",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 56,
+      "printed_page": "44",
+      "locator": "line 3-4",
+      "scan_path": "batch/300dpi/TECH-01-p0056/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยปกติจะเอียงไม่เกิน 3-4° ในทางปฏิบัติถือว่าภาพถ่ายเอียงดังกล่าว เป็นภาพถ่ายใกล้ดิ่ง (near vertical photograph)",
+      "english_gloss": "Aircraft tilt is normally no more than 3-4 degrees; such photos are treated in practice as near-vertical photographs.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Common photo-interpretation convention treats tilt under about 3 degrees as vertical (near-vertical); 3-4 degrees is a slightly looser figure than the usual 3 degree threshold, and thresholds vary by source.",
+      "suggested_thai": "โดยปกติจะเอียงไม่เกินประมาณ 3° (บางแหล่งให้ 3-4°)",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Geometry of Aerial Photography (UCSB Geography 115A lecture notes)",
+          "url": "https://people.geog.ucsb.edu/~jeff/115a/lectures/geometry_of_aerial_photographs_notes.html",
+          "locator": "vertical vs oblique section: tilt under 3 degrees is considered vertical",
+          "support": "Vertical photos with less than 3 degrees tilt are treated as vertical; more tilt is oblique."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0056-c02",
+      "subject": "Remote sensing / aerial photograph interpretation",
+      "page_id": "TECH-01-p0056",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 56,
+      "printed_page": "44",
+      "locator": "line 16-17",
+      "scan_path": "batch/300dpi/TECH-01-p0056/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ถ่ายโดยให้แกนกล้องเอียงออกจากแนวดิ่งไปทางข้างลำตัวของเครื่องบินไม่เกิน 30o",
+      "english_gloss": "A low oblique photo has the camera axis tilted from the vertical toward the side of the aircraft by no more than 30 degrees.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Low and high obliques are distinguished mainly by whether the horizon appears; numeric tilt ranges are not fixed (one reference gives about 15-30 degrees for low oblique). The 30 degree upper bound is a usable rule of thumb only.",
+      "suggested_thai": "ภาพที่ถ่ายโดยให้แกนกล้องเอียงออกจากแนวดิ่งไปทางข้างลำตัวของเครื่องบิน (ภาพเฉียงต่ำไม่ปรากฏเส้นขอบฟ้า มุมเอียงโดยทั่วไปราว 15-30°)",
+      "uncertainty": "medium",
+      "evidence": [
+        {
+          "title": "Photo interpreter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photo_interpreter",
+          "locator": "viewing angles: low oblique 15-30 degrees from vertical, horizon not visible",
+          "support": "Low oblique camera axis 15-30 degrees from vertical, horizon not visible."
+        },
+        {
+          "title": "Geometry of Aerial Photography (UCSB)",
+          "url": "https://people.geog.ucsb.edu/~jeff/115a/lectures/geometry_of_aerial_photographs_notes.html",
+          "locator": "high vs low oblique",
+          "support": "High oblique shows apparent horizon, low oblique does not."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0056-c03",
+      "subject": "Remote sensing / aerial photograph interpretation",
+      "page_id": "TECH-01-p0056",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 56,
+      "printed_page": "44",
+      "locator": "line 21-22",
+      "scan_path": "batch/300dpi/TECH-01-p0056/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ถ่ายโดยให้แกนกล้องเอียงออกจากแนวดิ่งไปทางข้างลำตัวของเครื่องบินเป็นมุม 30-60°",
+      "english_gloss": "A high oblique photo has the camera axis tilted 30-60 degrees from the vertical toward the side of the aircraft.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "A high oblique is defined by the horizon appearing in the frame, which depends on tilt and field of view; one reference gives about 60 degrees. A fixed 30-60 degree band is a loose rule of thumb and overlaps the low-oblique range.",
+      "suggested_thai": "ภาพที่ถ่ายโดยให้แกนกล้องเอียงมากจนปรากฏเส้นขอบฟ้า (โดยทั่วไปประมาณ 60°)",
+      "uncertainty": "medium",
+      "evidence": [
+        {
+          "title": "Photo interpreter (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Photo_interpreter",
+          "locator": "high oblique: about 60 degrees from vertical, horizon visible",
+          "support": "High oblique axis about 60 degrees from vertical with horizon visible."
+        },
+        {
+          "title": "Geometry of Aerial Photography (UCSB)",
+          "url": "https://people.geog.ucsb.edu/~jeff/115a/lectures/geometry_of_aerial_photographs_notes.html",
+          "locator": "high vs low oblique",
+          "support": "Horizon visibility distinguishes high from low oblique."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0057-c01",
+      "subject": "Remote sensing / aerial photograph interpretation",
+      "page_id": "TECH-01-p0057",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 57,
+      "printed_page": "45",
+      "locator": "line 16-18",
+      "scan_path": "batch/300dpi/TECH-01-p0057/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ฟิล์มสีอินฟราเรด(color infrared [CIR]) หรือฟิล์มสีเท็จ (false color film) เป็นฟิล์มที่มีความไวต่อช่วงคลื่นสีแดงและเขียวในส่วนของรังสีที่มองเห็นได้และในช่วงคลื่นอินฟราเรดใกล้ของรังสีที่มองไม่เห็น",
+      "english_gloss": "Colour infrared (false colour) film is sensitive to red and green visible light and near-infrared radiation.",
+      "verdict": "supported",
+      "issue_types": [],
+      "ocr_note": "",
+      "finding": "CIR film layers are sensitive to green, red and near-infrared; healthy vegetation appears red because of high near-infrared reflectance.",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "What do the different colors in a CIR aerial photograph represent? (USGS)",
+          "url": "https://www.usgs.gov/faqs/what-do-different-colors-a-cir-aerial-photograph-represent",
+          "locator": "live vegetation appears in red tones",
+          "support": "Healthy vegetation appears red on CIR imagery."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0062-c01",
+      "subject": "Remote sensing / aerial photograph interpretation",
+      "page_id": "TECH-01-p0062",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 62,
+      "printed_page": "50",
+      "locator": "line 13-14",
+      "scan_path": "batch/300dpi/TECH-01-p0062/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 2.26 ปากปล่องภูเขาไฟชื่อ Emi Koussi ในเขตที่เรียกว่า Tibesti อยู่ทางตอนเหนือของประเทศชาด (Chad)",
+      "english_gloss": "Fig. 2.26: crater of the Emi Koussi volcano in the Tibesti region in northern Chad.",
+      "verdict": "supported",
+      "issue_types": [],
+      "ocr_note": "OCR line 13-14 read from scan",
+      "finding": "Emi Koussi is a volcano with summit calderas at the southeast end of the Tibesti Mountains in northern Chad.",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Emi Koussi (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Emi_Koussi",
+          "locator": "opening/location section: northern Chad, Tibesti Mountains, calderas",
+          "support": "Located in northern Chad at southeast end of Tibesti; summit calderas."
+        }
+      ]
+    }
+  ]
+}

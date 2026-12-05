@@ -1,0 +1,214 @@
+{
+  "title": "Claude Fact Audit register, batch C27",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C27",
+    "reader_output_sha256": "aba6770a799fa8f3dea578812ffe7b03179b156d2517ba10089dfeabe2e15c4b",
+    "pages": [
+      "TECH-01-p0026",
+      "TECH-01-p0029",
+      "TECH-01-p0031",
+      "TECH-01-p0032",
+      "TECH-01-p0033",
+      "TECH-01-p0034",
+      "TECH-01-p0035",
+      "TECH-01-p0036",
+      "TECH-01-p0037",
+      "TECH-01-p0038",
+      "TECH-01-p0039",
+      "TECH-01-p0040",
+      "TECH-01-p0041",
+      "TECH-01-p0042",
+      "TECH-01-p0043",
+      "TECH-01-p0044",
+      "TECH-01-p0048",
+      "TECH-01-p0049",
+      "TECH-01-p0051",
+      "TECH-01-p0053"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "TECH-01-p0034-c01",
+      "subject": "Cartography / hazards",
+      "page_id": "TECH-01-p0034",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 34,
+      "printed_page": "22",
+      "locator": "TECH-01 printed p.22, text introducing Fig 1.31",
+      "scan_path": "batch/300dpi/TECH-01-p0034/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 1.31 จำนวนผู้เสียชีวิตในเหตุการณ์แผ่นดินไหว วันที่ 22 พฤษภาคม ค.ศ. 1960 ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต ณ เมืองต่างๆ ที่มีแผ่นดินไหว",
+      "english_gloss": "Figure 1.31 shows deaths in the earthquake of 22 May 1960, with circle size proportional to deaths in the affected cities.",
+      "verdict": "correct",
+      "issue_types": [
+        "text_figure_mismatch"
+      ],
+      "ocr_note": "",
+      "finding": "The figure on the next page (printed p.23) is a map of China with historical earthquakes (e.g. 1556 magnitude 8, 830000 deaths; 1976 7.8, 242800) and the epicentre of 12 May 2008; it is not a map of the 22 May 1960 Chile earthquake. The 1960 event (Valdivia, Chile) killed an estimated 1,886-6,000 people and does not appear on the map. Circles also mark earthquakes by location, not by city.",
+      "suggested_thai": "ภาพที่ 1.31 แสดงจำนวนผู้เสียชีวิตจากแผ่นดินไหวครั้งสำคัญในประเทศจีน (รวมแผ่นดินไหวเสฉวน 12 พฤษภาคม ค.ศ. 2008) ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต",
+      "uncertainty": "The figure's original data source (Cambers and Sibley 2011) could not be opened; the mismatch is read from the figure crop on printed p.23 and checked against the event pages.",
+      "evidence": [
+        {
+          "title": "1960 Valdivia earthquake (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+          "locator": "Lead/infobox: 22 May 1960, Chile, deaths 1,886-6,000",
+          "support": "Shows the 1960 event is in Chile, so cannot be the subject of the China map."
+        },
+        {
+          "title": "2008 Sichuan earthquake (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+          "locator": "Lead; Damage and casualties",
+          "support": "12 May 2008 event in China, the epicentre marked on the figure."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0035-c01",
+      "subject": "Geology",
+      "page_id": "TECH-01-p0035",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 35,
+      "printed_page": "23",
+      "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+      "scan_path": "batch/300dpi/TECH-01-p0035/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "The Sichuan area is vulnerable to earthquakes because it is close to the boundary of two converging plates.",
+      "english_gloss": "Sichuan is vulnerable to earthquakes because it lies near the boundary of two converging plates.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "The 2008 earthquake occurred on the Longmenshan thrust fault at the eastern edge of the Tibetan Plateau, a reverse fault on the margin of the Sichuan Basin. This is an intracontinental structure inland of the Indo-Australian/Eurasian collision, driven by India pushing into Eurasia, not a plate boundary itself.",
+      "suggested_thai": "",
+      "uncertainty": "Sources vary on whether to describe the Longmenshan fault as lying 'along the border' of plates; the Wikipedia article attributes this to CEA and also describes the intracontinental thrust setting.",
+      "evidence": [
+        {
+          "title": "2008 Sichuan earthquake (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+          "locator": "Geology > Tectonics",
+          "support": "Longmenshan thrust fault on the eastern edge of the Tibetan Plateau, NW margin of Sichuan Basin; stress from Indian plate pushing into Eurasia."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0035-c02",
+      "subject": "Geology",
+      "page_id": "TECH-01-p0035",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 35,
+      "printed_page": "23",
+      "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+      "scan_path": "batch/300dpi/TECH-01-p0035/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "The Great Chilean earthquake of 22 May 1960 was measured at 9.5.",
+      "english_gloss": "The 1960 Chile earthquake was measured at 9.5, in a box that says earthquake energy is measured on the Richter scale.",
+      "verdict": "qualify",
+      "issue_types": [
+        "scale_name"
+      ],
+      "ocr_note": "",
+      "finding": "The 9.5 value is a moment magnitude (Mw), not a Richter scale value; studies place the event at 9.4-9.6 Mw.",
+      "suggested_thai": "",
+      "uncertainty": "",
+      "evidence": [
+        {
+          "title": "1960 Valdivia earthquake (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+          "locator": "Lead/magnitude",
+          "support": "Most studies give 9.4-9.6 on the moment magnitude scale."
+        }
+      ],
+      "reused_from": "PHYS-03-p0101-c03"
+    },
+    {
+      "claim_id": "TECH-01-p0044-c01",
+      "subject": "Population / health",
+      "page_id": "TECH-01-p0044",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 44,
+      "printed_page": "32",
+      "locator": "TECH-01 printed p.32, Fig 1.49 title",
+      "scan_path": "batch/300dpi/TECH-01-p0044/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 1.49 จำนวนผู้ติดเชื้อ HIV ที่เป็นผู้ใหญ่ และเด็กในทวีปยุโรป ค.ศ. 2005 ต่อประชากรล้านคน",
+      "english_gloss": "Number of adults and children living with HIV in Europe, 2005, per million population.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unit"
+      ],
+      "ocr_note": "",
+      "finding": "Legend classes run 0-0.19 up to 6-10 (Russia/Ukraine highest, Spain 3-5.99, France 1.8-2.99). Values of this size look like rates per thousand people, not per million (per million, Russia would be thousands). Not confirmed: no 2005 source could be opened.",
+      "suggested_thai": "",
+      "uncertainty": "Needs UNAIDS 2005/2006 country estimates; the Wikipedia pages opened give only later years.",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-01-p0049-c01",
+      "subject": "Remote sensing / photogrammetry",
+      "page_id": "TECH-01-p0049",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 49,
+      "printed_page": "",
+      "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+      "scan_path": "batch/300dpi/TECH-01-p0049/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9x9 นิ้ว หรือ 24x24 เซนติเมตร",
+      "english_gloss": "A normal aerial photograph is about 9x9 inches or 24x24 cm.",
+      "verdict": "correct",
+      "issue_types": [
+        "unit_conversion"
+      ],
+      "ocr_note": "OCR prints x for the multiplication sign.",
+      "finding": "The standard format is 9 x 9 inches, which is 22.9 x 22.9 cm (about 23 cm), not 24 cm.",
+      "suggested_thai": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9×9 นิ้ว หรือ 23×23 เซนติเมตร",
+      "uncertainty": "USGS page gives only inches; the cm value is a conversion (9 x 2.54 = 22.86).",
+      "evidence": [
+        {
+          "title": "How to obtain aerial photographs (USGS)",
+          "url": "https://www.usgs.gov/publications/how-obtain-aerial-photographs",
+          "locator": "Description: 'standard 9- by 9-inch photograph'",
+          "support": "Standard photo format is 9 x 9 in = 22.86 cm."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0049-c02",
+      "subject": "Remote sensing / photogrammetry",
+      "page_id": "TECH-01-p0049",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 49,
+      "printed_page": "",
+      "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+      "scan_path": "batch/300dpi/TECH-01-p0049/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีวงกลมเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายฟองระดับ (fiducial marks [FM]) ปรากฏอยู่",
+      "english_gloss": "On the photo edge, at four corners and mid-sides, small circles called index marks or level-bubble marks (fiducial marks) appear.",
+      "verdict": "correct",
+      "issue_types": [
+        "terminology"
+      ],
+      "ocr_note": "OCR garbles 'fiducial' as 'fidนcial'.",
+      "finding": "Fiducial marks are camera collimation/index marks that define the photo's principal point and allow measurement; they are not level bubbles (a bubble level is a separate instrument). The alternative name 'เครื่องหมายฟองระดับ' is wrong.",
+      "suggested_thai": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีเครื่องหมายเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายกรอบภาพ (fiducial marks [FM]) ปรากฏอยู่",
+      "uncertainty": "The opened source states purpose (principal point/collimation) but not the exact Thai term; no source opened mentions a level bubble.",
+      "evidence": [
+        {
+          "title": "Fiducial marker (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Fiducial_marker",
+          "locator": "Photogrammetry: fiducial marks of a surveying camera define the principal point (collimation)",
+          "support": "Fiducials are reference marks defining the principal point, not level indicators."
+        }
+      ]
+    }
+  ]
+}

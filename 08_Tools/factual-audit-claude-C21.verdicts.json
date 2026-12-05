@@ -1,0 +1,279 @@
+[
+  {
+    "claim_id": "PHYS-03-p0002-c01",
+    "claim_sha256": "3210322a27c2076f8871e9ffbde3a66a1269855e54ff50b1c62420ccab1a38ea",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "In the Koppen-Geiger scheme Cf is defined residually: it is the C climate that meets neither the Cs nor the Cw criteria. The Cs dry-summer limit is a driest summer month below 40 mm (with at least three times as much in the wettest winter month) and Cw uses a one-tenth ratio. A flat 30 mm floor for the driest month is not the standard definition.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Koppen_climate_classification",
+        "locator": "Criteria table: Cs driest summer month < 40 mm; Cw ratio 1/10; Cf = no significant seasonal difference",
+        "title": "Koppen climate classification (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: In the Koppen-Geiger scheme Cf is defined residually: it is the C climate that meets neither the Cs nor the Cw criteria. The Cs dry-summer limit is a driest summer month below 40 mm (with at least three times as much in the wettest winter month) and Cw uses a one-tenth ratio. A flat 30 mm floor for the driest month is not the standard definition. Uncertainty: Moderate; some textbook variants (e.g. Trewartha-style) use other thresholds. Qualification: Textbook simplification of Koppen. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0002-c02",
+    "claim_sha256": "ea0312542f2b8b3e0bc8f4d8f0d6a0418bc4f6627d10b0002be93bb76d015c67",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Koppen's BW threshold is not a fixed 250 mm: the dryness threshold is 20 x mean annual temperature (C) plus 0, 140 or 280 depending on rainfall seasonality, and BW applies below half of it. 250 mm is a common rule of thumb, but hot or winter-rain deserts differ.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Koppen_climate_classification",
+        "locator": "Dry climates (B) threshold formula",
+        "title": "Koppen climate classification (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Koppen's BW threshold is not a fixed 250 mm: the dryness threshold is 20 x mean annual temperature (C) plus 0, 140 or 280 depending on rainfall seasonality, and BW applies below half of it. 250 mm is a common rule of thumb, but hot or winter-rain deserts differ. Uncertainty: Low. Qualification: Rule of thumb only. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0003-c01",
+    "claim_sha256": "3abaddcc47267686b8bd0efaa3cb856bb49fce3f105371d8ff1cede3f13ac4f9",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Verkhoyansk is one of two northern Poles of Cold (the other is Oymyakon, which shares the -67.8 C record). The cited means differ from the current climate table (January -44.7 C, July +16.5 C, annual -13.7 C); the book values come from an older averaging period, so they should be dated.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Verkhoyansk",
+        "locator": "Climate table and Pole of Cold paragraph",
+        "title": "Verkhoyansk (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, outdated. Finding: Verkhoyansk is one of two northern Poles of Cold (the other is Oymyakon, which shares the -67.8 C record). The cited means differ from the current climate table (January -44.7 C, July +16.5 C, annual -13.7 C); the book values come from an older averaging period, so they should be dated. Uncertainty: Moderate; differing averaging periods explain the numeric gap. Qualification: Dating of the averages. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0007-c01",
+    "claim_sha256": "b35c7da9fb7f8be13a05c04299571795022aef371a501e9690378de67d8427bf",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Dictionaries link typhoon to tufan, which means 'storm' in Persian and Hindustani (borrowed from Arabic), not 'smoke'. The Cantonese derivation is doubted by modern etymologists, who propose a Chinese origin for the word itself.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Typhoon",
+        "locator": "Etymology section",
+        "title": "Typhoon (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous. Finding: Dictionaries link typhoon to tufan, which means 'storm' in Persian and Hindustani (borrowed from Arabic), not 'smoke'. The Cantonese derivation is doubted by modern etymologists, who propose a Chinese origin for the word itself. Uncertainty: Moderate; etymology is disputed and the book hedges with 'อาจ'. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0007-c02",
+    "claim_sha256": "052b237a3b7a38a7a59fd6e8705790d82585b4e790b46ab207dee7f4eeec3f37",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The figure labels 2 ft as the normal high tide above mean sea level and 17 ft as storm tide (15 ft surge added). The caption calls 2 ft 'normal sea level' and 17 ft the water level, merging surge (rise above the normal tide) with storm tide (total level).",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Storm_surge",
+        "locator": "Definition: surge is rise above the normal tide; storm tide is total water level",
+        "title": "Storm surge (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: text_figure_conflict, ambiguous. Finding: The figure labels 2 ft as the normal high tide above mean sea level and 17 ft as storm tide (15 ft surge added). The caption calls 2 ft 'normal sea level' and 17 ft the water level, merging surge (rise above the normal tide) with storm tide (total level). Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0008-c02",
+    "claim_sha256": "f7d2c5349160124b358fb4aaed49dc857afbacc189ae359a0dd337ca0cc166be",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Haiyan made landfall at Guiuan, Eastern Samar at about 04:40 local time on 8 November 2013 (struck Tacloban the same morning), not 9 November. 315 km/h is the JTWC 1-minute estimate (JMA 10-minute: 230 km/h). Surge at Tacloban airport is given as about 5.2 m. The final death toll is 6,352 (about 6,300 in the Philippines); 4,000 was an early press figure.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Typhoon_Haiyan",
+        "locator": "Infobox and meteorological history; Tacloban surge",
+        "title": "Typhoon Haiyan (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: date_error, outdated, qualification_needed. Finding: Haiyan made landfall at Guiuan, Eastern Samar at about 04:40 local time on 8 November 2013 (struck Tacloban the same morning), not 9 November. 315 km/h is the JTWC 1-minute estimate (JMA 10-minute: 230 km/h). Surge at Tacloban airport is given as about 5.2 m. The final death toll is 6,352 (about 6,300 in the Philippines); 4,000 was an early press figure. Uncertainty: Moderate for surge height (estimates 5-7 m exist); low for date and toll. Reference date: 2013. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0009-c01",
+    "claim_sha256": "c63534d938ba9c960295b2212e44de236018afc664a2b4fef4848a1a61157ac5",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Sandy peaked at 115 mph (185 km/h) 1-minute sustained wind, not 280 km/h; total deaths were about 254 across eight countries.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hurricane_Sandy",
+        "locator": "Infobox",
+        "title": "Hurricane Sandy (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numeric_error. Finding: Sandy peaked at 115 mph (185 km/h) 1-minute sustained wind, not 280 km/h; total deaths were about 254 across eight countries. Uncertainty: Low. Reference date: 2012. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0009-c02",
+    "claim_sha256": "67baa37402d9a004bbbe3b3811640b0daad2abf06b534f1c61c1a377a167e2d0",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Usagi caused 39 deaths (4 Philippines, 35 China); peak 1-minute wind was about 250 km/h. A figure of more than 1,000 deaths is not supported (it may have been confused with the next table line, the 1962 Laem Talumphuk disaster).",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Typhoon_Usagi_(2013)",
+        "locator": "Infobox",
+        "title": "Typhoon Usagi (2013) (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numeric_error. Finding: Usagi caused 39 deaths (4 Philippines, 35 China); peak 1-minute wind was about 250 km/h. A figure of more than 1,000 deaths is not supported (it may have been confused with the next table line, the 1962 Laem Talumphuk disaster). Uncertainty: Low to moderate on the 259 vs 250 km/h difference (agency dependent). Reference date: 2013. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0009-c03",
+    "claim_sha256": "76304e69c3a84f6a1154a5090d57e03d24153aa6eaa5fff9009f665c18232b9e",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Thai Meteorological Department records 935 deaths (early reports 769 dead and 142 missing), not 1,030; the table above prints 'more than 1,000'. Wind estimates are about 95-120 km/h depending on agency (100 km/h IMD 3-min; 120 km/h JTWC 1-min). The 92.62 km/h translation speed is implausibly precise and could not be checked. A surge height was not found in the opened source.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Tropical_Storm_Harriet",
+        "locator": "Infobox and Thailand impact",
+        "title": "Tropical Storm Harriet (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: numeric_error, internal_inconsistency. Finding: Thai Meteorological Department records 935 deaths (early reports 769 dead and 142 missing), not 1,030; the table above prints 'more than 1,000'. Wind estimates are about 95-120 km/h depending on agency (100 km/h IMD 3-min; 120 km/h JTWC 1-min). The 92.62 km/h translation speed is implausibly precise and could not be checked. A surge height was not found in the opened source. Uncertainty: Moderate; sources disagree. Reference date: 1962. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0010-c02",
+    "claim_sha256": "0b7d8f151aa94d2e51d146060191fa9d8eb18f5e231623179c52f9dc1e5620e3",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The North American monsoon typically occurs between June and mid-September, reaching Arizona and New Mexico in early July; June-November spans the whole Atlantic hurricane season, not the monsoon.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/North_American_monsoon",
+        "locator": "Lead / timing",
+        "title": "North American monsoon (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: numeric_error. Finding: The North American monsoon typically occurs between June and mid-September, reaching Arizona and New Mexico in early July; June-November spans the whole Atlantic hurricane season, not the monsoon. Uncertainty: Low to moderate; caption phrasing is partly garbled across lines. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0011-c01",
+    "claim_sha256": "2ffba6baec4c669a7f742a929ce4acd9416b7ed51d863379f1a7f4d353492cf2",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Most tornadoes are about 80 m (250 ft) wide, the US average is about 500 ft (150 m), and the widest on record (El Reno 2013) was about 2.6 mi (4.2 km). 1,000 ft is neither typical nor a maximum.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Tornado",
+        "locator": "Description: width",
+        "title": "Tornado (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Most tornadoes are about 80 m (250 ft) wide, the US average is about 500 ft (150 m), and the widest on record (El Reno 2013) was about 2.6 mi (4.2 km). 1,000 ft is neither typical nor a maximum. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0012-c01",
+    "claim_sha256": "cc07b9e622395e638b713d604d947084f4cea4c79872b045322aa316c84c0e6e",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Later excess-mortality studies give about 70,000-72,000 deaths over July-August 2003: France 14,802 (official, up to ~19,000), Germany ~9,500, Italy ~20,000, Spain ~13,000, UK ~2,000. The France and UK figures agree; the 35,000 total and the Spain/Italy figure are early estimates.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/2003_European_heat_wave",
+        "locator": "Lead and Deaths by country",
+        "title": "2003 European heat wave (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: Later excess-mortality studies give about 70,000-72,000 deaths over July-August 2003: France 14,802 (official, up to ~19,000), Germany ~9,500, Italy ~20,000, Spain ~13,000, UK ~2,000. The France and UK figures agree; the 35,000 total and the Spain/Italy figure are early estimates. Uncertainty: Low to moderate; estimates vary by method. Reference date: 2003. Qualification: The book figure was a contemporary estimate. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0017-c01",
+    "claim_sha256": "86dd5a55527aaffefe8da43bab8942e31d877cee273d84b3da8a78dbd834a36b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "UNFCCC Article 1(2) defines climate change as a change attributed directly or indirectly to human activity that alters the composition of the global atmosphere, in addition to natural climate variability observed over comparable periods. The printed paraphrase drops the atmospheric-composition and natural-variability parts; the IPCC definition, by contrast, includes natural causes.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikisource.org/wiki/United_Nations_Framework_Convention_on_Climate_Change",
+        "locator": "Article 1, paragraph 2",
+        "title": "UNFCCC text (Wikisource)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: UNFCCC Article 1(2) defines climate change as a change attributed directly or indirectly to human activity that alters the composition of the global atmosphere, in addition to natural climate variability observed over comparable periods. The printed paraphrase drops the atmospheric-composition and natural-variability parts; the IPCC definition, by contrast, includes natural causes. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0017-c02",
+    "claim_sha256": "1c45c56ee5da37d820e4e82bf8b7b36073d75d301daff7b6bbc177bbd9a6aacb",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "These are mid-1990s figures. IPCC AR6 gives 1.09 C (0.95-1.20) warming for 2011-2020 relative to 1850-1900, and global sea level has risen about 25 cm since 1880 (4.6 mm/yr in 2013-2022). Sea-level rise also comes from ice melt as well as thermal expansion.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Instrumental_temperature_record",
+        "locator": "IPCC AR6 value",
+        "title": "Instrumental temperature record (Wikipedia)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Sea_level_rise",
+        "locator": "Lead",
+        "title": "Sea level rise (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: These are mid-1990s figures. IPCC AR6 gives 1.09 C (0.95-1.20) warming for 2011-2020 relative to 1850-1900, and global sea level has risen about 25 cm since 1880 (4.6 mm/yr in 2013-2022). Sea-level rise also comes from ice melt as well as thermal expansion. Uncertainty: Low. Reference date: 2021. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0020-c01",
+    "claim_sha256": "e3398ecfbaf7d54e142d66910f92a201bd5989396834faee0f6f6df7525086ee",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The figure header reads SAGE II Stratospheric Aerosol, 91-June-14 to 91-July-26, and the colour scale is 1020 nm aerosol optical depth, not SO2 gas. Mount Pinatubo's climactic eruption began 15 June 1991, so a 14 May start cannot show its cloud.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1991_eruption_of_Mount_Pinatubo",
+        "locator": "Eruption timeline and stratospheric SO2/sulfate haze",
+        "title": "1991 eruption of Mount Pinatubo (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: text_figure_conflict, date_error. Finding: The figure header reads SAGE II Stratospheric Aerosol, 91-June-14 to 91-July-26, and the colour scale is 1020 nm aerosol optical depth, not SO2 gas. Mount Pinatubo's climactic eruption began 15 June 1991, so a 14 May start cannot show its cloud. Uncertainty: Low; read directly from the figure header and the eruption date. Reference date: 1991. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0020-c02",
+    "claim_sha256": "09be6000f1beb1c2610ecf1b2fc599326fe916298cba98fb58ab83d2054805ec",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "More sunspots go with a slightly brighter Sun (faculae outweigh the dimming of spots; about 0.1% over the cycle), so higher sunspot numbers imply higher, not lower, irradiance. Fig 3.62 itself shows temperature and sunspot number rising together, contradicting the stated direction. Mid-century temperature changes are mainly attributed to other forcings.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Sunspot",
+        "locator": "Solar irradiance section",
+        "title": "Sunspot (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: causal_error. Finding: More sunspots go with a slightly brighter Sun (faculae outweigh the dimming of spots; about 0.1% over the cycle), so higher sunspot numbers imply higher, not lower, irradiance. Fig 3.62 itself shows temperature and sunspot number rising together, contradicting the stated direction. Mid-century temperature changes are mainly attributed to other forcings. Uncertainty: Low on direction of the irradiance effect; moderate on attribution of specific decades. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0021-c01",
+    "claim_sha256": "284f55ae739368424aa90fdb8d6dd0f14458dc37ed37deecc84cd5eeb1b43852",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The six gases apply to the first commitment period (2008-2012). The Doha Amendment (adopted 2012, in force 31 Dec 2020) added NF3 for the second period to 2020. The US signed but never ratified (so 'not yet ratified' is slightly misleading), and Canada's withdrawal took effect in December 2012. The sentence also wrongly implies the two countries are an exception to the 6 gases; the grammar joins unrelated facts.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Kyoto_Protocol",
+        "locator": "Annex A gases; Doha Amendment; Canada withdrawal; United States",
+        "title": "Kyoto Protocol (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: outdated, ambiguous. Finding: The six gases apply to the first commitment period (2008-2012). The Doha Amendment (adopted 2012, in force 31 Dec 2020) added NF3 for the second period to 2020. The US signed but never ratified (so 'not yet ratified' is slightly misleading), and Canada's withdrawal took effect in December 2012. The sentence also wrongly implies the two countries are an exception to the 6 gases; the grammar joins unrelated facts. Uncertainty: Low. Reference date: 2012. Original textbook statement kept separately in the claim record."
+  }
+]

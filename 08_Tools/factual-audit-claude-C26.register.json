@@ -1,0 +1,126 @@
+{
+  "title": "Claude Fact Audit register, batch C26",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C26",
+    "reader_output_sha256": "2ee08ba0449c9a0f28a66267e9cbf732607e593ef1bf9280e0ef536edd9ad02e",
+    "pages": [
+      "TECH-01-p0001",
+      "TECH-01-p0002",
+      "TECH-01-p0003",
+      "TECH-01-p0004",
+      "TECH-01-p0005",
+      "TECH-01-p0006",
+      "TECH-01-p0007",
+      "TECH-01-p0008",
+      "TECH-01-p0009",
+      "TECH-01-p0010",
+      "TECH-01-p0011",
+      "TECH-01-p0012",
+      "TECH-01-p0013",
+      "TECH-01-p0014",
+      "TECH-01-p0015",
+      "TECH-01-p0016",
+      "TECH-01-p0017",
+      "TECH-01-p0020",
+      "TECH-01-p0021",
+      "TECH-01-p0023"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "TECH-01-p0003-c01",
+      "subject": "History of geography",
+      "page_id": "TECH-01-p0003",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 3,
+      "printed_page": "คำนำ",
+      "locator": "preface paragraph 2",
+      "scan_path": "batch/300dpi/TECH-01-p0003/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อาจกล่าวได้ว่า ภูมิศาสตร์สมัยใหม่เริ่มขึ้นในคริสต์ศตวรรษที่ 18 มีการศึกษาค้นคว้าอย่างเป็นระบบ",
+      "english_gloss": "It may be said that modern geography began in the 18th century, with systematic study.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "ambiguous"
+      ],
+      "ocr_note": "Sentence is on lines 14-15 of the OCR; passage read from scan.",
+      "finding": "The book hedges ('may be said'), and the Enlightenment period did make geography a university subject, but modern academic geography is most often dated to Humboldt and Ritter, who are credited with establishing it as an independent scientific discipline, with Ritter's chair and main work falling in the 19th century.",
+      "suggested_thai": "อาจกล่าวได้ว่า ภูมิศาสตร์สมัยใหม่มีรากฐานในช่วงคริสต์ศตวรรษที่ 18 และพัฒนาเป็นศาสตร์อิสระในคริสต์ศตวรรษที่ 19 จากงานของฮุมโบลท์และริตเตอร์",
+      "uncertainty": "Periodisation is a matter of convention; the Ritter page does not itself name a century.",
+      "evidence": [
+        {
+          "title": "Carl Ritter - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Carl_Ritter",
+          "locator": "Lead paragraph",
+          "support": "Ritter and Humboldt are considered founders of modern geography, establishing it as an independent scientific discipline (Ritter 1779-1859, chair 1825)."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0013-c01",
+      "subject": "Cartography",
+      "page_id": "TECH-01-p0013",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 13,
+      "printed_page": "1",
+      "locator": "lines 49-53",
+      "scan_path": "batch/300dpi/TECH-01-p0013/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "1.2.1 การจำแนกตามมาตราส่วนสำหรับนักภูมิศาสตร์ ได้แก่ 1. แผนที่มาตราส่วนเล็ก ได้แก่ แผนที่มาตราส่วนเล็กว่า 1:1,000,000 2. แผนที่มาตราส่วนกลาง ได้แก่ แผนที่มาตราส่วนตั้งแต่ 1:250,000 ถึง 1:1,000,000 3. แผนที่มาตราส่วนใหญ่ ได้แก่ แผนที่มาตราส่วนใหญ่กว่า 1:250,000",
+      "english_gloss": "Classification by scale for geographers: small < 1:1,000,000; medium 1:250,000-1:1,000,000; large > 1:250,000.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "oversimplified"
+      ],
+      "ocr_note": "Numbering 1.-3. and spacing normalised from the scan; heading line included to start at a clause boundary.",
+      "finding": "There is no standard numeric boundary for small, medium and large scale. One reference table puts large scale at 1:600,000 and larger, medium at 1:600,000-1:2,000,000 and small below 1:2,000,000, and states its figures are not authoritative. The book's cut-offs are one defensible convention but should be presented as such; the internal ordering (large > medium > small) is correct.",
+      "suggested_thai": "เกณฑ์การแบ่งมาตราส่วนเล็ก กลาง ใหญ่ ไม่มีมาตรฐานสากลเดียว ในที่นี้ใช้เกณฑ์ดังนี้ ได้แก่",
+      "uncertainty": "Only one opened source; conventions differ between agencies.",
+      "evidence": [
+        {
+          "title": "Map scale - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Map_scale",
+          "locator": "Terminology > Large scale, medium scale, small scale",
+          "support": "Table: large 1:0-1:600,000, medium 1:600,000-1:2,000,000, small 1:2,000,000 and smaller; 'no standard'."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0023-c01",
+      "subject": "Cartography",
+      "page_id": "TECH-01-p0023",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 23,
+      "printed_page": "11",
+      "locator": "worked example step 2 (lines 17-23)",
+      "scan_path": "batch/300dpi/TECH-01-p0023/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "1 เซนติเมตร ต่อ 50,000 100 เมตร = 50,000 100 × 100 กิโลเมตร",
+      "english_gloss": "1 cm to 50,000/100 m = 50,000/(100 x 100) km.",
+      "verdict": "correct",
+      "issue_types": [
+        "calculation"
+      ],
+      "ocr_note": "Stacked fractions are flattened: numerator and denominator are printed one above the other; the scan shows the denominator as '100 x 100'.",
+      "finding": "50,000 cm = 500 m = 0.5 km, so the denominator for kilometres must be 100 x 1,000 (cm to km is a factor of 100,000), not 100 x 100. As printed, 50,000/(100 x 100) equals 5 km, which contradicts the next line (0.5 km) and the correct value. The worked answer 1 cm to 0.5 km and the other examples (1:5,000 = 1 cm to 50 m) are right.",
+      "suggested_thai": "1 เซนติเมตร ต่อ 50,000/100 เมตร = 50,000/(100 × 1,000) กิโลเมตร",
+      "uncertainty": "Low: pure unit arithmetic, cross-checked with a published 1:50,000 example.",
+      "evidence": [
+        {
+          "title": "Map scale - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Map_scale",
+          "locator": "Lead section, figure caption",
+          "support": "At 1:50,000, one cm on the map represents 50,000 cm, which is 500 metres (0.5 km)."
+        }
+      ]
+    }
+  ]
+}

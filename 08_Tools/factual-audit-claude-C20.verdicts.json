@@ -1,0 +1,82 @@
+[
+  {
+    "claim_id": "PHYS-02-p0080-c01",
+    "claim_sha256": "ee24e257a51820bb10fd02ecc113cdab70c3222c736934a68de1275e3cab5f75",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Fig 3.6 on p0082 (same topic) gives 13H.56M for 30 degrees. Solar geometry (cos H = -tan(lat) tan(decl), decl 23.44 deg) gives about 13 h 56 min. 13 h 50 min would correspond to about 28.6 deg. The December entry 10 h 4 min equals 24 h minus 13 h 56 min, so the June cell is the inconsistent one.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Sunrise_equation",
+        "locator": "Geometric formula cos H0 = -tan(phi) tan(delta); day length 2*H0/15 h",
+        "title": "Sunrise equation (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numeric_error, text_figure_conflict. Finding: Fig 3.6 on p0082 (same topic) gives 13H.56M for 30 degrees. Solar geometry (cos H = -tan(lat) tan(decl), decl 23.44 deg) gives about 13 h 56 min. 13 h 50 min would correspond to about 28.6 deg. The December entry 10 h 4 min equals 24 h minus 13 h 56 min, so the June cell is the inconsistent one. Uncertainty: Low; the +-1 min difference between sources depends on refraction conventions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0081-c01",
+    "claim_sha256": "af714ee2c36ed2dd90bd3dfa8eb1f271130c4765b57dc1b5dcd1d6bb0e0ba742",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The daily minimum normally occurs around dawn (the hour near sunrise), not in the small hours; sunrise in Thailand is about 06:00, so the minimum is typically about 05:00-06:30. 02:00-04:00 is atypical.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Diurnal_temperature_variation",
+        "locator": "Lead/temperature timing: daily low around dawn, high after noon",
+        "title": "Diurnal temperature variation (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: The daily minimum normally occurs around dawn (the hour near sunrise), not in the small hours; sunrise in Thailand is about 06:00, so the minimum is typically about 05:00-06:30. 02:00-04:00 is atypical. Uncertainty: Moderate; exact timing varies with cloud, wind, season and site. Qualification: Applies to typical clear conditions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0081-c02",
+    "claim_sha256": "4cbcecb48b76cdb8f348432a6b50b2eef8bc813c565daf31727b3ea1417a78cb",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "At the Arctic Circle itself midnight sun/polar night last about one day; duration lengthens poleward (about 20 days at ~69.5 N, up to about 6 months at the pole). The same book's Table 3.1 gives 2 months at 70 deg. The same applies to the winter sentence on the next lines.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Arctic_Circle",
+        "locator": "Midnight sun and polar night section",
+        "title": "Arctic Circle (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: At the Arctic Circle itself midnight sun/polar night last about one day; duration lengthens poleward (about 20 days at ~69.5 N, up to about 6 months at the pole). The same book's Table 3.1 gives 2 months at 70 deg. The same applies to the winter sentence on the next lines. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0097-c01",
+    "claim_sha256": "e6970f0750b6edc9a4fbe156adb53ad7077cc65998c3c729d2c8bbdddc29a006",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The first clause says the wind is strongest at the centre and names that the eye, then says the eye is calm. The strongest winds are in the eyewall ring around the eye; the eye itself is calm and often clear.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Eye_(cyclone)",
+        "locator": "Lead and Structure/eyewall",
+        "title": "Eye (cyclone) (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous_misleading, internal_contradiction. Finding: The first clause says the wind is strongest at the centre and names that the eye, then says the eye is calm. The strongest winds are in the eyewall ring around the eye; the eye itself is calm and often clear. Uncertainty: Low; the Thai may be intended loosely, but as printed it is contradictory. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0098-c01",
+    "claim_sha256": "8947c07bf67fdf83ddb5e50ff92618e1fd200f58a92ecae4899ac2117535e3fa",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The WMO/Typhoon Committee class (RSMC Tokyo) is open-ended: typhoon is 64 kt (118 km/h) or more with no upper limit; the 129 kt (239 km/h) cap is not part of the definition and storms can exceed it. The 'tropical storm' row (34-63 kt) merges what RSMC Tokyo splits into tropical storm (34-47 kt) and severe tropical storm (48-63 kt); the lower limit of the depression row (27 kt) is also not part of the scale, which treats depression as 33 kt or less.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Tropical_cyclone_scales",
+        "locator": "RSMC Tokyo / Typhoon Committee scale table",
+        "title": "Tropical cyclone scales (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, false_upper_bound. Finding: The WMO/Typhoon Committee class (RSMC Tokyo) is open-ended: typhoon is 64 kt (118 km/h) or more with no upper limit; the 129 kt (239 km/h) cap is not part of the definition and storms can exceed it. The 'tropical storm' row (34-63 kt) merges what RSMC Tokyo splits into tropical storm (34-47 kt) and severe tropical storm (48-63 kt); the lower limit of the depression row (27 kt) is also not part of the scale, which treats depression as 33 kt or less. Uncertainty: Low; some national agencies use different averaging periods and subdivisions. Original textbook statement kept separately in the claim record."
+  }
+]

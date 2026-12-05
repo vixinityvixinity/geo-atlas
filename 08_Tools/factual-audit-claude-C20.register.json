@@ -1,0 +1,207 @@
+{
+  "title": "Claude Fact Audit register, batch C20",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C20",
+    "reader_output_sha256": "03f014c55cb88e19ab09d233f5b9bb386fc17ece5155f9719686ff17a0eafb0e",
+    "pages": [
+      "PHYS-02-p0080",
+      "PHYS-02-p0081",
+      "PHYS-02-p0082",
+      "PHYS-02-p0083",
+      "PHYS-02-p0084",
+      "PHYS-02-p0085",
+      "PHYS-02-p0086",
+      "PHYS-02-p0087",
+      "PHYS-02-p0088",
+      "PHYS-02-p0089",
+      "PHYS-02-p0090",
+      "PHYS-02-p0091",
+      "PHYS-02-p0093",
+      "PHYS-02-p0094",
+      "PHYS-02-p0095",
+      "PHYS-02-p0097",
+      "PHYS-02-p0098"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-02-p0080-c01",
+      "subject": "Climatology",
+      "page_id": "PHYS-02-p0080",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 80,
+      "printed_page": "116",
+      "locator": "Table 3.1, row 30 degrees",
+      "scan_path": "batch/300dpi/PHYS-02-p0080/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "30° 12 hrs. 13 hrs. 50 min. 12 hrs. 10 hrs. 4 min.",
+      "english_gloss": "At 30 degrees latitude the day is 13 h 50 min on the June solstice column and 10 h 4 min in the December column.",
+      "verdict": "correct",
+      "issue_types": [
+        "numeric_error",
+        "text_figure_conflict"
+      ],
+      "ocr_note": "",
+      "finding": "Fig 3.6 on p0082 (same topic) gives 13H.56M for 30 degrees. Solar geometry (cos H = -tan(lat) tan(decl), decl 23.44 deg) gives about 13 h 56 min. 13 h 50 min would correspond to about 28.6 deg. The December entry 10 h 4 min equals 24 h minus 13 h 56 min, so the June cell is the inconsistent one.",
+      "suggested_thai": "13 hrs. 56 min.",
+      "uncertainty": "Low; the +-1 min difference between sources depends on refraction conventions.",
+      "evidence": [
+        {
+          "title": "Sunrise equation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Sunrise_equation",
+          "locator": "Geometric formula cos H0 = -tan(phi) tan(delta); day length 2*H0/15 h",
+          "support": "Computation gives 13.93 h at 30 deg N for solstice declination"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0081-c01",
+      "subject": "Climatology",
+      "page_id": "PHYS-02-p0081",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 81,
+      "printed_page": "117",
+      "locator": "Section 2.2.1 ค, last sentences",
+      "scan_path": "batch/300dpi/PHYS-02-p0081/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หลังจากนั้นอุณหภูมิจะค่อยๆ เริ่มลดลง อุณหภูมิจะลดลงต่ำสุดเวลาประมาณ 02.00–04.00 น.",
+      "english_gloss": "Afterwards temperature gradually falls and reaches its minimum at about 02:00-04:00.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "printed en dash read as hyphen by OCR",
+      "finding": "The daily minimum normally occurs around dawn (the hour near sunrise), not in the small hours; sunrise in Thailand is about 06:00, so the minimum is typically about 05:00-06:30. 02:00-04:00 is atypical.",
+      "suggested_thai": "อุณหภูมิจะลดลงต่ำสุดเวลาประมาณใกล้รุ่งเช้าหลังดวงอาทิตย์ขึ้นไม่นาน (ประมาณ 05.00-06.30 น. ในประเทศไทย)",
+      "uncertainty": "Moderate; exact timing varies with cloud, wind, season and site.",
+      "evidence": [
+        {
+          "title": "Diurnal temperature variation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diurnal_temperature_variation",
+          "locator": "Lead/temperature timing: daily low around dawn, high after noon",
+          "support": "Daily minimum occurs in the hour around dawn"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0081-c02",
+      "subject": "Climatology",
+      "page_id": "PHYS-02-p0081",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 81,
+      "printed_page": "117",
+      "locator": "Section 2.2.1 ง",
+      "scan_path": "batch/300dpi/PHYS-02-p0081/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "บริเวณที่อยู่ตั้งแต่ละติจูด 66°30′ เหนือถึงขั้วโลกเหนือมีเวลากลางวันตลอด 24 ชั่วโมงหลายเดือนติดต่อกัน",
+      "english_gloss": "The area from 66 30 N to the North Pole has 24-hour daylight for several consecutive months.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "OCR dropped the prime mark",
+      "finding": "At the Arctic Circle itself midnight sun/polar night last about one day; duration lengthens poleward (about 20 days at ~69.5 N, up to about 6 months at the pole). The same book's Table 3.1 gives 2 months at 70 deg. The same applies to the winter sentence on the next lines.",
+      "suggested_thai": "บริเวณตั้งแต่ละติจูด 66°30′ เหนือถึงขั้วโลกเหนือมีช่วงกลางวันตลอด 24 ชั่วโมง ซึ่งยาวนานขึ้นตามละติจูดที่สูงขึ้น (ประมาณ 1 วันที่วงกลมอาร์กติก ถึงประมาณ 6 เดือนที่ขั้วโลก)",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "Arctic Circle (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Arctic_Circle",
+          "locator": "Midnight sun and polar night section",
+          "support": "At the Arctic Circle these events occur once per year; longer farther north"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0089-c01",
+      "subject": "Meteorology",
+      "page_id": "PHYS-02-p0089",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 89,
+      "printed_page": "125",
+      "locator": "Section 2.5.4, last sentence",
+      "scan_path": "batch/300dpi/PHYS-02-p0089/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หมอกชนิดนี้อาจยกตัวขึ้นระดับสูงถึง 5,000 ฟุต",
+      "english_gloss": "This type of fog can rise to a height of up to 5,000 feet.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possibly_overstated"
+      ],
+      "ocr_note": "",
+      "finding": "Steam fog/sea smoke is usually shallow (columns of 20-30 m observed in one reference); 5,000 ft seems implausible, but no source opened states a maximum or refutes the figure.",
+      "suggested_thai": "",
+      "uncertainty": "High; Wikipedia Sea smoke page was read via fetch but gives only typical shallow heights, not a limit.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0097-c01",
+      "subject": "Meteorology",
+      "page_id": "PHYS-02-p0097",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 97,
+      "printed_page": "133",
+      "locator": "Section 2.10, first paragraph",
+      "scan_path": "batch/300dpi/PHYS-02-p0097/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "สำหรับบริเวณศูนย์กลางลมมีความเร็วที่สุดและพัดเกือบเป็นวงกลม เรียกว่า ตาพายุ (eye of storm หรือ central eye) ภายในตาพายุลมค่อนข้างสงบหรือลมอ่อน อากาศโปร่งมองเห็นท้องฟ้า",
+      "english_gloss": "At the centre the wind is fastest and blows almost in a circle, called the eye; inside the eye winds are fairly calm.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous_misleading",
+        "internal_contradiction"
+      ],
+      "ocr_note": "",
+      "finding": "The first clause says the wind is strongest at the centre and names that the eye, then says the eye is calm. The strongest winds are in the eyewall ring around the eye; the eye itself is calm and often clear.",
+      "suggested_thai": "บริเวณรอบศูนย์กลางพายุ (กำแพงตาพายุ) มีลมแรงที่สุดและพัดเป็นวงเกือบกลม ส่วนบริเวณศูนย์กลางเรียกว่า ตาพายุ ซึ่งลมค่อนข้างสงบ",
+      "uncertainty": "Low; the Thai may be intended loosely, but as printed it is contradictory.",
+      "evidence": [
+        {
+          "title": "Eye (cyclone) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Eye_(cyclone)",
+          "locator": "Lead and Structure/eyewall",
+          "support": "Highest winds in eyewall surrounding eye; very little wind at centre"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0098-c01",
+      "subject": "Meteorology",
+      "page_id": "PHYS-02-p0098",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 98,
+      "printed_page": "134",
+      "locator": "Table 3.4, Typhoon row",
+      "scan_path": "batch/300dpi/PHYS-02-p0098/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "Typhoon TY 118 - 239 กิโลเมตรต่อชั่วโมง (64-129 knots)",
+      "english_gloss": "Typhoon: maximum wind near the centre 118-239 km/h (64-129 knots).",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "false_upper_bound"
+      ],
+      "ocr_note": "",
+      "finding": "The WMO/Typhoon Committee class (RSMC Tokyo) is open-ended: typhoon is 64 kt (118 km/h) or more with no upper limit; the 129 kt (239 km/h) cap is not part of the definition and storms can exceed it. The 'tropical storm' row (34-63 kt) merges what RSMC Tokyo splits into tropical storm (34-47 kt) and severe tropical storm (48-63 kt); the lower limit of the depression row (27 kt) is also not part of the scale, which treats depression as 33 kt or less.",
+      "suggested_thai": "Typhoon TY ตั้งแต่ 118 กิโลเมตรต่อชั่วโมงขึ้นไป (ตั้งแต่ 64 knots ขึ้นไป)",
+      "uncertainty": "Low; some national agencies use different averaging periods and subdivisions.",
+      "evidence": [
+        {
+          "title": "Tropical cyclone scales (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tropical_cyclone_scales",
+          "locator": "RSMC Tokyo / Typhoon Committee scale table",
+          "support": "TD <=33 kt, TS 34-47, STS 48-63, Typhoon >=64 kt (118 km/h) with no upper limit"
+        }
+      ]
+    }
+  ]
+}

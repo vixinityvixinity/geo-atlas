@@ -1,0 +1,466 @@
+{
+  "batch": "C33",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "TECH-02-p0089-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-02-p0089-c02": {
+      "ocr_similarity": 0.883,
+      "engine": "paddle"
+    },
+    "TECH-02-p0089-c03": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0097-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-02-p0098-c01": {
+      "ocr_similarity": 0.388,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0102-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0104-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "TECH-02-p0083": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "4.7.2 อินเทอร์เน็ต ... เป็นสื่อที่มีประสิทธิภาพอย่างยิ่งในการเก็บรวบรวมข้อมูลด้วยวิธีการใหม่ๆ",
+          "gloss": "Internet enables online questionnaires, virtual interviews",
+          "concept_id": "G000054"
+        },
+        {
+          "ocr_line": 23,
+          "thai": "สำมะโน (census) เป็นฐานข้อมูลออนไลน์ประเภทหนึ่ง",
+          "gloss": "Censuses as online databases (population/housing, business, agriculture)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 95,
+          "thai": "1) ควรใช้คำสำคัญ (general keyword) ที่เหมาะสมในการสืบค้นข้อมูล",
+          "gloss": "Use suitable keywords when searching",
+          "concept_id": "G000060"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0084": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "3) เมื่อเห็นเครื่องหมายเชื่อมโยงต่างๆ (hyperlink) ผู้สืบค้นจะต้องพิจารณา",
+          "gloss": "Judge hyperlinks before following",
+          "concept_id": "G000060"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "5. การนำเสนอข้อมูล (presenting the data)",
+          "gloss": "Presenting data: tables, graphs (Fig. 6.24)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 144,
+          "thai": "ภาพที่ 6.24 การนำเสนอข้อมูล",
+          "gloss": "Fig. 6.24 generic examples of data presentation",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0085": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ก.แผนภาพการกระจาย (scatter diagram) ใช้เพื่อหาความสัมพันธ์ระหว่างตัวแปรต่างๆ",
+          "gloss": "Scatter diagram shows relationships between variables",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 11,
+          "thai": "ค.กราฟเส้น (line graph) แสดงการเปลี่ยนแปลงอย่างต่อเนื่องของปรากฏการณ์ในแต่ละช่วงเวลา",
+          "gloss": "Line graph shows change over time",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 45,
+          "thai": "7.1 สรุปผลการศึกษา ... โดยไม่มีการนำเสนอข้อมูลใหม่",
+          "gloss": "Conclusion summarises findings without new data",
+          "concept_id": "G000060"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0088": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 7 title page (Data Analysis Techniques); no claims.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0089": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ข้อมูลจากการเก็บข้อมูลทางภูมิศาสตร์ ... นำเสนอได้ 2 รูปแบบหลัก ได้แก่ การนำเสนอแบบไม่มีแบบแผนและแบบมีแบบแผน",
+          "gloss": "Two presentation forms: unstructured (text) and structured (tables, graphs, maps)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "อันตรภาคชั้น (interval scale) คือ ความกว้างของแต่ละชั้นข้อมูล",
+          "gloss": "Class interval defined as class width, glossed 'interval scale'",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "ค่ากึ่งกลาง (midpoint) คือ ... [(ขีดจำกัดบน-ขีดจำกัดล่าง) + 2]",
+          "gloss": "Midpoint formula (printed as subtraction)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "1.1.1 ฮิสโตแกรม เป็นการนำข้อมูลจากตารางแจกแจงความถี่มาแสดงเป็นกราฟแท่งสี่เหลี่ยมผืนผ้าชิดกัน",
+          "gloss": "Histogram: adjacent rectangular bars from a frequency table",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0090": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ตารางที่ 7.1 การแจกแจงความถี่ของขนาดถือครองพื้นที่เพาะปลูก (ไร่)",
+          "gloss": "Table 7.1 frequencies by farm-size class: 2, 5, 11, 14, 12, 4, 2 (total 50)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 55,
+          "thai": "ภาพที่ 7.1 ฮิสโตแกรมความถี่ของขนาดถือครองพื้นที่เพาะปลูก (ไร่)",
+          "gloss": "Fig. 7.1 histogram of Table 7.1",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 62,
+          "thai": "แบบความเบ้ทางขวา (positively skewed) ข้อมูลส่วนใหญ่มีค่าน้อย",
+          "gloss": "Positive skew: most values small, tail to the right",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": "Table read on the scan: frequencies 2,5,11,14,12,4,2 sum to 50 and match the cumulative column on the next page; the printed tally and frequency cells are vertically staggered, which is a layout effect.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0092": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "1.1.3 ความถี่สะสม คือ ผลรวมของความถี่ตั้งแต่อันตรภาคต่ำสุด ... ",
+          "gloss": "Cumulative frequency definition",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 38,
+          "thai": "ความถี่สะสม (cf) 7 = 2+5, 18 = 7+11, 32 = 18+14, 44 = 32+12, 48 = 44+4, 50 = 48+2",
+          "gloss": "Table 7.2 cumulative frequencies; arithmetic checks",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ภาพที่7.4 รูปหลายเหลี่ยมของขนาดถือครองพื้นที่เพาะปลูก (ไร่)",
+          "gloss": "Fig. 7.4 frequency polygon",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": "Cumulative column checked against Table 7.1 frequencies; consistent.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0093": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "จากข้อมูลในตารางที่ 7.2 สามารถวาดโค้งความถี่สะสมได้ดังภาพที่ 7.5",
+          "gloss": "Fig. 7.5 cumulative frequency curve",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "1.2 แผนภูมิแท่ง (bar charts) มีลักษณะคล้ายฮิสโตแกรม",
+          "gloss": "Bar chart resembles a histogram; simple bar chart (Fig. 7.6)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 42,
+          "thai": "ภาพที่ 7.6 แผนภูมิแท่งแบบเดี่ยวของจำนวนผู้ถือครอง (คน) กับขนาดถือครองพื้นที่เพาะปลูก (ไร่)",
+          "gloss": "Fig. 7.6 simple bar chart of holders by size class",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0094": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "รองลงมา คือ 41-50 ไร่และขนาด 21-30 ไร่ ส่วนขนาดที่มีผู้ถือครองน้อยที่สุด คือ 1-10 ไร่ และ 61-70 ไร่ (2 คน)",
+          "gloss": "Ranking text matches Table 7.1 (31-40: 14; 41-50: 12; 21-30: 11; 1-10 and 61-70: 2)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "ตารางที่ 7.3 ... แบบแยกเพศของผู้ถือครองพื้นที่ (คน)",
+          "gloss": "Table 7.3 male 1,2,6,6,6,3,1 (25); female 1,3,5,8,6,1,1 (25); sums match Table 7.1",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 75,
+          "thai": "ภาพที่7.7 แผนภูมิแท่งแบบเชิงซ้อนแบบเปรียบเทียบคนละแท่ง",
+          "gloss": "Fig. 7.7 multiple bar chart by sex",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": "Text conclusions and Table 7.3 checked against Table 7.1; consistent.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0095": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 29,
+          "thai": "41-50 ไร่ มีการถือครองพื้นที่ของเพศหญิงและชายเท่ากัน ... 1-10 และ 61-70 ไร่ สัดส่วนเท่ากัน",
+          "gloss": "Equal male/female holders in 41-50, 1-10 and 61-70 classes; consistent with Table 7.3",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 57,
+          "thai": "ภาพที่7.9 แผนภูมิแท่งแบบพีระมิดประชากร ประเทศคิวบา ค.ศ. 2010",
+          "gloss": "Fig. 7.9 population pyramid of Cuba, 2010 (US Census Bureau)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 38,
+          "thai": "แสดงความสัมพันธ์ระหว่างจำนวนประชากรกับช่วงอายุที่แบ่งตามเพศ",
+          "gloss": "Population pyramid shows population by age and sex",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Dated figure (Cuba 2010) is correctly dated; magnitudes not checkable at this crop level.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0096": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "1.3 กราฟวงกลม (circular graphs) คือ การแสดงความถี่ของชุดข้อมูลที่เก็บรวบรวมได้ ในลักษณะวงกลม",
+          "gloss": "Circular graphs: divided circle and clock/polar graph",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 10,
+          "thai": "ของชำ ร้อยละ 38.0 เนื้อสัตว์และปลา 19.5 เครื่องดื่มแอลกอฮอล์ 17.5 ผักและผลไม้ 12.6 อาหารสำเร็จรูป 12.4",
+          "gloss": "Household weekly expenditure shares sum to 100.0% and match the pie labels",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "แผนภูมิแสดงความเร็วลม เป็นการเปรียบเทียบระดับความเร็วลมกับทิศทางการพัดของลม",
+          "gloss": "Wind speed clock/polar graph (wind rose) compares speed with direction",
+          "concept_id": "G000003"
+        }
+      ],
+      "note": "Pie shares 38.0+19.5+17.5+12.6+12.4 = 100.0; text matches the chart.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0097": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 47,
+          "thai": "ภาพที่ 7.11 กราฟวงกลมแบบนาฬิกาแสดงความเร็วลม (USGS)",
+          "gloss": "Fig. 7.11 wind rose: mean 2.59 m/s, peak frequency 18.64% from NNW, calm 8.14% (<0.5 m/s), dated 2011",
+          "concept_id": "G000003"
+        },
+        {
+          "ocr_line": 51,
+          "thai": "กราฟเส้นเชิงเดี่ยว (simple line graph) ... การเปลี่ยนแปลงอุณหภูมิใน 1 สัปดาห์",
+          "gloss": "Simple line graph example (Fig. 7.12)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 52,
+          "thai": "วันศุกร์มีอุณหภูมิสูงสุดในสัปดาห์ คือ 25°C และวันจันทร์มีอุณหภูมิต่ำสุดคือ 20°C",
+          "gloss": "Text values for Fig. 7.12",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": "Wind rose values are USGS-labelled figure content and are internally consistent with the text description.",
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0098": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "1.4.2 กราฟเส้นเชิงซ้อน (multiple line graph) ... อุณหภูมิ ดังภาพที่ 7.13",
+          "gloss": "Multiple line graph comparing Chiang Khan (Loei) and Klaeng (Rayong)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "1.4.3 โค้งลอเรนซ์ (Lorenz Curve) เป็นวิธีการหนึ่งที่ใช้เปรียบเทียบหรืออธิบายลักษณะการกระจายของปรากฏการณ์ในพื้นที่",
+          "gloss": "Lorenz curve compares distribution with an even distribution",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "จ. พล็อตกราฟของค่าร้อยละความถี่สะสม ... ลากเส้นทแยงมุมจาก (0,0) ไปยัง (100,100) ซึ่งเป็นเส้นที่มีชื่อว่า Even distribution line",
+          "gloss": "Lorenz construction; diagonal is the line of equality (see prior finding TECH-02-p0099-c01)",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0102": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 23,
+          "thai": "ภาพที่ 7.17 แผนภาพการกระจายแสดงความสัมพันธ์ของอัตราการว่างงาน (ร้อยละ) กับสัดส่วน GDP ในการลงทุน (x100) ช่วง ค.ศ. 1948-2010",
+          "gloss": "Fig. 7.17 scatter of unemployment rate vs investment share of GDP, 1948-2010 (Philips 2011), correctly dated",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "2.1.1 ค่าเฉลี่ยเลขคณิต (arithmetic mean) คือ ค่ากลางซึ่งได้จากการรวมค่าสังเกตในชุดข้อมูลทุกค่า แล้วหารด้วยจำนวนค่าสังเกตทั้งหมด",
+          "gloss": "Arithmetic mean = sum of observations divided by n",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "เป็นค่ากลางเพียงค่าเดียวที่ใช้ทดสอบสมมติฐานได้ และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+          "gloss": "Mean described as the only central value usable for hypothesis testing",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0103": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 81,
+          "thai": "ค่าเฉลี่ยเลขคณิตของอุณหภูมิของอำเภอเชียงคาน จังหวัดเลย ตั้งแต่ พ.ศ. 2551-2555 คือ 27.21 องศาเซลเซียส",
+          "gloss": "Mean of the 60 monthly values is 27.21 C (recomputed 27.2117)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 100,
+          "thai": "ค่ามัธยฐานของอุณหภูมิอำเภอเชียงคานจังหวัดเลย คือ 28 องศาเซลเซียส",
+          "gloss": "Median is the mean of the 30th and 31st values, both 28.0 (recomputed)",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 133,
+          "thai": "ค่าพิสัยอุณหภูมิอำเภอเชียงคาน ได้เท่ากับ 32.5-21.3 = 11.2",
+          "gloss": "Range 32.5-21.3 = 11.2 C (recomputed); mode 28.0 occurs 5 times",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": "Table 7.6 values transcribed from the scan and recomputed: n=60, mean 27.21, median 28, mode 28, range 11.2; all printed results agree.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0104": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ถ้า ค่า LQ มากกว่า 1 ... สาขาการผลิตนี้จึงเป็นสาขาการผลิตที่เป็นพื้นฐาน",
+          "gloss": "LQ above 1 indicates a basic (export) sector",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 54,
+          "thai": "LQ = (415,528 / 2,118,725) / (741,957 / 8,035,626) = 2.12",
+          "gloss": "LQ for Bangkok real estate and business services is 2.12; recomputed 2.124 and the column totals add up",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "เหมืองแร่และการแปรรูปเนื้อสัตว์",
+          "gloss": "Row label in Table 7.8 for the mining sector",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0105": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "1. สัดส่วนกิจกรรมทางเศรษฐกิจตามท้องถิ่น เป็นเพียงดัชนีที่ใช้การเปรียบเทียบอย่างกว้างๆ เท่านั้น",
+          "gloss": "LQ is only a broad comparative index",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "3. ในกรณีการวิเคราะห์ในระดับประเทศ อาจพบว่าค่า LQ เท่ากับ 1 เสมอในทุกสาขาการผลิต",
+          "gloss": "At national level LQ is trivially 1 for all sectors",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "4. เทคนิคของการวิเคราะห์ผลหารที่ตั้งทางเศรษฐกิจตามท้องถิ่นจะไม่คำนึงถึงความแตกต่างระหว่างภูมิภาคหรือพื้นที่ในด้านเทคโนโลยีและประสิทธิภาพ",
+          "gloss": "LQ ignores regional differences in technology and productivity",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    }
+  }
+}

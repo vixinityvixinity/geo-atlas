@@ -1,0 +1,315 @@
+{
+  "batch": "C14",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-04-p0056-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0059-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0060-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-04-p0065-c01": {
+      "ocr_similarity": 0.992,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0065-c02": {
+      "ocr_similarity": 0.87,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "HUM-04-p0052": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ประเทศที่ไม่มีทางออกสู่ทะเล จะมีผลต่อต้นทุนในการขนส่งผลผลิตอาหาร",
+          "gloss": "Landlocked countries face higher food transport and import costs.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 10,
+          "thai": "ประเทศรัฐบุรุนดี ในทวีปแอฟริกา ที่ล้อมรอบด้วยประเทศรวันดาทางทิศเหนือ",
+          "gloss": "Burundi in Africa is bordered by Rwanda to the north, Tanzania south and east, DR Congo west.",
+          "concept_id": "G000062"
+        },
+        {
+          "ocr_line": 100,
+          "thai": "ภาพที่ 7.38 ที่ตั้งของประเทศบรุนดี ซึ่งไม่มีทางออกสู่ทะเล",
+          "gloss": "Figure 7.38: location of Burundi, which is landlocked (caption misspells Burundi).",
+          "concept_id": "G000062"
+        }
+      ],
+      "note": "Burundi border description (Rwanda N, Tanzania E and S, DR Congo W) matches standard geography; no flag.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0056": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "Share of adults aged 18 years and older who have a body-mass index (BMI) greater than or equal to 25",
+          "gloss": "Figure 7.43 plots adult overweight (BMI>=25) share by WHO region, 1975-2016.",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "ภาวะทุพโภชนาการ (malnutrition) คือ การที่ร่างกายมีภาวะโภชนาการไม่ถูกต้องเหมาะสม",
+          "gloss": "Malnutrition defined as incorrect nutrition: deficiency or excess.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ใน ค.ศ. 2009 พบว่ามีประชากรที่ประสบภาวะทุพโภชนาการประมาณ 200 ล้านคนในประเทศทางตอนใต้ของทะเลทรายสะฮาราในทวีปแอฟริกา",
+          "gloss": "About 200 million malnourished people in sub-Saharan Africa in 2009.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "ภาวะโภชนาการต่ำของประชากรโลกมีแนวโน้มลดลงจาก ค.ศ. 2000",
+          "gloss": "Global undernourishment trending down since 2000.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Figure 7.43 caption matches the OWID adult-overweight (BMI>=25) chart. The Africa/South Asia undernourishment sentence is the flagged claim.",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0057": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "Share of the population that is undernourished, 2016",
+          "gloss": "Map of share of population undernourished, 2016 (FAO indicator).",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "ภาพที่ 7.44 การกระจายของประชากรที่ประสบภาวะโภชนาการต่ำ ค.ศ. 2016",
+          "gloss": "Figure 7.44 caption.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "โรคมาราสมัส (marasmus) เป็นโรคขาดโปรตีนและแคลอรี ประเภทที่ขาดทั้งพลังงานและโปรตีน",
+          "gloss": "Marasmus: protein-energy malnutrition lacking both energy and protein.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Figure 7.44 caption (undernourishment 2016) matches the OWID map title. Kwashiorkor/marasmus box consistent with standard descriptions.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0059": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ร้อยละ 30-50 ในแต่ละปีจะมีปริมาณอาหารที่ถูกทิ้งเพิ่มขึ้นอย่างต่อเนื่อง ซึ่งทุกวันนี้มีอาหารที่สูญเสียไปถึง 1,400 แคลอรี ต่อคนต่อวัน",
+          "gloss": "30-50% of food wasted, rising each year; 1,400 kcal per person per day lost.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "กลุ่มประเทศอุตสาหกรรมในทวีปเอเชียมีปริมาณการสูญเสียอาหารมากถึง 317 ล้านเมตริกตัน และปริมาณขยะอาหาร 141 ล้านเมตริกตัน",
+          "gloss": "Industrialized Asia: 317 Mmt loss and 141 Mmt waste.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ภูมิภาคเอเชียใต้และเอเชียตะวันออกเฉียงใต้สูญเสียอาหารมากถึง 327 ล้านเมตริกตัน",
+          "gloss": "South and Southeast Asia: 327 Mmt loss, 28 Mmt waste.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 53,
+          "thai": "ภาพที่ 7.46 ขยะอาหารและการสูญเสียอาหารทั่วโลก",
+          "gloss": "Figure 7.46 world food loss and waste by region.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 55,
+          "thai": "เมื่อพิจารณาการคาดการณ์แนวโน้มการผลิตขยะอาหารตามภูมิภาคเมื่อ ค.ศ. 2016 (ภาพที่ 7.47)",
+          "gloss": "Text cites Fig 7.47 as a food-waste forecast by region.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Figure 7.46 numbers read from scan match the OCR and the text's comparisons (141 > 110 waste; 327 highest loss). Regional values themselves not verified against FAO 2011 (primary file inaccessible).",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0060": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "Regional waste generation, tonnes m 2016 2030 forecast 2050 forecast",
+          "gloss": "Chart of total waste generation by region (2016, 2030, 2050).",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "ภาพที่ 7.47 ปริมาณการผลิตขยะอาหารที่เพิ่มขึ้นในแต่ละภูมิภาค",
+          "gloss": "Figure 7.47 caption: increasing food waste by region.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 73,
+          "thai": "ภาพที่ 7.48 อัตราการผลิตขยะอาหาร (กิโลกรัมต่อคน)",
+          "gloss": "Figure 7.48 food waste kg per person by region.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Figure 7.47 map is the World Bank/Economist regional waste generation chart (all municipal solid waste), not food waste; Fig 7.48 per-capita food waste caption is consistent.",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0061": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ภาพที่ 7.49 สินค้าอาหารสดคัดจากถังขยะซูเปอร์มาร์เก็ตของเวตโรส สหราชอาณาจักร เดือนกรกฎาคม ค.ศ. 2008",
+          "gloss": "Fresh food retrieved from a Waitrose bin, UK, July 2008.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "ในกรุงลอนดอน สหราชอาณาจักรได้จัดการประกวดภาพโฆษณาในการรณรงค์ลดขยะอาหาร",
+          "gloss": "A food-waste campaign ad contest was held in London.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Explanatory text on retailer behaviour and campaigns; photo captions are dated and sourced.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0062": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 31,
+          "thai": "ภาพที่ 7.51 ภาพโฆษณารณรงค์ลดขยะอาหารในกรุงลอนดอน สหราชอาณาจักร",
+          "gloss": "Figure 7.51 campaign poster.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "จีเอ็มโอ เป็นคำย่อของ genetically modified organism ซึ่งหมายถึง สิ่งมีชีวิตที่ได้รับการเปลี่ยนแปลงลักษณะทางพันธุกรรม",
+          "gloss": "GMO means organism genetically altered by genetic engineering.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 37,
+          "thai": "แอลเอ็มโอ (living modified organism [LMO]) ซึ่งหมายถึง จีเอ็มโอที่มีชีวิตอยู่",
+          "gloss": "LMO means a living GMO.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Fig 7.51 campaign poster and GMO definitions. Fig 7.52 (2016 magazine infographic) contains US-specific statements dated by its source; e.g. GM salmon 'will be approved very soon' is superseded (FDA approved AquAdvantage salmon in 2015) but is a dated source infographic, not flagged.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0064": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "ในกลาง ค.ศ. 2020 โลกมีประชากร 7,773 ล้านคน (Population Reference Bureau, 2020) มากกว่าครึ่งหนึ่งอาศัยอยู่ในทวีปเอเชีย",
+          "gloss": "World population mid-2020 was 7,773 million, over half in Asia.",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ภาพที่ 7.54 การกระจายของพืชที่มีการดัดแปลงทางพันธุกรรม ค.ศ. 2010",
+          "gloss": "Figure 7.54 distribution of GM crops, 2010.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "การผลิตทางการเกษตรในปัจจุบันนี้ใช้สารเคมีเพื่อกำจัดแมลงศัตรูพืชและโรคพืชในอัตราค่อนข้างสูง",
+          "gloss": "Current agriculture uses relatively high rates of pesticides.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Population 7,773 million (PRB, mid-2020) and Asia over half are consistent with PRB 2020. Fig 7.54 map labels not legible enough to audit.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0065": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "มะเขือเทศจีเอ็มที่พัฒนาขึ้นโดยใส่ยีน antisense gene ที่มีผลให้เนื้อของมะเขือเทศแข็งมากขึ้น",
+          "gloss": "GM tomato with antisense gene firmer flesh, slower rot.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "มีคุณค่าทางอาหารของอาหารจีเอ็มไม่เท่าอาหารปกติในธรรมชาติ เช่น ถั่วเหลืองที่ตัดแต่งพันธุกรรมมี isoflavone มากกว่าถั่วเหลืองธรรมดาเล็กน้อย",
+          "gloss": "GM soybean has slightly more isoflavone than ordinary soybean.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "ในสหรัฐอเมริกามีผู้ป่วยและเสียชีวิตเนื่องจากกรดอะมิโน L-tryptophan ในอาหารจีเอ็ม",
+          "gloss": "In the US people fell ill and died from L-tryptophan in GM food.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 51,
+          "thai": "เป้าหมายการพัฒนาที่ยั่งยืน (sustainable development goals [SDG]) ขององค์การสหประชาชาติ",
+          "gloss": "Sustainable food production aligned with UN SDGs, esp. Goal 12.",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "Flagged: soy isoflavone/estrogen claim and L-tryptophan 'GM food' incident.",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0066": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 46,
+          "thai": "ภาพที่ 7.55 ระบบการผลิตอาหารภายใต้กรอบเป้าหมายการพัฒนาที่ยั่งยืน",
+          "gloss": "Figure 7.55 food system under the SDG framework.",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 49,
+          "thai": "ปัจจัยทางภูมิศาสตร์ส่งผลต่อกิจกรรมการผลิต การแจกจ่าย และการบริโภคอาหารของมนุษย์ทั้งด้านปริมาณและคุณภาพ",
+          "gloss": "Geographic factors affect food production, distribution and consumption.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Fig 7.55 SDG/food-system diagram labels too degraded to audit; conclusion paragraph is general.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0073": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 30,
+          "thai": "เฉลย วิกฤตด้านอาหาร เนื่องจากจำนวนประชากรที่เพิ่มสูงขึ้น",
+          "gloss": "Answer: food crisis caused by rising population.",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Exercise page; answer key 'food crisis due to population growth' is an interpretation of a cartoon, not a checkable fact.",
+      "status": "screened_only"
+    }
+  }
+}
