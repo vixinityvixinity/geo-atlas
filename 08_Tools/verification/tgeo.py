@@ -191,6 +191,25 @@ def cmd_route(args):
     return 0
 
 
+def cmd_compose_message(args):
+    roles = routing.load_roles()["roles"]
+    for role in (args.sender, args.destination):
+        if roles.get(role, {}).get("status") != "active":
+            print(f"Unknown or inactive role: {role}", file=sys.stderr)
+            return 2
+    if args.message_type not in roles[args.destination]["accepts"]:
+        print("Message type is not accepted by the destination", file=sys.stderr)
+        return 2
+    try:
+        body = routing.compose(args.message_id, args.message_type, args.sender, args.destination,
+                               parent=args.parent, ref=args.ref, sha256=args.sha256, note=args.note)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 2
+    sys.stdout.buffer.write(body.encode("utf-8"))
+    return 0
+
+
 def main(argv=None):
     common = argparse.ArgumentParser(add_help=False)
     common.add_argument("--workspace", type=Path, default=DEFAULT_WORKSPACE,
@@ -258,6 +277,16 @@ def main(argv=None):
     s.add_argument("--event", required=True, help="the triggering comment, as GitHub REST JSON")
     s.add_argument("--history", help="JSON list of all comments on the same issue or PR")
     s.set_defaults(fn=cmd_route)
+    s = sub.add_parser("compose-message", help="emit the exact body for a GitHub connector")
+    s.add_argument("message_id")
+    s.add_argument("message_type", choices=sorted(routing.TYPES))
+    s.add_argument("sender")
+    s.add_argument("destination")
+    s.add_argument("--parent")
+    s.add_argument("--ref")
+    s.add_argument("--sha256")
+    s.add_argument("--note")
+    s.set_defaults(fn=cmd_compose_message)
     args = p.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         try:
