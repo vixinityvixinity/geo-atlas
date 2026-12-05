@@ -1,0 +1,240 @@
+{
+  "title": "Claude Fact Audit register, batch C33",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C33",
+    "reader_output_sha256": "f650f30ce96c15ca93bbf30f545fc2993d00573519aaa8a6dd7ddfbba9df56da",
+    "pages": [
+      "TECH-02-p0083",
+      "TECH-02-p0084",
+      "TECH-02-p0085",
+      "TECH-02-p0088",
+      "TECH-02-p0089",
+      "TECH-02-p0090",
+      "TECH-02-p0092",
+      "TECH-02-p0093",
+      "TECH-02-p0094",
+      "TECH-02-p0095",
+      "TECH-02-p0096",
+      "TECH-02-p0097",
+      "TECH-02-p0098",
+      "TECH-02-p0102",
+      "TECH-02-p0103",
+      "TECH-02-p0104",
+      "TECH-02-p0105"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "TECH-02-p0089-c01",
+      "subject": "Statistics / frequency tables",
+      "page_id": "TECH-02-p0089",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 89,
+      "printed_page": "181",
+      "locator": "Knowledge box (เกร็ดความรู้), line 17",
+      "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อันตรภาคชั้น (interval scale) คือ ความกว้างของแต่ละชั้นข้อมูล",
+      "english_gloss": "Class interval (written as 'interval scale') is the width of each data class.",
+      "verdict": "correct",
+      "issue_types": [
+        "terminology"
+      ],
+      "ocr_note": "Page number is not printed; 181 inferred from the next page (182).",
+      "finding": "The concept described (width of a class in a frequency table) is the class interval or class width. 'Interval scale' is a different statistical term: a level of measurement allowing differences but not ratios (Stevens's typology). The Thai term อันตรภาคชั้น is right for class interval; the English gloss in brackets is wrong.",
+      "suggested_thai": "อันตรภาคชั้น (class interval) คือ ความกว้างของแต่ละชั้นข้อมูล",
+      "uncertainty": "high",
+      "evidence": [
+        {
+          "title": "Level of measurement (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Level_of_measurement",
+          "locator": "Stevens's typology > Interval scale",
+          "support": "Interval scale defines the degree of difference between measurements, not a class width."
+        },
+        {
+          "title": "Concepts involved in frequency tables (Open University OpenLearn)",
+          "url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-4.2.1",
+          "locator": "Class interval and class limits definitions",
+          "support": "A class interval is a group bounded by lower and upper class limits."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0089-c02",
+      "subject": "Statistics / frequency tables",
+      "page_id": "TECH-02-p0089",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 89,
+      "printed_page": "181",
+      "locator": "Knowledge box (เกร็ดความรู้), last definition",
+      "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน-ขีดจำกัดล่าง) ÷ 2]",
+      "english_gloss": "Midpoint is the value halfway between the upper and lower limits, [(upper limit minus lower limit) / 2].",
+      "verdict": "correct",
+      "issue_types": [
+        "formula_error"
+      ],
+      "ocr_note": "OCR reads the final operator as + 2 and the minus as a hyphen; the scan prints a minus sign and ÷ 2.",
+      "finding": "The class midpoint is the average of the limits, (lower + upper) / 2, as in the book's own Table 7.1 (class 1-10 has midpoint 5.5 = (1+10)/2). The printed formula (upper minus lower) / 2 gives half the class width, i.e. 4.5 for class 1-10, not 5.5.",
+      "suggested_thai": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน + ขีดจำกัดล่าง) ÷ 2]",
+      "uncertainty": "high",
+      "evidence": [
+        {
+          "title": "How to Find Class Midpoints in a Frequency Distribution (Statology)",
+          "url": "https://www.statology.org/class-midpoints/",
+          "locator": "Formula; examples (1+10)/2 = 5.5 and (11+20)/2 = 15.5",
+          "support": "Class midpoint = (lower class limit + upper class limit) / 2."
+        },
+        {
+          "title": "Concepts involved in frequency tables (Open University OpenLearn)",
+          "url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-4.2.1",
+          "locator": "Midpoint or class mark definition",
+          "support": "Midpoint is obtained by dividing the sum of upper and lower class limits by 2."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0089-c03",
+      "subject": "Statistics / histograms",
+      "page_id": "TECH-02-p0089",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 89,
+      "printed_page": "181",
+      "locator": "Section 1.1.1 histogram, lines 27-30",
+      "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น หรือค่ากึ่งกลางของแต่ละชั้น (midpoint)",
+      "english_gloss": "Each x-axis interval has a width equal to the class width, or to the class midpoint.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguity"
+      ],
+      "ocr_note": "Printed across a line break (…ความกว้าง / ของชั้น…); joined here.",
+      "finding": "A histogram bar's width equals the class interval (bins are adjacent intervals, usually equal). The midpoint is a position (the bar's centre or its axis label), not a width. 'Or the midpoint of each class' is therefore misleading unless read as 'labelled by the midpoint'.",
+      "suggested_thai": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น และอาจระบุแต่ละช่วงด้วยค่ากึ่งกลางของชั้น (midpoint)",
+      "uncertainty": "medium",
+      "evidence": [
+        {
+          "title": "Histogram (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Histogram",
+          "locator": "Lead and Examples: bins are adjacent intervals; bar widths represent class intervals",
+          "support": "Bar width equals the class interval; midpoint is not a width."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0097-c01",
+      "subject": "Statistics / graph reading",
+      "page_id": "TECH-02-p0097",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 97,
+      "printed_page": "189",
+      "locator": "Section 1.4.1 simple line graph, lines 50-52 and Fig. 7.12",
+      "scan_path": "batch/300dpi/TECH-02-p0097/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดังภาพที่ 7.12 แสดงให้เห็นว่า วันศุกร์มีอุณหภูมิสูงสุดในสัปดาห์ คือ 25°C และวันจันทร์มีอุณหภูมิต่ำสุดคือ 20°C",
+      "english_gloss": "Fig. 7.12 shows Friday as the weekly maximum at 25 C and Monday as the minimum at 20 C.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_text_mismatch"
+      ],
+      "ocr_note": "OCR is correct for this sentence.",
+      "finding": "Read on the scan, the Friday point in Fig. 7.12 sits at about 27 C (between the 25 and 30 gridlines), not 25 C; Monday is about 20-21 C. The ranking (Friday highest, Monday lowest) matches the figure but the printed 25 C does not. The figure is an unattributed illustration with no underlying data source, so no external source can confirm the correct value; quarantined.",
+      "suggested_thai": "",
+      "uncertainty": "medium",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-02-p0098-c01",
+      "subject": "Statistics / graph reading; climatology",
+      "page_id": "TECH-02-p0098",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 98,
+      "printed_page": "190",
+      "locator": "Section 1.4.2 multiple line graph, lines 3-5 and Fig. 7.13",
+      "scan_path": "batch/300dpi/TECH-02-p0098/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดังภาพที่ 7.13 แสดงให้เห็นว่า อำเภอแกลงมีอุณหภูมิโดยรวมสูงกว่าอำเภอเชียงคาน โดยทั้งสองอำเภอในวันอาทิตย์เป็นวันที่มีอุณหภูมิสูงสุดในสัปดาห์ และวันพฤหัสบดีเป็นวันที่มีอุณหภูมิต่ำสุดในสัปดาห์",
+      "english_gloss": "Fig. 7.13 shows Klaeng warmer than Chiang Khan overall, both districts warmest on Sunday and coolest on Thursday.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_text_mismatch",
+        "plausibility"
+      ],
+      "ocr_note": "OCR text is correct; text split across two lines in the scan (…สูงสุด / ในสัปดาห์…).",
+      "finding": "In Fig. 7.13 the plotted values are about 8-17 C, which are implausible daily means for Loei or Rayong and far below the book's own Table 7.6 (Chiang Khan monthly means 21-32 C). For Chiang Khan the Monday point (about 11.5) appears slightly above Sunday (about 11), so 'both warmest on Sunday' holds only for Klaeng. The figure is an unattributed illustration; I could not source real weekly series, so this is quarantined.",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-02-p0102-c01",
+      "subject": "Statistics / central tendency",
+      "page_id": "TECH-02-p0102",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 102,
+      "printed_page": "194",
+      "locator": "Section 2.1.1 arithmetic mean, lines 35-39",
+      "scan_path": "batch/300dpi/TECH-02-p0102/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ เป็นค่ากลางเพียงค่าเดียวที่ใช้ทดสอบสมมติฐานได้ และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+      "english_gloss": "The arithmetic mean is the only measure of centre that can be used to test hypotheses, and it is popular in geography.",
+      "verdict": "qualify",
+      "issue_types": [
+        "overstatement"
+      ],
+      "ocr_note": "The printed symbol after 'สัญลักษณ์' (x-bar) is not rendered by OCR and is not visible in the crop; the gap is left as printed.",
+      "finding": "Hypotheses are not tested only with the mean: median-based tests such as the sign test examine whether a median differs from a specified value (or whether paired differences have zero median). The mean is the centre used by common parametric tests (t-test, ANOVA), but it is not the sole usable central value.",
+      "suggested_thai": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ x̄ เป็นค่ากลางที่ใช้ในการทดสอบสมมติฐานเชิงพารามิเตอร์ที่พบบ่อย และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+      "uncertainty": "medium",
+      "evidence": [
+        {
+          "title": "Sign test (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Sign_test",
+          "locator": "Lead: tests the hypothesis that paired differences have zero median; non-parametric",
+          "support": "A standard hypothesis test works on the median rather than the mean."
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0104-c01",
+      "subject": "Economic geography / sector classification",
+      "page_id": "TECH-02-p0104",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 104,
+      "printed_page": "200",
+      "locator": "Table 7.8 row 3, sector label",
+      "scan_path": "batch/300dpi/TECH-02-p0104/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เหมืองแร่และการแปรรูปเนื้อสัตว์",
+      "english_gloss": "Mining and meat processing (sector label in the Bangkok-versus-Thailand GRP table).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "label_error"
+      ],
+      "ocr_note": "OCR matches the printed label.",
+      "finding": "In the standard industrial classification, mining forms its own section, 'Mining and quarrying' (ISIC Section B); meat processing belongs to manufacturing (Section C), which the table lists separately as อุตสาหกรรม. The row's figures (Bangkok 0, Thailand 366,608 million baht) are consistent with mining, not meat processing. The label should read mining and quarrying.",
+      "suggested_thai": "เหมืองแร่และเหมืองหิน",
+      "uncertainty": "medium",
+      "evidence": [
+        {
+          "title": "International Standard Industrial Classification (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/International_Standard_Industrial_Classification",
+          "locator": "Section B 'Mining and quarrying'; Section C 'Manufacturing'",
+          "support": "Mining and quarrying is a separate section from manufacturing."
+        }
+      ]
+    }
+  ]
+}

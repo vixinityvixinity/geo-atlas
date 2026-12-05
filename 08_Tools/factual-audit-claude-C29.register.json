@@ -1,0 +1,647 @@
+{
+  "title": "Claude Fact Audit register, batch C29",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C29",
+    "reader_output_sha256": "829d7455c57c0c79bd956fb92287c23933bbcc74ca78f1c18eb0d3a8c5607a39",
+    "pages": [
+      "TECH-01-p0074",
+      "TECH-01-p0080",
+      "TECH-01-p0081",
+      "TECH-01-p0082",
+      "TECH-01-p0083",
+      "TECH-01-p0085",
+      "TECH-01-p0086",
+      "TECH-01-p0088",
+      "TECH-01-p0089",
+      "TECH-01-p0091",
+      "TECH-01-p0092",
+      "TECH-01-p0093",
+      "TECH-01-p0094",
+      "TECH-01-p0098",
+      "TECH-01-p0099",
+      "TECH-01-p0100",
+      "TECH-01-p0101",
+      "TECH-01-p0102",
+      "TECH-01-p0103",
+      "TECH-01-p0104"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "TECH-01-p0082-c01",
+      "subject": "Remote sensing history",
+      "page_id": "TECH-01-p0082",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 82,
+      "printed_page": "70",
+      "locator": "section 2.1, lines 54-55",
+      "scan_path": "batch/300dpi/TECH-01-p0082/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "จนกระทั่ง ค.ศ. 1858 ได้มีการถ่ายรูปจากทางอากาศครั้งแรกบนบอลลูนที่กรุงปารีส ประเทศฝรั่งเศส",
+      "english_gloss": "Until in 1858 the first aerial photograph was taken from a balloon at Paris, France.",
+      "verdict": "supported",
+      "issue_types": [],
+      "ocr_note": "",
+      "finding": "Nadar photographed Paris from a balloon in 1858, generally cited as the first aerial photograph. Those images are lost; the earliest surviving aerial photograph is of Boston, 1860.",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Aerial photography (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Aerial_photography",
+          "locator": "History: Nadar 1858 Paris balloon; earliest surviving is Boston 1860",
+          "support": "Confirms Nadar 1858 Paris balloon photography"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0083-c01",
+      "subject": "Remote sensing",
+      "page_id": "TECH-01-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "locator": "section 3.1, lines 17-19",
+      "scan_path": "batch/300dpi/TECH-01-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การรับรู้จากระยะไกลในระบบนี้มีข้อจำกัด กล่าวคือ จะรับและบันทึกข้อมูลได้ในช่วงเวลากลางวันเท่านั้น และไม่สามารถรับข้อมูลได้ในเวลากลางคืนหรือเมื่อสภาพอากาศไม่เหมาะสม เช่น เมื่อมีเมฆ หมอก หรือฝน",
+      "english_gloss": "Passive remote sensing can only record in daytime and cannot at night or in cloud, fog or rain.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "True for reflected-sunlight (optical) sensors, but passive sensors also include thermal infrared and passive microwave radiometers that measure emitted energy and do not depend on sunlight, so they record at night (e.g. AVHRR thermal channels at ~11 and 12 um measure emitted thermal radiation). Passive microwave also sees through cloud.",
+      "suggested_thai": "การรับรู้จากระยะไกลแบบพาสซีฟที่อาศัยแสงอาทิตย์สะท้อน (เช่น ช่วงคลื่นตามองเห็น) บันทึกได้เฉพาะเวลากลางวัน แต่เครื่องรับรู้ความร้อนและไมโครเวฟแบบพาสซีฟบันทึกพลังงานที่วัตถุแผ่ออกมาจึงใช้ได้ในเวลากลางคืนด้วย",
+      "uncertainty": "medium: the opened page only states that the thermal channels measure emitted radiation; the night-time inference is physical, not quoted.",
+      "evidence": [
+        {
+          "title": "Advanced very-high-resolution radiometer (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Advanced_very-high-resolution_radiometer",
+          "locator": "Channels: two thermal channels around 11 and 12 micrometres measure thermal radiation emitted by the planet",
+          "support": "Passive thermal channels measure emission, independent of sunlight"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0083-c02",
+      "subject": "Remote sensing",
+      "page_id": "TECH-01-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "locator": "section 3.2, lines 28-29",
+      "scan_path": "batch/300dpi/TECH-01-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในระบบนี้จะสามารถรับและบันทึกข้อมูล โดยไม่มีข้อจำกัดด้านสภาพเวลาและอากาศ กล่าวคือ สามารถรับส่งสัญญาณได้ทั้งเวลากลางวันและกลางคืน ตลอดจนสามารถทะลุทะลวงได้ทุกสภาพอากาศ",
+      "english_gloss": "Active systems have no time or weather limits: day and night, penetrating all weather.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Radar and SAR supply their own illumination so work day and night and largely see through cloud, but 'every weather condition' is overstated (heavy rain affects short-wavelength radar; lidar is blocked by cloud). The cited source only supports 'irrespective of weather' for radar generally.",
+      "suggested_thai": "ระบบเรดาร์ทำงานได้ทั้งกลางวันและกลางคืน และคลื่นไมโครเวฟทะลุเมฆได้ในสภาพอากาศส่วนใหญ่",
+      "uncertainty": "medium",
+      "evidence": [
+        {
+          "title": "Synthetic-aperture radar (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Synthetic-aperture_radar",
+          "locator": "Intro: imaging during day or night, irrespective of weather; strongly penetrate many atmospheric phenomena",
+          "support": "Radar works day/night and through many weather conditions"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0083-c03",
+      "subject": "Remote sensing",
+      "page_id": "TECH-01-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "locator": "section 3.2, lines 29-30",
+      "scan_path": "batch/300dpi/TECH-01-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "และสามารถลงสู่ใต้พื้นดินได้ลึกประมาณ 3-5 เมตร (ภาพที่ 3.2 b)",
+      "english_gloss": "and can penetrate underground to about 3-5 m.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Only long-wavelength radar (e.g. L-band, 24 cm) over very dry sand penetrates meters: lab estimate at least 5 m, field confirmation 1 m in sand sheet and 2+ m in dunes. Not a general property of active remote sensing; moisture and wavelength control depth.",
+      "suggested_thai": "และคลื่นเรดาร์ความยาวคลื่นยาวสามารถทะลุลงใต้ผิวทรายแห้งได้ลึกประมาณ 1-5 เมตร",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Subsurface valleys and geoarcheology of the eastern Sahara revealed by shuttle radar (USGS)",
+          "url": "https://www.usgs.gov/publications/subsurface-valleys-and-geoarcheology-eastern-sahara-revealed-shuttle-radar",
+          "locator": "Abstract: at least 5 m calculated; field 1 m sand sheet, 2+ m dunes; depends on wavelength and moisture",
+          "support": "Penetration limited to dry sand and long wavelength"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0091-c01",
+      "subject": "Remote sensing",
+      "page_id": "TECH-01-p0091",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "locator": "section 5, lines 35-37",
+      "scan_path": "batch/300dpi/TECH-01-p0091/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ปัจจุบันมีดาวเทียมจำนวนมากที่โคจรอยู่ในบรรยากาศ สามารถแบ่งประเภทของดาวเทียมได้หลายวิธี เช่น การแบ่งตามการใช้ประโยชน์ และวงโคจรดาวเทียม",
+      "english_gloss": "Many satellites currently orbit in the atmosphere and can be classified in several ways.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Satellites orbit in space; orbits must be high enough to avoid decay from atmospheric drag. The sentence misleads if read literally as 'in the atmosphere' (even LEO lies in the thin exosphere/space). 'Around Earth' or 'in orbit' is accurate.",
+      "suggested_thai": "ปัจจุบันมีดาวเทียมจำนวนมากที่โคจรรอบโลกอยู่ในอวกาศ",
+      "uncertainty": "medium: wording issue; opened page gives drag rationale, not an explicit 'in space' definition.",
+      "evidence": [
+        {
+          "title": "Satellite (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Satellite",
+          "locator": "Intro: orbit high enough to avoid orbital decay due to drag in the presence of an atmosphere",
+          "support": "Satellites occupy orbits above the atmosphere's drag"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0091-c02",
+      "subject": "Remote sensing",
+      "page_id": "TECH-01-p0091",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "locator": "section 5.1.1, lines 49-50",
+      "scan_path": "batch/300dpi/TECH-01-p0091/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ตัวอย่างของดาวเทียมประเภทนี้ เช่น ดาวเทียมเอคโค 1 (Echo 1) ดาวเทียมอินเทลแซต 8 (Intelsat 8) และดาวเทียมไทยคม (Thaicom)",
+      "english_gloss": "Examples of this type: Echo 1, Intelsat 8 and Thaicom (active repeater communication satellites).",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Echo 1 (launched 12 Aug 1960) was a passive metalised balloon that reflected microwave signals; it functioned as a reflector, not a transceiver, so it does not receive, amplify and retransmit as the preceding description requires.",
+      "suggested_thai": "ตัวอย่างเช่น ดาวเทียมอินเทลแซต 8 (Intelsat 8) และดาวเทียมไทยคม (Thaicom) ส่วนดาวเทียมเอคโค 1 (Echo 1) เป็นดาวเทียมสะท้อนสัญญาณแบบพาสซีฟ",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Echo satellite (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Echo_satellite",
+          "locator": "Intro: passive reflector balloon, not a transceiver; launched 12 Aug 1960",
+          "support": "Echo 1 was passive"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0092-c01",
+      "subject": "Astronomy / space",
+      "page_id": "TECH-01-p0092",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 92,
+      "printed_page": "80",
+      "locator": "section 5.1.5, lines 3-5",
+      "scan_path": "batch/300dpi/TECH-01-p0092/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เป็นดาวเทียมที่ใช้ในการสังเกตดาวเคราะห์ กาแล็กซี และเทหวัตถุอื่นๆ ในอวกาศ เช่น ดาวเทียมโรแซต (ROSAT) ของศูนย์การบินอวกาศก็อดดาร์ด นาซา (NASA Goddard Space Flight Center)",
+      "english_gloss": "Astronomical satellites observe planets, galaxies and other bodies, e.g. ROSAT of NASA Goddard Space Flight Center.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "Printed passage begins mid-sentence after 5.1.5 heading (heading text omitted).",
+      "finding": "ROSAT was a joint German-US-British X-ray observatory led by DLR (Germany), with NASA a co-operator providing the High Resolution Imager; it launched 1 June 1990 and was switched off 12 Feb 1999. Attributing it to NASA Goddard alone is misleading.",
+      "suggested_thai": "ดาวเทียมโรแซต (ROSAT) ซึ่งเป็นโครงการร่วมของเยอรมนี สหรัฐอเมริกา และสหราชอาณาจักร นำโดยศูนย์การบินอวกาศเยอรมัน (DLR) โดยมีนาซาร่วมดำเนินงาน",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "ROSAT (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/ROSAT",
+          "locator": "Intro and Mission: DLR-led, NASA co-operator, launched 1 June 1990",
+          "support": "Joint German-US-UK mission"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0092-c02",
+      "subject": "Orbital mechanics",
+      "page_id": "TECH-01-p0092",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 92,
+      "printed_page": "80",
+      "locator": "section 5.2.1, lines 17-19",
+      "scan_path": "batch/300dpi/TECH-01-p0092/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "วงโคจรสัมพันธ์กับโลก (geosynchronous orbit) เป็นวงโคจรในแนวระนาบ กล่าวคือ มีมุมเอียงของวงโคจร (i) เท่ากับศูนย์ มีลักษณะของการโคจรเป็นวงกลม โดยโคจรอยู่ในระนาบเดียวกับเส้นศูนย์สูตร ที่ระดับความสูง 35,800 (≈36,000) กิโลเมตรจากพื้นโลก",
+      "english_gloss": "A geosynchronous orbit is planar, inclination zero, circular, in the equatorial plane at about 35,800 km.",
+      "verdict": "correct",
+      "issue_types": [
+        "terminology"
+      ],
+      "ocr_note": "",
+      "finding": "Zero inclination, circular and equatorial describe the geostationary orbit, a special case. A geosynchronous orbit only needs a sidereal-day period and can have any inclination (e.g. Tundra about 63.4 deg). Altitude of about 35,786 km for the circular case is right.",
+      "suggested_thai": "วงโคจรสัมพันธ์กับโลก (geosynchronous orbit) คือวงโคจรที่มีคาบเท่ากับการหมุนรอบตัวเองของโลก ส่วนวงโคจรค้างฟ้า (geostationary) เป็นกรณีพิเศษที่มีมุมเอียงเป็นศูนย์ วงกลม ในระนาบศูนย์สูตร ที่ความสูงประมาณ 35,786 กิโลเมตร",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Geosynchronous orbit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Geosynchronous_orbit",
+          "locator": "Intro: any inclination; geostationary is zero-inclination circular special case; 35,786 km",
+          "support": "Distinguishes GSO from GEO"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0092-c03",
+      "subject": "Orbital mechanics",
+      "page_id": "TECH-01-p0092",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 92,
+      "printed_page": "80",
+      "locator": "section 5.2.1, lines 19-20",
+      "scan_path": "batch/300dpi/TECH-01-p0092/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ความเร็วของการเคลื่อนที่ของดาวเทียมประเภทนี้จะมีความเร็วเท่ากับความเร็วที่โลกหมุนรอบตัวเอง คือ ใช้เวลาในการโคจร 24 ชั่วโมงต่อรอบ (หรือ 86164.1 วินาทีต่อรอบ)",
+      "english_gloss": "Speed equals Earth's rotation: period 24 h (or 86164.1 s) per orbit.",
+      "verdict": "qualify",
+      "issue_types": [
+        "internal inconsistency"
+      ],
+      "ocr_note": "",
+      "finding": "The period equals one sidereal day, 23 h 56 min 4 s (86,164 s), not 24 h (86,400 s); the two printed values disagree. It is the angular rate, not linear speed, that matches Earth's rotation.",
+      "suggested_thai": "ใช้เวลาในการโคจรประมาณ 23 ชั่วโมง 56 นาที 4 วินาทีต่อรอบ (86164.1 วินาที)",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Geosynchronous orbit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Geosynchronous_orbit",
+          "locator": "Intro: period one sidereal day, 23 h 56 min 4 s (86,164 s)",
+          "support": "Sidereal-day period"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0093-c01",
+      "subject": "Orbital mechanics",
+      "page_id": "TECH-01-p0093",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "locator": "section 5.2.2 a, lines 9-11",
+      "scan_path": "batch/300dpi/TECH-01-p0093/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เคลื่อนที่ด้วยความเร็ว 28,000 กิโลเมตรต่อชั่วโมง ใช้เวลาในการโคจรเพียง 90 รอบต่อวินาที",
+      "english_gloss": "Moves at 28,000 km/h, orbiting in only 90 revolutions per second.",
+      "verdict": "correct",
+      "issue_types": [
+        "unit error"
+      ],
+      "ocr_note": "Printed as 'รอบต่อวินาที' (not an OCR error).",
+      "finding": "A polar sun-synchronous satellite at 700-800 km has a period of about 100 minutes (about 14 orbits per day); '90 revolutions per second' is impossible and should read about 90-100 minutes per revolution. Thaichote (825 km) has a 101.4 min period.",
+      "suggested_thai": "ใช้เวลาในการโคจรประมาณ 90-100 นาทีต่อรอบ",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Polar orbit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Polar_orbit",
+          "locator": "Sun-synchronous: altitudes 700-800 km give period of about 100 minutes",
+          "support": "Period about 100 min"
+        },
+        {
+          "title": "THEOS (Thaichote) (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thaichote",
+          "locator": "Orbit: 825 km, 101.4 minute period",
+          "support": "Example period"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0093-c02",
+      "subject": "Orbital mechanics",
+      "page_id": "TECH-01-p0093",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "locator": "section 5.2.2 b, lines 13-14",
+      "scan_path": "batch/300dpi/TECH-01-p0093/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ตัวอย่างของดาวเทียมในวงโคจรนี้ เช่น ดาวเทียมสำรวจทรัพยากรธรรมชาติ และดาวเทียม NAVSTAR ในระบบ GPS",
+      "english_gloss": "Examples of satellites in this orbit: earth-resource satellites and NAVSTAR in GPS.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "The inclined orbit is listed as a sub-type of sun-synchronous orbit, but GPS satellites are in medium Earth orbit at about 20,200 km with 55 deg inclination, which is not sun-synchronous (that needs about 98 deg near-polar retrograde, roughly 8 deg from the pole).",
+      "suggested_thai": "ตัวอย่างของดาวเทียมในวงโคจรเอียงทั่วไป เช่น ดาวเทียม NAVSTAR ในระบบ GPS (ซึ่งไม่ใช่วงโคจรสัมพันธ์กับดวงอาทิตย์)",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Global Positioning System (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+          "locator": "Orbit: MEO about 20,200 km, inclination about 55 deg",
+          "support": "GPS orbit not sun-synchronous"
+        },
+        {
+          "title": "Polar orbit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Polar_orbit",
+          "locator": "Sun-synchronous: inclination about 8 deg from the pole",
+          "support": "Sun-sync geometry"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0093-c03",
+      "subject": "Orbital mechanics",
+      "page_id": "TECH-01-p0093",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 93,
+      "printed_page": "81",
+      "locator": "info box, lines 29-30",
+      "scan_path": "batch/300dpi/TECH-01-p0093/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "วงโคจรค้างฟ้า (geo-stationary orbit [GEO]) เป็นวงโคจรที่ดาวเทียมอยู่ที่ระดับความสูงประมาณ 40,000 กิโลเมตรเหนือผิวโลก",
+      "english_gloss": "Geostationary orbit is at about 40,000 km above Earth.",
+      "verdict": "correct",
+      "issue_types": [
+        "numeric"
+      ],
+      "ocr_note": "",
+      "finding": "Geostationary altitude is about 35,786 km above the surface (the page's own figure shows 35,838 km and p0092 gives 35,800); 40,000 km is inconsistent with both.",
+      "suggested_thai": "ที่ระดับความสูงประมาณ 35,800 กิโลเมตรเหนือผิวโลก",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Geosynchronous orbit (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Geosynchronous_orbit",
+          "locator": "Intro: circular GSO/GEO altitude about 35,786 km",
+          "support": "35,786 km"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0094-c01",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0094",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 94,
+      "printed_page": "82",
+      "locator": "Table 3.2, row launch year",
+      "scan_path": "batch/300dpi/TECH-01-p0094/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ปีที่เริ่มปฏิบัติการ 2542 2540, 2544 2550, 2551 2551",
+      "english_gloss": "Operation start year (B.E.): IKONOS 2542; QuickBird 2540, 2544; WorldView 2550, 2551; GeoEye 2551.",
+      "verdict": "qualify",
+      "issue_types": [
+        "incomplete"
+      ],
+      "ocr_note": "",
+      "finding": "WorldView column lists three altitudes (496/770/617, i.e. WV-1/2/3) but only two years: WV-1 2007 (B.E. 2550), WV-2 2009 (2552), WV-3 launched 13 Aug 2014 (2557); 2551 does not match any WorldView launch. QuickBird launched 18 Oct 2001 (2544); 2540 is not a QuickBird launch.",
+      "suggested_thai": "ปีที่เริ่มปฏิบัติการ 2542 2544 2550, 2552, 2557 2551",
+      "uncertainty": "medium: GeoEye and IKONOS years not checked.",
+      "evidence": [
+        {
+          "title": "WorldView-3 (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/WorldView-3",
+          "locator": "Launch 13 Aug 2014; WorldView-1 2007, WorldView-2 2009",
+          "support": "WorldView launch years"
+        },
+        {
+          "title": "QuickBird (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/QuickBird",
+          "locator": "Launch 18 Oct 2001",
+          "support": "QuickBird launch"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0094-c02",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0094",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 94,
+      "printed_page": "82",
+      "locator": "Table 3.2, row altitude",
+      "scan_path": "batch/300dpi/TECH-01-p0094/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ระดับความสูง (กม.) 681 600 496/ 770/ 617 684",
+      "english_gloss": "Altitude (km): IKONOS 681; QuickBird 600; WorldView 496/770/617; GeoEye 684.",
+      "verdict": "qualify",
+      "issue_types": [
+        "numeric"
+      ],
+      "ocr_note": "",
+      "finding": "QuickBird orbited at about 450 km (raised to about 482 km in 2011), not 600 km.",
+      "suggested_thai": "ระดับความสูง (กม.) 681 450 496/ 770/ 617 684",
+      "uncertainty": "low for QuickBird; other altitudes not checked.",
+      "evidence": [
+        {
+          "title": "QuickBird (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/QuickBird",
+          "locator": "Orbit: about 450 km, raised to 482 km in 2011",
+          "support": "QuickBird altitude"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0098-c01",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0098",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 98,
+      "printed_page": "86",
+      "locator": "info box, lines 4-5",
+      "scan_path": "batch/300dpi/TECH-01-p0098/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดาวเทียม RADARSAT 1 และ 2 เป็นดาวเทียมเรดาร์เชิงพาณิชย์รุ่นใหม่ของประเทศแคนาดา ที่ทำการบันทึกข้อมูลในช่วงคลื่นไมโครเวฟ",
+      "english_gloss": "RADARSAT 1 and 2 are the new Canadian commercial radar satellites recording microwaves.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "",
+      "finding": "RADARSAT-1 (launched 4 Nov 1995) was declared no longer operational by the Canadian Space Agency after a technical failure on 29 March 2013, so it is not a current 'new' satellite.",
+      "suggested_thai": "ดาวเทียม RADARSAT-1 (ปล่อย พ.ศ. 2538 ยุติการปฏิบัติงาน พ.ศ. 2556) และ RADARSAT-2 เป็นดาวเทียมเรดาร์ของประเทศแคนาดา",
+      "uncertainty": "low for RADARSAT-1; RADARSAT-2 status not checked.",
+      "evidence": [
+        {
+          "title": "RADARSAT-1 (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RADARSAT-1",
+          "locator": "Launch 4 Nov 1995; ended 29 March 2013",
+          "support": "RADARSAT-1 ended 2013"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0098-c02",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0098",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 98,
+      "printed_page": "86",
+      "locator": "info box, line 6",
+      "scan_path": "batch/300dpi/TECH-01-p0098/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดาวเทียมนี้มีวงโคจรสัมพันธ์กับดวงอาทิตย์ โคจรบันทึกภาพซ้ำที่เดิมทุกๆ 24 วัน",
+      "english_gloss": "The satellite is sun-synchronous and repeats the same ground area every 24 days.",
+      "verdict": "supported",
+      "issue_types": [],
+      "ocr_note": "",
+      "finding": "RADARSAT-1 orbit repeat cycle is 24 days.",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "RADARSAT-1 (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/RADARSAT-1",
+          "locator": "Orbit: path repeated every 24 days",
+          "support": "24-day repeat"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0099-c01",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0099",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 99,
+      "printed_page": "87",
+      "locator": "final paragraph, lines 100-102",
+      "scan_path": "batch/300dpi/TECH-01-p0099/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดาวเทียม Landsat 8 ครอบคลุมพื้นที่ 185x185 ตารางกิโลเมตร หรือ 34,225 ตารางกิโลเมตร",
+      "english_gloss": "Landsat 8 covers 185x185 km, i.e. 34,225 km2.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "185 km is the nominal swath width; the nominal scene is about 170 km N-S by 183 km E-W (reused finding).",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "USGS, Landsat 8",
+          "url": "https://www.usgs.gov/landsat-missions/landsat-8",
+          "locator": "Orbital facts",
+          "support": "Reports 185 km swath width."
+        },
+        {
+          "title": "USGS, Landsat band designations",
+          "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites",
+          "locator": "Landsat 8–9 scene dimensions",
+          "support": "Gives approximately 170 × 183 km."
+        }
+      ],
+      "reused_from": "TECH-01-p0096-c02"
+    },
+    {
+      "claim_id": "TECH-01-p0099-c02",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0099",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 99,
+      "printed_page": "87",
+      "locator": "final paragraph, lines 102-105",
+      "scan_path": "batch/300dpi/TECH-01-p0099/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนข้อมูลจากดาวเทียมไทยโชต ในระบบหลายช่วงคลื่น หนึ่งระวางครอบคลุมพื้นที่ 90x90 ตารางกิโลเมตรหรือ 8,100 ตารางกิโลเมตร",
+      "english_gloss": "Thaichote multispectral: one scene covers 90x90 km = 8,100 km2.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverified"
+      ],
+      "ocr_note": "",
+      "finding": "The opened THEOS/Thaichote page gave orbit and launch details but not the multispectral swath; no opened source confirmed 90 km.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-01-p0100-c01",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "locator": "section 6.3, lines 6-8",
+      "scan_path": "batch/300dpi/TECH-01-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดาวเทียม Landsat 7 ETM+ มีการบันทึกข้อมูลแยกเป็นช่วงคลื่นต่างๆ 8 ช่วงคลื่น ในขณะที่ดาวเทียม Landsat 8 LDCM มีการบันทึกข้อมูลจำนวน 11 ช่วงคลื่น",
+      "english_gloss": "Landsat 7 ETM+ records 8 bands, Landsat 8 LDCM records 11 bands.",
+      "verdict": "supported",
+      "issue_types": [],
+      "ocr_note": "",
+      "finding": "USGS lists 8 bands for Landsat 7 ETM+ and 11 for Landsat 8 (OLI 9 + TIRS 2).",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "USGS: band designations for Landsat satellites",
+          "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites",
+          "locator": "Landsat 7 ETM+ 8 bands; Landsat 8 OLI/TIRS 11 bands",
+          "support": "Band counts"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0100-c02",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 100,
+      "printed_page": "88",
+      "locator": "section 6.4, lines 31-33",
+      "scan_path": "batch/300dpi/TECH-01-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เช่น ดาวเทียม Landsat กลับมาบันทึกข้อมูลที่บริเวณเดิมทุกๆ 16 วัน ดาวเทียม SPOT สามารถบันทึกภาพซ้ำในพื้นที่เดิมทุกๆ 26 วัน",
+      "english_gloss": "Landsat revisits every 16 days; SPOT every 26 days.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Landsat 8 and 9 each repeat every 16 days but are offset, giving 8 days combined (reused finding); SPOT 26-day cycle not separately verified.",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "USGS, Landsat acquisition schedules",
+          "url": "https://www.usgs.gov/faqs/what-are-acquisition-schedules-landsat-satellites",
+          "locator": "Landsats 8 and 9 repeat and offset",
+          "support": "Confirms 16 days per satellite and the eight-day offset."
+        }
+      ],
+      "reused_from": "TECH-01-p0096-c01"
+    }
+  ]
+}

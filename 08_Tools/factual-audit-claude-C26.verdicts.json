@@ -1,0 +1,50 @@
+[
+  {
+    "claim_id": "TECH-01-p0003-c01",
+    "claim_sha256": "a6c7a9725664c50f8c4781a9aa4d04f4b2778db0de6b1beb9353e017aafd306c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The book hedges ('may be said'), and the Enlightenment period did make geography a university subject, but modern academic geography is most often dated to Humboldt and Ritter, who are credited with establishing it as an independent scientific discipline, with Ritter's chair and main work falling in the 19th century.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Carl_Ritter",
+        "locator": "Lead paragraph",
+        "title": "Carl Ritter - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, ambiguous. Finding: The book hedges ('may be said'), and the Enlightenment period did make geography a university subject, but modern academic geography is most often dated to Humboldt and Ritter, who are credited with establishing it as an independent scientific discipline, with Ritter's chair and main work falling in the 19th century. Uncertainty: Periodisation is a matter of convention; the Ritter page does not itself name a century. Reference date: 2026-12. Qualification: Dating of 'modern geography' varies between the late 18th and 19th centuries. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0013-c01",
+    "claim_sha256": "0503cf178b41f57931ab4d44bce7b68ad00ebaf1e324a6b7d8e60b3dbba868c0",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "There is no standard numeric boundary for small, medium and large scale. One reference table puts large scale at 1:600,000 and larger, medium at 1:600,000-1:2,000,000 and small below 1:2,000,000, and states its figures are not authoritative. The book's cut-offs are one defensible convention but should be presented as such; the internal ordering (large > medium > small) is correct.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Map_scale",
+        "locator": "Terminology > Large scale, medium scale, small scale",
+        "title": "Map scale - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, oversimplified. Finding: There is no standard numeric boundary for small, medium and large scale. One reference table puts large scale at 1:600,000 and larger, medium at 1:600,000-1:2,000,000 and small below 1:2,000,000, and states its figures are not authoritative. The book's cut-offs are one defensible convention but should be presented as such; the internal ordering (large > medium > small) is correct. Uncertainty: Only one opened source; conventions differ between agencies. Reference date: 2026-12. Qualification: Numeric cut-offs are conventions that differ by author and agency. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0023-c01",
+    "claim_sha256": "bdd2d2032724b171d43717f02c860d9eaaa96912ab96622480c82de48f3bdc8c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "50,000 cm = 500 m = 0.5 km, so the denominator for kilometres must be 100 x 1,000 (cm to km is a factor of 100,000), not 100 x 100. As printed, 50,000/(100 x 100) equals 5 km, which contradicts the next line (0.5 km) and the correct value. The worked answer 1 cm to 0.5 km and the other examples (1:5,000 = 1 cm to 50 m) are right.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Map_scale",
+        "locator": "Lead section, figure caption",
+        "title": "Map scale - Wikipedia"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: calculation. Finding: 50,000 cm = 500 m = 0.5 km, so the denominator for kilometres must be 100 x 1,000 (cm to km is a factor of 100,000), not 100 x 100. As printed, 50,000/(100 x 100) equals 5 km, which contradicts the next line (0.5 km) and the correct value. The worked answer 1 cm to 0.5 km and the other examples (1:5,000 = 1 cm to 50 m) are right. Uncertainty: Low: pure unit arithmetic, cross-checked with a published 1:50,000 example. Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  }
+]

@@ -1,0 +1,87 @@
+[
+  {
+    "claim_id": "TECH-01-p0034-c01",
+    "claim_sha256": "5ac2eaee917867492c3d59b6528f4b8b47b0d919f2eed7592f0691d9ce5b0277",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The figure on the next page (printed p.23) is a map of China with historical earthquakes (e.g. 1556 magnitude 8, 830000 deaths; 1976 7.8, 242800) and the epicentre of 12 May 2008; it is not a map of the 22 May 1960 Chile earthquake. The 1960 event (Valdivia, Chile) killed an estimated 1,886-6,000 people and does not appear on the map. Circles also mark earthquakes by location, not by city.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+        "locator": "Lead/infobox: 22 May 1960, Chile, deaths 1,886-6,000",
+        "title": "1960 Valdivia earthquake (Wikipedia)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+        "locator": "Lead; Damage and casualties",
+        "title": "2008 Sichuan earthquake (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: text_figure_mismatch. Finding: The figure on the next page (printed p.23) is a map of China with historical earthquakes (e.g. 1556 magnitude 8, 830000 deaths; 1976 7.8, 242800) and the epicentre of 12 May 2008; it is not a map of the 22 May 1960 Chile earthquake. The 1960 event (Valdivia, Chile) killed an estimated 1,886-6,000 people and does not appear on the map. Circles also mark earthquakes by location, not by city. Uncertainty: The figure's original data source (Cambers and Sibley 2011) could not be opened; the mismatch is read from the figure crop on printed p.23 and checked against the event pages. Reference date: 2026-12-05. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0035-c01",
+    "claim_sha256": "b7291ae8371d53e264478e3221199a96ad827f48f68df34eb2e9f4f1ea771853",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 2008 earthquake occurred on the Longmenshan thrust fault at the eastern edge of the Tibetan Plateau, a reverse fault on the margin of the Sichuan Basin. This is an intracontinental structure inland of the Indo-Australian/Eurasian collision, driven by India pushing into Eurasia, not a plate boundary itself.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+        "locator": "Geology > Tectonics",
+        "title": "2008 Sichuan earthquake (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: The 2008 earthquake occurred on the Longmenshan thrust fault at the eastern edge of the Tibetan Plateau, a reverse fault on the margin of the Sichuan Basin. This is an intracontinental structure inland of the Indo-Australian/Eurasian collision, driven by India pushing into Eurasia, not a plate boundary itself. Uncertainty: Sources vary on whether to describe the Longmenshan fault as lying 'along the border' of plates; the Wikipedia article attributes this to CEA and also describes the intracontinental thrust setting. Reference date: 2026-12-05. Qualification: Say it lies on the Longmenshan fault at the eastern margin of the Tibetan Plateau, far inland of the plate boundary, where India-Eurasia convergence is accommodated. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0035-c02",
+    "claim_sha256": "49f8616b473adcb214c20987ef9dd034ea0e1d53a11e712ca318a431da0946d7",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 9.5 value is a moment magnitude (Mw), not a Richter scale value; studies place the event at 9.4-9.6 Mw.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+        "locator": "Lead/magnitude",
+        "title": "1960 Valdivia earthquake (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: scale_name. Finding: The 9.5 value is a moment magnitude (Mw), not a Richter scale value; studies place the event at 9.4-9.6 Mw. Uncertainty: none stated Reference date: 2026-12-05. Qualification: Quote as about 9.5 Mw (moment magnitude). Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0049-c01",
+    "claim_sha256": "3042c6da7da90421f398e559954a987004509d87cc217df4a6a2a6f3a99db805",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The standard format is 9 x 9 inches, which is 22.9 x 22.9 cm (about 23 cm), not 24 cm.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/publications/how-obtain-aerial-photographs",
+        "locator": "Description: 'standard 9- by 9-inch photograph'",
+        "title": "How to obtain aerial photographs (USGS)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: unit_conversion. Finding: The standard format is 9 x 9 inches, which is 22.9 x 22.9 cm (about 23 cm), not 24 cm. Uncertainty: USGS page gives only inches; the cm value is a conversion (9 x 2.54 = 22.86). Reference date: 2026-12-05. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0049-c02",
+    "claim_sha256": "bccb1dd0a0d55ad6229d3747ea61cec1a4a6e46229da079128a058756b524d74",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Fiducial marks are camera collimation/index marks that define the photo's principal point and allow measurement; they are not level bubbles (a bubble level is a separate instrument). The alternative name 'เครื่องหมายฟองระดับ' is wrong.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Fiducial_marker",
+        "locator": "Photogrammetry: fiducial marks of a surveying camera define the principal point (collimation)",
+        "title": "Fiducial marker (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: terminology. Finding: Fiducial marks are camera collimation/index marks that define the photo's principal point and allow measurement; they are not level bubbles (a bubble level is a separate instrument). The alternative name 'เครื่องหมายฟองระดับ' is wrong. Uncertainty: The opened source states purpose (principal point/collimation) but not the exact Thai term; no source opened mentions a level bubble. Reference date: 2026-12-05. Original textbook statement kept separately in the claim record."
+  }
+]
