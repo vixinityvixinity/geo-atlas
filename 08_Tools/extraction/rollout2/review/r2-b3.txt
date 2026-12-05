@@ -1,0 +1,79 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE HUM-01-p0031 | image: OUT\work\images\HUM-01-p0031.jpg
+*1 diagram: Fig 1.13 bar chart per 1,000 live births, with under-5 and neonatal target lines. || wording: Under-5 and neonatal mortality rates, 2015 พ Mortality rate, neonatal (per1,000 live births) ท Mortalityrate, under-5(per1,000live births) Under-5 target (25 per 1,000) 90 80 70 60 50 40 30 20 10 0 Neonatal target (12 per 1,000) World South Asia North America Sub-Saharan Africa East Asia & Pacific Europe & Central Asia Middle East & North Africa Latin America &Caribbean ภาพที่ 1.13 อัตราตายต่อการเ
+   visual: {"subject": "Fig 1.13 neonatal and under-5 mortality by world region, 2015", "purpose": "Sub-Saharan Africa then South Asia are highest, exceeding both targets; North America lowest; under-5 bars exceed neonatal.", "concepts": ["TGP-9697c5e041", "TGP-838a34f16e"]}
+*2 fact: Chart target lines: under-5 25 per 1,000; neonatal 12 per 1,000. || wording: Under-5 target (25 per 1,000) Neonatal target (12 per 1,000)
+- term: Newborn deaths per 1,000 live births.
+- term: Deaths of children under five per 1,000 live births.
+- fact: Source claims infant mortality of 3% or more mainly in Africa, then Asia (Afghanistan, Yemen, Pakistan, India, Uzbekistan, Myanmar, Laos), plus Papua New Guinea.
+- definition: Share of newborns who die before reaching one year of age.
+*3 map: Fig 1.14 choropleth with classes 0% to 30% and no data; source UN IGME. || wording: Our World Infant mortalityrate, 2017 The share of newborns who die before reaching one year of age. in Data No data 0% 0.5% 1% 3% 5% 10% 15% 20% 30% Source: UN Inter-agency Group for Child Mortality Estimation (IGME) OurWoridinData.org/child-mortality/ CC BY ภาพที่ 1.14 อัตราตายทารก ค .ศ . 2017 ที่มา: Roser, et. al. (2019)
+   visual: {"subject": "Fig 1.14 infant mortality rate by country, 2017", "purpose": "Darker shades mean higher mortality; highest in sub-Saharan Africa and parts of South and Southwest Asia.", "concepts": ["TGP-41f95c8a8e"]}
+=== PAGE HUM-01-p0032 | image: OUT\work\images\HUM-01-p0032.jpg
+*4 fact: Africa has child mortality of 5% or more, especially Saharan and sub-Saharan countries. || wording: ภาพที 1.15 แสดงอัตราตายเด็กใน ค .ศ. 2017 ซึ่งจะเห็นได้ว่าทวีปแอฟริกามีอัตราตายเด็กสูงกว่า ร้อยละ 5 ขึ้นไป โดยเฉพาะประเทศแถบทะเลทรายสะฮารา และทางตอนใต้ของทะเลทรายสะฮารา ในทวีปเอเชีย
+- fact: Source claims 5-7.5% in Syria, Yemen, Afghanistan, Pakistan, Laos, Papua New Guinea, Solomon Islands.
+- definition: Probability a newborn dies before age five under that period's age-specific rates; share of live births.
+*5 map: Fig 1.15 choropleth with classes 0% to over 30% and no data. || wording: Our World Child mortality rate, 2017 The share ofnewborns who die before reaching the age of five, in Data No data 0% 1% 2.5% 5% 7.5% 10% 20% >30% Source: UN Inter-agency Group for Child Mortality Estimation Note: The child mortality rate expresses the probability of a child born in a specific year or period dying before reaching the age of 5 years, if subject lo age-specific mortality rates of th
+   visual: {"subject": "Fig 1.15 child (under-5) mortality rate by country, 2017", "purpose": "Compare countries by class; Africa holds most high-mortality countries, while developed regions fall in the lowest class.", "concepts": ["TGP-9697c5e041"]}
+- concept: Section topic: how death rates and life expectancy differ among countries by development level.
+- causal: Medicine, sanitation and more food control infectious disease and raise survival, so development-level patterns differ only slightly.
+- term: Longer life expectancy reflects more of the population surviving.
+- fact: Death rates of more and less developed groups differ little; world average 7 per 1,000 (PRB 2020).
+- fact: Male/female years: more developed 77/82, less developed 69/73, least developed 63/67.
+- example: Least developed, mostly African: Central African Republic 51/55; Nigeria and Sierra Leone 54/56 (male/female).
+=== PAGE HUM-01-p0033 | image: OUT\work\images\HUM-01-p0033.jpg
+- concept: Economic and social development changes the causes of illness and death.
+*6 fact: Less developed countries still face infectious diseases (cholera, malaria, diarrhoea) that can be fatal. || wording: เปลี่ยนแปลงไป กลุ่มประเทศพัฒนาน้อยกว่ายังคงมีโรคติดเชื้อเช่น อหิวาตกโรค มาลาเรีย และท้องร่วง ซึ่งอาจ มีอากา ร รุนแรง ถึงขั้นทำให้เสียชีวิตได้ แต่ สาเหตุการตายในกลุ่มประะเทศพัฒนาม า กกว่ามักเป็นโรคเรื้อรัง เช่น โรค
+*7 fact: Deaths there are mostly from chronic diseases: diabetes, blocked blood vessels, heart disease. || wording: มีอากา ร รุนแรง ถึงขั้นทำให้เสียชีวิตได้ แต่ สาเหตุการตายในกลุ่มประะเทศพัฒนาม า กกว่ามักเป็นโรคเรื้อรัง เช่น โรค เบาหวานโรคหลอดเลือดอุดต้น และโรคหัวใจอย่างไรก็ดี ยังพบว่าประเทศกำลังพัฒนาที่มีรายได้ปานกลางค่อนข้าง
+- process: Upper-middle-income developing countries increasingly shift from infectious to chronic illness and death.
+- fact: AIDS, an infectious disease spread worldwide, still causes many deaths.
+*8 causal: Industrial countries with more elderly, due to medicine and living standards, have higher death rates than youthful countries. || wording: ก. โครงสร้างอายุ (age structure) ประเทศอุตสาหกรรมซึ่งเป็นประเทศในกลุ่มพัฒนามากกว่า จะมีสัดส่วนประชากรสูงวัยมากกว่า เนื่องจากการแพทย์เจริญก้าวหน้า มาตรฐานการครองชีพสูง ประชากรอายุยืน อัตราตายจะสูงกว่าในประเทศที่มีสัดส่วนประชากรอายุน้อยเป็นจำนวนมาก เช่น ญี่ปุน ซึ่งเป็นสังคมของผู้สูงอายุ มี
+- example: Japan: 28% over 65, 12% under 15, life expectancy 81/87, death rate 11 per 1,000.
+- example: Sudan: 41% children, 4% elderly, life expectancy 63/67, death rate 7 per 1,000.
+*9 causal: Low-income people usually have higher death rates than higher-income people. || wording: ข. ชนชั้นทางสังคม (social class) ประชากรที่มีรายได้น้อยมักมีอัตราตายสูงกว่าผู้ที่มีรายได้ สูงกว่า นอกจากนี้ ในประเทศที่มีหลายเชื้อชาติ (ต่างสีผิว) อาจพบความแตกต่างของอัตราตายในกลุ่มต่างเชื้อชาติ ซ
+*10 fact: Multiracial countries may show different death rates among racial (skin colour) groups. || wording: สูงกว่า นอกจากนี้ ในประเทศที่มีหลายเชื้อชาติ (ต่างสีผิว) อาจพบความแตกต่างของอัตราตายในกลุ่มต่างเชื้อชาติ ซ กันด้ วย ภาพที่ 1.16 แส ด งให้เห็นว่าประะชาก รผิวดำ ในสหรัฐอเมริกามีอัตร าตายสู งกว่ ากลุ่มเชื้อขาติอื่นสำหรับ
+*11 example: US Black population higher for heart disease and cancer; Asian/Pacific Islanders lower for diabetes, heart disease, cancer. || wording: กันด้ วย ภาพที่ 1.16 แส ด งให้เห็นว่าประะชาก รผิวดำ ในสหรัฐอเมริกามีอัตร าตายสู งกว่ ากลุ่มเชื้อขาติอื่นสำหรับ โรคหัวใจและโรคมะเร็ง ขณะเดียวกันประชากรเชื้อสายเอเชียและ/หรือเชื้อสายประชากรหมู่เกาะในมหาสมุทร แปซิฟิกมีอัตราตายต่ำกว่ากลุ่มเชื้อชาติอื่นสำหรับโรคเบาหวานโรคหัวใจ และโรคมะเร็ง ซ
+*12 diagram: Fig 1.16 per 100,000 for diabetes, heart disease, cancer across five groups. || wording: Age-Adjusted Death Rates per 100,000 for Selected Diseases by Race/Ethnicity, 2017 Diabetes Heart Disease White 18.8 38.7^ Black Hispanic [825.5* 167.3 204.2^ 112.5* 84.3^ Asian/Pacific Islander 16.5^ Islander AIAN 46.1^ A Indicates statistically significantdifferencefrom Whitesat thep<0 05 level Note: AIAN referstoAmerican Indians and Alaska Natives. 149.4^ Cancer 157.9 178.0^ KFF 108.1^ 95.2^ 13
+   visual: {"subject": "Fig 1.16 US age-adjusted death rates per 100,000, 2017 (diabetes/heart/cancer)", "purpose": "White 18.8/167.3/157.9; Black 38.7/204.2/178.0; Hispanic 25.5/112.5/108.1; Asian-Pacific 16.5/84.3/95.2; AIAN 46.1/149.4/130.0.", "concepts": ["TGP-47b7bddb7a", "TGP-58240909d5"]}
+- limitation: Markers show significant difference from Whites (p<0.05); Pacific Islanders not separated from Asians; some data need caution.
+=== PAGE HUM-01-p0035 | image: OUT\work\images\HUM-01-p0035.jpg
+*13 example: Germany natural increase -0.2: birth rate 10, death rate 12 per 1,000 in BE 2563. || wording: นอกจากการเพิ่มประชากรทั้งมากกว่า 0 และเป็น 0 แล้ว บางประเทศยังมีจำนวนประชากรลดลง ฆ ๕ ฆ๓๓ a a |! ae ฆ่ av a a 1 ฆ/ เช่น ประเทศเยอรมนี ซึ่งมีอัตราเพิ่มตามธรรมชาติเท่ากับ -0.2 เนื่องจากมีอัตราเกิดเพียง 10 ต่อประชากร 1 พันคน เ ฒ ฉ๑/ บู ๑7 อ a แต่มีอัตราตายสูงถึง 12 ต่อประชากร 1 พันคนใน พ.ศ. 2563 (Population Reference Bureau, 2020) ภาพที่ ะ
+- fact: Many European countries are declining, especially Eastern: Bulgaria -0.6%, Serbia -0.5%, Hungary -0.4%.
+- example: Austria and Czechia have 0.0 population increase (PRB 2020).
+- example: African populations grow rapidly: Niger 3.8%, Mali 3.6%, Angola 3.5%.
+- definition: Population increase determined by births and deaths; migration flows not counted.
+*14 map: Fig 1.17 choropleth of natural increase, legend -2% to 5% plus no data. || wording: 1.17 แสดงอัตราเพิ่มตามธรรมชาติของประชากรในประเทศต่าง ๆ ใน ค.ศ. 2015 ตั้งแต่ต่ำกว่าร้อยละ 0 ถึงมากกว่า ร้อยละ 4 จะเห็นได้ว่าประเทศในทวีปยุโรปกำลังมีประชากรลดลงหลายประเทศ โดยเฉพาะประเทศในกลุ่มยุโรป Our World (ร้อยละ 3.5) in Data Naturalpopulationgrowth, 2015 Natural population growth is the population increase determined by births and deaths. Migration flows are nottaken into account. This is shown 
+   visual: {"subject": "Fig 1.17 natural population growth by country, 2015", "purpose": "Highest rates cluster in tropical Africa; much of Europe is at or below zero or low.", "concepts": ["TGP-9755c404f0"]}
+*15 model: Population expansion divides into five stages as birth and death rates change over time. || wording: 5. แบบจำลองการเปลี่ยนผ่านทางประชากร (The Demographic Transition Model) ๐ จ ข ๕ นู a น Vv a 1 A ๓ a a แบบจำลองนี้แสดงให้เห็นว่าการขยายตัวของประชากรสามารถแบ่งออกได้เป็น 5 ช่วง เมื่ออัตราเกิดและอัตรา ง่ A 2 a ๑7 1 ฆ่ ตายเปลี่ยนแปลงตามเวลาที่ผ่านไป โดยมีพื้นฐานจากแนวโน้มทางประชากรในอดีตของภูมิภาคยุโรปตะวันตก ช่วงทีมี
+- prerequisite: Based on past population trends of Western Europe.
+*16 causal: Population expands in stages where birth rate exceeds death rate. || wording: ตายเปลี่ยนแปลงตามเวลาที่ผ่านไป โดยมีพื้นฐานจากแนวโน้มทางประชากรในอดีตของภูมิภาคยุโรปตะวันตก ช่วงทีมี ed ๒ง 1 a ๑7 a 1 hd a การขยายตัวของประชากร คือ ช่วงที่อัตราเกิดสูงกว่าอัตราตาย (ภาพที่ 1.18)
+=== PAGE HUM-01-p0036 | image: OUT\work\images\HUM-01-p0036.jpg
+- classification: High birth rate: no family planning, low female status, children wanted as workers for family income.
+- causal: High, fluctuating deaths from disease, malnutrition, famine, war; population fairly stable, sometimes shrinking; pre-industrial Western Europe.
+*17 diagram: Fig 1.18 shows birth rate, death rate and total population across five stages. || wording: 40 Stage 5? Stage 4 Stage 3 Stage 2 Stage 1 High stationary Early expanding Late expanding Low Stationary Declining? Deanh rate Netural 30 inereaese Total Pogulation Nataral 20 decrense 10 ซ่ ๐ ฆ่ 1 ภาพท 1.18 แบบจาลองการเปลี่ยนผ่านทางประชากร ทมา: Grover (2014)
+   visual: {"subject": "Fig 1.18 demographic transition model (axis 0-40)", "purpose": "Death rate falls before birth rate; the gap is natural increase; population rises then levels; stage 5 uncertain, possible natural decrease.", "concepts": ["TGP-39ecd61156"]}
+*18 classification: Modern medicine lowers deaths, especially children's; births stay high; rapid growth; many underdeveloped countries. || wording: ช่วงที่ 2 ประชากรเริ่มขยายตัว (early expanding) ความก้าวหน้าทางการแพทย์สมัยใหม่ทำให้อัตราตายลดลง
+- classification: Birth rate falls rapidly with better economy, higher female status, spreading contraception; growth continues but slows.
+- example: Most developing countries are in this stage.
+*19 classification: Birth and death rates fall to nearly stable low levels; population stable. || wording: ข่วงท 4 ประชากรตำคงที (low stationary) อตราเกิดและอัตราตายลดลงจนเกือบจะคงที่ในระดับต่า ทำให้ 7 1 al ซ่ a a a = ประชากรคงที่ พบในประเทศที่มีเศรษฐกิจดี ประชากรมีการศึกษาสูง การบริการทางแพทย์ดี สัดส่วนของสตรีที่มี
+- fact: Good economy, high education and medical care, more employed women, TFR near 2.0; highly developed countries.
+*20 classification: Birth rate falls below death rate and below replacement fertility, so population declines. || wording: ช่วงที 5 ประชากรลด (declining) อตราเก ดลดลง เนองจากยัตราเกิดตำกว่าอัตราตาย และลดลงตากวาภาวะ เจริญพันธุ์ทดแทน ซึ่งจะมีผลให้ประชากรลดลง นอกจากนี้ประชากรสูงวัยยังมีมากกว่าประชากรวัยเด็กอีกด้วย
+- fact: Elderly population outnumbers children.
+- term: Fertility level below which population will decline.
+=== PAGE HUM-01-p0037 | image: OUT\work\images\HUM-01-p0037.jpg
+*21 case_study: Germany and Sweden have transitions close to stage 5 of the model. || wording: ภาพที่1.19 แสดงการเปลี่ยนผ่านทางประชากรของ 5 ประเทศได้แก่เยอรมนี สวีเดนชิเล มอริเชียส และจีน i 1 เว ๐ , จ่ a ประเทศเยอรมนีและสวีเดนมีการเปลี่ยนผ่านทางประชากรใกล้เคียงกับแบบจำลองในช่วงที 5 (ภาพที 1.18) ประเทศ a ao a i) ๐ al ม ฆ่ va o ๐ | จ่ a a av a
+- case_study: Chile: falling birth rate, low and stable death rate, close to stage 4.
+*22 case_study: Mauritius: falling birth rate, low but rising death rate; may enter stage 5. || wording: ชิเลมีอัตราเกิดลดลง อัตราตายตำและมีแนวโน้มคงที่ ใกล้เคียงกับแบบจำลองในช่วงที 4 ประเทศมอรีเชียสมอัตราเกด ม ๐ a บ =๑@ ๕ ๕ ขย เ a a ๐ | ซ่ 1 ลดลง อัตราตายตำและมีแนวโน้มเพิมขีน ในอนาคตเป็นไปได้ว่ามอริเชียสอาจอยู่ในแบบจำลองช่วงท 5 ส่วนประเทศ
+*23 case_study: China under one-child policy from 1979: falling births, low but rising deaths, close to stage 4. || wording: ลดลง อัตราตายตำและมีแนวโน้มเพิมขีน ในอนาคตเป็นไปได้ว่ามอริเชียสอาจอยู่ในแบบจำลองช่วงท 5 ส่วนประเทศ a va a บ | a aw a ๑7 ๐ เ ฆ ม จีนอยูใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979 ประชากรจีนมีอัตราเกิดลดลงและอัตราตายต่ำแต่มีแนวโน้ม a Xx VY al ฆ/ ๐ 1 ฆ่ เพิ่มขึ้นใกล้เคียงกับแบบจำลองในช่วงที่ 4
+- definition: Transition from high birth and death rates to low birth and death rates.
+*24 diagram: Fig 1.19 time series of birth rate, death rate and total population for five countries. || wording: ภาพที่1.19 แสดงการเปลี่ยนผ่านทางประชากรของ 5 ประเทศได้แก่เยอรมนี สวีเดนชิเล มอริเชียส และจีน Our World The Demographic Transition in 5 Countries in Data The Demographic Transition refers to the transition from high birth & death rates to low birth & death rates. It isshown here for five countriesthatachieved the transition one after theother. Total Population 80 100 Germany Birth Rate 30 20 Death 
+   visual: {"subject": "Fig 1.19 transitions of Germany, Sweden, Chile, Mauritius, China, 1820-2010", "purpose": "Birth and death rates per 1,000 per year against total population in millions; countries achieve transition at different times.", "concepts": ["TGP-39ecd61156", "TGP-6811718eb3", "TGP-47b7bddb7a"]}

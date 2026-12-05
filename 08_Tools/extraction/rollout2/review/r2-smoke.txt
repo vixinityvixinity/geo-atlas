@@ -1,0 +1,80 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE HUM-01-p0019 | image: OUT\work\images\HUM-01-p0019.jpg
+- fact: World has more than 7 billion people and is still growing (source's claim).
+- fact: Countries differ in slow growth, fast growth or decline, and in dense or sparse settlement.
+- fact: Chapter covers growth, births, deaths, demographic transition, pyramids, control programmes, optimum population, theories, migration, ageing.
+- definition: Branch of human geography studying population in areas with related geographic conditions: distribution, migration, density (Royal Society 2014).
+*1 fact: Chapter stresses factors of population growth, world distribution, population change and its consequences. || wording: ถิ่นฐาน ความหนาแน่น" (ราชบัณฑิตยสถาน, 2557: 191) ในบทนี้จะนำเสนอสาระสำคัญของภูมิศาสตร์มนุษย์โดย เน้นปัจจัยที่ เก ี่ยวข้องกับการ เพิ ่มปร ะชา ก ร การกระจายของประชากรโล ก และ ก า ร เปลี ่ยนแป ลงป ร ะ ชากร ตลอดจน ผลที่เกิดขึ้นจากการเปลี ่ย นแปลง นั้น ๆ
+*2 definition: Change in an area's population, increasing, decreasing or constant, due to births, deaths and migration. || wording: 2.การเพิ่มประชากร (populationgrowth) การ เพิ ่มประชากร หม ายถึง กา รที่จำนวนประะชากร ของ พื้นที่ใดพื้นที่ หนึ่ง เช่น ประเทศหรือ ภูมิ ภาคเปลี่ยนแปล ง ไป ทั้งเพิ่มขึ้น ลดล ง หรือคงที่ เนื่องจากการเปลี ่ยนแปลงขอ ง การ เก ิด (birth) การตาย (death) และ การย้ายถิ่น (migration) กา ร เพิ่มปร ะชาก ร แบ่งเป็น 3 ลักษณะ ตามที่ราชบัณฑิตย สถาน (2557: 191-192) อธิบายไว้ ดัดังนี้
+*3 causal: Changes in birth, death and migration cause population numbers to change. || wording: การ เพิ ่มประชากร หม ายถึง กา รที่จำนวนประะชากร ของ พื้นที่ใดพื้นที่ หนึ่ง เช่น ประเทศหรือ ภูมิ ภาคเปลี่ยนแปล ง ไป ทั้งเพิ่มขึ้น ลดล ง หรือคงที่ เนื่องจากการเปลี ่ยนแปลงขอ ง การ เก ิด (birth) การตาย (death) และ การย้ายถิ่น (migration) กา ร เพิ่มปร ะชาก ร แบ่งเป็น 3 ลักษณะ ตามที่ราชบัณฑิตย สถาน (2557: 191-192) อธิบายไว้ ดัดังนี้
+- classification: Growth divides into arithmetic, geometric and exponential forms (Royal Society 2014).
+- definition: Population increases or decreases by a constant number in each time period.
+- example: Village of 500 adding 50 yearly: 550, then 600, 650, 700, 750.
+- definition: Population increases or decreases at a constant rate at the end of each time unit, usually a year.
+- example: Country of 1 million growing 1 percent gains 10,000, reaching 1,010,000 next year.
+=== PAGE HUM-01-p0020 | image: OUT\work\images\HUM-01-p0020.jpg
+- definition: Population increases or decreases continuously over all time at a multiplying rate.
+*4 example: Parents have 4 children, each later has 4 or more, repeating, giving continuous increase. || wording: ทวีคูณ เช่น พ่ อแม ่แต่ ง งาน แล้วมีลูก 4 คน เมื่อล ูกแต่ละคน แต ่งงาน และมีลูกของ ต น เองอีก คนล ะ 4 คนขึ้นไป เมื่อลูก ขอ ง ลู กแต่ง งานและมีลูกค นละ 4 คนอีก จะเรียก ว่าเป็นการเพิ ่ม ป ระชากรแบ บ ชี้กำลัง ซึ่งจะทำให้มีประชากร เพิ่ มขึ้น อย่างต่อเนื่อง
+*5 fact: World population expanded slowly until around 14,000 BC. || wording: ในอดี ต ประชากรโลกขยาย ตัวอย่างข้า ๆ จ น กระทั่งเมื ่อร าว 14,000ปีก่อนคริ สตก า ล จากภาพ ที่ 1.1 จ ะ
+*6 causal: After animal domestication and cultivation about 11,000 BC, population began expanding, with permanent settlement and agrarian urban societies. || wording: ในอดี ต ประชากรโลกขยาย ตัวอย่างข้า ๆ จ น กระทั่งเมื ่อร าว 14,000ปีก่อนคริ สตก า ล จากภาพ ที่ 1.1 จ ะ เห็นได้ว่า หลังจากมนุษย์รู้จักการเลี้ยงสัตว์และเพาะปลูกเมื่อราว 11,000 ปีก่อนคริสุตกาล ประชากรโลกเริ่มขยายตัว ไปตามลำดับ มีมีการตั้งถินฐานถาวรและมีสังคมเมืองที่ทำการเกษตรเป็นหลัก กระทั่งคริสต์ศตวรรษที่ 18 มีการปฏิวัติ
+*7 causal: 18th-century industrial and scientific revolutions led to rapid population expansion, the steep curve at right. || wording: ไปตามลำดับ มีมีการตั้งถินฐานถาวรและมีสังคมเมืองที่ทำการเกษตรเป็นหลัก กระทั่งคริสต์ศตวรรษที่ 18 มีการปฏิวัติ อุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ซึ่งมีผลให้ประชากรขยายตัวไปอย่างรวดเร็ว (แสดงด้วยเส้นกราฟที่สูงชัน ซ - ขึ้นด้านขวามือ ) การขยายตัวของประชากรดังกล่าวเรียกว่า ๒ ๐๒น เลย๐ก explosion หรือการระเบิดของประชากร
+*8 term: Rapid population expansion, attributed to rising birth rate and falling death rate. || wording: population explosion หรือการระเบิดของประชากร
+*9 diagram: World population from 14,000 BC to AD 2000 (Indiana University-Purdue University Indianapolis 2000). || wording: 5.6- 1994 -5.6 3 1975 ----- 4 33 33 = 3 ธี ซี 2- agriculturally beginning of 2 of plants, animals domestication based urban industrial (ธuom9) s[enpเApu! 10 อquทน 11,000 years ago societies revolutions- (suo9) s[enp!A!pน! 0 อqunน 1 scientific 0 B.C. 14,000 12,000 10,000 8,000 6,000 4,000 2,000 A.D.T 1,000 2,000 ภาพที่ 1.1 การขยายตัวของประชากรโลก ตั้งแต่ 14,000 ปีก่อนคริสตกาล ถึง ค.ศ. 2000 ที่มา: I
+   visual: {"subject": "Figure 1.1 world population growth curve", "purpose": "Near-flat curve then steep rise; marks domestication 11,000 years ago, agriculturally based urban societies, industrial and scientific revolutions; 4 billion 1975, 5.6 billion 1994.", "concepts": ["G000039", "TGP-96fdd381bf"]}
+- definition: Time taken for world population to double, shown in Table 1.1.
+*10 table: Year, population, doubling years: 1, 250 million; 1650, 500 million, 1650; 1804, 1 billion, 154; 1927, 2 billion, 123; 1974, 4 billion, 47; 2030, 8 billion, 56 (source's claim). || wording: ระยะเวลาในการเพิ่มประชากรเป็นสองเท่า (doubling time); 1974 4 billion 47
+   visual: {"subject": "Table 1.1 world population doubling times", "purpose": "Compare intervals between successive doublings; the 2030 row is marked as a projection (Bjelland et al. 2013).", "concepts": ["TGP-76eabea940", "G000039"]}
+- limitation: The 56-year estimate assumes both declining and constant fertility; no projection yet for doubling beyond 8 billion.
+=== PAGE HUM-01-p0021 | image: OUT\work\images\HUM-01-p0021.jpg
+- fact: From 250 million in AD 1: 1650 years to 500 million, then 154, 123 and 47 years for successive doublings to 4 billion.
+- causal: Such rapid increase is exponential growth and may cause many problems, especially demand for the four basic necessities.
+*11 fact: Scholars estimate 56 years from 4 to 8 billion, longer, yet resource demand will unavoidably rise (source's claim). || wording: โดยเฉพาะคว ามต้องการปัจจัย 4 แม้นักวิชา การได้ค าดประมาณว่าจะต้องใช้เวลาถึง 56 ปี ใน การ เพิ่ม ประ ชากรโลก จาก 4พันล้า นคน เป็น 8 พันล้านคน ซึ่งเป็นระยะ เวลาที่ยา วนานขึ้น แต่ ความต้อง การทรั พยาก รต่าง ๆ จ ะมีมากขึ้น อย่างหลีกเลี่ยงได้ยาก
+*12 fact: In the past many people died from war, infectious disease and famine. || wording: 3 การกระจายของประชากรโลก (world population distribution) ในอดี ต ประชาก รจำนวนม ากเสียชีวิตด้วยสงคราม โรคติด เชื้อ และทุ พภิกขภัย (famine) หลัง จา กการปฏิวติ
+- causal: Source: after 18th-century revolutions, germs were discovered; disease control, medicine, sanitation and food production improved.
+- causal: These conditions lengthened life and raised infant survival; births far exceeding deaths gave rapid continuous growth.
+- fact: World population rose from 1 billion in 1804 to 7 billion in 2011.
+- fact: Most of the world's population is distributed in Asia (refers to Figure 1.3).
+*13 diagram: Radial chart of world population growth 1790-2050 (Washington State University, N.D.). || wording: 9bn} population annual 100 increase in increases in billions millions* 50 {1bn children 8bn} 2050 1790 1800 2040 1810 2030 1820 7bn} *averaged by decade 2020 1830 2010 per woman 1840 2000 1850 1990 1860 6bn} 1980 1960 1950 5bn} O76 006L OE6L 4bn 3bn} 5 {uqz ภาพที่ 1.2 การขยายตัวของประชากรโลก ค.ศ. 1790-2050 ที่มา: Washington State University (N.D.)
+   visual: {"subject": "Figure 1.2 radial chart of world population growth", "purpose": "Decades 1790-2050 with 1 to 9 billion milestones, population in billions (scale 0-10), decade-averaged annual increase in millions (0-100), children per woman (0-8).", "concepts": ["G000039", "TGP-83081dfa00"]}
+=== PAGE HUM-01-p0022 | image: OUT\work\images\HUM-01-p0022.jpg
+*14 diagram: Figure 1.3 caption gives world population distribution by region 1950-2050; chart is projected to 2100. || wording: Our World World population by region projected to 2100, 1950 to 2100 Projected population to 2100 is based on the UN's medium population scenario. in Data Oceania “— Latin America 10 billion Latin America North America Europe 8 billion Africa 6 billion 4 billion Asia 2 billion 0 1950 1960 1980 2000 2020 2040 2060 2080 2100 Source: HYDE (2016) & UN, WPP (2019) OurWordInData.org/world-population-gro
+   visual: {"subject": "Stacked area chart of world population by region, 1950 to 2100", "purpose": "Total rises from under 3 billion toward about 11 billion; Asia is largest, Africa grows strongly; projection uses UN medium scenario.", "concepts": ["G000039"]}
+*15 map: Figure 1.4 sizes regions by their share of world population (World Mapper 2020). || wording: ภาพที 1.4 แสดงการกระจายของประชากรโลกตามสัดส่วนของประชากรในแต่ละภูมิภาค ซึ่งจะเห็นได้ว่า เอเชีย ใต้ (สีชมพู) และเอเชียตะวันออก (สีชมพูอ่อน) ซึ่งเป็นภูมิภาคที่มีประชากรมากที่สุดในโลก 2 อันดับแรก มีขนาด ใหญ่กว่าภูมิภาคอื่นๆ มาก ในแผนที่นี่ทวีปเอเชียจึงมีขนาดใหญ่ที่สุดในโลก รองลงมา คือ ทวีปแอฟริกา ทวีปที่มี ภาพที่ 1.4 การกระจายของประชากรโลก ค .ศ. 2020 ที่มา: World Mapper (2020)
+   visual: {"subject": "World map distorted so that area reflects each region's population share, 2020", "purpose": "Heavily populated regions, especially South and East Asia, appear greatly enlarged compared with other regions.", "concepts": ["G000039"]}
+*16 fact: South Asia (pink) and East Asia (light pink) are the two most populous world regions, far larger on the map. || wording: ภาพที 1.4 แสดงการกระจายของประชากรโลกตามสัดส่วนของประชากรในแต่ละภูมิภาค ซึ่งจะเห็นได้ว่า เอเชีย ใต้ (สีชมพู) และเอเชียตะวันออก (สีชมพูอ่อน) ซึ่งเป็นภูมิภาคที่มีประชากรมากที่สุดในโลก 2 อันดับแรก มีขนาด ใหญ่กว่าภูมิภาคอื่นๆ มาก ในแผนที่นี่ทวีปเอเชียจึงมีขนาดใหญ่ที่สุดในโลก รองลงมา คือ ทวีปแอฟริกา ทวีปที่มี
+*17 fact: Asia appears largest, then Africa; Australia has fewest people, a sliver southeast of Asia. || wording: ใหญ่กว่าภูมิภาคอื่นๆ มาก ในแผนที่นี่ทวีปเอเชียจึงมีขนาดใหญ่ที่สุดในโลก รองลงมา คือ ทวีปแอฟริกา ทวีปที่มี ประชากรน้อยที่สุด คือ ทวีปออสเตรเลีย ซึ่งปรากฏเป็นเสี้ยวอยู่ทางด้านตะวันออกเฉียงใต้ของทวีปเอเชีย ตารางที่
+=== PAGE HUM-01-p0023 | image: OUT\work\images\HUM-01-p0023.jpg
+*18 table: Table 1.2 ranks the ten most populous countries in 2020 (Population Reference Bureau). || wording: 1 China 1,402.4; 2 India 1,400.1; 3 United States 329.9; 4 Indonesia 271.7; 5 Pakistan 220.9; 6 Brazil 211.8; 7 Nigeria 206.1; 8 Bangladesh 169.8; 9 Russia 146.7; 10 Mexico 127.8 (Population, millions)
+   visual: {"subject": "Table of the top ten countries by population in 2020, in millions", "purpose": "China and India, each about 1,400 million, far exceed third-placed United States at 329.9 million.", "concepts": ["G000039"]}
+- causal: Births and deaths can explain the expansion of population.
+- definition: Births are measured by crude birth rate: babies born in one year per 1,000 people.
+- example: If Thailand's birth rate in B.E. 2563 were 10, there were 10 births per 1,000 Thais that year.
+*19 causal: Birth rate depends on fertility, which can be measured in two ways. || wording: มีทารกเกิด 10 คนสำหรับประชากรไทยทุก ๆ 1 พันคน อัตราเกิดขึ้นกับภาวะเจริญพันธุ์ (fertility) ซึ่งวัดได้ 2วิธี
+*20 definition: Average number of children a woman will have over her whole reproductive period. || wording: อัตราเจริญพันธุ์รวม (total fertility rate [TFR])
+*21 definition: Live births in a year per women of reproductive age 15-49 at mid-year. || wording: อัตราเจริญพันธุ์ทั่วไป (general fertility rate [GFR]) ซึ่งหมายถึง จำนวนทารกที่เกิดมีชีพในปีหนึ่ง
+- distinction: Less developed countries currently show high fertility and birth rates; more developed countries show low ones.
+- classification: Social and cultural factors form one group of influences on fertility.
+- concept: Status of women is a social-cultural factor affecting fertility, assessed using a gender-related index.
+- definition: Indicates gender inequality in life expectancy, education and standard of living.
+- causal: Where women's status is low, with little education or few employed, birth and fertility rates are high.
+- example: Niger had a birth rate of 48 and TFR of 7.1 in 2020.
+- causal: In Singapore, more education raised women's status, they married later, so the birth rate fell.
+- case_study: During rapid 1975-2011 development with women working full time, TFR fell from 2.1 (1976) to 1.20 (2011), 1.16 (2018).
+=== PAGE HUM-01-p0024 | image: OUT\work\images\HUM-01-p0024.jpg
+*22 diagram: Figure 1.5 shows total fertility rate of Singapore women from 1975 to 2011. || wording: Chart: Resident total fertility rate, 1975-2011 2.50 2.00 1.50 1.00 1.20 (2011) 0.50 1975 1980 1985 1990 1995 2000 2005 2010 Source: DOS ภาพที่ 1.5 อัตราเจริญพันธุ์รวมของสตรีสิงคโปร์ระหว่าง ค.ศ. 1975-2011 ที่มา: Singapore Business Review (2012)
+   visual: {"subject": "Line graph of Singapore resident total fertility rate, 1975-2011", "purpose": "Overall decline from just above 2 to 1.20 in 2011, with a temporary rebound in the late 1980s.", "concepts": ["TGP-7f11f59ff3"]}
+*23 causal: Highly educated parents usually have fewer children through family planning knowledge; less educated people often have many. || wording: ข.ระดับการศึกษา (level of education) โดยทั่วไปบิดามารดาที่มีการศึกษาสูงมักมีบุตรน้อย เนื่องจากมีคว ามรู้เรืองก ารวา งแผนค รอบครั ว ประชา กรทีมีโอกาสทางการ ศึกษาน้อย มักมีบุตรจำ นวนมาก โดยทั่วไป
+- example: African women (blue in Figure 1.6) generally have little education and very high fertility; Niger under 2 school years, over 7 children.
+- example: European women (yellow) are highly educated with low fertility; Italy over 10 school years, under 2 children.
+- fact: Women's education level is inversely related to fertility.
+*24 diagram: Figure 1.6 relates women's average schooling to total fertility by country, 1950-2010. || wording: Women's educational attainment vs. fertility, 1950 to 2010 OurWorld Shown on the x-axis is the average number of years of schooling of women in the reproductive age (15 to 49 years). gE Niger Africa ๑ ra พ Asia 7 Europe Mal Democratic Republic of Congo North America 6 Burundi Oceania Afghanistan Uganda South America 5 BeninCote divoire Sudan Togo. TanzaniaZambia Cameroon 1950-- 2010 8 Le 4 ธิ 8 3 
+   visual: {"subject": "Connected scatter chart of women's years of schooling (15-49) against total fertility (births per woman), 1950 to 2010, by country and continent", "purpose": "Countries generally move toward more schooling and fewer births; Niger is circled at high fertility and low schooling, Italy at low fertility and high schooling.", "concepts": ["TGP-388b3d30bb", "TGP-7f11f59ff3"]}

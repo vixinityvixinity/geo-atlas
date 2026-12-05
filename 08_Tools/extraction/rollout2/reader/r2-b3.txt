@@ -1,0 +1,113 @@
+P|HUM-01-p0031|body|13
+I|1|diagram|60-75|-|Under-5 and neonatal mortality rates by region, 2015||Fig 1.13 bar chart per 1,000 live births, with under-5 and neonatal target lines.
+V|1|Fig 1.13 neonatal and under-5 mortality by world region, 2015|Sub-Saharan Africa then South Asia are highest, exceeding both targets; North America lowest; under-5 bars exceed neonatal.|new:under-five-mortality-rate,new:neonatal-mortality-rate
+I|2|fact|62,64|-|Child mortality targets||Chart target lines: under-5 25 per 1,000; neonatal 12 per 1,000.
+I|3|term|61,73|new:neonatal-mortality-rate|neonatal mortality rate|อัตราตายทารกแรกเกิด|Newborn deaths per 1,000 live births.
+I|4|term|61,73|new:under-five-mortality-rate|under-5 mortality rate|อัตราตายของเด็กอายุต่ำกว่า 5 ปี|Deaths of children under five per 1,000 live births.
+I|5|fact|76-79|new:infant-mortality-rate|Distribution of infant mortality, 2017||Source claims infant mortality of 3% or more mainly in Africa, then Asia (Afghanistan, Yemen, Pakistan, India, Uzbekistan, Myanmar, Laos), plus Papua New Guinea.
+A|5|HUM-01-p0031-c01
+I|6|definition|81-82|new:infant-mortality-rate|infant mortality rate|อัตราตายทารก|Share of newborns who die before reaching one year of age.
+I|7|map|80-87|new:infant-mortality-rate|World infant mortality rate map, 2017||Fig 1.14 choropleth with classes 0% to 30% and no data; source UN IGME.
+V|7|Fig 1.14 infant mortality rate by country, 2017|Darker shades mean higher mortality; highest in sub-Saharan Africa and parts of South and Southwest Asia.|new:infant-mortality-rate
+N|new:infant-mortality-rate|3|infant mortality rate|อัตราตายทารก|variable|cat-population|IMR|Distinct mortality measure mapped and compared across regions.
+N|new:under-five-mortality-rate|3|under-5 mortality rate|อัตราตายเด็กอายุต่ำกว่า 5 ปี|variable|cat-population|child mortality rate;อัตราตายเด็ก|Distinct mortality measure with its own targets and world map.
+N|new:neonatal-mortality-rate|3|neonatal mortality rate|อัตราตายทารกแรกเกิด|variable|cat-population||Distinct early-life mortality measure with its own target.
+R|new:neonatal-mortality-rate|contrasts_with|new:under-five-mortality-rate|1,3,4|I
+E|HUM-01-p0031
+P|HUM-01-p0032|body|14
+I|1|fact|91-92|new:under-five-mortality-rate|High child mortality in Africa, 2017||Africa has child mortality of 5% or more, especially Saharan and sub-Saharan countries.
+I|2|fact|92,94-96|new:under-five-mortality-rate|Asian and Oceanian countries with 5-7.5% child mortality||Source claims 5-7.5% in Syria, Yemen, Afghanistan, Pakistan, Laos, Papua New Guinea, Solomon Islands.
+A|2|HUM-01-p0032-c01
+I|3|definition|98-99,103-104|new:under-five-mortality-rate|child mortality rate|อัตราตายเด็ก|Probability a newborn dies before age five under that period's age-specific rates; share of live births.
+I|4|map|97-107|new:under-five-mortality-rate|World child mortality rate map, 2017||Fig 1.15 choropleth with classes 0% to over 30% and no data.
+V|4|Fig 1.15 child (under-5) mortality rate by country, 2017|Compare countries by class; Africa holds most high-mortality countries, while developed regions fall in the lowest class.|new:under-five-mortality-rate
+I|5|concept|108-109|new:mortality-pattern|patterns of mortality|แบบรูปของการตาย|Section topic: how death rates and life expectancy differ among countries by development level.
+I|6|causal|109-112|new:mortality-pattern|Narrowing mortality differences||Medicine, sanitation and more food control infectious disease and raise survival, so development-level patterns differ only slightly.
+I|7|term|112|new:life-expectancy|life expectancy|อายุคาดเฉลี่ย|Longer life expectancy reflects more of the population surviving.
+I|8|fact|113-114|TGP-47b7bddb7a|World average death rate||Death rates of more and less developed groups differ little; world average 7 per 1,000 (PRB 2020).
+I|9|fact|114-116|new:life-expectancy|Life expectancy by development group||Male/female years: more developed 77/82, less developed 69/73, least developed 63/67.
+I|10|example|116-118|new:life-expectancy|Low life expectancy in African countries||Least developed, mostly African: Central African Republic 51/55; Nigeria and Sierra Leone 54/56 (male/female).
+N|new:mortality-pattern|2|patterns of mortality|แบบรูปของการตาย|concept|cat-population|mortality pattern|Organising concept for spatial differences in death rates and causes.
+N|new:life-expectancy|2|life expectancy|อายุคาดเฉลี่ย|variable|cat-population||Key demographic measure contrasted across development groups.
+R|new:life-expectancy|measures|new:mortality-pattern|7,9|I
+R|new:under-five-mortality-rate|measures|new:mortality-pattern|1,5|I
+E|HUM-01-p0032
+P|HUM-01-p0033|body|15
+I|1|concept|121-123|new:cause-of-death|causes of death|สาเหตุการตาย|Economic and social development changes the causes of illness and death.
+I|2|fact|123-124|new:cause-of-death|Infectious diseases in less developed countries||Less developed countries still face infectious diseases (cholera, malaria, diarrhoea) that can be fatal.
+I|3|fact|124-125|new:cause-of-death|Chronic diseases in more developed countries||Deaths there are mostly from chronic diseases: diabetes, blocked blood vessels, heart disease.
+I|4|process|125-126|new:epidemiological-shift|shift from infectious to chronic disease|การเปลี่ยนจากโรคติดเชื้อเป็นโรคเรื้อรัง|Upper-middle-income developing countries increasingly shift from infectious to chronic illness and death.
+I|5|fact|126-127|new:cause-of-death|AIDS mortality||AIDS, an infectious disease spread worldwide, still causes many deaths.
+I|6|causal|129-131|new:age-structure|age structure|โครงสร้างอายุ|Industrial countries with more elderly, due to medicine and living standards, have higher death rates than youthful countries.
+I|7|example|131-133|new:age-structure|Japan as an aged society||Japan: 28% over 65, 12% under 15, life expectancy 81/87, death rate 11 per 1,000.
+I|8|example|133-136|new:age-structure|Sudan as a youthful population||Sudan: 41% children, 4% elderly, life expectancy 63/67, death rate 7 per 1,000.
+X|8|ประเทศซูดานในทวีปแอฟริกา
+I|9|causal|137-138|new:cause-of-death|social class|ชนชั้นทางสังคม|Low-income people usually have higher death rates than higher-income people.
+I|10|fact|138-139|TGP-47b7bddb7a|Death rate differences among racial groups||Multiracial countries may show different death rates among racial (skin colour) groups.
+I|11|example|139-141|TGP-47b7bddb7a|US death rates by race||US Black population higher for heart disease and cancer; Asian/Pacific Islanders lower for diabetes, heart disease, cancer.
+I|12|diagram|142-175|TGP-47b7bddb7a|Age-adjusted death rates by race/ethnicity, US 2017||Fig 1.16 per 100,000 for diabetes, heart disease, cancer across five groups.
+V|12|Fig 1.16 US age-adjusted death rates per 100,000, 2017 (diabetes/heart/cancer)|White 18.8/167.3/157.9; Black 38.7/204.2/178.0; Hispanic 25.5/112.5/108.1; Asian-Pacific 16.5/84.3/95.2; AIAN 46.1/149.4/130.0.|TGP-47b7bddb7a,new:cause-of-death
+I|13|limitation|156-170|-|Notes on race/ethnicity mortality data||Markers show significant difference from Whites (p<0.05); Pacific Islanders not separated from Asians; some data need caution.
+N|new:cause-of-death|2|causes of death|สาเหตุการตาย|concept|cat-population||Explains mortality variation through disease type and social factors.
+N|new:epidemiological-shift|3|shift from infectious to chronic disease|การเปลี่ยนจากโรคติดเชื้อเป็นโรคเรื้อรัง|process|cat-population||Development-linked change in disease and death pattern.
+N|new:age-structure|2|age structure|โครงสร้างอายุ|property|cat-population|population age structure|Population property that explains differences in death rates.
+R|new:age-structure|modulates|TGP-47b7bddb7a|6,7,8|S
+R|new:cause-of-death|depends_on|new:age-structure|1,6|I
+R|new:epidemiological-shift|part_of|new:cause-of-death|4|I
+E|HUM-01-p0033
+P|HUM-01-p0035|body|17
+I|1|example|189-193|TGP-9755c404f0|Germany natural population decrease||Germany natural increase -0.2: birth rate 10, death rate 12 per 1,000 in BE 2563.
+I|2|fact|194-197|TGP-9755c404f0|Population decline in Europe||Many European countries are declining, especially Eastern: Bulgaria -0.6%, Serbia -0.5%, Hungary -0.4%.
+I|3|example|196-197|TGP-9755c404f0|Zero natural increase||Austria and Czechia have 0.0 population increase (PRB 2020).
+I|4|example|197-200|TGP-9755c404f0|Rapid natural increase in Africa||African populations grow rapidly: Niger 3.8%, Mali 3.6%, Angola 3.5%.
+I|5|definition|202-204|TGP-9755c404f0|natural population growth|อัตราเพิ่มตามธรรมชาติ|Population increase determined by births and deaths; migration flows not counted.
+I|6|map|194-195,199-209|TGP-9755c404f0|World natural population growth map, 2015||Fig 1.17 choropleth of natural increase, legend -2% to 5% plus no data.
+V|6|Fig 1.17 natural population growth by country, 2015|Highest rates cluster in tropical Africa; much of Europe is at or below zero or low.|TGP-9755c404f0
+I|7|model|210-214|new:demographic-transition-model|Demographic Transition Model|แบบจำลองการเปลี่ยนผ่านทางประชากร|Population expansion divides into five stages as birth and death rates change over time.
+I|8|prerequisite|214|new:demographic-transition-model|Empirical basis of the model||Based on past population trends of Western Europe.
+I|9|causal|214-216|new:demographic-transition-model|Condition for population expansion||Population expands in stages where birth rate exceeds death rate.
+N|new:demographic-transition-model|2|Demographic Transition Model|แบบจำลองการเปลี่ยนผ่านทางประชากร|model|cat-population|DTM;demographic transition|Core model linking birth and death rates to population change in stages.
+R|new:demographic-transition-model|depends_on|TGP-6811718eb3|7,9|S
+R|new:demographic-transition-model|depends_on|TGP-47b7bddb7a|7,9|S
+E|HUM-01-p0035
+P|HUM-01-p0036|body|18
+I|1|classification|219-221|new:dtm-high-stationary|Stage 1 high stationary|ช่วงที่ 1 ประชากรเพิ่มสูงคงที่|High birth rate: no family planning, low female status, children wanted as workers for family income.
+I|2|causal|220-223|new:dtm-high-stationary|Stage 1 mortality and population size||High, fluctuating deaths from disease, malnutrition, famine, war; population fairly stable, sometimes shrinking; pre-industrial Western Europe.
+I|3|diagram|224-246|new:demographic-transition-model|Demographic transition model diagram||Fig 1.18 shows birth rate, death rate and total population across five stages.
+V|3|Fig 1.18 demographic transition model (axis 0-40)|Death rate falls before birth rate; the gap is natural increase; population rises then levels; stage 5 uncertain, possible natural decrease.|new:demographic-transition-model
+I|4|classification|248-250|new:dtm-early-expanding|Stage 2 early expanding|ช่วงที่ 2 ประชากรเริ่มขยายตัว|Modern medicine lowers deaths, especially children's; births stay high; rapid growth; many underdeveloped countries.
+X|4|ช่วงที่ 2 ประชากรเริ่มขยายตัว (early expanding) ความก้าวหน้าทางการแพทย์สมัยใหม่ทำให้อัตราตายลดลง
+I|5|classification|252-255|new:dtm-late-expanding|Stage 3 late expanding|ช่วงที่ 3 ประชากรขยายตัว|Birth rate falls rapidly with better economy, higher female status, spreading contraception; growth continues but slows.
+I|6|example|255|new:dtm-late-expanding|Countries in stage 3||Most developing countries are in this stage.
+I|7|classification|257-260|new:dtm-low-stationary|Stage 4 low stationary|ช่วงที่ 4 ประชากรต่ำคงที่|Birth and death rates fall to nearly stable low levels; population stable.
+I|8|fact|260-261|new:dtm-low-stationary|Characteristics of stage 4 countries||Good economy, high education and medical care, more employed women, TFR near 2.0; highly developed countries.
+I|9|classification|263-264|new:dtm-declining|Stage 5 declining|ช่วงที่ 5 ประชากรลด|Birth rate falls below death rate and below replacement fertility, so population declines.
+I|10|fact|264|new:dtm-declining|Ageing in stage 5||Elderly population outnumbers children.
+I|11|term|263-264|new:replacement-fertility|replacement fertility|ภาวะเจริญพันธุ์ทดแทน|Fertility level below which population will decline.
+Q|9|Wording says the birth rate decreases because the birth rate is lower than the death rate, which is circular reasoning.
+N|new:dtm-high-stationary|3|high stationary stage|ช่วงประชากรเพิ่มสูงคงที่|phenomenon|cat-population|DTM stage 1|Distinct stage of the demographic transition model.
+N|new:dtm-early-expanding|3|early expanding stage|ช่วงประชากรเริ่มขยายตัว|phenomenon|cat-population|DTM stage 2|Distinct stage of the demographic transition model.
+N|new:dtm-late-expanding|3|late expanding stage|ช่วงประชากรขยายตัว|phenomenon|cat-population|DTM stage 3|Distinct stage of the demographic transition model.
+N|new:dtm-low-stationary|3|low stationary stage|ช่วงประชากรต่ำคงที่|phenomenon|cat-population|DTM stage 4|Distinct stage of the demographic transition model.
+N|new:dtm-declining|3|declining stage|ช่วงประชากรลด|phenomenon|cat-population|DTM stage 5|Distinct stage of the demographic transition model.
+N|new:replacement-fertility|3|replacement fertility|ภาวะเจริญพันธุ์ทดแทน|variable|cat-population|replacement-level fertility|Threshold concept governing long-term population decline.
+R|new:dtm-high-stationary|part_of|new:demographic-transition-model|1,3|S
+R|new:dtm-early-expanding|part_of|new:demographic-transition-model|3,4|S
+R|new:dtm-late-expanding|part_of|new:demographic-transition-model|3,5|S
+R|new:dtm-low-stationary|part_of|new:demographic-transition-model|3,7|S
+R|new:dtm-declining|part_of|new:demographic-transition-model|3,9|S
+R|TGP-7f11f59ff3|associated_with|new:dtm-low-stationary|8|S
+R|new:replacement-fertility|associated_with|new:dtm-declining|9,11|S
+E|HUM-01-p0036
+P|HUM-01-p0037|body|19
+I|1|case_study|269-272|new:demographic-transition-model|Germany and Sweden transitions||Germany and Sweden have transitions close to stage 5 of the model.
+Q|1|Sweden is placed near stage 5 (declining), but Sweden's birth rate exceeded its death rate around 2010, the chart's end year.
+I|2|case_study|272-273|new:dtm-low-stationary|Chile transition||Chile: falling birth rate, low and stable death rate, close to stage 4.
+I|3|case_study|273-275|new:demographic-transition-model|Mauritius transition||Mauritius: falling birth rate, low but rising death rate; may enter stage 5.
+I|4|case_study|275-279|new:dtm-low-stationary|China transition and one-child policy||China under one-child policy from 1979: falling births, low but rising deaths, close to stage 4.
+A|4|HUM-01-p0037-c01
+I|5|definition|280-282|new:demographic-transition-model|demographic transition|การเปลี่ยนผ่านทางประชากร|Transition from high birth and death rates to low birth and death rates.
+I|6|diagram|269,280-315|new:demographic-transition-model|Demographic transition in five countries, 1820-2010||Fig 1.19 time series of birth rate, death rate and total population for five countries.
+V|6|Fig 1.19 transitions of Germany, Sweden, Chile, Mauritius, China, 1820-2010|Birth and death rates per 1,000 per year against total population in millions; countries achieve transition at different times.|new:demographic-transition-model,TGP-6811718eb3,TGP-47b7bddb7a
+R|new:demographic-transition-model|exemplified_by|new:dtm-low-stationary|2,4|I
+E|HUM-01-p0037

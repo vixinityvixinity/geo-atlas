@@ -1,0 +1,357 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+G000039 Population
+TGP-6811718eb3 birth rate / อัตราเกิด
+TGP-47b7bddb7a death rate / อัตราตาย
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-2718be3efb population density / ความหนาแน่นของประชากร
+TGP-20c21f89a9 population pyramid / พีระมิดประชากร
+G000044 Development
+G000047 Migration
+=== PAGE HUM-01-p0019 | image: OUT\work\images\HUM-01-p0019.jpg
+AUDIT HUM-01-p0019-c01 admitted_correction: The world now has more than 7 billion people and is growing all the time. || The statement is literally true (the world exceeded 7 billion in 2011) but understates the present figure. The UN marked the world population reaching 8 billion on 15 November 2022, so for a reader today the current popu
+--- context: end of HUM-01-p0018
+ภูมิศาสตร์ประชากร
+Population Geography
+ฆ2 6
+ดร.มาตรินี รักษ์ตานนท์ชัย
+--- text of HUM-01-p0019
+ภูมิศาสตร์ประชากร
+Population Geography
+ปัจจุบันโลกมีประชากรมากกว่า 7 พันล้านคน และกำลังเพิ่มขึ้นทุกขณะ บางประเทศมีประชากรเพิ่มน้อย ญ 9 ล่รู้ ม
+บางประเทศเพิ่มมาก บางประเทศลดลง เหตุใดจึงเป็นเช่นนั้น?บางประเทศมีประชากรอยู่อาศัยอย่างหนาแน่น a
+บางประเทศมีประชากรเบาบาง เหตุใดความหนาแน่นของประชากรจึงแตกต่างกัน? บทนี้จะกล่าวถึงภูมิศาสตร์
+ประชากร การเพิ่มประชากรโลก การเกิด การตายแบบจำลองการเปลี่ยนผ่านทางประชากร พีระมิดประชากร
+นัยของการเปลี่ยนแปลงประชากรโครงการควบคุมประชากร แนวคิดเรื่องจำนวนประชากรเหมาะที่สุด ทฤษฎี
+ประชากร การย้ายถิ่น และการสูงวัยของประชากร
+1. ความหมายของภูมิศาสตร์ประชากร
+? ภูมิศาสตร์ประชากรเป็ นแขนงหนึ่งของภูมิศาสตร์มนุษย์ ย ท ี่ศึกษาเกี่ยวกับประชากรในพื้นที่ต่าง ๆ โดย
+พิจารณาถึงสภาพภูมิศาสตร์ที่เกี่ยวข้อง หรือมีผลต่อความเป็นอยู่ของประชากรนั้น ๆ เช่น การกระจายตัว การย้าย บ
+ถิ่นฐาน ความหนาแน่น" (ราชบัณฑิตยสถาน, 2557: 191) ในบทนี้จะนำเสนอสาระสำคัญของภูมิศาสตร์มนุษย์โดย
+เน้นปัจจัยที่ เก ี่ยวข้องกับการ เพิ ่มปร ะชา ก ร การกระจายของประชากรโล ก และ ก า ร เปลี ่ยนแป ลงป ร ะ ชากร ตลอดจน
+? ผลที่เกิดขึ้นจากการเปลี ่ย นแปลง นั้น ๆ
+2.การเพิ่มประชากร (populationgrowth)
+? การ เพิ ่มประชากร หม ายถึง กา รที่จำนวนประะชากร ของ พื้นที่ใดพื้นที่ หนึ่ง เช่น ประเทศหรือ ภูมิ ภาคเปลี่ยนแปล ง  ⟨alt: 5⟩
+ไป ทั้งเพิ่มขึ้น ลดล ง หรือคงที่ เนื่องจากการเปลี ่ยนแปลงขอ ง การ เก ิด (birth) การตาย (death) และ การย้ายถิ่น
+(migration) กา ร เพิ่มปร ะชาก ร แบ่งเป็น 3 ลักษณะ ตามที่ราชบัณฑิตย สถาน (2557: 191-192) อธิบายไว้ ดัดังนี้
+2.1 การเพิ่มเชิงเลขคณิต (arithmetic growth)
+การเพิ่มประชากรแบบแรกนี้เป็นการเพิ่มขึ้นหรือลดลงของประชากรด้วยจำนวนคงที่ในแต่ละช่วงเวลา ซี ซู
+เช่น หมู่บ้าน ก มีประชากร 500 คน ทุก ๆ ปีจะมีประชากรเพิ่มขึ้นปีละ 50 คน นั่นคือ ปีหน้า หมู่บ้านนี้จะมี e
+ประชากร 550 คน ในปีต่อ ๆ ไป จะมีประชากร 600 650 700 750 คน ตามลำดับ
+2.2 การเพิ่มเชิงเรขาคณิต (geometric growth)
+a a - ๕ เ o ad ส4 2 1
+การเพิ่มประ ชากรแบบที 2 เป็นการเพิ่มขึ้นหรือลดล ง ของประชากรด้วยอัตราคงท เมื่อสินสุดแต่ละหน่วย
+เวลา (ปรกติใช้ ปี) เช่น เพิ่มที่อัตราร้อยละ 1 หมายความว่าหากประเทศ ก. มีประชากร 1 ล้านคนในปีนี่ ขู่ถัดไปจะมี
+ประชากรเพิมขึื้น 10,000 คน รวมเป็น 1,010,000 คน
+บทที่ 1
+=== PAGE HUM-01-p0020 | image: OUT\work\images\HUM-01-p0020.jpg
+AUDIT HUM-01-p0020-c01 admitted_correction: Table row presenting 8 billion people in 2030 and a 56-year doubling time from 4 billion. || The UN estimated that world population reached 8 billion on 15 November 2022, not 2030. The 4 to 8 billion doubling therefore took about 48 years (1974 to 2022), not 56. The 2030 row was a projection and is now supersede
+2 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิสอวน.
+2.3 การเพิ่มเชิงช้กำลัง (exponential growth)
+ก า ร เพิ ่ม ประ ชากรลักษ ณะหนีเป็นการ เพิ่มขึ้นหรื อลด ล ง ของ ประชากรอ ย่างต่ อเน ื่อง ตลอด เวลา ด้วยอัตรา
+? ทวีคูณ เช่น พ่ อแม ่แต่ ง งาน แล้วมีลูก 4 คน เมื่อล ูกแต่ละคน แต ่งงาน และมีลูกของ ต น เองอีก คนล ะ 4 คนขึ้นไป เมื่อลูก  ⟨alt: V 1 น⟩
+? ขอ ง ลู กแต่ง งานและมีลูกค นละ 4 คนอีก จะเรียก ว่าเป็นการเพิ ่ม ป ระชากรแบ บ ชี้กำลัง ซึ่งจะทำให้มีประชากร เพิ่ มขึ้น  ⟨alt: 2⟩
+อย่างต่อเนื่อง
+? ในอดี ต ประชากรโลกขยาย ตัวอย่างข้า ๆ จ น กระทั่งเมื ่อร าว 14,000ปีก่อนคริ สตก า ล จากภาพ ที่ 1.1 จ ะ  ⟨alt: 6บ๒⟩
+เห็นได้ว่า หลังจากมนุษย์รู้จักการเลี้ยงสัตว์และเพาะปลูกเมื่อราว 11,000 ปีก่อนคริสุตกาล ประชากรโลกเริ่มขยายตัว 
+ไปตามลำดับ มีมีการตั้งถินฐานถาวรและมีสังคมเมืองที่ทำการเกษตรเป็นหลัก กระทั่งคริสต์ศตวรรษที่ 18 มีการปฏิวัติ
+อุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ซึ่งมีผลให้ประชากรขยายตัวไปอย่างรวดเร็ว (แสดงด้วยเส้นกราฟที่สูงชัน ซ -
+ขึ้นด้านขวามือ ) การขยายตัวของประชากรดังกล่าวเรียกว่า ๒ ๐๒น เลย๐ก explosion หรือการระเบิดของประชากร
+อันเนื่องมาจากการเพิ่มขึ้นของอัตราเกิดและการลดลงของอัตราตาย
+5.6- 1994 -5.6  ⟨alt: 5.6 5.6⟩
+? 3 1975 ----- 4  ⟨alt: i ธี⟩
+? 33 33  ⟨alt: 3⟩
+= 3
+ธี ซี
+? 2-  ⟨alt: + =⟩
+? agriculturally beginning of 2  ⟨alt: ชื อ 22⟩
+? of plants, animals domestication based urban industrial  ⟨alt: S °⟩
+(ธuom9) s[enpเApu! 10 อquทน
+? 11,000 years ago societies revolutions-  ⟨alt: c ¦ ce⟩
+(suo9) s[enp!A!pน! 0 อqunน
+1
+scientific
+0
+? B.C. 14,000 12,000  ⟨alt: B.C. A.D.⟩
+10,000 8,000 6,000 4,000 2,000 A.D.T 1,000 2,000  ⟨alt: 14000 12000 10,000 8,000 6000 4,000 2,000 1,000 2,000⟩
+ภาพที่ 1.1 การขยายตัวของประชากรโลก ตั้งแต่ 14,000 ปีก่อนคริสตกาล ถึง ค.ศ. 2000
+ที่มา: Indiana University-Purdue University Indianapolis, Department of Biology (2000)
+นอกจากก า รเพิ่ม ประ ชากรในลัก ษณะต่าง ๆ ที่กล่า วไปแล้ว อีกปร ะเด ็นหนึ่งที่น่าสนใจ fo ระ ะเวลาใน
+การเพิ่มประชากรโลกเป็นสองเท่า (doubling time) ดังแสดงในตารางที่ 1.1
+ตารางที่ 1.1 ประชากรโลกคาดประมาณและระยะเวลาในการเพิ่มประชากรเป็นสองเท่า (doนbliทฐ time)
+Year Estimated population Doubling time (years)
+1 250 million
+1650 500 million 1650
+1804 1 billion 154
+1927 2 billion 123
+1974 4 billion a7
+2030 8 billion 56*
+๑/ ฉ7
+หมายเหตุ: * การคาดประมาณนี้ใช้ข้อสมมติของอัตราเจริญญพันธุ์ที่มีทังลดลงและคงที่ แต่ยังไม่มีการฉายภาพประชากรโลก
+ที่จะเพิ่มเป็นสองเท่าของ 8 พันล้านคน
+ที่มา: Bjelland, et al. (2013: 106)
+=== PAGE HUM-01-p0021 | image: OUT\work\images\HUM-01-p0021.jpg
+AUDIT HUM-01-p0021-c01 admitted_correction: Scholars estimate it would take 56 years to grow from 4 to 8 billion. || World population reached 8 billion in November 2022 (UN), about 48 years after 4 billion in 1974, not 56. The projection is outdated.
+AUDIT HUM-01-p0021-c02 admitted_correction: After the industrial and scientific revolutions of the 18th century, germs causing infectious disease were discovered. || The sentence can be read as placing the discovery of disease-causing germs in the 18th century. The germ theory of disease was established in the 19th century (Pasteur c.1857-1878, Koch's anthrax demonstration 1876). Mic
+ภูมิศาสตร์ประชากร 3
+จากตารางที่ 1.1 จะเห็นได้ว่า นับจาก ค.ศ. 1 ซึ่งนักวิชาการคาดประมาณว่าประชากรโลกมีอยู่ราว 250
+ล้านคนนั้น ต้องใช้เวลานานถึง 1650 ปีจึงเพิ่มึ้นเป็น 500 ล้านคน แต่จาก 500 ล้านคนเพิ่มเป็น 1 พันล้านคน ใช้ ซ
+เวลา 154 ปี จาก 1 พันล้านคนเพิ่มเป็น 2 พันล้านคน ใช้เวลา 123 ปี และจาก 2 พันล้านคนเป็น 4 พันล้านคนใช้
+เวลาเพ ียง 47ปี การมีประชากรเพิ่มขึ้นอย่างรวดเร็วดังกล่ าวเป็นการเพิ่ มเชิงชี้กำลัง ซึ่งอาจก่อให้เกิดปัญหานานัปการ
+โดยเฉพาะคว ามต้องการปัจจัย 4 แม้นักวิชา การได้ค าดประมาณว่าจะต้องใช้เวลาถึง 56 ปี ใน การ เพิ่ม ประ ชากรโลก
+? จาก 4พันล้า นคน เป็น 8 พันล้านคน ซึ่งเป็นระยะ เวลาที่ยา วนานขึ้น แต่ ความต้อง การทรั พยาก รต่าง ๆ จ ะมีมากขึ้น  ⟨alt: รู้⟩
+อย่างหลีกเลี่ยงได้ยาก
+3 การกระจายของประชากรโลก (world population distribution)
+ในอดี ต ประชาก รจำนวนม ากเสียชีวิตด้วยสงคราม โรคติด เชื้อ และทุ พภิกขภัย (famine) หลัง จา กการปฏิวติ
+อุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ในคริสต์ศตวรรษที่ 18 มีการค้นพบเชื้อโรคซึ่งเป็นต้นเหตุของโรคติดเชื้อ
+ทำ ให้ สามารถป้องกันการแพ ร่ ก ระจายของโรคได้ดีขึ้น การแพทย์ เจริญก้า วหน้ าพร้อม ๆ กับการ พัฒ นาระบบ
+สุขาภิบาลและความสามารถในการผลิตอาหารได้มากขึ้นสถานการณ์ดังกล่าวทำให้มนุษย์มีชีวิตยืนยาวและทารกอยู่ 
+รอดมากขึ้น ดังนั้นเมื่ออัตราเกิดสูงกว่าอัตราตายมาก ประชากรโลกจึงเพิ่มขึ้นอย่างรวดเร็วและต่อเนื่อง จาก 1 พัน ซ
+ล้านคน ใน ค .ศ. 1804 จนเป็น 7 พันล้านคนใน ค.ศ. 2011 (ภาพที่ 1.2) ประชากรโลกส่วนใหญ่กระจายอยู่ในทวีป
+เอเชีย (ภาพที่ 1.3)
+9bn}
+population annual 100  ⟨alt: lation annual >)⟩
+increase in increases in
+billions millions* 50 {1bn  ⟨alt: billions millions* 4⟩
+children
+8bn}
+2050
+1790
+1800
+2040
+1810
+2030
+1820
+7bn}
+*averaged by decade
+2020
+1830
+2010
+per
+woman
+1840
+2000
+1850
+1990
+1860
+6bn}
+1980
+1960
+1950
+5bn}
+O76
+006L
+OE6L
+4bn
+3bn}
+5
+{uqz
+ภาพที่ 1.2 การขยายตัวของประชากรโลก ค.ศ. 1790-2050
+ที่มา: Washington State University (N.D.)
+=== PAGE HUM-01-p0022 | image: OUT\work\images\HUM-01-p0022.jpg
+AUDIT HUM-01-p0022-c01 admitted_correction: Figure 1.3 world population distribution by region, 1950-2050. || The printed figure is titled 'World population by region projected to 2100, 1950 to 2100' and its x-axis runs to 2100, so the caption's end year 2050 contradicts the figure.
+4 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+Our World
+World population by region projected to 2100, 1950 to 2100
+Projected population to 2100 is based on the UN's medium population scenario.
+in Data
+Oceania
+“— Latin America
+10 billion Latin America North America
+Europe
+8 billion
+Africa
+6 billion
+4 billion
+Asia
+2 billion
+? 0  ⟨alt: L⟩
+1950 1960 1980 2000 2020 2040 2060 2080 2100
+Source: HYDE (2016) & UN, WPP (2019) OurWordInData.org/world-population-growth CC BY
+ภาพที่ 1.3 การกระจายของประชากรโลก ค .ศ. 1950-2050 รายภูมิภาค
+ที่มา: Roser, et al. (2019)
+a ๑7 ¦ a ¢ 9/ ¦
+ภาพที 1.4 แสดงการกระจายของประชากรโลกตามสัดส่วนของประชากรในแต่ละภูมิภาค ซึ่งจะเห็นได้ว่า เอเชีย
+๑ 1 ¢ _ { a Ld ๑7 ฆ
+ใต้ (สีชมพู) และเอเชียตะวันออก (สีชมพูอ่อน) ซึ่งเป็นภูมิภาคที่มีประชากรมากที่สุดในโลก 2 อันดับแรก มีขนาด
+ใหญ่กว่าภูมิภาคอื่นๆ มาก ในแผนที่นี่ทวีปเอเชียจึงมีขนาดใหญ่ที่สุดในโลก รองลงมา คือ ทวีปแอฟริกา ทวีปที่มี
+บย ฮอ่ ฆ a ฆ a ๓๑. ข้ ¦ เว ๑7 a 9 al a al
+ประชากรน้อยที่สุด คือ ทวีปออสเตรเลีย ซึ่งปรากฏเป็นเสี้ยวอยู่ทางด้านตะวันออกเฉียงใต้ของทวีปเอเชีย ตารางที่
+ซ่= ซ่ ๑/ ๑7
+1.2 แสดงประเทศที่มีประชากรมากที่สุดในโลก 10 อันดับแรกใน ค .ศ. 2020
+? VERLD  ⟨alt: เว⟩
+ภาพที่ 1.4 การกระจายของประชากรโลก ค .ศ. 2020
+ที่มา: World Mapper (2020)
+=== PAGE HUM-01-p0023 | image: OUT\work\images\HUM-01-p0023.jpg
+AUDIT HUM-01-p0023-c01 admitted_correction: Crude birth rate is the number of births in a year per thousand people. || The basic rule is correct with two clarifications: count live births and use the midyear total population.
+AUDIT HUM-01-p0023-c02 admitted_correction: The total fertility rate is the average number of children a woman will have over her reproductive years. || For period TFR, rates at each age are those estimated in the reference period. A synthetic woman experiencing those rates and surviving the reproductive ages is used for interpretation; cohort completed fertility is a se
+ภูมิศาสตร์ประชากร 5
+ขบ
+Population (millions)
+ตารางที่1.2 ประเทศที่มีประชากรมากที่สุดในโลก 10 อันดับแรก ใน ค .ศ . 2020
+1,402.4
+Rank
+Country
+1,400.1
+1 China
+329.9
+India
+271.7
+United States
+220.9
+Indonesia
+211.8
+Brazil
+206.1
+Nigeria
+169.8
+Bangladesh
+2
+146.7
+3
+127.8
+4
+5 Pakistan
+6
+7
+8
+9
+Russia
+10 Mexico
+ที่มา: Population Reference Bureau (2020)
+4. การเกิดและการตาย (birth and death)
+การเกิ ดแล ะการตายสามารถอ ธ ิบา ยการขยายตัวของประชากร ได ้ดังนี้
+4.1 การเกิดวัดด้วยอัตราเกิดอย่างหยาบ (cานde birth rate) ซึ่งหมายถึง จำนวนทารกที่เกิดใน 1 ปี
+ต่อประชากร 1 พันคน ดังนั้นหากใน พ.ศ. 2563 ประเทศไทยมีอัตราเกิดเท่ากับ 10 แปลว่า ในปีนั้นประเทศไทย ซ
+มีทารกเกิด 10 คนสำหรับประชากรไทยทุก ๆ 1 พันคน อัตราเกิดขึ้นกับภาวะเจริญพันธุ์ (fertility) ซึ่งวัดได้ 2วิธี
+วิธีแรก คืออัตราเจริญพันธุ์รวม (total fertility rate [TFRI) ซึ่งหมายถึง จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมี
+ตลอดวัยเจริญพันธุ์ของตน (ราชบัณฑิตยสถาน, 2557: 249) กับวิธีที่2 คือ อัตราเจริญพันธุ์ทั่วไป (general
+fertility rate [GFRI) ซึ่งหมายถึง จำนวนทารกที่เกิดมีซีพในปีหนึ่งต่อสตรีวัยเจริญพันธุ์ที่มีอายุระหว่าง 15-49ปี
+เมื่อกลางปีนั้น (ราชบัณฑิตยสถาน, 2557: 85) ปัจจุบันจะพบภาวะเจริญพันธุ์สูงและอัตราเกิดสูงในประเทศที่มี
+ระดับการพัฒน าน้อย ส่วนประะเท ศที่มีระดั บ การ พัฒนา มากจะพบ ว่ามีทั้ งภาวะเจริญพันธุ์ตำและอัตรา เกิดตำด้วย
+ปัจจัยที่มีผลต่อภาวะเจริญพันธุ์มีดังนี้
+4.1.1 ปัจจัยทางสังคมและวัฒนธรรม ได้แก่
+ก. สถานภาพของสตรี (status of women) ประเมินจาก ดัชนีการพัฒนาที่เกี่ยวข้องกับ
+เพศสภาพ (gender-related development index [GDI]) ซึ่งเป็นสิ่งชี้วัดความเหลื่อมล้ าระหว่างเพศในด้าน อายุ
+คาดเฉลี่ย (life expectancy) การศึกษา (education) และ มาตรฐานการครองชีพ (standard of living) ในประเทศ
+ที่สตรีมีสถานภาพต่ำ ทำให้ได้รับการศึกษาน้อย หรือมีสตรีจำนวนน้อยที่มีงานทำจะพบว่ามีอัตราเกิดและอัตรา
+เจริญพันธุ์สูง เช่น ไนเจอร์มีอัตราเกิด 48 และอัตราเจริญพันธุ์รวม (TFR) 7.1 เมื่อค.ศ. 2020 (Population
+Reference Bureau, 2020) ในทางตรงข้าม ประเทศที่สถานภาพสตรีได้รับการพัฒนาให้สูงขึ้น อาทิประเทศสิงคโปร์
+? ที ่ส ถานภาพ สตรีส ูงขึ้น จากการมีการศึกษาสูงขึ้น สตรีแต ่งงานเมื่อมีอายุมา กขึ้น อัตราเกิดจึงลดลง ระหว่าง AA.
+1975-2011 สิงคโปร์เจริญรุดหน้าอย่างรวดเร็ว สตรีมีงานทำเต็มเวลา อัตราเจริญพันธุ์รวมลดจาก 2.1 ใน ค .ศ. 1976
+เหลือเพียง 1.20 ใน ค.ศ. 2011 (ภาพที่ 1.5) และลดลงเป็น 1.16 ใน ค.ศ. 2018 (Department of Statistics
+Singapore, 2018)
+=== PAGE HUM-01-p0024 | image: OUT\work\images\HUM-01-p0024.jpg
+6 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+Chart: Resident total fertility rate, 1975-2011
+2.50
+2.00
+1.50
+1.00 1.20 (2011)
+? 0.50 1975  ⟨alt: 0.50 จา ร รรา ร า า า า า า ร ร ก รค รร ร รร ราร ร กา รา rr⟩
+1980 1985 1990 1995 2000 2005 2010
+Source: DOS
+ภาพที่ 1.5 อัตราเจริญพันธุ์รวมของสตรีสิงคโปร์ระหว่าง ค.ศ. 1975-2011
+ที่มา: Singapore Business Review (2012)
+ข.ระดับการศึกษา (level of education) โดยทั่วไปบิดามารดาที่มีการศึกษาสูงมักมีบุตรน้อย
+al บม ฆ่ 7 ฆ่ ม val ๐ ๑7
+เนื่องจากมีคว ามรู้เรืองก ารวา งแผนค รอบครั ว ประชา กรทีมีโอกาสทางการ ศึกษาน้อย มักมีบุตรจำ นวนมาก โดยทั่วไป
+du a oo a ๑@ ซ่ v 5 a ซ่ บ ๓ หท ขะ ย a a
+สตรีวัยเจริญพันธุ์ในทวีปแอฟริกาซึ่งแสด งด้วยสีน ้าเง ินในภาพที่ 1.6 นั้น มักได้รับการศึกษาน ้อย และมีภา วะเจริ ญ
+พันธุ์สูงมาก อาทิ สตรีในประเทศไนเจอร์ได้เรียนหนังสือโดยเฉลี่ยน้อยกว่า 2ปี และมีบุตรมากกว่า 7 คน ส่วนในทวีป
+ยุโรป (สีเหลือง) สตรีได้รับการศึกษาสูง และมีภาวะเจริญพันธุ์ตำ เช่น สตรีในประเทศอิตาลีได้เรียนหนังสือโดยเฉลี่ย
+มากกว่า 10 ปี และมีบุตรน้อยกว่า 2 คน จึงอาจกล่าวได้ว่าระดับการศึกษาของสตรีมีความสัมพันธ์ในเชิงผกผันกับ 6น
+ภาวะเจริญพันธุ์นั่นเอง
+Women's educational attainment vs. fertility, 1950 to 2010 OurWorld
+Shown on the x-axis is the average number of years of schooling of women in the reproductive age (15 to 49 years). gE
+Niger Africa
+๑ ra พ Asia  ⟨alt: =Asia⟩
+7 Europe  ⟨alt: ร รวะ © Europe⟩
+? Mal Democratic Republic of Congo North America  ⟨alt: Zz ฉ่x= พ North America⟩
+6 Burundi Oceania  ⟨alt: 5 ๒ NY ๒ Oceania⟩
+? Afghanistan Uganda South America  ⟨alt: 3 6 เ- จง ๑ = South America⟩
+5 BeninCote divoire Sudan Togo. TanzaniaZambia Cameroon 1950-- 2010  ⟨alt: 0 เล อตะ5 - Tanzania ” Zambia 1950 *----» 2010⟩
+8
+Le 4
+ธิ
+8 3
+3 2
+£5 1
+0 2 4 6 8 10 12  ⟨alt: ยี3ร 0 2 4 6 8 10 12⟩
+Averageyears ofschooling ofwomen in reproductive age
+Source: Our World In Data (2017), UN Population Division (2017 Revision) CC BY-SA
+vemen
+Rwanda
+Kenya
+Gabon
+Zimbabwe
+Pakistan
+? A1) Aมล, 1e01-S.01!pน วudeouอ S10z- 0961 sreus
+Tonga
+Nambia
+Jordan
+Tajkistan
+Hait Guatemala
+Syna Egypt
+Phlippines
+Kyrgyzstan
+Israel
+Agenia
+Nepal
+India
+South Africa
+Indonesia
+Mexico
+Maldives
+Vietnam
+Colombia
+United States
+ChinaThailand
+Russia
+Italy
+South Korea
+Macao
+(uewom jad suมg
+? a ฉ ๕ 1 ฆ ww a “ไซ ง่
+ภาพท 1.6 ความสัมพันธ์ระหว่างการศึกษาของสตรีกับภาวะเจริญพันธุ์ ค.ศ. 1950-2010
+ทมา : Roser (2018)
+--- context: start of HUM-01-p0025
+ภูมิศาสตร์ประชากร
+a. ประเภทของที่อยู่อาศัย (type of residence) ประชากรในชนบทมีแนวโน้มที่จะมีบุตร
+มากกว่าประชากรในเมือง เนื่องจากประชากรส่วนใหญ่ในชนบทประกอบอาชีพเกษตรกรรมจึงต้องการแรงงานไว้ใช้ใน
+ครัวเรือน แต่ประชากรเมืองทำงานในภาคอุตสาหกรรมและภาคบริการจึงมีความต้องการแรงงานในครัวเรือนน้อยกว่า
+=== END OF PACKET

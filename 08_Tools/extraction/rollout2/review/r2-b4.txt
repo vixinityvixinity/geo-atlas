@@ -1,0 +1,77 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE HUM-01-p0038 | image: OUT\work\images\HUM-01-p0038.jpg
+*1 table: Exercise table: population (thousand), birth and death rates per 1,000, 1970-2020; 2020 from PRB. || wording: 1.จงสร้างกราฟแสดงการเปลี่ยนผ่านทางประชากรของประเทศสิงคโปร์ จากข้อมูลในตาราง Year Population (thousand) Birth rate per 1,000* Death rate per 1,000* 1970 2,074.5 22.1 5.2 1980 2,413.9 17.6 4.9 1990 3,047.1 18.2 4.7 2000 4,027.9 13.7 4.5 2010 5,076.7 9.3 4.4 2015 5,535.0 9.7 4.8 2020** 5,800.0 9.0 5.0 หมายเหตุ: * Resident population (Singapore residents and permanent residents) ** Population Referenc
+   visual: {"subject": "Singapore population, birth rate, death rate table", "purpose": "Population rises 2,074.5 to 5,800.0 thousand; birth rate falls 22.1 to 9.0; death rate 5.2 to 5.0.", "concepts": ["TGP-6811718eb3", "TGP-47b7bddb7a", "TGP-83081dfa00"]}
+- example: Exercise asks to graph Singapore's transition and judge its current model stage, with reasons.
+- example: Sort into birth or death influences: disease control, nutrition, female employment, family planning, female education, later marriage, public health, urbanization, monogamy.
+- definition: A bar graph showing age and sex structure of population of a country, city or area.
+*2 diagram: Horizontal axis is number or percent; age groups centred, usually 5-year; base young, top old; male left, female right. || wording: หรือพื้นที่อื่น ๆ แกนนอนแบ่งเป็นจำนวนประชากรหรือร้อยละะของประชากร ส่วนแกนตั้งจะแสดงช่วงอายุของ ประชากรไว้ตรงกลางของพีระมิด (10 ปี 5 ปี หรือแต่ละปีก็ได้) ปรกติจะใช้ช่วง 5 ปี ส่วนล่างของพีระมิดเรียกว่าฐาน ซึ่ งแสด ง ประะชากร วัยเด็กของพื้นที่นั้น ๆ ขณะที่ส่ว นยอ ดแสดงปร ะชา ก ร สูงวัย ซีซีก ช้า ยของพ ี ระมิ ดแส ดงประชา ก ร เพศชาย ส่วนซี กขวาแสดง ประชากรเพศหญิ ง รูปร่างหลักของพีระมิดประชากรมี 3 แบบ ด
+   visual: {"subject": "Population pyramid reading convention", "purpose": "Base shows children, apex elderly, males left, females right, ages usually in 5-year groups.", "concepts": ["TGP-20c21f89a9"]}
+*3 classification: Population pyramids have three main shapes. || wording: เพศชาย ส่วนซี กขวาแสดง ประชากรเพศหญิ ง รูปร่างหลักของพีระมิดประชากรมี 3 แบบ ดังนี้
+- concept: Mostly young population, due to high total fertility rate and low life expectancy.
+- example: Afghanistan: wide base; natural increase 2.7% (2020), TFR 4.5, life expectancy 65 years (PRB 2020).
+- fact: Source claims 41.8% of Afghanistan's population is under 20 years (Figure 1.20).
+=== PAGE HUM-01-p0040 | image: OUT\work\images\HUM-01-p0040.jpg
+- concept: Narrowed base: falling birth rate shrinks young share while elderly share rises.
+- example: Italy: natural increase very low (-0.3%), deaths exceed births; 2019 largest group ages 45-54 (16.2%).
+- causal: Rising elderly, especially female: future labour shortage, more care needs, population persistence problems, smaller communities, fewer services.
+*4 diagram: Figure 1.22: Italy 2020, population 60,461,827, percent by sex and 5-year age group. || wording: 100+7 Male 0.0%0.0% Female 95-99 0.1% 0.2% 90.94 0.3% 85-89 0.7% 0.8% 80-84 1.5% 1.6% 75-79 2.2% 2.0% 70-74 2.4% 2.6% 65-69 3.0% 2.8% 60-64 3.1% 3.1% 55-59 3.4% 3.8% 50-54 3.9% 4.0% 45.49 4.1% 4.0% 40-44 4.0% 3.5% 35-39 3.5% 3.0% 30-34 3.0% 2.8% 25-29 2.7% 2.7% 20-24 2.5% 2.5% 15-19 2.3% 2.5% 10-14 2.3% 2.4% 5-9 2.3% 2.3% 0-4 2.1% 2.0% 10% 8% 6% 4% 6% 8%10% 1.9% PopulationPyramid.net Italy - 2020 
+   visual: {"subject": "Italy 2020 population pyramid (Figure 1.22)", "purpose": "Bulge at 45-54 (male 4.0% each; female 4.1%, 4.0%); base narrow (0-4: male 2.0%, female 1.9%).", "concepts": ["TGP-20c21f89a9", "TGP-8f1e4f7fee"]}
+*5 fact: Thailand has undergone continuous demographic transition, shown by pyramids for 1950, 1975, 2000, 2015, 2025, 2050. || wording: 6.4 พีระมิดประชากรประเทศไทย ประเทศไทยมีการเปลี่ยนผ่านทางประชากรอย่างต่อเนื่อง ดังจะเห็นได้จากภาพที่ 1.23 ซึ่งแสดงพีระมิด ประชากรประเทศไทยใน ค.ศ . 1950 1975 2000 2015 2025 และ 2050
+=== PAGE HUM-01-p0041 | image: OUT\work\images\HUM-01-p0041.jpg
+*6 diagram: Figure 1.23, panels (a)-(f): Thailand 1950, 1975, 2000, 2015, 2025, 2050 by age and sex. || wording: 8.4% 10% 100+ 95-99 90-94 85-89 80-84 75-79 70-74 65-69 60-64 55-59 50-54 45-49 40-44 35-39 30-34 25-29 20-24 15-19 10-14 5-9 0.4 10% 100+ 95-99 90-94 85-89 80-84 75-79 70-74 65-69 60-64 55-59 50-54 40-44 35-39 30-34 25-29 20.24 15-19 10-14 100+7 95-99 95.99 80-84 75-79 70-74 65-69 55-59 50-54 45-49 40-44 35-39 30-34 25-29 20-24 15-19 10-14 Male Male Male 0.0% 0.0% 0.0%0.0% 0.0% 0.1% 0.1% 0.2% 0.2
+   visual: {"subject": "Thailand pyramids (a) 1950 and (b) 1975", "purpose": "Both wide-based triangles; 0-4 is male 8.4%, female 8.1% in 1950 and 7.7%, 7.4% in 1975.", "concepts": ["TGP-20c21f89a9", "G000063"]}
+*7 diagram: Base narrows from 2000 onward; bulge moves upward to older ages by 2025 and 2050. || wording: Thailand - 1950 Population: 20,710,353 Female 8% 10% Thailand - 2000 Population: 62,952,639 Thailand - 2025 Population:70,328,932 Thailand - 2015 Population: 68,714,519 Thailand - 2050 Population:65,940,494
+   visual: {"subject": "Thailand pyramids (c) to (f)", "purpose": "2000 largest 30-34 (4.4%, 4.7%); 2015 40-49 (4.0%, 4.3%); 2025 50-54 (3.7%, 4.1%); 2050 column-like, 0-4 (2.0%, 1.9%).", "concepts": ["TGP-20c21f89a9", "G000063"]}
+*8 table: Totals: 1950 20,710,353; 1975 42,326,307; 2000 62,952,639; 2015 68,714,519; 2025 70,328,932; 2050 65,940,494. || wording: Thailand - 2025 Population: 70,328,932
+   visual: {"subject": "Thailand population totals in Figure 1.23", "purpose": "Total rises from 1950 to a 2025 value, then is lower in 2050.", "concepts": ["G000063", "G000039"]}
+*9 limitation: Population figures under each pyramid are revisions made in 2019; source PopulationPyramid.net. || wording: หม า ย เหตุ : จำ นวนประชากรด้านล่า งพี ระมิดของแต่ละปีเป็นการปรับปรุงใน aa. 2019 หมายเหตุ: จำนวนประชากรด้านล่างพีระมิดของแต่ละปีเป็นการปรับปรุงใน ค.ศ. 2019
+=== PAGE HUM-01-p0042 | image: OUT\work\images\HUM-01-p0042.jpg
+*10 case_study: 1950 base wide with many births; 1975 little changed though base slightly narrower. || wording: ภาพ (a) ค.ศ. 1950 ฐานพีระมิดกว้าง มีเด็กเกิดจำนวนมาก ภาพ (b) ค.ศ. 1975
+*11 causal: 2000 base begins narrowing, reflecting successful family planning and contraception; ages 25-39 share larger than 1950 and 1975. || wording: ภาพ (c) ค.ศ. 2000
+- fact: Females outnumber males in share from ages 25-30 upward; elderly beginning to increase.
+- case_study: 2015 base continues narrowing; ages 40-44 and 45-49 have largest shares.
+- fact: Source claims 2025 forecast base narrower than 2015 and ages 45-49 are largest group.
+*12 case_study: 2050 narrowest base; 0-29 small, 40-70 large; 55-59 stated largest; 60-64 equals 65-69; aged society; females exceed males from 55-59. || wording: ภาพ (f) ค.ศ. 2050 ... กลุ่มประชากรอายุ 55-59 ปีมีสัดส่วนมากที่สุด
+*13 diagram: Four pyramids in millions by age and sex: China and India, 2010 and 2050. || wording: China- 2010 Mae ๑ เว Female Male 8 China- 2050 Female 1004 60.-64 55.59 50-54 45-49 40-44 90.94 70.74 65-69 95.99 80-84 75.79 85-89 20-24 10.-14 15.19 30.34 25-29 35-39 25.29 30.34 10-14 15-19 40.44 20-24 5.9 45.49 35.-39 0.4 95-99 55.59 50.54 65-69 60.64 90.94 75.79 70-74 รตณะอะ๒๒๑รณะรร6๒ 65 52 39 26 13 0 13 26 39 52 65 65 52 39 26 130 0 13 25 39 52 6 Population (in millions) Age Group Poputation
+   visual: {"subject": "China and India population pyramids 2010 vs 2050", "purpose": "China irregular in 2010, top-heavy by 2050 with peak near 60-64; India broad-based in 2010, column-like in 2050.", "concepts": ["TGP-20c21f89a9"]}
+*14 example: Compare each country's 2010 and 2050 pyramids and suggest population problems in 2050. || wording: ชวนคิดชวนทำ จงพิจารณาพีระมิดประชากรของประเทศจีนและประเทศอินเดียข้างต้น แล้วอธิบายเปรียบเทียบพีระมิด ของแต่ละประเทศระหว่าง ค.ศ. 2010 กับ ค.ศ. 2050 ท่านคิดว่าใน ค.ศ. 2050 ทั้ง 2 ประเทศจะมีปัญหา Q ประชากรอย่างไรบ้าง
+=== PAGE HUM-01-p0044 | image: OUT\work\images\HUM-01-p0044.jpg
+- concept: Population increase and decrease have different effects.
+*15 causal: Growth raises resource use, especially four basic needs; more food from farming, livestock, fishing, processing. || wording: 7.1การเพิ่มประชากร การที่ประชากรเพิ่มขึ้น จะส่ง ผลโด ยตรงต่ อการใช้ทรัพยากรต่าง ๆ โดยเฉพ าะปัจจัย 4 เมื่อปร ะชา กรเพิ่มขึ้น จะต้องมีกา รผลิตอาหารเพ ิ่มขึ้น ซึ่ งหมายถึง กา รเพิ่มผลผลิต จ า กการเพาะปลูก เลี้ยงสัตว์ ก า รทำประมง และกา ร แปรรูปอาหาร อันจะนำไปสู่การใช้ทรัพยากรในการผลิตเพิ่มขึ้น เพื่อรองรับจำนวนประชากรที่เพิ่มขึ้น อย่างไรก็ดี
+- process: Low-population countries needing labour may have governments encourage growth, planning carefully to avoid resource shortage.
+- concept: Populous countries such as India and China may need reduction; control measures differ in strictness.
+- case_study: Source claims democratic India only promotes family planning via voluntary male sterilization, with limited success.
+- causal: Mao Zedong encouraged large families as manpower; population rose from about 542 million (1949) to 830 million (1970).
+*16 fact: Government then legislated two children per couple in that same year (1970); growth continued. || wording: ค.ศ. 1949 เป็นประมาณ 830 ล้านคนใน ค .ศ . 1970 (National Bureau of Statistics of China, 2011) รัฐบาลจึง Yo = 9/ ๑ & 1 7 a & 1 ! ! a ฆ ออกกฎหมาย ให้คู่สมรสมีบุตรได้ 2 คนในปีเดียวกันนั้น แต่ประชา กรจีนยังค ง เพิ่มขึ้นอย่างต่อเน ื่อง ต่อมารัฐบา ลจีน
+*17 case_study: From 1979 Han couples limited to one child; growth fell from 3% (1970s) to 1.2% (mid-1980s). || wording: ต่อมารัฐบาลจีนได้มีมาตรการขั้นเด็ดขาดในการกำหนดให้คู่สมรสชาวฮั่น ... มีบุตรได้เพียงคนเดียว
+- causal: Son preference led to imbalanced male-female ratio and abortion of female fetuses, prompting calls for review.
+*18 process: Relaxation began 2013 in three steps; March: family planning commission merged with health ministry into National Health and Family Planning Commission. || wording: นโยบายดังกล่าว กระทั่ง ค.ศ. 2013 รัฐบาลจีนเริ่มผ่อนคลายนโยบายบุตรคนเดียว โดยดำเนินการเป็น 3 ขั้นตอน กล่าวคือในเดือนมีนาคมของปีนั้น จี่นรวมคณะกรรมาธิการการวางแผนครอบครัวและประชากรแห่งชาติ (National Population and Family Planning Commission) เข้ากับกระทรวงอนามัย (Ministry of Health) เพื่อจัดตั้งเป็น คณะกรรมาธิการการวางแผนครอบครัวและอนามัยแห่งชาติ (National Health and Family Planning Commission)
+- process: Eight months later couples allowed two children if either parent was an only child.
+*19 fact: By August 2015 only 1.69 million of about 11 million eligible couples applied (15.4%). || wording: 2 คน หากบิดาหรือมารดาเป็นบุตรคนเดียวของตระกูล แต่ปรากฏว่าในเดือนสิงหาคม ค.ศ. 2015 จากคู่สมรส ประมาณ 11 ล้านคู่ที่มีสิทธิ์ขอมีบุตรคนที่ 2ได้นั้น มีคู่สมรสเพียง 1.69 ล้านคู่ที่ได้ยื่นคำขออบุญาตมีบุตรคนที่ 2 ตามนโยบายใหม่ ซึ่งคิดเป็นร้อยละ 15.4 ของคู่สมรสที่มีสิทธิ์ดังกล่าว ขั้นที่3 ของนโยบายใหม่ซึ่งเป็นขั้นสุดท้าย
+- process: October 2015 announcement: all couples may have two children from 2016.
+- fact: China's natural increase had not rebounded in 2020, only 0.3%.
+=== PAGE HUM-01-p0045 | image: OUT\work\images\HUM-01-p0045.jpg
+- concept: Besides China's legal birth limits, other forms of population control exist, such as Indonesia's.
+*20 fact: Most populous in Southeast Asia, fourth in world (271.7 million); birth 18, death 7 per 1,000; natural increase about 1.2%. || wording: ประเทศอินโดนีเซียเป็นประเทศที่มีประชากรมากที่สุดในภูมิภาคเอเชียตะวันออกเฉียงใต้ และมีประชากรมาก เป็นอันดับ 4 ของโลก ใน ค.ศ. 2020 (271.7 ล้านคน) อินโดนีเซียมีอัตราเกิดประมาณ 18 ต่อพัน และอัตราตายเพียง 7 ต่อพัน ทำให้มีอัตราเพิ่มตามธรรมชาติประมาณร้อยละ 1.2 (Population Reference Bureau, 2020) แม้ว่าปัจจุบัน
+- causal: Rapid growth, especially Java, Bali, Madura, caused overpopulation and severe shortages of food, water, jobs, housing.
+- process: Indonesian population redistribution project, funded by World Bank and Asian Development Bank.
+- process: Moved people from Java and dense islands to remote sparse ones, e.g. Irian Jaya (now Papua); slum poor could own farmland.
+- fact: Source claims 1979-1984 over 2.5 million moved and over 1 million settled in Irian Jaya.
+*21 fact: Continued through 1980s; financial problems and government change then forced downsizing (Canavan et al., 2012). || wording: ล้านคนที่ย้ายข้ามพื้นที ่ และมากกว่า 1 ล้านคนไปตั้งลิ่นฐานที่ อีเรียนจายา โคร งการนี้ดำเนินไปตลอดช่วงคริสต์ทศวรรษ 1980 หลังจากนั้นปัญหาทางการเงินและกา ร เปลี่ยนรัฐ บาลทำให้ต้องลด ขนาดโครงการดง (Canavan, et al, 2012: 184-185) ใน ค .ศ. 2010 มีครอบครัวที่ต้องการย้ายข้ามพื้นที่มากถึง 250,000 ครอบครัว แต่รัฐบาลอินโดนีเซียสามารถ
+*22 case_study: 2010: 250,000 families wanted moves, 10,000 supported; after Merapi eruption about 2,000 families accepted Kalimantan offer next year. || wording: 184-185) ใน ค .ศ. 2010 มีครอบครัวที่ต้องการย้ายข้ามพื้นที่มากถึง 250,000 ครอบครัว แต่รัฐบาลอินโดนีเซียสามารถ สนับสนุนได้เพียง 10,000 ครอบครัวเท่านั้น หลังจากภูเขาไฟ เมอ ราปีปะท ุในปีเดียวกันนั้นรัฐบาลได้เสนอว่ าจะย้าย ประชากรหลายหมื่นคนข้ามพื้นที่จากเกาะชวาไปจังหวัดกาลีมันตันบนเกาะบอร์เนียว และในปีต่อมาประมาณ 2,000 ซู ครอบครัวตกลงใจรับข้อเสนอของรัฐบาลในการเดินทางโดยไม่เสียค่าใช้จ่าย และได้ถือครองท
+- fact: Free travel, 2 hectares of farmland per family and six months' living allowance.
+*23 classification: Negative criticisms fall into three issues: economic, environmental and social. || wording: 8.2 ผลขอ งก ารย้ายคนข้ามพนท โครงก ารย้ายคนข้ามพื้นที่ในประเทศอินโดนี่เซีย มีข้อวิพากษ์วิจารณ์เชิงลบ 3 ประเด็น ได้แก่ ประเด็นด้าน เศรษ ฐกิจ สิ่งแวดล้อม และสังคม ดังนี่
+- limitation: Project did not solve poverty, only spread it from dense islands to others.
+- limitation: Many migrants lacked agricultural skills; some abandoned granted land and became homeless.
+- limitation: Poor planning left inadequate shops, roads, piped water, sanitary toilets and electricity.
+*24 limitation: Relocation was very costly, about US$7,000 per family in the 1980s. || wording: ง. การย้ายถิ่นไปยังที่ใหม่มีค่าใช้จ่ายมหาศาล ประมาณครอบครัวละ 7,000เหรียญสหรัฐใน คริสต์ทศวรรษ1980

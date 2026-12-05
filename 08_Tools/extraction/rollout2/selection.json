@@ -1,0 +1,799 @@
+{
+ "run": "rollout2",
+ "seed": "tgeo-phase2-rollout-2",
+ "audit_snapshot": "v1-15564268d084fc0594b4acdf306e8283491c15fc30b59f34f0811d52c0b1f66f",
+ "merge_version": "merge-3",
+ "packet_version": "packet-2",
+ "image_width": 1000,
+ "context_lines": 4,
+ "retrieval_limit": 28,
+ "reader": {
+  "model": "sonnet",
+  "agent": "tgeo-reader"
+ },
+ "smoke_batch": "r2-smoke",
+ "pages": [
+  {
+   "page_id": "HUM-01-p0019",
+   "stratum": "r2-smoke",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "low_risk_sample"
+   ],
+   "features": {
+    "lines": 28,
+    "thai": 1651,
+    "latin_words": 10,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.071,
+    "disagreement_share": 0.136,
+    "numbers_differ": 2,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0020",
+   "stratum": "r2-smoke",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table",
+    "ocr_disagreement",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 44,
+    "thai": 1292,
+    "latin_words": 46,
+    "equations": 1,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.25,
+    "disagreement_share": 0.294,
+    "numbers_differ": 16,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0021",
+   "stratum": "r2-smoke",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 55,
+    "thai": 1171,
+    "latin_words": 19,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.6,
+    "disagreement_share": 0.053,
+    "numbers_differ": 3,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0022",
+   "stratum": "r2-smoke",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 32,
+    "thai": 577,
+    "latin_words": 41,
+    "equations": 1,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.469,
+    "disagreement_share": 0.08,
+    "numbers_differ": 2,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0023",
+   "stratum": "r2-smoke",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 57,
+    "thai": 1465,
+    "latin_words": 51,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.544,
+    "disagreement_share": 0.025,
+    "numbers_differ": 1,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0024",
+   "stratum": "r2-smoke",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 73,
+    "thai": 771,
+    "latin_words": 105,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.644,
+    "disagreement_share": 0.194,
+    "numbers_differ": 10,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0025",
+   "stratum": "r2-b2",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 37,
+    "thai": 1368,
+    "latin_words": 50,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.27,
+    "disagreement_share": 0.125,
+    "numbers_differ": 6,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0026",
+   "stratum": "r2-b2",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 39,
+    "thai": 991,
+    "latin_words": 55,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.282,
+    "disagreement_share": 0.222,
+    "numbers_differ": 11,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0027",
+   "stratum": "r2-b2",
+   "mode": "new",
+   "complexity": "quantitative",
+   "image_reasons": [
+    "quantitative",
+    "figure_or_table",
+    "ocr_disagreement",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 75,
+    "thai": 1246,
+    "latin_words": 159,
+    "equations": 2,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.267,
+    "disagreement_share": 0.424,
+    "numbers_differ": 40,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0028",
+   "stratum": "r2-b2",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table",
+    "ocr_disagreement",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 59,
+    "thai": 1054,
+    "latin_words": 146,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.475,
+    "disagreement_share": 0.333,
+    "numbers_differ": 8,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0029",
+   "stratum": "r2-b2",
+   "mode": "new",
+   "complexity": "quantitative",
+   "image_reasons": [
+    "quantitative"
+   ],
+   "features": {
+    "lines": 40,
+    "thai": 1282,
+    "latin_words": 48,
+    "equations": 3,
+    "formula_cues": 2,
+    "captions": 0,
+    "short_share": 0.3,
+    "disagreement_share": 0.0,
+    "numbers_differ": 2,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0030",
+   "stratum": "r2-b2",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 32,
+    "thai": 860,
+    "latin_words": 37,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.438,
+    "disagreement_share": 0.12,
+    "numbers_differ": 6,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0031",
+   "stratum": "r2-b3",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 30,
+    "thai": 457,
+    "latin_words": 74,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.233,
+    "disagreement_share": 0.056,
+    "numbers_differ": 2,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0032",
+   "stratum": "r2-b3",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 29,
+    "thai": 1346,
+    "latin_words": 69,
+    "equations": 1,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.069,
+    "disagreement_share": 0.04,
+    "numbers_differ": 2,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0033",
+   "stratum": "r2-b3",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 56,
+    "thai": 1744,
+    "latin_words": 145,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.339,
+    "disagreement_share": 0.089,
+    "numbers_differ": 11,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0035",
+   "stratum": "r2-b3",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 30,
+    "thai": 977,
+    "latin_words": 53,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.3,
+    "disagreement_share": 0.125,
+    "numbers_differ": 6,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0036",
+   "stratum": "r2-b3",
+   "mode": "new",
+   "complexity": "quantitative",
+   "image_reasons": [
+    "quantitative"
+   ],
+   "features": {
+    "lines": 48,
+    "thai": 1317,
+    "latin_words": 35,
+    "equations": 2,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.458,
+    "disagreement_share": 0.056,
+    "numbers_differ": 1,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0037",
+   "stratum": "r2-b3",
+   "mode": "new",
+   "complexity": "quantitative",
+   "image_reasons": [
+    "quantitative",
+    "figure_or_table",
+    "ocr_disagreement",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 50,
+    "thai": 605,
+    "latin_words": 128,
+    "equations": 2,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.34,
+    "disagreement_share": 0.564,
+    "numbers_differ": 25,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0038",
+   "stratum": "r2-b4",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [],
+   "features": {
+    "lines": 31,
+    "thai": 1307,
+    "latin_words": 29,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.065,
+    "disagreement_share": 0.034,
+    "numbers_differ": 5,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0040",
+   "stratum": "r2-b4",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 79,
+    "thai": 854,
+    "latin_words": 10,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.759,
+    "disagreement_share": 0.0,
+    "numbers_differ": 24,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0041",
+   "stratum": "r2-b4",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 434,
+    "thai": 179,
+    "latin_words": 38,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.952,
+    "disagreement_share": 0.075,
+    "numbers_differ": 17,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0042",
+   "stratum": "r2-b4",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "ocr_disagreement",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 48,
+    "thai": 1235,
+    "latin_words": 38,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.333,
+    "disagreement_share": 0.538,
+    "numbers_differ": 23,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0044",
+   "stratum": "r2-b4",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 41,
+    "thai": 2734,
+    "latin_words": 24,
+    "equations": 1,
+    "formula_cues": 1,
+    "captions": 0,
+    "short_share": 0.049,
+    "disagreement_share": 0.161,
+    "numbers_differ": 8,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0045",
+   "stratum": "r2-b4",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "low_risk_sample"
+   ],
+   "features": {
+    "lines": 36,
+    "thai": 2434,
+    "latin_words": 10,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.028,
+    "disagreement_share": 0.129,
+    "numbers_differ": 5,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0046",
+   "stratum": "r2-b5",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "low_risk_sample"
+   ],
+   "features": {
+    "lines": 33,
+    "thai": 2077,
+    "latin_words": 17,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.121,
+    "disagreement_share": 0.143,
+    "numbers_differ": 5,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0047",
+   "stratum": "r2-b5",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 37,
+    "thai": 1725,
+    "latin_words": 35,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.243,
+    "disagreement_share": 0.133,
+    "numbers_differ": 6,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0048",
+   "stratum": "r2-b5",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 32,
+    "thai": 845,
+    "latin_words": 61,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.156,
+    "disagreement_share": 0.0,
+    "numbers_differ": 0,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0049",
+   "stratum": "r2-b5",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 40,
+    "thai": 1170,
+    "latin_words": 78,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.275,
+    "disagreement_share": 0.045,
+    "numbers_differ": 3,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-01-p0050",
+   "stratum": "r2-b5",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "low_risk_sample"
+   ],
+   "features": {
+    "lines": 34,
+    "thai": 2026,
+    "latin_words": 19,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.147,
+    "disagreement_share": 0.074,
+    "numbers_differ": 2,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-01-p0051",
+   "stratum": "r2-b5",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 29,
+    "thai": 1988,
+    "latin_words": 26,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.0,
+    "disagreement_share": 0.16,
+    "numbers_differ": 3,
+    "continues": true
+   }
+  }
+ ],
+ "context_pages": [
+  "HUM-01-p0018",
+  "HUM-01-p0034",
+  "HUM-01-p0039",
+  "HUM-01-p0043",
+  "HUM-01-p0052"
+ ],
+ "batches": [
+  {
+   "id": "r2-smoke",
+   "pages": [
+    "HUM-01-p0019",
+    "HUM-01-p0020",
+    "HUM-01-p0021",
+    "HUM-01-p0022",
+    "HUM-01-p0023",
+    "HUM-01-p0024"
+   ],
+   "context": [
+    "HUM-01-p0018",
+    "HUM-01-p0025"
+   ],
+   "complexity": {
+    "HUM-01-p0019": "prose",
+    "HUM-01-p0020": "visual",
+    "HUM-01-p0021": "visual",
+    "HUM-01-p0022": "visual",
+    "HUM-01-p0023": "visual",
+    "HUM-01-p0024": "visual"
+   }
+  },
+  {
+   "id": "r2-b2",
+   "pages": [
+    "HUM-01-p0025",
+    "HUM-01-p0026",
+    "HUM-01-p0027",
+    "HUM-01-p0028",
+    "HUM-01-p0029",
+    "HUM-01-p0030"
+   ],
+   "context": [
+    "HUM-01-p0024",
+    "HUM-01-p0031"
+   ],
+   "complexity": {
+    "HUM-01-p0025": "terminology",
+    "HUM-01-p0026": "terminology",
+    "HUM-01-p0027": "quantitative",
+    "HUM-01-p0028": "visual",
+    "HUM-01-p0029": "quantitative",
+    "HUM-01-p0030": "visual"
+   }
+  },
+  {
+   "id": "r2-b3",
+   "pages": [
+    "HUM-01-p0031",
+    "HUM-01-p0032",
+    "HUM-01-p0033",
+    "HUM-01-p0035",
+    "HUM-01-p0036",
+    "HUM-01-p0037"
+   ],
+   "context": [
+    "HUM-01-p0030",
+    "HUM-01-p0034",
+    "HUM-01-p0038"
+   ],
+   "complexity": {
+    "HUM-01-p0031": "visual",
+    "HUM-01-p0032": "terminology",
+    "HUM-01-p0033": "terminology",
+    "HUM-01-p0035": "terminology",
+    "HUM-01-p0036": "quantitative",
+    "HUM-01-p0037": "quantitative"
+   }
+  },
+  {
+   "id": "r2-b4",
+   "pages": [
+    "HUM-01-p0038",
+    "HUM-01-p0040",
+    "HUM-01-p0041",
+    "HUM-01-p0042",
+    "HUM-01-p0044",
+    "HUM-01-p0045"
+   ],
+   "context": [
+    "HUM-01-p0037",
+    "HUM-01-p0039",
+    "HUM-01-p0043",
+    "HUM-01-p0046"
+   ],
+   "complexity": {
+    "HUM-01-p0038": "prose",
+    "HUM-01-p0040": "visual",
+    "HUM-01-p0041": "visual",
+    "HUM-01-p0042": "dense",
+    "HUM-01-p0044": "dense",
+    "HUM-01-p0045": "dense"
+   }
+  },
+  {
+   "id": "r2-b5",
+   "pages": [
+    "HUM-01-p0046",
+    "HUM-01-p0047",
+    "HUM-01-p0048",
+    "HUM-01-p0049",
+    "HUM-01-p0050",
+    "HUM-01-p0051"
+   ],
+   "context": [
+    "HUM-01-p0045",
+    "HUM-01-p0052"
+   ],
+   "complexity": {
+    "HUM-01-p0046": "dense",
+    "HUM-01-p0047": "terminology",
+    "HUM-01-p0048": "visual",
+    "HUM-01-p0049": "terminology",
+    "HUM-01-p0050": "dense",
+    "HUM-01-p0051": "prose"
+   }
+  }
+ ]
+}
