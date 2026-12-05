@@ -1,0 +1,764 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-20c21f89a9 population pyramid / พีระมิดประชากร
+G000039 Population
+G000063 Thailand
+TGP-3e31db5fab Soil / ดิน
+TGP-9755c404f0 rate of natural increase / อัตราเพิ่มตามธรรมชาติ
+TGP-6811718eb3 birth rate / อัตราเกิด
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-83081dfa00 population growth / การเพิ่มประชากร
+TGP-47b7bddb7a death rate / อัตราตาย
+TGP-7f11f59ff3 total fertility rate / อัตราเจริญพันธุ์รวม
+TGP-5216f57b4c population geography / ภูมิศาสตร์ประชากร
+TGP-7cd7b54e30 Urbanization / การกลายเป็นเมือง
+TGP-d8ca561fda environment / สิ่งแวดล้อม
+TGP-27bbdce62b shape (interpretation element) / รูปร่าง
+TGP-283bc22245 volcanic mountain / ภูเขาไฟ
+TGP-c8fe38b26b mountain / ภูเขา
+G000003 Wind / ลม
+=== PAGE HUM-01-p0038 | image: none
+AUDIT HUM-01-p0038-c01 admitted_correction: 41.8% of Afghanistan's population is under 20 (Figure 1.20). || World Bank data give 44.2% of Afghanistan's population aged 0-14 in 2020. Since the under-20 share must exceed the under-15 share, 41.8% cannot be the share under 20; 41.8% is plausibly the under-15 share in another vint
+--- context: end of HUM-01-p0037
+(suo!w ul) uogendod (eoL
+ภาพที่ 1.19 ตัวอย่างการเปลี่ยนผ่านทางประชากรใน 5 ประเทศ ระหว่าง ค .ศ. 1820-2010
+ที่มา: Roser and Ortiz-Ospina (2018)
+? ET
+--- text of HUM-01-p0038
+20 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ชวนคิดชวนทำ
+1.จงสร้างกราฟแสดงการเปลี่ยนผ่านทางประชากรของประเทศสิงคโปร์ จากข้อมูลในตาราง
+Year Population  ⟨alt: ง ¦ Population ei RTA ¦ 3 i DRG⟩
+(thousand) Birth rate per 1,000* Death rate per 1,000*
+1970 2,074.5 22.1 5.2
+1980 2,413.9 17.6 4.9
+1990 3,047.1 18.2 4.7
+2000 4,027.9 13.7 4.5
+2010 5,076.7 9.3 4.4
+2015 5,535.0 9.7 4.8
+2020** 5,800.0 9.0 5.0
+หมายเหตุ: * Resident population (Singapore residents and permanent residents)
+** Population Reference Bureau (2020)
+ที่มา: Singapore Government (2018)
+2. ท่านคิดว่าปัจจุบันประเทศสิงคโปร้อยู่ในช่วงใดของแบบจำลองการเปลี่ยนผ่านทางประชากร เพราะเหตุใด
+3. ให้ทำตารางและแบ่งคำตอบออกเป็น อิทธิพลต่ออัตราเกิด กับ อิทธิพลต่ออัตราตาย จากคำอธิบายต่อไปนี้ ซ O
+การควบคุมโรคติดเชื้อ ภาวะโภชนาการดีขึ้น การจ้างงานสตรีเพิ่มขึ้น การวางแผนครอบครัวเพิ่มขึ้น สตรี ญ 2
+ได้รับการศึกษามากขึ้น อายุของคู่สมรสเมื่อแต่งงานครั้งแรกสูงขึ้น ระะบบสาธารณสุขก้าวหน้าขึ้น การกลาย
+เป็นเมืองสูงขึ้น ค่านิยมของการมีคู่สมรสคนเดียวเป็นที่ยอมรับ
+6. พระมิดประชากร (population pyramid)
+พีระมิดประชากรเป็นกราฟแท่งประเภทหนึ่งที่ใช้แสดงโครงสร้างอายุและเพศของประชากรในประเทศ เมือง บ
+หรือพื้นที่อื่น ๆ แกนนอนแบ่งเป็นจำนวนประชากรหรือร้อยละะของประชากร ส่วนแกนตั้งจะแสดงช่วงอายุของ
+ประชากรไว้ตรงกลางของพีระมิด (10 ปี 5 ปี หรือแต่ละปีก็ได้) ปรกติจะใช้ช่วง 5 ปี ส่วนล่างของพีระมิดเรียกว่าฐาน
+ซึ่ งแสด ง ประะชากร วัยเด็กของพื้นที่นั้น ๆ ขณะที่ส่ว นยอ ดแสดงปร ะชา ก ร สูงวัย ซีซีก ช้า ยของพ ี ระมิ ดแส ดงประชา ก ร
+เพศชาย ส่วนซี กขวาแสดง ประชากรเพศหญิ ง รูปร่างหลักของพีระมิดประชากรมี 3 แบบ ดังนี้
+6.1 พีระมิดประชากรแบบขยายตัว (expansive population pyramid) แสดงประชากรที่ส่วนใหญ่มี
+อายุน้อย เนื่องจากอัตราเจริญพันธุ์รวมสูง และมีอายุคาดเฉลี่ยต่ำ อาทิ พีระมิดประชากรของประเทศอัฟกานิสถาน
+มีฐานกว้างเนื่องจากอัตราเพิ่มตามธรรมชาติสูง (ร้อยละ 2.7 ใน ค.ศ. 2020) ประชากรร้อยละ 41.8 อายุน้อยกว่า
+20 ปี (ภาพที่ 1.20) อัตราเจริญพันธุ์รวมสูงถึง 4.5 และะมีอายุคาดเฉลี่ยเฉลี่ย 65 ปี (Population Reference
+Bureau, 2020)
+--- context: start of HUM-01-p0039
+ภูมิศาสตร์ประชากร 21
+Male 0.0% 0.0% 0.0% 0.0%  ⟨alt: wm] Male 0.0% 0.0% Female⟩
+? 95.99 0.0%0.0% ¦  ⟨alt: 95-99 100+7 Female⟩
+90-94 0.0% 0.0%
+=== PAGE HUM-01-p0040 | image: OUT\work\images\HUM-01-p0040.jpg
+--- context: end of HUM-01-p0039
+Australia - 2020
+PopulationPyramid.net Population: 25,499,881
+ภาพที่ 1.21 พีระมิดประชากรของประเทศออสเตรเลีย ค.ศ.2020
+ที่มา: PopulationPyramid.net (2020b)
+--- text of HUM-01-p0040
+22 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+6.3 พีระมิดประชากรแบบกี่ว (๐๐ก5ยทอบับ๑ population pyramid) มีฐานที่กิ่วเข้า แสดงว่ามีสัดส่วนประชากร
+? ม a ov oN ! ! 1 al ม 1 td ๐ 1
+อายุน้อยที่ลดลงเพราะอัตราเกิดลดลงอย่างต่อเนื่องมีผลให้ประชากรกลุ่มอายุน้อยลดจำนวนลงแต่ประชากรสูงวัยมี
+al
+สัดส่วนเพิ่มขึ้นเช่น ประเทศอิตาลี มีฐานพีระมิดประชากรกิ่วเข้า(ภาพที่ 1.22) เนื่องจากอัตราเพิ่มตามธรรมชาติที่
+° ¥ ๑ ๑/ ! ow a 1 al ๐ al ง
+nn (ร้อยละ -0.3) นันคือ มีอัตราตายสูงกว่าอัตราเกิด ใน ค .ศ . 2019 กลุ่มประชากรที่มีจำนวนมากที่สุดคือ กลุ่ม
+อายุ 45-54 ปี (ร้อ ยละ 16.2) ประชา กรสูงอาย ุม ีแน วโน้มเพิ่มขึ้นด้วย โดยเฉพาะ เพศหญิ ง ก รณีนี่จะมีปัญหา
+ขาดแคลนแรงงานในอนาคต ส่วนประชากรสูงวัยก็จะต้องการการดูแลมากขึ้นเช่นกัน ทั้งยังอาจมีปัญหาการคงอยู่ของ ซ้ 
+ประชากรเนื่องจากมีเด็กเกิดน้อยลง ชุมชนจะมีขนาดเล็กลง ซึ่งอาจส่งผลต่อการให้การบริการต่าง ๆ ที่จะลดลงด้วย 9
+100+7 Male 0.0%0.0% Female
+95-99 0.1% 0.2%  ⟨alt: 95.99 01%[J0.2%⟩
+90.94  ⟨alt: 90-94⟩
+0.3%
+85-89  ⟨alt: 85.89⟩
+0.7%
+0.8%
+80-84  ⟨alt: 80.84⟩
+1.5%
+1.6%
+75-79  ⟨alt: 75.79⟩
+2.2%
+2.0%
+70-74  ⟨alt: 70.74⟩
+2.4%
+2.6%
+65-69  ⟨alt: 65.69,⟩
+3.0%
+2.8%
+60-64  ⟨alt: 60.64⟩
+3.1%
+3.1%
+55-59  ⟨alt: 55.59⟩
+3.4%
+3.8%
+50-54  ⟨alt: 50.54⟩
+3.9%
+4.0%
+45.49  ⟨alt: 45-49⟩
+4.1%
+4.0%
+40-44  ⟨alt: 40.44⟩
+4.0%
+3.5%
+35-39  ⟨alt: 35.39⟩
+3.5%
+3.0%
+30-34  ⟨alt: 30.34⟩
+3.0%
+2.8%
+25-29  ⟨alt: 25.29⟩
+2.7%
+2.7%
+20-24
+2.5%
+2.5%
+15-19  ⟨alt: 15.19⟩
+2.3%
+2.5%
+10-14  ⟨alt: 10.14⟩
+2.3%
+2.4%
+5-9  ⟨alt: 5.9⟩
+2.3%
+2.3%
+0-4  ⟨alt: 04⟩
+2.1%
+2.0%
+10% 8% 6% 4% 6% 8%10%  ⟨alt: 10% 8% 6 aw : 6% 8% 10%⟩
+1.9%
+PopulationPyramid.net
+Italy - 2020
+Population: 60,461,827
+ภาพที่ 1.22 พีระมิดประชากรของประเทศอิตาลีค.ศ. 2020
+ที่มา: PopulationPyramid.net (2020c)
+6.4 พีระมิดประชากรประเทศไทย
+ประเทศไทยมีการเปลี่ยนผ่านทางประชากรอย่างต่อเนื่อง ดังจะเห็นได้จากภาพที่ 1.23 ซึ่งแสดงพีระมิด
+ประชากรประเทศไทยใน ค.ศ . 1950 1975 2000 2015 2025 และ 2050
+=== PAGE HUM-01-p0041 | image: OUT\work\images\HUM-01-p0041.jpg
+ภูมิศาสตร์ประชากร
+23
+8.4%
+10%
+100+
+95-99
+90-94
+85-89
+80-84
+75-79
+70-74
+65-69
+60-64
+55-59
+50-54
+45-49
+40-44
+35-39
+30-34
+25-29
+20-24
+15-19
+10-14
+5-9
+0.4
+10%
+100+
+95-99
+90-94
+85-89
+80-84
+75-79
+70-74
+65-69
+60-64
+55-59
+50-54  ⟨alt: 50.54)⟩
+40-44
+35-39
+30-34
+25-29
+20.24  ⟨alt: 20-24⟩
+15-19
+10-14
+? 100+7 95-99  ⟨alt: i⟩
+95.99
+80-84
+75-79
+70-74
+65-69
+55-59
+50-54
+45-49
+40-44
+35-39
+30-34
+25-29
+20-24
+15-19
+10-14
+Male
+Male
+Male
+0.0% 0.0%
+0.0%0.0%
+0.0% 0.1%  ⟨alt: อ0%ไ01%⟩
+0.1% 0.2%  ⟨alt: 0.1% flo2%⟩
+0.2% 0.3%
+Female
+Thailand - 1950
+Population: 20,710,353
+Female
+8% 10%
+Thailand - 2000
+Population: 62,952,639
+Female
+6% 8% 10%  ⟨alt: 6% 102⟩
+Thailand - 2025
+Population:70,328,932
+ภาพที่1.23 พีระมิดประชากรประเทศไทย ค.ศ. 1950-2050
+ที่มา: PopulationPyramid.net (2020d)
+หม า ย เหตุ : จำ นวนประชากรด้านล่า งพี
+Female
+2% 4% 6%
+Thailand - 1975
+Population:42,326,307
+? 100+7 95-99 Male 0.0%0.0% 0.1% 0.0% 0.0% 0.1% Female  ⟨alt: = Male Female⟩
+? 0.4 10% 8% 6% 4% 2.9% 2% 0% 2% 4% 6% 8% 10%  ⟨alt: 10% 6% 8% 10%⟩
+Thailand - 2015
+Population: 68,714,519
+? 100+7 Male 0.2% 0.0%0.1% 0.4% Female  ⟨alt: 1001] x Female⟩
+95-99
+90-94
+85-89
+80-84
+75-79  ⟨alt: 75.79)⟩
+70-74
+65-69
+60-64
+55-59  ⟨alt: 55.59)⟩
+50-54  ⟨alt: 50.54⟩
+45-49
+? 10  ⟨alt: T T 1⟩
+6% 8% 10%  ⟨alt: 6% 89⟩
+Thailand - 2050
+Population:65,940,494
+ระมิดของแต่ละปีเป็นการปรับปรุงใน aa. 2019
+Male
+0.0% 0.0%
+100+7
+0.0% 0.0%
+0.0% 0.0%
+95.99
+0.0%
+0.0%
+0.0%0.0%
+90.94
+0.0%0.1%
+0.0%0.0%
+85-89
+0.2%
+0.1%
+0.0%0.1%
+80-84
+0.4%
+0.3%
+0.1%
+0.1%
+75-79
+0.6%
+0.4%
+0.3%
+0.2%
+70.74
+0.8%
+0.7%
+0.5%
+0.4%
+65-69
+1.0%
+0.8%
+0.9%
+0.6%
+60-64
+1.2%
+1.1%
+1.0%
+0.8%
+55.59
+1.5%
+1.5%
+1.2%
+1.1%
+50-54
+1.9%
+1.6%
+1.9%
+1.6%
+45-49
+2.4%
+1.9%
+2.3%
+1.9%
+40-44
+2.8%
+2.3%
+2.8%
+2.3%
+35-39
+2.9%
+2.6%
+3.0%
+2.7%
+30-34
+3.6%
+3.0%
+3.6%
+3.1%
+25-29
+4.5%
+3.6%
+4.5%
+3.7%
+20-24
+5.3%
+4.6%
+5.4%
+4.7%
+15-19
+6.2%
+5.5%
+6.4%
+5.4%
+10-14
+7.2%
+6.2%
+7.5%
+6.3%
+5-9
+7.4%
+6.4%
+7.7%
+0.-4
+6.7%
+8%
+8.1%
+0%
+2%
+4%
+6%
+8%
+10%
+10%
+8%
+6%
+4%
+2%
+0%
+2%
+4%
+6%
+PopulationPyramid.net
+PopulationPyramid.net
+8%
+45-49
+0.5%
+0.6%
+0.4%
+0.3%
+90.94
+85-89
+0.7%
+0.5%
+80-84
+1.2%
+0.9%
+75-79
+1.5%
+1.2%
+70.74
+2.0%
+1.0%
+1.7%
+0.9%
+65-69
+2.7%
+1.4%
+2.4%
+1.2%
+60-64
+3.5%
+1.8%
+3.2%
+1.6%
+55-59
+4.0%
+1.9%
+3.7%
+1.8%
+50.54
+4.3%
+2.4%
+4.0%
+2.4%
+45-49
+4.3%
+3.3%
+4.0%
+3.2%
+40.44
+4.0%
+4.1%
+3.8%
+3.8%
+35-39
+3.5%
+4.4%
+3.5%
+4.1%
+30-34
+3.3%
+4.7%
+3.3%
+4.4%
+25-29
+3.5%
+4.4%
+3.5%
+4.3%
+20-24
+3.4%
+4.2%
+3.6%
+4.3%
+15-19
+3.1%
+4.3%
+3.3%
+4.4%
+10-14
+2.9%
+4.1%
+3.1%
+4.3%
+5-9
+2.7%
+4.0%
+4.1%
+5-9
+3.6%
+3.8%
+0-4
+6%
+4%
+2%
+2%
+4%
+6%
+10%
+PopulationPyramid.net
+PopulationPyramid.net
+8%
+6%
+8%
+6%
+40-44
+90-94
+0.6%
+1.1%
+0.0%0.0%
+0.0%0.1%
+2.0%
+1.3%
+0.3%
+0.1%
+3.0%
+0.6%
+2.1%
+0.4%
+85-89
+3.5%
+1.0%
+2.7%
+0.7%
+3.6%
+1.6%
+3.0%
+1.2%
+3.3%
+2.3%
+2.9%
+1.9%
+3.2%
+3.2%
+2.9%
+2.7%
+3.5%
+3.7%
+3.3%
+3.2%
+60-64
+3.5%
+4.1%
+3.5%
+3.6%
+3.2%
+4.1%
+3.2%
+3.7%
+3.0%
+3.8%
+3.1%
+3.6%
+2.8%
+3.4%
+3.0%
+3.3%
+35-39
+2.7%
+3.2%
+2.8%
+3.1%
+30.34
+2.5%
+3.4%
+2.6%
+3.4%
+25-29
+2.3%
+3.4%
+2.4%
+3.5%
+20-24
+2.2%
+3.0%
+2.3%
+3.2%
+15-19
+2.1%
+2.8%
+2.2%
+3.0%
+10-14
+2.0%
+2.7%
+2.1%
+2.8%
+5-9
+1.9%
+2.5%
+2.0%
+2.6%
+0.-4
+5-9
+4%
+2%
+0%
+2.3%
+2%
+4%
+2.4%
+10%
+0-4
+4%
+2%
+0%
+2%
+4%
+10%
+PopulationPyramid.net
+PopulationPyramid.net
+หมายเหตุ: จำนวนประชากรด้านล่างพีระมิดของแต่ละปีเป็นการปรับปรุงใน ค.ศ. 2019
+=== PAGE HUM-01-p0042 | image: OUT\work\images\HUM-01-p0042.jpg
+AUDIT HUM-01-p0042-c01 admitted_correction: Panel (e), the 2025 forecast, has a narrower base than (d); ages 45-49 are the largest group. || In panel (e) of Figure 1.23 the largest bars are 50-54 (male 3.7%, female 4.1%) and 55-59 (3.6%, 4.1%); 45-49 is lower (3.6%, 3.8%). The largest single age group is 50-54 (7.8% vs 7.4% for 45-49).
+24 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+จากภาพที่ 1.23 จะเห็นได้ว่าโครงสร้างอายุประชากรของประเทศไทยมีการเปลี่ยนแปลงอย่างมาก เริ่มจาก
+ภาพ (อ) AA. 1950 ฐานพีระมิดกว้าง มีเด็กเกิดจำนวนมาก ภาพ (90) ค.ศ. 1975 สถานการณ์ประชากรไทยไม่
+? เปลี่ยนแปลงจาก ค.ศ. 1950 เท่าใดนัก แม ้ว่าฐา นพีระมิดได้แคบเข้าเล็กน้อยก็ตาม ภาพ (0) A.A. 2000 ฐานพีระมิด  ⟨alt: ญ 1⟩
+เริ่มกิ่ว สะท้อนให้เห็นความสำเร็จของประเทศไทยในการควบคุมประชากร ด้วยการวางแผนครอบครัวและการคุม ซ
+กำเนิด สัดส่วนประชากรอายุตั้งแต่ 25-39 ปีมีสัดส่วนมากกว่าใน ค.ศ. 1950 และ ค.ศ. 1975 ประชากรเพศหญิงมี 
+สัดส่วนมากกว่าประชากรเพศชายตั้งแต่ช่วงอายุ 25-30 ปีขึ้นไป ประชากรสูงวัยเริ่มีจำนวนมากขึ้น ภาพ (d) ใน 2
+ค.ศ. 2015 จะเห็นได้ว่า ฐานพีระมิดแคบเข้าอย่างต่อเนื่อง ประชากรอายุ 40-44 ปี และ 45-49 ปีมีสัดส่วนมากที่สุด
+ภาพ (e) เป็นการพยากรณ์โครงสร้างอายุประชากรประเทศไทยใน ค.ศ. 2025 ซึ่งฐานพีระมิดแคบกว่าในภาพ (d)
+ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด ภาพ (0 ค.ศ. 2050 เป็นพีระมิดประชากรประเทศไทยที่มีฐาน
+แคบที่สุด กลุ่มประชากรอายุ 0-29ปีมีสัดส่วนน้อยใกล้เคียงกัน และกลุ่มประชากรอายุ 40-70ปีมีสัดส่วนมากใกล้
+เคียงกันโดยกลุ่มประชากรอายุ 55-59ปีมี ศัดส่วนมากที่สุด กลุ่มประชากรอายุ 60-64ปี และอายุ 65-69ปีมีสัดส่วน
+เท่า ๆ กัน แสดงให้เห็นว่าเป็นสังคมผู้สูงวัย ประชากรเพศหญิงมีสัดส่วนมากกว่าประชากรเพศชายตั้งแต่ช่วงอายุ
+55-59ปีขึ้นไป
+ชวนคิดชวนทำ
+งว
+China- 2010
+? Mae  ⟨alt: อ⟩
+๑
+เว
+? Female
+? Male  ⟨alt: อ⟩
+8
+? China- 2050  ⟨alt: &⟩
+? Female
+?  1004  ⟨alt: FABRET⟩
+? 60.-64 55.59 50-54 45-49 40-44 90.94 70.74 65-69 95.99 80-84 75.79 85-89  ⟨alt: รณณะ๕๕5๒๒๑๑2ม2๑๕๒⟩
+?  20-24 10.-14 15.19 30.34 25-29 35-39  ⟨alt: จววะแนะแระ:⟩
+? 25.29  30.34 10-14 15-19 40.44 20-24 5.9 45.49 35.-39 0.4 95-99 55.59 50.54 65-69 60.64 90.94 75.79 70-74  ⟨alt: 95ซะนร๐๒๐๐๐๐๕๐๐๕5⟩
+? รตณะอะ๒๒๑รณะรร6๒
+? 65 52 39 26 13 0 13 26 39 52 65 65 52 39 26 130 0 13 25 39 52 6  ⟨alt: B 2 0% ชม ก 0 0 op ox ม 686 2 9 %¥ 8 0 1 3 x ว %๑ 6⟩
+Population (in millions) Age Group Poputation (in milions)Population (in millons) Age Group Population (in millions)  ⟨alt: ศิงดต่ว5งก(inกอกร) AgeGroup ใจต่ละวก(inmilons) Population(inภาลิคกร) 89๓๓๑ Poputason(inmasons)⟩
+Mae india- 2010 100+ Female Male India- 2050 Female
+?  95-99 75-79 55.59 70.74 80.-84 65.69 60-64 45 .49  ⟨alt: 5ดรดร=ะร๑๑5⟩
+? 100+  ⟨alt: เรรวรรร4⟩
+? 85.89 9 70-74 65.69 60.64 75.79 55-59 50-54 45-49  ⟨alt: 55ตธรต๑=ะ๓รร5⟩
+? 30.34 35·39 .14 4  ⟨alt: ๑๐ณะณะนณะ5⟩
+? 10.-14 15-19 90.9 95-99 80.84 W  ⟨alt: ๕ธะณะ๕รร๒๒2รอร๑อ๕5⟩
+? 20.24 25-29 35-39 40-44 30  ⟨alt: ชะ๒๐๕⟩
+? 0 20.24 15-19 10 25-29 40  ⟨alt: ร⟩
+? 5.9 0-4  ⟨alt: ow⟩
+100+
+? Y 0 0 13 26 39 52 65 65 52 39 26 13 0 13 25 39 52 65  ⟨alt: 5 92 B® » 2 6⟩
+Poputation in millions) Age Group Population in mllions)Population in milions) Age Group Poputation (in mlions)
+? JB BE EEE ET EE ERE
+จงพิจารณาพีระมิดประชากรของประเทศจีนและประเทศอินเดียข้างต้น แล้วอธิบายเปรียบเทียบพีระมิด
+ของแต่ละประเทศระหว่าง ค.ศ. 2010 กับ ค.ศ. 2050 ท่านคิดว่าใน ค.ศ. 2050 ทั้ง 2 ประเทศจะมีปัญหา Q
+ประชากรอย่างไรบ้าง
+--- context: start of HUM-01-p0043
+ภูมิศาสตร์ประชากร
+25
+2 ฆ
+เกร็ดความรู้
+=== PAGE HUM-01-p0044 | image: OUT\work\images\HUM-01-p0044.jpg
+AUDIT HUM-01-p0044-c01 admitted_correction: India’s family-planning policy is described as consisting solely of voluntary male sterilization. || India’s national program includes a range of methods, such as male and female sterilization, pills, IUDs and condoms. Saying democracy restricted the policy to one voluntary method is an unsupported generalization.
+--- context: end of HUM-01-p0043
+Singapore 7,357 367,860
+United Kingdom 248 954
+United States of America 31 157
+ที่มา: Fouberg, et al. (2009)
+--- text of HUM-01-p0044
+26 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+7. นัยของการเปลี่ยนแปลงประชากร
+๑ ๑7
+การเปลี่ยนแปลงประชากรทั้งเพิ่มขึ้นหรือลดลงมีผลแตกต่างกัน ดังนี้ e ซู ดังขึ้
+7.1การเพิ่มประชากร
+? การที่ประชากรเพิ่มขึ้น จะส่ง ผลโด ยตรงต่ อการใช้ทรัพยากรต่าง ๆ โดยเฉพ าะปัจจัย 4 เมื่อปร ะชา กรเพิ่มขึ้น  ⟨alt: เิอร้ ญ⟩
+จะต้องมีกา รผลิตอาหารเพ ิ่มขึ้น ซึ่ งหมายถึง กา รเพิ่มผลผลิต จ า กการเพาะปลูก เลี้ยงสัตว์ ก า รทำประมง และกา ร
+? แปรรูปอาหาร อันจะนำไปสู่การใช้ทรัพยากรในการผลิตเพิ่มขึ้น เพื่อรองรับจำนวนประชากรที่เพิ่มขึ้น อย่างไรก็ดี
+หากประเทศที่มีประชากรน้อยและต้องการเพิ่มประชากรเพื่อให้มีแรงงานมากพอสำหรับการพัฒนาประเทศ กรณีนี้ e ะ O 9 สขู
+การขาดแคลนทรัพยากร รัฐบาลจะเป็นผู้กระตุ้นให้เกิดการเพิ่มประชากร ดังนั้นรัฐบาลจะต้องวางแผนประชากรอย่างรอบคอบ เพื่อมิให้เกิด
+การขาดแคลนทรัพยากร
+7.2การลดประชากร
+กรณีที่ประเทศมีประชากรมาก อาทิ ประเทศอินเดีย หรือประเทศจีน การลดประชากรอาจเป็นสิ่งจำเป็น
+ทั้งประเทศอินเดียและประเทศจีนจึงมีมาตรการในการควบคุมประชากร แต่มีความเคร่งครัดไม่เท่ากัน ประเทศอินเดีย
+เป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ
+การเปลี่ยนแปลงการปกครองใน ค.ศ. 1949 เหมาเจ๋อตงสนับสนุนการสร้างครอบครัวขนาดใหญ่ เนื่องจากเชื่อว่ากำลัง แต่ไม่ประสบผลสำเร็จมากนัก (Fอนbers, et al.,2009) ต่างจากประเทศจีนซึ่งมีการปกครองแบบสังคมนิยม หลัง  ⟨alt: แต ่ไม่ประสบผลสำ เร็จมากนัก (Fouberg, et al., 2009) ต่าง จากปร ะ เท ศจีนซึ่งมีการปก ครองแบบสังคมนิยม หลัง⟩
+างครอบ ครัวขนาดให ญ่ เนื่องจากเชื่อว่ากำลัง
+การเปลี่ยนแปลง การปกค ร อ งใน ค .ศ. 1949 เหมา เจ๋อตง สนับสนุนการสร้
+สณ์,ร3. ๐9 ๕ ¦ @ ¦ t% al a ๕ 1 ๕ ๑,
+คน เป่นสิงจำ เป็ นต่อ ก ารพัฒนาประเทศ ส่งผลให้ปร ะชา กรจ ีนเพิ่มขึ้นอย่างรวดเร็ว จ ากปร ะมาณ 542 ล้ านคนใน
+ค.ศ. 1949 เป็นประมาณ 830 ล้านคนใน ค .ศ . 1970 (National Bureau of Statistics of China, 2011) รัฐบาลจึง
+? Yo = 9/ ๑ & 1 7 a & 1 ! ! a ฆ
+? ออกกฎหมาย ให้คู่สมรสมีบุตรได้ 2 คนในปีเดียวกันนั้น แต่ประชา กรจีนยังค ง เพิ่มขึ้นอย่างต่อเน ื่อง ต่อมารัฐบา ลจีน  ⟨alt: ซ 0⟩
+คด ทวการขันเด็ดขาดในการกำหนดให้ค่สมรสขาวฮันซ่งเป็นกลุ่มชาติพันธุ์ส่วนใหญ่ของประเทศมีบุตรได้เพียง
+คนเด ียวตั้งแต่ ค.ศ. 1979 นโยบ ายด ังกล่าวม ีผลให้ประชากร จีนเพ ิ่มขึ้นในอัตราที่ลดลง จาก ร้อยละ 3 ในค ริสต์
+ทศวรรษ 1970 เหลือร้อยละ 1.2 ในช่วงกลางคริสต์ทศวรรษ 1980 (Fouberg, et al., 2009)
+นโยบายบุตรคนเดียวมีผลต่อโครงสร้างประชากรจีนเป็นอย่างมาก เนื่องจากสังคมจีนให้ความสำคัญกับ 0
+เพศชายมากกว่าเพศหญิง คู่สมรสจึงมักเลือกมีบุตรเพศชายมากกว่าเพศหญิง ทำให้อัตราส่วนเพศชายต่อเพศหญิง บ
+ไม่สมดุลกัน รวมทั้งปัญหาการทำแท้งหากทราบว่าทารกในครรภ์เป็นเพศหญิงจึงมีการเรียกร้องให้รัฐบาลทบทวน
+นโยบายดังกล่าว กระทั่ง ค.ศ. 2013 รัฐบาลจีนเริ่มผ่อนคลายนโยบายบุตรคนเดียว โดยดำเนินการเป็น 3 ขั้นตอน 
+กล่าวคือในเดือนมีนาคมของปีนั้น จี่นรวมคณะกรรมาธิการการวางแผนครอบครัวและประชากรแห่งชาติ (National
+? Population and Family Planning Commission) เข้ากับกระทรวงอนามัย (Ministry of Health) เพื่อจัดตั้งเป็น
+คณะกรรมาธิการการวางแผนครอบครัวและอนามัยแห่งชาติ (National Health and Family Planning Commission)
+อีก 8 เดือนต่อมา รัฐบาลจีนประกาศให้ผ่อนคลายนโยบายบุตรคนเดียวเป็นบางส่วน โดยอนุญาตให้คู่สมรสมีบุตรได้
+ขบ
+2 คน หากบิดาหรือมารดาเป็นบุตรคนเดียวของตระกูล แต่ปรากฏว่าในเดือนสิงหาคม ค.ศ. 2015 จากคู่สมรส
+? ประมาณ 11 ล้านคู่ที่มีสิทธิ์ขอมีบุตรคนที่ 2ได้นั้น มีคู่สมรสเพียง 1.69 ล้านคู่ที่ได้ยื่นคำขออบุญาตมีบุตรคนที่ 2  ⟨alt: 2 บล⟩
+ตามนโยบายใหม่ ซึ่งคิดเป็นร้อยละ 15.4 ของคู่สมรสที่มีสิทธิ์ดังกล่าว ขั้นที่3 ของนโยบายใหม่ซึ่งเป็นขั้นสุดท้าย
+เกิดขึ้นในเดือนตุลาคม ค.ศ. 2015 เมื่อรัฐบาลประกาศให้คู่สมรสทั้งหมดเริ่มมีบุตรได้ 2 คนใน ค .ศ. 2016 (Feng,
+et al, 2016) อย่างไรก็ดีใน ค.ศ. 2020 อัตราเพิ่มตามธรรมชาติของจีนยังไม่กระเดื้องขึ้น และมีเพียงร้อยละ 0.3
+(Population Reference Bureau, 2020)
+=== PAGE HUM-01-p0045 | image: OUT\work\images\HUM-01-p0045.jpg
+AUDIT HUM-01-p0045-c01 QUARANTINED: (1979-1984) more than 2.5 million people moved and more than 1 million settled in Irian Jaya. || Only half of the sentence could be sourced. Wikipedia states 535,000 families (almost 2.5 million people) moved at the 1979-84 peak, matching the book. No opened source gives the number settled in Irian Jaya in 1979-84; 
+ภูมิศาสตร์ประชากร 27
+8. โครงการควบคุมประชากร (population control program)
+นอกจากการออกกฎหมายจำกัดจำนวนบุตรของประเทศจีนแล้ว ยังมีโครงการควบคุมประชากรในลักษณะอื่น ๆ ะซี
+อาทิโครงการของประเทศอินโดนีเลีย ซึ่งมีรายละเอียดดังนี่
+8.1 การเคลื่อนย้ายคนข้ามพื้นที่ (transmigration)
+ประเทศอินโดนีเซียเป็นประเทศที่มีประชากรมากที่สุดในภูมิภาคเอเชียตะวันออกเฉียงใต้ และมีประชากรมาก
+เป็นอันดับ 4 ของโลก ใน ค.ศ. 2020 (271.7 ล้านคน) อินโดนีเซียมีอัตราเกิดประมาณ 18 ต่อพัน และอัตราตายเพียง
+7 ต่อพัน ทำให้มีอัตราเพิ่มตามธรรมชาติประมาณร้อยละ 1.2 (Population Reference Bureau, 2020) แม้ว่าปัจจุบัน
+อินโดนีเซียจะสามารถควบคุมการขยายตัวของประชากรได้ แต่ในคริสต์ทศวรรษ 1950 และ 1960 ประชากรอินโดนีเซีย
+เพิ่มขึ้นอย่ าง รวดเร็ว โดยเฉพาะในเกาะชวา บาลี และมาตดูรา ซึ่งต้องเผชิญภา วะประชากรล้นหลาม เก ิดการ ขาดแคลน
+อาหาร 1h งาน และที่อยู่อาศัยอย่างรุนแรง เพื่อแก้ไขปัญหาดังกล่าว รัฐบาลอินโดนีเซียจึงมีโครงการเกลี่ยประชากรโดย
+ให้ชื่อว่า โห ลกรทาเธลน์อท Project ซึ่งได้รับเงินสนับสนุนจากธนาคารโลกและธนาคารพัฒนาแห่งเอเชีย
+ริฐบาลอินโดนีเขียพยายามทุกวิถีทางที่จะสนับสนุนให้ประชากรย้ายออกจากเกาะชวาและเกาะอื่น ๆที่มี
+ประชากรหนาแน่น ไปยังเกาะที่มีประชากรเบาบางแต่อยู่ห่างไกลออกไป เช่น จังหวัดอีเรียนจายาบนเกาะนิวกินี (ปัจจุบัน
+คือ จังหวัดปาปัว) ในความเป็นจริงโครงการนี้เปิดโอกาสให้ประชากรหลีกหนีจากความยากจนในสลัมที่มีประชากรแออัด
+ไปเป็นเจ้าของที่ดินเพื่อทำการเกษตรบนเกาะอื่น ระหว่าง ค.ศ. 1979-1984 ซึ่งเป็นช่วงที่มีประชากรมากกว่า 2.5 y 2
+? ล้านคนที่ย้ายข้ามพื้นที ่ และมากกว่า 1 ล้านคนไปตั้งลิ่นฐานที่ อีเรียนจายา โคร งการนี้ดำเนินไปตลอดช่วงคริสต์ทศวรรษ
+? 1980 หลังจากนั้นปัญหาทางการเงินและกา ร เปลี่ยนรัฐ บาลทำให้ต้องลด ขนาดโครงการดง (Canavan, et al, 2012:  ⟨alt: ซ 9 ป⟩
+184-185) ใน ค .ศ. 2010 มีครอบครัวที่ต้องการย้ายข้ามพื้นที่มากถึง 250,000 ครอบครัว แต่รัฐบาลอินโดนีเซียสามารถ
+? สนับสนุนได้เพียง 10,000 ครอบครัวเท่านั้น หลังจากภูเขาไฟ เมอ ราปีปะท ุในปีเดียวกันนั้นรัฐบาลได้เสนอว่ าจะย้าย  ⟨alt: 42⟩
+ประชากรหลายหมื่นคนข้ามพื้นที่จากเกาะชวาไปจังหวัดกาลีมันตันบนเกาะบอร์เนียว และในปีต่อมาประมาณ 2,000 ซู
+ครอบครัวตกลงใจรับข้อเสนอของรัฐบาลในการเดินทางโดยไม่เสียค่าใช้จ่าย และได้ถือครองที่ดินทำกินครอบครัวละ
+2 เฮกตาร์ พร้อมเงินช่วยค่าครองชีพสำหรับ 6 เดือน
+8.2 ผลขอ งก ารย้ายคนข้ามพนท
+? โครงก ารย้ายคนข้ามพื้นที่ในประเทศอินโดนี่เซีย มีข้อวิพากษ์วิจารณ์เชิงลบ 3 ประเด็น ได้แก่ ประเด็นด้าน  ⟨alt: ญ ม⟩
+เศรษ ฐกิจ สิ่งแวดล้อม และสังคม ดังนี่
+8.2.1ประเด็นด้านเศรษฐกิจ
+Mom ov เซ¦ a a aa
+ก. โค ร งการ นี่ไม่ได้ช่ว ยแก้ไขปั ญหาความยากจน แต ่เป็นเพี ยงเก ลียความ ย า กจนจ าก เกาะท ม
+ประชากรหนาแน่นไปยังเกาะอื่น ๆ เท่านั้น ซ
+ข. ผู้ย้ายถิลิ่นหลายรายไม่มีทักษะหรือความรู้ด้านการเกษตรที่จะสามารถใช้ที่ดินเพาะปลูกอย่าง
+ได้ผลบางครอบครัวถึงกับละทิ้งี่ดินที่ได้รับจากรัฐบาล และกลายเป็นผู้ร้ที่อยู่อาศัย บ สอ
+ค . การตั้งลิ่นฐานไม่มีการวางแผนที่ดีนัก จึงมีสิ่งอำนวยความสะดวกและบริการที่จำเป็นน้อยกว่า
+ที่ควร อาทิ ร้านค้าถนนน้ำประปา ส้วมที่ถูกสุขลักษณะ และไฟฟ้า
+ง. การย้ายถิ่นไปยังที่ใหม่มีค่าใช้จ่ายมหาศาล ประมาณครอบครัวละ 7,000เหรียญสหรัฐใน
+คริสต์ทศวรรษ1980
+--- context: start of HUM-01-p0046
+28 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+8.2.2 ประเด็นด้านสิ่งแวดล้อม
+? ก. โคร งการ นี่ถูกตำหนิว่าเป็นตัวเร่งการตัดไม้ทำลายป่า (deforestation) ในบริเวณที่เคยมี
+ประชากรเบาบาง
+=== END OF PACKET

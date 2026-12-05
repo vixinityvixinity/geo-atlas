@@ -1,0 +1,73 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE HUM-01-p0025 | image: OUT\work\images\HUM-01-p0025.jpg
+- causal: Rural people tend to have more children than urban people.
+- causal: Rural farming households need child labour; urban industry and service workers need less.
+- causal: Limited rural educational opportunity leads to early marriage and many children.
+- example: Niger: urbanisation under 25%, fertility above 7; Cabo Verde: nearly 60%, below 3.
+*1 diagram: Figure 1.7 paired bars of fertility rate and urbanisation level by country. || wording: URBANISATIONANDFERTILITY Fertility rate Level of urbanisation % Togo 60 2 .40 .20 Cabo Verde 0 $C ภั ๑ ๕«๕๑๐ 2 ๑ M2 2° Niger Mali Burkina Faso Chad Nigeria Benin Guinea Liberia ง ๕% of ll AY ๑ จง Gambia Senegal Mauritania Cöte d'lvoire Ghana Guinea-Bissau Sierra Leone ๑ ๑ Source: OEcD/SwAc (2013), Settlement, Market and Food Security ©2016. SahelandWestAfricaClubSecretariat(SWAC/OECD) a ฒ ๓ฒ ๕ 1 a
+   visual: {"subject": "Figure 1.7 urbanisation and fertility", "purpose": "Countries ordered Niger to Cabo Verde; fertility generally falls while urbanisation generally rises, with irregularities.", "concepts": ["TGP-388b3d30bb"]}
+*2 limitation: The relationship between religion and fertility is not yet very clear. || wording: ง. ศาสนา (religion) ความสัมพันธ์ระหว่างศาสนากับภาวะเจริญพันธุ์ยังไม่ชัดเจนนัก ดังจะเห็น
+- example: Catholicism opposes contraception and abortion, yet Italy and Spain have low fertility.
+- example: Islam allows four wives; fertility tends high, Iraq TFR 4.1 (PRB 2018).
+- fact: World Economic Forum 2016: Muslim TFR 3.1, Buddhist TFR only 1.6.
+=== PAGE HUM-01-p0026 | image: OUT\work\images\HUM-01-p0026.jpg
+*3 diagram: Figure 1.8: TFR by religious group compared with world average. || wording: by Religion, 2010-2015 Total Fertility Rate Religions Religions Jews Hindus Other Folk Christians ง gions gions s Hindus stians uslims byReligion, 2010-2015 Buddhists186, 17 18 23 24 23 31 แง2 ศศศพoS SY. NP 1.7 25 Unaffiliated World Source: The Future ofWorld Religions: Population Growth Projections, 2010-2050 PEW RESEARCH CENTER ภาพที่ 1.8 อัตราเจริญพันธุ์รวมจำแนกตามศาสนา ae. 2010-2015 ที่มา:Worl
+   visual: {"subject": "Figure 1.8 TFR by religion", "purpose": "Buddhists 1.6, unaffiliated 1.7, other 1.7, folk 1.8, Jews 2.3, Hindus 2.4, world 2.5, Christians 2.7, Muslims 3.1.", "concepts": ["TGP-7f11f59ff3"]}
+- causal: Healthy mothers tend to bear healthy children, who survive more often.
+- causal: Younger mothers have higher chance of pregnancy; female fertility declines with age.
+- fact: Source claims 86% pregnancy chance at 20-24, only 5% above age 45.
+*4 diagram: Figure 1.9, from a parenting website: claimed pregnancy chance by age group. || wording: Getting Pregnant In Your 20s, 30s & 40s 36% 52% 86% 78% 63% Fertility naturally diminishes with age particularly from 50 onwards 02% 05% 0% 45-49 50-55 55+ 20-2425-29 30-34 35-39 40-4445-49 50-55 ภาพท 1.9 โอกาสในการตั้งครรภ์กับอายุของมารดา ซ่ ทมา : Confused Parent (2018)
+   visual: {"subject": "Figure 1.9 pregnancy chance and age", "purpose": "As claimed: 20-24 86%, 25-29 78%, 30-34 63%, 35-39 52%, 40-44 36%, 45-49 5%, 50-55 2%, 55+ 0%.", "concepts": ["TGP-388b3d30bb"]}
+- classification: Section 4.1.2 introduces economic factors affecting fertility.
+*5 causal: Fertility tends to relate to prosperity, which lets parents raise several children. || wording: ก. ความม่งคังทางเศรษฐกิจ (economic prosperity) ภาวะเจริญพันธุ์มีแนวโน้มที่จะสัมพันธ์ กับความมั่งคั่งทางเศรษฐกิจ ทั้งนี้เพราะความมั่งคั่งทางเศรษฐกิจทำให้บิดามารดาสามารถเลี้ยงดูบุตรได้หลายคน แต่ ออ ซู s 9 น ซี
+- causal: Children add expense; in hard times couples may have few or no children.
+=== PAGE HUM-01-p0027 | image: OUT\work\images\HUM-01-p0027.jpg
+- causal: Shift to industry and services ends need for farm labour; steadier or higher income, fertility falls.
+- causal: Figure 1.10 shows negative trend: low GDP goes with high total fertility rate.
+- example: TFR: Niger 6.62 (highest), USA 1.87, Switzerland 1.55, Singapore 0.82 (lowest, higher GDP).
+*6 diagram: Figure 1.10 country bubble scatter, 2016 estimates, both axes natural log scale. || wording: © Niger6.62 © Burundi 6.04 Burkina Faso © Mali5.95 ๑ Moldova 1.56 Somalia 5.89 Uganda 5.8 Zambia 5.67 Malawi 5.54 Nigeria 5.13 O Angola 5.31 Mozambique 5.15 S-Sudan Ethiopia.07 Afghanistan Guinea Sierra Leone Benin Tanzania 4.83 Liberia 4.6 Togo Rwanda Cameroon 4.7 R.Congo 4.63 D.R.Congo 4.53 © Togo © Rwanda 8 Chad4.45 ๑Contral Afr. Rep. 4.36 Senegal4.36 0 Eritrea Madagascar 4.12 Mauritania 3.93 G
+   visual: {"subject": "Figure 1.10 GDP per capita and TFR", "purpose": "Downward trend from poor high-fertility countries to rich low-fertility ones, with scatter; Thailand 1.51, China 1.6, India 2.45.", "concepts": ["TGP-7f11f59ff3", "G000063"]}
+- causal: Farming societies have many children for household labour and old-age support.
+- causal: Need has lessened as farm population share falls and machinery replaces labour.
+*7 causal: High infant death rates lead mothers to replace lost children, raising fertility. || wording: มนุษย์มากขึ้นนอกจากนี้ หากอัตราตายของทารกสูงมารดามีแนวโน้มที่จะมีบุตรเพื่อทดแทนบุตรที่เสียชีวิตไป ซี่ซึง จะทำให้ภาวะเจริญพันธุ์สูงตาม
+=== PAGE HUM-01-p0028 | image: OUT\work\images\HUM-01-p0028.jpg
+- causal: Birth rate is influenced by sociocultural and economic factors but declines continuously worldwide.
+- fact: Average fertility 4.97 (1950-55), 2.5 (2005-10), projected about 2 around 2050; formerly up to five children.
+- causal: Medicine, family planning, women's education and work delay or reduce marriage and births, lowering birth rate.
+*8 diagram: Figure 1.11: country TFR ordered descending against cumulative world population share, three periods. || wording: OurWorld Worldpopulation bylevel offertilityovertime (1950-2010) On the x-axis you find the cumulative share of the world population. The countries are ordered along the x-axis descending by the total fertility rate of the country. the total fertility rateofthecountry, Global Average 1950-55 Feartility: 4.97 Nigor Hwanda Kanya Aignanistan 8 Global Fartitty; 4.97 in Data Fartility: 3.86 1975-80 Phl
+   visual: {"subject": "Figure 1.11 population by fertility level", "purpose": "Curves for 1950-55 (average 4.97), 1975-80 (3.86), 2005-10 (2.5) shift lower; reference replacement line labelled 2.3 in 2015.", "concepts": ["TGP-7f11f59ff3", "G000039"]}
+*9 definition: Fertility level at which couples have enough children to replace themselves, about two. || wording: เกร็ดความรู้ ภาวะเจริญพันธุ์ระดับทดแทน (replacement fertility, replacement level fertility) หมายถึง ระดับ การเจริญพันธุ์ที่คู่สมรสมีจำนวนบุตรที่จะทดแทนตนเอง กล่าวคือประมาณ 2 คนต่อคู่สมรส (Pอpนโลtion Reference Bureau, 2019) นอกจากนี้ ยังนิยมใช้อัตราเจริญพันธุ์รวม (total fertility rate [TFR]) เป็น
+- fact: TFR 2.1 is usually regarded as replacement level: about 2.1 children replace both parents.
+- term: Source states the term is synonymous with replacement rate.
+=== PAGE HUM-01-p0029 | image: OUT\work\images\HUM-01-p0029.jpg
+*10 table: Exercise table comparing five countries, source Population Reference Bureau 2018. || wording: ภูมิศาสตร์ประชากร 11 GNl per capita Birth rate Total fertility rate ชวนคิดชวนทำ ($US) (per 1,000 population) (TFR) จงวิเคราะห์ข้อมูลในตาราง 90,570 9 1.2 Country Singapore Italy 40,030 8 13 Argentina 20,270 17 2.3 Egypt 11,360 27 3.4 Laos 6,650 24 2.7 ที่มา: Population Reference Bureau (2018)
+   visual: {"subject": "Table of GNI, birth rate, TFR", "purpose": "GNI US$, birth rate per 1,000, TFR: Singapore 90,570/9/1.2; Italy 40,030/8/1.3; Argentina 20,270/17/2.3; Egypt 11,360/27/3.4; Laos 6,650/24/2.7.", "concepts": ["TGP-7f11f59ff3", "TGP-6811718eb3"]}
+- case_study: Higher GNI countries tend to lower birth rate and TFR; asks why Egypt-Laos TFR and Singapore-Italy birth rate deviate.
+- definition: Deaths in a year per mid-year population, usually expressed per 1,000.
+- example: Hypothetically, a rate of 8 in B.E. 2562 means 8 deaths per 1,000 people.
+- definition: Royal Society: crude mortality measure showing yearly death trend roughly; commonly called death rate.
+*11 classification: Two measures reflect national development: infant mortality rate and child mortality ratio. || wording: อย่างคร่าว ๆ ซิ่งโดยทั่วไปเรียกอัตรานี้อย่างสั้น ๆ ว่า อัตราตาย (death rate) อัตราตายที่สามารถสะท้อนระดับ การพัฒนาของประเทศ มี 2 แบบ ได้แก่ อัตราตายทารก (inant mortality rate [IMR]) และอัตราส่วนการตายเด็ก (child mortality ratio [CMR]) การคำนวณอัตราตายทั้ง 2 แบบมี ดังนี้
+*12 formula: IMR is deaths under age one in a year divided by that year's live births, times 1,000. || wording: IMR = (จำนวนตายของเด็กอายุต่ำกว่า 1 ปีในปีหนึ่ง ÷ จำนวนเกิดมีชีพทั้งหมดในปีนั้น) x 1,000
+   formula: {"notation": "IMR = (D_under1 / B) x 1,000", "variables": [{"symbol": "IMR", "meaning": "infant mortality rate", "unit": "per 1,000 live births"}, {"symbol": "D_under1", "meaning": "deaths of children under 1 year in a year", "unit": "persons"}, {"symbol": "B", "meaning": "total live births in that year", "unit": "persons"}], "assumptions": null, "applicability": "National annual infant mortality"}
+*13 formula: CMR is deaths under age five in a year divided by that year's live births, times 1,000. || wording: CMR = (จำนวนตายของเด็กอายุต่ำกว่า 5 ปีในปีหนึ่ง ÷ จำนวนเกิดมีชีพทั้งหมดในปีนั้น) x 1,000
+   formula: {"notation": "CMR = (D_under5 / B) x 1,000", "variables": [{"symbol": "CMR", "meaning": "child mortality ratio", "unit": "per 1,000 live births"}, {"symbol": "D_under5", "meaning": "deaths of children under 5 years in a year", "unit": "persons"}, {"symbol": "B", "meaning": "total live births in that year", "unit": "persons"}], "assumptions": null, "applicability": "National annual child mortality"}
+*14 distinction: Source says CMR varies slightly over time while IMR changes more, making IMR a highly sensitive development indicator. || wording: 4.2.1 CMR กับ เMR เมื่อเวลาผ่านไป CMR จะผันแปรเล็กน้อย แต่ IMR จะมีการเปลี่ยนแปลงได้ มากกว่า IMR จึงเป็นเครื่องชี้วัดระดับการพัฒนาที่อ่อนไหวมากที่สุดัชนีหนึ่งเนื่องจากลักษณะต่อไปนี้
+- fact: High IMR is common in poor countries: Central African Republic 80, world average 31 (PRB 2020).
+- fact: Causes of infant death are often preventable.
+- causal: IMR is low with clean water, sanitation, hygienic housing, health services and adequate nutrition.
+=== PAGE HUM-01-p0030 | image: OUT\work\images\HUM-01-p0030.jpg
+- fact: Declining 1990-2012; Latin America and Caribbean reduced fastest, claimed 5.7% (1990-95) and 5.5% (1995-2000).
+- fact: East Asia and Pacific declined most: about 6.4% (2000-05) and 5.4% (2005-12).
+*15 fact: Eastern and Southern Africa continuously reduced under-five mortality. || wording: แปซิฟิก) ลดลงมากที่สุด คือ ประมาณร้อยละ 6.4 และในช่วง ค.ศ. 2005-2012 คือ ประมาณร้อยละ 5.4 ที่น่าสังเกต คือกลุ่มประเทศแอฟริกาตะวันออกและแอฟริกาใต้สามารถลดอัตราตายของเด็กอายุต่ำกว่า 5 ปีลงได้อย่างต่อเนื่อง (ภาพที่ 1.12)
+*16 diagram: Figure 1.12 (UNICEF 2013): regional annual reduction rates, four periods 1990-2012. || wording: Annual rates of reduction in under-five mortality (percentage), by region, 2012 1990–1995 1995–2000 6 | เพ 2000-2005 พ๒ 2005-2012 5.3 4.5 4 3.5 4.1 3.5 ด 2.9 2.2 2 1.9 1.6 0.8 1.0 0.7 CEE/CIs* EastAsia Latin Middle East South Sub- Eastern and West and and Pacific America and North A.sia Saharan Southern Central and Africa Africa Africa Africa Caribbean ภาพที่ 1.12 เปรียบเทียบการลดลงของอัตราตายรายป
+   visual: {"subject": "Figure 1.12 under-five mortality reduction", "purpose": "Printed values 1990-95 to 2005-12: Sub-Saharan Africa 0.8, 1.9, 3.5, 4.1; Eastern/Southern 1.0, 2.2, 4.5, 5.3; West/Central 0.7, 1.6, 2.9, 3.5.", "concepts": ["TGP-1b32840f39"]}
+- fact: Figure 1.13: source says 2015 world neonatal and under-five rates exceed targets, especially sub-Saharan Africa and South Asia.

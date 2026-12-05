@@ -1,0 +1,349 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-7f11f59ff3 total fertility rate / อัตราเจริญพันธุ์รวม
+TGP-388b3d30bb fertility / ภาวะเจริญพันธุ์
+G000039 Population
+TGP-47b7bddb7a death rate / อัตราตาย
+TGP-5216f57b4c population geography / ภูมิศาสตร์ประชากร
+TGP-6811718eb3 birth rate / อัตราเกิด
+TGP-6065d8419a residence type as mortality factor / ประเภทของที่อยู่อาศัยกับการตาย
+TGP-83081dfa00 population growth / การเพิ่มประชากร
+G000021 Desert / ทะเลทราย
+G000063 Thailand
+TGP-93b5003ab6 coast / ชายฝั่ง
+G000022 Sand / ทราย
+=== PAGE HUM-01-p0025 | image: OUT\work\images\HUM-01-p0025.jpg
+--- context: end of HUM-01-p0024
+(uewom jad suมg
+? a ฉ ๕ 1 ฆ ww a “ไซ ง่
+ภาพท 1.6 ความสัมพันธ์ระหว่างการศึกษาของสตรีกับภาวะเจริญพันธุ์ ค.ศ. 1950-2010
+ทมา : Roser (2018)
+--- text of HUM-01-p0025
+ภูมิศาสตร์ประชากร
+a. ประเภทของที่อยู่อาศัย (type of residence) ประชากรในชนบทมีแนวโน้มที่จะมีบุตร
+มากกว่าประชากรในเมือง เนื่องจากประชากรส่วนใหญ่ในชนบทประกอบอาชีพเกษตรกรรมจึงต้องการแรงงานไว้ใช้ใน
+ครัวเรือน แต่ประชากรเมืองทำงานในภาคอุตสาหกรรมและภาคบริการจึงมีความต้องการแรงงานในครัวเรือนน้อยกว่า
+นอกจากนี้การขาดโอกาสทางการศึกษาในชนบทยังนำไปสู่การแต่งงานเร็วและมีบุตรมาก ดังได้กล่าวไปแล้วข้างต้น 
+ภาพที่ 1.7 แสดงความสัมพันธ์ระหว่างความเป็นเมืองกับภาวะเจริญพันธ์ในบางประเทศของทวีปแอฟริกา อาทิ
+ประเทศไนเจอร์ซึ่งมีความเป็นเมืองน้อยกว่าร้อยละ 25 แต่มีภาวะเจริญพันธุ์สูงกว่า 7 (สูงที่สุดในภาพ) ในทำนอง
+๑ ๓ fal a ¦ a เว เ ฒ aw. ๕ 8 ¦ ๐ ซ่
+กลับกัน ประเทศกาบูเวร์ดี มีความเป็นเมืองสูงเกือบร้อยละ 60 แต่มีภาวะเจริญพันธุ์ต่ำกว่า 3 (ต่ำที่สุดในภาพ)
+URBANISATIONANDFERTILITY
+Fertility rate Level of urbanisation %
+Togo
+60
+2
+.40
+.20
+Cabo Verde
+0
+? $C ภั ๑ ๕«๕๑๐ 2 ๑ M2 2°
+? Niger Mali Burkina Faso Chad Nigeria Benin Guinea Liberia  ⟨alt: แต ง ๓” «ง ต้ ต๊ ว Loe” บ⟩
+ง ๕% of ll AY ๑ จง
+? Gambia Senegal Mauritania Cöte d'lvoire Ghana  ⟨alt: ง QP ข” ๕ ง 8 NG ๕ เร & เจ ๐⟩
+? Guinea-Bissau Sierra Leone  ⟨alt: ง ง ot ง 65 ๐⟩
+๑ ๑
+Source: OEcD/SwAc (2013), Settlement, Market and Food Security
+©2016. SahelandWestAfricaClubSecretariat(SWAC/OECD)
+? a ฒ ๓ฒ ๕ 1 a v a al a
+ภาพท 1.7 ความสัมพันธ์ระหว่างความเป็นเมืองกับภาวะเจริญพันธุ์ในบางประเทศของทวีปแอฟริกา
+ที่มา: West Africa Brief (2016)
+ง. ศาสนา (religion) ความสัมพันธ์ระหว่างศาสนากับภาวะเจริญพันธุ์ยังไม่ชัดเจนนัก ดังจะเห็น
+ได้จากภาพที่ 1.6 ตอนล่างที่แสดงให้เห็นว่าบางประเทศในทวีปยุโรป อาทิ ประเทศอิตาลี และสเปนที่มีประชากร
+ส่วนใหญ่นับถือศาสนาคริสต์นิกายโรมันคาทอลิกซึ่งไม่สนับสนุนการคุมกำเน็ต หรือการทำแท้ง จึงน่าจะมีภาวะเจริญ
+พันธุ์สูง แต่กลับมีภาวะเจริญพันธุ์ตำ ในขณะที่ ประชากรส่วนใหญ่นับถือศาสนาอิสลามซึ่งอนุญาตให้ชายมีภริยาได้
+4 คนนั้น ภาวะเจริญพันธุ์มีแนวโน้มสูงสอดคล้องกับหลักศาสนา เช่น ประเทศอิรักมีอัตราเจริญพันธุ์รวมสูงถึง 4.1
+(Population Reference Bureau, 2018) อย่างไรก็ดีWorld Economic Forum (2016) ได้รายงานเกี่ยวกับ
+ศาสนาและอัตราเจริญพันธุ์รวมไว้ว่า ประชากรที่นับถือศาสนาอิสลามมีอัตราเจริญพันธุ์สูงถึง 3.1 ในขณะที่ชาวพุทธ
+มีอัตราเจริญพันธุ์รวมเพียง 1.6 (ภาพที่1.8)
+=== PAGE HUM-01-p0026 | image: OUT\work\images\HUM-01-p0026.jpg
+AUDIT HUM-01-p0026-c01 admitted_correction: Figure 1.9 shows a 20-24-year-old has up to 86% chance of pregnancy while mothers over 45 have only 5%. || The direction (fertility falls with age) is right, but the percentages come from a parenting website with no stated denominator (per cycle, per year, per attempt) and the chart's own banner says fertility diminishes 'par
+8 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+? by Religion, 2010-2015 Total Fertility Rate Religions Religions Jews Hindus Other Folk Christians  ⟨alt: เอม่ Festilipy Rate แมอท po Jews Hind Christi Musli⟩
+? ง gions gions s Hindus stians uslims
+byReligion, 2010-2015 Buddhists186, 17 18 23 24 23 31  ⟨alt: Buddhists 1.61.7−1.8 2.3 2.4 2.7 3.1⟩
+? แง2 ศศศพoS SY. NP  ⟨alt: 00⟩
+1.7 25  ⟨alt: 0 17 25⟩
+Unaffiliated World
+Source: The Future ofWorld Religions: Population Growth Projections, 2010-2050
+PEW RESEARCH CENTER
+ภาพที่ 1.8 อัตราเจริญพันธุ์รวมจำแนกตามศาสนา ae. 2010-2015
+ที่มา:World Economic Forum (2016)
+จ. สุขภาพและอายุของมารดา (health and age of the mother) การตั้งครรภ์ของมารดา
+มีความสัมพันธ์กับสุขภาพและอายุมารดาที่มีสุขภาพแข็งแรงมีแนวโน้มที่จะคลอดบุตรที่แข็งแรงด้วย ทำให้บุตรอยู่ e ซู้ .
+รอดมากกว่าบุตรที่เกิดจากมารดาที่สุขภาพไม่แข็งแรง นอกจากนี้มารดาที่มีอายุน้อยจะมีโอกาสในการตั้งครรภ์สูงกว่า 2 
+มารดาที่อายุมาก เนื่องจากภาวะเจริญพันธุ์ลดลงตามอายุที่มากขึ้นของสตรี ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ
+20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86 ในขณะที่มารดาอายุมากกว่า as ปีจะมีโอกาสตั้งครรภ์ได้เพียงร้อยละ 5
+Getting Pregnant In Your 20s, 30s & 40s
+36%
+52%
+86%
+78%
+63%
+Fertility naturally diminishes with
+age particularly from 50 onwards
+02%
+05%
+0%
+? 45-49 50-55 55+  ⟨alt: 55+⟩
+20-2425-29 30-34 35-39 40-4445-49 50-55  ⟨alt: 20-24 25-29 30-34 35-39 40-44⟩
+ภาพท 1.9 โอกาสในการตั้งครรภ์กับอายุของมารดา
+ซ่
+ทมา : Confused Parent (2018)
+4.1.2 ปัจจัยทางเศรษฐกิจ ได้แก่
+? oo a . y a cal ฆย ฆ่ Yo  ⟨alt: d0⟩
+ก. ความม่งคังทางเศรษฐกิจ (economic prosperity) ภาวะเจริญพันธุ์มีแนวโน้มที่จะสัมพันธ์
+กับความมั่งคั่งทางเศรษฐกิจ ทั้งนี้เพราะความมั่งคั่งทางเศรษฐกิจทำให้บิดามารดาสามารถเลี้ยงดูบุตรได้หลายคน แต่ ออ ซู s 9 น ซี
+ในความเป็นจริงการเลี้ยงดูบุตรหมายถึงค่าใช้จ่ายที่เพิ่มขึ้นดังนั้นหากเศรษฐกิจฝืดเคืองคู่สมรสอาจเลือกที่จะมีบุตร ซู e 
+ฆ ฆ เ ฒ < a vA a a a a ๑/ a
+น้อย หรือไม่มีบุตรเลยก็เป็นได้ เนองจากการมบุตรเป็นการเพิ่มภาระทางเศรษฐกิจ ในระดับโลกภาวะเจริญพันธุ์มี
+=== PAGE HUM-01-p0027 | image: OUT\work\images\HUM-01-p0027.jpg
+ภูมิศาสตร์ประชากร
+ความสัมพันธ์กับระดับการพัฒนาเศรษฐกิจกล่าวคือ เมื่อสังคมมีการพัฒนามากขึ้นวิถีชีวิตเปลี่ยนจากสังคม
+เกษตรกรรมไปเป็นสังคมอุตสาหกรรมและะการบริการมากขึ้น ความจำเป็นในการมีสมาชิกในครอบครัวจำนวนมาก
+เพื่อเป็นแร งงานในการเกษตรจึงหมดไป การทำงานโนภาคอุตสา หกรร มและภาคบ ริการทำให้มีรายใต้สม่าเศ มอ และ/
+หรือมีรายได้มากขึ้น ภาวะเจริญพันธุ์จะลดลง ภาพที่ 1.10 แสดงแนวโน้มของความสัมพันธ์เชิงลบระหว่างผลิตภัณฑ์
+มวลรวมภายในประเทศ (gross domestic product (GDP) กับอัตราเจริญพันธุ์รวม กล่าวคือ เมื่อ600 ตำ อัตรา
+เจริญพันธุ์รวมจะสูง เช่น ประเทศในเจอร์มี GDP ต่าำ แต่มีอัตราเจริญพันธุ์รวมสูงที่สุดในภาพ (6.62) ส่วน
+สหรัฐอเมริกา และประเทศสวิตเซอร์แลนด์มี GDP สูงมาก แต่อัตราเจริญพันธุ์รวมตำ (1.87 และ 1.55 ตามล้า ดับ)
+รวมทั้งปร ะเทศสิงค โปร์ซึ่ งมี GDP สูงกว่ าทั้ง สหรัฐอ เมริ ก าและสวิ ตเซอร์ แล นด์ และมีอัตรา เจริ ญพันธุ์ร วมตำที่ สุด
+ในภาพ (0.82)
+© Niger6.62
+© Burundi 6.04 Burkina Faso © Mali5.95
+? ๑  ⟨alt: D⟩
+Moldova 1.56
+Somalia 5.89
+Uganda 5.8 Zambia 5.67
+Malawi 5.54
+? Nigeria 5.13 O Angola 5.31  ⟨alt: fghanist ผุต๑ผัดล2 Angola 5.31⟩
+Mozambique 5.15 S-Sudan Ethiopia.07 Afghanistan  ⟨alt: Mozambique5.15 Q S-Sudan0) AY เฉ่นน⟩
+Guinea Sierra Leone Benin Tanzania 4.83  ⟨alt: © Guinea ๑ © Benin anzania 4.83⟩
+Liberia 4.6 Togo Rwanda Cameroon 4.7 R.Congo 4.63  ⟨alt: Galiberia 46 Sierra Leone ‘Cameroon 4.7 © R.Congo4.63⟩
+D.R.Congo 4.53 © Togo © Rwanda 8 Chad4.45  ⟨alt: D.R.Congo 4.53⟩
+๑Contral Afr. Rep. 4.36 Senegal4.36
+0 Eritrea Madagascar 4.12 Mauritania 3.93 Ghana 4.03 Iraq 4.06  ⟨alt: ° Opadagascar 4.12 ana4.03 Iraq 4.06⟩
+? Yemen 3.77 Sudan 3.68  ⟨alt: Eritre @ @เมินท่อ3.93 ®⟩
+Yemen 3.77
+Gambia 3.63  ⟨alt: ๑ Gambia 3.63 (© sudan 3.68⟩
+Zimbabwe 3.5 Cote d'Ivoire 3.46 Namibia 3.36 Egypt 3.53  ⟨alt: ° Zimbabwe 3.5 © Cote d'ivoire 3.46 Egypt 3.53⟩
+? Kenya 3.14 West Bank 3.33 Jordan 3.18  ⟨alt: - ๑ ig Bank 3.33 * Namibia 3.36⟩
+? Papua N. Guinea Philippines 3.06  ⟨alt: 9 @ ๓ชลya 3.1 © Jordan 3.18⟩
+? 3 pa.Guinea Piling:3.06
+? Haiti 2.79 OHonduras Bolivia 2.68 otaps Guatemala Algeria 2.74 Israel 2.66 Oman 2.84  ⟨alt: g 5 ๑0เทลก2.84⟩
+? Tajikistan 2.67 Kyrgyzstan 6 Pakistan 2.68  ⟨alt: ซี © Haiti2.79 จ ง แน แทลก 2⟩
+ORAS Bo Algeria 2.74
+? Syria 2.55 Venezuela 2.35 Malaysia 2.53  ⟨alt: ว Tajikistan2.67 © "ทลูท25187 ม ผู*268 @มเยล ©Israel 2.66⟩
+? Cambodia India 2.45 Dom.Rep. Panama 2.33  ⟨alt: 8 syria255@ .@mh ©Malaysia 2.53⟩
+? ย Cambodia iy Venezuela 2,35 panama 2.33 © Kuwait 2.44  ⟨alt: S-Africa 2.32 0. OUAE 2.33 Kuwait 2.44⟩
+? Ecuador France 2.07  ⟨alt: ะ - ¦ / Shia มู ออกผดิจิ?ฐู[กรเลก 2.28 © UAE233⟩
+? Nepal 2.18 Barnigladesh 2.19 Burma 2.15  ⟨alt: 2 am) aA ~JEcuador Bats Argent⟩
+= Nepal 218 © Bangladesh 2.19 โร นทู ทล : dor, Botsico2.25 France 2.07
+? Jamaica Tunisia Clombia 2.urkey 2.03 NewZealand United States 1.87 SaudiArabia 2.11  ⟨alt: ซิ บทล 2.15 (1๐6๐6๐อาร์คู nesia i oe ord น⟩
+? UK1.89 reland98  ⟨alt: ว ง Libya ไนก่ istan oN d \reland N98⟩
+? N-Korea 1.96 Nicaragua 1.92 Cost ReaAzerbaijan  ⟨alt: He ® N-Korea 1.96 JamaicaoTypisia © olombia Turkey2.03 - olrelant⟩
+? Brazil Uruguspi Finland o Netheriands 1.78 Norway1.86  ⟨alt: 2 ข่ © Nicaragua 1.92 ๑ 0 Paraguay 2 oOAzerbaijan ร่ หกำ น ๑⟩
+? Uzbekistan 1.78 oGeargia Qatar 1.9  ⟨alt: ล [9เทอเตรตมี่เซเริจไลยีอ 0514 Rica” " py Ci 86 Qatar 1.9⟩
+? cuba 1.76 Olebanon Russia Puerto-Rico  ⟨alt: Uzbekistan 1.7 f{ cramp gre amo Nether 1.7⟩
+๕ ๑58 แด จ
+? Armenia 1.64 China 1.6 1.61 Lithuania  ⟨alt: Armenia 1.64 © ง oPue⟩
+? Cansda 1.6  ⟨alt: fn⟩
+? Switzerland 1.55  ⟨alt: ๐ไรง คโรอศุลกช่1.55⟩
+(sayeupsฐ 9t0z) จาey A!นอ [e101
+bAlbania
+Thailand 1.51
+PortugaSpain 1.49
+OAustha  ⟨alt: 2 Ausm⟩
+Italy 1.43Germany 1.44  ⟨alt: A3 Germany 1.44⟩
+Ukraine 1.54
+OBelarus
+OSerbia
+Bosnia/Herz. 1.28 Romania 1.34  ⟨alt: ๑ i . 1ม Romania 1.34⟩
+? Poland 1.34 S-Korea 1.25  ⟨alt: Bosnia/Herz. 1.28 ๐ 5.แ๐อล1.25⟩
+© Hong Kong 1.19
+Taiwan 1.12
+, Gross Domestic Product per capita (2016 Estimates) © Singapore0.82
+400 4000
+? a ง บู =- 9 ฒ ณิ) a ฒ ฮ์
+ภาพที่ 1.10 ความสัมพันธ์ระหว่างผลิตภัณฑ์มวลรวมภายในประเทศต่อหัวกับอัตราเจริญพันธุ์รวม
+(แกนทัง 2 อยู่ในสเกลลอการิทีมธรรมชาติ)
+ซ่
+ที่มา: Hagedorn (2017)
+ข . ความต้องการบุตร (need for children) ในสังคมเกษตรกรรมบิดามารดามีบุตรจำนวนมาก
+เพื่อเป็นแรงงานในครัวเรือ นและ เป็นหลั ก ประกันย า มชร าที่จะมีบุตรหลานเลี้ยง ดูตน ,อย่างไรก็ดี ศรจมต้องการเน่นนี้
+ในปัจจุบันมีน้อยลง เนื่องจากสัดส่วนประะชากรในภาคเกษตรลดลง และมีการใช้เครื่องจักรการเกษตรแทนแรงงาน
+มนุษย์มากขึ้นนอกจากนี้ หากอัตราตายของทารกสูงมารดามีแนวโน้มที่จะมีบุตรเพื่อทดแทนบุตรที่เสียชีวิตไป ซี่ซึง
+จะทำให้ภาวะเจริญพันธุ์สูงตาม
+=== PAGE HUM-01-p0028 | image: OUT\work\images\HUM-01-p0028.jpg
+AUDIT HUM-01-p0028-c01 admitted_correction: Total fertility of 2.1 births per woman is usually taken as replacement level. || 2.1 is a useful approximation in populations with low mortality. The exact level depends on girls’ survival to reproductive ages and the sex ratio at birth. Figure 1.11 labels its separate reference estimate 2.3 in 2015,
+10 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+กล่าวโดยสรุป อัตราเกิดได้รับอิทธิพลทั้งจากปัจจัยทางสังคมวัฒนธรรมและปัจจัยทางเศรษฐกิจ แต่มี ซ
+แนวโน้มลดลงอย่างต่อเนื่องในระดับโลก (ภาพที่ 1.11) จากภาวะเจริญพันธุ์เฉลี่ย4.97 ในช่วง ค.ศ. 1950-1955
+ลดลงเหลือ 2.5 ในช่วง ค.ศ. 2005-2010 และคาดว่าจะลดลงเหลือประมาณ 2 ในราว ค.ศ. 2050 นั่นคือ ในอดีต
+มารดาอาจมีบุตรได้มากถึง 5 คนโดยเฉลี่ย เมื่อเวลาผ่านไปความก้าวหน้าทางการแพทย์ กอปรกับการวางแผน e
+ครอบครัวและการเปลี่ยนแปลงทางสังคม มีผลให้สตรีได้รับการศึกษามากขึ้น ทำงานนอกบ้านมากขึ้น มีความสามารถ
+ใน การเล ี้ยง ดูตนเองโดยไม่ต้องพึ่งพาส ามี ทำให้สมรสช้าลง มีบุต รช้าลง และจำนวนน้อยล ง หรือไม่สมรสเลย หรือ
+สมรสแต่ไม่มีบุตร มีผลให้ภาวะเจริญพันธุ์ลดลง และอัตราเกิดลดลง
+OurWorld
+Worldpopulation bylevel offertilityovertime (1950-2010)
+On the x-axis you find the cumulative share of the world population. The countries are ordered along the x-axis descending by the total fertility rate of the country.
+the total fertility rateofthecountry,
+? Global Average 1950-55 Feartility: 4.97 Nigor Hwanda Kanya Aignanistan 8  ⟨alt: สา น 2 0 80ไฝ 8⟩
+Global
+? Fartitty; 4.97
+in Data
+? Fartility: 3.86 1975-80 Phlippines Iran Eaypt  ⟨alt: ร 555 ร ร ๓ ๓ ๒๓ ณ ณ์ ว 7⟩
+? Gibbal Average  ⟨alt: [หรชรว⟩
+Bangadesh
+? Global Average 2005-10 Fertilty: 2.5 Nigeria VaBrazilthailand China  ⟨alt: gn of⟩
+? romer LIndonnsia Chie  ⟨alt: Fentiity: 2.5 3 g⟩
+? (eyAuแey (e1o1)  ⟨alt: 0 ไ โ 6 โจโ ็ ใ ไ , if⟩
+uewom wad ueupแนo jo sequnN
+3  ⟨alt: 32⟩
+iceland
+4
+Lenbourg
+USA
+Norway
+Global replacment ferity
+Indonesia
+India
+USSA
+China
+Austrafia
+Soud-Arabia
+USA
+Germamy
+Soein
+uapan
+Jepan USA
+Jceaund
+? The rcal fertitg tae ans wtich the e25815  ⟨alt: maiavve⟩
+China
+0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+Cumulative share ofthe world population
+Data source: United Nations Population Diwision (2012 revision).
+The interactive data visualization is available at CurVoridinData.org. There you find the raw data and more visualizations on this topic. Licensed under CC-BY-SA by the author Max Roser.
+ภาพที่1.11 ประชากรโลกจำแนกตามระดับภาวะเจริญพันธุ์ ค.ศ. 1950-2010
+ที่มา: Roser (2018)
+เกร็ดความรู้
+ภาวะเจริญพันธุ์ระดับทดแทน (replacement fertility, replacement level fertility) หมายถึง ระดับ
+การเจริญพันธุ์ที่คู่สมรสมีจำนวนบุตรที่จะทดแทนตนเอง กล่าวคือประมาณ 2 คนต่อคู่สมรส (Pอpนโลtion
+Reference Bureau, 2019) นอกจากนี้ ยังนิยมใช้อัตราเจริญพันธุ์รวม (total fertility rate [TFR]) เป็น
+เครื่องชี้ภาวะเจริญพันธุ์ระดับทดแทนด้วย ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่ยู่ในระดับ
+ทดแทน นั่นคือ สตรี 1 คนมีบุตรโดยเฉลี่ยตลอดวัยเจริญพันธุ์ของตนประมาณ 2.1 คนเพื่อทดแทนพ่อและแม่
+(ราชบัณฑิตยสถาน, 2557: 218) คำนี้มีความหมายเหมือนกับ repโลcะmeทt rate
+=== PAGE HUM-01-p0029 | image: OUT\work\images\HUM-01-p0029.jpg
+ภูมิศาสตร์ประชากร 11
+GNl per capita
+Birth rate
+Total fertility rate
+ชวนคิดชวนทำ
+($US)
+(per 1,000 population)
+(TFR)
+จงวิเคราะห์ข้อมูลในตาราง
+90,570
+9
+1.2
+Country
+Singapore
+Italy 40,030 8 13
+Argentina 20,270 17 2.3
+Egypt 11,360 27 3.4
+Laos 6,650 24 2.7
+ที่มา: Population Reference Bureau (2018)
+a ! CY al ม a LY a
+จากตารางจะเห็นได้ว่า ประเทศที่มีรายได้มวลรวมประชาชาติต่อหัวสูง มีแนวโน้มที่จะมีอัตราเกิดและ
+อัตราเจริญพันธุ์รวมต่ำกว่าประเทศที่มีรายได้มวลรวมประชาติต่ำกว่า เหตุใด TFR ของอียิปต์กับลาว หรือ
+birth rate ของสิงคโปร์กับอิตาลีจึงไม่เป็นไปตามการตั้งข้อสังเกตข้างต้น
+4.2 การตายวัดด้วยอัตราตายอย่างหยาบ (crude death rate) ซึ่งหมายถึง จำนวนตายในปีหนึ่งต่อประชากร
+เมื่อกลางปีนั้น ปรกติจะคิดเป็นอัตราต่อ 1,000 คน ดังนั้น หากใน พ.ศ. 2562 อัตราตายของประเทศไทยเท่ากับ 8 t ะ
+แปลว่าในปีดังกล่าวประเทศไทยมีผู้เสียชีวิต 8 คนต่อประชากรทุก ๆ 1,000 คน ราชบัณฑิตยสถาน (2557: 48)
+อธิบายไว้ว่าอัตราตายอย่างหยาบเป็นมาตรวัดภาวะการตาย (mortality)ที่ แสดงแนวโน้มการตายในแต่ละปี
+อย่างคร่าว ๆ ซิ่งโดยทั่วไปเรียกอัตรานี้อย่างสั้น ๆ ว่า อัตราตาย (death rate) อัตราตายที่สามารถสะท้อนระดับ
+การพัฒนาของประเทศ มี 2 แบบ ได้แก่ อัตราตายทารก (inant mortality rate [IMR]) และอัตราส่วนการตายเด็ก
+(child mortality ratio [CMR]) การคำนวณอัตราตายทั้ง 2 แบบมี ดังนี้
+IMR = (จำนวนตายของเด็กอายุตำกว่า 1 ปีในปีหนึ่ง+จำนวนเกิดมีชีพทั้งหมดในปีนัน) x 1,000
+al ๑
+CMR = (จำนวนตายของเด็กอายุตำกว่า 5 ปีในปีหนึ่ง+ จำนวนเกิดมีชีพทั้งหมดในปีนั้น) x 1,000
+4.2.1 CMR กับ เMR เมื่อเวลาผ่านไป CMR จะผันแปรเล็กน้อย แต่ IMR จะมีการเปลี่ยนแปลงได้
+มากกว่า IMR จึงเป็นเครื่องชี้วัดระดับการพัฒนาที่อ่อนไหวมากที่สุดัชนีหนึ่งเนื่องจากลักษณะต่อไปนี้
+ก. IMR สูงจะพบมากในประเทศยากจน เช่น สาธารณรัฐเซนทรัลแอฟริกา (=80)) ในขณะที่
+ค่าเฉลี่ยของโลก คือ 31 (Population Reference Bureau, 2020)
+ข.สาเหตุการตายของทารกมักป้องกันได้
+A. IMR จะตำในประเทศที่มีแหล่งน้าสะอาด มีระบบสุขาภิบาล ที่อยู่อาศัยที่ที่ถูกสุขลักษณะ
+การบริการทางสุขภาพอนามัย และภาวะโภชนาการดีพอ
+=== PAGE HUM-01-p0030 | image: OUT\work\images\HUM-01-p0030.jpg
+AUDIT HUM-01-p0030-c01 admitted_correction: In 1990-1995 Latin America and the Caribbean cut under-5 mortality fastest, about 5.7% a year, and 5.5% in 1995-2000. || Figure 1.12 (UNICEF 2013) shows the Latin America and Caribbean bars at about 4.6 (1990-1995) and about 5.4 (1995-2000), not 5.7 and 5.5. The ranking claim (largest 1990-95 reduction) holds but the 5.7 value is not in th
+AUDIT HUM-01-p0030-c02 admitted_correction: Figure 1.13 compares mortality with the target rates (straight lines) in 2015. || Figure 1.13 (p0031) labels its lines 'Under-5 target (25 per 1,000)' and 'Neonatal target (12 per 1,000)'. These are the SDG 3.2 targets for 2030, not targets for 2015 (2015 is the year of the plotted data). The MDG 4 go
+12 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ง. CMR กำลังลดลงอย่างต่อเนื่อง ระหว่าง ค.ศ. 1990-2012 ช่วง ค. ศ. 1990-1995กลุ่ม
+ประเทศในลาตินอเมริกา (ตั้งแต่ประเทศเม็กซิโกถึงทวีปอเมริกาใต้) และประเทศในทะเลแคริบเบียน สามารถลดอัตรา
+ตายได้มากที่สุด คือ ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5 ต่อมาในช่วง
+ค.ศ. 2000-2005 กลุ่มประเทศในเอเชียตะวันออกและกลุ่มประเทศแปซิฟิก (ประเทศที่มีชายฝั่งจดมหาสมุทร
+แปซิฟิก) ลดลงมากที่สุด คือ ประมาณร้อยละ 6.4 และในช่วง ค.ศ. 2005-2012 คือ ประมาณร้อยละ 5.4 ที่น่าสังเกต
+คือกลุ่มประเทศแอฟริกาตะวันออกและแอฟริกาใต้สามารถลดอัตราตายของเด็กอายุต่ำกว่า 5 ปีลงได้อย่างต่อเนื่อง
+(ภาพที่ 1.12)
+อย่างไรก็ดี ภาพที่1.13 ซึ่งแสดงอัตราตายของทารกแรกเกิด (สีน้ำเงิน) และเด็กอายุต่ำกว่า 5 ปี
+(สีสั้ม) ต่อการเกิดมีชีพ 1,000 ราย เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015 จะเห็นได้ว่าอัตรา
+เฉลี่ของโลกยังสูงกว่าอัตราเป้าหมาย โดยเฉพาะในกลุ่มประเทศทางตอนใต้ของทะเลทรายสะฮาราและเอเชียใต้
+Annual rates of reduction in under-five mortality (percentage), by region, 2012
+1990–1995  1995–2000  ⟨alt: 7 พ 1990-1995 พ 1995-2000⟩
+6 ¦ เพ 2000-2005 พ๒ 2005-2012  ⟨alt: E 2000-2005 2005–2012⟩
+5.3
+4.5
+? 4 3.5 4.1 3.5  ⟨alt: 4 35⟩
+ด 2.9  ⟨alt: 3 29⟩
+2.2
+2
+1.9
+1.6
+? 0.8 1.0  ⟨alt: 08 ง⟩
+0.7
+CEE/CIs* EastAsia Latin Middle East South Sub- Eastern and West and
+and Pacific America and North A.sia Saharan Southern Central
+and Africa Africa Africa Africa
+Caribbean
+ภาพที่ 1.12 เปรียบเทียบการลดลงของอัตราตายรายปีของเด็กอายุต่ำกว่า 5 ปี ระหว่าง ค.ศ. 1990-2012 ในภูมิภาคต่าง ๆ
+(ร้อยละ)
+ที่มา: UNICEF (2013)
+--- context: start of HUM-01-p0031
+แธเธย
+ภูมิศาสตร์ประชากร 13
+Under-5 and neonatal mortality rates, 2015
+พ Mortality rate, neonatal (per1,000 live births) ท Mortalityrate, under-5(per1,000live births)
+=== END OF PACKET

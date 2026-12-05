@@ -1,0 +1,321 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-47b7bddb7a death rate / อัตราตาย
+G000039 Population
+TGP-6811718eb3 birth rate / อัตราเกิด
+TGP-2d2cc24865 Pattern (interpretation element) / แบบรูป
+TGP-5216f57b4c population geography / ภูมิศาสตร์ประชากร
+TGP-9755c404f0 rate of natural increase / อัตราเพิ่มตามธรรมชาติ
+G000003 Wind / ลม
+TGP-83081dfa00 population growth / การเพิ่มประชากร
+G000021 Desert / ทะเลทราย
+G000022 Sand / ทราย
+TGP-7f11f59ff3 total fertility rate / อัตราเจริญพันธุ์รวม
+TGP-388b3d30bb fertility / ภาวะเจริญพันธุ์
+G000047 Migration
+=== PAGE HUM-01-p0031 | image: OUT\work\images\HUM-01-p0031.jpg
+AUDIT HUM-01-p0031-c01 admitted_correction: Central Asia (Uzbekistan) is named among Asian areas with infant mortality above 3% in 2017. || The 2017 map (Fig 1.14, Our World in Data infant mortality) is read against a 3% class boundary. World Bank infant mortality for Uzbekistan in 2017 was 16.4 per 1,000 (1.6%), well below 3%; UN IGME 2016 under-5 mortality
+--- context: end of HUM-01-p0030
+Caribbean
+ภาพที่ 1.12 เปรียบเทียบการลดลงของอัตราตายรายปีของเด็กอายุต่ำกว่า 5 ปี ระหว่าง ค.ศ. 1990-2012 ในภูมิภาคต่าง ๆ
+(ร้อยละ)
+ที่มา: UNICEF (2013)
+--- text of HUM-01-p0031
+แธเธย
+ภูมิศาสตร์ประชากร 13
+Under-5 and neonatal mortality rates, 2015
+พ Mortality rate, neonatal (per1,000 live births) ท Mortalityrate, under-5(per1,000live births)
+Under-5 target (25 per 1,000)
+? 90 80 70 60 50 40 30 20 10 0  ⟨alt: ooB858583838⟩
+Neonatal target (12 per 1,000)
+World
+South Asia
+North America
+Sub-Saharan Africa
+East Asia & Pacific
+Europe & Central Asia
+Middle East & North Africa
+Latin America &Caribbean
+ภาพที่ 1.13 อัตราตายต่อการเกิดมีชีพ 1,000 รายของทารกแรกเกิด (สีน้ำเงิน) และเด็กอายุต่ำกว่า 5 ปี (สสัม) ในค.ศ. 2015
+ซ่
+ที่มา: Suzuki (2017)
+ภพที่ 1.14 แสดงการกระจายของอัตราตายทารกใน A.A. 2017 ทวีปที่มีอัตราตายทารกสูงกว่า
+ร้อยละ 3 ขึ้นไป คือ ทวีปแอฟริกา รองลงมาคือ ทวีปเอเชียโดยเฉพาะในภูมิภาคเอเชียตะวันตกเฉียงใต้ (ประเทศ
+อัฟกานิสถาน และเยเมน ) เอเชียใต้ (ประเทศปากิสถาน และอินเดีย) เอเชียกลาง (ประเทศอุซเบกิสถาน ) และเอเชีย
+ตะวันออกเฉียงใต้ (ประเทศเมียนมา และลาว) ส่วนภูมิภาคโอเชียเนียมีประเทศปาปัวนิวกินี่
+Our World
+Infant mortalityrate, 2017
+The share of newborns who die before reaching one year of age.
+in Data
+No data 0% 0.5% 1% 3% 5% 10% 15% 20% 30%
+Source: UN Inter-agency Group for Child Mortality Estimation (IGME) OurWoridinData.org/child-mortality/ CC BY
+ภาพที่ 1.14 อัตราตายทารก ค .ศ . 2017
+ที่มา: Roser, et. al. (2019)
+=== PAGE HUM-01-p0032 | image: OUT\work\images\HUM-01-p0032.jpg
+AUDIT HUM-01-p0032-c01 admitted_correction: Asian and Oceanian countries listed (Syria, Yemen, Afghanistan, Pakistan, Laos, PNG, Solomon Islands) have under-5 mortality of 5-7.5% in 2017. || The sentence puts Syria, Yemen, Afghanistan, Pakistan, Laos, Papua New Guinea and the Solomon Islands in the 5-7.5% under-5 class. UN IGME under-5 mortality for 2016 (per 1,000): Pakistan 79, Afghanistan 70, Laos 64, Yem
+14 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ภาพที 1.15 แสดงอัตราตายเด็กใน ค .ศ. 2017 ซึ่งจะเห็นได้ว่าทวีปแอฟริกามีอัตราตายเด็กสูงกว่า
+ร้อยละ 5 ขึ้นไป โดยเฉพาะประเทศแถบทะเลทรายสะฮารา และทางตอนใต้ของทะเลทรายสะฮารา ในทวีปเอเชีย
+ฆ่ = ๕ 1 ย น a al al v a al
+ประเทศที่มีอัตราตายเด็กระหว่างร้อยละ 5-7.5 อยู่ในภูมิภาคเอเชียตะวันตกเฉียงใต้ (ประเทศซีเรีย เยเมน และ
+อัฟกานิสถาน)เอเชียใต้ (ประเทศปากีสถาน) และเอเชียตะวันออกเฉียงใต้ (ประเทศลาว) ส่วนภูมิภาคโอเชียเนียมี
+ประเทศปาปัวนิวกินีและประเทศหมู่เกาะโซโลมอนที่มีอัตราตายเด็กสูงระหว่างร้อยละ 5-7.5 เช่นกัน
+Our World
+Child mortality rate, 2017
+The share ofnewborns who die before reaching the age of five,
+in Data
+No data 0% 1% 2.5% 5% 7.5% 10% 20% >30%
+Source: UN Inter-agency Group for Child Mortality Estimation
+Note: The child mortality rate expresses the probability of a child born in a specific year or period dying before reaching the age of 5 years, if
+subject lo age-specific mortality rates of that period. This เธ given as the share of live births.
+OurWorldiInData.org/child-mortality CC BY
+ภาพที่ 1.15 อัตราตายเด็ก ค.ศ. 2017
+ที่มา: Roser, et. al. (2019)
+4.2.2 แบบรูปของการตาย (patterns of mortality)
+ในระดับโลก แบบรูปการตายในประเทศที่มีระดับการพัฒนาสูงจะแตกต่างจากแบบรูปการตายใน 0
+ประเทศที่มีระดับการพัฒนาต่ำกว่าเพียงเล็กน้อย เนื่องจากในปัจจุบัน ความเจริญก้าวหน้าทางการแพทย์และ
+สุขาภิบาล ทำให้สามา รถคว บคุมโรคติดเชื้อได้ดี กอป รกับความสามารถในกา รผลิตอาห ารได้มากขึ้นทำให้ ประชากรมี
+? ชีวิตรอดม ากขึ้น นั่นคือ มีอายุคาดเฉลี่ย (life expectancy) ยาวนาน ขึ้น ดังนั้นเมื่อพิจารณาแบบรูป การตายแล ้วจะ
+พบว่าอัตราตายในกลุ่มประเทศพัฒนามากกับกลุ่มประเทศพัฒนาน้อยกว่าไม่แตกต่างกันมากนัก ค่าเฉลี่ยอัตราตาย
+ของโลกเท่ากับ 7 ต่อประชากร 1 พันคน (Population Reference Bureau, 2020) ทว่าอายุคาดเฉลี่ยยังแตกต่าง
+กันมาก โดยที่กลุ่มประเทศพัฒนามากกว่ามีอายุคาดเฉลี่ยเฉลี่ย 77 ปี (ชาย) 82ปี (หญิง) แต่กลุ่มประเทศพัฒนา
+น้อยกว่ามีอายุคาดเฉลี่ยเฉลี่ย69 ปี (ชาย) 73ปี (หญิง) และเหลือเพียง 63 ปี (ชาย) 67ปี (หญิง) สำหรับกลุ่ม
+ประเทศพัฒนาน้อยที่สุด ซึ่งส่วนใหญ่อยู่ในทวีปแอฟริกา เช่น สาธารณรัฐเซนทรัลแอฟริกา มีอายุคาดเฉลี่ยเฉลี่ย51ปี
+(ชาย) 55ปี (หญิง) และไนจีเรีย กับ เซียร์ราลีโอน มีอายุคาดเฉลี่ยเฉลี่ย54ปี (ชาย) 56ปี (หญิง)
+=== PAGE HUM-01-p0033 | image: OUT\work\images\HUM-01-p0033.jpg
+ภูมิศาสตร์ประชากร 15
+4.2.3 สาเหตุการตาย (causes of death)
+การพัฒนาทางเศรษฐกิจและสังคมของประเทศต่าง ๆ มีผลให้สาเหตุของการเจ็บป่วยและการตาย d9
+เปลี่ยนแปลงไป กลุ่มประเทศพัฒนาน้อยกว่ายังคงมีโรคติดเชื้อเช่น อหิวาตกโรค มาลาเรีย และท้องร่วง ซึ่งอาจ
+? มีอากา ร รุนแรง ถึงขั้นทำให้เสียชีวิตได้ แต่ สาเหตุการตายในกลุ่มประะเทศพัฒนาม า กกว่ามักเป็นโรคเรื้อรัง เช่น โรค  ⟨alt: ซ 9⟩
+เบาหวานโรคหลอดเลือดอุดต้น และโรคหัวใจอย่างไรก็ดี ยังพบว่าประเทศกำลังพัฒนาที่มีรายได้ปานกลางค่อนข้าง
+สูงเริ่มมีแบบรูปการเจ็บป่ว ยและกการตาย ที่เปลี ่ยนไปจากโรคติดเชื้อเป็นโรคเรื้อรังมากขึ้น ในขณะที่โรคเอดส์ซึ่ง
+เป็นโรคติด เชื้อที่แพร่กระจ ายไปรอบโล กยังคงทำให้มีผู้เสียชีวิตจ ำนวน มาก สา เห ตุ การตาย ทั้งใน ระดับโลก และ ร ะะดับ
+ท้องถิ่นมีดังนี้
+ก. โครงสร้างอายุ (age structure) ประเทศอุตสาหกรรมซึ่งเป็นประเทศในกลุ่มพัฒนามากกว่า
+จะมีสัดส่วนประชากรสูงวัยมากกว่า เนื่องจากการแพทย์เจริญก้าวหน้า มาตรฐานการครองชีพสูง ประชากรอายุยืน
+อัตราตายจะสูงกว่าในประเทศที่มีสัดส่วนประชากรอายุน้อยเป็นจำนวนมาก เช่น ญี่ปุน ซึ่งเป็นสังคมของผู้สูงอายุ มี
+สัดส่วนผู้สูงอายุ (อายุมากกว่า 65 ปี) มากถึงร้อยละ 28 แต่มีประชากรวัยเด็ก (อายุต่ำกว่า 15 ปี) เพียงร้อยละ 12
+อายุคาดเฉลี่ยเฉลี่ยสูงถึง 81 ปี (ชาย) 87 ปี (หญิง) มีอัตราตายเท่ากับ 11 ต่อประชากร 1 พันคน ในทางตรงข้าม
+ประเทศชูดานในหวั แอฟีกา มีสัดส่วนประชากรวัยเด็กถึงร้อยละ 41 แต่ประชากรสูงวัยมีเพียงร้อยละ 4 อายุ
+คาดเฉลี่ยเฉลี่ย63 ปี (ชาย) 67 ปี (หญิง) มีอัตราตายเท่ากับ 7 ต่อประชากร 1 พันคน (Population Reference
+Bureau, 2020)
+? ข. ชนชั้นทางสังคม (social class) ประชากรที่มีรายได้น้อยมักมีอัตราตายสูงกว่าผู้ที่มีรายได้  ⟨alt: 1 0 น e⟩
+สูงกว่า นอกจากนี้ ในประเทศที่มีหลายเชื้อชาติ (ต่างสีผิว) อาจพบความแตกต่างของอัตราตายในกลุ่มต่างเชื้อชาติ ซ
+? กันด้ วย ภาพที่ 1.16 แส ด งให้เห็นว่าประะชาก รผิวดำ ในสหรัฐอเมริกามีอัตร าตายสู งกว่ ากลุ่มเชื้อขาติอื่นสำหรับ  ⟨alt: ซ⟩
+โรคหัวใจและโรคมะเร็ง ขณะเดียวกันประชากรเชื้อสายเอเชียและ/หรือเชื้อสายประชากรหมู่เกาะในมหาสมุทร
+แปซิฟิกมีอัตราตายต่ำกว่ากลุ่มเชื้อชาติอื่นสำหรับโรคเบาหวานโรคหัวใจ และโรคมะเร็ง ซ
+Age-Adjusted Death Rates per 100,000 for Selected Diseases
+by Race/Ethnicity, 2017
+Diabetes Heart Disease
+White 18.8  ⟨alt: White Bree⟩
+38.7^
+Black
+Hispanic [825.5*
+167.3
+204.2^
+112.5*
+84.3^
+Asian/Pacific Islander 16.5^  ⟨alt: Asian/Pacific i16.54⟩
+Islander
+AIAN 46.1^  ⟨alt: AIAN 2 ¦46.1*⟩
+A Indicates statistically significantdifferencefrom Whitesat thep<0 05 level
+Note: AIAN referstoAmerican Indians and Alaska Natives.
+149.4^
+Cancer
+157.9
+178.0^
+KFF
+108.1^  ⟨alt: 108.14⟩
+95.2^
+130.0^
+ofHispanicoriginmaybeofanyracebutarecategorizedasHispanicforthisanalysis:othergroups
+Note AlAN refers to American Indians and Alaska Natives. Persons of Hispanic origin may be of any race but are categorized as Hispanic for this analysis other groups are non-Hispanic. Includes individuals of all ages. Data for Native Hawaillans and Other Pacific Istanders were not separated from Asians. Data for some groups should be
+Interpretedwith caution; see http://wonder cdc goviwonderineipiucd
+htmi#Racial
+interpreted with caution; see http:/wonder.cdc.govwonder/heip/ucd.htm#Racial. Source: Centers for Disease Control and Prevention, National Center for Health Statistics, wonDER Online Database, Underlying Cause of Death, 2017. Accessed at
+http/wonder.cdc.gov/ucd-icd1o ntm.  ⟨alt: http/Awondercd¢goviucd-icd10him⟩
+จซ่ ฉ7 1 1 4๑7 - ° & a
+ภาพที่ 1.16 อัตราตายของทุกกลุ่มอายุต่อประชากร 100,000 คน ในสหรัฐอเมริกา จำแนกตามสาเหตุการตาย เชื้อชาติ
+และ/หรือชาติพันธุ์ ค.ศ. 2017
+ที่มา: Artiga and Orgera (2019)
+--- context: start of HUM-01-p0034
+16 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+A. อาชีพ (occupation) อาชีพที่เป็นอันตราย เช่น ทหาร (สงคราม) เกษตรกร (สารเคมีและ
+? อุบัติเหตุในไร่นา) กา รทำเหมือง แร่ (เหมืองระ เบิด และ/หรือถล่ม ) การขุดเจาะน้ามัน (แท่นขุดเจาะระ เบิด แล ะ/หรือ
+ถล่ม) นอกจา ก นี้ยังมีโรคที่เป็ นเฉพาะอาชีพ เช่น โรคปอ ดดำ (black lungs) และโรคท า งเดินหายใจใน กลุ่มกรรมกร
+=== PAGE HUM-01-p0035 | image: OUT\work\images\HUM-01-p0035.jpg
+--- context: end of HUM-01-p0034
+จงคำนวณอัตราเพิ่มตามธรรมชาติของประเทศไทยเป็นร้อยละ และอธิบายอัตราเพิมทีคำนวณได้
+2. หากประเทศญี่ปุ่นมีอัตราเกิด = 8 ต่อ 1,000 และ อัตราตาย = 10 ต่อ 1,000
+จงคำนวณอัตราเพิ่มตามธรรมชาติของญี่ปุ่นเป็นร้อยละ และเปรียบเทียบกับอัตราเพิ่มตามธรรมชาติ
+ของประเทศไทยที่คำนวณได้ในข้อ 1 อธิบายสาเหตุของความแตกต่าง
+--- text of HUM-01-p0035
+ภูมิศาสตร์ประชากร 17
+นอกจากการเพิ่มประชากรทั้งมากกว่า 0 และเป็น 0 แล้ว บางประเทศยังมีจำนวนประชากรลดลง
+ฆ ๕ ฆ๓๓ a a ¦! ae ฆ่ av a a 1 ฆ/
+เช่น ประเทศเยอรมนี ซึ่งมีอัตราเพิ่มตามธรรมชาติเท่ากับ -0.2 เนื่องจากมีอัตราเกิดเพียง 10 ต่อประชากร 1 พันคน
+? เ ฒ ฉ๑/ บู ๑7 อ a  ⟨alt: เสน⟩
+แต่มีอัตราตายสูงถึง 12 ต่อประชากร 1 พันคนใน พ.ศ. 2563 (Population Reference Bureau, 2020) ภาพที่ ะ
+1.17 แสดงอัตราเพิ่มตามธรรมชาติของประชากรในประเทศต่าง ๆ ใน ค.ศ. 2015 ตั้งแต่ต่ำกว่าร้อยละ 0 ถึงมากกว่า
+ร้อยละ 4 จะเห็นได้ว่าประเทศในทวีปยุโรปกำลังมีประชากรลดลงหลายประเทศ โดยเฉพาะประเทศในกลุ่มยุโรป
+ตะวันออก อาทิ บัลแกเรีย (ร้อยละ -0.6) เซอร์เบีย (ร้อยละ-0.5) ฮังการี (ร้อยละ -0.4) ประเทศทีมีการเพิมของ
+ประชากรเป็น 0.0 เช่น ออสเตรีย และประเทศเซ็กเกีย (Population Reference Bureau, 2020) ในปีเดียวกัน
+ประเทศในทวี ปแอฟริกามีประชา กรเพิ่มขึ้นอย่ างรวดเร็ว เช่น ไน เจอร์ (ร้อยละ 3.8) มาลี (ร้อยละ 3.6) และแองโกลา
+Our World
+(ร้อยละ 3.5)
+in Data
+Naturalpopulationgrowth, 2015
+Natural population growth is the population increase determined by births and deaths. Migration flows are nottaken
+into account. This is shown from 1950, with UN projections to 2100 based on its median scenario.
+-2% 1% 3% 4% 5%
+No data 0% 2% 4%
+Source: UN Population Division (2017 Revision) OurWorldInData.org/world-population-growth/ CC BY
+ภาพที่ 1:17 อัตราเพิ่มตามธรรมชาติของประชากร ค.ศ. 2015
+ที่มา: Roser and Ortiz-Ospina (2018)
+5. แบบจำลองการเปลี่ยนผ่านทางประชากร (The Demographic Transition Model)
+? ๐ จ ข ๕ นู a น Vv a 1 A ๓ a a  ⟨alt: a บ A⟩
+แบบจำลองนี้แสดงให้เห็นว่าการขยายตัวของประชากรสามารถแบ่งออกได้เป็น 5 ช่วง เมื่ออัตราเกิดและอัตรา
+ง่ A 2 a ๑7 1 ฆ่
+ตายเปลี่ยนแปลงตามเวลาที่ผ่านไป โดยมีพื้นฐานจากแนวโน้มทางประชากรในอดีตของภูมิภาคยุโรปตะวันตก ช่วงทีมี
+? ed ๒ง 1 a ๑7 a 1 hd a
+การขยายตัวของประชากร คือ ช่วงที่อัตราเกิดสูงกว่าอัตราตาย (ภาพที่ 1.18)
+=== PAGE HUM-01-p0036 | image: OUT\work\images\HUM-01-p0036.jpg
+18 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ช่วงที่ 1 ประชากรเพิ่มสูงคงที่ (high stationary) อัตราเกิดสูง เนื่องจากไม่มีการวางแผนครอบครัว สตรีมี
+สถานภาพ ตำ ต้ องการมีบุ ตรหลายคนเพื่อเป็ นแรงง าน เด ็กในการห าร ายได้ให้ครอบครัว ช่วงนี้อัต ราตายสูงเช่นกัน
+แต่ไม่คงที่เนื่องจากโรคติดเชื้อ เช่น ไทฟอยด์ ภาวะด้อยโภชนาการ ทุพภิกขภัย และสงคราม จำนวนประชากรจึง
+ค่อนข้างคงที่ บางปีอัตราตายสูงกว่าอัตราเกิดจะทำให้ประชากรหดตัว ซึ่งเป็นภาวะก่อนการปฏิวัติอุตสาหกรรมใน
+ยุโรปตะวันตก
+40
+Stage 5?
+Stage 4
+Stage 3
+Stage 2
+Stage 1
+High stationary
+Early expanding
+Late expanding
+Low Stationary
+Declining?
+Deanh rate
+Netural
+30
+inereaese
+Total Pogulation
+Nataral
+20
+decrense
+10
+ซ่ ๐ ฆ่ 1
+ภาพท 1.18 แบบจาลองการเปลี่ยนผ่านทางประชากร
+ทมา: Grover (2014)
+? H a a ed อ 9/ เ% ซ์ 7 1 ๐ UV a
+VIM 2 ประชากรเริมขยายตัว (early expanding) ความกาวหนาทางการแพทย์สมัยใหม่ทำให้อัตราตายลดลง
+? โดยเฉพาะในกลุ่มเด็ก ขณะเดียวกันอัตราเกิดยังคงสูงอยู่ ทำให้ประชากรเพิ่มขึ้นอย่างรวดเร็ว ปัจจุบันจะพบในประเทศ  ⟨alt: 2⟩
+ด้อยพัฒนาหลายประเทศ
+fl a as อ ๑7 a 1 ฆ่ a dad
+ข่วงท 3 ประชากรขยายตัว (late expanding) อัตราเกิดล ดลงอย ่างรวดเร็ว เนื่องจากภาวะทาง เศรษฐกิจทีดีขึ้น
+ฆ ฆ จ/ & ฆย = ๐9 Aa a & a ¦ ๑/ ¦ ¦ ฆ่ ¦
+สตรมสถานภาพทางสังคมสูงขึ้นและการเขาถึงการคุมกำเนิดเริมเป็นที่แพร่หลาย ประชากรขยายตัวอย่างต่อเนื่องแต่
+มีอัตราลดลง ประเทศกำลังพัฒนาส่วนใหญ่อยู่ในช่วงนี้
+1 จฆ่ ๐6 af จ Ly a i ๐ ๐ ฆ
+ข่วงท 4 ประชากรตำคงที (low stationary) อตราเกิดและอัตราตายลดลงจนเกือบจะคงที่ในระดับต่า ทำให้
+7 1 al
+ซ่ a a a =
+ประชากรคงที่ พบในประเทศที่มีเศรษฐกิจดี ประชากรมีการศึกษาสูง การบริการทางแพทย์ดี สัดส่วนของสตรีที่มี
+งานทำสูงขึ้น อัตราเจริญพันธุ์รวมใกล้เคียง 2.0 ประเทศที่มีการพัฒนามากอยู่ในช่วงนี้
+? ซ่ TE; ๑7 a a ๑7 a o 1 ๑7 ๐ ¦
+ช่วงที 5 ประชากรลด (declining) อตราเก ดลดลง เนองจากยัตราเกิดตำกว่าอัตราตาย และลดลงตากวาภาวะ
+เจริญพันธุ์ทดแทน ซึ่งจะมีผลให้ประชากรลดลง นอกจากนี้ประชากรสูงวัยยังมีมากกว่าประชากรวัยเด็กอีกด้วย
+=== PAGE HUM-01-p0037 | image: OUT\work\images\HUM-01-p0037.jpg
+AUDIT HUM-01-p0037-c01 admitted_correction: The chart’s China example describes the influence of the one-child policy from 1979 onward. || The chart ends in 2010, within the policy era. China introduced a nationwide two-child policy effective 1 January 2016 and amended its law to allow three children in 2021. Explicit dates preserve the historical scope.
+ภูมิศาสตร์ประชากร 19
+i a 1 ยข เ a a al
+ภาพที่1.19 แสดงการเปลี่ยนผ่านทางประชากรของ 5 ประเทศได้แก่เยอรมนี สวีเดนชิเล มอริเชียส และจีน
+i 1 เว ๐ , จ่ a
+ประเทศเยอรมนีและสวีเดนมีการเปลี่ยนผ่านทางประชากรใกล้เคียงกับแบบจำลองในช่วงที 5 (ภาพที 1.18) ประเทศ
+a ao a i) ๐ al ม ฆ่ va o ๐ ¦ จ่ a a av a
+ชิเลมีอัตราเกิดลดลง อัตราตายตำและมีแนวโน้มคงที่ ใกล้เคียงกับแบบจำลองในช่วงที 4 ประเทศมอรีเชียสมอัตราเกด
+ม ๐ a บ =๑@ ๕ ๕ ขย เ a a ๐ ¦ ซ่ 1
+ลดลง อัตราตายตำและมีแนวโน้มเพิมขีน ในอนาคตเป็นไปได้ว่ามอริเชียสอาจอยู่ในแบบจำลองช่วงท 5 ส่วนประเทศ
+? a va a บ ¦ a aw a ๑7 ๐ เ ฆ ม  ⟨alt: ซ⟩
+จีนอยูใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979 ประชากรจีนมีอัตราเกิดลดลงและอัตราตายต่ำแต่มีแนวโน้ม
+a Xx VY al ฆ/ ๐ 1 ฆ่
+เพิ่มขึ้นใกล้เคียงกับแบบจำลองในช่วงที่ 4
+Our World The Demographic Transition in 5 Countries
+in Data The Demographic Transition refers to the transition from high birth & death rates to low birth & death rates.
+It isshown here for five countriesthatachieved the transition one after theother.
+? Total Population 80 100  ⟨alt: 50 %⟩
+? Germany Birth Rate  ⟨alt: = German ท ศศ⟩
+30
+? 20 Death Rate 60 40  ⟨alt: 20 ศศ . +60⟩
+? 10 20  ⟨alt: 10 iin. OR 40⟩
+? 0 Total Population -10  ⟨alt: 04 อ⟩
+? po; Sweden TotalPopulation ¦10  ⟨alt: 50- Sweden 8⟩
+40. Birth Rate  ⟨alt: py BithRate 8⟩
+? 30 20  ⟨alt: Pt ASA AAI pn ee 6⟩
+? 10.  ⟨alt: ๓ 19 ลสั- จ 4 []⟩
+? Total Population  ⟨alt: = 0 2 =⟩
+? Birth Rate 75  ⟨alt: ปี 5 50 3 ย 2⟩
+? seer yreep pue yug Chile Death Rate C  ⟨alt: £ Chile TotalPopulation 15 3⟩
+๓ 30 4 =
+? (eak jad 000'sad)  ⟨alt: Ee ซี⟩
+ญา 10 4 5 2
+? Total Population  ⟨alt: £8, . ©⟩
+? 50 1.2  ⟨alt: oll เบ 5 2⟩
+? 40 Mauritius Birth Rate wm -0.9 -0.6  ⟨alt: «Mauritius waren โร2 ซี⟩
+? 30 Death Rate -0.3  ⟨alt: 20 +0.3⟩
+20 pes
+? 20 10 0  ⟨alt: 10 63⟩
+? D Total Population  ⟨alt: 2 0⟩
+? 50 Birth Rate r1.500 -1,200  ⟨alt: ท ; Total Population L500⟩
+? 40 China -900  ⟨alt: <JChina เบยล oe⟩
+20 Death Rate S00  ⟨alt: 30- Death Rate -600⟩
+? 20- 10- 300  ⟨alt: 10 i⟩
+D- 1820 1850 1875 1900 1925 1950 1975 2010  ⟨alt: S620 1850 1875 1900 1925 1950 1075 TTL⟩
+Data source: The data on birth rates, death rates and the total population are taken from the Internatonal Historical Stabstics, edited by Paligrave Macmillan (April 2013.
+The interactive data visualisation is avaiabile at OurVoridinData.org. There you find the raw data and more visualisations on this topic. Licensed under CC-BY-SA by the author Max Roser.
+(suo!w ul) uogendod (eoL
+ภาพที่ 1.19 ตัวอย่างการเปลี่ยนผ่านทางประชากรใน 5 ประเทศ ระหว่าง ค .ศ. 1820-2010
+ที่มา: Roser and Ortiz-Ospina (2018)
+--- context: start of HUM-01-p0038
+20 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ชวนคิดชวนทำ
+1.จงสร้างกราฟแสดงการเปลี่ยนผ่านทางประชากรของประเทศสิงคโปร์ จากข้อมูลในตาราง
+Year Population  ⟨alt: ง ¦ Population ei RTA ¦ 3 i DRG⟩
+=== END OF PACKET

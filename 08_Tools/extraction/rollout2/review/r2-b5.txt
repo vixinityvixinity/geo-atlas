@@ -1,0 +1,86 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE HUM-01-p0046 | image: OUT\work\images\HUM-01-p0046.jpg
+- causal: Transmigration project blamed for accelerating deforestation in formerly sparsely populated areas.
+- causal: Inappropriate land use, such as excessive cropping, causes soil erosion.
+- case_study: Frictions with indigenous people on remote islands; 2001 Dayak-Madurese clashes killed several hundred.
+- limitation: Granting land titles to migrants disregarded pre-existing land rights.
+*1 case_study: Religious clashes between Muslim migrants and local Christians. || wording: A. การปะทะเน ื อง จากศาสน า ร ะหว่างชา วมุสลิมผู้ ายถิ นกับชาวค ริสต์ในท้องถิ่น
+*2 case_study: Critics view the project as strengthening national security while controlling remote-island indigenous peoples. || wording: ประ เด ็น เชิงบวก ค ือ มีผู้วิพากษ์วิจารณ์โครงกา รนี้ว่าเป็นความพยายามของรัฐบาลอินโดนีเซียเพื่อเสริมสร้าง ความมั่นคงในชาติและควบคุมประชากรพื้นเมืองในเกาะที่ห่างไกลไปพร้อมกัน แม้โครงการนี้ต้องเผชิญปัญหา
+*3 fact: Source claims government moved up to 20 million people, mostly to Sumatra and Kalimantan, near Java. || wording: ความมั่นคงในชาติและควบคุมประชากรพื้นเมืองในเกาะที่ห่างไกลไปพร้อมกัน แม้โครงการนี้ต้องเผชิญปัญหา นานัปการ แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตรา และกาลีมันตันซึ่งมิได้อยู่ห่างไกลจากเกาะชวาเท่าใดนักขณะเดียวกัน แรงกดดันทางประชากรมิได้ลดลง ทั้งยังมี
+- case_study: Population pressure not reduced, rising in cities like Jakarta; without project, crowded islands might be worse.
+- theory: Attempts to explain population expansion led to population concepts and theories.
+*4 theory: English economist Thomas Robert Malthus, first published 1798; explains imbalance between population and food-production growth. || wording: ค.ศ. 1798
+- principle: Population grows geometrically (2-4-8-16); food production grows arithmetically (1-2-3-4-5-6).
+*5 causal: Stability needs matching growth of population and food; difficult to achieve, may lead to war, famine, sickness. || wording: (arithmetic rate) นั่นคือ เพิ่มจาก 1 เป็น 2-3-4-5-6 (ราชบัณฑิตยสถาน, 2555: 330-331) มัลทัสเห็นว่าหาก ต้องการให้ประชากรมีเสถียรภาพ การเพิ่มขึ้นของประชากรและการผลิตอาหารจะต้องเป็นไปในทำนองเดียวกัน แต่ ก า รทำให้ทั้ง 2 เท่ากันนั้นอาจเป็นไปได้ยาก และอ า จนำไปสู่สงคราม ทุ พภิก ขภัย และการ เจ ็บป่วย เมื่อถึงเวลาน ั้น
+- classification: Preventive measures: sexual abstinence or delayed marriage among low-income people, lowering fertility.
+- classification: Population reduction by famine, war, natural hazards, disease; raises death rate and lowers life expectancy.
+- term: Source says Malthus called these positive checks the 'population crash model'.
+=== PAGE HUM-01-p0047 | image: OUT\work\images\HUM-01-p0047.jpg
+*6 illustration: Figure 1.24: Malthus (1766-1834) and title page of An Essay on the Principle of Population, London 1798. || wording: 1798.
+   visual: {"subject": "Figure 1.24 Malthus and his Essay", "purpose": "Identifies Malthus and his 1798 work on population expansion.", "concepts": ["TGP-b9b356475d"]}
+- example: Supporters cite Africa: population explosion with famine, war, food crises, environmental degradation, soil erosion, drought.
+*7 fact: Source: UK about 9 million in Malthus's time, 67.7 million today (PRB 2020). || wording: การก ร่ อ นของดิน ความล้มเหลวของการเพาะปลูก และภัยแล้งที่สร้า ง ความเส ียหาย เป็นวงกว้าง สหราชอาณาจัก ร ใน สมัยมัลทัส มี ปร ะชากร ประมาณ 9 ล้า นคน ปัจจุบันสหรา ชอาณาจ ักรมีปร ะชากร 67.7 ล้านคน (Population Reference Bureau, 2020) หากสิ่งที่มัลทัสเสน อไว้ถูกต้อง สหราชอาณาจ ักรคว รมีประชา ก รน้อยก ว่านี้ เนื่องจาก
+- limitation: If Malthus were right UK would be smaller; agricultural technology raised food efficiency and contraception slowed births.
+*8 theory: Danish economist; humans can raise food output; 1965 proposal that population growth promotes agricultural development, opposing Malthus. || wording: 9.2 แนวคิดของเอสเทอร์ โบสรัป (Ester Boserup) เอสเทอร์ โบสรัป เป็นนักเศรษฐศาสตร์ชาวเดนมาร์ก เธอเชื่อว่ามนุษย์มีความรู้และเทคโนโลยีที่จะเพิ่ม การผลิตอาหารได้ จึงเป็นแนวคิดที่สวนทางกับมัลทัสอย่างสิ้นเชิง เธอได้เสนอไว้ใน ค.ศ. 1965ว่าการเพิ่มประชากร ช่วยให้มีการพัฒนาการเกษตร แรงกดดันทางประชากร อาทิ ความหนาแน่นของประชากรช่วยส่งเสริมนวัตกรรมและ บ๒ q 6c
+- causal: Population pressure such as density spurs innovation and productive land use: irrigation, weeding, intensive cropping, good seed.
+- causal: Labour uses better tools and techniques; technological change enables better breeding and higher yields.
+- example: Raising wheat and rice output using high-yielding seeds.
+- causal: Boserup recognized overpopulation may push cultivation onto poor land and degrade environment, e.g. Sahel deforestation.
+- limitation: Progressive idea, but its 'closed society' assumption is criticized for ignoring international migration.
+=== PAGE HUM-01-p0048 | image: OUT\work\images\HUM-01-p0048.jpg
+*9 illustration: Figure 1.25: Ester Boserup (1910-1999) and The Conditions of Agricultural Growth (1965), agrarian change under population pressure. || wording: ค.ศ. 1910-1999
+   visual: {"subject": "Figure 1.25 Boserup and key work", "purpose": "Links Boserup to her 1965 book on agrarian change under population pressure.", "concepts": ["TGP-7c7fce41a3"]}
+- theory: American biologist; source dates work to 1967; predicts repeated famines 1970-1985 as population outgrows resources.
+- fact: Ehrlich said hundreds of millions would starve in 1970s-1980s despite crash food programmes.
+- limitation: Ehrlich accepted he was too pessimistic and underweighted the Green Revolution.
+*10 causal: Source claims predicted famines did not occur because birth rate declined. || wording: ว่าเขามองโลกในแง่ร้ายเกินไป และไม่ได้ให้ความสำคัญแก่การปฏิวัติเขียวมากเท่าที่ควรทั้งนี้ทุพภิกขภัยที่เออร์ลิค คาด ก ารณ์ไว้กลับไม ่เกิดขึ้น เนื่องจา กการลดล งของ อัตร าเกิด ปัจจุบัน โล กมีประชาก ร กว่า 7 พันล้านคน (มา กกว่า
+- fact: Source states world population in Ehrlich's time was 4.5 billion.
+- fact: Source states world now has more than 7 billion people.
+- fact: Prediction that billions face malnutrition, disease and climate change remains true, per source.
+*11 illustration: Figure 1.26: Paul R. Ehrlich (born 1932) and The Population Bomb cover, published 1968. || wording: A Sierra Club-Ballantine Book ... FOUR PEOPLE WILL HAVE DIED FROM STARVATION. MOST OF THEM CHILDREN
+   visual: {"subject": "Figure 1.26 Ehrlich and book cover", "purpose": "Cover frames population control versus oblivion and warns of starvation deaths.", "concepts": ["TGP-51982547a5"]}
+=== PAGE HUM-01-p0049 | image: OUT\work\images\HUM-01-p0049.jpg
+- fact: Source: industrialists, scientists, economists, political scientists from 10 countries jointly published The Limits to Growth, 1972.
+- model: World population keeps growing; limits reached within 100 years, causing industrial decline and uncontrollable population fall.
+*12 limitation: Overlooked human adaptation and innovation, especially high-yield wheat, maize, rice preventing famine in some Asian countries. || wording: ประชากรจะลดลงอย่างควบคุมไม่ได้อย่างไรก็ตาม The Club of Rome มองข้ามความสามารถของมนุษย์ในการ ปรับตัวและการสร้างนวัตกรรมโดยเฉพาะ การพัฒนาเมล็ดพันธุ์ธัญพืชที่ให้ผลผลิตสูง อาทิ ข้าวสาลี ข้าวโพด และ ข้าวเจ้า ซึ่งป้องกันความอดอยากได้ในบางประเทศของทวีปเอเชียอย่างได้ผล
+*13 illustration: Figure 1.27: cover by Meadows, Meadows, Randers, Behrens; report for Club of Rome project on predicament of mankind. || wording: Jørgen Randers William W. Behrens III
+   visual: {"subject": "Figure 1.27 The Limits to Growth cover", "purpose": "Shows authors and Club of Rome sponsorship of the report.", "concepts": ["TGP-ff17e55eae"]}
+- theory: American economist, University of Maryland business professor; The Ultimate Resource (1981) challenged accepted views on growth, scarcity, consumption.
+- causal: Simon: economically, rising wealth and technology increase access to resources.
+- principle: Physically finite resources are economically unlimited through recycling and market development of new alternatives.
+*14 illustration: Figure 1.28: Simon (1932-1998); cover claims resources less scarce, US pollution falling, food improving, growth beneficial long-term. || wording: Natural resources and energy are getting less scarce. Pollution in the U.S. has been decreasing. The world's food supply Is ภาพที่ 1.28 Julian L. Simon (ค.ศ. 1932-1998) และผลงานสำคัญ improving. Population growth has long-term benefits... ที่มา: Frezza (2014) THe ULTimaTe Resource BY JULIAN L.SIMON
+   visual: {"subject": "Figure 1.28 Simon and book cover", "purpose": "Cover summarizes Simon's optimistic claims about resources, pollution, food and population growth.", "concepts": ["TGP-a3a1fec670"]}
+=== PAGE HUM-01-p0050 | image: OUT\work\images\HUM-01-p0050.jpg
+- theory: Simon challenged Malthusian doom: humans innovate through market mechanisms to solve resource scarcity and environmental problems.
+*15 concept: Ideal number living and working in a place, balanced with resources, giving highest gross national income. || wording: 10. แนวคิดเรื่องขนาดประชากรที่เหมาะที่สุด (The Concept of Optimum Population) ม บ ซี การย้า ยคนข้ามพื้นที่ในประเทศอินโดนีเซียเป็นตัวอย่างขอ งกา ร กระจายประชาก ร จาก พื้นที่แออัด ซึ่งกำลังเป็น ปัญหาในหลายประเทศ จึงอาจมีคำถามว่าแต่ละพื้นที่ควรมีจำนวนประชากรมากน้อยเพียงใด ทฤษฎีประชากรข้างต้น นำไปสู่แนวคิดเรื่องขนาดประชากรที่เหมาะที่สุด อันเป็นแนวคิดที่เกี่ยวข้องกับจำนวนประชากรในอุดมคติซึ่งมีชีวิต และ
+*16 example: Indonesian transmigration exemplifies redistribution from crowded areas and raises how many people each area should have. || wording: การย้า ยคนข้ามพื้นที่ในประเทศอินโดนีเซียเป็นตัวอย่างขอ งกา ร กระจายประชาก ร จาก พื้นที่แออัด ซึ่งกำลังเป็น ปัญหาในหลายประเทศ จึงอาจมีคำถามว่าแต่ละพื้นที่ควรมีจำนวนประชากรมากน้อยเพียงใด ทฤษฎีประชากรข้างต้น
+- definition: Occurs when a country has more people than resources; two conflicting explanations.
+- theory: Population growth degrades resources, which then limits population expansion.
+- theory: Necessity is mother of invention; growing population drives agricultural productivity, enabling further growth.
+- causal: Hunger, unemployment, poor health and low economic growth.
+- definition: Occurs when a country has fewer people than resources.
+- causal: Causes: harsh climate, rugged or dry terrain; remoteness from development centres; historically small population.
+- example: Source claims 92% of Brazil's indigenous population is concentrated in the resource-rich, little-exploited southeast.
+*17 causal: May attract foreigners to develop resources; regional disparity, high urbanization, living standards, migration; source adds overpopulation still causes problems. || wording: เมื่อมีประชากรน้อยกว่าทรัพยากร อาจดึงดูดให้ชาวต่างชาติเข้ามาพัฒนาทรัพยากรโดยเฉพาะอย่างยิ่ง ในก รณีที่ประ ชา กรในประ เท ศ ไม่มีค วาม เชี่ยวชา ญ นอก จากนี้ยังอาจเกิดค วามเหลื่อมล้าระหว่างภูมิภาค ความเป ็น เมืองสูงมาตรฐานการครองชีพสูง และการย้ายถิ่นสูง การมีประชากรมากเกินไปยังคงนำไปสู่ปัญหานานัปการ (Tal, 2013)
+=== PAGE HUM-01-p0051 | image: OUT\work\images\HUM-01-p0051.jpg
+- causal: Besides births and deaths, migration also changes population; section covers concepts, factors, processes, patterns, issues.
+- concept: Migration involves the concepts of time and distance.
+*18 definition: Short-term move, e.g. three months of off-season work, then return home. || wording: 11.1.1 เวลา (time) ระ ะเวลาในการย้ายถิ่น มีทั้งระยะสั้น แล ะระ ยะยาว ห า กย้ายถิ่นไปเป็นเวลาสั้น ๆ จะเรียกว่าเป็นการย้ายถิ่นชั่วคราว (temporary migration) เช่น การย้ายไปหางานทำช่วงนอกฤดูเพาะปลูกเป็นเวลา 3 เดือน เมื่อถึงฤดูเพาะปลูกก็จะกลับไปยังถิ ่นฐานเดิม ส่วนการ ย้ายถิ่นไปเป็ นเว ลานา นอา จเป็นการย้า ยอย่างถาวร
+*19 definition: Long-term move may become permanent, e.g. rural migrant with good urban job settles. || wording: 3 เดือน เมื่อถึงฤดูเพาะปลูกก็จะกลับไปยังถิ ่นฐานเดิม ส่วนการ ย้ายถิ่นไปเป็ นเว ลานา นอา จเป็นการย้า ยอย่างถาวร (permanent migration) เช่ น การย้ายลิ ่นจากชนบทเพ ื่อไปหางานทำใน เมืองใหญ่ ห ากได้งานที่มีรายได้ดี ผู้ย้ายถิน อาจตั้งรกรากอยู่ที่เมืองใหญ่เป็นการถาวร ซ
+*20 example: Short moves may be temporary within a region, e.g. to a nearby province. || wording: 11.1.2 ระยะท า ง (distance) ระยะท างใน การย้ายถิ ่นจา กต้นทางไปยังปลายทา งนั้นมีได้ทั้งใกล้และ ไกล การย้ายถิ่นในระยะทางใกล้ ๆ อาจเป็นการย้ายถิ่นชั่วคราวภายในภูมิภาค อาทิ จากจังหวัดหนึ่งไปยังจังหวัดใกล้ เคียงในภาคเดียวกัน การย้ายถิ่นในระยะทางไกลอาจเป็นการเดินทางจากภาคเหนือไปยังภาคใต้ แต่ยังคงอยู่ภายใน ป
+- definition: Movement within a country, even long distance such as north to south.
+- definition: Moving between countries, mostly working-age people seeking better economic opportunities.
+- distinction: Skilled labour may travel farther than unskilled labour owing to greater ability to travel.
+*21 definition: Drives people out: poverty, land shortage, disasters, epidemics, war or unrest, uninhabitable degraded environment. || wording: 11.2 ปัจจัยในการย้ายถิน มีดังนี่ 11.2.1 ปัจจัยผลัก (push factor) หม ายถึงปัจจัยที่ผลักดันให้บุคคลตัดสินใจย้ายออกจากถินฐานเดิม เช่น ภาวะทางเศรษฐกิจแร้นแค้น ขาดแคลนที่ดินทำกิน เกิดภัยพิบัติ มีโรคระบาด เกิดสงครามหรือความไม่สงบ สิ่งแวดล้อมเสื่อมโทรมจนไม่สามารถอาศัยอยู่ต่อไปได้
+- definition: Attracts to new home: good economy, high-paying jobs, disaster safety, no epidemics, political stability, no environmental problems.
+- model: Figure 1.29: both origin and destination have negative factors that push and positive factors that pull.
+- concept: Environmental or cultural obstacles en route may make migrants stop and settle midway, e.g. health problems.

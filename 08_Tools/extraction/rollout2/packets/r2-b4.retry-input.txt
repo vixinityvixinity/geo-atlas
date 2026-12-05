@@ -1,0 +1,90 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-20c21f89a9 population pyramid / พีระมิดประชากร
+G000039 Population
+G000063 Thailand
+TGP-3e31db5fab Soil / ดิน
+TGP-9755c404f0 rate of natural increase / อัตราเพิ่มตามธรรมชาติ
+TGP-6811718eb3 birth rate / อัตราเกิด
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-83081dfa00 population growth / การเพิ่มประชากร
+TGP-47b7bddb7a death rate / อัตราตาย
+TGP-7f11f59ff3 total fertility rate / อัตราเจริญพันธุ์รวม
+TGP-5216f57b4c population geography / ภูมิศาสตร์ประชากร
+TGP-7cd7b54e30 Urbanization / การกลายเป็นเมือง
+TGP-d8ca561fda environment / สิ่งแวดล้อม
+TGP-27bbdce62b shape (interpretation element) / รูปร่าง
+TGP-283bc22245 volcanic mountain / ภูเขาไฟ
+TGP-c8fe38b26b mountain / ภูเขา
+G000003 Wind / ลม
+
+=== TARGETED RETRY
+Return ONLY corrected records, inside P|page|kind|printed ... E|page blocks. A corrected record keeps its n.
+To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.
+A relation rejected only because its evidence item was bad must be repeated once the item is fixed.
+Concepts you already declared (reuse as new:key):
+N|new:expansive-population-pyramid|3|expansive population pyramid|พีระมิดประชากรแบบขยายตัว|classification|cat-population||Named pyramid subtype with distinct causes and example.
+N|new:constrictive-population-pyramid|3|constrictive population pyramid|พีระมิดประชากรแบบกิ่ว|classification|cat-population||Named pyramid subtype with causes and consequences.
+N|new:population-change-implications|2|implications of population change|นัยของการเปลี่ยนแปลงประชากร|concept|cat-population||Section concept linking population increase and decrease to impacts and policy.
+N|new:population-reduction|3|population reduction|การลดประชากร|process|cat-population||Counterpart of population increase with policy measures and examples.
+N|new:one-child-policy|3|one-child policy|นโยบายบุตรคนเดียว|concept|cat-population||Distinct population policy with causes, demographic effects and staged relaxation.
+N|new:population-control-program|2|population control program|โครงการควบคุมประชากร|concept|cat-population||Section concept covering birth limits and redistribution programmes.
+N|new:transmigration|3|transmigration|การเคลื่อนย้ายคนข้ามพื้นที่|process|cat-population||Distinct population redistribution mechanism with case, outcomes and criticisms.
+## HUM-01-p0044
+BAD I|10|process|709-712|new:one-child-policy|Relaxation step 1: commission merger||Relaxation began 2013 in three steps; March: family planning commission merged with health ministry into National Health and Family Planning Commission.
+WHY process needs english and thai
+709: นโยบายดังกล่าว กระทั่ง ค.ศ. 2013 รัฐบาลจีนเริ่มผ่อนคลายนโยบายบุตรคนเดียว โดยดำเนินการเป็น 3 ขั้นตอน 
+710: กล่าวคือในเดือนมีนาคมของปีนั้น จี่นรวมคณะกรรมาธิการการวางแผนครอบครัวและประชากรแห่งชาติ (National
+711: ? Population and Family Planning Commission) เข้ากับกระทรวงอนามัย (Ministry of Health) เพื่อจัดตั้งเป็น
+712: คณะกรรมาธิการการวางแผนครอบครัวและอนามัยแห่งชาติ (National Health and Family Planning Commission)
+BAD I|11|process|713-715|new:one-child-policy|Relaxation step 2: partial two-child||Eight months later couples allowed two children if either parent was an only child.
+WHY process needs english and thai
+713: อีก 8 เดือนต่อมา รัฐบาลจีนประกาศให้ผ่อนคลายนโยบายบุตรคนเดียวเป็นบางส่วน โดยอนุญาตให้คู่สมรสมีบุตรได้
+714: ขบ
+715: 2 คน หากบิดาหรือมารดาเป็นบุตรคนเดียวของตระกูล แต่ปรากฏว่าในเดือนสิงหาคม ค.ศ. 2015 จากคู่สมรส
+BAD I|13|process|717-719|new:one-child-policy|Relaxation step 3: universal two-child||October 2015 announcement: all couples may have two children from 2016.
+WHY process needs english and thai
+717: ตามนโยบายใหม่ ซึ่งคิดเป็นร้อยละ 15.4 ของคู่สมรสที่มีสิทธิ์ดังกล่าว ขั้นที่3 ของนโยบายใหม่ซึ่งเป็นขั้นสุดท้าย
+718: เกิดขึ้นในเดือนตุลาคม ค.ศ. 2015 เมื่อรัฐบาลประกาศให้คู่สมรสทั้งหมดเริ่มมีบุตรได้ 2 คนใน ค .ศ. 2016 (Feng,
+719: et al, 2016) อย่างไรก็ดีใน ค.ศ. 2020 อัตราเพิ่มตามธรรมชาติของจีนยังไม่กระเดื้องขึ้น และมีเพียงร้อยละ 0.3
+## HUM-01-p0045
+BAD I|5|process|735-738|new:transmigration|Transmigration from dense to sparse islands||Moved people from Java and dense islands to remote sparse ones, e.g. Irian Jaya (now Papua); slum poor could own farmland.
+WHY process needs english and thai
+735: ริฐบาลอินโดนีเขียพยายามทุกวิถีทางที่จะสนับสนุนให้ประชากรย้ายออกจากเกาะชวาและเกาะอื่น ๆที่มี
+736: ประชากรหนาแน่น ไปยังเกาะที่มีประชากรเบาบางแต่อยู่ห่างไกลออกไป เช่น จังหวัดอีเรียนจายาบนเกาะนิวกินี (ปัจจุบัน
+737: คือ จังหวัดปาปัว) ในความเป็นจริงโครงการนี้เปิดโอกาสให้ประชากรหลีกหนีจากความยากจนในสลัมที่มีประชากรแออัด
+738: ไปเป็นเจ้าของที่ดินเพื่อทำการเกษตรบนเกาะอื่น ระหว่าง ค.ศ. 1979-1984 ซึ่งเป็นช่วงที่มีประชากรมากกว่า 2.5 y 2

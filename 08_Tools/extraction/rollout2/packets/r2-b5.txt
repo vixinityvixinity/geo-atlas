@@ -1,0 +1,285 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-83081dfa00 population growth / การเพิ่มประชากร
+TGP-d8ca561fda environment / สิ่งแวดล้อม
+G000039 Population
+G000047 Migration
+TGP-3e31db5fab Soil / ดิน
+TGP-5216f57b4c population geography / ภูมิศาสตร์ประชากร
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+G000003 Wind / ลม
+TGP-2718be3efb population density / ความหนาแน่นของประชากร
+TGP-96fdd381bf population explosion / การระเบิดของประชากร
+TGP-845f2dbc05 soil erosion / การกร่อนของดิน
+TGP-0edb7a4dba Land use / การใช้ที่ดิน
+TGP-f10480b2a6 Natural hazard / ภัยธรรมชาติ
+G000050 Resources
+TGP-0da9ab6adb Consumption / การบริโภค
+TGP-6811718eb3 birth rate / อัตราเกิด
+TGP-47b7bddb7a death rate / อัตราตาย
+TGP-2d2cc24865 Pattern (interpretation element) / แบบรูป
+TGP-ea0e784b1b soil degradation / ความเสื่อมโทรมของดิน
+=== PAGE HUM-01-p0046 | image: OUT\work\images\HUM-01-p0046.jpg
+AUDIT HUM-01-p0046-c01 admitted_correction: The Indonesian government managed to move up to 20 million people, mostly to Sumatra and Kalimantan. || Reference sources give about 2.5 million people (535,000 families) for the 1979-84 peak and describe roughly 20 million as the number of Javanese and other transmigrants (including descendants) now living across Indonesi
+AUDIT HUM-01-p0046-c02 admitted_correction: Malthus called these (positive checks) the 'population crash model'. || Malthus's own text describes checks as misery and vice (and, in later editions, positive and preventive checks); the phrase 'population crash model' does not appear in his Essay and is a later textbook label.
+--- context: end of HUM-01-p0045
+ค . การตั้งลิ่นฐานไม่มีการวางแผนที่ดีนัก จึงมีสิ่งอำนวยความสะดวกและบริการที่จำเป็นน้อยกว่า
+ที่ควร อาทิ ร้านค้าถนนน้ำประปา ส้วมที่ถูกสุขลักษณะ และไฟฟ้า
+ง. การย้ายถิ่นไปยังที่ใหม่มีค่าใช้จ่ายมหาศาล ประมาณครอบครัวละ 7,000เหรียญสหรัฐใน
+คริสต์ทศวรรษ1980
+--- text of HUM-01-p0046
+28 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+8.2.2 ประเด็นด้านสิ่งแวดล้อม
+? ก. โคร งการ นี่ถูกตำหนิว่าเป็นตัวเร่งการตัดไม้ทำลายป่า (deforestation) ในบริเวณที่เคยมี
+ประชากรเบาบาง
+ข. การใช้ทีดินไม่เหมาะสม เช่น การปลูกพีชมากเกินไปทำให้ดินกร่อน
+8.2.3ประเด็นด้านสังคม
+ก. การกระทบกระทั่งระหว่างผู้ย้ายถิ่นกับประชากรพื้นเมืองโดยเฉพาะในเกาะที่ห่างไกล ใน ซ
+๑7
+ค.ศ. 2001 ทำให้มีผู้เสียชีวิตหลายร้อยคนจากการปะทะระหว่างชาวดายักกับผู้ย้ายถิ่นจากเกาะมาดูรา 1 บลมธ 99
+ขบ ขบ
+ข. การมอบกรรม สิทธิ์ในที่ดินให้ผู้ย้ายถิ่นไม่คำนึงถึงสิทธิในที่ดินตั้งเดิม
+a vv
+A. การปะทะเน ื อง จากศาสน า ร ะหว่างชา วมุสลิมผู้ ายถิ นกับชาวค ริสต์ในท้องถิ่น
+? ประ เด ็น เชิงบวก ค ือ มีผู้วิพากษ์วิจารณ์โครงกา รนี้ว่าเป็นความพยายามของรัฐบาลอินโดนีเซียเพื่อเสริมสร้าง  ⟨alt: 2⟩
+ความมั่นคงในชาติและควบคุมประชากรพื้นเมืองในเกาะที่ห่างไกลไปพร้อมกัน แม้โครงการนี้ต้องเผชิญปัญหา
+นานัปการ แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตรา
+และกาลีมันตันซึ่งมิได้อยู่ห่างไกลจากเกาะชวาเท่าใดนักขณะเดียวกัน แรงกดดันทางประชากรมิได้ลดลง ทั้งยังมี 
+มากขึ้นโดยเฉพาะะในเมืองใหญ่ เช่น จาการ์ตา อย่างไรก็ดี หากไม่มีโครงการย้ายคนข้ามพื้นที่ ปัญหาประชากรใน
+เกาะะที่แออัดอาจรุนแรงมากกว่าที่เป็นอยู่
+9.ทฤษฎีประชากร(population theory)
+อวา นทยาอามไนการอธิบายการขยายตัวของประชากรนำไปสู่การพัฒนาแนวคิดและทฤษฎีประชากร ดังต่อไปนี้
+9.1 ทฤษฎีประชากรแนวมัลทัส (Malthusian population theory) เป็นทฤษฎีที่โทมัส รอเบิร์ต มัลทัส
+? (Thomas Robert Malthus) นักเศรษฐศาสตร์ชาวอัง กฤษได้ตีพิมพ์เผยแพร่ครั้งแรกเมื่อ A.A. 1798 ทฤษฎีนื้อธิบาย  ⟨alt: C⟩
+ความสัมพันธ์ที่ไม่สมดุลระหว่างการเพิ่มประชากรกับการเพิ่มผลผลิตอาหาร มัลทัสเชื่อว่าประชากรเพิ่มในอัตรา
+เรขาคณิต (geometric rate) กล่าวคือ เพิ่มจาก 2 เป็น 4-8-16 แต่การผลิตอาหารมีอัตราเพิ่มแบบเลขคณิต
+(arithmetic rate) นั่นคือ เพิ่มจาก 1 เป็น 2-3-4-5-6 (ราชบัณฑิตยสถาน, 2555: 330-331) มัลทัสเห็นว่าหาก
+ต้องการให้ประชากรมีเสถียรภาพ การเพิ่มขึ้นของประชากรและการผลิตอาหารจะต้องเป็นไปในทำนองเดียวกัน แต่
+? ก า รทำให้ทั้ง 2 เท่ากันนั้นอาจเป็นไปได้ยาก และอ า จนำไปสู่สงคราม ทุ พภิก ขภัย และการ เจ ็บป่วย เมื่อถึงเวลาน ั้น  ⟨alt: ญ ซ⟩
+มัลทัสคิดว่าจะต้องควบคุมการเพิ่มประชากรด้วยมาตรการทั้งทางลบ และทางบวกมาตรการทางลบเป็นมาตรการ 
+ป้องกันการเพิ่มประชากร ได้แก่การงดเว้นการมีเพศสัมพันธ์ หรือการชะลอการแต่งงานสำหรับผู้มีรายได้น้อยซี่ซงจะ
+ทำให้อัตราเจริญพันธุ์ลดลง ส่วนมาตรการทางบวกเป็นการลดประชากรอันเนื่องมาจากเหตุการณ์ต่าง ๆ อาทิ
+ทุพภิกขภัย สงคราม ภัยธรรมชาติ และโรคภัยไข้เจ็บ ซี่ขังจะเพิ่มอัตราตายและลดอายุคาดเฉลี่ยไปพร้อมกัน มัลทัส
+เรียกสิ่งเหล่านี้ว่า “population crash model” (Goddard, 2011)
+=== PAGE HUM-01-p0047 | image: OUT\work\images\HUM-01-p0047.jpg
+AUDIT HUM-01-p0047-c01 admitted_correction: The UK in Malthus's time had a population of about 9 million. || About 9 million is the population of England and Wales in 1801 (8.9 million). Great Britain had about 10.4 million, and the United Kingdom (including Ireland, from 1801) was larger still (Ireland was estimated at over 4 
+ภูมิศาสตร์ประชากร 29
+4ห
+ESSAY
+PRINCIPLE OF POPULATION,
+A8IT APPICTS
+THE FUTURE MPROVEMENT OF SOCIETY
+? พ วรส ล ะพลงแก
+ON THE SFRCULATIONS OF MR. GODWIN,
+M/CONDORCET,
+AND OTHER WRITERS.
+LONDON:
+? PRINTED FOL 7. รูพหแลม, IN AT. PAVLY  ⟨alt: FAIRTED FON J. JOnNSON, M IT. PAUL's⟩
+? CHURCH-YARD.
+1708.
+ภาพที่ 1.24 Thomas Robert Malthus (ค. ศ. 1766-1834) และผลงานซึ่งเป็นความพยายาม
+ในการทำความเข้าใจการขยายตัวของประชากร
+ที่มา: Paul (2020)
+คำถาม คือ ทฤ ษฎีของมัลทัสถูกต้องหรือไม่? ขณะที่ผู้สนับสนุ นทฤ ษฎีนี้ได้ยกตัวอย่างทวีปแอฟริกาว่ามีการ
+ระเบิดของประชากรทั่วไปขณะเดียวกันก็มีทุพภิกขภัย สงคราม วิกฤตการณ์ทางอาหาร ความเสื่อมโทรมของสิ่งแวดล้อม
+การก ร่ อ นของดิน ความล้มเหลวของการเพาะปลูก และภัยแล้งที่สร้า ง ความเส ียหาย เป็นวงกว้าง สหราชอาณาจัก ร
+? ใน สมัยมัลทัส มี ปร ะชากร ประมาณ 9 ล้า นคน ปัจจุบันสหรา ชอาณาจ ักรมีปร ะชากร 67.7 ล้านคน (Population  ⟨alt: e 2⟩
+Reference Bureau, 2020) หากสิ่งที่มัลทัสเสน อไว้ถูกต้อง สหราชอาณาจ ักรคว รมีประชา ก รน้อยก ว่านี้ เนื่องจาก
+ความล้มเหลวของการผลิตอาหาร ทำให้มีอาหารไม่เพียงพอแก่ความต้องการของประชากร เกิดความอดอยาก และ 0 
+เสียชีวิต อย่างไรก็ดี การพัฒนาเทคโนโลยีการเกษตร ทำให้การผลิตอาหารมีประสิทธิภาพมากขึ้น ส่วนการคุมกำเนิด
+สามารถชะลอการเกิดอย่างได้ผล
+9.2 แนวคิดของเอสเทอร์ โบสรัป (Ester Boserup)
+เอสเทอร์ โบสรัป เป็นนักเศรษฐศาสตร์ชาวเดนมาร์ก เธอเชื่อว่ามนุษย์มีความรู้และเทคโนโลยีที่จะเพิ่ม
+การผลิตอาหารได้ จึงเป็นแนวคิดที่สวนทางกับมัลทัสอย่างสิ้นเชิง เธอได้เสนอไว้ใน ค.ศ. 1965ว่าการเพิ่มประชากร
+ช่วยให้มีการพัฒนาการเกษตร แรงกดดันทางประชากร อาทิ ความหนาแน่นของประชากรช่วยส่งเสริมนวัตกรรมและ บ๒ q 6c
+การใช้ที่ดินที่มีผลิตภาพสูงขึ้นด้วยการชลประะทาน การกำจัดวัชพืช การปลูกพืชแบบเข้ม และการใช้เมล็ดพันธุ์ดี
+ส่วนแรงงานก็มีการใช้เครื่องมือและเทคนิคที่ดีขึ้น ดังนั้น การเปลี่ยนแปลงทางเทคโนโลยีจึงช่วยให้มีการคัดพันธุ์ที่ดีขึ้น ที่ดสึ้ ญ
+และเพิ่มผลผลิตได้อาทิการปฏิวัติเขียว (The Greeen Revolution) ซิ่งเป็นการเพิ่มผลผลิตข้าวสาลีและข้าวเจ้า
+ด้วยการใช้เมล็ดพันธุ์ที่ให้ผลผลิตสูง นอกจากนี้โบสรัปยังตระหนักว่าการมีประชากรมากเกินไปอาจนำไปสู่การเพาะปลูก 2
+ในที่ดิ นด้อ ยคุณภาพ และะทำให้สิ่งแว ดล้อมเสื ่อมโทรมยิ่ งขึ้น เช่น กา รตัดไม้ทำลายป่าเพื่อเพาะปลูกในเข ตซา เฮล
+(Sahel) ความคิดของโบสรัปจัดเป็นแนวคิดที่ก้าวหน้า แต่ข้อสมมติของเธอที่กำหนดให้เป็นสถานการณ์ใน '“สังคมปิด”
+ได้รับการวิพากษ์วิจารณ์ว่ามองข้ามความจริงเกี่ยวกับการย้ายถิ่นระดับนานาชาติ
+=== PAGE HUM-01-p0048 | image: OUT\work\images\HUM-01-p0048.jpg
+AUDIT HUM-01-p0048-c01 admitted_correction: Ehrlich published his work on the population bomb in 1967. || The Population Bomb was published in 1968 (Sierra Club/Ballantine), as the book's own Figure 1.26 caption on the same page states. 1967 is inconsistent with the caption.
+AUDIT HUM-01-p0048-c02 admitted_correction: The famines Ehrlich predicted did not occur because of the decline in birth rate. || Mass famine on the predicted scale was largely averted because grain yields rose with Green Revolution varieties, fertiliser and irrigation, while population still grew by billions. Fertility decline helped slow growth b
+AUDIT HUM-01-p0048-c03 admitted_correction: (more than the world population in Ehrlich's time, which was 4.5 billion). || World population when The Population Bomb appeared (1968) was about 3.5 billion; 4.5 billion was reached around 1980-81.
+AUDIT HUM-01-p0048-c04 admitted_correction: The world now has more than 7 billion people. || Same as earlier finding: true but understated; UN marked 8 billion on 15 Nov 2022.
+30 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มลนิธิ สอวน .
+THE CONDITIONS OF
+AGRICULTURAL GROWTH
+The Economics of
+Agrarian Change under
+Population Pressure
+ESTER BOSERUP
+ภาพที่ 1.25 Ester Boserup (A.A. 1910-1999) และผลงานสำคัญซึ่งตีพิมพ์ เมื่อ ค.ศ. 1965
+ที่มา: Turner and Fischer-Kowalski (2010)
+9.3 ระเบิดประชากรของพอล เออร์ลิค (Paul Ehrlich’s Population Bomb)
+พอล เอ อร์ลิค เป็นนักชีววิ ทยาชาวอเมริกัน ผู้ตีพิมพ์ผลงานเกี่ยวกับ “ระเบิดประชากร” ไว้เมื่อ ค.ศ.1967
+(Goddard, 2011) ซึ่งอธิบายว่าโลกจะต้องเผชิญปัญหาทุพภิกขภัยหลายครั้งระหว่าง A.A. 1970-1985 เนื่องจากการ
+เพิ่มของประชากรมีมากกว่าทรัพยากร เออร์ลิคกล่าวว่าในคริสต์ทศวรรษ 1970 และ 1980 พลโลกหลายร้อยล้านคน ญ
+จะเสียชีวิตจากความอดอยาก แม้จะมีโครงการเพิ่มผลผลิตอาหารอย่างเร่งด่วนก็ตามอย่างไรก็ตาม เออร์ลิคยอมรับ
+ว่าเขามองโลกในแง่ร้ายเกินไป และไม่ได้ให้ความสำคัญแก่การปฏิวัติเขียวมากเท่าที่ควรทั้งนี้ทุพภิกขภัยที่เออร์ลิค
+คาด ก ารณ์ไว้กลับไม ่เกิดขึ้น เนื่องจา กการลดล งของ อัตร าเกิด ปัจจุบัน โล กมีประชาก ร กว่า 7 พันล้านคน (มา กกว่า
+จำนวนพลโลกสมัยเออร์ลิคซึ่งมี 4.5 พันล้านคน) แต่คำพยากรณ์ว่ามนุษย์หลายพันล้านคนจะประสบปัญหา
+ทุพโภชนาการ โรคภัยไข้เจ็บ และการเปลี่ยนแปลงภูมิอากาศ ยังคงเป็นความจริง
+B A Sierrs Club-Ballantine Book
+POPULATION CONTROL OR
+RACE TO OBLIVION?
+THE
+POPULATION
+BOMB
+WHILE YOU ARE RRADING THESE WORDS
+POUR PEOPLE WILL HAVE DIED PROM
+STARVATION. MOST OP THEM CHILDREN
+Paul Ehrlich
+DR. PAUL R. EHRLICH
+Fornvped by Davld Drow
+ภาพที่ 1.26 Paul R. Ehrlich (ค.ศ. 1932) และผลงานสำคัญที่ตีพิมพ์เมื่อ ค.ศ. 1968
+ที่มา: Vardy (2018)
+=== PAGE HUM-01-p0049 | image: OUT\work\images\HUM-01-p0049.jpg
+AUDIT HUM-01-p0049-c01 admitted_correction: A group of industrialists, scientists, economists and political scientists from 10 countries jointly published The Limits to Growth in 1972. || The 1972 date is right. The book was written by an MIT systems-dynamics team (Meadows, Meadows, Randers, Behrens) commissioned by the Club of Rome; the Club itself (industrialists, scientists, officials) was the sponsor.
+ภูมิศาสตร์ประชากร 31
+9.4ชุมนุมแห่งโรม (The Club of Rome)
+กลุ่มนักอุตสาหกรรม นักวิทยาศาสตร์ นักเศรษฐศาสตร์และนักรัฐศาสตร์จาก 10 ประเทศได้ร่วมกันตีพิมพ์
+หนังสือชื ่อ 7ท@ Limits to Growth เมื่อค. ศ. 1972 (Goddard, 2011) หนังสือดังกล่าวระะบุว่าพลโล กจะขยาย
+ตัวอย่างต่อเนื่อง และขีดจํ า กัดของการขยายตัวจะะเกิดขึ้นในอีก 100 ปีข้างหน้า ซิ่งจะส่งผลให้อุตสาหกรรมตกตำ และ
+ประชากรจะลดลงอย่างควบคุมไม่ได้อย่างไรก็ตาม The Club of Rome มองข้ามความสามารถของมนุษย์ในการ
+ปรับตัวและการสร้างนวัตกรรมโดยเฉพาะ การพัฒนาเมล็ดพันธุ์ธัญพืชที่ให้ผลผลิตสูง อาทิ ข้าวสาลี ข้าวโพด และ
+ข้าวเจ้า ซึ่งป้องกันความอดอยากได้ในบางประเทศของทวีปเอเชียอย่างได้ผล
+THE LIMITS TO
+growh
+Donella H. Meadows Dennis L.Meadows
+งดลลกRanders WiliamW.(จกรI ภาพที่ 1.27 The Limits to Growth ผลงานของชุมนุมแห่งโรม
+? ที่มา:http://www.artsy.net/artwork/fernando-bryce-the-  ⟨alt: ที่มา: ทนูแตะ//เพพเพ .ลเรษ.ทรไ/ลหพพอท์ย/โหกลทต่อ“01/6@-ไ ทล⟩
+limits-to-growth-slow-future
+3 Ww
+{yg OF
+A Report for THE CLUB OF ROME'S Preject on the Predicament of Mankind
+9.5 แนวคิดของจูเลียนไซมอน Julian Simon)
+จูเลียน ไซมอน เป็นนักเศรษฐศาสตร์ชาวอเมริกัน ดำรงตำแหน่งศาสตราจารย์ทางการบริหารธุรกิจที่
+มห าวิทยาลัยแมรีแลนด์ สหรัฐอเมริ กา ได้ตีพิมพ์หนังสือชื่อ7@ Ultimate Resource เมื่อค.ศ. 1981 วิพากษ์
+วิจารณ์ความคิดซึ่งเป็นที่ยอมรับกันทั่วไปเกี่ยวกับการขยายตัวของประชากร การขาดแคลนวัตถุดิบ และการบริโภค o 2 ซี น
+ทรัพยากร ไซมอนเชื่อว่าหากพิจารณาบนพื้นฐานทางเศรษฐศาสตร์ ความมั่งคั่งและเทคโนโลยีที่เพิ่มขึ้นจะทำให้เข้าถึง
+ทรัพยากรได้มากขึ้น แม้ว่าตามความเป็นจริงทรัพยากรอาจมีปริมาณจำกัด แต่ในเชิงเศรษฐศาสตร์แล้วนับว่ามีไม่จำกัด 2
+เนื่องจากทรัพยากรที่ใช้แล้วอาจนำมากลับมาใช้ใหม่ได้รวมทั้งมีความเป็นไปได้ที่ตลาดจะพัฒนาทรัพยากรทางเลือก ล่อน
+ใหม่เพิ่มขึ้น
+Natural resources and energy
+are getting less scarce.
+Pollution in the U.S. has been
+decreasing.
+The world's food supply Is
+ภาพที่ 1.28 Julian L. Simon (ค.ศ. 1932-1998)
+และผลงานสำคัญ
+improving.
+Population growth has
+long-term benefits...
+ที่มา: Frezza (2014)
+THe
+ULTimaTe
+Resource
+BY JULIAN L.SIMON
+=== PAGE HUM-01-p0050 | image: OUT\work\images\HUM-01-p0050.jpg
+AUDIT HUM-01-p0050-c01 admitted_correction: In Brazil, 92% of the indigenous population is concentrated in the southeast of the country, rich in little-used natural resources. || IBGE Census 2022: Brazil has about 1.69 million Indigenous people (0.83%); 44.5% live in the North region and only about 7.3% in the Southeast, which is the most developed, not under-used, region. The figure 92% as print
+32 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ไซมอนท้าทายแนวคิดเรื่องหายนะที่มัลทัสเสนอไว้ว่า การเพิ่มประชากรมีผลทางลบเชิงเศรษฐกิจ ประชากร 4ืน
+เป็นผู้ผลาญทรัพยากรธรรมชาติ และมนุษย์เสียงต่อการสูญเสียทรัพยากรจากการนำมาใช้มากเกินไปไซมอนอธิบาย
+ัข่
+val
+ว่าแท้ที่จริงมนุษย์เป็นคำตอบต่อคำถามเรื่องการขาดแคลนทรัพยากรและปัญหาสิ่งแวดล้อมต่าง ๆ เนื่องจากมนุษย์
+เป็นผู้สร้างนวัตกรรมด้วยกลไกการตลาดที่จะสามารถแก้ไขปัญหาการสูญเสียดังกล่าวได้ (Goddard, 2011)
+10. แนวคิดเรื่องขนาดประชากรที่เหมาะที่สุด (The Concept of Optimum Population) ม บ ซี
+? การย้า ยคนข้ามพื้นที่ในประเทศอินโดนีเซียเป็นตัวอย่างขอ งกา ร กระจายประชาก ร จาก พื้นที่แออัด ซึ่งกำลังเป็น
+ปัญหาในหลายประเทศ จึงอาจมีคำถามว่าแต่ละพื้นที่ควรมีจำนวนประชากรมากน้อยเพียงใด ทฤษฎีประชากรข้างต้น
+นำไปสู่แนวคิดเรื่องขนาดประชากรที่เหมาะที่สุด อันเป็นแนวคิดที่เกี่ยวข้องกับจำนวนประชากรในอุดมคติซึ่งมีชีวิต
+และทำงานอยู่ณที่ใดที่หนึ่ง เป็นจำนวนประชากรที่สมดุลกับทรัพยากร ทำให้สามารถมีรายได้มวลรวมประชาชาติสูง
+ที่สุด (Goddard, 2011)แนวคิดนี้ระบุว่า
+10.1 ประชากรมากเกินไป (overpopulation) เกิดขีนเมื่อประเทศมีประชากรมากกว่าทรัพยากร แนวคิดนี
+มีคำอธิบายที่ขัดแย้งกัน2 ป ระการ ดังนี
+10.1.1 คตินิยมแนวมัลทัสใหม่ (Neo-Malthusian approach) เชือว่าการเพิ่มประชากรส่งผลให้
+ทรัพยากรเสื่อมโทรมลง ซึ่งจะจำกัดการขยายตัวของประชากร
+10.1.2 คตินิยมแบบโบสรัป (Boserupian approach) เชื้อว่าความจำเป็นก่อให้เกิดการประดิษฐ์
+ส ิงต่างๆ (“necessity is the mother of invention”) ประ ชากร ที่เพิมขึ่นจะขับเคลื่อนผลิตภา พทางการเกษต ร ซึง
+จะส่ง ผลให้ประชาก รเพิ่มขึ้นอีก
+ผลของการมีประชากรมากเกินไป ได้แก่ ความอดอยากหิวโหย การตกงาน สุขภาพไม่ดี และการขยายตัว :
+ทางเศรษฐกิจตำ
+10.2ประชากรน้อยเกินไป (underpopulation)เกิดขึ้นเมื่อประเทศมีประชากรน้อยกว่าทรัพยากร 
+สาเหตุของการมีประชาก รน้อยเก ินไป ม ีดังนี้
+10.2.1 ข้อจำกัดทางกายภาพ เช่น สภาพภูมิอากาศไม่เอื่ออำนวย ภูมิประเทศทุรกันดาร แห้งแล้ง
+10.2.2การเข้าไม่ถึงเนื่องจากอยู่ห่างไกลจากศูนย์กลางความเจริญ
+10.2.3 สาเหตุทางประวัติศาสตร์ เช่น มีประชากรน้อยมาแต่เดิม
+10.2.4 ประชากรพื้นเมืองจำนวนน้อย wu ในประเทศบราซิล ประชากรพืนเมืองร้อยละ 92 กระจุกตัว
+อยู่ทางตะวันออกเฉียงใต้ของประเทศ ซึ่งอุดมด้วยทรัพยากรธรรมชาติที่ยังไม่มีการนำมาใช้ประโยชน์มากนัก
+เมื่อมีประชากรน้อยกว่าทรัพยากร อาจดึงดูดให้ชาวต่างชาติเข้ามาพัฒนาทรัพยากรโดยเฉพาะอย่างยิ่ง
+? ในก รณีที่ประ ชา กรในประ เท ศ ไม่มีค วาม เชี่ยวชา ญ นอก จากนี้ยังอาจเกิดค วามเหลื่อมล้าระหว่างภูมิภาค ความเป ็น
+เมืองสูงมาตรฐานการครองชีพสูง และการย้ายถิ่นสูง การมีประชากรมากเกินไปยังคงนำไปสู่ปัญหานานัปการ
+(Tal, 2013)
+=== PAGE HUM-01-p0051 | image: OUT\work\images\HUM-01-p0051.jpg
+ภูมิศาสตร์ประชากร 33
+11. การย้ายถิ่น (migration)
+? สา เหตุแห่งการเปลี ่ย นแปลงป ร ะะชากรนอกจากกา รเก ิด และการต าย แล้ว ยังเนื่องมาจากกา รย้ายถินอีกด้วย ใน
+ส่วนนี้จะกล่าวถึงแนวคิด Jade กระบวนการี แบบรูป และประเด็นในการย้ายถิ่น
+11.1 แนวคิดในการย้ายถิ่น การย้ายถิ่นเกี่ยวข้องกับแนวคิดเรื่องเวลา และระยะทาง ดังนี้ บ e
+? 11.1.1 เวลา (time) ระ ะเวลาในการย้ายถิ่น มีทั้งระยะสั้น แล ะระ ยะยาว ห า กย้ายถิ่นไปเป็นเวลาสั้น ๆ  ⟨alt: 0 ⟩
+จะเรียกว่าเป็นการย้ายถิ่นชั่วคราว (temporary migration) เช่น การย้ายไปหางานทำช่วงนอกฤดูเพาะปลูกเป็นเวลา
+3 เดือน เมื่อถึงฤดูเพาะปลูกก็จะกลับไปยังถิ ่นฐานเดิม ส่วนการ ย้ายถิ่นไปเป็ นเว ลานา นอา จเป็นการย้า ยอย่างถาวร
+(permanent migration) เช่ น การย้ายลิ ่นจากชนบทเพ ื่อไปหางานทำใน เมืองใหญ่ ห ากได้งานที่มีรายได้ดี ผู้ย้ายถิน
+อาจตั้งรกรากอยู่ที่เมืองใหญ่เป็นการถาวร ซ
+? 11.1.2 ระยะท า ง (distance) ระยะท างใน การย้ายถิ ่นจา กต้นทางไปยังปลายทา งนั้นมีได้ทั้งใกล้และ  ⟨alt: ซ e O ญ .⟩
+ไกล การย้ายถิ่นในระยะทางใกล้ ๆ อาจเป็นการย้ายถิ่นชั่วคราวภายในภูมิภาค อาทิ จากจังหวัดหนึ่งไปยังจังหวัดใกล้
+เคียงในภาคเดียวกัน การย้ายถิ่นในระยะทางไกลอาจเป็นการเดินทางจากภาคเหนือไปยังภาคใต้ แต่ยังคงอยู่ภายใน ป
+ประเทศ (internal migration) นอกจากนี้ยังมีการย้ายถิ่นจากประเทศหนึ่งไปยังอีกประเทศหนึ่ง (transnational
+movement) สิ่งส่วนใหญ่มักเป็นการย้ายเพื่อไปแสวงหาโอกาสทางเศรษฐกิจที่ดีกว่าเดิมของกลุ่มวัยแรงงาน หากเป็น
+givin (skilled labor) อาจเดินทางไปเป็นระยะทางไกลกว่าแรงงานไร้ทักษะ (unskilled labor) เนื่องจากมีความ
+สามารถในการเดินทางมากกว่า
+11.2 ปัจจัยในการย้ายถิน มีดังนี่
+? 11.2.1 ปัจจัยผลัก (push factor) หม ายถึงปัจจัยที่ผลักดันให้บุคคลตัดสินใจย้ายออกจากถินฐานเดิม  ⟨alt: บ⟩
+เช่น ภาวะทางเศรษฐกิจแร้นแค้น ขาดแคลนที่ดินทำกิน เกิดภัยพิบัติ มีโรคระบาด เกิดสงครามหรือความไม่สงบ
+สิ่งแวดล้อมเสื่อมโทรมจนไม่สามารถอาศัยอยู่ต่อไปได้
+11.2.2 ปัจจัยดึง (pull factor) หมายถึงปัจจัยที่ดึงดูดให้บุคคลย้ายไปยังถิ่นฐานใหม่ เช่น สภาพ
+ทางเศรษฐกิจที่ดี มีโอกาสในการทำงานที่ให้รายได้สูง เป็นเขตปลอดภัยพิบัติ ไม่มีโรคระบาด มีความมั่นคงทางการ
+เมืองและการปกครอง ไม่มีปัญหาสิ่งแวดล้อม
+ภาพที่ 1.29 แสดงแบบจำลองการย้ายถิ่นของลี (Lee's model of migration)ซึ่งอธิบายว่า ทั้งถิ่นฐาน
+เดิมและถิ่นฐานใหม่มีปัจจัยลบที่จะผลัก แล ะปัจจัยบวกที่ จะดึงให้มีการย้ายถิ่น นอ กจา ก นี้ ระหว่างการเดินทางจาก
+ต้นทางไปยังปลายทาง ผู้ย้ายถิ่นอาจประะสบอุปสรรคแทรก (intervening obstacles) ซึ่งอาจมีทั้งอุปสรรคทาง
+สิ่งแวดล้อมและทางวัฒนธรรมทำให้ตัดสินใจไม่เดินทางต่อ และตั้งถิ่นฐานณ จุดใดจุดหนึ่งระหว่างต้นทางกับปลายทาง อัเลี่
+เช่น ปัญหาด้านสุขภาพทำให้ไม่สามารถเดินทางไปยังเมืองที่ตั้งใจไว้ในตอนแรกได้
+--- context: start of HUM-01-p0052
+34 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+PULL
+PUSH
+? The ๒นรท-หนป”  ⟨alt: The 'push-pull'⟩
+=== END OF PACKET
