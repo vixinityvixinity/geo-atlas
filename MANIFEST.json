@@ -43,6 +43,10 @@
     "ocrReview": "02_OCR/outputs/ocr/review/index.html",
     "core": "03_Atlas_Core/data/manifest.json",
     "ingestion": "08_Tools/atlas_ingest.py",
+    "extraction": "08_Tools/extraction/extract.py",
+    "extractionReaderProtocol": "08_Tools/extraction/READER_PROTOCOL.md",
+    "extractionPilot": "08_Tools/extraction/pilot/REPORT.md",
+    "workspaceSync": "08_Tools/sync_main.py",
     "ingestionWorkflow": "08_Tools/atlas_workflow.py",
     "ingestionContract": "03_Atlas_Core/INGESTION.md",
     "verification": "08_Tools/verification/README.md",
@@ -67,6 +71,7 @@
     "pinnedInputsCheck": "08_Tools/verification/check_pinned_inputs.py",
     "contentIntegrationAdapter": "08_Tools/stage_content_integration.py",
     "contentIntegrationResult": "08_Tools/content-integration-result-2026-12-05.json",
-    "scientificFindings": "03_Atlas_Core/data/scientific_findings.json"
+    "scientificFindings": "03_Atlas_Core/data/scientific_findings.json",
+    "verificationHandoff": "08_Tools/verification/examples/handoff-manifest.example.json"
   }
 }
