@@ -206,7 +206,7 @@ def cmd_compose_message(args):
     except ValueError as error:
         print(error, file=sys.stderr)
         return 2
-    sys.stdout.write(body)
+    sys.stdout.buffer.write(body.encode("utf-8"))
     return 0
 
 

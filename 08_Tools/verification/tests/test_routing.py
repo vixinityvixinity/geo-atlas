@@ -1,5 +1,8 @@
 """Role-addressed routing: wrong destination, wrong sender, duplicate, progress, receipts."""
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 import helpers  # noqa: F401  (puts tgeo_tools on sys.path)
 from tgeo_tools import routing
@@ -19,6 +22,15 @@ PING = routing.compose("TGEO-101", "PING", "claude", "ingestion", note="routing 
 
 
 class Compose(unittest.TestCase):
+    def test_cli_emits_exact_utf8_bytes_and_no_payload_on_error(self):
+        cli = Path(__file__).resolve().parents[1] / "tgeo.py"
+        command = [sys.executable, "-B", "-X", "utf8", str(cli), "compose-message",
+                   "TGEO-907", "PING", "claude", "ingestion"]
+        result = subprocess.run(command + ["--note", "ทดสอบ"], capture_output=True, check=True)
+        self.assertEqual(result.stdout, "TGEO-MSG TGEO-907 PING claude->ingestion\nnote: ทดสอบ".encode("utf-8"))
+        rejected = subprocess.run(command + ["--note", "test" + FOOTER], capture_output=True)
+        self.assertEqual((rejected.returncode, rejected.stdout), (2, b""))
+
     def test_exact_connector_payload_and_field_order(self):
         parent = BASE + "1"
         body = routing.compose("TGEO-907", "PING", "claude", "ingestion",
