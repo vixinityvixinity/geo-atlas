@@ -1,0 +1,382 @@
+{
+  "batch": "C12",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-04-p0002-c01": {
+      "ocr_similarity": 0.957,
+      "engine": "paddle"
+    },
+    "HUM-04-p0003-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-04-p0006-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0012-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0024-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0024-c02": {
+      "ocr_similarity": 0.884,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0024-c03": {
+      "ocr_similarity": 0.936,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "HUM-04-p0001": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "ดอกทิวลิปมากกว่า 800 ชนิด",
+          "gloss": "Keukenhof features more than 800 tulip types",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "ช่วงฤดูใบไม้ผลิ (ช่วงมีนาคมถึงพฤษภาคม)",
+          "gloss": "Spring season (March to May)",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0002": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "คำแถลงการณ์เมืองควิเบก ... เมื่อ ค.ศ. 2002",
+          "gloss": "Quebec Declaration at 2002 ecotourism summit",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "การท่องเที่ยวเชิงนิเวศประกอบด้วยองค์ประกอบสำคัญ 6 ประการ",
+          "gloss": "Ecotourism has 6 key components",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "อุณหภูมิโลกที่สูงขึ้น 2°C ทุก 10 ปี",
+          "gloss": "Global temperature rising 2 C every 10 years",
+          "concept_id": "G000052"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0003": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 40,
+          "thai": "มูลนิธิใบไม้เขียว ก่อตั้งขึ้นเมื่อ ค.ศ. 1998",
+          "gloss": "Green Leaf Foundation founded 1998",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "มากกว่า 1,000 แห่ง",
+          "gloss": "more than 1,000 (hotels)",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0004": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 22,
+          "thai": "meeting, incentive travel, convention, exhibition",
+          "gloss": "MICE four types",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0005": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 26,
+          "thai": "การใช้สารพิษไซยาไนด์ในการจับปลา ทำให้สัตว์น้ำหลายชนิดสูญพันธุ์",
+          "gloss": "Cyanide fishing causes many aquatic species to go extinct",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "coral recovery would take fifty years (Benchley and Gradwohl, 1995)",
+          "gloss": "Coral recovery estimated 50 years",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0006": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "594 million in 1996 to 1.6 billion by 2020",
+          "gloss": "International travellers forecast 594 million (1996) to 1.6 billion (2020)",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 8,
+          "thai": "(WWF, 1992)",
+          "gloss": "Attributed to WWF 1992",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0007": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "เกิดความแออัดในสถานที่ท่องเที่ยว",
+          "gloss": "Overcrowding at tourist sites",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0008": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 34,
+          "thai": "7A",
+          "gloss": "Seven A factors of tourism promotion",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0009": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "Our Common Future (WCED, 1987)",
+          "gloss": "Sustainable development popularised by Our Common Future 1987",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 30,
+          "thai": "all tourism should be sustainable tourism (Dowling, 1995)",
+          "gloss": "All tourism should be sustainable",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0010": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "reuse, renew, recycle",
+          "gloss": "3R waste handling",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0011": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 24,
+          "thai": "WTO (1996) ตัวบ่งชี้",
+          "gloss": "WTO 1996 sustainability indicators",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 30,
+          "thai": "IUCN ... เครือข่ายด้านสิ่งแวดล้อมระดับโลกที่ใหญ่และเก่าแก่ที่สุด",
+          "gloss": "IUCN is the largest and oldest global environmental network",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0012": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "คำแถลงการณ์เมืองเคปทาวน์ ... ค.ศ. 2002",
+          "gloss": "Cape Town Declaration defined RT at WSSD 2002",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "World Responsible Tourism Day ... ตั้งแต่ ค.ศ. 2007",
+          "gloss": "WRTD in first week of November since 2007",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0013": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 30,
+          "thai": "ทศวรรษ 1960 และ 1970 องค์การสหประชาชาติ ... ตั้งแต่ ค.ศ. 1990",
+          "gloss": "UN supported CBT in 1960s-70s; from 1990 CBT integrated in tourism studies",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0014": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ธรรมนูญชุมชน",
+          "gloss": "Community charter",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0015": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ทศวรรษ 1990",
+          "gloss": "Creative tourism concept from the 1990s",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 8,
+          "thai": "Richards and Raymond, 2000",
+          "gloss": "Richards and Raymond definition 2000",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0016": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "creative space / spectacle / experience",
+          "gloss": "Three creative tourism concepts",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0020": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0021": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 40,
+          "thai": "ประมาณ 10,000 ถึง 12,000 ปีมาแล้ว",
+          "gloss": "First agricultural revolution about 10,000-12,000 years ago",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0022": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "การปฏิวัติการเกษตรครั้งที่ 1 มี 4 ประการ",
+          "gloss": "First agricultural revolution has 4 characteristics",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 135,
+          "thai": "ภาพที่ 7.1 แหล่งกำเนิดของพืชและสัตว์ท้องถิ่นของโลก",
+          "gloss": "Fig 7.1 centres of plant and animal domestication",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "HUM-04-p0024": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "Jetro Tull's seed drill",
+          "gloss": "Fig 7.4 seed drill",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "การปฏิวัติเขียว ... เทคโนโลยีชีวภาพและพันธุวิศวกรรม",
+          "gloss": "Green Revolution described as using biotechnology and genetic engineering",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    }
+  }
+}

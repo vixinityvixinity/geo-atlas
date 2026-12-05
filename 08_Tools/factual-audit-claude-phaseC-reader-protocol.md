@@ -40,6 +40,7 @@ deterministic screening), the Tesseract text and scan crops. Output is one JSON 
 - Compare like with like (infant vs under-5 mortality; the data year the book used vs today's series).
 - `original_thai` starts and ends at printed sentence or clause boundaries.
 - When unsure after 1-2 searches, use `unresolved`; it is quarantined, which is cheaper than a wrong correction.
+- Evidence seen only in a search-result snippet, or a source that would not open, supports nothing but `unresolved`.
 - Do not write helper scripts into the workspace; scratch scripts go under the scratch folder.
 
 ## Output shape

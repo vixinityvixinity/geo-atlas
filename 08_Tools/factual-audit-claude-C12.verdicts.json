@@ -1,0 +1,92 @@
+[
+  {
+    "claim_id": "HUM-04-p0002-c01",
+    "claim_sha256": "2702c7f11828726634a4dbed4d58d4e5efaf1776b0f3d5634183ed59da5bdc24",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Observed global warming is about 0.2 C per decade (recent estimates about 0.27 C), roughly a tenth of the printed 2 C per decade. 2 C per decade would reach catastrophic levels within decades.",
+    "scientific_sources": [
+      {
+        "url": "https://www.ipcc.ch/sr15/?p=6284",
+        "locator": "SR1.5 SPM/Chapter 1 statement on current rate 0.2 (+-0.1) C per decade",
+        "title": "IPCC SR1.5 (search result snippet: warming currently increasing 0.2 C per decade)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numeric_error. Finding: Observed global warming is about 0.2 C per decade (recent estimates about 0.27 C), roughly a tenth of the printed 2 C per decade. 2 C per decade would reach catastrophic levels within decades. Uncertainty: Printed 2 may derive from Reiter (2011); not checked. Possible dropped decimal in source. Reference date: 2018. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0012-c01",
+    "claim_sha256": "97433e9b7391f57d6a563ea32a36121ad1ec87cf2a7ba7028fed8db2a51c5e86",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The Cape Town Declaration came from a conference on Responsible Tourism in Destinations held in Cape Town as a side event before the 2002 World Summit on Sustainable Development, which itself was in Johannesburg. The declaration was not adopted at the Summit.",
+    "scientific_sources": [
+      {
+        "url": "https://www.wtm.com/responsible-tourism/en-gb/about/history-of-the-show.html",
+        "locator": "2002 timeline entry: Cape Town conference before the Johannesburg summit",
+        "title": "WTM Responsible Tourism - history of the show"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: misattribution. Finding: The Cape Town Declaration came from a conference on Responsible Tourism in Destinations held in Cape Town as a side event before the 2002 World Summit on Sustainable Development, which itself was in Johannesburg. The declaration was not adopted at the Summit. Uncertainty: Cited source is industry-run; declaration PDF not reachable. Reference date: 2002. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0024-c01",
+    "claim_sha256": "096dddaed38d09279b876e59574ba5e9bea716b2f8b0bfd8ebee9cc47532c9f8",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 1940s-1960s Green Revolution is mid-20th century, not late 20th century; the printed dates and the phrase conflict.",
+    "scientific_sources": [
+      {
+        "url": "https://www.ars.usda.gov/oc/timeline/green",
+        "locator": "Green Revolution timeline entry (seen in search results)",
+        "title": "USDA ARS timeline: Green Revolution"
+      },
+      {
+        "url": "https://www.britannica.com/biography/Norman-Borlaug",
+        "locator": "Mexican wheat work from 1940s; dwarf wheat to India and Pakistan mid-1960s",
+        "title": "Norman Borlaug (Britannica)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: internal_inconsistency. Finding: The 1940s-1960s Green Revolution is mid-20th century, not late 20th century; the printed dates and the phrase conflict. Uncertainty: Some authors place a later biotechnology 'third revolution' in the 1990s; the book ties it to the Green Revolution. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0024-c02",
+    "claim_sha256": "bf31215277b36f896a40edb5bc381e431f502accb9d2402a5c68fcfe18444f54",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The Green Revolution's high-yield varieties came mainly from conventional crossing and selection (for example semi-dwarf wheat), together with fertilizer and irrigation; genetic engineering came later. It also concerned crops, not animals.",
+    "scientific_sources": [
+      {
+        "url": "https://www.ars.usda.gov/oc/timeline/green",
+        "locator": "crossing of germplasm with Mexican wheats by Borlaug",
+        "title": "USDA ARS timeline: Green Revolution"
+      },
+      {
+        "url": "https://www.britannica.com/biography/Norman-Borlaug",
+        "locator": "semi-dwarf high-yield wheat developed by crossing",
+        "title": "Norman Borlaug (Britannica)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: oversimplified. Finding: The Green Revolution's high-yield varieties came mainly from conventional crossing and selection (for example semi-dwarf wheat), together with fertilizer and irrigation; genetic engineering came later. It also concerned crops, not animals. Uncertainty: Search sources do not state explicitly that no genetic engineering was used; they describe crossing and selection. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0024-c03",
+    "claim_sha256": "a078ad680ad6f4668c2d4b1a0b1c9be37441e082f390297383bb772eef46b7b4",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The inventor's name is Jethro Tull (seed drill about 1701).",
+    "scientific_sources": [
+      {
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077",
+        "locator": "object record co39077",
+        "title": "Science Museum Group collection record (reused from prior finding)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: spelling_of_name. Finding: The inventor's name is Jethro Tull (seed drill about 1701). Uncertainty: none stated Original textbook statement kept separately in the claim record."
+  }
+]

@@ -1,0 +1,404 @@
+[
+  {
+    "id": "HUM-03-p0006-c01",
+    "page_id": "HUM-03-p0006",
+    "source_id": "HUM-V03",
+    "pdf_page": 6,
+    "printed_page": "184",
+    "locator": "Knowledge box 'megacity vs global city', second sentence",
+    "quote": "ตัวอย่างเช่น นิวเดลี (New Delhi) และ จาการ์ตา (Jakarta) เป็น megacity แต่ไม่จัดเป็น global city หรือ world city",
+    "statement": "New Delhi and Jakarta are megacities but are not classed as global or world cities.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "record_sha256": "ed950e2925e8b7413c67b5fd7ed7819e21a262ff237c8149e03940968aa8505e",
+      "record": {
+        "claim_id": "HUM-03-p0006-c01",
+        "subject": "Urban geography",
+        "page_id": "HUM-03-p0006",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 6,
+        "printed_page": "184",
+        "locator": "Knowledge box 'megacity vs global city', second sentence",
+        "scan_path": "batch/300dpi/HUM-03-p0006/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ตัวอย่างเช่น นิวเดลี (New Delhi) และ จาการ์ตา (Jakarta) เป็น megacity แต่ไม่จัดเป็น global city หรือ world city",
+        "english_gloss": "New Delhi and Jakarta are megacities but are not classed as global or world cities.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified"
+        ],
+        "ocr_note": "OCR garbled 'megacity' as 'meฐaตity' on the scan line; printed text is clear.",
+        "finding": "Megacity (size) and global city (network role) are indeed distinct, but the example is misleading as a flat statement. The GaWC world-city ranking, the standard operational classification, places both Jakarta (Alpha) and New Delhi (Alpha-) among its Alpha-level world cities in the latest classification. They are lesser global cities than Tokyo, not non-global cities.",
+        "suggested_thai": "ตัวอย่างเช่น นิวเดลีและจาการ์ตาเป็น megacity ที่มีบทบาทเป็น global city ในระดับรองลงมาจากโตเกียว (ตามการจัดอันดับของ GaWC)",
+        "uncertainty": "Moderate: depends on the definition of global city (Sassen's narrow set versus GaWC tiers) and the ranking year.",
+        "evidence": [
+          {
+            "title": "Globalization and World Cities Research Network (GaWC) - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Globalization_and_World_Cities_Research_Network",
+            "locator": "Latest classification table: Alpha lists Jakarta, Alpha- lists New Delhi",
+            "support": "Both cities are in GaWC Alpha-tier world cities."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000042",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000038",
+          "score": 0.8667
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Urban geography: city classification."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "f04dd15cfd65217a948282ff9f96f0907716676f34fb80582580483be6688cd2",
+        "record": {
+          "claim_id": "HUM-03-p0006-c01",
+          "page_id": "HUM-03-p0006",
+          "source_id": "HUM-V03",
+          "pdf_page": 6,
+          "printed_page": "184",
+          "locator": "Knowledge box 'megacity vs global city', second sentence",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0006/scan.png",
+          "previous_staged_quote": "ตัวอย่างเช่น นิวเดลี (New Delhi) และ จาการ์ตา (Jakarta) เป็น megacity แต่ไม่จัดเป็น global city หรือ world city",
+          "scan_excerpt": "ตัวอย่างเช่น นิวเดลี (New Delhi) และ จาการ์ตา (Jakarta) เป็น megacity แต่ไม่จัดเป็น global city หรือ world city",
+          "quote_update_required": false,
+          "original_thai": "ตัวอย่างเช่น นิวเดลี (New Delhi) และ จาการ์ตา (Jakarta) เป็น megacity แต่ไม่จัดเป็น global city หรือ world city",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2026",
+          "qualification": "Per GaWC classification; the book's narrower definition would exclude them.",
+          "evidence": [
+            {
+              "title": "Globalization and World Cities Research Network (GaWC) - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Globalization_and_World_Cities_Research_Network",
+              "locator": "Latest classification table: Alpha lists Jakarta, Alpha- lists New Delhi",
+              "support": "Both cities are in GaWC Alpha-tier world cities."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": "Urban geography: city classification.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-03-p0011-c01",
+    "page_id": "HUM-03-p0011",
+    "source_id": "HUM-V03",
+    "pdf_page": 11,
+    "printed_page": "189",
+    "locator": "Section 2.2.3, LEDC sentence",
+    "quote": "ส่วนในกลุ่มประเทศ LEDC นั้น เส้นกราฟแสดงให้เห็นว่าใน ค.ศ. 1950 ประชากรเมืองมีจำนวนน้อยกว่าประชากรชนบทอย่างมาก แต่ก็เพิ่มขึ้นอย่างรวดเร็วตั้งแต่ ค.ศ. 1970 จนถึง ค.ศ. 2010 และมีแนวโน้มว่าประชากรเมืองยังคงมีการเพิ่มขึ้นอย่างรวดเร็ว โดยประชากรชนบทมีแนวโน้มที่จะลดลงอย่างต่อเนื่อง",
+    "statement": "In LEDCs the urban population was far below the rural in 1950, rose rapidly 1970-2010 and keeps rising, while the rural population tends to decline continuously.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "record_sha256": "ba5ed9bfb41e4d9ca9357ffcecda6c1e1d780ad49967ceaf7043b3c87debe533",
+      "record": {
+        "claim_id": "HUM-03-p0011-c01",
+        "subject": "Population geography / urbanization",
+        "page_id": "HUM-03-p0011",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 11,
+        "printed_page": "189",
+        "locator": "Section 2.2.3, LEDC sentence",
+        "scan_path": "batch/300dpi/HUM-03-p0011/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ส่วนในกลุ่มประเทศ LEDC นั้น เส้นกราฟแสดงให้เห็นว่าใน ค.ศ. 1950 ประชากรเมืองมีจำนวนน้อยกว่าประชากรชนบทอย่างมาก แต่ก็เพิ่มขึ้นอย่างรวดเร็วตั้งแต่ ค.ศ. 1970 จนถึง ค.ศ. 2010 และมีแนวโน้มว่าประชากรเมืองยังคงมีการเพิ่มขึ้นอย่างรวดเร็ว โดยประชากรชนบทมีแนวโน้มที่จะลดลงอย่างต่อเนื่อง",
+        "english_gloss": "In LEDCs the urban population was far below the rural in 1950, rose rapidly 1970-2010 and keeps rising, while the rural population tends to decline continuously.",
+        "verdict": "correct",
+        "issue_types": [
+          "text_figure_contradiction"
+        ],
+        "ocr_note": "OCR line 18 is split from the preceding lines; text is continuous on the scan.",
+        "finding": "Figure 5.3 itself (filled triangles, less developed regions rural) shows rural population rising from about 1.4 billion in 1950 to about 3.4 billion around 2025-2030 and only then declining slightly to about 3.2 billion in 2050. So rural population did not decline continuously; it grew for decades and is projected to peak around 2030. The UN states the global rural population is expected to peak in a few years, and Africa and Asia hold nearly 90 percent of it.",
+        "suggested_thai": "ส่วนประชากรชนบทของกลุ่มประเทศ LEDC เพิ่มขึ้นต่อเนื่องจนถึงราว ค.ศ. 2030 แล้วจึงมีแนวโน้มลดลงเล็กน้อย",
+        "uncertainty": "Low for the figure reading; the cited UN document gives the global peak statement, with the LEDC curve read from the book's own figure (UN 2012 data not opened).",
+        "evidence": [
+          {
+            "title": "World Urbanization Prospects: The 2014 Revision, Highlights (UN DESA)",
+            "url": "https://population.un.org/wup/assets/WUP2014-Highlights.pdf",
+            "locator": "Key facts / rural population trend (global rural population expected to peak and then decline)",
+            "support": "Rural population in developing regions has not been declining continuously; growth continues to a peak."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Urban and rural population trends."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "67a8d8cf1d88879abcf11a8d58f213a5989b31ea86856c9bd92208a54b8ba95f",
+        "record": {
+          "claim_id": "HUM-03-p0011-c01",
+          "page_id": "HUM-03-p0011",
+          "source_id": "HUM-V03",
+          "pdf_page": 11,
+          "printed_page": "189",
+          "locator": "Section 2.2.3, LEDC sentence",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0011/scan.png",
+          "previous_staged_quote": "ส่วนในกลุ่มประเทศ LEDC นั้น เส้นกราฟแสดงให้เห็นว่าใน ค.ศ. 1950 ประชากรเมืองมีจำนวนน้อยกว่าประชากรชนบทอย่างมาก แต่ก็เพิ่มขึ้นอย่างรวดเร็วตั้งแต่ ค.ศ. 1970 จนถึง ค.ศ. 2010 และมีแนวโน้มว่าประชากรเมืองยังคงมีการเพิ่มขึ้นอย่างรวดเร็ว โดยประชากรชนบทมีแนวโน้มที่จะลดลงอย่างต่อเนื่อง",
+          "scan_excerpt": "ส่วนในกลุ่มประเทศ LEDC นั้น เส้นกราฟแสดงให้เห็นว่าใน ค.ศ. 1950 ประชากรเมืองมีจำนวนน้อยกว่าประชากรชนบทอย่างมาก แต่ก็เพิ่มขึ้นอย่างรวดเร็วตั้งแต่ ค.ศ. 1970 จนถึง ค.ศ. 2010 และมีแนวโน้มว่าประชากรเมืองยังคงมีการเพิ่มขึ้นอย่างรวดเร็ว โดยประชากรชนบทมีแนวโน้มที่จะลดลงอย่างต่อเนื่อง",
+          "quote_update_required": false,
+          "original_thai": "ส่วนในกลุ่มประเทศ LEDC นั้น เส้นกราฟแสดงให้เห็นว่าใน ค.ศ. 1950 ประชากรเมืองมีจำนวนน้อยกว่าประชากรชนบทอย่างมาก แต่ก็เพิ่มขึ้นอย่างรวดเร็วตั้งแต่ ค.ศ. 1970 จนถึง ค.ศ. 2010 และมีแนวโน้มว่าประชากรเมืองยังคงมีการเพิ่มขึ้นอย่างรวดเร็ว โดยประชากรชนบทมีแนวโน้มที่จะลดลงอย่างต่อเนื่อง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2014",
+          "qualification": "Applies to less developed regions as a group; some individual countries already have declining rural populations.",
+          "evidence": [
+            {
+              "title": "World Urbanization Prospects: The 2014 Revision, Highlights (UN DESA)",
+              "url": "https://population.un.org/wup/assets/WUP2014-Highlights.pdf",
+              "locator": "Key facts / rural population trend (global rural population expected to peak and then decline)",
+              "support": "Rural population in developing regions has not been declining continuously; growth continues to a peak."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Urban and rural population trends.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-03-p0011-c02",
+    "page_id": "HUM-03-p0011",
+    "source_id": "HUM-V03",
+    "pdf_page": 11,
+    "printed_page": "189",
+    "locator": "Section 2.3, first paragraph",
+    "quote": "โดยในครึ่งแรกของคริสต์ศตวรรษที่ 20 (ค.ศ. 1900 - 1950) เมืองที่มีประชากรเกินกว่า 1 ล้านคนเป็นเมืองที่พบในทวีปยุโรปและภูมิภาคอเมริกาเหนือ ได้แก่ London และ New York",
+    "statement": "In the first half of the 20th century, cities with more than 1 million people were found in Europe and North America, namely London and New York.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "record_sha256": "9f35944d73a27cc620994fe04cfb2cae32efbcbfe5189373905e9d01b17942f4",
+      "record": {
+        "claim_id": "HUM-03-p0011-c02",
+        "subject": "Urban geography",
+        "page_id": "HUM-03-p0011",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 11,
+        "printed_page": "189",
+        "locator": "Section 2.3, first paragraph",
+        "scan_path": "batch/300dpi/HUM-03-p0011/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "โดยในครึ่งแรกของคริสต์ศตวรรษที่ 20 (ค.ศ. 1900 - 1950) เมืองที่มีประชากรเกินกว่า 1 ล้านคนเป็นเมืองที่พบในทวีปยุโรปและภูมิภาคอเมริกาเหนือ ได้แก่ London และ New York",
+        "english_gloss": "In the first half of the 20th century, cities with more than 1 million people were found in Europe and North America, namely London and New York.",
+        "verdict": "correct",
+        "issue_types": [
+          "factual_error"
+        ],
+        "ocr_note": "OCR line 44 is a fragment; the sentence is intact on the scan.",
+        "finding": "By 1950 there were already about 83 metropolitan areas above 1 million inhabitants worldwide, including cities in Asia (e.g. Tokyo, Shanghai, Calcutta) and Latin America, not just London and New York. The sentence probably intends the very largest cities (over 10 million, which New York approached) rather than the 1 million threshold.",
+        "suggested_thai": "โดยในครึ่งแรกของคริสต์ศตวรรษที่ 20 เมืองที่มีประชากรเกินกว่า 1 ล้านคนพบได้ในหลายทวีป และเมืองที่ใหญ่ที่สุด ได้แก่ New York และ London",
+        "uncertainty": "Moderate: secondary source for the count of 83; the named Asian cities are from general knowledge not cited here.",
+        "evidence": [
+          {
+            "title": "Metropolitan Areas with more than 12 million Inhabitants, 2015 (The Geography of Transport Systems)",
+            "url": "https://transportgeography.org/?page_id=4670",
+            "locator": "Text: 83 metropolitan areas with more than 1 million in 1950",
+            "support": "Far more than two million-plus cities existed by 1950."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000042",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000038",
+          "score": 0.8667
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "City size and distribution."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "67a8d8cf1d88879abcf11a8d58f213a5989b31ea86856c9bd92208a54b8ba95f",
+        "record": {
+          "claim_id": "HUM-03-p0011-c02",
+          "page_id": "HUM-03-p0011",
+          "source_id": "HUM-V03",
+          "pdf_page": 11,
+          "printed_page": "189",
+          "locator": "Section 2.3, first paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0011/scan.png",
+          "previous_staged_quote": "โดยในครึ่งแรกของคริสต์ศตวรรษที่ 20 (ค.ศ. 1900 - 1950) เมืองที่มีประชากรเกินกว่า 1 ล้านคนเป็นเมืองที่พบในทวีปยุโรปและภูมิภาคอเมริกาเหนือ ได้แก่ London และ New York",
+          "scan_excerpt": "โดยในครึ่งแรกของคริสต์ศตวรรษที่ 20 (ค.ศ. 1900 - 1950) เมืองที่มีประชากรเกินกว่า 1 ล้านคนเป็นเมืองที่พบในทวีปยุโรปและภูมิภาคอเมริกาเหนือ ได้แก่ London และ New York",
+          "quote_update_required": false,
+          "original_thai": "โดยในครึ่งแรกของคริสต์ศตวรรษที่ 20 (ค.ศ. 1900 - 1950) เมืองที่มีประชากรเกินกว่า 1 ล้านคนเป็นเมืองที่พบในทวีปยุโรปและภูมิภาคอเมริกาเหนือ ได้แก่ London และ New York",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.94 (tesseract).",
+          "reference_date": "1950",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Metropolitan Areas with more than 12 million Inhabitants, 2015 (The Geography of Transport Systems)",
+              "url": "https://transportgeography.org/?page_id=4670",
+              "locator": "Text: 83 metropolitan areas with more than 1 million in 1950",
+              "support": "Far more than two million-plus cities existed by 1950."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": "City size and distribution.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-03-p0015-c01",
+    "page_id": "HUM-03-p0015",
+    "source_id": "HUM-V03",
+    "pdf_page": 15,
+    "printed_page": "193",
+    "locator": "Knowledge box on NICs, Thailand sentence",
+    "quote": "สำหรับประเทศไทยหากพิจารณาตามเกณฑ์ของธนาคารโลกแล้ว ในขณะนี้จัดได้ว่าเริ่มเข้าสู่ความเป็นประเทศอุตสาหกรรมใหม่ เนื่องจากมีสัดส่วนมูลค่าการผลิตภาคอุตสาหกรรมต่อผลผลิตรวมภายในประเทศ ประมาณร้อยละ 48 ใน พ.ศ. 2538 และร้อยละ 38 ใน พ.ศ. 2556",
+    "statement": "By the World Bank criterion Thailand is now starting to become a newly industrialized country, with industry about 48% of GDP in 1995 and 38% in 2013.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "record_sha256": "a283b95877aded14a14c46841a9dbf298f7582a46df874b7295a0855f9a4890e",
+      "record": {
+        "claim_id": "HUM-03-p0015-c01",
+        "subject": "Economic geography / development",
+        "page_id": "HUM-03-p0015",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 15,
+        "printed_page": "193",
+        "locator": "Knowledge box on NICs, Thailand sentence",
+        "scan_path": "batch/300dpi/HUM-03-p0015/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "สำหรับประเทศไทยหากพิจารณาตามเกณฑ์ของธนาคารโลกแล้ว ในขณะนี้จัดได้ว่าเริ่มเข้าสู่ความเป็นประเทศอุตสาหกรรมใหม่ เนื่องจากมีสัดส่วนมูลค่าการผลิตภาคอุตสาหกรรมต่อผลผลิตรวมภายในประเทศ ประมาณร้อยละ 48 ใน พ.ศ. 2538 และร้อยละ 38 ใน พ.ศ. 2556",
+        "english_gloss": "By the World Bank criterion Thailand is now starting to become a newly industrialized country, with industry about 48% of GDP in 1995 and 38% in 2013.",
+        "verdict": "correct",
+        "issue_types": [
+          "numerical_error"
+        ],
+        "ocr_note": "Printed text is clear; OCR is consistent.",
+        "finding": "World Bank series industry (including construction) value added as % of GDP for Thailand is about 37.3% in 1995 and 36.9% in 2013. The 2013 figure of 38 is close, but 48% for 1995 does not match; the share was roughly constant, not falling by 10 points. Manufacturing alone is lower still.",
+        "suggested_thai": "ประมาณร้อยละ 37 ทั้งใน พ.ศ. 2538 และ พ.ศ. 2556 (อุตสาหกรรมรวมการก่อสร้าง ตามข้อมูลธนาคารโลก)",
+        "uncertainty": "Moderate: the book's series may use a different definition or national source (Bank of Thailand 2014).",
+        "evidence": [
+          {
+            "title": "World Bank API: Industry (including construction), value added (% of GDP), Thailand",
+            "url": "https://api.worldbank.org/v2/country/THA/indicator/NV.IND.TOTL.ZS?format=json&date=1995:2013",
+            "locator": "1995: 37.28; 2013: 36.90",
+            "support": "Shows 1995 value near 37%, not 48%."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Development and NIC status."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9439b6679c15fefc5b0a47f50770752e7adc96624e6c0db1b12026b119ee67ec",
+        "record": {
+          "claim_id": "HUM-03-p0015-c01",
+          "page_id": "HUM-03-p0015",
+          "source_id": "HUM-V03",
+          "pdf_page": 15,
+          "printed_page": "193",
+          "locator": "Knowledge box on NICs, Thailand sentence",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0015/scan.png",
+          "previous_staged_quote": "สำหรับประเทศไทยหากพิจารณาตามเกณฑ์ของธนาคารโลกแล้ว ในขณะนี้จัดได้ว่าเริ่มเข้าสู่ความเป็นประเทศอุตสาหกรรมใหม่ เนื่องจากมีสัดส่วนมูลค่าการผลิตภาคอุตสาหกรรมต่อผลผลิตรวมภายในประเทศ ประมาณร้อยละ 48 ใน พ.ศ. 2538 และร้อยละ 38 ใน พ.ศ. 2556",
+          "scan_excerpt": "สำหรับประเทศไทยหากพิจารณาตามเกณฑ์ของธนาคารโลกแล้ว ในขณะนี้จัดได้ว่าเริ่มเข้าสู่ความเป็นประเทศอุตสาหกรรมใหม่ เนื่องจากมีสัดส่วนมูลค่าการผลิตภาคอุตสาหกรรมต่อผลผลิตรวมภายในประเทศ ประมาณร้อยละ 48 ใน พ.ศ. 2538 และร้อยละ 38 ใน พ.ศ. 2556",
+          "quote_update_required": false,
+          "original_thai": "สำหรับประเทศไทยหากพิจารณาตามเกณฑ์ของธนาคารโลกแล้ว ในขณะนี้จัดได้ว่าเริ่มเข้าสู่ความเป็นประเทศอุตสาหกรรมใหม่ เนื่องจากมีสัดส่วนมูลค่าการผลิตภาคอุตสาหกรรมต่อผลผลิตรวมภายในประเทศ ประมาณร้อยละ 48 ใน พ.ศ. 2538 และร้อยละ 38 ใน พ.ศ. 2556",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2013",
+          "qualification": "Definition of industry affects the value.",
+          "evidence": [
+            {
+              "title": "World Bank API: Industry (including construction), value added (% of GDP), Thailand",
+              "url": "https://api.worldbank.org/v2/country/THA/indicator/NV.IND.TOTL.ZS?format=json&date=1995:2013",
+              "locator": "1995: 37.28; 2013: 36.90",
+              "support": "Shows 1995 value near 37%, not 48%."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": "Development and NIC status.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

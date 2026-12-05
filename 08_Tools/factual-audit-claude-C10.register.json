@@ -1,0 +1,183 @@
+{
+  "title": "Claude Fact Audit register, batch C10",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C10",
+    "reader_output_sha256": "f0388a0494e7186383fa1b31d82265f60341301357c7b6660adad63456781dac",
+    "pages": [
+      "HUM-03-p0026",
+      "HUM-03-p0027",
+      "HUM-03-p0028",
+      "HUM-03-p0029",
+      "HUM-03-p0030",
+      "HUM-03-p0031",
+      "HUM-03-p0032",
+      "HUM-03-p0033",
+      "HUM-03-p0034",
+      "HUM-03-p0035",
+      "HUM-03-p0036",
+      "HUM-03-p0038",
+      "HUM-03-p0039",
+      "HUM-03-p0040",
+      "HUM-03-p0042",
+      "HUM-03-p0043",
+      "HUM-03-p0044",
+      "HUM-03-p0045",
+      "HUM-03-p0046",
+      "HUM-03-p0048"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-03-p0027-c01",
+      "subject": "Urban geography",
+      "page_id": "HUM-03-p0027",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 27,
+      "printed_page": "205",
+      "locator": "Section 4.1 land-use shares, p.205",
+      "scan_path": "batch/300dpi/HUM-03-p0027/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เมืองขนาดเล็กใหญ่อาจมีสัดส่วนร้อยละการใช้ที่ดินประเภทต่าง ๆ แตกต่างกัน เมื่อเปรียบเทียบตามสัดส่วนในภาพรวม พบว่าการใช้ที่ดินประเภทที่อยู่อาศัยครอบคลุมพื้นที่ประมาณ ร้อยละ 30-50 ของการใช้พื้นที่ภายในเมืองทั้งหมด รองลงมาคือ การใช้ที่ดินประเภทพื้นที่คมนาคม (ร้อยละ 20-30) ถัดมาคือ พื้นที่สถาบันหรือหน่วยงาน (ร้อยละ 10-15) ที่ว่าง (ร้อยละ 5-15) อุตสาหกรรม (ร้อยละ 5-10) และสัดส่วนต่ำสุดคือ ย่านพาณิชยกรรม (ประมาณร้อยละ 3-5)",
+      "english_gloss": "Cities of different sizes have different land-use shares; overall, residential covers about 30-50%, transport 20-30%, institutions 10-15%, open space 5-15%, industry 5-10%, commerce about 3-5%.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsourced_figures",
+        "oversimplification"
+      ],
+      "ocr_note": "",
+      "finding": "The percentage ranges are given as general values with no source, city sample, year or definition of categories. Actual shares vary strongly by city, country and classification, and I could not find a source to confirm these ranges in 1-2 searches.",
+      "suggested_thai": "",
+      "uncertainty": "No source located; values may come from an unnamed textbook generalisation.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0028-c01",
+      "subject": "Urban geography",
+      "page_id": "HUM-03-p0028",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 28,
+      "printed_page": "206",
+      "locator": "Section 4.2.1, p.206 (cf. Figure 5.9 caption p.207)",
+      "scan_path": "batch/300dpi/HUM-03-p0028/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "แบบจำลองสร้างโดย Ernest W Burgess เมื่อ ค.ศ. 1924 จากการสังเกตรูปแบบการใช้ที่ดินของเมืองชิคาโก มีลักษณะเป็นวงแหวนซ้อนกันเป็นชั้น ๆ 5 วง ขยายตัวออกไปจากจุดศูนย์กลางเมือง",
+      "english_gloss": "The model was created by Ernest W. Burgess in 1924 from observing Chicago; five concentric rings expanding from the centre.",
+      "verdict": "qualify",
+      "issue_types": [
+        "date_inconsistency"
+      ],
+      "ocr_note": "OCR garbled Burgess's name; scan reads 'Ernest W Burgess'.",
+      "finding": "Burgess's concentric zone model is conventionally dated 1925 (Park, Burgess and McKenzie, The City, chapter 'The Growth of the City'). The book's own Figure 5.9 caption on the next page says 'Burgess' 1925', so the text (1924) and figure (1925) disagree. Burgess did present the idea in the mid-1920s, but the standard citation date is 1925.",
+      "suggested_thai": "แบบจำลองสร้างโดย Ernest W. Burgess (เผยแพร่ ค.ศ. 1925)",
+      "uncertainty": "1924 may reflect when the idea was first presented; I did not verify the presentation date.",
+      "evidence": [
+        {
+          "title": "Concentric zone model (Wikipedia)",
+          "url": "https://en.wikipedia.com/wiki/Burgess_model",
+          "locator": "References: Park & Burgess (1925), The City, University of Chicago Press, pp. 47-62",
+          "support": "Model dated to 1925 publication."
+        },
+        {
+          "title": "The Burgess Urban Land Use Model (Transport Geography)",
+          "url": "https://transportgeography.org/contents/chapter8/urban-land-use-transportation/burgess-land-use/",
+          "locator": "Page appeared in search results; dates the model to 1925",
+          "support": "Conventional 1925 date."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0044-c01",
+      "subject": "Urban geography / population",
+      "page_id": "HUM-03-p0044",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 44,
+      "printed_page": "222",
+      "locator": "Figure 5.19 text box 'Sprawl - different causes, same result!', p.222",
+      "scan_path": "batch/300dpi/HUM-03-p0044/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "A century ago, nine in every ten people lived in villages and the countryside. Now almost 50 per cent of the planet's population jostles for space in fast-growing congested cities. By 2050 the figure is expected to reach 75 per cent.",
+      "english_gloss": "A century ago 90% lived in rural areas; now almost 50% are urban; by 2050 expected 75%.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated_projection"
+      ],
+      "ocr_note": "",
+      "finding": "The world urban share passed 50% around 2007-2008 and the UN estimates 55% in 2018; the UN's 2018 projection for 2050 is 68%, lower than the 75% quoted here (an older projection). The 'now almost 50%' is a superseded value presented as current.",
+      "suggested_thai": "ปัจจุบันประชากรโลกอาศัยในเมืองมากกว่าร้อยละ 55 (ค.ศ. 2018) และคาดว่าจะเป็นร้อยละ 68 ใน ค.ศ. 2050 (UN WUP 2018)",
+      "uncertainty": "Later UN revisions (e.g. WUP 2025) may differ; the 2018 revision was the one checked.",
+      "evidence": [
+        {
+          "title": "WUP2018 Press Release (UN DESA)",
+          "url": "https://population.un.org/WUP/PUBLICATIONS/Files/WUP2018-PressRelease.pdf",
+          "locator": "Search result: 55% urban in 2018, 68% by 2050",
+          "support": "Urban share 55% (2018), 68% projected for 2050."
+        },
+        {
+          "title": "WUP2018 Highlights",
+          "url": "https://digitallibrary.un.org/record/3828520/files/WUP2018-Highlights.pdf",
+          "locator": "Search result summary: about 30% urban in 1950",
+          "support": "Urban share history and projections."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0045-c01",
+      "subject": "Urban climatology",
+      "page_id": "HUM-03-p0045",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 45,
+      "printed_page": "223",
+      "locator": "Section 7.1 urban heat island, p.223",
+      "scan_path": "batch/300dpi/HUM-03-p0045/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ซึ่งเป็นปรากฏการณ์ที่ภายในเมืองมีอุณหภูมิสูงกว่าชานเมืองรอบ ๆ โดยเฉลี่ยประมาณ 2 - 4 องศาเซลเซียส อุณหภูมิจะแตกต่างอย่างชัดเจนในช่วงกลางคืนมากกว่าช่วงกลางวัน ในฤดูหนาวมากกว่าฤดูร้อน หรือเมื่อไม่มีลมหรือมีลมพัดอ่อน",
+      "english_gloss": "City temperatures average about 2-4 C above surroundings; the difference is clearer at night than by day, in winter than summer, and with little wind.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": "",
+      "finding": "Night-time and calm-wind intensification of UHI is standard, but a single 2-4 C average and the 'winter more than summer' rule vary by city and climate; I could not confirm the seasonal claim from a source seen this session.",
+      "suggested_thai": "",
+      "uncertainty": "Seasonal dependence is city-specific; no source confirmed.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0048-c01",
+      "subject": "Urban geography",
+      "page_id": "HUM-03-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 48,
+      "printed_page": "226",
+      "locator": "Case study 'Baltimore - a city with problems!', p.226",
+      "scan_path": "batch/300dpi/HUM-03-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "Baltimore is the largest city in the state of Maryland in the United States of America (USA), with a population of 650 000.",
+      "english_gloss": "Baltimore is Maryland's largest city, population 650,000.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated_statistic"
+      ],
+      "ocr_note": "Printed '650 000' with thin space.",
+      "finding": "Census counts were 620,961 in 2010 and 585,708 in 2020, so 650,000 (roughly the 2000-2006 level) is outdated as a current figure; the 2025 estimate is about 570,000. Baltimore remains Maryland's largest city.",
+      "suggested_thai": "Baltimore มีประชากรประมาณ 586,000 คน (สำมะโน ค.ศ. 2020)",
+      "uncertainty": "Value was probably correct for the source's year (c.2000s).",
+      "evidence": [
+        {
+          "title": "QuickFacts: Baltimore city, Maryland (US Census Bureau)",
+          "url": "https://www.census.gov/quickfacts/baltimorecitycountymaryland",
+          "locator": "Search result: 2020 census 585,708; 2010 620,961",
+          "support": "Population has fallen below 650,000."
+        }
+      ]
+    }
+  ]
+}
