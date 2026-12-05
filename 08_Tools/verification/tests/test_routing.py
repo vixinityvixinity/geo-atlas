@@ -53,7 +53,7 @@ class Decide(unittest.TestCase):
         self.assertEqual(routing.parse(d["reply_body"])["fields"]["parent"], self.ping["html_url"])
         self.assertEqual(d["reply_body"], self.pong["body"] + "\nnote: receipt only, no action taken")
         again = routing.decide(self.ping, [self.ping, self.pong], "ingestion")
-        self.assertEqual(again["reason"], "already-answered")
+        self.assertEqual(again["reason"], "already-claimed-or-answered")
 
     def test_sender_records_one_receipt(self):
         d = routing.decide(self.pong, [self.ping, self.pong], "claude")
@@ -101,6 +101,46 @@ class Decide(unittest.TestCase):
         pong_to_ingestion = c(12, routing.compose("TGEO-105", "PONG", "claude", "ingestion", parent=BASE + "1"), CLAUDE)
         self.assertEqual(routing.decide(pong_to_ingestion, [pong_to_ingestion], "ingestion")["reason"],
                          "type-not-accepted")
+
+
+class CommentClaim(unittest.TestCase):
+    """Atomic claim without HTTP status: earliest CLAIM comment wins (#7, TGEO-906)."""
+
+    def setUp(self):
+        self.ping = c(1, PING + FOOTER, CLAUDE)
+        self.d = routing.decide(self.ping, [self.ping], "ingestion")
+
+    def claims(self, ids, app=GPT):
+        return [dict(c(i, self.d["claim_body"], app), id=i) for i in ids]
+
+    def test_claim_body_is_valid_and_ignored_by_everyone(self):
+        claim = self.claims([50])[0]
+        for role in ("claude", "ingestion", "controller"):
+            self.assertEqual(routing.decide(claim, [self.ping, claim], role)["action"], "ignore")
+        self.assertEqual(routing.decide(claim, [self.ping, claim], "claude")["reason"], "claim")
+
+    def test_concurrent_runs_agree_on_one_winner(self):
+        import random
+        rng = random.Random(20261205)
+        for _ in range(200):
+            ids = rng.sample(range(1000, 2000), rng.randint(2, 8))
+            thread = [self.ping] + self.claims(ids)
+            rng.shuffle(thread)  # list order from the API must not matter
+            winners = {routing.claim_winner(thread, "TGEO-101", "ingestion")["id"] for _ in ids}
+            self.assertEqual(winners, {min(ids)})
+            self.assertEqual(sum(1 for i in ids if i == min(ids)), 1)
+
+    def test_forged_or_foreign_claims_do_not_count(self):
+        forged = self.claims([10], app=CLAUDE)  # says from=ingestion but posted by the Claude app
+        other = [dict(c(11, routing.compose("TGEO-102", "CLAIM", "ingestion", "claude", parent=BASE + "1"), GPT), id=11)]
+        mine = self.claims([12])
+        self.assertEqual(routing.claim_winner(forged + other + mine, "TGEO-101", "ingestion")["id"], 12)
+        self.assertIsNone(routing.claim_winner(forged + other, "TGEO-101", "ingestion"))
+
+    def test_after_claim_no_reclaim_and_late_delivery_stops_early(self):
+        claim = self.claims([60])
+        late = routing.decide(self.ping, [self.ping] + claim, "ingestion")
+        self.assertEqual(late["reason"], "already-claimed-or-answered")  # no write: failure after claim stays visible
 
 
 class Roles(unittest.TestCase):

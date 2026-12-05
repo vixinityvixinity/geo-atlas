@@ -39,6 +39,7 @@ note: <one line>
 | HANDOFF | request | `ref`, `sha256` (a manifest, never raw textbook data) | DONE or BLOCKED |
 | PONG, DONE, BLOCKED | answer | `parent` | none, so no acknowledgment loops |
 | PROGRESS | status | nothing | none; never recorded |
+| CLAIM | ownership marker posted by the receiver | `parent` | none; smallest comment ID wins |
 
 The ID namespace `TGEO-nnn` is shared with the VERIFY-WORKFLOW inbox, so an ID is never reused across the two.
 
@@ -54,7 +55,7 @@ In order; every outcome except `handle` and `receipt` means no write and no furt
 6. A request with this ID already exists earlier in the thread: `duplicate`.
 7. An answer: `receipt` once, only if `parent` is this worker's own request to that sender. Second answer: `duplicate`. Unknown parent: `no-matching-request`. A receipt is recorded by the worker, not posted.
 8. A request this worker already answered: `already-answered`.
-9. Otherwise `handle`: one POST of the `eyes` reaction on the request. Continue only on HTTP 201 (`claim_outcome`). Then do the bounded task and post exactly one answer.
+9. Otherwise `handle`: claim, then do the bounded task and post exactly one answer. ChatGPT receivers claim with a `CLAIM` comment, and the smallest CLAIM comment ID wins (`claim_winner`; the connector hides HTTP status, see `RECEIVER_INGESTION.md`). Claude workers that can see HTTP status may still use the `eyes` reaction with 201 (`claim_outcome`).
 
 The same event delivered twice decides `handle` both times. The reaction claim is what picks one winner, as in TGEO-003. If a run fails after claiming, there is no answer and the request stays claimed. A worker must report that and never re-claim. A fresh ID is the only retry.
 

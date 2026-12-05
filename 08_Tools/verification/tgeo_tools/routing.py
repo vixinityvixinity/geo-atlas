@@ -30,7 +30,8 @@ SHA = re.compile(r"^[0-9a-f]{64}$")
 REQUESTS = {"PING", "HANDOFF"}          # may get exactly one answer
 ANSWERS = {"PONG", "DONE", "BLOCKED"}   # never answered (no acknowledgment loops)
 PROGRESS = {"PROGRESS"}                 # never answered, never recorded
-TYPES = REQUESTS | ANSWERS | PROGRESS
+CLAIMS = {"CLAIM"}                      # receiver's ownership marker; never answered
+TYPES = REQUESTS | ANSWERS | PROGRESS | CLAIMS
 REPLY_TO = {"PING": "PONG", "HANDOFF": "DONE"}
 
 
@@ -57,7 +58,7 @@ def parse(body):
     fields = msg["fields"]
     if "parent" in fields and not PERMALINK.match(fields["parent"]):
         return None
-    if msg["type"] in ANSWERS and "parent" not in fields:
+    if msg["type"] in ANSWERS | CLAIMS and "parent" not in fields:
         return None
     if msg["type"] == "HANDOFF" and not ("ref" in fields and "sha256" in fields):
         return None
@@ -124,6 +125,8 @@ def decide(event, history, me, roles=None):
         return {"action": "ignore", "reason": "type-not-accepted", "id": msg["id"]}
     if msg["type"] in PROGRESS:
         return {"action": "ignore", "reason": "progress", "id": msg["id"]}
+    if msg["type"] in CLAIMS:
+        return {"action": "ignore", "reason": "claim", "id": msg["id"]}
 
     same = [(c, m) for c in history for m in [_valid(c, roles)] if m and m["id"] == msg["id"]]
     earlier = [c for c, m in same if m["type"] in REQUESTS and _order(c) < _order(event)]
@@ -141,14 +144,29 @@ def decide(event, history, me, roles=None):
         return {"action": "receipt", "reason": "answer-to-my-request", "id": msg["id"], "status": msg["type"],
                 "request": msg["fields"]["parent"], "answer": event.get("html_url")}
 
-    answered = [c for c, m in same if m["type"] in ANSWERS and m["from"] == me]
+    answered = [c for c, m in same if m["type"] in ANSWERS | CLAIMS and m["from"] == me]
     if answered:
-        return {"action": "ignore", "reason": "already-answered", "id": msg["id"], "answer": answered[0].get("html_url")}
+        return {"action": "ignore", "reason": "already-claimed-or-answered", "id": msg["id"],
+                "first": answered[0].get("html_url")}
+    claim = compose(msg["id"], "CLAIM", me, msg["from"], parent=event.get("html_url"))
     reply = compose(msg["id"], REPLY_TO[msg["type"]], me, msg["from"], parent=event.get("html_url"),
                     note="receipt only, no action taken" if msg["type"] == "PING" else None)
     return {"action": "handle", "reason": "new-request", "id": msg["id"], "type": msg["type"],
             "reply_type": REPLY_TO[msg["type"]], "reply_to": msg["from"], "parent": event.get("html_url"),
-            "reply_body": reply}
+            "claim_body": claim, "reply_body": reply}
+
+
+def claim_winner(comments, msg_id, claimant, roles=None):
+    """Comment-based claim: the valid CLAIM for msg_id from `claimant` with the smallest comment id wins.
+
+    Each run posts one CLAIM, reads the thread, and continues only if the winner is the comment it
+    created. Comment ids are assigned by GitHub in creation order, so every run computes the same winner
+    without needing the HTTP status of any call. Returns the winning comment, or None.
+    """
+    roles = roles or load_roles()
+    claims = [c for c in comments for m in [_valid(c, roles)]
+              if m and m["type"] in CLAIMS and m["id"] == msg_id and m["from"] == claimant]
+    return min(claims, key=lambda c: c["id"]) if claims else None
 
 
 def claim_outcome(http_status):
