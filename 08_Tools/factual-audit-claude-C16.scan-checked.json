@@ -1,0 +1,1091 @@
+[
+  {
+    "id": "PHYS-01-p0027-c01",
+    "page_id": "PHYS-01-p0027",
+    "source_id": "PHY-V01",
+    "pdf_page": 27,
+    "printed_page": "11",
+    "locator": "ภาพที่ 1.10 เกร็ดความรู้ (d), lines 33-35",
+    "quote": "แผ่นอเมริกาใต้และแผ่นยูเรเชียแยกออกจากกันและเกิดเป็นแผ่นมหาสมุทรใหม่ คือ มหาสมุทรแอตแลนติก",
+    "statement": "South America and Eurasia split apart and formed a new ocean, the Atlantic.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "8e0c109980ac669d66c4333c033d09494817284600047d065fb07fd1cf1ee1f4",
+      "record": {
+        "claim_id": "PHYS-01-p0027-c01",
+        "subject": "Physical geography / plate tectonics",
+        "page_id": "PHYS-01-p0027",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 27,
+        "printed_page": "11",
+        "locator": "ภาพที่ 1.10 เกร็ดความรู้ (d), lines 33-35",
+        "scan_path": "batch/300dpi/PHYS-01-p0027/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "แผ่นอเมริกาใต้และแผ่นยูเรเชียแยกออกจากกันและเกิดเป็นแผ่นมหาสมุทรใหม่ คือ มหาสมุทรแอตแลนติก",
+        "english_gloss": "South America and Eurasia split apart and formed a new ocean, the Atlantic.",
+        "verdict": "correct",
+        "issue_types": [
+          "text_figure_contradiction",
+          "factual_error"
+        ],
+        "ocr_note": "",
+        "finding": "The panel (d) of the same figure is labelled with the Eurasian and North American plates, and the North Atlantic opened between those two (Iceland sits on that boundary); the South Atlantic opened between South America and Africa. A South America-Eurasia pair is not adjacent across the Atlantic.",
+        "suggested_thai": "แผ่นอเมริกาเหนือและแผ่นยูเรเชียแยกออกจากกันและเกิดเป็นแผ่นมหาสมุทรใหม่ คือ มหาสมุทรแอตแลนติก (ตอนเหนือ)",
+        "uncertainty": "Figure labels read directly from the scan; the paragraph's wording was probably meant for panel (d) as labelled.",
+        "evidence": [
+          {
+            "title": "Wikipedia: Mid-Atlantic Ridge",
+            "url": "https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge",
+            "locator": "Overview: 'separates North America from the Eurasian plate and the African plate'; South Atlantic: African and South American plates",
+            "support": "North Atlantic opened between North American and Eurasian plates, not South America-Eurasia"
+          },
+          {
+            "title": "Wikipedia: Geology of Iceland",
+            "url": "https://en.wikipedia.org/wiki/Geology_of_Iceland",
+            "locator": "Lead: Iceland on divergent boundary between Eurasian and North American plates",
+            "support": "Iceland sits on the N. American-Eurasian boundary"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Plate boundary / Atlantic opening belongs to Geology."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ead927e7a926bd8b28031b70c637319ccdc1e5c1dab708fbc24702021218d405",
+        "record": {
+          "claim_id": "PHYS-01-p0027-c01",
+          "page_id": "PHYS-01-p0027",
+          "source_id": "PHY-V01",
+          "pdf_page": 27,
+          "printed_page": "11",
+          "locator": "ภาพที่ 1.10 เกร็ดความรู้ (d), lines 33-35",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0027/scan.png",
+          "previous_staged_quote": "แผ่นอเมริกาใต้และแผ่นยูเรเชียแยกออกจากกันและเกิดเป็นแผ่นมหาสมุทรใหม่ คือ มหาสมุทรแอตแลนติก",
+          "scan_excerpt": "แผ่นอเมริกาใต้และแผ่นยูเรเชียแยกออกจากกันและเกิดเป็นแผ่นมหาสมุทรใหม่ คือ มหาสมุทรแอตแลนติก",
+          "quote_update_required": false,
+          "original_thai": "แผ่นอเมริกาใต้และแผ่นยูเรเชียแยกออกจากกันและเกิดเป็นแผ่นมหาสมุทรใหม่ คือ มหาสมุทรแอตแลนติก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "present",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Wikipedia: Mid-Atlantic Ridge",
+              "url": "https://en.wikipedia.org/wiki/Mid-Atlantic_Ridge",
+              "locator": "Overview: 'separates North America from the Eurasian plate and the African plate'; South Atlantic: African and South American plates",
+              "support": "North Atlantic opened between North American and Eurasian plates, not South America-Eurasia"
+            },
+            {
+              "title": "Wikipedia: Geology of Iceland",
+              "url": "https://en.wikipedia.org/wiki/Geology_of_Iceland",
+              "locator": "Lead: Iceland on divergent boundary between Eurasian and North American plates",
+              "support": "Iceland sits on the N. American-Eurasian boundary"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": "Plate boundary / Atlantic opening belongs to Geology.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0028-c01",
+    "page_id": "PHYS-01-p0028",
+    "source_id": "PHY-V01",
+    "pdf_page": 28,
+    "printed_page": "12",
+    "locator": "ภาพที่ 1.11 caption (ค)",
+    "quote": "เมื่อ 150 ล้านปีมาแล้ว การเลื่อนทวีปชัดเจนขึ้น มหาทวีปกอนวานาแยกจากทวีปแอนตาร์กติกา",
+    "statement": "At 150 Ma continental drift became clearer; Gondwana separated from Antarctica.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "7a1272bb29253a1582e0e9d84ee96f065204481a3e33c7fe1be71bd607fad05e",
+      "record": {
+        "claim_id": "PHYS-01-p0028-c01",
+        "subject": "Physical geography / plate tectonics",
+        "page_id": "PHYS-01-p0028",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 28,
+        "printed_page": "12",
+        "locator": "ภาพที่ 1.11 caption (ค)",
+        "scan_path": "batch/300dpi/PHYS-01-p0028/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "เมื่อ 150 ล้านปีมาแล้ว การเลื่อนทวีปชัดเจนขึ้น มหาทวีปกอนวานาแยกจากทวีปแอนตาร์กติกา",
+        "english_gloss": "At 150 Ma continental drift became clearer; Gondwana separated from Antarctica.",
+        "verdict": "qualify",
+        "issue_types": [
+          "misleading_oversimplification"
+        ],
+        "ocr_note": "",
+        "finding": "Antarctica was itself part of Gondwana. Gondwana broke up into South America, Africa, India, Antarctica, Australia; it did not separate from Antarctica. The caption presumably means Gondwana fragmenting, or India/Africa separating from Antarctica.",
+        "suggested_thai": "มหาทวีปกอนวานาเริ่มแตกออกเป็นส่วนๆ (เช่น แอฟริกา อินเดีย แอนตาร์กติกา และออสเตรเลีย)",
+        "uncertainty": "Meaning of the original caption is slightly ambiguous; panel image was not examined in detail.",
+        "evidence": [
+          {
+            "title": "Wikipedia: Gondwana",
+            "url": "https://en.wikipedia.org/wiki/Gondwana",
+            "locator": "Lead/breakup section: Gondwana included South America, Africa, Antarctica, Australia, Zealandia, Arabia, India; fragmentation began Early Jurassic (~180 Ma)",
+            "support": "Antarctica was part of Gondwana, so Gondwana did not separate from it"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Continental drift belongs to Geology."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "b09d1810fc8b391fd690817abc4b829d967d4898af3654c372363636c946d142",
+        "record": {
+          "claim_id": "PHYS-01-p0028-c01",
+          "page_id": "PHYS-01-p0028",
+          "source_id": "PHY-V01",
+          "pdf_page": 28,
+          "printed_page": "12",
+          "locator": "ภาพที่ 1.11 caption (ค)",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0028/scan.png",
+          "previous_staged_quote": "เมื่อ 150 ล้านปีมาแล้ว การเลื่อนทวีปชัดเจนขึ้น มหาทวีปกอนวานาแยกจากทวีปแอนตาร์กติกา",
+          "scan_excerpt": "เมื่อ 150 ล้านปีมาแล้ว การเลื่อนทวีปชัดเจนขึ้น มหาทวีปกอนวานาแยกจากทวีปแอนตาร์กติกา",
+          "quote_update_required": false,
+          "original_thai": "เมื่อ 150 ล้านปีมาแล้ว การเลื่อนทวีปชัดเจนขึ้น มหาทวีปกอนวานาแยกจากทวีปแอนตาร์กติกา",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "present",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Wikipedia: Gondwana",
+              "url": "https://en.wikipedia.org/wiki/Gondwana",
+              "locator": "Lead/breakup section: Gondwana included South America, Africa, Antarctica, Australia, Zealandia, Arabia, India; fragmentation began Early Jurassic (~180 Ma)",
+              "support": "Antarctica was part of Gondwana, so Gondwana did not separate from it"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": "Continental drift belongs to Geology.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0032-c01",
+    "page_id": "PHYS-01-p0032",
+    "source_id": "PHY-V01",
+    "pdf_page": 32,
+    "printed_page": "16",
+    "locator": "1.5.2 ก. 1) หินดินดาน, lines 4-6",
+    "quote": "หินดินดาน (shale) เป็นหินตะกอนแตกหลุดเนื้อละเอียด ประกอบด้วยอนุภาคตะกอนขนาดเล็กกว่า 1/256 มม.",
+    "statement": "Shale is a fine clastic rock composed of particles smaller than 1/256 mm.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "b1ad1561ac6286d399701193077d355a4913ae26a3b4b23773e87bcdbb1f255b",
+      "record": {
+        "claim_id": "PHYS-01-p0032-c01",
+        "subject": "Geology / sedimentary petrology",
+        "page_id": "PHYS-01-p0032",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 32,
+        "printed_page": "16",
+        "locator": "1.5.2 ก. 1) หินดินดาน, lines 4-6",
+        "scan_path": "batch/300dpi/PHYS-01-p0032/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "หินดินดาน (shale) เป็นหินตะกอนแตกหลุดเนื้อละเอียด ประกอบด้วยอนุภาคตะกอนขนาดเล็กกว่า 1/256 มม.",
+        "english_gloss": "Shale is a fine clastic rock composed of particles smaller than 1/256 mm.",
+        "verdict": "qualify",
+        "issue_types": [
+          "definition_imprecise"
+        ],
+        "ocr_note": "OCR garbled 'shale' and spacing; original read on scan.",
+        "finding": "Shale is a fissile mudrock made of silt-size (1/256 to 1/16 mm) and clay-size (<1/256 mm) particles. The <1/256 mm limit describes clay-size material (claystone) only; shale is not restricted to it.",
+        "suggested_thai": "หินดินดาน (shale) ... ประกอบด้วยอนุภาคขนาดทรายแป้งและดินเหนียว (เล็กกว่า 1/16 มม.)",
+        "uncertainty": "Grain-size limits vary slightly between sources (EBSCO uses 0.0039 mm for the clay limit).",
+        "evidence": [
+          {
+            "title": "Wikipedia: Shale",
+            "url": "https://en.wikipedia.org/wiki/Shale",
+            "locator": "Composition: clay (<4 micron) plus silt-sized grains; mud-sized particles <0.0625 mm",
+            "support": "Shale contains silt as well as clay, so <1/256 mm is too narrow"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Sedimentary rock texture belongs to Geology."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9daa23265a60796d67dbf31c5ab08ff9d8d5ddaffe14bc4e9e129ee80c238906",
+        "record": {
+          "claim_id": "PHYS-01-p0032-c01",
+          "page_id": "PHYS-01-p0032",
+          "source_id": "PHY-V01",
+          "pdf_page": 32,
+          "printed_page": "16",
+          "locator": "1.5.2 ก. 1) หินดินดาน, lines 4-6",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0032/scan.png",
+          "previous_staged_quote": "หินดินดาน (shale) เป็นหินตะกอนแตกหลุดเนื้อละเอียด ประกอบด้วยอนุภาคตะกอนขนาดเล็กกว่า 1/256 มม.",
+          "scan_excerpt": "หินดินดาน (shale) เป็นหินตะกอนแตกหลุดเนื้อละเอียด ประกอบด้วยอนุภาคตะกอนขนาดเล็กกว่า 1/256 มม.",
+          "quote_update_required": false,
+          "original_thai": "หินดินดาน (shale) เป็นหินตะกอนแตกหลุดเนื้อละเอียด ประกอบด้วยอนุภาคตะกอนขนาดเล็กกว่า 1/256 มม.",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "present",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Wikipedia: Shale",
+              "url": "https://en.wikipedia.org/wiki/Shale",
+              "locator": "Composition: clay (<4 micron) plus silt-sized grains; mud-sized particles <0.0625 mm",
+              "support": "Shale contains silt as well as clay, so <1/256 mm is too narrow"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": "Sedimentary rock texture belongs to Geology.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0035-c01",
+    "page_id": "PHYS-01-p0035",
+    "source_id": "PHY-V01",
+    "pdf_page": 35,
+    "printed_page": "19",
+    "locator": "ภาพที่ 1.16 caption",
+    "quote": "(A) เป็นขั้นเริ่มแรกของวิวัฒนาการ (B) แสดงขั้นอายุน้อย และ (C) ขั้นเติบโตเต็มที่",
+    "statement": "Caption says A is the initial stage, B the young stage and C the mature stage.",
+    "subject": {
+      "id": "G000001",
+      "label": "Geomorphology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "77a323ad9c3de6b7f09e7ea61769c0b4186104ebfba364b7328adaf282c50a90",
+      "record": {
+        "claim_id": "PHYS-01-p0035-c01",
+        "subject": "Geomorphology (Davisian cycle)",
+        "page_id": "PHYS-01-p0035",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 35,
+        "printed_page": "19",
+        "locator": "ภาพที่ 1.16 caption",
+        "scan_path": "batch/300dpi/PHYS-01-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "(A) เป็นขั้นเริ่มแรกของวิวัฒนาการ (B) แสดงขั้นอายุน้อย และ (C) ขั้นเติบโตเต็มที่",
+        "english_gloss": "Caption says A is the initial stage, B the young stage and C the mature stage.",
+        "verdict": "correct",
+        "issue_types": [
+          "text_figure_contradiction"
+        ],
+        "ocr_note": "",
+        "finding": "The figure labels the panels A Youth, B Maturity, C Old Age, so the caption mismatches: B is maturity (not youth) and C is old age (not mature). Text on p.20 also lists youth, maturity, old age.",
+        "suggested_thai": "(A) ขั้นอายุน้อย (youth) (B) ขั้นเติบโตเต็มที่ (maturity) และ (C) ขั้นรุ่นชรา (old age)",
+        "uncertainty": "Label reading from scan is clear; the figure is a Britannica illustration of Davis's cycle (the book cites it as 'Davis (1994)').",
+        "evidence": [
+          {
+            "title": "Wikipedia: Cycle of erosion",
+            "url": "https://en.wikipedia.org/wiki/Cycle_of_erosion",
+            "locator": "Davis stages: youthful, mature, old (peneplain)",
+            "support": "Order youth, maturity, old age; figure labels A/B/C (read on scan) follow that order, so the caption mismatches"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Davisian cycle is a geomorphology topic."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a5a2b0b4a9af138409b85bbeb0678270d8049bbc857d57e38cd7d2befcaacab1",
+        "record": {
+          "claim_id": "PHYS-01-p0035-c01",
+          "page_id": "PHYS-01-p0035",
+          "source_id": "PHY-V01",
+          "pdf_page": 35,
+          "printed_page": "19",
+          "locator": "ภาพที่ 1.16 caption",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0035/scan.png",
+          "previous_staged_quote": "(A) เป็นขั้นเริ่มแรกของวิวัฒนาการ (B) แสดงขั้นอายุน้อย และ (C) ขั้นเติบโตเต็มที่",
+          "scan_excerpt": "(A) เป็นขั้นเริ่มแรกของวิวัฒนาการ (B) แสดงขั้นอายุน้อย และ (C) ขั้นเติบโตเต็มที่",
+          "quote_update_required": false,
+          "original_thai": "(A) เป็นขั้นเริ่มแรกของวิวัฒนาการ (B) แสดงขั้นอายุน้อย และ (C) ขั้นเติบโตเต็มที่",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "present",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Wikipedia: Cycle of erosion",
+              "url": "https://en.wikipedia.org/wiki/Cycle_of_erosion",
+              "locator": "Davis stages: youthful, mature, old (peneplain)",
+              "support": "Order youth, maturity, old age; figure labels A/B/C (read on scan) follow that order, so the caption mismatches"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000001",
+            "label": "Geomorphology"
+          },
+          "mapping_note": "Davisian cycle is a geomorphology topic.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0036-c01",
+    "page_id": "PHYS-01-p0036",
+    "source_id": "PHY-V01",
+    "pdf_page": 36,
+    "printed_page": "20",
+    "locator": "2.1.1 แผ่นดินไหวและสึนามิ, lines 45-49 (crop)",
+    "quote": "ชนิดแรกเป็นแผ่นดินไหวระดับตื้นซึ่งเกิดที่ระดับความลึกไม่เกิน 50 กิโลเมตร ชนิดที่สองเป็นแผ่นดินไหวระดับลึกปานกลาง ซึ่งเกิดในช่วงระดับความลึก 50-250 กิโลเมตร และชนิดที่สามเป็นแผ่นดินไหวที่เกิดในช่วงระดับลึกมากประมาณ 250-650 กิโลเมตร",
+    "statement": "Shallow <50 km, intermediate 50-250 km, deep about 250-650 km.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "88930b824aaa25ad8becf7e22f6d677e7fc5229e7ff96de5edb97214c94ee513",
+      "record": {
+        "claim_id": "PHYS-01-p0036-c01",
+        "subject": "Seismology",
+        "page_id": "PHYS-01-p0036",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 36,
+        "printed_page": "20",
+        "locator": "2.1.1 แผ่นดินไหวและสึนามิ, lines 45-49 (crop)",
+        "scan_path": "batch/300dpi/PHYS-01-p0036/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ชนิดแรกเป็นแผ่นดินไหวระดับตื้นซึ่งเกิดที่ระดับความลึกไม่เกิน 50 กิโลเมตร ชนิดที่สองเป็นแผ่นดินไหวระดับลึกปานกลาง ซึ่งเกิดในช่วงระดับความลึก 50-250 กิโลเมตร และชนิดที่สามเป็นแผ่นดินไหวที่เกิดในช่วงระดับลึกมากประมาณ 250-650 กิโลเมตร",
+        "english_gloss": "Shallow <50 km, intermediate 50-250 km, deep about 250-650 km.",
+        "verdict": "correct",
+        "issue_types": [
+          "numeric_error",
+          "outdated_standard"
+        ],
+        "ocr_note": "Paddle line 45-49 partly garbled; read from crop.",
+        "finding": "USGS divides 0-700 km into shallow (<70 km), intermediate (70-300 km) and deep (300-700 km). The book's boundaries 50/250 and maximum 650 differ from the standard.",
+        "suggested_thai": "ระดับตื้นไม่เกิน 70 กม. ระดับปานกลาง 70-300 กม. และระดับลึก 300-700 กม.",
+        "uncertainty": "Other agencies use slightly different cutoffs; the USGS convention is the reference most textbooks follow.",
+        "evidence": [
+          {
+            "title": "USGS: Determining the depth of an earthquake",
+            "url": "https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake",
+            "locator": "Depth paragraph: shallow 0-70 km, intermediate 70-300 km, deep 300-700 km",
+            "support": "Standard bands differ from the book's 50/250/650"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earthquake hazard topic mapped to Disaster risk."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a632b3e6de3e8ec60d3de057013f09adcd405800bc0e09d95463060fd30da3f3",
+        "record": {
+          "claim_id": "PHYS-01-p0036-c01",
+          "page_id": "PHYS-01-p0036",
+          "source_id": "PHY-V01",
+          "pdf_page": 36,
+          "printed_page": "20",
+          "locator": "2.1.1 แผ่นดินไหวและสึนามิ, lines 45-49 (crop)",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0036/scan.png",
+          "previous_staged_quote": "ชนิดแรกเป็นแผ่นดินไหวระดับตื้นซึ่งเกิดที่ระดับความลึกไม่เกิน 50 กิโลเมตร ชนิดที่สองเป็นแผ่นดินไหวระดับลึกปานกลาง ซึ่งเกิดในช่วงระดับความลึก 50-250 กิโลเมตร และชนิดที่สามเป็นแผ่นดินไหวที่เกิดในช่วงระดับลึกมากประมาณ 250-650 กิโลเมตร",
+          "scan_excerpt": "ชนิดแรกเป็นแผ่นดินไหวระดับตื้นซึ่งเกิดที่ระดับความลึกไม่เกิน 50 กิโลเมตร ชนิดที่สองเป็นแผ่นดินไหวระดับลึกปานกลาง ซึ่งเกิดในช่วงระดับความลึก 50-250 กิโลเมตร และชนิดที่สามเป็นแผ่นดินไหวที่เกิดในช่วงระดับลึกมากประมาณ 250-650 กิโลเมตร",
+          "quote_update_required": false,
+          "original_thai": "ชนิดแรกเป็นแผ่นดินไหวระดับตื้นซึ่งเกิดที่ระดับความลึกไม่เกิน 50 กิโลเมตร ชนิดที่สองเป็นแผ่นดินไหวระดับลึกปานกลาง ซึ่งเกิดในช่วงระดับความลึก 50-250 กิโลเมตร และชนิดที่สามเป็นแผ่นดินไหวที่เกิดในช่วงระดับลึกมากประมาณ 250-650 กิโลเมตร",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.851 (tesseract).",
+          "reference_date": "present",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "USGS: Determining the depth of an earthquake",
+              "url": "https://www.usgs.gov/programs/earthquake-hazards/determining-depth-earthquake",
+              "locator": "Depth paragraph: shallow 0-70 km, intermediate 70-300 km, deep 300-700 km",
+              "support": "Standard bands differ from the book's 50/250/650"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Earthquake hazard topic mapped to Disaster risk.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0037-c01",
+    "page_id": "PHYS-01-p0037",
+    "source_id": "PHY-V01",
+    "pdf_page": 37,
+    "printed_page": "21",
+    "locator": "ภาพที่ 1.17 caption (b)",
+    "quote": "(b) แผ่นดินยุบใกล้น้ำแม่ลาว เซียงราย จากแผ่นดินไหวขนาด 6.0 Mw เมื่อ 5 พฤษภาคม พ.ศ. 2547",
+    "statement": "Ground subsidence near Mae Lao, Chiang Rai from a 6.0 Mw earthquake on 5 May BE 2547 (2004).",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "7913783cc7e496642940a83a2c0dddbfeddc0c4815dc8f5291d003912d8aa659",
+      "record": {
+        "claim_id": "PHYS-01-p0037-c01",
+        "subject": "Seismology / Thailand",
+        "page_id": "PHYS-01-p0037",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 37,
+        "printed_page": "21",
+        "locator": "ภาพที่ 1.17 caption (b)",
+        "scan_path": "batch/300dpi/PHYS-01-p0037/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "(b) แผ่นดินยุบใกล้น้ำแม่ลาว เซียงราย จากแผ่นดินไหวขนาด 6.0 Mw เมื่อ 5 พฤษภาคม พ.ศ. 2547",
+        "english_gloss": "Ground subsidence near Mae Lao, Chiang Rai from a 6.0 Mw earthquake on 5 May BE 2547 (2004).",
+        "verdict": "correct",
+        "issue_types": [
+          "date_error"
+        ],
+        "ocr_note": "",
+        "finding": "The Mae Lao (Chiang Rai) earthquake occurred on 5 May 2014 (BE 2557), not 2004 (BE 2547). USGS gives M6.1 (other agencies 6.0-6.3).",
+        "suggested_thai": "จากแผ่นดินไหวขนาดประมาณ 6.0-6.1 Mw เมื่อ 5 พฤษภาคม พ.ศ. 2557",
+        "uncertainty": "The printed year BE 2547 is the year of the Indian Ocean tsunami; typo for 2557 is the likely cause. Magnitude printed 6.0 is within the range of agency estimates.",
+        "evidence": [
+          {
+            "title": "Wikipedia: 2014 Mae Lao earthquake",
+            "url": "https://en.wikipedia.org/wiki/2014_Mae_Lao_earthquake",
+            "locator": "Infobox: 5 May 2014 at 18:08:43 ICT (11:08:43 UTC), 6.1 Mw per USGS",
+            "support": "Event was in 2014 (BE 2557), not 2004"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earthquake case study mapped to Disaster risk."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "44cd63f466c69d2ecb6876a4e1ccfd8c0413a04b0f6600c597835831f80a626b",
+        "record": {
+          "claim_id": "PHYS-01-p0037-c01",
+          "page_id": "PHYS-01-p0037",
+          "source_id": "PHY-V01",
+          "pdf_page": 37,
+          "printed_page": "21",
+          "locator": "ภาพที่ 1.17 caption (b)",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0037/scan.png",
+          "previous_staged_quote": "(b) แผ่นดินยุบใกล้น้ำแม่ลาว เซียงราย จากแผ่นดินไหวขนาด 6.0 Mw เมื่อ 5 พฤษภาคม พ.ศ. 2547",
+          "scan_excerpt": "(b) แผ่นดินยุบใกล้น้ำแม่ลาว เซียงราย จากแผ่นดินไหวขนาด 6.0 Mw เมื่อ 5 พฤษภาคม พ.ศ. 2547",
+          "quote_update_required": false,
+          "original_thai": "(b) แผ่นดินยุบใกล้น้ำแม่ลาว เซียงราย จากแผ่นดินไหวขนาด 6.0 Mw เมื่อ 5 พฤษภาคม พ.ศ. 2547",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2014-05-05",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Wikipedia: 2014 Mae Lao earthquake",
+              "url": "https://en.wikipedia.org/wiki/2014_Mae_Lao_earthquake",
+              "locator": "Infobox: 5 May 2014 at 18:08:43 ICT (11:08:43 UTC), 6.1 Mw per USGS",
+              "support": "Event was in 2014 (BE 2557), not 2004"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Earthquake case study mapped to Disaster risk.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0038-c02",
+    "page_id": "PHYS-01-p0038",
+    "source_id": "PHY-V01",
+    "pdf_page": 38,
+    "printed_page": "22",
+    "locator": "แผ่นดินไหววัลดิเวีย, lines 40-42",
+    "quote": "แผ่นดินไหวครั้งรุนแรงที่สุดของโลกที่เครื่องมือตรวจวัดได้ คือ แผ่นดินไหวที่เมืองวัลดิเวีย ประเทศชิลี เมื่อ พ.ศ. 2503 (1960 Valdivia earthquake หรือ Great Chilean Earthquake) ซึ่งสามารถวัดความรุนแรงได้ 9.5 ตามมาตราริกเตอร์",
+    "statement": "The strongest instrumentally recorded earthquake was Valdivia, Chile, 1960, measured at 9.5 on the Richter scale.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "02629a498e4341fc1508753b41784457c9bc11b07375d50e1af7802169060ec9",
+      "record": {
+        "claim_id": "PHYS-01-p0038-c02",
+        "subject": "Seismology",
+        "page_id": "PHYS-01-p0038",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 38,
+        "printed_page": "22",
+        "locator": "แผ่นดินไหววัลดิเวีย, lines 40-42",
+        "scan_path": "batch/300dpi/PHYS-01-p0038/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "แผ่นดินไหวครั้งรุนแรงที่สุดของโลกที่เครื่องมือตรวจวัดได้ คือ แผ่นดินไหวที่เมืองวัลดิเวีย ประเทศชิลี เมื่อ พ.ศ. 2503 (1960 Valdivia earthquake หรือ Great Chilean Earthquake) ซึ่งสามารถวัดความรุนแรงได้ 9.5 ตามมาตราริกเตอร์",
+        "english_gloss": "The strongest instrumentally recorded earthquake was Valdivia, Chile, 1960, measured at 9.5 on the Richter scale.",
+        "verdict": "qualify",
+        "issue_types": [
+          "terminology_error"
+        ],
+        "ocr_note": "",
+        "finding": "Date, place and ranking agree with USGS (M 9.5, 22 May 1960). The 9.5 is a moment magnitude (Mw), not a Richter-scale value; the book itself says Richter is superseded for large events.",
+        "suggested_thai": "ซึ่งมีขนาด 9.5 ตามมาตรากำลัง ณ ขณะนั้น (Mw)",
+        "uncertainty": "USGS list is the 'largest since instrumental recording'; some studies give 9.4-9.6.",
+        "evidence": [
+          {
+            "title": "USGS: 20 largest earthquakes in the world",
+            "url": "https://www.usgs.gov/programs/earthquake-hazards/science/20-largest-earthquakes-world",
+            "locator": "Entry 1: Valdivia/Bio-Bio, Chile, 1960-05-22 UTC, M 9.5",
+            "support": "Place, date and ranking match"
+          },
+          {
+            "title": "USGS: Earthquake magnitude, energy release, and shaking intensity",
+            "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+            "locator": "'moment magnitude (Mw) scale is a more accurate measure of the earthquake size' for large events",
+            "support": "9.5 is a moment magnitude, not a Richter value"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earthquake record mapped to Disaster risk."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "e811bb17fbc48d2ec5e2db4a17649af7a775654ec5f6b547238538f01222772f",
+        "record": {
+          "claim_id": "PHYS-01-p0038-c02",
+          "page_id": "PHYS-01-p0038",
+          "source_id": "PHY-V01",
+          "pdf_page": 38,
+          "printed_page": "22",
+          "locator": "แผ่นดินไหววัลดิเวีย, lines 40-42",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0038/scan.png",
+          "previous_staged_quote": "แผ่นดินไหวครั้งรุนแรงที่สุดของโลกที่เครื่องมือตรวจวัดได้ คือ แผ่นดินไหวที่เมืองวัลดิเวีย ประเทศชิลี เมื่อ พ.ศ. 2503 (1960 Valdivia earthquake หรือ Great Chilean Earthquake) ซึ่งสามารถวัดความรุนแรงได้ 9.5 ตามมาตราริกเตอร์",
+          "scan_excerpt": "แผ่นดินไหวครั้งรุนแรงที่สุดของโลกที่เครื่องมือตรวจวัดได้ คือ แผ่นดินไหวที่เมืองวัลดิเวีย ประเทศชิลี เมื่อ พ.ศ. 2503 (1960 Valdivia earthquake หรือ Great Chilean Earthquake) ซึ่งสามารถวัดความรุนแรงได้ 9.5 ตามมาตราริกเตอร์",
+          "quote_update_required": false,
+          "original_thai": "แผ่นดินไหวครั้งรุนแรงที่สุดของโลกที่เครื่องมือตรวจวัดได้ คือ แผ่นดินไหวที่เมืองวัลดิเวีย ประเทศชิลี เมื่อ พ.ศ. 2503 (1960 Valdivia earthquake หรือ Great Chilean Earthquake) ซึ่งสามารถวัดความรุนแรงได้ 9.5 ตามมาตราริกเตอร์",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.956 (tesseract).",
+          "reference_date": "1960-05-22",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "USGS: 20 largest earthquakes in the world",
+              "url": "https://www.usgs.gov/programs/earthquake-hazards/science/20-largest-earthquakes-world",
+              "locator": "Entry 1: Valdivia/Bio-Bio, Chile, 1960-05-22 UTC, M 9.5",
+              "support": "Place, date and ranking match"
+            },
+            {
+              "title": "USGS: Earthquake magnitude, energy release, and shaking intensity",
+              "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+              "locator": "'moment magnitude (Mw) scale is a more accurate measure of the earthquake size' for large events",
+              "support": "9.5 is a moment magnitude, not a Richter value"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Earthquake record mapped to Disaster risk.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0041-c01",
+    "page_id": "PHYS-01-p0041",
+    "source_id": "PHY-V01",
+    "pdf_page": 41,
+    "printed_page": "25",
+    "locator": "ค. การกระจายของภูเขาไฟ, lines 22-31",
+    "quote": "ภูเขาไฟที่ยังคุกรุ่นอยู่ หรือภูเขาไฟมีพลัง (active volcano) หมายถึง ภูเขาไฟที่เคยปะทุในช่วงสมัยโฮโลซีน ประมาณเมื่อ 10,000 ปีที่แล้วมา ซึ่งมีทั้งโลกประมาณ 500 ลูก",
+    "statement": "Active volcanoes are those erupted in the Holocene (~10,000 years), about 500 worldwide.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "f654881830d844fc9dfa8ca1f71db8cebbd371d335061f997255a55f95a4d4f9",
+      "record": {
+        "claim_id": "PHYS-01-p0041-c01",
+        "subject": "Volcanology",
+        "page_id": "PHYS-01-p0041",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 41,
+        "printed_page": "25",
+        "locator": "ค. การกระจายของภูเขาไฟ, lines 22-31",
+        "scan_path": "batch/300dpi/PHYS-01-p0041/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภูเขาไฟที่ยังคุกรุ่นอยู่ หรือภูเขาไฟมีพลัง (active volcano) หมายถึง ภูเขาไฟที่เคยปะทุในช่วงสมัยโฮโลซีน ประมาณเมื่อ 10,000 ปีที่แล้วมา ซึ่งมีทั้งโลกประมาณ 500 ลูก",
+        "english_gloss": "Active volcanoes are those erupted in the Holocene (~10,000 years), about 500 worldwide.",
+        "verdict": "correct",
+        "issue_types": [
+          "numeric_error"
+        ],
+        "ocr_note": "Paddle text omits line break; read from crop.",
+        "finding": "The Smithsonian GVP database (as summarised by Wikipedia) lists confirmed Holocene eruptions from 1,214 volcanoes, so about 500 understates the Holocene-active count; about 500 is closer to historically erupting volcanoes.",
+        "suggested_thai": "ซึ่งมีทั้งโลกมากกว่า 1,200 ลูก",
+        "uncertainty": "Count varies by database version.",
+        "evidence": [
+          {
+            "title": "Wikipedia: Volcano",
+            "url": "https://en.wikipedia.org/wiki/Volcano",
+            "locator": "Eruption/Holocene section: Smithsonian GVP lists 10,652 confirmed eruptions from 1,214 volcanoes over 11,700 years",
+            "support": "Over 1,200 volcanoes with confirmed Holocene eruptions, well above 500"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Volcano distribution mapped to Disaster risk."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "dd9a535ee96ea9ec7748493dd2a7fcdad196f4d95252dae1c5c28d02dc6684da",
+        "record": {
+          "claim_id": "PHYS-01-p0041-c01",
+          "page_id": "PHYS-01-p0041",
+          "source_id": "PHY-V01",
+          "pdf_page": 41,
+          "printed_page": "25",
+          "locator": "ค. การกระจายของภูเขาไฟ, lines 22-31",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0041/scan.png",
+          "previous_staged_quote": "ภูเขาไฟที่ยังคุกรุ่นอยู่ หรือภูเขาไฟมีพลัง (active volcano) หมายถึง ภูเขาไฟที่เคยปะทุในช่วงสมัยโฮโลซีน ประมาณเมื่อ 10,000 ปีที่แล้วมา ซึ่งมีทั้งโลกประมาณ 500 ลูก",
+          "scan_excerpt": "ภูเขาไฟที่ยังคุกรุ่นอยู่ หรือภูเขาไฟมีพลัง (active volcano) หมายถึง ภูเขาไฟที่เคยปะทุในช่วงสมัยโฮโลซีน ประมาณเมื่อ 10,000 ปีที่แล้วมา ซึ่งมีทั้งโลกประมาณ 500 ลูก",
+          "quote_update_required": false,
+          "original_thai": "ภูเขาไฟที่ยังคุกรุ่นอยู่ หรือภูเขาไฟมีพลัง (active volcano) หมายถึง ภูเขาไฟที่เคยปะทุในช่วงสมัยโฮโลซีน ประมาณเมื่อ 10,000 ปีที่แล้วมา ซึ่งมีทั้งโลกประมาณ 500 ลูก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2026",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Wikipedia: Volcano",
+              "url": "https://en.wikipedia.org/wiki/Volcano",
+              "locator": "Eruption/Holocene section: Smithsonian GVP lists 10,652 confirmed eruptions from 1,214 volcanoes over 11,700 years",
+              "support": "Over 1,200 volcanoes with confirmed Holocene eruptions, well above 500"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Volcano distribution mapped to Disaster risk.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0041-c02",
+    "page_id": "PHYS-01-p0041",
+    "source_id": "PHY-V01",
+    "pdf_page": 41,
+    "printed_page": "25",
+    "locator": "ค. 3) East African Rift, lines 52-53",
+    "quote": "แนวเทือกเขาแอฟริกาตะวันออก (East African Rift) เช่น คิลิมันจาโร (Kilimanjaro) ซึ่งสูงที่สุดในโลก อยู่ในประเทศแทนซาเนีย ใกล้เขตแดนประเทศเคนยา",
+    "statement": "Kilimanjaro is stated to be the highest in the world, in Tanzania near Kenya.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "ec3b2346764ea70fcd2a58b2c98a69d2c340f08a488a1fcb0db66fb16121d993",
+      "record": {
+        "claim_id": "PHYS-01-p0041-c02",
+        "subject": "Volcanology / physical geography",
+        "page_id": "PHYS-01-p0041",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 41,
+        "printed_page": "25",
+        "locator": "ค. 3) East African Rift, lines 52-53",
+        "scan_path": "batch/300dpi/PHYS-01-p0041/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "แนวเทือกเขาแอฟริกาตะวันออก (East African Rift) เช่น คิลิมันจาโร (Kilimanjaro) ซึ่งสูงที่สุดในโลก อยู่ในประเทศแทนซาเนีย ใกล้เขตแดนประเทศเคนยา",
+        "english_gloss": "Kilimanjaro is stated to be the highest in the world, in Tanzania near Kenya.",
+        "verdict": "correct",
+        "issue_types": [
+          "factual_error"
+        ],
+        "ocr_note": "",
+        "finding": "Kilimanjaro (5,895 m) is the highest mountain in Africa and the highest free-standing mountain, not the highest in the world.",
+        "suggested_thai": "ซึ่งสูงที่สุดในทวีปแอฟริกา (และเป็นภูเขาโดดเดี่ยวที่สูงที่สุดในโลก)",
+        "uncertainty": "Intended meaning may be 'highest free-standing', but as printed it overstates.",
+        "evidence": [
+          {
+            "title": "NASA Earth Observatory: Mount Kilimanjaro, Tanzania",
+            "url": "https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/",
+            "locator": "Text: 5,895 m, highest point in Africa, tallest free-standing mountain on land",
+            "support": "Highest in Africa, not in the world"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Volcano example."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "dd9a535ee96ea9ec7748493dd2a7fcdad196f4d95252dae1c5c28d02dc6684da",
+        "record": {
+          "claim_id": "PHYS-01-p0041-c02",
+          "page_id": "PHYS-01-p0041",
+          "source_id": "PHY-V01",
+          "pdf_page": 41,
+          "printed_page": "25",
+          "locator": "ค. 3) East African Rift, lines 52-53",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0041/scan.png",
+          "previous_staged_quote": "แนวเทือกเขาแอฟริกาตะวันออก (East African Rift) เช่น คิลิมันจาโร (Kilimanjaro) ซึ่งสูงที่สุดในโลก อยู่ในประเทศแทนซาเนีย ใกล้เขตแดนประเทศเคนยา",
+          "scan_excerpt": "แนวเทือกเขาแอฟริกาตะวันออก (East African Rift) เช่น คิลิมันจาโร (Kilimanjaro) ซึ่งสูงที่สุดในโลก อยู่ในประเทศแทนซาเนีย ใกล้เขตแดนประเทศเคนยา",
+          "quote_update_required": false,
+          "original_thai": "แนวเทือกเขาแอฟริกาตะวันออก (East African Rift) เช่น คิลิมันจาโร (Kilimanjaro) ซึ่งสูงที่สุดในโลก อยู่ในประเทศแทนซาเนีย ใกล้เขตแดนประเทศเคนยา",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.962 (tesseract).",
+          "reference_date": "present",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "NASA Earth Observatory: Mount Kilimanjaro, Tanzania",
+              "url": "https://science.nasa.gov/earth/earth-observatory/mount-kilimanjaro-tanzania-2720/",
+              "locator": "Text: 5,895 m, highest point in Africa, tallest free-standing mountain on land",
+              "support": "Highest in Africa, not in the world"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Volcano example.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0042-c01",
+    "page_id": "PHYS-01-p0042",
+    "source_id": "PHY-V01",
+    "pdf_page": 42,
+    "printed_page": "26",
+    "locator": "2.1 ข. geyser paragraph, lines 11-15",
+    "quote": "พุน้ำร้อนที่สำคัญมาก ได้แก่ โอลเฟทฟูล (Old Faithful) ใน อุทยานแห่งชาติเยลโลว์สโตน (Yellowstone National Park) ของสหรัฐอเมริกาซึ่งมีพุน้ำร้อนพุ่งขึ้นมาทุกๆ 63 นาที และสูงถึง 60 เมตร",
+    "statement": "Old Faithful erupts every 63 minutes and up to 60 m.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "9f60b90edc8965c9f3705e3f2551dcbd9d136392dc59e2dc0042981c926e9b8c",
+      "record": {
+        "claim_id": "PHYS-01-p0042-c01",
+        "subject": "Volcanology / geothermal",
+        "page_id": "PHYS-01-p0042",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 42,
+        "printed_page": "26",
+        "locator": "2.1 ข. geyser paragraph, lines 11-15",
+        "scan_path": "batch/300dpi/PHYS-01-p0042/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "พุน้ำร้อนที่สำคัญมาก ได้แก่ โอลเฟทฟูล (Old Faithful) ใน อุทยานแห่งชาติเยลโลว์สโตน (Yellowstone National Park) ของสหรัฐอเมริกาซึ่งมีพุน้ำร้อนพุ่งขึ้นมาทุกๆ 63 นาที และสูงถึง 60 เมตร",
+        "english_gloss": "Old Faithful erupts every 63 minutes and up to 60 m.",
+        "verdict": "correct",
+        "issue_types": [
+          "numeric_error",
+          "outdated"
+        ],
+        "ocr_note": "",
+        "finding": "NPS gives an eruption height of about 106 to over 180 ft (32-55 m), not 60 m, and interval median about 102 min (range 54-118 min; older figure about 90 min). 63 min is below the current average.",
+        "suggested_thai": "ซึ่งมีพุน้ำร้อนพุ่งขึ้นมาทุกๆ ประมาณ 90-100 นาที และสูงประมาณ 32-55 เมตร",
+        "uncertainty": "Interval changes over time (earthquakes lengthen it); the book's figure may reflect an older era.",
+        "evidence": [
+          {
+            "title": "NPS: Old Faithful",
+            "url": "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+            "locator": "Height/interval text: 106 to over 180 ft (32.3-54.8 m), average 130 ft; Jan 2025 median interval 102 +/-10 min, range 54-118",
+            "support": "Book's 60 m height and 63 min interval do not match NPS"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Geothermal feature mapped to Disaster risk/volcanism."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "62748fe7eeeb797a1c14f92bd0adb12c060b2039761e083e551fb80546106834",
+        "record": {
+          "claim_id": "PHYS-01-p0042-c01",
+          "page_id": "PHYS-01-p0042",
+          "source_id": "PHY-V01",
+          "pdf_page": 42,
+          "printed_page": "26",
+          "locator": "2.1 ข. geyser paragraph, lines 11-15",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0042/scan.png",
+          "previous_staged_quote": "พุน้ำร้อนที่สำคัญมาก ได้แก่ โอลเฟทฟูล (Old Faithful) ใน อุทยานแห่งชาติเยลโลว์สโตน (Yellowstone National Park) ของสหรัฐอเมริกาซึ่งมีพุน้ำร้อนพุ่งขึ้นมาทุกๆ 63 นาที และสูงถึง 60 เมตร",
+          "scan_excerpt": "พุน้ำร้อนที่สำคัญมาก ได้แก่ โอลเฟทฟูล (Old Faithful) ใน อุทยานแห่งชาติเยลโลว์สโตน (Yellowstone National Park) ของสหรัฐอเมริกาซึ่งมีพุน้ำร้อนพุ่งขึ้นมาทุกๆ 63 นาที และสูงถึง 60 เมตร",
+          "quote_update_required": false,
+          "original_thai": "พุน้ำร้อนที่สำคัญมาก ได้แก่ โอลเฟทฟูล (Old Faithful) ใน อุทยานแห่งชาติเยลโลว์สโตน (Yellowstone National Park) ของสหรัฐอเมริกาซึ่งมีพุน้ำร้อนพุ่งขึ้นมาทุกๆ 63 นาที และสูงถึง 60 เมตร",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.873 (tesseract).",
+          "reference_date": "2025-01",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "NPS: Old Faithful",
+              "url": "https://www.nps.gov/yell/planyourvisit/exploreoldfaithful.htm",
+              "locator": "Height/interval text: 106 to over 180 ft (32.3-54.8 m), average 130 ft; Jan 2025 median interval 102 +/-10 min, range 54-118",
+              "support": "Book's 60 m height and 63 min interval do not match NPS"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Geothermal feature mapped to Disaster risk/volcanism.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0051-c01",
+    "page_id": "PHYS-01-p0051",
+    "source_id": "PHY-V01",
+    "pdf_page": 51,
+    "printed_page": "35",
+    "locator": "ภาพที่ 1.27 unit note",
+    "quote": "หน่วยเป็นพัน ลบ.กม. สำหรับการกักเก็บและหน่วยเป็น ลบ.กม./ปี สำหรับการแลกเปลี่ยน",
+    "statement": "Units: thousand km3 for storage and km3/yr for exchange.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "125305456f275a024e1acf1cbd261410f6df0a7c0e714bb22be235810199f4ca",
+      "record": {
+        "claim_id": "PHYS-01-p0051-c01",
+        "subject": "Hydrology",
+        "page_id": "PHYS-01-p0051",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 51,
+        "printed_page": "35",
+        "locator": "ภาพที่ 1.27 unit note",
+        "scan_path": "batch/300dpi/PHYS-01-p0051/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "หน่วยเป็นพัน ลบ.กม. สำหรับการกักเก็บและหน่วยเป็น ลบ.กม./ปี สำหรับการแลกเปลี่ยน",
+        "english_gloss": "Units: thousand km3 for storage and km3/yr for exchange.",
+        "verdict": "correct",
+        "issue_types": [
+          "unit_error",
+          "text_figure_contradiction"
+        ],
+        "ocr_note": "",
+        "finding": "Figure fluxes (e.g. land precipitation 113, ocean precipitation 373, ocean evaporation 413) are in thousand km3/yr in the source figure (Trenberth et al. 2007 / Dai and Trenberth). The caption note drops 'พัน' for exchanges, understating them 1000-fold.",
+        "suggested_thai": "หน่วยเป็นพัน ลบ.กม. สำหรับการกักเก็บและหน่วยเป็นพัน ลบ.กม./ปี สำหรับการแลกเปลี่ยน",
+        "uncertainty": "The book cites Dai (2012); the matching figure traced is Trenberth et al. 2007 as reproduced by Dai and Trenberth.",
+        "evidence": [
+          {
+            "title": "Wikipedia: Water cycle",
+            "url": "https://en.wikipedia.org/wiki/Water_cycle",
+            "locator": "Global fluxes: ocean evaporation about 434,000 km3/yr; rain on land about 107,000 km3/yr",
+            "support": "Fluxes are of order 10^5 km3/yr, matching figure values 413 and 113 only if read in thousand km3/yr, so 'ลบ.กม./ปี' alone is wrong"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000030",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Hydrologic cycle maps to Hydrology."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "24d92edaa7978e85a06d6a57854e8a645d3d015901213a560d32cce233793fea",
+        "record": {
+          "claim_id": "PHYS-01-p0051-c01",
+          "page_id": "PHYS-01-p0051",
+          "source_id": "PHY-V01",
+          "pdf_page": 51,
+          "printed_page": "35",
+          "locator": "ภาพที่ 1.27 unit note",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0051/scan.png",
+          "previous_staged_quote": "หน่วยเป็นพัน ลบ.กม. สำหรับการกักเก็บและหน่วยเป็น ลบ.กม./ปี สำหรับการแลกเปลี่ยน",
+          "scan_excerpt": "หน่วยเป็นพัน ลบ.กม. สำหรับการกักเก็บและหน่วยเป็น ลบ.กม./ปี สำหรับการแลกเปลี่ยน",
+          "quote_update_required": false,
+          "original_thai": "หน่วยเป็นพัน ลบ.กม. สำหรับการกักเก็บและหน่วยเป็น ลบ.กม./ปี สำหรับการแลกเปลี่ยน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "present",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Wikipedia: Water cycle",
+              "url": "https://en.wikipedia.org/wiki/Water_cycle",
+              "locator": "Global fluxes: ocean evaporation about 434,000 km3/yr; rain on land about 107,000 km3/yr",
+              "support": "Fluxes are of order 10^5 km3/yr, matching figure values 413 and 113 only if read in thousand km3/yr, so 'ลบ.กม./ปี' alone is wrong"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": "Hydrologic cycle maps to Hydrology.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

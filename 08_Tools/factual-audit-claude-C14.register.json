@@ -1,0 +1,182 @@
+{
+  "title": "Claude Fact Audit register, batch C14",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C14",
+    "reader_output_sha256": "5fc0a0e537d94d90afb10548d2e6a16b8b757cc0231e8c010ca544abaff94c03",
+    "pages": [
+      "HUM-04-p0052",
+      "HUM-04-p0056",
+      "HUM-04-p0057",
+      "HUM-04-p0059",
+      "HUM-04-p0060",
+      "HUM-04-p0061",
+      "HUM-04-p0062",
+      "HUM-04-p0064",
+      "HUM-04-p0065",
+      "HUM-04-p0066",
+      "HUM-04-p0073"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-04-p0056-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0056",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 56,
+      "printed_page": "314",
+      "locator": "p. 314, section 3.4.2, sentence on ~200 million people",
+      "scan_path": "batch/300dpi/HUM-04-p0056/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ใน ค.ศ. 2009 พบว่ามีประชากรที่ประสบภาวะทุพโภชนาการประมาณ 200 ล้านคนในประเทศทางตอนใต้ของทะเลทรายสะฮาราใน ทวีปแอฟริกา",
+      "english_gloss": "In 2009 about 200 million people suffered malnutrition in sub-Saharan Africa.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possibly_outdated",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "The figure is undated to a source and mixes terms: the surrounding passage defines malnutrition broadly, but ~200 million looks like an undernourishment (hunger) count. A search snippet attributed about 265 million chronically hungry in sub-Saharan Africa to FAO's 2009 report (about 239 million in the 2010 edition, inferred from an unreadable chart), so 200 million may understate. I could not open the primary FAO table, so no correction is asserted.",
+      "suggested_thai": "",
+      "uncertainty": "High: primary FAO regional table was not opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-04-p0059-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0059",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 59,
+      "printed_page": "317",
+      "locator": "p. 317, first paragraph",
+      "scan_path": "batch/300dpi/HUM-04-p0059/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ร้อยละ 30-50 ในแต่ละปีจะมีปริมาณอาหารที่ถูกทิ้งเพิ่มขึ้นอย่างต่อเนื่อง ซึ่งทุกวันนี้มีอาหารที่สูญเสียไปถึง 1,400 แคลอรี ต่อคนต่อวัน",
+      "english_gloss": "30-50 percent every year the amount of discarded food keeps rising; today 1,400 calories per person per day are lost.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "imprecise_quantity"
+      ],
+      "ocr_note": "",
+      "finding": "FAO's 2011 study estimates roughly one third (about 1.3 billion tonnes) of food produced for human consumption is lost or wasted each year; the printed 30-50 percent range and the claim that the share rises continuously each year are not supported by that source, and the sentence does not say what the percentage refers to. The 1,400 kcal per person per day figure was not found in any source I could see.",
+      "suggested_thai": "ประมาณหนึ่งในสามของอาหารที่ผลิตเพื่อการบริโภคของมนุษย์สูญเสียหรือถูกทิ้งในแต่ละปี (FAO, 2011)",
+      "uncertainty": "Medium: kcal figure unconfirmed; FAO full report not opened.",
+      "evidence": [
+        {
+          "title": "Cutting food waste to feed the world (FAO)",
+          "url": "https://www.fao.org/newsroom/detail/Cutting-food-waste-to-feed-the-world/en",
+          "locator": "web-search result summary of FAO 2011 study: one third of food lost or wasted, ~1.3 billion tonnes (page not opened)",
+          "support": "qualifies the 30-50% and 'rising each year' wording"
+        },
+        {
+          "title": "Global food losses and food waste (FAO, 2011)",
+          "url": "https://www.fao.org/docrep/014/mb060e/mb060e00.htm",
+          "locator": "abstract: roughly one-third, about 1.3 billion tons per year",
+          "support": "one-third estimate"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0060-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0060",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 60,
+      "printed_page": "318",
+      "locator": "p. 318, Figure 7.47 caption",
+      "scan_path": "batch/300dpi/HUM-04-p0060/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 7.47 ปริมาณการผลิตขยะอาหารที่เพิ่มขึ้นในแต่ละภูมิภาค",
+      "english_gloss": "Figure 7.47: amount of food waste produced, increasing in each region.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "caption_contradicts_figure"
+      ],
+      "ocr_note": "",
+      "finding": "The figure is titled 'Regional waste generation, tonnes m' with 2016, 2030 and 2050 columns and cites the World Bank; it shows total waste (municipal solid waste, 2.01 billion tonnes in 2016 rising to 3.40 billion in 2050 in What a Waste 2.0), not food waste. The caption, and the p. 317 sentence citing Fig 7.47 as a food-waste forecast, mislabel it.",
+      "suggested_thai": "ภาพที่ 7.47 ปริมาณขยะมูลฝอยรวมที่เพิ่มขึ้นในแต่ละภูมิภาค",
+      "uncertainty": "Low-medium: figure title read from scan; World Bank pages seen in search results only.",
+      "evidence": [
+        {
+          "title": "What a Waste 2.0: A Global Snapshot of Solid Waste Management to 2050 (World Bank)",
+          "url": "https://openknowledge.worldbank.org/entities/publication/d3f9d45e-115f-559b-b14f-28552410e90a/full",
+          "locator": "search-result summary: waste generation 2.01 billion t in 2016 to 3.40 billion t in 2050 (all solid waste)",
+          "support": "figure's data source covers total solid waste"
+        },
+        {
+          "title": "Global waste to grow by 70 percent by 2050 (World Bank press release, 2018)",
+          "url": "https://www.worldbank.org/en/news/press-release/2018/09/20/global-waste-to-grow-by-70-percent-by-2050-unless-urgent-action-is-taken-world-bank-report",
+          "locator": "search-result listing",
+          "support": "report scope is municipal solid waste"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0065-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0065",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 65,
+      "printed_page": "323",
+      "locator": "p. 323, section 5.3.2",
+      "scan_path": "batch/300dpi/HUM-04-p0065/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ก่อให้เกิดผลกระทบต่อสุขภาพอันเนื่องมาจากสิ่งปนเปื้อนที่เป็นอันตราย เช่น ในสหรัฐอเมริกามีผู้ป่วยและเสียชีวิตเนื่องจากกรดอะมิโน L-tryptophan ในอาหารจีเอ็ม ซึ่งเป็นผลมาจากความบกพร่องในขั้นตอนการควบคุมคุณภาพทำให้มีสิ่งปนเปื้อนอยู่หลังจากกระบวนการทำให้บริสุทธิ์",
+      "english_gloss": "Harm from hazardous contaminants, e.g. in the US people became ill and died from L-tryptophan in GM food, due to a quality-control failure leaving contaminants after purification.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplified",
+        "misleading"
+      ],
+      "ocr_note": "",
+      "finding": "The 1989 eosinophilia-myalgia syndrome outbreak involved L-tryptophan sold as a dietary supplement traced to one Japanese manufacturer (Showa Denko), with contaminants from the manufacturing process; roughly 1,500 cases and 27 deaths by Aug 1990 (about 36 deaths in later counts). Describing it as 'L-tryptophan in GM food' is imprecise: it was a fermentation-derived supplement, and my sources do not describe a genetically engineered strain as established. The contamination and quality-control point is right.",
+      "suggested_thai": "ในสหรัฐอเมริกาเมื่อ ค.ศ. 1989 มีผู้ป่วยและเสียชีวิตจากสิ่งปนเปื้อนในผลิตภัณฑ์เสริมอาหารกรดอะมิโน L-tryptophan ที่ผลิตด้วยจุลินทรีย์",
+      "uncertainty": "Medium: sources seen as search results; whether the production strain was genetically engineered was not confirmed.",
+      "evidence": [
+        {
+          "title": "Contaminants in L-tryptophan associated with eosinophilia myalgia syndrome (PubMed 8346973)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8346973/",
+          "locator": "search-result summary: >60 contaminants in Showa Denko L-tryptophan, six associated with EMS",
+          "support": "contamination of a supplement"
+        },
+        {
+          "title": "Eosinophilia-myalgia syndrome: results of national surveillance (PubMed 2398610)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2398610/",
+          "locator": "search-result summary: 1,536 cases and 27 deaths as of 24 Aug 1990",
+          "support": "case and death counts"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0065-c02",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0065",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 65,
+      "printed_page": "323",
+      "locator": "p. 323, section 5.3.1",
+      "scan_path": "batch/300dpi/HUM-04-p0065/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีคุณค่าทางอาหารของอาหารจีเอ็มไม่เท่าอาหารปกติในธรรมชาติ เช่น ถั่วเหลืองที่ตัดแต่งพันธุกรรมมี isoflavone มากกว่าถั่วเหลืองธรรมดาเล็กน้อย ซึ่งสารชนิดนี้เป็นกลุ่มของสารที่เป็นฮอร์โมนพืช (phytoestrogen)",
+      "english_gloss": "GM food differs nutritionally from natural food; GM soybean has slightly more isoflavone, a phytoestrogen.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsupported_generalization"
+      ],
+      "ocr_note": "",
+      "finding": "General claim that GM soy has higher isoflavone than conventional soy is not a generally established finding (composition varies by variety and growing conditions); not researched further.",
+      "suggested_thai": "",
+      "uncertainty": "High: no source checked.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "batch": "C17",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "PHYS-02-p0004-c01": {
+      "ocr_similarity": 0.856,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0011-c01": {
+      "ocr_similarity": 0.966,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0015-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0016-c01": {
+      "ocr_similarity": 0.939,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0016-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0027-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "PHYS-02-p0001": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 47,
+          "thai": "การกร่อนโดยลำธารสัมพันธ์กับขนาดอนุภาค ต้องใช้ความเร็วน้ำมากกว่าในการพัดพาอนุภาคใหญ่กว่า ยกเว้นอนุภาคขนาดดิน",
+          "gloss": "Stream erosion velocity rises with particle size, except clay which needs more due to cohesion",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 41,
+          "thai": "ภาพที่ 1.29 กราฟความสัมพันธ์ระหว่างความเร็วของการตกตะกอนกับขนาดตะกอน",
+          "gloss": "Fig 1.29 erosion/transport/deposition velocity vs sediment size (Hjulstrom-type)",
+          "concept_id": "G000004"
+        },
+        {
+          "ocr_line": 78,
+          "thai": "การกร่อนของชั้นหินที่น้ำตกไนแอการา",
+          "gloss": "Niagara Falls headward erosion example",
+          "concept_id": null
+        }
+      ],
+      "note": "Figure axis labels are partly garbled by OCR; Hjulstrom curve consistent with text.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0002": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ภาพที่ 1.30 พัฒนาการการเกิดกุมภลักษณ์",
+          "gloss": "Fig 1.30 pothole development",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 34,
+          "thai": "ภาพที่ 1.31 การแย่งน้ำของลำธาร รัฐจอร์เจีย",
+          "gloss": "Fig 1.31 stream capture in Georgia, USA",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0003": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ธารหลงแม่ (dry channel)",
+          "gloss": "Wind gap/abandoned channel called dry channel",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ลำน้ำแตกสาขา (distributary)",
+          "gloss": "Distributary on alluvial fan",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 28,
+          "thai": "ภาพตัดตามยาวของแม่น้ำมีลักษณะโค้งเว้าออก",
+          "gloss": "Concave-up longitudinal profile",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0004": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "ภาพที่ 1.33 ธารประสานสาย สันดอน และเนินตะกอนรูปพัด",
+          "gloss": "Fig 1.33 braided stream bars; alluvial fan",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 29,
+          "thai": "ภาพที่ 1.34 การคดเคี้ยวของแม่น้ำ แม่น้ำไอโอวา",
+          "gloss": "Fig 1.34 meandering river, Iowa",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0006": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "คลื่นซัดหาด (swash) ... คลื่นถอยกลับ (backwash)",
+          "gloss": "Swash and backwash",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 18,
+          "thai": "คลื่นเบี่ยงออกหาด (divergent wave) หรือคลื่นลู่เข้าหาด (convergent wave)",
+          "gloss": "Wave refraction producing divergent/convergent waves",
+          "concept_id": null
+        }
+      ],
+      "note": "Fig 1.35/1.36(ก) beach profile labels read as standard.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0007": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 42,
+          "thai": "ภาพที่ 1.36 คลื่นสร้างหาด/คลื่นทำลายหาด",
+          "gloss": "Constructive (low, strong swash weak backwash) vs destructive waves",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 57,
+          "thai": "ภาพที่ 1.37 กระแสน้ำขนานฝั่ง",
+          "gloss": "Longshore current from swash and backwash",
+          "concept_id": null
+        }
+      ],
+      "note": "Caption and diagram labels consistent.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0008": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "ภาพที่ 1.38 คลื่นเลี้ยวเบน เบี่ยงออกหาด ลู่เข้าหาด",
+          "gloss": "Wave refraction converging on headlands, diverging in bays",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 27,
+          "thai": "ภาพที่ 1.39 สันดอนจะงอยทราย Dawlish Warren",
+          "gloss": "Spit at Dawlish Warren",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0010": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 27,
+          "thai": "โพรงเล็ก (sea notch) ถ้ำทะเล (sea cave) โค้งทะเล (sea arch) โขดทะเล (sea stack)",
+          "gloss": "Cliff erosion sequence notch-cave-arch-stack",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 21,
+          "thai": "ตัวอย่างที่แหลมพรหมเทพ ทางตะวันตกของเกาะภูเก็ต",
+          "gloss": "Laem Phromthep on west of Phuket (actually SW tip; acceptable)",
+          "concept_id": null
+        }
+      ],
+      "note": "Laem Phromthep is at far southwest tip of Phuket (Jamie's Phuket Blog); 'west' is acceptable, not flagged.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0011": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 27,
+          "thai": "อัตราการถอยกลับถึง 1 เมตรต่อปี",
+          "gloss": "US east coast retreat 1 m/yr",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 45,
+          "thai": "ชายฝั่งยกตัว (emergent shoreline) ... การลดลงของระดับทะเล เนื่องจาก isostasy หรือ eustasy",
+          "gloss": "Emergent shoreline from sea-level fall due to isostasy or eustasy",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 51,
+          "thai": "หุบจมน้ำ (ria) River Exe; fjord Eidfjord; Georges River Sydney",
+          "gloss": "Examples of drowned valleys",
+          "concept_id": null
+        }
+      ],
+      "note": "Emergent-shoreline definition matches Wikipedia 'Emergent coastline' (isostasy or eustasy); not flagged.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0012": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ชายฝั่งที่เกิดจากการยกตัวของแผ่นดินมักมีลักษณะเป็นหน้าผา",
+          "gloss": "Uplifted coasts typically cliffed with hard rock",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ภาพที่ 1.45 หุบธารน้ำแข็งจมน้ำ เอียดฟยอร์ด จอร์เจส",
+          "gloss": "Fig 1.45 fjord, Georges River",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0013": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ลมพายุหมุนพัดวัตถุหนักมากกว่า 50 กิโลกรัม",
+          "gloss": "Only tornadoes lift objects >50 kg",
+          "concept_id": "G000003"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "ลมกระโชกอาจถึง 25-30 กิโลเมตรต่อชั่วโมง",
+          "gloss": "Gusts may reach 25-30 km/h (OCR cut: typical wind 15 km/h)",
+          "concept_id": "G000020"
+        }
+      ],
+      "note": "Wind speed sentence partly cut in OCR; speeds are low-end examples for entrainment, not flagged.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0014": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ตะกอนแขวนลอยและตะกอนหนัก",
+          "gloss": "Wind carries suspended and detrital sediment",
+          "concept_id": "G000005"
+        },
+        {
+          "ocr_line": 4,
+          "thai": "ลมไม่สามารถหอบตะกอนละลาย ยกเว้น SO2 และ H2S ที่แม่เมาะ",
+          "gloss": "Dissolved sediment not carried except SO2/H2S ash at Mae Moh (loosely worded: these are gases/fly ash)",
+          "concept_id": "G000026"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "การกระโดดเป็นช่วงผลักเม็ดกรวดใหญ่กว่า 6 เท่า",
+          "gloss": "Saltation grains move gravel up to 6x larger (creep)",
+          "concept_id": "G000006"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "ลานกรวดทะเลทราย",
+          "gloss": "Desert pavement",
+          "concept_id": "G000008"
+        }
+      ],
+      "note": "Mae Moh SO2/H2S sentence is loosely worded but not researched/flagged.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0015": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "การกร่อนโดยลมต้องอาศัยการผุพังทางกายภาพและเคมีควบคู่ไปกับความแห้งแล้ง",
+          "gloss": "Wind erosion needs weathering plus aridity",
+          "concept_id": "G000009"
+        },
+        {
+          "ocr_line": 42,
+          "thai": "ดินแถบแม่น้ำหวางเหอจัดเป็นดินลมหอบ",
+          "gloss": "Yellow River region soil is loess",
+          "concept_id": "G000016"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "ดินสีแดงรอบๆ มหาวิทยาลัยขอนแก่นก็จัดเป็นดินลมหอบ",
+          "gloss": "Khon Kaen red soil is loess",
+          "concept_id": "G000016"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0016": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 34,
+          "thai": "แนวหิมะเขตร้อนอาจสูง 4,500 เมตร ประเทศไทยไม่มีหิมะเพราะดอยอินทนนท์สูงไม่พอ",
+          "gloss": "Equatorial snow line ~4,500 m; Thailand has no snow",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ทุ่งหิมะ (snow-field หรือ ice sheet) และแนวหิมะ (snow-line)",
+          "gloss": "Snow-field and snow-line definitions",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0019": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 21,
+          "thai": "คำว่า drift เกิดก่อนทฤษฎียุคน้ำแข็ง",
+          "gloss": "Term drift predates ice-age theory",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 40,
+          "thai": "หินที่โผล่เป็นจุดๆ ถูกชาวนากองเป็นรั้ว บอกต้นกำเนิดจากแร่",
+          "gloss": "Erratics used for fences; mineralogy shows provenance",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0020": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ภาพที่ 1.55 กองตะกอนธารน้ำแข็งข้างธาร (lateral moraine) Salmon Glacier, British Columbia",
+          "gloss": "Fig 1.55 lateral moraine, Salmon Glacier",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 9,
+          "thai": "ภาพที่ 1.56 ตะกอนธารน้ำแข็ง",
+          "gloss": "Fig 1.56 glacial deposits",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0026": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 2 title page.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0027": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "ทรัพยากรธรรมชาติ หมายถึงทรัพย์อันเกิดขึ้นเองหรือมีอยู่ตามธรรมชาติ (ราชบัณฑิตยสถาน)",
+          "gloss": "Definition of natural resources (Royal Institute)",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "ทดแทนไม่ได้หรือหลายแสนปี: แร่ ถ่านหิน ปิโตรเลียม",
+          "gloss": "Nonrenewable: minerals, coal, petroleum",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0028": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 29,
+          "thai": "พลังงานทดแทนมาจากทรัพยากรทดแทนได้ ส่วนพลังงานทางเลือกมาจากทั้งสอง เช่น นิวเคลียร์",
+          "gloss": "Renewable vs alternative energy; nuclear as alternative",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 45,
+          "thai": "การจัดการทรัพยากร หมายถึง การวางแผน จัดสรร",
+          "gloss": "Resource management definition",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Alternative-energy distinction consistent with earlier finding PHYS-02-p0065-c01 (reused, not re-flagged).",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0029": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 26,
+          "thai": "ปัญหาทรัพยากรมีสาเหตุหลัก 2 ประการ (ธรรมชาติ และมนุษย์)",
+          "gloss": "Two main causes of resource problems",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 47,
+          "thai": "แนวทางอนุรักษ์ 3 แนวทาง",
+          "gloss": "Three conservation approaches",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    }
+  }
+}

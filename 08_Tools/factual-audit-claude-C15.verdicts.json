@@ -1,0 +1,50 @@
+[
+  {
+    "claim_id": "PHYS-01-p0019-c01",
+    "claim_sha256": "bddda47226ac1900bb1450deff0ac137f8360a8c6a8bde9ec0db9e5d156993c3",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "NASA's fact sheet gives equatorial diameter about 12,756.3 km and polar diameter about 12,713.5 km (difference about 43 km). The printed values are close but slightly off (12,711 vs 12,713.5; 12,755 vs 12,756.3); 'vertical/horizontal' means polar/equatorial.",
+    "scientific_sources": [
+      {
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "locator": "equatorial radius 6,378.137 km; polar radius 6,356.752 km",
+        "title": "Earth Fact Sheet (NASA NSSDCA)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: imprecise_quantity. Finding: NASA's fact sheet gives equatorial diameter about 12,756.3 km and polar diameter about 12,713.5 km (difference about 43 km). The printed values are close but slightly off (12,711 vs 12,713.5; 12,755 vs 12,756.3); 'vertical/horizontal' means polar/equatorial. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0019-c02",
+    "claim_sha256": "f71d5d875eb28fbe9847ff86eab344e034259dd370444657d1ff6877ea9d549f",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 23.5 degree tilt (obliquity, 23.44 degrees per NASA) is the angle between the rotation axis and the perpendicular to the orbital plane. The geographic (true) north axis is the rotation axis itself, so 'tilted from the geographic axis' is circular and misleading.",
+    "scientific_sources": [
+      {
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "locator": "Obliquity to orbit 23.44 deg",
+        "title": "Earth Fact Sheet (NASA NSSDCA)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous. Finding: The 23.5 degree tilt (obliquity, 23.44 degrees per NASA) is the angle between the rotation axis and the perpendicular to the orbital plane. The geographic (true) north axis is the rotation axis itself, so 'tilted from the geographic axis' is circular and misleading. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0021-c01",
+    "claim_sha256": "d5deddeb3c8bcbd2e08c8c756dab4bda719909c9cce98a1dc1e78cb087617e42",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Axial tilt is measured from the perpendicular to the orbital plane, not from geographic north (the rotation axis direction). Same issue as the p. 3 sentence.",
+    "scientific_sources": [
+      {
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "locator": "Obliquity to orbit 23.44 deg",
+        "title": "Earth Fact Sheet (NASA NSSDCA)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous. Finding: Axial tilt is measured from the perpendicular to the orbital plane, not from geographic north (the rotation axis direction). Same issue as the p. 3 sentence. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  }
+]

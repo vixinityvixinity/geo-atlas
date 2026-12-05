@@ -1,0 +1,194 @@
+{
+  "title": "Claude Fact Audit register, batch C17",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C17",
+    "reader_output_sha256": "343e3c0dc8c5cc291f40a10e92c31d1973102c76b79e7f4ccc9de2a2f25ca0a3",
+    "pages": [
+      "PHYS-02-p0001",
+      "PHYS-02-p0002",
+      "PHYS-02-p0003",
+      "PHYS-02-p0004",
+      "PHYS-02-p0006",
+      "PHYS-02-p0007",
+      "PHYS-02-p0008",
+      "PHYS-02-p0010",
+      "PHYS-02-p0011",
+      "PHYS-02-p0012",
+      "PHYS-02-p0013",
+      "PHYS-02-p0014",
+      "PHYS-02-p0015",
+      "PHYS-02-p0016",
+      "PHYS-02-p0019",
+      "PHYS-02-p0020",
+      "PHYS-02-p0026",
+      "PHYS-02-p0027",
+      "PHYS-02-p0028",
+      "PHYS-02-p0029"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-02-p0004-c01",
+      "subject": "Fluvial geomorphology",
+      "page_id": "PHYS-02-p0004",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 4,
+      "printed_page": "40",
+      "locator": "p.40, text above Fig 1.33",
+      "scan_path": "batch/300dpi/PHYS-02-p0004/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เรียกเนินทรายเหล่านี้ว่า สันดอน (barrier bar) ตะกอนที่ถูกพัดพามากองสะสมตัวอยู่กับที่นานๆ จนมีระดับอยู่เหนือผิวน้ำและบางส่วนมีต้นไม้ต้นหญ้าขึ้นเต็มเรียกว่า เกาะสันดอน (barrier island)",
+      "english_gloss": "Gravel/sand bars in a braided river are called barrier bar, and when vegetated, barrier island.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "terminology"
+      ],
+      "ocr_note": "",
+      "finding": "Barrier bar/barrier island are normally coastal terms; in braided rivers the features are usually called channel bars, mid-channel or braid bars. Not confirmed with an opened source.",
+      "suggested_thai": "",
+      "uncertainty": "No source opened this session; terminology judgement only.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0011-c01",
+      "subject": "Coastal geomorphology",
+      "page_id": "PHYS-02-p0011",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 11,
+      "printed_page": "47",
+      "locator": "p.47, para after Fig 1.43",
+      "scan_path": "batch/300dpi/PHYS-02-p0011/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เคยมีผู้ทดลองวัดอัตราการถอยกลับของชายฝั่งทะเลด้านตะวันออกของสหรัฐอเมริกา ที่เกิดจากการทับถมของตะกอนจากธารน้ำแข็ง ปรากฏว่ามีอัตราการถอยกลับถึง 1 เมตรต่อปี",
+      "english_gloss": "Retreat of the US east coast formed by glacial deposits was measured at up to 1 m/yr.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsourced_quantity",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Rate is unsourced and unspecific (which coast, which period). USGS Cape Cod shoreline-change data report rates from a few cm to several m/yr by transect, so a single 1 m/yr figure cannot be confirmed or refuted.",
+      "suggested_thai": "",
+      "uncertainty": "USGS pages seen only in search-result snippets; direct fetches failed (403).",
+      "evidence": [
+        {
+          "title": "USGS Cape Cod shoreline change data release (outer Cape rates)",
+          "url": "https://cmgds.marine.usgs.gov/catalog/whcmsc/SB_data_release/DR_P9YGIYFX/OuterCape_rates_meta.html",
+          "locator": "search snippet only: rates in m/yr, minimum -7.98 m/yr (Provincetown-Monomoy)",
+          "support": "context only; not opened"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0015-c01",
+      "subject": "Soil / aeolian geomorphology",
+      "page_id": "PHYS-02-p0015",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 15,
+      "printed_page": "51",
+      "locator": "p.51, 3.5.2 last lines",
+      "scan_path": "batch/300dpi/PHYS-02-p0015/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หรือดินสีแดง รอบๆ มหาวิทยาลัยขอนแก่นก็จัดเป็นดินลมหอบเหมือนกัน",
+      "english_gloss": "The red soil around Khon Kaen University is also loess.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "disputed",
+        "oversimplified"
+      ],
+      "ocr_note": "OCR split 'หรือดินสีแดงรอบๆ' across a line; printed text has a line break after หรือดินสีแดง",
+      "finding": "The origin of Khon Kaen red sandy soil is debated. Loffler & Kubiniok (1996) argue against widespread loess in NE Thailand and link red sandy soil with underlying gravels; a 2023 study lists loess as a keyword but its conclusion was not confirmed. Flagged as likely overstated; cannot resolve from opened text.",
+      "suggested_thai": "",
+      "uncertainty": "The PDF could not be read by the fetch tool; search snippets only.",
+      "evidence": [
+        {
+          "title": "Loffler & Kubiniok, Landform development in NE Thailand (NHBSS 44)",
+          "url": "https://thesiamsociety.org/wp-content/uploads/2020/04/NHBSS_044_2h_Loffler_LandformDevelopme.pdf",
+          "locator": "search snippet; PDF unreadable",
+          "support": "snippet only: rejects widespread loess concept"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0016-c01",
+      "subject": "Glaciology",
+      "page_id": "PHYS-02-p0016",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 16,
+      "printed_page": "52",
+      "locator": "p.52, para on snow-line",
+      "scan_path": "batch/300dpi/PHYS-02-p0016/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ขณะที่ในบริเวณเขตร้อนชื้นใกล้เส้นศูนย์สูตร แนวหิมะพบเฉพาะบนเขาสูงและอาจสูงในระดับความสูง 4,500 เมตรจากระดับทะเลปานกลาง",
+      "english_gloss": "Near the equator the snow line is only on high mountains, at about 4,500 m.",
+      "verdict": "supported",
+      "issue_types": [],
+      "ocr_note": "OCR read ชึ้น for ชื้น",
+      "finding": "Typical equatorial snow-line elevation is about 4,500 m; it is higher toward the subtropics. The book's Thailand remark follows (Doi Inthanon is about 2,565 m, from my own knowledge, not sourced).",
+      "suggested_thai": "",
+      "uncertainty": "Wikipedia statement carries a citation-needed tag; Britannica fetch failed.",
+      "evidence": [
+        {
+          "title": "Snow line - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Snow_line",
+          "locator": "Snow lines of global regions: ~4,500 m at or near equator",
+          "support": "supports"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0016-c02",
+      "subject": "Glaciology",
+      "page_id": "PHYS-02-p0016",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 16,
+      "printed_page": "52",
+      "locator": "p.52, para on glaciers",
+      "scan_path": "batch/300dpi/PHYS-02-p0016/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เรียกบริเวณของการสะสมตัวของหิมะว่า ทุ่งหิมะ (snow-field หรือ ice sheet)",
+      "english_gloss": "The snow accumulation area is called snow-field or ice sheet.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "terminology",
+        "misleading"
+      ],
+      "ocr_note": "",
+      "finding": "An ice sheet is a continent-scale ice mass (Greenland, Antarctica), not a synonym for a snow-field/accumulation area. Not confirmed with an opened source.",
+      "suggested_thai": "",
+      "uncertainty": "No source opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0027-c01",
+      "subject": "Resources",
+      "page_id": "PHYS-02-p0027",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 27,
+      "printed_page": "",
+      "locator": "p.63?, 1.1.2 nonrenewable",
+      "scan_path": "batch/300dpi/PHYS-02-p0027/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เมื่อนำมาใช้แล้วหมดไปไม่สามารถเกิดทดแทนได้หรือต้องใช้เวลายาวนานนับหลายแสนปีจึงจะสร้างขึ้นใหม่ได้",
+      "english_gloss": "Nonrenewable resources need hundreds of thousands of years to re-form.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "understated_timescale"
+      ],
+      "ocr_note": "First words of line cut by OCR; printed page number not visible in crop",
+      "finding": "Coal, oil and gas form over millions to hundreds of millions of years, so 'several hundred thousand years' understates; not confirmed with an opened source.",
+      "suggested_thai": "",
+      "uncertainty": "No source opened.",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "claim_id": "PHYS-02-p0049-c01",
+    "claim_sha256": "d7746198f103cccb305f499ebb02be06a236f5936a9810dacd0debe87435f6a7",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Premise values are not realistic: USGS gives about 96.5% of Earth's water as saline (not 75%) and freshwater about 2.5% of all water. The 0.2% mass figure was not verifiable from the opened source (USGS gives volume only; water is roughly a few hundredths of a percent of Earth's mass by general knowledge, not confirmed here). As a pure arithmetic exercise the answer would be 0.05%, which would mislead as a real value.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+        "locator": "Table of Earth's water: oceans/saline about 96.5% (96.54%); freshwater entries total about 2.5%",
+        "title": "How Much Water is There on Earth? (USGS Water Science School)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, misleading. Finding: Premise values are not realistic: USGS gives about 96.5% of Earth's water as saline (not 75%) and freshwater about 2.5% of all water. The 0.2% mass figure was not verifiable from the opened source (USGS gives volume only; water is roughly a few hundredths of a percent of Earth's mass by general knowledge, not confirmed here). As a pure arithmetic exercise the answer would be 0.05%, which would mislead as a real value. Uncertainty: Exercise may intentionally use hypothetical numbers; 0.2% mass figure not verified. Qualification: Real saline share about 96.5% of water Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0052-c01",
+    "claim_sha256": "f41df2280ce505a83c0a01cba617861ed4fae653e98030c116420da96217199a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Diamond is native carbon (a native element mineral), not a silica/silicate mineral; gypsum is a sulfate and halite a halide. 'Silica group = non-metallic' is a loose grouping, and gypsum, salt and feldspar are widespread rather than restricted to a few regions.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Diamond",
+        "locator": "Lead sentence: mineral form of the element carbon, diamond cubic structure (native element mineral)",
+        "title": "Diamond (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: terminology, oversimplified. Finding: Diamond is native carbon (a native element mineral), not a silica/silicate mineral; gypsum is a sulfate and halite a halide. 'Silica group = non-metallic' is a loose grouping, and gypsum, salt and feldspar are widespread rather than restricted to a few regions. Uncertainty: Regional-occurrence part not researched; only the classification point is supported. Original textbook statement kept separately in the claim record."
+  }
+]

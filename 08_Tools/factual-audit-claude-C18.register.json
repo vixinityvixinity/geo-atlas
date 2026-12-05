@@ -1,0 +1,230 @@
+{
+  "title": "Claude Fact Audit register, batch C18",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C18",
+    "reader_output_sha256": "4678492a1c2a76406c08451fa0ad0017791d9992803eae08128a9820399a6071",
+    "pages": [
+      "PHYS-02-p0030",
+      "PHYS-02-p0031",
+      "PHYS-02-p0032",
+      "PHYS-02-p0036",
+      "PHYS-02-p0037",
+      "PHYS-02-p0038",
+      "PHYS-02-p0039",
+      "PHYS-02-p0041",
+      "PHYS-02-p0042",
+      "PHYS-02-p0043",
+      "PHYS-02-p0044",
+      "PHYS-02-p0045",
+      "PHYS-02-p0046",
+      "PHYS-02-p0048",
+      "PHYS-02-p0049",
+      "PHYS-02-p0050",
+      "PHYS-02-p0051",
+      "PHYS-02-p0052",
+      "PHYS-02-p0053",
+      "PHYS-02-p0054"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-02-p0044-c01",
+      "subject": "Biogeography / forest resources",
+      "page_id": "PHYS-02-p0044",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 44,
+      "printed_page": "80",
+      "locator": "p.80, 2.3.1 last sentence",
+      "scan_path": "batch/300dpi/PHYS-02-p0044/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "รวมแล้วมีพื้นที่ร้อยละ 7 ของผิวโลก",
+      "english_gloss": "The tropical forests together cover 7% of the Earth's surface.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "unsourced_quantity"
+      ],
+      "ocr_note": "",
+      "finding": "'Surface of the Earth' is ambiguous: commonly cited figures for tropical rainforest are about 6% of land area (about 2% of Earth's total surface), while broader 'tropical forest' is a larger share of land. The 7% is unsourced and the denominator (land vs whole surface) is not stated. Could not confirm with an opened source (Britannica returned 403; Wikipedia Rainforest page gave no area figure).",
+      "suggested_thai": "",
+      "uncertainty": "No opened source supports a specific value.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0045-c01",
+      "subject": "Biogeography / forest resources",
+      "page_id": "PHYS-02-p0045",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 45,
+      "printed_page": "81",
+      "locator": "p.81, para 1 above 2.3.3",
+      "scan_path": "batch/300dpi/PHYS-02-p0045/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ป่าเขตอบอุ่นคิดเป็น 20 ล้านตารางกิโลเมตรหรือมากกว่าร้อยละ 50 ของป่าทั้งหมดบนโลก",
+      "english_gloss": "Temperate forests are 20 million km2, more than 50% of all forests on Earth.",
+      "verdict": "correct",
+      "issue_types": [
+        "misleading",
+        "unsourced_quantity"
+      ],
+      "ocr_note": "",
+      "finding": "FAO FRA 2020 gives temperate forest only about 16% of world forest area (world total about 4.06 billion ha = 40.6 million km2), i.e. about 6.5 million km2; tropical forest is the largest domain at 45% and boreal 27%. 20 million km2 is itself about half of the world total, so the book's figure looks like temperate+boreal or a misreading; it conflicts with FAO.",
+      "suggested_thai": "ป่าเขตอบอุ่นคิดเป็นประมาณร้อยละ 16 ของพื้นที่ป่าทั้งหมดบนโลก (ราว 6.5 ล้านตารางกิโลเมตร ตามข้อมูล FAO ค.ศ. 2020)",
+      "uncertainty": "Climatic-domain boundaries differ between sources (the book may group subtropical and boreal differently); FAO hectares computed from percentages.",
+      "evidence": [
+        {
+          "title": "FAO Global Forest Resources Assessment 2020 - interactive key findings",
+          "url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en",
+          "locator": "Forest area by climatic domain: tropical 45%, boreal 27%, temperate 16%, subtropical 11%; world forest about 4.06 billion ha",
+          "support": "Temperate forest is about 16% of world forest area (roughly 0.65 billion ha = 6.5 million km2), not more than 50%."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0045-c02",
+      "subject": "Biogeography / forest resources",
+      "page_id": "PHYS-02-p0045",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 45,
+      "printed_page": "81",
+      "locator": "p.81, para 1 above 2.3.3 (last sentences)",
+      "scan_path": "batch/300dpi/PHYS-02-p0045/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "นักพฤกษศาสตร์พบต้นไม้ขนาดใหญ่ที่สุดในโลกในป่าเขตอบอุ่นของสหรัฐอเมริกา คือ ต้นไจแอนท์เซควอญา (giant sequoia [Sequoiadendrongiganteum]) หรือเรดวูดในอุทยานแห่งชาติโซเยมิติ (Yosemite National Park) รัฐแคลิฟอร์เนีย",
+      "english_gloss": "Botanists found the largest tree in the world in US temperate forest: the giant sequoia (redwood) in Yosemite National Park, California.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "misleading"
+      ],
+      "ocr_note": "OCR line 12 lacks space and reads in the same sentence; passage joined across line break as printed.",
+      "finding": "The largest tree by volume, General Sherman (a giant sequoia), is in Giant Forest, Sequoia National Park, not Yosemite; giant sequoias also grow in Yosemite groves (e.g. Mariposa Grove), so the species is right but the location given for the largest tree is not. 'Redwood' usually denotes coast redwood (Sequoia sempervirens), a different species; the species name is also misspelled in print.",
+      "suggested_thai": "ต้นไม้ที่มีปริมาตรใหญ่ที่สุดในโลกคือ ต้นไจแอนท์เซควอญา (Sequoiadendron giganteum) ชื่อ General Sherman ในอุทยานแห่งชาติซีควอยา รัฐแคลิฟอร์เนีย",
+      "uncertainty": "Yosemite groves exist for the species; claim read as locating the largest tree.",
+      "evidence": [
+        {
+          "title": "The General Sherman Tree - Sequoia & Kings Canyon National Parks (NPS)",
+          "url": "https://www.nps.gov/seki/learn/nature/sherman.htm",
+          "locator": "Page text: located in Giant Forest, Sequoia & Kings Canyon National Parks; largest tree by volume, 52,500 cubic ft",
+          "support": "The largest tree (General Sherman, a giant sequoia) stands in Sequoia National Park, not Yosemite."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0046-c01",
+      "subject": "Forest resources",
+      "page_id": "PHYS-02-p0046",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 46,
+      "printed_page": "82",
+      "locator": "p.82, 2.3.5 para 2",
+      "scan_path": "batch/300dpi/PHYS-02-p0046/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เช่น ในประเทศแคนาดาเหลือพื้นที่น้อยกว่าร้อยละ 50 ของพื้นที่ป่าเดิม ประเทศรัสเซียมีการตัดป่าสนไทกาปีละประมาณ 120,000 ตารางกิโลเมตร",
+      "english_gloss": "e.g. Canada retains under 50% of its original forest; Russia fells about 120,000 km2 of taiga each year.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsourced_quantity",
+        "disputed"
+      ],
+      "ocr_note": "",
+      "finding": "Both figures look doubtful (Canada's forest cover is thought to be largely intact; 120,000 km2/yr is 12 million ha, above usual estimates of Russian annual tree-cover loss including fire), but no source was opened this session to check, and the original source is not cited. Singapore-island arithmetic (120,000 / about 710 km2 = about 169) is internally consistent.",
+      "suggested_thai": "",
+      "uncertainty": "Not researched with opened sources.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0046-c02",
+      "subject": "Forest resources",
+      "page_id": "PHYS-02-p0046",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 46,
+      "printed_page": "82",
+      "locator": "p.82, Fig 2.12 caption and pie charts",
+      "scan_path": "batch/300dpi/PHYS-02-p0046/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 2.12 (a) ร้อยละการสูญเสียพื้นที่ป่าไม้ของเกาะบอร์เนียว ค.ศ. 1985-2020",
+      "english_gloss": "Fig 2.12 (a) Percentage forest loss on Borneo 1985-2020.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "misleading",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "The pies show forest remaining (green, 74/58/50/44/33%) and lost (26/43/50/56/67%); the 2000 pie is printed 58% + 43% = 101%. The source is a 2012 WWF publication, so the 2010 and especially 2020 panels are presumably projections, yet the caption presents them as observed loss. Not confirmed against the WWF original (not opened).",
+      "suggested_thai": "",
+      "uncertainty": "WWF 2012 source not opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0049-c01",
+      "subject": "Hydrology",
+      "page_id": "PHYS-02-p0049",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 49,
+      "printed_page": "85",
+      "locator": "p.85, exercise 4",
+      "scan_path": "batch/300dpi/PHYS-02-p0049/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "น้ำมีร้อยละ 0.2 ของมวลโลก และ 3 ใน 4 เป็นน้ำเค็ม แสดงว่าโลกมีน้ำจืดอยู่ร้อยละเท่าใด",
+      "english_gloss": "Water is 0.2% of Earth's mass and 3 in 4 of it is saline; what percent of Earth's mass is freshwater?",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "misleading"
+      ],
+      "ocr_note": "Printed as exercise number 4. ",
+      "finding": "Premise values are not realistic: USGS gives about 96.5% of Earth's water as saline (not 75%) and freshwater about 2.5% of all water. The 0.2% mass figure was not verifiable from the opened source (USGS gives volume only; water is roughly a few hundredths of a percent of Earth's mass by general knowledge, not confirmed here). As a pure arithmetic exercise the answer would be 0.05%, which would mislead as a real value.",
+      "suggested_thai": "น้ำเค็มคิดเป็นประมาณร้อยละ 97 ของน้ำทั้งหมดบนโลก (ใช้เป็นสมมุติฐานสำหรับโจทย์ควรระบุว่าเป็นตัวเลขสมมุติ)",
+      "uncertainty": "Exercise may intentionally use hypothetical numbers; 0.2% mass figure not verified.",
+      "evidence": [
+        {
+          "title": "How Much Water is There on Earth? (USGS Water Science School)",
+          "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+          "locator": "Table of Earth's water: oceans/saline about 96.5% (96.54%); freshwater entries total about 2.5%",
+          "support": "About 96.5% of Earth's water is saline, so 'three in four is salt water' is not correct; the page gives no water-share-of-Earth's-mass figure."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0052-c01",
+      "subject": "Mineralogy / mineral resources",
+      "page_id": "PHYS-02-p0052",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 52,
+      "printed_page": "88",
+      "locator": "p.88, final paragraph",
+      "scan_path": "batch/300dpi/PHYS-02-p0052/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนแร่ในกลุ่มซิลิกาหรือแร่อโลหะ เช่น เพชร เฟลด์สปาร์ ยิปซัม และแร่เกลือ จะเกิดเฉพาะบางภูมิภาคตามลักษณะทางธรณีวิทยาที่เหมาะสม",
+      "english_gloss": "Silica or non-metallic minerals such as diamond, feldspar, gypsum and salt occur only in some regions with suitable geology.",
+      "verdict": "qualify",
+      "issue_types": [
+        "terminology",
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Diamond is native carbon (a native element mineral), not a silica/silicate mineral; gypsum is a sulfate and halite a halide. 'Silica group = non-metallic' is a loose grouping, and gypsum, salt and feldspar are widespread rather than restricted to a few regions.",
+      "suggested_thai": "ส่วนแร่อโลหะ เช่น เพชร (คาร์บอนบริสุทธิ์) เฟลด์สปาร์ (ซิลิเกต) ยิปซัม (ซัลเฟต) และเกลือหิน (เฮไลด์) บางชนิดพบเฉพาะบางภูมิภาคตามลักษณะทางธรณีวิทยาที่เหมาะสม",
+      "uncertainty": "Regional-occurrence part not researched; only the classification point is supported.",
+      "evidence": [
+        {
+          "title": "Diamond (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Diamond",
+          "locator": "Lead sentence: mineral form of the element carbon, diamond cubic structure (native element mineral)",
+          "support": "Diamond is native carbon, not a silica/silicate mineral."
+        }
+      ]
+    }
+  ]
+}
