@@ -1309,7 +1309,24 @@
         "TECH-02-p0081",
         "TECH-02-p0082"
       ],
-      "status": "planned"
+      "status": "delivered_not_activated",
+      "snapshot": "v1-075c4afffc85c78358ca6aa3990e05e09c94f605026105ea1dc2c111d2a5c8e4",
+      "previous": "v1-8d365f8de0d30e23ddc14980692e849e521d91b1696788a17bf9398ca39b9b51",
+      "register": 1,
+      "ingested": 1,
+      "quarantined": 0,
+      "files": {
+        "factual-audit-claude-C32.delivery.json": "c4ef41f2fe2e421ab4645ef7f9698403c8cbf48baf50437184719cac81f3ef99",
+        "factual-audit-claude-C32.extraction.json": "07b16d825b1631acfae01c36c857132b2560eaf3350662aaf59b0face6bc2b02",
+        "factual-audit-claude-C32.ingest-claims.json": "1dbff8bfa4b834687963c508e264f0e2b0d5a487a3de839b02b7a503013c6050",
+        "factual-audit-claude-C32.quarantine.json": "0a3a1800b3e86d810c29d1d81bb2c92db908b3f70da705044e1caa2442b45d23",
+        "factual-audit-claude-C32.register.json": "49d46d5432f252d5e86ea1bf4b2f05d1dee5f4ad5bdbaa58f646fad992f8d016",
+        "factual-audit-claude-C32.scan-checked.json": "1dbff8bfa4b834687963c508e264f0e2b0d5a487a3de839b02b7a503013c6050",
+        "factual-audit-claude-C32.urlcheck.json": "547dfd72fbb1b45101305c482926fe6700b91dfc6467edf8e7c964f0c65ef58f",
+        "factual-audit-claude-C32.verdicts.json": "98ca8527a98a0321bd42dda8393a8a9f2b96c23c1d1fddb41e0b3df430ab50e8",
+        "factual-audit-claude-C32.verifications.json": "dc6b11c10b46e913d32d6f801d20b03c896ab7394fc9fb744269f46c28989961"
+      },
+      "updated": "2026-12-05T07:22:09+00:00"
     },
     "C33": {
       "pages": [
@@ -1331,14 +1348,31 @@
         "TECH-02-p0104",
         "TECH-02-p0105"
       ],
-      "status": "planned"
+      "status": "delivered_not_activated",
+      "snapshot": "v1-84e800511bbc5bc065d6cb03ce8c248ebcfc464f59c178431c6c6cc8d7c6e5ea",
+      "previous": "v1-075c4afffc85c78358ca6aa3990e05e09c94f605026105ea1dc2c111d2a5c8e4",
+      "register": 7,
+      "ingested": 4,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C33.delivery.json": "6d8c5893324a0f0a737ced1586ad6c3af3aa5a5a91d5f94102f2c431b31ffbad",
+        "factual-audit-claude-C33.extraction.json": "563c172bd286bfaab7664eed02a2ced28c16b7568fe84a5feca8433559bdd743",
+        "factual-audit-claude-C33.ingest-claims.json": "66c54d42ff353e70dd1c4b6d253811615702514c137b9a7498893f0cfbe8f115",
+        "factual-audit-claude-C33.quarantine.json": "2b39846b6612c1caa01400ee75864b7a4cbda0d1407e77de72b40b027063f49e",
+        "factual-audit-claude-C33.register.json": "a39a4de8a9f9c81df8ce2d6279db6f7c6d220bc98e55a98e4b903da058bd03f3",
+        "factual-audit-claude-C33.scan-checked.json": "66c54d42ff353e70dd1c4b6d253811615702514c137b9a7498893f0cfbe8f115",
+        "factual-audit-claude-C33.urlcheck.json": "e085601eca164dea6c5284cffb3609fcaa4bb764c79dbaae5eb9d38036073441",
+        "factual-audit-claude-C33.verdicts.json": "dfba91655e6e87f548b8811ec176d8493d45b7ccb8cd41aab8c0174851456835",
+        "factual-audit-claude-C33.verifications.json": "69ba442d64e2f602bd0be92facfcf6d51ee4c542e231aceea366f0d828f1a689"
+      },
+      "updated": "2026-12-05T07:23:12+00:00"
     }
   },
-  "last_page_id": "TECH-02-p0027",
+  "last_page_id": "TECH-02-p0105",
   "counts": {
-    "pages_done": 561,
-    "register_claims": 247,
-    "ingested": 184,
-    "quarantined": 64
+    "pages_done": 638,
+    "register_claims": 283,
+    "ingested": 213,
+    "quarantined": 71
   }
 }

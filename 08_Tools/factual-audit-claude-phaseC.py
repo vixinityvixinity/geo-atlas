@@ -286,8 +286,8 @@ def checkpoint(batch, *kv):
     files = sorted(T.glob(f"factual-audit-claude-{batch}*"))
     b["files"] = {f.name: sha(f) for f in files}
     b["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    if b.get("status") in ("built", "delivered", "activated"):
-        done = [x for x in prog["batches"].values() if x.get("status") in ("built", "delivered", "activated")]
+    if b.get("status") in ("built", "delivered", "activated", "delivered_not_activated"):
+        done = [x for x in prog["batches"].values() if x.get("status") in ("built", "delivered", "activated", "delivered_not_activated")]
         prog["counts"]["pages_done"] = sum(len(x["pages"]) for x in done)
         for k, src in (("register_claims", "register"), ("ingested", "ingested"), ("quarantined", "quarantined")):
             prog["counts"][k] = sum(int(x.get(src) or 0) for x in done)
