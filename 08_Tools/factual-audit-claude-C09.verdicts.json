@@ -1,0 +1,66 @@
+[
+  {
+    "claim_id": "HUM-03-p0006-c01",
+    "claim_sha256": "50033c96a3b9159adcff851e004b17842d96892a8dc75ead4701faf16b886a74",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Megacity (size) and global city (network role) are indeed distinct, but the example is misleading as a flat statement. The GaWC world-city ranking, the standard operational classification, places both Jakarta (Alpha) and New Delhi (Alpha-) among its Alpha-level world cities in the latest classification. They are lesser global cities than Tokyo, not non-global cities.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Globalization_and_World_Cities_Research_Network",
+        "locator": "Latest classification table: Alpha lists Jakarta, Alpha- lists New Delhi",
+        "title": "Globalization and World Cities Research Network (GaWC) - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Megacity (size) and global city (network role) are indeed distinct, but the example is misleading as a flat statement. The GaWC world-city ranking, the standard operational classification, places both Jakarta (Alpha) and New Delhi (Alpha-) among its Alpha-level world cities in the latest classification. They are lesser global cities than Tokyo, not non-global cities. Uncertainty: Moderate: depends on the definition of global city (Sassen's narrow set versus GaWC tiers) and the ranking year. Reference date: 2026. Qualification: Per GaWC classification; the book's narrower definition would exclude them. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0011-c01",
+    "claim_sha256": "b61415c2cca4b145e37edd181b625f9d4819ad9026922f3abbb222168a5743dd",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Figure 5.3 itself (filled triangles, less developed regions rural) shows rural population rising from about 1.4 billion in 1950 to about 3.4 billion around 2025-2030 and only then declining slightly to about 3.2 billion in 2050. So rural population did not decline continuously; it grew for decades and is projected to peak around 2030. The UN states the global rural population is expected to peak in a few years, and Africa and Asia hold nearly 90 percent of it.",
+    "scientific_sources": [
+      {
+        "url": "https://population.un.org/wup/assets/WUP2014-Highlights.pdf",
+        "locator": "Key facts / rural population trend (global rural population expected to peak and then decline)",
+        "title": "World Urbanization Prospects: The 2014 Revision, Highlights (UN DESA)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: text_figure_contradiction. Finding: Figure 5.3 itself (filled triangles, less developed regions rural) shows rural population rising from about 1.4 billion in 1950 to about 3.4 billion around 2025-2030 and only then declining slightly to about 3.2 billion in 2050. So rural population did not decline continuously; it grew for decades and is projected to peak around 2030. The UN states the global rural population is expected to peak in a few years, and Africa and Asia hold nearly 90 percent of it. Uncertainty: Low for the figure reading; the cited UN document gives the global peak statement, with the LEDC curve read from the book's own figure (UN 2012 data not opened). Reference date: 2014. Qualification: Applies to less developed regions as a group; some individual countries already have declining rural populations. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0011-c02",
+    "claim_sha256": "74f7279fc188603ab77ff11927ad76331b389714e64f371a7ad91f5761a86e36",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "By 1950 there were already about 83 metropolitan areas above 1 million inhabitants worldwide, including cities in Asia (e.g. Tokyo, Shanghai, Calcutta) and Latin America, not just London and New York. The sentence probably intends the very largest cities (over 10 million, which New York approached) rather than the 1 million threshold.",
+    "scientific_sources": [
+      {
+        "url": "https://transportgeography.org/?page_id=4670",
+        "locator": "Text: 83 metropolitan areas with more than 1 million in 1950",
+        "title": "Metropolitan Areas with more than 12 million Inhabitants, 2015 (The Geography of Transport Systems)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error. Finding: By 1950 there were already about 83 metropolitan areas above 1 million inhabitants worldwide, including cities in Asia (e.g. Tokyo, Shanghai, Calcutta) and Latin America, not just London and New York. The sentence probably intends the very largest cities (over 10 million, which New York approached) rather than the 1 million threshold. Uncertainty: Moderate: secondary source for the count of 83; the named Asian cities are from general knowledge not cited here. Reference date: 1950. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0015-c01",
+    "claim_sha256": "890561504cc8e3e9beed8797fed51f58f9ecf1dd46b663eef2aadb2bedf91108",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "World Bank series industry (including construction) value added as % of GDP for Thailand is about 37.3% in 1995 and 36.9% in 2013. The 2013 figure of 38 is close, but 48% for 1995 does not match; the share was roughly constant, not falling by 10 points. Manufacturing alone is lower still.",
+    "scientific_sources": [
+      {
+        "url": "https://api.worldbank.org/v2/country/THA/indicator/NV.IND.TOTL.ZS?format=json&date=1995:2013",
+        "locator": "1995: 37.28; 2013: 36.90",
+        "title": "World Bank API: Industry (including construction), value added (% of GDP), Thailand"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numerical_error. Finding: World Bank series industry (including construction) value added as % of GDP for Thailand is about 37.3% in 1995 and 36.9% in 2013. The 2013 figure of 38 is close, but 48% for 1995 does not match; the share was roughly constant, not falling by 10 points. Manufacturing alone is lower still. Uncertainty: Moderate: the book's series may use a different definition or national source (Bank of Thailand 2014). Reference date: 2013. Qualification: Definition of industry affects the value. Original textbook statement kept separately in the claim record."
+  }
+]

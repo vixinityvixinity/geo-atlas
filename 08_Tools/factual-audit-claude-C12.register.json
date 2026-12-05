@@ -1,0 +1,251 @@
+{
+  "title": "Claude Fact Audit register, batch C12",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C12",
+    "reader_output_sha256": "4abf1e85ed77af0336ad724f864979963f7b31c205382f441117c8ecff84e1e3",
+    "pages": [
+      "HUM-04-p0001",
+      "HUM-04-p0002",
+      "HUM-04-p0003",
+      "HUM-04-p0004",
+      "HUM-04-p0005",
+      "HUM-04-p0006",
+      "HUM-04-p0007",
+      "HUM-04-p0008",
+      "HUM-04-p0009",
+      "HUM-04-p0010",
+      "HUM-04-p0011",
+      "HUM-04-p0012",
+      "HUM-04-p0013",
+      "HUM-04-p0014",
+      "HUM-04-p0015",
+      "HUM-04-p0016",
+      "HUM-04-p0020",
+      "HUM-04-p0021",
+      "HUM-04-p0022",
+      "HUM-04-p0024"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-04-p0002-c01",
+      "subject": "Climate change",
+      "page_id": "HUM-04-p0002",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 2,
+      "printed_page": "260",
+      "locator": "p.260, ecotourism stimuli, item 1",
+      "scan_path": "batch/300dpi/HUM-04-p0002/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การเปลี่ยนแปลงสภาพภูมิอากาศ (climate change) ภาวะอุณหภูมิโลกที่สูงขึ้น 2˚C ทุก 10 ปี นำไปสู่มาตรการต่าง ๆ ที่จะช่วยสร้างความสมดุลให้สภาพอากาศ ลดภาวะโลกร้อน ภาวะเรือนกระจก และการปล่อยพลังงานความร้อน",
+      "english_gloss": "Global temperature rising 2 C every 10 years leads to measures to reduce global warming.",
+      "verdict": "correct",
+      "issue_types": [
+        "numeric_error"
+      ],
+      "ocr_note": "",
+      "finding": "Observed global warming is about 0.2 C per decade (recent estimates about 0.27 C), roughly a tenth of the printed 2 C per decade. 2 C per decade would reach catastrophic levels within decades.",
+      "suggested_thai": "ภาวะอุณหภูมิโลกที่สูงขึ้นประมาณ 0.2°C ทุก 10 ปี",
+      "uncertainty": "Printed 2 may derive from Reiter (2011); not checked. Possible dropped decimal in source.",
+      "evidence": [
+        {
+          "title": "IPCC SR1.5 (search result snippet: warming currently increasing 0.2 C per decade)",
+          "url": "https://www.ipcc.ch/sr15/?p=6284",
+          "locator": "SR1.5 SPM/Chapter 1 statement on current rate 0.2 (+-0.1) C per decade",
+          "support": "Seen in search result snippet; page fetch returned 403"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0003-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-04-p0003",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 3,
+      "printed_page": "261",
+      "locator": "p.261, green tourism, Green Leaf Foundation",
+      "scan_path": "batch/300dpi/HUM-04-p0003/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มากกว่า 1,000 แห่ง และกำลังจะได้รับความสนใจไปยังโรงแรมต่าง ๆ ในกลุ่มประชาคมอาเซียนด้วย",
+      "english_gloss": "More than 1,000 (hotels, apparently members) and attention is spreading to ASEAN hotels.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverifiable_number"
+      ],
+      "ocr_note": "Preceding line fragmentary; passage starts mid-sentence.",
+      "finding": "Sources found mention Green Leaf certified hotels in the tens to low hundreds (for example over 170 participating per a TAT article), not over 1,000; the book's figure and date could not be confirmed.",
+      "suggested_thai": "",
+      "uncertainty": "Preceding clause partly unreadable in OCR and scan crop begins mid-sentence; counts vary by year and definition (members vs certified).",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-04-p0006-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-04-p0006",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 6,
+      "printed_page": "264",
+      "locator": "p.264, critique box (WWF 1992)",
+      "scan_path": "batch/300dpi/HUM-04-p0006/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "The number of international travelers is expected to increase from 594 million in 1996 to 1.6 billion by 2020, adding greatly to the problem unless steps are taken to reduce emissions. (WWF, 1992)",
+      "english_gloss": "Forecast of international travellers growing from 594 million (1996) to 1.6 billion (2020).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "outdated",
+        "attribution_inconsistent"
+      ],
+      "ocr_note": "OCR read 2020 as 202o.",
+      "finding": "A 1992 publication cannot report 1996 data, so the citation date is inconsistent. The 2020 forecast was not realised: arrivals peaked about 1.4-1.5 billion in 2019 and fell about 74% in 2020 (about 1 billion fewer than 2019). Present as a historical forecast.",
+      "suggested_thai": "ระบุว่าเป็นการคาดการณ์ในอดีต และแก้ปีอ้างอิง WWF",
+      "uncertainty": "1996 baseline of 594 million and the 1.6 billion forecast not independently confirmed in this session; qualification rests on the 2020 outcome.",
+      "evidence": [
+        {
+          "title": "2020: Worst Year in Tourism History with 1 Billion Fewer International Arrivals (UN Tourism/UNWTO)",
+          "url": "https://www.untourism.int/news/2020-worst-year-in-tourism-history-with-1-billion-fewer-international-arrivals?amp%3Bqid=43274018",
+          "locator": "headline and body: 74% drop, 1 billion fewer arrivals in 2020",
+          "support": "Opened; shows 2020 outcome diverged from the forecast"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0012-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-04-p0012",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 12,
+      "printed_page": "270",
+      "locator": "p.270, responsible tourism definition",
+      "scan_path": "batch/300dpi/HUM-04-p0012/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "คำจำกัดความของ RT ตามคำแถลงการณ์เมืองเคปทาวน์ (Cape Town Declaration) ในการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน ใน ค.ศ. 2002 หมายถึง",
+      "english_gloss": "RT is defined by the Cape Town Declaration at the 2002 World Summit on Sustainable Development.",
+      "verdict": "correct",
+      "issue_types": [
+        "misattribution"
+      ],
+      "ocr_note": "",
+      "finding": "The Cape Town Declaration came from a conference on Responsible Tourism in Destinations held in Cape Town as a side event before the 2002 World Summit on Sustainable Development, which itself was in Johannesburg. The declaration was not adopted at the Summit.",
+      "suggested_thai": "คำแถลงการณ์เมืองเคปทาวน์ ซึ่งเป็นผลจากการประชุมเรื่องการท่องเที่ยวอย่างมีจิตสำนึกที่จัดก่อนการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน (โจฮันเนสเบิร์ก) ใน ค.ศ. 2002",
+      "uncertainty": "Cited source is industry-run; declaration PDF not reachable.",
+      "evidence": [
+        {
+          "title": "WTM Responsible Tourism - history of the show",
+          "url": "https://www.wtm.com/responsible-tourism/en-gb/about/history-of-the-show.html",
+          "locator": "2002 timeline entry: Cape Town conference before the Johannesburg summit",
+          "support": "Opened"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0024-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 24,
+      "printed_page": "282",
+      "locator": "p.282, 1.1.3 third agricultural revolution",
+      "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การปฏิวัติการเกษตรครั้งที่ 3 เกิดขึ้นในช่วงปลายคริสต์ศตวรรษที่ 20 (เริ่มในช่วงทศวรรษ 1940 และขยายตัวในช่วงทศวรรษ 1960)",
+      "english_gloss": "Third agricultural revolution occurred in the late 20th century (beginning in the 1940s, expanding in the 1960s).",
+      "verdict": "qualify",
+      "issue_types": [
+        "internal_inconsistency"
+      ],
+      "ocr_note": "Scan crop used; OCR dropped the sentence.",
+      "finding": "The 1940s-1960s Green Revolution is mid-20th century, not late 20th century; the printed dates and the phrase conflict.",
+      "suggested_thai": "เกิดขึ้นในช่วงกลางคริสต์ศตวรรษที่ 20",
+      "uncertainty": "Some authors place a later biotechnology 'third revolution' in the 1990s; the book ties it to the Green Revolution.",
+      "evidence": [
+        {
+          "title": "USDA ARS timeline: Green Revolution",
+          "url": "https://www.ars.usda.gov/oc/timeline/green",
+          "locator": "Green Revolution timeline entry (seen in search results)",
+          "support": "Seen in search result; not opened"
+        },
+        {
+          "title": "Norman Borlaug (Britannica)",
+          "url": "https://www.britannica.com/biography/Norman-Borlaug",
+          "locator": "Mexican wheat work from 1940s; dwarf wheat to India and Pakistan mid-1960s",
+          "support": "Seen in search result"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0024-c02",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 24,
+      "printed_page": "282",
+      "locator": "p.282, 1.1.3",
+      "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "บางครั้งจึงเรียกการปฏิวัติการเกษตรครั้งที่ 3 นี้ว่า “การปฏิวัติเขียว (Green Revolution)” ซึ่งใช้เทคโนโลยีชีวภาพ (biotechnology) และพันธุวิศวกรรม (genetic engineering) เพื่อปรับปรุงลูกผสมของพืชและสัตว์ให้สามารถเจริญเติบโตได้ในสภาพแวดล้อมที่ไม่เหมือนพื้นเพเดิมตามธรรมชาติ",
+      "english_gloss": "The Green Revolution used biotechnology and genetic engineering to improve hybrids of plants and animals.",
+      "verdict": "correct",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "The Green Revolution's high-yield varieties came mainly from conventional crossing and selection (for example semi-dwarf wheat), together with fertilizer and irrigation; genetic engineering came later. It also concerned crops, not animals.",
+      "suggested_thai": "ซึ่งใช้การปรับปรุงพันธุ์พืชแบบดั้งเดิม (การผสมพันธุ์และคัดเลือก) เพื่อสร้างพันธุ์ผลผลิตสูง",
+      "uncertainty": "Search sources do not state explicitly that no genetic engineering was used; they describe crossing and selection.",
+      "evidence": [
+        {
+          "title": "USDA ARS timeline: Green Revolution",
+          "url": "https://www.ars.usda.gov/oc/timeline/green",
+          "locator": "crossing of germplasm with Mexican wheats by Borlaug",
+          "support": "Seen in search result"
+        },
+        {
+          "title": "Norman Borlaug (Britannica)",
+          "url": "https://www.britannica.com/biography/Norman-Borlaug",
+          "locator": "semi-dwarf high-yield wheat developed by crossing",
+          "support": "Seen in search result"
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0024-c03",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 24,
+      "printed_page": "282",
+      "locator": "p.282, Fig 7.4 caption",
+      "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 7.4 การปฏิวัติการเกษตรครั้งที่ 2 มีพัฒนาการหลายด้าน เช่น (A) การประดิษฐ์เครื่องขุดหลุมหยอดเมล็ดพืชของเจโทร ทัลล์ (Jetro Tull’s seed drill) ในอังกฤษ และ (B) การใช้แรงงานสัตว์ทำการเกษตรในสหรัฐอเมริกา",
+      "english_gloss": "Figure 7.4: Jetro Tull's seed drill in England and animal labour in the USA.",
+      "verdict": "correct",
+      "issue_types": [
+        "spelling_of_name"
+      ],
+      "ocr_note": "",
+      "finding": "The inventor's name is Jethro Tull (seed drill about 1701).",
+      "suggested_thai": "เจโทร -> เจทโร ทัลล์ (Jethro Tull’s seed drill)",
+      "uncertainty": "",
+      "evidence": [
+        {
+          "title": "Science Museum Group collection record (reused from prior finding)",
+          "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077",
+          "locator": "object record co39077",
+          "support": "Reused from 2026-12-02 register"
+        }
+      ],
+      "reused_from": "HUM-04-p0023-c01"
+    }
+  ]
+}

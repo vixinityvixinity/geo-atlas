@@ -1,0 +1,503 @@
+{
+  "batch": "C13",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-04-p0027-c01": {
+      "ocr_similarity": 0.909,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0029-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0031-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-04-p0035-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-04-p0035-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0038-c01": {
+      "ocr_similarity": 0.935,
+      "engine": "tesseract"
+    },
+    "HUM-04-p0050-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "HUM-04-p0025": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ภาพที่ 7.5 การปฏิวัติการเกษตร ครั้งที่ 3 เน้นการใช้เครื่องจักรกลการเกษตร",
+          "gloss": "Third agricultural revolution emphasises agricultural machinery (soybean harvesters in Brazil; modern crop breeding).",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "ปัจจัยทางกายภาพที่สำคัญต่อการตัดสินใจในการทำการเกษตรมี 3 ปัจจัย ได้แก่ ดิน ความสูงต่ำของพื้นที่ และภูมิอากาศ",
+          "gloss": "Three physical factors in farming decisions: soil, relief, climate.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Fig 7.5 'third agricultural revolution' labelling is used inconsistently across sources, not flagged.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0026": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "ความชันยิ่งมากยิ่งมีผลต่อการกร่อนของดิน และทำให้เพาะปลูกได้ยาก",
+          "gloss": "Steeper slopes increase soil erosion and hinder cultivation.",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 99,
+          "thai": "ภาพที่ 7.7 ความสัมพันธ์ระหว่างความสูงของพื้นที่กับการเพาะปลูกพืช เปรียบเทียบระหว่างเทือกเขาแอนดีสกับเทือกเขาแอลป์",
+          "gloss": "Altitudinal zonation, Andes vs Alps.",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 104,
+          "thai": "ปัจจัยที่มีอิทธิพลต่อการเจริญเติบโตของพืชที่สำคัญ ได้แก่ อุณหภูมิ ความชื้น และแสงสว่าง",
+          "gloss": "Key climate influences on plant growth: temperature, moisture, light.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-04-p0027": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "พื้นที่เพาะปลูกกาแฟในทวีปอเมริกาใต้เพิ่มขึ้นมาก",
+          "gloss": "South American coffee area rose strongly with world demand.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "เกษตรกรในกลุ่มสหภาพยุโรปจะได้รับเงินชดเชยจากรัฐบาลของตนในการไม่ปลูกพืชที่มีผลผลิตเกิน",
+          "gloss": "EU farmers are paid compensation not to grow surplus crops.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "การเกษตรเพื่อการค้าจะพบการกระจายตัวบริเวณละติจูดกลาง โดยเฉพาะในทวีปยุโรป อเมริกาเหนือ และออสเตรเลีย",
+          "gloss": "Commercial agriculture is concentrated in mid-latitudes (Europe, North America, Australia).",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0028": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 42,
+          "thai": "การเกษตรเพื่อยังชีพ หมายถึง ระบบการเกษตรแบบเลี้ยงตัวเอง",
+          "gloss": "Definition of subsistence agriculture.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 49,
+          "thai": "ในบางประเทศเกือบร้อยละ 70 ของแรงงาน เป็นแรงงานในการเกษตรเพื่อยังชีพ",
+          "gloss": "In some countries almost 70% of the workforce is in subsistence farming.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 54,
+          "thai": "ภาพที่ 7.10 การกระจายของการทำไร่เลื่อนลอย (เขตละติจูดต่ำ ร้อนชุ่มชื้น ประชากรไม่หนาแน่น)",
+          "gloss": "Shifting cultivation distribution in low-latitude humid tropics.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "The 'almost 70% of labour in some countries' figure is vague and unsourced but not clearly wrong.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0029": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "ปล่อยที่ดินที่ใช้แล้วให้ว่างเปล่าเป็นเวลาประมาณ 5-10 ปี หรือนานกว่านั้น",
+          "gloss": "Shifting cultivation fallow of about 5-10 years or more.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "ประมาณ 1 ใน 3 ของโลก แหล่งสำคัญรองลงไป คือ ทางเหนือของประเทศรัสเซียไปถึงรัฐอะแลสกา",
+          "gloss": "Nomadic herding covers about one third of the world; secondary areas northern Russia to Alaska.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0030": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 62,
+          "thai": "ภาพที่ 7.12 แหล่งเลี้ยงสัตว์แบบเร่ร่อน",
+          "gloss": "Map of nomadic herding regions (N Africa, Arabia, Central Asia, Horn, SW Africa).",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 65,
+          "thai": "การเลี้ยงกวางเรนเดียร์ในเขตแลปแลนด์ ทางตอนเหนือของยูเรเชียในอดีตเคยเป็นส่วนหนึ่งของการเลี้ยงสัตว์แบบเร่ร่อน",
+          "gloss": "Reindeer herding in Lapland was historically part of nomadic herding.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 93,
+          "thai": "ภาพที่ 7.13 การเลี้ยงสัตว์แบบเร่ร่อน เช่น (A) กวางเรนเดียร์ในไซบีเรีย (B) แกะทางตะวันตกเฉียงเหนือของจีน",
+          "gloss": "Reindeer in Siberia; sheep in NW China.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-04-p0031": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "การเกษตรประเภทนี้เป็นการเกษตรในเขตร้อนที่ทำแบบกึ่งยังชีพและกึ่งการค้า",
+          "gloss": "Intensive subsistence is semi-subsistence, semi-commercial in the tropics.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "แม่น้ำสินธุ แม่น้ำคงคา-พรหมบุตร แม่น้ำเอยาวดี แม่น้ำเจ้าพระยา แม่น้ำโขง แม่น้ำแดง และแม่น้ำฉางเจียง",
+          "gloss": "Intensive subsistence in major Asian river deltas.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 37,
+          "thai": "ภาพที่ 7.14 การเพาะปลูกข้าวเจ้าในพื้นที่ภาคกลางของประเทศไทยเป็นการเกษตรเพื่อยังชีพแบบเข้ม",
+          "gloss": "Central Thailand rice growing is intensive subsistence agriculture.",
+          "concept_id": "G000063"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0033": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 29,
+          "thai": "ภาพที่ 7.16 ผลผลิตน้ำนมของโลก จำแนกรายภูมิภาค ระหว่าง ค.ศ. 2005-2015",
+          "gloss": "World milk production by region 2005-2015.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 41,
+          "thai": "ในยุโรปตะวันตก 3 ใน 4 ของพื้นที่เพาะปลูกพืชใช้ในการเพาะปลูกธัญพืช",
+          "gloss": "In Western Europe three quarters of cropland grows grain/feed.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 42,
+          "thai": "ในประเทศเดนมาร์กร้อยละ 90 ของธัญพืชใช้เลี้ยงปศุสัตว์",
+          "gloss": "In Denmark 90% of grain feeds livestock.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Fig 7.16 chart readable (Billion kg milk, 2005/2010/2015); already covered by HUM-04-p0032-c01.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0034": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 67,
+          "thai": "ภาพที่ 7.17 แหล่งการเกษตรแบบผสม",
+          "gloss": "Map of mixed farming regions.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 76,
+          "thai": "ระหว่างละติจูด 30 ถึง 45 องศา ในบริเวณที่ราบรอบ ๆ ทะเลเมดิเตอร์เรเนียน",
+          "gloss": "Mediterranean agriculture at latitudes 30-45 degrees.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-04-p0035": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 34,
+          "thai": "การทำไร่กาแฟ (พืชพื้นเมืองของแอฟริกา) และไร่อ้อย (พืชพื้นเมืองของเอเชีย)",
+          "gloss": "Coffee native to Africa, sugarcane native to Asia.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "โกโก้ในประเทศกินีและประเทศไนจีเรีย อ้อยในรัฐฮาวายของสหรัฐอเมริกา",
+          "gloss": "Cocoa in Guinea and Nigeria; sugarcane in Hawaii.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "พืชที่เพาะปลูกแบบไร่ขนาดใหญ่เพื่อการค้าจึงมักพบบริเวณใกล้ชายฝั่งทะเล",
+          "gloss": "Plantation crops found near coasts for export.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0036": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "พืชเศรษฐกิจหลัก 5 อันดับแรก ... ได้แก่ อ้อย ข้าวโพด ข้าวสาลี ข้าวเจ้า และมันฝรั่ง",
+          "gloss": "Top five field crops by production: sugarcane, maize, wheat, rice, potato.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "อ้อย 1,417,376 1,890,662 ข้าวโพด 707,932 1,060,107 ข้าวสาลี 614,538 749,460 ข้าว 640,706 740,961 มันฝรั่ง 297,111 376,827",
+          "gloss": "Table 7.1 production in thousand tonnes, 2006 and 2016.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "อ้อย (A) และข้าวเจ้า (D) จะพบมากในแถบเขตร้อน ในขณะที่ข้าวโพด (B) ข้าวสาลี (C) และมันฝรั่ง (E) จะพบมากในเขตอบอุ่น",
+          "gloss": "Sugarcane and rice mainly tropical; maize, wheat, potato temperate.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Table 7.1 values are plausible for FAO series (e.g. 2016 sugarcane about 1.9 billion t, maize about 1.06 billion t) but I could not open FAOSTAT to confirm them.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0037": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 34,
+          "thai": "ภาพที่ 7.20 การกระจายของแหล่งผลิตอาหารที่สำคัญของโลก (A) อ้อย (B) ข้าวโพด (C) ข้าวสาลี (D) ข้าวเจ้า (E) มันฝรั่ง",
+          "gloss": "Five world maps of crop output density.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "ไม้ผลส่วนใหญ่จำแนกตามความต้องการสภาพอากาศในการเติบโตได้ 3 ประเภทหลัก",
+          "gloss": "Fruit trees fall into three climate-based groups.",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Fig 7.20 legends show regional output density (kg/ha); caption speaks of distribution of production areas; consistent enough.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0038": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ไม้ผลเขตร้อน เช่น ทุเรียน มะม่วง สับปะรด",
+          "gloss": "Tropical fruit examples.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 125,
+          "thai": "ภาพที่ 7.21 ต้นกำเนิด และความหลากหลายของผักและผลไม้ของโลก",
+          "gloss": "Origins and diversity of vegetables and fruit.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 131,
+          "thai": "โดยเฉพาะในทวีปเอเชียที่มีการผลิตประมาณ 1 ใน 3 ของโลก",
+          "gloss": "Asia produces about one third of the world's [vegetables and fruit].",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0043": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "วันที่ 8 กันยายน ค.ศ. 2012 หลังการประชุมผู้นำเขตเศรษฐกิจเอเปกครั้งที่ 20 ณ เมืองวลาดิวอสตอก",
+          "gloss": "8 September 2012 after the 20th APEC Leaders' meeting in Vladivostok.",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "คำนิยามของความมั่นคงทางอาหารที่ ... ประชุมอาหารโลก ที่กรุงโรม ประเทศอิตาลี เมื่อ ค.ศ.1996",
+          "gloss": "FAO food security definition from the 1996 World Food Summit, Rome.",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "1996 WFS definition and Thai National Food Committee Act B.E. 2551 are correctly dated; FAO later added 'social' access (2001).",
+      "status": "screened_only"
+    },
+    "HUM-04-p0046": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "By 2030, nine out of 10 of the major crops will experience reduced or stagnant growth rates",
+          "gloss": "Infographic: nine of ten major crops will see reduced or stagnant growth by 2030.",
+          "concept_id": "G000052"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "MAIZE 12% RICE 23% WHEAT 13% OTHER CROPS 8% growth rate decrease; price increase 90% 89% 75% 83%",
+          "gloss": "Figure values.",
+          "concept_id": "G000052"
+        },
+        {
+          "ocr_line": 41,
+          "thai": "การขยายตัวของเขตทะเลทรายคือการที่บริเวณแห้งแล้งแบบทะเลทรายแผ่ขยายอาณาเขตเข้าไปในพื้นที่ซึ่งไม่เคยเป็นทะเลทรายมาก่อน",
+          "gloss": "Royal Society definition of desertification.",
+          "concept_id": "G000021"
+        }
+      ],
+      "note": "Fig 7.29 infographic statistics (2030 growth-rate decreases and price increases) are from a secondary source and could not be traced in the time available; not flagged.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0047": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "ในขณะที่ประเทศพัฒนามากกว่า (global north) ต้องการน้ำมันเชื้อเพลิงสำหรับยานพาหนะ ประเทศพัฒนาน้อยกว่า (global south) ต้องการอาหารสำหรับประชาชน",
+          "gloss": "Global north wants vehicle fuel, global south wants food.",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "ภาพที่ 7.30 อ้อย ปาล์มน้ำมัน และมันสำปะหลัง เป็นพืชที่สามารถนำไปแปรรูปเพื่อผลิตเชื้อเพลิงชีวภาพได้",
+          "gloss": "Sugarcane, oil palm, cassava can make biofuel.",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-04-p0048": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ภาพที่ 7.32 เกษตรกรเลโซโทเก็บเกี่ยวข้าวโพดที่ได้รับผลกระทบจากภัยแล้ง ค.ศ. 2019",
+          "gloss": "Lesotho farmer harvesting drought-hit maize, 2019.",
+          "concept_id": "G000052"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "ภาพที่ 7.33 เกษตรกรจีนในมณฑลเจียงซีเก็บเกี่ยวข้าวเจ้าในนาที่มีน้ำท่วมขัง ค.ศ. 2016",
+          "gloss": "Chinese farmer in Jiangxi harvesting flooded rice, 2016.",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-04-p0049": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ในเดือนเมษายน ค.ศ. 2020 ฝูงตักแตนจำนวนมหาศาลเข้าทำลายไร่ข้าวโพดในภูมิภาคแอฟริกาตะวันออก",
+          "gloss": "Locust swarms destroyed maize in East Africa in April 2020.",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 10,
+          "thai": "ประเทศเอธิโอเปียอาจสูญเสียพืชอาหารคิดเป็นมูลค่ามากกว่า 1,000 ล้านเหรียญสหรัฐ",
+          "gloss": "Ethiopia may lose over USD 1 billion in food crops.",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "Ethiopia staple-crop bar in Fig 7.35 is about 1,050 million USD, consistent with the text; World Bank put the regional projection at USD 8.5 billion (search result), not independently confirmed for Ethiopia.",
+      "status": "screened_only"
+    },
+    "HUM-04-p0050": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "อฟลาทอกซิน ซึ่งเป็นสารก่อมะเร็งที่ตับและอวัยวะอื่น ๆ",
+          "gloss": "Aflatoxin is a carcinogen of the liver and other organs.",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 17,
+          "thai": "ประเทศไทยกำหนดให้มีการปนเปื้อนของอฟลาทอกซินได้ไม่เกิน 20 ไมโครกรัมต่ออาหาร 1 กิโลกรัม หรือ 20 พีพีบี ตามประกาศกระทรวงสาธารณสุข ฉบับที่ 98 พ.ศ. 2529",
+          "gloss": "Thai limit 20 ug/kg per MoPH Notification No. 98 B.E. 2529.",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "Codex ... ถั่วลิสงที่ต้องนำไปผ่านกระบวนการต่อไป ได้ไม่เกิน 15 พีพีบี",
+          "gloss": "Codex limit 15 ppb for peanuts for further processing.",
+          "concept_id": null
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-04-p0051": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "FAO รายงานว่า ความหลากหลายทางชีวภาพในดิน ป่าไม้ ทุ่งหญ้า แนวปะการัง ... กำลังถูกบั่นทอนลงอย่างต่อเนื่อง",
+          "gloss": "FAO reports biodiversity for food is declining.",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 37,
+          "thai": "ภาพที่ 7.37 ป้ายโฆษณาชี้ความสำคัญของผึ้ง ... ในซูเปอร์มาร์เก็ตแห่งหนึ่งของสหราชอาณาจักร",
+          "gloss": "Bee-importance sign in a UK supermarket.",
+          "concept_id": null
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    }
+  }
+}

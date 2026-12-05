@@ -21,13 +21,27 @@ deterministic screening), the Tesseract text and scan crops. Output is one JSON 
    Otherwise use credible sources (agencies, UN/IPCC/USGS/NOAA/NASA, peer-reviewed literature,
    standard references). Each evidence item: `title`, `url`, `locator`, `support`.
 5. **Scan-check** the passage of every register claim on the scan (crop tool) and copy `original_thai`
-   exactly as printed (keep printed misspellings; note OCR errors in `ocr_note`).
+   exactly as printed (keep printed misspellings; note OCR errors in `ocr_note`). For a table row or
+   figure label, join the printed cells with single spaces; never add characters that are not printed
+   (no `|` separators).
 6. **Register row** for each flagged claim (after research; verdict may turn out `supported`):
    `claim_id` (`<PAGEID>-c01`, `-c02`, ...), `locator`, `printed_page`, `original_thai`, `english_gloss`,
    `subject` (discipline label), `verdict` (`supported`, `correct`, `qualify`, `update`,
    `correct_and_update`, `unresolved`), `issue_types`, `finding`, `suggested_thai`, `uncertainty`,
    `evidence`, `reference_date`, `qualification`, `concept_id` (existing G-ID or null: null is quarantined
    for ChatGPT Ingestion), `concept_rationale`, `ocr_note`, `scan_checked: true`.
+
+## Reader rules (from review of batches C01-C04)
+
+- Every register claim except `unresolved` needs at least one evidence URL that you opened or saw in a
+  search result in this session; never cite a URL from memory. A text-vs-figure contradiction cites the
+  figure's original data source.
+- Do not assert country-level values read from a small map unless the crop shows that country clearly.
+- Compare like with like (infant vs under-5 mortality; the data year the book used vs today's series).
+- `original_thai` starts and ends at printed sentence or clause boundaries.
+- When unsure after 1-2 searches, use `unresolved`; it is quarantined, which is cheaper than a wrong correction.
+- Evidence seen only in a search-result snippet, or a source that would not open, supports nothing but `unresolved`.
+- Do not write helper scripts into the workspace; scratch scripts go under the scratch folder.
 
 ## Output shape
 

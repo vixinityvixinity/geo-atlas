@@ -1,0 +1,225 @@
+[
+  {
+    "claim_id": "HUM-01-p0048-c01",
+    "claim_sha256": "e500dc01bc3285f93fcdf1a84d67294ab6331db745191d929934b5dfe0e5c87f",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The Population Bomb was published in 1968 (Sierra Club/Ballantine), as the book's own Figure 1.26 caption on the same page states. 1967 is inconsistent with the caption.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/The_Population_Bomb",
+        "locator": "Lead: 1968 book co-published by Sierra Club and Ballantine",
+        "title": "The Population Bomb (publication details)"
+      },
+      {
+        "url": "https://www.smithsonianmag.com/innovation/book-incited-worldwide-fear-overpopulation-180967499/",
+        "locator": "Article text on 1968 publication",
+        "title": "Smithsonian Magazine: The Book That Incited a Worldwide Fear of Overpopulation"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: date_error. Finding: The Population Bomb was published in 1968 (Sierra Club/Ballantine), as the book's own Figure 1.26 caption on the same page states. 1967 is inconsistent with the caption. Uncertainty: Low. Reference date: 1968. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0048-c02",
+    "claim_sha256": "0e6108eeecf908f1cae3ecc519edd62bb02ee824305bd9ab2616ba1bef4cb2c3",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Mass famine on the predicted scale was largely averted because grain yields rose with Green Revolution varieties, fertiliser and irrigation, while population still grew by billions. Fertility decline helped slow growth but is not the main reason famines did not occur. The same paragraph earlier cites the Green Revolution, so the causal sentence is misleading.",
+    "scientific_sources": [
+      {
+        "url": "https://www.pnas.org/doi/10.1073/pnas.0912953109",
+        "locator": "Introduction and section on yield and food-price effects",
+        "title": "Pingali (2012) Green Revolution: Impacts, limits, and the path ahead, PNAS 109(31)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified_causation. Finding: Mass famine on the predicted scale was largely averted because grain yields rose with Green Revolution varieties, fertiliser and irrigation, while population still grew by billions. Fertility decline helped slow growth but is not the main reason famines did not occur. The same paragraph earlier cites the Green Revolution, so the causal sentence is misleading. Uncertainty: Moderate: attribution is a matter of degree. Reference date: 2012. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0048-c03",
+    "claim_sha256": "c109462d0454c31b95c402d8690c83b5e572959b9b34dc79f7d8e1311ee30dfa",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "World population when The Population Bomb appeared (1968) was about 3.5 billion; 4.5 billion was reached around 1980-81.",
+    "scientific_sources": [
+      {
+        "url": "https://biotech.law.lsu.edu/blog/Ehrlich-Population-Bomb-Ch1.pdf",
+        "locator": "Chapter 1 opening",
+        "title": "Ehrlich, The Population Bomb, ch.1 (reprint)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/The_Population_Bomb",
+        "locator": "Background",
+        "title": "The Population Bomb"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numeric_error. Finding: World population when The Population Bomb appeared (1968) was about 3.5 billion; 4.5 billion was reached around 1980-81. Uncertainty: Low; unless the author means the early 1980s. Reference date: 1968. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0048-c04",
+    "claim_sha256": "5ebd1d55478a7bc88004ab86d14c33fc34f0c2a73a6387418b340d0d173c6a89",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Same as earlier finding: true but understated; UN marked 8 billion on 15 Nov 2022.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/development/desa/pd/node/4259",
+        "locator": "Event page, milestone statement",
+        "title": "UN DESA: Day of Eight Billion, 15 November 2022"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: outdated_framing. Finding: Same as earlier finding: true but understated; UN marked 8 billion on 15 Nov 2022. Uncertainty: Low. Reference date: 2022. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0049-c01",
+    "claim_sha256": "3022d2ec53de4615bd49d2a3ef2b5221f33387ec823bd14f3d3fb194c4cad2de",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 1972 date is right. The book was written by an MIT systems-dynamics team (Meadows, Meadows, Randers, Behrens) commissioned by the Club of Rome; the Club itself (industrialists, scientists, officials) was the sponsor. The sentence blurs sponsor and authors, and the cover on the page lists the four authors.",
+    "scientific_sources": [
+      {
+        "url": "https://www.clubofrome.org/publication/the-limits-to-growth/",
+        "locator": "Publication page description",
+        "title": "Club of Rome: The Limits to Growth"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: attribution. Finding: The 1972 date is right. The book was written by an MIT systems-dynamics team (Meadows, Meadows, Randers, Behrens) commissioned by the Club of Rome; the Club itself (industrialists, scientists, officials) was the sponsor. The sentence blurs sponsor and authors, and the cover on the page lists the four authors. Uncertainty: Low; the count of countries was not verified. Reference date: 1972. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0050-c01",
+    "claim_sha256": "5f564a2f1773cd556e53d1d9866d39ca9b7ce5e7b1b0d0f34e5a680936bb228e",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "IBGE Census 2022: Brazil has about 1.69 million Indigenous people (0.83%); 44.5% live in the North region and only about 7.3% in the Southeast, which is the most developed, not under-used, region. The figure 92% as printed cannot describe Indigenous people; it is probably the share of all Brazilians living near the coast/southeast or another statistic misattributed.",
+    "scientific_sources": [
+      {
+        "url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/42290-censo-2022-equipe-tecnica-divulga-principais-caracteristicas-dos-indigenas-e-seus-domicilios-na-casa-brasil-ibge",
+        "locator": "Regional shares: North 44.48%, Southeast 7.28%",
+        "title": "IBGE Censo 2022: povos indigenas (regional distribution)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error. Finding: IBGE Census 2022: Brazil has about 1.69 million Indigenous people (0.83%); 44.5% live in the North region and only about 7.3% in the Southeast, which is the most developed, not under-used, region. The figure 92% as printed cannot describe Indigenous people; it is probably the share of all Brazilians living near the coast/southeast or another statistic misattributed. Uncertainty: The intended source statistic is not identified. Reference date: 2022. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0056-c01",
+    "claim_sha256": "2bf9c2e9004d0db6e46a5b9c09219d4cd1441299839ce1d2e1a6aa6d2d234b2a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Per the OECD-DIOC chart (reused evidence), the reference line shows the percentage with high educational attainment among non-migrant Moroccans aged 25-34, not the share of the population who did not migrate.",
+    "scientific_sources": [
+      {
+        "url": "https://cadmus.eui.eu/bitstreams/9a30d350-1c6e-5091-8ecf-e6250de92a53/download#page=6",
+        "locator": "Printed p. 5, Moroccan migrants aged 25–34",
+        "title": "Françoise De Bel-Air, Migration Profile: Morocco"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: figure_description_mismatch. Finding: Per the OECD-DIOC chart (reused evidence), the reference line shows the percentage with high educational attainment among non-migrant Moroccans aged 25-34, not the share of the population who did not migrate. Uncertainty: Figure 1.35 is on the next page and was not re-read here; relies on the earlier audit. Reference date: 2010-2011. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0060-c01",
+    "claim_sha256": "11ff3a3c2ffd1a6dea883efacbc88a272ac2ed51183f936bd67352f6ec2d19d2",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Fig 1.41 shows regional values (1950 to 2020): Africa 19 to 20, Asia 22 to 32, Europe 29 to 43, Oceania 28 to 33, N. America 30 to 39, Latin America 20 to 31. No region goes 25 to 33 and the figure gives no world value. UN WPP 2019 puts the world median age near 31 in 2020 (about 24 in 1950). Africa rose by only about 1 year.",
+    "scientific_sources": [
+      {
+        "url": "https://imf.org/-/media/Files/Publications/Fandd/Article/2020/March/infographic-global-population-trends-picture.ashx",
+        "locator": "World median age 31, projected 36 by 2050",
+        "title": "UN DESA World Population Prospects 2019 (infographic/IMF F&D)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numeric_mismatch_with_figure. Finding: Fig 1.41 shows regional values (1950 to 2020): Africa 19 to 20, Asia 22 to 32, Europe 29 to 43, Oceania 28 to 33, N. America 30 to 39, Latin America 20 to 31. No region goes 25 to 33 and the figure gives no world value. UN WPP 2019 puts the world median age near 31 in 2020 (about 24 in 1950). Africa rose by only about 1 year. Uncertainty: The 1950 world value (about 24) is from memory of UN WPP series, not directly retrieved. Reference date: 2020. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0060-c02",
+    "claim_sha256": "0ff9d4f1f58414bcb230d7dcb3fe94108b53bb2a82ee046328b113034ae3bf08",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "UN WPP 2019 gives a world TFR of about 2.5, so Africa at 4.4 is about 1.8 times, not exactly twice. The figure's own wording (copied from Statista) is also approximate.",
+    "scientific_sources": [
+      {
+        "url": "https://population.un.org/wpp/assets/Files/WPP2019_Highlights.pdf",
+        "locator": "Key findings: fertility (global TFR 2.5 in 2019; sub-Saharan Africa about 4.6)",
+        "title": "UN WPP 2019 Wallchart"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: approximation. Finding: UN WPP 2019 gives a world TFR of about 2.5, so Africa at 4.4 is about 1.8 times, not exactly twice. The figure's own wording (copied from Statista) is also approximate. Uncertainty: Africa 4.4 not retrieved directly; low impact. Reference date: 2020. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0060-c03",
+    "claim_sha256": "6c0e58f44c6653540f1915dc18940c3e79b7e378ea1ccf42f7838cae57970252",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Same as earlier finding: Thailand crossed the 20% (60+) threshold around 2023, and DOP registered data show 20.83% in 2024.",
+    "scientific_sources": [
+      {
+        "url": "https://thailand.unfpa.org/en/NTA-Global-BKK-2025-English",
+        "locator": "Thai ageing transition",
+        "title": "NESDC/UNFPA Thailand, NTA seminar release"
+      },
+      {
+        "url": "https://www.dop.go.th/download/statistics/th1793240761-2616_0.pdf#page=6",
+        "locator": "Director-General’s note",
+        "title": "Thailand Department of Older Persons, Situation of the Thai older persons"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: outdated_projection. Finding: Same as earlier finding: Thailand crossed the 20% (60+) threshold around 2023, and DOP registered data show 20.83% in 2024. Uncertainty: Low. Reference date: 2023. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0073-c01",
+    "claim_sha256": "ec28ae09b7f603580b398a4075557ee62752ab49f11ea0f2e43633479ef88704",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The tripartite and five-fold racial typologies are historical (18th-20th century) schemes. Modern biological anthropology and genetics reject discrete biological races: human variation is clinal and mostly within-population, and professional bodies (AABA 2019, AAA 1998) state that race is not an accurate representation of biological variation, although it is a social reality. 'Negroid' and 'Mongoloid' are also considered outdated and offensive terms. The passage should be framed as a historical classification, not current anthropological consensus.",
+    "scientific_sources": [
+      {
+        "url": "https://bioanth.org/about/aaba-statement-on-race-racism/",
+        "locator": "Statement text",
+        "title": "AABA Statement on Race & Racism (2019)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: obsolete_classification. Finding: The tripartite and five-fold racial typologies are historical (18th-20th century) schemes. Modern biological anthropology and genetics reject discrete biological races: human variation is clinal and mostly within-population, and professional bodies (AABA 2019, AAA 1998) state that race is not an accurate representation of biological variation, although it is a social reality. 'Negroid' and 'Mongoloid' are also considered outdated and offensive terms. The passage should be framed as a historical classification, not current anthropological consensus. Uncertainty: Low on the scientific position. Reference date: 2019. Qualification: Keep as history of classification. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0073-c02",
+    "claim_sha256": "335e67f011410aa317bb294cd695e242b9a2b4a1a4ffa8467711497ccdf11a68",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The Nordic/Alpine/Mediterranean/Baltic scheme descends from early-20th-century racial typology (Ripley, Coon) and is not used in current anthropology or genetics; the groupings also mix language, nationality and region (e.g. Baltic described by countries such as Russia, Bulgaria and Czechia; Turanian including Israel, Iraq, Iran). 'Hamitic' is an obsolete label (see earlier finding on Afro-Asiatic).",
+    "scientific_sources": [
+      {
+        "url": "https://bioanth.org/about/aaba-statement-on-race-racism/",
+        "locator": "Statement text",
+        "title": "AABA Statement on Race & Racism (2019)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: obsolete_classification. Finding: The Nordic/Alpine/Mediterranean/Baltic scheme descends from early-20th-century racial typology (Ripley, Coon) and is not used in current anthropology or genetics; the groupings also mix language, nationality and region (e.g. Baltic described by countries such as Russia, Bulgaria and Czechia; Turanian including Israel, Iraq, Iran). 'Hamitic' is an obsolete label (see earlier finding on Afro-Asiatic). Uncertainty: Low. Reference date: 2019. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0074-c01",
+    "claim_sha256": "34398d0e857e6a51dd3fc40edf2d8107c987428c97db0265ca9c7be2514b1a75",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The Maya and Aztec (Mexica) are Mesoamerican peoples of Mexico and Central America (North American continent), not South America. Also, the comparative claim is ambiguous: if Mexico and Central America count as North America, North America has more Indigenous people (Mexico alone has over 20 million self-identified), so the statement holds only if 'North America' means the US and Canada.",
+    "scientific_sources": [
+      {
+        "url": "https://www.britannica.com/topic/Mesoamerican-civilization",
+        "locator": "Introduction (extent of Mesoamerica: central Mexico to Central America; Maya and Aztec)",
+        "title": "Encyclopaedia Britannica, Mesoamerican civilization"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: geographic_error. Finding: The Maya and Aztec (Mexica) are Mesoamerican peoples of Mexico and Central America (North American continent), not South America. Also, the comparative claim is ambiguous: if Mexico and Central America count as North America, North America has more Indigenous people (Mexico alone has over 20 million self-identified), so the statement holds only if 'North America' means the US and Canada. Uncertainty: Counts depend on definitions; the comparative statement is not settled here. Reference date: 2020. Original textbook statement kept separately in the claim record."
+  }
+]

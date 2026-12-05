@@ -1,0 +1,303 @@
+{
+  "title": "Claude Fact Audit register, batch C11",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C11",
+    "reader_output_sha256": "154ee8b11548c45a27ec0926b2b96404b7aa02f031aea17f36ece48d0ccf91c7",
+    "pages": [
+      "HUM-03-p0049",
+      "HUM-03-p0050",
+      "HUM-03-p0053",
+      "HUM-03-p0055",
+      "HUM-03-p0056",
+      "HUM-03-p0057",
+      "HUM-03-p0058",
+      "HUM-03-p0059",
+      "HUM-03-p0060",
+      "HUM-03-p0061",
+      "HUM-03-p0062",
+      "HUM-03-p0063",
+      "HUM-03-p0064",
+      "HUM-03-p0065",
+      "HUM-03-p0066",
+      "HUM-03-p0067",
+      "HUM-03-p0071",
+      "HUM-03-p0072",
+      "HUM-03-p0073",
+      "HUM-03-p0074",
+      "HUM-03-p0075",
+      "HUM-03-p0076",
+      "HUM-03-p0077",
+      "HUM-03-p0078",
+      "HUM-03-p0079",
+      "HUM-03-p0080"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-03-p0055-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0055",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 55,
+      "printed_page": "233",
+      "locator": "p.233 (PDF p.55), opening paragraph",
+      "scan_path": "batch/300dpi/HUM-03-p0055/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การท่องเที่ยวเป็นอุตสาหกรรมที่เจริญเติบโตเร็วที่สุดในโลก จัดเป็นธุรกิจภาคบริการประเภทหนึ่งที่ทำรายได้สูงสุดให้กับประเทศต่าง ๆ ทั่วโลก",
+      "english_gloss": "Tourism is the world's fastest-growing industry and the service business earning the most for countries worldwide.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplified",
+        "unsourced_superlative"
+      ],
+      "ocr_note": "",
+      "finding": "Unqualified superlatives with no date or metric; plausibly true only for certain years or countries. Not resolved with 1-2 searches.",
+      "suggested_thai": "",
+      "uncertainty": "Superlative depends on period and metric (arrivals, receipts, employment).",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0057-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0057",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 57,
+      "printed_page": "235",
+      "locator": "p.235 (PDF p.57), section 1.2",
+      "scan_path": "batch/300dpi/HUM-03-p0057/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยจะต้องไปพักค้างคืนอย่างน้อย 1 คืน หรืออยู่มากกว่า 24 ชั่วโมง",
+      "english_gloss": "The tourist must stay at least one night or more than 24 hours.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "UN Tourism defines a tourist (overnight visitor) by an overnight stay in the trip; a visitor is a same-day visitor (excursionist) otherwise. The 'more than 24 hours' alternative is not part of the standard definition and is not equivalent (a trip can span two nights in under 24 hours, or 24+ hours without an overnight).",
+      "suggested_thai": "โดยจะต้องมีการพักค้างคืนอย่างน้อย 1 คืน",
+      "uncertainty": "Low; the book may be paraphrasing an older textbook definition.",
+      "evidence": [
+        {
+          "title": "UN Tourism: Glossary of tourism terms",
+          "url": "https://www.untourism.int/glossary-tourism-terms",
+          "locator": "entry 'Visitor': tourist (overnight visitor) if trip includes an overnight stay, otherwise same-day visitor (excursionist)",
+          "support": "Defines tourist vs excursionist by overnight stay only."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0058-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0058",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 58,
+      "printed_page": "236",
+      "locator": "p.236 (PDF p.58), excursionist paragraph",
+      "scan_path": "batch/300dpi/HUM-03-p0058/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "นอกจากนี้ ยังมีนักทัศนาจร (excursionist) ซึ่งหมายถึง ผู้เยี่ยมเยือนที่มาเยือนแหล่งท่องเที่ยวนั้น ๆ เป็นการชั่วคราว ไม่พักค้างคืนหรืออยู่อาศัยน้อยกว่า 24 ชั่วโมง",
+      "english_gloss": "An excursionist is a temporary visitor who does not stay overnight or stays under 24 hours.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "OCR printed 'เยียมเยือน' variants; scan reads 'เยี่ยมเยือน'.",
+      "finding": "Same-day visitor (excursionist) is defined by no overnight stay, not by a 24-hour threshold; the 24-hour wording conflicts with the tourist definition on p.235 for stays of over 24 h without a night or two nights under 24 h.",
+      "suggested_thai": "ผู้เยี่ยมเยือนที่ไม่พักค้างคืน (เดินทางไปกลับภายในวันเดียว)",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "UN Tourism: Glossary of tourism terms",
+          "url": "https://www.untourism.int/glossary-tourism-terms",
+          "locator": "entry 'Visitor': tourist (overnight visitor) if trip includes an overnight stay, otherwise same-day visitor (excursionist)",
+          "support": "Defines tourist vs excursionist by overnight stay only."
+        }
+      ],
+      "reused_from": "HUM-03-p0057-c01"
+    },
+    {
+      "claim_id": "HUM-03-p0062-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0062",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 62,
+      "printed_page": "240",
+      "locator": "p.240 (PDF p.62), Pattaya case study",
+      "scan_path": "batch/300dpi/HUM-03-p0062/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ต่อมา ในช่วงต้น ทศวรรษ 1960 มีการขยายถนนจากกรุงเทพมหานครเข้าสู่เมืองพัทยาโดยตรง (ถนนสุขุมวิท) ซึ่งเป็นช่วงเวลาเดียวกับที่ทหารอเมริกันเข้ามาตั้งฐานทัพอากาศและฐานทัพเรือบริเวณพัทยาใต้ ในช่วงที่มีสงครามเวียดนาม",
+      "english_gloss": "In the early 1960s the road to Pattaya was extended, when American troops established air and naval bases at South Pattaya during the Vietnam War.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possible_inaccuracy"
+      ],
+      "ocr_note": "",
+      "finding": "Search results disagree on dates (first US R&R visits 1959; U-Tapao operations 1964-67) and place the bases at U-Tapao/Sattahip, away from South Pattaya itself. Could not resolve with 1-2 searches.",
+      "suggested_thai": "",
+      "uncertainty": "Dates and base locations conflict across sources.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0065-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0065",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 65,
+      "printed_page": "243",
+      "locator": "p.243 (PDF p.65), text under Table 6.1",
+      "scan_path": "batch/300dpi/HUM-03-p0065/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ตามมาด้วยภูมิภาคเอเชียและแปซิฟิก (ร้อยละ 25.6) ภูมิภาคอเมริกา (ร้อยละ 16.8) ภูมิภาคแอฟริกา (ร้อยละ 3.2) และภูมิภาคตะวันออกกลาง (ร้อยละ 2.9) ตามลำดับ (UNWTO, 2019)",
+      "english_gloss": "Followed by Asia-Pacific 25.6%, Americas 16.8%, Africa 3.2% and Middle East 2.9%.",
+      "verdict": "correct",
+      "issue_types": [
+        "text_figure_mismatch"
+      ],
+      "ocr_note": "OCR garbled 'UNWTO' as 'UNพT0'.",
+      "finding": "In the printed Table 6.1 (2018*) the shares are Africa 49.0 million = 3.5% and Middle East 45.5 million = 3.2%; 2.9% (40.6 million) is 'Origin not specified'. The text shifts the values: Africa 3.2 and Middle East 2.9 do not match the table (also 'ตามลำดับ' ranking Africa above Middle East is right only with 3.5 and 3.2). Europe 48.0, Asia-Pacific 25.6, Americas 16.8 match.",
+      "suggested_thai": "ภูมิภาคแอฟริกา (ร้อยละ 3.5) และภูมิภาคตะวันออกกลาง (ร้อยละ 3.2)",
+      "uncertainty": "Check made against the book's own table crop (45.5/1,401 = 3.2%; 49.0/1,401 = 3.5%); the UNWTO publication page was opened but its full table could not be fetched.",
+      "evidence": [
+        {
+          "title": "UNWTO International Tourism Highlights, 2019 Edition (source of Table 6.1)",
+          "url": "https://www.untourism.int/publication/international-tourism-highlights-2019-edition",
+          "locator": "Table: International tourist arrivals by region of origin, 2018",
+          "support": "Figure's original data source; the page lists the 2019 edition containing the table. Values read from the printed table crop."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0066-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0066",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 66,
+      "printed_page": "244",
+      "locator": "p.244 (PDF p.66), rail paragraph",
+      "scan_path": "batch/300dpi/HUM-03-p0066/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ปัจจุบันทวีปเอเซียโดยเฉพาะภูมิภาคเอเชียตะวันออกเฉียงใต้ มีโครงการรถไฟความเร็วสูงจากจีนเข้ามาในประเทศภาคพื้นทวีปของกลุ่มประชาคมอาเซียน เช่น พม่า ลาว และเวียดนาม เพื่อเพิ่มประสิทธิภาพของการขนส่งระบบราง อย่างไรก็ตามโครงการดังกล่าวยังอยู่ระหว่างการดำเนินการ",
+      "english_gloss": "China-linked high-speed rail projects in mainland ASEAN, e.g. Myanmar, Laos and Vietnam, are still in progress.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "OCR 'เอเซีย' is printed that way.",
+      "finding": "The China-Laos Railway (Kunming-Vientiane) opened for service on 3 December 2021 (designed passenger speed 160 km/h), so Laos is no longer only a project; Myanmar and Vietnam links are not operating. Presented as current ('ปัจจุบัน') with 'still in progress'.",
+      "suggested_thai": "ทางรถไฟจีน-ลาว (คุนหมิง-เวียงจันทน์) เปิดให้บริการแล้วตั้งแต่ ธ.ค. ค.ศ. 2021 ส่วนโครงการในพม่าและเวียดนามยังอยู่ระหว่างการดำเนินการ",
+      "uncertainty": "Status of other national projects not checked; Laos line is high-speed-class (160 km/h), not 300 km/h.",
+      "evidence": [
+        {
+          "title": "Boten-Vientiane railway (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Boten%E2%80%93Vientiane_railway",
+          "locator": "search result summary: operating speed 160 km/h passenger",
+          "support": "Line operating, 160 km/h passenger speed."
+        },
+        {
+          "title": "Railway Gazette: Freight-only launch for Laos-China rail link",
+          "url": "https://railwaygazette.com/infrastructure/freight-only-launch-for-laos-china-rail-link/60466.article",
+          "locator": "search result summary: formally opened 3 December 2021",
+          "support": "Opening date 3 Dec 2021."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0067-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0067",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 67,
+      "printed_page": "245",
+      "locator": "p.245 (PDF p.67), Knowledge box",
+      "scan_path": "batch/300dpi/HUM-03-p0067/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เรือสำราญที่ใหญ่ที่สุดในโลกคือ MS Allure of the Seas ดำเนินธุรกิจโดย Royal Caribbean Cruises โดยมีน้ำหนักรวมถึง 122,000 ตัน และจุผู้โดยสารได้มากกว่า 5,400 คน (Ship-technology, 2013)",
+      "english_gloss": "The world's largest cruise ship is MS Allure of the Seas, operated by Royal Caribbean, 122,000 tons, over 5,400 passengers.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "OCR 'Ms'; scan prints 'MS'.",
+      "finding": "Allure of the Seas (225,282 GT) was largest as of 2013 but has since been surpassed: Icon of the Seas (2024, 248,663 GT) and sister Star of the Seas now hold the title. Stated in present tense. The '122,000 tons' figure was not verified (Allure's gross tonnage is 225,282 GT).",
+      "suggested_thai": "ใน ค.ศ. 2013 เรือสำราญที่ใหญ่ที่สุดในโลกคือ MS Allure of the Seas (ปัจจุบันคือ Icon of the Seas)",
+      "uncertainty": "Tonnage measure (displacement vs gross tonnage) unclear for 122,000.",
+      "evidence": [
+        {
+          "title": "Icon of the Seas (Wikipedia)",
+          "url": "https://en.wikipedia.com/wiki/Icon_of_the_Seas",
+          "locator": "search result summary: 248,663 GT, largest cruise ship from 2024",
+          "support": "Supersedes Allure."
+        },
+        {
+          "title": "List of largest cruise ships (Wikipedia)",
+          "url": "https://wikipedia.com/wiki/List_of_largest_cruise_ships",
+          "locator": "search result: Allure of the Seas 225,282 GT",
+          "support": "Allure gross tonnage."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0071-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0071",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 71,
+      "printed_page": "249",
+      "locator": "p.249 (PDF p.71), text above Table 6.3",
+      "scan_path": "batch/300dpi/HUM-03-p0071/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ซึ่งใน ค.ศ. 2013 เป็นครั้งแรกที่ประเทศไทยติด 10 ลำดับแรกของประเทศยอดนิยมของโลก (26.5 ล้านคน)",
+      "english_gloss": "In 2013 Thailand entered the world's top 10 destinations for the first time (26.5 million).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverified_ranking"
+      ],
+      "ocr_note": "",
+      "finding": "Table 6.3 lists UK 31.2 million for 2013 above Thailand 26.5, and the table's ranking column is for 2018 only; the 'first time in the top 10 in 2013' claim and the Turkey 2016 value (28.5) could not be checked because the UNWTO PDF could not be fetched.",
+      "suggested_thai": "",
+      "uncertainty": "UNWTO Highlights table not retrievable this session.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0076-c01",
+      "subject": "Geology / geotourism",
+      "page_id": "HUM-03-p0076",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 76,
+      "printed_page": "254",
+      "locator": "p.254 (PDF p.76), match-the-picture options with Fig 6.10 caption 1",
+      "scan_path": "batch/300dpi/HUM-03-p0076/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ช. ฟอสซิลสัตว์ทะเลยุคดึกดำบรรพ์",
+      "english_gloss": "Option g: marine animal fossils of the ancient era (matched to photo 1, Susan Hoi Laem Pho, Krabi).",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "OCR 'ดึกดำบรรพ์' printed as 'ดึกดำบรรพ์'.",
+      "finding": "Susan Hoi (Laem Pho, Krabi) is a bed of freshwater snail fossils, evidence of a former large freshwater body, not marine animals. The stromatolite option (h) is separate.",
+      "suggested_thai": "ช. ฟอสซิลหอยน้ำจืด (สุสานหอย)",
+      "uncertainty": "Assumes photo 1 is the intended match; age figures differ across sources.",
+      "evidence": [
+        {
+          "title": "ONEP Learning #31 สุสานหอย กระบี่",
+          "url": "https://www.onep.go.th/?p=112282",
+          "locator": "search result summary: ฟอสซิลหอยน้ำจืด ... เคยเป็นแหล่งน้ำจืดขนาดใหญ่",
+          "support": "Identifies the fossils as freshwater snails."
+        }
+      ]
+    }
+  ]
+}

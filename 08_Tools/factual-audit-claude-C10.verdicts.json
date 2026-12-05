@@ -1,0 +1,60 @@
+[
+  {
+    "claim_id": "HUM-03-p0028-c01",
+    "claim_sha256": "20921cd66b8e29104f9b4e57fc931342e2a83a878acff54e67fbf3fb7222cd50",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Burgess's concentric zone model is conventionally dated 1925 (Park, Burgess and McKenzie, The City, chapter 'The Growth of the City'). The book's own Figure 5.9 caption on the next page says 'Burgess' 1925', so the text (1924) and figure (1925) disagree. Burgess did present the idea in the mid-1920s, but the standard citation date is 1925.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.com/wiki/Burgess_model",
+        "locator": "References: Park & Burgess (1925), The City, University of Chicago Press, pp. 47-62",
+        "title": "Concentric zone model (Wikipedia)"
+      },
+      {
+        "url": "https://transportgeography.org/contents/chapter8/urban-land-use-transportation/burgess-land-use/",
+        "locator": "Page appeared in search results; dates the model to 1925",
+        "title": "The Burgess Urban Land Use Model (Transport Geography)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: date_inconsistency. Finding: Burgess's concentric zone model is conventionally dated 1925 (Park, Burgess and McKenzie, The City, chapter 'The Growth of the City'). The book's own Figure 5.9 caption on the next page says 'Burgess' 1925', so the text (1924) and figure (1925) disagree. Burgess did present the idea in the mid-1920s, but the standard citation date is 1925. Uncertainty: 1924 may reflect when the idea was first presented; I did not verify the presentation date. Reference date: 1925. Qualification: Standard citation year is 1925; text vs Figure 5.9 caption mismatch. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0044-c01",
+    "claim_sha256": "01788dc637831e9b45013c9d73220f5512f0161fd553b0e41a1fdc1d2b8c9485",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The world urban share passed 50% around 2007-2008 and the UN estimates 55% in 2018; the UN's 2018 projection for 2050 is 68%, lower than the 75% quoted here (an older projection). The 'now almost 50%' is a superseded value presented as current.",
+    "scientific_sources": [
+      {
+        "url": "https://population.un.org/WUP/PUBLICATIONS/Files/WUP2018-PressRelease.pdf",
+        "locator": "Search result: 55% urban in 2018, 68% by 2050",
+        "title": "WUP2018 Press Release (UN DESA)"
+      },
+      {
+        "url": "https://digitallibrary.un.org/record/3828520/files/WUP2018-Highlights.pdf",
+        "locator": "Search result summary: about 30% urban in 1950",
+        "title": "WUP2018 Highlights"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated_projection. Finding: The world urban share passed 50% around 2007-2008 and the UN estimates 55% in 2018; the UN's 2018 projection for 2050 is 68%, lower than the 75% quoted here (an older projection). The 'now almost 50%' is a superseded value presented as current. Uncertainty: Later UN revisions (e.g. WUP 2025) may differ; the 2018 revision was the one checked. Reference date: 2018. Qualification: Book figure was from c.2012 source (Cambers and Sibley). Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0048-c01",
+    "claim_sha256": "8555758fc02f07a3dee10201cd7e9043800c4f5c40e710b9c6db8ad96832cfab",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Census counts were 620,961 in 2010 and 585,708 in 2020, so 650,000 (roughly the 2000-2006 level) is outdated as a current figure; the 2025 estimate is about 570,000. Baltimore remains Maryland's largest city.",
+    "scientific_sources": [
+      {
+        "url": "https://www.census.gov/quickfacts/baltimorecitycountymaryland",
+        "locator": "Search result: 2020 census 585,708; 2010 620,961",
+        "title": "QuickFacts: Baltimore city, Maryland (US Census Bureau)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated_statistic. Finding: Census counts were 620,961 in 2010 and 585,708 in 2020, so 650,000 (roughly the 2000-2006 level) is outdated as a current figure; the 2025 estimate is about 570,000. Baltimore remains Maryland's largest city. Uncertainty: Value was probably correct for the source's year (c.2000s). Reference date: 2020. Qualification: Use 2020 census value with year. Original textbook statement kept separately in the claim record."
+  }
+]

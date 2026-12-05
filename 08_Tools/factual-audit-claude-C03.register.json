@@ -1,0 +1,446 @@
+{
+  "title": "Claude Fact Audit register, batch C03",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C03",
+    "reader_output_sha256": "561f89bf8d80b5253090d0093d3b3540d6d64d38bcb4aa19d4f179f4f6aa17f7",
+    "pages": [
+      "HUM-01-p0048",
+      "HUM-01-p0049",
+      "HUM-01-p0050",
+      "HUM-01-p0051",
+      "HUM-01-p0053",
+      "HUM-01-p0054",
+      "HUM-01-p0055",
+      "HUM-01-p0056",
+      "HUM-01-p0058",
+      "HUM-01-p0059",
+      "HUM-01-p0060",
+      "HUM-01-p0062",
+      "HUM-01-p0067",
+      "HUM-01-p0068",
+      "HUM-01-p0069",
+      "HUM-01-p0070",
+      "HUM-01-p0071",
+      "HUM-01-p0072",
+      "HUM-01-p0073",
+      "HUM-01-p0074"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-01-p0048-c01",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 48,
+      "printed_page": "30",
+      "locator": "Section 9.3, first sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ผู้ตีพิมพ์ผลงานเกี่ยวกับ “ระเบิดประชากร” ไว้เมื่อ ค.ศ.1967",
+      "english_gloss": "Ehrlich published his work on the population bomb in 1967.",
+      "verdict": "correct",
+      "issue_types": [
+        "date_error"
+      ],
+      "ocr_note": "Quotation marks around ระเบิดประชากร are printed as curly quotes.",
+      "finding": "The Population Bomb was published in 1968 (Sierra Club/Ballantine), as the book's own Figure 1.26 caption on the same page states. 1967 is inconsistent with the caption.",
+      "suggested_thai": "ผู้ตีพิมพ์ผลงานเกี่ยวกับ “ระเบิดประชากร” ไว้เมื่อ ค.ศ. 1968",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "The Population Bomb (publication details)",
+          "url": "https://en.wikipedia.org/wiki/The_Population_Bomb",
+          "locator": "Lead: 1968 book co-published by Sierra Club and Ballantine",
+          "support": "Gives 1968 as publication year."
+        },
+        {
+          "title": "Smithsonian Magazine: The Book That Incited a Worldwide Fear of Overpopulation",
+          "url": "https://www.smithsonianmag.com/innovation/book-incited-worldwide-fear-overpopulation-180967499/",
+          "locator": "Article text on 1968 publication",
+          "support": "Confirms 1968."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0048-c02",
+      "subject": "Demography / food security",
+      "page_id": "HUM-01-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 48,
+      "printed_page": "30",
+      "locator": "Section 9.3, sentence beginning ทั้งนี้",
+      "scan_path": "batch/300dpi/HUM-01-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทุพภิกขภัยที่เออร์ลิคคาดการณ์ไว้กลับไม่เกิดขึ้น เนื่องจากการลดลงของอัตราเกิด",
+      "english_gloss": "The famines Ehrlich predicted did not occur because of the decline in birth rate.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified_causation"
+      ],
+      "ocr_note": "",
+      "finding": "Mass famine on the predicted scale was largely averted because grain yields rose with Green Revolution varieties, fertiliser and irrigation, while population still grew by billions. Fertility decline helped slow growth but is not the main reason famines did not occur. The same paragraph earlier cites the Green Revolution, so the causal sentence is misleading.",
+      "suggested_thai": "ทุพภิกขภัยที่เออร์ลิคคาดการณ์ไว้ไม่เกิดขึ้นในระดับที่คาด ส่วนสำคัญเป็นเพราะการปฏิวัติเขียวทำให้ผลผลิตอาหารเพิ่มขึ้นอย่างมาก ร่วมกับอัตราเกิดที่ลดลงในหลายประเทศ",
+      "uncertainty": "Moderate: attribution is a matter of degree.",
+      "evidence": [
+        {
+          "title": "Pingali (2012) Green Revolution: Impacts, limits, and the path ahead, PNAS 109(31)",
+          "url": "https://www.pnas.org/doi/10.1073/pnas.0912953109",
+          "locator": "Introduction and section on yield and food-price effects",
+          "support": "Documents cereal yield gains that fed a growing population and averted predicted famines."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0048-c03",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 48,
+      "printed_page": "30",
+      "locator": "Section 9.3, end of paragraph",
+      "scan_path": "batch/300dpi/HUM-01-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "(มากกว่าจำนวนพลโลกสมัยเออร์ลิคซึ่งมี 4.5 พันล้านคน)",
+      "english_gloss": "(more than the world population in Ehrlich's time, which was 4.5 billion).",
+      "verdict": "correct",
+      "issue_types": [
+        "numeric_error"
+      ],
+      "ocr_note": "",
+      "finding": "World population when The Population Bomb appeared (1968) was about 3.5 billion; 4.5 billion was reached around 1980-81.",
+      "suggested_thai": "(มากกว่าจำนวนพลโลกสมัยเออร์ลิคซึ่งมีราว 3.5 พันล้านคน)",
+      "uncertainty": "Low; unless the author means the early 1980s.",
+      "evidence": [
+        {
+          "title": "Ehrlich, The Population Bomb, ch.1 (reprint)",
+          "url": "https://biotech.law.lsu.edu/blog/Ehrlich-Population-Bomb-Ch1.pdf",
+          "locator": "Chapter 1 opening",
+          "support": "Gives world population as about 3.5 billion."
+        },
+        {
+          "title": "The Population Bomb",
+          "url": "https://en.wikipedia.org/wiki/The_Population_Bomb",
+          "locator": "Background",
+          "support": "About 3.5 billion in 1968."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0048-c04",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 48,
+      "printed_page": "30",
+      "locator": "Section 9.3, same sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ปัจจุบัน โลกมีประชากรกว่า 7 พันล้านคน",
+      "english_gloss": "The world now has more than 7 billion people.",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated_framing"
+      ],
+      "ocr_note": "",
+      "finding": "Same as earlier finding: true but understated; UN marked 8 billion on 15 Nov 2022.",
+      "suggested_thai": "ปัจจุบัน โลกมีประชากรกว่า 8 พันล้านคน",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "UN DESA: Day of Eight Billion, 15 November 2022",
+          "url": "https://www.un.org/development/desa/pd/node/4259",
+          "locator": "Event page, milestone statement",
+          "support": "UN states world population projected to reach 8 billion on 15 Nov 2022."
+        }
+      ],
+      "reused_from": "HUM-01-p0019-c01"
+    },
+    {
+      "claim_id": "HUM-01-p0049-c01",
+      "subject": "Environmental/population thought",
+      "page_id": "HUM-01-p0049",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 49,
+      "printed_page": "31",
+      "locator": "Section 9.4, first sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0049/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "กลุ่มนักอุตสาหกรรม นักวิทยาศาสตร์ นักเศรษฐศาสตร์และนักรัฐศาสตร์จาก 10 ประเทศได้ร่วมกันตีพิมพ์หนังสือชื่อ The Limits to Growth เมื่อ ค.ศ. 1972",
+      "english_gloss": "A group of industrialists, scientists, economists and political scientists from 10 countries jointly published The Limits to Growth in 1972.",
+      "verdict": "qualify",
+      "issue_types": [
+        "attribution"
+      ],
+      "ocr_note": "",
+      "finding": "The 1972 date is right. The book was written by an MIT systems-dynamics team (Meadows, Meadows, Randers, Behrens) commissioned by the Club of Rome; the Club itself (industrialists, scientists, officials) was the sponsor. The sentence blurs sponsor and authors, and the cover on the page lists the four authors.",
+      "suggested_thai": "ชุมนุมแห่งโรมซึ่งประกอบด้วยนักอุตสาหกรรม นักวิทยาศาสตร์ และนักเศรษฐศาสตร์จากหลายประเทศ ว่าจ้างทีมนักวิจัยของ MIT จัดทำหนังสือ The Limits to Growth เมื่อ ค.ศ. 1972",
+      "uncertainty": "Low; the count of countries was not verified.",
+      "evidence": [
+        {
+          "title": "Club of Rome: The Limits to Growth",
+          "url": "https://www.clubofrome.org/publication/the-limits-to-growth/",
+          "locator": "Publication page description",
+          "support": "Report to the Club of Rome by the MIT team, 1972."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0050-c01",
+      "subject": "Population geography",
+      "page_id": "HUM-01-p0050",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 50,
+      "printed_page": "32",
+      "locator": "Section 10.2.4",
+      "scan_path": "batch/300dpi/HUM-01-p0050/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในประเทศบราซิล ประชากรพื้นเมืองร้อยละ 92 กระจุกตัวอยู่ทางตะวันออกเฉียงใต้ของประเทศ ซึ่งอุดมด้วยทรัพยากรธรรมชาติที่ยังไม่มีการนำมาใช้ประโยชน์มากนัก",
+      "english_gloss": "In Brazil, 92% of the indigenous population is concentrated in the southeast of the country, rich in little-used natural resources.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "IBGE Census 2022: Brazil has about 1.69 million Indigenous people (0.83%); 44.5% live in the North region and only about 7.3% in the Southeast, which is the most developed, not under-used, region. The figure 92% as printed cannot describe Indigenous people; it is probably the share of all Brazilians living near the coast/southeast or another statistic misattributed.",
+      "suggested_thai": "ลบหรือแก้ข้อความ เช่น ประชากรบราซิลส่วนใหญ่กระจุกตัวในแถบชายฝั่งตะวันออกและตะวันออกเฉียงใต้ ขณะที่พื้นที่ภายในและป่าแอมะซอนมีประชากรเบาบาง",
+      "uncertainty": "The intended source statistic is not identified.",
+      "evidence": [
+        {
+          "title": "IBGE Censo 2022: povos indigenas (regional distribution)",
+          "url": "https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/42290-censo-2022-equipe-tecnica-divulga-principais-caracteristicas-dos-indigenas-e-seus-domicilios-na-casa-brasil-ibge",
+          "locator": "Regional shares: North 44.48%, Southeast 7.28%",
+          "support": "Indigenous population concentrated in North, not Southeast."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0056-c01",
+      "subject": "Migration",
+      "page_id": "HUM-01-p0056",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 56,
+      "printed_page": "38",
+      "locator": "Paragraph after Fig 1.33, last sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0056/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เส้นตรงสีดำในภาพดังกล่าวแสดงสัดส่วนประชากรของโมร็อกโกอายุ 25-34 ปีที่ไม่ได้ย้ายถิ่น (ร้อยละ 11)",
+      "english_gloss": "The black line in that figure shows the share of the Moroccan population aged 25-34 who did not migrate (11%).",
+      "verdict": "correct",
+      "issue_types": [
+        "figure_description_mismatch"
+      ],
+      "ocr_note": "",
+      "finding": "Per the OECD-DIOC chart (reused evidence), the reference line shows the percentage with high educational attainment among non-migrant Moroccans aged 25-34, not the share of the population who did not migrate.",
+      "suggested_thai": "เส้นตรงสีดำในภาพแสดงสัดส่วนผู้มีการศึกษาสูงในกลุ่มประชากรโมร็อกโกอายุ 25-34 ปีที่ไม่ได้ย้ายถิ่น (ร้อยละ 11)",
+      "uncertainty": "Figure 1.35 is on the next page and was not re-read here; relies on the earlier audit.",
+      "evidence": [
+        {
+          "title": "Françoise De Bel-Air, Migration Profile: Morocco",
+          "url": "https://cadmus.eui.eu/bitstreams/9a30d350-1c6e-5091-8ecf-e6250de92a53/download#page=6",
+          "locator": "Printed p. 5, Moroccan migrants aged 25–34",
+          "support": "The original published chart and its OECD-DIOC data credit identify the measure and comparison groups."
+        }
+      ],
+      "reused_from": "HUM-01-p0057-c01"
+    },
+    {
+      "claim_id": "HUM-01-p0060-c01",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0060",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 60,
+      "printed_page": "42",
+      "locator": "Paragraph before Fig 1.41",
+      "scan_path": "batch/300dpi/HUM-01-p0060/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ซึ่งจะเห็นได้ว่าสูงขึ้นในทุกภูมิภาค จาก 25 ปี เป็น 33 ปี",
+      "english_gloss": "Median age rose in all regions, from 25 to 33 years.",
+      "verdict": "correct",
+      "issue_types": [
+        "numeric_mismatch_with_figure"
+      ],
+      "ocr_note": "",
+      "finding": "Fig 1.41 shows regional values (1950 to 2020): Africa 19 to 20, Asia 22 to 32, Europe 29 to 43, Oceania 28 to 33, N. America 30 to 39, Latin America 20 to 31. No region goes 25 to 33 and the figure gives no world value. UN WPP 2019 puts the world median age near 31 in 2020 (about 24 in 1950). Africa rose by only about 1 year.",
+      "suggested_thai": "ซึ่งจะเห็นได้ว่าสูงขึ้นในทุกภูมิภาค โดยอายุมัธยฐานของโลกเพิ่มจากราว 24 ปีเป็นราว 31 ปี",
+      "uncertainty": "The 1950 world value (about 24) is from memory of UN WPP series, not directly retrieved.",
+      "evidence": [
+        {
+          "title": "UN DESA World Population Prospects 2019 (infographic/IMF F&D)",
+          "url": "https://imf.org/-/media/Files/Publications/Fandd/Article/2020/March/infographic-global-population-trends-picture.ashx",
+          "locator": "World median age 31, projected 36 by 2050",
+          "support": "World median age about 31 in 2019/20."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0060-c02",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0060",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 60,
+      "printed_page": "42",
+      "locator": "Paragraph before Fig 1.41, last sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0060/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เนื่องจากอัตราเจริญพันธุ์ที่สูงถึง 4.4 ซึ่งมากเป็น 2 เท่าของอัตราเฉลี่ยของโลก",
+      "english_gloss": "Africa's TFR of 4.4 is twice the world average.",
+      "verdict": "qualify",
+      "issue_types": [
+        "approximation"
+      ],
+      "ocr_note": "",
+      "finding": "UN WPP 2019 gives a world TFR of about 2.5, so Africa at 4.4 is about 1.8 times, not exactly twice. The figure's own wording (copied from Statista) is also approximate.",
+      "suggested_thai": "ซึ่งมากเป็นเกือบ 2 เท่าของอัตราเฉลี่ยของโลก",
+      "uncertainty": "Africa 4.4 not retrieved directly; low impact.",
+      "evidence": [
+        {
+          "title": "UN WPP 2019 Wallchart",
+          "url": "https://population.un.org/wpp/assets/Files/WPP2019_Highlights.pdf",
+          "locator": "Key findings: fertility (global TFR 2.5 in 2019; sub-Saharan Africa about 4.6)",
+          "support": "World TFR about 2.5."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0060-c03",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0060",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 60,
+      "printed_page": "42",
+      "locator": "Thailand paragraph, end of page",
+      "scan_path": "batch/300dpi/HUM-01-p0060/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ใน พ.ศ. 2548 ประเทศไทยมีประชากรสูงวัยร้อยละ 10 และคาดว่าใน พ.ศ. 2564 ประชากรสูงวัยจะเพิ่มขึ้นเป็นร้อยละ 20",
+      "english_gloss": "Thailand had 10% elderly in 2005 and was expected to reach 20% in 2021.",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated_projection"
+      ],
+      "ocr_note": "",
+      "finding": "Same as earlier finding: Thailand crossed the 20% (60+) threshold around 2023, and DOP registered data show 20.83% in 2024.",
+      "suggested_thai": "ประเทศไทยเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (ร้อยละ 20) ราว พ.ศ. 2566",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "NESDC/UNFPA Thailand, NTA seminar release",
+          "url": "https://thailand.unfpa.org/en/NTA-Global-BKK-2025-English",
+          "locator": "Thai ageing transition",
+          "support": "Reports 2023 crossing and identifies the age-60+ threshold."
+        },
+        {
+          "title": "Thailand Department of Older Persons, Situation of the Thai older persons",
+          "url": "https://www.dop.go.th/download/statistics/th1793240761-2616_0.pdf#page=6",
+          "locator": "Director-General’s note",
+          "support": "Reports registered age-60+ proportion for 2024."
+        }
+      ],
+      "reused_from": "HUM-01-p0061-c01"
+    },
+    {
+      "claim_id": "HUM-01-p0073-c01",
+      "subject": "Human variation / cultural geography",
+      "page_id": "HUM-01-p0073",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 73,
+      "printed_page": "55",
+      "locator": "Section 2, paragraph 2",
+      "scan_path": "batch/300dpi/HUM-01-p0073/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "นักมานุษยวิทยาจึงแบ่งเชื้อชาติของมนุษย์เป็น 3 กลุ่มตามสีผิว ได้แก่ กลุ่มเชื้อชาติที่มีผิวขาวหรือคอเคซอยด์ (Caucasoid) กลุ่มเชื้อชาติที่มีผิวเหลืองหรือมองโกลอยด์ (Mongoloid) และกลุ่มเชื้อชาติที่มีผิวดำหรือนีกรอยด์ (Negroid)",
+      "english_gloss": "Anthropologists divided humans into 3 races by skin colour: Caucasoid, Mongoloid and Negroid.",
+      "verdict": "update",
+      "issue_types": [
+        "obsolete_classification"
+      ],
+      "ocr_note": "",
+      "finding": "The tripartite and five-fold racial typologies are historical (18th-20th century) schemes. Modern biological anthropology and genetics reject discrete biological races: human variation is clinal and mostly within-population, and professional bodies (AABA 2019, AAA 1998) state that race is not an accurate representation of biological variation, although it is a social reality. 'Negroid' and 'Mongoloid' are also considered outdated and offensive terms. The passage should be framed as a historical classification, not current anthropological consensus.",
+      "suggested_thai": "ในอดีตนักมานุษยวิทยาเคยแบ่งมนุษย์เป็นกลุ่มเชื้อชาติตามลักษณะภายนอก เช่น สีผิว แต่ปัจจุบันวิชาการเห็นว่าความหลากหลายของมนุษย์ไม่ได้แบ่งเป็นเชื้อชาติทางชีววิทยาที่แยกกันชัดเจน เชื้อชาติเป็นโครงสร้างทางสังคมและวัฒนธรรมเป็นหลัก",
+      "uncertainty": "Low on the scientific position.",
+      "evidence": [
+        {
+          "title": "AABA Statement on Race & Racism (2019)",
+          "url": "https://bioanth.org/about/aaba-statement-on-race-racism/",
+          "locator": "Statement text",
+          "support": "Race does not provide an accurate representation of human biological variation."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0073-c02",
+      "subject": "Human variation / cultural geography",
+      "page_id": "HUM-01-p0073",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 73,
+      "printed_page": "55",
+      "locator": "Section 2.1 to 2.1.7",
+      "scan_path": "batch/300dpi/HUM-01-p0073/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "กลุ่มเชื้อชาติคอเคซอยด์แบ่งเป็น 7 กลุ่มย่อยได้แก่",
+      "english_gloss": "The Caucasoid race is divided into 7 subgroups: Nordic, Alpine, Mediterranean, Baltic, Turanian, Hamitic-Berber, Indic.",
+      "verdict": "update",
+      "issue_types": [
+        "obsolete_classification"
+      ],
+      "ocr_note": "",
+      "finding": "The Nordic/Alpine/Mediterranean/Baltic scheme descends from early-20th-century racial typology (Ripley, Coon) and is not used in current anthropology or genetics; the groupings also mix language, nationality and region (e.g. Baltic described by countries such as Russia, Bulgaria and Czechia; Turanian including Israel, Iraq, Iran). 'Hamitic' is an obsolete label (see earlier finding on Afro-Asiatic).",
+      "suggested_thai": "ระบุว่าเป็นการแบ่งแบบดั้งเดิมที่ปัจจุบันไม่ใช้ หรือใช้คำว่ากลุ่มชาติพันธุ์/ประชากรตามภูมิภาคแทน",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "AABA Statement on Race & Racism (2019)",
+          "url": "https://bioanth.org/about/aaba-statement-on-race-racism/",
+          "locator": "Statement text",
+          "support": "Rejects discrete biological groups."
+        }
+      ],
+      "reused_from": "HUM-01-p0079-c01"
+    },
+    {
+      "claim_id": "HUM-01-p0074-c01",
+      "subject": "Cultural geography",
+      "page_id": "HUM-01-p0074",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 74,
+      "printed_page": "56",
+      "locator": "Section 2.2.4",
+      "scan_path": "batch/300dpi/HUM-01-p0074/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ชาวอินเดียนพื้นเมืองในทวีปอเมริกาใต้มีจำนวนมากกว่าชาวอินเดียนในทวีปอเมริกาเหนือ ประกอบด้วยหลายกลุ่ม เช่น อินคา (Inca) มายา (Maya) แอซเต็ก (Aztec) คิชวา (Kichwa) ชิพิโบ (Shipibo) เกชัว (Quechua)",
+      "english_gloss": "Indigenous peoples of South America outnumber those in North America, including groups such as Inca, Maya, Aztec, Kichwa, Shipibo and Quechua.",
+      "verdict": "correct",
+      "issue_types": [
+        "geographic_error"
+      ],
+      "ocr_note": "Printed แอซเต็ก; OCR reads แอชเต็ก.",
+      "finding": "The Maya and Aztec (Mexica) are Mesoamerican peoples of Mexico and Central America (North American continent), not South America. Also, the comparative claim is ambiguous: if Mexico and Central America count as North America, North America has more Indigenous people (Mexico alone has over 20 million self-identified), so the statement holds only if 'North America' means the US and Canada.",
+      "suggested_thai": "ลบมายาและแอซเต็กออกจากรายชื่อกลุ่มในอเมริกาใต้ และระบุว่า 'อเมริกาเหนือ' ในที่นี้หมายถึงสหรัฐอเมริกาและแคนาดา หรือย้ายสองกลุ่มนี้ไปยังเมโสอเมริกา",
+      "uncertainty": "Counts depend on definitions; the comparative statement is not settled here.",
+      "evidence": [
+        {
+          "title": "Encyclopaedia Britannica, Mesoamerican civilization",
+          "url": "https://www.britannica.com/topic/Mesoamerican-civilization",
+          "locator": "Introduction (extent of Mesoamerica: central Mexico to Central America; Maya and Aztec)",
+          "support": "Places Maya and Aztec civilizations in Mesoamerica (Mexico and Central America), not South America."
+        }
+      ]
+    }
+  ]
+}
