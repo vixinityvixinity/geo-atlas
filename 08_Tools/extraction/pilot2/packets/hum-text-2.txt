@@ -1,0 +1,87 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-3e31db5fab Soil / ดิน
+=== PAGE HUM-04-p0038 | dense | image: OUT\work\images\HUM-04-p0038.jpg
+AUDIT HUM-04-p0038-c01 QUARANTINED: Especially in Asia, which produces about one third of the world, and the produce is sent to regions worldwide. || If the sentence refers to vegetables, Asia's share is well above one third: FAO data (via Wikipedia's 2020 table) give world production 1,148 million t and China alone 594 million t (about 52%), so Asia exceeds half. The
+296 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ก. ไม้ผลเขตร้อน (tropical fruit crops) เช่น ทุเรียน มะม่วง สับปะรด
+? ๑/ ซ ขย . : [TY vA A  ⟨alt: พ⟩
+ข. ไม้ผลเขตกิ่งร้อน (subtropical fruit crops) เช่น สัม องุ่น aud อาโวคาโด
+ค. ไม้ผลเขตอบอุ่น(temperate fruit crops) เช่น แอปเปิล สาลิ vie พลัม weds
+๐ 7 ๑», 7 จ่ 1 ๑» ๑ จ่
+อาห ารจำพวกผักและผลไม้มีความหลากหลายแล ะมีการกร ะ จาย ตัวที่แตกต่างกัน ดังภาพที่ 7.21
+ซึ่งแสดงต้นกำเนิดของผัก และไม้ผลทั่วโลก อาห า รจ ำพวกผักและผล ไม้ในอดีต จัดเป็นสินค้าการเกษตร ที่เน่าเสียง่าย
+จึงมักเพาะปลูกใกล้บริเวณชุมชน หรือเขตเมืองเพื่อให้สะดวกต่อการขนส่ง
+Caribbean
+East Asia
+South and East Mediterranean
+North America
+Central Asla
+Europ
+West Africa
+Central America and Mexico
+Central Africa
+Tropical South America
+Southeast Asa
+? R8 Northern Europe  ⟨alt: %TY⟩
+Temperate South America
+Pacific Region
+West Asla
+Southern Africa
+South Asla
+East Africa
+? Affalfa Almonds 6 Blueberries Beans 8 Clover O Coxoa beans Faba beans Eggplants Hops Kiwi Melons Pears Rice Sunflower  ⟨alt: oe คหม of Beans 8Clover o 699ฝลกไร อ9Hops @ ห๐กร @res A Ree $ sunflower⟩
+Apples 1 Cabbages Coconuts Figs DMilets Peas Rye Sweet potatoes  ⟨alt: & Almonds @ Blueberries Cocoabeans #3 Fababeans @ ย 2 Millets @ pes Aye ๕7Sweetpotatoes⟩
+? O Apricots Canots Coffee Garlic Lemons & limes Leeks oats Pigeonpeas Sesame Taro  ⟨alt: © Apples ® Cabbages (2coconuts @ Figs ALeeks é ows จ Ploeonpeas © Sesame - โม0⟩
+? CA Artichokes Cassava Cottonseedoll Ginger Olives Pineapples Sorghum  ⟨alt: © ล๓6๐๒ 4 (ล๓๐5 Coffee © Gare 2)Lemons&limes 9Olives & Pineapples + Sorghum Ww Te⟩
+? ซี Asparagus Cherrles OaCowpeas Grapefruit ซ Lentils Lettuce Onions  Plums soybean Tea Tomatoes  ⟨alt: ¦Artichokes - Cassava « Cottonseedoll «7 Ginger จดLentts ๕ Onions @ Plums 2 soybean @ Tomatoes⟩
+6 Avocados Chickpeas aCranberries Grapes ีMaize Oranges Potatoes Spinach 2 Vanilla  ⟨alt: Asparagus อ๒Cherries ๒Cowpeas © ๐๓๓๓ @Lettuce @ ๐๓ก0๑ @ Potatoes @ spinach ApVanilla⟩
+? b Bananas & plantains Chilles & peppers Cucumbers Palm oll 6Pumpkins Strawberries   ⟨alt: @ Avocados 7 Chickpeas ยผู”Cranberries @ Grapes U Maize 4 คม๓๐ @ Pumpking ๑ b w⟩
+? Barley Cinnamon Dates $ื Groundnut Hazelinuts 8 5 Mate Mangoes Papayas  Quinoa Sugar beet L Watermelons Wheat  ⟨alt: = Gananaskplantains ตี้Chillies&peppers & Cucumbers SoGroundnut & Mangoes wr กล0งหลร Quinoa & Sugarbeet AL Wheat⟩
+Peaches & nectarines Rape &mustard seedSugarcane 0 Yams  ⟨alt: 4 Barley # Cinnamon Dates ® Hazelnuts B Mate ©.Peachestinectarines นRape&mustardseedASugarcane @ Yams⟩
+ฆ่ Yo a ๑7 เว
+ภาพท 7.21 ต้นกำเนิด และความหลากหลายของผักและผลไม้ของโลก
+ที่มา: International Centerfor Tropical Agriculture (2016a)
+? อย่างไรก็ตา มเทคโนโลยีห้องเย็นทำให้สินค้ากา รเกษตรประเภทผักและผลไม้สามารถ เก็บได้ยาวนาน  ⟨alt: 8 ๆ บ๒ 7⟩
+1 a 1 a “a 1
+และขนส่งไปในดินแดนต่าง ๆ ได้ในระยะทางไกล การแลกเปลี่ยนสินค้าประเภทอาหารจากภูมิภาคต่าง ๆ ของโลกใน
+๓ ซู ฆุ๑ ¦ a = ๕ ' รสู้ 1 ซ่ ฆ่ ' a
+ปัจจุบันจึงมีอัตราส ่วนที่เพิ่มขึ้นกว่าในอดีตเป็นอย่างม าก ภาพที่ 7.22 แสดงการแล ก เป ลี่ยนอาหา รร ะหว่างภูมิภาค
+? ' al a aa a a ว ๓ ๑  ⟨alt: a⟩
+ต่าง ๆ ของโลก โดยเฉพาะในทวีปเอเชียที่มีการผลิตประมาณ 1 ใน 3 ของโลก และผลผลิตเหล่านั้นส่งไปยังภูมิภาค
+ต่าง ๆ ทั่วโลก เช่น อาหารจากภูมิภาคเอเชียตะวันออกเฉียงใต้ส่งไปยังภูมิภาคอเมริกากลาง ภูมิภาคอเมริกาใต้
+ทวีปแอฟริกา ทวีปยุโรป และภูมิภาคอื่น ๆ ของทวีปเอเชีย
+=== END OF PACKET

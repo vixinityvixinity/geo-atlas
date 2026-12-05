@@ -1,0 +1,79 @@
+P|HUM-01-p0034|quantitative|16
+I|1|factor|42-43|new:occupational-mortality-factor|occupation as mortality factor|อาชีพ|Hazardous occupations affect death: soldiers (war), farmers (chemicals, farm accidents).
+I|2|example|43-44|new:occupational-mortality-factor|mining and oil drilling hazards||Mining (explosion and/or collapse) and oil drilling (rig explosion and/or collapse) are dangerous.
+I|3|example|44-45|new:occupational-mortality-factor|occupational diseases||Occupation-specific diseases, e.g. black lungs and respiratory disease among coal-mine workers.
+I|4|causal|46-47|new:residence-type-mortality-factor|urban poor area mortality|ประเภทของที่อยู่อาศัย|Urban poor, e.g. slums, often have higher death rates than other zones: crowding, pollution, stress.
+I|5|causal|47-48|new:residence-type-mortality-factor|rural poverty mortality||Rural populations poor from low yields may also have high death rates.
+I|6|causal|49-50|G000039|population increase||A country whose birth rate exceeds its death rate gains population.
+I|7|causal|50-51|G000039|population decrease||A country whose death rate exceeds its birth rate loses population.
+I|8|definition|51-53|new:zero-population-growth|zero population growth|การเพิ่มประชากรเป็นศูนย์|Birth rate equals death rate; population does not grow, each death replaced by one birth.
+I|9|principle|53|new:rate-of-natural-increase|population growth from birth and death rates|การคำนวณการขยายตัวของประชากร|Population expansion can be calculated from birth rate and death rate.
+I|10|formula|54-55,57|new:birth-rate|birth rate|อัตราเกิด|Live births divided by mid-year population, times 1,000.
+F|10|birth rate = (B/P)*1000|B=live births in the year[persons]; P=mid-year population[persons]|same year|rate per 1,000 population
+I|11|example|54-55,57|new:birth-rate|birth rate worked example||550 live births, mid-year population 50,000: birth rate 11 per 1,000.
+I|12|formula|54-55,58|new:death-rate|death rate|อัตราตาย|Deaths divided by mid-year population, times 1,000.
+F|12|death rate = (D/P)*1000|D=deaths in the year[persons]; P=mid-year population[persons]|same year|rate per 1,000 population
+I|13|example|54-55,58|new:death-rate|death rate worked example||150 deaths, mid-year population 50,000: death rate 3 per 1,000.
+I|14|formula|59|new:rate-of-natural-increase|rate of natural increase|อัตราเพิ่มตามธรรมชาติ|Birth rate minus death rate.
+F|14|RNI = birth rate - death rate|RNI=rate of natural increase[per 1000]; birth rate=births per population[per 1000]; death rate=deaths per population[per 1000]|-|population growth from births and deaths
+I|15|example|59|new:rate-of-natural-increase|natural increase worked example||11 - 3 = 8 per 1,000, or 0.8 per 100.
+I|16|concept|60,56|new:rate-of-natural-increase|rate of natural increase meaning|อัตราเพิ่มตามธรรมชาติ|Shows population expansion and is usually expressed as a percentage.
+I|17|example|61-63|new:rate-of-natural-increase|Thailand natural increase exercise||Exercise: birth 12, death 8 per 1,000; compute percentage natural increase and explain.
+I|18|example|64-66|new:rate-of-natural-increase|Japan natural increase exercise||Exercise: Japan birth 8, death 10 per 1,000; compute, compare with Thailand, explain difference.
+X|10|อัตราเกิด = (550/50,000)*1,000 = 11
+Q|6|Population change is attributed to birth and death rates only; migration is not mentioned in this passage.
+Q|8|Zero population growth is defined by equal birth and death rates only, with no mention of migration.
+R|new:occupational-mortality-factor|contributes_to|new:death-rate|1,2,3|I
+R|new:residence-type-mortality-factor|modulates|new:death-rate|4,5|S
+R|new:birth-rate|contributes_to|new:rate-of-natural-increase|9,14|S
+R|new:death-rate|contributes_to|new:rate-of-natural-increase|9,14|S
+R|new:zero-population-growth|depends_on|new:birth-rate|8|S
+N|new:birth-rate|3|birth rate|อัตราเกิด|variable|cat-population|-|Core demographic rate with formula and role in growth.
+N|new:death-rate|3|death rate|อัตราตาย|variable|cat-population|mortality rate|Core demographic rate influenced by several factors.
+N|new:rate-of-natural-increase|3|rate of natural increase|อัตราเพิ่มตามธรรมชาติ|variable|cat-population|natural increase rate|Derived measure of population expansion.
+N|new:zero-population-growth|3|zero population growth|การเพิ่มประชากรเป็นศูนย์|concept|cat-population|ZPG|Named demographic state linked to birth and death rates.
+N|new:occupational-mortality-factor|3|occupation as mortality factor|อาชีพกับการตาย|variable|cat-population|occupation|Factor affecting death rates with distinct hazards and diseases.
+N|new:residence-type-mortality-factor|3|residence type as mortality factor|ประเภทของที่อยู่อาศัยกับการตาย|variable|cat-population|type of residence|Factor explaining urban and rural mortality differences.
+E|HUM-01-p0034
+P|HUM-01-p0039|visual|21
+I|1|diagram|70-120|new:population-pyramid|Afghanistan population pyramid 2020|พีระมิดประชากรของประเทศอัฟกานิสถาน|Figure 1.20: broad base tapering steadily upward; population 38,928,341; source PopulationPyramid.net 2020a.
+V|1|Afghanistan 2020 age-sex pyramid: male/female % by age: 0-4 7.5/7.1, 5-9 7.1/6.8, 10-14 6.8/6.5, 15-19 6.1/5.8, 20-24 5.2/4.9, 25-29 4.1/3.8, 30-34 3.3/3.0, 35-39 2.7/2.5, 40-44 2.2/2.0, 45-49 1.7/1.6, 50-54 1.4/1.3, 55-59 1.1/1.0, 60-64 0.8/0.8, 65-69 0.6/0.6, 70-74 0.4/0.4, 75-79 0.2/0.2, 80-84 0.1/0.1, 85+ 0.0/0.0|Very young population: wide base, share falls sharply with age, very few elderly.|new:population-pyramid
+I|2|definition|122-123|new:stationary-population-pyramid|stationary population pyramid|พีระมิดประชากรแบบคงที่|Shows similar proportions across all age groups; population neither increases nor decreases.
+I|3|example|123-124,179|new:stationary-population-pyramid|Australia stationary pyramid example||Australia given as example; its pyramid has a narrowing base (Figure 1.21).
+I|4|fact|124-125|new:stationary-population-pyramid|Australia dominant age group and natural increase||Ages 25-39, of working age, are most numerous; natural increase 0.6 percent.
+I|5|causal|125-126|new:stationary-population-pyramid|Australia dependency and ageing||Working-age population still enough to support dependants; rising elderly will need more care, especially medical.
+I|6|diagram|127-180|new:stationary-population-pyramid|Australia population pyramid 2020|พีระมิดประชากรของประเทศออสเตรเลีย|Figure 1.21: fairly even column-like pyramid; population 25,499,881; source PopulationPyramid.net 2020b.
+V|6|Australia 2020 age-sex pyramid: male/female % by age: 0-4 3.4/3.2, 5-9 3.3/3.1, 10-14 3.2/3.1, 15-19 3.0/2.9, 20-24 3.2/3.1, 25-29 3.6/3.4, 30-34 3.7/3.7, 35-39 3.6/3.6, 40-44 3.2/3.2, 45-49 3.3/3.3, 50-54 3.0/3.1, 55-59 3.0/3.1, 60-64 2.7/2.8, 65-69 2.4/2.5, 70-74 2.1/2.2, 75-79 1.4/1.6, 80-84 0.9/1.1, 85-89 0.5/0.8, 90-94 0.2/0.4, 95-99 0.0/0.1, 100+ 0.0/0.0|Even age shares up to middle age, tapering at old ages; females exceed males in oldest groups.|new:stationary-population-pyramid
+X|4|ประชากรกลุ่มอายุ 25-39 ปี
+A|HUM-01-p0039-c01
+R|new:stationary-population-pyramid|is_type_of|new:population-pyramid|2|S
+R|new:population-pyramid|exemplified_by|new:stationary-population-pyramid|2,6|I
+N|new:population-pyramid|2|population pyramid|พีระมิดประชากร|model|cat-population|age-sex pyramid|Central tool for showing age-sex structure, with subtypes.
+N|new:stationary-population-pyramid|3|stationary population pyramid|พีระมิดประชากรแบบคงที่|classification|cat-population|-|Genuine pyramid subtype with distinct shape and implications.
+E|HUM-01-p0039
+P|HUM-01-p0043|quantitative|25
+I|1|classification|187|new:population-density|population density measures|ความหนาแน่นของประชากร|Population density can be measured in two ways.
+I|2|formula|188-191|new:arithmetic-population-density|arithmetic population density|ความหนาแน่นประชากรต่อเนื้อที่ประเทศ|Country population divided by country area (square km or square miles).
+F|2|D = P / A|D=arithmetic population density[persons per km2 or mi2]; P=country population[persons]; A=country area[km2 or mi2]|-|whole-country density
+I|3|formula|193-196|new:physiologic-density|physiologic density|ความหนาแน่นประชากรต่อเนื้อที่เพาะปลูก|Country population divided by cultivated area (square km or square miles).
+F|3|Dp = P / Ac|Dp=physiologic density[persons per km2 or mi2]; P=country population[persons]; Ac=country cultivated area[km2 or mi2]|-|density relative to cultivated land
+I|4|example|198-200|new:population-density|Thailand density input data||Thailand: area about 513,115 km2, cultivated about 208,440 km2 (NSO 2553); population 64,785,909 (DOPA 2557).
+I|5|example|201|new:arithmetic-population-density|Thailand arithmetic density||64,785,909 / 513,115 = 126.26 persons per km2.
+I|6|example|202|new:physiologic-density|Thailand physiologic density||64,785,909 / 208,440 = 310.81 persons per km2.
+I|7|causal|203-204|new:physiologic-density|physiologic exceeds arithmetic density||Physiologic density is higher than whole-area density because cultivated land is limited.
+I|8|distinction|204-205|new:physiologic-density|physiologic density reflects density better||Source says it reflects density better because people cannot settle everywhere in a country.
+I|9|table|206-214|new:population-density|population density of selected countries|ความหนาแน่นของประชากรในบางประเทศ|Persons per km2, arithmetic/physiologic: Bahrain 1,053/11,700; China 138/988; India 352/618; Singapore 7,357/367,860; UK 248/954; USA 31/157. Fouberg et al. 2009.
+V|9|Table of arithmetic and physiologic densities for six countries|Physiologic density exceeds arithmetic in every case, by very different margins; Singapore is extreme.|new:arithmetic-population-density,new:physiologic-density
+X|2|จำนวนประชากรของประเทศ (คน) ÷ เนื้อที่ประเทศ (ตารางกิโลเมตร หรือตารางไมล์)
+X|3|จำนวนประชากรของประเทศ (คน) ÷ เนื้อที่เพาะปลูกของประเทศ (ตารางกิโลเมตร หรือตารางไมล์)
+X|5|64,785,909 ÷ 513,115 = 126.26
+X|6|64,785,909 ÷ 208,440 = 310.81
+A|HUM-01-p0043-c01
+R|new:arithmetic-population-density|is_type_of|new:population-density|1,2|S
+R|new:physiologic-density|is_type_of|new:population-density|1,3|S
+R|new:arithmetic-population-density|contrasts_with|new:physiologic-density|7,8|S
+R|new:population-density|measures|G000039|1|I
+N|new:population-density|2|population density|ความหนาแน่นของประชากร|variable|cat-population|-|Core population measure with distinct variants.
+N|new:arithmetic-population-density|3|arithmetic population density|ความหนาแน่นประชากรต่อเนื้อที่ประเทศ|index|cat-population|arithmetic density|Density variant with own formula.
+N|new:physiologic-density|3|physiologic density|ความหนาแน่นประชากรต่อเนื้อที่เพาะปลูก|index|cat-population|physiological density|Density variant relating population to cultivated land.
+E|HUM-01-p0043

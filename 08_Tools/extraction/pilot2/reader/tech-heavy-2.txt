@@ -1,0 +1,52 @@
+P|TECH-01-p0089|body|77
+I|1|concept|47-51|TGP-da4704f9ec|Energy-surface interaction|ปฏิสัมพันธ์ระหว่างพลังงานกับลักษณะพื้นผิวโลก|Each material interacts differently with EM energy, depending on its molecules and atoms versus each waveband.
+I|2|classification|51-53|TGP-da4704f9ec|Three energy-surface interactions|ปฏิสัมพันธ์ 3 ลักษณะ|EM energy passing through the atmosphere to the surface undergoes reflection, absorption and transmission.
+I|3|process|52|new:surface-reflection|Reflection|การสะท้อน|One of three interactions of incident EM energy; energy is reflected back by the object.
+I|4|process|52-53|new:surface-absorption|Absorption|การดูดกลืน|One of three interactions of incident EM energy; energy is absorbed by the object.
+I|5|process|52-53|new:surface-transmission|Transmission|การส่งผ่าน|One of three interactions of incident EM energy; energy is transmitted by the object.
+I|6|formula|53-58|new:surface-energy-balance|Energy balance equation|หลักความสมดุลของพลังงาน|Incident energy equals reflected plus absorbed plus transmitted energy at a given wavelength.
+X|6|EI(λ) = ER(λ) + EA(λ) + ET(λ); EI(λ) incident energy; ER(λ) reflected energy; EA(λ) absorbed energy; ET(λ) transmitted energy
+F|6|EI(λ) = ER(λ) + EA(λ) + ET(λ)|EI(λ)=incident electromagnetic energy on object surface[-]; ER(λ)=reflected energy[-]; EA(λ)=absorbed energy[-]; ET(λ)=transmitted energy[-]|principle of energy conservation (balance)|any object, at a given wavelength
+I|7|principle|59-60|new:surface-energy-balance|Energy balance at a wavelength|ความสมดุลของพลังงาน|Energy incident on any object at one waveband equals the sum of reflected, absorbed and transmitted energy.
+I|8|diagram|61-66|TGP-da4704f9ec|Figure 3.6 EM wave interaction with Earth surface|ลักษณะของปฏิสัมพันธ์ของคลื่นแม่เหล็กไฟฟ้ากับพื้นผิวโลก|Cross-section of water body showing incident, reflected, absorbed and transmitted energy arrows; source Center for Space Research 1999.
+X|8|EI(λ) = Incident energy; ER(λ) = Reflected energy; EA(λ) = Absorbed energy; ET(λ) = Transmitted energy
+V|8|Energy interaction at a water surface|Incident energy splits into reflected energy leaving the surface and absorbed and transmitted energy within the body.|TGP-da4704f9ec,new:surface-energy-balance
+I|9|definition|67-68|TGP-63cdb66aee|Reflectance|ค่าการสะท้อน|Very important reflected-energy value: ratio between energy incident on a surface and energy reflected from it.
+Q|9|The verbal ratio is worded as incident energy to reflected energy, whereas the page's formula gives reflected divided by incident energy.
+I|10|definition|68-69|TGP-ed6b83fc41|Spectral reflectance|ค่าการสะท้อนเชิงสเปกตรัม|Reflectance of the same kind of object varies with wavelength; this is called spectral reflectance.
+I|11|principle|70|TGP-ed6b83fc41|Spectral reflectance as interpretation property|สมบัติสำคัญในการตีความ|Each material has its own characteristic reflectance, a key property for interpreting and discriminating objects.
+I|12|formula|71-75|TGP-ed6b83fc41|Percentage spectral reflectance|ร้อยละของค่าการสะท้อนเชิงคลื่น|Spectral reflectance in percent equals reflected energy divided by incident energy times 100.
+X|12|ρ(λ) = ER(λ) / EI(λ) × 100; ER(λ) = พลังงานสะท้อนจากพื้นผิววัตถุ; EI(λ) = พลังงานตกกระทบจากพื้นผิววัตถุ
+F|12|ρ(λ) = [ER(λ) / EI(λ)] × 100|ρ(λ)=percentage spectral reflectance[%]; ER(λ)=energy reflected from object surface[-]; EI(λ)=energy incident on object surface[-]|-|computing spectral reflectance of an object surface at a wavelength
+R|new:surface-reflection|part_of|TGP-da4704f9ec|2,3|S
+R|new:surface-absorption|part_of|TGP-da4704f9ec|2,4|S
+R|new:surface-transmission|part_of|TGP-da4704f9ec|2,5|S
+R|TGP-da4704f9ec|depends_on|new:surface-energy-balance|2,6|S
+R|TGP-63cdb66aee|measures|new:surface-reflection|9|I
+R|TGP-ed6b83fc41|is_type_of|TGP-63cdb66aee|10|I
+R|TGP-ed6b83fc41|depends_on|TGP-9e7218f91c|10|S
+N|new:surface-reflection|3|Reflection|การสะท้อน|process|cat-rs|-|Core interaction of EM energy with surfaces underlying remote sensing signals.
+N|new:surface-absorption|3|Absorption|การดูดกลืน|process|cat-rs|-|One of the three energy-surface interactions in the energy balance.
+N|new:surface-transmission|3|Transmission|การส่งผ่าน|process|cat-rs|-|One of the three energy-surface interactions in the energy balance.
+N|new:surface-energy-balance|3|Surface energy balance of incident radiation|ความสมดุลของพลังงาน|theory|cat-rs|energy balance principle|Governing relation linking incident, reflected, absorbed and transmitted energy.
+E|TECH-01-p0089
+P|TECH-02-p0010|body|102
+I|1|method|78-81|new:rs-security-monitoring|Satellite monitoring for national security|การใช้ข้อมูลดาวเทียมด้านความมั่นคงของชาติ|High-resolution satellite images regularly track movement and change in high security-risk areas, building an intelligence archive.
+I|2|case_study|81-83|new:rs-security-monitoring|Narcotic crop and trafficking detection|การตรวจการปลูกพืชเสพติด|Satellite data are used to inspect narcotic crop cultivation and detect possible drug-transport areas, an invaluable security benefit.
+I|3|map|84-96|new:rs-security-monitoring|Figure 3.32 narcotic crop area, Mae Ai|พื้นที่ปลูกพืชเสพติด อำเภอแม่อาย จังหวัดเชียงใหม่|IKONOS image, 7 February 2546 BE, 1 m resolution, outlining numbered narcotic crop plots; source GISTDA 2556.
+V|3|IKONOS image of narcotic crop plots|Very high resolution imagery lets small illicit crop plots within forest be delineated and their areas measured.|new:rs-security-monitoring
+I|4|fact|87-89|-|Target area location|พื้นที่เป้าหมาย|Target area in Mae Ai, Chiang Mai, about 30 km from the Thai border.
+I|5|fact|90-93|-|Narcotic crop plot areas|ขนาดเนื้อที่แปลงพืชเสพติด|7 plots total 19 rai (within 390 rai); plots 1-6: 5.7, 2.5, 1.8, 3.8, 3.7, 0.7 rai.
+Q|5|The heading states 7 plots totalling 19 rai, but only six plots are listed and their areas sum to 18.2 rai.
+R|new:rs-security-monitoring|exemplified_by|-|2,3|S
+N|new:rs-security-monitoring|3|Remote sensing for national security|การรับรู้จากระยะไกลด้านความมั่นคง|technique|cat-rs|security surveillance by satellite;narcotic crop detection|Distinct application area with its own monitoring purposes and links to high-resolution imagery.
+E|TECH-02-p0010
+P|TECH-02-p0082|figures|174
+I|1|illustration|100-202,206-219|-|Figure 6.22 national newspapers|ตัวอย่างหนังสือพิมพ์ระดับชาติ|Collage of newspaper front pages given as examples of national-level newspapers, including Bangkok Post.
+V|1|National newspaper examples|National newspapers carry country-wide and international news such as housing markets and disasters.|-
+I|2|table|100-139|-|Newspaper clipping table on new residential projects|LOSING STEAM|Clipped Bangkok Post table of newly launched residential projects in Bangkok Metropolitan area, January-May 2005.
+X|2|Newly launched residential projects in Bangkok Metropolitan during January-May 2005; number of projects 25, 35, 27, 21, 27, total 135; number of units 4,377, 4,845, 5,056, 2,374, 2,123, total 18,775; value (billion baht) 9.94, 17.38, 16.87, 9.54, 5.05, total 58.80; price/unit (million baht) 2.27, 3.59, 3.34, 4.02, 2.38, N/A; Source: Agency for Real Estate Affairs
+V|2|Housing launch statistics in a news clipping|Monthly counts, units, value and unit price of new residential projects, shown within an example newspaper.|-
+I|3|illustration|182-205,220-259|-|Figure 6.23 local newspapers|ตัวอย่างหนังสือพิมพ์ระดับท้องถิ่น|Collage of front pages given as examples of local newspapers, such as Nakhon Si Thammarat and northern titles.
+V|3|Local newspaper examples|Local newspapers serve particular provinces or regions and report area-specific news.|-
+E|TECH-02-p0082

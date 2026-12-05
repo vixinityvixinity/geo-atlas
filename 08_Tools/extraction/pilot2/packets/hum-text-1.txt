@@ -1,0 +1,143 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-3e31db5fab Soil / ดิน
+TGP-0edb7a4dba Land use / การใช้ที่ดิน
+=== PAGE HUM-03-p0049 | prose | image: OUT\work\images\HUM-03-p0049.jpg
+--- context: end of HUM-03-p0048
+projectincludesloftofficeson theupperfloors, abookstore,
+Hard Rock Café, a gym, nightclubs and entertainment.
+ภาพที่5.23 urban renewal ใน Baltimoreรัฐแมรีแลนด์ สหรัฐอเมริกา
+ที่มา:Cambers and Sibley (2012: 54-55)
+--- text of HUM-03-p0049
+ภูมิศาสตร์เมือง 227
+ภาพที่5.24 ย่าน Notting Hillในกรุงลอนดอนปัจจุบัน
+ที่มา: Prisma (2014)
+นอกเหนือจากความพยายามที่กล่าวมา ยังมีแนวคิดอื่น ๆ ในการแก้ปัญหาเมืองในปัจจุบัน หรือ
+การออกแบบสร้างเมืองในอนาคต ซึ่งประเทศต่าง ๆ ได้นำไปปรับใช้ให้สอดคล้องกับบริบทของประเทศของตน
+แนวคิดที่น่าสนใจ ได้แก่ แนวคิด garden city (อุทยานนคร) แนวคิด smart growth (การเติบโตอย่างชาญฉลาด )
+แนวคิด compact city (เมืองกระชับ) แนวคิด ecocity หรือ ecotown(เมืองนิเวศ หรือ เมืองที่เป็นมิตรกับ
+ธรรมชาติและสิ่งแวดล้อม) แนวคิด sustainable city (เมืองที่ยั่งยืน) และ แนวคิด resilient city (เมืองที่รับมือกับ
+การเปลี่ยนแปลงได้)
+ก. แนวคิด garden city เป็นแนวคิดที่พัฒนาขึ้นในราว ค.ศ. 1900 ก่อนการขยายตัวของเมือง
+a Joy a ad = 7 A ฆ
+แน วคิดนี้จัดได้ว่าเป็นวิธีก ารหนึ่งในก ารวางผังเมื องใน เขตชาน เมือง (suburban planning) ตาม แน วคิดนี้ เมืองใหม่
+? เว ฆม a ๕ aa ฆ la © ¦  ⟨alt: ซ ญ⟩
+ควรสร้างในเขตชนบทบนพื้นที่เกษตรกรรมซึ่งมีสิ่งแวดล้อมที่ดีทั้งในแง่การทำงานและการอยู่อาศัย ล้อมรอบเมือง ล่ะะน
+ด้วยชนบท
+ข. แนวคิด smart growth พัฒนาขึ้นเพื่อแก้ปัญหาการแผ่ขยายของเมืองอย่างไม่เป็นระเบียบ หรือ
+การเติบโตของบ้านจัดสรรในเขตชานเมือง ตามแนวคิดนี้ มีการกำหนดเกณฑ์หรือข้อกำหนดหลัก 10 ข้อเพื่อดำเนินการ
+ซึ่งถือว่าเป็นรากฐานของ smart growth เช่น การใช้ที่ดินแบบผสมผสาน การสร้างโอกาสและทางเลือกของที่อยู่
+อาศัยสำหรับประชากรทุกระดับรายได้ การสร้างเสริมขุมชนให้โดดเด่นและน่าดึงดูดโดยใช้ย่านเก่าหรือย่านประวัติศาสต
+? ของชุ มชน การพัฒนาซุ มชน เดิมที่มีอยู่แล้วให้ดีขึ้นแทนที่จะไปพัฒนาท ี่ ดินผืนใหม่ อนึ่ง การดำเนินกา ร ตามแน วคิดนี  ⟨alt: 9⟩
+เน้นการมีส่วนร่วมของชุมชนในการพัฒนาเมืองซึ่งแตกต่างจากการวางผังและพัฒนาเมืองที่ผ่านมาซึ่งเน้นเฉพาะ q
+แนวทางการพัฒนาทางกายภาพเป็นหลัก
+A. แนวคิด compact city เน้นการสร้างเมืองให้มีรูปแบบกะทัดรัด เมืองมีขอบเขตของเมืองอย่างชัดเจน
+โดยเน้นสร้างเมืองให้ชาวเมืองสามารถเดินทางไปยังสถานที่ต่าง ๆ ภายในเมืองด้วยระยะทางหรือระยะเวลาสั้น ๆ เข้าถึง
+จุดใจกลางเมืองได้สะดวก
+=== PAGE HUM-03-p0050 | dense | image: OUT\work\images\HUM-03-p0050.jpg
+228 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ง. แน วคิด ecocity หรือ ecotown เป็ นแนวคิดที่เน้นการรักษานิเวศและสิ่งแว ดล้อมให้เมืองในรู ปแบบ
+ต่าง ๆ เช่น การลดปริมาณขยะของเมืองหรือการเป็นเมืองไร้ของเสีย (zerา0 พลรte) การใช้ชีวิตหรือสร้างที่อยู่อาศัย
+แบบคาร์บอนตำ (low carbon) แนวคิดเชิงนิเวศนี้มีการนำไปปรับใช้ร่วมกับแนวคิดอื่น ๆ ก่อนหน้านี่ เข่น การวางแผน
+? เม = a aa 1 ๑ 0๑7 ๑ p= « ๑7 [= p=
+สรางเมองนิเวศทีมีรูปร่างกะทัดรัด (eco-compact city) อนึ่ง €co-compact city จัดเป็นรูปแบบหนึ่งของ
+sustainable cityด้วย
+จ. แนวคิด sustainable city เป็นแนวคิดที่พัฒนามาจากกลยุทธ์การจัดการเมืองอย่างยั่งยืน
+(sustainable urban management strategy) วัตถุประสงค์ของกลยุทธ์ คือ ความพยายามที่จะรักษาและปรับปรุง
+คุณภาพชีวิตของผู้อาศัยอยู่ในเมืองในปัจจุบันและไม่ลดทอนคุณภาพชีวิตและความสะดวกสบายของชาวเมืองใน
+อนาคตในด้านต่าง ๆ ทั้งด้านสังคม (คุณภาพที่อยู่อาศัย อาชญากรรม) ด้านเศรษฐกิจ (การหางาน รายได้)และด้าน
+สิ่งแวดล้อม (อากาศ น ั้า ที่ดิน และการใช้ทรัพยากร ) ด ังนั้น ในทางปฏิบัติ ประเทศต่าง ๆ อาจนำกลยุทธ์ไปปรับใช้
+? ให้เหมาะสมกับ ประเทศขอ งตน เช่น การสร ้างโครงสร้างพื้นฐา นแล ะระ บบขนส่ง สาธารณะ อาทิ เส้นทาง รถไ ฟ รถไฟฟ้ า
+การวางแผนสร้างเมืองนิเวศที่มีรูปร่างกะทัดรัด (eco-compact city) เพื่อลดระยะการเดินทาง
+? ฉ. แนวคิด resilient city หรือ urban resilience เป็นแนวคิดใหม่ของเมืองที่เกิดขึ้นไม่นานมานี่
+เอออกแบบให้เมืองสามารถรับมือกับการเปลี่ยนแปลงหรือพื้นคืนสภาพได้อย่างรวดเร็วจากภัยพิบัติทางธรรมขา
+เชน นาทวม พายุถล่ม รวมถงภัยทมาจากฝีมือของมนุษย์เองด้วยเช่น Cyber-attack (การคุกคามของยุคไซเบอร์ )
+ตัวอย่างการสร้างเมืองตามแนวคิดนี้เช่น การสร้างเมืองลอยน้า (floating city) เพื่อแก้ปัญหาน้้าท่วมเมือง
+8. บทสรุป
+เมืองมีจุดเริ่มต้นจากการที่ประชากรมารวมกลุ่มกันตั้งถิ่นฐานและมีวิวัฒนาการอย่างยาวนาน บทบาทของเมือง ะค
+เปลี่ยนจากการอยู่ร่วมกันเพื่อการขายและแลกเปลี่ยนสินค้า การป้องกันการรุกรานของข้าศึก จนกลายมาเป็นเมืองซึ่ง
+มีบทบาทในฐานะแหล่งสินค้าและบริการแก่ประชากรเมืองและบริเวณโดยรอบ เป็นที่รวมของศูนย์กลางความเจริญ
+ทางเศรษฐกิจและการค้าในระดับต่าง ๆ ดังเช่นในปัจจุบัน แต่ละประเทศมีระดับ urbanization แตกต่างกันด้วย
+ในขณะเดียวกันเมืองยังเป็นที่รวมของปัญหานานัปการ เช่น การใช้ที่ดินไม่เหมาะสม การแผ่ขยายของเมืองอย่าง
+ไม่เป็นระเบียบ การจราจรติดขัด ความยากจน สิ่งแวดล้อมและผลกระทบต่อภูมิอากาศ ด้วยเหตุนี้เมืองจึงได้รับ Q D
+ความสนใจจากนักวิ ชากา ร หลากหล าย สาขา เช ่น ภูมิศาสตร์ ส ั งคมศาสตร์ ผัง เมือง เศรษฐศ าสตร์ สิ่งแวดล้อม
+วิศวกรรมจราจร และสาขาที่เกี่ยวข้องอื่น ๆ เพื่อประกอบการตัดสินใจในการวางแผนพัฒนาและแก้ปัญหาเมืองและ
+ประเทศร่วมกัน ในภาครัฐ สามารถนำความรู้ทางภูมิศาสตร์เมืองไปใช้ในการประเมินศักยภาพและบทบาทของเมือง
+ควบคุมการขยายตัวของเมืองและพัฒนาเมือง เป็นต้น ในขณะที่ภาคเอกชน สามารถนำความรู้ไปประยุกต์ในการค้นหา
+๐ ฆ่ (ช่ ๑7 a ๑7 a 1 { v v ๑7 Nd ฆ ฒณ ¦
+ทำเลที่ตั้งอสังหาริมทรัพย์และธุรกิจที่เหมาะสม เพื่อให้สอดคล้องกับแนวทางการพัฒนาเมืองของภาครัฐต่อไป
+--- context: start of HUM-03-p0051
+เอกสารและสิ่งอ้างอิง 229
+เอกสารและสิงอ้างอิง
+ฉัตรชัย พงศ์ประยูร. 2527. ภูมิศาสตร์เมือง. กรุงเทพฯ : ไทยวัฒนาพานิช.
+ชัชนี วายลี่. 2528. ภูมิศาสตร์เมือง.กรุงเทพฯ : มหาวิทยาลัยรามคำแหง.
+=== PAGE HUM-03-p0062 | dense | image: none
+AUDIT HUM-03-p0062-c01 QUARANTINED: In the early 1960s the road to Pattaya was extended, when American troops established air and naval bases at South Pattaya during the Vietnam War. || Wikipedia's Pattaya article says tourism began with US servicemen on R&R, with a large group arriving 29 June 1959, and that the nearby US air base was at U-Tapao, about 45 minutes south of the city. It did not describe 
+240 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+? 1.5.4 ขั้นอยู่ตัวหรือติดตลาด (consolidation stage) การท่องเที่ยวในขั้นตอนนี้กลายเป็นอุต สาหกรรม  ⟨alt: 2 ซ ะ 2⟩
+ที่สำคัญของพ ื้นที่หรือ ภูมิภาค ดังนั้นการท่องเที่ยวจะเข้าไปเกี่ยวข้องกับทุกบ ทบาทตั้งแต่ การขยายสิ่งอำนวย
+ความสะดวก การตลาด และการโฆษณา ในขั้นตอนนี้พื้นที่โดย รอบ โดย เฉพาะ พื้นท ี่เกษต ร กรรมจะก ลาย เป ็นพื้นที่
+เพื่อการประกอบธุรกิจท่องเที่ยว เช่น โรงแรม รีสอร์ท ร้านอาหาร เป็นต้น นอกจากนี้การสร้างสิ่งอำนวยความสะดวก : 
+เพื่อความเพลิดเพลินบันเทิงจะมีมากขึ้น เช่น สระว่ายน้้า สวนสนุก และการแสดงโชว์ เป็นต้น อย่างไรก็ตามขั้นตอนนี้
+จะเป็นช่วงที่อัตราการเติบโตชะลอตัวลง เนื่องจากกิจกรรมการจัดการท่องเที่ยวเริ่มอยู่ตัว
+? YJ ๑ " & ¥o ๓ ¦ ฆ่ a ม ๐  ⟨alt: ซ ซ :⟩
+1.5.5 ขันอิมตัว (stagnation stage) ในขั้นตอนนี่จำนวนนักท่องเที่ยวมากถึงขีดสุดและบางครั้งจำนวน
+นักท่องเที่ยวมากเกินขีดความสามารถของแหล่งท่องเที่ยวจะรองรับได้เริ่มเกิดปัญหาทางสิ่งแวดล้อม สังคม ชุมชน
+ถึงแม้แหล่งท่องเที่ยวจะเป็นที่รู้จักแต่ลดความนิยมลงอย่างมาก และการท่องเที่ยวหยุดการพัฒนา ชุมชนท้องถิ่นเริ่ม
+เข้ามามีบทบาทในการต่อต้านการลงทุนต่าง ๆ ที่กระทบต่อสิ่งแวดล้อมและวิถีชีวิตความเป็นอยู่ของชุมชน ดังนั้นจึง ๑
+เป็นช่วงของการตระหนักถึงปัญหาต่าง ๆ ที่ตามมาของการท่องเที่ยว
+1.5.6 ขั้นเสื่อมความนิยม หรือ ขั้นการฟื้นตัว (decline or rejuvenation stage) เป็นช่วงท้ายของ
+พัฒนาการแหล่งท่องเที่ยว เนื่องจากไม่ได้รับความนิยมอีกต่อไป ไม่สามารถแข่งขันกับแหล่งท่องเที่ยวอื่นได้
+กลุ่มบริษัทนำเที่ยวหันไปสนใจในพื้นที่อื่น สิ่งอำนวยความสะดวก ต่าง ๆ ไม่ได้รับการดูแล บางครั้งถูกแทนที่ด้วย
+กิจกรรมอื่นเช่นโรงแรมอาจกลายเป็นคอนโดมิเนียม หรือที่พักคนชรา ในขณะเดียวกันชุมชนท้องถิ่นเข้ามามีบทบาท
+อีกครั้งและเข ้ามาซื้อกิจการ หรือที่ดิ นบริเวณแหล่งท่องเที่ยวในราคาตำล ง อย่างไรก็ ต าม หากแห ล่ งท่องเที่ยวและ
+บริเวณโดยรอบได้รับการฟื้นฟู ปรับปรุงภูมิทัศน์เส้นทางคมนาคมประกอบกับการยื่นข้อเสนอที่ดึงดูดนักท่องเที่ยว
+แหล่งท่องเที่ยวและธุรกิจหรือกิจการที่เกี่ยวเนื่องอาจกลับมาได้รับความนิยมอีกครั้ง
+ชวนคิดชวนทำ
+จงยกตัวอย่างแหล่งท่องเที่ยวที่ท่านรู้จักมาอย่างน้อยสองแห่งโดยระบุว่าอยู่ในช่วงของการพัฒนา
+ขันตอนใดตามแบบจำลองของ Butler
+กรณีศึกษาเมืองพัทยา (Pattaya case study)
+“พัทยาพัฒนาจากหมู่บ้านประมงเล็กๆ ไปสู่การเป็นเมืองตากอากาศที่มีชื่อเสียงมากที่สุดเมืองหนึ่ง
+ของประเทศ ตั้งแต่ ค.ศ. 1940 ส่งผลต่อการเปลี่ยนแปลงด้านต่างๆ ของเมืองทั้งด้านเศรษฐกิจและสังคม
+ที่สะท้อนออกมาในรูปของการใช้ที่ดินเพื่อการพาณิชยกรรมและการบริการมากขึ้น ในระยะแรก พัทยา
+ได้รับการบุกเบิกพื้นที่ ในรูปแบบของบ้านพักตากอากาศและบังกะโล สำหรับคนที่มีฐานะดีและต้องการ
+มีบ้านหลังที่สอง ต่อมา ในช่วงต้น ทศวรรษ 1960 มีการขยายถนนจากกรุงเทพมหานครเข้าสู่เมืองพัทยา
+โดยตรง (ถนนสุขุมวิท) ซึ่งเป็นช่วงเวลาเดียวกับที่ทหารอเมริกันเข้ามาตั้งฐานทัพอากาศและฐานทัพเรือ
+บริเวณพัทยาใต้ ในช่วงที่มีสงครามเวียดนาม ทำให้เมืองพัทยาเริ่มเป็นที่รู้จักทั้งขาวไทยและชาวต่างประเทศ
+เริมมีการก่อสร้างโรงแรมขึ้นเป็นครั้งแรก บ้านพักและบังกะโลบริเวณเลียบชายหาด มีจำนวนมากขึ้น อย่างไร
+ก็ตาม เริ่มมีผลกระทบทางสิ่งแวดล้อมเป็นครั้งแรก โดยเฉพาะมลพิษทางน้้า รวมถึงการกัดเซาะชายฝั่งใน
+บางบริเวณ ในช่วงปลายทศวรรษ 1960 ถึง ต้นทศวรรษ1970 พัทยากลายเป็นย่านธุรกิจเพื่อการพักผ่อน
+=== END OF PACKET

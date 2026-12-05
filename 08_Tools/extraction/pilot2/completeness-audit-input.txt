@@ -1,0 +1,126 @@
+# Independent audit of a geography extraction. Read each page image completely, then compare with the records below.
+# Report only real problems, one per line, no other text:
+# M|page|H or L|meaningful geographical knowledge on the image that NO item covers (H = a learner would clearly miss it)
+# E|item_id|accuracy or formula or unit or wording or type|what is wrong compared with the image
+# X|relationship_id|why the relationship is wrong or unsupported by the page
+# N|TGP id|fragment or duplicate or mislabel|why this proposed concept should not be a node as written
+# T|page|number of distinct meaningful knowledge points you see on the image (count M lines too)   (one T line per page)
+
+=== HUM-01-p0043 image: OUT\work\images\HUM-01-p0043.jpg
+HUM-01-p0043-x001 classification | population density measures | Population density can be measured in two ways.
+HUM-01-p0043-x002 formula | arithmetic population density | Country population divided by country area (square km or square miles). | formula D = P / A units [('D', 'persons per km2 or mi2'), ('P', 'persons'), ('A', 'km2 or mi2')]
+HUM-01-p0043-x003 formula | physiologic density | Country population divided by cultivated area (square km or square miles). | formula Dp = P / Ac units [('Dp', 'persons per km2 or mi2'), ('P', 'persons'), ('Ac', 'km2 or mi2')]
+HUM-01-p0043-x004 example | Thailand density input data | Thailand: area about 513,115 km2, cultivated about 208,440 km2 (NSO 2553); population 64,785,909 (DOPA 2557).
+HUM-01-p0043-x005 example | Thailand arithmetic density | 64,785,909 / 513,115 = 126.26 persons per km2.
+HUM-01-p0043-x006 example | Thailand physiologic density | 64,785,909 / 208,440 = 310.81 persons per km2.
+HUM-01-p0043-x007 causal | physiologic exceeds arithmetic density | Physiologic density is higher than whole-area density because cultivated land is limited.
+HUM-01-p0043-x008 distinction | physiologic density reflects density better | Source says it reflects density better because people cannot settle everywhere in a country.
+HUM-01-p0043-x009 table | population density of selected countries | Persons per km2, arithmetic/physiologic: Bahrain 1,053/11,700; China 138/988; India 352/618; Singapore 7,357/367,860; UK 248/954; USA 31/157. Fouberg et al. 2009.
+HUM-01-p0043-xr01 arithmetic population density --is_type_of--> population density [source]
+HUM-01-p0043-xr02 physiologic density --is_type_of--> population density [source]
+HUM-01-p0043-xr03 arithmetic population density --contrasts_with--> physiologic density [source]
+HUM-01-p0043-xr04 population density --measures--> Population [inferred]
+TGP-119cd21d47 proposed level 3: arithmetic population density / ความหนาแน่นประชากรต่อเนื้อที่ประเทศ
+TGP-240db310e8 proposed level 3: physiologic density / ความหนาแน่นประชากรต่อเนื้อที่เพาะปลูก
+TGP-2718be3efb proposed level 2: population density / ความหนาแน่นของประชากร
+
+=== PHYS-03-p0058 image: OUT\work\images\PHYS-03-p0058.jpg
+PHYS-03-p0058-x001 process | groundwater discharge | Water reaching underground storage may discharge to lower-lying streams or directly to the sea.
+PHYS-03-p0058-x002 definition | interflow | Infiltrated water blocked by a dense soil layer flows downslope below the surface, parallel to that layer.
+PHYS-03-p0058-x003 process | interflow resurfacing | Interflow emerges at the surface again as slowly seeping spring-like water.
+PHYS-03-p0058-x004 definition | transpiration | Roots take up infiltrated water to nourish the plant, which releases it through leaves.
+PHYS-03-p0058-x005 fact | transpiration amount | The amount transpired depends on the plant.
+PHYS-03-p0058-x006 process | overland flow | When rainfall rate exceeds infiltration rate, excess water ponds, then gathers and flows to lower ground.
+PHYS-03-p0058-x007 concept | surface storage | Some overland flow collects in small depressions.
+PHYS-03-p0058-x008 process | channel formation by runoff | Most flow combines, grows in volume and erodes soil into rills, streams and rivers.
+PHYS-03-p0058-x009 definition | surface runoff | Water flowing in rivers and streams.
+PHYS-03-p0058-x010 process | runoff to ocean | This channel water eventually flows out to seas and oceans.
+PHYS-03-p0058-x011 definition | evaporation | Water changes into vapor and rises to the atmosphere; occurs throughout all stages of the cycle.
+PHYS-03-p0058-x012 fact | sources of evaporation | From wet leaves, saturated soil, rivers, lakes, swamps, reservoirs, but mostly seas and oceans.
+PHYS-03-p0058-x013 process | condensation and rainfall | Rising vapor cools, condenses into droplets and falls again as rain.
+PHYS-03-p0058-x014 concept | water cycle | Has no beginning or end; water circulates continuously.
+PHYS-03-p0058-x015 fact | variability of cycle quantities | Quantities in each stage can vary, depending on factors controlling those stages.
+PHYS-03-p0058-x016 definition | water balance | Study of how much water quantity is in each stage.
+PHYS-03-p0058-x017 diagram | water cycle diagram | Figure 4.22 (Tutorvista.com 2014): stores and fluxes of water among atmosphere, land, subsurface and ocean.
+PHYS-03-p0058-xr01 water cycle --includes--> interflow [inferred]
+PHYS-03-p0058-xr02 water cycle --includes--> transpiration [inferred]
+PHYS-03-p0058-xr03 water cycle --includes--> overland flow [inferred]
+PHYS-03-p0058-xr04 water cycle --includes--> evaporation [source]
+PHYS-03-p0058-xr05 water cycle --includes--> condensation [source]
+PHYS-03-p0058-xr06 water cycle --includes--> precipitation [source]
+PHYS-03-p0058-xr07 water cycle --includes--> surface runoff [inferred]
+PHYS-03-p0058-xr08 water cycle --includes--> groundwater flow [inferred]
+PHYS-03-p0058-xr09 overland flow --contributes_to--> surface storage [source]
+PHYS-03-p0058-xr10 overland flow --contributes_to--> surface runoff [inferred]
+PHYS-03-p0058-xr11 condensation --contributes_to--> precipitation [source]
+PHYS-03-p0058-xr12 water balance --depends_on--> water cycle [inferred]
+TGP-15cc70f900 proposed level 3: transpiration / การคายน้ำ
+TGP-2f15c225e1 proposed level 2: water balance / สมดุลน้ำ
+TGP-35ca036eff proposed level 3: groundwater flow / การไหลของน้ำใต้ดิน
+TGP-4f2475893c proposed level 3: surface runoff / น้ำท่า
+TGP-8b158ed6cb proposed level 3: overland flow / การไหลบนผิวดิน
+TGP-bedcdcc088 proposed level 3: evaporation / การระเหย
+TGP-d060e825b5 proposed level 3: surface storage / การกักเก็บน้ำบนผิวดิน
+TGP-dfbd74c4e1 proposed level 3: interflow / น้ำไหลใต้ดิน
+TGP-e10758f3d9 proposed level 2: water cycle / วัฏจักรของน้ำ
+TGP-f84077430f proposed level 3: condensation / การกลั่นตัว
+
+=== HUM-03-p0050 image: OUT\work\images\HUM-03-p0050.jpg
+HUM-03-p0050-x001 concept | Ecocity / ecotown | Concept emphasizing preservation of the city's ecology and environment in various forms.
+HUM-03-p0050-x002 example | Ecocity measures | Examples: reducing urban waste or becoming zero-waste; low-carbon living or housing construction.
+HUM-03-p0050-x003 concept | Eco-compact city | Ecological concept combined with earlier ones, planning compact eco-cities; also a form of sustainable city.
+HUM-03-p0050-x004 concept | Sustainable city | Concept developed from the sustainable urban management strategy.
+HUM-03-p0050-x005 principle | Sustainable urban management strategy objective | Maintain and improve present residents' quality of life without reducing future residents' quality of life and comfort.
+HUM-03-p0050-x006 classification | Dimensions of urban sustainability | Social (housing quality, crime), economic (jobs, income), environmental (air, water, land, resource use).
+HUM-03-p0050-x007 example | Practical applications of sustainable city strategy | Countries adapt it, e.g. infrastructure and public transport such as rail; eco-compact planning to cut travel distance.
+HUM-03-p0050-x008 concept | Resilient city / urban resilience | Recent concept: design cities to cope with change or recover quickly from natural disasters and human-made threats.
+HUM-03-p0050-x009 example | Urban hazards addressed by resilience | Natural disasters such as floods and storms; human-made threats such as cyber-attacks.
+HUM-03-p0050-x010 example | Floating city | Building floating cities to solve urban flooding exemplifies the resilient city concept.
+HUM-03-p0050-x011 process | Origin and changing role of cities | Cities began as clustered settlement; roles evolved from trade and defence to supplying goods and services and economic centres.
+HUM-03-p0050-x012 fact | Urbanization levels differ | Each country has a different level of urbanization.
+HUM-03-p0050-x013 classification | Urban problems | Inappropriate land use, urban sprawl, traffic congestion, poverty, environment and climate impacts.
+HUM-03-p0050-x014 fact | Multidisciplinary study of cities | Geography, social science, urban planning, economics, environment, traffic engineering and others inform joint planning and problem solving.
+HUM-03-p0050-x015 example | Public-sector use of urban geography | Government can assess city potential and roles, control urban expansion and develop cities.
+HUM-03-p0050-x016 example | Private-sector use of urban geography | Firms can find suitable real-estate and business locations consistent with government urban development directions.
+HUM-03-p0050-xr01 Eco-compact city --is_type_of--> Sustainable city [source]
+HUM-03-p0050-xr02 Eco-compact city --overlaps--> Compact city [inferred]
+HUM-03-p0050-xr03 Eco-compact city --overlaps--> Ecocity [source]
+HUM-03-p0050-xr04 Resilient city --exemplified_by--> Floating city [source]
+HUM-03-p0050-xr05 Urban problems --associated_with--> Land use [source]
+TGP-06a8a9519e proposed level 3: Applications of urban geography / การประยุกต์ใช้ภูมิศาสตร์เมือง
+TGP-0f38f88602 proposed level 3: Evolution of urban roles / วิวัฒนาการบทบาทของเมือง
+TGP-527256a0b6 proposed level 3: Sustainable city / เมืองที่ยั่งยืน
+TGP-7cd7b54e30 proposed level 2: Urbanization / การกลายเป็นเมือง
+TGP-826a611c95 proposed level 2: Urban problems / ปัญหาเมือง
+TGP-a048b01a66 proposed level 3: Resilient city / เมืองที่รับมือกับการเปลี่ยนแปลงได้
+TGP-c3779a4275 proposed level 3: Eco-compact city / เมืองนิเวศที่มีรูปร่างกะทัดรัด
+TGP-d6de526e05 proposed level 3: Ecocity / เมืองนิเวศ
+
+=== TECH-01-p0041 image: OUT\work\images\TECH-01-p0041.jpg
+TECH-01-p0041-x001 map | flow map of migration to Cairo | Figure 1.42: line thickness shows number of migrants to Cairo, Egypt; arrowheads show movement direction.
+TECH-01-p0041-x002 map | migration into Cairo, Egypt | Flows from Nile valley, delta and other places converge on Cairo; legend 5000-30000; source Cambers and Sibley (2011: 52).
+TECH-01-p0041-x003 map | map of world rice quantity and exports | Figure 1.43: text says line size shows rice quantity; arrowheads show direction of exports to countries worldwide.
+TECH-01-p0041-x004 map | world rice production and trade | Figure 1.43 shows bars and trade arrows for rice countries; China and India have tallest bars; source Cambers and Sibley (2011: 199).
+TGP-37aaafe426 proposed level 3: flow map / แผนที่เส้นแสดงการเคลื่อนที่
+
+=== HUM-02-p0061 image: OUT\work\images\HUM-02-p0061.jpg
+HUM-02-p0061-x001 illustration | Figure 3.23 containers and refrigerated trucks | Photos of Evergreen containers on rail wagons and refrigerated pickup trucks; sources 2012, 2557.
+HUM-02-p0061-x002 causal | globalization | Containers and cold-storage transport innovations generate globalization, which affects economic development.
+HUM-02-p0061-x003 causal | cold storage technology | Faster transport plus cold storage lets perishable food be exported from production areas worldwide.
+HUM-02-p0061-x004 example | Thailand as food import market | Thailand is an important world market importing fresh and dry food from Asia, Australia, Europe, Americas.
+HUM-02-p0061-x005 causal | Consumption | Consumers in Thailand can consume food from continents all over the world.
+HUM-02-p0061-x006 example | Thai food exports | Consumers worldwide can buy Thai exports; Thai restaurants in the UK buy Thai local vegetables to cook.
+HUM-02-p0061-x007 illustration | Figure 3.24 imported food advertisement | Central Food Hall advertisement; food imports are done efficiently thanks to transport technology innovation.
+HUM-02-p0061-x008 causal | information and communication technology | ICT is another important factor making the world seemingly smaller and borderless.
+HUM-02-p0061-x009 causal | ICT and world economic expansion | ICT causes rapid, wide expansion of the world economy into all areas.
+HUM-02-p0061-x010 process | information transmission | ICT lets data, still and moving images transmit instantly, even between continents.
+HUM-02-p0061-x011 example | communication technology innovations | Dicken (2007) discusses satellites, optical fiber cables, internet, electronic mass media, mobile phones.
+HUM-02-p0061-x012 concept | everywhere is at the same place | Phenomenon resulting from these communication technologies: everywhere is the same place.
+HUM-02-p0061-x013 causal | reduced transport time and cost | Developing communication technology shortens transport time and cheapens transport of materials, goods, people.
+HUM-02-p0061-xr01 container transport --contributes_to--> globalization [source]
+HUM-02-p0061-xr02 cold storage technology --contributes_to--> globalization [source]
+TGP-3f3e9e653d proposed level 3: Transmission / การส่งผ่าน
+TGP-5e6adb2205 proposed level 3: information and communication technology / เทคโนโลยีสารสนเทศและการสื่อสาร
+TGP-78e456c0d1 proposed level 3: everywhere is at the same place / ทุกที่ คือ สถานที่เดียวกัน
+TGP-a444049485 proposed level 2: globalization / โลกาภิวัตน์
+TGP-a4ea936cd2 proposed level 3: cold storage technology / เทคโนโลยีห้องเย็น

@@ -1,0 +1,101 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-3e31db5fab Soil / ดิน
+TGP-0edb7a4dba Land use / การใช้ที่ดิน
+
+=== TARGETED RETRY
+Return ONLY corrected records, inside P|page|kind|printed ... E|page blocks. A corrected record keeps its n.
+To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.
+A relation rejected only because its evidence item was bad must be repeated once the item is fixed.
+Page HUM-03-p0062 for the audit record; new items start at n=17. Cite these line numbers:
+107: === PAGE HUM-03-p0062 | dense | image: none
+108: AUDIT HUM-03-p0062-c01 QUARANTINED: In the early 1960s the road to Pattaya was extended, when American troops established air and naval bases at South Pattaya during the Vietnam War. || Wikipedia's Pattaya article says tourism began with US servicemen on R&R, with a large group arriving 29 June 1959, and that the nearby US air base was at U-Tapao, about 45 minutes south of the city. It did not describe 
+109: 240 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+110: ? 1.5.4 ขั้นอยู่ตัวหรือติดตลาด (consolidation stage) การท่องเที่ยวในขั้นตอนนี้กลายเป็นอุต สาหกรรม  ⟨alt: 2 ซ ะ 2⟩
+111: ที่สำคัญของพ ื้นที่หรือ ภูมิภาค ดังนั้นการท่องเที่ยวจะเข้าไปเกี่ยวข้องกับทุกบ ทบาทตั้งแต่ การขยายสิ่งอำนวย
+112: ความสะดวก การตลาด และการโฆษณา ในขั้นตอนนี้พื้นที่โดย รอบ โดย เฉพาะ พื้นท ี่เกษต ร กรรมจะก ลาย เป ็นพื้นที่
+113: เพื่อการประกอบธุรกิจท่องเที่ยว เช่น โรงแรม รีสอร์ท ร้านอาหาร เป็นต้น นอกจากนี้การสร้างสิ่งอำนวยความสะดวก : 
+114: เพื่อความเพลิดเพลินบันเทิงจะมีมากขึ้น เช่น สระว่ายน้้า สวนสนุก และการแสดงโชว์ เป็นต้น อย่างไรก็ตามขั้นตอนนี้
+115: จะเป็นช่วงที่อัตราการเติบโตชะลอตัวลง เนื่องจากกิจกรรมการจัดการท่องเที่ยวเริ่มอยู่ตัว
+116: ? YJ ๑ " & ¥o ๓ ¦ ฆ่ a ม ๐  ⟨alt: ซ ซ :⟩
+117: 1.5.5 ขันอิมตัว (stagnation stage) ในขั้นตอนนี่จำนวนนักท่องเที่ยวมากถึงขีดสุดและบางครั้งจำนวน
+118: นักท่องเที่ยวมากเกินขีดความสามารถของแหล่งท่องเที่ยวจะรองรับได้เริ่มเกิดปัญหาทางสิ่งแวดล้อม สังคม ชุมชน
+119: ถึงแม้แหล่งท่องเที่ยวจะเป็นที่รู้จักแต่ลดความนิยมลงอย่างมาก และการท่องเที่ยวหยุดการพัฒนา ชุมชนท้องถิ่นเริ่ม
+120: เข้ามามีบทบาทในการต่อต้านการลงทุนต่าง ๆ ที่กระทบต่อสิ่งแวดล้อมและวิถีชีวิตความเป็นอยู่ของชุมชน ดังนั้นจึง ๑
+121: เป็นช่วงของการตระหนักถึงปัญหาต่าง ๆ ที่ตามมาของการท่องเที่ยว
+122: 1.5.6 ขั้นเสื่อมความนิยม หรือ ขั้นการฟื้นตัว (decline or rejuvenation stage) เป็นช่วงท้ายของ
+123: พัฒนาการแหล่งท่องเที่ยว เนื่องจากไม่ได้รับความนิยมอีกต่อไป ไม่สามารถแข่งขันกับแหล่งท่องเที่ยวอื่นได้
+124: กลุ่มบริษัทนำเที่ยวหันไปสนใจในพื้นที่อื่น สิ่งอำนวยความสะดวก ต่าง ๆ ไม่ได้รับการดูแล บางครั้งถูกแทนที่ด้วย
+125: กิจกรรมอื่นเช่นโรงแรมอาจกลายเป็นคอนโดมิเนียม หรือที่พักคนชรา ในขณะเดียวกันชุมชนท้องถิ่นเข้ามามีบทบาท
+126: อีกครั้งและเข ้ามาซื้อกิจการ หรือที่ดิ นบริเวณแหล่งท่องเที่ยวในราคาตำล ง อย่างไรก็ ต าม หากแห ล่ งท่องเที่ยวและ
+127: บริเวณโดยรอบได้รับการฟื้นฟู ปรับปรุงภูมิทัศน์เส้นทางคมนาคมประกอบกับการยื่นข้อเสนอที่ดึงดูดนักท่องเที่ยว
+128: แหล่งท่องเที่ยวและธุรกิจหรือกิจการที่เกี่ยวเนื่องอาจกลับมาได้รับความนิยมอีกครั้ง
+129: ชวนคิดชวนทำ
+130: จงยกตัวอย่างแหล่งท่องเที่ยวที่ท่านรู้จักมาอย่างน้อยสองแห่งโดยระบุว่าอยู่ในช่วงของการพัฒนา
+131: ขันตอนใดตามแบบจำลองของ Butler
+132: กรณีศึกษาเมืองพัทยา (Pattaya case study)
+133: “พัทยาพัฒนาจากหมู่บ้านประมงเล็กๆ ไปสู่การเป็นเมืองตากอากาศที่มีชื่อเสียงมากที่สุดเมืองหนึ่ง
+134: ของประเทศ ตั้งแต่ ค.ศ. 1940 ส่งผลต่อการเปลี่ยนแปลงด้านต่างๆ ของเมืองทั้งด้านเศรษฐกิจและสังคม
+135: ที่สะท้อนออกมาในรูปของการใช้ที่ดินเพื่อการพาณิชยกรรมและการบริการมากขึ้น ในระยะแรก พัทยา
+136: ได้รับการบุกเบิกพื้นที่ ในรูปแบบของบ้านพักตากอากาศและบังกะโล สำหรับคนที่มีฐานะดีและต้องการ
+137: มีบ้านหลังที่สอง ต่อมา ในช่วงต้น ทศวรรษ 1960 มีการขยายถนนจากกรุงเทพมหานครเข้าสู่เมืองพัทยา
+138: โดยตรง (ถนนสุขุมวิท) ซึ่งเป็นช่วงเวลาเดียวกับที่ทหารอเมริกันเข้ามาตั้งฐานทัพอากาศและฐานทัพเรือ
+139: บริเวณพัทยาใต้ ในช่วงที่มีสงครามเวียดนาม ทำให้เมืองพัทยาเริ่มเป็นที่รู้จักทั้งขาวไทยและชาวต่างประเทศ
+140: เริมมีการก่อสร้างโรงแรมขึ้นเป็นครั้งแรก บ้านพักและบังกะโลบริเวณเลียบชายหาด มีจำนวนมากขึ้น อย่างไร
+141: ก็ตาม เริ่มมีผลกระทบทางสิ่งแวดล้อมเป็นครั้งแรก โดยเฉพาะมลพิษทางน้้า รวมถึงการกัดเซาะชายฝั่งใน
+142: บางบริเวณ ในช่วงปลายทศวรรษ 1960 ถึง ต้นทศวรรษ1970 พัทยากลายเป็นย่านธุรกิจเพื่อการพักผ่อน
+Concepts you already declared (reuse as new:key):
+N|new:urban-planning-concepts|2|Urban planning concepts|แนวคิดการวางผังและพัฒนาเมือง|concept|cat-urban|-|Groups several named approaches to solving urban problems and designing future cities.
+N|new:garden-city|3|Garden city|อุทยานนคร|model|cat-urban|-|Distinct planning concept for new towns in rural surroundings.
+N|new:smart-growth|3|Smart growth|การเติบโตอย่างชาญฉลาด|concept|cat-urban|-|Distinct planning approach against sprawl with its own principles.
+N|new:compact-city|3|Compact city|เมืองกระชับ|concept|cat-urban|-|Distinct urban form concept related to eco-compact and sustainable cities.
+N|new:ecocity|3|Ecocity|เมืองนิเวศ|concept|cat-urban|ecotown;เมืองที่เป็นมิตรกับธรรมชาติและสิ่งแวดล้อม|Distinct environmental urban concept combined with other approaches.
+N|new:eco-compact-city|3|Eco-compact city|เมืองนิเวศที่มีรูปร่างกะทัดรัด|concept|cat-urban|-|Hybrid concept linking ecocity, compactness and sustainability.
+N|new:sustainable-city|3|Sustainable city|เมืองที่ยั่งยืน|concept|cat-urban|-|Major urban concept with social, economic and environmental dimensions.
+N|new:resilient-city|3|Resilient city|เมืองที่รับมือกับการเปลี่ยนแปลงได้|concept|cat-urban|urban resilience|Distinct concept on coping with and recovering from hazards.
+N|new:floating-city|3|Floating city|เมืองลอยน้ำ|technique|cat-urban|-|A distinct design response to urban flooding.
+N|new:urban-role-evolution|3|Evolution of urban roles|วิวัฒนาการบทบาทของเมือง|process|cat-urban|-|Explains how city functions changed over time.
+N|new:urbanization|2|Urbanization|การกลายเป็นเมือง|process|cat-urban|-|Core urban geography process.
+N|new:urban-problems|2|Urban problems|ปัญหาเมือง|phenomenon|cat-urban|-|Core theme linked to land use, sprawl, traffic and environment.
+N|new:urban-geography-application|3|Applications of urban geography|การประยุกต์ใช้ภูมิศาสตร์เมือง|concept|cat-urban|-|Connects urban geography to public planning and private location decisions.
+N|new:butler-tourism-area-model|2|Butler tourism area model|แบบจำลองของ Butler|model|cat-tourism|tourism area life cycle|Staged model of destination development with several related stages.
+N|new:consolidation-stage|3|Consolidation stage|ขั้นอยู่ตัวหรือติดตลาด|process|cat-tourism|-|Distinct stage of destination development.
+N|new:stagnation-stage|3|Stagnation stage|ขั้นอิ่มตัว|process|cat-tourism|-|Distinct stage linked to carrying capacity problems.
+N|new:decline-rejuvenation-stage|3|Decline or rejuvenation stage|ขั้นเสื่อมความนิยมหรือขั้นการฟื้นตัว|process|cat-tourism|-|Distinct final stage with alternative trajectories.
+N|new:pattaya-tourism-development|3|Pattaya tourism development|พัฒนาการการท่องเที่ยวเมืองพัทยา|region|cat-tourism|-|Case study connecting destination stages, land use and environmental impact.
+## HUM-03-p0062
+BAD AUDIT HUM-03-p0062-c01 quarantined_unresolved: In the early 1960s the road to Pattaya was extended, when American troops established air and naval bases at South Pattaya during the Vietnam War.
+WHY audited passage has no item: add an I record for it and an A record

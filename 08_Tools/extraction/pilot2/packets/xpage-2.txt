@@ -1,0 +1,146 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-a4ea936cd2 cold storage technology / เทคโนโลยีห้องเย็น
+TGP-3f3e9e653d Transmission / การส่งผ่าน
+TGP-0da9ab6adb Consumption / การบริโภค
+G000063 Thailand
+TGP-3e31db5fab Soil / ดิน
+=== PAGE HUM-02-p0061 | image: OUT\work\images\HUM-02-p0061.jpg
+ภูมิศาสตร์เศรษฐกิจ 133
+EVERGREEN
+EVERGR
+MU CARRYBOY
+-una
+EVERGREEN
+ภาพที่ 3.23 ตู้คอนเทนเนอร์และเทคโนโลยีห้องเย็นเพื่อการขนส่ง เป็นนวัตกรรมที่ก่อให้เกิดปรากฏการณ์โลกาภิวัตน์ที่มีผล
+ต่อพัฒนาการทางเศรษฐกิจ
+? a . . . a of = «i ๕ ๐ Ww
+ที่มา: Evergreen Container Terminal (Thailand) Ltd. (2012) และ บริษัท ท .เค .ดิ. ไฟเบอร์ จำกัด (2557)
+ภาพที่ 3.24 แสดงให้เห็นความก้าวหน้าของนวัตกรรมทางเทคโนโลยีทั้งในด้านการขนส่งที่มี
+? ความรวดเร็วยิ่งขึ้นผนวกกับเทคโนโลยีห้องเย็นที่ทำให้การขนส่งสินค้าประเภทอาหาร ซิ่งจัดว่าเป็นสินค้าที่เน่าเสียง่าย  ⟨alt: 2ร้ V⟩
+สาม า ร ถส่ ง อ อกจาก แห ล่งผลิตไปยังพื้นที่
+ต่าง ๆ ทั่วโลก ประเทศไทยเป็นแหล่งตลาดที่ ม
+สำคัญของโลกในการนำเข้าสินค้าทั้งอาหาร ซ
+สดและอาหารแห้งจากแหล่งต่าง ๆไม่ว่าจะ
+GENTRA
+TRULY
+WORLD CLASS
+Once more. we have traveled the world
+เป็นประเทศในทวีปเอเชีย ตลอดจนภูมิภาค
+ที่อยู่ห่างไกลออกไปทั้งทวีปออสเตรเลีย
+ทวีปยุโรป และทวีปอเมริกาเหนือและใต้
+ทำให้ผู้บริโภคในประเทศไทยสามารถบริโภค
+อาหารจากทวีปต่าง ๆ ทั่วโลกได้ในทาง
+ตรงกันข้ามผู้บริโภคที่อยู่ในภูมิภาคต่าง ๆ
+ทั่วโลกก็สามารถเลือกซื้อสินค้าที่ประเทศไทย
+ภาพที่ 3.24 สินค้าประเภทอาหารนำเข้าจากต่างประเทศสามารถทำได้ ส่งออกได้เช่นกัน เช่น ร้านอาหารไทยใน ขึ้ะขี้ 9
+อย่างมีประสิทธิภาพเนื่องจากนวัตกรรมทางเทคโนโลยี สหราชอาณาจักรสามารถซื่อผักพืนบ้านของ
+ฝ การขนส่ง ry ไทย เพื่อประกอบอาหารไทยจำหน่ายให้
+ที่มา: บริษัท เซ็นทรัล ฟู้ด รีเทล จำกัด(2554) ลูกค้าได้เช่นกัน
+to bring you the most exquisite and exclusive selections
+of exceptional and the most exciting products.
+Here at Central Food Hail, Central Chidlom only the very best w
+www.centralfoodhall.com
+ข . เทคโนโลยีส า รสนเทศแล ะกา ร สื่อสา ร ปัจจัยที่สำคัญอีกประ การ ที่ทำให้โล กเสมือน เล็กล ง
+และไร้พรมแดน ค ือ เทคโนโลยีส า ร สนเทศแล ะการสื่อสาร ปัจจัยนี้ส่งผลให้เกิดก า รขยายตัวของเศรษ ฐกิจโลกขึ้นอย่าง
+? รวด เร็ วและกว ้างขวางออกไปในทั่วทุกพื้นที การพัฒนาเทคโนโลย ีสา ร สนเทศและ การ ส ื่อสารทำให้การส่งผ่ านข้อมูล
+ข่าวสาร ภาพนิ่ง ภาพเคลื่อนไหว สามารถทำได้อย่างฉับพลันแม้ว่าพื้นที่ของผู้รับสารและผู้ส่งสารจะอยู่ห่างกัน
+คนละทวีปก็ตามDiceท (2007) ได้อภิปรายบทบาทของการพัฒนานวัตกรรมเทคโนโลยีการสื่อสารของโลก เช่น
+เทคโนโลยีดาวเทียมและเส้นใยแก้วนำแสง (satellites and optical fiber cables) อินเทอร์เน็ต (internet)
+การสื่อสารมวลชนในรูปแบบอิเล็กทรอนิกส์ (electronic mass media) โทรศัพท์เคลื่อนที่(mobile phone)
+? เป็นต้น สิ่งเหล่านี้เป็นปัจจัยที่ส่งผลให้เกิด ปรา กฏการณ์ขอ ง “ทุกที่ คือ สถานที่ เดียวกัน (everywhere is at the
+same pโลcอ)" กล่าวคือเทคโนโลยีด้านการสื่อสารที่พัฒนาขึ้นมาทุกวันจะส่งผลให้ระยะเวลาในการขนส่งสั้นลงและ รี้
+=== PAGE HUM-02-p0062 | image: OUT\work\images\HUM-02-p0062.jpg
+134 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน
+ต้นทุนค่าขนส่งถูกลง ทั้งวัตถุดิบ สินค้า และทรัพยากรมนุษย์เช่น การพัฒนาระบบโครงข่ายอินเทอร์เน็ตของโลกที่
+รวดเร็วในยุคปัจจุบันทำให้เกิดรูปแบบการค้าที่ไร้พรมแดนคือการพาณิชย์อิเล็กทรอนิกส์ (e-commercอ)ซึ่ง Ao
+ผู้บริโภคไม่ว่าจะอยู่ในพื้นที่ใดก็ตามบนโลกที่สามารถเชื่อมต่อกับระบบอินเทอร์เน็ตได้ ก็สามารถที่จะซื้อขายสินค้า ซัอ
+ผ่านระบบการพาณิชย์อิเล็กทรอนิกส์ได้ทั้งสิ้น ดูเหมือนว่าการค้าในรูปแบบดังกล่าวจะได้รับความนิยมจากผู้บริโภค
+มากขึ้นทุกวัน เช่น การเติบโตของธุรกิจการพาณิชย์อิเล็กทรอนิกส์ในประเทศจีน (ฐานเศรษฐกิจ, 7 พฤษภาคม 2557)
+หรือ amazon ซึ่งเป็นเว็บไซต์ที่จำหน่ายสินค้าออนไลน์ที่มีผลประกอบการติดอันดับโลกและมีผู้นิยมใช้บริการทั่วโลก
+โดยเฉพาะอย่างยิ่งในช่วงเทศกาลที่สำคัญต่าง ๆ (ภาพที่3.25)
+"ความก้าวหน้าทางเทคโนโลยีในปัจจุบันโดยเฉพาะอย่างยิ่งระบบเครือข่ายอินเทอร์เน็ตที่ 2 9
+ครอบคลุมเกือบทุกพื้นที่ในจีน ส่งผลให้พฤติกรรมการบริโภคของชาวจีนยุคใหม่มี “ความอินเตอร์” กว่า
+เดิมโดยนิยมใช้ระบบออนไลน์เป็นสื่อกลางสำคัญในการซื้อสินค้าแทนที่การเดินทางไปร้านค้าต่าง ๆ ...
+จ2งหลายปีที่ผ่านมาขาวจีนส่วนใหญ่เริ่มหันมาซื้อสินค้าผ่านทางอินเทอร์เน็ตมากขึ้น โดยมีการประเมิน
+เบืองต้นว่าอัตราการขยายต ัวของผู้ซื้อสินค้าออนไลน์ในจีนจะเพิ่มขึ้นจาก 23% ในปี 2553 ม า เป็น 44%
+ในปี 2557 .. เหตุผลสำคัญ 3 อันดับแรกที่ชาวจีนยุคใหม่เริ่มหันมาชอปปิงออนไลน์มากขึ้น คือ
+ประหยัดเวลา สินค้ามีราคาถูก และมีความสะดวกสบาย" (ฐานเศรษฐกิจ, 7 พฤษภาคม 2557)
+Your Weekend Entertainement
+amazon.o. Pakom's Amazon Teday's Dea's Gt Cards Sel Help  ⟨alt: amazon... แนแน TodaysDess GitCaros Sel Hep 4⟩
+Prime Instant Video Lnme
+? Shopby Department Search M- 6o Hello, Pakon Your Account- Tey VSsh  ⟨alt: Shoply 7 h แส มแวว แพ พะ Hella 0 Try 0 Vish⟩
+? Prime List-
+Amazon Instant Mdea
+? Ar Appsoore Audiobouks Audible Amazon uses cookies Vihat are cookdes?  ⟨alt: [ป กยั6 Amazceแชลลถก6พด Vianaracooks?⟩
+? Halle Derry UP Kandtn Fre H Cond tiee  ⟨alt: be, Kens Condtie I ple⟩
+A perfect match - try Amazon Prime for free, and save £30on Kindle Fire HD 30% Ofl Your
+First Purchase  ⟨alt: ไม ) First Purchase ๑ ¦⟩
+? Legmmors Tonrs nd cor diono a  ⟨alt: งอ + า เวรฒ ) 9[ลอกททณ9 คะ⟩
+Amazon Autnkp
+? 3 mine songs, pley apu Dgrtal Musc Mobile Agps  ⟨alt: เงตเส Muse Wille Aggy 4เท ก⟩
+? จ0 ม ด sees. play se
+Amazon Claud Dnve
+Kindte
+? Appstone for Andnolid  ⟨alt: Appeteeefor/เภกศ์⟩
+? เด กะมจ กร tre ศศล (ห)  ⟨alt: Gie Deat ng, the toa toda⟩
+Digilal Games & Sattlware  ⟨alt: DigitalGames&ลิกกิเล6⟩
+? Audible Audiobooks Ueli mited tne- day Dvlivery Unlimicad stvermngof enane thsn kindiefireHD  ⟨alt: Auaitle/เมเฉองง65 ¦ UnitedurdayDviery Unilenieadปรจอก พแวหม ไฝทชัด!6 v0⟩
+? 15000 mmvins end Vepsodin Fron any E89Shopaw The ldeal  ⟨alt: อออ09 fionaเท£89» Sopcow The Ideal⟩
+? Dooks
+? Moves, TV, Music, Games Electronics & Computens Amarcn FamalyradednPnme Instant Video Amaran Prme Be a Smart Shopperrchntlogy weth Syle Birthday Gift
+? Home, Garden Pets & DY ACADEMY AAO WTEEHALLE BERRY Amazon Gift Cards  ⟨alt: Elevhoncy&Computers ¦ แนหนนนนต เลน nmelosin ideo 03 เรแอ 0000Style C i⟩
+? Toys Children & Baby Shop naw
+? T i เร รฐ์สู่ล ก ร 7๐ 2597 7 0p ROW
+? Comes, Shoes & Jewvelery THURSDAYS  ⟨alt: Tays, Chiklien&Baty ¦ เณ Vie BE THURSDAYS⟩
+? Sporls & Outdoors EXTANT ONLY ON  ⟨alt: Clothes,Shoes&Jewelery ONLY ON⟩
+? Sports & Outcoors
+Car & Motorke Beauty, Heath & Grocery amazon
+7prime instant video  ⟨alt: 0661สวแพพร ee]Prime stentvideo⟩
+Men
+Ful Shros Direciory anMOR
+ภาพที่ 3.25 amazon เป็นตัวอย่างของบริษัทธุรกิจการพาณิชย์อิเล็ลึกทรอนิกส์ที่ประสบความสำเร็จในระดับโลกในยุค
+โลกาภิวัตน์
+จ่ a
+3.2.2การเปลี่ยนแปลงทางการเมืองและนโยบายทางเศรษฐกิจ
+ก. การจัดตั้งองค์การระหว่างประเทศ (international organizations) การจัดตั้งองค์การ  e ซ
+ระหว่างประเทศทำให้นโยบายเรื่องการเมือง เศรษฐกิจ และสังคมของประเทศต่าง ๆ ปรับตัวเพื่อการรวมตัวกันมากขึ้น ซ
+องค์การกา รค้าโลกได้อภิปรายในประ เด็นนี้ไว้ว่าการรวมต ั วขององค์กา รระห ว่า ง ประเทศ เช่น สหประชาชาติ (United
+Nations[UN])กองทุนการเงินระหว่างประเทศ (International Monetary Fund [IMF]) ธนาคารโลก (World Bank)
+องค์กรความตกลงทั่วไปว่าด้วยภาษีศุลกากรและการค้า (General Agreement on Tariffs and Trade[GATT])
+ซึ่งต่อมาได้พัฒนาไปเป็นองค์การการค้าโลก (World Trade Organization [พหม10อ]) เป็นตัวกระตุ้นการกลับมาของ
+โลกาภิวัตน์อีกครั้ง ทั้งในด้า นกา รกระะตุ้นให้เกิดความร่วมมือทางเศรษฐก ิ จและนโยบายทาง ก า ร เม ืองระะหว่ างป ระเทศ
+=== END OF PACKET

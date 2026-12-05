@@ -1,0 +1,213 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-a23bf057a4 Coal / ถ่านหิน
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+G000003 Wind / ลม
+G000063 Thailand
+=== PAGE TECH-01-p0022 | quantitative | image: OUT\work\images\TECH-01-p0022.jpg
+AUDIT TECH-01-p0022-c01 admitted_correction: The worked conversion renders the denominator as 72,0000 cm. || The value is seven hundred twenty thousand centimetres, conventionally grouped 720,000. The computation and final representative fraction of 1:100,000 are correct when the intended denominator is used.
+10 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+ชวนคิดชวนทำ
+๐ ¦ a ง่ a a ๐
+การคำนวณมาตราส่วนแผนที่ เม อทราบระยะทางในแผนที่และระยะทางในภูมิประเทศ สามารถคำนวณได้จาก
+หลักการดังต่อไปนี้
+๐ ฆ่ เร a a
+1. นำระยะทางในแผนที่หารด้วยระยะทางในภูมิประเทศจริง
+ฆ่
+ระยะทางบนแผนที่
+ระยะทางบนภูมิประเทศ
+มาตราส่วน =
+2. ปรับหน่วยระยะทางของส่วนให้มีหน่วยเล็กลง จนเป็นหน่วยระยะทางเดียวกันกับเศษ
+๐ 1 ฒ/ 1 ฆ่ 1 1 ° ซ่
+3. ทํ าเศษส่วนของอัตราส่วนที่ได้จากข้อที่2 ให้เป็นเศษส่วนอย่างตำโดยมีเศษเป็นหนึ่ง
+ง %/ ๑/ 1 a = ฆ่ ที่¦14 a 1
+ตัวอย่าง ถ้าวัดระยะทางระหว่างสถานที่ A ถึงสถานที่ B ในแผนที่ได้ 7.2 เซนติเมตร และทราบว่าระยะทางใน 
+6
+? a a 1 a & ¦ a o ง 1 ¦ 2
+ม์ประเทศ จรงระหวางสถานทีทั้ง2 แห่ง คือ 7.2 กิโลเมตร ดงนน มาตราส่ว นของแผนทินี สามารถหาได้จาก
+ฆ่ a
+อิการ ระยะทางในแผนที่ is 72 เซนติเมตร
+7.2 กิโลเมตร
+ะยะทางในภูมิประเทศจริง
+ฆ่ a
+ระยะทางบนแผนที่ 7.2 เซนติเมตร
+ระยะทางบนภูมิประเทศ 7.2กิโลเมตร
+มาตราส่วน =
+ปรับหน่วยระยะทางให้เหมือนกัน
+7.2 7.2 เซนติเมตร 1
+7.2 × 1,000 × 100 72,0000 เซนติเมตร 100,000
+ดงนน มาตราสวนของแผนทิฉบับนี คือ 1:100,000
+Substa
+Jerrys
+Rabbit
+San Sabaf
+Saba
+7.2 cm
+Springe
+Watet
+San
+aoino
+Radio
+Tank
+199
+Gravel
+Towers
+0
+ซ่ a a เว ๑7 a a
+ภาพท 1.11 แผนทเมืองแซนซาบา รัฐเท็กซัส สหรจฐอเมรกา
+ทมา: university ofTexas at Austin (2013)
+=== PAGE TECH-01-p0036 | visual | image: OUT\work\images\TECH-01-p0036.jpg
+24 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ภาพที่ 1.33 แสดงการใช้ประโยชน์จากถ่านหิน ในภูมิภาคต่างๆ ของสหราชอาณาจักร โดยใช้วงกลมสัดส่วน
+= ง a a ! a a v
+แสดงปริมาณถ่านหิน และกราฟวงกลมแสดงชนิดของถ่านหินที่ขุดได้
+100
+0
+1
+Scottish
+Power Stabons
+Other
+Exports
+Coke ovens
+Domeste &
+General industry
+manurd fuels
+90
+129
+km
+Yorkshire
+North
+East
+129
+East
+Westem
+307
+South
+266
+Midlands
+268
+77
+Westerm
+87
+South
+Midlands
+ภาพที่ 1.33 จำนวนและชนิดถ่านหินของสหราชอาณาจักร ค.ศ. 1977
+ที่มา: John and Richardson (2010: 61)
+ภาพที่ 1.34 แสดงจำนวนคนว่างงานเป็นรายภูมิภาคของสหราชอาณาจักร เปรียบเทียบ ระหว่าง ค.ศ.
+1979 กับ ค .ศ. 1983 ขนาดของวงกลมแสดงจำนวนคนว่างงาน
+krelanc
+North
+Sootand
+24-
+Number of people unemployod
+(thousands)
+738
+400
+200
+100
+50
+Wales
+lest?
+Percentage unomployed
+180
+135
+Midlands
+Yorkshre &
+South'
+East Midlands
+West
+East O
+Anglia
+South East
+MAY 1979
+FEBRUARY 1983
+ภาพที่ 1.34 จำนวนคนว่างงานเป็นรายภูมิภาค ในสหราชอาณาจักร ระหว่าง ค.ศ. 1979 และ ค .ศ. 1983
+ที่มา:John and Richardson (2010: 60)
+=== PAGE TECH-01-p0041 | visual | image: OUT\work\images\TECH-01-p0041.jpg
+แผนที่
+29
+ภาพที่ 1.42 แสดงจำนว นคน
+ด้วยความหนาของเส้น และหัวลูกศรแสดงทิศทางการเคลื่อนที่ของประชากร
+? MATRUH Giza Cairo  ⟨alt: เนเศปพ 6รได๊ด2⟩
+ภาพที่ 1.43 แสดงปริ
+ต่างๆทั่วโลก
+อพยพจากเมืองต่างๆ เข้าสู่เมืองไคโร ประ เทศอียิปต์
+มาณข้าวด้ วยขนาดของ เส้นแล ะหัวลูกศรแสด งทิศทางการ ส ง
+จำ นวนประชากรแสดง
+ภาพที่ 1.42 แสดงจำนวนคนอพยพจากเมืองต่างๆ เข้าสู่เมืองไโคโร ประเทศอียิปต์ จำนวนประชากรแสดง
+El Fayum
+Port Said
+50
+Ei Minya
+Ismailiya
+SINAI
+Asyuธ
+Red Seo
+Qena
+Sohag
+Aswan
+100 km
+30.000
+ภาพที่ 1.42 การอพยพของประชากรเข้าสู่
+เมืองไคโร ประเทศอียิปต์
+20000
+10000
+5000
+Populated area
+ที่มา: Cambers and Sibley (2011: 52)
+ง อ อกข้า วไปยังประเทศ
+ภาพที่ 1.43 แสดงปริมาณข้าวด้วยขนาดของเส้นและหัวลูกศรแสดงทิศทางการส่งออกข้าวไปยังประเทศ
+Brazil
+Nigeria
+Tropic of Cancer
+Vietnam
+USA
+indla
+Bangladesh
+China
+4000
+km
+Equator
+Philippines
+Pakistan
+Myanmar
+Thailand
+Troplc of Capricorn
+Indonesia
+2000
+ภาพที่ 1.43 การผลิตและการค้าข้าวของโลก
+ที่มา:Cambers and Sibley (2011: 199)
+=== END OF PACKET

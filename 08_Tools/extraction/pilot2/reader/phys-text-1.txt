@@ -1,0 +1,139 @@
+P|PHYS-02-p0058|dense|94
+I|1|fact|58-60|new:metal-mineral-demand|metal resource demand trend||Fig 2.18: over next 70 years demand for aluminium, iron and copper resources keeps rising; recycling rates differ
+I|2|fact|59-61|new:metal-mineral-demand|mining demand decline||Demand on mining tends to fall slightly, consistent with declining quantity of mined ore
+I|3|process|61-63|new:metal-recycling|metal recycling|การรีไซเคิลโลหะ|Recycled metal increases until nearly meeting total demand; products processed back into Al, Fe, Cu resources
+I|4|fact|62-63|new:metal-recycling|future mining shift||Future mining may shift from direct extraction to processing used products
+I|5|fact|65-67|new:metal-recycling|aluminium and iron supply||Currently aluminium and iron from recycling equal or exceed those mined directly
+I|6|definition|69-71|TGP-029ba02468|fossil fuel resource|ทรัพยากรเชื้อเพลิงฟอสซิล|Energy resource of hydrocarbon compounds from burial and alteration of plant and animal remains
+I|7|classification|71|TGP-029ba02468|fossil fuel types|ประเภทเชื้อเพลิงฟอสซิล|Fossil fuels include petroleum and coal
+I|8|fact|71-73|TGP-a23bf057a4|coal composition||Coal described as fossil fuel with organic molecules but no hydrogen atoms (audited)
+I|9|classification|73-75|TGP-029ba02468|conventional energy resource|พลังงานพื้นฐาน|Fossil fuels used today are classed as conventional energy resources
+I|10|definition|76-78|TGP-0c72bfa52c|petroleum|ปิโตรเลียม|Geologists' collective term for crude oil, condensate and natural gas
+I|11|prerequisite|78-84|TGP-0c72bfa52c|petroleum formation factors||Source states 5 key factors: source rock, maturation, migration, reservoir rock, cap rock or structural trap
+I|12|concept|79-80|TGP-a244850698|source rock|หินต้นกำเนิด|Formed from deposition and decay of organisms in quiet environments, e.g. shale, slate, mudstone
+I|13|process|79-81|TGP-a2eb06c849|petroleum maturation|การเจริญเต็มที่ของปิโตรเลียม|Suitable temperature and pressure underground decompose organisms into petroleum
+I|14|process|81-82|new:petroleum-migration|petroleum migration|การเคลื่อนที่ของปิโตรเลียม|Formed petroleum moves out of source rock into pore spaces of reservoir rock
+I|15|concept|82|TGP-064c94e668|reservoir rock|หินกักเก็บ|Rock holding petroleum in pores; needs enough porosity for oil to flow through
+I|16|concept|83-84|TGP-92bfd9189e|cap rock and structural trap|หินปิดกั้นและโครงสร้างกักเก็บ|Rock layer or structure stopping migrating petroleum reaching the surface and evaporating away
+I|17|causal|84-86|TGP-0c72bfa52c|oil versus gas occurrence||Oil, gas or both depends on source rock and suitable temperature-pressure keeping oil from becoming gas
+I|18|definition|87-88|TGP-7bd44ad1ed|crude oil|น้ำมันดิบ|Liquid petroleum of hydrogen-carbon hydrocarbon compounds, mostly with 4 or more atoms
+I|19|causal|88-90|TGP-7bd44ad1ed|crude oil impurities||Contains N, O, S, V, Fe, Ni etc; crude from different sources differs in compounds and properties
+I|20|definition|91-92|TGP-6ff9df4c39|natural gas|ก๊าซธรรมชาติ|Petroleum gaseous at atmospheric conditions; saturated, chemically unchanging under normal conditions
+I|21|fact|92-93|TGP-6ff9df4c39|natural gas composition||Methane, ethane, propane, butane; methane mostly 70 percent or more
+I|22|causal|93-94|TGP-6ff9df4c39|natural gas combustion||Lower carbon proportion than other fuels gives more complete combustion; also called dry gas
+I|23|definition|95-97|TGP-a12ba4d477|condensate|ก๊าซธรรมชาติเหลว|Natural gas type liquid at atmosphere, gaseous in reservoir; pentane, hexane, octane; called wet gas
+I|24|fact|96-98|TGP-a12ba4d477|condensate separation and use||Separable from natural gas on production platform; refinery feedstock for gasoline and diesel
+X|11|คือ หินต้นกำเนิด (source rock) ... 5 ประการ
+X|12|เช่น หินดินดาน หินชนวน และหินโคลน
+Q|12|Slate, a metamorphic rock, is listed as an example of petroleum source rock.
+Q|11|Text announces 5 factors but does not clearly enumerate them as a numbered list.
+A|PHYS-02-p0058-c01
+A|PHYS-02-p0058-c02
+R|TGP-0c72bfa52c|is_type_of|TGP-029ba02468|7|S
+R|TGP-a23bf057a4|is_type_of|TGP-029ba02468|7|S
+R|TGP-7bd44ad1ed|is_type_of|TGP-0c72bfa52c|10,18|S
+R|TGP-6ff9df4c39|is_type_of|TGP-0c72bfa52c|10,20|S
+R|TGP-a12ba4d477|is_type_of|TGP-6ff9df4c39|23|S
+R|TGP-a2eb06c849|contributes_to|TGP-0c72bfa52c|13|S
+R|TGP-0c72bfa52c|depends_on|TGP-a244850698|11,12|S
+R|new:petroleum-migration|depends_on|TGP-064c94e668|14,15|I
+R|TGP-92bfd9189e|modulates|new:petroleum-migration|16|S
+R|new:metal-recycling|contributes_to|new:metal-mineral-demand|3|I
+N|new:metal-mineral-demand|3|metal mineral resource demand|ความต้องการทรัพยากรแร่โลหะ|variable|cat-economic|metal demand|Trend variable linked to mining and recycling
+N|new:metal-recycling|3|metal recycling|การรีไซเคิลโลหะ|process|cat-development|recycling of metals|Alternative metal supply that may reshape mining
+N|new:petroleum-migration|3|petroleum migration|การเคลื่อนที่ของปิโตรเลียม|process|cat-geo|hydrocarbon migration|Process linking source rock, reservoir and trap
+E|PHYS-02-p0058
+P|PHYS-03-p0047|prose|181
+I|1|illustration|102-104|G000021|desert plant examples|ตัวอย่างพืชทะเลทราย|Fig 4.9 photos: barrel cactus, desert ironwood, creosote bush
+V|1|desert plant photographs|Recognise barrel cactus, desert ironwood and creosote bush as desert plants|G000021
+I|2|concept|106|TGP-5e55706225|polar and high-mountain ice biome|ขั้วโลกและน้ำแข็งภูเขาสูง|Ice covered all year with very low temperatures
+I|3|example|106-107|TGP-5e55706225|polar biome vegetation||Small shrubs occur, e.g. moss campion
+I|4|fact|107|TGP-5e55706225|polar biome distribution||Found in polar regions and around Mount Everest summit area in Nepal
+I|5|illustration|108-111|TGP-5e55706225|ice region plant examples|ตัวอย่างพืชเขตน้ำแข็ง|Fig 4.10 photos: Alpine phacelia and moss campion near poles and high mountains
+V|5|polar and alpine plant photographs|Recognise Alpine phacelia and moss campion as plants of ice-covered polar and mountain areas|TGP-5e55706225
+I|6|concept|112|new:taiga-biome|taiga (coniferous forest)|ป่าสน (ไทกา)|Biome with plants of the pine family (Fig 4.11)
+I|7|fact|112-113|new:taiga-biome|taiga latitude||Source: found only near the North Pole, about 45-69 degrees N
+I|8|fact|113-114|new:taiga-biome|taiga climate||Source: extreme cold to -40 C; average rainfall 1000 mm per year, falling as snow
+I|9|example|114|new:taiga-biome|taiga locations||Alaska (USA), Canada, Scandinavia and Russia
+A|PHYS-03-p0047-c01
+R|new:taiga-biome|occurs_in|Alaska, Canada, Scandinavia, Russia|9|S
+N|new:taiga-biome|3|taiga|ป่าสน ไทกา|environment|cat-bio|boreal forest;coniferous forest|Distinct biome with its own climate and distribution
+E|PHYS-03-p0047
+P|PHYS-03-p0070|prose|204
+I|1|classification|123,125|new:water-pollutant|major water pollutants|มลสารที่สำคัญในน้ำ|Key water pollutants listed, beginning with organic substances and sediment
+I|2|concept|125-127|new:nutrient-pollution|organic substances and algal nutrients|สารอินทรีย์|Some are needed by algae for growth: nitrogen as nitrate, phosphorus as phosphate
+I|3|causal|127-128|new:nutrient-pollution|nutrient sources||N and P abundant in community wastewater from decomposing organic matter, dissolved in water
+I|4|causal|128|new:nutrient-pollution|runoff nutrient sources||Urban and rural runoff and agricultural water are important N and P sources
+I|5|definition|129-130|new:eutrophication|eutrophication|ยูโทรฟิเคชัน|Condition where water body has excessive nutrients, phosphorus and nitrogen compounds
+I|6|mechanism|130-132|new:eutrophication|algal bloom mechanism|การเจริญอย่างรวดเร็วของสาหร่าย|Excess nutrients make phytoplankton and algae grow rapidly, using much dissolved oxygen
+I|7|process|132-134|new:eutrophication|diel dissolved oxygen cycle|การเปลี่ยนแปลงออกซิเจนละลายรอบวัน|Daytime dissolved oxygen exceeds maximum concentration; falls at night, sometimes to zero
+I|8|causal|133-134|new:eutrophication|oxygen depletion effects||Oxygen depletion can kill organisms and cause water to become foul
+I|9|map|134-145|new:coastal-hypoxia|world hypoxic and eutrophic coastal areas|พื้นที่ชายฝั่งขาดออกซิเจน|Fig 4.30 world map of eutrophic, hypoxic and recovering coastal areas
+V|9|world coastal eutrophic and hypoxic areas map|Dots cluster on coasts, densely in Europe, eastern North America and East Asia; legend: eutrophic, hypoxic, recovering|new:coastal-hypoxia,new:eutrophication
+I|10|definition|135-136|new:coastal-hypoxia|hypoxia area|บริเวณขาดออกซิเจน|Red dots: oxygen-deficient areas resulting from eutrophication; green dots: systems naturally recovering
+I|11|concept|146-147|new:sediment-pollution|sediment pollutant|ตะกอน|By weight the most abundant water pollutant; soil and rock particles washed from land and bed
+I|12|causal|147-148|new:sediment-pollution|sediment sources||Mostly from erosion; agriculture and urban construction rapidly raise sediment loads
+I|13|fact|148-149|new:sediment-pollution|sediment reactivity||Most sediment is chemically unreactive, so water chemistry changes very little
+I|14|mechanism|149-150|new:sediment-pollution|pesticide carriage by sediment|การพาสารเคมีโดยตะกอน|Very fine sediment binds chemicals such as pesticides and carries them into water bodies
+I|15|limitation|151|new:sediment-pollution|sediment damage||Sediment can damage turbines and pumps and reduce dam water storage capacity
+X|2|ไนเทรต (NO3)-1 และฟอสเฟต (PO4)-3
+X|10|บริเวณที่ขาดออกซิเจน (hypoxia area)
+Q|2|Nitrate and phosphate, inorganic ions, are presented under the heading organic substances.
+R|new:nutrient-pollution|drives|new:eutrophication|5,6|S
+R|new:eutrophication|contributes_to|new:coastal-hypoxia|10|S
+R|new:sediment-pollution|is_type_of|new:water-pollutant|1,11|S
+R|new:nutrient-pollution|is_type_of|new:water-pollutant|1,2|S
+N|new:water-pollutant|2|water pollutant|มลสารในน้ำ|entity|cat-hydro|water contaminant|Parent of the pollutant types
+N|new:nutrient-pollution|3|nutrient pollution|มลพิษจากธาตุอาหาร|process|cat-hydro|nitrogen and phosphorus loading|Drives eutrophication
+N|new:eutrophication|3|eutrophication|ยูโทรฟิเคชัน|process|cat-hydro|nutrient enrichment|Key process with causes and effects
+N|new:coastal-hypoxia|3|hypoxia|ภาวะขาดออกซิเจนในน้ำ|phenomenon|cat-ocean|hypoxic area;dead zone|Mapped consequence of eutrophication
+N|new:sediment-pollution|3|sediment pollution|มลพิษตะกอน|process|cat-hydro|sediment pollutant|Distinct pollutant with sources and impacts
+E|PHYS-03-p0070
+P|PHYS-03-p0071|dense|205
+I|1|concept|154-155|new:toxic-water-pollutant|toxic substance|สารพิษ|In surface water and groundwater, some substances are harmful even in tiny amounts
+I|2|example|155-157|new:toxic-water-pollutant|toxic organic chemicals||Commonest group: herbicides, insecticides, benzene, carbon tetrachloride, PCBs, chloroform, vinyl chloride; toxic, some carcinogenic
+I|3|process|157-158|new:bioaccumulation|food chain accumulation|การสะสมในโซ่อาหาร|Some toxins accumulate in tissues through food chains; symptoms may take about 10 years
+I|4|mechanism|159-160|new:toxic-water-pollutant|metal binding to sediment|การเกาะของโลหะกับตะกอน|Poorly soluble As, Cd, Cr, Pb, Ag, Zn often attach to sediment, easing filtration
+I|5|causal|160-161|new:toxic-water-pollutant|dissolved metal ion hazard||Metals converted to soluble ions endanger aquatic organisms
+I|6|concept|162-164|new:thermal-water-pollution|heat as water pollutant|ความร้อนในแหล่งน้ำ|Heat affects aquatic life because species have different suitable temperature ranges
+I|7|example|164|new:thermal-water-pollution|catfish temperature||Source: catfish grow at temperatures above 34 C
+I|8|causal|164-166|new:thermal-water-pollution|temperature and dissolved oxygen||Warm water dissolves less oxygen; at 33 C about half less than at 0 C
+I|9|causal|166|new:thermal-water-pollution|high BOD and temperature||High BOD and high water temperature can kill aquatic organisms
+I|10|distinction|167-169|new:water-pollution-source|point and non-point sources|แหล่งกำเนิดแบบจุดและไม่เป็นจุด|Point-source wastewater, e.g. drain pipes, treatable many ways; non-point hard to control, needs effective management
+I|11|fact|169-171|new:water-pollution-source|runoff pollutant content||Pollution mostly suspended sediment, organics, pesticides; urban road, park, parking runoff carries solids and toxins
+I|12|classification|172|new:wastewater-treatment|wastewater treatment|การบำบัดน้ำเสีย|Water pollution control method with 3 stages: primary, secondary, advanced
+I|13|process|173-175|new:primary-treatment|primary treatment|การบำบัดขั้นต้น|Removes waste by sedimentation and flocculation
+I|14|fact|174-175|new:primary-treatment|primary treatment efficiency||Cuts BOD about 35 percent, plant nutrients about 10-20 percent, removes all solids
+I|15|process|176-178|new:secondary-treatment|secondary treatment|การบำบัดขั้นที่สอง|Biological decomposition of organics using aeration and oxygen-requiring bacteria
+I|16|method|177-178|new:activated-sludge|activated sludge|ระบบเอเอส|Aerobic bacteria multiply and decompose organic matter; called activated sludge (AS)
+I|17|fact|178-179|new:secondary-treatment|secondary treatment efficiency||Cuts BOD up to 90 percent and plant nutrients about 30-50 percent
+I|18|process|181-183|new:advanced-treatment|advanced treatment|การบำบัดขั้นสูง|Removes toxins left after secondary treatment; chemicals remove N and P; chlorine kills microbes
+I|19|method|184-186|new:wastewater-dilution|dilution|การทำให้เจือจาง|Diluting waste with much water to lower contamination; receiving water capacity must be considered
+I|20|limitation|186|new:wastewater-dilution|dilution requirement||Needs large area or volume sufficient to dilute the contamination
+I|21|fact|186-187|-|BOD water quality standard||Clean water BOD should not exceed 2 mg/L; above 100 mg/L counts as wastewater
+I|22|method|188-190|new:wastewater-reuse|water reuse (recycle)|การนำกลับมาใช้อีก|Reusing treated effluent; cuts factory wastewater discharge and costs
+X|6|ง. ความร้อน (heat)
+X|19|การทำให้เจือจาง (dilution)
+Q|7|Catfish are said to grow at temperatures above 34 C, with no upper limit or optimum range.
+Q|14|Primary sedimentation and flocculation are said to remove all solids from wastewater.
+R|new:toxic-water-pollutant|is_type_of|new:water-pollutant|1|I
+R|new:thermal-water-pollution|is_type_of|new:water-pollutant|6|I
+R|new:primary-treatment|part_of|new:wastewater-treatment|12,13|S
+R|new:secondary-treatment|part_of|new:wastewater-treatment|12,15|S
+R|new:advanced-treatment|part_of|new:wastewater-treatment|12,18|S
+R|new:activated-sludge|part_of|new:secondary-treatment|16|S
+R|new:thermal-water-pollution|modulates|new:dissolved-oxygen|8|S
+R|new:toxic-water-pollutant|contributes_to|new:bioaccumulation|3|S
+N|new:toxic-water-pollutant|3|toxic water pollutant|สารพิษในน้ำ|material|cat-hydro|toxic substance|Distinct pollutant class
+N|new:bioaccumulation|3|bioaccumulation|การสะสมทางชีวภาพ|process|cat-bio|food chain accumulation|Process linking toxins to organisms
+N|new:thermal-water-pollution|3|thermal water pollution|มลพิษทางความร้อนในน้ำ|process|cat-hydro|heat pollution|Affects oxygen and aquatic life
+N|new:dissolved-oxygen|3|dissolved oxygen|ออกซิเจนละลายน้ำ|variable|cat-hydro|DO|Central water quality variable
+N|new:water-pollution-source|3|water pollution source type|แหล่งกำเนิดมลพิษทางน้ำ|classification|cat-hydro|point source;non-point source|Distinction governing control methods
+N|new:wastewater-treatment|2|wastewater treatment|การบำบัดน้ำเสีย|technique|cat-hydro|sewage treatment|Parent of treatment stages
+N|new:primary-treatment|3|primary treatment|การบำบัดขั้นต้น|technique|cat-hydro|physical treatment|Treatment stage
+N|new:secondary-treatment|3|secondary treatment|การบำบัดขั้นที่สอง|technique|cat-hydro|biological treatment|Treatment stage
+N|new:advanced-treatment|3|advanced treatment|การบำบัดขั้นสูง|technique|cat-hydro|tertiary treatment|Treatment stage
+N|new:activated-sludge|3|activated sludge|ระบบตะกอนเร่ง|technique|cat-hydro|AS|Named biological treatment technique
+N|new:wastewater-dilution|3|wastewater dilution|การทำให้เจือจาง|technique|cat-hydro|dilution|Pollution control method
+N|new:wastewater-reuse|3|wastewater reuse|การนำน้ำกลับมาใช้อีก|technique|cat-development|water recycling|Pollution control method
+E|PHYS-03-p0071

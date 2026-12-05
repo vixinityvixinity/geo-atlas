@@ -1,0 +1,365 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-3e31db5fab Soil / ดิน
+G000003 Wind / ลม
+G000039 Population
+=== PAGE PHYS-02-p0095 | quantitative | image: OUT\work\images\PHYS-02-p0095.jpg
+ภูมิอากาศและการเปลี่ยนแปลงภูมิอากาศ 131
+ขบ
+2.8.1 แนวปะทะอากาศเย็น (cod froทt) มวลอากาศเย็นเคลื่อนตัวเข้าหามวลอากาศอุ่นและดันให้  ⟨alt: มวลอา ก าศเย ็นเคลื่อนตัว เข้าหา มวลอากาศอุ่ นและดันให้⟩
+2.8.1 แนวป ะะทะอาก า ศ เย็น (cold front)
+? ๕ ฆ่ al ๑ a a =  ⟨alt: ซ⟩
+อาก า ศเย็นเคลื่อนที่ไปมักมีฝนเกิดขึ้น
+มวลอากาศอุ่นลอยสูงขึ้น เป็นสาเหตุให้เกิดฝนฟ้าคะนอง ขณะที่แนวปะทะอากาศเย็นเคลื่อนที่ไปมักมีฝนเกิดขึ้น 
+ติดตามไปด้วย อากาศบริเวณหลังแนวปะทะอากาศเย็นอุณหภูมิจะลดลง ดังภาพที่ 3.25
+s0km
+32°F
+(wy) epny
+Ac
+Cb
+Wind
+Cold tront
+Warm air
+ภาพที่ 3.255 แนวบะทะอากาศเย็น
+fia: Ahrens (2007: 299)
+J 1 a ๐ ฆ่ ฆ่ a a
+28.2 แนวปะทะอากาศอุ่น(warm front) มวลอากาศอุ่นจากละติจูดตํ าเคลอนทเข้าแทนท และยกตัว
+๒ a “on o 1 = a ¦ ¥ &
+เหนือมวลอากาศเย็นบริเวณละติจูดสูง อากาศบริเวณหลังแนวปะทะอากาศอุ่นจะมีอุณหภูมิอุ่นขึ้นและมีความชื้น
+ดังภาพที่ 3.26
+fog
+St
+Ns
+Warm
+As
+Cs
+8km-
+26,000 ft
+Wind
+O ft
+200
+4km-
+air
+Sc
+Cold air receding
+530
+Okm-
+Warm- front
+ภาพที่ 3.26 แนวปะทะอากาศอุ่น
+ที่มา: Ahrens (2007: 301)
+28.3 แนวปะทะอากาศคงที่ (stationary front) แนวที่มวลอากาศอุ่นและมวลอากาศเย็นไม่มีการ
+ฆ่ a
+เคลื่อนที่
+2.8.4 แนวปะทะอากาศรวม (occluded front) หรือแนวปะทะอากาศข้อน เกิดจากการรวมตัวของแนว
+ปะทะอากาศเย็นกับแนวปะทะอากาศอุ่น โดยมวลอากาศเย็นจะเข้าแทนที่มวลอากาศอุ่นที่ยกตัวสูงขึ้น ดังภาพที่ 3.27 8
+Very
+Cool
+Warm
+Wam
+cold
+Cold
+Cold
+Cold occluded front
+ภาพที่ 3.27 แนวปะทะอากาศรวม
+ที่มา: Ahrens (2007: 304)
+=== PAGE PHYS-03-p0058 | quantitative | image: OUT\work\images\PHYS-03-p0058.jpg
+AUDIT PHYS-03-p0058-c01 admitted_supported: Rainfall exceeding infiltration can lead to downslope overland flow. || This is a valid description of infiltration-excess overland flow. Saturation-excess overland flow is another mechanism.
+192 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+' ๑7 ๐
+? 1 Nd 2 a 1 1 H ๐ i 1 1 1 1 a  ⟨alt: ณ⟩
+แหล่งขังนำใต้ดินหรืออา จไหลอ อกสู่แม่นำลำธา รที่อยู่ระดับตำกว่า หรืออ อกสู่ทะเล โดยตรง แต ่ หากบางส่วนที่
+? = a บ a ad a [3 Dh AAT dle! va a Vv oa a ¦ =%  ⟨alt: y⟩
+ซึมลงดิน แล้วเกิดมีชั้นดินแน่นทึบขวางอยู่น้ำส่วนี้ก็จะไหลไปตามลาดเทใต้ผิวดินและขนานไปกับผิวดินแน่นทึบ
+๑/ 1 ฆ 1 % va v = a a a ซ่ ๑7 เด" 1 =
+ดังกล่าว เรียกว่า นํ าไหลใต้ดิน (interflow) ซึ่งจ ะไห ลออกสู่ผิวดินอีกเป็ นลักษณะขอ งนำชับค่อ ยไหลซึมออกไป
+นำทีซึมลงดินตามขันตอนต่างๆ นันอาจถูกรากพืชดูดไปปรุงอาหาร เลี้ยงลำต้นและคายออกทางใบ เรียกว่า การคายนำ
+? . . LJ 3 1 5 ! ง ร= a ฆ่ wo ! !  ⟨alt: o 2⟩
+(transpiration) เป็นจำนวนมากน้อยขึ้นอยู่กับพืช นำฝนส่วนที่เหลือจากการซึมลงดินเมื่ออัตราฝนตกมีค่าสูงกว่า
+? ๑7 a a ๑7 1 & =~ QQ เ ฆ่ ๐ 1 1  ⟨alt: 2⟩
+อัตราการซึมลงดินก็จะเกิดขังนองอยู่เหนือพื้นดิน แล้วรวมตัวกันไหลลงสู่ที่ตํ าเรียกว่า ๐๒๑ ๕!ลก๕ flow บางส่วน
+อาจไปรวมตัวอยู่ในที่ลุ่มบริเวณเล็กๆ เรียกว่า surface storage แต่ส่วนใหญ่จะรวมกันจนมีปริมาณมากขึ้นและ
+มีแรงเซาะดินให้เป็นร่องนำ ลำธาร และแม่นำ
+? นำทีไหลอยู่ในแม่นำล้าธารเรียกว่า Umi (surface runoff)นำท่านี่จะไหลออกสู่ท ะเลและมหาสมุทรใน
+? oY ท 1 เซ a al 1 6 <A เว a เญ่  ⟨alt: 0  e⟩
+ท ีสุด ตลอด เวลาทีนำอยู่ในขั้นตอนต่างๆ เหล่านี่ จะเกิ ดการระเหยเรียกว่าevaporation fe นำเปลี่ยนสภาพไป เป็น
+? 5 ๕ ¦ a ado 5 ฆ = =๑ ซ่= บ บว ay 1 ¥ ๐  ⟨alt:  บ 0ด o ญ⟩
+ไอนำขึ้นไปสู่บรบรยาก า ศ อาจ เป็นจาก ผิวของใบไม้ที่ดักนำฝนไว้ จากผิวดินที่อื่มด้วยนำ จากผิวนำใน แม่น้า ลำธาร
+1 5 1 เ 1 ฆ่ 5 = {
+ะเลสาบ ห นอง บ ึง อ ่าง เก็บนำ แต ่ส่วนใหญ่ก็คือ จ ากทะเล และมห า สมุทร เมื่อเป็นไอนำก็จะ ลอ ยสูงขึ้นไปและเมื่อ
+? a ๕ a ๓ ฆ ๕ a ¥ ซ่ ฆ ๑ Y เ ฒ - 9 1a  ⟨alt: : : c บ⟩
+อุณหภูมิเย็นลงก็จะกลันตัวเป็นละอองหรือหยดนำและจะกลายเป็นฝนตกลงมาอีก วัฏจักรของนำจึงไม่มีจุดเริมต้น ไม่มี
+? ซ่ 1 1 ร a & 1 ม ฆ/ ฆ ม - Ls ๑7 1  ⟨alt: :⟩
+ที่สินสุดหมุนเวียนอยู่เช่นนี่ตลอดเวลา ปริ มาณในขันตอนต่ า งๆ นั้นอา จผันแปรมากน้อ ยได้เสมอ ขึ้นกับปัจจัยต่าง ๆ
+? o ะ Cy ia ger เล ป ¦  ⟨alt:  ⟩
+ที่คว บคุมในขั้นตอน เหล่านัน การศึกษาว่าในขั้นตอนใดมีปริมาณเท ่าใดนันเรียกว่าwater balance
+CONDENSATION
+TRANSPORT
+WATER STORAGE IN
+CLOUDS&
+WATERTABLE
+EVAPOTRANSPIRATION
+(LATENT HEATING
+ICE AND SNOW
+RADIATIVE
+WATER VAPOR
+SURFACE
+OF ATMOSPHERE)
+PRECIPITATION
+EXCHANGE
+WATER
+RUNOFF
+EVAPORATION
+INFILTRATION
+BOUNDARY LAYER
+(AND EXCHANGE
+WITH FREE ATMOSPHERE)
+MANAGEMENT
+PEAMFLOW
+OCEAN
+SOIL
+HETEROGENEITY
+BEDROCK
+GROUND-WATER FLOW
+RIVER DISCHARGE
+ภาพที่ 4.22 วัฎจักรน้ำ
+ที่มา: Tutorvista.com (2014)
+=== PAGE PHYS-03-p0062 | visual | image: OUT\work\images\PHYS-03-p0062.jpg
+AUDIT PHYS-03-p0062-c01 admitted_correction: The text assigns Figure 4.24’s carbon emissions to 2014. || The chart matches Stanford Kay’s Tracking Carbon Emissions by labels, footprints, colors and callouts. The uncropped original graphic states that it is based on 2007 data from the U.S. Energy Information Administration. 
+196
+โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน
+ค .ศ. 2014 ในแต่ละภูมิภาค เมื่อพิจารณาการปลดปล่อยคาร์บอนรวม (total carbon) รายประเทศ พบว่าในทวีป
+เอเชียประเทศที่มีการปลดปล่อยคาร์บอนมากที่สุดได้แก่ ประเทศจีน รองลงมา คือ ประเทศอินเดีย และประเทศญี่ปุ่น
+ส ำหรับทวี ปแอฟริกา พบว่า ประเทศเซาแอฟริกา ปลดปล่ อยค าร์บอนมากที่สุด ร องลงมา คือ ประ เทศอียิปต์ ในทวีป
+ยุโรปพบว่า ประเทศรัสเซียปลดปล่อยคาร์บอนมากที่สุด รองลงมา คือ ประเทศเยอรมนีในทวีปอเมริกาเหนือพบว่า
+สหรัฐอเมริกาปลดปล่อยคาร์บอนมากที่สุด รองลงมา คือ ประเทศแคนาดา และในทวีปอเมริกาใต้ ประเทศบราซิล
+1 ซ่ 1 ฆ่ a ผู 1 1
+ปลดปล่อยคาร์บอนมากทีสุด รองลงมา fie ประเทศเวเนซุเอลา แต่เมื่อพิจารณาปลดปล่อยคาร์บอนรวมต่อคนพบว่า
+ยิบรอลตาร์มีการปลดปล่อยคาร์บอนรวมต่อคนมากที่สุดรองลงมา คือ หมู่เกาะเวอร์จินของสหรัฐอเมริกา
+Iajkistasๆ
+Total Carbon Emissionsby Nation
+TotalCarbon EmissionsPerCapita
+India
+South
+Cpentis
+Wiaaate
+15 Paotio blands
+? Moeambigse  ⟨alt: ล⟩
+? เสงง
+? unina a lescthg Saint Heena Burard  ⟨alt: ร8⟩
+Scloron lsznds
+Faragrzy
+Papaa Nes Gainn
+Korea
+boata Rica
+(Taiwan
+?  Qind  Doted hoire  ⟨alt: di⟩
+เพยรห่รัย¦
+?  Msdagascar Westers Sahera- Cong raavi  ⟨alt: He⟩
+Gutenaa
+Saa Tasge and Pindipe
+Canbode
+? feresi Saived Hod
+Lanta
+Megdia
+South
+Anaicen
+lot
+hetac
+Africa
+Shgaper
+Singapore
+Rnrbalisn
+Maldives
+Angla
+? Seint Winantradias
+Tamon Lese
+Aighanistan
+Rvans
+Cambodia
+Isdenesis
+Virgin
+Sycbeles-
+Uganda
+Islands. U.s.
+OBU
+? Erustor ial Daine
+China
+Deorican
+Aghanistan
+CaTan
+Japan
+Pilpanes
+? Mgaibets otis
+inor-Lmte East lin)
+Teiwen
+Netherlands
+tedonesis
+Uriteod Arb
+Antilles
+? epu Nee Guites
+Pastag
+neica Sann
+Yew Zealand
+Lahanon
+Iran
+Mexp
+Turks and Caxcos hiads
+Australia
+Qatar
+Brarel
+Saint Pen
+Onan
+? Solomoy tlands
+? Saint Pan aod Mieelon
+Canot
+Batrain
+Ukraine
+Paraguay
+Poland
+France
+sldand istsnis Oalas Mahirs)
+? Botnia and Heregewina
+Mredom
+Spain
+Romania
+Hondaras
+Eelire
+uoenheoong
+Oosta Ric
+Turkey
+Ncaragus
+Germany
+Sovenls
+kastrhh
+Greemland
+3switrerdard
+Mst
+Deanack
+Faronlstands
+Russia
+Congs Ninshasal
+Italy
+Saint Helena
+eind
+Canada
+Bahaas, The
+? Cagmas isiants  ⟨alt: IR เจ ็ก⟩
+? Virginislands,113  ⟨alt: Wg srd s⟩
+? ห มย
+? โรยณะงอง4ไยลง  ⟨alt: Jamzica icod nd Tae⟩
+Mexico
+Danincar Reotix Eston
+cata
+? Molsind Frece
+Paeta Ric
+Ioeland
+3
+United States
+Barbades
+Canbiae
+? Sarh Lci  ⟨alt: ไดง⟩
+? Vgia slands, Britiab  ⟨alt: ผแผตฉัด 2⟩
+? 462ทังอง[ก้เจารณ์ยอง—  ⟨alt: Sat Wnentgdngs⟩
+? Varks and Caivas tlands  ⟨alt: โร5แก4 นปร5¦ปะก 5⟩
+? วด4 ผูก3 sadNewis  ⟨alt: Set Nitts and Nevi⟩
+? boninica  ⟨alt: โรรเซะ3⟩
+? นกพะ945 คม ยง - rt  ⟨alt: Nothernds Aateles⟩
+Bermuda
+Ant gus and Barhuds
+Mauntania
+Sierra Leosa
+Sd
+Senegal
+KEY
+The United States is
+no. 2 for toral emisgions
+but Amerleans shrink
+down to a respectable
+rank in line with other
+indusrrialized citsens.
+eapita list.
+China's roral emissions
+? when difarted by its houge lead the world, bar BARD
+population, its ranking
+drops down the per
+frdard Creck
+Grece
+Gonar
+Lneland
+Dains
+TinyGibraltartopsthe
+per capita list due to its need to imporr most
+Extani
+Mara
+Bezun
+a reality alsoseersinmany
+srmall island nations.
+manufactund good-
+rebrd
+Chad.
+Fone Setin
+? Beotis ard TAMEA  ⟨alt: ng⟩
+? ลรง ะกณาง
+Ma-
+Swds
+Gibraltar welw
+ond Mastetego
+? GogaGren band
+Uganda
+Burundi
+? Dental Atrican Repstli
+Rwrda-
+Burkisa Faso
+Erugiardl
+? Zambia Camoroa  ⟨alt: ย--ฯ๐----------⟩
+? Moranbique  ⟨alt: นมรถนบร -- ---⟩
+? Soo Tote and Pincipe Cogo Caazavilel  ⟨alt: Sn โดชะardกโระอง⟩
+Niger
+valand
+Cape Verde
+? Lesoha Tnzani  ⟨alt: ขณะ2พ่อ⟩
+? GshmSis Liberia  ⟨alt: fishesBisim⟩
+? Catn d hoire (earyCoast  ⟨alt: 2 ว CotadfhireQeanyCoast)⟩
+caneroenNigeria
+? WFRICA เรน
+? MDTLE EAST
+CARBBERN  ⟨alt: 0 CARBRERN⟩
+CEMIRRL AVERICA
+EURIPE NORTHAMERICR 1 DCEANA SODUTH ANERICA  ⟨alt: © sneer 6 WRTHAMERLR @ ตะมแต @SOUTHANERICA⟩
+ภาพที่ 4.24 การปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนรวมต่อคนต่างๆ ในแต่ละภูมิภาคใน ค.ศ. 2014
+ที่มา:https:/ritholtz.com/2014/12/global-carbon-footprint-2/
+=== END OF PACKET

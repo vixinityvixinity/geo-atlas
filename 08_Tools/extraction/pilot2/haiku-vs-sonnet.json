@@ -1,0 +1,127 @@
+{
+ "batches": [
+  "hum-text-1",
+  "tech-heavy-1"
+ ],
+ "pages": [
+  "HUM-03-p0049",
+  "HUM-03-p0050",
+  "HUM-03-p0062",
+  "TECH-01-p0022",
+  "TECH-01-p0036",
+  "TECH-01-p0041"
+ ],
+ "sonnet": {
+  "items": 58,
+  "relationships": 16,
+  "rejected_records": 1,
+  "formulas": 1,
+  "visuals": 11,
+  "scan_corrections": 7,
+  "concerns": 3,
+  "mean_line_coverage": 0.942,
+  "errors": [
+   [
+    "V needs subject, purpose and known concept refs ",
+    1
+   ]
+  ]
+ },
+ "haiku": {
+  "items": 41,
+  "relationships": 0,
+  "rejected_records": 6,
+  "formulas": 2,
+  "visuals": 1,
+  "scan_corrections": 2,
+  "concerns": 0,
+  "mean_line_coverage": 0.683,
+  "errors": [
+   [
+    "V needs subject, purpose and known concept refs ",
+    4
+   ],
+   [
+    "evidence item unknown or rejected",
+    2
+   ]
+  ]
+ },
+ "sonnet_items_also_in_haiku": 0.81,
+ "haiku_items_also_in_sonnet": 0.854,
+ "sonnet_only": [
+  [
+   "HUM-03-p0049",
+   "fact",
+   "Other urban planning concepts"
+  ],
+  [
+   "HUM-03-p0049",
+   "classification",
+   "Contemporary urban planning concepts"
+  ],
+  [
+   "HUM-03-p0049",
+   "distinction",
+   "Community participation versus physical planning"
+  ],
+  [
+   "TECH-01-p0022",
+   "map",
+   "topographic map of San Saba, Texas"
+  ],
+  [
+   "TECH-01-p0036",
+   "fact",
+   "regional saleable coal output 1977"
+  ],
+  [
+   "TECH-01-p0036",
+   "map",
+   "proportional circle map of UK unemployment"
+  ],
+  [
+   "TECH-01-p0036",
+   "diagram",
+   "unemployment map legend"
+  ],
+  [
+   "TECH-01-p0036",
+   "map",
+   "UK regional unemployment May 1979 and February 1983"
+  ],
+  [
+   "TECH-01-p0041",
+   "map",
+   "migration into Cairo, Egypt"
+  ],
+  [
+   "TECH-01-p0041",
+   "map",
+   "map of world rice quantity and exports"
+  ],
+  [
+   "TECH-01-p0041",
+   "map",
+   "world rice production and trade"
+  ]
+ ],
+ "formula_notation": {
+  "sonnet": [
+   [
+    "TECH-01-p0022",
+    "มาตราส่วน = ระยะทางบนแผนที่ / ระยะทางบนภูมิประเทศ"
+   ]
+  ],
+  "haiku": [
+   [
+    "TECH-01-p0022",
+    "S = d_map / d_ground"
+   ],
+   [
+    "TECH-01-p0022",
+    "S = 7.2 cm / (7.2 x 1,000 x 100) cm = 1 / 100,000"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,196 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-6ff9df4c39 Natural gas / ก๊าซธรรมชาติ
+TGP-0c72bfa52c Petroleum / ปิโตรเลียม
+TGP-3e31db5fab Soil / ดิน
+TGP-a244850698 Source rock / หินต้นกำเนิด
+TGP-a12ba4d477 Condensate / ก๊าซธรรมชาติเหลว
+TGP-a23bf057a4 Coal / ถ่านหิน
+G000003 Wind / ลม
+TGP-029ba02468 Fossil fuel / เชื้อเพลิงฟอสซิล
+TGP-92bfd9189e Cap rock and structural trap / หินปิดกั้นและโครงสร้างกักเก็บ
+TGP-064c94e668 Reservoir rock / หินกักเก็บ
+G000005 Suspension / ตะกอนแขวนลอย
+TGP-a2eb06c849 Petroleum maturation / การเจริญเต็มที่ของปิโตรเลียม
+TGP-7bd44ad1ed Crude oil / น้ำมันดิบ
+G000021 Desert / ทะเลทราย
+G000071 System
+G000022 Sand / ทราย
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-5e55706225 Polar and high-mountain ice biome / ขั้วโลกและน้ำแข็งภูเขาสูง
+=== PAGE PHYS-02-p0058 | dense | image: OUT\work\images\PHYS-02-p0058.jpg
+AUDIT PHYS-02-p0058-c01 admitted_correction: Coal is a fossil fuel with organic molecules but no hydrogen atoms. || Coal is not hydrogen-free. Bituminous coal is about 5% hydrogen by weight on a dry ash-free basis (84.4% C, 5.4% H, 6.7% O). The correct contrast is that coal has a lower hydrogen to carbon ratio than petroleum, not zero
+AUDIT PHYS-02-p0058-c02 QUARANTINED: Recycled copper will replace mined ore by B.E. 2542 (1999 CE). || B.E. 2542 equals 1999 CE (B.E. minus 543), which is before the chart's 2012-2077 CE axis and in the past relative to a text about the coming decades, so the year as printed is wrong (likely a mix of B.E./C.E. or a typo).
+94 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+จากภาพที่ 2.18 แสดงความต้องการทรัพยากรแร่โลหะและอัตราการรีไซเคิล ที่แตกต่างกันของ
+ทรัพยากรแร่อะลูมิเนียม เหล็ก และทองแดง จะเห็นว่าในอีก 70 ปีข้างหน้าความต้องการการใช้ทรัพยากรแร่ยังคง ซู
+? เพิ่มสูงขึ้นอย่างต่อเนื่อง ขณะที่คว ามต้อ ง การด้า นเหมืองแร่มีแนวโน้ม ลดล งเล ็กน้อยสอดคล ้องกับแร่ทีได้จากการทำ
+เหมืองที่มีปริมาณลดลง แต่ปริมาณโลหะที่ได้จากการรีไซเคิลมีเพิ่มมากขึ้นจนเกือบเพียงพอต่อความต้องการรวม ดังนั้น
+ในอนาคตรูปแบบการทำเหมืองอาจจะเปลี่ยนไปจากการนำทรัพยากรขึ้นมาใช้โดยตรงเป็นการนำผลิตภัณฑ์ต่างๆ มาผ่าน
+กระบวนการทางเหมืองแร่เพื่อแปรสภาพให้เป็นทรัพยากรแร่อะลูมิเนียม เหล็ก และทองแดง จากแร่ทองแดงที่ได้
+al a Vv ซ่ ! ฆ น a a a [3 ๑7 Vv
+จากการรีไซเคิลจะเข้ามาแทนที่แร่จากเหมืองแร่ได้ใน พ.ศ. 2542 ขณะที่แร่อะลูมิเนียมและเหล็กในป็จจุบันได้จากการ )
+a a a 1 เ ฆ่ ๐
+รีไซเคิลมากกว่าหรือเทียบเท่าแร่ที่มาจากการทำเหมืองโดยตรง
+a & a a
+3.2 ทรัพยากรเชือเพลิงฟอสซิล (fossil fuel resource)
+ทรัพยากรเชื้อเพลิงฟอสซิล คือ ทรัพยากรพลังงานชนิดหนึ่งซึ่งเป็นสารประกอบไฮโดรคาร์บอนที่เกิดจากการ ซ
+ทับถมและแปรสภาพของซากสิ่งมีชีวิตทั้งพืชและสัตว์ ได้แก่ ปิโตรเลียมและถ่านหินโดยถ่านหิน เป็นทรัพยากรเชื่อเหลิง
+a ฆ่ a a 6 i ral ๑7 ๑7 1 ง่ ๑/ ๕ Ww เจ1 ๑7
+ฟอสซิลทีมีโมเลกุลของอินทรีย์สารแต่ไม่มีอะตอมของไฮโดรเจน ทรัพยากรดังกล่าวทิใช้ในปัจจุบันจึงจัดเป็นทรัพยากร
+๑7 ¦ ๑7 & ห
+พลังงานในกลุ่มพลังงานพื้นฐาน (conventional resource)
+3.2.1ปิโตรเลียม(petroleum)
+ปิโตรเลียมเป็นศัพท์พื้นฐานที่นักธรณีวิทยาใช้เรียกรวม น้ามันดิบ (crude oil) ก๊าซธรรมชาติเหลว
+(condensate) และก้า ชธรรมชาติ (natural gas) กา ร เกิดปิโตรเล ียมนั้นต้องมื องค์ประ กอบแล ะ ปัจจัยสำคัญ 5
+ประการ Ae หินต้นกำเนิด (source rock) ซึ่งเกิดจากการทับถมและสลายตัวของซากสิ่งมีชีวิตในสภาพแวดล้อมที่
+สงบนิ่ง wu หินดินดาน หินชนวน และหินโคลน ด้วยอุณหภูมิและความดันที่เหมาะสม (maturation) ใต้เปลือกโลก
+ทำให้สิ่งมีชีวิตสลายตัวเป็นปิโตรเลียม เมื่อปิโตรเลียมเกิดขึ้นจะมีการเคลื่อนที่ (migrate) ออกจากหินต้นกำเนิดเดิม
+มาแทรกตามช่องว่างของหินกักเก็บ (reservoir rock) ซึ่งต้องมีรูพรุนมากพอที่จะให้น้้ามันไหลผ่านได้เนื่องจาก
+ปิโตรเลียมมีการเคลื่อนที่จึงต้องมีชั้นหินหรือโครงสร้างปิดกัน (cap rock/structural trap) ไม่ให้ปิโตรเลียม
+ไหลไปสู่ผิวดินและระเหทยหายไป การเกิดปิโตรเลียมแต่ละที่อาจเป็นน้้ามันดิบ ก๊าซธรรมชาติ หรือเกิดทั้งน้ามันติบและ
+ก๊าซธรรมชาติในแหล่งเดียวกันขึ้นกับหินต้นกำเนิด อุณหภูมิ และความดันที่เหมาะสมที่จะทำให้น้้ามันไม่กลายสภาพ
+เป็นก๊าซระเหยหายไป
+ก . น้ามันดิบเป็นปิโตรเลียมในสถานะของเหลวประกอบด้วยธาตุไฮโดรเจนและคาร์บอนรวมตัวกัน
+เป็นสารประกอบไฮโดรคาร์บอน ส่วนใหญ่จะมีตั้งแต่ 4 อะตอมขึ้นไป นอกจากนี้ยังมีธาตุหรือสารอื่นๆ ประกอบอยู่ด้วย ซ 
+เช่น ไนโตรเจน ออกซิเจน กำมะถัน วานาเดียม เหล็ก และนิกเกิล จึงทำให้น้้ามันดิบที่เกิดขึ้นในแหล่งกำเนิดต่างกัน
+มีสารประกอบต่างกัน และมีสมบัติต่างกัน
+ข. ก๊าซธรรมชาติเป็นปิโตรเลียมที่มีสถานะเป็นก๊าซเมื่ออยู่ในบรรยากาศ มีสมบัติอื่มตัวไม่เปลี่ยนแปลง
+ทางเคมีในสภาวะปกติ ก๊าซธรรมชาติประกอบด้วยมีเทน อีเทน โพรเพน และบิวเทน แต่โดยส่วนใหญ่จะมีก๊าซมีเทน
+ร้อยละ 70 ขึ้นไป โดยสัดส่วนของคาร์บอนในก๊าซธรรมชาติจะน้อยกว่าเชื้อเพลิงชนิดอื่นทำให้การเผาไหม้สมบูรณ์มาก D
+กว่าเชื้อเพลิงชนิดอื่น เรียกอีกชื่อว่าก๊าซแห้ง (dry gas)
+ค. ก๊าซธรรมชาติเหลวเป็นก๊าซธรรมชาติชนิดหนึ่งแต่มีสถานะเป็นของเหลวในบรรยากาศและเป็น
+ก๊าซเมื่ออยู่ในแหล่งกักเก็บเนื่องจากมืองค์ประกอบเป็นเพนเทน เฮกเทน และออกเทน ทำให้สามารถแยกออกจาก
+ก๊าซธรรมชาติได้บนแท่นผลิต เรียกอีกชื่อว่า ก๊าซเปียก (wet gas)ใช้เป็นวัตถุดิบป้อนโรงกลั่นน้้ามันเพื่อผลิตน้้ามัน
+เบนซินและดีเซล เป็นต้น
+=== PAGE PHYS-03-p0047 | prose | image: OUT\work\images\PHYS-03-p0047.jpg
+AUDIT PHYS-03-p0047-c01 admitted_correction: Taiga occurs only near the North Pole at about 45-69 N, with temperatures down to -40 C and average rainfall 1,000 mm/yr (falling as snow). || Taiga is generally about 50-70 N with annual precipitation of 200-750 mm (up to 1,000 mm in some areas); 1,000 mm is the upper end rather than the average. Precipitation is not all snow, since summers have rain. It is no
+ภูมิศาสตร์สิ งแวดล้อม 181
+(a) barrel cactus (b) desert ironwood (c) creosote bush
+ภาพท 4.9 ตัวอย่างพันธุ์พืชทีพบในทะเลทราย
+131: Blue Planet Biomes (2000)
+? ย ว ซ๕ al ะ ๕ ฆ ao A 87 4 ๕ 1  ⟨alt: a⟩
+2.1.7 ขัวโลกแล ะ นำแข็งภูเขาสูง มีนำแข็งปกคลุมตลอดปี อุณหภูมิตำมาก พบพืชไม้พุ่มขนาด เล็ก เช่น Moss
+campion ดังแสดงในภาพที่ 4.10 พบในบริเวณขั้วโลกและแถบยอดเขาเอเวอเรสต์ในประเทศเนปาล
+(a) Alpine phacelia (b) moss campion
+? ซ่ Y) 1 ม ca a a dao ณ๕ v&
+ภาพที่ 4.10 ตัวอย่างพันธุ์พืชที่พบในบริเวณที่มีนํ าแข็งปกคลุมใกล้ขัวโลกและภูเขาสูง
+ทีมา: Blue Planet Biomes (2000)
+2.1.8 ป่าสน หรือ ไทกา พบพืชตระกูลสน ดังแสดงในภาพที่ 4.11 เขตนี จะพบเฉพาะบริเวณใกล้ขั้วโลกเหนือ
+เท่านั้น ประมาณเส้นละติจูดที่45-69 องศาเหนือ อุณหภูมิเย็นจัดถึง-40°C ปริมาณฝนเฉลี่ย 1000 มิลลิเมตรต่อปี
+(ตกเป็นหิมะ) พบในรัฐอะแลสกา สหรัฐอเมริกา ประเทศแคนาดา ภูมิภาคสแกนดิเนเวีย และประเทศรัสเซีย
+=== PAGE PHYS-03-p0070 | prose | image: OUT\work\images\PHYS-03-p0070.jpg
+--- context: end of PHYS-03-p0069
+อินทรีย์เกือบทุกชนิดจะถูกออกซิไดซ์ภายใต้สภาวะที่เป็นกรด ซีโอดีมักจะมีค่าสูงกว่าบีโอดี เนื่องจากซีโอดี
+ไม่สามารถแยกความแตกต่างระหว่างสารอินทรีย์ที่ถูกย่อยสลายทางชีวภาพและสารที่ยากต่อการย่อยสลาย
+ทางชีวภาพได้ ค่าซีโอดีเป็นดัชนีสำคัญในการวิเคราะห์คุณภาพน้้าทิ้ง การคุมระบบบำบัดน้้าเสีย และการ
+ตรวจสอบคุณภาพของนำในแหล่งนำ มีหน่วยวัดเป็นมิลลิกรัมต่อลิตร (me/)
+--- text of PHYS-03-p0070
+204 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+4.2.1 มลสารที่สำคัญ มีดังนี้
+? a ae อ a a ๕ a da 5 1 v
+ก. สารอันท รย์ (organic substance) ส ารอินทรีย์บางชนิดทีพืชนำ ประเภทส าหร่ายต้องการใช้ใน
+การเจริญเติบโต ได้แก่ธาตุไนโตรเจนและธาตุฟอสฟอรัสที่อยู่ในรูปของไนเทรต (พอ2 และฟอสเฟต (00ฏ3 ตาม
+ลำดับ ไนโตรเจนและฟอสฟอรัสพบมากในแหล่งนั้าทิ้งชุมชน เกิดจากการสลายตัวของสารอินทรีย์และละลายอยู่ในน้า
+นอกจากนี้ น้ำท่าในเมืองชนบท รวมทั้งน้ำจากภาคการเกษตรเป็นแหล่งของไนโตรเจนและฟอสฟอรัสที่สำคัญ ซู ๘ : ซ 0
+มลสารนี้เป็นสาเหตุสำคัญที่ทำให้เกิดปรากฎการณ์ยูโทรฟิเคชั่น (Eutrophication) คือ ภาวะที่แหล่งน้ำมีปริมาณธาตุ
+อาหาสารประกอบฟอสฟอรัสและไนโตรเจนมากเกินไป ธาตุอาหารเหล่านี้จํ าเป็นต่อการเจริญเติบโตของแพลงตอนพืช
+และสาหร่าย เมื่อมีมากเกินไปทำให้แพลงตอนพืชและสาหร่ายเจริญเติบโตอย่างรวดเร็ว สิ่งมีชีวิตดังกล่าวนำออกซิเจน
+ในน้ำมาใช้ในการเจริญเติบโตมาก แหล่งน้ำที่เกิดปรากฏการณ์ยูโทรฟิเคชั่นในตอนกลางวันจะมีปริมาณออกซิเจน
+ละลายนั้าสูงเกินกว่าขีดความเข้มข้นสูงสุด แต่ตอนกลางคืนระดับออกซิเจนก็จะลดลง บางแห่งอาจจะลดลงมากจน
+ถึงศูนย์ ทำให้สิ่มีชีวิตายและเกิดน้ำเน่าเสียได้ ดังภาพที่ 4.30 แสดงพื้นที่บริเวณชายฝึ่งของโลกที่ ที่มีการขาด ซ
+ปริมาณออกซิเจนในน้ำ จุดสีแดง คือ บริเวณที่ขาดออกซิเจน (hบpอดiล ลreล) เป็นผลจากการเกิดปรากฎการณ์ ซ
+ยูโทรฟิเคชั่น ขณะที่จุดสีเขียว Aคอ บริเวณที่ระบบสิ่งแวดล้อมสามารถฟื้นคืนสภาพตามธรรมชาติ
+Legend
+Eutrophicand HypoxicAreas
+Eutrophic
+Hypoxic
+Systems in Recovery
+Diละ R าd M รerลา. 2010
+? wwwwniongleutiopmicatonmap  ⟨alt: WAT 01รกแกะดกะล ยอคากลฏ. a —⟩
+ภาพที่ 4.30 พื้นที่บริเวณชายฝั่งของโลกที่ขาดออกซิเจนในน้้าและบริเวณที่เกิดปร ากฏการณ์ยูโทรฟิเคชั่น
+ที่มา: https://www.wri.org/resource/world-hypoxic-and-eutrophic-coastal-areas
+ข. ตะกอน (sediment) ถ้าคิดจากน ำหนัก ตะกอนเป็นมลสารที่มีปริมาณสูงสุดในแหล่งน้้า
+ประกอบด้วยอนุภาคจากดินและหินที่ชะล้างมาจากบนบกและท้องน้ำ ส่วนใหญ่เกิดจากการกร่อน กิจกรรมจาก :
+ภาคการเกษตรและสิ่งก่อสร้างในเมือง ล้วนเป็นสาเหตุให้ปริมาณตะกอนในแหล่งน้ำเพิ่มขึ้นอย่างรวดเร็ว ตะกอนส่วน บ ม
+ใหญ่ในแหล่งน้ำไม่เกิดปฏิกิริยาเคมี ทำให้องค์ประกอบทางเคมีของน้ำเปลี่ยนแปลงน้อยมาก อย่างไรก็ตาม ตะกอน S ญ
+? เล็กมา กๆ สาม า รถท ำหน้าท ี่เป็นแกนจับกับสา ร เคมีจำพวกส ารกำจัดศัตรูพืช และน ำสาร เหล่า น ี้ลงสู่แหล่งน้้าได้
+ตะกอนสามารถก่อให้เกิดความเสียหายกับกังหันและปิมน้ำ ตลอดจนลดศักยภาพในการกักเก็บน้ำของเขื่อนได้ ซ 0 1น
+=== PAGE PHYS-03-p0071 | dense | image: OUT\work\images\PHYS-03-p0071.jpg
+ภูมิศาสตร์สิ่งแวดล้อม 205
+ค. สารพิษ (toxic substance) ในแหล่งน้้าผิวดินและน้ าบาดาล พบสารบางชนิดที่ก่อให้เกิด
+อันตรายแม้จะมีปริมาณน้อยมาก กลุ่มที่พบมากที่สุด คือสารเคมีอินทรีย์เช่น ยาปราบวัชพืช ยาฆ่าแมลง เบนซิน
+คาร์บอนเตตระคลอไรด์โพลีคลอรีเนตไบฟีนิล คลอโรฟอร์ม และไวนิลคลอไรด์ สารเหล่านี้เป็นพิษต่อร่างกายและ
+บางชนิดเป็นสารก่อมะเร็ง แม้จะมีปริมาณในระดับต่ำก็ตาม สารพิษบางชนิดสามารถสะสมในโซ่อาหารได้โดยสะสม
+? ในเน ื้อเยื่อของสิ่งมีชีวิต บางครั้งอา จใช้เวล านับ 10 ปี จึงแสดงอาการหลังจาก ที่ได้รับสารพิษเข้าสู่ร่างกาย น อกจ ากนั้น  ⟨alt: ซ ะ⟩
+โลหะที่ละลายน้ำได้น้อยบางชนิด เช่น สารหนูแคดเมียมโครเมียม ตะกั่ว เงิน สังกะสี มักจะเกาะกับตะกอนต่างๆ
+ทำให้สามารถกรองโลหะออกจากน้าได้ง่าย แต่ถ้าโลหะเหล่านี้เปลี่ยนไปอยู่ในรูปไอออนที่ละลายได้ก็จะเป็นอันตราย
+ต่อสิ่งมีชีวิตในแหล่งน้า
+ง.ความร้อน (hลt) ในแหล่งน้ำส่งผลต่อสิ่งมีชีวิตในแหล่งน้ำนั้น เพราะสิ่งมีชีวิตแต่ละชนิดมีช่วง บ 
+ada
+อุณหภูมิที่เหมาะสมต่อการอยู่อาศัยที่แตกต่างกันเช่น ปลาดุก เจริญเติบโตได้ที่อุณหภูมิสูงกว่า 34 °C อุณหภูมมิสูงใน
+แหล่งน้้าทำให้ออกซิเจนละลายน้้าได้น้อยลง เช่น น้้าที่อุณหภูมิ 33°C มีปริมาณออกซิเจนน้อยกว่านำที่อุณหภูมิ 0 °C
+ถึงครึ่งหนึ่ง ค่าบีโอดีและอุณหภูมิในแหล่งน้้าที่สูงทำให้สิ่งมีชีวิตในแหล่งน้าตายได้
+4.2.2 การควบคุมมลพิษทางน้ำ มลพิษทางน้ำมาจากแหล่งกำเนิดหลากหลาย น้ำเสียที่ปล่อยจาก   
+? แหล่งกำเนิดแบบจุด (point source)เช่น ท่อน้้าทิ้ง สามารถบำบัดได้หลายวิธี แต่ถ้าเป็นน้้าเสียที่เกิดจากแหล่ง
+กำเนิดที่ไม่เป็นจุด(non-point source)ต้องใช้วิธีการจัดการที่มีประสิทธิภาพ เนื่องจากควบคุมได้ยาก มลพิษ
+? ส่วนใหญ่ประกอบด้ว ยตะกอนแขวนลอ ย สารอินทรีย์ และสารกำจัดศัตรูพืชที่ไหลไปกับน้า น้้าท่าที่มาจากพื้นที่ชุมชน
+เช่นถนน สวนสาธารณะ ที่จอดรถ มักประกอบด้วยของแข็ง สารแขวนลอย และสารพิษ
+ก.การบำบัดน้ำเสีย (wastewater treatment) มี 3วิธีได้แก่ บ
+การบำบัดขั้นต้น เป็นขั้นตอนของการนำของเสียออกจากน้ำด้วยกระบวนการตกตะกอน ซ บ
+? (sedimentation) และทำให้จับรวมกันเป็นก้อน (flocculation) ลดค่าบีโอดี ได้ปร ะมาณร้อย ละ 35 ลดปริม าณ  ⟨alt: น⟩
+? ส ารอ ินทรีย์ที่เป็น อาหารพืชน้าได้ ป ระมาณร ้อยละ 10-20 แล ะ กำจัดของแข ็งออกจากน้า เสียได้ทั้งหมด  ⟨alt: 0⟩
+? ก ารบำบัดขั้นที่2 เป็นการกำจัดสารอินทรีย์ด้วยก ระบวนการย่ อยสลายทา งชีวภาพ ด้วยกา ร  ⟨alt: t Q⟩
+เติมอากาศ (aeration) และการใช้แบคทีเรียชนิดที่ต้องการออกซิเจนในการเจริญเติบโตและเพิ่มจำนวนแบคทีเรีย
+ในการย่อยสลายสารอินทรีย์เรียกว่า แบบเอเอส (activated sludge [AS]) ขั้นตอนนี้ลดค่าบีโอดี ได้มากถึงร้อยละ 90
+และลดสารอินทรีย์ที่เป็นอาหารพืชน้ำได้ประมาณร้อยละ 30-50
+ada
+การบำบัดขั้นสูง มีหลายวิธี แต่ละวิธีมีประสิทธิภาพแตกต่างกัน วิธีนี้ใช้เพื่อกำจัดสารพิษที่ 0J
+ยังคงตกค้างมาจากการบำบัดขั้นที่ 2 ด้วยการใช้สารเคมีกำจัดไนโตรเจนและฟอสฟอรัส รวมทั้งการเติมคลอรีนเพื่อ
+ฆ่าจุลินทรีย์ที่ตกค้างอยู่ในน้า
+ข. การทำให้เจือจาง (diในtioท) หมายถึง การทำให้ของเสียเจือจางลงด้วยน้ำจำนวนมาก เพื่อลด  O ส
+? ปริ มาณความสกปรก เช่น ก าร ระบาย น้้าเสียลงใน แม่น้าลำคลอ งจำเป็นต้องคำนึง ถึง ปริมาณความสกปรกที่แหล่ งน้า  ⟨alt: ญ 0⟩
+สามารถรับได้ด้วย วิธีนีต้องใช้เนือทีกว้างหรือความจุมากพอต่อการเจือจางความสกปรก ตามเกณฑ์มาตรฐาน นำ น ะ#ี้สี่ 9 
+สะอาดควรมีค่าบีโอดี ไม่เกิน2 มิลลิกรัมต่อลิตร ถ้าค่าบีโอดี มากกว่า 100มิลลิกรัมต่อลิตรถือว่าเป็นน้้าเสีย
+A. การนำกลับมาใช้อีก (recycle) เป็นการนำน้้าทิ้งที่ผ่านการบำบัดกลับมาใช้ประโยชน์วิธีการนี้
+มีผลดีต่อโรงงานอุตสาหกรรมโดยตรง ในการลดปริมาณน้ำเสียที่จะออกจากโรงงาน และช่วยลดต้นทุนของโรงงาน 
+อุตสาหกรรม
+--- context: start of PHYS-03-p0072
+206 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+LAKE ERIE
+LAKE
+bnton
+=== END OF PACKET

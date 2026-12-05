@@ -25,6 +25,9 @@ jobs:
         run: python -B -X utf8 08_Tools/verification/tgeo.py all --gate
       - name: Atlas ingestion tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools -p "test_atlas_ingest.py"
+      # portable fixtures and committed pilot files; classes named LocalOCR*/RealPilot skip without workspace OCR
+      - name: Knowledge extraction tests
+        run: python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_*.py" -v
       - name: References browser regression
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1

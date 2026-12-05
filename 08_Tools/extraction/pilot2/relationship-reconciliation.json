@@ -1,0 +1,20 @@
+{
+ "scope": "The 14 Pilot 1 relationships flagged needs_audit_reconciliation, compared with the admitted Fact Audit corrections on their evidence items. No claim was re-audited. Pilot 1 files are unchanged.",
+ "status": "engineering_proposal_pending_controller_review",
+ "decisions": [
+  {"id": "HUM-02-p0069-r02", "decision": "retain_narrow_evidence", "evidence_item_ids": ["HUM-02-p0069-i003"], "claim": "HUM-02-p0069-c01", "reason": "The chart counts migrant stock, not workers, so it cannot support a labour relationship. The inferred edge rests on the text item and stays provisional."},
+  {"id": "HUM-02-p0069-r03", "decision": "retain_narrow_evidence", "evidence_item_ids": ["HUM-02-p0069-i004"], "claim": "HUM-02-p0069-c01", "reason": "Regional labour movement stands. Drop the chart as evidence and use the corrected destination order (Thailand, Malaysia, Singapore) wherever the ranking is shown."},
+  {"id": "HUM-03-p0028-r01", "decision": "retain", "claim": "HUM-03-p0028-c01", "reason": "The correction changes a date only."},
+  {"id": "HUM-03-p0028-r02", "decision": "retain", "claim": "HUM-03-p0028-c01", "reason": "The correction changes a date only."},
+  {"id": "HUM-03-p0028-r04", "decision": "retain", "claim": "HUM-03-p0028-c01", "reason": "The correction changes a date only."},
+  {"id": "PHYS-02-p0092-r09", "decision": "retain_with_qualification", "claim": "PHYS-02-p0092-c01", "reason": "Usually middle level but often extends into other levels. Show that qualification and treat the single height as an example."},
+  {"id": "PHYS-03-p0090-r01", "decision": "retain", "claim": "PHYS-03-p0090-c01", "reason": "The edge already states the corrected reading: rotational energy is kinetic energy."},
+  {"id": "PHYS-03-p0090-r05", "decision": "retain", "claim": "PHYS-03-p0090-c02", "reason": "The correction concerns magnitude-scale limits, not the membership of magnitude among hazard characteristics."},
+  {"id": "TECH-01-p0093-r01", "decision": "withhold", "claim": "TECH-01-p0093-c02", "reason": "The page's split of sun-synchronous orbit into polar and inclined types is what the correction undermines. 'Polar orbit is a type of sun-synchronous orbit' does not hold in general.", "candidate_replacement": {"from": "new:sun-synchronous-orbit", "type": "is_type_of", "to": "new:polar-orbit", "basis": "inferred", "note": "near-polar sense only; needs controller approval"}},
+  {"id": "TECH-01-p0093-r03", "decision": "retain", "claim": "TECH-01-p0093-c03", "reason": "The correction concerns the geostationary altitude."},
+  {"id": "TECH-01-p0093-r04", "decision": "retain", "claim": "TECH-01-p0093-c03", "reason": "The correction concerns the geostationary altitude."},
+  {"id": "TECH-01-p0093-r05", "decision": "retain_with_qualification", "claim": "TECH-01-p0093-c03", "reason": "Membership stands. The altitude shown must be the corrected 35,786 km."},
+  {"id": "TECH-02-p0004-r07", "decision": "retain", "claim": "TECH-02-p0004-c01", "reason": "The correction concerns how the method is defined, not that it is a kind of image classification."},
+  {"id": "TECH-02-p0004-r08", "decision": "retain", "claim": "TECH-02-p0004-c01", "reason": "The contrast rests on labeled training data, which the correction affirms."}
+ ]
+}

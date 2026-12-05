@@ -1,0 +1,50 @@
+P|TECH-01-p0022|body|10
+I|1|method|45-46|new:map-scale-calculation|map scale calculation|การคำนวณมาตราส่วนแผนที่|Map scale can be calculated when map distance and ground distance are known.
+I|2|formula|48,50-52|new:map-scale|map scale|มาตราส่วนแผนที่|Scale equals distance on the map divided by actual distance on the ground.
+I|3|method|53|new:map-scale-calculation|unit harmonization in scale calculation|การปรับหน่วยระยะทาง|Step 2: convert the denominator to smaller units until it matches the numerator's unit.
+I|4|method|55|new:map-scale-calculation|reduction to unit-numerator fraction|การทำเศษส่วนอย่างต่ำ|Step 3: reduce the ratio to lowest terms with a numerator of one.
+I|5|example|57-60,62-72|new:map-scale-calculation|worked map scale calculation||Map distance 7.2 cm and ground distance 7.2 km between A and B give scale 1:100,000.
+X|5|ระยะทางในแผนที่ = 7.2 เซนติเมตร
+A|TECH-01-p0022-c01
+I|6|map|73-91|new:map-scale|topographic map of San Saba, Texas|แผนที่เมืองแซนซาบา รัฐเท็กซัส สหรัฐอเมริกา|Figure 1.11 map with a 7.2 cm measured segment; source University of Texas at Austin (2013).
+V|6|Figure 1.11 San Saba map, Texas, USA|A measured 7.2 cm segment between two marked points illustrates scale calculation; map shows roads, streams, town, tanks, towers.|new:map-scale,new:map-scale-calculation
+F|2|มาตราส่วน = ระยะทางบนแผนที่ / ระยะทางบนภูมิประเทศ|มาตราส่วน=map scale[-]; ระยะทางบนแผนที่=distance on map[length]; ระยะทางบนภูมิประเทศ=actual ground distance[length]|Both distances expressed in the same unit|Finding map scale from known map and ground distances
+R|new:map-scale-calculation|depends_on|new:map-scale|1,2|I
+R|new:map-scale-calculation|exemplified_by|new:map-scale|5|I
+N|new:map-scale|2|map scale|มาตราส่วนแผนที่|variable|cat-carto|scale;representative fraction|Fundamental map property relating map distance to ground distance.
+N|new:map-scale-calculation|3|map scale calculation|การคำนวณมาตราส่วนแผนที่|technique|cat-carto|scale computation|Distinct procedure with ordered steps and worked example.
+E|TECH-01-p0022
+P|TECH-01-p0036|figures|24
+I|1|map|94-96|new:proportional-circle-map|proportional circle map of UK coal use|แผนที่วงกลมสัดส่วนแสดงถ่านหิน|Figure 1.33 shows regional coal use: proportional circles for quantity, pie charts for types mined.
+V|1|Figure 1.33 coal in UK regions|Circle size encodes coal quantity and pie sectors encode composition, comparing regions on one map.|new:proportional-circle-map,TGP-a23bf057a4
+Q|1|Text says the pie charts show types of coal mined, but the figure legend lists uses or destinations (power stations, coke ovens, industry, exports).
+I|2|diagram|97-107|TGP-a23bf057a4|coal use categories in legend||Pie legend: power stations, coke ovens, general industry, domestic and manufactured fuels, exports, other.
+V|2|Figure 1.33 pie chart legend|Sectors distinguish six destinations of coal output.|TGP-a23bf057a4,new:proportional-circle-map
+I|3|fact|108-126|TGP-a23bf057a4|regional saleable coal output 1977||Saleable output, million tons: Scottish 9.0, North East 12.9, Yorkshire 30.7, Western 26.6, East Midlands 26.6/26.8, South Midlands 8.7, South Western 7.7.
+X|3|Saleable output (million tons): 9.0, 12.9, 30.7, 26.6, 8.7, 7.7 (decimal values)
+Q|3|Western region circle is drawn much smaller than East Midlands although its printed output reads as nearly equal.
+I|4|map|127-128|TGP-a23bf057a4|UK coal quantity and type 1977|จำนวนและชนิดถ่านหินของสหราชอาณาจักร ค.ศ. 1977|Figure 1.33 caption: amount and types of UK coal, 1977; source John and Richardson (2010: 61).
+V|4|Figure 1.33 UK coal map 1977|Yorkshire and East Midlands have the largest circles; South Western among the smallest.|TGP-a23bf057a4,new:proportional-circle-map
+I|5|map|129-130|new:proportional-circle-map|proportional circle map of UK unemployment|แผนที่วงกลมแสดงจำนวนคนว่างงาน|Figure 1.34 compares regional UK unemployment in 1979 and 1983; circle size shows number unemployed.
+V|5|Figure 1.34 regional unemployment comparison|Paired maps with proportional circles allow comparison of unemployment between regions and years.|new:proportional-circle-map
+I|6|diagram|135-141,144-146|new:proportional-circle-map|unemployment map legend||Circle legend in thousands: 738, 400, 200, 100, 50; shading shows percentage unemployed: 18.0, 13.5, 9.0, 4.5, 0.
+X|6|Percentage unemployed: 18.0, 13.5, 9.0, 4.5, 0
+V|6|Figure 1.34 legend|Two variables are combined: circle size for absolute number and area shading for percentage.|new:proportional-circle-map
+I|7|map|131-134,142-143,147-158|new:proportional-circle-map|UK regional unemployment May 1979 and February 1983|จำนวนคนว่างงานเป็นรายภูมิภาคในสหราชอาณาจักร|February 1983 map shows darker shading and larger circles than May 1979; source John and Richardson (2010: 60).
+V|7|Figure 1.34 May 1979 versus February 1983|Unemployment rose across regions; South East has the largest circle and Northern Ireland the darkest 1983 shading.|new:proportional-circle-map
+R|new:proportional-circle-map|maps|TGP-a23bf057a4|1,4|S
+N|new:proportional-circle-map|3|proportional circle map|แผนที่วงกลมสัดส่วน|technique|cat-carto|proportional symbol map;graduated circle map|Thematic mapping technique encoding quantity by circle size.
+E|TECH-01-p0036
+P|TECH-01-p0041|figures|29
+I|1|map|162-163,167,169|new:flow-map|flow map of migration to Cairo|แผนที่เส้นแสดงการอพยพ|Figure 1.42: line thickness shows number of migrants to Cairo, Egypt; arrowheads show movement direction.
+V|1|Figure 1.42 flow line encoding|Line width encodes quantity and arrowhead encodes direction of movement.|new:flow-map
+I|2|map|164,170-190|new:flow-map|migration into Cairo, Egypt|การอพยพของประชากรเข้าสู่เมืองไคโร ประเทศอียิปต์|Flows from Nile valley, delta and other places converge on Cairo; legend 5000-30000; source Cambers and Sibley (2011: 52).
+X|2|Legend: 5000, 10 000, 20 000, 30 000; places include El Faiyum, El Minya, Asyut, Red Sea
+V|2|Figure 1.42 Egypt migration map|Sources include Alexandria, Behera, Damietta, Port Said, Ismailiya, Sinai, Suez, Matruh, Giza, El Faiyum, Beni Suef, El Minya, Asyut, Sohag, Qena, Aswan; populated area follows the Nile.|new:flow-map
+I|3|map|165-166,168,191-192|new:flow-map|map of world rice quantity and exports|แผนที่แสดงปริมาณข้าวและการส่งออกข้าว|Figure 1.43: text says line size shows rice quantity; arrowheads show direction of exports to countries worldwide.
+V|3|Figure 1.43 rice export flows|Arrows show direction of rice exports between countries.|new:flow-map
+Q|3|Text says rice quantity is shown by line size, but the figure also uses country bars of differing height and has no quantity legend.
+I|4|map|193-212|new:flow-map|world rice production and trade|การผลิตและการค้าข้าวของโลก|Figure 1.43 shows bars and trade arrows for rice countries; China and India have tallest bars; source Cambers and Sibley (2011: 199).
+V|4|Figure 1.43 world rice map|Labelled countries: USA, Brazil, Nigeria, Iran, India, Pakistan, Bangladesh, Myanmar, Thailand, China, Japan, Vietnam, Philippines, Indonesia; tropics and equator marked.|new:flow-map,G000063
+N|new:flow-map|3|flow map|แผนที่เส้นแสดงการเคลื่อนที่|technique|cat-carto|flow line map|Thematic technique showing movement quantity and direction with lines and arrows.
+E|TECH-01-p0041

@@ -1,0 +1,83 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-6ff9df4c39 Natural gas / ก๊าซธรรมชาติ
+TGP-0c72bfa52c Petroleum / ปิโตรเลียม
+TGP-3e31db5fab Soil / ดิน
+TGP-a244850698 Source rock / หินต้นกำเนิด
+TGP-a12ba4d477 Condensate / ก๊าซธรรมชาติเหลว
+TGP-a23bf057a4 Coal / ถ่านหิน
+G000003 Wind / ลม
+TGP-029ba02468 Fossil fuel / เชื้อเพลิงฟอสซิล
+TGP-92bfd9189e Cap rock and structural trap / หินปิดกั้นและโครงสร้างกักเก็บ
+TGP-064c94e668 Reservoir rock / หินกักเก็บ
+G000005 Suspension / ตะกอนแขวนลอย
+TGP-a2eb06c849 Petroleum maturation / การเจริญเต็มที่ของปิโตรเลียม
+TGP-7bd44ad1ed Crude oil / น้ำมันดิบ
+G000021 Desert / ทะเลทราย
+G000071 System
+G000022 Sand / ทราย
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-5e55706225 Polar and high-mountain ice biome / ขั้วโลกและน้ำแข็งภูเขาสูง
+
+=== TARGETED RETRY
+Return ONLY corrected records, inside P|page|kind|printed ... E|page blocks. A corrected record keeps its n.
+To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.
+A relation rejected only because its evidence item was bad must be repeated once the item is fixed.
+Concepts you already declared (reuse as new:key):
+N|new:metal-mineral-demand|3|metal mineral resource demand|ความต้องการทรัพยากรแร่โลหะ|variable|cat-economic|metal demand|Trend variable linked to mining and recycling
+N|new:metal-recycling|3|metal recycling|การรีไซเคิลโลหะ|process|cat-development|recycling of metals|Alternative metal supply that may reshape mining
+N|new:petroleum-migration|3|petroleum migration|การเคลื่อนที่ของปิโตรเลียม|process|cat-geo|hydrocarbon migration|Process linking source rock, reservoir and trap
+N|new:taiga-biome|3|taiga|ป่าสน ไทกา|environment|cat-bio|boreal forest;coniferous forest|Distinct biome with its own climate and distribution
+N|new:water-pollutant|2|water pollutant|มลสารในน้ำ|entity|cat-hydro|water contaminant|Parent of the pollutant types
+N|new:nutrient-pollution|3|nutrient pollution|มลพิษจากธาตุอาหาร|process|cat-hydro|nitrogen and phosphorus loading|Drives eutrophication
+N|new:eutrophication|3|eutrophication|ยูโทรฟิเคชัน|process|cat-hydro|nutrient enrichment|Key process with causes and effects
+N|new:coastal-hypoxia|3|hypoxia|ภาวะขาดออกซิเจนในน้ำ|phenomenon|cat-ocean|hypoxic area;dead zone|Mapped consequence of eutrophication
+N|new:sediment-pollution|3|sediment pollution|มลพิษตะกอน|process|cat-hydro|sediment pollutant|Distinct pollutant with sources and impacts
+N|new:toxic-water-pollutant|3|toxic water pollutant|สารพิษในน้ำ|material|cat-hydro|toxic substance|Distinct pollutant class
+N|new:bioaccumulation|3|bioaccumulation|การสะสมทางชีวภาพ|process|cat-bio|food chain accumulation|Process linking toxins to organisms
+N|new:thermal-water-pollution|3|thermal water pollution|มลพิษทางความร้อนในน้ำ|process|cat-hydro|heat pollution|Affects oxygen and aquatic life
+N|new:dissolved-oxygen|3|dissolved oxygen|ออกซิเจนละลายน้ำ|variable|cat-hydro|DO|Central water quality variable
+N|new:water-pollution-source|3|water pollution source type|แหล่งกำเนิดมลพิษทางน้ำ|classification|cat-hydro|point source;non-point source|Distinction governing control methods
+N|new:wastewater-treatment|2|wastewater treatment|การบำบัดน้ำเสีย|technique|cat-hydro|sewage treatment|Parent of treatment stages
+N|new:primary-treatment|3|primary treatment|การบำบัดขั้นต้น|technique|cat-hydro|physical treatment|Treatment stage
+N|new:secondary-treatment|3|secondary treatment|การบำบัดขั้นที่สอง|technique|cat-hydro|biological treatment|Treatment stage
+N|new:advanced-treatment|3|advanced treatment|การบำบัดขั้นสูง|technique|cat-hydro|tertiary treatment|Treatment stage
+N|new:activated-sludge|3|activated sludge|ระบบตะกอนเร่ง|technique|cat-hydro|AS|Named biological treatment technique
+N|new:wastewater-dilution|3|wastewater dilution|การทำให้เจือจาง|technique|cat-hydro|dilution|Pollution control method
+N|new:wastewater-reuse|3|wastewater reuse|การนำน้ำกลับมาใช้อีก|technique|cat-development|water recycling|Pollution control method
+## PHYS-03-p0047
+BAD R|new:taiga-biome|occurs_in|Alaska, Canada, Scandinavia, Russia|9|S
+WHY unknown endpoint

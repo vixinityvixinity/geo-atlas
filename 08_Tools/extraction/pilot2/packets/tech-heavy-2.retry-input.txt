@@ -1,0 +1,100 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-63cdb66aee Reflectance / ค่าการสะท้อน
+TGP-da4704f9ec Energy-surface interaction / ปฏิสัมพันธ์ระหว่างพลังงานกับพื้นผิวโลก
+TGP-ed6b83fc41 Spectral reflectance / ค่าการสะท้อนเชิงสเปกตรัม
+TGP-3e31db5fab Soil / ดิน
+TGP-9e7218f91c Wavelength / ความยาวคลื่น
+G000068 Space
+G000022 Sand / ทราย
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+
+=== TARGETED RETRY
+Return ONLY corrected records, inside P|page|kind|printed ... E|page blocks. A corrected record keeps its n.
+To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.
+A relation rejected only because its evidence item was bad must be repeated once the item is fixed.
+Concepts you already declared (reuse as new:key):
+N|new:surface-reflection|3|Reflection|การสะท้อน|process|cat-rs|-|Core interaction of EM energy with surfaces underlying remote sensing signals.
+N|new:surface-absorption|3|Absorption|การดูดกลืน|process|cat-rs|-|One of the three energy-surface interactions in the energy balance.
+N|new:surface-transmission|3|Transmission|การส่งผ่าน|process|cat-rs|-|One of the three energy-surface interactions in the energy balance.
+N|new:surface-energy-balance|3|Surface energy balance of incident radiation|ความสมดุลของพลังงาน|theory|cat-rs|energy balance principle|Governing relation linking incident, reflected, absorbed and transmitted energy.
+N|new:rs-security-monitoring|3|Remote sensing for national security|การรับรู้จากระยะไกลด้านความมั่นคง|technique|cat-rs|security surveillance by satellite;narcotic crop detection|Distinct application area with its own monitoring purposes and links to high-resolution imagery.
+## TECH-02-p0010
+BAD R|new:rs-security-monitoring|exemplified_by|-|2,3|S
+WHY unknown endpoint
+## TECH-02-p0082
+BAD I|1|illustration|100-202,206-219|-|Figure 6.22 national newspapers|ตัวอย่างหนังสือพิมพ์ระดับชาติ|Collage of newspaper front pages given as examples of national-level newspapers, including Bangkok Post.
+WHY V needs subject, purpose and known concept refs 
+100: newhousingdemand
+101: Supply and demand  ⟨alt: YOU CAN TRUST ต๑๓๓ SUpply and d⟩
+102:  Fboth in 30% free fall bu  ⟨alt: FO 6 Flcboth in 30% freefall⟩
+103: ? Bangkok Post pootdees THENEWSVARER TOU CANTUST  ⟨alt: BanghokPost⟩
+104: Ns oneis
+105: 135
+106: 21
+107: 27
+108: to
+109: KANANA KATHARANGSIPORN
+110: projects in Bangkok Me
+111: LOSING STEAM
+BAD I|2|table|100-139|-|Newspaper clipping table on new residential projects|LOSING STEAM|Clipped Bangkok Post table of newly launched residential projects in Bangkok Metropolitan area, January-May 2005.
+WHY V needs subject, purpose and known concept refs 
+100: newhousingdemand
+101: Supply and demand  ⟨alt: YOU CAN TRUST ต๑๓๓ SUpply and d⟩
+102:  Fboth in 30% free fall bu  ⟨alt: FO 6 Flcboth in 30% freefall⟩
+103: ? Bangkok Post pootdees THENEWSVARER TOU CANTUST  ⟨alt: BanghokPost⟩
+104: Ns oneis
+105: 135
+106: 21
+107: 27
+108: to
+109: KANANA KATHARANGSIPORN
+110: projects in Bangkok Me
+111: LOSING STEAM
+BAD I|3|illustration|182-205,220-259|-|Figure 6.23 local newspapers|ตัวอย่างหนังสือพิมพ์ระดับท้องถิ่น|Collage of front pages given as examples of local newspapers, such as Nakhon Si Thammarat and northern titles.
+WHY V needs subject, purpose and known concept refs 
+182: ? : เลือแผมห า หคีนผืนปำอทย าน เท
+183: ? ออินดีเทม่ดัองเดินทน้าต่ก
+184: กุาก
+185: ? สตุมพd องกูคาม สาม
+186: หยิงสิอลิมณ์ประ ชากรอมกรัวชาวสุลว
+187: ระมะ620 เลร
+188: ฉบับนที่ 1804 ประจำวันที่ 16 มิถุนายน พ.ด, 258
+189: นางศมเจตน์
+190: ? สักาสการยีอนพีนธทีการเคระเทอส
+191: มืองกันและบรรทา
+192: ได้กล่าวว่า พณะก
+193: ? อัลส้ดอเคอลาเนขกรัาวัลอกายยร์
