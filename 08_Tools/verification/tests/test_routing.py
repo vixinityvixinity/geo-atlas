@@ -18,6 +18,31 @@ def c(n, body, app, t=None):
 PING = routing.compose("TGEO-101", "PING", "claude", "ingestion", note="routing test, no action")
 
 
+class Compose(unittest.TestCase):
+    def test_exact_connector_payload_and_field_order(self):
+        parent = BASE + "1"
+        body = routing.compose("TGEO-907", "PING", "claude", "ingestion",
+                               note="routing test, no action", parent=parent)
+        self.assertEqual(body, f"TGEO-MSG TGEO-907 PING claude->ingestion\n"
+                               f"parent: {parent}\nnote: routing test, no action")
+        wire_body = body + FOOTER
+        self.assertEqual(wire_body.removesuffix(FOOTER), body)
+        self.assertEqual(wire_body.count(FOOTER), 1)
+
+    def test_rejects_footer_injection_and_extra_line_breaks(self):
+        for note in ("hello" + FOOTER, "hello\n", "hello\r\n", "hello\n\n",
+                     "hello\nparent: " + BASE + "1", "hello\u2028extra",
+                     FOOTER.splitlines()[-1], " hello", "hello "):
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                routing.compose("TGEO-908", "PING", "claude", "ingestion", note=note)
+
+    def test_rejects_header_injection_and_unknown_fields(self):
+        with self.assertRaises(ValueError):
+            routing.compose("TGEO-908", "PING", "claude", "ingestion\nnote: injected")
+        with self.assertRaises(ValueError):
+            routing.compose("TGEO-908", "PING", "claude", "ingestion", footer="extra")
+
+
 class Parse(unittest.TestCase):
     def test_ping_round_trip(self):
         m = routing.parse(PING + FOOTER)
