@@ -69,10 +69,18 @@ def merge_manifest(main, local):
 
 
 def main():
-    branch, msgfile, *paths = sys.argv[1:]
-    head = gh(f"{R}/git/ref/heads/main")["object"]["sha"]
+    args = sys.argv[1:]
+    base = "main"
+    if args[0] == "--base":  # stack on an unmerged earlier batch branch
+        base, args = args[1], args[2:]
+    branch, msgfile, *paths = args
+    head = gh(f"{R}/git/ref/heads/{base}")["object"]["sha"]
     tree = gh(f"{R}/git/commits/{head}")["tree"]["sha"]
     remote = {e["path"]: e["sha"] for e in gh(f"{R}/git/trees/{tree}?recursive=1")["tree"] if e["type"] == "blob"}
+    if base != "main":  # files of this workflow that exist only on the unmerged stack may be updated
+        mtree = gh(f"{R}/git/commits/{gh(f'{R}/git/ref/heads/main')['object']['sha']}")["tree"]["sha"]
+        on_main = {e["path"] for e in gh(f"{R}/git/trees/{mtree}?recursive=1")["tree"]}
+        REPLACE.update(p for p in remote if p.startswith("08_Tools/factual-audit-claude-") and p not in on_main)
     entries, report = [], {"added": [], "updated": [], "identical": [], "skipped_differs": [], "blocked": []}
     total = 0
     for rel in paths:

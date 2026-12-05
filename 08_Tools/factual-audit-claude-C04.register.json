@@ -1,0 +1,334 @@
+{
+  "title": "Claude Fact Audit register, batch C04",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C04",
+    "reader_output_sha256": "984855b673f15626fd06c1e7c781d241fea447e2784587bdde7f33204a1f7f59",
+    "pages": [
+      "HUM-01-p0075",
+      "HUM-01-p0076",
+      "HUM-01-p0077",
+      "HUM-01-p0078",
+      "HUM-01-p0080",
+      "HUM-01-p0081",
+      "HUM-01-p0083",
+      "HUM-01-p0085",
+      "HUM-01-p0086",
+      "HUM-01-p0087",
+      "HUM-01-p0088",
+      "HUM-01-p0089",
+      "HUM-01-p0090"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-01-p0075-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-01-p0075",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 75,
+      "printed_page": "57",
+      "locator": "Section 2.4 Australoid race, p.57",
+      "scan_path": "batch/300dpi/HUM-01-p0075/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "กลุ่มออสตราลอยด์ ได้แก่ แอบอริจินี (Aborigine) ในประเทศออสเตรเลีย เวดดา (Vedda) ในประเทศศรีลังกา และดราวิเดียน (Dravidian) อยู่บริเวณตอนใต้ของประเทศอินเดีย",
+      "english_gloss": "The Australoid group includes Australian Aborigines, Sri Lankan Vedda and the Dravidians of southern India.",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated_framing",
+        "oversimplification"
+      ],
+      "ocr_note": "Heading 2.4 OCR garbled; passage read from scan.",
+      "finding": "The page presents the 19th/early-20th century typological division of humans into Caucasoid, Mongoloid, Negroid, Australoid and Polynesian 'races' as established fact, with physical traits (skin, hair, nose, lips) as defining features. Modern anthropology and genetics reject discrete biological races; human variation is clinal and the grouping of Australian Aborigines, Vedda and Dravidian speakers as one 'race' is a historical classification that is not supported as a natural unit. The terms are best presented as historical classification, with language and ethnicity treated as cultural categories.",
+      "suggested_thai": "ควรระบุว่าการแบ่งเชื้อชาติเป็นการจำแนกทางประวัติศาสตร์ที่นักมานุษยวิทยาและพันธุศาสตร์ปัจจุบันไม่ยอมรับว่าเป็นหน่วยทางชีววิทยา",
+      "uncertainty": "The section is a deliberate textbook convention; severity is framing, not a single wrong number.",
+      "evidence": [
+        {
+          "title": "AAPA Statement on Race and Racism (2019)",
+          "url": "https://physanth.org/about/position-statements/aapa-statement-race-and-racism-2019/",
+          "locator": "Statement text, paragraphs on biological variation",
+          "support": "Race as discrete biological categories is not supported; human variation is continuous and clinal."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0080-c01",
+      "subject": "Linguistics",
+      "page_id": "HUM-01-p0080",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 80,
+      "printed_page": "62",
+      "locator": "3.2.4 Niger-Congo",
+      "scan_path": "batch/300dpi/HUM-01-p0080/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีภาษาแยกย่อยประมาณ 80 ภาษา ภาษาที่มีความสำคัญคือ ภาษาสวาฮิลี ซูลู และฮอทเตนตอท",
+      "english_gloss": "Niger-Congo has about 80 sub-languages; important ones are Swahili, Zulu and Hottentot.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "Niger-Congo comprises roughly 1,400-1,540 languages (the largest family in Africa by number of languages), not about 80. Hottentot (Khoikhoi/Nama) is a Khoe language of the Khoisan group, not Niger-Congo, and 'Hottentot' is now regarded as a pejorative exonym.",
+      "suggested_thai": "มีภาษาประมาณ 1,500 ภาษา ภาษาสำคัญคือ สวาฮีลีและซูลู (ตัดฮอทเตนตอทออก เพราะเป็นภาษากลุ่มโคอิซาน)",
+      "uncertainty": "Exact count varies by source (about 1,400 Britannica; 1,540 Ethnologue). Khoe classification not independently fetched but is standard.",
+      "evidence": [
+        {
+          "title": "Niger-Congo languages (Britannica)",
+          "url": "https://www.britannica.com/topic/Niger-Congo-languages",
+          "locator": "Opening paragraph: number of languages about 1,400",
+          "support": "Family size order of 1,400 languages."
+        },
+        {
+          "title": "Ethnologue: What are the largest language families?",
+          "url": "https://ethnologue.com/insights/largest-families/",
+          "locator": "Niger-Congo entry",
+          "support": "Niger-Congo has over 1,000 languages."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0080-c02",
+      "subject": "Linguistics",
+      "page_id": "HUM-01-p0080",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 80,
+      "printed_page": "62",
+      "locator": "3.2.5 Austro-Asiatic",
+      "scan_path": "batch/300dpi/HUM-01-p0080/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เช่น ภาษาเวียดนาม เขมร มอญ ไทย ลาว ไทยใหญ่ ไทยดำ อาหม",
+      "english_gloss": "Austro-Asiatic examples: Vietnamese, Khmer, Mon, Thai, Lao, Shan, Tai Dam, Ahom.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "Vietnamese, Khmer and Mon are Austro-Asiatic, but Thai, Lao, Shan (Tai Yai), Tai Dam and Ahom are Tai-Kadai (Kra-Dai) languages, a separate family. Shompen of the Nicobar region is Austro-Asiatic (ok).",
+      "suggested_thai": "เช่น ภาษาเวียดนาม เขมร มอญ (ตัดไทย ลาว ไทยใหญ่ ไทยดำ อาหม ซึ่งเป็นตระกูลไท-กะได)",
+      "uncertainty": "Low. Established classification.",
+      "evidence": [
+        {
+          "title": "Tai-Kadai languages (Britannica)",
+          "url": "https://www.britannica.com/topic/Tai-Kadai-languages",
+          "locator": "Overview: Thai, Lao, Shan belong to Tai branch",
+          "support": "Thai, Lao, Shan are Tai-Kadai, not Austroasiatic."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0080-c03",
+      "subject": "Linguistics",
+      "page_id": "HUM-01-p0080",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 80,
+      "printed_page": "62",
+      "locator": "3.2.7 Ural-Altaic",
+      "scan_path": "batch/300dpi/HUM-01-p0080/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ตระกูลภาษาอูราล–อัลไตอิก (Ural-Altaic) มีแหล่งกำเนิดในไซบีเรีย",
+      "english_gloss": "The Ural-Altaic family originated in Siberia.",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated_framing"
+      ],
+      "ocr_note": "",
+      "finding": "The Ural-Altaic grouping is a discarded hypothesis. Uralic (Finnish, Hungarian, Estonian) and the proposed Altaic (Turkic, Mongolic, Tungusic) are treated as separate families, and Altaic itself is disputed. Hungarian, Finnish and Estonian are Uralic; Turkish and Mongolian are Turkic/Mongolic. Origin 'in Siberia' is also only a hypothesis for Uralic (Urals region).",
+      "suggested_thai": "ควรแยกเป็นตระกูลอูราลิก (ฮังการี ฟินแลนด์ เอสโตเนีย) และตระกูลเตอร์กิกและมองโกลิก (ซึ่งสมมติฐานอัลไตอิกยังเป็นที่ถกเถียง)",
+      "uncertainty": "Textbook may follow older map classification (Domosh 2010 figure 2.6 shows 'Altaic' and 'Uralic' separately).",
+      "evidence": [
+        {
+          "title": "Altaic languages (Britannica)",
+          "url": "https://www.britannica.com/topic/Altaic-languages",
+          "locator": "Introduction: relationship hypothesis controversial",
+          "support": "Altaic grouping widely rejected; Ural-Altaic abandoned."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0083-c01",
+      "subject": "Religion / cultural geography",
+      "page_id": "HUM-01-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 83,
+      "printed_page": "65",
+      "locator": "4.1.2 item ค. Atheism",
+      "scan_path": "batch/300dpi/HUM-01-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อเทวนิยม เป็นศาสนาที่ไม่มีพระเจ้า มนุษย์เป็นผู้กำหนดชีวิตของตนเอง ซึ่งทุกสิ่งเป็นไปตามปัจจัย เช่น ความเชื่อในศาสนาพุทธ สิข และเชน",
+      "english_gloss": "Atheistic religions have no god; people determine their own lives; e.g. Buddhism, Sikhism and Jainism.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "Sikhism is monotheistic (Ik Onkar, one God), so it does not belong with non-theistic Buddhism and Jainism. (Buddhism and Jainism are better described as non-theistic: they reject a creator god rather than deny the divine absolutely.) Sikhism could instead be listed under monotheism.",
+      "suggested_thai": "ตัด 'สิข' ออกจากอเทวนิยม และเพิ่มศาสนาซิกข์ในกลุ่มเอกเทวนิยม",
+      "uncertainty": "Low for Sikhism. The label 'atheistic' for Buddhism/Jainism is conventional but contested.",
+      "evidence": [
+        {
+          "title": "Sikhism (Britannica)",
+          "url": "https://www.britannica.com/topic/Sikhism",
+          "locator": "Introduction and Beliefs: belief in one God",
+          "support": "Sikhism teaches one God (Ik Onkar)."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0083-c02",
+      "subject": "Religion / population",
+      "page_id": "HUM-01-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 83,
+      "printed_page": "65",
+      "locator": "Knowledge box on Jainism, last sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ศาสนิกชนของศาสนาเชนส่วนใหญ่อยู่ในเมืองมุมไบ ประเทศอินเดีย",
+      "english_gloss": "Most followers of Jainism live in Mumbai, India.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "overgeneralisation"
+      ],
+      "ocr_note": "",
+      "finding": "Jains number about 4.5 million in India (Census 2011) spread mainly across Maharashtra, Rajasthan, Gujarat and Karnataka. Mumbai has a large Jain community but only a small share of the total, so 'most Jains live in Mumbai' is incorrect.",
+      "suggested_thai": "ศาสนิกชนของศาสนาเชนอยู่กระจายในรัฐมหาราษฏระ รัฐคุชราต และรัฐราชสถาน โดยมีชุมชนใหญ่ในเมืองมุมไบ",
+      "uncertainty": "Source locator not fetched; based on Census of India 2011 religion tables (Table C-1).",
+      "evidence": [
+        {
+          "title": "Census of India 2011, Population by religious community (Table C-1)",
+          "url": "https://censusindia.gov.in/census.website/data/census-tables",
+          "locator": "Table C-1, Jain row by state",
+          "support": "Jain population distributed across several states; Maharashtra largest but state, not city."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0086-c01",
+      "subject": "Religion",
+      "page_id": "HUM-01-p0086",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 86,
+      "printed_page": "68",
+      "locator": "4.2.3 Islam, Shia paragraph, last sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0086/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มุสลิมส่วนใหญ่นับถือนิกายชีอะฮ์",
+      "english_gloss": "Most Muslims follow the Shia branch.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "About 87-90% of the world's Muslims are Sunni and only 10-13% Shia, so the statement is reversed. The sentence probably intends 'Muslims in these countries mostly follow Shia' or should read Sunni.",
+      "suggested_thai": "มุสลิมส่วนใหญ่ของโลกนับถือนิกายซุนนี (ประมาณร้อยละ 87-90) นิกายชีอะฮ์ประมาณร้อยละ 10-13",
+      "uncertainty": "Low. Shares are estimates because few censuses record sect.",
+      "evidence": [
+        {
+          "title": "Pew Research Center: The Global Religious Landscape, Muslims (2012)",
+          "url": "https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-muslim/",
+          "locator": "Sunni and Shia section",
+          "support": "87-90% of Muslims are Sunni; 10-13% Shia."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0086-c02",
+      "subject": "Religion / social geography",
+      "page_id": "HUM-01-p0086",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 86,
+      "printed_page": "68",
+      "locator": "4.2.4 Hinduism, caste sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0086/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ระบบวรรณะถูกยกเลิกไปตั้งแต่ประเทศอินเดียได้รับเอกราชจากประเทศอังกฤษ แต่ยังคงมีอิทธิพลในสังคมชนบทที่อยู่ห่างไกล",
+      "english_gloss": "The caste system was abolished at Indian independence but still influences remote rural society.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": "",
+      "finding": "The Constitution of India (1950) prohibits discrimination on grounds of caste (Art. 15) and abolishes untouchability (Art. 17), but caste as a social institution was not abolished and remains significant in marriage, politics and urban as well as rural life; the Government also uses caste categories (Scheduled Castes) for affirmative action.",
+      "suggested_thai": "รัฐธรรมนูญอินเดีย ค.ศ. 1950 ห้ามการเลือกปฏิบัติตามวรรณะและยกเลิกการถือคนจัณฑาล แต่ระบบวรรณะยังคงมีบทบาทในสังคมทั้งชนบทและเมือง",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "Constitution of India, Articles 15 and 17",
+          "url": "https://legislative.gov.in/constitution-of-india/",
+          "locator": "Part III, Art. 15(1), Art. 17",
+          "support": "Bans caste discrimination and untouchability."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0087-c01",
+      "subject": "Religion / political geography",
+      "page_id": "HUM-01-p0087",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 87,
+      "printed_page": "69",
+      "locator": "Knowledge box on Bali, first sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0087/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในขณะที่ประเทศอินโดนีเซียเป็นประเทศอิสลาม",
+      "english_gloss": "While Indonesia is an Islamic country.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguity"
+      ],
+      "ocr_note": "",
+      "finding": "Indonesia is a Muslim-majority country (about 87% Muslim in the 2010 census) but is not an Islamic state; its constitution and Pancasila recognise six official religions.",
+      "suggested_thai": "ในขณะที่ประเทศอินโดนีเซียมีประชากรส่วนใหญ่นับถือศาสนาอิสลาม",
+      "uncertainty": "Wording could be read loosely as 'Muslim-majority'.",
+      "evidence": [
+        {
+          "title": "Pew Research Center: The Global Religious Landscape (2012), Muslim population by country",
+          "url": "https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-muslim/",
+          "locator": "Table: Muslim population by country, Indonesia",
+          "support": "Indonesia has the world's largest Muslim population, about 87% of its people."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0087-c02",
+      "subject": "Religion / cultural landscape",
+      "page_id": "HUM-01-p0087",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 87,
+      "printed_page": "69",
+      "locator": "Figure 2.11 caption (a)",
+      "scan_path": "batch/300dpi/HUM-01-p0087/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "(a) นครวัด (Angkor Wat) ศูนย์กลางของศาสนาฮินดูในภูมิภาคเอเชียตะวันออกเฉียงใต้เมื่อคริสต์ศตวรรษที่ 2",
+      "english_gloss": "(a) Angkor Wat, centre of Hinduism in Southeast Asia in the 2nd century.",
+      "verdict": "correct",
+      "issue_types": [
+        "misleading_chronology"
+      ],
+      "ocr_note": "",
+      "finding": "Angkor Wat was built in the early 12th century (c.1113-1150) under Suryavarman II, originally as a Hindu temple to Vishnu. It cannot be a centre of Hinduism in the 2nd century; Hinduism reached early Southeast Asian states (Funan, Champa) in the early centuries CE but Angkor Wat is 12th century.",
+      "suggested_thai": "(a) นครวัด (Angkor Wat) ศาสนสถานฮินดูที่สร้างขึ้นในคริสต์ศตวรรษที่ 12",
+      "uncertainty": "Text on p.0086 attributes 2nd-century spread to the region generally; caption pairs it with Angkor Wat specifically.",
+      "evidence": [
+        {
+          "title": "Angkor Wat (Britannica)",
+          "url": "https://www.britannica.com/topic/Angkor-Wat",
+          "locator": "Opening paragraph: built in early 12th century by Suryavarman II",
+          "support": "Angkor Wat dated to the 12th century."
+        }
+      ]
+    }
+  ]
+}

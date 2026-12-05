@@ -1,0 +1,404 @@
+{
+  "title": "Claude Fact Audit register, batch C02",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C02",
+    "reader_output_sha256": "ca681c591bac209dfcd14137c4956ef7095a790866092be6d686da8019127ebd",
+    "pages": [
+      "HUM-01-p0022",
+      "HUM-01-p0024",
+      "HUM-01-p0025",
+      "HUM-01-p0026",
+      "HUM-01-p0027",
+      "HUM-01-p0029",
+      "HUM-01-p0030",
+      "HUM-01-p0031",
+      "HUM-01-p0032",
+      "HUM-01-p0033",
+      "HUM-01-p0034",
+      "HUM-01-p0035",
+      "HUM-01-p0036",
+      "HUM-01-p0038",
+      "HUM-01-p0040",
+      "HUM-01-p0041",
+      "HUM-01-p0042",
+      "HUM-01-p0045",
+      "HUM-01-p0046",
+      "HUM-01-p0047"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-01-p0022-c01",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0022",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 22,
+      "printed_page": "4",
+      "locator": "Figure 1.3 caption",
+      "scan_path": "batch/300dpi/HUM-01-p0022/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2050 รายภูมิภาค",
+      "english_gloss": "Figure 1.3 world population distribution by region, 1950-2050.",
+      "verdict": "correct",
+      "issue_types": [
+        "figure_caption_mismatch"
+      ],
+      "ocr_note": "",
+      "finding": "The printed figure is titled 'World population by region projected to 2100, 1950 to 2100' and its x-axis runs to 2100, so the caption's end year 2050 contradicts the figure.",
+      "suggested_thai": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2100 รายภูมิภาค",
+      "uncertainty": "Low; read directly from the scan.",
+      "evidence": [
+        {
+          "title": "UN DESA, World Population Prospects 2019: Highlights",
+          "url": "https://population.un.org/wpp/assets/Files/WPP2019_Highlights.pdf",
+          "locator": "Figure 1 / regional projections to 2100",
+          "support": "The WPP 2019 regional population series that the figure reproduces runs from 1950 to 2100."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0026-c01",
+      "subject": "Reproductive health",
+      "page_id": "HUM-01-p0026",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 26,
+      "printed_page": "8",
+      "locator": "Section 4.1.1 ง (health and age of mother), Figure 1.9",
+      "scan_path": "batch/300dpi/HUM-01-p0026/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ 20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86 ในขณะที่มารดาอายุมากกว่า 45 ปีจะมีโอกาสตั้งครรภ์ได้เพียงร้อยละ 5",
+      "english_gloss": "Figure 1.9 shows a 20-24-year-old has up to 86% chance of pregnancy while mothers over 45 have only 5%.",
+      "verdict": "qualify",
+      "issue_types": [
+        "unsourced_statistic",
+        "ambiguous_metric"
+      ],
+      "ocr_note": "OCR text matches the printed Thai.",
+      "finding": "The direction (fertility falls with age) is right, but the percentages come from a parenting website with no stated denominator (per cycle, per year, per attempt) and the chart's own banner says fertility diminishes 'particularly from 50 onwards', which is wrong: the decline starts in the early-to-mid 30s and conception beyond 45 is very rare. Prospective data (Dunson et al. 2004) give roughly 82-87% conceiving within a year for ages 19-39, so 86% at 20-24 falling to 36% at 40-44 is not reproduced by that source.",
+      "suggested_thai": "ภาพที่ 1.9 เป็นตัวอย่างเชิงประมาณที่แสดงว่าโอกาสตั้งครรภ์ลดลงตามอายุ โดยเริ่มลดลงตั้งแต่ช่วงอายุราว 30 ปีกลาง ๆ และลดลงมากหลังอายุ 40 ปี (ควรระบุที่มาและหน่วยของร้อยละ)",
+      "uncertainty": "Medium: the exact age-specific figures of the cited chart could not be traced to a primary source.",
+      "evidence": [
+        {
+          "title": "Dunson, Baird, Colombo (2004) Increased infertility with age in men and women, Obstet Gynecol 103(1):51-56",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/14704244/",
+          "locator": "Abstract/results on % failing to conceive within 12 months by age",
+          "support": "About 8% (19-26), 13-14% (27-34), 18% (35-39) fail to conceive within a year."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0030-c01",
+      "subject": "Child mortality",
+      "page_id": "HUM-01-p0030",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 30,
+      "printed_page": "12",
+      "locator": "Section 4.2.1 ง, text vs Figure 1.12",
+      "scan_path": "batch/300dpi/HUM-01-p0030/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ช่วง ค.ศ. 1990-1995 กลุ่มประเทศในลาตินอเมริกา (ตั้งแต่ประเทศเม็กซิโกถึงทวีปอเมริกาใต้) และประเทศในทะเลแคริบเบียน สามารถลดอัตราตายได้มากที่สุด คือ ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5",
+      "english_gloss": "In 1990-1995 Latin America and the Caribbean cut under-5 mortality fastest, about 5.7% a year, and 5.5% in 1995-2000.",
+      "verdict": "correct",
+      "issue_types": [
+        "text_figure_mismatch"
+      ],
+      "ocr_note": "Printed text read directly from scan.",
+      "finding": "Figure 1.12 (UNICEF 2013) shows the Latin America and Caribbean bars at about 4.6 (1990-1995) and about 5.4 (1995-2000), not 5.7 and 5.5. The ranking claim (largest 1990-95 reduction) holds but the 5.7 value is not in the figure; 6.4 for East Asia and Pacific 2000-2005 matches, and 5.4 for 2005-2012 reads about 5.3 on the chart.",
+      "suggested_thai": "ประมาณร้อยละ 4.6 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.4",
+      "uncertainty": "Medium: values read from unlabeled bars; not cross-checked in the UNICEF annex.",
+      "evidence": [
+        {
+          "title": "UNICEF et al., Levels and Trends in Child Mortality 2013 (source of the printed figure)",
+          "url": "https://ft.dk/samling/20121/almdel/URU/bilag/241/1280178.pdf",
+          "locator": "Figure on annual rate of reduction in under-five mortality by region",
+          "support": "Source of Figure 1.12; printed bars give ~4.6 and ~5.4 for LAC."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0030-c02",
+      "subject": "Child mortality",
+      "page_id": "HUM-01-p0030",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 30,
+      "printed_page": "12",
+      "locator": "Section 4.2.1 ง, paragraph 2 (Figure 1.13)",
+      "scan_path": "batch/300dpi/HUM-01-p0030/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015",
+      "english_gloss": "Figure 1.13 compares mortality with the target rates (straight lines) in 2015.",
+      "verdict": "correct",
+      "issue_types": [
+        "wrong_year",
+        "misattributed_target"
+      ],
+      "ocr_note": "",
+      "finding": "Figure 1.13 (p0031) labels its lines 'Under-5 target (25 per 1,000)' and 'Neonatal target (12 per 1,000)'. These are the SDG 3.2 targets for 2030, not targets for 2015 (2015 is the year of the plotted data). The MDG 4 goal for 2015 was a two-thirds cut from the 1990 level.",
+      "suggested_thai": "เปรียบเทียบกับอัตราตายเป้าหมายของเป้าหมายการพัฒนาที่ยั่งยืน (เส้นตรง) ภายใน ค.ศ. 2030",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "UNICEF: Looking ahead, Child survival and the SDGs",
+          "url": "https://data.unicef.org/topic/child-survival/child-survival-sdgs/",
+          "locator": "SDG 3.2 targets",
+          "support": "SDG 3.2 sets neonatal mortality at or below 12 and under-5 mortality at or below 25 per 1,000 live births by 2030."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0031-c01",
+      "subject": "Infant mortality",
+      "page_id": "HUM-01-p0031",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 31,
+      "printed_page": "13",
+      "locator": "Text on Figure 1.14",
+      "scan_path": "batch/300dpi/HUM-01-p0031/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เอเชียกลาง (ประเทศอุซเบกิสถาน)",
+      "english_gloss": "Central Asia (Uzbekistan) is named among Asian areas with infant mortality above 3% in 2017.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "Caption OCR typo 'ภพที่'.",
+      "finding": "Uzbekistan's 2017 under-5 mortality was about 17 per 1,000 (World Bank/UN IGME), so its infant mortality is roughly 1.5%, well below 3%. Central Asian countries with higher infant mortality in 2017 include Turkmenistan and Tajikistan.",
+      "suggested_thai": "เอเชียกลาง (ประเทศเติร์กเมนิสถาน และทาจิกิสถาน)",
+      "uncertainty": "Medium: the map was not zoomed at country level; data vintage may differ slightly.",
+      "evidence": [
+        {
+          "title": "World Bank / UN IGME: Mortality rate, under-5 (SH.DYN.MORT), Uzbekistan 2017",
+          "url": "https://api.worldbank.org/v2/country/UZB/indicator/SH.DYN.MORT?date=2017&format=json",
+          "locator": "Value for 2017",
+          "support": "17.3 per 1,000 live births."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0032-c01",
+      "subject": "Child mortality",
+      "page_id": "HUM-01-p0032",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 32,
+      "printed_page": "14",
+      "locator": "Text on Figure 1.15",
+      "scan_path": "batch/300dpi/HUM-01-p0032/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในทวีปเอเชีย ประเทศที่มีอัตราตายเด็กระหว่างร้อยละ 5-7.5 อยู่ในภูมิภาคเอเชียตะวันตกเฉียงใต้ (ประเทศซีเรีย เยเมน และอัฟกานิสถาน)เอเชียใต้ (ประเทศปากีสถาน) และเอเชียตะวันออกเฉียงใต้ (ประเทศลาว) ส่วนภูมิภาคโอเชียเนียมีประเทศปาปัวนิวกินีและประเทศหมู่เกาะโซโลมอนที่มีอัตราตายเด็กสูงระหว่างร้อยละ 5-7.5 เช่นกัน",
+      "english_gloss": "Asian and Oceanian countries listed (Syria, Yemen, Afghanistan, Pakistan, Laos, PNG, Solomon Islands) have under-5 mortality of 5-7.5% in 2017.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "factual_error",
+        "map_reading"
+      ],
+      "ocr_note": "",
+      "finding": "Current UN IGME/World Bank 2017 under-5 mortality: Pakistan 70.1, Papua New Guinea 48.9, Lao PDR 40.2, Syria 32.9, Solomon Islands 24.1 per 1,000 (i.e. 7.0%, 4.9%, 4.0%, 3.3%, 2.4%). Only Pakistan (and, by other knowledge, Afghanistan) clearly fall in 5-7.5%; Syria and the Solomon Islands are clearly lower, and PNG and Laos are just below 5%. The printed map uses an earlier IGME vintage, so Laos/PNG may differ slightly, but Syria (3.3%) and the Solomon Islands (2.4%) do not belong in this class.",
+      "suggested_thai": "ในทวีปเอเชีย ประเทศที่มีอัตราตายเด็กสูงกว่าร้อยละ 5 ได้แก่ เยเมน อัฟกานิสถาน และปากีสถาน ส่วนลาวและปาปัวนิวกินีมีอัตราราวร้อยละ 4-5",
+      "uncertainty": "Medium: the map itself was not read at country level and the data vintage of the printed map is older than the World Bank series.",
+      "evidence": [
+        {
+          "title": "World Bank / UN IGME: Mortality rate, under-5 (SH.DYN.MORT), 2017, SYR/SLB/PNG/LAO/PAK",
+          "url": "https://api.worldbank.org/v2/country/SYR;SLB;PNG;LAO;UZB;PAK/indicator/SH.DYN.MORT?date=2017&format=json",
+          "locator": "Values for 2017",
+          "support": "Pakistan 70.1, PNG 48.9, Laos 40.2, Syria 32.9, Solomon Islands 24.1 per 1,000."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0038-c01",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0038",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 38,
+      "printed_page": "20",
+      "locator": "Section 6.1, Afghanistan example",
+      "scan_path": "batch/300dpi/HUM-01-p0038/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 20 ปี (ภาพที่ 1.20)",
+      "english_gloss": "41.8% of Afghanistan's population is under 20 (Figure 1.20).",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error",
+        "threshold_error"
+      ],
+      "ocr_note": "",
+      "finding": "World Bank data give 44.2% of Afghanistan's population aged 0-14 in 2020. Since the under-20 share must exceed the under-15 share, 41.8% cannot be the share under 20; 41.8% is plausibly the under-15 share in another vintage (PRB/UN), and the under-20 share is above 50%.",
+      "suggested_thai": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 15 ปี (ภาพที่ 1.20)",
+      "uncertainty": "Medium: the figure 1.20 (p0039) is outside this batch; which threshold was intended is inferred.",
+      "evidence": [
+        {
+          "title": "World Bank: Population ages 0-14 (% of total), Afghanistan 2020 (SP.POP.0014.TO.ZS)",
+          "url": "https://api.worldbank.org/v2/country/AFG/indicator/SP.POP.0014.TO.ZS?date=2020&format=json",
+          "locator": "Value for 2020",
+          "support": "44.2%."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0042-c01",
+      "subject": "Demography",
+      "page_id": "HUM-01-p0042",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 42,
+      "printed_page": "24",
+      "locator": "Section 6.4, discussion of Figure 1.23 panel (e)",
+      "scan_path": "batch/300dpi/HUM-01-p0042/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพ (e) เป็นการพยากรณ์โครงสร้างอายุประชากรประเทศไทยใน ค.ศ. 2025 ซึ่งฐานพีระมิดแคบกว่าในภาพ (d) ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+      "english_gloss": "Panel (e), the 2025 forecast, has a narrower base than (d); ages 45-49 are the largest group.",
+      "verdict": "correct",
+      "issue_types": [
+        "text_figure_mismatch"
+      ],
+      "ocr_note": "",
+      "finding": "In panel (e) of Figure 1.23 the largest bars are 50-54 (male 3.7%, female 4.1%) and 55-59 (3.6%, 4.1%); 45-49 is lower (3.6%, 3.8%). The largest single age group is 50-54 (7.8% vs 7.4% for 45-49).",
+      "suggested_thai": "ประชากรอายุ 50-54 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+      "uncertainty": "Low: values read from the printed panel; (f) 2050 largest group (text says 55-59) also looks closer to 50-54 but was not asserted.",
+      "evidence": [
+        {
+          "title": "Printed Figure 1.23(e), PopulationPyramid.net Thailand 2025",
+          "url": "https://www.populationpyramid.net/thailand/2025/",
+          "locator": "Age-group bars of the 2025 pyramid",
+          "support": "Printed bars give 50-54 as largest."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0045-c01",
+      "subject": "Population geography",
+      "page_id": "HUM-01-p0045",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 45,
+      "printed_page": "27",
+      "locator": "Section 8.1 Transmigration, paragraph 3",
+      "scan_path": "batch/300dpi/HUM-01-p0045/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ล้านคนที่ย้ายข้ามพื้นที่ และมากกว่า 1 ล้านคนไปตั้งถิ่นฐานที่อีเรียนจายา",
+      "english_gloss": "(1979-1984) more than 2.5 million people moved and more than 1 million settled in Irian Jaya.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsupported_statistic"
+      ],
+      "ocr_note": "Beginning of the sentence is on the preceding line.",
+      "finding": "The 2.5 million figure for 1979-84 is supported (about 535,000 families). A figure of more than 1 million settling in Irian Jaya in that period is not supported: available sources only say well over a million transmigrants and descendants now live in Papua and West Papua, accumulated over decades.",
+      "suggested_thai": "",
+      "uncertainty": "High: no source found giving the Irian Jaya share for 1979-84; the sentence is cut at the top of the crop (printed start visible only from 'ล้านคน').",
+      "evidence": [
+        {
+          "title": "Wikipedia: Transmigration program (Post-independence; Figures)",
+          "url": "https://en.wikipedia.org/wiki/Transmigration_program",
+          "locator": "Post-independence and Figures sections",
+          "support": "535,000 families (almost 2.5 million) 1979-84; 'well over a million' now reside in Papua and West Papua."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0046-c01",
+      "subject": "Population geography",
+      "page_id": "HUM-01-p0046",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 46,
+      "printed_page": "28",
+      "locator": "Section 8.2.3 end of transmigration discussion",
+      "scan_path": "batch/300dpi/HUM-01-p0046/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตราและกาลีมันตัน",
+      "english_gloss": "The Indonesian government managed to move up to 20 million people, mostly to Sumatra and Kalimantan.",
+      "verdict": "qualify",
+      "issue_types": [
+        "overstated_statistic"
+      ],
+      "ocr_note": "",
+      "finding": "Reference sources give about 2.5 million people (535,000 families) for the 1979-84 peak and describe roughly 20 million as the number of Javanese and other transmigrants (including descendants) now living across Indonesia, not the number the government moved.",
+      "suggested_thai": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้หลายล้านคน (ปัจจุบันผู้ย้ายถิ่นและลูกหลานมีราว 20 ล้านคน)",
+      "uncertainty": "Medium: the cumulative number of officially moved people varies by source.",
+      "evidence": [
+        {
+          "title": "Wikipedia: Transmigration program (Figures)",
+          "url": "https://en.wikipedia.org/wiki/Transmigration_program",
+          "locator": "Figures section",
+          "support": "Roughly 20 million transmigrants and descendants; 535,000 families moved at the 1979-84 peak."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0046-c02",
+      "subject": "Population theory",
+      "page_id": "HUM-01-p0046",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 46,
+      "printed_page": "28",
+      "locator": "Section 9.1 Malthusian theory, end of paragraph",
+      "scan_path": "batch/300dpi/HUM-01-p0046/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มัลทัสเรียกสิ่งเหล่านี้ว่า \"population crash model\" (Goddard, 2011)",
+      "english_gloss": "Malthus called these (positive checks) the 'population crash model'.",
+      "verdict": "qualify",
+      "issue_types": [
+        "anachronistic_attribution"
+      ],
+      "ocr_note": "",
+      "finding": "Malthus's own text describes checks as misery and vice (and, in later editions, positive and preventive checks); the phrase 'population crash model' does not appear in his Essay and is a later textbook label.",
+      "suggested_thai": "ซึ่งต่อมาผู้เขียนตำราบางเล่มเรียกว่า \"population crash\" (Goddard, 2011)",
+      "uncertainty": "Medium: only Chapter III of the 1798 text was searched; the term was not found there.",
+      "evidence": [
+        {
+          "title": "Malthus, An Essay on the Principle of Population (1798), Ch. III, Econlib",
+          "url": "https://www.econlib.org/library/Malthus/malPop2.html",
+          "locator": "Chapter III",
+          "support": "Uses 'misery and vice'; no 'population crash'."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0047-c01",
+      "subject": "Population history",
+      "page_id": "HUM-01-p0047",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 47,
+      "printed_page": "29",
+      "locator": "Section 9.1 closing paragraph",
+      "scan_path": "batch/300dpi/HUM-01-p0047/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "สหราชอาณาจักรในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน",
+      "english_gloss": "The UK in Malthus's time had a population of about 9 million.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous_entity"
+      ],
+      "ocr_note": "",
+      "finding": "About 9 million is the population of England and Wales in 1801 (8.9 million). Great Britain had about 10.4 million, and the United Kingdom (including Ireland, from 1801) was larger still (Ireland was estimated at over 4 million). 'United Kingdom' is therefore imprecise for 9 million.",
+      "suggested_thai": "อังกฤษและเวลส์ในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน (บริเตนใหญ่ประมาณ 10.4 ล้านคน)",
+      "uncertainty": "Low to medium: sources vary on the Great Britain total (10.4-10.9 million).",
+      "evidence": [
+        {
+          "title": "A Vision of Britain / 1801 Census abstract: Great Britain total population",
+          "url": "https://www.visionofbritain.org.uk/unit/10090283/cube/TOT_POP",
+          "locator": "1801 total population",
+          "support": "About 10.43 million for Great Britain."
+        },
+        {
+          "title": "The Gazette: This month in history, the 1801 Census",
+          "url": "https://www.thegazette.co.uk/all-notices/content/162",
+          "locator": "1801 England and Wales count",
+          "support": "About 8.87 million for England and Wales."
+        }
+      ]
+    }
+  ]
+}

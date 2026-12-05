@@ -1,0 +1,46 @@
+{
+  "batch": "C04",
+  "date": "2026-12-05T02:21:42+00:00",
+  "previous_version": "v1-1f158cc531bd89c570eb12f883e99ee725ccf7bf7133aba664099a6984235ff0",
+  "claims": 9,
+  "dryrun": {
+    "graph": {
+      "aliases": 47,
+      "assets": 6,
+      "categories": 29,
+      "claims": 23,
+      "concepts": 71,
+      "navigation_edges": 56,
+      "relationships": 0
+    },
+    "claim_rows_left": 0,
+    "sha256": "19c8dfcb0d3176b6031e80600a7dd9d1fdec470f5d16410464dded3dba711418"
+  },
+  "test_atlas_ingest": "OK",
+  "run": {
+    "run1_sha256": "f41d7bb4d196226780a7efbe091dccf89bdac0ba1670ff60300640472542225d",
+    "run2_sha256": "f41d7bb4d196226780a7efbe091dccf89bdac0ba1670ff60300640472542225d",
+    "identical": true,
+    "snapshot": "08_Tools\\atlas-snapshots\\v1-3cf0cf7dfb9c7a89488756b1d8b320ac965686905cfc4e48b149186aa5a95376",
+    "graph": {
+      "aliases": 47,
+      "assets": 6,
+      "categories": 29,
+      "claims": 23,
+      "concepts": 71,
+      "navigation_edges": 56,
+      "relationships": 0
+    }
+  },
+  "new_version": "v1-3cf0cf7dfb9c7a89488756b1d8b320ac965686905cfc4e48b149186aa5a95376",
+  "run_tests": {
+    "exit": 0,
+    "tail": "OK"
+  },
+  "gate": {
+    "exit": 0,
+    "tail": "STAT    simulation_manifests: 3\nSTAT    traceability: {\"claims\": {\"total\": 3, \"traced\": 3}, \"concepts\": {\"total\": 71, \"traced\": 25}, \"relationships\": {\"total\": 37, \"traced\": 16}}\nSTAT    viewer_files: {\"06_GeoLab/Dune Wind Lab/outputs/tgeo-atlas-with-geolab.html\": {\"cross_links\": 21, \"label_differs_from_core\": 1, \"nodes\": 47}, \"06_GeoLab/Dune Wind Lab/viewer-base/geography_concept_space.html\": {\"cross_links\": 21, \"label_differs_from_core\": 1, \"nodes\": 47}, \"09_Archives/Atlas revised source/atlas-data.js\": {\"cross_links\": 21, \"label_differs_from_core\": 1, \"nodes\": 47}, \"09_Archives/Atlas revised source/index.html\": {\"cross_links\": 21, \"label_differs_from_core\": 1, \"nodes\": 47}, \"09_Archives/Atlas viewer snapshots/geography_concept_space.html\": {\"cross_links\": 21, \"label_differs_from_core\": 1, \"nodes\": 47}}\nPASS: 0 error(s), 11 warning(s)"
+  },
+  "activated": true,
+  "rollback": "02_OCR/work/python/python.exe -B -X utf8 08_Tools/atlas_ingest.py --snapshot-dir 08_Tools/atlas-snapshots --select-version v1-1f158cc531bd89c570eb12f883e99ee725ccf7bf7133aba664099a6984235ff0"
+}
