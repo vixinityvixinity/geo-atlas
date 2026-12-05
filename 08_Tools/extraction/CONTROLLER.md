@@ -1,0 +1,36 @@
+# Claude Code extraction controller
+
+The controller prepares one batch of six consecutive unread content pages. It uses the rollout transcript and packet formats, targeted repair, scan review, inventory validator and quarantine rules. Python owns the files. The native Claude Code CLI reads the packet and its six scans using Sonnet and returns compact records.
+
+## Run a pilot
+
+Use the OCR virtual environment from the canonical workspace root on Windows. Planning needs Pillow, the local OCR files and the pinned Fact Audit snapshot recorded by the extraction pipeline.
+
+```powershell
+$py = '02_OCR\work\venv\Scripts\python.exe'
+$controller = '08_Tools/extraction/controller.py'
+& $py -B -X utf8 -m unittest discover -s 08_Tools/extraction -p 'test_*.py'
+& $py -B -X utf8 $controller plan
+& $py -B -X utf8 $controller status batch-0001
+```
+
+Planning makes no model requests. It pins the selected pages, packets, scans, transcripts, seed registry, extraction code, audit and Core inputs. It excludes pages in Pilots 1 and 2, rollout 1 and 2, and prior controller batches. Use the batch name printed by planning.
+
+Before starting a live batch, open Claude **Settings > Usage** and verify that usage credits (previously Extra usage) are off on the same Pro account. OAuth status alone cannot establish this billing setting. Keep credits off throughout the run. Confirm only after verifying the setting. The controller also checks first-party Pro OAuth and rejects alternate provider or billing configuration before each Claude launch. Use an explicit native executable path with `--claude` when the CLI is outside PATH and the usual per-user installation directory.
+
+```powershell
+& $py -B -X utf8 $controller run batch-0001 --confirm-usage-credits-off
+```
+
+## Monitoring and recovery
+
+Use `status` for completed pages, attempts, token categories, plan-limit events, unknown-usage attempts and quarantine status. The default observed-token ceiling is 250,000 across all four categories. Set a lower ceiling at planning time with `--token-limit`. The ceiling is checked between requests, so a single request can cross it. Each CLI launch also has a timeout and a bounded number of turns. The controller stops at six launches per batch, with at most two targeted repairs. Plan limit warnings and usage-credit signals stop the current CLI process and block the batch.
+
+Create an empty `STOP` file in the batch directory or press Ctrl+C to stop. On a controlled interruption the controller terminates the CLI, releases the workspace lock and preserves the attempt journal. Restarting reuses completed replies and requests only unfinished pages. If the latest request had no recorded exit, inspect its raw logs, verify that its CLI process has ended and check account usage. After removing `STOP`, use `--resume-uncertain` only when you explicitly accept that the interrupted request may already have consumed part of the subscription allowance. It still counts against the launch cap. A completed response that fails the transport, format or quality checks goes to quarantine for review.
+
+## Review outputs
+
+Each batch has a private directory under `08_Tools/extraction/controller-runs/`. Its inventory, proposal registry, review, gate report and overlay stay there. A blocked batch records its issue in `quarantine/blocked.json` and keeps its evidence for inspection. The original model stream and stderr are local and may contain textbook material. Keep the run directory out of Git.
+
+The scan review uses the same model family in a fresh CLI session. The existing serious-error and omission thresholds apply. Completed output is pending editorial review. Registry changes stay provisional, and the quarantine overlay includes errors and relationships grounded in affected items. The controller never invokes publication, ingestion, merge or deployment.
+

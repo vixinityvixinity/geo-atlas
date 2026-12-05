@@ -1,0 +1,211 @@
+"""Offline coverage of the controller and Claude Code's machine-readable contract."""
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import claude_cli
+import controller
+import extract
+import pipeline
+import registry
+from test_pipeline import CORE, fake_transcript
+
+
+def stream(text, images=(), *, warning=False, read_error=False, model="claude-sonnet-4-6"):
+    uses = [{"type": "tool_use", "name": "Read", "id": str(n), "input": {"file_path": str(path)}}
+            for n, path in enumerate(sorted(images))]
+    results = [{"type": "tool_result", "tool_use_id": use["id"], "is_error": read_error} for use in uses]
+    events = [
+        {"type": "assistant", "message": {"model": model, "content": uses}},
+        {"type": "user", "message": {"content": results}},
+        {"type": "rate_limit_event", "rate_limit_info": {"status": "allowed_warning" if warning else "allowed"}},
+        {"type": "result", "subtype": "success", "is_error": False,
+         "usage": {"input_tokens": 1, "cache_creation_input_tokens": 2, "cache_read_input_tokens": 3,
+                   "output_tokens": 4}, "result": text, "permission_denials": []},
+    ]
+    return "\n".join(json.dumps(event) for event in events)
+
+
+class Transport(unittest.TestCase):
+    def test_rejects_alternate_billing_configuration(self):
+        claude_cli.validate_auth({"loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty",
+                                  "subscriptionType": "pro"})
+        for provider in ("bedrock", "vertex", None):
+            with self.subTest(provider=provider), self.assertRaises(claude_cli.StopRun):
+                claude_cli.validate_auth({"loggedIn": True, "authMethod": "claude.ai", "apiProvider": provider,
+                                          "subscriptionType": "pro"})
+        for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CONFIG_DIR"):
+            with self.subTest(name=name), self.assertRaises(claude_cli.StopRun) as err:
+                claude_cli.check_env({name: "private-value"})
+            self.assertNotIn("private-value", str(err.exception))
+        with self.assertRaises(claude_cli.StopRun):
+            claude_cli.check_settings({"permissions": {"defaultMode": "bypassPermissions"}})
+
+    def test_rejects_wrong_model_failed_reads_and_usage_warning(self):
+        image = Path.cwd() / "scan.jpg"
+        good = claude_cli.inspect_stream(stream("E|review", [image]), 0, {image})
+        self.assertIsNone(good["problem"])
+        self.assertEqual(sum(good["usage"].values()), 10)
+        for flagged in ({"read_error": True}, {"warning": True}, {"model": "claude-opus-4"}):
+            with self.subTest(flagged=flagged):
+                self.assertTrue(claude_cli.inspect_stream(stream("E|review", [image], **flagged), 0, {image})["problem"])
+        self.assertTrue(claude_cli.inspect_stream(stream("E|review", [image]), 0, set())["problem"])
+
+
+class FakeCLI:
+    def __init__(self, outputs):
+        self.outputs = iter(outputs)
+        self.calls = []
+        self.auth_checks = 0
+
+    def auth(self, workspace, cwd):
+        self.auth_checks += 1
+
+    def run(self, cwd, prompt, stdout, stderr, timeout, turns):
+        assert self.auth_checks == len(self.calls) + 1
+        header = prompt.split("\n\n", 1)[0].splitlines()[1:]
+        images = {Path(line[2:]) for line in header}
+        self.calls.append(images)
+        text = next(self.outputs)
+        if isinstance(text, Exception):
+            stdout.write_text('{"type":"assistant"}\n', encoding="utf-8")
+            raise text
+        stdout.write_text(stream(text, images), encoding="utf-8")
+        return 0
+
+
+class SixPageBatch(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.out = Path(temporary.name).resolve()
+        self.pages = [f"HUM-01-p{n:04d}" for n in range(1, 7)]
+        self.plan = {"pages": self.pages, "token_limit": 60}
+        batch = {"id": controller.BATCH, "pages": self.pages, "context": [],
+                 "complexity": dict.fromkeys(self.pages, "prose")}
+        sentences = ["Monsoon brings heavy rain", "Erosion removes loose topsoil", "Water runs downhill",
+                     "Rainwater infiltrates deep soil", "Strong winds reach the coast", "Ripples form on sandy beds"]
+        transcripts = {p: fake_transcript(p, [sentence]) for p, sentence in zip(self.pages, sentences)}
+        images = {p: self.out / "work" / "images" / f"{p}.jpg" for p in self.pages}
+        packet, linemap, _ = pipeline.build_packet(batch, transcripts, CORE, registry.empty(), {}, images)
+        for p, value in transcripts.items():
+            pipeline.write_transcript(pipeline.transcript_path(self.out, p), value)
+            extract.write(images[p], "simulated scan")
+        extract.write(self.out / "packets" / f"{controller.BATCH}.txt", packet)
+        extract.write(self.out / "packets" / f"{controller.BATCH}.map.json", {"lines": linemap})
+        extract.write(self.out / "registry-seed.json", registry.empty())
+        extract.write(self.out / "selection.json", {"run": "controller-test", "batches": [batch], "pages": [
+            {"page_id": p, "mode": "new", "stratum": "test", "complexity": "prose", "image_reasons": ["test"]}
+            for p in self.pages]})
+        self.lines = {p: n for n, (p, _) in linemap.items()}
+        self.records = [f"P|{p}|body|{n}\nI|1|fact|{self.lines[p]}|-|{sentence}||{sentence}\n"
+                        f"{'Q|1|source statement needs review' + chr(10) if n == 1 else ''}E|{p}\n"
+                        for n, (p, sentence) in enumerate(zip(self.pages, sentences), 1)]
+        self.review = "\n".join([*(f"OK|{n}" for n in range(1, 7)), "E|review", ""])
+        for function, value in (("core", CORE), ("audit_index", ({}, {}))):
+            patched = patch.object(extract, function, return_value=value)
+            patched.start()
+            self.addCleanup(patched.stop)
+
+    def run_with(self, cli, confirm=True, resume=False):
+        return controller.Runner(self.out, self.plan, cli, confirm, resume).execute()
+
+    def test_checkpoints_partial_completion_and_uses_real_rollout_gate(self):
+        cli = FakeCLI(["".join(self.records[:3]), "".join(self.records[3:]), self.review])
+        result = self.run_with(cli)
+        self.assertTrue(result["pass"])
+        self.assertEqual(result["inventory"]["items"], 6)
+        self.assertEqual(result["usage"]["tokens"], 30)
+        self.assertEqual([len(call) for call in cli.calls], [6, 3, 6])
+        self.assertTrue(result["gate"]["checks"]["idempotent_rebuild"]["pass"])
+        overlay = extract.load(self.out / "quarantine" / "overlay.json")
+        self.assertIn("HUM-01-p0001-x001", {item["item"] for item in overlay["items"]})
+
+    def test_retries_bad_record_only_for_affected_page(self):
+        bad = self.records[0].replace(f"|{self.lines[self.pages[0]]}|", "|0|")
+        cli = FakeCLI([bad + "".join(self.records[1:]), self.records[0], self.review])
+        result = self.run_with(cli)
+        self.assertTrue(result["pass"])
+        self.assertEqual([len(call) for call in cli.calls], [6, 1, 6])
+
+    def test_interrupted_call_requires_explicit_recovery_and_keeps_completed_pages(self):
+        cli = FakeCLI(["".join(self.records[:3]), subprocess.TimeoutExpired("claude", 1)])
+        with self.assertRaisesRegex(claude_cli.StopRun, "interrupted"):
+            self.run_with(cli)
+        self.assertEqual(len(controller.status(self.out)["pages_complete"]), 3)
+        recovering = FakeCLI(["".join(self.records[3:]), self.review])
+        with self.assertRaisesRegex(claude_cli.StopRun, "unknown usage"):
+            self.run_with(recovering)
+        self.assertEqual(recovering.calls, [])
+        self.assertTrue(self.run_with(recovering, resume=True)["pass"])
+        self.assertEqual([len(call) for call in recovering.calls], [3, 6])
+        self.assertEqual(controller.status(self.out)["unknown_usage_attempts"], 1)
+
+    def test_billing_stop_and_observed_token_cap_stop_before_next_call(self):
+        cli = FakeCLI(["".join(self.records), self.review])
+        with self.assertRaisesRegex(claude_cli.StopRun, "usage credits"):
+            self.run_with(cli, confirm=False)
+        self.assertEqual(cli.auth_checks, 0)
+        self.plan["token_limit"] = 10
+        with self.assertRaisesRegex(claude_cli.StopRun, "token limit"):
+            self.run_with(cli)
+        self.assertEqual(len(cli.calls), 1)
+        self.assertEqual(controller.status(self.out)["tokens"], 10)
+
+    def test_stop_file_blocks_launch(self):
+        extract.write(self.out / "STOP", "")
+        cli = FakeCLI([])
+        with self.assertRaisesRegex(claude_cli.StopRun, "STOP"):
+            self.run_with(cli)
+        self.assertEqual(cli.calls, [])
+
+    def test_high_error_rate_keeps_batch_quarantined(self):
+        cli = FakeCLI(["".join(self.records), self.review.replace("OK|1", "ERR|1|high|Major fidelity error")])
+        with self.assertRaisesRegex(claude_cli.StopRun, "quality gate failed"):
+            self.run_with(cli)
+        self.assertFalse(controller.status(self.out)["complete"])
+        report = extract.load(self.out / "quarantine" / "blocked.json")
+        self.assertEqual(report["category"], "quality-gate")
+
+    def test_review_rejects_duplicate_or_out_of_scope_verdicts(self):
+        expected = {"items": {"1": "item1"}}
+        for text in ("OK|1\nOK|1\nE|review", "OK|1\nOK|2\nE|review", "E|review\nOK|1",
+                     "OK|1\nMISS|OTHER|high|missing formula\nE|review"):
+            with self.subTest(text=text), self.assertRaises(claude_cli.StopRun):
+                controller.check_review(text, self.pages, expected)
+
+
+class Planning(unittest.TestCase):
+    def test_selects_first_unread_window_and_pins_source_changes(self):
+        with tempfile.TemporaryDirectory() as path:
+            root = Path(path)
+            here = root / "extraction"
+            runs = here / "controller-runs"
+            out = runs / "batch-0001"
+            pages = [f"HUM-01-p{n:04d}" for n in range(1, 10)]
+            for name, used in (("pilot", []), ("pilot2", []), ("rollout1", [pages[0]]), ("rollout2", [pages[1]])):
+                extract.write(here / name / "selection.json", {"pages": [{"page_id": p} for p in used]})
+            rows = [{"page_id": p, "disposition": "pending_extraction",
+                     "signals": {"thai": 500, "reference_cues": 0}} for p in pages]
+            with (patch.object(controller, "HERE", here), patch.object(controller, "RUNS", runs),
+                  patch.object(extract, "ledger", return_value=rows),
+                  patch.object(pipeline, "scored", return_value=({}, {"formula": 0})),
+                  patch.object(pipeline, "complexity", return_value="prose")):
+                planned, seed = controller.selection(out)
+            self.assertEqual(planned["batches"][0]["pages"], pages[2:8])
+            self.assertEqual(planned["context_pages"], [pages[1], pages[8]])
+            self.assertEqual(seed, registry.PATH)
+            for file in ("selection.json", "registry-seed.json", f"packets/{controller.BATCH}.txt",
+                         f"packets/{controller.BATCH}.map.json"):
+                extract.write(out / file, "original")
+            before = controller.frozen_inputs(out)
+            extract.write(out / "selection.json", "changed")
+            self.assertNotEqual(controller.frozen_inputs(out), before)
+
+
+if __name__ == "__main__":
+    unittest.main()
+

@@ -319,10 +319,10 @@ def review_result(out, batch_id):
             "malformed": found["malformed"]}
 
 
-def gate(out, batch_id, registry_path=reg.PATH):
+def gate(out, batch_id, registry_path=reg.PATH, *, require_smoke_resume=True):
     selection = extract.load(out / "selection.json")
     batch = next(b for b in selection["batches"] if b["id"] == batch_id)
-    smoke = selection["smoke_batch"]
+    smoke = selection["smoke_batch"] if require_smoke_resume else None
     checks = {}
     pipeline.build(out, registry_path)
     first = snapshot(out, registry_path)
@@ -339,7 +339,7 @@ def gate(out, batch_id, registry_path=reg.PATH):
                            "warnings": [w for w in warnings if not any(p in w for p in others)]}
     if batch_id == smoke:
         checks["interrupt_resume"] = resume_evidence(out, batch)
-    else:
+    elif smoke is not None:
         passed = read_optional(out / "gate" / f"{smoke}.json", {}).get("pass", False)
         checks["smoke_gate_passed_first"] = {"pass": passed}
     checks["quality_review"] = review_result(out, batch_id)

@@ -15,9 +15,11 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unicodedata
 
 TOOLS = Path(__file__).resolve().parents[1]
@@ -63,7 +65,15 @@ def text_of(value):
 def write(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(value if isinstance(value, str) else text_of(value), encoding="utf-8", newline="\n")
+    fd, name = tempfile.mkstemp(dir=path.parent)
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as temporary:
+            temporary.write(value if isinstance(value, str) else text_of(value))
+            temporary.flush()
+            os.fsync(temporary.fileno())
+        os.replace(name, path)
+    finally:
+        Path(name).unlink(missing_ok=True)
 
 
 def sha(data):

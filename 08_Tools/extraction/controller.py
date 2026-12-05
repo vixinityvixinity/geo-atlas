@@ -1,0 +1,408 @@
+"""Run one bounded six-page rollout batch with Claude Code and local validation."""
+import argparse
+from contextlib import contextmanager
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import signal
+import sys
+
+import claude_cli
+from claude_cli import StopRun
+import extract
+import pipeline
+import registry as reg
+import rollout
+import transcript
+
+HERE = Path(__file__).resolve().parent
+RUNS = HERE / "controller-runs"
+VERSION = 1
+BATCH = "cli-six"
+MAX_CALLS = 6
+TOKEN_LIMIT = 250_000
+TIMEOUT = 480
+
+
+atomic = extract.write
+
+
+@contextmanager
+def exclusive(root):
+    """Operating-system lock is released on process exit, including a hard interruption."""
+    root.mkdir(parents=True, exist_ok=True)
+    with (root / ".lock").open("a+b") as handle:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            raise StopRun("Another extraction controller owns this workspace") from None
+        yield
+
+
+def source_fingerprint():
+    return pipeline.digest({"core": extract.core(), "audit": extract.audit_index(),
+                            "code": {name: extract.sha((HERE / name).read_bytes()) for name in
+                                     ("controller.py", "claude_cli.py", "extract.py", "pipeline.py",
+                                      "registry.py", "rollout.py", "transcript.py")},
+                            "quarantine": {path.name: extract.sha(path.read_bytes()) for path in
+                                           (HERE / "quarantine" / "concern-triage.json",
+                                            HERE / "pilot2" / "verification-queue.json",
+                                            HERE / "pilot2" / "relationship-reconciliation.json")}})
+
+
+def frozen_inputs(out):
+    paths = [out / "selection.json", out / "registry-seed.json",
+             out / "packets" / f"{BATCH}.txt", out / "packets" / f"{BATCH}.map.json",
+             *(out / "transcripts").glob("*.json"), *(out / "work" / "images").glob("*.jpg")]
+    return {p.relative_to(out).as_posix(): extract.sha(p.read_bytes()) for p in sorted(paths)}
+
+
+def selection(out):
+    previous = sorted(p for p in RUNS.glob("batch-*") if p.is_dir() and p != out)
+    for path in previous:
+        if not rollout.read_optional(path / "complete.json", {}).get("pass"):
+            raise StopRun(f"Finish or review the stop in {path.name} before planning another batch")
+    used = set()
+    for folder in [HERE / "pilot", HERE / "pilot2", *sorted(HERE.glob("rollout[0-9]*")), *previous]:
+        used.update(row["page_id"] for row in extract.load(folder / "selection.json")["pages"])
+    rows = extract.ledger()
+    chosen = rollout.windows(rows, used)
+    if not chosen:
+        raise StopRun("No unread six-page content window is available")
+    group = chosen[0]
+    available = {r["page_id"] for r in rows}
+    context = [p for p in (pipeline.neighbour(group[0], -1), pipeline.neighbour(group[-1], 1)) if p in available]
+    pages = []
+    for page in group:
+        _, features = pipeline.scored(page)
+        kind = pipeline.complexity(features)
+        pages.append({"page_id": page, "stratum": BATCH, "mode": "new", "complexity": kind,
+                      "features": features, "image_reasons": ["controller_scan"]})
+    plan = {"run": out.name, "seed": "claude-cli", "audit_snapshot": extract.AUDIT_SNAPSHOT,
+            "merge_version": transcript.VERSION, "packet_version": pipeline.PACKET_VERSION,
+            "image_width": pipeline.IMAGE_WIDTH, "context_lines": pipeline.CONTEXT_LINES,
+            "retrieval_limit": pipeline.RETRIEVAL_LIMIT, "reader": {"model": "sonnet", "interface": "claude-code"},
+            "pages": pages, "context_pages": context,
+            "batches": [{"id": BATCH, "pages": group, "context": context,
+                         "complexity": {p["page_id"]: p["complexity"] for p in pages}}]}
+    previous_registry = previous[-1] / "registry.json" if previous else reg.PATH
+    return plan, previous_registry
+
+
+def prepare(out, token_limit):
+    if (out / "plan.json").exists():
+        raise StopRun("This batch is already planned")
+    if (out / "attempts").exists():
+        raise StopRun("A prepared batch with an attempt cannot be replanned")
+    before = source_fingerprint()
+    plan, registry = selection(out)
+    atomic(out / "selection.json", plan)
+    atomic(out / "registry-seed.json", extract.load(registry))
+    pipeline.make_transcripts(out, [p["page_id"] for p in plan["pages"]] + plan["context_pages"])
+    pipeline.packets(out, registry_path=out / "registry-seed.json")
+    if source_fingerprint() != before:
+        raise StopRun("Atlas source inputs changed while preparing the batch")
+    return {"version": VERSION, "source": before, "frozen": frozen_inputs(out),
+            "pages": plan["batches"][0]["pages"], "token_limit": token_limit}
+
+
+def packet_prompt(out, pages, stage):
+    path = out / "packets" / f"{BATCH}.txt"
+    full = path.read_text(encoding="utf-8")
+    images = {out / "work" / "images" / f"{p}.jpg" for p in pages}
+    if stage == "extract":
+        lines, ranges = full.splitlines(), pipeline.page_ranges(full)
+        indices = list(range(1, min(first for first, _ in ranges.values())))
+        for page in pages:
+            first, last = ranges[page]
+            indices.extend(range(first, last + 1))
+        numbered = "\n".join(f"{n}: {lines[n - 1]}" for n in indices)
+        data = ("Apply the protocol below. Extract exactly these pages. Cite the explicit line numbers "
+                "provided by Python, including in context lines. Complete each page before starting the next.\n\n" + numbered)
+    elif stage == "retry":
+        data = (out / "packets" / f"{BATCH}.retry-input.txt").read_text(encoding="utf-8")
+    else:
+        data = (out / "review" / f"{BATCH}.txt").read_text(encoding="utf-8")
+    listing = "\n".join(f"- {p}" for p in sorted(images))
+    return f"Read each of these scan files once with Read:\n{listing}\n\n{data}", images
+
+
+def reader_records(text, expected, partial=False):
+    """Check page framing before using the original compact-record parser."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    starts = [line.split("|", 2)[1] for line in lines if line.startswith("P|")]
+    if len(starts) != len(set(starts)) or not set(starts) <= set(expected):
+        raise StopRun("Reader returned duplicate or out-of-scope pages")
+    if any(line.startswith(("#", chr(96))) for line in lines):
+        raise StopRun("Reader returned commentary in place of compact records")
+    if partial:
+        # Preserve completed pages if a reply ends before its final E record.
+        end = max((i for i, line in enumerate(lines) if line.startswith("E|")), default=-1)
+        lines = lines[:end + 1]
+    pages, malformed = pipeline.parse("\n".join(lines))
+    ends = sum(line.startswith("E|") for line in lines)
+    if not pages or malformed or ends != len(pages) or not all(p["complete"] for p in pages.values()):
+        raise StopRun("Reader reply contains malformed page records or no complete page")
+    if not partial and set(pages) != set(expected):
+        raise StopRun("Targeted retry did not return exactly its requested pages")
+    return "\n".join(lines) + "\n", list(pages)
+
+
+def check_review(text, pages, mapping):
+    found = rollout.parse_review(text)
+    expected = {int(n) for n in mapping["items"]}
+    verdict_lines = [line for line in text.splitlines() if line.strip().startswith(("OK|", "ERR|"))]
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    if (not lines or lines[-1] != "E|review" or lines.count("E|review") != 1
+            or any(line.startswith(("#", chr(96))) for line in lines) or found["malformed"]
+            or len(verdict_lines) != len(expected) or set(found["verdicts"]) != expected
+            or any(not e["problem"] for e in found["misses"])
+            or any(e and not e["problem"] for e in found["verdicts"].values())
+            or any(e["page_id"] not in pages for e in found["misses"])):
+        raise StopRun("Review reply is incomplete or contains duplicate or out-of-scope verdicts")
+
+
+def attempts(out):
+    return sorted(p for p in (out / "attempts").glob("[0-9][0-9]") if (p / "request.json").exists())
+
+
+def receipt(folder):
+    return rollout.read_optional(folder / "receipt.json", {})
+
+
+def status(out):
+    paths = attempts(out)
+    rows = [receipt(folder) for folder in paths]
+    usage = {field: sum(row.get("usage", {}).get(field, 0) for row in rows) for field in claude_cli.USAGE_FIELDS}
+    completed = {p for row in rows if row.get("stage") == "extract" and not row.get("problem")
+                 for p in row.get("pages_complete", [])}
+    return {"attempts": len(paths), "usage": usage, "tokens": sum(usage.values()),
+            "unknown_usage_attempts": sum(not row.get("usage") or not row.get("usage_known", True) for row in rows),
+            "pages_complete": sorted(completed), "complete": (out / "complete.json").exists(),
+            "stage": rollout.read_optional(out / "complete.json", {}).get("state", "pending"),
+            "rate_limits": [event for row in rows for event in row.get("rate_limits", [])]}
+
+
+class Runner:
+    def __init__(self, out, plan, cli, credits_off, resume_uncertain):
+        self.out, self.plan, self.cli = out, plan, cli
+        self.credits_off, self.resume_uncertain = credits_off, resume_uncertain
+
+    def settle(self, folder):
+        saved = receipt(folder)
+        if saved:
+            return saved
+        request = extract.load(folder / "request.json")
+        ended = folder / "exit.json"
+        if not ended.exists():
+            if not self.resume_uncertain or not self.credits_off:
+                raise StopRun("An interrupted request has unknown usage. Inspect the attempt before explicitly resuming it")
+            self.resume_uncertain = False
+            if any(claude_cli.limit_problem(event) for event in interrupted_events(folder / "stdout.jsonl")):
+                raise StopRun("Interrupted request reported a plan limit or use of credits")
+            row = {"stage": request["stage"], "interrupted": True}
+        else:
+            try:
+                row = claude_cli.inspect_stream((folder / "stdout.jsonl").read_text(encoding="utf-8"),
+                                               extract.load(ended)["code"],
+                                               {Path(p) for p in request["images"]})
+                if not row["problem"] and request["stage"] in ("extract", "retry"):
+                    try:
+                        records, pages = reader_records(row["text"], request["pages"], request["stage"] == "extract")
+                        row.update(records=records, pages_complete=pages)
+                    except StopRun as exc:
+                        row["problem"] = str(exc)
+                if request["stage"] != "review" or row["problem"]:
+                    del row["text"]
+            except (OSError, ValueError, KeyError, TypeError, AttributeError, StopRun):
+                row = {"problem": "Claude stream was incomplete or malformed"}
+            row.update(stage=request["stage"])
+        atomic(folder / "receipt.json", row)
+        return row
+
+    def call(self, stage, pages):
+        out = self.out
+        current = status(out)
+        if (out / "STOP").exists():
+            raise StopRun("STOP file present")
+        if current["attempts"] >= MAX_CALLS or current["tokens"] >= self.plan["token_limit"]:
+            raise StopRun("Batch call or observed token limit reached")
+        if not self.credits_off:
+            raise StopRun("Verify usage credits are off in Claude Settings > Usage before authorizing calls")
+        self.cli.auth(extract.ROOT, out)
+        prompt, images = packet_prompt(out, pages, stage)
+        if (out / "STOP").exists():
+            raise StopRun("STOP file present")
+        folder = out / "attempts" / f"{current['attempts'] + 1:02d}"
+        atomic(folder / "request.json", {"stage": stage, "pages": pages, "images": [str(p) for p in sorted(images)],
+                                         "prompt_sha256": extract.sha(prompt.encode("utf-8"))})
+        try:
+            code = self.cli.run(out, prompt, folder / "stdout.jsonl", folder / "stderr.txt",
+                                TIMEOUT, 2 * len(images) + 2)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt, OSError, StopRun):
+            raise StopRun("Claude request interrupted; usage and log preserved for inspection") from None
+        atomic(folder / "exit.json", {"code": code})
+        return self.settle(folder)
+
+    def execute(self):
+        out = self.out
+        if (out / "STOP").exists():
+            raise StopRun("STOP file present")
+        wanted = self.plan["pages"]
+        for folder in attempts(out):
+            self.require_acceptable(self.settle(folder), folder)
+        while True:
+            records = [receipt(folder) for folder in attempts(out)]
+            remaining = [p for p in wanted if p not in status(out)["pages_complete"]]
+            if not remaining:
+                break
+            row = self.call("extract", remaining)
+            self.require_acceptable(row, attempts(out)[-1])
+        primary = out / "reader" / f"{BATCH}.txt"
+        atomic(primary, "".join(r["records"] for r in records if r["stage"] == "extract" and "records" in r))
+        retries = [r for r in records if r["stage"] == "retry" and "records" in r]
+        for number, row in enumerate(retries, 1):
+            atomic(pipeline.round_path(out, BATCH, "retry", number), row["records"])
+        registry = out / "registry.json"
+        if not registry.exists():
+            atomic(registry, extract.load(out / "registry-seed.json"))
+        built = pipeline.build(out, registry)
+        while built["problems"]:
+            problems = extract.load(out / "build-problems.json")
+            retry_pages = sorted({row["page"] for row in problems if row["page"]})
+            if len(retries) >= 2 or not retry_pages or any(row["page"] not in wanted for row in problems):
+                self.quarantine("build", "Unresolved extraction validation problems", problems)
+            pipeline.retry_packet(out, BATCH)
+            row = self.call("retry", retry_pages)
+            self.require_acceptable(row, attempts(out)[-1])
+            retries.append(row)
+            atomic(pipeline.round_path(out, BATCH, "retry", len(retries)), row["records"])
+            built = pipeline.build(out, registry)
+        items = extract.load(out / "inventory.json")
+        if built["pending_pages"] or {i["page_id"] for i in items} != set(wanted):
+            self.quarantine("coverage", "Extraction has missing, empty or duplicate content pages", built)
+        # Validate before calling the reviewer. The rollout gate also checks rebuild reproducibility.
+        result = {key: extract.load(out / (name + ".json")) for key, name in
+                  (("inventory", "inventory"), ("relationships", "relationships"),
+                   ("coverage", "page-coverage"), ("problems", "build-problems"))}
+        errors, _ = pipeline.check(extract.load(out / "selection.json"), extract.core(), reg.load(registry), result)
+        if errors:
+            self.quarantine("validator", "Inventory failed the extraction validator", errors)
+        rollout.review(out, BATCH, images=False)
+        mapping = extract.load(out / "review" / f"{BATCH}.map.json")
+        prior = next((folder for folder in reversed(attempts(out)) if
+                      receipt(folder).get("stage") == "review" and not receipt(folder).get("interrupted")), None)
+        if prior is None:
+            row = self.call("review", wanted)
+            prior = attempts(out)[-1]
+            self.require_acceptable(row, prior)
+        review = receipt(prior)["text"]
+        try:
+            check_review(review, wanted, mapping)
+        except StopRun as exc:
+            self.quarantine("review-format", str(exc), prior.name)
+        atomic(out / "review" / f"{BATCH}.out.txt", review)
+        overlay = rollout.overlay(extract.load(HERE / "pilot2" / "verification-queue.json"),
+                                  extract.load(HERE / "quarantine" / "concern-triage.json"),
+                                  [(out.name, items, result["relationships"], rollout.review_findings(out / "review"))],
+                                  extract.load(HERE / "pilot2" / "relationship-reconciliation.json")["decisions"])
+        atomic(out / "quarantine" / "overlay.json", overlay)
+        gate = rollout.gate(out, BATCH, registry, require_smoke_resume=False)
+        if not gate["pass"]:
+            self.quarantine("quality-gate", "Rollout quality gate failed", gate)
+        atomic(out / "complete.json", {"pass": True, "state": "pending_editorial_review",
+                                       "gate": gate, "usage": status(out), "inventory": built})
+        return extract.load(out / "complete.json")
+
+    def require_acceptable(self, row, folder):
+        if row.get("problem"):
+            self.quarantine("attempt", row["problem"], folder.name)
+
+    def quarantine(self, category, reason, details):
+        atomic(self.out / "quarantine" / "blocked.json", {"category": category, "reason": reason, "details": details})
+        raise StopRun(reason)
+
+
+def interrupted_events(path):
+    if path.exists():
+        for line in path.read_bytes().splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(event, dict):
+                yield event
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    plan = commands.add_parser("plan", help="Prepare one six-page batch without calling Claude")
+    plan.add_argument("--token-limit", type=int, default=TOKEN_LIMIT)
+    for name in ("run", "status"):
+        command = commands.add_parser(name)
+        command.add_argument("batch", help="Batch directory name printed by plan")
+        if name == "run":
+            command.add_argument("--claude", help="Path to the native Claude Code executable")
+            command.add_argument("--confirm-usage-credits-off", action="store_true")
+            command.add_argument("--resume-uncertain", action="store_true")
+    args = parser.parse_args(argv)
+    try:
+        if args.command == "plan":
+            if not 0 < args.token_limit <= TOKEN_LIMIT:
+                raise StopRun(f"Observed token ceiling must be between 1 and {TOKEN_LIMIT}")
+            with exclusive(RUNS):
+                existing = sorted(RUNS.glob("batch-[0-9][0-9][0-9][0-9]"))
+                if existing and not (existing[-1] / "plan.json").exists():
+                    out = existing[-1]
+                else:
+                    out = RUNS / f"batch-{len(existing) + 1:04d}"
+                planned = prepare(out, args.token_limit)
+                atomic(out / "plan.json", planned)
+                print(json.dumps({"batch": out.name, "pages": planned["pages"]}))
+        else:
+            if not re.fullmatch(r"batch-[0-9]{4}", args.batch):
+                raise StopRun("Expected a batch name of the form batch-0001")
+            out = (RUNS / args.batch).resolve()
+            if out.parent != RUNS.resolve() or not (out / "plan.json").is_file():
+                raise StopRun("No prepared controller batch at that path")
+            if args.command == "status":
+                blocked = rollout.read_optional(out / "quarantine" / "blocked.json", None)
+                print(json.dumps({**status(out), "blocked": blocked, "stop_requested": (out / "STOP").exists()}))
+            else:
+                with exclusive(RUNS):
+                    if (out / "complete.json").exists():
+                        print(json.dumps(extract.load(out / "complete.json")))
+                        return 0
+                    if (out / "quarantine" / "blocked.json").exists():
+                        raise StopRun("Batch is quarantined and requires review")
+                    planned = extract.load(out / "plan.json")
+                    if (planned["version"] != VERSION or planned["source"] != source_fingerprint()
+                            or planned["frozen"] != frozen_inputs(out)):
+                        raise StopRun("Prepared batch inputs changed")
+                    cli = claude_cli.ClaudeCLI(args.claude)
+                    runner = Runner(out, planned, cli, args.confirm_usage_credits_off, args.resume_uncertain)
+                    print(json.dumps(runner.execute()))
+        return 0
+    except (StopRun, OSError, ValueError, KeyboardInterrupt) as exc:
+        print(f"Stopped: {exc or 'interrupted'}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    def interrupted(*_):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupted)
+    if hasattr(signal, "SIGBREAK"):
+        signal.signal(signal.SIGBREAK, interrupted)
+    sys.exit(main())
+

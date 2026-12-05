@@ -805,10 +805,10 @@ def retry_packet(out, batch_id):
     return len(problems)
 
 
-def packets(out):
+def packets(out, registry_path=reg.PATH):
     from PIL import Image
     selection = extract.load(out / "selection.json")
-    core, registry = extract.core(), reg.load()
+    core, registry = extract.core(), reg.load(registry_path)
     audit = extract.audit_index()[0]
     transcripts = {p.stem: extract.load(p) for p in sorted((out / "transcripts").glob("*.json"))}
     sizes = {}
