@@ -271,6 +271,8 @@ def _coverage_map(data):
         printed = cov.get("printed_pages") or []
         for i, page in enumerate(cov.get("pdf_pages", [])):
             out[cov.get("source_id")][page] = printed[i] if i < len(printed) else None
+        for page in cov.get("audit_excerpt_pages", []):
+            out[cov.get("source_id")].setdefault(page, None)
     return out
 
 
@@ -300,7 +302,7 @@ def check_traceability(manifest, data):
         else:
             r.warn("traceability", "evidence-outside-coverage", f"{sid} has no coverage record", where)
 
-    for key in ("concepts", "relationships", "claims"):
+    for key in ("concepts", "relationships", "claims", "scientific_findings"):
         records = data.get(key, [])
         traced = 0
         for rec in records:
@@ -329,7 +331,7 @@ def coverage_table(data):
     """Per-source page counts: declared in coverage.json and cited by evidence."""
     cov = _coverage_map(data)
     cited = defaultdict(set)
-    for key in ("concepts", "relationships", "claims"):
+    for key in ("concepts", "relationships", "claims", "scientific_findings"):
         for rec in data.get(key, []):
             for e in rec.get("evidence") or []:
                 cited[e.get("source_id")].add(e.get("pdf_page"))
@@ -364,7 +366,7 @@ def check_coverage(manifest, data):
             continue
         count = sources[sid].get("pdf_page_count")
         pages = cov.get("pdf_pages", [])
-        bad = [p for p in pages if not (isinstance(p, int) and 1 <= p <= (count or 0))]
+        bad = [p for p in [*pages, *cov.get("audit_excerpt_pages", [])] if not (isinstance(p, int) and 1 <= p <= (count or 0))]
         if bad:
             r.error("coverage", "coverage-page-out-of-range", f"pages {bad} outside 1..{count}", sid)
         printed = cov.get("printed_pages")

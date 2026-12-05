@@ -1,5 +1,7 @@
 import hashlib
 import json
+import shutil
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -56,7 +58,50 @@ class PinnedInputsTest(unittest.TestCase):
         handoff = REPO / cpi.DEFAULT_HANDOFF
         if not handoff.is_file():
             self.skipTest("handoff not present in this checkout")
-        self.assertEqual(cpi.main(["--root", str(REPO)]), 0)
+        if not (REPO / "08_Tools/content-integration-result-2026-12-05.json").is_file():
+            self.assertEqual(cpi.main(["--root", str(REPO)]), 0)
+            return
+
+        # Reconstruct the pre-integration inputs from the recorded byte-for-byte backup.
+        # The original checker must still pass against that baseline.
+        sys.path.insert(0, str(REPO / "08_Tools"))
+        from stage_content_integration import VERSION, audited_records, graph, preflight, stage
+        fixtures = Path(__file__).parent / "fixtures/pinned_core_before_integration"
+        contract = json.loads(handoff.read_text(encoding="utf-8"))
+        paths = [(rel, REPO / rel) for _, rel, _ in cpi.expected_files(contract)]
+        paths += [(cpi.DEFAULT_HANDOFF, handoff)]
+        quarantine = contract["quarantine"]["list"]["path"]
+        paths += [(quarantine, REPO / quarantine)]
+        with tempfile.TemporaryDirectory() as directory:
+            baseline = Path(directory)
+            for rel, source in paths:
+                target = baseline / rel
+                target.parent.mkdir(parents=True, exist_ok=True)
+                backup = fixtures / source.name
+                if rel in {"03_Atlas_Core/data/claims.json", "03_Atlas_Core/data/manifest.json"}:
+                    source = backup
+                shutil.copyfile(source, target)
+            self.assertEqual(cpi.main(["--root", str(baseline)]), 0)
+            pointer = baseline / contract["active_content_integration"]["pointer"]["path"]
+            pointer.unlink()
+            snapshot, excluded = preflight(baseline, VERSION)
+            _, integrated = graph(REPO / "03_Atlas_Core/data")
+            supported, findings, originals = audited_records(baseline, snapshot, integrated, excluded)
+            legacy = json.loads((fixtures / "claims.json").read_text(encoding="utf-8"))
+            self.assertEqual(integrated["claims"], legacy + supported)
+            self.assertEqual(integrated["scientific_findings"], findings)
+            self.assertEqual(integrated["finding_sources"], originals)
+            for name in ("claims", "coverage", "scientific_findings", "finding_sources", "manifest"):
+                self.assertEqual((REPO / f"03_Atlas_Core/data/{name}.json").read_bytes(),
+                                 (REPO / f"04_Website/src/data/{name}.json").read_bytes())
+            with self.assertRaisesRegex(ValueError, "outside the approved"):
+                preflight(baseline, "v1-wrong")
+            finding_path = baseline / contract["active_content_integration"]["snapshot_directory"] / "scientific_findings.json"
+            finding_path.write_bytes(b"[]")
+            output = baseline / "must-not-exist"
+            with self.assertRaisesRegex(ValueError, "Hash mismatch"):
+                stage(REPO, baseline, output, VERSION, False)
+            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

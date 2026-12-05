@@ -14,8 +14,11 @@ class IngestionTests(unittest.TestCase):
     def setUpClass(cls):
         from validate import __file__ as validator
         directory = Path(validator).parent / "data"
-        cls.manifest = atlas.read(directory / "manifest.json")
-        cls.core = {key: atlas.read(directory / name) for key, name in cls.manifest["files"].items()}
+        # Synthetic scenarios start with the pre-integration claim inventory.
+        baseline = Path(__file__).parent / "verification/tests/fixtures/pinned_core_before_integration"
+        cls.manifest = atlas.read(baseline / "manifest.json")
+        cls.core = {key: atlas.read((baseline if key == "claims" else directory) / name)
+                    for key, name in cls.manifest["files"].items()}
 
     def setUp(self):
         self.key = ("PHY-V02", 1)
