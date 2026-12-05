@@ -1,0 +1,25 @@
+[
+  {
+    "claim_id": "TECH-02-p0021-c01",
+    "claim_sha256": "4952a53c1e228a391ed953d88aa28107b8a6b3b8ba38e16826bdc28c7490f39a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: none. Finding: UTM zone 47 spans 96E-102E and zone 48 spans 102E-108E; Thailand (about 97.3E-105.6E) is covered by both, and the central region falls in zone 47. EPSG lists Thailand under zone 47N. Uncertainty: low Reference date: 2026-12."
+  },
+  {
+    "claim_id": "TECH-02-p0024-c01",
+    "claim_sha256": "d2a57a0800d622a1e91681e71710a72b99f21b345a547551ed641479312dd726",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Buffer takes a single input layer (point, line or polygon features) and so cannot be listed with the multi-layer tools; the same page itself buffers one layer. (Merge also combines same-theme layers; wording 'more than 2' also should be 'two or more'.)",
+    "scientific_sources": [
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/analysis/buffer.html",
+        "locator": "Input Features parameter",
+        "title": "Buffer (Analysis) - ArcGIS Pro"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: error. Finding: Buffer takes a single input layer (point, line or polygon features) and so cannot be listed with the multi-layer tools; the same page itself buffers one layer. (Merge also combines same-theme layers; wording 'more than 2' also should be 'two or more'.) Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  }
+]

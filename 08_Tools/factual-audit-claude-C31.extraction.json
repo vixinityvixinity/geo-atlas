@@ -1,0 +1,481 @@
+{
+  "batch": "C31",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "TECH-02-p0029-c01": {
+      "ocr_similarity": 0.895,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0029-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-02-p0031-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0035-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0035-c02": {
+      "ocr_similarity": 0.964,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0035-c03": {
+      "ocr_similarity": 0.832,
+      "engine": "paddle"
+    },
+    "TECH-02-p0037-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0042-c01": {
+      "ocr_similarity": 0.942,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "TECH-02-p0028": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "7.3แสดงความหนาแน่น ทำให้สามารถทราบการกระจายตัวของสิ่งต่างๆ",
+          "gloss": "GIS maps can show density, i.e. where things are concentrated.",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 32,
+          "thai": "เมื่อเหตุการณ์ที่ไม่คาดคิดเกิดขึ้น เช่นโรงไฟฟ้านิวเคลียร์ระเบิด ทำให้สารกัมมตรังสีแผ่กระจายไปยังพื้นที่บริเวณรอบข้าง",
+          "gloss": "GIS supports emergency response, e.g. a nuclear plant accident spreading radioactive material.",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 45,
+          "thai": "การเปลี่ยนแปลงการใช้ประโยชน์ที่ดินที่เกิดขึ้น ช่วยให้สามารถกำหนดทิศทางในการวางผังเมือง",
+          "gloss": "Land-use change maps help guide urban planning.",
+          "concept_id": "G000051"
+        }
+      ],
+      "note": "GIS uses (7.1-7.5); descriptive, no checkable factual claims flagged.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0029": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "การเปรียบเทียบพื้นที่ปลูกยางพาราในภาคใต้กับภาคตะวันออกเฉียงเหนือ",
+          "gloss": "Example: comparing rubber planting areas of southern vs northeastern Thailand.",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "ทวีปเอเชียมีจำนวนประชากรมากที่สุดถึงร้อยละ 60 ของประชากรโลก",
+          "gloss": "Asia has the most people, 60% of world population.",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "ประเทศที่มีประชากรสูงสุดคือ จีน และอินเดีย",
+          "gloss": "Most populous countries are China and India.",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Population statement uses a dated China/India ranking.",
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0030": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 51,
+          "thai": "60%",
+          "gloss": "Fig 4.19 label: Asia 60% of world population.",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 58,
+          "thai": "ความแตกต่างของค่าจ้างแรงงานขั้นต่ำระหว่างประเทศได้โดยภาพรวมทวีปอเมริกาเหนือและยุโรป (โทนสีเขียว) มีค่าจ้าง",
+          "gloss": "North America and Europe (green) have high minimum wages.",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 64,
+          "thai": "อินเดีย ไทย จึงเป็นตัวเลือกที่ดีในการเป็นที่ตั้งของโรงานต่างๆ ได้",
+          "gloss": "India and Thailand are good factory locations given low wages.",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figs 4.19 (population map) and 4.20 (minimum wage map). Country-level values are not legible from small maps; not registered.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0031": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "ประเทศส่วนใหญ่ในทวีปเอเชียและทวีปแอฟริกามีความเสี่ยงค่อนข้างสูงต่อการเปลี่ยนแปลงภูมิอากาศ",
+          "gloss": "Most countries in Asia and Africa have fairly high climate-change risk (Fig. 4.21).",
+          "concept_id": "G000052"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "โปรแกรมต่างๆ ทางด้าน GIS มีให้เลือกมากมาย เช่น ArcGIS MapInfo ILWIS",
+          "gloss": "GIS software examples: ArcGIS, MapInfo, ILWIS.",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "สามารถ download โปรแกรม ArcGIS Explorer for Desktop",
+          "gloss": "Free ArcGIS Explorer for Desktop can be downloaded.",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": "ArcGIS Explorer Desktop download advice is obsolete.",
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0034": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 5 title page.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0035": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "คำว่า GPS ย่อมาจาก global positioning system",
+          "gloss": "GPS stands for global positioning system.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "พัฒนาการของระบบ GPS เริ่มต้นที่กระทรวงกลาโหม สหรัฐอเมริกา ในช่วง ค.ศ. 1960-1970",
+          "gloss": "GPS development began at the US DoD in 1960-1970.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "ต่อมาใน ค.ศ. 1973 กระทรวงกลาโหมได้รวมระบบเหล่านี้ให้เป็นระบบเดียวกัน",
+          "gloss": "In 1973 DoD merged the systems into NAVSTAR GPS.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "ในเดือนสิงหาคม ค.ศ. 1993 ได้มีการปล่อยดาวเทียมในระบบ GPS ออกไปโคจรรอบโลกจำนวน 24 ดวง และเริ่มปฏิบัติงานจริงในเดือนธันวาคมของปีเดียวกัน",
+          "gloss": "August 1993: 24 satellites launched; operational December 1993.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 47,
+          "thai": "Galileo ของกลุ่มสหภาพยุโรป GLONASS ของรัสเซีย Compass หรือ Beidou-2 ของจีน IRNSS ของอินเดีย",
+          "gloss": "Other GNSS: Galileo, GLONASS, Compass/BeiDou-2, IRNSS.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 51,
+          "thai": "QZSS ของญี่ปุ่นซึ่งพัฒนาขึ้นเพื่อรับสัญญาณเฉพาะในญี่ปุ่น",
+          "gloss": "QZSS of Japan is for signals only in Japan.",
+          "concept_id": "G000058"
+        }
+      ],
+      "note": "GPS history and GNSS roster partly dated or imprecise.",
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0037": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "เครื่องแบบมือถือ (handheld) (ภาพที่ 5.2) จะให้ความแม่นยำ 1-30 เมตร",
+          "gloss": "Handheld GPS gives 1-30 m accuracy.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "เครื่องแบบสถานีฐาน (base station) เช่น RTK บางรุ่น จะมีความแม่นยำระดับเซนติเมตรจนถึงมิลลิเมตรสำหรับใช้ในการทหาร",
+          "gloss": "Base-station/RTK receivers reach cm to mm accuracy for military use.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "ด้านการบิน ใช้กำหนดเส้นทางที่สั้นและเหมาะสมที่สุดเพื่อประหยัดเชื้อเพลิง",
+          "gloss": "Aviation uses GPS for shortest routes saving fuel.",
+          "concept_id": "G000058"
+        }
+      ],
+      "note": "Receiver accuracy figures.",
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0038": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "สัญญาณคลื่นวิทยุที่เดินทางด้วยความเร็วแสง",
+          "gloss": "GPS signals travel at the speed of light.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "เสียงแตรเดินทางด้วยความเร็ว 340 เมตรต่อวินาที ... ระยะทาง 3,400 เมตร",
+          "gloss": "Sound at 340 m/s x 10 s gives 3,400 m.",
+          "concept_id": "G000058"
+        }
+      ],
+      "note": "Trilateration explanation; foghorn example uses 340 m/s x 10 s = 3,400 m, arithmetic consistent.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0040": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ภาพที่ 5.6 ความคลาดเคลื่อนเนื่องจากนาฬิกาที่ไม่ตรงกัน",
+          "gloss": "Fig 5.6: errors due to unsynchronized clocks.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 73,
+          "thai": "ภาพที่ 5.7 หน้าจอเครื่องรับสัญญาณ GPS (a) เมนูหลัก (b) เข็มทิศ (c) ตำแหน่งและดาวเทียม",
+          "gloss": "Fig 5.7: GPS receiver screens.",
+          "concept_id": "G000058"
+        }
+      ],
+      "note": "Fig 5.6 clock-error diagram and Fig 5.7 receiver screens; descriptive.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0041": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "แทนโลกด้วยทรงรีโดยมีแกนขั้วโลกสั้นกว่าแกนเส้นศูนย์สูตร",
+          "gloss": "Earth is modelled by an ellipsoid with polar axis shorter than equatorial axis.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "ค่าพิกัด x และ y ของตำแหน่งใดๆ จะแทนด้วยค่าลองจิจูดและละติจูด ตามลำดับ",
+          "gloss": "x and y are longitude and latitude respectively.",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Ellipsoid with shorter polar axis; correct.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0042": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "geodetic latitude วัดมุมที่เกิดจากการลากเส้นตั้งฉากกับพื้นผิว ณ ตำแหน่งที่ต้องการทราบค่า ไปตัดกับระนาบเส้นศูนย์สูตร",
+          "gloss": "Geodetic latitude is angle of surface normal with equatorial plane.",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "geodetic longitude และ geocentric longitude จึงเหมือนกัน",
+          "gloss": "Geodetic and geocentric longitude are identical.",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "North American Datum of 1927 (NAD27) อ้างอิงบนทรงรีชื่อ Clarke 1866 ต่อมาปรับปรุงเป็น NAD83 อ้างอิงบนทรงรี GRS80",
+          "gloss": "NAD27 on Clarke 1866; NAD83 on GRS80.",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "ชุด L7017 ... Indian Datum 1975 อ้างอิงบนทรงรี Everest",
+          "gloss": "Thai 1:50,000 series L7017 used Indian Datum 1975 on Everest ellipsoid.",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Geodetic vs geocentric latitude definitions are correct; Thai map datum claim checked.",
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0043": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 19,
+          "thai": "โดยกระทรวงกลาโหมของสหรัฐอเมริกาได้พัฒนาระดับอ้างอิงนี้ขึ้นมา และให้ชื่อว่า World Geodetic System of 1984 (WGS84)",
+          "gloss": "The US DoD developed WGS84.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "ในช่วงแรกๆ WGS84 อ้างอิงบนทรงรี GRS80",
+          "gloss": "Initially WGS84 referenced the GRS80 ellipsoid.",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "WGS84 passage is cut off mid-sentence; not registered. Figures 5.9-5.10 are schematic.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0045": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 31,
+          "thai": "DD (Decimal Degree) เขียนเป็น 20.512639 คำนวณจาก 20+(30/60)+(45.5/3600)",
+          "gloss": "20 deg 30' 45.5'' equals 20.512639 degrees.",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 23,
+          "thai": "ค่าความคลาดเคลื่อน (error) จาก GPS เป็นค่าสัมบูรณ์ (absolute) ซึ่งหมายความว่า ไม่มีการสะสมค่าของค่าความคลาดเคลื่อนในแต่ละตำแหน่ง",
+          "gloss": "GPS error is absolute and does not accumulate between positions.",
+          "concept_id": "G000058"
+        }
+      ],
+      "note": "DMS to DD conversion 20+30/60+45.5/3600 = 20.512639 is arithmetically correct.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0046": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "ในพื้นที่ทุรกันดารของโบลิเวีย ได้มีการบันทึกตำแหน่งของชุมชน จากนั้นนำไปวิเคราะห์หาชุมชนที่ไม่สามารถเดินเท้ามายังสถานพยาบาลได้ภายใน 1 ชั่วโมง",
+          "gloss": "Bolivia: communities beyond 1 hour walking from clinics were identified.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 45,
+          "thai": "การบันทึกค่าพิกัดลงในเครื่องรับสัญญาณทำได้ 2 แบบ แบบแรกเป็นการบันทึกแบบ waypoint ... อีกแบบหนึ่ง คือ การบันทึกเป็น track",
+          "gloss": "Coordinates can be saved as waypoints or tracks.",
+          "concept_id": "G000058"
+        }
+      ],
+      "note": "Application examples (Montana, Bolivia, Jamaica, Hawaii); anecdotal, not checkable claims.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0047": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 55,
+          "thai": "แปลงข้อมูลในเครื่องรับสัญญาณ GPS เป็นไฟล์ GPX ด้วยโปรแกรม easyGPS",
+          "gloss": "Convert receiver data to GPX with easyGPS.",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ภาพที่ 5.11 ขั้นตอนการบันทึก waypoint ด้วยเครื่องรับสัญญาณ GPS Garmin รุ่น Oregon 550",
+          "gloss": "Fig 5.11: waypoint recording on Garmin Oregon 550.",
+          "concept_id": "G000058"
+        }
+      ],
+      "note": "Procedure for waypoint recording and GPX import into ArcMap; software/URL details are dated but not a factual claim.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0052": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 6 title page.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0053": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "งานภาคสนาม (fieldwork) ได้รับการยอมรับอย่างกว้างขวางว่า เป็นวิธีการที่มีประสิทธิภาพสูงสุดวิธีหนึ่ง",
+          "gloss": "Fieldwork is widely recognised as one of the most effective methods.",
+          "concept_id": "G000060"
+        },
+        {
+          "ocr_line": 23,
+          "thai": "ภาพที่ 6.1 ขั้นตอนของการศึกษางานสนาม",
+          "gloss": "Fig 6.1: fieldwork stages.",
+          "concept_id": "G000060"
+        }
+      ],
+      "note": "Fieldwork process flowchart (Fig 6.1).",
+      "status": "screened_only"
+    },
+    "TECH-02-p0054": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "คำถามของการวิจัยเป็นการระบุถึงประเด็นต่างๆ ที่ผู้ศึกษานำมาพิจารณาประกอบการหาคำตอบ",
+          "gloss": "A research question lists issues considered to reach the aim.",
+          "concept_id": "G000060"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "สมมติฐานเป็นการคาดการณ์คำตอบล่วงหน้า",
+          "gloss": "A hypothesis is a prior expected answer.",
+          "concept_id": "G000060"
+        }
+      ],
+      "note": "Research aims, questions and hypotheses; definitional, no issue.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0055": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ตัวอย่าง (sample) คือ กลุ่มข้อมูลที่ได้มาจากจำนวนประชากร (population)",
+          "gloss": "A sample is a subset of the population.",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "ทุกหน่วยของประชากรมีโอกาสในการถูกเลือกเป็นตัวอย่างอย่างเท่าเทียมกัน",
+          "gloss": "Unbiased sampling: each unit has equal chance of selection.",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": "Sampling definitions; standard.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0061": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "การชักตัวอย่างแบบพื้นที่ (area sampling) เป็นการชักตัวอย่างด้วยตารางกริดที่ทราบขนาด",
+          "gloss": "Area sampling uses a grid of known size.",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "แบบสอบถามที่ใช้ในกระบวนการเก็บรวบรวมข้อมูลทางภูมิศาสตร์ อาจแบ่งได้ออกเป็น 2 ประเภท",
+          "gloss": "Geographic questionnaires are of 2 types.",
+          "concept_id": "G000060"
+        }
+      ],
+      "note": "Area sampling and questionnaire design; methodological.",
+      "status": "screened_only"
+    }
+  }
+}
