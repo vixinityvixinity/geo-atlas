@@ -1,0 +1,47 @@
+{
+  "title": "Claude Fact Audit register, batch U02",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "U02",
+    "reader_output_sha256": "2ca2fe99016c6764951f51ad8ce476138acede1d7943e47bd1598933079ec8fb",
+    "pages": [
+      "PHYS-02-p0016"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-02-p0016-c02",
+      "subject": "Glaciology",
+      "page_id": "PHYS-02-p0016",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 16,
+      "printed_page": "52",
+      "locator": "p.52, para on glaciers",
+      "scan_path": "batch/300dpi/PHYS-02-p0016/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เรียกบริเวณของการสะสมตัวของหิมะว่า ทุ่งหิมะ (snow-field หรือ ice sheet)",
+      "english_gloss": "The snow accumulation area is called snow-field or ice sheet.",
+      "verdict": "correct",
+      "issue_types": [
+        "terminology",
+        "misleading"
+      ],
+      "ocr_note": "",
+      "finding": "An ice sheet is a continental-scale glacial ice mass (area above 50,000 km2, e.g. Greenland, Antarctica); it is not a synonym for a snow-field or accumulation area on a glacier. The accumulation area of a glacier is a zone on that glacier, so equating 'snow-field' with 'ice sheet' is a terminology error.",
+      "suggested_thai": "เรียกบริเวณของการสะสมตัวของหิมะว่า ทุ่งหิมะ (snow-field) หรือเขตสะสมตัว (accumulation area) ส่วนแผ่นน้ำแข็งทวีป (ice sheet) คือมวลน้ำแข็งขนาดทวีป",
+      "uncertainty": "medium: Wikipedia used as the opened source (USGS glossary pages returned 403); the size threshold is a convention.",
+      "evidence": [
+        {
+          "title": "Ice sheet (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ice_sheet",
+          "locator": "Lead section",
+          "quote": "a mass of glacial ice that covers surrounding terrain and is greater than 50,000 km2",
+          "support": "Ice sheets are continental-scale and distinguished from smaller ice fields, ice caps and glaciers."
+        }
+      ]
+    }
+  ]
+}

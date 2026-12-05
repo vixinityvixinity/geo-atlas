@@ -1,0 +1,2261 @@
+{
+  "title": "Claude Fact Audit register, batch U01",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "U01",
+    "reader_output_sha256": "b806aa4097e71ef44e468da66f5ddf07f9b907f1c53e08a384574b6fc2c82be8",
+    "pages": [
+      "HUM-01-p0031",
+      "HUM-01-p0032",
+      "HUM-01-p0045",
+      "HUM-01-p0083",
+      "HUM-02-p0001",
+      "HUM-02-p0024",
+      "HUM-02-p0040",
+      "HUM-02-p0048",
+      "HUM-02-p0057",
+      "HUM-02-p0058",
+      "HUM-02-p0059",
+      "HUM-02-p0071",
+      "HUM-02-p0083",
+      "HUM-02-p0095",
+      "HUM-03-p0006",
+      "HUM-03-p0011",
+      "HUM-03-p0015",
+      "HUM-03-p0027",
+      "HUM-03-p0045",
+      "HUM-03-p0055",
+      "HUM-03-p0062",
+      "HUM-03-p0071",
+      "HUM-04-p0003",
+      "HUM-04-p0006",
+      "HUM-04-p0029",
+      "HUM-04-p0038",
+      "HUM-04-p0050",
+      "HUM-04-p0056",
+      "HUM-04-p0059",
+      "HUM-04-p0060",
+      "HUM-04-p0065",
+      "PHYS-01-p0024",
+      "PHYS-01-p0038",
+      "PHYS-01-p0041",
+      "PHYS-01-p0045",
+      "PHYS-02-p0004",
+      "PHYS-02-p0011",
+      "PHYS-02-p0015",
+      "PHYS-02-p0016",
+      "PHYS-02-p0027",
+      "PHYS-02-p0044",
+      "PHYS-02-p0046",
+      "PHYS-02-p0058",
+      "PHYS-02-p0063",
+      "PHYS-02-p0066",
+      "PHYS-02-p0074",
+      "PHYS-02-p0089",
+      "PHYS-03-p0008",
+      "PHYS-03-p0009",
+      "PHYS-03-p0010",
+      "PHYS-03-p0073",
+      "PHYS-03-p0090",
+      "PHYS-03-p0100",
+      "PHYS-03-p0104",
+      "PHYS-03-p0109",
+      "PHYS-03-p0110",
+      "PHYS-03-p0111",
+      "TECH-01-p0044",
+      "TECH-01-p0083",
+      "TECH-01-p0091",
+      "TECH-01-p0099",
+      "TECH-02-p0023",
+      "TECH-02-p0037",
+      "TECH-02-p0097",
+      "TECH-02-p0098",
+      "TECH-02-p0104"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-01-p0031-c01",
+      "subject": "Infant mortality",
+      "page_id": "HUM-01-p0031",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 31,
+      "printed_page": "13",
+      "locator": "Text on Figure 1.14",
+      "scan_path": "batch/300dpi/HUM-01-p0031/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เอเชียกลาง (ประเทศอุซเบกิสถาน)",
+      "english_gloss": "Central Asia (Uzbekistan) is named among Asian areas with infant mortality above 3% in 2017.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error",
+        "map_reading"
+      ],
+      "ocr_note": "Caption OCR typo 'ภพที่'.",
+      "finding": "The 2017 map (Fig 1.14, Our World in Data infant mortality) is read against a 3% class boundary. World Bank infant mortality for Uzbekistan in 2017 was 16.4 per 1,000 (1.6%), well below 3%; UN IGME 2016 under-5 mortality was only 24 per 1,000 (2.4%). So Uzbekistan does not belong among Asian areas above 3%. Turkmenistan was 34.2 per 1,000 (3.4%) in 2017 and does exceed 3%; Tajikistan was 25.5 (2.6%), below 3%.",
+      "suggested_thai": "เอเชียกลาง (ประเทศเติร์กเมนิสถาน)",
+      "uncertainty": "medium: values are the current World Bank series (via FRED), the printed map uses the 2017 vintage of the same IGME-based data; the margin for Uzbekistan (1.6% vs 3%) is large enough that vintage differences do not change the verdict.",
+      "evidence": [
+        {
+          "title": "Infant Mortality Rate for Uzbekistan (World Bank series SP.DYN.IMRT.IN, via FRED)",
+          "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINUZB",
+          "locator": "Annual table, 2017 row; source field 'World Bank'",
+          "quote": "2017-01-01 | 16.4",
+          "support": "Uzbekistan infant mortality 2017 = 16.4 per 1,000 live births (1.64%)."
+        },
+        {
+          "title": "Infant Mortality Rate for Turkmenistan (World Bank series, via FRED)",
+          "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINTKM",
+          "locator": "Annual table, 2017 row",
+          "quote": "2017-01-01 | 34.2",
+          "support": "Turkmenistan 3.4% in 2017, above the 3% boundary."
+        },
+        {
+          "title": "UN IGME Levels and Trends in Child Mortality 2017 (World Bank copy)",
+          "url": "https://documents1.worldbank.org/curated/en/358381508420391876/pdf/120551-REVISED-PUBLIC-IGME-report-2017-child-mortality-final.pdf",
+          "locator": "Statistical table (continued), PDF p.32, under-5 mortality 2016 column",
+          "quote": "Uzbekistan 72 63 83 24 20 29",
+          "support": "Uzbekistan under-5 mortality fell from 72 (1990) to 24 (2016) per 1,000."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0032-c01",
+      "subject": "Child mortality",
+      "page_id": "HUM-01-p0032",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 32,
+      "printed_page": "14",
+      "locator": "Text on Figure 1.15",
+      "scan_path": "batch/300dpi/HUM-01-p0032/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในทวีปเอเชีย ประเทศที่มีอัตราตายเด็กระหว่างร้อยละ 5-7.5 อยู่ในภูมิภาคเอเชียตะวันตกเฉียงใต้ (ประเทศซีเรีย เยเมน และอัฟกานิสถาน)เอเชียใต้ (ประเทศปากีสถาน) และเอเชียตะวันออกเฉียงใต้ (ประเทศลาว) ส่วนภูมิภาคโอเชียเนียมีประเทศปาปัวนิวกินีและประเทศหมู่เกาะโซโลมอนที่มีอัตราตายเด็กสูงระหว่างร้อยละ 5-7.5 เช่นกัน",
+      "english_gloss": "Asian and Oceanian countries listed (Syria, Yemen, Afghanistan, Pakistan, Laos, PNG, Solomon Islands) have under-5 mortality of 5-7.5% in 2017.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error",
+        "map_reading"
+      ],
+      "ocr_note": "",
+      "finding": "The sentence puts Syria, Yemen, Afghanistan, Pakistan, Laos, Papua New Guinea and the Solomon Islands in the 5-7.5% under-5 class. UN IGME under-5 mortality for 2016 (per 1,000): Pakistan 79, Afghanistan 70, Laos 64, Yemen 55, PNG 54, Solomon Islands 26, Syria 18. Syria (1.8%) and the Solomon Islands (2.6%) are clearly outside 5-7.5%; Pakistan (7.9%) is above the class. World Bank 2017 infant mortality alone already shows Syria 24.2 and Solomon Islands 19.4 per 1,000, so their under-5 rates cannot reach 5%. The printed map shows Syria in a light blue (below 5%) class.",
+      "suggested_thai": "ในทวีปเอเชีย ประเทศที่มีอัตราตายเด็กสูงกว่าร้อยละ 5 ได้แก่ เยเมน อัฟกานิสถาน ปากีสถาน และลาว ส่วนภูมิภาคโอเชียเนียมีประเทศปาปัวนิวกินี (ไม่รวมซีเรียและหมู่เกาะโซโลมอน)",
+      "uncertainty": "medium: IGME figures are 2016 estimates (later vintages revised Syria and others upward); but the gap for Syria and the Solomon Islands is too large to be a vintage effect. Exact class of Pakistan/PNG on the printed map not verified.",
+      "evidence": [
+        {
+          "title": "UN IGME Levels and Trends in Child Mortality 2017 (World Bank copy)",
+          "url": "https://documents1.worldbank.org/curated/en/358381508420391876/pdf/120551-REVISED-PUBLIC-IGME-report-2017-child-mortality-final.pdf",
+          "locator": "Statistical table (continued), PDF p.32, 2016 U5MR column",
+          "quote": "Syrian Arab Republic 37 34 40 18 14 25",
+          "support": "Syria under-5 mortality 18 per 1,000 in 2016 (1.8%)."
+        },
+        {
+          "title": "UN IGME Levels and Trends in Child Mortality 2017 (World Bank copy)",
+          "url": "https://documents1.worldbank.org/curated/en/358381508420391876/pdf/120551-REVISED-PUBLIC-IGME-report-2017-child-mortality-final.pdf",
+          "locator": "Statistical table (continued), PDF p.32",
+          "quote": "Solomon Islands 38 33 44 26 20 34",
+          "support": "Solomon Islands under-5 mortality 26 per 1,000 in 2016 (2.6%). Same table: Yemen 55, PNG 54 (p.30), Pakistan 79 (p.30), Afghanistan 70 (p.26), Lao PDR 64 (p.28)."
+        },
+        {
+          "title": "Infant Mortality Rate for the Syrian Arab Republic (World Bank, via FRED)",
+          "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINSYR",
+          "locator": "Annual table, 2017 row",
+          "quote": "2017-01-01 | 24.2",
+          "support": "Syria 2017 infant mortality 24.2 per 1,000, an upper-bound sanity check that under-5 is far below 50."
+        },
+        {
+          "title": "Infant Mortality Rate for Solomon Islands (World Bank, via FRED)",
+          "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINSLB",
+          "locator": "Annual table, 2017 row",
+          "quote": "2017-01-01 | 19.4",
+          "support": "Solomon Islands 2017 infant mortality 19.4 per 1,000."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-01-p0045-c01",
+      "subject": "Population geography",
+      "page_id": "HUM-01-p0045",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 45,
+      "printed_page": "27",
+      "locator": "Section 8.1 Transmigration, paragraph 3",
+      "scan_path": "batch/300dpi/HUM-01-p0045/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ระหว่าง ค.ศ. 1979-1984 ซึ่งเป็นช่วงที่มีประชากรมากกว่า 2.5 ล้านคนที่ย้ายข้ามพื้นที่ และมากกว่า 1 ล้านคนไปตั้งถิ่นฐานที่อีเรียนจายา",
+      "english_gloss": "(1979-1984) more than 2.5 million people moved and more than 1 million settled in Irian Jaya.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsupported_statistic"
+      ],
+      "ocr_note": "Beginning of the sentence is on the preceding line.",
+      "finding": "Only half of the sentence could be sourced. Wikipedia states 535,000 families (almost 2.5 million people) moved at the 1979-84 peak, matching the book. No opened source gives the number settled in Irian Jaya in 1979-84; the only figure found is an uncited estimate that 'well over a million' transmigrants reside in Papua and West Papua (a resident stock built over decades, with numbers described as a state secret). A search snippet (not opened) suggests Irian Jaya's Repelita IV target was 137,000 families with only about 8,000 settled, which would make >1 million in 1979-84 implausible, but this is unconfirmed.",
+      "suggested_thai": "",
+      "uncertainty": "high: no primary source on Irian Jaya settlement totals was opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-01-p0083-c02",
+      "subject": "Religion / population",
+      "page_id": "HUM-01-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+      "pdf_page": 83,
+      "printed_page": "65",
+      "locator": "Knowledge box on Jainism, last sentence",
+      "scan_path": "batch/300dpi/HUM-01-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ศาสนิกชนของศาสนาเชนส่วนใหญ่อยู่ในเมืองมุมไบ ประเทศอินเดีย",
+      "english_gloss": "Most followers of Jainism live in Mumbai, India.",
+      "verdict": "correct",
+      "issue_types": [
+        "overgeneralisation",
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "Census of India 2011 counted 4,451,753 Jains. Maharashtra had 1,400,349 (about 31%), Rajasthan 622,023, Gujarat 579,654, Madhya Pradesh 567,028 and Karnataka 440,280. Mumbai City district (about 166,000) and Mumbai Suburban (343,639) together hold roughly 0.5 million, about 11% of India's Jains, so 'most Jains live in Mumbai' is wrong. Mumbai is the most Jain-dense district but not where most Jains live.",
+      "suggested_thai": "ศาสนิกชนของศาสนาเชนอยู่กระจายในรัฐมหาราษฏระ ราชสถาน คุชราต และมัธยประเทศ โดยมีชุมชนใหญ่ในเมืองมุมไบ",
+      "uncertainty": "low: state figures agree across two pages; the Mumbai district figures come from a Wikipedia table (one marked approximate) built on Census 2011, and the Census of India C-1 site itself was not opened.",
+      "evidence": [
+        {
+          "title": "Jainism in India (Wikipedia, citing Census of India 2011)",
+          "url": "https://en.wikipedia.org/wiki/Jainism_in_India",
+          "locator": "Lead and 'Census of India, 2011' table",
+          "quote": "As per the census of 2011, there were 4,451,753 Jains in the 1.35 billion population of India.",
+          "support": "National total; state table gives Maharashtra 1,400,349 etc.; Mumbai City about 166,000 and Mumbai Suburban 343,639."
+        },
+        {
+          "title": "Jain Population in India (census2011.co.in)",
+          "url": "https://census2011.co.in/data/religion/6-jainism.html",
+          "locator": "Opening paragraph and state table",
+          "quote": "The Jain population in India is estimated to be around 4.5 million, or 0.4% of the total population.",
+          "support": "State distribution: Maharashtra 1,400,349; Rajasthan 622,023; Gujarat 579,654; Madhya Pradesh 567,028."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0001-c01",
+      "subject": "Cultural geography",
+      "page_id": "HUM-02-p0001",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 1,
+      "printed_page": "73",
+      "locator": "Figure 2.18 caption, part (c)",
+      "scan_path": "batch/300dpi/HUM-02-p0001/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "(c) หมู่บ้านที่อยู่รอบ ๆ พระราชวังชาร์ลอทเทนบูร์ก (Charlottenburg) ในภูมิภาค ทรานซิลเวเนีย (Transylvania) ประเทศโรมาเนีย",
+      "english_gloss": "(c) a village around Charlottenburg Palace in the Transylvania region of Romania.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_caption_location",
+        "terminology"
+      ],
+      "ocr_note": "Paddle misread Latin letters inside Thai words; scan caption reads cleanly.",
+      "finding": "The pictured village is Charlottenburg (Romanian Sarlota), a circular 'Rundling' village in Timis County in the Banat region, founded about 1770 by German colonist families and named Charlottenburg; sources describe a village, not a palace. The caption's 'village around Charlottenburg Palace' misreads the village's own name as a palace, and places it in Transylvania, whereas it lies in Banat (Radio Romania International's own headline uses 'Transylvania' loosely for western Romania). Better caption: circular village of Charlottenburg in the Banat region, Romania.",
+      "suggested_thai": "(c) หมู่บ้านชาร์ลอทเทนบูร์ก (Charlottenburg) ซึ่งมีผังเป็นวงกลม ในภูมิภาคบานัต (Banat) ประเทศโรมาเนีย",
+      "uncertainty": "medium: no source states outright that there is no palace; the sources simply describe a village founded by colonists and named Charlottenburg. 'Transylvania' versus Banat depends on loose regional usage.",
+      "evidence": [
+        {
+          "title": "Bogda (Wikipedia; Charlottenburg village)",
+          "url": "https://en.wikipedia.org/wiki/Bogda",
+          "locator": "History section",
+          "quote": "Charlottenburg, the only Rundling in Banat, was founded by 32 families from Trento, Lorraine and Baden-Württemberg.",
+          "support": "Circular village in Banat (Timis), founded by colonist families; no palace mentioned."
+        },
+        {
+          "title": "Charlottenburg, the round village of Transylvania (Radio Romania International)",
+          "url": "https://rri.ro/en/features-and-reports/inside-romania/charlottenburg-the-round-village-of-transylvania-id133454.html",
+          "locator": "Article text",
+          "quote": "It was founded around 1770 by 30 families of Swabians.",
+          "support": "The source of the caption describes a Swabian-founded village about 50 km from Timisoara; no palace."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0024-c02",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 24,
+      "printed_page": "96",
+      "locator": "Section 7.7, p.96",
+      "scan_path": "batch/300dpi/HUM-02-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "กลุ่มเชื้อชาติมองโกลอยด์ อาทิ ชาวมาเลเซีย ที่เข้ามาเป็นแรงงานสร้างถนนและทางรถไฟให้ชาวอังกฤษ",
+      "english_gloss": "Mongoloids, e.g. Malaysians, came as labourers building roads and railways for the British.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possible_factual_error",
+        "terminology"
+      ],
+      "ocr_note": null,
+      "finding": "The context (Section 7.7, African culture area) says Mongoloid peoples 'e.g. Malaysians' came as labourers building roads and railways for the British. The documented railway workforce in British East Africa was Indian: the Uganda Railway article says more than 30,000 labourers were contracted, mostly from Punjab and Gujarat, and a 1902 Hansard note cited in a search result reports 35,700 Indian labourers. No opened source documents Malaysian road or railway labourers in Africa, but this does not rule out small groups, and the book's original source (Fellmann et al.) was not obtained. Racial typology 'Mongoloid' is also obsolete.",
+      "suggested_thai": null,
+      "uncertainty": "high: absence of evidence only; source text not available.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0040-c02",
+      "subject": "Economic geography / agricultural geography",
+      "page_id": "HUM-02-p0040",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 40,
+      "printed_page": "112",
+      "locator": "Fig 3.3 and text, p.112",
+      "scan_path": "batch/300dpi/HUM-02-p0040/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในบริเวณทวีปเอเชียและโอเชียเนียมีการใช้ที่ดินเพื่อการเกษตรเกินกว่าครึ่งหนึ่ง",
+      "english_gloss": "In Asia and Oceania, more than half of land is used for agriculture.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "text_figure_mismatch"
+      ],
+      "ocr_note": "Printed 'เอเชีย' and 'และโอเชียเนีย' are split across a line break; joined by a single space.",
+      "finding": "Fig 3.3 (FAO 2019, 2017 data) as printed shows agriculture at about 54% for Asia and about 46-50% for Oceania, so the sentence 'Asia and Oceania use more than half of land for agriculture' looks wrong for Oceania on the book's own chart, but the FAO regional land-use percentages could not be opened to confirm. FAO sources found state Oceania agricultural land was about 380 million ha (2021), consistent with under half of its land area, only as a search snippet.",
+      "suggested_thai": null,
+      "uncertainty": "high: bar heights read by eye; no FAO regional percentage opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0048-c01",
+      "subject": "Economic geography / fisheries",
+      "page_id": "HUM-02-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 48,
+      "printed_page": "120",
+      "locator": "Section b, status and trends of fisheries, p.120",
+      "scan_path": "batch/300dpi/HUM-02-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศขนาดใหญ่ที่มีประชากรมาก เช่น จีน อินเดีย สหรัฐอเมริกา นั้นมีสัดส่วนของการเพาะเลี้ยงสัตว์น้ำในปริมาณที่มากกว่า 3 ใน 4 ของผลผลิตการประมงทั่วโลก",
+      "english_gloss": "Large populous countries such as China, India and the USA have an aquaculture share of more than 3/4 of world fishery output.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "imprecise"
+      ],
+      "ocr_note": null,
+      "finding": "The sentence is ambiguous, and neither reading holds. If it means these countries together have over three quarters of world aquaculture, FAO's 2010 table gives China 36.73 Mt, India 4.65 Mt and USA 0.50 Mt out of a world total of 59.87 Mt, i.e. 61.4% + 7.8% + 0.8% = about 70%, under 75%. If it means aquaculture is over three quarters of each country's own fish output, that cannot hold for the USA, whose aquaculture (0.5 Mt) is small next to its capture catch (FAO overview lists the USA among the top four fishing nations), nor clearly for India. Aquaculture was only 59.9 of 148.5 Mt (40%) of world fish production in 2010.",
+      "suggested_thai": "ประเทศขนาดใหญ่ที่มีประชากรมาก เช่น จีน อินเดีย และสหรัฐอเมริกา ผลิตสัตว์น้ำจากการเพาะเลี้ยงรวมกันราวร้อยละ 70 ของผลผลิตการเพาะเลี้ยงสัตว์น้ำของโลก (ค.ศ. 2010) โดยจีนประเทศเดียวมีสัดส่วนราวร้อยละ 61",
+      "uncertainty": "medium: aquaculture side verified from the FAO table; per-country capture totals for 2010 were not opened, so the second reading is only partly checked.",
+      "evidence": [
+        {
+          "title": "FAO Fishery and Aquaculture Statistics Yearbook 2010, Table A-4",
+          "url": "http://www.fao.org/fishery/docs/CDrom/CD_yearbook_2010/root/aquaculture/a4.pdf",
+          "locator": "Table A-4, 2010 column: World 59 872 600 t; China 36 734 215; India 4 648 851; USA 495 499",
+          "quote": "World aquaculture production of fish, crustaceans, molluscs, etc., by principal producers in 2010",
+          "support": "Three countries total 41.88 Mt = 70.0% of world aquaculture."
+        },
+        {
+          "title": "FAO Fishery and Aquaculture Statistics 2010, Overview: Major trends and issues",
+          "url": "https://www.fao.org/fishery/docs/STAT/summary/summ_10/YB_Overview.pdf",
+          "locator": "Fish production: capture and aquaculture production",
+          "quote": "Global total production of fish, crustaceans, molluscs and other aquatic animals has continued to increase and reached 148.5 million tonnes in 2010.",
+          "support": "Total 148.5 Mt; aquaculture 59.9 Mt in 2010 (about 40%)."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0057-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0057",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 57,
+      "printed_page": "129",
+      "locator": "Figure 3.20(a) caption and axis, p.129",
+      "scan_path": "batch/300dpi/HUM-02-p0057/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 3.20 (a) สัดส่วนการเปลี่ยนแปลงการประกอบอาชีพของประชากรในสหรัฐอเมริกา ค.ศ. 1975-2009",
+      "english_gloss": "Figure 3.20(a): proportion of change in occupations of the US population, 1975-2009.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_caption_mismatch"
+      ],
+      "ocr_note": "",
+      "finding": "Fig 3.20(a) plots absolute employment in million jobs (axis 0-140), not a proportion. The series matches US total nonfarm payroll employment (BLS): 77.3 million in Jan 1975, 138.4 million in Jan 2008 and 129.8 million in Dec 2009, which is the scale on the chart. Because it is a nonfarm payroll series, farm employment is excluded (the primary band covers only mining, close to zero). The caption's 'proportion of change' (สัดส่วนการเปลี่ยนแปลง) should read 'number of jobs by sector'.",
+      "suggested_thai": "ภาพที่ 3.20 (a) จำนวนการจ้างงาน (ล้านตำแหน่ง) จำแนกตามภาคเศรษฐกิจในสหรัฐอเมริกา ค.ศ. 1975-2009 (ไม่รวมการเกษตร)",
+      "uncertainty": "medium: the match to BLS nonfarm payrolls is by magnitude (1975, 2008, 2009 values), not by an explicit statement in Rubenstein's figure; FRED is a mirror of BLS.",
+      "evidence": [
+        {
+          "title": "All Employees, Total Nonfarm (PAYEMS), US Bureau of Labor Statistics via FRED",
+          "url": "https://fred.stlouisfed.org/data/PAYEMS",
+          "locator": "Monthly table; units 'Thousands of Persons'; rows Jan 1975, Jan 2008, Dec 2009",
+          "quote": "2008-01-01 | 138391",
+          "support": "Peak of about 138 million jobs in 2008 matches the chart top; Jan 1975 = 77,293 thousand and Dec 2009 = 129,808 thousand also match."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0058-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0058",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 58,
+      "printed_page": "130",
+      "locator": "Table 3.1 row 'จำนวนแรงงาน', p.130",
+      "scan_path": "batch/300dpi/HUM-02-p0058/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "จำนวนแรงงาน มาก ปานกลางถึงมาก น้อยถึงปานกลาง",
+      "english_gloss": "Amount of labour: primary - large; secondary - moderate to large; tertiary - small to moderate.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplification",
+        "internal_inconsistency"
+      ],
+      "ocr_note": "",
+      "finding": "Table 3.1 gives 'amount of labour' as large for primary activities, moderate-to-large for secondary and small-to-moderate for tertiary. As a statement about the share of the workforce this conflicts with high-income employment data (services are the majority of jobs, about 72-73% in 2009 per the earlier World Bank/ILO series), but the table's basis (per establishment, per unit of output or share of workforce) is not stated, and no primary figure could be opened to settle it.",
+      "suggested_thai": "ควรระบุว่าตารางเปรียบเทียบความเข้มข้นของแรงงานต่อหน่วยกิจกรรม ขณะที่ในประเทศพัฒนาแล้วกิจกรรมขั้นตติยภูมิจ้างงานสัดส่วนสูงที่สุด",
+      "uncertainty": "high: qualitative table; World Bank data portal pages returned HTTP 403 and the API 502, so no primary services-employment figure was opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0059-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0059",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 59,
+      "printed_page": "131",
+      "locator": "Paragraph on WTO globalisation timeline, p.131",
+      "scan_path": "batch/300dpi/HUM-02-p0059/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ไปยังประเทศอุตสาหกรรมใหม่ของเอเชีย (Asian Newly Industrialized Countries [NICs]) ซึ่งประกอบด้วยฮ่องกง จีน มาเลเซีย เกาหลีใต้ สิงคโปร์ ไต้หวัน และไทย",
+      "english_gloss": "Japan exported to the Asian newly industrialized countries, comprising Hong Kong, China, Malaysia, South Korea, Singapore, Taiwan and Thailand.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error",
+        "terminology"
+      ],
+      "ocr_note": "Printed 'NICs' and later 'NIEs' inconsistently; OCR garbles Latin letters.",
+      "finding": "The WTO World Trade Report 2008 defines its 'six NIEs' as Chinese Taipei; Hong Kong, China; Rep. of Korea; Malaysia; Singapore and Thailand. The book's seven-country list (Hong Kong, China, Malaysia, South Korea, Singapore, Taiwan, Thailand) results from reading 'Hong Kong, China' as two separate entries; mainland China is not in the WTO's NIE group (the report treats China as a separate major exporter). The report also dates the NIEs' export surge as starting in the early 1960s, with their share of world merchandise exports rising from 2.4% to 9.7% in the two decades following 1963; the book's 'อีก 2 ทศวรรษต่อมา (ประมาณ ค.ศ. 1963)' garbles this. The report text itself uses 'NIEs', not 'NICs'.",
+      "suggested_thai": "ไปยังประเทศ/เศรษฐกิจอุตสาหกรรมใหม่ของเอเชีย (Asian NIEs) ซึ่งประกอบด้วยฮ่องกง (จีน) มาเลเซีย เกาหลีใต้ สิงคโปร์ ไต้หวัน และไทย ตั้งแต่ต้นทศวรรษ 1960 ประเทศเหล่านี้ใช้นโยบายการค้าที่มุ่งส่งออก และในสองทศวรรษหลัง ค.ศ. 1963 สัดส่วนการส่งออกสินค้าของโลกเพิ่มจากร้อยละ 2.4 เป็นร้อยละ 9.7 (WTO, 2008)",
+      "uncertainty": "low: direct reading of the cited WTO report; only the Chart 1 note defines the six members.",
+      "evidence": [
+        {
+          "title": "WTO, World Trade Report 2008: Trade in a Globalizing World",
+          "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/world_trade_report08_e.pdf",
+          "locator": "p.16 (PDF p.42), Chart 1 note",
+          "quote": "NIEs - Newly Industrialised Economies comprising Chinese Taipei; Hong Kong, China; Rep. of Korea; Malaysia; Singapore and Thailand.",
+          "support": "Six members; China is not one of them."
+        },
+        {
+          "title": "WTO, World Trade Report 2008",
+          "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/world_trade_report08_e.pdf",
+          "locator": "p.16 (PDF p.42), text",
+          "quote": "In the two decades following 1963 the share of the Asian NIEs rose from 2.4 per cent to 9.7 per cent of world merchandise exports.",
+          "support": "Dating of the NIE export surge."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0071-c01",
+      "subject": "Environmental geography",
+      "page_id": "HUM-02-p0071",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 71,
+      "printed_page": "143",
+      "locator": "Fig 3.31, left UNEP poster, p.143",
+      "scan_path": "batch/300dpi/HUM-02-p0071/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "1KG OF MEAT ON YOUR TABLE = 10 MONTHS OF AN AVERAGE HOUSEHOLD'S WATER USE (50 LITRES).",
+      "english_gloss": "The poster says 1 kg of meat equals 10 months of an average household's water use, with 50 litres in parentheses.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "unverified"
+      ],
+      "ocr_note": "Printed in English on the poster; OCR line 43 lost 'IKG' as 'IKG'.",
+      "finding": "The poster is reproduced as printed: '1KG OF MEAT ON YOUR TABLE = 10 MONTHS OF AN AVERAGE HOUSEHOLD'S WATER USE (50 LITRES).' The UNEP original could not be opened. Published water-footprint figures give over 15,000 litres of water per kg of beef (WEF/UNCCD page citing Water Footprint Network); 15,000 L over 10 months (about 300 days) is about 50 L per day, so the '(50 LITRES)' may be a per-day household figure, but this is my inference and not confirmed from the UNEP poster.",
+      "suggested_thai": "",
+      "uncertainty": "high: UNEP wedocs and unep.org pages returned HTTP 403; the poster basis is not documented in any opened source.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0083-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 83,
+      "printed_page": "155",
+      "locator": "Section 1, first paragraph, p.155",
+      "scan_path": "batch/300dpi/HUM-02-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยกว่าร้อยละ 90 ของกลุ่มประเทศกำลังพัฒนาเป็นประเทศอดีตอาณานิคม (post-colonial countries) ได้รับเอกราชจากประเทศเจ้าอาณานิคม",
+      "english_gloss": "Over 90% of developing countries are former colonies that gained independence from colonial powers.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverified"
+      ],
+      "ocr_note": "Paddle OCR missed the sentence entirely; read from the scan.",
+      "finding": "No opened source gives the 'over 90% of developing countries are post-colonial' figure or Haynes (2008). The share depends on how 'developing countries' is defined and was not found in the literature searched.",
+      "suggested_thai": "",
+      "uncertainty": "high: Haynes' Development Studies (2008) not accessible; two searches returned nothing relevant.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0095-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0095",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 95,
+      "printed_page": "167",
+      "locator": "Text paragraph and Table 4.1 last row, p.167",
+      "scan_path": "batch/300dpi/HUM-02-p0095/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนประเทศไทยมีมูลค่าผลิตภัณฑ์มวลรวมในประเทศอยู่ที่ 487.24 พันล้านดอลลาร์สหรัฐ จัดเป็นลำดับที่ 30 ของโลก ดังแสดงในตารางที่ 4.1",
+      "english_gloss": "Thailand's GDP is $487.24bn, ranked 30th, as in Table 4.1 (whose 2018 column shows rank 24 for Thailand).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "internal_inconsistency"
+      ],
+      "ocr_note": "Table read from the scan crop; OCR column order was scrambled.",
+      "finding": "The text gives Thailand's GDP as 487.24 billion US dollars, rank 30, while Table 4.1's 2018 column prints rank 24 beside the same value, so the text and table disagree. The IMF WEO October 2018 database could not be opened to settle the rank. The current World Bank series (via FRED) gives Thailand 2018 GDP of about 506.75 billion US dollars, a different vintage.",
+      "suggested_thai": "",
+      "uncertainty": "high: IMF Oct 2018 ranking not retrieved.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0095-c02",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0095",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 95,
+      "printed_page": "167",
+      "locator": "Table 4.1, 2018 column rows 5 and 6, p.167",
+      "scan_path": "batch/300dpi/HUM-02-p0095/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ฝรั่งเศส 2,828.64 สหราชอาณาจักร 2,775.25",
+      "english_gloss": "Table 2018 lists France 5th at 2,828.64 and the UK 6th at 2,775.25 (billion US$).",
+      "verdict": "correct",
+      "issue_types": [
+        "possible_label_swap",
+        "factual_error"
+      ],
+      "ocr_note": "Row cells joined with single spaces from the scan; the book prints France 5 and UK 6.",
+      "finding": "Table 4.1 (2018) prints France 2,828.64 (rank 5) and the UK 2,775.25 (rank 6) billion US dollars. For 2018 the World Bank (WDI, current US dollars) gives the UK 2.897 trillion and France 2.782 trillion, i.e. the UK was larger. The higher figure in the table therefore belongs to the UK, and the country labels in rows 5 and 6 appear swapped. The UK should be rank 5 and France rank 6.",
+      "suggested_thai": "สหราชอาณาจักร 2,828.64 ฝรั่งเศส 2,775.25",
+      "uncertainty": "medium: confirmed with the World Bank series (a different vintage than IMF WEO Oct 2018, which the table cites), both showing the UK ahead of France in 2018; the exact IMF values were not retrieved.",
+      "evidence": [
+        {
+          "title": "Gross Domestic Product for United Kingdom, current US$ (World Bank WDI via FRED)",
+          "url": "https://fred.stlouisfed.org/data/MKTGDPGBA646NWDB",
+          "locator": "2018 row, units Current U.S. Dollars",
+          "quote": "2897028009916.0500",
+          "support": "UK 2018 GDP about 2.90 trillion US dollars."
+        },
+        {
+          "title": "Gross Domestic Product for France, current US$ (World Bank WDI via FRED)",
+          "url": "https://fred.stlouisfed.org/data/MKTGDPFRA646NWDB",
+          "locator": "2018 row, units Current U.S. Dollars",
+          "quote": "2781576320884.3900",
+          "support": "France 2018 GDP about 2.78 trillion US dollars, below the UK."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0006-c02",
+      "subject": "Urban geography",
+      "page_id": "HUM-03-p0006",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 6,
+      "printed_page": "184",
+      "locator": "MUR bullet, first sentence",
+      "scan_path": "batch/300dpi/HUM-03-p0006/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เป็นปรากฏการณ์การขยายตัวของเมืองใหญ่ที่ขยายอิทธิพลไปยังชนบทรอบนอกเมือง ซึ่งเป็นลักษณะโดดเด่นที่พบเฉพาะในประเทศสมาชิกบางประเทศของกลุ่มอาเซียน (ASEAN) เช่น ไทย มาเลเซีย ฟิลิปปินส์ อินโดนีเซีย",
+      "english_gloss": "Mega-urban expansion into surrounding rural areas is a feature found only in some ASEAN member countries such as Thailand, Malaysia, the Philippines and Indonesia.",
+      "verdict": "qualify",
+      "issue_types": [
+        "overgeneralization"
+      ],
+      "ocr_note": "OCR garbled 'ASEAN' on the scan line.",
+      "finding": "Calling mega-urban/extended metropolitan region expansion a feature 'found only in some ASEAN countries' (Thailand, Malaysia, the Philippines, Indonesia) is too strong. McGee's desakota/extended metropolitan regions are described as typical of Asia generally, with comparable features reported in mainland China, India, Nepal, Japan, Taiwan and South Korea as well as in Southeast Asia. The ASEAN examples (Bangkok, Manila, Java/Jakarta) are valid, but 'only' should be dropped.",
+      "suggested_thai": "เป็นปรากฏการณ์การขยายตัวของเมืองใหญ่ที่ขยายอิทธิพลไปยังชนบทรอบนอกเมือง ซึ่งพบเด่นชัดในเอเชีย รวมถึงประเทศสมาชิกอาเซียนบางประเทศ เช่น ไทย มาเลเซีย ฟิลิปปินส์ อินโดนีเซีย",
+      "uncertainty": "medium: supported through Wikipedia 'Desakota', which cites Guldin 1997, McGee 2002 and others; the original McGee 1991 volume and the UNU Press chapter (HTTP 503) were not opened.",
+      "evidence": [
+        {
+          "title": "Desakota (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Desakota",
+          "locator": "Etymology/Occurrence section, footnotes 2-9 (McGee 2002; Guldin 1997; Sui & Zeng 2001)",
+          "quote": "areas with comparable features have been described in mainland China",
+          "support": "Also lists India, Nepal, Japan, Taiwan and South Korea; says desakota typically occur in Asia, especially South East Asia."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0011-c03",
+      "subject": "Urban geography",
+      "page_id": "HUM-03-p0011",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 11,
+      "printed_page": "189",
+      "locator": "Section 2.3, city count sentence",
+      "scan_path": "batch/300dpi/HUM-03-p0011/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ใน ค.ศ. 2000 เมืองที่ประชากรเกินกว่า 1 ล้านคนมีทั้งสิ้น 371 เมือง และใน ค.ศ. 2018 จำนวนเมืองที่มีผู้อยู่อาศัยอย่างน้อย 1 ล้านคนเพิ่มขึ้นเป็น 548 เมือง",
+      "english_gloss": "In 2000 there were 371 cities over 1 million; in 2018 there were 548.",
+      "verdict": "unresolved",
+      "issue_types": [],
+      "ocr_note": "",
+      "finding": "548 cities of 1 million or more in 2018 and a projected 706 in 2030 appear in search snippets of the UN DESA 'World's Cities in 2018' data booklet, but no opened source confirmed the 371 figure for 2000. The booklet PDF exceeded WebFetch's size limit, and UN pages returned HTTP 403. The WUP 2018 Revision PDF (opened) has class counts only for 1990, 2018 and 2030.",
+      "suggested_thai": "",
+      "uncertainty": "medium: 548 plausible and consistent with snippets; the 2000 attribution of 371 is unconfirmed.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0015-c02",
+      "subject": "Economic geography / development",
+      "page_id": "HUM-03-p0015",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 15,
+      "printed_page": "193",
+      "locator": "Knowledge box on NICs, criterion sentence",
+      "scan_path": "batch/300dpi/HUM-03-p0015/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยธนาคารโลกถือว่าประเทศที่มีมูลค่าการผลิตของภาคอุตสาหกรรม ระหว่างร้อยละ 22-27 ของผลิตภัณฑ์มวลรวมภายในประเทศ (gross domestic product (GDP)) จึงจะจัดอยู่ในประเทศอุตสาหกรรมใหม่",
+      "english_gloss": "The World Bank holds that a country with industrial output between 22 and 27% of GDP counts as a NIC.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsupported_claim",
+        "terminology"
+      ],
+      "ocr_note": "",
+      "finding": "The World Bank does not define NICs by a 22-27% manufacturing share of GDP. Its published country classification uses GNI per capita (low, lower-middle, upper-middle, high income) and lending groups, and has no 'newly industrialized' category. NIC is an informal label that different authors apply to different country lists, without a numeric threshold; the attribution to the World Bank should be removed or the source of the 22-27% figure given.",
+      "suggested_thai": "ประเทศอุตสาหกรรมใหม่ (NICs) เป็นคำที่นักวิชาการใช้เรียกประเทศที่มีการพัฒนาอุตสาหกรรมอย่างรวดเร็ว โดยไม่มีเกณฑ์ตัวเลขทางการของธนาคารโลก",
+      "uncertainty": "medium: based on absence of any such category on the World Bank classification page and in Wikipedia's NIC article; the book's underlying source for 22-27% was not identified.",
+      "evidence": [
+        {
+          "title": "World Bank Country and Lending Groups",
+          "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+          "locator": "Income group definitions",
+          "quote": "high-income economies are those with more than a GNI per capita of $14,375",
+          "support": "The World Bank groups economies by GNI per capita; no NIC category or manufacturing-share criterion on the page."
+        },
+        {
+          "title": "Newly industrialized country (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Newly_industrialized_country",
+          "locator": "Definition section",
+          "quote": "Incipient or ongoing industrialization is an important indicator of an NIC.",
+          "support": "Describes NIC as a socioeconomic label with no numeric threshold; lists differ by author."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0027-c01",
+      "subject": "Urban geography",
+      "page_id": "HUM-03-p0027",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 27,
+      "printed_page": "205",
+      "locator": "Section 4.1 land-use shares, p.205",
+      "scan_path": "batch/300dpi/HUM-03-p0027/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เมืองขนาดเล็กใหญ่อาจมีสัดส่วนร้อยละการใช้ที่ดินประเภทต่าง ๆ แตกต่างกัน เมื่อเปรียบเทียบตามสัดส่วนในภาพรวม พบว่าการใช้ที่ดินประเภทที่อยู่อาศัยครอบคลุมพื้นที่ประมาณ ร้อยละ 30-50 ของการใช้พื้นที่ภายในเมืองทั้งหมด รองลงมาคือ การใช้ที่ดินประเภทพื้นที่คมนาคม (ร้อยละ 20-30) ถัดมาคือ พื้นที่สถาบันหรือหน่วยงาน (ร้อยละ 10-15) ที่ว่าง (ร้อยละ 5-15) อุตสาหกรรม (ร้อยละ 5-10) และสัดส่วนต่ำสุดคือ ย่านพาณิชยกรรม (ประมาณร้อยละ 3-5)",
+      "english_gloss": "Cities of different sizes have different land-use shares; overall, residential covers about 30-50%, transport 20-30%, institutions 10-15%, open space 5-15%, industry 5-10%, commerce about 3-5%.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsourced_figures"
+      ],
+      "ocr_note": "",
+      "finding": "No opened source gives city land-use share ranges (residential 30-50%, transport 20-30%, etc.); shares vary by city and classification.",
+      "suggested_thai": "",
+      "uncertainty": "high: no source found",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0045-c01",
+      "subject": "Urban climatology",
+      "page_id": "HUM-03-p0045",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 45,
+      "printed_page": "223",
+      "locator": "Section 7.1 urban heat island, p.223",
+      "scan_path": "batch/300dpi/HUM-03-p0045/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ซึ่งเป็นปรากฏการณ์ที่ภายในเมืองมีอุณหภูมิสูงกว่าชานเมืองรอบ ๆ โดยเฉลี่ยประมาณ 2 - 4 องศาเซลเซียส อุณหภูมิจะแตกต่างอย่างชัดเจนในช่วงกลางคืนมากกว่าช่วงกลางวัน ในฤดูหนาวมากกว่าฤดูร้อน หรือเมื่อไม่มีลมหรือมีลมพัดอ่อน",
+      "english_gloss": "City temperatures average about 2-4 C above surroundings; the difference is clearer at night than by day, in winter than summer, and with little wind.",
+      "verdict": "qualify",
+      "issue_types": [
+        "imprecise",
+        "oversimplification"
+      ],
+      "ocr_note": "",
+      "finding": "EPA gives ranges rather than a single 2-4 C average: daytime urban air temperature about 1-7 F (roughly 0.5-4 C) above outlying areas and nighttime about 2-5 F (roughly 1-3 C). EPA says heat islands form 'in any season', so 'winter more than summer' is not supported as a general rule, and calm, clear conditions worsen the effect (consistent with the book's wind point). EPA's figures do not show a larger night than day difference in magnitude, so the night-versus-day claim is not confirmed by this source.",
+      "suggested_thai": "ภายในเมืองมักมีอุณหภูมิอากาศสูงกว่าพื้นที่รอบนอกประมาณ 1-4 องศาเซลเซียส (ขึ้นกับเมืองและช่วงเวลา) และเกิดได้ทุกฤดู โดยรุนแรงขึ้นเมื่อท้องฟ้าโปร่งและลมสงบ",
+      "uncertainty": "medium: EPA figures are US-based; night/day difference depends on air vs surface temperature",
+      "evidence": [
+        {
+          "title": "Learn About Heat Islands (US EPA)",
+          "url": "https://www.epa.gov/heatislands/learn-about-heat-islands",
+          "locator": "Heat Island Effect overview section",
+          "quote": "Calm and clear weather conditions result in more severe heat islands.",
+          "support": "Calm winds intensify UHI; EPA also gives day 1-7 F and night 2-5 F differences and says heat islands occur in any season."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-03-p0055-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0055",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 55,
+      "printed_page": "233",
+      "locator": "p.233 (PDF p.55), opening paragraph",
+      "scan_path": "batch/300dpi/HUM-03-p0055/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การท่องเที่ยวเป็นอุตสาหกรรมที่เจริญเติบโตเร็วที่สุดในโลก จัดเป็นธุรกิจภาคบริการประเภทหนึ่งที่ทำรายได้สูงสุดให้กับประเทศต่าง ๆ ทั่วโลก",
+      "english_gloss": "Tourism is the world's fastest-growing industry and the service business earning the most for countries worldwide.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsourced_superlative"
+      ],
+      "ocr_note": "",
+      "finding": "No opened source confirms that tourism is the world's fastest-growing industry or the top-earning service business; superlative depends on period and metric.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0062-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0062",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 62,
+      "printed_page": "240",
+      "locator": "p.240 (PDF p.62), Pattaya case study",
+      "scan_path": "batch/300dpi/HUM-03-p0062/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ต่อมา ในช่วงต้น ทศวรรษ 1960 มีการขยายถนนจากกรุงเทพมหานครเข้าสู่เมืองพัทยาโดยตรง (ถนนสุขุมวิท) ซึ่งเป็นช่วงเวลาเดียวกับที่ทหารอเมริกันเข้ามาตั้งฐานทัพอากาศและฐานทัพเรือบริเวณพัทยาใต้ ในช่วงที่มีสงครามเวียดนาม",
+      "english_gloss": "In the early 1960s the road to Pattaya was extended, when American troops established air and naval bases at South Pattaya during the Vietnam War.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possible_inaccuracy"
+      ],
+      "ocr_note": "",
+      "finding": "Wikipedia's Pattaya article says tourism began with US servicemen on R&R, with a large group arriving 29 June 1959, and that the nearby US air base was at U-Tapao, about 45 minutes south of the city. It did not describe a Sukhumvit Road extension in the early 1960s. The book's placement of bases at South Pattaya looks inaccurate but no primary source was opened.",
+      "suggested_thai": "",
+      "uncertainty": "high: Wikipedia only, road dates not found",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-03-p0071-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-03-p0071",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+      "pdf_page": 71,
+      "printed_page": "249",
+      "locator": "p.249 (PDF p.71), text above Table 6.3",
+      "scan_path": "batch/300dpi/HUM-03-p0071/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ซึ่งใน ค.ศ. 2013 เป็นครั้งแรกที่ประเทศไทยติด 10 ลำดับแรกของประเทศยอดนิยมของโลก (26.5 ล้านคน)",
+      "english_gloss": "In 2013 Thailand entered the world's top 10 destinations for the first time (26.5 million).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverified_ranking"
+      ],
+      "ocr_note": "",
+      "finding": "Wikipedia's Tourism in Thailand states Thailand ranked 10th with 26.5 million international arrivals (2013, 26,546,725 in its table), matching the book's figure, but it does not say 2013 was the first top-10 year. UNWTO primary table was not opened.",
+      "suggested_thai": "",
+      "uncertainty": "medium: ranking figure fits, 'first time' unconfirmed, Wikipedia only",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-04-p0003-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-04-p0003",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 3,
+      "printed_page": "261",
+      "locator": "p.261, green tourism, Green Leaf Foundation",
+      "scan_path": "batch/300dpi/HUM-04-p0003/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มากกว่า 1,000 แห่ง และกำลังจะได้รับความสนใจไปยังโรงแรมต่าง ๆ ในกลุ่มประชาคมอาเซียนด้วย",
+      "english_gloss": "More than 1,000 (hotels, apparently members) and attention is spreading to ASEAN hotels.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverifiable_number"
+      ],
+      "ocr_note": "Preceding line fragmentary; passage starts mid-sentence.",
+      "finding": "Green Leaf Foundation site returned HTTP 403 via WebFetch; the 1,000+ hotel figure could not be checked.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-04-p0006-c01",
+      "subject": "Tourism geography",
+      "page_id": "HUM-04-p0006",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 6,
+      "printed_page": "264",
+      "locator": "p.264, critique box (WWF 1992)",
+      "scan_path": "batch/300dpi/HUM-04-p0006/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "The number of international travelers is expected to increase from 594 million in 1996 to 1.6 billion by 2020, adding greatly to the problem unless steps are taken to reduce emissions. (WWF, 1992)",
+      "english_gloss": "Forecast of international travellers growing from 594 million (1996) to 1.6 billion (2020).",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated",
+        "attribution_inconsistent"
+      ],
+      "ocr_note": "OCR read 2020 as 202o.",
+      "finding": "The forecast of 1.6 billion international travellers by 2020 did not materialise: UN Tourism reports international arrivals fell 74% in 2020, with 1 billion fewer arrivals than in 2019. It should be presented as a historical forecast. The 1996 baseline of 594 million and the WWF 1992 attribution (a 1992 source cannot report 1996 data) were not verified.",
+      "suggested_thai": "ระบุว่าเป็นการคาดการณ์ในอดีต และระบุผลจริงปี ค.ศ. 2020 (นักท่องเที่ยวระหว่างประเทศลดลงร้อยละ 74) พร้อมตรวจปีอ้างอิง WWF",
+      "uncertainty": "medium: outcome source solid; baseline and citation year unchecked",
+      "evidence": [
+        {
+          "title": "2020: Worst Year in Tourism History with 1 Billion Fewer International Arrivals (UN Tourism)",
+          "url": "https://www.untourism.int/news/2020-worst-year-in-tourism-history-with-1-billion-fewer-international-arrivals",
+          "locator": "headline paragraph",
+          "quote": "Destinations worldwide welcomed 1 billion fewer international arrivals in 2020 than in the previous year",
+          "support": "2020 outcome (74% drop) contradicts the forecast of 1.6 billion."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0029-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0029",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 29,
+      "printed_page": "287",
+      "locator": "nomadic herding paragraph, page lower section",
+      "scan_path": "batch/300dpi/HUM-04-p0029/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "คิดเป็นพื้นที่ประมาณ 1 ใน 3 ของโลก",
+      "english_gloss": "[Nomadic herding areas] amount to about one third of the world.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "imprecise",
+        "possibly_overstated"
+      ],
+      "ocr_note": "",
+      "finding": "An open college textbook states nomadic pastoralists occupy about 20 percent of Earth's land area, so 'about one third of the world' looks overstated if it refers to land area; the book gives no base. Secondary source, definitions vary (nomadic vs extensive pastoralism).",
+      "suggested_thai": "ครอบคลุมพื้นที่ประมาณ 1 ใน 5 ของพื้นที่แผ่นดินโลก",
+      "uncertainty": "medium-high: open textbook, not a primary dataset; definition-dependent",
+      "evidence": [
+        {
+          "title": "13.2.02: Pastoralism (LibreTexts, Cultural Geography)",
+          "url": "https://socialsci.libretexts.org/Courses/Coalinga_College/Cultural_Geography__(C-ID_GEOG_120)/13:_Agricultural_Geography_Natural_Resources_and_Sustainable_Development/13.02:_Agricultural_Geography/13.2.02:_Pastoralism",
+          "locator": "Pastoralism section",
+          "quote": "they occupy about 20 percent of Earth's land area",
+          "support": "About one fifth of land area for nomadic pastoralists."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0038-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0038",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 38,
+      "printed_page": "296",
+      "locator": "paragraph after Fig 7.21",
+      "scan_path": "batch/300dpi/HUM-04-p0038/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยเฉพาะในทวีปเอเชียที่มีการผลิตประมาณ 1 ใน 3 ของโลก และผลผลิตเหล่านั้นส่งไปยังภูมิภาคต่าง ๆ ทั่วโลก",
+      "english_gloss": "Especially in Asia, which produces about one third of the world, and the produce is sent to regions worldwide.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "understated",
+        "ambiguous"
+      ],
+      "ocr_note": "printed text read from OCR lines 130-134 and crop",
+      "finding": "If the sentence refers to vegetables, Asia's share is well above one third: FAO data (via Wikipedia's 2020 table) give world production 1,148 million t and China alone 594 million t (about 52%), so Asia exceeds half. The referent of 'one third' (vegetables, fruit, or both) is unclear, and fruit shares differ; an Asia-wide figure was not opened.",
+      "suggested_thai": "โดยเฉพาะในทวีปเอเชียที่ผลิตผักมากกว่าครึ่งหนึ่งของโลก (ข้อมูล FAO ปี 2020)",
+      "uncertainty": "medium: referent unclear; Asia total inferred from China alone",
+      "evidence": [
+        {
+          "title": "List of countries by vegetable production (Wikipedia, FAO data)",
+          "url": "https://en.wikipedia.org/wiki/List_of_countries_by_vegetable_production",
+          "locator": "2020 table",
+          "quote": "The total world vegetable production for 2020 was 1,148,446,252 metric tonnes.",
+          "support": "China 594,049,398 t, about 51.7% (computed), exceeding one third on its own."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0050-c01",
+      "subject": "Food safety",
+      "page_id": "HUM-04-p0050",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 50,
+      "printed_page": "308",
+      "locator": "aflatoxin sidebar, Thai limit",
+      "scan_path": "batch/300dpi/HUM-04-p0050/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศไทยกำหนดให้มีการปนเปื้อนของอฟลาทอกซินได้ไม่เกิน 20 ไมโครกรัมต่ออาหาร 1 กิโลกรัม หรือ 20 พีพีบี ตามประกาศกระทรวงสาธารณสุข ฉบับที่ 98 พ.ศ. 2529",
+      "english_gloss": "Thailand sets the maximum aflatoxin contamination at 20 micrograms per kg of food (20 ppb) under MoPH Notification No. 98 B.E. 2529.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "outdated_citation"
+      ],
+      "ocr_note": "",
+      "finding": "A search summary indicates Notification No. 414 B.E. 2563 repealed No. 98 B.E. 2529, but no opened page confirmed it (JETRO PDF unreadable, UNEP LEAP 403). An opened INC nutfruit page on the 2020 notification lists a 20 limit for peanuts and other nuts/dried fruits (unit printed as mg/kg, presumably ug/kg), so the 20 ppb value may persist but under a newer notification.",
+      "suggested_thai": "ประเทศไทยกำหนดค่าสูงสุดของอะฟลาทอกซินตามประกาศกระทรวงสาธารณสุข ฉบับที่ 414 พ.ศ. 2563 (ซึ่งยกเลิกฉบับที่ 98 พ.ศ. 2529) [ตรวจค่าในภาคผนวก 1]",
+      "uncertainty": "high: repeal unconfirmed from opened source",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-04-p0056-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0056",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 56,
+      "printed_page": "314",
+      "locator": "p. 314, section 3.4.2, sentence on ~200 million people",
+      "scan_path": "batch/300dpi/HUM-04-p0056/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ใน ค.ศ. 2009 พบว่ามีประชากรที่ประสบภาวะทุพโภชนาการประมาณ 200 ล้านคนในประเทศทางตอนใต้ของทะเลทรายสะฮาราใน ทวีปแอฟริกา",
+      "english_gloss": "In 2009 about 200 million people suffered malnutrition in sub-Saharan Africa.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possibly_outdated",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "FAO SOFI 2010 PDF returned 403 on both fao.org and openknowledge.fao.org, so the 2009 sub-Saharan Africa undernourishment figure was not checked.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-04-p0059-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0059",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 59,
+      "printed_page": "317",
+      "locator": "p. 317, first paragraph",
+      "scan_path": "batch/300dpi/HUM-04-p0059/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ร้อยละ 30-50 ในแต่ละปีจะมีปริมาณอาหารที่ถูกทิ้งเพิ่มขึ้นอย่างต่อเนื่อง ซึ่งทุกวันนี้มีอาหารที่สูญเสียไปถึง 1,400 แคลอรี ต่อคนต่อวัน",
+      "english_gloss": "30-50 percent every year the amount of discarded food keeps rising; today 1,400 calories per person per day are lost.",
+      "verdict": "qualify",
+      "issue_types": [
+        "imprecise_quantity",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "FAO's 2011 study states roughly one third of food produced for human consumption is lost or wasted globally, about 1.3 billion tonnes per year. The book's 30-50% is not what FAO reports, the base is not stated, and 'rising each year' and 1,400 kcal per person per day are not found in the FAO abstract (other organisations may give 30-50% figures; not checked).",
+      "suggested_thai": "ประมาณหนึ่งในสามของอาหารที่ผลิตเพื่อการบริโภคของมนุษย์สูญเสียหรือถูกทิ้งในแต่ละปี (FAO, 2011)",
+      "uncertainty": "medium: only the abstract opened; kcal figure unchecked",
+      "evidence": [
+        {
+          "title": "Global food losses and food waste (FAO, 2011)",
+          "url": "http://www.fao.org/4/mb060e/mb060e00.htm",
+          "locator": "Abstract",
+          "quote": "roughly one-third of food produced for human consumption is lost or wasted globally",
+          "support": "About 1.3 billion tons per year; no per-capita kcal figure on the page."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0060-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0060",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 60,
+      "printed_page": "318",
+      "locator": "p. 318, Figure 7.47 caption",
+      "scan_path": "batch/300dpi/HUM-04-p0060/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 7.47 ปริมาณการผลิตขยะอาหารที่เพิ่มขึ้นในแต่ละภูมิภาค",
+      "english_gloss": "Figure 7.47: amount of food waste produced, increasing in each region.",
+      "verdict": "correct",
+      "issue_types": [
+        "figure_caption"
+      ],
+      "ocr_note": "",
+      "finding": "The caption calls Fig 7.47 food waste, but the figure (titled regional waste generation, World Bank data) concerns total municipal solid waste. The World Bank What a Waste report is a dataset on municipal solid waste, not food waste. The opened page is the 2022 edition (2.56 billion t in 2022, 3.86 billion t by 2050); the figure's 2016-2050 series comes from the 2018 edition.",
+      "suggested_thai": "ภาพที่ 7.47 ปริมาณขยะมูลฝอยรวมที่เพิ่มขึ้นในแต่ละภูมิภาค",
+      "uncertainty": "medium: figure title read from scan; the 2018 edition page was not opened",
+      "evidence": [
+        {
+          "title": "What a Waste (World Bank)",
+          "url": "https://www.worldbank.org/what-a-waste",
+          "locator": "report description",
+          "quote": "a comprehensive global reference dataset on municipal solid waste",
+          "support": "Scope is municipal solid waste, not food waste."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0065-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0065",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 65,
+      "printed_page": "323",
+      "locator": "p. 323, section 5.3.2",
+      "scan_path": "batch/300dpi/HUM-04-p0065/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ก่อให้เกิดผลกระทบต่อสุขภาพอันเนื่องมาจากสิ่งปนเปื้อนที่เป็นอันตราย เช่น ในสหรัฐอเมริกามีผู้ป่วยและเสียชีวิตเนื่องจากกรดอะมิโน L-tryptophan ในอาหารจีเอ็ม ซึ่งเป็นผลมาจากความบกพร่องในขั้นตอนการควบคุมคุณภาพทำให้มีสิ่งปนเปื้อนอยู่หลังจากกระบวนการทำให้บริสุทธิ์",
+      "english_gloss": "Harm from hazardous contaminants, e.g. in the US people became ill and died from L-tryptophan in GM food, due to a quality-control failure leaving contaminants after purification.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "misleading"
+      ],
+      "ocr_note": "",
+      "finding": "The 1989 US eosinophilia-myalgia outbreak (over 1,500 cases, at least 37 deaths per Wikipedia citing CDC) was tied to batches of L-tryptophan supplement from one Japanese manufacturer (Showa Denko). The bacterial strain had been genetically engineered, so a GM link exists, but it was a dietary supplement, not 'GM food', and no consistent link to a single impurity or to engineering was firmly established.",
+      "suggested_thai": "ในสหรัฐอเมริกาเมื่อ ค.ศ. 1989 มีผู้ป่วยและเสียชีวิตจากสิ่งปนเปื้อนในผลิตภัณฑ์เสริมอาหาร L-tryptophan ที่ผลิตโดยจุลินทรีย์ซึ่งตัดแต่งพันธุกรรม",
+      "uncertainty": "medium: Wikipedia fallback; PubMed pages blocked by cookie wall",
+      "evidence": [
+        {
+          "title": "Eosinophilia-myalgia syndrome (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Eosinophilia%E2%80%93myalgia_syndrome",
+          "locator": "Cause section",
+          "quote": "specific batches of L-tryptophan supplied by a single large Japanese manufacturer",
+          "support": "Supplement contamination; engineered strain suspected but not proven as cause."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0065-c02",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0065",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 65,
+      "printed_page": "323",
+      "locator": "p. 323, section 5.3.1",
+      "scan_path": "batch/300dpi/HUM-04-p0065/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีคุณค่าทางอาหารของอาหารจีเอ็มไม่เท่าอาหารปกติในธรรมชาติ เช่น ถั่วเหลืองที่ตัดแต่งพันธุกรรมมี isoflavone มากกว่าถั่วเหลืองธรรมดาเล็กน้อย ซึ่งสารชนิดนี้เป็นกลุ่มของสารที่เป็นฮอร์โมนพืช (phytoestrogen)",
+      "english_gloss": "GM food differs nutritionally from natural food; GM soybean has slightly more isoflavone, a phytoestrogen.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsupported_generalization"
+      ],
+      "ocr_note": "",
+      "finding": "A web search summary (Costa 2015, Goda 2002) suggests no significant isoflavone difference between GM and conventional soy, but no study page was opened.",
+      "suggested_thai": "",
+      "uncertainty": "high: search results only",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-01-p0024-c01",
+      "subject": "Geology",
+      "page_id": "PHYS-01-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+      "pdf_page": 24,
+      "printed_page": "8",
+      "locator": "p. 8, section 1.4.1 and plate list",
+      "scan_path": "batch/300dpi/PHYS-01-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยประกอบด้วยแผ่นเปลือกโลกอย่างน้อย 11 แผ่น (ภาพที่ 1.9) โดยที่ขอบแผ่นไม่จำเป็นต้องสัมพันธ์กับขอบทางภูมิศาสตร์เสมอไป",
+      "english_gloss": "The lithosphere consists of at least 11 plates (Fig 1.9); plate boundaries do not necessarily coincide with geographic boundaries.",
+      "verdict": "qualify",
+      "issue_types": [
+        "inconsistent",
+        "non_standard_term"
+      ],
+      "ocr_note": "",
+      "finding": "Wikipedia's list of tectonic plates names seven major plates (African, Antarctic, Eurasian, Indo-Australian, North American, Pacific, South American) and shows 16 principal plates; it has no Atlantic plate. The book's 'at least 11' is inconsistent with its own list of 16 entries, and an 'Atlantic plate' is not recognised.",
+      "suggested_thai": "ประกอบด้วยแผ่นเปลือกโลกขนาดใหญ่ 7 แผ่น และแผ่นขนาดเล็กอีกหลายแผ่น (รวมประมาณ 15-16 แผ่นหลัก)",
+      "uncertainty": "medium: Wikipedia fallback; USGS pages 403/404",
+      "evidence": [
+        {
+          "title": "List of tectonic plates (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/List_of_tectonic_plates",
+          "locator": "Major plates section and map caption",
+          "quote": "Map of Earth's 16 principal tectonic plates.",
+          "support": "Seven major plates, no Atlantic plate."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-01-p0038-c01",
+      "subject": "Seismology",
+      "page_id": "PHYS-01-p0038",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+      "pdf_page": 38,
+      "printed_page": "22",
+      "locator": "แผ่นดินไหว magnitude paragraph, lines 33-35",
+      "scan_path": "batch/300dpi/PHYS-01-p0038/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยปกติ \"มาตราริกเตอร์\" (Richter scale) ใช้ตัวเลขตั้งแต่ 0 ถึง 10 แทนความรุนแรงของแผ่นดินไหวดังรายละเอียดที่แสดงในตารางที่ 1.2",
+      "english_gloss": "The Richter scale normally uses numbers 0 to 10 to represent earthquake strength.",
+      "verdict": "qualify",
+      "issue_types": [
+        "terminology"
+      ],
+      "ocr_note": "",
+      "finding": "USGS says the Richter scale is not commonly used anymore except for small local earthquakes, and moment magnitude (Mw) is the more accurate measure for other earthquakes. The book's 0-10 description is not shown wrong, but it uses an outdated term. No USGS statement was found on an upper limit.",
+      "suggested_thai": "ปัจจุบันนิยมรายงานขนาดแผ่นดินไหวด้วยมาตราขนาดโมเมนต์ (Mw) ซึ่งสืบทอดแนวคิดจากมาตราริกเตอร์",
+      "uncertainty": "medium: terminology point only",
+      "evidence": [
+        {
+          "title": "Earthquake Magnitude, Energy Release, and Shaking Intensity (USGS)",
+          "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+          "locator": "magnitude scales section",
+          "quote": "For all other earthquakes, the moment magnitude (Mw) scale is a more accurate measure of the earthquake size.",
+          "support": "Richter scale largely superseded by Mw."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-01-p0041-c03",
+      "subject": "Volcanology",
+      "page_id": "PHYS-01-p0041",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+      "pdf_page": 41,
+      "printed_page": "25",
+      "locator": "line 65-67",
+      "scan_path": "batch/300dpi/PHYS-01-p0041/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภูเขาไฟที่ยังไม่ดับสนิทในความหมายทางธรณีวิทยา ถือว่ามีอายุอ่อนหรือใหม่มาก เพราะภูเขาไฟง่ายต่อการผุพังและจะอยู่ได้ไม่เกิน 7-8 ปี เท่านั้น",
+      "english_gloss": "Not-yet-extinct volcanoes are geologically very young because volcanoes erode easily and last no more than 7-8 years.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "numeric_error",
+        "unit_missing"
+      ],
+      "ocr_note": "Paddle 7-8 ปี matches the scan; no 'ล้าน' printed.",
+      "finding": "No source opened on volcano lifespan; 7-8 years as printed is implausible, but the intended unit and any 7-8 million year limit are unconfirmed.",
+      "suggested_thai": "จะอยู่ได้ไม่เกินประมาณ 7-8 ล้านปี",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-01-p0045-c01",
+      "subject": "Geology / sedimentation",
+      "page_id": "PHYS-01-p0045",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+      "pdf_page": 45,
+      "printed_page": "29",
+      "locator": "2.2.4 การสะสมตัว, lines 31-37",
+      "scan_path": "batch/300dpi/PHYS-01-p0045/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หินตะกอนที่อยู่ชั้นล่างจะมีความหนาแน่นสูงกว่าและมีเนื้อละเอียดกว่าชั้นบนเนื่องจากแรงกดดันที่เกิดขึ้นจากน้ำหนักของตะกอนที่ตกทับถมอยู่ด้านบน",
+      "english_gloss": "Lower sedimentary rock layers are denser and finer-grained than upper ones because of pressure from overlying sediment.",
+      "verdict": "qualify",
+      "issue_types": [
+        "causal_error",
+        "imprecise"
+      ],
+      "ocr_note": "Paddle line 37 truncated; read from crop.",
+      "finding": "Compaction under overburden does reduce pore space and raise density, so the density part is right. But grain size is set by the energy of the transporting/depositional medium, not by burial pressure; lower layers are not systematically finer-grained because of the weight above them. The causal link 'finer because of pressure' is misleading.",
+      "suggested_thai": "หินตะกอนที่อยู่ชั้นล่างมักมีความหนาแน่นสูงกว่าและมีรูพรุนน้อยกว่าเนื่องจากถูกอัดตัวด้วยน้ำหนักของตะกอนด้านบน ส่วนขนาดเม็ดตะกอนขึ้นอยู่กับพลังงานของตัวกลางที่พัดพามา",
+      "uncertainty": "medium: sources state that texture reflects transport energy and that compaction reduces pore space, but none says explicitly that burial does not change grain size.",
+      "evidence": [
+        {
+          "title": "Sedimentary Rocks (Tulane, S. Nelson, EENS 1110)",
+          "url": "https://www2.tulane.edu/~sanelson/eens1110/sedrx.htm",
+          "locator": "Deposition section",
+          "quote": "The final sediment thus reflects the energy of the transporting medium.",
+          "support": "Grain size/texture is a depositional (transport-energy) signal."
+        },
+        {
+          "title": "Sedimentary Rocks (Tulane, S. Nelson, EENS 1110)",
+          "url": "https://www2.tulane.edu/~sanelson/eens1110/sedrx.htm",
+          "locator": "Lithification section",
+          "quote": "Compaction forces the grains closer together, reducing pore space and eliminating some of the contained water.",
+          "support": "Compaction reduces pore space (raises density); it is described as grains packing closer, not becoming finer."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0004-c01",
+      "subject": "Fluvial geomorphology",
+      "page_id": "PHYS-02-p0004",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 4,
+      "printed_page": "40",
+      "locator": "p.40, text above Fig 1.33",
+      "scan_path": "batch/300dpi/PHYS-02-p0004/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เรียกเนินทรายเหล่านี้ว่า สันดอน (barrier bar) ตะกอนที่ถูกพัดพามากองสะสมตัวอยู่กับที่นานๆ จนมีระดับอยู่เหนือผิวน้ำและบางส่วนมีต้นไม้ต้นหญ้าขึ้นเต็มเรียกว่า เกาะสันดอน (barrier island)",
+      "english_gloss": "Gravel/sand bars in a braided river are called barrier bar, and when vegetated, barrier island.",
+      "verdict": "correct",
+      "issue_types": [
+        "terminology"
+      ],
+      "ocr_note": "",
+      "finding": "Bars in braided rivers are called braid bars or mid-channel bars. 'Barrier bar' and 'barrier island' are coastal landforms (sand bodies formed by wave and tidal action parallel to a coast), so the terms are misapplied to river bars and vegetated river islands.",
+      "suggested_thai": "เรียกเนินทรายเหล่านี้ว่า สันทรายกลางลำน้ำ (braid bar หรือ mid-channel bar) และเมื่อมีพืชขึ้นปกคลุมจนอยู่เหนือระดับน้ำเรียกว่า เกาะกลางลำน้ำ (channel island)",
+      "uncertainty": "low: the coastal definition and river-bar terminology are both clear; the term 'channel island' for the vegetated stage is common usage and not quoted from an opened source.",
+      "evidence": [
+        {
+          "title": "Braid bar (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Braid_bar",
+          "locator": "Lead sentence (cites Bridge 1993)",
+          "quote": "Braid bars, or mid-channel bars, are river bars typically present in braided river channels.",
+          "support": "Standard term for braided-river bars."
+        },
+        {
+          "title": "Fluvial Features - Braided Stream (US National Park Service)",
+          "url": "https://www.nps.gov/articles/braided-stream.htm",
+          "locator": "Braided stream article",
+          "quote": "mid-channel bars",
+          "support": "NPS uses 'mid-channel bars' for braided-stream deposits."
+        },
+        {
+          "title": "Barrier island (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Barrier_island",
+          "locator": "Lead sentence",
+          "quote": "a coastal landform, a type of dune system and sand island, where an area of sand off the coast has been formed by wave and tidal action",
+          "support": "Barrier island is a coastal feature."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0011-c01",
+      "subject": "Coastal geomorphology",
+      "page_id": "PHYS-02-p0011",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 11,
+      "printed_page": "47",
+      "locator": "p.47, para after Fig 1.43",
+      "scan_path": "batch/300dpi/PHYS-02-p0011/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เคยมีผู้ทดลองวัดอัตราการถอยกลับของชายฝั่งทะเลด้านตะวันออกของสหรัฐอเมริกา ที่เกิดจากการทับถมของตะกอนจากธารน้ำแข็ง ปรากฏว่ามีอัตราการถอยกลับถึง 1 เมตรต่อปี",
+      "english_gloss": "Retreat of the US east coast formed by glacial deposits was measured at up to 1 m/yr.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unsourced_quantity",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "The 1 m/yr figure is plausible in magnitude but is an unsourced, unspecified value. USGS reports an average long-term shoreline change of -0.5 m/yr (net short-term -0.3 m/yr) for the New England and Mid-Atlantic coasts, with large local variation, so 1 m/yr is at most an example for particular stretches, not a general rate for the glacial-deposit coast.",
+      "suggested_thai": "",
+      "uncertainty": "medium: the book's location, period and measurement are not specified, so it cannot be confirmed or refuted; only the regional average is established.",
+      "evidence": [
+        {
+          "title": "National Assessment of Shoreline Change: Historical Shoreline Change Along the New England and Mid-Atlantic Coasts (USGS OFR 2010-1118)",
+          "url": "https://www.usgs.gov/publications/national-assessment-shoreline-change-historical-shoreline-change-along-new-england-and",
+          "locator": "Publication abstract",
+          "quote": "The average rate of long-term shoreline change for the New England and Mid-Atlantic coasts was -0.5 meters per year",
+          "support": "Regional average erosion rate is about half the book's figure."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0015-c01",
+      "subject": "Soil / aeolian geomorphology",
+      "page_id": "PHYS-02-p0015",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 15,
+      "printed_page": "51",
+      "locator": "p.51, 3.5.2 last lines",
+      "scan_path": "batch/300dpi/PHYS-02-p0015/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หรือดินสีแดง รอบๆ มหาวิทยาลัยขอนแก่นก็จัดเป็นดินลมหอบเหมือนกัน",
+      "english_gloss": "The red soil around Khon Kaen University is also loess.",
+      "verdict": "qualify",
+      "issue_types": [
+        "disputed",
+        "oversimplified"
+      ],
+      "ocr_note": "OCR split 'หรือดินสีแดงรอบๆ' across a line; printed text has a line break after หรือดินสีแดง",
+      "finding": "The origin of the red sandy soils of the Khorat Plateau (including Khon Kaen) is disputed. Nichol & Nichol (2015) note the sediments are variously called cover sands, loessial soils or loess, support an aeolian origin but also describe alluvial and biological contributions and strong geochemical depletion unlike other loessic soils. Loffler et al. (1996) reportedly argue against a widespread loess origin. Stating flatly that the red soil around Khon Kaen University is loess is oversimplified.",
+      "suggested_thai": "หรือดินสีแดงรอบๆ มหาวิทยาลัยขอนแก่น ซึ่งบางงานวิจัยจัดเป็นดินที่มีต้นกำเนิดจากลม (loessial soil) แม้ยังมีข้อถกเถียงเรื่องกำเนิด",
+      "uncertainty": "medium: Nichol & Nichol cover the whole Khorat Plateau, not specifically KKU; the Loffler 1996 PDF could not be read (only known via search snippet).",
+      "evidence": [
+        {
+          "title": "Character and provenance of aeolian sediments in northeast Thailand (Nichol & Nichol, Aeolian Research 2015), abstract",
+          "url": "https://research.polyu.edu.hk/en/publications/character-and-provenance-of-aeolian-sediments-in-northeast-thaila/",
+          "locator": "Abstract",
+          "quote": "variously referred to as 'cover sands', 'loessial soils' or 'loess'",
+          "support": "Terminology for the red/yellow sandy sediments is itself unsettled; abstract also reports alluvial, biological and aeolian origins and unusual depletion."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0016-c01",
+      "subject": "Glaciology",
+      "page_id": "PHYS-02-p0016",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 16,
+      "printed_page": "52",
+      "locator": "p.52, para on snow-line",
+      "scan_path": "batch/300dpi/PHYS-02-p0016/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ขณะที่ในบริเวณเขตร้อนชื้นใกล้เส้นศูนย์สูตร แนวหิมะพบเฉพาะบนเขาสูงและอาจสูงในระดับความสูง 4,500 เมตรจากระดับทะเลปานกลาง",
+      "english_gloss": "Near the equator the snow line is only on high mountains, at about 4,500 m.",
+      "verdict": "unresolved",
+      "issue_types": [],
+      "ocr_note": "OCR read ชึ้น for ชื้น",
+      "finding": "The only opened statement is Wikipedia's uncited line that the snow line at or near the equator is typically about 4,500 m, which matches the book, but it is not backed by a primary source I could open.",
+      "suggested_thai": "",
+      "uncertainty": "medium: a figure of 4,500-5,000 m for the inner-tropical snow line/ELA is widely cited, but no authoritative source was opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0016-c02",
+      "subject": "Glaciology",
+      "page_id": "PHYS-02-p0016",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 16,
+      "printed_page": "52",
+      "locator": "p.52, para on glaciers",
+      "scan_path": "batch/300dpi/PHYS-02-p0016/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เรียกบริเวณของการสะสมตัวของหิมะว่า ทุ่งหิมะ (snow-field หรือ ice sheet)",
+      "english_gloss": "The snow accumulation area is called snow-field or ice sheet.",
+      "verdict": "correct",
+      "issue_types": [
+        "terminology",
+        "misleading"
+      ],
+      "ocr_note": "",
+      "finding": "An ice sheet is a continental-scale glacial ice mass (area above 50,000 km2, e.g. Greenland, Antarctica); it is not a synonym for a snow-field or accumulation area on a glacier. The accumulation area of a glacier is a zone on that glacier, so equating 'snow-field' with 'ice sheet' is a terminology error.",
+      "suggested_thai": "เรียกบริเวณของการสะสมตัวของหิมะว่า ทุ่งหิมะ (snow-field) หรือเขตสะสมตัว (accumulation area) ส่วนแผ่นน้ำแข็งทวีป (ice sheet) คือมวลน้ำแข็งขนาดทวีป",
+      "uncertainty": "medium: Wikipedia used as the opened source (USGS glossary pages returned 403); the size threshold is a convention.",
+      "evidence": [
+        {
+          "title": "Ice sheet (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Ice_sheet",
+          "locator": "Lead section",
+          "quote": "a mass of glacial ice that covers surrounding terrain and is greater than 50,000 km2",
+          "support": "Ice sheets are continental-scale and distinguished from smaller ice fields, ice caps and glaciers."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0027-c01",
+      "subject": "Resources",
+      "page_id": "PHYS-02-p0027",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 27,
+      "printed_page": "",
+      "locator": "p.63?, 1.1.2 nonrenewable",
+      "scan_path": "batch/300dpi/PHYS-02-p0027/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เมื่อนำมาใช้แล้วหมดไปไม่สามารถเกิดทดแทนได้หรือต้องใช้เวลายาวนานนับหลายแสนปีจึงจะสร้างขึ้นใหม่ได้",
+      "english_gloss": "Nonrenewable resources need hundreds of thousands of years to re-form.",
+      "verdict": "qualify",
+      "issue_types": [
+        "understated_timescale",
+        "imprecise"
+      ],
+      "ocr_note": "First words of line cut by OCR; printed page number not visible in crop",
+      "finding": "For fossil fuels, the best-known nonrenewable resources, formation took millions to hundreds of millions of years (EIA: petroleum formed 'millions of years ago'; coal from plants of 'hundreds of millions of years ago'), so 'hundreds of thousands of years' understates the timescale. The general point (not replaceable on human timescales) is correct.",
+      "suggested_thai": "เมื่อนำมาใช้แล้วหมดไปไม่สามารถเกิดทดแทนได้ หรือต้องใช้เวลายาวนานนับล้านปีหรือมากกว่าจึงจะสร้างขึ้นใหม่ได้",
+      "uncertainty": "medium: nonrenewable resources include minerals and other materials whose timescales vary; the book's figure may be meant loosely.",
+      "evidence": [
+        {
+          "title": "Coal explained (US EIA)",
+          "url": "https://www.eia.gov/energyexplained/coal/",
+          "locator": "Coal basics",
+          "quote": "lived hundreds of millions of years ago in swampy forests",
+          "support": "Coal formation timescale is hundreds of millions of years."
+        },
+        {
+          "title": "Oil and petroleum products explained (US EIA)",
+          "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/",
+          "locator": "Petroleum basics",
+          "quote": "millions of years ago in a marine environment before dinosaurs existed",
+          "support": "Petroleum formation timescale is millions of years."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0044-c01",
+      "subject": "Biogeography / forest resources",
+      "page_id": "PHYS-02-p0044",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 44,
+      "printed_page": "80",
+      "locator": "p.80, 2.3.1 last sentence",
+      "scan_path": "batch/300dpi/PHYS-02-p0044/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "รวมแล้วมีพื้นที่ร้อยละ 7 ของผิวโลก",
+      "english_gloss": "The tropical forests together cover 7% of the Earth's surface.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "unsourced_quantity"
+      ],
+      "ocr_note": "",
+      "finding": "The 7% figure is unsupported and probably too high. FAO FRA 2020: forests are 4.06 billion ha and 45% of them are in the tropical zone, about 1.83 billion ha. Earth's surface is about 510 million km2, so this is about 3.6% of the whole surface (about 12% of land). The book's category also includes savanna and grassland, which FAO does not count as forest, so the figure mixes definitions and the denominator is unstated.",
+      "suggested_thai": "",
+      "uncertainty": "medium: derived arithmetic from FAO and Wikipedia figures; the book's 7% may use a broader non-FAO definition of tropical vegetation.",
+      "evidence": [
+        {
+          "title": "Global Forest Resources Assessment 2020 - Key findings (FAO)",
+          "url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en",
+          "locator": "Key findings: world forest area and forest by climatic domain",
+          "quote": "the tropical zone contains the highest percentage of forest at 45 percent.",
+          "support": "Tropical share of the 4.06 billion ha global forest area."
+        },
+        {
+          "title": "Earth (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "locator": "Infobox: Surface area",
+          "quote": "510072000 km2",
+          "support": "Denominator for the share of Earth's surface; land area 148,940,000 km2."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0046-c01",
+      "subject": "Forest resources",
+      "page_id": "PHYS-02-p0046",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 46,
+      "printed_page": "82",
+      "locator": "p.82, 2.3.5 para 2",
+      "scan_path": "batch/300dpi/PHYS-02-p0046/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เช่น ในประเทศแคนาดาเหลือพื้นที่น้อยกว่าร้อยละ 50 ของพื้นที่ป่าเดิม ประเทศรัสเซียมีการตัดป่าสนไทกาปีละประมาณ 120,000 ตารางกิโลเมตร",
+      "english_gloss": "e.g. Canada retains under 50% of its original forest; Russia fells about 120,000 km2 of taiga each year.",
+      "verdict": "correct",
+      "issue_types": [
+        "unsourced_quantity",
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "Neither figure is supported. Canada's forest area is about 3.7 million km2 (about 40% of land) and annual forest-to-other-use conversion was only about 551 km2 in 2024 (about 640 km2 in 1990), so it has not lost over half of its forest to clearing. Russia lost on average 4.3 million ha (about 43,000 km2) of tree cover per year in 2011-2013, including fire; a felling rate of 120,000 km2/yr of taiga is nearly three times total tree-cover loss from all causes.",
+      "suggested_thai": "",
+      "uncertainty": "medium: 'original forest' baseline for Canada is not sourced, and WRI figures measure tree-cover loss (incl. fire, regrowth), not net deforestation; FRA 2020 country reports returned 403.",
+      "evidence": [
+        {
+          "title": "Forest management and disturbances (Environment and Climate Change Canada indicator)",
+          "url": "https://www.canada.ca/en/environment-climate-change/services/environmental-indicators/forest-management-disturbances.html",
+          "locator": "Key results",
+          "quote": "has declined from about 640 km2 in 1990, to about 551 km2 in 2024",
+          "support": "Canadian annual deforestation is a few hundred km2; forest area about 3.7 million km2 (about 40% of land)."
+        },
+        {
+          "title": "Tree Cover Loss Spikes in Russia and Canada, Remains High Globally (WRI)",
+          "url": "https://www.wri.org/insights/tree-cover-loss-spikes-russia-and-canada-remains-high-globally",
+          "locator": "Russia paragraph",
+          "quote": "lost an average of 4.3 million hectares (16,600 square miles) of tree cover per year between 2011 and 2013",
+          "support": "Russian tree-cover loss from all causes is about 43,000 km2/yr, well below 120,000 km2/yr."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0046-c02",
+      "subject": "Forest resources",
+      "page_id": "PHYS-02-p0046",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 46,
+      "printed_page": "82",
+      "locator": "p.82, Fig 2.12 caption and pie charts",
+      "scan_path": "batch/300dpi/PHYS-02-p0046/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 2.12 (a) ร้อยละการสูญเสียพื้นที่ป่าไม้ของเกาะบอร์เนียว ค.ศ. 1985-2020",
+      "english_gloss": "Fig 2.12 (a) Percentage forest loss on Borneo 1985-2020.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "misleading",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Could not check the figure's data against an opened WWF source. Internal points from the earlier pass remain: the 2000 pie sums to 101%, and 2010/2020 panels in a 2012-era WWF source are likely projections presented as observed loss.",
+      "suggested_thai": "",
+      "uncertainty": "high: no opened source gives the 74/58/50/44/33% series.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0058-c02",
+      "subject": "Mineral resources",
+      "page_id": "PHYS-02-p0058",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 58,
+      "printed_page": "94",
+      "locator": "p.94, paragraph on Fig 2.18, last lines",
+      "scan_path": "batch/300dpi/PHYS-02-p0058/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "แร่ทองแดงที่ได้จากการรีไซเคิลจะเข้ามาแทนที่แร่จากเหมืองแร่ได้ใน พ.ศ. 2542",
+      "english_gloss": "Recycled copper will replace mined ore by B.E. 2542 (1999 CE).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_text_contradiction",
+        "era_error"
+      ],
+      "ocr_note": "",
+      "finding": "B.E. 2542 equals 1999 CE (B.E. minus 543), which is before the chart's 2012-2077 CE axis and in the past relative to a text about the coming decades, so the year as printed is wrong (likely a mix of B.E./C.E. or a typo). The correct intended year cannot be determined from an opened source; by eye the chart's crossover is in the 2040s-2050s CE.",
+      "suggested_thai": "",
+      "uncertainty": "medium: the error in the printed year is certain; the replacement year is not established because the original data source could not be opened.",
+      "evidence": [
+        {
+          "title": "Thai solar calendar (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Thai_solar_calendar",
+          "locator": "Buddhist Era section",
+          "quote": "To convert years in B.E. to the Common Era, subtract 543.",
+          "support": "2542 B.E. = 1999 CE."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0063-c01",
+      "subject": "Energy resources",
+      "page_id": "PHYS-02-p0063",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 63,
+      "printed_page": "99",
+      "locator": "p.99, last paragraph",
+      "scan_path": "batch/300dpi/PHYS-02-p0063/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประมาณร้อยละ 45 ของก๊าซธรรมชาติในโลกเป็นก๊าซธรรมชาติจากแหล่งผลิตก๊าซนอกรูปแบบซึ่งจะมีมากขึ้นร้อยละ 35 จากเดิมร้อยละ 14 ต่อวันของการผลิตก๊าซธรรมชาติทั้งหมด",
+      "english_gloss": "About 45% of world gas is unconventional, rising to 35% from 14% of total daily gas production.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "imprecise"
+      ],
+      "ocr_note": "",
+      "finding": "The sentence conflates resource and production shares. IEA (2012): unconventional gas was about 14% of global gas output at the time, rising to 32% in 2035 in its Golden Rules Case (not 35%), while remaining technically recoverable unconventional resources 'approach the size' of conventional resources (about half of total), so a share near 45% fits resources, not production. 'Per day' is not meaningful for these shares.",
+      "suggested_thai": "ทรัพยากรก๊าซธรรมชาติจากแหล่งนอกรูปแบบมีปริมาณใกล้เคียงกับก๊าซจากแหล่งแบบดั้งเดิม แต่ในปี ค.ศ. 2012 คิดเป็นเพียงประมาณร้อยละ 14 ของการผลิตก๊าซทั้งหมด และคาดว่าจะเพิ่มเป็นประมาณร้อยละ 32 ในปี ค.ศ. 2035",
+      "uncertainty": "medium: intended source of the book's 45%/35% is unknown; 2012 IEA figures may be outdated for the book's 2014-era text.",
+      "evidence": [
+        {
+          "title": "Golden Rules for a Golden Age of Gas (IEA, 2012 WEO special report)",
+          "url": "https://www.energy.gov/sites/default/files/2023-04/45.%20EIA%20Golden%20Rules%20for%20a%20Golden%20Age%20of%20Gas.pdf",
+          "locator": "PDF p.13 (Executive summary)",
+          "quote": "the share of unconventional gas in total gas output rises from 14% today to 32% in 2035",
+          "support": "Production share was 14% in 2012, projected 32% by 2035."
+        },
+        {
+          "title": "Golden Rules for a Golden Age of Gas (IEA, 2012 WEO special report)",
+          "url": "https://www.energy.gov/sites/default/files/2023-04/45.%20EIA%20Golden%20Rules%20for%20a%20Golden%20Age%20of%20Gas.pdf",
+          "locator": "PDF p.20",
+          "quote": "remaining technically recoverable resources of unconventional gas worldwide approach the size of remaining conventional resources",
+          "support": "Unconventional share of resources is close to half."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0066-c03",
+      "subject": "Renewable energy",
+      "page_id": "PHYS-02-p0066",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 66,
+      "printed_page": "102",
+      "locator": "p.102, paragraph after Fig 2.24, lines 2-4",
+      "scan_path": "batch/300dpi/PHYS-02-p0066/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "รองลงมา คือ พลังงานแสงอาทิตย์และพลังงานความร้อนใต้พิภพที่มีค่าใกล้เคียงกัน",
+      "english_gloss": "After wind, solar and geothermal come next with similar values.",
+      "verdict": "correct",
+      "issue_types": [
+        "figure_text_contradiction"
+      ],
+      "ocr_note": "OCR line merged; printed text read from crop.",
+      "finding": "REN21 GSR 2015 end-2014 global capacity: wind 370 GW, solar PV 177 GW, bio-power 93 GW, geothermal 12.8 GW. Solar PV is about 14 times geothermal, so 'solar and geothermal have similar values' is wrong; solar PV is second after wind and bio-power (not geothermal) is third.",
+      "suggested_thai": "รองลงมา คือ พลังงานแสงอาทิตย์ ตามด้วยพลังงานชีวมวล ส่วนพลังงานความร้อนใต้พิภพมีค่าน้อยกว่ามาก",
+      "uncertainty": "medium: REN21 reports capacity (GW); the book's Fig 2.25 is described as production and its exact metric/source was not confirmed, though shares are similar on either basis.",
+      "evidence": [
+        {
+          "title": "Renewables 2015 Global Status Report (REN21), Global overview / indicators table",
+          "url": "https://www.ren21.net/Portals/0/documents/e-paper/GSR2015/page19.html",
+          "locator": "Table 1: Renewable energy indicators (2004, 2013, 2014 columns)",
+          "quote": "Solar PV capacity (total) GW 2.6 138 177",
+          "support": "2014 solar PV capacity 177 GW."
+        },
+        {
+          "title": "Renewables 2015 Global Status Report (REN21), Global overview / indicators table",
+          "url": "https://www.ren21.net/Portals/0/documents/e-paper/GSR2015/page19.html",
+          "locator": "Table 1: Renewable energy indicators",
+          "quote": "Geothermal power capacity GW 8.9 12.1 12.8",
+          "support": "2014 geothermal capacity 12.8 GW; wind 370 GW and bio-power 93 GW in adjacent rows."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0074-c01",
+      "subject": "Hydrology",
+      "page_id": "PHYS-02-p0074",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 74,
+      "printed_page": "110",
+      "locator": "p.110, answer 4",
+      "scan_path": "batch/300dpi/PHYS-02-p0074/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โลกมีน้ำจืดอยู่ร้อยละ 0.05 ของมวลโลก (¼ × 0.2 = 0.05)",
+      "english_gloss": "Earth has freshwater equal to 0.05% of Earth's mass (1/4 x 0.2 = 0.05).",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error",
+        "quantity"
+      ],
+      "ocr_note": "",
+      "finding": "Earth's hydrosphere is about 0.023% of Earth's mass and only about 2.5% of that water is fresh, so freshwater is about 0.0006% of Earth's mass, roughly 80 times less than 0.05%. The answer follows from the stem on p.49 (water = 0.2% of Earth's mass; 3/4 salt), but both premises are wrong (0.2% vs 0.023%; salt water is 97.5%, not 75%), so the real-world statement is incorrect.",
+      "suggested_thai": "โลกมีน้ำจืดประมาณร้อยละ 0.0006 ของมวลโลก (น้ำทั้งหมดประมาณร้อยละ 0.023 ของมวลโลก และเป็นน้ำจืดประมาณร้อยละ 2.5)",
+      "uncertainty": "low: stem found on PHYS-02-p0049 ('น้ำมีร้อยละ 0.2 ของมวลโลก และ 3 ใน 4 เป็นน้ำเค็ม'); the quoted hydrosphere percentage is uncited in Wikipedia but consistent with USGS volume data (1.386 billion km3) and NASA Earth mass 5.9722e24 kg.",
+      "evidence": [
+        {
+          "title": "Hydrosphere (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Hydrosphere",
+          "locator": "Introduction",
+          "quote": "which is about 0.023% of Earth's total mass",
+          "support": "Total water is about 0.023% of Earth's mass, not 0.2%."
+        },
+        {
+          "title": "Water distribution on Earth (Wikipedia, citing USGS)",
+          "url": "https://en.wikipedia.org/wiki/Water_distribution_on_Earth",
+          "locator": "Lead paragraph",
+          "quote": "with 97.5% being salt water and 2.5% being freshwater",
+          "support": "Fresh fraction is 2.5%, not 1/4."
+        },
+        {
+          "title": "Earth Fact Sheet (NASA NSSDC)",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+          "locator": "Bulk parameters",
+          "quote": "Mass (10^24 kg) 5.9722",
+          "support": "Earth mass for the denominator."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0074-c03",
+      "subject": "Geology",
+      "page_id": "PHYS-02-p0074",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 74,
+      "printed_page": "110",
+      "locator": "p.110, answer 12",
+      "scan_path": "batch/300dpi/PHYS-02-p0074/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ธาตุอลูมิเนียมและซิลิเกตพบมากในชั้นเปลือกโลก ธาตุเหล็กพบมากในเนื้อโลก",
+      "english_gloss": "Aluminium and silicate are abundant in the crust; iron is abundant in the mantle.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "imprecise"
+      ],
+      "ocr_note": "",
+      "finding": "Iron is the most abundant element in Earth by mass (32.1%) but is concentrated in the core (about 88.8% iron), not the mantle, so 'iron abundant in the mantle' is imprecise; also 'silicate' is a mineral group, not an element (the stem p.71 asks which of aluminium, silicate, iron, copper is rare). The conclusion that copper is the scarce one is unaffected.",
+      "suggested_thai": "ธาตุอะลูมิเนียมและซิลิเกต (ซิลิคอนกับออกซิเจน) พบมากในเปลือกโลก ธาตุเหล็กพบมากในแก่นโลก",
+      "uncertainty": "medium: the book may use 'เนื้อโลก' loosely for the whole interior below the crust; the mantle does contain iron (FeO about 8% in upper mantle per Wikipedia).",
+      "evidence": [
+        {
+          "title": "Earth (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "locator": "Composition and structure > Chemical composition",
+          "quote": "Due to gravitational separation, the core is primarily composed of the denser elements: iron (88.8%)",
+          "support": "Iron is concentrated in the core."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0089-c01",
+      "subject": "Meteorology",
+      "page_id": "PHYS-02-p0089",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 89,
+      "printed_page": "125",
+      "locator": "Section 2.5.4, last sentence",
+      "scan_path": "batch/300dpi/PHYS-02-p0089/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หมอกชนิดนี้อาจยกตัวขึ้นระดับสูงถึง 5,000 ฟุต",
+      "english_gloss": "This type of fog can rise to a height of up to 5,000 feet.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possibly_overstated"
+      ],
+      "ocr_note": "",
+      "finding": "No opened source gives a maximum height for steam fog / sea smoke. Wikipedia (citing Roll 1965) says sea smoke is usually not very high and that columns of 20-30 m have been observed, which makes 5,000 ft look overstated but does not refute it.",
+      "suggested_thai": "",
+      "uncertainty": "high: observed typical heights are tens of metres, but no maximum limit is stated in an opened source.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-03-p0008-c01",
+      "subject": "Meteorology",
+      "page_id": "PHYS-03-p0008",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 8,
+      "printed_page": "142",
+      "locator": "4.1.2",
+      "scan_path": "batch/300dpi/PHYS-03-p0008/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทำให้ระดับน้ำสูงกว่าระดับทะเลปานกลางตั้งแต่ประมาณ 2 ถึง 5 เมตรขึ้นไป",
+      "english_gloss": "Surge raises water level about 2 to 5 m or more above mean sea level.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "imprecise"
+      ],
+      "ocr_note": "",
+      "finding": "NOAA defines storm surge as the rise in water level caused by a storm, measured above the normal predicted astronomical tide; the total observed level (surge plus tide) is the storm tide. Surge is therefore not referenced to mean sea level, and 2-5 m is only an example range (surge varies from under 1 m to over 8 m in extreme cases).",
+      "suggested_thai": "ทำให้ระดับน้ำสูงกว่าระดับน้ำขึ้นลงตามปกติ (ซึ่งอาจน้อยกว่า 1 เมตรจนถึงมากกว่า 8 เมตรในกรณีรุนแรง)",
+      "uncertainty": "low for the definition; the 'over 8 m' extreme value was not found in an opened source.",
+      "evidence": [
+        {
+          "title": "What is the difference between storm surge and storm tide? (NOAA National Ocean Service)",
+          "url": "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html",
+          "locator": "Storm surge paragraph",
+          "quote": "Storm surge is the rise in seawater level caused solely by a storm.",
+          "support": "Surge is storm-caused rise only."
+        },
+        {
+          "title": "What is the difference between storm surge and storm tide? (NOAA National Ocean Service)",
+          "url": "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html",
+          "locator": "Storm tide paragraph",
+          "quote": "Storm tide is the total observed seawater level during a storm",
+          "support": "Level above mean sea level corresponds to storm tide, which includes astronomical tide."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0009-c04",
+      "subject": "Hydrology",
+      "page_id": "PHYS-03-p0009",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 9,
+      "printed_page": "143",
+      "locator": "Fig 3.38 caption (a)",
+      "scan_path": "batch/300dpi/PHYS-03-p0009/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "น้ำท่วมสูง 7 เมตร ที่เมืองมุมไบ (Mumbai) ประเทศอินเดีย ทำให้มีผู้เสียชีวิตประมาณ 1,000 คน",
+      "english_gloss": "Flood 7 m deep at Mumbai, about 1,000 deaths.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "numeric_error"
+      ],
+      "ocr_note": "",
+      "finding": "The 26 July 2005 Mumbai flood followed a record 944 mm of rain in 24 hours; the roughly 1,000 deaths is a Maharashtra state toll (1,094), not Mumbai's (NASA reported 273 in Mumbai by 28 July). No opened source gives a 7 m flood depth; this looks unsupported or a mix-up with rainfall.",
+      "suggested_thai": "",
+      "uncertainty": "high: depth is unverified (search snippets mention 1.8-4 m in places but not opened); death counts vary by source and date.",
+      "evidence": [
+        {
+          "title": "Maharashtra floods of 2005 (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Maharashtra_floods_of_2005",
+          "locator": "Lead/infobox",
+          "quote": "approximately 1,094 people died",
+          "support": "Death toll of about 1,094 is for the state of Maharashtra."
+        },
+        {
+          "title": "Record Rainfall over Bombay (NASA Earth Observatory)",
+          "url": "https://science.nasa.gov/earth/earth-observatory/record-rainfall-over-bombay-5711",
+          "locator": "Image text",
+          "quote": "received a record-breaking 942 millimeters (37.1 inches) of rain in a twenty-four hour period",
+          "support": "Rainfall figure; the page gives no flood depth and reports 273 deaths in Mumbai alone by 28 July."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0010-c01",
+      "subject": "Meteorology",
+      "page_id": "PHYS-03-p0010",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 10,
+      "printed_page": "144",
+      "locator": "Fig 3.40 caption (c)",
+      "scan_path": "batch/300dpi/PHYS-03-p0010/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยลูกเห็บตกหนักเป็นจำนวนมากที่สุดเท่าที่เคยเกิดขึ้น",
+      "english_gloss": "The hail fell in the largest amount ever recorded.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "absolute_claim"
+      ],
+      "ocr_note": "",
+      "finding": "Unsourced superlative about one Thai hailstorm (4 May 2013); no opened source gives a hail-fall record series.",
+      "suggested_thai": "",
+      "uncertainty": "high: no source found",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-03-p0073-c02",
+      "subject": "Oceanography",
+      "page_id": "PHYS-03-p0073",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 73,
+      "printed_page": "207",
+      "locator": "p.207, plastic paragraph, lines 53-54",
+      "scan_path": "batch/300dpi/PHYS-03-p0073/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ข้อมูลขององค์กรอนุรักษ์ท้องทะเล ปี 2018 ระบุว่า แต่ละปีมีขยะพลาสติกถูกทิ้งลงมหาสมุทรประมาณ 8 ล้านตัน และขยะพลาสติกในมหาสมุทรมากกว่าครึ่งหนึ่งของโลกมาจากประเทศในทวีปเอเชีย",
+      "english_gloss": "A 2018 ocean-conservation source says about 8 million tonnes of plastic enter the ocean each year, and over half of ocean plastic comes from Asian countries.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "imprecise",
+        "oversimplification"
+      ],
+      "ocr_note": "OCR dropped nothing material.",
+      "finding": "About 8 million tonnes of macroplastic reaching the ocean per year is a recognised rough estimate (published ranges are wide). Asia is the leading source region, but the opened source says most LAND-BASED input comes from South, Southeast and East Asia, not that over half of all ocean plastic does; land-based is about 80% of the total. The 'more than half' wording is therefore not exactly supported.",
+      "suggested_thai": "ประมาณการว่ามีขยะพลาสติกลงสู่มหาสมุทรราว 8 ล้านตันต่อปี โดยส่วนใหญ่ของขยะที่มาจากบนบกมาจากเอเชียใต้ เอเชียตะวันออกเฉียงใต้ และเอเชียตะวันออก",
+      "uncertainty": "medium-high: Wikipedia fallback; Science (Jambeck 2015) and Ocean Conservancy pages returned 403 and were not opened",
+      "evidence": [
+        {
+          "title": "Marine plastic pollution - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marine_plastic_pollution",
+          "locator": "Land-based sources / lead",
+          "quote": "Most land-based plastic pollution enters the ocean from South, Southeast, and East Asia.",
+          "support": "Asia dominates land-based input; no share of total ocean plastic is given. Same page: around 8 million tonnes enter oceans as macroplastics."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0090-c02",
+      "subject": "Seismology",
+      "page_id": "PHYS-03-p0090",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 90,
+      "printed_page": "224",
+      "locator": "p.224, section 1.2.2 item ก",
+      "scan_path": "batch/300dpi/PHYS-03-p0090/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ขนาดของพลังงานหรือขนาดของเหตุการณ์ เช่น ค่าความรุนแรงของลมตามมาตราโบฟอร์ต (Beaufort scale) ซึ่งมี 12 เป็นระดับค่าสูงที่สุด นั่นคือ มีพลังมากที่สุดเมื่อกล่าวถึงลมพายุ และขนาดของแผ่นดินไหวกำหนดค่าตั้งแต่ 0-9 ตามมาตราขนาดโมเมนต์ (moment magnitude scale, MMS) ของ สำนักงานสำรวจทางธรณีวิทยาของสหรัฐอเมริกา (U.S. Geological Survey [USGS])",
+      "english_gloss": "Wind force is scaled on Beaufort 0-12 and earthquake size is set from 0-9 on the moment magnitude scale of USGS.",
+      "verdict": "qualify",
+      "issue_types": [
+        "imprecise",
+        "oversimplification",
+        "terminology"
+      ],
+      "ocr_note": "Crop checked.",
+      "finding": "Beaufort force 12 as the top of the scale is correct (original scale zero to 12). But the moment magnitude scale is not defined as 0-9: negative magnitudes exist, and the scale has no formal cap (USGS says Mw 10 would need ~30 m average slip and Mw 10.5 is highly unlikely). The usual abbreviation is Mw.",
+      "suggested_thai": "ขนาดแผ่นดินไหวตามมาตราขนาดโมเมนต์ (Mw) ไม่มีขีดจำกัดบนที่กำหนดไว้ ค่าที่บันทึกได้ส่วนใหญ่อยู่ราว 0 ถึง 9 (สูงสุดที่เคยบันทึกประมาณ 9.5) และอาจมีค่าติดลบสำหรับเหตุการณ์เล็กมาก",
+      "uncertainty": "medium: '0-9' reads as a practical range; the 9.5 figure was not re-verified in this pass",
+      "evidence": [
+        {
+          "title": "Earthquake magnitude, energy release and shaking intensity - USGS",
+          "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+          "locator": "Moment magnitude discussion",
+          "quote": "so an Mw 10.5 is highly unlikely",
+          "support": "Mw 10 needs ~30 m average slip; no formal cap stated; Mw is the preferred measure"
+        },
+        {
+          "title": "Richter scale - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Richter_scale",
+          "locator": "Negative magnitudes",
+          "quote": "earthquakes with negative magnitudes (down to −0.7) can also be felt in exceptional cases",
+          "support": "Magnitude is not bounded below at 0"
+        },
+        {
+          "title": "Beaufort scale - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Beaufort_scale",
+          "locator": "History",
+          "quote": "The initial scale of 13 classes (zero to 12)",
+          "support": "Beaufort 0-12 correct"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0100-c01",
+      "subject": "Climatology",
+      "page_id": "PHYS-03-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 100,
+      "printed_page": "234",
+      "locator": "p.234, Figure 5.6 caption",
+      "scan_path": "batch/300dpi/PHYS-03-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เหตุการณ์ภัยแล้งที่เกิดขึ้นในภูมิภาคซาเฮล ในทวีปแอฟริกา กินเวลาหลายศตวรรษ และส่งผลกระทบต่อชีวิตมนุษย์นับสิบล้านคน",
+      "english_gloss": "Caption says the Sahel drought lasted centuries and affected tens of millions; the infographic shows the 2012 food crisis with 15.6 million affected and a 25% drop in production since 2010.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "caption_figure_mismatch",
+        "imprecise"
+      ],
+      "ocr_note": "Crop checked.",
+      "finding": "The caption's 'tens of millions' and 'several centuries' do not match the figure (2012 crisis). An opened page quotes the UN humanitarian chief that over 15 million people were malnourished in West Africa and the Sahel in 2012; it gives no duration. The 2012 crisis is a single-year event, not centuries-long.",
+      "suggested_thai": "",
+      "uncertainty": "medium-high: Wikipedia fallback; Oxfam/UN original not opened; 'centuries' may refer to long-term Sahel climate variability, not tested",
+      "evidence": [
+        {
+          "title": "2012 Sahel drought - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/2012_Sahel_drought",
+          "locator": "Impact",
+          "quote": "over 15 million people were malnourished in West Africa and the Sahel region",
+          "support": "About 15 million affected in 2012, not tens of millions"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0104-c01",
+      "subject": "Geology (seismology)",
+      "page_id": "PHYS-03-p0104",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 104,
+      "printed_page": "238",
+      "locator": "lines 30-35",
+      "scan_path": "batch/300dpi/PHYS-03-p0104/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ความแตกต่างระหว่างขนาดแผ่นดินไหวและความรุนแรงแผ่นดินไหว คือขนาดแผ่นดินไหว ไม่มีค่าสูงสุดหรือต่ำสุด อาจเทียบได้กับอุณหภูมิ ขนาดแผ่นดินไหวแต่ละครั้งมีขนาดเดียว ซึ่งหาได้โดยการคำนวณจากสูตรทางคณิตศาสตร์ที่ใช้ความสูงของคลื่นแผ่นดินไหวที่ตรวจได้จากเครื่องมือตรวจแผ่นดินไหว มีค่าตั้งแต่ 0 ถึง 9 ตามมาตราริกเตอร์",
+      "english_gloss": "Magnitude has no maximum or minimum, one value per earthquake, calculated from seismic wave amplitude, and ranges from 0 to 9 on the Richter scale.",
+      "verdict": "qualify",
+      "issue_types": [
+        "internal_inconsistency",
+        "imprecise",
+        "terminology"
+      ],
+      "ocr_note": "Passage spans OCR lines 30-34 (lines 31 and 33 are stray fragments); text read from scan.",
+      "finding": "The passage contradicts itself (no maximum or minimum, then 0 to 9). Magnitude has no theoretical bounds and negative values occur, but the Richter (ML) scale saturates (effective upper limit about 7), so large earthquakes are reported in Mw, which the press often still calls Richter. 'Richter scale 0 to 9' conflates ML and Mw.",
+      "suggested_thai": "ขนาดแผ่นดินไหวไม่มีค่าสูงสุดหรือต่ำสุดตามทฤษฎี โดยทั่วไปที่ตรวจพบมีตั้งแต่ใกล้ 0 หรือติดลบเล็กน้อยจนถึงประมาณ 9 แผ่นดินไหวขนาดใหญ่ปัจจุบันรายงานเป็นขนาดโมเมนต์ (Mw) ซึ่งสื่อมักเรียกว่าริกเตอร์",
+      "uncertainty": "low-medium: the contradiction is internal; the physical points come from Wikipedia and USGS",
+      "evidence": [
+        {
+          "title": "Richter scale - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Richter_scale",
+          "locator": "Negative magnitudes; saturation; moment magnitude",
+          "quote": "All scales, except Mw, saturate for large earthquakes",
+          "support": "ML saturates; Mw is preferred for large events and is often reported in press as Richter"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0109-c02",
+      "subject": "Hydrology / hazards",
+      "page_id": "PHYS-03-p0109",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 109,
+      "printed_page": "243",
+      "locator": "line 16-17",
+      "scan_path": "batch/300dpi/PHYS-03-p0109/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีฝนตกหนักต่อเนื่องกันเป็นระยะเวลานาน (มากกว่า 100 มิลลิเมตรต่อวัน) และภัยธรรมชาติอื่นๆ เช่น พายุ แผ่นดินไหว และไฟป่า",
+      "english_gloss": "Prolonged heavy rain (more than 100 mm per day) and other hazards (storms, earthquakes, forest fires) are factors causing landslides.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "quantity"
+      ],
+      "ocr_note": "Printed 'ดินถล่ม' heading reads 'ดินถลุ่ม' in OCR; passage read from scan.",
+      "finding": "The 100 mm/day figure could not be checked against an opened Thai agency source.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-03-p0110-c01",
+      "subject": "Hydrology / hazards",
+      "page_id": "PHYS-03-p0110",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 110,
+      "printed_page": "244",
+      "locator": "line 4",
+      "scan_path": "batch/300dpi/PHYS-03-p0110/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีฝนตกหนักถึงหนักมาก (มากกว่า 100 มิลลิเมตรต่อวัน)",
+      "english_gloss": "Warning sign: heavy to very heavy rain (more than 100 mm per day).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "quantity",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Whether '100 mm/day' matches TMD's 'heavy to very heavy' classes could not be checked from an opened source.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-03-p0111-c01",
+      "subject": "Political geography (Thai administration)",
+      "page_id": "PHYS-03-p0111",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 111,
+      "printed_page": "245",
+      "locator": "lines 67-68",
+      "scan_path": "batch/300dpi/PHYS-03-p0111/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "4.2.13 การรับบริจาค สำหรับองค์กรปกครองส่วนท้องถิ่นจัดอยู่ในขอบเขตของส่วนภูมิภาคทำให้การรับบริจาคจึงเป็นภารกิจของจังหวัดในการรับบริจาคสิ่งของสาธารณะและส่งมอบให้แก่องค์กรปกครองส่วนท้องถิ่นต่อไป",
+      "english_gloss": "For local administrative organisations, which are placed within the regional administration, receiving donations is a provincial task, passing public donations on to the local organisations.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "Spacing around 'ส่วนภูมิภาคทำให้การ' joined as printed across a line break.",
+      "finding": "No opened source describes the national plan wording or the provincial/local relationship.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-01-p0044-c01",
+      "subject": "Population / health",
+      "page_id": "TECH-01-p0044",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 44,
+      "printed_page": "32",
+      "locator": "TECH-01 printed p.32, Fig 1.49 title",
+      "scan_path": "batch/300dpi/TECH-01-p0044/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 1.49 จำนวนผู้ติดเชื้อ HIV ที่เป็นผู้ใหญ่ และเด็กในทวีปยุโรป ค.ศ. 2005 ต่อประชากรล้านคน",
+      "english_gloss": "Number of adults and children living with HIV in Europe, 2005, per million population.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unit"
+      ],
+      "ocr_note": "",
+      "finding": "Unit (per million vs per thousand) of Fig 1.49 could not be checked; no 2005 UNAIDS source opened.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-01-p0083-c01",
+      "subject": "Remote sensing",
+      "page_id": "TECH-01-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 83,
+      "printed_page": "71",
+      "locator": "section 3.1, lines 17-19",
+      "scan_path": "batch/300dpi/TECH-01-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การรับรู้จากระยะไกลในระบบนี้มีข้อจำกัด กล่าวคือ จะรับและบันทึกข้อมูลได้ในช่วงเวลากลางวันเท่านั้น และไม่สามารถรับข้อมูลได้ในเวลากลางคืนหรือเมื่อสภาพอากาศไม่เหมาะสม เช่น เมื่อมีเมฆ หมอก หรือฝน",
+      "english_gloss": "Passive remote sensing can only record in daytime and cannot at night or in cloud, fog or rain.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "The limitation is true of passive sensors that rely on reflected sunlight, but passive remote sensing also includes thermal-infrared and microwave bands that record emitted energy; the opened page lists these bands and notes radiometers are used at night. So 'daytime only' is overgeneralised.",
+      "suggested_thai": "การรับรู้จากระยะไกลแบบพาสซีฟที่อาศัยแสงอาทิตย์สะท้อน (เช่น ช่วงคลื่นตามองเห็น) บันทึกได้เฉพาะเวลากลางวัน แต่เครื่องรับรู้ความร้อนและไมโครเวฟแบบพาสซีฟบันทึกพลังงานที่วัตถุแผ่ออกมาจึงใช้ได้ในเวลากลางคืนด้วย",
+      "uncertainty": "medium: cloud-penetration claim for microwave not quoted from an opened source",
+      "evidence": [
+        {
+          "title": "Passive remote sensing - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Passive_remote_sensing",
+          "locator": "Sensors / applications",
+          "quote": "Radiometers are also used at night, as artificial light emissions are a key signature of human activity.",
+          "support": "Passive instruments operate at night; they work in thermal infrared and microwave bands"
+        },
+        {
+          "title": "Advanced very-high-resolution radiometer - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Advanced_very-high-resolution_radiometer",
+          "locator": "Channels",
+          "quote": "the thermal radiation emitted by the planet, around 11 and 12 micrometres",
+          "support": "Thermal channels measure emitted, not reflected, radiation"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-01-p0091-c01",
+      "subject": "Remote sensing",
+      "page_id": "TECH-01-p0091",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 91,
+      "printed_page": "79",
+      "locator": "section 5, lines 35-37",
+      "scan_path": "batch/300dpi/TECH-01-p0091/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ปัจจุบันมีดาวเทียมจำนวนมากที่โคจรอยู่ในบรรยากาศ สามารถแบ่งประเภทของดาวเทียมได้หลายวิธี เช่น การแบ่งตามการใช้ประโยชน์ และวงโคจรดาวเทียม",
+      "english_gloss": "Many satellites currently orbit in the atmosphere and can be classified in several ways.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Wording point ('orbit in the atmosphere'); the opened page says only that a satellite orbit is high enough to avoid drag decay, which does not squarely settle the phrasing.",
+      "suggested_thai": "ปัจจุบันมีดาวเทียมจำนวนมากที่โคจรรอบโลกอยู่ในอวกาศ",
+      "uncertainty": "medium",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-01-p0099-c02",
+      "subject": "Satellite remote sensing",
+      "page_id": "TECH-01-p0099",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+      "pdf_page": 99,
+      "printed_page": "87",
+      "locator": "final paragraph, lines 102-105",
+      "scan_path": "batch/300dpi/TECH-01-p0099/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนข้อมูลจากดาวเทียมไทยโชต ในระบบหลายช่วงคลื่น หนึ่งระวางครอบคลุมพื้นที่ 90x90 ตารางกิโลเมตรหรือ 8,100 ตารางกิโลเมตร",
+      "english_gloss": "Thaichote multispectral: one scene covers 90x90 km = 8,100 km2.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverified"
+      ],
+      "ocr_note": "",
+      "finding": "The 90x90 km Thaichote multispectral scene size could not be confirmed.",
+      "suggested_thai": "",
+      "uncertainty": "high",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-02-p0023-c01",
+      "subject": "GIS",
+      "page_id": "TECH-02-p0023",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 23,
+      "printed_page": "115",
+      "locator": "Section 5.8 union definition",
+      "scan_path": "batch/300dpi/TECH-02-p0023/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การรวมข้อมูล (union) คือ การรวมข้อมูลระหว่าง 2 ชั้นข้อมูลขึ้นไปเข้าด้วยกัน ซึ่งทั้งสองชั้นข้อมูลจะมีพื้นที่ซ้อนทับกัน",
+      "english_gloss": "Union combines two or more layers, which must have overlapping areas.",
+      "verdict": "qualify",
+      "issue_types": [
+        "imprecise",
+        "oversimplified"
+      ],
+      "ocr_note": "Passage from OCR lead; the first line of the sentence was partly cut at the crop top, OCR spelling 'ซึ่งทั้งสอง...' taken from Paddle line",
+      "finding": "Union does not require overlap: the output keeps all features from all inputs, and parts that do not intersect another input get a FID of -1 with empty attributes. Overlap is only needed to combine attributes of both layers. Note the printed sentence says the layers 'will have' overlapping areas (not 'must').",
+      "suggested_thai": "การรวมข้อมูล (union) คือ การรวมข้อมูลระหว่าง 2 ชั้นข้อมูลขึ้นไปเข้าด้วยกัน โดยส่วนที่ซ้อนทับกันจะได้ข้อมูลของทั้งสองชั้น และส่วนที่ไม่ซ้อนทับจะยังคงอยู่ในผลลัพธ์",
+      "uncertainty": "low-medium: the book's wording is soft ('will have overlapping areas'), so it is imprecise more than wrong",
+      "evidence": [
+        {
+          "title": "Union (Analysis) - ArcGIS Pro",
+          "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/analysis/union.html",
+          "locator": "Output FID fields",
+          "quote": "will be -1 for any input feature (or any part of an input feature) that does not intersect another input feature",
+          "support": "Non-intersecting parts remain in the output"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0037-c01",
+      "subject": "GNSS accuracy",
+      "page_id": "TECH-02-p0037",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 37,
+      "printed_page": "129",
+      "locator": "p0037 body, section 2.3, OCR lines 8-10",
+      "scan_path": "batch/300dpi/TECH-02-p0037/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยเครื่องแบบมือถือ (handheld) (ภาพที่ 5.2) จะให้ความแม่นยำ 1-30 เมตร ในขณะที่เครื่องแบบสถานีฐาน (base station) เช่น real time kinematic (RTK) บางรุ่น จะมีความแม่นยำระดับเซนติเมตรจนถึงมิลลิเมตรสำหรับใช้ในการทหาร",
+      "english_gloss": "Handheld receivers give 1-30 m accuracy, while some base-station receivers such as RTK have cm to mm accuracy for military use.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "quantity_or_unit"
+      ],
+      "ocr_note": "OCR garbles handheld as 'หลทฝheld'.",
+      "finding": "RTK is a surveying/navigation technique with up to centimetre-level accuracy; the opened page lists civil uses (surveying, drones, precision agriculture, machine control) and does not support millimetre accuracy 'for military use'. The handheld 1-30 m range was not rechecked.",
+      "suggested_thai": "",
+      "uncertainty": "medium-high: absence of mm claim on one page is not proof; the quote is the page's extraction",
+      "evidence": [
+        {
+          "title": "Real-time kinematic positioning - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Real-time_kinematic_positioning",
+          "locator": "Lead",
+          "quote": "providing up to centimetre-level accuracy",
+          "support": "RTK accuracy is centimetre-level, with civil applications"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0097-c01",
+      "subject": "Statistics / graph reading",
+      "page_id": "TECH-02-p0097",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 97,
+      "printed_page": "189",
+      "locator": "Section 1.4.1 simple line graph, lines 50-52 and Fig. 7.12",
+      "scan_path": "batch/300dpi/TECH-02-p0097/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดังภาพที่ 7.12 แสดงให้เห็นว่า วันศุกร์มีอุณหภูมิสูงสุดในสัปดาห์ คือ 25°C และวันจันทร์มีอุณหภูมิต่ำสุดคือ 20°C",
+      "english_gloss": "Fig. 7.12 shows Friday as the weekly maximum at 25 C and Monday as the minimum at 20 C.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_text_mismatch"
+      ],
+      "ocr_note": "OCR is correct for this sentence.",
+      "finding": "Fig 7.12 is an unattributed illustration; no external source can settle the plotted value (the reader estimate was about 27 C vs printed 25 C).",
+      "suggested_thai": "",
+      "uncertainty": "medium",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-02-p0098-c01",
+      "subject": "Statistics / graph reading; climatology",
+      "page_id": "TECH-02-p0098",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 98,
+      "printed_page": "190",
+      "locator": "Section 1.4.2 multiple line graph, lines 3-5 and Fig. 7.13",
+      "scan_path": "batch/300dpi/TECH-02-p0098/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดังภาพที่ 7.13 แสดงให้เห็นว่า อำเภอแกลงมีอุณหภูมิโดยรวมสูงกว่าอำเภอเชียงคาน โดยทั้งสองอำเภอในวันอาทิตย์เป็นวันที่มีอุณหภูมิสูงสุดในสัปดาห์ และวันพฤหัสบดีเป็นวันที่มีอุณหภูมิต่ำสุดในสัปดาห์",
+      "english_gloss": "Fig. 7.13 shows Klaeng warmer than Chiang Khan overall, both districts warmest on Sunday and coolest on Thursday.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_text_mismatch",
+        "plausibility"
+      ],
+      "ocr_note": "OCR text is correct; text split across two lines in the scan (…สูงสุด / ในสัปดาห์…).",
+      "finding": "Fig 7.13 is an unattributed illustration with implausible values; no external source can settle it.",
+      "suggested_thai": "",
+      "uncertainty": "medium",
+      "evidence": []
+    },
+    {
+      "claim_id": "TECH-02-p0104-c01",
+      "subject": "Economic geography / sector classification",
+      "page_id": "TECH-02-p0104",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 104,
+      "printed_page": "200",
+      "locator": "Table 7.8 row 3, sector label",
+      "scan_path": "batch/300dpi/TECH-02-p0104/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เหมืองแร่และการแปรรูปเนื้อสัตว์",
+      "english_gloss": "Mining and meat processing (sector label in the Bangkok-versus-Thailand GRP table).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "label_error"
+      ],
+      "ocr_note": "OCR matches the printed label.",
+      "finding": "ISIC separates Section B Mining and quarrying from Section C Manufacturing, which fits the suspicion that the label is a slip, but the NESDB source table was not opened so the intended category is unconfirmed.",
+      "suggested_thai": "เหมืองแร่และเหมืองหิน",
+      "uncertainty": "medium",
+      "evidence": []
+    }
+  ]
+}
