@@ -104,7 +104,7 @@ function renderBrowse(open = false, headingFocus = false) {
 
 function renderReferences(id) {
   const covers = row => row.subject === id || row.related === id;
-  const claims = (data.claims || []).filter(covers);
+  const claims = (data.claims || []).filter(claim => claim.graph_policy === 'audited' && covers(claim));
   const findings = (data.scientific_findings || []).filter(covers);
   if (!claims.length && !findings.length) return;
   const sources = new Map((data.sources || []).map(source => [source.id,source]));
@@ -125,9 +125,12 @@ function renderReferences(id) {
       element('summary',finding.statement,entry);
       showPages(finding,entry);
       const originalClaim = originals.get(finding.id);
-      if (originalClaim?.claim_sha256 === finding.claim_sha256) {
-        element('p','Original textbook wording · scan verified',entry,'eyebrow');
+      if (originalClaim?.quote && finding.claim_sha256 && originalClaim.claim_sha256 === finding.claim_sha256) {
+        const scanStatus = originalClaim.scan_status?.replaceAll('_',' ') || 'status unavailable';
+        element('p','Original textbook wording · scan '+scanStatus,entry,'eyebrow');
         element('blockquote',originalClaim.quote,entry).lang = 'th';
+      } else {
+        element('p','Original wording unavailable',entry,'eyebrow');
       }
       for (const citation of finding.scientific_sources) {
         if (!/^https?:\/\//i.test(citation.url)) continue;
@@ -144,8 +147,7 @@ function renderReferences(id) {
       element('summary',claim.statement,entry);
       if (claim.quote) element('blockquote',claim.quote,entry).lang = 'th';
       showPages(claim,entry);
-      if (claim.graph_policy === 'audited') element('p','Scan verified · scientifically supported',entry,'eyebrow');
-      if (claim.reason) element('p',claim.reason,entry);
+      element('p','Scan verified · scientifically supported',entry,'eyebrow');
       if (claim.reference_date) element('p',claim.reference_date,entry);
       if (claim.qualification) element('p',claim.qualification,entry);
     }

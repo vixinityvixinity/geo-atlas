@@ -25,3 +25,8 @@ jobs:
         run: python -B -X utf8 08_Tools/verification/tgeo.py all --gate
       - name: Atlas ingestion tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools -p "test_atlas_ingest.py"
+      - name: References browser regression
+        run: |
+          npm install --no-save --no-package-lock playwright@1.62.1
+          npx playwright install --with-deps chromium
+          node 04_Website/check-references.cjs

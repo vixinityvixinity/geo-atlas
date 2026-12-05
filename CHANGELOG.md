@@ -1,5 +1,6 @@
 # Changelog
 
+- Limited learner-facing textbook References to audited claims and added an explicit fallback for unavailable original finding wording. Matching excerpts display their recorded scan status (PR #23).
 - Integrated the approved Fact Audit snapshot v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64 into Core and the website candidate. Added 22 supported textbook claims and 144 separate scientific findings, kept 15 records quarantined and retained all 37 relationships. The inspector References section shows scientific findings, original wording and scan status separately. See 08_Tools/content-integration-result-2026-12-05.json for deferred pairs and excluded IDs.
 
 - Published the pinned Content Integration inputs (issue 3): CURRENT.json, snapshot v1-6925f129... (manifest + 16 files) and 08_Tools/content-integration-audit-handoff-2026-12-05.json, with a narrow .gitignore exception for that one snapshot. Added 08_Tools/verification/check_pinned_inputs.py, which re-hashes all 30 pinned files (pointer, snapshot, Core baseline, provenance) against the handoff and flags pointer drift or unlisted snapshot files. No Core, website or pointer change.
