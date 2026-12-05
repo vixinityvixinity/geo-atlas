@@ -1,0 +1,34 @@
+OK|1
+OK|2
+OK|3
+OK|4
+OK|5
+ERR|6|low|wording garbled: list number "4)" is rendered "a)" and a stray "8" is appended
+ERR|7|low|wording garbled: heading "ข." is rendered "aU." and words are broken by stray spaces (ระดั บ ทะเลปานกล า ง, ประก อ บ)
+OK|8
+ERR|9|low|wording garbled: "ส่วนเนินเขา (hill) คือ" is rendered "ส่วนเนินเขา (ก เป Ae"
+ERR|10|low|wording garbled: "เนินเขา (hill) คือ" is rendered "เนินเขา (ก เป Ae"
+OK|11
+ERR|12|low|wording has stray characters "บ ม" inside "(lake หรือ lagoon)"
+OK|13
+OK|14
+ERR|15|low|wording spells "iregular coast line"; page prints "irregular coast line"
+OK|16
+OK|17
+OK|18
+ERR|19|low|wording misreads the caption: "แม่น้ำไนล์" (Nile) is rendered "ในล์" and "บังกลาเทศ" has an extra vowel (บังกลาเทศี)
+OK|20
+OK|21
+OK|22
+ERR|23|low|wording reads "ลิ้นสุด" where page prints "สิ้นสุด"
+ERR|24|low|wording is garbled OCR: figure labels scrambled, stray symbols "| | & & | y ซู บ", and caption misspelled (ภาพที, พันทะเล, ทมา)
+OK|25
+OK|26
+ERR|27|low|wording misreads "ตะกอนขุ่นข้น" as "ตะกอนขุ่นขัน" and "น้ำลึก" as "นั้าลึก"
+ERR|28|low|wording is garbled: stray symbols "ซี = 1 ฆ่ 1 ๑ 1 a I ..." inside the sentence and "เขาก้นสมุทร" rendered "เขากันสมุทร"
+ERR|29|low|wording reads "ก้าซ" for "ก๊าซ" and "ลิ้นสุด" for "สิ้นสุด"
+ERR|30|low|wording is garbled: stray symbols "เซ a a = =% ..." inside the precipitation sentence and "(infiltration)" rendered "(เกกิเพลพ์อท)"
+ERR|31|low|wording is garbled with stray characters "เว a a บ น a ง 6 เซ่ a"; the part about the 3 percent deficit and river compensation is not visible on p0051, which ends at the reference to Fig. 1.27 and the figure
+OK|32
+MISS|PHYS-01-p0051|low|Peru Trench and Java Trench are given as examples of oceanic trenches; the item glosses mention only the Mariana Trench
+E|review

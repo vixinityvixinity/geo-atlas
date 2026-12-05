@@ -1,0 +1,55 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-80caa3b63f Language family / ตระกูลภาษา
+TGP-3e31db5fab Soil / ดิน
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+G000069 Place
+G000003 Wind / ลม
+
+=== TARGETED RETRY
+Return ONLY corrected records, inside P|page|kind|printed ... E|page blocks. A corrected record keeps its n.
+To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.
+A relation rejected only because its evidence item was bad must be repeated once the item is fixed.
+Concepts you already declared (reuse as new:key):
+N|new:latin-american-culture-area|3|Latin American culture area|เขตวัฒนธรรมลาตินอเมริกัน|region|cat-culture|Latin American culture region|Distinct culture area with its own population, language, religion and townscape.
+N|new:latin-american-mixed-groups|3|Mixed-race groups of Latin America|กลุ่มเชื้อชาติผสมในลาตินอเมริกา|classification|cat-population|Mestizo;Mulatto;Cafuso|Classification of mixed population groups with relationships to the culture area.
+N|new:anglo-american-culture-area|3|Anglo-American culture area|เขตวัฒนธรรมแองโกลอเมริกัน|region|cat-culture|Anglo-America|Distinct culture area with population groups and culture hearths.
+N|new:mainstream-american-culture|3|Mainstream American culture|วัฒนธรรมอเมริกันสายหลัก|concept|cat-culture|mainstream culture|Named blended culture arising from many immigrant groups.
+N|new:popular-culture|2|Popular culture|วัฒนธรรมยอดนิยม|concept|cat-culture|pop culture|Core cultural-geography concept relevant to diffusion.
+N|new:islamic-culture-area|3|Islamic culture area|เขตวัฒนธรรมอิสลาม|region|cat-culture|Islamic culture region|Distinct culture area with core and diffusion zones.
+N|new:indic-culture-area|3|Indic culture area|เขตวัฒนธรรมอินเดีย|region|cat-culture|Indian culture area|Distinct culture area with core, religions and languages.
+N|new:caste-system|3|Caste system|ระบบวรรณะ|system|cat-culture|varna system|Social stratification system with its own explanatory value in cultural geography.

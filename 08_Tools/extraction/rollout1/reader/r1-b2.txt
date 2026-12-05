@@ -1,1 +1,104 @@
-<<OUTPUT>>
+P|TECH-01-p0054|body|42
+I|1|definition|49-50|new:pocket-stereoscope|lens (pocket) stereoscope|กล้องสามมิติแบบกระเป๋า|Two convex lenses on a frame; lens spacing adjusts to the user's eye separation.
+I|2|fact|50-52|new:pocket-stereoscope|portability and cost of pocket stereoscope||Legs fold or detach; suited to field work; cheapest and commonly used.
+I|3|illustration|53-58|new:pocket-stereoscope|labelled pocket stereoscope figure||Pocket stereoscope labelled with lenses, folding legs, approximately 15 cm.
+V|3|pocket stereoscope parts|Identify lenses and folding legs; the figure marks a dimension of about 15 cm.|new:pocket-stereoscope
+I|4|method|59-60|new:pocket-stereoscope|viewing photos with pocket stereoscope|การใช้กล้องแบบกระเป๋ามองภาพ|Place photos slightly closer than eye base, usually about 2 inches for 9x9-inch aerial photos.
+X|4|ภาพถ่ายทางอากาศขนาด 9x9 นิ้ว
+I|5|definition|63-64|new:stereo-pair|stereo pair of photographs|ภาพถ่ายคู่ทรวดทรง|Pair of photographs used to view detail in three dimensions (relief).
+I|6|prerequisite|65,69|new:stereo-pair|requirements for a stereo pair||Both cover the same area at equal or similar scale; camera axes at exposure on same level plane.
+I|7|fact|69-71|new:stereo-pair|stereoscopic viewing shows relief||Viewing the pair through a stereoscope reveals the terrain's relief.
+N|new:pocket-stereoscope|3|pocket stereoscope|กล้องสามมิติแบบกระเป๋า|technique|cat-rs|lens stereoscope|Distinct instrument for stereoscopic viewing of aerial photographs.
+N|new:stereo-pair|3|stereo pair of photographs|ภาพถ่ายคู่ทรวดทรง|concept|cat-rs|stereopair|Basis of three-dimensional viewing of aerial photographs.
+R|new:stereo-pair|observed_using|new:pocket-stereoscope|4,7|I
+E|TECH-01-p0054
+P|TECH-01-p0055|body|43
+I|1|illustration|72-73|new:stereo-pair|Figure 2.8 stereo pair||Two adjacent aerial photographs of dissected terrain with a winding valley, forming a stereo pair.
+V|1|stereo pair example (Harwood 2011)|Two overlapping views of the same terrain; left image marked A, B, C.|new:stereo-pair
+I|2|classification|74-76|new:aerial-photograph-camera-axis-types|aerial photograph types by camera axis|ชนิดของภาพถ่ายทางอากาศตามแกนกล้อง|Three types by camera axis attitude: vertical, high oblique and low oblique.
+I|3|diagram|77-92|new:aerial-photograph-camera-axis-types|Figure 2.9 camera orientation and grid appearance||Compares camera axis and ground-grid appearance for vertical, low oblique and high oblique photos.
+V|3|camera orientation for aerial photograph types|Vertical axis points straight down and grid stays square; low oblique tilts, grid converges without horizon; high oblique shows horizon. Labels: camera lens, optical axis, field of view.|new:vertical-photograph,new:low-oblique-photograph,new:high-oblique-photograph
+I|4|definition|93-94|new:vertical-photograph|vertical photograph|ภาพถ่ายดิ่ง|Photo taken with camera axis vertical or as close to vertical as possible.
+I|5|limitation|94,100|new:vertical-photograph|true vertical photo is hard to obtain||Camera axis usually tilts from vertical because of uncontrollable aircraft tilt or deviation.
+N|new:aerial-photograph-camera-axis-types|2|aerial photograph types by camera axis|ชนิดของภาพถ่ายทางอากาศตามแกนกล้อง|classification|cat-rs|types of aerial photographs|Organizes vertical and oblique aerial photographs.
+N|new:vertical-photograph|3|vertical aerial photograph|ภาพถ่ายดิ่ง|concept|cat-rs|vertical photograph|Genuine subtype of aerial photograph.
+R|new:vertical-photograph|part_of|new:aerial-photograph-camera-axis-types|2,4|S
+E|TECH-01-p0055
+P|TECH-01-p0056|body|44
+I|1|fact|100-101|new:near-vertical-photograph|near vertical photograph|ภาพถ่ายใกล้ดิ่ง|Source claims tilt normally does not exceed 3-4 degrees; such photos are treated as near vertical.
+A|1|TECH-01-p0056-c01
+I|2|diagram|102-105|new:vertical-photograph|Figure 2.10 geometry of vertical photography||Projection of ground area through the lens along the optical axis onto the image plane.
+V|2|geometry of vertical photograph (Fahsi n.d.)|Ground corners A, B, C, D and centre O project through the lens to image planes (a, b, c, d and primed letters); optical axis vertical.|new:vertical-photograph
+I|3|illustration|105,107|new:vertical-photograph|Figure 2.11 vertical photograph example||Example vertical photograph showing a roundabout, roads, buildings and parked cars from above.
+V|3|vertical photograph example|Objects appear in plan view, seen from directly above.|new:vertical-photograph
+I|4|definition|109-110|new:low-oblique-photograph|low oblique photograph|ภาพถ่ายเฉียงต่ำ|Source claims camera axis tilted from vertical toward aircraft side by no more than 30 degrees.
+X|4|ไม่เกิน 30°
+A|4|TECH-01-p0056-c02
+I|5|distinction|110-111|new:low-oblique-photograph|low oblique photo characteristics||Covers more area than vertical but less than high oblique; scale varies; no horizon visible.
+I|6|illustration|113-114|new:low-oblique-photograph|Figure 2.12 low oblique example||Low oblique view of buildings and parking areas, without horizon.
+V|6|low oblique photograph example|Building sides are visible and no horizon appears.|new:low-oblique-photograph
+I|7|definition|115,117|new:high-oblique-photograph|high angle oblique photograph|ภาพถ่ายเฉียงสูง|Source claims camera axis tilted 30-60 degrees from vertical toward the aircraft side.
+X|7|เป็นมุม 30-60°
+A|7|TECH-01-p0056-c03
+I|8|distinction|117-118|new:high-oblique-photograph|high oblique photo characteristics||Covers more area than low oblique; scale varies; horizon line appears in the photo.
+I|9|illustration|119-120|new:high-oblique-photograph|Figure 2.13 high oblique example||High oblique view of a coastline with distant mountains and horizon.
+V|9|high oblique photograph example|Wide coastal area with horizon and sky visible.|new:high-oblique-photograph
+N|new:near-vertical-photograph|3|near vertical photograph|ภาพถ่ายใกล้ดิ่ง|concept|cat-rs|tilted photograph|Practical category for slightly tilted vertical photography.
+N|new:low-oblique-photograph|3|low oblique photograph|ภาพถ่ายเฉียงต่ำ|concept|cat-rs|low oblique|Genuine subtype of aerial photograph.
+N|new:high-oblique-photograph|3|high oblique photograph|ภาพถ่ายเฉียงสูง|concept|cat-rs|high angle oblique photograph|Genuine subtype of aerial photograph.
+R|new:near-vertical-photograph|associated_with|new:vertical-photograph|1|S
+R|new:low-oblique-photograph|part_of|new:aerial-photograph-camera-axis-types|4|I
+R|new:high-oblique-photograph|part_of|new:aerial-photograph-camera-axis-types|7|I
+R|new:low-oblique-photograph|contrasts_with|new:high-oblique-photograph|5,8|S
+E|TECH-01-p0056
+P|TECH-01-p0057|body|45
+I|1|definition|128,130|new:bw-panchromatic-film|black and white panchromatic film (BW)|ฟิล์มขาวดำแพนโครมาติก|Film sensitive to visible radiation, giving grey tones from black to white.
+I|2|fact|130,127|new:bw-panchromatic-film|cost and uses of panchromatic film||Most economical film for photography used in measurement (surveying) and interpretation.
+I|3|illustration|131,133|new:bw-panchromatic-film|Figure 2.14 panchromatic photo of Washington, D.C.||Black and white panchromatic aerial image of Washington, D.C.
+V|3|panchromatic aerial photograph|Urban blocks, roads, park and water body shown in grey tones.|new:bw-panchromatic-film
+I|4|definition|134-135|new:bw-infrared-film|black and white infrared film|ฟิล์มขาวดำอินฟราเรด|Used for photography that studies natural vegetation well.
+I|5|definition|136-137|new:natural-color-film|natural colour film|ฟิล์มสีธรรมชาติ|Used for work needing high accuracy and detail, such as surveying or map production.
+I|6|illustration|138-139|new:natural-color-film|Figure 2.15 autumn forest photograph||Captioned as autumn trees south of the "Merania Sea" in Poland.
+V|6|colour film photograph example (printed in grey)|Forest surrounding a small water body viewed from above.|new:natural-color-film
+I|7|definition|148-149|new:color-infrared-film|colour infrared (false colour) film|ฟิล์มสีอินฟราเรด|Film sensitive to visible red and green and to invisible near-infrared radiation.
+A|7|TECH-01-p0057-c01
+I|8|concept|149-150|new:color-infrared-film|false colour image|ภาพสีเท็จ|Image colours differ from natural reality; for example vegetation appears in red tones.
+I|9|causal|154|new:color-infrared-film|vegetation reflectance in near infrared||Explained by plants reflecting light well in the near-infrared region.
+I|10|fact|154-155|new:color-infrared-film|applications of colour infrared film||Used in military activities, forestry and agriculture.
+I|11|classification|125,134,136,148|new:photographic-film-types|types of photographic film|ชนิดของฟิล์มถ่ายภาพ|Four films: B&W panchromatic, B&W infrared, natural colour, colour infrared.
+N|new:photographic-film-types|2|aerial photographic film types|ชนิดของฟิล์มถ่ายภาพ|classification|cat-rs|film types|Organizes films used in aerial photography.
+N|new:bw-panchromatic-film|3|black and white panchromatic film|ฟิล์มขาวดำแพนโครมาติก|material|cat-rs|BW film|Distinct film subtype with specific spectral sensitivity and uses.
+N|new:bw-infrared-film|3|black and white infrared film|ฟิล์มขาวดำอินฟราเรด|material|cat-rs|B&W IR film|Distinct film subtype used for vegetation study.
+N|new:natural-color-film|3|natural colour film|ฟิล์มสีธรรมชาติ|material|cat-rs|color film|Distinct film subtype.
+N|new:color-infrared-film|3|colour infrared film|ฟิล์มสีอินฟราเรด|material|cat-rs|CIR film;false color film|Distinct film subtype central to vegetation interpretation.
+R|new:bw-panchromatic-film|is_type_of|new:photographic-film-types|1,11|S
+R|new:bw-infrared-film|is_type_of|new:photographic-film-types|4,11|S
+R|new:natural-color-film|is_type_of|new:photographic-film-types|5,11|S
+R|new:color-infrared-film|is_type_of|new:photographic-film-types|7,11|S
+E|TECH-01-p0057
+P|TECH-01-p0058|body|46
+I|1|illustration|157-158|new:color-infrared-film|Figure 2.16 colour infrared photo of Pentagon area||Colour infrared photograph of the US Department of Defense building and surroundings.
+V|1|colour infrared aerial photograph (printed in grey)|Pentagon, highways, bridges and river seen from above.|new:color-infrared-film
+I|2|definition|160-161|new:visual-image-interpretation|image interpretation|การแปลภาพ|Examining image points on photos to identify objects and judge their significance.
+I|3|prerequisite|161-162|new:visual-image-interpretation|requirements of visual interpretation||Depends on interpreter's knowledge and expertise; other data like maps and field reports should be studied.
+I|4|method|162-163|new:visual-image-interpretation|systematic interpretation order|การแปลภาพอย่างมีระบบ|Interpret systematically, ordering image elements from easy to difficult.
+I|5|diagram|164-178|new:image-interpretation-elements|Figure 2.17 ordering of image elements||Pyramid ranking image elements by increasing degree of complexity, adapted from Van Zuidam (1979).
+V|5|primary ordering of image elements|Primary (basic element): tone/colour. Secondary: size, shape, texture. Tertiary: pattern, height, shadow. Higher: site, association. Spatial arrangements of tone labels the middle levels; complexity increases downward.|new:image-interpretation-elements,TGP-543bc577b0,new:shape-interpretation-element
+N|new:visual-image-interpretation|2|visual image interpretation|การแปลและตีความด้วยสายตา|method|cat-rs|photo interpretation|Core method for extracting information from aerial photographs.
+N|new:image-interpretation-elements|2|elements of image interpretation|องค์ประกอบภาพในการแปลภาพ|classification|cat-rs|image elements|Framework of cues used in interpretation, ordered by complexity.
+R|new:image-interpretation-elements|part_of|new:visual-image-interpretation|4,5|S
+R|TGP-543bc577b0|part_of|new:image-interpretation-elements|5|S
+E|TECH-01-p0058
+P|TECH-01-p0059|body|47
+I|1|principle|181-182|new:image-interpretation-elements|consider key image elements|การพิจารณาองค์ประกอบภาพ|Image interpretation should generally consider the important elements listed afterwards.
+I|2|definition|187-188|new:shape-interpretation-element|shape (interpretation element)|รูปร่าง|Portrayal of terrain or detail as the outline or boundary of each object.
+I|3|prerequisite|188|new:shape-interpretation-element|familiarity with landform shapes||Interpreter needs some familiarity with terrain shapes to interpret them.
+I|4|distinction|189|new:shape-interpretation-element|shape of natural objects||Naturally formed objects usually have irregular, indefinite shapes and boundaries.
+I|5|illustration|192-193|new:shape-interpretation-element|Figure 2.18 natural object shape||Google Earth view of mountainous terrain illustrating irregular natural shapes.
+V|5|natural shapes on imagery|Ridges and valleys show irregular, indefinite outlines.|new:shape-interpretation-element
+I|6|distinction|195-196|new:shape-interpretation-element|shape of human-made objects||Human-made objects such as roads and buildings are usually geometric with clear boundaries.
+I|7|illustration|198-199|new:shape-interpretation-element|Figure 2.19 Pentagon and surroundings||US Department of Defense building and surroundings illustrating geometric human-made shapes.
+V|7|human-made shapes on imagery|Pentagonal building, roads and parking lots show regular geometry and sharp boundaries.|new:shape-interpretation-element
+N|new:shape-interpretation-element|3|shape (interpretation element)|รูปร่าง|variable|cat-rs|object shape|Key interpretation element distinguishing natural from human-made features.
+R|new:shape-interpretation-element|part_of|new:image-interpretation-elements|1,2|S
+E|TECH-01-p0059

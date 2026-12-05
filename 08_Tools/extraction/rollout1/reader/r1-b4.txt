@@ -1,1 +1,184 @@
-<<OUTPUT>>
+P|PHYS-02-p0039|body|75
+I|1|definition|59-60|new:vertisols|Vertisols|เวอร์ทิซอลส์|Soils with clay >30% and slickensides >25 cm thick within 100 cm of surface.
+X|1|Vertisols เป็นดินที่มีดินเหนียว>30% มีรอยไถลหนา>25 เซนติเมตร ภายในความลึก 100 เซนติเมตร จากผิวดิน
+I|2|definition|61|new:aridisols|Aridisols|แอริดิซอลส์|Soils found in arid zones.
+I|3|definition|62-63|new:ultisols|Ultisols|อัลทิซอลส์|Soils with clay or silicate clay layer (Argillic or Kandic) and base saturation <35%.
+X|3|(Argillic หรือ Kandic)
+I|4|definition|64|new:mollisols|Mollisols|มอลลิซอลส์|Soils with soft Mollic surface horizon and base saturation 50% in all layers.
+I|5|definition|65-68|new:alfisols|Alfisols|แอลฟิซอลส์|Soils with Argillic or Kandic clay layer and base saturation 35%.
+X|5|Alfisols เป็นดินที่มีชั้น แร่ดินเหนียวหรือแร่ดินเหนียวซิลิเกต (Argillic หรือ Kandic) และมีค่าความอิ่มตัวเบส 35%
+I|6|definition|70|new:inceptisols|Inceptisols|อินเซปทิซอลส์|Soils beginning to change or accumulate various substances in the subsoil.
+I|7|definition|71|new:entisols|Entisols|เอนทิซอลส์|Soils whose properties fall outside those described above.
+I|8|definition|72-74|new:soil-profile|soil profile|หน้าตัดดิน|Vertical soil face showing layers that differ in color, texture and mixed materials.
+I|9|definition|72-74|new:soil-horizon|soil horizon|ชั้นดิน|Soil layers lying parallel to the ground surface.
+I|10|classification|74,76-77|new:soil-horizon|master soil horizons|ชั้นดินหลัก|Five main horizons O, A, E, B, C; some profiles also show bedrock R.
+X|10|ประกอบด้วยชั้นดินหลัก 5 ชั้น คือ ชั้น O ชั้น A ชั้น E ชั้น B และ ชั้น C
+I|11|concept|78-80,82|new:o-horizon|O horizon (organic layer)|ชั้นอินทรีย์|Surface cover mostly plant litter, slightly to highly decomposed, not yet compacted into soil.
+X|11|ชั้น O เรียกว่า ชั้นอินทรีย์ (organic layer)
+I|12|concept|84-85,87|new:a-horizon|A horizon (topsoil)|ชั้นดินบน|Decomposed organic matter from O compacted and mixed with minerals; usually dark.
+I|13|concept|88,90-91|new:e-horizon|E horizon (subsurface layer)|ชั้นชะล้าง|Lower part of topsoil, leached of organic matter and minerals; pale, coarse-textured.
+I|14|process|88,90|new:eluviation|leaching or eluviation|การชะล้างหรือการซึมชะ|Removal of organic matter and minerals shown by the E horizon.
+I|15|concept|89,92-93|new:b-horizon|B horizon (subsoil)|ชั้นดินล่าง|Accumulation layer receiving material and minerals leached from the topsoil.
+X|15|ชั้น B เรียกว่าชั้นดินล่าง (subsoil) หรือชั้นสะสม
+I|16|concept|94-97|TGP-73cd6ab4fd|C horizon (parent material)|ชั้นวัตถุต้นกำเนิดดิน|Layer of rock weathering into soil; may or may not relate to the soil layers.
+I|17|concept|98-100|new:r-horizon|R horizon (bedrock)|ชั้นหินฐาน|Hard unweathered rock layer, usually not shown in soil profiles.
+X|17|ชั้น R เรียกว่า ชั้นหินฐาน (bedrock) คือชั้นหินแข็งที่ยังไม่ผุพังสลายตัว
+I|18|diagram|81,83,85-86,89,95,99,101-102|new:soil-profile|Figure 2.7 soil profile||Block profile labelling O, A, E, B, C and R horizons; source USDA NRCS 2007.
+V|18|soil profile horizons|Vertical order O organic, A topsoil, E subsurface, B subsoil, C parent material, R bedrock.|new:soil-profile,new:soil-horizon
+Q|4|Mollisols and Alfisols base saturation values (50% and 35%) are printed without a comparison operator such as at least.
+N|new:soil-profile|2|soil profile|หน้าตัดดิน|concept|cat-soil|-|Vertical section framework for horizons
+N|new:soil-horizon|2|soil horizon|ชั้นดิน|concept|cat-soil|-|Basic structural unit of soil
+N|new:o-horizon|3|O horizon|ชั้นอินทรีย์|concept|cat-soil|organic layer|Distinct master horizon
+N|new:a-horizon|3|A horizon|ชั้นดินบน|concept|cat-soil|topsoil|Distinct master horizon
+N|new:e-horizon|3|E horizon|ชั้นชะล้าง|concept|cat-soil|subsurface layer|Distinct master horizon
+N|new:b-horizon|3|B horizon|ชั้นดินล่าง|concept|cat-soil|subsoil;ชั้นสะสม|Distinct master horizon
+N|new:r-horizon|3|R horizon|ชั้นหินฐาน|concept|cat-soil|bedrock|Distinct profile layer
+N|new:eluviation|3|eluviation|การซึมชะ|process|cat-soil|leaching;การชะล้าง|Horizon-forming process
+N|new:vertisols|3|Vertisols|เวอร์ทิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:aridisols|3|Aridisols|แอริดิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:ultisols|3|Ultisols|อัลทิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:mollisols|3|Mollisols|มอลลิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:alfisols|3|Alfisols|แอลฟิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:inceptisols|3|Inceptisols|อินเซปทิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:entisols|3|Entisols|เอนทิซอลส์|classification|cat-soil|-|Soil order subtype
+R|new:soil-horizon|part_of|new:soil-profile|8,9,10|S
+R|new:o-horizon|is_type_of|new:soil-horizon|10,11|S
+R|new:a-horizon|is_type_of|new:soil-horizon|10,12|S
+R|new:e-horizon|is_type_of|new:soil-horizon|10,13|S
+R|new:b-horizon|is_type_of|new:soil-horizon|10,15|S
+R|TGP-73cd6ab4fd|part_of|new:soil-profile|10,16|S
+R|new:r-horizon|part_of|new:soil-profile|10,17|S
+R|new:eluviation|occurs_in|new:e-horizon|13,14|S
+E|PHYS-02-p0039
+P|PHYS-02-p0040|body|76
+I|1|causal|107-109|new:soil-profile|controls on soil profile||Layers form from organic accumulation; profiles vary with organic type, climate-driven leaching and plant cover.
+I|2|distinction|109-110|new:soil-profile|forest versus grassland profiles||Dense forest land has B thicker than A; treeless or grassland has A thicker than B.
+I|3|fact|111-112|G000021|desert soil profile||Unforested areas such as deserts have very thick subsoil and no O layer.
+I|4|diagram|113-149|new:soil-profile|Figure 2.8 soil profiles by climate and forest type||Compares temperate deciduous, coniferous forest, grassland, tropical rain forest and desert soils.
+V|4|soil profiles by vegetation|Deciduous: forest litter, humus-mineral mix, silt loam, clay B. Coniferous: thick acidic debris, light acidic E, humus-iron-aluminum B. Grassland: thick alkaline humus-rich A, clay-calcium B. Rain forest: negligible litter, acidic light layer, iron-aluminum-clay B. Desert: thin humus-mineral A, thick dry B with clay, calcium carbonate, soluble salts.|new:soil-profile,TGP-73cd6ab4fd,G000021
+I|5|fact|151|TGP-0edb7a4dba|land share and usable soil||Source claims a quarter of Earth is land, but only 10% of the surface has usable soil.
+A|5|PHYS-02-p0040-c01
+I|6|fact|152-153|TGP-0edb7a4dba|types of land use||Land is used for housing, cities, parks, factories and agriculture; agriculture is the largest use.
+I|7|fact|153-155|TGP-0edb7a4dba|agricultural land share||About 50% of non-forest land is agricultural; grazing and cropping together cover 38% of land.
+I|8|fact|155-157|TGP-0edb7a4dba|projected agricultural expansion||By 2050 developing countries are projected to convert 120 million hectares to agriculture (WWF 2012).
+I|9|fact|157-158,161|TGP-0edb7a4dba|other land-use expansion||Land also serves industrial expansion and conversion of farmland to large estates, golf courses and parks.
+Q|1|Text says soil layers arise from organic matter accumulation, which omits other horizon-forming processes and parent material.
+Q|3|Text says desert soils lack an O layer and have very thick subsoil as an example of all unforested areas, while it also treats grassland as having thick topsoil.
+R|TGP-1dd34c02a3|modulates|new:soil-profile|1,2|S
+E|PHYS-02-p0040
+P|PHYS-02-p0041|body|77
+I|1|causal|162-165|new:soil-degradation|effects of clearing for agriculture||Clearing forest or cover alters runoff, cuts infiltration, dries land, increases gully and surface erosion, hampers plants.
+I|2|fact|166-167|new:soil-degradation|agriculture as cause of degradation||Over 50% of soil degradation comes from agriculture, mostly livestock grazing, over 30% of the total.
+I|3|fact|167-170|new:soil-degradation|non-agricultural causes of degradation||Non-agricultural clearing ranks next; industry under 1%; 30% from loss of otherwise unused forest (Ananda 2009).
+I|4|fact|170-174|TGP-1dd34c02a3|land change data 2001-2012||Figure 2.9 uses 2001-2012 FAO data under IGBP, showing land-use and cover change in million km2 per year.
+I|5|diagram|175-191|TGP-1dd34c02a3|Figure 2.9 land use, land cover and annual soil loss||Net area change, soil-loss change and transitions among forestland, semi-natural vegetation and cropland.
+V|5|land cover transitions and soil loss|Forestland -1.65 million km2, soil loss -0.02 Pg/yr; semi-natural +1.43 million km2, +0.20 Pg/yr; cropland +0.22 million km2, +0.69 Pg/yr. Flows (million km2): forest to semi-natural 2.17, reverse 0.56; forest to cropland 0.094, reverse 0.055; semi-natural to cropland 0.67, reverse 0.49.|TGP-1dd34c02a3,TGP-0edb7a4dba,new:soil-degradation
+Q|4|Text gives Figure 2.9 area changes in million km2 per year, but the figure labels areas in million km2 and only soil loss per year.
+Q|4|Text attributes the 2001-2012 land cover statistics to FAO under the IGBP programme, while the figure source is a Nature Communications article; the attribution looks doubtful.
+R|TGP-0edb7a4dba|contributes_to|new:soil-degradation|1,2|S
+E|PHYS-02-p0041
+P|PHYS-02-p0042|body|78
+I|1|map|194-201|new:soil-degradation|Figure 2.10 world soil degradation map||Areas and severity of soil degradation; Living Planet Report 2016, via J. Williams (2017).
+V|1|global soil degradation severity|Legend classes: very degraded soil, degraded soil, stable soil, without vegetation.|new:soil-degradation
+I|2|definition|203-204|new:soil-degradation|soil degradation|ความเสื่อมโทรมของทรัพยากรดิน|Decline in both quantity and quality of soil resources.
+X|2|(soil degradation)
+I|3|classification|204|new:soil-degradation|types of soil degradation|ประเภทความเสื่อมโทรมของดิน|Four types: erosion by water and wind, biological, physical and chemical degradation.
+I|4|process|204-206|new:soil-erosion|soil erosion|การกร่อนของดิน|Water and wind erosion is over 80% of degradation; water includes surface, gully and channel erosion.
+I|5|definition|206-207|new:biological-degradation|biological degradation|การลดปริมาณทางชีวภาพ|Reduction in organisms living on and in the soil.
+I|6|definition|207-208|new:physical-degradation|physical degradation|การลดลงทางกายภาพ|Change in physical structure, such as porosity or soil voids (labelled permeability).
+I|7|definition|208-210|new:chemical-degradation|chemical degradation|การลดลงทางเคมี|Toxic contamination or chemical composition change altering quality, such as acidification or salinization.
+X|7|การเป็นกรด (acidification) หรือดินมีความเค็ม (salinization)
+I|8|fact|210-211|new:soil-salinization|occurrence of saline soil||Saline soil is commonly found in coastal areas and hot arid areas.
+I|9|mechanism|211-212|new:soil-salinization|capillary rise of salt|การดึงความเค็มขึ้นสู่ผิวดิน|Salinity is drawn to the surface by capillary action of water in small pores.
+I|10|diagram|213-219|new:soil-degradation|causes and impacts of soil degradation||Causes: forest loss, livestock, contamination, construction, fragile geology. Impacts: organic matter loss, more runoff causing erosion or floods, biodiversity destruction, toxins in water, erosion and landslides.
+V|10|cause-impact summary|Five listed causes lead to five listed impacts of soil resource degradation.|new:soil-degradation,new:soil-erosion
+Q|6|Physical degradation example equates porosity or soil voids with the English term permeability, which is a different property.
+N|new:soil-degradation|2|soil degradation|ความเสื่อมโทรมของดิน|phenomenon|cat-soil|การเสื่อมคุณภาพของดิน|Central soil resource problem
+N|new:soil-erosion|2|soil erosion|การกร่อนของดิน|process|cat-soil|การชะล้างพังทลายของดิน|Dominant degradation process
+N|new:biological-degradation|3|biological degradation|การเสื่อมโทรมทางชีวภาพ|process|cat-soil|การลดปริมาณทางชีวภาพ|Degradation subtype
+N|new:physical-degradation|3|physical degradation|การเสื่อมโทรมทางกายภาพ|process|cat-soil|การลดลงทางกายภาพ|Degradation subtype
+N|new:chemical-degradation|3|chemical degradation|การเสื่อมโทรมทางเคมี|process|cat-soil|การลดลงทางเคมี|Degradation subtype
+N|new:soil-salinization|3|soil salinization|การเกิดดินเค็ม|process|cat-soil|ดินเค็ม;salinization|Distinct process with mechanism and setting
+R|new:soil-erosion|is_type_of|new:soil-degradation|3,4|S
+R|new:biological-degradation|is_type_of|new:soil-degradation|3,5|S
+R|new:physical-degradation|is_type_of|new:soil-degradation|3,6|S
+R|new:chemical-degradation|is_type_of|new:soil-degradation|3,7|S
+R|new:soil-salinization|is_type_of|new:chemical-degradation|7|S
+R|G000003|drives|new:soil-erosion|4|S
+E|PHYS-02-p0042
+P|PHYS-02-p0043|body|79
+I|1|causal|223-224|new:soil-degradation|cause of soil resource problems||Soil problems are erosion-driven degradation from incorrect land use; management means appropriate, sustainable land use.
+I|2|principle|224-228|new:land-use-planning|land-use planning by capability|การวางแผนการใช้ที่ดิน|Match use to land capability, economy, society and environment; maximize benefit per area, keep fertility.
+I|3|method|230-233|new:land-use-zoning|land-use study and zoning maps|การกำหนดเขตการใช้ที่ดิน|Map industrial, agricultural, urban and government zones to control use and prevent misuse.
+I|4|principle|234-236|new:soil-conservation|soil conservation and restoration|การอนุรักษ์และฟื้นฟูดิน|Conserve and restore, especially highlands and slopes, and keep farmland fertile by reducing surface erosion.
+I|5|classification|236|new:soil-conservation|soil conservation methods|วิธีการอนุรักษ์ดิน|Two groups: mechanical methods and vegetative methods.
+I|6|method|237-238|new:vegetative-conservation|vegetative conservation method|วิธีระบบพืช|Planting protects topsoil and quality; easy and cheap but slow; emphasizes keeping existing cover.
+I|7|method|239-241|new:vegetative-conservation|residue and tillage practices|การจัดการเศษพืชและการไถพรวน|Keep stubble, no burning or shifting cultivation; till across slope, not up-down, not often.
+I|8|method|241-242|new:vegetative-conservation|soil-improving planting|การปลูกพืชบำรุงดิน|Legume cover crops, contour planting, and manure, compost and green manure.
+I|9|limitation|242-244|new:vegetative-conservation|farming on steep slopes||Slopes over 35% should not be farmed; if necessary, build cross-slope terraces, channels, storage and ridges.
+I|10|method|245-247|new:mechanical-conservation|mechanical conservation method|วิธีทางกล|Barriers across slopes check runoff and soil collapse; immediate effect, costly, harmful if done wrongly.
+I|11|method|248-251|new:terracing|terracing|การสร้างคันดินกั้นน้ำ|Cross-slope banks or channels shorten rain-receiving slope length; most effective combined with contour planting.
+I|12|method|251-253|new:bench-terrace|bench terrace|คันดินขั้นบันได|Steps reduce slope length and gradient; mostly for slopes over 18% with soil at least 1 m deep.
+I|13|method|253-255|new:field-terrace|field terrace|คันดินกั้นน้ำ|Banks and channels at intervals across slope, graded for drainage or level for water storage.
+I|14|method|256-258|new:individual-basin|individual basin|การปรับพื้นที่เฉพาะหลุม|Levelling around planting holes; suits fruit and perennial trees; wider basins protect better.
+I|15|method|259-260|new:hillside-ditch|hillside ditch|คูรับน้ำรอบเขา|Cross-slope ditches at intervals draining to waterways or receiving areas such as pasture or dense cover.
+N|new:soil-conservation|2|soil conservation|การอนุรักษ์ดิน|process|cat-soil|การอนุรักษ์ดินและน้ำ|Central management concept
+N|new:land-use-planning|3|land-use planning|การวางแผนการใช้ที่ดิน|method|cat-development|-|Management technique linked to capability
+N|new:land-use-zoning|3|land-use zoning|การกำหนดเขตการใช้ที่ดิน|method|cat-development|-|Regulatory mapping technique
+N|new:vegetative-conservation|3|vegetative soil conservation|วิธีระบบพืช|technique|cat-soil|-|Major method group
+N|new:mechanical-conservation|3|mechanical soil conservation|วิธีทางกล|technique|cat-soil|-|Major method group
+N|new:terracing|3|terracing|การสร้างคันดินกั้นน้ำ|technique|cat-agriculture|-|Technique with subtypes
+N|new:bench-terrace|3|bench terrace|คันดินขั้นบันได|technique|cat-agriculture|-|Terrace subtype
+N|new:field-terrace|3|field terrace|คันดินกั้นน้ำ|technique|cat-agriculture|-|Terrace subtype
+N|new:individual-basin|3|individual basin|การปรับพื้นที่เฉพาะหลุม|technique|cat-agriculture|-|Distinct conservation structure
+N|new:hillside-ditch|3|hillside ditch|คูรับน้ำรอบเขา|technique|cat-agriculture|-|Distinct conservation structure
+R|new:vegetative-conservation|is_type_of|new:soil-conservation|5,6|S
+R|new:mechanical-conservation|is_type_of|new:soil-conservation|5,10|S
+R|new:terracing|is_type_of|new:mechanical-conservation|10,11|S
+R|new:bench-terrace|is_type_of|new:terracing|11,12|S
+R|new:field-terrace|is_type_of|new:terracing|11,13|S
+R|new:individual-basin|is_type_of|new:mechanical-conservation|10,14|S
+R|new:hillside-ditch|is_type_of|new:mechanical-conservation|10,15|S
+R|new:soil-erosion|contributes_to|new:soil-degradation|1|S
+E|PHYS-02-p0043
+P|PHYS-02-p0044|body|80
+I|1|method|264-265|new:diversion-bank|diversion|คันดินเบนน้ำ|Large bank diverting water above an area away from fields and homes, or into reservoirs.
+X|1|คันดินเบนน้ำ (diversion)
+I|2|method|266-268|new:check-dam|check dam|เขื่อนกั้นร่องน้ำ|Structures across eroding gullies slow water and prevent gully erosion; wood, logs, stone, soil or concrete.
+X|2|เขื่อนกั้นร่องน้ำ (check dam)
+I|3|method|269-271|new:grassed-waterway|waterway|ทางระบายน้ำ|Receives water from terraces, hillside ditches or reservoir spillways and guides it without erosion; new or natural channel.
+X|3|ทางระบายน้ำ (waterway)
+I|4|method|272-274|new:farm-pond|farm pond|บ่อน้ำในไร่นา|Holds runoff and washed sediment, limiting damage to cropland and water bodies; stores water for need.
+I|5|principle|275-277|new:soil-conservation|integrated soil and water conservation|การอนุรักษ์ดินและน้ำ|Joint management; linked resources mean systematic management directly affects soil, water and forests.
+I|6|concept|278-280|new:forest-resource|forest resource|ทรัพยากรป่าไม้|Natural resource with direct and indirect benefits: air regulation, headwaters, flora, wildlife, recreation.
+I|7|fact|280-281|new:forest-resource|global forest cover||Source states forests currently cover 30% of Earth's surface.
+I|8|causal|281-283|new:forest-resource|controls on forest variation||Forests differ with climate, soil, elevation and location; temperature falls farther from the equator.
+I|9|classification|283|new:forest-resource|forest types by latitude|ชนิดป่าไม้ตามละติจูด|Latitude divides world forests into three types.
+I|10|concept|284-286|new:tropical-forest|tropical forest|ป่าเขตร้อน|Near equator with steady sunlight, abundant rain and constantly high temperature 20-35 degrees Celsius.
+I|11|fact|286-287|new:tropical-forest|tropical forest biodiversity||Home to over 50% of organisms, highest plant diversity; Borneo has over 1,000 tree species per km2.
+I|12|classification|287-291|new:tropical-forest|tropical forest types by rainfall|ชนิดป่าเขตร้อนตามปริมาณฝน|Tropical rain forest, savanna, and grassland or bush savanna.
+I|13|fact|292-294|new:tropical-forest|tropical forest distribution||Southeast and South Asia, Amazon, Congo, Philippines, northern Australia, West Indies, Madagascar; 7% of Earth's surface.
+A|13|PHYS-02-p0044-c01
+I|14|concept|295-297|new:temperate-forest|temperate forest|ป่าเขตอบอุ่น|Forests at about 23-58 degrees north and south, split in two by climate and vegetation.
+I|15|concept|297-299|new:subtropical-zone|subtropical zone|เขตกึ่งศูนย์สูตร|Lower temperate zone with Mediterranean climate: warm, less rain, distinct seasons, mostly coastal.
+I|16|concept|299-301|new:temperate-forest|mid-latitude temperate zone|เขตอบอุ่นตอนบน|Warm to cold climate; forests shed leaves as mixed deciduous forest.
+I|17|classification|301,304-306|new:temperate-forest|temperate forest types|ประเภทป่าเขตอบอุ่น|Temperate deciduous or mixed, temperate coniferous, and Mediterranean forest.
+Q|7|Forest cover is given as 30% of Earth's surface; that share corresponds to land area, not the whole surface.
+Q|12|Grassland or bush savanna is listed as a type of tropical forest.
+Q|15|Subtropical-zone forests are described as having a Mediterranean climate, which applies only to part of the subtropics.
+N|new:diversion-bank|3|diversion bank|คันดินเบนน้ำ|technique|cat-agriculture|diversion|Distinct conservation structure
+N|new:check-dam|3|check dam|เขื่อนกั้นร่องน้ำ|technique|cat-hydro|-|Gully control structure
+N|new:grassed-waterway|3|waterway (conservation)|ทางระบายน้ำ|technique|cat-agriculture|waterway|Runoff conveyance structure
+N|new:farm-pond|3|farm pond|บ่อน้ำในไร่นา|technique|cat-agriculture|-|Runoff and sediment storage
+N|new:forest-resource|2|forest resource|ทรัพยากรป่าไม้|entity|cat-bio|ป่าไม้|Core natural resource
+N|new:tropical-forest|2|tropical forest|ป่าเขตร้อน|environment|cat-bio|-|Major forest type
+N|new:temperate-forest|2|temperate forest|ป่าเขตอบอุ่น|environment|cat-bio|-|Major forest type
+N|new:subtropical-zone|3|subtropical zone|เขตกึ่งศูนย์สูตร|region|cat-climate|-|Latitudinal climate zone
+R|new:diversion-bank|is_type_of|new:mechanical-conservation|1|I
+R|new:check-dam|is_type_of|new:mechanical-conservation|2|I
+R|new:grassed-waterway|is_type_of|new:mechanical-conservation|3|I
+R|new:farm-pond|is_type_of|new:mechanical-conservation|4|I
+R|new:tropical-forest|is_type_of|new:forest-resource|9,10|S
+R|new:temperate-forest|is_type_of|new:forest-resource|9,14|S
+R|new:subtropical-zone|part_of|new:temperate-forest|14,15|I
+E|PHYS-02-p0044

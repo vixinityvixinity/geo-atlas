@@ -1,0 +1,95 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-0edb7a4dba Land use / การใช้ที่ดิน
+TGP-d887a90b9e Clay / ดินเหนียว
+TGP-3e31db5fab Soil / ดิน
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-8fd7621732 precipitation / หยาดน้ำฟ้า
+G000003 Wind / ลม
+TGP-73cd6ab4fd Soil parent material / วัตถุต้นกำเนิดดิน
+TGP-e6a17088ab Taiga / ป่าสนไทกา
+TGP-1dd34c02a3 Land cover / สิ่งปกคลุมดิน
+TGP-d8ca561fda environment / สิ่งแวดล้อม
+G000021 Desert / ทะเลทราย
+TGP-07594f68b0 Soil texture / เนื้อดิน
+TGP-41240b5384 fruit crop / ไม้ผล
+G000022 Sand / ทราย
+
+=== TARGETED RETRY
+Return ONLY corrected records, inside P|page|kind|printed ... E|page blocks. A corrected record keeps its n.
+To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.
+A relation rejected only because its evidence item was bad must be repeated once the item is fixed.
+Concepts you already declared (reuse as new:key):
+N|new:soil-profile|2|soil profile|หน้าตัดดิน|concept|cat-soil|-|Vertical section framework for horizons
+N|new:soil-horizon|2|soil horizon|ชั้นดิน|concept|cat-soil|-|Basic structural unit of soil
+N|new:o-horizon|3|O horizon|ชั้นอินทรีย์|concept|cat-soil|organic layer|Distinct master horizon
+N|new:a-horizon|3|A horizon|ชั้นดินบน|concept|cat-soil|topsoil|Distinct master horizon
+N|new:e-horizon|3|E horizon|ชั้นชะล้าง|concept|cat-soil|subsurface layer|Distinct master horizon
+N|new:b-horizon|3|B horizon|ชั้นดินล่าง|concept|cat-soil|subsoil;ชั้นสะสม|Distinct master horizon
+N|new:r-horizon|3|R horizon|ชั้นหินฐาน|concept|cat-soil|bedrock|Distinct profile layer
+N|new:eluviation|3|eluviation|การซึมชะ|process|cat-soil|leaching;การชะล้าง|Horizon-forming process
+N|new:vertisols|3|Vertisols|เวอร์ทิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:aridisols|3|Aridisols|แอริดิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:ultisols|3|Ultisols|อัลทิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:mollisols|3|Mollisols|มอลลิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:alfisols|3|Alfisols|แอลฟิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:inceptisols|3|Inceptisols|อินเซปทิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:entisols|3|Entisols|เอนทิซอลส์|classification|cat-soil|-|Soil order subtype
+N|new:soil-degradation|2|soil degradation|ความเสื่อมโทรมของดิน|phenomenon|cat-soil|การเสื่อมคุณภาพของดิน|Central soil resource problem
+N|new:soil-erosion|2|soil erosion|การกร่อนของดิน|process|cat-soil|การชะล้างพังทลายของดิน|Dominant degradation process
+N|new:biological-degradation|3|biological degradation|การเสื่อมโทรมทางชีวภาพ|process|cat-soil|การลดปริมาณทางชีวภาพ|Degradation subtype
+N|new:physical-degradation|3|physical degradation|การเสื่อมโทรมทางกายภาพ|process|cat-soil|การลดลงทางกายภาพ|Degradation subtype
+N|new:chemical-degradation|3|chemical degradation|การเสื่อมโทรมทางเคมี|process|cat-soil|การลดลงทางเคมี|Degradation subtype
+N|new:soil-salinization|3|soil salinization|การเกิดดินเค็ม|process|cat-soil|ดินเค็ม;salinization|Distinct process with mechanism and setting
+N|new:soil-conservation|2|soil conservation|การอนุรักษ์ดิน|process|cat-soil|การอนุรักษ์ดินและน้ำ|Central management concept
+N|new:land-use-planning|3|land-use planning|การวางแผนการใช้ที่ดิน|method|cat-development|-|Management technique linked to capability
+N|new:land-use-zoning|3|land-use zoning|การกำหนดเขตการใช้ที่ดิน|method|cat-development|-|Regulatory mapping technique
+N|new:vegetative-conservation|3|vegetative soil conservation|วิธีระบบพืช|technique|cat-soil|-|Major method group
+N|new:mechanical-conservation|3|mechanical soil conservation|วิธีทางกล|technique|cat-soil|-|Major method group
+N|new:terracing|3|terracing|การสร้างคันดินกั้นน้ำ|technique|cat-agriculture|-|Technique with subtypes
+N|new:bench-terrace|3|bench terrace|คันดินขั้นบันได|technique|cat-agriculture|-|Terrace subtype
+N|new:field-terrace|3|field terrace|คันดินกั้นน้ำ|technique|cat-agriculture|-|Terrace subtype
+N|new:individual-basin|3|individual basin|การปรับพื้นที่เฉพาะหลุม|technique|cat-agriculture|-|Distinct conservation structure
+N|new:hillside-ditch|3|hillside ditch|คูรับน้ำรอบเขา|technique|cat-agriculture|-|Distinct conservation structure
+N|new:diversion-bank|3|diversion bank|คันดินเบนน้ำ|technique|cat-agriculture|diversion|Distinct conservation structure
+N|new:check-dam|3|check dam|เขื่อนกั้นร่องน้ำ|technique|cat-hydro|-|Gully control structure
+N|new:grassed-waterway|3|waterway (conservation)|ทางระบายน้ำ|technique|cat-agriculture|waterway|Runoff conveyance structure
+N|new:farm-pond|3|farm pond|บ่อน้ำในไร่นา|technique|cat-agriculture|-|Runoff and sediment storage
+N|new:forest-resource|2|forest resource|ทรัพยากรป่าไม้|entity|cat-bio|ป่าไม้|Core natural resource
+N|new:tropical-forest|2|tropical forest|ป่าเขตร้อน|environment|cat-bio|-|Major forest type
+N|new:temperate-forest|2|temperate forest|ป่าเขตอบอุ่น|environment|cat-bio|-|Major forest type
+N|new:subtropical-zone|3|subtropical zone|เขตกึ่งศูนย์สูตร|region|cat-climate|-|Latitudinal climate zone

@@ -1,0 +1,46 @@
+{
+ "batch": "r1-smoke",
+ "pass": true,
+ "thresholds": {
+  "high_error_share": 0.05,
+  "high_misses": 1,
+  "sample_share": 0.1
+ },
+ "checks": {
+  "idempotent_rebuild": {
+   "pass": true,
+   "changed": []
+  },
+  "validator": {
+   "pass": true,
+   "errors": [],
+   "warnings": []
+  },
+  "interrupt_resume": {
+   "pass": true,
+   "first_pass_unchanged": true,
+   "resume_written": true,
+   "pages_complete_at_interruption": [
+    "HUM-03-p0005",
+    "HUM-03-p0006",
+    "HUM-03-p0007"
+   ],
+   "pages_resumed": [
+    "HUM-03-p0008",
+    "HUM-03-p0009",
+    "HUM-03-p0010"
+   ]
+  },
+  "quality_review": {
+   "pass": true,
+   "reviewed": 20,
+   "unjudged": [],
+   "errors": 10,
+   "high_errors": 0,
+   "high_error_share": 0.0,
+   "misses": 2,
+   "high_misses": 0,
+   "malformed": []
+  }
+ }
+}

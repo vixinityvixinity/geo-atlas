@@ -1,0 +1,77 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE HUM-02-p0017 | image: OUT\work\images\HUM-02-p0017.jpg
+- fact: Caucasoid, descended from Spanish and Portuguese migrants settling since the 13th century (source claim).
+- distinction: Europeans settle valley plains or coastal plains; towns resemble those in Spain.
+*1 illustration: (a) European in Latin American culture area; (b) city of Cuzco, Peru. || wording: ภาพที่2.41 (a) ชาวยุโรปในเขตวัฒนธรรมลาตินอเมริกา (0) เมืองกุสโก (Cuzco) ประเทศเปรู ที่มา: (a) Hobbs (2009: 538); (b) de Blij and Murphy (2003: 343)
+   visual: {"subject": "Figure 2.41 photos of a European woman and Cuzco city", "purpose": "Spanish-style urban landscape and European-descended population in Latin America", "concepts": ["TGP-185c4ab128"]}
+*2 fact: Negroid Africans (Figure 2.42) brought from Africa as labour for Spanish mines and large plantations. || wording: 7.33 ชาวแอฟริกัน เชื่อชาตินีกรอยด์ (ภาพที 2.42)ที่ถูกนำ มาจากทวีปแอฟริกาเพื่อเป็นแรงงานในเหมืองแร่และไร่การค้าขนาดใหญ่ (plantation) ของชาวสเปน ภาพที่ 2.42 ชาวแอฟริกัน ที่มา: Hobbs (2009: 538)
+- classification: Source lists three mixed groups: Mestizo, Mulatto and Cafuso.
+- definition: Mix of native Indians and newly settled European migrants; the most numerous group.
+- definition: Mixed group of Europeans and Africans.
+- definition: Mix of native Indians and Africans; the least numerous group.
+*3 illustration: Photos of (a) a Mestizo and (b) a Mulatto. || wording: ภาพที่2.43 (a) เมสติโซ (b) มูแลตโต ที่มา: Hobbs (2009: 538)
+   visual: {"subject": "Figure 2.43 portrait photos", "purpose": "Source's examples of Mestizo and Mulatto people", "concepts": ["TGP-4b71e62372"]}
+*4 concept: Overall traits: mixed population, Catholicism, Spanish-style town plans and architecture, music and dance. || wording: ล ั กษณะวัฒนธรรมโด ยรวมขอ ง เขตลา ต ินอเม ริ กัน คือ ป ระชากร เช ื้อชา ติผสม ใช้ ภาษา ส เปน และภาษา โปรตุเกสซึ่งเป็นกลุ่มภาษาละตินในตระกูลภาษาอินโด-ยูโรเปียน นับถือศาสนาคริสต์นิกายโรมันคาทอลิก ลักษณะ ผังเมืองและสถาปัตยกรรมแบบสเปน ประชากรที่มีเชื้อชาติผสมจำนวนมาก รวมทั้งศิลปะด้านดนตรีและการเต้นรำ ดังภาพที่ 2.44
+*5 classification: Spanish and Portuguese are Latin-group languages within the Indo-European family. || wording: ล ั กษณะวัฒนธรรมโด ยรวมขอ ง เขตลา ต ินอเม ริ กัน คือ ป ระชากร เช ื้อชา ติผสม ใช้ ภาษา ส เปน และภาษา โปรตุเกสซึ่งเป็นกลุ่มภาษาละตินในตระกูลภาษาอินโด-ยูโรเปียน นับถือศาสนาคริสต์นิกายโรมันคาทอลิก ลักษณะ
+=== PAGE HUM-02-p0018 | image: OUT\work\images\HUM-02-p0018.jpg
+*6 illustration: Dancing in the Mardi Gras festival parade, Rio de Janeiro, Brazil. || wording: เทศกาลมาร์ดิกราส์ (Mardi Gras)
+   visual: {"subject": "Figure 2.44 carnival parade photo", "purpose": "Dance and festival as Latin American cultural expression", "concepts": ["TGP-185c4ab128"]}
+- concept: Culture area made up of Canada and the United States.
+*7 causal: Found as Europe's population expanded; few, less-developed natives were overwhelmed, so culture resembles European. || wording: ประเทศแคนาดาและสหรัฐอเมริกา บริเวณนี้พบในขณะที่ประชากรในทวีปยุโรปกำลังขยายตัว จึงเป็นแหล่งตั้งถิ่นฐาน ะ.อู ใหม่ของชาวยุโรป ชาวพ ื้นเมืองในแองโกลอเม ริกา เป็นอินเดียนหลา ยเผ่า แต ่ มีจำนวนน้อ ยและคว ามเป ็นอยู่ล้าหลัง จึงถูกอิทธิพลของชาวยุโรปที่อพยพเข้ามาใหม่ครอบงำทั้งหมด วัฒนธรรมเขตแองโกลอเมริกันจึงคล้ายกับวัฒนธรรม ยุโรป ประชากรของเขตวัฒนธรรมแองโกลอเมริกันมีหลายเชื้อชาติ แบ่งเป็น 4 กลุ่ม ได้แก่
+- classification: Population has many races; source says divided into 4 groups.
+- fact: Mongoloid original population; migrated from Asia across Bering Strait about 12,500 years ago (source claim).
+*8 fact: Groups include Mohawk, Peubo, Navajo, Apache; mostly in northwestern Canada, Colorado, New Mexico, Arizona, South Dakota, Utah. || wording: มาจากทวีปเอเชียข้ามช่องแคบเบริงเข้ามาในเขตแองโกลอเมริกาเมื่อประมาณ 12,500 ปีก่อน อเมริกันอินเดียนมี หลายกลุ่ม wu โมฮอว์ค พิวโบ (Peubo) นาวาโฮ อาปาเซ (Apache) และอื่น ๆ ดังภาพที่2.45ส่วนใหญ่ตั้งถิ่นฐาน ในดินแดนตะวันตกเฉียงเหนือของประเทศแคนาดา และรัฐที่อยู่ตอนกลางทางตะวันตกของสหรัฐอเมริกา ได้แก่ รัฐโคโลราโด นิวเม็กซิโก แอริโซนา เซาท์ดาโกตา และยูทาห์
+*9 illustration: (a) American Indians in South Dakota; (b) Navajo in Arizona. || wording: ภาพที่ 2.45อเมริกันอินเดียนในสหรัฐอเมริกา (a) อเมริกันอินเดียนในรัฐเซาท์ดาโคตา (b) อเมริกันอินเดียนเผ่านาวาโฮ ในรัฐแอริโซนา ทีมา: (a) Hobbs and Salter (2006: 612); (b) Forbes et al. (1999: 386)
+   visual: {"subject": "Figure 2.45 photos of American Indians", "purpose": "Examples of Indigenous peoples in the United States", "concepts": ["TGP-ecf5ce23e4"]}
+*10 process: Caucasoid Europeans; first arrivals settled eastern coastal plains in ethnic clusters, forming 4 culture hearths. || wording: 7.4.2 ชาวยุโรป เชื่อชาติค อเคซอยด์ อ พยพมาจากป ร ะ เทศต ่าง ๆ ใน ทวีปยุโรปเข้าไปตั้งถิน ฐานในแองโกล อเมริกา ชาวยุโรปที่อพยพเข้ามารุ่นแรกมาจากหลายส่วนของทวีปยุโรปเมื่อเข้ามาตั้งถิ่นฐานอยู่ในเขตที่ราบชายฝั่ง ทางตะวันออกของทวีปอเมริกาเหนือ แต่ละเชื้อชาติจะอยู่รวมกันเป็นกลุ่มมีศูนย์กลางวัฒนธรรม 4 แห่ง คือ ซ
+=== PAGE HUM-02-p0019 | image: OUT\work\images\HUM-02-p0019.jpg
+- example: St. Lawrence valley, Quebec, centre of French culture; settlers still use French.
+- fact: Source claims Quebec City uses English and French officially and publicly, in media, signs and bus stops.
+*11 illustration: Stop sign reading ARRET and STOP as example of two languages in Quebec City. || wording: ARRET STOP ภาพที่ 2.46ตัวอย่างการใช้ 2 ภาษาในเมืองควิเบก ประเทศแคนาดา ที่มา: Hobbs and Salter (2006: 633)
+   visual: {"subject": "Figure 2.46 bilingual stop sign photo", "purpose": "Language visible in the cultural landscape", "concepts": ["TGP-ecf5ce23e4"]}
+- example: Northeastern US centre of English culture: English language, village form, government and education systems.
+*12 concept: Mid-Atlantic coast: small Dutch, English, German, Swedish, Russian groups, none dominant, blended into new culture. || wording: ค. บริเวณชายฝั่งมหาสมุทรแอตแลนติกตอนกลาง ในเขตนี้มีผู้อพยพเข้ามาตั้งถิ่นฐานหลายกลุ่ม อูสบ ซ ญ ะอี เป็นกลุ่มเล็ก ๆ มีทั้งชาวดัตซ์ อังกฤษ เยอรมัน สวีเดน รัสเชีย ไม่มีกลุ่มใดที่มีอิทธิพลทางวัฒนธรรม แต่เป็นวัฒนธรรม ของหลายชาติผสมผสานเข้าด้วยกันจนเป็นลักษณะวัฒนธรรมอีกรูปแบบหนึ่ง เรียกว่าวัฒนธรรมอเมริกันสายหลัก (mainstream American culture)
+- example: Spanish influence from Latin America: Spanish language, Catholicism, architecture; French influence around Mississippi mouth.
+- definition: Negroid; ancestors brought as cotton-field labour in southern US; descendants after abolition became Americans.
+- definition: Spanish-speaking migrants from Mexico, Cuba, Puerto Rico, South America; Mexicans largest, then Puerto Ricans, Cubans.
+- fact: Where many Hispanics live, such as California, Spanish is influential alongside English.
+=== PAGE HUM-02-p0020 | image: OUT\work\images\HUM-02-p0020.jpg
+- fact: Mongoloid; source claims Chinese, Korean, Japanese, Indians mostly high-status; Filipinos, Vietnamese, Lao, Cambodians mostly wage labour.
+*13 illustration: Hispanic community in California; Chinese shop in Canada. || wording: PLACE dU QUARTIER CHINOIS LA PRIMES FINE JEWELRN ภาพที่2.47 ชุมชนอเมริกันเชื้อสายสเปน ภาพที่ 2.48 ร้านค้าของชาวจีนในประเทศแคนาดา ในรัฐแคลิฟอร์เนีย ที่มา:Hobbs and Salter (2006: 340) ที่มา: Rubinstein (1989: 119)
+   visual: {"subject": "Photos of Hispanic neighbourhood and Chinese-quarter storefront", "purpose": "Ethnic communities shown through signs and languages in the landscape", "concepts": ["TGP-ecf5ce23e4"]}
+*14 causal: Rapid development, especially US, from mostly European migrants from a developed region plus abundant resources. || wording: เขตแองโกลอเมริกามีการพัฒนาอย่างรวดเร็วโดยเฉพาะสหรัฐอเมริกา เนื่องจากประชากรส่วนใหญ่ อพยพย้ายถิ่นมาจากทวีปยุโรปซึ่งเป็นภูมิภาคที่มีการพัฒนาแล้วในทุก ๆ ด้าน ประกอบกับมีทรัพยากรอุดมสมบูรณ์ จึงสามารถพัฒนาได้อย่างรวดเร็ว วัฒนธรรมแองโกลอเมริกันที่แพร่กระจายและมีอิทธิพลต่อดินแดนอื่น ได้แก่
+- process: American English, science and technology spread and influence other lands.
+- concept: Much of Anglo-American culture is popular culture: songs, films, music, sport, food, dress.
+*15 concept: Southwest Asia except Israel; source calls it birthplace of Judaism, Christianity and Islam. || wording: 7.5 เขตวัฒนธรรมอิสลาม (Islamic culture area) คือ บริเวณเอเชียตะวันตกเฉียงใต้ยกเว้นประเทศ อิสราเอล เป็นแหล่งกำเนิดของศาสนา 3 ศาสนา คือ ศาสนายูดาห์ ศาสนาคริสต์ และศาสนาอิสลาม
+*16 fact: Turanian-group Caucasoid population, Arabic language and Islam. || wording: ลักษณะเด่นของเขตวัฒนธรรมอิสลาม ได้แก่ ประชากรเชื้อชาติคอเคซอยด์กลุ่มตูเรเนียน ภาษาอาหรับ และศาสนาอิสลาม ศาสนาอิสลามมีอิทธิพลต่อวิถีชีวิตของประชากรส่วนใหญ่ในภูมิภาคเอเชียตะวันตกเฉียงใต้ มีการ
+- causal: Islam shapes most people's lives, strict observance in dress and worship, and architecture and art, especially religious buildings.
+- process: Arabic used; culture spread to North Africa, southern Europe, South and Southeast Asia, Xinjiang.
+- distinction: Far from the core, rules relax: headscarf without face cover, smaller mosques, art blended with local art.
+=== PAGE HUM-02-p0021 | image: OUT\work\images\HUM-02-p0021.jpg
+*17 illustration: (a) women's dress, Iran; (b) Shia Muslims' dress, Saudi Arabia; (c) art, Iran; (d) art, Samarkand, Uzbekistan. || wording: ภาพที่ 2.49 การแต่งกายของชาวมุสลิมและศิลปะอิสลามในเขตวัฒนธรรมอิสลาม (a) การแต่งกายของสตรีมุสลิมในประเทศอิหร่าน (b) การแต่งกายของชาวมุสลิมชีอะฮ์ในประเทศซาอุดีอาระเบีย (๐ ศิลปะอิสลามในประเทศอิหร่าน (d) ศิลปะอิสลามในเมืองซามาร์คันต์ (Samarkand) ประเทศอุชเบกิสถาน ที่มา: (a) Fellmann et al. (1994: 223); (b) Hobbs and Salter (2006: 252); (c) Forbes et al. (1999: 183); (d) Hobbs (2009: 203)
+   visual: {"subject": "Figure 2.49 four photos of dress and Islamic art", "purpose": "Dress and religious architecture as markers of the Islamic culture area", "concepts": ["TGP-6324b01f87"]}
+*18 example: Using photo of Thebes, Egypt: identify language and family, children's religion, and culture area. || wording: ชวนคิดชวนทำ ภาพเมืองทีบส์ (Thebes) เมืองโบราณในประเทศอียิปต์ ให้ใช้ ข้อมูลจากภาพตอบคำถามต่อไปนี่ 25. ภาษาที่ปรากฏในภาพคือภาษาอะไรและอยู่ในตระกูลภาษาใด 26. เด็กในภาพนับถือศาสนาใด 27. ภูมิทัศน์วัฒนธรรมในภาพอยู่ในเขตวัฒนธรรมใด ที่มา: Rubenstein (1989: 141)
+- concept: South Asia: India, Pakistan, Nepal, Bhutan, Sri Lanka, Maldives; core in northern India.
+- fact: Birthplace of Hinduism, Buddhism and Sikhism.
+- fact: Source claims Caucasoid in north India and Pakistan, Negroid on southern Deccan, natives in Sri Lanka, Maldives, Mongoloid in Nepal, Bhutan.
+=== PAGE HUM-02-p0022 | image: OUT\work\images\HUM-02-p0022.jpg
+- classification: Indo-European (Hindi, Bengali, Assamese), Dravidian (Telugu, Tamil), Sino-Tibetan (source gives Nepali, Dzongkha of Bhutan).
+*19 fact: Core country India keeps traditional beliefs, dress and arts despite over 100 years as British colony. || wording: ประเทศอินเดียซึ่งเป็นศูนย์กลางของวัฒนธรรมอินเดียเป็นบริเวณที่ยังคงรักษาวัฒนธรรมตั้งเดิมอย่าง เหนียวแน ่น ทั้งด้านคว ามเชื่อ การแต่ ง กายและศิลปะต่าง ๆ ทั้งที่เป็นอาณาน ิคมของประเทศอัง กฤษกว่า 100 ปี ขาวอินเดียส่วนใหญ่ยังนับถือศาสนาฮินดู ผู้ผู้หญิงแต่งกายด้วยชุดส่าหรี (sari) ผู้ชายใส่เสื้อตัวยาว สีสขาว (white tunic)
+- fact: Most Indians remain Hindu; women wear sari, men long white tunic.
+*20 concept: Hindu rules on caste, a social division; source says abolished at independence but still influential, especially remote rural areas. || wording: ดังภาพที่ 2.50 ศาสนาฮินดูมีข้อบังคับเกี่ยวกับระบบวรรณะ เป็นการแบ่งแยกทางสังคม เมื่อเป็นเอกราช ประเทศ ee อินเดียจึงยกเลิกระบบวรรณะ แต่ในทางปฏิบัติระะบบวรรณะยังคงมีอิทธิพลในสังคมของอินเดียจนถึงปัจจุบํบัน โดย เฉพาะในสังคมชนบทที่อยู่ท่างไกล นอกจากระบบวรรณะแล้วผู้ที่นับถือศาสนาฮินดูยังนับถือโคเป็นสัตว์ศักดิ์สิทธิ์
+- fact: Hindus revere cattle as sacred, do not kill them for food; cattle are part of Hindu society.
+*21 illustration: (a) Indian women's sari; (b) Indian men in long white tunics. || wording: ภาพที่ 2.50 การแต่งกายในเขตวัฒนธรรมอินเดีย(a) ชุดส่าหรีของผู้หญิงอินเดีย (b) ผู้ชายอินเดียใส่เสื้อตัวยาวสีขาว ที่มา: (a) Swanson (1987: 432); (b) de Blij and Muller (1986: 159)
+   visual: {"subject": "Figure 2.50 dress photos", "purpose": "Traditional clothing of the Indic culture area", "concepts": ["TGP-8db0b4f53f"]}
+*22 illustration: Street in Mumbai, India, illustrating cattle within Hindu society. || wording: ภาพที่2.51 ถนนเมืองมุมไบประเทศอินเดีย ที่มา: Hobbs (2009: 13, 294)
+   visual: {"subject": "Figure 2.51 photos of cattle on city streets", "purpose": "Sacred cattle share urban space with people", "concepts": ["TGP-8db0b4f53f"]}
+- process: Religion is the main influence abroad; Buddhism spread to northeastern China, South Korea, Japan and Southeast Asia.
+- distinction: Where Hinduism spread to other regions, the caste system was not involved.
