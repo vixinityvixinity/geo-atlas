@@ -1,0 +1,397 @@
+{
+  "schema_version": 1,
+  "handoff_date": "2026-12-05",
+  "controller_directive": "https://github.com/vixinityvixinity/geo-atlas/issues/3#issuecomment-7429823108",
+  "active_content_integration": {
+    "snapshot_version": "v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+    "pointer": {
+      "path": "08_Tools/atlas-snapshots/CURRENT.json",
+      "file_sha256": "ecfc37c6be1638d35c12cccd52ee2d8815a6a82bfcb29f9937b813d4e13ccc38"
+    },
+    "snapshot_directory": "08_Tools/atlas-snapshots/v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+    "manifest": {
+      "path": "08_Tools/atlas-snapshots/v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64/manifest.json",
+      "file_sha256": "1cb7a2b914aa219ceff71e163429c1e30900bb08f9cbe81dc153647331562b18"
+    },
+    "snapshot_file_sha256": {
+      "assets.json": "3381bc73820c44da6e3b14ac7625085d801525f6a2a4ffc8c60cf0d181dbe176",
+      "categories.json": "29690bef242ed3e7abce3e21138894e16336505b39b8773f5af02a6e20226b5d",
+      "claims.json": "715a3f3dc1d3626abbeecc3791dcc9b6563dd906b4b12a7a01d5ed6aa5abf1c1",
+      "clusters.json": "831786b32c455aa6ae57f0b85d907cb9945903b680aef8f0f669eee15fcf1aab",
+      "concepts.json": "b93ffa2d90acb35905c439c82c20fcf947c8acabf9c285e47e3fa550295adc36",
+      "coverage.json": "a31cd3400522fb322f3765b76181a2cefcfda744a26b54cd59c163e757bcc53b",
+      "deferred_relationships.json": "70448ffb9cf06f6adf0e67146958754e5f50643c34a4a4f8e3720c6c6e2e5ed1",
+      "id_aliases.json": "105c319ae16d1a4f0e83b3a160140fafa42b2405c3b76171012be9d8570b0a85",
+      "layout.json": "f98cb826fb6198b4843c6f2fdaa798f8cb2e67584241bc1861de5e4ccc2b777f",
+      "memberships.json": "f6cf4811cc95c875276788887f74431cd7503ffdade21e8440bab5f947c176b9",
+      "navigation.json": "35f4c5e30c5987d08b8761aeef77a5207dae006a7c872f181388820bab9bfaa0",
+      "relationships.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "scientific_findings.json": "7aabb6bbed39c268ec5e7dbf4bf2f9aa044e69209b218765ec97087c20b4573c",
+      "sources.json": "db3356cc65923afc178da72336115a683c5e2c5b52547e2fa51314eb008ba960",
+      "spatial_memberships.json": "cc6ce5846f15bc60c6e57d91022274674c5a50d5427823bd1a1c66cac01f8061",
+      "vocabulary.json": "150823155a1b891cd311e4d785ba9177c528ccdbbe9014323adc3a75eaf14f8d",
+      "manifest.json": "1cb7a2b914aa219ceff71e163429c1e30900bb08f9cbe81dc153647331562b18"
+    },
+    "counts": {
+      "claims_from_audit": 22,
+      "scientific_findings_from_audit": 144,
+      "hash_chain_entries": 166,
+      "quarantined": 15,
+      "quarantined_present": 0
+    },
+    "core_baseline": [
+      {
+        "path": "03_Atlas_Core/data/manifest.json",
+        "file_sha256": "db838fdff4401d3de8a411c0d9bb8d2ec7653d2dfab55f1a279a8696488c5827"
+      },
+      {
+        "path": "03_Atlas_Core/data/concepts.json",
+        "file_sha256": "205838a4e371c167c5a5fd4b75ae6dfbfb20b6e2d0d3f40ff9b5c942e75773ab"
+      },
+      {
+        "path": "03_Atlas_Core/data/id_aliases.json",
+        "file_sha256": "da23684e6e9a2fdf8b1536f813e6086f31f0e4d4913f0b8d0ee27d6e4460ed70"
+      },
+      {
+        "path": "03_Atlas_Core/data/categories.json",
+        "file_sha256": "7c5b4456edfda1fa6df4f02c2e36122c290774e756a79c63180aed9b684b5636"
+      },
+      {
+        "path": "03_Atlas_Core/data/vocabulary.json",
+        "file_sha256": "ddc7eb7a93028cd034335604acf24202de95fe8801d5fcdc20fbdd4adcb16355"
+      },
+      {
+        "path": "03_Atlas_Core/data/relationships.json",
+        "file_sha256": "14fd9f01c6c5b0c16978f3835527ade51a257b434875265cc837c9b069b82994"
+      },
+      {
+        "path": "03_Atlas_Core/data/claims.json",
+        "file_sha256": "34c78b535cd8e15b2731833c761342f3f9eea660f5a25cf8f31dc48060c786bf"
+      }
+    ],
+    "provenance_inputs": [
+      {
+        "path": "08_Tools/factual-audit-claude-qc-eligible-claims.json",
+        "file_sha256": "61eb604de26ff1829106a60d870bc779f8af1a54668c99cbcf65c94cfc223f39"
+      },
+      {
+        "path": "08_Tools/factual-audit-claude-qc-eligible-verifications.json",
+        "file_sha256": "e4fbc77cf2d51c54c060aae65f2020ab88aae36e63151cf317f35459a5856e35"
+      },
+      {
+        "path": "08_Tools/factual-audit-claude-qc-eligible-verdicts.json",
+        "file_sha256": "b8475bad12cea14c351ed48fd574f5266b1426b916356736edb7aca6a7730d5e"
+      },
+      {
+        "path": "08_Tools/factual-audit-claude-qc-hash-chain.json",
+        "file_sha256": "0e92a2c6cb2ff40e9474e71bdf4bfbd6996c7def903f49c29a964a1d0d3e3a00"
+      },
+      {
+        "path": "08_Tools/factual-audit-claude-qc-report.json",
+        "file_sha256": "97d843cd77310da0e19c83efc8474b3afa38f36524f84b38c9fd74bc6a7d7b8f"
+      }
+    ],
+    "merge_policy": "Add supported claims and scientific findings by stable ID with collision checks. Preserve all baseline Core relationships and legacy claims, merge deferred pairs without duplication, and carry the website integration asset registry forward. Keep findings and original textbook wording separately linked by claim ID and hash. Scheduled Content Integration owns the candidate and publication controls."
+  },
+  "quarantine": {
+    "list": {
+      "path": "08_Tools/factual-audit-claude-qc-quarantine.json",
+      "file_sha256": "146cc8688d20788aa7e963dff33e9ad893bc21cfa2c7e8ac14a5b1dce9bcff52"
+    },
+    "count": 15,
+    "mapping_status": "editorial_proposal_pending_Core_allocation_and_individual_clearance",
+    "mapping_inputs": [
+      {
+        "path": "08_Tools/factual-audit-2026-12-02.review.json",
+        "file_sha256": "6fae48f759a33b322e12541523e86c95c0537313fb1e2c2512cc0e4b6b5104a6"
+      },
+      {
+        "path": "08_Tools/factual-audit-supported-2026-12-02.scan-checked.json",
+        "file_sha256": "7df198410fcd749f50be58a13e48e273632ffb7ab1f6f1791b722de2ef688710"
+      }
+    ],
+    "concept_proposals": [
+      {
+        "proposed_permanent_id": "G000072",
+        "label": {
+          "en": "Fisheries and aquaculture",
+          "th": "การประมงและการเพาะเลี้ยงสัตว์น้ำ"
+        },
+        "type": "concept",
+        "category_id": "cat-economic",
+        "category_anchor": "G000041",
+        "scope": "Production, value and trade across capture fisheries and aquaculture. Keep the two production modes distinct in individual records.",
+        "evidence_claim_ids": [
+          "HUM-02-p0046-c01",
+          "HUM-02-p0046-c02",
+          "HUM-04-p0041-c01",
+          "HUM-04-p0042-c01"
+        ]
+      },
+      {
+        "proposed_permanent_id": "G000073",
+        "label": {
+          "en": "Overweight and obesity",
+          "th": "ภาวะน้ำหนักเกินและโรคอ้วน"
+        },
+        "type": "classification",
+        "category_id": "cat-population",
+        "category_anchor": "G000039",
+        "scope": "Population health indicators, prevalence and adult BMI thresholds. BMI is a measure and should not be registered as an equivalent alias.",
+        "evidence_claim_ids": [
+          "HUM-04-p0055-c01",
+          "HUM-04-p0055-c02",
+          "HUM-04-p0055-c03"
+        ]
+      },
+      {
+        "proposed_permanent_id": "G000074",
+        "label": {
+          "en": "Big Bang",
+          "th": "บิกแบง"
+        },
+        "type": "theory",
+        "category_id": "cat-physical",
+        "category_anchor": "G000027",
+        "scope": "Early expansion of the universe in the Earth origins material. Preserve the distinct solar-nebula discussion as provenance and an adjacent topic.",
+        "evidence_claim_ids": [
+          "PHYS-01-p0018-c01"
+        ]
+      },
+      {
+        "proposed_permanent_id": "G000075",
+        "label": {
+          "en": "Equinox",
+          "th": "วิษุวัต"
+        },
+        "type": "event",
+        "category_id": "cat-physical",
+        "category_anchor": "G000027",
+        "scope": "March and September equinoxes and their seasonal context.",
+        "evidence_claim_ids": [
+          "PHYS-03-p0039-c01"
+        ]
+      },
+      {
+        "proposed_permanent_id": "G000076",
+        "label": {
+          "en": "Airborne particulate matter",
+          "th": "ฝุ่นละอองในอากาศ"
+        },
+        "type": "material",
+        "category_id": "cat-integrated",
+        "category_anchor": "G000048",
+        "scope": "Particulate size fractions, ambient standards and exposure. Keep Japan SPM, PM10 and PM2.5 distinct in individual records.",
+        "evidence_claim_ids": [
+          "PHYS-03-p0013-c01",
+          "PHYS-03-p0063-c01",
+          "PHYS-03-p0063-c02"
+        ]
+      },
+      {
+        "proposed_permanent_id": "G000077",
+        "label": {
+          "en": "Carbon monoxide exposure",
+          "th": "การได้รับก๊าซคาร์บอนมอนอกไซด์"
+        },
+        "type": "phenomenon",
+        "category_id": "cat-integrated",
+        "category_anchor": "G000048",
+        "scope": "Carbon monoxide exposure and health effects. The chemical name is not an alias for exposure.",
+        "evidence_claim_ids": [
+          "PHYS-03-p0065-c01"
+        ]
+      },
+      {
+        "proposed_permanent_id": "G000078",
+        "label": {
+          "en": "Montreal Protocol",
+          "th": "พิธีสารมอนทรีออล"
+        },
+        "type": "concept",
+        "category_id": "cat-integrated",
+        "category_anchor": "G000048",
+        "scope": "Treaty scope and controls on ozone-depleting substances. Keep the treaty distinct from the ozone layer and individual substances.",
+        "evidence_claim_ids": [
+          "PHYS-03-p0080-c04"
+        ]
+      }
+    ],
+    "claim_mappings": [
+      {
+        "claim_id": "HUM-02-p0046-c01",
+        "proposed_concept_id": "G000072",
+        "source_id": "HUM-V02",
+        "ocr_page_id": "HUM-02-p0046",
+        "pdf_page": 46,
+        "locator": "§2.1.4 paragraph immediately above Figure 3.9, aquaculture tonnage and growth",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "b616b0467b9450e7c47a823ef512fdbc34fd2c30f2f607a255ae91cadbad2ae1",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "HUM-02-p0046-c02",
+        "proposed_concept_id": "G000072",
+        "source_id": "HUM-V02",
+        "ocr_page_id": "HUM-02-p0046",
+        "pdf_page": 46,
+        "locator": "§2.1.4 paragraph immediately above Figure 3.9, capture fisheries percentage",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "ec49b2081751d29a903eff82b8301c38d4040874b4ee1095446f3954b1b2f20b",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "HUM-04-p0041-c01",
+        "proposed_concept_id": "G000072",
+        "source_id": "HUM-V04",
+        "ocr_page_id": "HUM-04-p0041",
+        "pdf_page": 41,
+        "locator": "Section 2.3, paragraph above Figure 7.26",
+        "baseline_claim_artifact": "08_Tools/factual-audit-supported-2026-12-02.scan-checked.json",
+        "baseline_claim_sha256": "51187b92e8717389c3f0364b6b3ec015e695cd18b35f240d6efbf76da7fcdf25",
+        "source_audit_verdict": "supported",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "HUM-04-p0042-c01",
+        "proposed_concept_id": "G000072",
+        "source_id": "HUM-V04",
+        "ocr_page_id": "HUM-04-p0042",
+        "pdf_page": 42,
+        "locator": "Second paragraph above Table 7.2, import share denominator",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "7f287d00f411ef4bd513aaa490e8959d5f7aab0aacc45f067c8b6d70fbb6b274",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "HUM-04-p0055-c01",
+        "proposed_concept_id": "G000073",
+        "source_id": "HUM-V04",
+        "ocr_page_id": "HUM-04-p0055",
+        "pdf_page": 55,
+        "locator": "Section 3.4.1 opening sentence and Figure 7.42 definition",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "14b093e463d5a26504d4e26cf4e1ad800e2f4db0ca40c5e546df555fcd51bb12",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "HUM-04-p0055-c02",
+        "proposed_concept_id": "G000073",
+        "source_id": "HUM-V04",
+        "ocr_page_id": "HUM-04-p0055",
+        "pdf_page": 55,
+        "locator": "Section 3.4.1, global overweight count",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "ecef1527d27da0083deff4dc11af115fe68e626da029624f8759176ac73e1ee9",
+        "source_audit_verdict": "update",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "HUM-04-p0055-c03",
+        "proposed_concept_id": "G000073",
+        "source_id": "HUM-V04",
+        "ocr_page_id": "HUM-04-p0055",
+        "pdf_page": 55,
+        "locator": "Last lines of section 3.4.1 above Figure 7.42",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "2cbb076d6503b02bb5dc835332648a2531359de681d5b9a63171dba1ebbac8d9",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "PHYS-01-p0018-c01",
+        "proposed_concept_id": "G000074",
+        "source_id": "PHY-V01",
+        "ocr_page_id": "PHYS-01-p0018",
+        "pdf_page": 18,
+        "locator": "Section 1.1.1, first paragraph continued from printed page 1",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "3f6dfa22d67379509c272fce396a2d014d1d70d59c8fbf1926b19cd056d8694e",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "PHYS-03-p0039-c01",
+        "proposed_concept_id": "G000075",
+        "source_id": "PHY-V03",
+        "ocr_page_id": "PHYS-03-p0039",
+        "pdf_page": 39,
+        "locator": "Answer key, item 2. Exercise at PHYS-02-p0081-r001, printed p. 117",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "2a699690f01c183e1b3181dab8e8b327864694378fc07aebbc147c4661ccf2a6",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "PHYS-03-p0013-c01",
+        "proposed_concept_id": "G000076",
+        "source_id": "PHY-V03",
+        "ocr_page_id": "PHYS-03-p0013",
+        "pdf_page": 13,
+        "locator": "Figure 3.50, Japan standards annotation",
+        "baseline_claim_artifact": "08_Tools/factual-audit-supported-2026-12-02.scan-checked.json",
+        "baseline_claim_sha256": "f7fa7352bf59713952a41300dacc391e21afc2fc8a29d5bfe45159f7b18fd8c6",
+        "source_audit_verdict": "supported",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "PHYS-03-p0063-c01",
+        "proposed_concept_id": "G000076",
+        "source_id": "PHY-V03",
+        "ocr_page_id": "PHYS-03-p0063",
+        "pdf_page": 63,
+        "locator": "Section 4.1.1(a), first paragraph",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "49aa674742ab9975b6ac639b154753e4c4e9b170103a5907f0a190bb7250eb99",
+        "source_audit_verdict": "qualify",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "PHYS-03-p0063-c02",
+        "proposed_concept_id": "G000076",
+        "source_id": "PHY-V03",
+        "ocr_page_id": "PHYS-03-p0063",
+        "pdf_page": 63,
+        "locator": "Section 4.1.1(a), last line of paragraph immediately above the U.S. EPA paragraph",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "0ff04fce0f181a485801d6c85a55878d8037c2dd13254177a2a789a315cb33a3",
+        "source_audit_verdict": "correct_and_update",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "PHYS-03-p0065-c01",
+        "proposed_concept_id": "G000077",
+        "source_id": "PHY-V03",
+        "ocr_page_id": "PHYS-03-p0065",
+        "pdf_page": 65,
+        "locator": "Section 4.1.1(d), carbon monoxide paragraph",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "a1fb35c827bb94017de6ebcf5dfc950f519d17d5a69bcb84340c4446cd7c17b0",
+        "source_audit_verdict": "correct",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      },
+      {
+        "claim_id": "PHYS-03-p0080-c04",
+        "proposed_concept_id": "G000078",
+        "source_id": "PHY-V03",
+        "ocr_page_id": "PHYS-03-p0080",
+        "pdf_page": 80,
+        "locator": "Section 6.1.2, purpose of Montreal Protocol",
+        "baseline_claim_artifact": "08_Tools/factual-audit-2026-12-02.review.json",
+        "baseline_claim_sha256": "d791bff6d46a4974736c0b0a3104d92569a55824d008a8524ab13f96b934423c",
+        "source_audit_verdict": "qualify",
+        "scientific_status": "quarantined_pending_individual_clearance"
+      }
+    ],
+    "separate_transcript_blocker": {
+      "claim_id": "HUM-03-p0012-c01",
+      "owner": "Claude",
+      "disposition": "disputed after independent re-read: the batch-1 scan transcript, and so the claim quote, reads 'ยังคงครอง' and 'กรุงเดลี'. The independent re-read and my own check show the scan prints 'ยังครอง' and 'กรุงเดลลี'. It needs a corrected transcript, then a new claim hash and verdict."
+    },
+    "claim_hash_protocol": "Use baseline hashes for identity; after final subject or transcript edits use a fresh queue claim hash and current OCR revision for verification/verdict. Do not inherit approval from this proposal."
+  }
+}
