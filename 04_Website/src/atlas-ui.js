@@ -102,6 +102,59 @@ function renderBrowse(open = false, headingFocus = false) {
   if (headingFocus) panelContent.querySelector('h2')?.focus({preventScroll:true});
 }
 
+function renderReferences(id) {
+  const covers = row => row.subject === id || row.related === id;
+  const claims = (data.claims || []).filter(claim => claim.graph_policy === 'audited' && covers(claim));
+  const findings = (data.scientific_findings || []).filter(covers);
+  if (!claims.length && !findings.length) return;
+  const sources = new Map((data.sources || []).map(source => [source.id,source]));
+  const originals = new Map((data.finding_sources || []).map(row => [row.id,row]));
+  const references = element('section','',panelContent);
+  element('h3','References',references,'connections-title');
+  function showPages(row, parent) {
+    for (const evidence of row.evidence || []) {
+      const source = sources.get(evidence.source_id);
+      element('p',[source ? source.book+' · Vol. '+source.volume : evidence.source_id,
+        'PDF page '+evidence.pdf_page,evidence.locator].filter(Boolean).join(' · '),parent,'eyebrow');
+    }
+  }
+  if (findings.length) {
+    element('h4','Scientific findings',references);
+    for (const finding of findings) {
+      const entry = element('details','',references);
+      element('summary',finding.statement,entry);
+      showPages(finding,entry);
+      const originalClaim = originals.get(finding.id);
+      if (originalClaim?.quote && finding.claim_sha256 && originalClaim.claim_sha256 === finding.claim_sha256) {
+        const scanStatus = originalClaim.scan_status?.replaceAll('_',' ') || 'status unavailable';
+        element('p','Original textbook wording · scan '+scanStatus,entry,'eyebrow');
+        element('blockquote',originalClaim.quote,entry).lang = 'th';
+      } else {
+        element('p','Original wording unavailable',entry,'eyebrow');
+      }
+      for (const citation of finding.scientific_sources) {
+        if (!/^https?:\/\//i.test(citation.url)) continue;
+        const link = element('a',citation.title || citation.url,element('p','',entry));
+        link.href = citation.url;
+        if (citation.locator) link.parentElement.append(' · '+citation.locator);
+      }
+    }
+  }
+  if (claims.length) {
+    element('h4','Textbook claims',references);
+    for (const claim of claims) {
+      const entry = element('details','',references);
+      element('summary',claim.statement,entry);
+      if (claim.quote) element('blockquote',claim.quote,entry).lang = 'th';
+      showPages(claim,entry);
+      element('p','Scan verified · scientifically supported',entry,'eyebrow');
+      if (claim.reference_date) element('p',claim.reference_date,entry);
+      if (claim.qualification) element('p',claim.qualification,entry);
+    }
+  }
+}
+
+
 function detail(id) {
   const concept = concepts.get(id);
   if (!concept) return;
@@ -151,6 +204,7 @@ function detail(id) {
       listButton(list,en(concepts.get(other)),edge.type.replaceAll('_',' ')+status,() => locate(other));
     });
   }
+  renderReferences(id);
   setSheet(true,true);
   heading.focus({preventScroll:true});
   invalidate();

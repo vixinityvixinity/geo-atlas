@@ -54,6 +54,16 @@ Run the ingestion regression tests from the workspace root.
 & 02_OCR/work/python/python.exe -B -X utf8 -m unittest discover -s 08_Tools -p test_atlas_ingest.py
 ```
 
+## Pinned content integration
+
+Run `08_Tools/verification/check_pinned_inputs.py` on the pre-integration checkout recorded in PR #22. Use that checkout as `--inputs` when repeating candidate staging from the integrated branch. The original checker also checks the historical selection pointer. The content adapter takes an explicit version and independently checks the immutable files and provenance.
+
+```powershell
+python -B -X utf8 08_Tools/stage_content_integration.py --version v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64 --output ../atlas-candidate --pilot
+```
+
+The adapter builds Core and the website together in a new directory, publishes the directory after validation, and keeps conflicting record versions in a sibling conflict report. Omit `--pilot` for the full batch. The result records quarantined IDs and deferred relationship pairs for editorial review. The pre-integration commit `fe00bfafe4485debb388cf3dd3b5d96d06634fcf` is the rollback point for the integration branch.
+
 ## Graph display metadata
 
 Core relationship strength accepts a number from 0 to 1, null or omission.
