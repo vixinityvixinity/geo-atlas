@@ -1,0 +1,785 @@
+{
+ "run": "rollout1",
+ "seed": "tgeo-phase2-rollout-1",
+ "audit_snapshot": "v1-15564268d084fc0594b4acdf306e8283491c15fc30b59f34f0811d52c0b1f66f",
+ "merge_version": "merge-3",
+ "packet_version": "packet-2",
+ "image_width": 1000,
+ "context_lines": 4,
+ "retrieval_limit": 28,
+ "reader": {
+  "model": "sonnet",
+  "agent": "tgeo-reader"
+ },
+ "smoke_batch": "r1-smoke",
+ "pages": [
+  {
+   "page_id": "HUM-02-p0017",
+   "stratum": "r1-b3",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 25,
+    "thai": 1033,
+    "latin_words": 11,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 3,
+    "short_share": 0.12,
+    "disagreement_share": 0.087,
+    "numbers_differ": 10,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-02-p0018",
+   "stratum": "r1-b3",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 25,
+    "thai": 1321,
+    "latin_words": 18,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.2,
+    "disagreement_share": 0.053,
+    "numbers_differ": 1,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-02-p0019",
+   "stratum": "r1-b3",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 29,
+    "thai": 1643,
+    "latin_words": 14,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.138,
+    "disagreement_share": 0.0,
+    "numbers_differ": 0,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-02-p0020",
+   "stratum": "r1-b3",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 27,
+    "thai": 1733,
+    "latin_words": 17,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.111,
+    "disagreement_share": 0.0,
+    "numbers_differ": 1,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-02-p0021",
+   "stratum": "r1-b3",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 21,
+    "thai": 919,
+    "latin_words": 13,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.048,
+    "disagreement_share": 0.0,
+    "numbers_differ": 1,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-02-p0022",
+   "stratum": "r1-b3",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 20,
+    "thai": 1313,
+    "latin_words": 8,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.1,
+    "disagreement_share": 0.0,
+    "numbers_differ": 3,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-03-p0005",
+   "stratum": "r1-smoke",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 37,
+    "thai": 2189,
+    "latin_words": 64,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.054,
+    "disagreement_share": 0.0,
+    "numbers_differ": 11,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-03-p0006",
+   "stratum": "r1-smoke",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [],
+   "features": {
+    "lines": 31,
+    "thai": 1442,
+    "latin_words": 79,
+    "equations": 1,
+    "formula_cues": 1,
+    "captions": 0,
+    "short_share": 0.097,
+    "disagreement_share": 0.087,
+    "numbers_differ": 3,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-03-p0007",
+   "stratum": "r1-smoke",
+   "mode": "new",
+   "complexity": "quantitative",
+   "image_reasons": [
+    "quantitative"
+   ],
+   "features": {
+    "lines": 34,
+    "thai": 1591,
+    "latin_words": 64,
+    "equations": 2,
+    "formula_cues": 1,
+    "captions": 0,
+    "short_share": 0.088,
+    "disagreement_share": 0.087,
+    "numbers_differ": 7,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "HUM-03-p0008",
+   "stratum": "r1-smoke",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [],
+   "features": {
+    "lines": 35,
+    "thai": 1064,
+    "latin_words": 41,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.371,
+    "disagreement_share": 0.0,
+    "numbers_differ": 5,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-03-p0009",
+   "stratum": "r1-smoke",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 22,
+    "thai": 575,
+    "latin_words": 36,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.318,
+    "disagreement_share": 0.091,
+    "numbers_differ": 3,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "HUM-03-p0010",
+   "stratum": "r1-smoke",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 53,
+    "thai": 620,
+    "latin_words": 63,
+    "equations": 0,
+    "formula_cues": 1,
+    "captions": 1,
+    "short_share": 0.547,
+    "disagreement_share": 0.096,
+    "numbers_differ": 9,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-01-p0046",
+   "stratum": "r1-b5",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 21,
+    "thai": 1351,
+    "latin_words": 27,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.095,
+    "disagreement_share": 0.125,
+    "numbers_differ": 1,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-01-p0047",
+   "stratum": "r1-b5",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [],
+   "features": {
+    "lines": 39,
+    "thai": 1950,
+    "latin_words": 67,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.103,
+    "disagreement_share": 0.111,
+    "numbers_differ": 7,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-01-p0048",
+   "stratum": "r1-b5",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 35,
+    "thai": 2180,
+    "latin_words": 76,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.029,
+    "disagreement_share": 0.148,
+    "numbers_differ": 8,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "PHYS-01-p0049",
+   "stratum": "r1-b5",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 49,
+    "thai": 245,
+    "latin_words": 52,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.776,
+    "disagreement_share": 0.0,
+    "numbers_differ": 1,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-01-p0050",
+   "stratum": "r1-b5",
+   "mode": "new",
+   "complexity": "quantitative",
+   "image_reasons": [
+    "quantitative"
+   ],
+   "features": {
+    "lines": 44,
+    "thai": 1262,
+    "latin_words": 55,
+    "equations": 2,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.409,
+    "disagreement_share": 0.179,
+    "numbers_differ": 7,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-01-p0051",
+   "stratum": "r1-b5",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 62,
+    "thai": 1384,
+    "latin_words": 61,
+    "equations": 1,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.532,
+    "disagreement_share": 0.138,
+    "numbers_differ": 5,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "PHYS-02-p0039",
+   "stratum": "r1-b4",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 45,
+    "thai": 1736,
+    "latin_words": 45,
+    "equations": 1,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.222,
+    "disagreement_share": 0.0,
+    "numbers_differ": 9,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "PHYS-02-p0040",
+   "stratum": "r1-b4",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "figure_or_table",
+    "ocr_disagreement",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 54,
+    "thai": 1334,
+    "latin_words": 95,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.333,
+    "disagreement_share": 0.333,
+    "numbers_differ": 11,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-02-p0041",
+   "stratum": "r1-b4",
+   "mode": "new",
+   "complexity": "terminology",
+   "image_reasons": [
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 32,
+    "thai": 1295,
+    "latin_words": 33,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.25,
+    "disagreement_share": 0.12,
+    "numbers_differ": 10,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "PHYS-02-p0042",
+   "stratum": "r1-b4",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "figure_or_table",
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 27,
+    "thai": 1224,
+    "latin_words": 28,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.037,
+    "disagreement_share": 0.208,
+    "numbers_differ": 9,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-02-p0043",
+   "stratum": "r1-b4",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 40,
+    "thai": 3133,
+    "latin_words": 14,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.025,
+    "disagreement_share": 0.229,
+    "numbers_differ": 8,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "PHYS-02-p0044",
+   "stratum": "r1-b4",
+   "mode": "new",
+   "complexity": "dense",
+   "image_reasons": [
+    "numbers_differ"
+   ],
+   "features": {
+    "lines": 39,
+    "thai": 2657,
+    "latin_words": 24,
+    "equations": 0,
+    "formula_cues": 4,
+    "captions": 0,
+    "short_share": 0.0,
+    "disagreement_share": 0.143,
+    "numbers_differ": 8,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "TECH-01-p0054",
+   "stratum": "r1-b2",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [],
+   "features": {
+    "lines": 20,
+    "thai": 681,
+    "latin_words": 25,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 0,
+    "short_share": 0.25,
+    "disagreement_share": 0.0,
+    "numbers_differ": 0,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "TECH-01-p0055",
+   "stratum": "r1-b2",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 28,
+    "thai": 539,
+    "latin_words": 23,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.393,
+    "disagreement_share": 0.053,
+    "numbers_differ": 2,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "TECH-01-p0056",
+   "stratum": "r1-b2",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 22,
+    "thai": 738,
+    "latin_words": 20,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 3,
+    "short_share": 0.182,
+    "disagreement_share": 0.222,
+    "numbers_differ": 3,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "TECH-01-p0057",
+   "stratum": "r1-b2",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 28,
+    "thai": 1134,
+    "latin_words": 32,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 3,
+    "short_share": 0.071,
+    "disagreement_share": 0.0,
+    "numbers_differ": 2,
+    "continues": true
+   }
+  },
+  {
+   "page_id": "TECH-01-p0058",
+   "stratum": "r1-b2",
+   "mode": "new",
+   "complexity": "visual",
+   "image_reasons": [
+    "visual",
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 27,
+    "thai": 706,
+    "latin_words": 34,
+    "equations": 1,
+    "formula_cues": 0,
+    "captions": 2,
+    "short_share": 0.259,
+    "disagreement_share": 0.087,
+    "numbers_differ": 1,
+    "continues": false
+   }
+  },
+  {
+   "page_id": "TECH-01-p0059",
+   "stratum": "r1-b2",
+   "mode": "new",
+   "complexity": "prose",
+   "image_reasons": [
+    "figure_or_table"
+   ],
+   "features": {
+    "lines": 20,
+    "thai": 652,
+    "latin_words": 10,
+    "equations": 0,
+    "formula_cues": 0,
+    "captions": 1,
+    "short_share": 0.15,
+    "disagreement_share": 0.1,
+    "numbers_differ": 2,
+    "continues": false
+   }
+  }
+ ],
+ "context_pages": [
+  "HUM-02-p0016",
+  "HUM-02-p0023",
+  "HUM-03-p0004",
+  "HUM-03-p0011",
+  "PHYS-01-p0045",
+  "PHYS-01-p0052",
+  "PHYS-02-p0038",
+  "PHYS-02-p0045",
+  "TECH-01-p0053",
+  "TECH-01-p0060"
+ ],
+ "batches": [
+  {
+   "id": "r1-smoke",
+   "pages": [
+    "HUM-03-p0005",
+    "HUM-03-p0006",
+    "HUM-03-p0007",
+    "HUM-03-p0008",
+    "HUM-03-p0009",
+    "HUM-03-p0010"
+   ],
+   "context": [
+    "HUM-03-p0004",
+    "HUM-03-p0011"
+   ],
+   "complexity": {
+    "HUM-03-p0005": "dense",
+    "HUM-03-p0006": "terminology",
+    "HUM-03-p0007": "quantitative",
+    "HUM-03-p0008": "terminology",
+    "HUM-03-p0009": "terminology",
+    "HUM-03-p0010": "visual"
+   }
+  },
+  {
+   "id": "r1-b2",
+   "pages": [
+    "TECH-01-p0054",
+    "TECH-01-p0055",
+    "TECH-01-p0056",
+    "TECH-01-p0057",
+    "TECH-01-p0058",
+    "TECH-01-p0059"
+   ],
+   "context": [
+    "TECH-01-p0053",
+    "TECH-01-p0060"
+   ],
+   "complexity": {
+    "TECH-01-p0054": "prose",
+    "TECH-01-p0055": "visual",
+    "TECH-01-p0056": "visual",
+    "TECH-01-p0057": "visual",
+    "TECH-01-p0058": "visual",
+    "TECH-01-p0059": "prose"
+   }
+  },
+  {
+   "id": "r1-b3",
+   "pages": [
+    "HUM-02-p0017",
+    "HUM-02-p0018",
+    "HUM-02-p0019",
+    "HUM-02-p0020",
+    "HUM-02-p0021",
+    "HUM-02-p0022"
+   ],
+   "context": [
+    "HUM-02-p0016",
+    "HUM-02-p0023"
+   ],
+   "complexity": {
+    "HUM-02-p0017": "visual",
+    "HUM-02-p0018": "visual",
+    "HUM-02-p0019": "prose",
+    "HUM-02-p0020": "prose",
+    "HUM-02-p0021": "prose",
+    "HUM-02-p0022": "visual"
+   }
+  },
+  {
+   "id": "r1-b4",
+   "pages": [
+    "PHYS-02-p0039",
+    "PHYS-02-p0040",
+    "PHYS-02-p0041",
+    "PHYS-02-p0042",
+    "PHYS-02-p0043",
+    "PHYS-02-p0044"
+   ],
+   "context": [
+    "PHYS-02-p0038",
+    "PHYS-02-p0045"
+   ],
+   "complexity": {
+    "PHYS-02-p0039": "terminology",
+    "PHYS-02-p0040": "dense",
+    "PHYS-02-p0041": "terminology",
+    "PHYS-02-p0042": "prose",
+    "PHYS-02-p0043": "dense",
+    "PHYS-02-p0044": "dense"
+   }
+  },
+  {
+   "id": "r1-b5",
+   "pages": [
+    "PHYS-01-p0046",
+    "PHYS-01-p0047",
+    "PHYS-01-p0048",
+    "PHYS-01-p0049",
+    "PHYS-01-p0050",
+    "PHYS-01-p0051"
+   ],
+   "context": [
+    "PHYS-01-p0045",
+    "PHYS-01-p0052"
+   ],
+   "complexity": {
+    "PHYS-01-p0046": "prose",
+    "PHYS-01-p0047": "terminology",
+    "PHYS-01-p0048": "dense",
+    "PHYS-01-p0049": "visual",
+    "PHYS-01-p0050": "quantitative",
+    "PHYS-01-p0051": "visual"
+   }
+  }
+ ]
+}

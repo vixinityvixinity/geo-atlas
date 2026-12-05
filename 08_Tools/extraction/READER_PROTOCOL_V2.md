@@ -16,7 +16,12 @@ Levels 1 to 3 are eligible for nodes. Level 4 is stored as items attached to a c
 `pipeline.py packet` writes `packets/<batch>.txt` and an empty `reader/<batch>.txt`. A reader gets only the packet
 path and the output path. `build` then `validate`. For rejected records: `retry OUT <batch>`, and the reader writes
 only corrected records to `reader/<batch>.retry.txt` (then `.retry2.txt`). For interrupted batches `status` lists the
-packet line ranges still to read; that output goes to `reader/<batch>.resume.txt`.
+packet line ranges still to read; that output goes to `reader/<batch>.resume.txt`. `retry` and `status` create these
+output files as stubs, because the reader can only edit.
+
+From rollout 1 on, the reader is the `tgeo-reader` subagent (`.claude/agents/tgeo-reader.md`), batches are six
+consecutive pages, and `rollout.py` adds the quality review, batch gates, concern quarantine and token breakdown
+(see `rollout1/RUNBOOK.md`).
 
 ## Packet text
 ```

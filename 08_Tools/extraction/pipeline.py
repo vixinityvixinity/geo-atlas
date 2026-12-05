@@ -307,16 +307,45 @@ def apply_retry(pages, retry_pages):
         pages[page_id]["records"] = list(records.values())
 
 
+def unwritten(path):
+    return path.read_text(encoding="utf-8-sig").strip() in ("", STUB)
+
+
+def round_path(out, batch_id, kind, number):
+    return out / "reader" / f"{batch_id}.{kind}{number if number > 1 else ''}.txt"
+
+
+def rounds(out, batch_id, kind):
+    """Written resume or retry files in the order they were issued; unfilled stubs are ignored."""
+    number, found = 1, []
+    while round_path(out, batch_id, kind, number).exists():
+        path = round_path(out, batch_id, kind, number)
+        if not unwritten(path):
+            found.append(path)
+        number += 1
+    return found
+
+
+def next_round(out, batch_id, kind):
+    """The stub a reader fills next: an unfilled one if it exists, else a new one. Readers can only edit."""
+    number = 1
+    while round_path(out, batch_id, kind, number).exists() and not unwritten(round_path(out, batch_id, kind, number)):
+        number += 1
+    path = round_path(out, batch_id, kind, number)
+    if not path.exists():
+        extract.write(path, STUB + "\n")
+    return path
+
+
 def collect(out, batches):
     """Merge reader output across batches. Incomplete pages are left for a resumed run."""
     pages, problems, duplicates = {}, [], []
     for batch in batches:
         path = out / "reader" / f"{batch['id']}.txt"
-        if not path.exists():
+        if not path.exists() or unwritten(path):
             continue
         found, malformed = parse(path.read_text(encoding="utf-8-sig"))
-        resume = out / "reader" / f"{batch['id']}.resume.txt"
-        if resume.exists():
+        for resume in rounds(out, batch["id"], "resume"):
             again, more = parse(resume.read_text(encoding="utf-8-sig"))
             for page_id, page in again.items():
                 if page_id in found and found[page_id]["complete"]:
@@ -326,7 +355,7 @@ def collect(out, batches):
                 malformed = [m for m in malformed if m["page"] != page_id]
             malformed += more
         # retry rounds apply in order: <batch>.retry.txt, <batch>.retry2.txt, ...
-        for retry in sorted((out / "reader").glob(f"{batch['id']}.retry*.txt")):
+        for retry in rounds(out, batch["id"], "retry"):
             fixes, more = parse(retry.read_text(encoding="utf-8-sig"))
             apply_retry(found, fixes)
             fixed_pages = set(fixes)
@@ -370,8 +399,19 @@ def resume_plan(out, selection):
             text = path.read_text(encoding="utf-8")
             ranges = page_ranges(text)
             header = min(first for first, _ in ranges.values()) - 1
+            main = out / "reader" / f"{batch['id']}.txt"
+            if not main.exists() or unwritten(main):
+                continue  # nothing was read yet: this batch is simply started, not resumed
             plan[batch["id"]] = {"read_lines": [[1, header], *(ranges[p] for p in mine)], "pages": mine,
-                                 "write_to": f"reader/{batch['id']}.resume.txt"}
+                                 "write_to": f"reader/{next_round(out, batch['id'], 'resume').name}",
+                                 "interrupted_sha256": extract.sha(main.read_bytes()),
+                                 "complete_before": [p for p in batch["pages"] if p not in left]}
+    log = out / "resume-log.json"
+    if plan:
+        known = extract.load(log) if log.exists() else {}
+        for batch_id, row in plan.items():
+            known.setdefault(batch_id, row)  # the first interruption is the evidence; later calls keep it
+        extract.write(log, known)
     return plan
 
 
@@ -760,6 +800,8 @@ def retry_packet(out, batch_id):
                 except ValueError:
                     pass
     extract.write(out / "packets" / f"{batch_id}.retry-input.txt", "\n".join(parts) + "\n")
+    if problems:
+        next_round(out, batch_id, "retry")
     return len(problems)
 
 
@@ -980,7 +1022,9 @@ def main():
     elif args.command == "build":
         print(json.dumps(build(out)))
     elif args.command == "retry":
-        print(retry_packet(out, args.batch))
+        count = retry_packet(out, args.batch)
+        target = next_round(out, args.batch, "retry").name if count else None
+        print(json.dumps({"problems": count, "read": f"packets/{args.batch}.retry-input.txt", "write_to": target and f"reader/{target}"}))
     else:
         selection = extract.load(out / "selection.json")
         result = {name.replace("page-", "").replace("build-", ""): extract.load(out / f"{name}.json")

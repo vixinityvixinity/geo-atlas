@@ -1,0 +1,210 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-80caa3b63f Language family / ตระกูลภาษา
+TGP-3e31db5fab Soil / ดิน
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+G000069 Place
+G000003 Wind / ลม
+=== PAGE HUM-02-p0017 | image: OUT\work\images\HUM-02-p0017.jpg
+AUDIT HUM-02-p0017-c01 admitted_correction: Descended from Spanish and Portuguese who migrated and settled since the 13th century. || Spanish and Portuguese settlement in the Americas began after Columbus (1492-1493) and expanded in the 16th century (Cusco fell to the Spaniards in 1533). The 13th century is a century too early by about 300 years; proba
+--- context: end of HUM-02-p0016
+INCA
+KOLA
+ภาพที่ 2.40 การแต่งกายของชาวอินเดียนพื้นเมืองในทวีปอเมริกาใต้ แต่ละกลุ่มแตกต่างกันที่หมวก
+ที่มา: บรรจบ ชุณหสวัสดิกุลและ ลลิตา ธีระสิริ(2522: 31-32)
+--- text of HUM-02-p0017
+os
+ภูมิศาสตร์วัฒนธรรม 89
+? & a ๕ & al 27 Ua ย 1  ⟨alt: ซ ซ⟩
+7.3.2 ชา ว ย ุโรป เชื่อชาติคอเคซอยด์ สืบเชื่อสาย จ ากชาวสเปน โป รตุเกส ท ีอพยพเข้าม าตังถินฐานตังแต่
+คริสต์ศตวรรษที่13 ชาวยุโรปตั้งถินฐานอยู่ในเขตที่ราบหุบเขาหรือที่ราบชายฝัง เมืองมีรูปแบบคล้ายเมืองในประเทศ
+สเปนดังภาพที่ 2.41
+ภาพที่2.41 (a) ชาวยุโรปในเขตวัฒนธรรมลาตินอเมริกา (0) เมืองกุสโก (Cuzco) ประเทศเปรู
+ที่มา: (a) Hobbs (2009: 538); (b) de Blij and Murphy (2003: 343)
+7.33 ชาวแอฟริกัน เชื่อชาตินีกรอยด์ (ภาพที 2.42)ที่ถูกนำ
+มาจากทวีปแอฟริกาเพื่อเป็นแรงงานในเหมืองแร่และไร่การค้าขนาดใหญ่
+(plantation) ของชาวสเปน
+7.3.4 เชื้อชาติผสม ได้แก่ เมสติโช (Mestizo) เป็นกลุ่มเชื้อชาติ
+ผสมระหว่างชาวอินเดียนพื้นเมืองกับชาวยุโรปที่อพยพเข้ามาตั้งถิ่นฐานใหม่
+เป็นกลุ่มที่มีจำนวนมากที่สุด ดังภาพที่2.43 (a) มูแลตโต (Mulatto) เป็น
+กลุ่มเชื้อชาติผสมระหว่างชาวยุโรปกับชาวแอฟริกัน ดังภาพที่ 2.43 (b) และ
+คาฟูโซ (Cafuso) เป็นกลุ่มเชื้อชาติผสมระหว่างชาวอินเดียนพื้นเมืองกับ
+ชาวแอฟริกัน เป็นกลุ่มที่มีจำนวนน้อยที่สุด
+ภาพที่ 2.42 ชาวแอฟริกัน
+ที่มา: Hobbs (2009: 538)
+ภาพที่2.43 (a) เมสติโซ (b) มูแลตโต
+ที่มา: Hobbs (2009: 538)
+? ล ั กษณะวัฒนธรรมโด ยรวมขอ ง เขตลา ต ินอเม ริ กัน คือ ป ระชากร เช ื้อชา ติผสม ใช้ ภาษา ส เปน และภาษา  ⟨alt: 1⟩
+โปรตุเกสซึ่งเป็นกลุ่มภาษาละตินในตระกูลภาษาอินโด-ยูโรเปียน นับถือศาสนาคริสต์นิกายโรมันคาทอลิก ลักษณะ
+ผังเมืองและสถาปัตยกรรมแบบสเปน ประชากรที่มีเชื้อชาติผสมจำนวนมาก รวมทั้งศิลปะด้านดนตรีและการเต้นรำ 
+ดังภาพที่ 2.44
+=== PAGE HUM-02-p0018 | image: OUT\work\images\HUM-02-p0018.jpg
+AUDIT HUM-02-p0018-c01 admitted_correction: They are the original population of Anglo-America, who migrated from Asia across the Bering Strait about 12,500 years ago. || Human footprints at White Sands, New Mexico, are dated by seeds and two other methods to about 21,000-23,000 years ago, so people were in North America well before 12,500 years ago; 12,500 reflects the older 'Clovis-firs
+90 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+a ฆ ๐ ¦ fa ๕ "
+ภาพที่2.44 การเต้นรำในขบวนแห่เทศกาลเทศกาลมาร์ดิกราส์ (Mard Gras)
+เมืองรีอูดีจาเนรู (Rio de Janeiro) ประเทศบราซิล
+ที่มา: Fellmann et al. (2007: 132)
+7.4 เขตวัฒนธรรมแองโกลอเมริกัน (Anglo-American culture area) เขตแองโกลอเมริกาประกอบด้วย
+ประเทศแคนาดาและสหรัฐอเมริกา บริเวณนี้พบในขณะที่ประชากรในทวีปยุโรปกำลังขยายตัว จึงเป็นแหล่งตั้งถิ่นฐาน ะ.อู
+? ใหม่ของชาวยุโรป ชาวพ ื้นเมืองในแองโกลอเม ริกา เป็นอินเดียนหลา ยเผ่า แต ่ มีจำนวนน้อ ยและคว ามเป ็นอยู่ล้าหลัง  ⟨alt: 0 q ญ⟩
+จึงถูกอิทธิพลของชาวยุโรปที่อพยพเข้ามาใหม่ครอบงำทั้งหมด วัฒนธรรมเขตแองโกลอเมริกันจึงคล้ายกับวัฒนธรรม 
+ยุโรป ประชากรของเขตวัฒนธรรมแองโกลอเมริกันมีหลายเชื้อชาติ แบ่งเป็น 4 กลุ่ม ได้แก่
+7.4.1 อเมริกันอินเดียน เชื้อชาติมองโกลอยด์ เป็นประชากรดั้งเดิมของเขตแองโกลอเมริกัน อพยพ 
+มาจากทวีปเอเชียข้ามช่องแคบเบริงเข้ามาในเขตแองโกลอเมริกาเมื่อประมาณ 12,500 ปีก่อน อเมริกันอินเดียนมี
+หลายกลุ่ม wu โมฮอว์ค พิวโบ (Peubo) นาวาโฮ อาปาเซ (Apache) และอื่น ๆ ดังภาพที่2.45ส่วนใหญ่ตั้งถิ่นฐาน
+ในดินแดนตะวันตกเฉียงเหนือของประเทศแคนาดา และรัฐที่อยู่ตอนกลางทางตะวันตกของสหรัฐอเมริกา ได้แก่
+รัฐโคโลราโด นิวเม็กซิโก แอริโซนา เซาท์ดาโกตา และยูทาห์
+THERE
+AHORTCUTS
+al av a a @ a Av a a ฆม < aw a a i
+ภาพที่ 2.45อเมริกันอินเดียนในสหรัฐอเมริกา (a) อเมริกันอินเดียนในรัฐเซาท์ดาโคตา (b) อเมริกันอินเดียนเผ่านาวาโฮ
+ในรัฐแอริโซนา
+ทีมา: (a) Hobbs and Salter (2006: 612); (b) Forbes et al. (1999: 386)
+7.4.2 ชาวยุโรป เชื่อชาติค อเคซอยด์ อ พยพมาจากป ร ะ เทศต ่าง ๆ ใน ทวีปยุโรปเข้าไปตั้งถิน ฐานในแองโกล
+อเมริกา ชาวยุโรปที่อพยพเข้ามารุ่นแรกมาจากหลายส่วนของทวีปยุโรปเมื่อเข้ามาตั้งถิ่นฐานอยู่ในเขตที่ราบชายฝั่ง
+ทางตะวันออกของทวีปอเมริกาเหนือ แต่ละเชื้อชาติจะอยู่รวมกันเป็นกลุ่มมีศูนย์กลางวัฒนธรรม 4 แห่ง คือ ซ
+=== PAGE HUM-02-p0019 | image: OUT\work\images\HUM-02-p0019.jpg
+AUDIT HUM-02-p0019-c01 admitted_correction: Therefore Quebec City uses two languages, English and French, in official and public communication. || French is the sole official language of Quebec under the Charter of the French Language (Bill 101, 1977; reaffirmed by Bill 96 in 2022). English services are guaranteed mainly in the courts and National Assembly and in s
+ภูมิศาสตร์วัฒนธรรม 91
+ก. ลุ่มแม่น้ำเซนต์ลอว์เรนซ์ รัฐควิเบก ประเทศแคนาดา เป็นศูนย์กลางของวัฒนธรรมฝรั่งเศส 
+ประชากรที่อพยพเข้ามาตั้งถิ่นฐานใช้ภาษาฝรั่งเศสจนถึงปัจจุบัน ดังนั้น ในเมืองควิเบกจึงใช้ 2 ภาษา คือ ภาษา
+อังกฤษและภาษาฝรั่งเศสในราชการและการสื่อสารสาธารณะ เช่น วิทยุกระจายเสียง สถานีโทรทัศน์ หนังสือพิมพ์
+สถานที่สำคัญ ป้ายโฆษณา ป้ายรถเมล์ ดังภาพที่ 2.46
+ARRET
+STOP
+ภาพที่ 2.46ตัวอย่างการใช้ 2 ภาษาในเมืองควิเบก ประเทศแคนาดา
+ที่มา: Hobbs and Salter (2006: 633)
+ขุ. บริเวณทางตะวันออกเฉียงเหนือของสหรัฐอเมริกาหรือเขตนิวอิงแลนด์ (New England)
+เป็นศูนย์กลางของวัฒนธรรมอังกฤษ ลักษณะวัฒนธรรมสำคัญ คือ การใช้ภาษาอังกฤษ รูปแบบของหมู่บ้านระบบ
+การปกครองระบบการศึกษาที่คล้ายกับระบบในประเทศอังกฤษ
+9/
+aaจ
+ค. บริเวณชายฝั่งมหาสมุทรแอตแลนติกตอนกลาง ในเขตนี้มีผู้อพยพเข้ามาตั้งถิ่นฐานหลายกลุ่ม อูสบ ซ ญ ะอี
+เป็นกลุ่มเล็ก ๆ มีทั้งชาวดัตซ์ อังกฤษ เยอรมัน สวีเดน รัสเชีย ไม่มีกลุ่มใดที่มีอิทธิพลทางวัฒนธรรม แต่เป็นวัฒนธรรม
+ของหลายชาติผสมผสานเข้าด้วยกันจนเป็นลักษณะวัฒนธรรมอีกรูปแบบหนึ่ง เรียกว่าวัฒนธรรมอเมริกันสายหลัก
+(mainstream American culture)
+ง. ภาคใต้ เป็นบริเวณที่ได้รับอิทธิพลจากสเปนซึ่งขยายตัวขึ้นมาจากเขตลาตินอเมริกา ดังนั้น
+วัฒนธรรมลาต ิน อเม ริกันจึงเป็นลักษณะ เด่ นในเขต ภาคใต้ ของ แองโกล อ เม ริ กาทั้งในด้านภาษา คือ ภา ษาสเปน
+ศาสนา ค ริสต์นิกา ยโร มันคา ทอล ิก สถาป ัตย กรรม แล ะอิน ๆ ถึง แม้ว่าบางบร ิเวณ เช่ น ป ากแม่น ้้ามิสซิสซิปปีได้รับ
+อิทธิพลวัฒนธรรมฝรั่งเศส
+7.4.3 แอฟริกันอเมริกัน (African American) เชื้อชาตินีกรอยด์ที่บรรพบุรุษถูกนำมาเป็ นแรงงานใน
+ไร่ฝ้ายทางตอนใต้ของสหรัฐอเมริกา หลังการเลิกทาสชาวแอฟริกันยังอาศัยอยู่ในแองโกลอเมริกา ชาวแอฟริกัน
+รุ่นต่อมาจึงเป็นชาวอเมริกัน
+7.4.4 อเมริกันเชื้อสายสเปน (Hispanic American) คือ กลุ่มประชากรที่พูดภาษาสเปน เป็นกลุ่มที่
+อพยพมาจากประเทศเม็กซิโกคิวบา ดินแดนเปอร์โตริโก ประเทศในทวีปอเมริกาใต้ กลุ่มใหญ่ที่สุด คือ ชาวเม็กซิกัน
+รองลงมา คือ ชาวเปอร์โตริกันและคิวบัน ในสังคมที่มีกลุ่มเชื้อสายสเปนอาศัยอยู่จำนวนมาก wu รัฐแคลิฟอร์เนีย
+ภาษาสเปนมีอิทธิพลควบคู่กับภาษาอังกฤษ ดังภาพที่ 2.47
+=== PAGE HUM-02-p0020 | image: OUT\work\images\HUM-02-p0020.jpg
+AUDIT HUM-02-p0020-c01 admitted_correction: Most (Chinese, Korean, Japanese, Indian) are educated, high-status professionals; Filipinos, Vietnamese, Lao and Cambodians are mostly wage labourers. || Pew data show large differences within and across Asian-origin groups. Filipino households have among the highest median incomes (about 90,400 USD, above the Asian American median in the 2019-era Pew analysis), while man
+92 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+7.4.5 อเมริกันเชื้อสายเอเชีย (Asian American) เชื้อชาติมองโกลอยด์ ชาวเอเชียที่อพยพไปตั้งถิ่นฐาน
+ในเขตแองโกลอเมริกามีหลายกลุ่ม ได้แก่ ชาวจีน เกาหลี ญี่ปุ่น อิอินเดีย ส่วนใหญ่เป็นกลุ่มที่มีการศึกษาและสถานภาพ
+ทางสังคมสูง เป็นนักวิชาการ แพทย์ นักธุรกิจ ค้าขายและอื่น ๆ ดังภาพที่ 2.48 ส่วนชาวฟิลิปปินส์ เวียดนาม ลาว
+๑/
+กมพูชา ส่วนใหญ่เป็นแรงงานรับจ้าง
+PLACE dU QUARTIER CHINOIS
+LA PRIMES
+FINE JEWELRN
+ภาพที่2.47 ชุมชนอเมริกันเชื้อสายสเปน ภาพที่ 2.48 ร้านค้าของชาวจีนในประเทศแคนาดา
+ในรัฐแคลิฟอร์เนีย ที่มา:Hobbs and Salter (2006: 340)
+ที่มา: Rubinstein (1989: 119)
+เขตแองโกลอเมริกามีการพัฒนาอย่างรวดเร็วโดยเฉพาะสหรัฐอเมริกา เนื่องจากประชากรส่วนใหญ่
+อพยพย้ายถิ่นมาจากทวีปยุโรปซึ่งเป็นภูมิภาคที่มีการพัฒนาแล้วในทุก ๆ ด้าน ประกอบกับมีทรัพยากรอุดมสมบูรณ์
+จึงสามารถพัฒนาได้อย่างรวดเร็ว วัฒนธรรมแองโกลอเมริกันที่แพร่กระจายและมีอิทธิพลต่อดินแดนอื่น ได้แก่
+ภาษาอังกฤษแบบอเมริกัน ความเจริญด้านวิทยาศาสตร์และเทคโนโลยีต่าง ๆ วัฒนธรรมหลายอย่างเป็นวัฒนธรรม
+ยอดนิยม (popular culture) เช่น เพลง ภาพยนตร์ ดนตรี กีฬา อาหาร การแต่งกาย
+7.5 เขตวัฒนธรรมอิสลาม (Islamic culture area) คือ บริเวณเอเชียตะวันตกเฉียงใต้ยกเว้นประเทศ
+อิสราเอล เป็นแหล่งกำเนิดของศาสนา 3 ศาสนา คือ ศาสนายูดาห์ ศาสนาคริสต์ และศาสนาอิสลาม
+ลักษณะเด่นของเขตวัฒนธรรมอิสลาม ได้แก่ ประชากรเชื้อชาติคอเคซอยด์กลุ่มตูเรเนียน ภาษาอาหรับ
+และศาสนาอิสลาม ศาสนาอิสลามมีอิทธิพลต่อวิถีชีวิตของประชากรส่วนใหญ่ในภูมิภาคเอเชียตะวันตกเฉียงใต้ มีการ
+ปฏิบัติตามระเบียบประเพณีและข้อกำหน ดของศา สนา อ ย่างเค ร่งครัด ทั้งกา รแต่งกาย การปฏิบัติศาสนกิจ นอก จากนี้
+ศาสนาอิสลามยังมีอิทธิพลต่อลักษณะสถาปัตยกรรม ศิลปกรรม ซึ่งส่วนใหญ่ปรากฏในศาสนสถาน ดังภาพที่ 2.49
+ภาษาอาหรับเป็นภาษาที่ใช้ในเขตวัฒนธรรมอิสลาม วัฒนธรรมอิสลามแพร่กระจายไปยังภูมิภาคทางเหนือของทวีป
+แอฟริกา ภูมิภาคยุโรปใต้ เอเชียใต้ เอเชียตะวันออกเฉียงใต้ และเขตปกครองตนเองซินเจียงอุยกูร์ในประเทศจีน
+บริเวณที่ห่างไกลจากจุดศูนย์กลาง การปฏิบัติตามกฎระเบียบของศาสนาจะลดความเข้มงวดลง เช่น การแต่งกายของ
+สตรีมุสลิมใช้เพียงผ้าคลุมศีรษะ ไม่ต้องปกปิดหน้า มัสยิดมีขนาดเล็กลง ศิลปะอิสลามผสมผสานกับศิลปะพื้นถิ่น
+=== PAGE HUM-02-p0021 | image: OUT\work\images\HUM-02-p0021.jpg
+AUDIT HUM-02-p0021-c01 admitted_correction: The Negroid racial group lives on the Deccan Plateau in southern India. || Presents the historical racial typology as fact and assigns the peoples of southern India (largely Dravidian-speaking) to a 'Negroid' race. Modern anthropology and genetics reject discrete biological races, and this labe
+ภูมิศาสตร์วัฒนธรรม 93
+ภาพที่ 2.49 การแต่งกายของชาวมุสลิมและศิลปะอิสลามในเขตวัฒนธรรมอิสลาม
+(a) การแต่งกายของสตรีมุสลิมในประเทศอิหร่าน
+(b) การแต่งกายของชาวมุสลิมชีอะฮ์ในประเทศซาอุดีอาระเบีย
+(๐ ศิลปะอิสลามในประเทศอิหร่าน
+(d) ศิลปะอิสลามในเมืองซามาร์คันต์ (Samarkand) ประเทศอุชเบกิสถาน
+ที่มา: (a) Fellmann et al. (1994: 223); (b) Hobbs and Salter (2006: 252);
+(c) Forbes et al. (1999: 183); (d) Hobbs (2009: 203)
+ชวนคิดชวนทำ
+ภาพเมืองทีบส์ (Thebes) เมืองโบราณในประเทศอียิปต์ ให้ใช้
+ข้อมูลจากภาพตอบคำถามต่อไปนี่
+25. ภาษาที่ปรากฏในภาพคือภาษาอะไรและอยู่ในตระกูลภาษาใด
+26. เด็กในภาพนับถือศาสนาใด
+27. ภูมิทัศน์วัฒนธรรมในภาพอยู่ในเขตวัฒนธรรมใด
+ที่มา: Rubenstein (1989: 141)
+7.6 เขตวัฒนธรรมอินเดีย (Indic culture area) คือ ภูมิภาคเอเชียใต้ประกอบด้วยประเทศอินเดีย
+ปากีสถาน เนปาล ภูฎาน ศรีลังกา และมัลดีฟส์ ศูนย์กลางของวัฒนธรรมอินเดีย คือ บริเวณทางเหนือของประเทศ ซ
+อินเดีย เป็นแหล่งกํ า เนิดของศาสนาฮินดู พุทธ สิข ประชากรประกอบด้วยหลายกลุ่มเชื้อชาติ ได้แก่ กลุ่มเชื้อชาติ
+คอเคซอยด์ อาศัยอยู่ทางเหนือของประเทศอินเดียและประเทศปากีสถาน กลุ่มเชื้อชาตินีกรอยด์ อาศัยอยู่บริเวณ
+ที่ราบสูงเดกกัน (Deccan) ทางตอนใต้ของประเทศอินเดีย กลุ่มชาวพื้นเมืองในประเทศศรีลังกา มัลดีฟส์ และกลุ่ม
+เชื้อชาติมองโกลอยด์ ในประเทศเนปาลและภูฏาน
+=== PAGE HUM-02-p0022 | image: OUT\work\images\HUM-02-p0022.jpg
+AUDIT HUM-02-p0022-c01 admitted_correction: Sino-Tibetan examples are given as Nepali and Dzongkha (in Bhutan). || Nepali is an Indo-Aryan (Indo-European) language, not Sino-Tibetan. Dzongkha (Bhutan) is Sino-Tibetan. The sentence reads as if Nepali were Sino-Tibetan; Nepali belongs with Hindi, Bengali and Assamese in the Indo-Europe
+94 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ภาษาที่ใช้ในเขตวัฒนธรรมอินเดีย มีมหลายตระกูลภาษา ได้แก่ ตระกูลภาษาอินโด-ยูโรเปียน wu ภาษาฮินดี
+เบงกาลี อัสสัม ตระกูลภาษาดราวิเดียน เช่น ภาษาเทเลกู ทมิฬ ตระกูลภาษาจีน-ทิเบต เช่น ภาษาเนปาล ภาษาซงคา
+ในประเทศภูฎาน
+ประเทศอินเดียซึ่งเป็นศูนย์กลางของวัฒนธรรมอินเดียเป็นบริเวณที่ยังคงรักษาวัฒนธรรมตั้งเดิมอย่าง
+เหนียวแน ่น ทั้งด้านคว ามเชื่อ การแต่ ง กายและศิลปะต่าง ๆ ทั้งที่เป็นอาณาน ิคมของประเทศอัง กฤษกว่า 100 ปี
+ขาวอินเดียส่วนใหญ่ยังนับถือศาสนาฮินดู ผู้ผู้หญิงแต่งกายด้วยชุดส่าหรี (sari) ผู้ชายใส่เสื้อตัวยาว สีสขาว (white tunic)
+ดังภาพที่ 2.50 ศาสนาฮินดูมีข้อบังคับเกี่ยวกับระบบวรรณะ เป็นการแบ่งแยกทางสังคม เมื่อเป็นเอกราช ประเทศ ee
+อินเดียจึงยกเลิกระบบวรรณะ แต่ในทางปฏิบัติระะบบวรรณะยังคงมีอิทธิพลในสังคมของอินเดียจนถึงปัจจุบํบัน โดย
+เฉพาะในสังคมชนบทที่อยู่ท่างไกล นอกจากระบบวรรณะแล้วผู้ที่นับถือศาสนาฮินดูยังนับถือโคเป็นสัตว์ศักดิ์สิทธิ์
+ไม่ฆ่าเพื่อเป็นอาหาร โคจึงเป็นส่วนหนึ่งของสังคมชาวฮินดู ดังภาพที่ 2.51
+ภาพที่ 2.50 การแต่งกายในเขตวัฒนธรรมอินเดีย(a) ชุดส่าหรีของผู้หญิงอินเดีย (b) ผู้ชายอินเดียใส่เสื้อตัวยาวสีขาว
+ที่มา: (a) Swanson (1987: 432); (b) de Blij and Muller (1986: 159)
+ภาพที่2.51 ถนนเมืองมุมไบประเทศอินเดีย
+ที่มา: Hobbs (2009: 13, 294)
+วัฒนธรรมอินเดียที่มีอิทธิพลต่อภูมิภาคอื่น คือ ศาสนา เนื่องจากเป็นแหล่งกำเนิดของ 3 ศาสนาคือ
+ศาสนาฮินดู พุทธ และสิข ศาสนาพุทธแผ่ขยายเข้าไปในภูมิภาคเอเชียตะวันออก คือ ทางะวันออกเฉียงเหนือของ
+ประเทศจีน เกาหลีใต้ ญี่ปุ่น และภูมิภาคเอเชียตะวันออกเฉียงใต้ ศาสนาฮินดูเมื่อแผ่ขยายอิทธิพลเข้าไปในภูมิภาคอื่น ญ
+ไม่มีระบบวรรณะเข้ามาเกี่ยวข้อง
+--- context: start of HUM-02-p0023
+ภูมิศาสตร์วัฒนธรรม 95
+? ITeTEHaT
+ชวนคิดชวนทำ
+ในภาพคือบริเวณตะวันตกเฉียงเหนือของประเทศอินเดีย ใช้ข้อมูล
+=== END OF PACKET

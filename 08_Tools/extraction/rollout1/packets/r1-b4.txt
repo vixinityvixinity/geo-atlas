@@ -1,0 +1,307 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-0edb7a4dba Land use / การใช้ที่ดิน
+TGP-d887a90b9e Clay / ดินเหนียว
+TGP-3e31db5fab Soil / ดิน
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-8fd7621732 precipitation / หยาดน้ำฟ้า
+G000003 Wind / ลม
+TGP-73cd6ab4fd Soil parent material / วัตถุต้นกำเนิดดิน
+TGP-e6a17088ab Taiga / ป่าสนไทกา
+TGP-1dd34c02a3 Land cover / สิ่งปกคลุมดิน
+TGP-d8ca561fda environment / สิ่งแวดล้อม
+G000021 Desert / ทะเลทราย
+TGP-07594f68b0 Soil texture / เนื้อดิน
+TGP-41240b5384 fruit crop / ไม้ผล
+G000022 Sand / ทราย
+=== PAGE PHYS-02-p0039 | image: OUT\work\images\PHYS-02-p0039.jpg
+--- context: end of PHYS-02-p0038
+ความลึก 200 เซนติเมตรจากผิวดิน
+Andisols เป็นดินที่มีเถ้าภูเขาไฟหนา
+Oxisols เป็นตินที่มีชั้น ออกไซด์ของเหล็ก และอลูมินัม (Oxic) ภายในคว ามลึก 150 เซนติเมตรหรือมี
+ชั้นแร่ดินเหนียวสะสม (Kandic>40% clay) ภายในความลึก 100 เซนติเมตรจากผิวดิน
+--- text of PHYS-02-p0039
+ทรัพยากรธรรมชาติและการจัดการทรัพยากรธรรมชาติ 75
+Vertiรอร เป็นดินที่มีดินเหนียว>30% มีรอยไถลหนา>25 เซนติเมตร ภายในความลึก 100 2
+เซนติเมตร จากผิวดิน
+Aridisols เป็นดินที่พบในเขตแห้งแล้ง
+Ultisolsเป็นดินที่มีชั้นแร่ดินเหนียวหรือแร่ดินเหนียวซิลิเกต (Argilic หรือ Kandi) และมีค่าความ
+อิ่มตัวเบส<35%
+Mollisols เป็นดินที่มีชั้นดินบนอ่อนนุ่ม (Mollic) และมีค่าความอิ่มตัวเบส 50% ทุกชั้น
+Alfisols เป็นดินที่
+อิ่มตัวเบส 35%
+2
+ขั้น แร่ดินเหนียวหรือแร่ดินเหนียวซิลิเกต (Argillic หรือ Kandic) และมีค่าความ
+A ๕6 ซ่ a a ¦ a 1
+Inceptisolsเป็นดินที่เริ่มมีการเปลี่ยนแปลงหรือมีการสะสมสารต่างๆ ในดินล่าง
+Entisols เป็นดินที่มีสมบัตินอกเหนือที่ได้กล่าวมา
+ดินมีการทับถมกันเป็นชั้นๆ แต่ละขั้นจะแสดงให้เห็นความแตกต่างของสิ่งที่มีอยู่ภายในดิน wu สีดิน เนือดิน
+ชนิดของวัสดุหรือสิ่งที่ปะปนอยู่ในดิน นักปฐพีวิทยาเรียกผิวหน้าดินตามแนวดิ่งซึ่งปรากฏให้เห็นชั้นต่างๆ ว่าหน้าตัดดิน  
+(soil profiile) และเรียกชั้นต่างๆ ในดินที่วางตัวขนานกับผิวหน้าดินว่าขั้นดิน (soil horizon)) ในหน้าตัดของดินจะ
+๑
+ประกอบด้วยชั้นดินหลัก 5 ชั้น คือ ชั้น 9 ขั้น A ชั้น = ชั้น 8 และ ชน 6 แต่ในบางหน้าตัดดินอาจพบชั้น R ซึ่งเป็น
+ขั้นหินฐานที่อาจจะมีความเกี่ยวข้องกับขั้นดินหลักตอนบนหรือไม่ก็ได้ (ภาพที่ 2.7)
+ชั้น0 เรียกว่า ชั้นอินทรีย์ (๐1๕ลก6 layer) เป็นชั้นปกคลุมซึ่งเป็น
+ส่วนหนึ่งของชั้นดินบนดินส่วนใหญ่จะมาจากพืช wu ใบไม้ กิงไม้ หญ้า wae
+พืชอื่นๆ อาจมีการสลายตัวเล็กน้อย ปานกลาง หรือสลายตัวมากจนไม่ 2 ส
+0 Horizon
+(Organic Layer) สามารถสังเกตเห็นลักษณะะของขิ้นส่วนดั้งเดิมได้แต่ยังไม่มีการอัดแน่นเป็นดิน
+A Horizon บ
+(Topsoil) ชัน A เรียกว่าชั้นดินบน (topsoil) ชั้นดินที่ประกอบด้วยอินทรีย
+E Horizon จัตถที่สลายตัวมาจากชัน 0 มีการทับถมอัดแน่นผสมคลุกเคล้าอยู่กับแร่ธาตุ
+(Subsurface Layer) 
+ในดินมักมีสีคลำ
+ชัน E เป็นส่วนหนึ่งของชั้นดินบนที่อยู่ถัดลงมาแสดงการถูกชะล้าง
+8 Horizon
+(subsoil) (leaching) หรือการซึมชะ (eluviation) ของอินทรียวัตถุและแร่ธาตุต่างๆ
+เรียกว่าชั้นชะล้าง (subsurface layer)มีสีซีดจาง มีเนื้อดินหยาบ
+ชั้น 8 เรียกว่าชั้นดินล่าง (subsoil) หรือขั้น สะสม คือ ชั้นดินที่
+รองรับการสะสมตัวและแร่ธาตุที่ซะล้างลงมาจากชั้นดินบน
+ชั้นC เรียกว่า ชั้นวัตถุต้นกำเนิดดิน (parent material) เป็นชั้น
+C Horizon
+เก ยง ดินที่แสดงการผุพังสลายตัวของหินกลายเป็นดินอาจมีหรือไม่มีความสัมพันธ์
+กับชันดิน
+ชั้น8 เรียกว่า ชั้นหินฐาน (๒๑ส๐๕0 คือชั้นหินแข็งทียังไม่ผุพัง  ⟨alt: ซชั้น R เรียกว่า ชั้นหินฐาน (bedrock) คือชั้นหินแข็งที่ยังไม่ผุพัง ะ บ 2 8 แลี่ะไ1 e⟩
+R Horizon
+(Bedrock สลายตัว (มักไม่แสดงอยู่ในหน้าตัดชันดิน)
+ภาพที่2.7 หน้าตัดชั้นดิน
+ที่มา: The Ground Down, USDA NRCS Publication (2007)
+=== PAGE PHYS-02-p0040 | image: OUT\work\images\PHYS-02-p0040.jpg
+AUDIT PHYS-02-p0040-c01 admitted_correction: Land makes up one quarter of Earth's surface. || The ocean covers about 71% of Earth's surface, implying the standard rounded land share of about 29%. A quarter understates it by about four percentage points.
+76 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+? ฆ่ & a a
+? เนอง จากชนดน เกดจากการสะสมตัวขอ งอินทรียวัตถุ ดังนั้นหน้าตัดขั้นดินจึงมีคว ามสัมพันธ์โดยตรงกับชนิด  ⟨alt: 2  บ e ⟩
+ของอินทรียวัตถุบนผิวดินที่ต่างกันและการชะล้างที่เกิดขึ้นเนื่องจากสภาพอากาศในแต่ละเขตพื้นที่และพืชปกคลุมดิน สบ สสร De 2 ซ
+? ทีต่ างกัน พื้นดินที่ มีป่าไม้ ปกคลุมหนา แน่นจะมีชั้นดินที่มีดินชั้นล่าง (9) หนาก ว่าดินชั้นบน ((A) ในท า งกลับกันพื้นดินที่  ⟨alt: ญ บ o⟩
+? ไม่มีไม้ยืนต้นหรือพื้นที่ที่เป็นทุ่งหญ้า หน้าตัดชันดิ นจะมีดินขั้นบนหนาม ากก ว่าดินชั้นล่าง โด ยใน ที่นี้แสดงในรูปขอ ง
+? ชนิดขอ งป่าไม้ต่ างกันจะให้หน้าตัดดินต่างกัน (ภาพที่ 2.8) สำหรับพื้นที่ที่ไม่ มีป่าไม้ปก คลุมเช่นทะเลทรายจะ มีดินชั้น  ⟨alt: o B V ซ⟩
+ล่างหนามากและไม่มีชั้นปกคลุมดิน(O)
+Grasstand soll
+Thick, alkakne.
+Forestlater
+Thick, aoidic,
+organic debris,
+Mixture of humus
+Ught-
+and mineralis
+Sit, loam soit  ⟨alt: Sil, loam sel4⟩
+colored,
+acidic
+Humus, ron,
+dark, very rich
+Clay, sail, minerals
+in humus
+aluminum
+Clayand
+Calcium
+Parent material Parent malenial compounds
+Parent matenal
+Temperate deciduous soll
+Coniferous forest soll
+Negigibie, because
+organic matier is
+dacomposadand Thin, humus.
+recyoted quickly mineral mixture
+Acidic, light-colored Thick, dry,
+containingvariable
+aluminum fron Bnd containing variable accumulations
+of ciay, calcium
+? compounds mixad with Cabonate,  ⟨alt: compounds อส ๒ จ⟩
+mixad with ona A
+Clay soluble salts
+Parent material Paront matorial
+Tropical rain forest soll Desert soll
+ภาพที่ 2.8 หน้าตัดชั้นดินที่แตกต่างกันตามเขตภูมิอากาศและชนิดป่า
+ที่มา: http://resizeandsave.online/viewer.html
+2.2.1การใช้ประโยชน์
+? แม้ 1 ใน 4 ส่ วนของโลกเป็นพื้นดิน แต่มีดิ นเพียงร้อยละ 10 บนผิวโลกที่สามารถใช้ประโยชน์ได้  ⟨alt: บ⟩
+? พื้นที่เหล่านี้จะแบ่งเพื่อใช้ ประโยชน์ในหลา ยด้าน เช่น ที่อยู ่อาศัย เมือง สวนสาธา รณะ โรงงาน ต่ า ง ๆ การเกษ ต ร  ⟨alt: ซส 1⟩
+? เป็นการใช้ประโยชน์ที่ ดินที่มีมากที่สุด ภาพที่ 2.9 แสดงก า รใช้ประโยชน์ที่ดินซึ่งจะเห็นว่าประะมาณร้อยละ 50 นอก  ⟨alt:  ญ⟩
+? พื้นที่ป่าเป็น พื้นที่เพื่อ การเก ษต รทั้งทุ่งหญ้าเลี้ยงสั ตว์และการเพาะะปลูก รวม แล้วมีพื้นที่การเกษตรป กคล ุมร้อยละ 38  ⟨alt: ซู⟩
+ของพื้นดิน ซึ่งจะยังคงขยายตัวต่อเนื่องโดยคาดการณ์ว่าภายใน ค.ศ. 2050 ประเทศกำลังพัฒนาจะมีการเปลี่ยนแปลง
+จ่
+พนท 120 ล้านเฮกตา ร์ (WWF,2012)) ไปเป็นพื้นที ่กา รเกษตรเพื่อสนองความต้องการด้า นอาห า ร นอกจ ากการ ใช้ที่ดิน
+เพ อ การเก ษตรและปศุสัตว์ขนาดใหญ่แล้วยังมีการใช้ป ระโยชน์ท ี่ดินเพื่อรองรับการขยาย ตัวทางด้า นอุตส า หกรรม และ
+=== PAGE PHYS-02-p0041 | image: OUT\work\images\PHYS-02-p0041.jpg
+ทรัพยากรธรรมชาติและการจัดการทรัพยากรธรรมชาติ 17
+? การปรับเปลี่ยนการใช้ประโยชน์ที่ดินจากพื้นที่ทำ กินหรื อพื้นที่ก ารเกษตรไปเป็นโครงการจัดสรรที่ดินขนาดใหญ่ ¦เช่น พื้นที่
+บ้านจัดสรร สนามกอล์ฟ และสวนสาธารณะ การใช้ประโยชน์หน้าดินเพื่อการเกษตรโดยการแผ้วถางปาหรือพืชคลุมดิน ซ ซู
+จะส่งผลกระ ทบต ่อพื้นที่ก ารไหลของน ้าทำให้อัตร า การซึมผ่านของนั้าลงสู่ไต้ดินลดลง พื้นดินซึ่งมีความแห ้งแล ้งมากขึ้น
+เกิดการกัดกร่อนของลำห้วยและผิวดินมากขึ้น ลดการงอกและเจริญเติบโตของพืช เกิดปัญหาการเสื่อมคุณภาพของ q ซ
+ทรัพยากรดิน
+สาเหตุของการเสื่อมคุณภาพของดิน มากกว่าร้อยละ 50 มาจากการเกษตรซึ่งส่วนใหญ่เป็นการเลี้ยง y 9 ซี
+ปศุสัตว์หรือพื้นที่ทุ่งหญ้าเลี้ยงสัตว์มากกว่าร้อยละ 30 ของปัญหาการเสื่อมคุณภาพทั้งหมด รองลงมา คือ การแผ้วถาง O เอ์งรือพื้มเที่อ ซ
+หรือการตัดไม้ทำลายปาที่ไม่ใช่การใช้ประโยชน์ทางด้านการเกษตร สาเหตุของการเสื่อมคุณภาพของดินที่มาจาก
+? อุตสาหก รรมนั้นมีน้อยกว่ า ร้อยละ 1 ในขณะที่ร้อยละ 30 ของก า ร เสื่อมค ุณภา พของดินม า จากการลด ล งของพื้นที่ป่า  ⟨alt: ซ 34 น⟩
+ซิ่งไม่ได้นำมาใช้ประโยชน์เพื่อการเกษตรหรืออุตสาหกรรมแต่อย่างใด ((Ananda, 2009) ภาพที่ 2.9 แสดงการใช้
+ประโยชน์ที่ดินที่ส่งผลกระทบต่อการสูญเสียหรือเสื่อมคุณภาพของทรัพยากรดิน โดยสถิติจากการเก็บข้อมูลระหว่าง
+ค.ศ. 2001-2012 ของ FAO ภายใต้โครงการ International Geosphere Biosphere Programme (IGBP) แสดง
+การเปลี่ยนแปลงการใช้พื้นที่และ พืชปกค ลุ มของพ ื้นผิวโลกใน หน่ ว ยล้านตารางกิโลเมตรต่อปีโดย ความจุ่งแรง แล ะ
+การ เกิดความเส ื่อมโทรมของด ินแต่ล ะพื้นที่ของโลกแสดงในภาพที่ 2.10
+a Semi-natural b
+-1.65 Forestland vegetation +1.43  ⟨alt: 165 ¦ gorestlang vegetation (¦ 41.43⟩
+? million km2  ⟨alt: "ๆ 2 Fi Ris J ¦ _ 2⟩
+million km2 0.56 million km2  ⟨alt: million km 0.56millon ny 2 ¦ million km⟩
+เซ > 1 ๑ >
+Land change Land change
+-0.02 Pg yr-1 +0.20  ⟨alt: -0.02 +0.20⟩
+Pg yr1  ⟨alt: Pgyr 2⟩
+Soil loss Soil loss
+๐
++0.69 +0.22
+Pg yr-1 million km2
++A 12a
+Cropland Soil loss Land change
+บ «ณั a a A a
+ภาพที่ 2.9 การใช้ประโยชน์พื้นที่ สิ่งปกคลุมดิน และพื้นที่การสูญเสียดินต่อปี
+ที่มา: Nature Communication Volume 8, Article number: 2013 (2017)
+=== PAGE PHYS-02-p0042 | image: OUT\work\images\PHYS-02-p0042.jpg
+78 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+Key
+Very degraded soll  ⟨alt: IVerydegradedsoi) ¥ 0⟩
+Stable soil Degraded soil  ⟨alt: IDegradedsoil 4 ao⟩
+[777]Stablesoil :
+Withoutvegetation Living Planet Report, 2016
+? ภาพที่2.10 บริเวณและความรุนแรงของการเสื่อมโทรมของดินแต่ละพื้นที่  ⟨alt: a a สี่ a old⟩
+ภาพท 2.10 บรเว ณและความ รุนแรงของก ารเ อมโทรมของดิน แต่ละพื้นที่
+ที่มา: J. WILLIAMS (2017)
+2.2.2ปัญหาทรัพยากรดิน
+ปัญหาความเสื่อมโทรมของทรัพยากรดิน (soi degradation)คือ การลดลงทั้งปริมาณและคุณภาพ
+ของทรัพยากรดิน แบ่งเป็น 4 ประการ ได้แก่ การกร่อน (erอรเoท) โดยน้ำและลม มากกว่าร้อยละ 80 ของการ :
+? เสื่อมโทรมของด ิน เป็นการกัดกร่อนโดยน ้ าและลม การกัดกร่ อนด้วยน้้าหมายรวมถึงการกร ่อนบนพื้นผิวและก า รกัด  ⟨alt: ว : : 2⟩
+เซาะตามลำห้วยและทางน้้าต่างๆ การลดปริมาณทางชีวภาพ (biological degradation) คือ การลดจำนวนลงของ
+สิ่งมีชีวิตต่างๆ ที่อาศัยอยู่บนพื้นดินและในดิน การลดลงทางกายภาพ (physical degradation) คือ การเปลี่ยนแปลง
+โครงสร้างทางกายภาพ เช่น การเปลี่ยนแปลงความพรุนหรือช่องว่างดิน (permeability) การลดลงทางเคมี
+(chemical degradation) หมายรวมถึงการปนเปื้อนสารพิษ (toxic) หรือการเปลี่ยนแปลงส่วนประกอบทางเคมีของ
+? ดินทำให้คุณภาพดินเปลี่ยนไป wu การเป็นกรด (addification) หรือดินมีความเค็ม (salinization) ปัญห าดินเค็มนี้
+มักพบบริเวณพื้นที่ชายฝั่ง และพื้นที่ร้อนแห้งแล้ง ความเค็มในดินจะถูกดึงขึ้นมาบนผิวดินด้วยแรงดึงของน ้้าในช่องว่าง
+ขนาดเล็ก (capillary action)
+? สาเหต ุและผลกระทบของปัญหากา ร เสื ่อมโทรมของทรัพยากรดินสามารถสรุบได้ ดังนี้
+สาเหตุ 0 ผลกระทบ  ⟨alt: ( สา เหตุ A i ผลกระทบ )⟩
+๑ การลดลงของพื้นที่ป่า ๑ การสูญเสียอินทรียวัตถุบนผิวดิน  ⟨alt: • ซู การสูญเสียอินทรียวัตถุบนผิวดิน⟩
+? ๑ การเลี้ยงปศุสัตว์ ๑ การเพิ่มพื้นที่การไหลขอ งน้้าทำให้เกิดการกร่อนหรือนั้าท่วม  ⟨alt: O การเลี้ยงปศุสัตว์ 0⟩
+การปนเื็อน การทำลายความหลากหลายทางชีวภาพ
+งานก่อสร้าง การปนเปื้อนของสารพิษลงสู่แหล่งน้ำ 
+โครงสร้างทางธรณีที่เปราะบาง การกร่อน และแผ่นดินถล่ม
+=== PAGE PHYS-02-p0043 | image: OUT\work\images\PHYS-02-p0043.jpg
+ทรัพยากรธรรมชาติและการจัดการทรัพยากรธรรมชาติ 79
+2.2.3 การจัดการทรัพยากรดิน
+ปัญหาทรัพยากรดินเป็นการเสื่อมโทรมของดินที่เกิดจากการกร่อน ซึ่งมีสาเหตุมาจากการใช้ประโยชน์
+ที่ดินไม่ถูกต้อง การจัดการทรัพยากรที่ดินจึงเป็นการจัดการการใช้ประโยชน์ที่ดินให้เหมาะสมเพื่อความยังยืนต่อไป
+? โดยก า รจัดการท รัพยากรดินที่เน้นการใช้ประโยชน์ที่ดินและหลักการอนุรักษ์มีดังนี  ⟨alt: 1⟩
+ก. วางแผนกา ร ใช้ที่ดินให้เหมาะสมกั บสมรร ถนะของที่ดิน สภา พท า ง เศรษ ฐก ิจ สังคม และ
+สภาพแวดล้อม เพื่อควบคุมและแก้ไขปัญหาการใช้ที่ดินให้เกิดประโยชน์ต่อหน่วยพื้นที่สูงสุด และสามารถรักษา บ M ซี
+ความอุดมสมบูรณ์ของดิน
+faa
+ข.ศึกษาการใช้ประโยชน์ที่ดินเพื่อกิจกรรมต่างๆ และจัดทำแผนที่แสดงขอบเขตการใช้ที่ดิน บสอ
+ประเภทต่างๆ ให้เป็นไปอย่างเหมาะสมตามหลักวิชาการ เช่น เขตอุตสาหกรรม เขตเกษตรกรรม เขตชุมชนเมือง และ
+เขตสถานที่ราชการ เพื่อส่งเสริมและควบคุมการใช้ที่ดินแต่ละประเภทให้สอดคล้องกับการกำหนดเขตและเป็นการ ปณค
+ป้องกันการนำที่ดินไปใช้อย่างผิดประเภท
+? ค. ดำเน ินการ อนุรักษ์และฟินฟู โดย เฉพ าะในพื้นที่สูงหรือพื้นที่ที่มีความ ลาดขันให้เป็นไป ตามหลัก
+วิชาการ ตลอดจนสงวนคุ้มครองและบำรุงรักษาที่ดินที่เหมาะสมทางการเกษตรให้คงความอุดมสมบูรณ์ วิธีการ
+อนุรักษ์ดินและะฟื้นฟูดิน คือ การลดการกร่อนของผิวดินลง แบ่งเป็น 2วิธีธี lawn วิวิธีการทางกล และวิธีระบบพืช ดังนี้
+วิธีระบบพืช เป็นการใช้การปลูกพืชช่วยในการรักษาการเสียหน้าดินหรือคงคุณภาพดินตามชนิดของ
+พืชวิธีการนี้ทำได้ง่ายและประหยัดแต่ต้องใช้ระยะเวลานานกว่าจะเห็นผลโดยมุ่งเน้นที่การบำรุงรักษาพืชคลุมดินที่มี
+อยู่เดิมไว้ การเก็บซากหรือตอพื ขที่เหลืออยู่ไว้หลังการเก็บเกี่ยว ไม่เผาทำลายเศษชากพืชไม่ทำไร่ลื่อนลอยไถพรวน
+? ให้ถูกวิธี ไม่ ไถพรวนขึ้น ลงตา ม ความล าด เทขอ งพื้นที่ แต่ไถพ รว นขวางความล าด เทขอ งพื้นที่ แล ะ ไม่ไถ พรว นบ่อยครั้ง
+ปลูกพืชให้ถูกวิธี เช่น ปลูกพืชตระกูลถั่วบำรุงดินคลุมดินและปลูกตามแนวระดับ ปรับปรุงบำรุงดินด้วยปุ๋ยคอก ปุ๋ยหมัก
+และปุยพืชสด บนพื้นที่ที่มีความลาดชันสูงเกินร้อยละ 35 ไม่ควรทำการเกษตร หากมีความจำเป็น จะต้องทำคันดิน ขื้เญี่ชี่ปี e
+? เป็นขั้นบันไดขวาง คว ามลาดเท ของพื้นที่ จัดทำร่องน้าและแหล่งเก็บกักน้าให้ไหลลงเฉพาะแห่ง ตลอดจน ยกร่องปลูกพืช
+บนแนวคันดินระดับเดียวกัน
+? วิธีทางกลมุ่งเน้นการก่ อสร้างสิ่งกีด ขวา งควา มล าดชัน ของพื้นที่เพื่อสกัดกั้นนำไหลบ่าแล ะกา ร
+? พั งทลายขอ งดิน วิธีการนี้ป้องกั นการชะล้างพังทลายได้ทันทีแต ่เสียค่าใช้ จ่ายสูงและหากทำไม่ถูกวิธีจะก่อให้เกิด  ⟨alt: อื้น 3⟩
+ความเสียหายมากขึ้น มีวิธีต่างๆ ดังนี้
+๑ การสร้างคันดินกั้นน้้า (terracing) เป็นการสร้างคันดินหรือร่องน้า ขวางความลาดชันของ
+พื้นที่เพื่อลดความยาวของพื้นที่ที่รับน้าฝนให้สั้นลง อย่างไรก็ตามการที่จะให้คันดินกั้นน้ามีประสิทธิภาพสูงในการ
+ป้องกันการชะะล้างพังทลายของดินนั้นจะต้องปลูกพืชตามแนวระดับผสมผสานกัน มาตรการอื่นๆ ด้วยการสร้างคันดิน
+แบ่งเป็น 2 แบบคือ คันดินขั้นบันได (bench terrace) ทำโดยการปรับพื้นที่ลาดขันให้เป็นขั้นบันไดยึ่งนอกจากจะลด
+ความยาวของความล า ดชันของพ ื้นที่แล้วยั งเป็นลด การลาดชันขอ งพื้นที่ลงอีกด้วย ขั ้ขั้นบันไดดินนี้ส่วนใหญ่ใช้กับพื้นที
+ที่มีความลาดชันเกินกว่าร้อยละ 18 ขึ้นไปและดินต้องลึกไม่น้อยกว่า 1 เมตร คันดินกั้นน้้า (field terrace) เป็นการ
+สร้างคันดินและร่ องน้ าขวา ง ความลาดขันของ พื้นที่เป็นช่วงๆ ซึ่งอ าจจะเป็นค้ นดินแบบลดระดับ (graded terrace)
+เพื่อช่วยระะบายน้าหรือเป็นแบบระดับ (level) เพื่อเก็บกักน้าไว้ก็ได้
+๑ การปรับพื้นที่เฉพาะหลุม (individual basin) เป็นการปรับพื้นที่เป็นช่วงๆ เฉพาะบริเวณ
+? หลุมปลูกต้นไม้ เหม าะที่จะใช้กับไม้ผลและไม้ยืนต้นต่ างๆ ขนาดของ ห ลุมยิ่งกว้ างมากก็ยิ่งมีปร ะสิทธิภา พในก า ร  ⟨alt: 1 น 1น มร⟩
+ป้องกันการซะล้างของดินได้สูง
+? ๑ คูรับน้ารอบเขา (hillside ditch) เป็นคูรับนั้ที่จัดทำขึ้นขวางความลาดชันของพื้นที่เป็นช่วง  ⟨alt: e 0 9 0 ร 9 ซ⟩
+โดยมีระดับของร่องน้ำลาดไปยังทางน้ำที่จัดทำขึ้นหรือบริเวณที่รับน้ำได้ เช่น ทุ่งหญ้าเลี้ยงสัตว์ หรือแปลงพืชคลุมหนาๆ : สะ
+=== PAGE PHYS-02-p0044 | image: OUT\work\images\PHYS-02-p0044.jpg
+AUDIT PHYS-02-p0044-c01 admitted_correction: The tropical forests together cover 7% of the Earth's surface. || The 7% figure is unsupported and probably too high. FAO FRA 2020: forests are 4.06 billion ha and 45% of them are in the tropical zone, about 1.83 billion ha. Earth's surface is about 510 million km2, so this is about 3.
+80 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+๑ คันดินเบนนั้า (ส๒๑๒5[อก) เป็นคันดินขนาดใหญ่ที่สร้างขึ้นเพื่อเบนน้้าเหนือพื้นที่ไม่ให้เข้าไป  ⟨alt: คันดินเบนน้ำ (diversioท) เป็นคันดินขนาดใหญ่ที่สร้างขึ้นเพื่อเบนน้ำเหนือพื้นที่ไม่ให้เข้าไป 2 : ญ 2 บ 2 s : ร⟩
+รบกวนในไร่นาที่พักอาศัย หรืออาจจะเบนน้ำไปลงอ่างเก็บน้ำก็ได้ ส
+? ๑ เยื่อนคั้นร่องน้้า (๓๓๑๕ dam) เป็นสิ่งก่อสร้างที่ป้องกันการซะล้างพังทลายแบบร่องลึกโดย  ⟨alt: ซ :  ๘ ะ :⟩
+? สร้างขวางท างน ้้าเป็นช่ วงๆ ในร่องนั้าที่เกิดการกัดเซาะ เพื ่อชะลอความเร็วขอ งน้้า เขื่อนกั้นร่องน้้านี้อาจสร้าง ด้ วยเศษไม้
+ท่อนไม้ หิน ดินหรือคอนกรีตก็ได้
+๑ ทางระบายน้้า(ผลเ@กพมลงท) สร้างขึ้นเพื่อรับน้าจากคันดินกั้นน้า คูรับน้ารอบเขาหรือบริเวณ  ⟨alt: : ทางระบายน้ำ (พลterพลy) สร้างขึ้นเพื่อรับน้ำจากคันดินกั้นน้ำ คูรับน้ำรอบเขาหรือบริเวณ  ซ a e : 0 อั้นก้า บ ซ⟩
+ระบายน้า ของอ่างเก็บน้้าเพื่อควบคุมการไหลของน้้าไปยังทีที่กำหนดไว้โดยไมให้เกิดปัญหาเกี่ยวกับการขะะล้างพังทลาย
+? ขึน ท างระบ า ยนำนีอาจสร้างขึ้นใหม่ หรือปรับปรุงจากร่องนั้าธรรมชาติก็ได้  ⟨alt: 2⟩
+? ๑ บ่อน้าในไร่นา (farm pond) ช่วยในการเก็ บกักน้าที่ไหลบ่า มาตามหน้าดินรวมทั้งตะกอนที่  ⟨alt: : ร 2 ⟩
+ชะล้างไว้เป็นช่วงๆ ไม่ให้เกิดผลเสียหายรุนแรงแก่พื้นที่เพาะปลูก ตลอดจนแหล่งน้ำอื่นๆ นอกจากนี้ยังเป็นการเก็บกัก
+น้้าไว้ในช่วงที่จำเป็นอีกด้วย
+การอนุรักษ์ดินและน้านี้เป็นการจัดการร่ วมกันของท รัพยาก ร ดินแล ะ นั้ะนำ เนื ่องจากทรัพยากรธรรมชาติ
+เป็นส่วนหนึ่งของสิ่งแวดล้อมจึงมีความเชื่อมโยงเกี่ยวข้องกัน การจัดการที่เป็นระบบจะส่งผลโดยตรงต่อทรัพยากร e
+ธรรมชาติโดยรวม ทั้งทรัพยากรดิน ทรัพยากรน้ำ และทรัพยากรป่าไม้ ซ
+2.3 ทรัพยากรป่าไม้ (forest resource)
+ป าไม้เป็นทรัพยากรธรรมชาติที่มีประะโยชน์ทั้งทางตรงและทางอ้อมแก่มนุษย์ ช่วยควบคุมให้อากาศอยู่ใน
+สภาพ ปกติ รัรักษาต้นน้้าลำธาร พรรณ ไม้ และสัตว์ป่ า อีกทั้งยังเป็นที่พักผ่อนหย่อนใจ ปัจจุ บันร้อยละ 30 ของผิวโลกมี
+ป่าไม้ปกคลุม ป่าไม้ในแต่ละภูมิภาคแตกต่างกันตามสภาพอากาศ ดิน ความสูงจากระดับทะเล และตำแหน่งที่ตั้ง ละ
+ปัจจัยเหล่านี้มีผลโดยตรงต่อพรรณไม้ทำให้มีป่าไม้หลากหลาย ยิ่งป่าไม้อยู่ห่างเขตศูนย์สูตรไปเท่าใดอุณหภูมิจะยิ่ง
+ลดลง จากปัจจัยของละติจูดสามารถแบ่งชนิดป่าไม้ของโลกได้เป็น 3 ประเภท ดังนี้
+2.3.1 ปาเขตร้อน (tropical forest)
+ปาเขตร้อนอยู่ใกล้กับเขตศูนย์สูตร ได้รับแสงแดดสม่ำเสมอและมีปริมาณฝนชุก อุณหภูมิสูง
+สม่ำเสมอ 20 -35° เซลเซียส เป็นถิ่นอาศัยของสิ่งมีชีวิตมากกว่าร้อยละ 50 และมีความหลากหลายของพืชมากที่สุด
+เช่น ป่าเขตร้อนของเกาะบอร์เนียวในพื้นที่ 1 ตารางกิโลเมตรมีไม้ยืนต้นอยู่มากกว่า 1,000 ชนิด จากปัจจัยด้านปริมาณ
+ฝนส ามารถแบ ่งชนิดป่ าเขตร้อน เป็น 3 ประเภ ทดังนี้
+ก. ป่าฝนเขตร้อน (tropical rain forest)
+ข.ป่าทุ่ง (savanna)  ⟨alt: ข. ปาทุ่ง (5ลอบลกกล )⟩
+ค.ป่าทุ่งหญ้า (grassland or bush savanna)  ⟨alt: ค. ป่าทุ่งหญ้า ( ญ๒55เลกส or bush savanna)⟩
+ ป่าเหล่านี้กระจายอยู่ในภูมิภาคเอเชียตะวันออกเฉียงใต้เอเชียใต้บริเวณลุ่มน้ำแอมะซอนในทวีป ซ
+อเมริกาใต้ ลุ่มน้าคองโกในแอฟริกากลาง หมู่เกาะของประเทศฟิลิปปินส์ ตอนเหนือของทวีปออสเตรเลีย หมู่เกาะ
+เวสต์อินดีสและเกาะมาดากัสการ์ รวมแล้วมีพื้นที่ร้อยละ 7 ของผิวโลก
+2.3.2 ป่ าเขตอบอุ่น (temperate forest)
+ป่าเขตอบอุ่นบริเวณเส้นละติจูดที่ 23 - 58 เหนือและใต้ แบ่งเป็น 2 ลักษณะตามสภาพอากาศและ
+พรรณพืีช เขตอบอุ่นตอนล่างที่อยู่ในช่วงรอยต่อระหว่างเขตศูนย์สูตรไปถึงละติจูดกลาง เรียกว่า เขตกึ่งศูนย์สูตร
+(subtropical zone) ป่าเหล่านี้มีลักษณะสภาพอาก าศพิเศษเรียกว่า เมดิเตอร์เรเนียน (Mediterranean)ที่มี
+สภาพอากาศอบอุ่น ปริมาณฝนลดลงและมีะมิถฤดูกาลชัดเจน ส่วนใหญ่อยู่บริเวณชายฝั่งทะเล และเขตอบอุ่นตอนบน
+ช่วงละติจูดกลาง (mid-latitudes) มีลักษณะอากาศอบอุ่นไปจนถึงหนาวเย็น และที่สำคัญป่าเขตนี้มีการผลัดใบแบบ
+ป่าเบญจพรรณ (mixed deciduous forest) ปาเขตอบอุ่นแบ่งเป็น 3 ประเภท คือ
+--- context: start of PHYS-02-p0045
+ทรัพยากรธรรมชาติและการจัดการทรัพยากรธรรมชาติ 81
+ก. ป่าผลัดใบเขตอบอุ่น (temperate deciduous or mixed forest)
+ข. ป่าสนเขตอบอุ่น (temperate coniferous forest)
+ค. ป่าแบบเมดิเตอร์เรเนียน (mediterranean forest)
+=== END OF PACKET
