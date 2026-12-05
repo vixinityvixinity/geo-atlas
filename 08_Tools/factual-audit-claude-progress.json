@@ -4,7 +4,7 @@
   "rule": "pages with coverage status awaiting_claim_review, volume order",
   "total_pages": 638,
   "base_snapshot": "v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
-  "active_snapshot": "v1-0ddda16fdddaaa5e07135667163fc514549de00584ad750c41d23dee2d916ed1",
+  "active_snapshot": "v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
   "batches": {
     "C01": {
       "pages": [
@@ -71,7 +71,23 @@
         "HUM-01-p0046",
         "HUM-01-p0047"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-c72b877fb6f82c3dc250424153bf38196d7b91ebb1b2e7c1270a729498298c06",
+      "previous": "v1-3cf0cf7dfb9c7a89488756b1d8b320ac965686905cfc4e48b149186aa5a95376",
+      "register": 12,
+      "ingested": 9,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C02.delivery.json": "0abadc56f887a57be7d8d88f752af32c459e4f5b2a1eff4b2dd077428e0b2f6a",
+        "factual-audit-claude-C02.extraction.json": "dd3b34dcdc32b5430654d77260a16590fee2f1ce40e3b3127fd0545438b776c6",
+        "factual-audit-claude-C02.ingest-claims.json": "fef79e5965e3ce5e9361d29753c68c7c4e09da6979c500793285ba1d310ef6cd",
+        "factual-audit-claude-C02.quarantine.json": "cfa04f7cb842cb3de04c0022c8b0f4bf5111fa10dbfdfcc1aace0c2e97d11fd9",
+        "factual-audit-claude-C02.register.json": "70c9cf0368350eaf3e254bbb4eb7a8c9c128ab5f2e32e65ddf26e610fbeb943a",
+        "factual-audit-claude-C02.scan-checked.json": "fef79e5965e3ce5e9361d29753c68c7c4e09da6979c500793285ba1d310ef6cd",
+        "factual-audit-claude-C02.verdicts.json": "8ea02c7bf22140791f2733c5f93a3402e5379adaf280d1d86d526778dbfe9719",
+        "factual-audit-claude-C02.verifications.json": "70ef212768bb1f5c519435b0054b946c029fc1364ad1dfa530308eaaff715e54"
+      },
+      "updated": "2026-12-05T02:24:19+00:00"
     },
     "C03": {
       "pages": [
@@ -96,7 +112,23 @@
         "HUM-01-p0073",
         "HUM-01-p0074"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-1f158cc531bd89c570eb12f883e99ee725ccf7bf7133aba664099a6984235ff0",
+      "previous": "v1-0ddda16fdddaaa5e07135667163fc514549de00584ad750c41d23dee2d916ed1",
+      "register": 13,
+      "ingested": 13,
+      "quarantined": 0,
+      "files": {
+        "factual-audit-claude-C03.delivery.json": "37e0dd136d0191f7c06790c6df908ba82d1f66af394e1201b0b268a061bf416e",
+        "factual-audit-claude-C03.extraction.json": "300ac389bcc8a66339efac57299a480502a7521ee4fd6fec3e9ace1a10e8b2ce",
+        "factual-audit-claude-C03.ingest-claims.json": "f41f85c31d7c650fd1b7a0a303c7048044fc9b29b26100641de8dd26285913a3",
+        "factual-audit-claude-C03.quarantine.json": "55153f9328a4c6db92f478024a3a00ae8d497c39ac493a55ca9d8d44c5badfe6",
+        "factual-audit-claude-C03.register.json": "e329977e127cfbbbc091bc82f5816dc38e9384bdb3fd3f1ab9c61bad639e509e",
+        "factual-audit-claude-C03.scan-checked.json": "f41f85c31d7c650fd1b7a0a303c7048044fc9b29b26100641de8dd26285913a3",
+        "factual-audit-claude-C03.verdicts.json": "0ae7da209381a5a45398e99d53365324c88ecd8a762fb1ce24d844a13a8a7d2b",
+        "factual-audit-claude-C03.verifications.json": "26f5f38033da99eb48c0ea79ca28912de9ff1c80ea1e6f183e4aa4635f50bc9e"
+      },
+      "updated": "2026-12-05T02:24:13+00:00"
     },
     "C04": {
       "pages": [
@@ -114,7 +146,23 @@
         "HUM-01-p0089",
         "HUM-01-p0090"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-3cf0cf7dfb9c7a89488756b1d8b320ac965686905cfc4e48b149186aa5a95376",
+      "previous": "v1-1f158cc531bd89c570eb12f883e99ee725ccf7bf7133aba664099a6984235ff0",
+      "register": 10,
+      "ingested": 9,
+      "quarantined": 1,
+      "files": {
+        "factual-audit-claude-C04.delivery.json": "1a5e409c8bc15e4306233d909249e91341dbf3cc2d0a690c6ecdd7b3b8f84bea",
+        "factual-audit-claude-C04.extraction.json": "0c6c0902cb0ebfaf66070755a78310401cd74603adab36878373e5cc8c4e1ff4",
+        "factual-audit-claude-C04.ingest-claims.json": "d13ad2d47295fb3e838e983e160dc56ac4ccfeb503d44653b31554bb9769c156",
+        "factual-audit-claude-C04.quarantine.json": "f76aafc1809466448b1280deb9f435e68a263c7245867a551493af97d570b9b5",
+        "factual-audit-claude-C04.register.json": "e323a82f72961de7c0de8ff34e00d5b7417632896e44a7a0dae34b4db9c003de",
+        "factual-audit-claude-C04.scan-checked.json": "d13ad2d47295fb3e838e983e160dc56ac4ccfeb503d44653b31554bb9769c156",
+        "factual-audit-claude-C04.verdicts.json": "26a265b5c78d5261ca9640c2564f61c260af400364ee5eb104d723650882192e",
+        "factual-audit-claude-C04.verifications.json": "ab87773d82a56e7298af3a659abdd6227d2c49dc9464ed05fc39e04d8b22b30d"
+      },
+      "updated": "2026-12-05T02:24:13+00:00"
     },
     "C05": {
       "pages": [
@@ -139,7 +187,24 @@
         "HUM-02-p0019",
         "HUM-02-p0020"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-e72dfc2366c373146412501dcff7b9925e20b4bf042322d4c50d39206081c25f",
+      "previous": "v1-c72b877fb6f82c3dc250424153bf38196d7b91ebb1b2e7c1270a729498298c06",
+      "register": 12,
+      "ingested": 11,
+      "quarantined": 1,
+      "files": {
+        "factual-audit-claude-C05.delivery.json": "16f09102c212b7ac230005265f923a411d8aebfa02de0df77169e8a7cfdfa025",
+        "factual-audit-claude-C05.extraction.json": "b23a29dbfbf031233f1be8d4e66712467ae854c3ab8d8f748d8d64de5f72cd88",
+        "factual-audit-claude-C05.ingest-claims.json": "668a9bd2b2161209a6836231b0a7f14a849ec758c29b4b7110722253a65496e1",
+        "factual-audit-claude-C05.quarantine.json": "800680e0389e6e1d050bf1c411a8c6939e368ffa795496d7f21e8bfb9377ddb0",
+        "factual-audit-claude-C05.register.json": "1bad58396a394bb5b4b6e8cd4ebabee8e522c7d84f521943acf5aa8d8436a19d",
+        "factual-audit-claude-C05.scan-checked.json": "668a9bd2b2161209a6836231b0a7f14a849ec758c29b4b7110722253a65496e1",
+        "factual-audit-claude-C05.urlcheck.json": "00d4b51726704c402ac3691b9baa7fe807df2d0dbb6efa5479007f3a47666d57",
+        "factual-audit-claude-C05.verdicts.json": "657dc9af4573c922e77694873da5bad3e2ece34331506ffb270996f1a665e24b",
+        "factual-audit-claude-C05.verifications.json": "daa85eeff278c78277bef09d3bc73ce1ec4b112ffcdf31f6698713b54f339e79"
+      },
+      "updated": "2026-12-05T02:29:03+00:00"
     },
     "C06": {
       "pages": [
@@ -164,7 +229,24 @@
         "HUM-02-p0047",
         "HUM-02-p0048"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-7b3a141977b497bc4f9f15cd241277b146f939101e509406ba7e78bd5115ec25",
+      "previous": "v1-e72dfc2366c373146412501dcff7b9925e20b4bf042322d4c50d39206081c25f",
+      "register": 15,
+      "ingested": 12,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C06.delivery.json": "cea9df92785999e04d685800abc46b6d10f6c94f4ef0d8cc5fe5dea30bf83dbc",
+        "factual-audit-claude-C06.extraction.json": "a31fe8c811368e2e30c10921a382ce41923fc51bec1dc6daf37db1a5aa771c11",
+        "factual-audit-claude-C06.ingest-claims.json": "292ca6b2d46b0106d98153f4f6cabe36304cd3244bd2ce3a0cd717ebaacc845a",
+        "factual-audit-claude-C06.quarantine.json": "db6dd026cdeb905d6ed6687ca5aad8564746597cb228853e28ade2548e2e3c12",
+        "factual-audit-claude-C06.register.json": "ab838a39addbd1d9f1503ab50cd324f3fcbe453f4730a75295d0369272c73dd1",
+        "factual-audit-claude-C06.scan-checked.json": "292ca6b2d46b0106d98153f4f6cabe36304cd3244bd2ce3a0cd717ebaacc845a",
+        "factual-audit-claude-C06.urlcheck.json": "b2d47ba90055ff5c79997b36266b4bc7c202d724ab9b55925455888780e09854",
+        "factual-audit-claude-C06.verdicts.json": "45a119f92be06a32df61dccbf57d85dfa07c0e9b74c8f810672828dc4e6ea5d0",
+        "factual-audit-claude-C06.verifications.json": "9febea43a715a6c0e273785c94e23b70ad2fcc9629e54681e385a89907c9e575"
+      },
+      "updated": "2026-12-05T02:31:42+00:00"
     },
     "C07": {
       "pages": [
@@ -189,7 +271,24 @@
         "HUM-02-p0068",
         "HUM-02-p0069"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-cfb82617e4f2b81d69fa5b7f89e70679365b0f1d37fbfc6f736ebc755b1e9234",
+      "previous": "v1-7b3a141977b497bc4f9f15cd241277b146f939101e509406ba7e78bd5115ec25",
+      "register": 9,
+      "ingested": 6,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C07.delivery.json": "6959c55db41aabf9192f7bac378051970657ce86b6a3b2efbc51f3f938206859",
+        "factual-audit-claude-C07.extraction.json": "5b4057c11d7951fd66bdd4158057c3dee929636540143da712e6024ba66db9e8",
+        "factual-audit-claude-C07.ingest-claims.json": "8fe55080b7d3572b9ed9f8abcf67a8cf001948c73fdc1634dcca0e817931f65c",
+        "factual-audit-claude-C07.quarantine.json": "8559e4597c9e78a0284dcf2c52df9fd148d7b60690492a6fdc03fb5a24f74379",
+        "factual-audit-claude-C07.register.json": "824fe8e13f0871dd1a279aa19541201c9890c1ae97cc37e6d795cec26909c996",
+        "factual-audit-claude-C07.scan-checked.json": "8fe55080b7d3572b9ed9f8abcf67a8cf001948c73fdc1634dcca0e817931f65c",
+        "factual-audit-claude-C07.urlcheck.json": "0a43df3d0de652af09d91359f72752e2ceed82f62826b9686ef94a4bf28b4a54",
+        "factual-audit-claude-C07.verdicts.json": "9f106cefe4568d4fcc6d56a2104ec1b2d28585a0542e61fe2a3a6d9de4773d00",
+        "factual-audit-claude-C07.verifications.json": "7d0bab5339c04002802cb7ebb45a8aab26410062c2d185f36365e25ccab762b2"
+      },
+      "updated": "2026-12-05T02:32:48+00:00"
     },
     "C08": {
       "pages": [
@@ -219,7 +318,24 @@
         "HUM-02-p0104",
         "HUM-02-p0105"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-ae76bd9cb785d727bdcde7b3ff4dccccb16459a2095012a6d63642eb0de6a007",
+      "previous": "v1-6d43bb542595a4e82323b23cd552aef11cf41c602fc80e3a462c824704d94611",
+      "register": 15,
+      "ingested": 11,
+      "quarantined": 4,
+      "files": {
+        "factual-audit-claude-C08.delivery.json": "9b57928408d1a8993f6bfa29d4a53f0eb89fa94fc66d3199ff2750389253d974",
+        "factual-audit-claude-C08.extraction.json": "9cd50075e8674236ecb9337e2934ded6436901db7dfc8077028552637d7d9e8f",
+        "factual-audit-claude-C08.ingest-claims.json": "1b98c9c8140976ced8501fe593baadfbe523570c49cc57479d092732a045c8eb",
+        "factual-audit-claude-C08.quarantine.json": "a17eb4d6eda250be8a8d1c90c6ec1a0481a7f34c7beb17169f3213f013161b4d",
+        "factual-audit-claude-C08.register.json": "855a6f458f4316046e28ea1543ec1b892d7c284723647b1bf822ee3d6db4f762",
+        "factual-audit-claude-C08.scan-checked.json": "1b98c9c8140976ced8501fe593baadfbe523570c49cc57479d092732a045c8eb",
+        "factual-audit-claude-C08.urlcheck.json": "d9562578ab50da113407f1948e5a8ef1bff6ea89f06018a3b59a5cc96ea88501",
+        "factual-audit-claude-C08.verdicts.json": "ddcbe375df7e1a6513a9ffb49a3904525006cf096a3e827f7545ea48f0bae0f7",
+        "factual-audit-claude-C08.verifications.json": "ff37e900782ac0b3e4cdd94e4caea4e5b0cff8275491c1cfc476e55e997d6f62"
+      },
+      "updated": "2026-12-05T02:39:50+00:00"
     },
     "C09": {
       "pages": [
@@ -244,7 +360,24 @@
         "HUM-03-p0024",
         "HUM-03-p0025"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-6d43bb542595a4e82323b23cd552aef11cf41c602fc80e3a462c824704d94611",
+      "previous": "v1-a0324ace7fe0a52e8a5d83b68a0605d528a3700769e69a7cc13b57654cc4fe22",
+      "register": 7,
+      "ingested": 4,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C09.delivery.json": "be9281e1cd6422055158996446e689dad3192b6edf82c28bd4b4d4578883e342",
+        "factual-audit-claude-C09.extraction.json": "21e6505760e293e81e498c1db41c3d99b15b9e88aa30ed4b1863855dbe678a5f",
+        "factual-audit-claude-C09.ingest-claims.json": "f10cd2abfa2805f7b709a5076dc12218581ad1b93a34850b5c8486ce8b222b41",
+        "factual-audit-claude-C09.quarantine.json": "46e66bc8c4a3b70c36fe992bea57f6594c29656463ef3fbcdd14d8f65cdfa886",
+        "factual-audit-claude-C09.register.json": "7d0e80b004f105df3820dcaa1c3b70a80191c254e761b900d48589c115c02adb",
+        "factual-audit-claude-C09.scan-checked.json": "f10cd2abfa2805f7b709a5076dc12218581ad1b93a34850b5c8486ce8b222b41",
+        "factual-audit-claude-C09.urlcheck.json": "e7fec940641a9310817b66b2ea81d6445eac4f78546d3986ed4ab95c15f64b3b",
+        "factual-audit-claude-C09.verdicts.json": "cf4a3e005db5da001771a36fbbb92c78e742707f72d00c4dfccfa6f8308e61c4",
+        "factual-audit-claude-C09.verifications.json": "034c28963223f8d6dcc9b360033a4bf52eeebd430216fbafb88eca8025e41fbb"
+      },
+      "updated": "2026-12-05T02:37:48+00:00"
     },
     "C10": {
       "pages": [
@@ -269,7 +402,24 @@
         "HUM-03-p0046",
         "HUM-03-p0048"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-a0324ace7fe0a52e8a5d83b68a0605d528a3700769e69a7cc13b57654cc4fe22",
+      "previous": "v1-cfb82617e4f2b81d69fa5b7f89e70679365b0f1d37fbfc6f736ebc755b1e9234",
+      "register": 5,
+      "ingested": 3,
+      "quarantined": 2,
+      "files": {
+        "factual-audit-claude-C10.delivery.json": "8b3687a8594fb751d9c1fb785d23c524885d80d7e9d73d7efcfdbff86e136132",
+        "factual-audit-claude-C10.extraction.json": "248454f5565bfaf2cef6014d6b25633f30a7554e35052d43a365f26ce3ca6d02",
+        "factual-audit-claude-C10.ingest-claims.json": "81ab2bebd8d0e6061749d086bb16c89e98f7524dee101fa3d78ab2191d03627b",
+        "factual-audit-claude-C10.quarantine.json": "e8c038a1be387b39315016b22eca4a8f12e6f6fd18d1dcd068ace4c0ab8e3c81",
+        "factual-audit-claude-C10.register.json": "a5b80455a1be926b2e4aff9628e546e025318b4ff418d3dd6a9f493135202faf",
+        "factual-audit-claude-C10.scan-checked.json": "81ab2bebd8d0e6061749d086bb16c89e98f7524dee101fa3d78ab2191d03627b",
+        "factual-audit-claude-C10.urlcheck.json": "1682bf54e4758edca6d2d6f935c093052a303d4a18216f3373ad59c20cfde0e4",
+        "factual-audit-claude-C10.verdicts.json": "6700fd94c979ee9ef5b166953c09f4c1a06e54397c001b61f6618b95d3e3c713",
+        "factual-audit-claude-C10.verifications.json": "3b4cdc83e3db72563b823f78887de3a6d8763dd2f24b1e115e2fff2d29a515a8"
+      },
+      "updated": "2026-12-05T02:35:41+00:00"
     },
     "C11": {
       "pages": [
@@ -300,7 +450,24 @@
         "HUM-03-p0079",
         "HUM-03-p0080"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-12304f3e12fa60d9f61af3760089a88be754d56dfc0bb919a139db26eb46a033",
+      "previous": "v1-ae76bd9cb785d727bdcde7b3ff4dccccb16459a2095012a6d63642eb0de6a007",
+      "register": 9,
+      "ingested": 6,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C11.delivery.json": "8aec7da6bf59cda1da670adfc370581266a31a66ef132f53a5f3c039607cee80",
+        "factual-audit-claude-C11.extraction.json": "d4b59e725a08649adcc53adc53a122f5b17f72e539c240567beaf3f71af636b0",
+        "factual-audit-claude-C11.ingest-claims.json": "87977e796d7f6eef54f8c05d9028edcfc2ea3e70f756567c435f088000bec48d",
+        "factual-audit-claude-C11.quarantine.json": "f6deb8f17d8f0143d88004a57810a69a9e2d26091f729b4d7dd9c27e502d9bfa",
+        "factual-audit-claude-C11.register.json": "a1cfec0b4da7ef8a00e4659e67748235ddaaafe1a821dc08bf2ae422800b8a99",
+        "factual-audit-claude-C11.scan-checked.json": "87977e796d7f6eef54f8c05d9028edcfc2ea3e70f756567c435f088000bec48d",
+        "factual-audit-claude-C11.urlcheck.json": "414f75ece3555ba82582d6857fb7e12b16543bbd71fc180dab7dd1fa97ed21b4",
+        "factual-audit-claude-C11.verdicts.json": "943f5db8a237449923274f0b09e51a5fe28394bfadaed46b02702b9f50069da6",
+        "factual-audit-claude-C11.verifications.json": "61eacff9ff3f1351956fcc71d2de6e334b827764d79851e534275f00ad6250e4"
+      },
+      "updated": "2026-12-05T02:41:08+00:00"
     },
     "C12": {
       "pages": [
@@ -325,7 +492,24 @@
         "HUM-04-p0022",
         "HUM-04-p0024"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-792a6e6ccd98fcf3199c9676bd30a2978fa62a016709cb84b01159768065205c",
+      "previous": "v1-12304f3e12fa60d9f61af3760089a88be754d56dfc0bb919a139db26eb46a033",
+      "register": 7,
+      "ingested": 5,
+      "quarantined": 2,
+      "files": {
+        "factual-audit-claude-C12.delivery.json": "2407b5b82fb19a200e2bb2a3515474abb697ef616fde1418f544f02216438577",
+        "factual-audit-claude-C12.extraction.json": "48fb5359824ff127533d506518ac4708270f2a617e3db97bb0a915bd99256e35",
+        "factual-audit-claude-C12.ingest-claims.json": "703866f18cf6a46da92bc180e2e1361e6f15027f546089f8ce80e6e9a6b8e61a",
+        "factual-audit-claude-C12.quarantine.json": "851743c4c361c11746a86d39b4e1faf7105b8fdde4bdbb036453e132b170db56",
+        "factual-audit-claude-C12.register.json": "77139a0deb4c3181d0d194975b8e5f6ff081be8849a78cc97faf09989db471dc",
+        "factual-audit-claude-C12.scan-checked.json": "703866f18cf6a46da92bc180e2e1361e6f15027f546089f8ce80e6e9a6b8e61a",
+        "factual-audit-claude-C12.urlcheck.json": "3d50bbd898a8c2505c199d093a9d7fc7fe801567cebdf134d0d17aa5cb46ed67",
+        "factual-audit-claude-C12.verdicts.json": "f2b6a249233d7cb78e502e78ff77410eda85b719c56b78460afb14d62dc4246c",
+        "factual-audit-claude-C12.verifications.json": "5eeabdd79f99ae23a5982788322c8ad483a8cf100049ca612c0ccb7d56e34884"
+      },
+      "updated": "2026-12-05T02:42:00+00:00"
     },
     "C13": {
       "pages": [
@@ -350,7 +534,24 @@
         "HUM-04-p0050",
         "HUM-04-p0051"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-a3c4fcfcfc5448509536e591569f3fb7190be048e3e41f1b6b88b40dbc95473d",
+      "previous": "v1-792a6e6ccd98fcf3199c9676bd30a2978fa62a016709cb84b01159768065205c",
+      "register": 7,
+      "ingested": 4,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C13.delivery.json": "e896cd51f2106cfea4535599662d5c8f8f57428475387a5f7aa035ee00855bb0",
+        "factual-audit-claude-C13.extraction.json": "0cdb3c6257cfc289491174f0017752329973859c34a4e0c2fcdfba1c0fa02893",
+        "factual-audit-claude-C13.ingest-claims.json": "4e43ba82afef9dc4ff12bf28c8dfd10d80fbc72bbbef1a10ef91f7ecd4759e7b",
+        "factual-audit-claude-C13.quarantine.json": "7c3f0a8b3d296b195f69308d650df154d1ff079ff06bce5186343eb95c81ebb4",
+        "factual-audit-claude-C13.register.json": "3fdbe423c927459c86f7d5e2807b1dc20e472313bfe0150a56202f7b5b6eb515",
+        "factual-audit-claude-C13.scan-checked.json": "4e43ba82afef9dc4ff12bf28c8dfd10d80fbc72bbbef1a10ef91f7ecd4759e7b",
+        "factual-audit-claude-C13.urlcheck.json": "6d5f689a28536c29ed4c8f56c6103e6d55b5cfb473db4809c8df7f9849aee949",
+        "factual-audit-claude-C13.verdicts.json": "523f78b9f5e1647bba7349f28dbd2e17a741d25a76598f6310734e64f020d27c",
+        "factual-audit-claude-C13.verifications.json": "e6aa74994ff156847074681f9c7443e32bf31bc3d6839de48557e987a94dc39d"
+      },
+      "updated": "2026-12-05T02:43:33+00:00"
     },
     "C14": {
       "pages": [
@@ -366,7 +567,24 @@
         "HUM-04-p0066",
         "HUM-04-p0073"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-a3c4fcfcfc5448509536e591569f3fb7190be048e3e41f1b6b88b40dbc95473d",
+      "previous": "v1-a3c4fcfcfc5448509536e591569f3fb7190be048e3e41f1b6b88b40dbc95473d",
+      "register": 5,
+      "ingested": 0,
+      "quarantined": 5,
+      "files": {
+        "factual-audit-claude-C14.delivery.json": "716950a59305aef58c4b220c1ba59477c39487729866f62c8dc18949335fae39",
+        "factual-audit-claude-C14.extraction.json": "88ddb2dc196d14865dcd8f791bf7c8df5926620cb68737b4b909b30c3a04a7b2",
+        "factual-audit-claude-C14.ingest-claims.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "factual-audit-claude-C14.quarantine.json": "70a1796bd9eced7c0982fa32af3172a8ddc4a17e5a2e0cd62486543f696a9fff",
+        "factual-audit-claude-C14.register.json": "c6cd1d4131263b7f10a181ae2d58b6e74ef2db98aa7770758857eaf80ee7e0fa",
+        "factual-audit-claude-C14.scan-checked.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "factual-audit-claude-C14.urlcheck.json": "8534a5a7f8cc568a04bb56e137fcdfd8523b3042ce92f5a7d26e0a500bf64a13",
+        "factual-audit-claude-C14.verdicts.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "factual-audit-claude-C14.verifications.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+      },
+      "updated": "2026-12-05T02:46:29+00:00"
     },
     "C15": {
       "pages": [
@@ -391,7 +609,24 @@
         "PHYS-01-p0022",
         "PHYS-01-p0024"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-b6c5a4aaa28f1f22eb54de35a40502f3fa2a19c692d9de4ae8ea829bb22293af",
+      "previous": "v1-a3c4fcfcfc5448509536e591569f3fb7190be048e3e41f1b6b88b40dbc95473d",
+      "register": 4,
+      "ingested": 3,
+      "quarantined": 1,
+      "files": {
+        "factual-audit-claude-C15.delivery.json": "ff47638ff028a175954a6e61b8e075f6836cf6478f4833a63172dc105e050955",
+        "factual-audit-claude-C15.extraction.json": "8d6c0eadf1e466b9fd86985ee700e97e25544b00315c805064ec572d883adccb",
+        "factual-audit-claude-C15.ingest-claims.json": "4eb0a1f89f03f6a17ab43f25397c5e2773f9d0f41d2f29068c05949dbc5615bf",
+        "factual-audit-claude-C15.quarantine.json": "59c3e6acb67d882b4ac2fd8902acae1ec80713b1f5ce21a6adc11afbb0a4c688",
+        "factual-audit-claude-C15.register.json": "4af8b2299fdf9349e976afc911bcc42ca0848c75d8f810c527925adc48262007",
+        "factual-audit-claude-C15.scan-checked.json": "4eb0a1f89f03f6a17ab43f25397c5e2773f9d0f41d2f29068c05949dbc5615bf",
+        "factual-audit-claude-C15.urlcheck.json": "f177161d6906ce28596e639bf1fd0c5d86133b5c9032ac789ed8a7708ee7365c",
+        "factual-audit-claude-C15.verdicts.json": "a02a33a9e9180a457001dac4876b119078a803f3911d1a3fd058e045fc57cbc1",
+        "factual-audit-claude-C15.verifications.json": "ade8b64788a24eda8006096b227c78c7cea7904d21c71fcc6e36ee6db785130a"
+      },
+      "updated": "2026-12-05T02:47:16+00:00"
     },
     "C16": {
       "pages": [
@@ -417,7 +652,24 @@
         "PHYS-01-p0049",
         "PHYS-01-p0051"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-3c0a49669f30f343d6fb535fdab2ddc53e8d396e38d9805135e5d9afebaaaa36",
+      "previous": "v1-b6c5a4aaa28f1f22eb54de35a40502f3fa2a19c692d9de4ae8ea829bb22293af",
+      "register": 14,
+      "ingested": 11,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C16.delivery.json": "7cc39dd3cb694e2ee929dbe4625b110bd08de24e7cb7d605c1a3ea9a93680317",
+        "factual-audit-claude-C16.extraction.json": "a2640806fdd790c9f0a5f7f3d353d8698b9e2f9ebcdce61dfd14222eca17c69a",
+        "factual-audit-claude-C16.ingest-claims.json": "b6fb068d41f6543c80ed572af037a6d9f786988fd187d6c7f9f9a54aef1b8ef9",
+        "factual-audit-claude-C16.quarantine.json": "482f26b7d6903fca99818f09dff8fd2ce17bb5d9622489d1d7d21c4b030984c6",
+        "factual-audit-claude-C16.register.json": "4e9756f6717242e8e9466070e56b55b627635da46b9d2e0971e08c1ca82b38a2",
+        "factual-audit-claude-C16.scan-checked.json": "b6fb068d41f6543c80ed572af037a6d9f786988fd187d6c7f9f9a54aef1b8ef9",
+        "factual-audit-claude-C16.urlcheck.json": "aa3c153b0a97b093db2b384400e59ada8100c0a42897b28729106f50cf6c484a",
+        "factual-audit-claude-C16.verdicts.json": "1d4afae32cf626e397bff4e25f7e318f48d96391f0682bd9e1d65cf58666b095",
+        "factual-audit-claude-C16.verifications.json": "d415fe8caddee3fadae7d61d668c4510b8adfa0766e2fd280cd73b767d5bb411"
+      },
+      "updated": "2026-12-05T02:49:33+00:00"
     },
     "C17": {
       "pages": [
@@ -442,7 +694,24 @@
         "PHYS-02-p0028",
         "PHYS-02-p0029"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-b6c5a4aaa28f1f22eb54de35a40502f3fa2a19c692d9de4ae8ea829bb22293af",
+      "previous": "v1-b6c5a4aaa28f1f22eb54de35a40502f3fa2a19c692d9de4ae8ea829bb22293af",
+      "register": 6,
+      "ingested": 0,
+      "quarantined": 6,
+      "files": {
+        "factual-audit-claude-C17.delivery.json": "9c9822e254c3f362cdde3a377d2713e4903c63f24c63c6d50023538f8e69f3a7",
+        "factual-audit-claude-C17.extraction.json": "1a207c5b4291bfca725896d9a05bf572edf64c680e824b59fc5cb5110800001b",
+        "factual-audit-claude-C17.ingest-claims.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "factual-audit-claude-C17.quarantine.json": "6bc078c3f863e56445b0b2cc2456e97ca8d717af89a73c5082c94035127340f1",
+        "factual-audit-claude-C17.register.json": "fbfd02b63429510df7ad86aa3263c9107b015989d912400375df066624604f93",
+        "factual-audit-claude-C17.scan-checked.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "factual-audit-claude-C17.urlcheck.json": "f281979129e16b225b40c5eabe17fe3ca1c67ec6fe516e654ad320c108aaef5b",
+        "factual-audit-claude-C17.verdicts.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+        "factual-audit-claude-C17.verifications.json": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+      },
+      "updated": "2026-12-05T02:48:10+00:00"
     },
     "C18": {
       "pages": [
@@ -467,7 +736,24 @@
         "PHYS-02-p0053",
         "PHYS-02-p0054"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-1bff07f5ab6f510064668bfbdff565b3be891e533b4aa4f485c3759ce2454814",
+      "previous": "v1-8fb00a8c60c2c1861feb9cb776f518fab26b19c364d8ee3beb0b6da957ce09f7",
+      "register": 7,
+      "ingested": 4,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C18.delivery.json": "d0887f4521e10c0edc63a1f5e6334f78484ef0a290c818e3be3449ce58e5e1db",
+        "factual-audit-claude-C18.extraction.json": "3b8ec3d13cbef402f51c95191db46e872208ac7b5aa2f12a75684f62a93ddee3",
+        "factual-audit-claude-C18.ingest-claims.json": "d52a2d153b06d8f15f54a1036af2cdd5a815c1ace2c1c0e3ebde58ebc6289ab4",
+        "factual-audit-claude-C18.quarantine.json": "f2e12d029af0fe6a5d3840ac76669da825b9eb57f0ac1482ed44535eff605b6b",
+        "factual-audit-claude-C18.register.json": "f6dd8f09081b0c33c04dab1965228c5ae1ebf1970b85bbc482b6994e2c036953",
+        "factual-audit-claude-C18.scan-checked.json": "d52a2d153b06d8f15f54a1036af2cdd5a815c1ace2c1c0e3ebde58ebc6289ab4",
+        "factual-audit-claude-C18.urlcheck.json": "cf0252fb003dec7b2836f504d6455179619bd2dc9e479b52499fe1cb497b91ad",
+        "factual-audit-claude-C18.verdicts.json": "bb2c6206b67f453e5d6ff15f8f8600e7ccedef8f88a30dca416aa626cfd93a4d",
+        "factual-audit-claude-C18.verifications.json": "f53a8ab8be89ca860a6007953e93493b5e473dad97872f0b51b0006f3c1d0790"
+      },
+      "updated": "2026-12-05T07:05:54+00:00"
     },
     "C19": {
       "pages": [
@@ -492,7 +778,24 @@
         "PHYS-02-p0077",
         "PHYS-02-p0078"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-5d88722d599f073fbc58040922c318725283fe097162354c0df4aa85f231d49d",
+      "previous": "v1-918b358fec8491cc6dfde1ea7e44d7aae8dc9d0812ff4fe5b65508b8965dbcd9",
+      "register": 14,
+      "ingested": 9,
+      "quarantined": 5,
+      "files": {
+        "factual-audit-claude-C19.delivery.json": "2f9ba9702c931955236be1e4e706a6af8a8f59bf44d3d975afcd09496ee813ce",
+        "factual-audit-claude-C19.extraction.json": "08734d9a4b7cd43eba9127cf21ceaf9274e8de336639359070f40e6e960748c5",
+        "factual-audit-claude-C19.ingest-claims.json": "f17dd7261cd330ce31e64f4b2f4b8426e7e88a902b57d3af016a55dd03e5e6ff",
+        "factual-audit-claude-C19.quarantine.json": "b06dbacf7447ae98565a87fcf6e83e30ab7b446a1326375d5c329cba03ef4a0a",
+        "factual-audit-claude-C19.register.json": "0229ae08d9fff9641ff965f02f1808de2f1069d9c8b717a2be94e9ee20266d1b",
+        "factual-audit-claude-C19.scan-checked.json": "f17dd7261cd330ce31e64f4b2f4b8426e7e88a902b57d3af016a55dd03e5e6ff",
+        "factual-audit-claude-C19.urlcheck.json": "3726c889bb676d0d687592dd5ec43b6cd41859aa88ac8d4f52c8add11fdb44b6",
+        "factual-audit-claude-C19.verdicts.json": "89e4b0648b2ee4497c1ca57d4be88310a5eb97909d0a6e0fa9016f4f83ec00e4",
+        "factual-audit-claude-C19.verifications.json": "d49eb60afc741334352346c616e8e557fb84f46d57a7b56f845baadb8a0f6754"
+      },
+      "updated": "2026-12-05T02:56:25+00:00"
     },
     "C20": {
       "pages": [
@@ -514,7 +817,24 @@
         "PHYS-02-p0097",
         "PHYS-02-p0098"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-918b358fec8491cc6dfde1ea7e44d7aae8dc9d0812ff4fe5b65508b8965dbcd9",
+      "previous": "v1-93e5c1e8844d164de864b8e354ca2b949ff66152bcc9be00622446114bbadd1f",
+      "register": 6,
+      "ingested": 5,
+      "quarantined": 1,
+      "files": {
+        "factual-audit-claude-C20.delivery.json": "0c2334f2e09420a5c1fea8167f051819dcfeb975c651c850db0a10be8cf534ec",
+        "factual-audit-claude-C20.extraction.json": "3425c80e186b799bbacb4b89a6f68c74b5a941a57d2899222b068fcf90a3a618",
+        "factual-audit-claude-C20.ingest-claims.json": "3877c1f68590053d5d239e971590da7d25f3b044aa6974675328cccd38828bc8",
+        "factual-audit-claude-C20.quarantine.json": "7389e56d89cf8c4b19f204de4f55bf1e976e6d818cc933857b36fc9e9227f8f0",
+        "factual-audit-claude-C20.register.json": "de3e9fad92c69475c3fd3c18b95354af9ee61d66c977abc01ab0e3284a858f7b",
+        "factual-audit-claude-C20.scan-checked.json": "3877c1f68590053d5d239e971590da7d25f3b044aa6974675328cccd38828bc8",
+        "factual-audit-claude-C20.urlcheck.json": "16cb4b7f7dea06857a17355caf96c61a8c5c979529589839c88156d7c94bf887",
+        "factual-audit-claude-C20.verdicts.json": "b60dad196eedb2569fafc4ae03d0c13b91b2d675ba97f7d1cfb071b98c060b0b",
+        "factual-audit-claude-C20.verifications.json": "4a2966f912395e1869f9d4aade6bd04495a42bc302e402e5dd711b2c6b38ed8d"
+      },
+      "updated": "2026-12-05T02:52:30+00:00"
     },
     "C21": {
       "pages": [
@@ -539,7 +859,24 @@
         "PHYS-03-p0020",
         "PHYS-03-p0021"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-55ba4d21da9551407807d0c3748676b49bfa0dceb4f6eb3386a91ddc8d70a15a",
+      "previous": "v1-1bff07f5ab6f510064668bfbdff565b3be891e533b4aa4f485c3759ce2454814",
+      "register": 20,
+      "ingested": 17,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C21.delivery.json": "514236550a1a8ba378ce9d1f9204a5f3db326b44e4f51356812b3e3f70ea0e98",
+        "factual-audit-claude-C21.extraction.json": "2b4c98af72de84603a17770965011a694f3367471534bb38db1eab66870902e0",
+        "factual-audit-claude-C21.ingest-claims.json": "3f017b270c0d6b2e7c14a4d4e9da584d87cda01272491d0db4062563112b366a",
+        "factual-audit-claude-C21.quarantine.json": "8d9e5eadcfbc137853ba8538611f06cb0fc6c05410684d3bbec537188b3cd022",
+        "factual-audit-claude-C21.register.json": "30a504eff038df735ecf384828f14a604e1f19a1fe1e679f9f498a4ee41f61a1",
+        "factual-audit-claude-C21.scan-checked.json": "3f017b270c0d6b2e7c14a4d4e9da584d87cda01272491d0db4062563112b366a",
+        "factual-audit-claude-C21.urlcheck.json": "7c3af9ecf111b4897a5eec683bf9542962b0a664a884a0257023d8de1778ce6f",
+        "factual-audit-claude-C21.verdicts.json": "42457eab0711ed22a7cf58ea130d0c767736a8007cd4f645f3171a095299ac57",
+        "factual-audit-claude-C21.verifications.json": "ecb3f49345e234b971e57fb7a3b285eb64a6e653d2ea6349a02de7386ee0fef3"
+      },
+      "updated": "2026-12-05T07:07:48+00:00"
     },
     "C22": {
       "pages": [
@@ -564,7 +901,24 @@
         "PHYS-03-p0046",
         "PHYS-03-p0047"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-8fb00a8c60c2c1861feb9cb776f518fab26b19c364d8ee3beb0b6da957ce09f7",
+      "previous": "v1-5d88722d599f073fbc58040922c318725283fe097162354c0df4aa85f231d49d",
+      "register": 9,
+      "ingested": 9,
+      "quarantined": 0,
+      "files": {
+        "factual-audit-claude-C22.delivery.json": "cc9fd600d35b224cd81a761c0d3980c2a3458aa6e4269bb0fc1c7f4ee5c35bad",
+        "factual-audit-claude-C22.extraction.json": "6205fb0422deacf0abbcf0ab0fbd66ca34ea58c933364da07740e1c72ce5987c",
+        "factual-audit-claude-C22.ingest-claims.json": "94fd058ab92dc2154660255a89f8a66a860d95e991f978ac3f41205daaa2236b",
+        "factual-audit-claude-C22.quarantine.json": "5d84e5fb60c63ed7f0dae286289cd585dcf6ded2488b20922bf913c02c5e7ca4",
+        "factual-audit-claude-C22.register.json": "31ae9a98b3f153be9ab2de92b486bb0ceae6ae76b87a2e144fe5c5b33615509a",
+        "factual-audit-claude-C22.scan-checked.json": "94fd058ab92dc2154660255a89f8a66a860d95e991f978ac3f41205daaa2236b",
+        "factual-audit-claude-C22.urlcheck.json": "955e122e36d9832df9266a5a5414bbcb3f775649bff6c09bd09de230d822bbf0",
+        "factual-audit-claude-C22.verdicts.json": "ee9c083111b71d0ad92a374995990a16548b70429379d7d025f11113bdb469e7",
+        "factual-audit-claude-C22.verifications.json": "c27232aaff27aba8a6f853382b24a69474db3e67773d108e47d550d0ddde4696"
+      },
+      "updated": "2026-12-05T02:57:18+00:00"
     },
     "C23": {
       "pages": [
@@ -589,7 +943,24 @@
         "PHYS-03-p0071",
         "PHYS-03-p0072"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-4dc9bb70f6a062b60ba48def6de1117481c50e690eb0e91e82e30438b9e41a80",
+      "previous": "v1-55ba4d21da9551407807d0c3748676b49bfa0dceb4f6eb3386a91ddc8d70a15a",
+      "register": 5,
+      "ingested": 5,
+      "quarantined": 0,
+      "files": {
+        "factual-audit-claude-C23.delivery.json": "342398639fb275888a0189292bc2c775d595f2af85e6d38f19fe91c62e774e41",
+        "factual-audit-claude-C23.extraction.json": "4b96c22219db1b9a00ac7e852675ac039a4f5255b01ef8d8745e9d50d19d2700",
+        "factual-audit-claude-C23.ingest-claims.json": "2bf41abbd9c813a860d1fbbbfbd097cb17de8fbade39b23c426c3f9597130abe",
+        "factual-audit-claude-C23.quarantine.json": "68bc4090693a38c1382b32298a8d2c9069750b26a0691eee7e5a94f6a4848224",
+        "factual-audit-claude-C23.register.json": "dae778d9cfda776f64b2c1c7b72adb071f30cc1e0cd34e54c20478ffbd46c9a8",
+        "factual-audit-claude-C23.scan-checked.json": "2bf41abbd9c813a860d1fbbbfbd097cb17de8fbade39b23c426c3f9597130abe",
+        "factual-audit-claude-C23.urlcheck.json": "4568dd298b5facfbe83dbdfe33be0e07bbc045bb1cbdd29d7b7a10fac4a92cc6",
+        "factual-audit-claude-C23.verdicts.json": "9f435c8885d0d7adbe5ca79ae2e4d51a7d7e9e5e8e0eb2fcce3168bd6128adc0",
+        "factual-audit-claude-C23.verifications.json": "a8b1a46e500e7c19177167f44ea7272f3bfa9dc7cd8997a75c82a0b3786ee174"
+      },
+      "updated": "2026-12-05T07:08:35+00:00"
     },
     "C24": {
       "pages": [
@@ -614,7 +985,24 @@
         "PHYS-03-p0100",
         "PHYS-03-p0102"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-598be09d6814ba9765fe24d1e92e2e1f954abdec55a9bae55507e4479fbaca6d",
+      "previous": "v1-4dc9bb70f6a062b60ba48def6de1117481c50e690eb0e91e82e30438b9e41a80",
+      "register": 9,
+      "ingested": 6,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C24.delivery.json": "c2f54e880af186934e91005e97939f82a0f4be79bc666348dadfc61cb935a703",
+        "factual-audit-claude-C24.extraction.json": "ad72edbd6a3c6facc1300aae69b431074e7c180b848a152942c000924e5604f9",
+        "factual-audit-claude-C24.ingest-claims.json": "e4cb8bde2aa1c999109da2e11a1c4b2b2d90a31319a063196143a30cadbfed3c",
+        "factual-audit-claude-C24.quarantine.json": "b2b01c19e993167e939cbad124f9d44041b1c8bc89a81a5e6297df1403d022ea",
+        "factual-audit-claude-C24.register.json": "0dc22ec16e79f3f6a7439b99f0b68deae10131105d0bfa8bad773758715e3af9",
+        "factual-audit-claude-C24.scan-checked.json": "e4cb8bde2aa1c999109da2e11a1c4b2b2d90a31319a063196143a30cadbfed3c",
+        "factual-audit-claude-C24.urlcheck.json": "53e9bd781ec4a2cd9b30b6d35d94e29ac9538b6a34b2395002f82ae56ff17d99",
+        "factual-audit-claude-C24.verdicts.json": "33858e7753452629ad084c7ac8dba1de68932eba29a6f9f44e6a2127e278823c",
+        "factual-audit-claude-C24.verifications.json": "e03ebc923e4e94089b2d5eaaf1680643f0887b0e39f08f3da2cb060268f007b1"
+      },
+      "updated": "2026-12-05T07:09:27+00:00"
     },
     "C25": {
       "pages": [
@@ -627,7 +1015,24 @@
         "PHYS-03-p0112",
         "PHYS-03-p0113"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-ee22cabada63c2b23a6a0615deb6a53c7be46952c679589016bf6aa1a9876911",
+      "previous": "v1-5e0c9e76e89d15d68f6c25841946a4f4210ef5464057136bb014babadb72a57f",
+      "register": 6,
+      "ingested": 2,
+      "quarantined": 4,
+      "files": {
+        "factual-audit-claude-C25.delivery.json": "3097941cd1f2f54318b1d6140f00f9e58e0a281ebebb03b83b85eb6d37bbd4d7",
+        "factual-audit-claude-C25.extraction.json": "3a5a9eefdfa88809fee398c365a5dfe63d31fa94058579d7e1b6fe26a52ba1db",
+        "factual-audit-claude-C25.ingest-claims.json": "17915ca75644f35d26592d5502ec6df38efee359d59456c07009c129d4591a2c",
+        "factual-audit-claude-C25.quarantine.json": "7caf1dd4076f16871eed9facd41a60b9af3d66133c6dc2b0a630888c7727926c",
+        "factual-audit-claude-C25.register.json": "8d41e13972435e3372c06cab6f2da01f99987a667955ef008f25a8c6a2caddfa",
+        "factual-audit-claude-C25.scan-checked.json": "17915ca75644f35d26592d5502ec6df38efee359d59456c07009c129d4591a2c",
+        "factual-audit-claude-C25.urlcheck.json": "2c6155edf4382bf4ba52df117460ed142df7c77262bcd053d175fefb51da853c",
+        "factual-audit-claude-C25.verdicts.json": "f156f6f74e72a4cefadc3c86101845b43eeedefe11a3d4ba687b6574b84bf301",
+        "factual-audit-claude-C25.verifications.json": "94cad9ef5f4394155209afe0bc3c0977c21530248924e37738d76f8bc7929f57"
+      },
+      "updated": "2026-12-05T07:14:49+00:00"
     },
     "C26": {
       "pages": [
@@ -652,7 +1057,24 @@
         "TECH-01-p0021",
         "TECH-01-p0023"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-2de7c0f4bc09ea86248ff87b5ac1290e738cd6e48dd30b20ea79fff17a85cd29",
+      "previous": "v1-ee22cabada63c2b23a6a0615deb6a53c7be46952c679589016bf6aa1a9876911",
+      "register": 3,
+      "ingested": 3,
+      "quarantined": 0,
+      "files": {
+        "factual-audit-claude-C26.delivery.json": "ec222393030fc6e5090b27e88a61542d88a7b2ee3d86bf4ed004fa406490350b",
+        "factual-audit-claude-C26.extraction.json": "eadd3ccaf9eb6e7bdea97b0eff08ce227b24195d11be35a1c3c26b0f7c7e0da2",
+        "factual-audit-claude-C26.ingest-claims.json": "05f7653d7c8fe738e84e397ffe62b51fc4a1a76d6d8a648437d0e9dba2ab158a",
+        "factual-audit-claude-C26.quarantine.json": "eaaaf35a2d2ccbcc05b24080a56cd4b03e061a89ffe1ec98b3fa937bf1f144d4",
+        "factual-audit-claude-C26.register.json": "93e6f0ab14cae2d1fb48e01041962740a5917b3800155bf244c37e81a465e00e",
+        "factual-audit-claude-C26.scan-checked.json": "05f7653d7c8fe738e84e397ffe62b51fc4a1a76d6d8a648437d0e9dba2ab158a",
+        "factual-audit-claude-C26.urlcheck.json": "6c3cc30aa90fa63241d3688a3ac6bc34e378988b8e7bfc9b97f9c32e12823ac0",
+        "factual-audit-claude-C26.verdicts.json": "6e51977b2fad0cd1a9fc3aade152f527e204712d888c1826e997b62bb8a595ae",
+        "factual-audit-claude-C26.verifications.json": "b21ae7337ecc7074a2ad6d1987bd2f3f92cf9233fdedab108c680d011daf9790"
+      },
+      "updated": "2026-12-05T07:15:36+00:00"
     },
     "C27": {
       "pages": [
@@ -677,7 +1099,24 @@
         "TECH-01-p0051",
         "TECH-01-p0053"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-5e0c9e76e89d15d68f6c25841946a4f4210ef5464057136bb014babadb72a57f",
+      "previous": "v1-05656564faa5ea439f757b1b80e2fe190ff19add06a937e2d595e4967d3880f0",
+      "register": 6,
+      "ingested": 5,
+      "quarantined": 1,
+      "files": {
+        "factual-audit-claude-C27.delivery.json": "c98ddcec500b60b28b4ec45ca6adefc8b755517b3572b0165a585e99f54fb01c",
+        "factual-audit-claude-C27.extraction.json": "46a352cf4bab2bedfa3d4c0ae283fada6e44ef455bbfc49b542f6d25f801f968",
+        "factual-audit-claude-C27.ingest-claims.json": "9c16a6f724d15e2ffe99db0cb13c865714c2fa4d3c389fd236130f0e9c91f3ba",
+        "factual-audit-claude-C27.quarantine.json": "f72df7b006ae35bfe3d90c988e63b8a09ce1a17d3170d672b2cb8c8da3fd7da2",
+        "factual-audit-claude-C27.register.json": "da712da9ef1fe15dda38685bf304354af21361a28dc08346dd5bd5689b987614",
+        "factual-audit-claude-C27.scan-checked.json": "9c16a6f724d15e2ffe99db0cb13c865714c2fa4d3c389fd236130f0e9c91f3ba",
+        "factual-audit-claude-C27.urlcheck.json": "5067ba2ef56322eb6ece6a493614150d0947e5e060aa72aaf58047510b1c1645",
+        "factual-audit-claude-C27.verdicts.json": "f38e3565e40f3dff834b413c70769310fd2b0296f0c2fec31d562634b0736a07",
+        "factual-audit-claude-C27.verifications.json": "431edb01efebea755a6436da480ad171e4496da7f930063b8d93bec7e06972bf"
+      },
+      "updated": "2026-12-05T07:12:46+00:00"
     },
     "C28": {
       "pages": [
@@ -702,7 +1141,24 @@
         "TECH-01-p0072",
         "TECH-01-p0073"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-05656564faa5ea439f757b1b80e2fe190ff19add06a937e2d595e4967d3880f0",
+      "previous": "v1-598be09d6814ba9765fe24d1e92e2e1f954abdec55a9bae55507e4479fbaca6d",
+      "register": 5,
+      "ingested": 5,
+      "quarantined": 0,
+      "files": {
+        "factual-audit-claude-C28.delivery.json": "1e402a834c6090c5c3de2c8b8abe84243a40d511141076480d985bec8aad38dd",
+        "factual-audit-claude-C28.extraction.json": "59b20884bc1373f8a26381278183a70002e7c01ee3130654046e07dbed47abe0",
+        "factual-audit-claude-C28.ingest-claims.json": "d0434a395ff3e615e4405fd9c373f0a0f08b4795d6bb82e5de37af26420bb774",
+        "factual-audit-claude-C28.quarantine.json": "d734cd402c89e516187b77ed4a2af32ccb17562bf33aed782fd5bf565ca076e3",
+        "factual-audit-claude-C28.register.json": "1a5a367f7b13d0c35f62dda633b9ec4ea769beb2139add620b3c8b3bcb98e3a5",
+        "factual-audit-claude-C28.scan-checked.json": "d0434a395ff3e615e4405fd9c373f0a0f08b4795d6bb82e5de37af26420bb774",
+        "factual-audit-claude-C28.urlcheck.json": "290edce12e5bd6e767b2dd699455f71c7adfd25f94f45bb57cde2cd42fe4bbdd",
+        "factual-audit-claude-C28.verdicts.json": "c61c54931c2669ed369314a35a81d4622123e1064512c97122fa9c2bce548a9c",
+        "factual-audit-claude-C28.verifications.json": "9e314e1a940871242ef8819be121f5cdbe3547cd5be639faef86f605a6b8d268"
+      },
+      "updated": "2026-12-05T07:11:48+00:00"
     },
     "C29": {
       "pages": [
@@ -727,7 +1183,24 @@
         "TECH-01-p0103",
         "TECH-01-p0104"
       ],
-      "status": "planned"
+      "status": "delivered_not_activated",
+      "snapshot": "v1-8f80c33968386efe0e92cf886446974c269b2d51436a3ecc45d1fdb86f033198",
+      "previous": "v1-2e8b407a04dfa7638980caef4ccf866a13fa6aac9f94e8370f89643450b95182",
+      "register": 20,
+      "ingested": 17,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C29.delivery.json": "6ecbea9a9bca419269ad29354d71cb85471268798f85b6285b5dd3472a33d022",
+        "factual-audit-claude-C29.extraction.json": "2e9ea0a95bb2acfd8202a70f4f0e19b0367f746a58482ed973e69aac48583a3c",
+        "factual-audit-claude-C29.ingest-claims.json": "5a9f296c91c5f430089c63c338e29531aef1b10ce59211414b286252a38ad6e9",
+        "factual-audit-claude-C29.quarantine.json": "8c742599a04f7027414e0d63d069a0030348e5ecb215483be4feceb7b40e812a",
+        "factual-audit-claude-C29.register.json": "a6f6d42cc0a2d733edaaad0908535c3d146c46cfb25746f043b68077d4feb742",
+        "factual-audit-claude-C29.scan-checked.json": "5a9f296c91c5f430089c63c338e29531aef1b10ce59211414b286252a38ad6e9",
+        "factual-audit-claude-C29.urlcheck.json": "43ec6bca07158835ffcce2402a95e8c856f38273b79d5d77749965da3e5e5abe",
+        "factual-audit-claude-C29.verdicts.json": "fd4ab1a86fd470da20b33d3786bae686d1b67dafd54b1df9f0491fca08343059",
+        "factual-audit-claude-C29.verifications.json": "f7bf9245dc31c4ac6c477d0c76e28c28876bfe0c65e61def115df2b1430b05ae"
+      },
+      "updated": "2026-12-05T07:18:31+00:00"
     },
     "C30": {
       "pages": [
@@ -752,7 +1225,24 @@
         "TECH-02-p0026",
         "TECH-02-p0027"
       ],
-      "status": "planned"
+      "status": "activated",
+      "snapshot": "v1-2e8b407a04dfa7638980caef4ccf866a13fa6aac9f94e8370f89643450b95182",
+      "previous": "v1-2de7c0f4bc09ea86248ff87b5ac1290e738cd6e48dd30b20ea79fff17a85cd29",
+      "register": 3,
+      "ingested": 2,
+      "quarantined": 1,
+      "files": {
+        "factual-audit-claude-C30.delivery.json": "3307d7dcc4f5dcc277a0a439da79ff0c96767a71a5d4041d8de20a56c9305bf7",
+        "factual-audit-claude-C30.extraction.json": "e8464140ee3705e5705c52a0bb24cc379bde1e4e08a3c94b42e4a7eb60468fc9",
+        "factual-audit-claude-C30.ingest-claims.json": "130e98b6463a8028a647e1a3561df8bce9da8b060054c85dbdb87ecfedd9d205",
+        "factual-audit-claude-C30.quarantine.json": "8731bc9a81ab2bb77872eafdb46736c23dd23ee014223163e7a9b9bca6f04423",
+        "factual-audit-claude-C30.register.json": "92d5f2eb2647b409640b5d72cb96ba8d7cedf1b4ce221eae2b3131f17f74c84f",
+        "factual-audit-claude-C30.scan-checked.json": "130e98b6463a8028a647e1a3561df8bce9da8b060054c85dbdb87ecfedd9d205",
+        "factual-audit-claude-C30.urlcheck.json": "dd8e781a02e738502a990db39575fd57e96db4aef23b0453e9d0ac8efe48d902",
+        "factual-audit-claude-C30.verdicts.json": "f57b5ab7e5ce3c3b4bbde9fcc5f893f04648df4db1b2f7d02ca4b54862c4642c",
+        "factual-audit-claude-C30.verifications.json": "3b01a20a48bc343fbffd44203b98fcde05d128050461a19befd030984630a9b8"
+      },
+      "updated": "2026-12-05T07:16:24+00:00"
     },
     "C31": {
       "pages": [
@@ -777,7 +1267,24 @@
         "TECH-02-p0055",
         "TECH-02-p0061"
       ],
-      "status": "planned"
+      "status": "delivered_not_activated",
+      "snapshot": "v1-8d365f8de0d30e23ddc14980692e849e521d91b1696788a17bf9398ca39b9b51",
+      "previous": "v1-8f80c33968386efe0e92cf886446974c269b2d51436a3ecc45d1fdb86f033198",
+      "register": 8,
+      "ingested": 7,
+      "quarantined": 1,
+      "files": {
+        "factual-audit-claude-C31.delivery.json": "d54ec6ff1009b93932f0666d67dc933201aca9d6320bd2e30e039df4cb8295d7",
+        "factual-audit-claude-C31.extraction.json": "d98fdcb4a738466d07cac56836d98204a9d392b937cd7e88d6689cec93d7e58b",
+        "factual-audit-claude-C31.ingest-claims.json": "c4738867a23806511066ed0a73e4aba1dd01eb87ea1851fc23ed9ed7d3e276c6",
+        "factual-audit-claude-C31.quarantine.json": "7c6c8c6a958ff39badd212ffb8be1cdbcb88d0f8b75ac31b8b0d3e4c674f7e21",
+        "factual-audit-claude-C31.register.json": "ce81a70980ac2be978798e40d569c6750ffd0110c7adb348b4486bb606c269b2",
+        "factual-audit-claude-C31.scan-checked.json": "c4738867a23806511066ed0a73e4aba1dd01eb87ea1851fc23ed9ed7d3e276c6",
+        "factual-audit-claude-C31.urlcheck.json": "4807104ba06b2046ed4c1f6da8061bda906ec53fb1025296e79cd10dfba67646",
+        "factual-audit-claude-C31.verdicts.json": "a3e283bd2716770e95a639728150e46a189292a6f7d04ff5bea850866d0b1b8a",
+        "factual-audit-claude-C31.verifications.json": "66cd0ce5d80675515436ab4e813f97f5ed27cb40bc1b52a75d4c37aa9a3ebcb1"
+      },
+      "updated": "2026-12-05T07:19:25+00:00"
     },
     "C32": {
       "pages": [
@@ -802,7 +1309,24 @@
         "TECH-02-p0081",
         "TECH-02-p0082"
       ],
-      "status": "planned"
+      "status": "delivered_not_activated",
+      "snapshot": "v1-075c4afffc85c78358ca6aa3990e05e09c94f605026105ea1dc2c111d2a5c8e4",
+      "previous": "v1-8d365f8de0d30e23ddc14980692e849e521d91b1696788a17bf9398ca39b9b51",
+      "register": 1,
+      "ingested": 1,
+      "quarantined": 0,
+      "files": {
+        "factual-audit-claude-C32.delivery.json": "c4ef41f2fe2e421ab4645ef7f9698403c8cbf48baf50437184719cac81f3ef99",
+        "factual-audit-claude-C32.extraction.json": "07b16d825b1631acfae01c36c857132b2560eaf3350662aaf59b0face6bc2b02",
+        "factual-audit-claude-C32.ingest-claims.json": "1dbff8bfa4b834687963c508e264f0e2b0d5a487a3de839b02b7a503013c6050",
+        "factual-audit-claude-C32.quarantine.json": "0a3a1800b3e86d810c29d1d81bb2c92db908b3f70da705044e1caa2442b45d23",
+        "factual-audit-claude-C32.register.json": "49d46d5432f252d5e86ea1bf4b2f05d1dee5f4ad5bdbaa58f646fad992f8d016",
+        "factual-audit-claude-C32.scan-checked.json": "1dbff8bfa4b834687963c508e264f0e2b0d5a487a3de839b02b7a503013c6050",
+        "factual-audit-claude-C32.urlcheck.json": "547dfd72fbb1b45101305c482926fe6700b91dfc6467edf8e7c964f0c65ef58f",
+        "factual-audit-claude-C32.verdicts.json": "98ca8527a98a0321bd42dda8393a8a9f2b96c23c1d1fddb41e0b3df430ab50e8",
+        "factual-audit-claude-C32.verifications.json": "dc6b11c10b46e913d32d6f801d20b03c896ab7394fc9fb744269f46c28989961"
+      },
+      "updated": "2026-12-05T07:22:09+00:00"
     },
     "C33": {
       "pages": [
@@ -824,14 +1348,31 @@
         "TECH-02-p0104",
         "TECH-02-p0105"
       ],
-      "status": "planned"
+      "status": "delivered_not_activated",
+      "snapshot": "v1-84e800511bbc5bc065d6cb03ce8c248ebcfc464f59c178431c6c6cc8d7c6e5ea",
+      "previous": "v1-075c4afffc85c78358ca6aa3990e05e09c94f605026105ea1dc2c111d2a5c8e4",
+      "register": 7,
+      "ingested": 4,
+      "quarantined": 3,
+      "files": {
+        "factual-audit-claude-C33.delivery.json": "6d8c5893324a0f0a737ced1586ad6c3af3aa5a5a91d5f94102f2c431b31ffbad",
+        "factual-audit-claude-C33.extraction.json": "563c172bd286bfaab7664eed02a2ced28c16b7568fe84a5feca8433559bdd743",
+        "factual-audit-claude-C33.ingest-claims.json": "66c54d42ff353e70dd1c4b6d253811615702514c137b9a7498893f0cfbe8f115",
+        "factual-audit-claude-C33.quarantine.json": "2b39846b6612c1caa01400ee75864b7a4cbda0d1407e77de72b40b027063f49e",
+        "factual-audit-claude-C33.register.json": "a39a4de8a9f9c81df8ce2d6279db6f7c6d220bc98e55a98e4b903da058bd03f3",
+        "factual-audit-claude-C33.scan-checked.json": "66c54d42ff353e70dd1c4b6d253811615702514c137b9a7498893f0cfbe8f115",
+        "factual-audit-claude-C33.urlcheck.json": "e085601eca164dea6c5284cffb3609fcaa4bb764c79dbaae5eb9d38036073441",
+        "factual-audit-claude-C33.verdicts.json": "dfba91655e6e87f548b8811ec176d8493d45b7ccb8cd41aab8c0174851456835",
+        "factual-audit-claude-C33.verifications.json": "69ba442d64e2f602bd0be92facfcf6d51ee4c542e231aceea366f0d828f1a689"
+      },
+      "updated": "2026-12-05T07:23:12+00:00"
     }
   },
-  "last_page_id": "HUM-01-p0021",
+  "last_page_id": "TECH-02-p0105",
   "counts": {
-    "pages_done": 20,
-    "register_claims": 4,
-    "ingested": 5,
-    "quarantined": 0
+    "pages_done": 638,
+    "register_claims": 283,
+    "ingested": 213,
+    "quarantined": 71
   }
 }

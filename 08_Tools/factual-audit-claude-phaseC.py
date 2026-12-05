@@ -149,6 +149,28 @@ def build(batch, reader):
     labels = concept_ids()
     errors, rows, extraction, quarantine, mapping, ocrcheck = [], [], {}, {}, {}, {}
     existing = {c["claim_id"] for c in load(C / "staged-outputs/tgeo-correction-register.json")["claims"]}
+    # evidence reuse: prior 2026-12-02 register + earlier batch registers (+ earlier claims in this reader file)
+    reuse = {c["claim_id"]: c.get("evidence", []) for c in load(C / "staged-outputs/tgeo-correction-register.json")["claims"]}
+    for f in sorted(T.glob("factual-audit-claude-C*.register.json")):
+        reuse.update({c["claim_id"]: c.get("evidence", []) for c in load(f)["claims"]})
+    for pg in data["pages"]:
+        reuse.update({r["claim_id"]: r.get("evidence", []) for r in pg.get("register", []) if r.get("evidence")})
+    for pg in data["pages"]:
+        for r in pg.get("register", []):
+            if r.get("reused_from") and not r.get("evidence"):
+                if not reuse.get(r["reused_from"]):
+                    errors.append(f"{r.get('claim_id')}: reused_from {r['reused_from']} has no evidence to reuse")
+                else:
+                    r["evidence"] = copy.deepcopy(reuse[r["reused_from"]])
+    # dead evidence links: require a fresh urlcheck beside the reader output (BATCH-urls.json)
+    urls = Path(reader).with_name(f"{batch}-urls.json")
+    if not urls.exists() or urls.stat().st_mtime < Path(reader).stat().st_mtime:
+        errors.append(f"run factual-audit-claude-urlcheck.py on the current reader output first ({urls.name})")
+    else:
+        unresolved_ids = {r["claim_id"] for pg in data["pages"] for r in pg.get("register", []) if r.get("verdict") == "unresolved"}
+        for cid, codes in load(urls).get("no_reachable_source", {}).items():
+            if cid not in unresolved_ids and codes:
+                errors.append(f"{cid}: no reachable evidence URL {codes}")
     got = {p["page_id"] for p in data["pages"]}
     if got != set(pages):
         errors.append(f"pages mismatch: missing {sorted(set(pages) - got)} extra {sorted(got - set(pages))}")
@@ -264,18 +286,29 @@ def checkpoint(batch, *kv):
     files = sorted(T.glob(f"factual-audit-claude-{batch}*"))
     b["files"] = {f.name: sha(f) for f in files}
     b["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    if b.get("status") in ("built", "delivered", "activated"):
-        done = [x for x in prog["batches"].values() if x.get("status") in ("built", "delivered", "activated")]
+    if b.get("status") in ("built", "delivered", "activated", "delivered_not_activated"):
+        done = [x for x in prog["batches"].values() if x.get("status") in ("built", "delivered", "activated", "delivered_not_activated")]
         prog["counts"]["pages_done"] = sum(len(x["pages"]) for x in done)
         for k, src in (("register_claims", "register"), ("ingested", "ingested"), ("quarantined", "quarantined")):
             prog["counts"][k] = sum(int(x.get(src) or 0) for x in done)
         prog["last_page_id"] = b["pages"][-1]
-    if b.get("snapshot") and b.get("status") == "activated":
-        prog["active_snapshot"] = b["snapshot"]
+    current = T / "atlas-snapshots" / "CURRENT.json"
+    if current.exists():
+        prog["active_snapshot"] = load(current)["version"]
     dump(PROGRESS, prog, new=False)
     print(json.dumps({batch: {k: v for k, v in b.items() if k not in ("pages", "files")}}, ensure_ascii=False))
 
 
+def auto(batch):
+    """Checkpoint a delivered batch from its own files (delivery, register, quarantine)."""
+    d = load(T / f"factual-audit-claude-{batch}.delivery.json")
+    reg = load(T / f"factual-audit-claude-{batch}.register.json")["claims"]
+    q = load(T / f"factual-audit-claude-{batch}.quarantine.json")["count"]
+    status = "activated" if d.get("activated") else "delivered_not_activated"
+    checkpoint(batch, f"status={status}", f"snapshot={d['new_version']}", f"previous={d['previous_version']}",
+               f"register={len(reg)}", f"ingested={d['claims']}", f"quarantined={q}")
+
+
 if __name__ == "__main__":
     cmd, *args = sys.argv[1:]
-    {"plan": plan, "packet": packet, "build": build, "checkpoint": checkpoint}[cmd](*args)
+    {"plan": plan, "packet": packet, "build": build, "checkpoint": checkpoint, "auto": auto}[cmd](*args)

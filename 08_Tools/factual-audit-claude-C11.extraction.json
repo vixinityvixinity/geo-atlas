@@ -1,0 +1,576 @@
+{
+  "batch": "C11",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-03-p0055-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0057-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-03-p0058-c01": {
+      "ocr_similarity": 0.934,
+      "engine": "paddle"
+    },
+    "HUM-03-p0062-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0065-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0066-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-03-p0067-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-03-p0071-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0076-c01": {
+      "ocr_similarity": 0.933,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "HUM-03-p0049": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "แนวคิด garden city (อุทยานนคร) แนวคิด smart growth (การเติบโตอย่างชาญฉลาด)",
+          "gloss": "Lists garden city, smart growth, compact city, ecocity, sustainable and resilient city concepts.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "มีการกำหนดเกณฑ์หรือข้อกำหนดหลัก 10 ข้อ",
+          "gloss": "Smart growth has 10 core principles.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0050": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "แนวคิด sustainable city เป็นแนวคิดที่พัฒนามาจากกลยุทธ์การจัดการเมืองอย่างยั่งยืน",
+          "gloss": "Sustainable city derives from sustainable urban management strategy.",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "เมืองมีจุดเริ่มต้นจากการที่ประชากรมารวมกลุ่มกันตั้งถิ่นฐาน",
+          "gloss": "Summary: cities began as settled population clusters.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0053": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 6 title page (Geography of Tourism).",
+      "status": "screened_only"
+    },
+    "HUM-03-p0055": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "การท่องเที่ยวเป็นอุตสาหกรรมที่เจริญเติบโตเร็วที่สุดในโลก",
+          "gloss": "Tourism is the fastest-growing industry in the world and highest-earning service sector.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "พักอยู่ชั่วคราวไม่เกิน 1 ปี โดยมีวัตถุประสงค์เพื่อการพักผ่อน ธุรกิจ และวัตถุประสงค์อื่น",
+          "gloss": "UNWTO 1994 definition of tourism: stay not more than one consecutive year.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0056": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "การเดินทางภายในประเทศ (domestic travel) และการเดินทางระหว่างประเทศ (international travel)",
+          "gloss": "UN Statistics Division / WTO split travel into domestic and international.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "การท่องเที่ยวภายในประเทศ (internal tourism) หมายรวมถึง domestic tourism และ inbound tourism",
+          "gloss": "Internal = domestic + inbound; national = domestic + outbound; international = inbound + outbound (matches IRTS).",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0057": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 27,
+          "thai": "นักท่องเที่ยว คือผู้เยี่ยมเยือน ... พักค้างคืนอย่างน้อย 1 คืน หรืออยู่มากกว่า 24 ชั่วโมง",
+          "gloss": "Tourist: overnight at least 1 night or stay over 24 hours.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ภาพที่ 6.1 ความสัมพันธ์ระหว่าง tourism, leisure, และ recreation",
+          "gloss": "Figure 6.1 Venn-type diagram after Hall (2005).",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0058": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "นักทัศนาจร (excursionist) ... ไม่พักค้างคืนหรืออยู่อาศัยน้อยกว่า 24 ชั่วโมง",
+          "gloss": "Excursionist: no overnight, under 24 hours.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "แหล่งท่องเที่ยวเป็นทรัพยากรที่สำคัญ และจัดเป็นอุปทานการท่องเที่ยว",
+          "gloss": "Attractions are tourism supply.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0059": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "นักท่องเที่ยว จัดเป็นอุปสงค์ของการท่องเที่ยว",
+          "gloss": "Tourists constitute tourism demand.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "แรงจูงใจทางกายภาพ ... ทางวัฒนธรรม ... ระหว่างบุคคล ... สถานภาพหรือชื่อเสียง ... ส่วนบุคคล",
+          "gloss": "Five motivation types (McIntosh-style).",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0060": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 34,
+          "thai": "ภาพที่ 6.3 องค์ประกอบพื้นฐานของการท่องเที่ยว (ดัดแปลงจากแบบจำลองของ Leiper (Neil model, 1990))",
+          "gloss": "Leiper tourism system model: generating area, transit area, destination.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "การศึกษาภูมิศาสตร์การท่องเที่ยว ประกอบด้วย 3 องค์ประกอบหลัก",
+          "gloss": "Three geographic elements of tourism system.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0061": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "Butler's Model of Tourist Resort ที่พัฒนาขึ้นใน ค.ศ. 1980 แบบจำลองของ Butler ประกอบด้วย 6 ขั้นตอน",
+          "gloss": "Butler 1980 tourist area life cycle with six stages.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "ภาพที่ 6.4 แบบจำลองของ Butler",
+          "gloss": "Curve: exploration, involvement, development, consolidation, stagnation, decline/rejuvenation.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0062": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 35,
+          "thai": "พัทยาพัฒนาจากหมู่บ้านประมงเล็กๆ ไปสู่การเป็นเมืองตากอากาศ ... ตั้งแต่ ค.ศ. 1940",
+          "gloss": "Pattaya grew from a fishing village into a resort since 1940.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ในช่วงต้น ทศวรรษ 1960 มีการขยายถนนจากกรุงเทพมหานครเข้าสู่เมืองพัทยา",
+          "gloss": "Early 1960s road extension to Pattaya, coinciding with US bases at South Pattaya.",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ขั้นอิ่มตัว (stagnation stage)",
+          "gloss": "Butler stagnation stage description.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0063": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "เมื่อสงครามเวียดนามสิ้นสุดลงใน ค.ศ. 1975 จำนวนนักท่องเที่ยวลดลงอย่างรวดเร็ว",
+          "gloss": "Vietnam War ended 1975; Pattaya visitor numbers fell (consistent with sources).",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "ปัจจุบัน ค.ศ. 2003 ค.ศ. 2010",
+          "gloss": "Land-use maps legend (agriculture, commercial, industry, park, residential).",
+          "concept_id": "G000051"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0064": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "ใน ค.ศ. 1972 การเดินทางของชาวไอริชยังไม่กระจายไปยังประเทศต่างๆ มากนัก",
+          "gloss": "Irish air-charter flows 1972 concentrated on Spain, France, Italy, Romania, Greece.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "การล่มสลายของลัทธิคอมมิวนิสต์ในทศวรรษ 1990 ทำให้ความคล่องตัวในการเดินทางพักผ่อนมากขึ้น",
+          "gloss": "Fall of communism increased leisure mobility in Eastern Europe.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "Fig 6.5 map country-level flows too small to assert; not flagged.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0065": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "โดยมีสัดส่วนมากถึง 4 ใน 5 ของการเดินทางระหว่างประเทศทั่วโลก",
+          "gloss": "About 4 of 5 international trips are intraregional (table: same region 906.1 of 1,401 million, approx. 75%).",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ภูมิภาคเอเชียและแปซิฟิก (ร้อยละ 25.6) ภูมิภาคอเมริกา (ร้อยละ 16.8) ภูมิภาคแอฟริกา (ร้อยละ 3.2) และภูมิภาคตะวันออกกลาง (ร้อยละ 2.9)",
+          "gloss": "2018 outbound shares by region of origin.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "ตารางที่ 6.1 จำนวนนักท่องเที่ยวระหว่างประเทศที่แยกตามภูมิภาคต้นกำเนิด ระหว่าง ค.ศ. 1990-2018",
+          "gloss": "Table 6.1 UNWTO arrivals by region of origin.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0066": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ชินคันเซ็น (Shinkansen) ในญี่ปุ่น (มากกว่า 200 กิโลเมตร/ชั่วโมง) ... ยูโรสตาร์ (ประมาณ 300 กิโลเมตร/ชั่วโมง)",
+          "gloss": "Shinkansen over 200 km/h; Eurostar about 300 km/h via Channel Tunnel linking London, Paris, Brussels.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "มีโครงการรถไฟความเร็วสูงจากจีนเข้ามาในประเทศภาคพื้นทวีปของกลุ่มประชาคมอาเซียน",
+          "gloss": "China-linked rail projects in mainland ASEAN still under way.",
+          "concept_id": "G000064"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0067": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "ใน ค.ศ. 2014 คาดการณ์ว่าจะมีผู้เดินทางล่องเรือถึง 21.6 ล้านคน มากกว่าปีที่แล้วประมาณร้อยละ 3",
+          "gloss": "2014 forecast 21.6 million cruise passengers, ~3% over 2013.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "3 บริษัทยักษ์ใหญ่ ... ส่วนแบ่งตลาด ... ถึงร้อยละ 79.4",
+          "gloss": "Carnival, Royal Caribbean, NCL hold 79.4% market share.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "เรือสำราญที่ใหญ่ที่สุดในโลกคือ MS Allure of the Seas ... 122,000 ตัน ... มากกว่า 5,400 คน",
+          "gloss": "World's largest cruise ship is Allure of the Seas.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0071": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ฝรั่งเศส สเปน สหรัฐอเมริกา จีน อิตาลี ตุรกี เม็กซิโก เยอรมนี ประเทศไทย และสหราชอาณาจักร ตามลำดับ",
+          "gloss": "2018 top 10 destinations ranking (matches table).",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 8,
+          "thai": "ใน ค.ศ. 2013 เป็นครั้งแรกที่ประเทศไทยติด 10 ลำดับแรก (26.5 ล้านคน)",
+          "gloss": "Thailand first entered the top 10 in 2013 with 26.5 million.",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "ตารางที่ 6.3 ประเทศที่ได้รับความนิยมจากนักท่องเที่ยวทั่วโลก 10 ลำดับแรก ใน ค.ศ. 2018",
+          "gloss": "Table of arrivals 2013-2018 by country.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0072": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ทรัพยากรการท่องเที่ยว ... ความปลอดภัย ... โครงสร้างพื้นฐาน ... สิ่งอำนวยความสะดวก ... สินค้าของที่ระลึก ... การโฆษณา ... ภาพลักษณ์",
+          "gloss": "Internal growth factors.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "หากประเทศใดมีภาพลักษณ์ว่าเป็นดินแดนแห่งความรักโรแมนติก ... เช่น มัลดีฟส์",
+          "gloss": "Image shapes tourist segment, e.g. Maldives honeymoon.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0073": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "2.3.2 ปัจจัยภายนอก",
+          "gloss": "External growth factors: economy, transport, visas, IT, health, disasters.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 53,
+          "thai": "การท่องเที่ยวกระแสหลัก (mass tourism) ... Sea Sun Sand tourism",
+          "gloss": "Mass tourism definition.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0074": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "การท่องเที่ยวเฉพาะกลุ่ม (niche tourism)",
+          "gloss": "Niche tourism for special interests.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 32,
+          "thai": "ภาพที่ 6.9 การแบ่งกลุ่มประเภทของการท่องเที่ยวตามแหล่งที่มาของทรัพยากร",
+          "gloss": "Nature-, culture- and man-made/hybrid-based tourism.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0075": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 26,
+          "thai": "การเกิดสึนามิใน ค.ศ. 2004 สร้างความเสียหายให้กับชีวิตและทรัพย์สินของคนในพื้นที่",
+          "gloss": "2004 tsunami damaged coastal tourism areas.",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 64,
+          "thai": "การท่องเที่ยวเชิงธรณีวิทยา (geotourism) ... อุทยานธรณี (geopark)",
+          "gloss": "Geotourism and geoparks.",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0076": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 22,
+          "thai": "ภาพที่ 6.10 แหล่งท่องเที่ยวทางธรณีวิทยา",
+          "gloss": "Eight geotourism sites: fossil shell bed Krabi, Sam Phan Bok, Khao Sam Roi Yot, Pong Duet, Khao Tapu, Durdle Door, Phae Mueang Phi, Satun Geopark.",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "ช. ฟอสซิลสัตว์ทะเลยุคดึกดำบรรพ์",
+          "gloss": "Quiz option: marine fossils of ancient era.",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0077": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "การท่องเที่ยวเชิงวัฒนธรรม เป็นการท่องเที่ยวเพื่อชมสิ่งที่แสดงความเป็นวัฒนธรรมหรือมรดกของสังคม",
+          "gloss": "Cultural tourism definition; urban tourism resources.",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "ตึกสูงที่ชิคาโก นิวยอร์ก แซนแฟรนซิสโก",
+          "gloss": "Skyscraper examples as urban attractions.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0078": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "สนามฟุตบอล ของทีม Manchester United ที่ Old Trafford Stadium เมือง Manchester",
+          "gloss": "Old Trafford as sport tourism attraction.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "ภาพที่ 6.11 ... เมือง Schladming บนเทือกเขาแอลป์ ประเทศออสเตรีย",
+          "gloss": "Winter sports in Schladming, Austria.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0079": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ประเทศในทวีปยุโรปที่ครองสัดส่วนจำนวนนักเล่นสกีถึงร้อยละ 43 ... อเมริกาเหนือร้อยละ 34 และ เอเชียร้อยละ 20 (Hudson, 2000)",
+          "gloss": "Skier shares: Europe 43%, North America 34%, Asia 20% (2000).",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "การทัวร์ไร่องุ่นและการทำไวน์ ที่นาปา แวลลีย์ (Napa Valley) รัฐแคลิฟอร์เนีย",
+          "gloss": "Agritourism examples.",
+          "concept_id": "G000046"
+        }
+      ],
+      "note": "Ski shares attributed to Hudson (2000); dated by citation, not flagged.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0080": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 47,
+          "thai": "เมืองบาธ (Bath) ของสหราชอาณาจักร และกรุงบูดาเปสต์ (Budapest) ของฮังการี",
+          "gloss": "Thermal-bath health tourism examples.",
+          "concept_id": "G000046"
+        },
+        {
+          "ocr_line": 59,
+          "thai": "ภูมิภาคเอเชียตะวันออกเฉียงใต้โดยเฉพาะประเทศไทยและมาเลเซีย มีความโดดเด่นในเรื่องความก้าวหน้าของการบริการ",
+          "gloss": "Thailand and Malaysia prominent in medical tourism.",
+          "concept_id": "G000063"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    }
+  }
+}

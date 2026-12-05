@@ -1,0 +1,496 @@
+{
+  "title": "Claude Fact Audit register, batch C08",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C08",
+    "reader_output_sha256": "42ee979568a6ac8d1d5f47251e233b7ef9f4d0f6fc4a2178ab7156302a469e99",
+    "pages": [
+      "HUM-02-p0070",
+      "HUM-02-p0071",
+      "HUM-02-p0073",
+      "HUM-02-p0074",
+      "HUM-02-p0075",
+      "HUM-02-p0076",
+      "HUM-02-p0081",
+      "HUM-02-p0083",
+      "HUM-02-p0084",
+      "HUM-02-p0085",
+      "HUM-02-p0086",
+      "HUM-02-p0087",
+      "HUM-02-p0088",
+      "HUM-02-p0089",
+      "HUM-02-p0090",
+      "HUM-02-p0091",
+      "HUM-02-p0092",
+      "HUM-02-p0093",
+      "HUM-02-p0094",
+      "HUM-02-p0095",
+      "HUM-02-p0098",
+      "HUM-02-p0100",
+      "HUM-02-p0103",
+      "HUM-02-p0104",
+      "HUM-02-p0105"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-02-p0071-c01",
+      "subject": "Environmental geography",
+      "page_id": "HUM-02-p0071",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 71,
+      "printed_page": "143",
+      "locator": "Fig 3.31, left UNEP poster, p.143",
+      "scan_path": "batch/300dpi/HUM-02-p0071/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "1KG OF MEAT ON YOUR TABLE = 10 MONTHS OF AN AVERAGE HOUSEHOLD'S WATER USE (50 LITRES).",
+      "english_gloss": "The poster says 1 kg of meat equals 10 months of an average household's water use, with 50 litres in parentheses.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "unverified"
+      ],
+      "ocr_note": "Printed in English on the poster; OCR line 43 lost 'IKG' as 'IKG'.",
+      "finding": "The comparison is internally unclear: 50 litres cannot be 10 months of household water use, and published water-footprint estimates for meat are in the thousands of litres per kg. The poster's units and basis could not be confirmed in 1-2 searches.",
+      "suggested_thai": "",
+      "uncertainty": "Original UNEP poster wording and basis not located.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0073-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0073",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 73,
+      "printed_page": "145",
+      "locator": "Paragraph 1) , p.145",
+      "scan_path": "batch/300dpi/HUM-02-p0073/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 3.33 คือ ตัวอย่างที่แสดงให้เห็นถึงภาพจำลองของการทิ้งขยะอาหารที่ซื้อมาเกินความต้องการของครัวเรือนในสหรัฐอเมริกาโดยเฉลี่ย 122 ปอนด์ (55.338 กิโลกรัม) ต่อเดือน",
+      "english_gloss": "Figure 3.33 shows food waste from over-buying by the average US household, 122 lb (55.338 kg) per month.",
+      "verdict": "qualify",
+      "issue_types": [
+        "misleading",
+        "outdated"
+      ],
+      "ocr_note": "Paddle OCR garbled 'food waste' in Thai line; read from scan.",
+      "finding": "The graphic is a 1995 USDA estimate (96 billion lb lost at retail, food-service and consumer level) shown as one family of four's monthly share of all that waste, including grocery stores, restaurants and cafeterias, not household purchases alone. The conversion 122 lb = 55.3 kg is right, and the eight category weights sum to about 122 lb. Data are about three decades old.",
+      "suggested_thai": "ตัวอย่างภาพจำลองส่วนแบ่งอาหารที่สูญเสียในแต่ละเดือนของครอบครัว 4 คนในสหรัฐอเมริกา (ค.ศ. 1995) ซึ่งรวมการสูญเสียที่ร้านค้าปลีก ภัตตาคาร โรงอาหารและครัวเรือน ประมาณ 122 ปอนด์ (55.3 กิโลกรัม)",
+      "uncertainty": "Original NYT/USDA breakdown not opened; relies on the graphic text and ERS summary.",
+      "evidence": [
+        {
+          "title": "USDA ERS, Food Loss (Food Availability Per Capita Data System)",
+          "url": "https://ers.usda.gov/data-products/food-availability-per-capita-data-system/food-loss",
+          "locator": "Food loss page (seen in search result): ERS 1995 estimate about 96 billion lb, 27% of 356 billion lb of edible food, at retail, foodservice and consumer levels",
+          "support": "Supports that the 1995 figure covers retail, food-service and consumer levels, not households alone."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0076-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0076",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 76,
+      "printed_page": "148",
+      "locator": "Think-and-do box, p.148",
+      "scan_path": "batch/300dpi/HUM-02-p0076/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ตัวอย่าง บริษัท Tesco UK Plc. จากสหราชอาณาจักรได้ดำเนินการประกอบกิจการค้าปลีกในประเทศไทยในนาม เทสโก้ โลตัส (Tesco Lotus) ตั้งแต่ พ.ศ. 2541 จนถึงปัจจุบัน",
+      "english_gloss": "Tesco UK Plc has operated retail in Thailand as Tesco Lotus from 1998 to the present.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "OCR garbled 'Tesco Lotus' and Thai letters in places; read from scan.",
+      "finding": "Tesco completed the sale of its Thai and Malaysian businesses to CP Group in December 2020, and the chain was later rebranded Lotus's. Tesco no longer operates in Thailand, so 'to the present' is outdated. The 1998 start (Tesco's entry via Lotus) was not rechecked in this pass.",
+      "suggested_thai": "ตัวอย่าง บริษัท Tesco UK Plc. จากสหราชอาณาจักรเคยประกอบกิจการค้าปลีกในประเทศไทยในนาม เทสโก้ โลตัส (Tesco Lotus) ตั้งแต่ พ.ศ. 2541 จนถึงการขายกิจการให้กลุ่มซีพีใน พ.ศ. 2563 (ปัจจุบันใช้ชื่อ โลตัส)",
+      "uncertainty": "Exact completion day not checked against an official Tesco filing.",
+      "evidence": [
+        {
+          "title": "Tesco finalises 8bn sale of Asia business (Retail Gazette)",
+          "url": "https://www.retailgazette.co.uk/blog/2020/12/tesco-finalises-8bn-sale-of-asia-business/",
+          "locator": "Article (seen in search result), disposal due to complete by 18 December 2020",
+          "support": "Confirms sale of Tesco Thailand and Malaysia to CP Group completed in Dec 2020."
+        },
+        {
+          "title": "Tesco's Asia exit complete (Fruitnet)",
+          "url": "https://www.fruitnet.com/asiafruit/tescos-asia-exit-complete/183800.article",
+          "locator": "Article headline (seen in search result)",
+          "support": "Reports completion of Tesco's exit from Asia."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0083-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0083",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 83,
+      "printed_page": "155",
+      "locator": "Section 1, first paragraph, p.155",
+      "scan_path": "batch/300dpi/HUM-02-p0083/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยกว่าร้อยละ 90 ของกลุ่มประเทศกำลังพัฒนาเป็นประเทศอดีตอาณานิคม (post-colonial countries) ได้รับเอกราชจากประเทศเจ้าอาณานิคม",
+      "english_gloss": "Over 90% of developing countries are former colonies that gained independence from colonial powers.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "unverified"
+      ],
+      "ocr_note": "Paddle OCR missed the sentence entirely; read from the scan.",
+      "finding": "The 90% share is attributed to Haynes (2008) but no source for that exact figure was found in 1-2 searches; the definition of 'developing countries' used is not stated.",
+      "suggested_thai": "",
+      "uncertainty": "Figure not located in a credible source.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0086-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0086",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 86,
+      "printed_page": "158",
+      "locator": "Section 2.1.3, p.158",
+      "scan_path": "batch/300dpi/HUM-02-p0086/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ใน ค.ศ. 2011 องค์การสหประชาชาติได้ให้นิยามของ least developed countries [LDCs] หรือ low-income countries โดยกำหนดเกณฑ์พิจารณา 3 ด้าน คือ รายได้ประชาติที่ต่ำ โครงสร้างทางเศรษฐกิจที่ไม่แน่นอน และคุณภาพทรัพยากรมนุษย์ที่ต่ำ",
+      "english_gloss": "In 2011 the UN defined LDCs (low-income countries) by three criteria: low national income, unstable economic structure, low human resources quality.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "date"
+      ],
+      "ocr_note": "OCR 'Least' read as 'เeast'; scan shows 'least developed countries'.",
+      "finding": "The LDC category was created by the UN General Assembly in 1971, not 2011, and is reviewed every three years by the Committee for Development Policy; 2011 was one review. 'LDC' is not the same as the World Bank's 'low-income' class. The three criteria are GNI per capita, the human assets index and the (economic and environmental) vulnerability index; 'unstable economic structure' loosely paraphrases vulnerability.",
+      "suggested_thai": "ใน ค.ศ. 2011 คณะกรรมการนโยบายการพัฒนาของสหประชาชาติทบทวนบัญชีประเทศพัฒนาน้อยที่สุด (LDCs ซึ่งสหประชาชาติกำหนดประเภทนี้ตั้งแต่ ค.ศ. 1971) โดยใช้เกณฑ์ 3 ด้าน คือ รายได้ประชาชาติต่อหัว ดัชนีทรัพยากรมนุษย์ และดัชนีความเปราะบางทางเศรษฐกิจ",
+      "uncertainty": "Whether the book's '2011' refers to a specific CDP review was not checked.",
+      "evidence": [
+        {
+          "title": "LDC Identification Criteria & Indicators (UN DESA)",
+          "url": "https://www.un.org/development/desa/dpad/least-developed-country-category/ldc-criteria.html",
+          "locator": "Criteria page (seen in search result): GNI per capita, human assets index, vulnerability index",
+          "support": "Supports the three criteria."
+        },
+        {
+          "title": "Least Developed Countries Category (UN OHRLLS)",
+          "url": "https://www.un.org/ohrlls/content/ldc-category",
+          "locator": "Category page (seen in search result): category established by UNGA in 1971",
+          "support": "Supports the 1971 establishment."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0087-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0087",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 87,
+      "printed_page": "159",
+      "locator": "Knowledge box on Adam Smith, p.159",
+      "scan_path": "batch/300dpi/HUM-02-p0087/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยเชื่อว่ากลไกตลาดนั้นจะเป็นเครื่องแก้ปัญหาที่เกิดขึ้นได้ทุกอย่าง",
+      "english_gloss": "Smith believed the market mechanism could solve every problem that arises.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "Paddle OCR split the passage; confirmed from the scan.",
+      "finding": "The 'solves everything' wording overstates Smith. In The Wealth of Nations Book V he assigns the sovereign duties of defence, justice and certain public works and institutions that private actors would not undertake; he favoured limited, not absent, government.",
+      "suggested_thai": "โดยเชื่อว่ากลไกตลาดเสรีจะช่วยจัดสรรทรัพยากรได้อย่างมีประสิทธิภาพ โดยรัฐมีบทบาทจำกัดในด้านการป้องกันประเทศ ความยุติธรรม และสาธารณูปโภคบางประการ",
+      "uncertainty": "Based on secondary guidebooks seen in search results, not the primary text.",
+      "evidence": [
+        {
+          "title": "Guidebook to the Wealth of Nations: CH 10 Book V.1 (Adam Smith Works)",
+          "url": "https://www.adamsmithworks.org/documents/guidebook-to-the-wealth-of-nations-ch-10-book-v-1",
+          "locator": "Guidebook chapter on Book V ch.1 (seen in search result)",
+          "support": "States Smith assigned the sovereign defence, justice and public works and was not a promoter of no government."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0089-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0089",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 89,
+      "printed_page": "161",
+      "locator": "Knowledge box, new imperialism, p.161",
+      "scan_path": "batch/300dpi/HUM-02-p0089/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "จักรวรรดินิยมยุคใหม่ เริ่มตั้งแต่ต้นคริสต์ศตวรรษที่ 19 เป็นการล่าอาณานิคมโดยอังกฤษ ฮอลันดาและฝรั่งเศส เพื่อแสวงหาวัตถุดิบและตลาดสินค้า",
+      "english_gloss": "New imperialism begins in the early 19th century, colonisation by Britain, the Netherlands and France for raw materials and markets.",
+      "verdict": "qualify",
+      "issue_types": [
+        "date"
+      ],
+      "ocr_note": "OCR 'ฮอลันดา' split across lines; text read from OCR lines 17-18 and verified against the scan header region.",
+      "finding": "'New Imperialism' is conventionally dated from about 1870s (Britannica: c.1873) to 1914, the era of the Scramble for Africa and involving also Germany, Belgium, Italy, the US and Japan. The early 19th century is not the usual start, and the early/new split overlaps (early imperialism is said to run to the 19th century).",
+      "suggested_thai": "จักรวรรดินิยมยุคใหม่ เริ่มตั้งแต่ราว ค.ศ. 1870 จนถึง ค.ศ. 1914 เป็นการล่าอาณานิคมโดยชาติอุตสาหกรรมของยุโรปเป็นหลัก เช่น อังกฤษ ฝรั่งเศส เยอรมนี เพื่อแสวงหาวัตถุดิบและตลาดสินค้า",
+      "uncertainty": "Some textbooks use looser periodisation; the Thai text's own date is internally consistent with a Industrial Revolution framing.",
+      "evidence": [
+        {
+          "title": "New Imperialism (Britannica)",
+          "url": "https://www.britannica.com/topic/New-Imperialism",
+          "locator": "Entry (seen in search result): period c.1873-1914",
+          "support": "Supports dating the period to the late 19th century."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0090-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0090",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 90,
+      "printed_page": "162",
+      "locator": "Knowledge box, p.162",
+      "scan_path": "batch/300dpi/HUM-02-p0090/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทฤษฎีพึ่งพิง (Dependency Theory) พัฒนาโดย เอ. โอ. เฮิร์ชแมน (A. O. Hirschman) ได้ศึกษาความเป็นมาของแนวคิดในประเทศกำลังพัฒนา",
+      "english_gloss": "Dependency theory was developed by A. O. Hirschman, who studied the origin of ideas in developing countries.",
+      "verdict": "correct",
+      "issue_types": [
+        "attribution"
+      ],
+      "ocr_note": "OCR garbled English names; read from scan.",
+      "finding": "Dependency theory is credited to Raul Prebisch (with Hans Singer's related terms-of-trade thesis), Paul Baran, and popularised by Andre Gunder Frank; Hirschman is known for unbalanced growth and for surveying development ideas, not as the developer of dependency theory. His dates 1915-2012 are not at issue.",
+      "suggested_thai": "ทฤษฎีพึ่งพิง (Dependency Theory) พัฒนาโดยนักเศรษฐศาสตร์ เช่น ราอูล เปรบิช (Raul Prebisch) พอล บารัน (Paul Baran) และอังเดร กุนเดอร์ แฟรงก์ (Andre Gunder Frank)",
+      "uncertainty": "The box text may paraphrase Hirschman's survey of Latin American ideas; attribution of the theory itself is what is corrected.",
+      "evidence": [
+        {
+          "title": "Dependency theory (Britannica)",
+          "url": "https://www.britannica.com/topic/dependency-theory",
+          "locator": "Entry (seen in search result): first proposed late 1950s by Raul Prebisch",
+          "support": "Names Prebisch, not Hirschman, as originator."
+        },
+        {
+          "title": "Dependency theory (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Dependency_theory",
+          "locator": "Origins section (seen in search result): Prebisch and Singer 1949; Baran 1957; Frank",
+          "support": "Lists the main originators and popularisers."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0095-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0095",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 95,
+      "printed_page": "167",
+      "locator": "Text paragraph and Table 4.1 last row, p.167",
+      "scan_path": "batch/300dpi/HUM-02-p0095/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนประเทศไทยมีมูลค่าผลิตภัณฑ์มวลรวมในประเทศอยู่ที่ 487.24 พันล้านดอลลาร์สหรัฐ จัดเป็นลำดับที่ 30 ของโลก ดังแสดงในตารางที่ 4.1",
+      "english_gloss": "Thailand's GDP is $487.24bn, ranked 30th, as in Table 4.1 (whose 2018 column shows rank 24 for Thailand).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "internal_inconsistency"
+      ],
+      "ocr_note": "Table read from the scan crop; OCR column order was scrambled.",
+      "finding": "The text says rank 30 but Table 4.1's 2018 column prints rank 24 beside Thailand 487.24, so one is wrong. The IMF October 2018 WEO database was not retrievable here to settle which rank applies.",
+      "suggested_thai": "",
+      "uncertainty": "IMF WEO October 2018 values not retrieved.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0095-c02",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0095",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 95,
+      "printed_page": "167",
+      "locator": "Table 4.1, 2018 column rows 5 and 6, p.167",
+      "scan_path": "batch/300dpi/HUM-02-p0095/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ฝรั่งเศส 2,828.64 สหราชอาณาจักร 2,775.25",
+      "english_gloss": "Table 2018 lists France 5th at 2,828.64 and the UK 6th at 2,775.25 (billion US$).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possible_label_swap"
+      ],
+      "ocr_note": "Row cells joined with single spaces from the scan; the book prints France 5 and UK 6.",
+      "finding": "IMF-based 2018 listings put the UK ahead of France (the WEF/IMF summary seen had the UK 5th, France 6th), so the country labels in rows 5-6 may be swapped; the exact October 2018 WEO values were not retrieved to confirm.",
+      "suggested_thai": "",
+      "uncertainty": "Could not verify the exact IMF vintage values.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0098-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0098",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 98,
+      "printed_page": "170",
+      "locator": "Paragraph 1, p.170",
+      "scan_path": "batch/300dpi/HUM-02-p0098/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ใน ค.ศ. 2018 ประเทศไนเจอร์มีค่าดัชนีสูงที่สุดคือ 0.591 รองลงมาคือ ประเทศเอธิโอเปีย มาลี บูร์กินาฟาโซ และบุรุนดี ตามลำดับ",
+      "english_gloss": "In 2018 Niger had the highest MPI at 0.591, followed by Ethiopia, Mali, Burkina Faso and Burundi.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "Read from scan; OCR is accurate.",
+      "finding": "Niger 0.591 is right, but the next four are wrong. Table IV.1 of the 2018 report gives South Sudan 0.581, Chad 0.535, Burkina Faso 0.520 and Ethiopia 0.490, then Central African Republic 0.465, Mali 0.457; Burundi is 0.404. The infographic counts (Nigeria 97m, Ethiopia 86m) match the report.",
+      "suggested_thai": "ใน ค.ศ. 2018 ประเทศไนเจอร์มีค่าดัชนีสูงที่สุดคือ 0.591 รองลงมาคือ ประเทศซูดานใต้ ชาด บูร์กินาฟาโซ และเอธิโอเปีย ตามลำดับ",
+      "uncertainty": "Somalia appears in the report's Figure I.5 but not in the Table IV.1 extract read; its MPI value was not checked.",
+      "evidence": [
+        {
+          "title": "Global Multidimensional Poverty Index 2018 (OPHI/UNDP)",
+          "url": "https://ophi.org.uk/sites/default/files/2024-02/GMPI_2018_2ed_web.pdf",
+          "locator": "Table IV.1, Global MPI for Sub-Saharan Africa (continued), report pp.43-44 (PDF page 58); text p.41 Nigeria 97 million",
+          "support": "Gives MPI values: Niger 0.591, South Sudan 0.581, Chad 0.535, Burkina Faso 0.520, Ethiopia 0.490."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0100-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 100,
+      "printed_page": "172",
+      "locator": "Fig 4.11 caption, p.172",
+      "scan_path": "batch/300dpi/HUM-02-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 4.11 ระดับการพัฒนามนุษย์ ใน ค.ศ. 2018",
+      "english_gloss": "Caption dates the HDI map 2018, while the figure legend says it is based on 2017 data published in 2018.",
+      "verdict": "qualify",
+      "issue_types": [
+        "date"
+      ],
+      "ocr_note": "Caption from scan; legend text is printed in English in the figure.",
+      "finding": "The map shows 2017 observations published in the 2018 statistical update; calling it 'in 2018' misstates the data year. The legend also prints the medium class as 0.555-0.699, but UNDP's usual lower bound is 0.550.",
+      "suggested_thai": "ภาพที่ 4.11 ระดับการพัฒนามนุษย์ จากข้อมูล ค.ศ. 2017 (เผยแพร่ ค.ศ. 2018)",
+      "uncertainty": "The 0.550 boundary was not checked in a source this session.",
+      "evidence": [
+        {
+          "title": "UNDP, Human Development Indices and Indicators: 2018 Statistical Update",
+          "url": "https://hdr.undp.org/system/files/documents/2018humandevelopmentstatisticalupdate.pdf#page=32",
+          "locator": "Table 1, HDI for 2017",
+          "support": "Shows the exact top sequence and Norway value."
+        },
+        {
+          "title": "UNDP, Human Development Report 2019",
+          "url": "https://hdr.undp.org/system/files/documents/hdr2019.pdf#page=318",
+          "locator": "Table 2, HDI trends through 2018",
+          "support": "Shows separate 2017 and 2018 entries, with 0.954 in 2018."
+        }
+      ],
+      "reused_from": "HUM-02-p0099-c01"
+    },
+    {
+      "claim_id": "HUM-02-p0100-c02",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 100,
+      "printed_page": "172",
+      "locator": "Knowledge box, HDI, p.172",
+      "scan_path": "batch/300dpi/HUM-02-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดัชนีการพัฒนามนุษย์ (Human Development Index: [HDI]) เป็นดัชนีการวัดและเปรียบเทียบความยากจน การรู้หนังสือ การศึกษา อายุขัยคาดหวัง การคลอดบุตร และปัจจัยอื่น ๆ ของแต่ละประเทศทั่วโลก",
+      "english_gloss": "HDI compares poverty, literacy, education, life expectancy, childbirth and other factors across countries.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "OCR fine; read from scan.",
+      "finding": "The HDI is a composite of three dimensions: life expectancy (long and healthy life), education (mean and expected years of schooling) and income per capita. Poverty, literacy and fertility are not components.",
+      "suggested_thai": "ดัชนีการพัฒนามนุษย์ (HDI) เป็นดัชนีรวมที่วัดความก้าวหน้าด้านสุขภาพและอายุขัย การศึกษา (จำนวนปีการศึกษาเฉลี่ยและคาดหวัง) และรายได้ต่อหัว",
+      "uncertainty": "",
+      "evidence": [
+        {
+          "title": "Human Development Report (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Human_Development_Report",
+          "locator": "HDI summary (seen in search result)",
+          "support": "States HDI combines life expectancy, education and per capita income."
+        },
+        {
+          "title": "Human Development Report 1990 (UN Digital Library)",
+          "url": "https://digitallibrary.un.org/record/92382/files/hdr1990encompletenostats.pdf",
+          "locator": "Report file (seen in search result)",
+          "support": "Original 1990 report introducing HDI."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0100-c03",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 100,
+      "printed_page": "172",
+      "locator": "Knowledge box, HDI, p.172",
+      "scan_path": "batch/300dpi/HUM-02-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทั้งนี้องค์การสหประชาชาติได้นำดัชนีดังกล่าวมาใช้ตั้งแต่ ค.ศ. 1993 เป็นต้นมา",
+      "english_gloss": "The UN has used the HDI since 1993.",
+      "verdict": "correct",
+      "issue_types": [
+        "date"
+      ],
+      "ocr_note": "OCR fine; read from scan.",
+      "finding": "UNDP first published the HDI in the 1990 Human Development Report, led by Mahbub ul Haq; there is no 1993 start. (Sen's capability approach underpinned it.)",
+      "suggested_thai": "ทั้งนี้โครงการพัฒนาแห่งสหประชาชาติ (UNDP) ได้นำดัชนีดังกล่าวมาใช้ตั้งแต่ ค.ศ. 1990 เป็นต้นมา",
+      "uncertainty": "1993 might refer to a different UN adoption event; none found.",
+      "evidence": [
+        {
+          "title": "Human Development Report 1990 (UN Digital Library)",
+          "url": "https://digitallibrary.un.org/record/92382/files/hdr1990encompletenostats.pdf",
+          "locator": "Report file (seen in search result)",
+          "support": "Shows the HDI debuted in the 1990 HDR."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0103-c01",
+      "subject": "Development geography",
+      "page_id": "HUM-02-p0103",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 103,
+      "printed_page": "175",
+      "locator": "Paragraph 1, p.175",
+      "scan_path": "batch/300dpi/HUM-02-p0103/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เนื่องจากพบว่าในปัจจุบันมีผู้คนทั่วโลกมากกว่า 800 ล้านคน ที่มีรายได้น้อยกว่า 1.25 ดอลลาร์สหรัฐต่อวัน",
+      "english_gloss": "Today more than 800 million people live on less than $1.25 a day.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "OCR fine; read from scan.",
+      "finding": "The $1.25 line (2005 PPP) and the 836 million count are the MDG-era (2015) figures; the World Bank later moved the extreme-poverty line to $1.90 (2011 PPP) and, as of the 2025 update, $3.00 (2021 PPP), so 'today' is outdated.",
+      "suggested_thai": "ใน ค.ศ. 2015 มีผู้คนทั่วโลกประมาณ 836 ล้านคน ที่มีรายได้น้อยกว่า 1.25 ดอลลาร์สหรัฐต่อวัน (เกณฑ์ราคา ค.ศ. 2005) ปัจจุบันธนาคารโลกใช้เกณฑ์ความยากจนขั้นรุนแรง 3.00 ดอลลาร์ต่อวัน (ราคา ค.ศ. 2021)",
+      "uncertainty": "Current headcount under the $3.00 line was not looked up here.",
+      "evidence": [
+        {
+          "title": "The Millennium Development Goals Report 2015 (UN/UNDP)",
+          "url": "https://www.un.org/millenniumgoals/2015_MDG_Report/pdf/MDG%202015%20Summary%20web_english.pdf",
+          "locator": "Goal 1 summary (seen in search result): 836 million in extreme poverty in 2015; $1.25 line",
+          "support": "Confirms the 800+ million at $1.25 is a 2015 MDG figure."
+        }
+      ],
+      "reused_from": "HUM-02-p0097-c01"
+    }
+  ]
+}

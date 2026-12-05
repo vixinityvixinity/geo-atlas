@@ -1,0 +1,326 @@
+{
+  "title": "Claude Fact Audit register, batch C07",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C07",
+    "reader_output_sha256": "e516f0a3a5caa347e0e846775f8aed912e82068e9fe215328fb560e9293d41df",
+    "pages": [
+      "HUM-02-p0049",
+      "HUM-02-p0050",
+      "HUM-02-p0051",
+      "HUM-02-p0052",
+      "HUM-02-p0053",
+      "HUM-02-p0054",
+      "HUM-02-p0055",
+      "HUM-02-p0056",
+      "HUM-02-p0057",
+      "HUM-02-p0058",
+      "HUM-02-p0059",
+      "HUM-02-p0060",
+      "HUM-02-p0061",
+      "HUM-02-p0062",
+      "HUM-02-p0063",
+      "HUM-02-p0064",
+      "HUM-02-p0065",
+      "HUM-02-p0066",
+      "HUM-02-p0068",
+      "HUM-02-p0069"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-02-p0053-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0053",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 53,
+      "printed_page": "125",
+      "locator": "Section 2.2.3, last paragraph, p.125",
+      "scan_path": "batch/300dpi/HUM-02-p0053/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อย่างไรก็ตามอาจกล่าวได้ว่ากิจการอุตสาหกรรมของโลกในปัจจุบันมีหลายประเทศเข้ามามีบทบาทมากขึ้นและสามารถสะท้อนให้เห็นได้ในลักษณะของกลุ่มประเทศเศรษฐกิจใหม่ เช่น กลุ่ม BRICS ประกอบด้วย บราซิล (Brazil) รัสเซีย (Russia) อินเดีย (India) จีน (China) และแอฟริกาใต้ (South Africa)",
+      "english_gloss": "Today many countries play a growing industrial role, e.g. the BRICS group of Brazil, Russia, India, China and South Africa.",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "OCR garbled 'BRICS' as 'BRเตร'; read from scan.",
+      "finding": "The five-country BRICS membership is presented as the current group. BRICS has since expanded: Egypt, Ethiopia, Iran and the UAE joined in January 2024 and Indonesia in January 2025. The statement that all five have grown fast 'throughout the past decade' is also a dated generalisation (Brazil, Russia and South Africa slowed after about 2014).",
+      "suggested_thai": "ควรระบุว่าข้อความอ้างถึงสมาชิก BRICS เดิม 5 ประเทศ ณ ช่วงเวลาที่เขียน และปัจจุบันกลุ่มได้ขยายสมาชิกแล้ว",
+      "uncertainty": "Membership details after 2024 (e.g. Saudi Arabia status) were not settled in the sources opened.",
+      "evidence": [
+        {
+          "title": "What Is the BRICS Group and Why Is It Expanding? (Council on Foreign Relations)",
+          "url": "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
+          "locator": "Backgrounder, membership/expansion section (seen in search result)",
+          "support": "Describes BRICS expansion beyond the original five members."
+        },
+        {
+          "title": "BRICS Expansion and the Future of World Order (Carnegie Endowment, 2025)",
+          "url": "https://carnegieendowment.org/research/2025/03/brics-expansion-and-the-future-of-world-order",
+          "locator": "Overview (seen in search result)",
+          "support": "Egypt, Ethiopia, Iran, UAE joined as new members; Indonesia joined in January 2025."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0057-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0057",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 57,
+      "printed_page": "129",
+      "locator": "Figure 3.20(a) caption and axis, p.129",
+      "scan_path": "batch/300dpi/HUM-02-p0057/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 3.20 (a) สัดส่วนการเปลี่ยนแปลงการประกอบอาชีพของประชากรในสหรัฐอเมริกา ค.ศ. 1975-2009",
+      "english_gloss": "Figure 3.20(a): proportion of change in occupations of the US population, 1975-2009.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_caption_mismatch"
+      ],
+      "ocr_note": "",
+      "finding": "The caption says 'proportion' (สัดส่วน) but the panel plots absolute employment in million jobs (axis 0-140 'Million Jobs'), as a stacked area chart by sector. Whether the figure is a payroll series that excludes farm employment (its 'Primary sector (Agriculture and Mining)' band is nearly zero) could not be confirmed against the original Rubenstein figure.",
+      "suggested_thai": "",
+      "uncertainty": "Original Rubenstein (2011) figure not opened; no source confirming the series definition was found.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0058-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0058",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 58,
+      "printed_page": "130",
+      "locator": "Table 3.1 row 'จำนวนแรงงาน', p.130",
+      "scan_path": "batch/300dpi/HUM-02-p0058/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "จำนวนแรงงาน มาก ปานกลางถึงมาก น้อยถึงปานกลาง",
+      "english_gloss": "Amount of labour: primary - large; secondary - moderate to large; tertiary - small to moderate.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplification",
+        "internal_inconsistency"
+      ],
+      "ocr_note": "",
+      "finding": "Rating tertiary activities as employing the smallest amount of labour misleads. In developed economies services employ the majority of workers (about 72-73% of employment in high-income economies in 2009), and the book's own Figure 3.20(b) and p.127 text say developed countries have a higher share of labour in tertiary activities. The row is only defensible per-establishment or per-unit-output, not as the sector's share of employment.",
+      "suggested_thai": "ควรระบุว่าตารางเปรียบเทียบความเข้มข้นของแรงงานต่อหน่วยกิจกรรม ขณะที่ในประเทศพัฒนาแล้วกิจกรรมขั้นตติยภูมิจ้างงานสัดส่วนสูงที่สุด",
+      "uncertainty": "The table's intended basis (per firm vs share of workforce) is not stated.",
+      "evidence": [
+        {
+          "title": "Employment in services (% of total employment) (modeled ILO estimate), World Bank",
+          "url": "https://data.worldbank.org/indicator/SL.SRV.EMPL.ZS",
+          "locator": "Indicator SL.SRV.EMPL.ZS; high-income group, 2009 (value about 72.6% via IndexMundi mirror https://www.indexmundi.com/facts/high-income/employment-in-services)",
+          "support": "Services are the majority of employment in high-income economies."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0059-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0059",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 59,
+      "printed_page": "131",
+      "locator": "Paragraph on WTO globalisation timeline, p.131",
+      "scan_path": "batch/300dpi/HUM-02-p0059/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ไปยังประเทศอุตสาหกรรมใหม่ของเอเชีย (Asian Newly Industrialized Countries [NICs]) ซึ่งประกอบด้วยฮ่องกง จีน มาเลเซีย เกาหลีใต้ สิงคโปร์ ไต้หวัน และไทย",
+      "english_gloss": "Japan exported to the Asian newly industrialized countries, comprising Hong Kong, China, Malaysia, South Korea, Singapore, Taiwan and Thailand.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "oversimplification"
+      ],
+      "ocr_note": "Printed 'NICs' and later 'NIEs' inconsistently; OCR garbles Latin letters.",
+      "finding": "The standard Asian NIEs ('Four Tigers') are Hong Kong, Singapore, South Korea and Taiwan. China is not one, and Malaysia and Thailand are usually classed as later 'Tiger Cub' economies. The same paragraph also dates the NIEs' export emergence to 'two decades later (about 1963)', which does not follow from the 1950-1973 period it follows, and then switches from 'NICs' to 'NIEs'.",
+      "suggested_thai": "ควรระบุว่า NICs/NIEs ของเอเชียรุ่นแรกคือ ฮ่องกง สิงคโปร์ เกาหลีใต้ และไต้หวัน และตรวจสอบปีที่อ้างอิงจาก WTO (2008)",
+      "uncertainty": "The WTO World Trade Report 2008 passage itself was not opened, so the source's own list and date could not be checked.",
+      "evidence": [
+        {
+          "title": "Four Asian Tigers (Wikipedia)",
+          "url": "https://wikipedia.com/wiki/Asian_Tiger",
+          "locator": "Lead paragraph (seen in search result)",
+          "support": "Four Asian Tigers are Hong Kong, Singapore, South Korea and Taiwan."
+        },
+        {
+          "title": "Tiger Cub Economies (Wikipedia)",
+          "url": "https://Www.Wikipedia.org/wiki/Tiger_Cub_Economies",
+          "locator": "Lead paragraph (seen in search result)",
+          "support": "Malaysia, Thailand and others are the later 'cub' economies."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0063-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0063",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 63,
+      "printed_page": "135",
+      "locator": "Paragraph on Figure 3.26, p.135",
+      "scan_path": "batch/300dpi/HUM-02-p0063/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยเฉพาะกลุ่มประเทศสมาชิกในทวีปยุโรปและทวีปเอเชียที่มีการส่งออกสินค้าไปยังพื้นที่ต่าง ๆ ของโลกที่ร้อยละ 38 และร้อยละ 31 ตามลำดับ หรือประมาณ 2 ใน 3 ของการส่งออกรวมทั้งโลก",
+      "english_gloss": "Europe and Asia export 38% and 31% of world exports respectively, about two thirds of world exports.",
+      "verdict": "correct",
+      "issue_types": [
+        "text_figure_contradiction",
+        "numeric"
+      ],
+      "ocr_note": "",
+      "finding": "Figure 3.26 gives Europe exports as 37% of the world total (US$6.60 trillion) and Europe imports as 38% (US$6.85 trillion); Asia is 31% for both. The text uses 38%, the imports figure, for Europe's exports. Checking arithmetic: WTO's 2011 world merchandise exports were about US$17.8 trillion, so 6.60/17.8 is about 37%. The 'about two thirds' conclusion (37+31=68%) still holds.",
+      "suggested_thai": "...ที่ร้อยละ 37 และร้อยละ 31 ตามลำดับ หรือประมาณ 2 ใน 3 ของการส่งออกรวมทั้งโลก",
+      "uncertainty": "Regional shares are from the figure; the WTO regional table itself (Table I.5) was not opened, only the 2011 world total.",
+      "evidence": [
+        {
+          "title": "WTO world merchandise trade 2011, regional export/import profile (world_region_export_11_e.pdf)",
+          "url": "https://www.wto.org/English/res_e/statis_e/world_region_export_11_e.pdf",
+          "locator": "Page 1, 'Merchandise exports f.o.b.' world total 17,816,372 million dollars (2011); Europe-destination exports 6,881,271",
+          "support": "World exports of US$17.8 trillion in 2011; Figure 3.26's Europe exports of US$6.60 trillion equal about 37%, not 38%."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0063-c02",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0063",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 63,
+      "printed_page": "135",
+      "locator": "Paragraph on AEC, p.135",
+      "scan_path": "batch/300dpi/HUM-02-p0063/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การเข้าสู่กลุ่มประชาคมเศรษฐกิจอาเซียน (ASEAN Economic Community [AEC]) ภายใน พ.ศ. 2558 นี้ จะทำให้ประเทศสมาชิกในกลุ่มอาเซียนมีการแลกเปลี่ยนทางเศรษฐกิจกันมากขึ้น โดยเฉพาะการเคลื่อนย้ายอย่างเสรีใน 5 ภาค ได้แก่ สินค้า บริการ การลงทุน เงินทุน และแรงงานฝีมือ",
+      "english_gloss": "Entering the AEC by 2015 will increase intra-ASEAN exchange, especially free movement in five areas: goods, services, investment, capital and skilled labour.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "outdated"
+      ],
+      "ocr_note": "OCR rendered AEC/ASEAN letters in garbled form.",
+      "finding": "The AEC Blueprint defines free flow of goods, services, investment and skilled labour, but only a 'freer flow of capital', not free capital movement. Skilled-labour mobility is limited to mutual recognition arrangements for listed professions. The future tense 'ภายใน พ.ศ. 2558' is also dated, since the AEC was declared established at the end of 2015 and succeeded by the AEC Blueprint 2025.",
+      "suggested_thai": "...การเคลื่อนย้ายอย่างเสรีของสินค้า บริการ การลงทุน และแรงงานฝีมือ และการเคลื่อนย้ายเงินทุนอย่างเสรีมากขึ้น",
+      "uncertainty": "Search-result summaries were used; the Blueprint text itself was not opened.",
+      "evidence": [
+        {
+          "title": "ASEAN Economic Community Blueprint (2007)",
+          "url": "https://afcwp.asean.org/wp-content/uploads/2020/09/Blueprint20071130203135.pdf",
+          "locator": "Section on AEC characteristics: single market and production base (seen in search result)",
+          "support": "Free flow of goods, services, investment and skilled labour; freer flow of capital."
+        },
+        {
+          "title": "AEC Blueprint 2025",
+          "url": "https://jaif.asean.org/wp-content/uploads/2020/06/AECBP_2025r_FINAL.pdf",
+          "locator": "Introduction on the AEC Blueprint 2015 (seen in search result)",
+          "support": "The 2015 Blueprint was followed by AEC 2025."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0065-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0065",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 65,
+      "printed_page": "137",
+      "locator": "Paragraph after Table 3.2, p.137",
+      "scan_path": "batch/300dpi/HUM-02-p0065/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ห้างค้าปลีกวอลล์มาร์ต (Wal-Mart) ซึ่งมีบริษัทแม่อยู่ในสหรัฐอเมริกาและผลกำไรมากเป็นอันดับ 1 ของโลก มีการประกอบการในลักษณะเดียวกันอยู่ถึง 29 ประเทศทั่วโลก คิดเป็นร้อยละ 23.9 ของผลประกอบการทั้งหมดของบริษัท",
+      "english_gloss": "Wal-Mart, with its parent in the US and the highest profit in the world, operates in 29 countries, 23.9% of total company operations.",
+      "verdict": "correct",
+      "issue_types": [
+        "wrong_measure"
+      ],
+      "ocr_note": "OCR garbled 'Wal-Mart'; read from scan.",
+      "finding": "Table 3.2 ranks retailers by retail revenue (FY2017), not profit. The rank of 1 for Wal-Mart (and 5 for Schwarz Group two lines later, 'ผลกำไรอยู่ในอันดับที่ 5') refers to revenue. The 23.9% is the share of retail revenue from foreign operations, not 'operations' in general. The table itself shows net profit margins of 2.1% (Wal-Mart) and n/a (Schwarz).",
+      "suggested_thai": "ห้างค้าปลีกวอลล์มาร์ต ... มีรายได้จากการค้าปลีกมากเป็นอันดับ 1 ของโลก ... คิดเป็นร้อยละ 23.9 ของรายได้จากการค้าปลีกทั้งหมดของบริษัท",
+      "uncertainty": "Wal-Mart's parent net income (US$10.5 billion) was also the largest among the top 10 in FY2017, but the text's ranking logic (including Schwarz at 5) follows the revenue table.",
+      "evidence": [
+        {
+          "title": "Deloitte, Global Powers of Retailing 2019",
+          "url": "https://www.deloitte.com/content/dam/assets-shared/legacy/docs/analysis/2022/cons-global-powers-retailing-2019.pdf",
+          "locator": "Page 9, Top 10 table: ranked by FY2017 retail revenue; Wal-Mart 500,343, 29 countries, 23.9% revenue from foreign operations; Schwarz 5th, 30 countries, 58.9%",
+          "support": "The ranking and the 23.9% are retail revenue measures."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0068-c01",
+      "subject": "Economic geography",
+      "page_id": "HUM-02-p0068",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 68,
+      "printed_page": "140",
+      "locator": "Retail formats table, hypermarket row, p.140",
+      "scan_path": "batch/300dpi/HUM-02-p0068/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ไฮเปอร์มาร์เก็ต (hypermarket) Tesco Lotus, Big C",
+      "english_gloss": "Hypermarket: examples in Thailand are Tesco Lotus and Big C.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "",
+      "finding": "Tesco sold its Thai and Malaysian businesses to CP Group (agreed March 2020, approved in Thailand December 2020) and the stores were renamed Lotus's in 2021, so 'Tesco Lotus' is a superseded brand name. The table's source is dated 1999 (2542), so other examples are also historical.",
+      "suggested_thai": "ไฮเปอร์มาร์เก็ต (hypermarket) Lotus's (เดิมชื่อ Tesco Lotus), Big C",
+      "uncertainty": "Exact rebrand date varies across reports (2021).",
+      "evidence": [
+        {
+          "title": "Tesco sells Thai and M'sian businesses to CP Group (The Star)",
+          "url": "https://www.thestar.com.my/business/business-news/2020/03/10/tesco-sells-thai-and-msian-businesses-to-cp-group",
+          "locator": "Article, 10 March 2020 (seen in search result)",
+          "support": "Tesco sold its Thai and Malaysian operations to CP Group."
+        },
+        {
+          "title": "Tesco disappears from Southeast Asia (NHH)",
+          "url": "https://nhh.no/research-centres/food/food-news/2021/tesco-disappears-from-southeast-asia/",
+          "locator": "News item, Feb 2021 (seen in search result)",
+          "support": "Stores rebranded to Lotus's, ending Tesco's presence in Thailand."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0069-c01",
+      "subject": "Human geography / migration",
+      "page_id": "HUM-02-p0069",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 69,
+      "printed_page": "141",
+      "locator": "Paragraph above Figure 3.29, p.141",
+      "scan_path": "batch/300dpi/HUM-02-p0069/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศที่มีแรงงานเดินทางไปทำงานมากที่สุด 3 ลำดับแรก คือ มาเลเซีย ไทย และสิงคโปร์ ตามลำดับ",
+      "english_gloss": "The top three countries receiving workers in ASEAN are Malaysia, Thailand and Singapore, in that order.",
+      "verdict": "correct",
+      "issue_types": [
+        "ranking",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "UN DESA 2015 data show 6.9 million ASEAN-born people living in another ASEAN state, of whom 54.6% lived in Thailand, 22.4% in Malaysia and 19.2% in Singapore, so the order is Thailand, Malaysia, Singapore. The figure also reports 'total migrant stock' (people born abroad), not workers, so the text's 'แรงงาน' overstates what is measured. The origin ranking (Indonesia, Malaysia, Myanmar) was not verified; a World Bank-based report places Myanmar among the top three origins.",
+      "suggested_thai": "ประเทศที่มีผู้ย้ายถิ่นจากประเทศอาเซียนอื่นอาศัยอยู่มากที่สุด 3 ลำดับแรก คือ ไทย มาเลเซีย และสิงคโปร์ ตามลำดับ",
+      "uncertainty": "The book's source (Takenaka and Suan 2019) was not opened; its stated order may refer to another measure or count only labour migrants.",
+      "evidence": [
+        {
+          "title": "EU-ASEAN cooperation: key migration statistics (Eurostat Statistics Explained), based on UN DESA Population Division 2015",
+          "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/59545.pdf",
+          "locator": "Page 6, paragraph on the 6.9 million people born in one ASEAN state and living in another",
+          "support": "54.6% in Thailand, 22.4% in Malaysia, 19.2% in Singapore."
+        }
+      ]
+    }
+  ]
+}

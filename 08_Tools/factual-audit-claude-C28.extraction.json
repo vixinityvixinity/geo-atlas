@@ -1,0 +1,375 @@
+{
+  "batch": "C28",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "TECH-01-p0056-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0056-c02": {
+      "ocr_similarity": 0.987,
+      "engine": "paddle"
+    },
+    "TECH-01-p0056-c03": {
+      "ocr_similarity": 0.976,
+      "engine": "paddle"
+    },
+    "TECH-01-p0057-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0062-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "TECH-01-p0054": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "กล้องสามมิติแบบกระเป๋า ประกอบด้วยเลนส์นูนสองอัน",
+          "gloss": "Pocket stereoscope has two convex lenses on a frame; cheapest and most common",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "วางภาพให้ห่างกันน้อยกว่าระยะฐานของตาเล็กน้อย ปกติห่างกันประมาณ 2 นิ้ว",
+          "gloss": "Photos placed slightly less than eye base apart, about 2 in for 9x9 in photos",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "2-inch spacing is a practical guide; not researched (low risk).",
+      "status": "screened_only"
+    },
+    "TECH-01-p0055": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "ภาพถ่ายดิ่ง คือภาพที่แกนกล้องอยู่ในแนวดิ่ง",
+          "gloss": "Vertical photo: camera axis vertical or nearly so",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0056": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "เอียงไม่เกิน 3-4°",
+          "gloss": "Tilt normally not above 3-4 degrees = near vertical",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "เฉียงต่ำ ไม่เกิน 30",
+          "gloss": "Low oblique up to 30 degrees, no horizon",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "เฉียงสูง 30-60",
+          "gloss": "High oblique 30-60 degrees, horizon visible",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0057": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ฟิล์มขาวดำแพนโครมาติก",
+          "gloss": "B&W panchromatic film sensitive to visible light",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "ฟิล์มสีอินฟราเรด",
+          "gloss": "CIR film sensitive to red, green, NIR; vegetation red",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0058": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "การแปลภาพ คือ การพิจารณาตรวจสอบจุดภาพบนภาพถ่าย",
+          "gloss": "Definition of image interpretation",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "ภาพที่ 2.17 ลำดับขององค์ประกอบภาพ",
+          "gloss": "Fig 2.17 order of image elements: tone/color primary ... association",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0059": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "รูปร่าง (shape)",
+          "gloss": "Shape as an interpretation element; natural objects have irregular boundaries",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0060": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ขนาด (size) แบ่ง 2 ประเภท สัมพัทธ์/สัมบูรณ์",
+          "gloss": "Size: relative and absolute",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 7,
+          "thai": "ภาพที่ 2.20 ปิรามิดที่เมืองกีซา",
+          "gloss": "Fig 2.20 pyramids at Giza",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0061": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ภาพที่ 2.24 นาขั้นบันไดที่ Longsheng จีน",
+          "gloss": "Fig 2.24 terraced paddy fields, Longsheng, China",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0062": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "เงา ... เงามีประโยชน์ในการคำนวณหาความสูงของวัตถุ",
+          "gloss": "Shadow reveals profile and allows height calculation",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "ภาพที่ 2.26 Emi Koussi Tibesti ชาด",
+          "gloss": "Fig 2.26 Emi Koussi crater, Tibesti, Chad",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0063": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ภาพที่ 2.27 ยอดภูเขาไฟ Villarica ประเทศซิลี",
+          "gloss": "Fig 2.27 Villarrica volcano, Chile (printed ซิลี)",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 7,
+          "thai": "ภาพที่ 2.28 เมือง Boston",
+          "gloss": "Fig 2.28 Boston",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0064": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ภาพที่ 2.30 ด้านซ้ายเป็นแปลงปาล์มน้ำมัน",
+          "gloss": "Fig 2.30 oil palm, shrub, grassland textures",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "ภาพที่ 2.31 แม่น้ำซาลัก และยอดเขาซันตูบง รัฐซาราวัก",
+          "gloss": "Fig 2.31 Salak River and Mt Santubong, Sarawak, Malaysia",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0065": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 24,
+          "thai": "ระดับที่ 1 ... ระดับที่ 3 จำแนกการใช้ที่ดินเฉพาะเรื่อง",
+          "gloss": "Land use classification levels (Avery 1985 citing Anderson style)",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Level 1-3 wording differs from Anderson (Levels I-II core; III-IV user-defined); not registered, source wording could not be opened.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0066": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ตารางที่ 2.1 Anderson-type Level I/II classes urban, agricultural",
+          "gloss": "Table 2.1 classes 1 urban/built-up, 2 agricultural",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0067": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ตารางที่ 2.1 (ต่อ) rangeland, forest land",
+          "gloss": "Table 2.1 cont: 3 rangeland, 4 forest land",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0068": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ตารางที่ 2.1 (ต่อ) water, wetland, barren land",
+          "gloss": "Table 2.1 cont: 5 water, 6 wetland, 7 barren",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0069": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "8 tundra, 9 perennial snow or ice",
+          "gloss": "Table 2.1 cont: 8 tundra, 9 perennial snow/ice; Cerro Mercedario 6,700 m",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0070": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "ภาพถ่ายทางอากาศช่วยนักธรณีวิทยาสำรวจชนิดหิน แหล่งแร่",
+          "gloss": "Geological applications of aerial photos",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "ป่าปลูก แถวตรง ป่าธรรมชาติ ไม่มีแบบรูป",
+          "gloss": "Plantation vs natural forest by pattern",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0071": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "ตรวจสอบอายุของต้นไม้ ความหนาแน่น ความเสียหายจากไฟ แมลง โรค",
+          "gloss": "Forest age, density, damage from fire, insects, disease",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 10,
+          "thai": "พิบัติภัย สึนามิ ดินถล่ม น้ำท่วม ภัยแล้ง",
+          "gloss": "Disaster damage assessment",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0072": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 29,
+          "thai": "ร่องรอยการตั้งถิ่นฐาน (ภาพที่ 2.39) โบราณคดี",
+          "gloss": "Archaeological traces visible on ground surface",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-01-p0073": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ภาพที่ 2.39 Temple of the Winged Lions เปตรา จอร์แดน บอลลูนสูง 120 เมตร",
+          "gloss": "Fig 2.39 Petra balloon photo from about 120 m",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "120 m balloon height not independently checked; low risk.",
+      "status": "screened_only"
+    }
+  }
+}

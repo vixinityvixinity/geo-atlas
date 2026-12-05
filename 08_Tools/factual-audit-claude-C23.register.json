@@ -1,0 +1,186 @@
+{
+  "title": "Claude Fact Audit register, batch C23",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C23",
+    "reader_output_sha256": "a6ff25db0110b672ace19667cf97ccf7bbc11eacf5fb47174de96d03a0c0dab5",
+    "pages": [
+      "PHYS-03-p0048",
+      "PHYS-03-p0049",
+      "PHYS-03-p0050",
+      "PHYS-03-p0051",
+      "PHYS-03-p0052",
+      "PHYS-03-p0053",
+      "PHYS-03-p0054",
+      "PHYS-03-p0055",
+      "PHYS-03-p0056",
+      "PHYS-03-p0059",
+      "PHYS-03-p0060",
+      "PHYS-03-p0061",
+      "PHYS-03-p0064",
+      "PHYS-03-p0066",
+      "PHYS-03-p0067",
+      "PHYS-03-p0068",
+      "PHYS-03-p0069",
+      "PHYS-03-p0070",
+      "PHYS-03-p0071",
+      "PHYS-03-p0072"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-03-p0048-c01",
+      "subject": "Biogeography",
+      "page_id": "PHYS-03-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 48,
+      "printed_page": "182",
+      "locator": "line 8-9",
+      "scan_path": "batch/300dpi/PHYS-03-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อากาศเย็นจัด อุณหภูมิเฉลี่ย -5° ถึง -40°C ปริมาณฝนน้อยกว่า 250 มิลลิเมตรต่อปี",
+      "english_gloss": "Tundra is extremely cold, mean temperature -5 to -40 C, precipitation under 250 mm per year.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "Printed \"-5° ถึง -40°C\" read from scan; OCR dropped degree sign.",
+      "finding": "Arctic tundra winter mean is about -28 C (lows to -50 C) while summer daytime highs reach about 12 C, so a single mean range of -5 to -40 C describes winter only; precipitation of about 150-250 mm/yr agrees with the book.",
+      "suggested_thai": "อากาศเย็นจัด อุณหภูมิเฉลี่ยฤดูหนาวประมาณ -28°C (ต่ำสุดถึง -50°C) ฤดูร้อนสูงสุดช่วงกลางวันประมาณ 12°C ปริมาณฝนประมาณ 150-250 มิลลิเมตรต่อปี",
+      "uncertainty": "Source is a general encyclopedia; values vary by site.",
+      "evidence": [
+        {
+          "title": "Tundra - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Tundra",
+          "locator": "Arctic tundra: climate paragraph (winter -28 C, summer highs 12 C, 150-250 mm precipitation)",
+          "support": "Gives winter mean and summer highs and precipitation range."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0054-c01",
+      "subject": "Climatology",
+      "page_id": "PHYS-03-p0054",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 54,
+      "printed_page": "188",
+      "locator": "line 29",
+      "scan_path": "batch/300dpi/PHYS-03-p0054/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในบรรยากาศมีก๊าซคาร์บอนไดออกไซด์อยู่ประมาณร้อยละ 0.04",
+      "english_gloss": "Atmosphere contains about 0.04 percent CO2.",
+      "verdict": "supported",
+      "issue_types": [
+        "screened_ok"
+      ],
+      "ocr_note": "",
+      "finding": "Dry-air CO2 is about 0.041-0.042 percent by volume (about 412-424 ppm), consistent with about 0.04 percent.",
+      "suggested_thai": "",
+      "uncertainty": "Approximate; value rises about 2.5 ppm per year.",
+      "evidence": [
+        {
+          "title": "Atmosphere of Earth - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+          "locator": "Composition table: CO2 0.0412% (412 ppm); 2024 value about 423.9 ppm",
+          "support": "Supports approx 0.04 percent."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0056-c01",
+      "subject": "Biogeography",
+      "page_id": "PHYS-03-p0056",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 56,
+      "printed_page": "190",
+      "locator": "line 44-45",
+      "scan_path": "batch/300dpi/PHYS-03-p0056/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ฟอสฟอรัสเป็นธาตุที่อยู่ในธรรมชาติน้อยมาก มักเกิดขึ้นจากการเปลี่ยนแปลงทางธรณีวิทยา เช่น แผ่นดินไหว ภูเขาไฟปะทุ",
+      "english_gloss": "Phosphorus is very scarce in nature and mainly released by geological change such as earthquakes and eruptions.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "causal"
+      ],
+      "ocr_note": "",
+      "finding": "Phosphorus enters ecosystems mainly through weathering of phosphate rocks (e.g. apatite), aided by tectonic uplift; earthquakes and eruptions are not cited as the main source. It is abundant in rock but scarce in biologically available form.",
+      "suggested_thai": "ฟอสฟอรัสส่วนใหญ่อยู่ในหินและแร่ฟอสเฟต และถูกปลดปล่อยสู่ระบบนิเวศโดยการผุพังของหิน จึงมีปริมาณที่พืชนำไปใช้ได้จำกัด",
+      "uncertainty": "Source is a general reference; volcanic ash can contribute locally.",
+      "evidence": [
+        {
+          "title": "Phosphorus cycle - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Phosphorus_cycle",
+          "locator": "Weathering and tectonic uplift paragraphs; availability restricted by weathering rate",
+          "support": "Weathering is the main entry route; earthquakes and volcanism not cited."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0059-c01",
+      "subject": "Hydrology",
+      "page_id": "PHYS-03-p0059",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 59,
+      "printed_page": "193",
+      "locator": "line 5-6",
+      "scan_path": "batch/300dpi/PHYS-03-p0059/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ถ้าเม็ดฝนนั้นตกผ่านโซนต่างๆ ของอุณหภูมิเช่น อุณหภูมิที่ต่ำกว่าจุดเยือกแข็ง ก็จะกลายเป็นลูกเห็บ",
+      "english_gloss": "Raindrops falling through sub-freezing zones turn into hail.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "causal"
+      ],
+      "ocr_note": "",
+      "finding": "Hail forms in cumulonimbus clouds with strong updrafts, where supercooled droplets freeze onto nuclei and the stones are cycled up and down, growing in layers; raindrops freezing as they fall through a cold layer give ice pellets (sleet), not hail.",
+      "suggested_thai": "ลูกเห็บเกิดในเมฆคิวมูโลนิมบัสที่มีกระแสอากาศพัดขึ้นแรง เมื่อหยดน้ำเย็นยิ่งยวดแข็งตัวเกาะเป็นชั้นๆ ส่วนเม็ดฝนที่ตกผ่านชั้นอากาศเย็นแล้วแข็งเป็นเม็ดน้ำแข็งเรียกว่าเกล็ดน้ำแข็ง (sleet)",
+      "uncertainty": "",
+      "evidence": [
+        {
+          "title": "Hail - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hail",
+          "locator": "Formation section (updrafts, supercooled droplets, layering); comparison with ice pellets",
+          "support": "Hail grows in thunderstorm updrafts, distinct from ice pellets."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0061-c01",
+      "subject": "Climatology",
+      "page_id": "PHYS-03-p0061",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 61,
+      "printed_page": "195",
+      "locator": "line 12",
+      "scan_path": "batch/300dpi/PHYS-03-p0061/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (NO2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+      "english_gloss": "The atmosphere consists of nitrogen gas (given as NO2), oxygen, and CO2.",
+      "verdict": "correct",
+      "issue_types": [
+        "formula_error"
+      ],
+      "ocr_note": "Subscripts printed as NO₂, O₂, CO₂; given here in plain digits.",
+      "finding": "Atmospheric nitrogen gas is diatomic N2, not NO2 (nitrogen dioxide, a pollutant). Percentages 78.09/20.94 agree with standard dry-air values (78.084/20.946).",
+      "suggested_thai": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (N2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+      "uncertainty": "",
+      "evidence": [
+        {
+          "title": "Atmosphere of Earth - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+          "locator": "Composition table: nitrogen N2 78.084%, oxygen 20.946%",
+          "support": "Nitrogen gas is N2."
+        }
+      ]
+    }
+  ]
+}

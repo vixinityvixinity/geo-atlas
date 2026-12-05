@@ -1,0 +1,505 @@
+[
+  {
+    "id": "TECH-01-p0034-c01",
+    "page_id": "TECH-01-p0034",
+    "source_id": "TEC-V01",
+    "pdf_page": 34,
+    "printed_page": "22",
+    "locator": "TECH-01 printed p.22, text introducing Fig 1.31",
+    "quote": "ภาพที่ 1.31 จำนวนผู้เสียชีวิตในเหตุการณ์แผ่นดินไหว วันที่ 22 พฤษภาคม ค.ศ. 1960 ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต ณ เมืองต่างๆ ที่มีแผ่นดินไหว",
+    "statement": "Figure 1.31 shows deaths in the earthquake of 22 May 1960, with circle size proportional to deaths in the affected cities.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "record_sha256": "83ee08c379d58e7a394c44f413d98039d0df7238a2f56191b1a6bbdf2f9e63b9",
+      "record": {
+        "claim_id": "TECH-01-p0034-c01",
+        "subject": "Cartography / hazards",
+        "page_id": "TECH-01-p0034",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 34,
+        "printed_page": "22",
+        "locator": "TECH-01 printed p.22, text introducing Fig 1.31",
+        "scan_path": "batch/300dpi/TECH-01-p0034/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภาพที่ 1.31 จำนวนผู้เสียชีวิตในเหตุการณ์แผ่นดินไหว วันที่ 22 พฤษภาคม ค.ศ. 1960 ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต ณ เมืองต่างๆ ที่มีแผ่นดินไหว",
+        "english_gloss": "Figure 1.31 shows deaths in the earthquake of 22 May 1960, with circle size proportional to deaths in the affected cities.",
+        "verdict": "correct",
+        "issue_types": [
+          "text_figure_mismatch"
+        ],
+        "ocr_note": "",
+        "finding": "The figure on the next page (printed p.23) is a map of China with historical earthquakes (e.g. 1556 magnitude 8, 830000 deaths; 1976 7.8, 242800) and the epicentre of 12 May 2008; it is not a map of the 22 May 1960 Chile earthquake. The 1960 event (Valdivia, Chile) killed an estimated 1,886-6,000 people and does not appear on the map. Circles also mark earthquakes by location, not by city.",
+        "suggested_thai": "ภาพที่ 1.31 แสดงจำนวนผู้เสียชีวิตจากแผ่นดินไหวครั้งสำคัญในประเทศจีน (รวมแผ่นดินไหวเสฉวน 12 พฤษภาคม ค.ศ. 2008) ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต",
+        "uncertainty": "The figure's original data source (Cambers and Sibley 2011) could not be opened; the mismatch is read from the figure crop on printed p.23 and checked against the event pages.",
+        "evidence": [
+          {
+            "title": "1960 Valdivia earthquake (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+            "locator": "Lead/infobox: 22 May 1960, Chile, deaths 1,886-6,000",
+            "support": "Shows the 1960 event is in Chile, so cannot be the subject of the China map."
+          },
+          {
+            "title": "2008 Sichuan earthquake (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+            "locator": "Lead; Damage and casualties",
+            "support": "12 May 2008 event in China, the epicentre marked on the figure."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earthquake hazard mapping"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "5cab4aed25597708d78fe4a0337633c6e642b844a5c0cfbe24f2819aad17551d",
+        "record": {
+          "claim_id": "TECH-01-p0034-c01",
+          "page_id": "TECH-01-p0034",
+          "source_id": "TEC-V01",
+          "pdf_page": 34,
+          "printed_page": "22",
+          "locator": "TECH-01 printed p.22, text introducing Fig 1.31",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0034/scan.png",
+          "previous_staged_quote": "ภาพที่ 1.31 จำนวนผู้เสียชีวิตในเหตุการณ์แผ่นดินไหว วันที่ 22 พฤษภาคม ค.ศ. 1960 ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต ณ เมืองต่างๆ ที่มีแผ่นดินไหว",
+          "scan_excerpt": "ภาพที่ 1.31 จำนวนผู้เสียชีวิตในเหตุการณ์แผ่นดินไหว วันที่ 22 พฤษภาคม ค.ศ. 1960 ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต ณ เมืองต่างๆ ที่มีแผ่นดินไหว",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 1.31 จำนวนผู้เสียชีวิตในเหตุการณ์แผ่นดินไหว วันที่ 22 พฤษภาคม ค.ศ. 1960 ขนาดของวงกลมเป็นสัดส่วนกับจำนวนผู้เสียชีวิต ณ เมืองต่างๆ ที่มีแผ่นดินไหว",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.957 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "1960 Valdivia earthquake (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+              "locator": "Lead/infobox: 22 May 1960, Chile, deaths 1,886-6,000",
+              "support": "Shows the 1960 event is in Chile, so cannot be the subject of the China map."
+            },
+            {
+              "title": "2008 Sichuan earthquake (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+              "locator": "Lead; Damage and casualties",
+              "support": "12 May 2008 event in China, the epicentre marked on the figure."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Earthquake hazard mapping",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-01-p0035-c01",
+    "page_id": "TECH-01-p0035",
+    "source_id": "TEC-V01",
+    "pdf_page": 35,
+    "printed_page": "23",
+    "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+    "quote": "The Sichuan area is vulnerable to earthquakes because it is close to the boundary of two converging plates.",
+    "statement": "Sichuan is vulnerable to earthquakes because it lies near the boundary of two converging plates.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "record_sha256": "8aa262c94deaf51f4774abe828a91a7ea377e582736f672acad17425c264dc9f",
+      "record": {
+        "claim_id": "TECH-01-p0035-c01",
+        "subject": "Geology",
+        "page_id": "TECH-01-p0035",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 35,
+        "printed_page": "23",
+        "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+        "scan_path": "batch/300dpi/TECH-01-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "The Sichuan area is vulnerable to earthquakes because it is close to the boundary of two converging plates.",
+        "english_gloss": "Sichuan is vulnerable to earthquakes because it lies near the boundary of two converging plates.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified"
+        ],
+        "ocr_note": "",
+        "finding": "The 2008 earthquake occurred on the Longmenshan thrust fault at the eastern edge of the Tibetan Plateau, a reverse fault on the margin of the Sichuan Basin. This is an intracontinental structure inland of the Indo-Australian/Eurasian collision, driven by India pushing into Eurasia, not a plate boundary itself.",
+        "suggested_thai": "",
+        "uncertainty": "Sources vary on whether to describe the Longmenshan fault as lying 'along the border' of plates; the Wikipedia article attributes this to CEA and also describes the intracontinental thrust setting.",
+        "evidence": [
+          {
+            "title": "2008 Sichuan earthquake (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+            "locator": "Geology > Tectonics",
+            "support": "Longmenshan thrust fault on the eastern edge of the Tibetan Plateau, NW margin of Sichuan Basin; stress from Indian plate pushing into Eurasia."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000034",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Tectonics of a named earthquake"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "45c56b54dce27050ca7c1d8051db5796e858a60f30059644579d5cb83b53ef4d",
+        "record": {
+          "claim_id": "TECH-01-p0035-c01",
+          "page_id": "TECH-01-p0035",
+          "source_id": "TEC-V01",
+          "pdf_page": 35,
+          "printed_page": "23",
+          "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0035/scan.png",
+          "previous_staged_quote": "The Sichuan area is vulnerable to earthquakes because it is close to the boundary of two converging plates.",
+          "scan_excerpt": "The Sichuan area is vulnerable to earthquakes because it is close to the boundary of two converging plates.",
+          "quote_update_required": false,
+          "original_thai": "The Sichuan area is vulnerable to earthquakes because it is close to the boundary of two converging plates.",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.967 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "Say it lies on the Longmenshan fault at the eastern margin of the Tibetan Plateau, far inland of the plate boundary, where India-Eurasia convergence is accommodated.",
+          "evidence": [
+            {
+              "title": "2008 Sichuan earthquake (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/2008_Sichuan_earthquake",
+              "locator": "Geology > Tectonics",
+              "support": "Longmenshan thrust fault on the eastern edge of the Tibetan Plateau, NW margin of Sichuan Basin; stress from Indian plate pushing into Eurasia."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": "Tectonics of a named earthquake",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-01-p0035-c02",
+    "page_id": "TECH-01-p0035",
+    "source_id": "TEC-V01",
+    "pdf_page": 35,
+    "printed_page": "23",
+    "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+    "quote": "The Great Chilean earthquake of 22 May 1960 was measured at 9.5.",
+    "statement": "The 1960 Chile earthquake was measured at 9.5, in a box that says earthquake energy is measured on the Richter scale.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "record_sha256": "3e0c90a32105ae9095e81a5f53d9b26c393ce3a5a3074846f2e4cdebb6afaff1",
+      "record": {
+        "claim_id": "TECH-01-p0035-c02",
+        "subject": "Geology",
+        "page_id": "TECH-01-p0035",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 35,
+        "printed_page": "23",
+        "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+        "scan_path": "batch/300dpi/TECH-01-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "The Great Chilean earthquake of 22 May 1960 was measured at 9.5.",
+        "english_gloss": "The 1960 Chile earthquake was measured at 9.5, in a box that says earthquake energy is measured on the Richter scale.",
+        "verdict": "qualify",
+        "issue_types": [
+          "scale_name"
+        ],
+        "ocr_note": "",
+        "finding": "The 9.5 value is a moment magnitude (Mw), not a Richter scale value; studies place the event at 9.4-9.6 Mw.",
+        "suggested_thai": "",
+        "uncertainty": "",
+        "evidence": [
+          {
+            "title": "1960 Valdivia earthquake (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+            "locator": "Lead/magnitude",
+            "support": "Most studies give 9.4-9.6 on the moment magnitude scale."
+          }
+        ],
+        "reused_from": "PHYS-03-p0101-c03"
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000034",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earthquake magnitude"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "45c56b54dce27050ca7c1d8051db5796e858a60f30059644579d5cb83b53ef4d",
+        "record": {
+          "claim_id": "TECH-01-p0035-c02",
+          "page_id": "TECH-01-p0035",
+          "source_id": "TEC-V01",
+          "pdf_page": 35,
+          "printed_page": "23",
+          "locator": "TECH-01 printed p.23, Fig 1.31 text box",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0035/scan.png",
+          "previous_staged_quote": "The Great Chilean earthquake of 22 May 1960 was measured at 9.5.",
+          "scan_excerpt": "The Great Chilean earthquake of 22 May 1960 was measured at 9.5.",
+          "quote_update_required": false,
+          "original_thai": "The Great Chilean earthquake of 22 May 1960 was measured at 9.5.",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.868 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "Quote as about 9.5 Mw (moment magnitude).",
+          "evidence": [
+            {
+              "title": "1960 Valdivia earthquake (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/1960_Valdivia_earthquake",
+              "locator": "Lead/magnitude",
+              "support": "Most studies give 9.4-9.6 on the moment magnitude scale."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": "Earthquake magnitude",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-01-p0049-c01",
+    "page_id": "TECH-01-p0049",
+    "source_id": "TEC-V01",
+    "pdf_page": 49,
+    "printed_page": "",
+    "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+    "quote": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9x9 นิ้ว หรือ 24x24 เซนติเมตร",
+    "statement": "A normal aerial photograph is about 9x9 inches or 24x24 cm.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "record_sha256": "86756e797d1d5bc63e3b3a52520fc9d18fb8b92bd79c0749fe460cae50007cca",
+      "record": {
+        "claim_id": "TECH-01-p0049-c01",
+        "subject": "Remote sensing / photogrammetry",
+        "page_id": "TECH-01-p0049",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 49,
+        "printed_page": "",
+        "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+        "scan_path": "batch/300dpi/TECH-01-p0049/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9x9 นิ้ว หรือ 24x24 เซนติเมตร",
+        "english_gloss": "A normal aerial photograph is about 9x9 inches or 24x24 cm.",
+        "verdict": "correct",
+        "issue_types": [
+          "unit_conversion"
+        ],
+        "ocr_note": "OCR prints x for the multiplication sign.",
+        "finding": "The standard format is 9 x 9 inches, which is 22.9 x 22.9 cm (about 23 cm), not 24 cm.",
+        "suggested_thai": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9×9 นิ้ว หรือ 23×23 เซนติเมตร",
+        "uncertainty": "USGS page gives only inches; the cm value is a conversion (9 x 2.54 = 22.86).",
+        "evidence": [
+          {
+            "title": "How to obtain aerial photographs (USGS)",
+            "url": "https://www.usgs.gov/publications/how-obtain-aerial-photographs",
+            "locator": "Description: 'standard 9- by 9-inch photograph'",
+            "support": "Standard photo format is 9 x 9 in = 22.86 cm."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Aerial photography"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "01cfa15cec09afa1d93ff5d2cf46f185ad04e74df17f27a100ea4a5f95fc2235",
+        "record": {
+          "claim_id": "TECH-01-p0049-c01",
+          "page_id": "TECH-01-p0049",
+          "source_id": "TEC-V01",
+          "pdf_page": 49,
+          "printed_page": "",
+          "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0049/scan.png",
+          "previous_staged_quote": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9x9 นิ้ว หรือ 24x24 เซนติเมตร",
+          "scan_excerpt": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9x9 นิ้ว หรือ 24x24 เซนติเมตร",
+          "quote_update_required": false,
+          "original_thai": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9x9 นิ้ว หรือ 24x24 เซนติเมตร",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.862 (paddle).",
+          "reference_date": "2026-12-05",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "How to obtain aerial photographs (USGS)",
+              "url": "https://www.usgs.gov/publications/how-obtain-aerial-photographs",
+              "locator": "Description: 'standard 9- by 9-inch photograph'",
+              "support": "Standard photo format is 9 x 9 in = 22.86 cm."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": "Aerial photography",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-01-p0049-c02",
+    "page_id": "TECH-01-p0049",
+    "source_id": "TEC-V01",
+    "pdf_page": 49,
+    "printed_page": "",
+    "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+    "quote": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีวงกลมเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายฟองระดับ (fiducial marks [FM]) ปรากฏอยู่",
+    "statement": "On the photo edge, at four corners and mid-sides, small circles called index marks or level-bubble marks (fiducial marks) appear.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "record_sha256": "4dc6a472b6fac4c049fb42be69263950d735304cd9f6f20fc352a316df48aee5",
+      "record": {
+        "claim_id": "TECH-01-p0049-c02",
+        "subject": "Remote sensing / photogrammetry",
+        "page_id": "TECH-01-p0049",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 49,
+        "printed_page": "",
+        "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+        "scan_path": "batch/300dpi/TECH-01-p0049/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีวงกลมเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายฟองระดับ (fiducial marks [FM]) ปรากฏอยู่",
+        "english_gloss": "On the photo edge, at four corners and mid-sides, small circles called index marks or level-bubble marks (fiducial marks) appear.",
+        "verdict": "correct",
+        "issue_types": [
+          "terminology"
+        ],
+        "ocr_note": "OCR garbles 'fiducial' as 'fidนcial'.",
+        "finding": "Fiducial marks are camera collimation/index marks that define the photo's principal point and allow measurement; they are not level bubbles (a bubble level is a separate instrument). The alternative name 'เครื่องหมายฟองระดับ' is wrong.",
+        "suggested_thai": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีเครื่องหมายเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายกรอบภาพ (fiducial marks [FM]) ปรากฏอยู่",
+        "uncertainty": "The opened source states purpose (principal point/collimation) but not the exact Thai term; no source opened mentions a level bubble.",
+        "evidence": [
+          {
+            "title": "Fiducial marker (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Fiducial_marker",
+            "locator": "Photogrammetry: fiducial marks of a surveying camera define the principal point (collimation)",
+            "support": "Fiducials are reference marks defining the principal point, not level indicators."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Aerial photography"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "01cfa15cec09afa1d93ff5d2cf46f185ad04e74df17f27a100ea4a5f95fc2235",
+        "record": {
+          "claim_id": "TECH-01-p0049-c02",
+          "page_id": "TECH-01-p0049",
+          "source_id": "TEC-V01",
+          "pdf_page": 49,
+          "printed_page": "",
+          "locator": "TECH-01 printed p.2-1 (ch.2), section 1.2",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0049/scan.png",
+          "previous_staged_quote": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีวงกลมเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายฟองระดับ (fiducial marks [FM]) ปรากฏอยู่",
+          "scan_excerpt": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีวงกลมเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายฟองระดับ (fiducial marks [FM]) ปรากฏอยู่",
+          "quote_update_required": false,
+          "original_thai": "บนขอบภาพถ่ายทั้งสี่มุมและกึ่งกลางของแต่ละด้านจะมีวงกลมเล็กๆ เรียกว่า เครื่องหมายดัชนีหรือเครื่องหมายฟองระดับ (fiducial marks [FM]) ปรากฏอยู่",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.896 (paddle).",
+          "reference_date": "2026-12-05",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Fiducial marker (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Fiducial_marker",
+              "locator": "Photogrammetry: fiducial marks of a surveying camera define the principal point (collimation)",
+              "support": "Fiducials are reference marks defining the principal point, not level indicators."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": "Aerial photography",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,113 @@
+[
+  {
+    "claim_id": "HUM-02-p0053-c01",
+    "claim_sha256": "dd1b56b0f2bd7e13dde7ad5515eba75ad9d8257acc6954540dc25e28fdf20d10",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The five-country BRICS membership is presented as the current group. BRICS has since expanded: Egypt, Ethiopia, Iran and the UAE joined in January 2024 and Indonesia in January 2025. The statement that all five have grown fast 'throughout the past decade' is also a dated generalisation (Brazil, Russia and South Africa slowed after about 2014).",
+    "scientific_sources": [
+      {
+        "url": "https://www.cfr.org/backgrounder/what-brics-group-and-why-it-expanding",
+        "locator": "Backgrounder, membership/expansion section (seen in search result)",
+        "title": "What Is the BRICS Group and Why Is It Expanding? (Council on Foreign Relations)"
+      },
+      {
+        "url": "https://carnegieendowment.org/research/2025/03/brics-expansion-and-the-future-of-world-order",
+        "locator": "Overview (seen in search result)",
+        "title": "BRICS Expansion and the Future of World Order (Carnegie Endowment, 2025)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: outdated. Finding: The five-country BRICS membership is presented as the current group. BRICS has since expanded: Egypt, Ethiopia, Iran and the UAE joined in January 2024 and Indonesia in January 2025. The statement that all five have grown fast 'throughout the past decade' is also a dated generalisation (Brazil, Russia and South Africa slowed after about 2014). Uncertainty: Membership details after 2024 (e.g. Saudi Arabia status) were not settled in the sources opened. Reference date: 2025. Qualification: True as the original BRICS membership; not the current membership. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0063-c01",
+    "claim_sha256": "ad23f5086732d11c6fbab5b95ab25d7ef31aaf18fd888b348734b3b90f58e8f4",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Figure 3.26 gives Europe exports as 37% of the world total (US$6.60 trillion) and Europe imports as 38% (US$6.85 trillion); Asia is 31% for both. The text uses 38%, the imports figure, for Europe's exports. Checking arithmetic: WTO's 2011 world merchandise exports were about US$17.8 trillion, so 6.60/17.8 is about 37%. The 'about two thirds' conclusion (37+31=68%) still holds.",
+    "scientific_sources": [
+      {
+        "url": "https://www.wto.org/English/res_e/statis_e/world_region_export_11_e.pdf",
+        "locator": "Page 1, 'Merchandise exports f.o.b.' world total 17,816,372 million dollars (2011); Europe-destination exports 6,881,271",
+        "title": "WTO world merchandise trade 2011, regional export/import profile (world_region_export_11_e.pdf)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: text_figure_contradiction, numeric. Finding: Figure 3.26 gives Europe exports as 37% of the world total (US$6.60 trillion) and Europe imports as 38% (US$6.85 trillion); Asia is 31% for both. The text uses 38%, the imports figure, for Europe's exports. Checking arithmetic: WTO's 2011 world merchandise exports were about US$17.8 trillion, so 6.60/17.8 is about 37%. The 'about two thirds' conclusion (37+31=68%) still holds. Uncertainty: Regional shares are from the figure; the WTO regional table itself (Table I.5) was not opened, only the 2011 world total. Reference date: 2011. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0063-c02",
+    "claim_sha256": "9e4a921cb64db812779a607a6c6e1aaa5ab815bdaa715e5e46ecb7e3bf6fe495",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The AEC Blueprint defines free flow of goods, services, investment and skilled labour, but only a 'freer flow of capital', not free capital movement. Skilled-labour mobility is limited to mutual recognition arrangements for listed professions. The future tense 'ภายใน พ.ศ. 2558' is also dated, since the AEC was declared established at the end of 2015 and succeeded by the AEC Blueprint 2025.",
+    "scientific_sources": [
+      {
+        "url": "https://afcwp.asean.org/wp-content/uploads/2020/09/Blueprint20071130203135.pdf",
+        "locator": "Section on AEC characteristics: single market and production base (seen in search result)",
+        "title": "ASEAN Economic Community Blueprint (2007)"
+      },
+      {
+        "url": "https://jaif.asean.org/wp-content/uploads/2020/06/AECBP_2025r_FINAL.pdf",
+        "locator": "Introduction on the AEC Blueprint 2015 (seen in search result)",
+        "title": "AEC Blueprint 2025"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, outdated. Finding: The AEC Blueprint defines free flow of goods, services, investment and skilled labour, but only a 'freer flow of capital', not free capital movement. Skilled-labour mobility is limited to mutual recognition arrangements for listed professions. The future tense 'ภายใน พ.ศ. 2558' is also dated, since the AEC was declared established at the end of 2015 and succeeded by the AEC Blueprint 2025. Uncertainty: Search-result summaries were used; the Blueprint text itself was not opened. Reference date: 2015. Qualification: Capital: 'freer flow', not 'free flow'. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0065-c01",
+    "claim_sha256": "0031f815537a4f8db720d24c95856072c226186096181de367380d167be596de",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Table 3.2 ranks retailers by retail revenue (FY2017), not profit. The rank of 1 for Wal-Mart (and 5 for Schwarz Group two lines later, 'ผลกำไรอยู่ในอันดับที่ 5') refers to revenue. The 23.9% is the share of retail revenue from foreign operations, not 'operations' in general. The table itself shows net profit margins of 2.1% (Wal-Mart) and n/a (Schwarz).",
+    "scientific_sources": [
+      {
+        "url": "https://www.deloitte.com/content/dam/assets-shared/legacy/docs/analysis/2022/cons-global-powers-retailing-2019.pdf",
+        "locator": "Page 9, Top 10 table: ranked by FY2017 retail revenue; Wal-Mart 500,343, 29 countries, 23.9% revenue from foreign operations; Schwarz 5th, 30 countries, 58.9%",
+        "title": "Deloitte, Global Powers of Retailing 2019"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: wrong_measure. Finding: Table 3.2 ranks retailers by retail revenue (FY2017), not profit. The rank of 1 for Wal-Mart (and 5 for Schwarz Group two lines later, 'ผลกำไรอยู่ในอันดับที่ 5') refers to revenue. The 23.9% is the share of retail revenue from foreign operations, not 'operations' in general. The table itself shows net profit margins of 2.1% (Wal-Mart) and n/a (Schwarz). Uncertainty: Wal-Mart's parent net income (US$10.5 billion) was also the largest among the top 10 in FY2017, but the text's ranking logic (including Schwarz at 5) follows the revenue table. Reference date: FY2017. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0068-c01",
+    "claim_sha256": "e8b36f3f0b97242df3c674e4b1ab93beeb6c85773dbb97553523003bd8d017f0",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Tesco sold its Thai and Malaysian businesses to CP Group (agreed March 2020, approved in Thailand December 2020) and the stores were renamed Lotus's in 2021, so 'Tesco Lotus' is a superseded brand name. The table's source is dated 1999 (2542), so other examples are also historical.",
+    "scientific_sources": [
+      {
+        "url": "https://www.thestar.com.my/business/business-news/2020/03/10/tesco-sells-thai-and-msian-businesses-to-cp-group",
+        "locator": "Article, 10 March 2020 (seen in search result)",
+        "title": "Tesco sells Thai and M'sian businesses to CP Group (The Star)"
+      },
+      {
+        "url": "https://nhh.no/research-centres/food/food-news/2021/tesco-disappears-from-southeast-asia/",
+        "locator": "News item, Feb 2021 (seen in search result)",
+        "title": "Tesco disappears from Southeast Asia (NHH)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: Tesco sold its Thai and Malaysian businesses to CP Group (agreed March 2020, approved in Thailand December 2020) and the stores were renamed Lotus's in 2021, so 'Tesco Lotus' is a superseded brand name. The table's source is dated 1999 (2542), so other examples are also historical. Uncertainty: Exact rebrand date varies across reports (2021). Reference date: 2021. Qualification: Correct for the time of the source table. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0069-c01",
+    "claim_sha256": "5de05a01b4a1bfe88ab9f8eadd7b304f22362a6de0a37ef47aa3b313b2715f1a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "UN DESA 2015 data show 6.9 million ASEAN-born people living in another ASEAN state, of whom 54.6% lived in Thailand, 22.4% in Malaysia and 19.2% in Singapore, so the order is Thailand, Malaysia, Singapore. The figure also reports 'total migrant stock' (people born abroad), not workers, so the text's 'แรงงาน' overstates what is measured. The origin ranking (Indonesia, Malaysia, Myanmar) was not verified; a World Bank-based report places Myanmar among the top three origins.",
+    "scientific_sources": [
+      {
+        "url": "https://ec.europa.eu/eurostat/statistics-explained/SEPDF/cache/59545.pdf",
+        "locator": "Page 6, paragraph on the 6.9 million people born in one ASEAN state and living in another",
+        "title": "EU-ASEAN cooperation: key migration statistics (Eurostat Statistics Explained), based on UN DESA Population Division 2015"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: ranking, ambiguous. Finding: UN DESA 2015 data show 6.9 million ASEAN-born people living in another ASEAN state, of whom 54.6% lived in Thailand, 22.4% in Malaysia and 19.2% in Singapore, so the order is Thailand, Malaysia, Singapore. The figure also reports 'total migrant stock' (people born abroad), not workers, so the text's 'แรงงาน' overstates what is measured. The origin ranking (Indonesia, Malaysia, Myanmar) was not verified; a World Bank-based report places Myanmar among the top three origins. Uncertainty: The book's source (Takenaka and Suan 2019) was not opened; its stated order may refer to another measure or count only labour migrants. Reference date: 2015. Qualification: Stock of migrants by birthplace, not employed workers. Original textbook statement kept separately in the claim record."
+  }
+]

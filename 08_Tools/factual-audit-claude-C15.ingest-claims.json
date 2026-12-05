@@ -1,0 +1,330 @@
+[
+  {
+    "id": "PHYS-01-p0019-c01",
+    "page_id": "PHYS-01-p0019",
+    "source_id": "PHY-V01",
+    "pdf_page": 19,
+    "printed_page": "3",
+    "locator": "p. 3, section 1.2, shape of the Earth",
+    "quote": "โลกมีลักษณะเป็นทรงรี มีเส้นผ่านศูนย์กลางในแนวดิ่งยาว 12,711 กม. และในแนวนอน ยาว 12,755 กม. (ต่างกัน 44 กม.)",
+    "statement": "Earth is an ellipsoid with vertical diameter 12,711 km and horizontal 12,755 km (44 km difference).",
+    "subject": {
+      "id": "G000027",
+      "label": "Physical geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "f53c39debf1c5b026f7afe7f77dfb9f610c46022f5706ae481389c1c1f161955",
+      "record": {
+        "claim_id": "PHYS-01-p0019-c01",
+        "subject": "Physical geography",
+        "page_id": "PHYS-01-p0019",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 19,
+        "printed_page": "3",
+        "locator": "p. 3, section 1.2, shape of the Earth",
+        "scan_path": "batch/300dpi/PHYS-01-p0019/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "โลกมีลักษณะเป็นทรงรี มีเส้นผ่านศูนย์กลางในแนวดิ่งยาว 12,711 กม. และในแนวนอน ยาว 12,755 กม. (ต่างกัน 44 กม.)",
+        "english_gloss": "Earth is an ellipsoid with vertical diameter 12,711 km and horizontal 12,755 km (44 km difference).",
+        "verdict": "qualify",
+        "issue_types": [
+          "imprecise_quantity"
+        ],
+        "ocr_note": "",
+        "finding": "NASA's fact sheet gives equatorial diameter about 12,756.3 km and polar diameter about 12,713.5 km (difference about 43 km). The printed values are close but slightly off (12,711 vs 12,713.5; 12,755 vs 12,756.3); 'vertical/horizontal' means polar/equatorial.",
+        "suggested_thai": "โลกมีลักษณะเป็นทรงรี มีเส้นผ่านศูนย์กลางในแนวขั้วโลกประมาณ 12,714 กม. และในแนวศูนย์สูตรประมาณ 12,756 กม. (ต่างกันประมาณ 43 กม.)",
+        "uncertainty": "Low.",
+        "evidence": [
+          {
+            "title": "Earth Fact Sheet (NASA NSSDCA)",
+            "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "locator": "equatorial radius 6,378.137 km; polar radius 6,356.752 km",
+            "support": "gives 12,756.3 and 12,713.5 km diameters"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earth shape belongs to physical geography."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0886a6f18b85bdbd1c962c0f1869bcf4681a0d3262064de3f64a3982da9a1e18",
+        "record": {
+          "claim_id": "PHYS-01-p0019-c01",
+          "page_id": "PHYS-01-p0019",
+          "source_id": "PHY-V01",
+          "pdf_page": 19,
+          "printed_page": "3",
+          "locator": "p. 3, section 1.2, shape of the Earth",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0019/scan.png",
+          "previous_staged_quote": "โลกมีลักษณะเป็นทรงรี มีเส้นผ่านศูนย์กลางในแนวดิ่งยาว 12,711 กม. และในแนวนอน ยาว 12,755 กม. (ต่างกัน 44 กม.)",
+          "scan_excerpt": "โลกมีลักษณะเป็นทรงรี มีเส้นผ่านศูนย์กลางในแนวดิ่งยาว 12,711 กม. และในแนวนอน ยาว 12,755 กม. (ต่างกัน 44 กม.)",
+          "quote_update_required": false,
+          "original_thai": "โลกมีลักษณะเป็นทรงรี มีเส้นผ่านศูนย์กลางในแนวดิ่งยาว 12,711 กม. และในแนวนอน ยาว 12,755 กม. (ต่างกัน 44 กม.)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Earth Fact Sheet (NASA NSSDCA)",
+              "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+              "locator": "equatorial radius 6,378.137 km; polar radius 6,356.752 km",
+              "support": "gives 12,756.3 and 12,713.5 km diameters"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000027",
+            "label": "Physical geography"
+          },
+          "mapping_note": "Earth shape belongs to physical geography.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0019-c02",
+    "page_id": "PHYS-01-p0019",
+    "source_id": "PHY-V01",
+    "pdf_page": 19,
+    "printed_page": "3",
+    "locator": "p. 3, section 1.2, axial tilt sentence",
+    "quote": "โลกหมุนรอบแกนโลกที่เอียงทำมุมประมาณ 23.5 องศาจากแกนภูมิศาสตร์",
+    "statement": "Earth rotates about an axis tilted about 23.5 degrees from the geographic axis.",
+    "subject": {
+      "id": "G000027",
+      "label": "Physical geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "f12bb730bf6c259b94fbf182484731967a17453dddc5c1291413dae1f85cf525",
+      "record": {
+        "claim_id": "PHYS-01-p0019-c02",
+        "subject": "Physical geography",
+        "page_id": "PHYS-01-p0019",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 19,
+        "printed_page": "3",
+        "locator": "p. 3, section 1.2, axial tilt sentence",
+        "scan_path": "batch/300dpi/PHYS-01-p0019/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "โลกหมุนรอบแกนโลกที่เอียงทำมุมประมาณ 23.5 องศาจากแกนภูมิศาสตร์",
+        "english_gloss": "Earth rotates about an axis tilted about 23.5 degrees from the geographic axis.",
+        "verdict": "qualify",
+        "issue_types": [
+          "ambiguous"
+        ],
+        "ocr_note": "",
+        "finding": "The 23.5 degree tilt (obliquity, 23.44 degrees per NASA) is the angle between the rotation axis and the perpendicular to the orbital plane. The geographic (true) north axis is the rotation axis itself, so 'tilted from the geographic axis' is circular and misleading.",
+        "suggested_thai": "โลกหมุนรอบแกนโลกที่เอียงทำมุมประมาณ 23.5 องศาจากแนวตั้งฉากกับระนาบวงโคจรรอบดวงอาทิตย์",
+        "uncertainty": "Low.",
+        "evidence": [
+          {
+            "title": "Earth Fact Sheet (NASA NSSDCA)",
+            "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "locator": "Obliquity to orbit 23.44 deg",
+            "support": "tilt is relative to the orbit"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earth rotation geometry."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0886a6f18b85bdbd1c962c0f1869bcf4681a0d3262064de3f64a3982da9a1e18",
+        "record": {
+          "claim_id": "PHYS-01-p0019-c02",
+          "page_id": "PHYS-01-p0019",
+          "source_id": "PHY-V01",
+          "pdf_page": 19,
+          "printed_page": "3",
+          "locator": "p. 3, section 1.2, axial tilt sentence",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0019/scan.png",
+          "previous_staged_quote": "โลกหมุนรอบแกนโลกที่เอียงทำมุมประมาณ 23.5 องศาจากแกนภูมิศาสตร์",
+          "scan_excerpt": "โลกหมุนรอบแกนโลกที่เอียงทำมุมประมาณ 23.5 องศาจากแกนภูมิศาสตร์",
+          "quote_update_required": false,
+          "original_thai": "โลกหมุนรอบแกนโลกที่เอียงทำมุมประมาณ 23.5 องศาจากแกนภูมิศาสตร์",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Earth Fact Sheet (NASA NSSDCA)",
+              "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+              "locator": "Obliquity to orbit 23.44 deg",
+              "support": "tilt is relative to the orbit"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000027",
+            "label": "Physical geography"
+          },
+          "mapping_note": "Earth rotation geometry.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-01-p0021-c01",
+    "page_id": "PHYS-01-p0021",
+    "source_id": "PHY-V01",
+    "pdf_page": 21,
+    "printed_page": "5",
+    "locator": "p. 5, Figure 1.4 caption",
+    "quote": "ภาพที่ 1.4 โลกแสดงแกน (การหมุน) เอียง (axial tilt) 23.5 องศา จากทิศเหนือภูมิศาสตร์ (geographic north หรือ true north)",
+    "statement": "Figure 1.4: Earth showing its rotation axis tilted 23.5 degrees from geographic north (true north).",
+    "subject": {
+      "id": "G000027",
+      "label": "Physical geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "record_sha256": "7d521bb149e3724cc207ab40ccfea89523a9dbdccee1a196eba83056f1f8e888",
+      "record": {
+        "claim_id": "PHYS-01-p0021-c01",
+        "subject": "Physical geography",
+        "page_id": "PHYS-01-p0021",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 21,
+        "printed_page": "5",
+        "locator": "p. 5, Figure 1.4 caption",
+        "scan_path": "batch/300dpi/PHYS-01-p0021/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภาพที่ 1.4 โลกแสดงแกน (การหมุน) เอียง (axial tilt) 23.5 องศา จากทิศเหนือภูมิศาสตร์ (geographic north หรือ true north)",
+        "english_gloss": "Figure 1.4: Earth showing its rotation axis tilted 23.5 degrees from geographic north (true north).",
+        "verdict": "qualify",
+        "issue_types": [
+          "ambiguous"
+        ],
+        "ocr_note": "",
+        "finding": "Axial tilt is measured from the perpendicular to the orbital plane, not from geographic north (the rotation axis direction). Same issue as the p. 3 sentence.",
+        "suggested_thai": "ภาพที่ 1.4 โลกแสดงแกนหมุนที่เอียง (axial tilt) 23.5 องศา จากแนวตั้งฉากกับระนาบวงโคจร",
+        "uncertainty": "Low.",
+        "evidence": [
+          {
+            "title": "Earth Fact Sheet (NASA NSSDCA)",
+            "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+            "locator": "Obliquity to orbit 23.44 deg",
+            "support": "tilt relative to the orbit"
+          }
+        ],
+        "reused_from": "PHYS-01-p0019-c02"
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earth rotation geometry."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "d72c798731d4ad347a82d6b6a600b7e9543d8c692a057f5a42addf316e14f094",
+        "record": {
+          "claim_id": "PHYS-01-p0021-c01",
+          "page_id": "PHYS-01-p0021",
+          "source_id": "PHY-V01",
+          "pdf_page": 21,
+          "printed_page": "5",
+          "locator": "p. 5, Figure 1.4 caption",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0021/scan.png",
+          "previous_staged_quote": "ภาพที่ 1.4 โลกแสดงแกน (การหมุน) เอียง (axial tilt) 23.5 องศา จากทิศเหนือภูมิศาสตร์ (geographic north หรือ true north)",
+          "scan_excerpt": "ภาพที่ 1.4 โลกแสดงแกน (การหมุน) เอียง (axial tilt) 23.5 องศา จากทิศเหนือภูมิศาสตร์ (geographic north หรือ true north)",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 1.4 โลกแสดงแกน (การหมุน) เอียง (axial tilt) 23.5 องศา จากทิศเหนือภูมิศาสตร์ (geographic north หรือ true north)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Earth Fact Sheet (NASA NSSDCA)",
+              "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+              "locator": "Obliquity to orbit 23.44 deg",
+              "support": "tilt relative to the orbit"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000027",
+            "label": "Physical geography"
+          },
+          "mapping_note": "Earth rotation geometry.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "claim_id": "PHYS-03-p0073-c01",
+    "claim_sha256": "4855a15ba5ce5c4f6b6079d088490f821524cb42ca7ac430401eeb63d07b147b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Geostrophic balance is between the Coriolis force and the horizontal pressure-gradient force (from sea-surface slope), not gravity as such. Gravity acts on the sea-surface slope that creates the pressure gradient, so the wording is misleading.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Geostrophic_current",
+        "locator": "Lead: exact balance between the Coriolis force and the pressure gradient force",
+        "title": "Geostrophic current - Wikipedia"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: inaccurate_cause. Finding: Geostrophic balance is between the Coriolis force and the horizontal pressure-gradient force (from sea-surface slope), not gravity as such. Gravity acts on the sea-surface slope that creates the pressure gradient, so the wording is misleading. Uncertainty: Low; mechanism is standard. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0079-c01",
+    "claim_sha256": "dc1a6241b8d6ddd83fd334b902a57406a45a670cbf852615d4de8caf17160da9",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The UN 2030 Agenda summit ran 25-27 September 2015 and the Agenda was adopted on 25 September (prior register claim HUM-02-p0102-c01). 27 September is the summit's last day, not the adoption date. The page opened does not state a member-state count; 191 is not confirmed.",
+    "scientific_sources": [
+      {
+        "url": "https://sdgs.un.org/2030agenda",
+        "locator": "Summit 25-27 September 2015; 17 goals, 169 targets; effective 1 January 2016",
+        "title": "Transforming our world: the 2030 Agenda - UN DESA"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: date_imprecision, unverified_number. Finding: The UN 2030 Agenda summit ran 25-27 September 2015 and the Agenda was adopted on 25 September (prior register claim HUM-02-p0102-c01). 27 September is the summit's last day, not the adoption date. The page opened does not state a member-state count; 191 is not confirmed. Uncertainty: Member count unverified. Reference date: 2015-09. Qualification: Adoption date 25 Sep 2015 Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0090-c01",
+    "claim_sha256": "a114096aed44f60829eca149ec00b525a93d67f17e68582539c21fddfe0989e5",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Rotational energy is a form of kinetic energy and part of an object's total kinetic energy, not of its potential energy. The first half of the sentence is right; the second half is wrong.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Rotational_energy",
+        "locator": "Lead sentence",
+        "title": "Rotational energy - Wikipedia"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error. Finding: Rotational energy is a form of kinetic energy and part of an object's total kinetic energy, not of its potential energy. The first half of the sentence is right; the second half is wrong. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0096-c01",
+    "claim_sha256": "0092f8bc21fc75df809801d44cd949d1f830f4f95be50bc6c7fea2e3204e84b6",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The Great Kanto earthquake struck at 11:58 JST (late morning), not evening, and is attributed to subduction on the Sagami Trough. A typhoon passing off the coast only fanned the post-quake fires; it did not trigger the earthquake. Magnitude is about 7.9-8.2 Mw, so 7.9 is at the low end.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1923_Great_Kant%C5%8D_earthquake",
+        "locator": "Lead and 'Fire' sections",
+        "title": "1923 Great Kanto earthquake - Wikipedia"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error, causal_claim. Finding: The Great Kanto earthquake struck at 11:58 JST (late morning), not evening, and is attributed to subduction on the Sagami Trough. A typhoon passing off the coast only fanned the post-quake fires; it did not trigger the earthquake. Magnitude is about 7.9-8.2 Mw, so 7.9 is at the low end. Uncertainty: Medium; trigger by storms is not demonstrated for this event. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0100-c02",
+    "claim_sha256": "bea578b9b3d620ca98027e37dd010a5661d72d439419fd3c8a78231c9c230d23",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The Sahel is a transition zone south of the Sahara but spans more countries than the five listed (for example Senegal, Burkina Faso, Nigeria, South Sudan, Eritrea), as the textbook's own Figure 5.7 shows.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Sahel",
+        "locator": "Lead / country list",
+        "title": "Sahel - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: incomplete. Finding: The Sahel is a transition zone south of the Sahara but spans more countries than the five listed (for example Senegal, Burkina Faso, Nigeria, South Sudan, Eritrea), as the textbook's own Figure 5.7 shows. Uncertainty: Low; definitions of the Sahel vary. Qualification: Definition varies Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0102-c01",
+    "claim_sha256": "cd31a78380878f1c6490b12fe02873b4788a5bd32dba4a2e8db77c785ac7f029",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 1995 Great Hanshin (Kobe) earthquake is rated Mw 6.9 and JMA magnitude 7.3, not 7.2 Richter. The death toll ranges 5,502-6,434, so 'over 6,400' matches only the upper figure.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/1995_Great_Hanshin_earthquake",
+        "locator": "Infobox",
+        "title": "1995 Great Hanshin earthquake - Wikipedia"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error. Finding: The 1995 Great Hanshin (Kobe) earthquake is rated Mw 6.9 and JMA magnitude 7.3, not 7.2 Richter. The death toll ranges 5,502-6,434, so 'over 6,400' matches only the upper figure. Uncertainty: Medium on tolls; sources differ. Original textbook statement kept separately in the claim record."
+  }
+]

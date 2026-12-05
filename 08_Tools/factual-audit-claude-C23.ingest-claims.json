@@ -1,0 +1,509 @@
+[
+  {
+    "id": "PHYS-03-p0048-c01",
+    "page_id": "PHYS-03-p0048",
+    "source_id": "PHY-V03",
+    "pdf_page": 48,
+    "printed_page": "182",
+    "locator": "line 8-9",
+    "quote": "อากาศเย็นจัด อุณหภูมิเฉลี่ย -5° ถึง -40°C ปริมาณฝนน้อยกว่า 250 มิลลิเมตรต่อปี",
+    "statement": "Tundra is extremely cold, mean temperature -5 to -40 C, precipitation under 250 mm per year.",
+    "subject": {
+      "id": "G000032",
+      "label": "Biogeography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "46ec68c0e56f82a49202cc03e35403d11aa3e1fb7cb9ac565a495fb6871a046c",
+      "record": {
+        "claim_id": "PHYS-03-p0048-c01",
+        "subject": "Biogeography",
+        "page_id": "PHYS-03-p0048",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 48,
+        "printed_page": "182",
+        "locator": "line 8-9",
+        "scan_path": "batch/300dpi/PHYS-03-p0048/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "อากาศเย็นจัด อุณหภูมิเฉลี่ย -5° ถึง -40°C ปริมาณฝนน้อยกว่า 250 มิลลิเมตรต่อปี",
+        "english_gloss": "Tundra is extremely cold, mean temperature -5 to -40 C, precipitation under 250 mm per year.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified"
+        ],
+        "ocr_note": "Printed \"-5° ถึง -40°C\" read from scan; OCR dropped degree sign.",
+        "finding": "Arctic tundra winter mean is about -28 C (lows to -50 C) while summer daytime highs reach about 12 C, so a single mean range of -5 to -40 C describes winter only; precipitation of about 150-250 mm/yr agrees with the book.",
+        "suggested_thai": "อากาศเย็นจัด อุณหภูมิเฉลี่ยฤดูหนาวประมาณ -28°C (ต่ำสุดถึง -50°C) ฤดูร้อนสูงสุดช่วงกลางวันประมาณ 12°C ปริมาณฝนประมาณ 150-250 มิลลิเมตรต่อปี",
+        "uncertainty": "Source is a general encyclopedia; values vary by site.",
+        "evidence": [
+          {
+            "title": "Tundra - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Tundra",
+            "locator": "Arctic tundra: climate paragraph (winter -28 C, summer highs 12 C, 150-250 mm precipitation)",
+            "support": "Gives winter mean and summer highs and precipitation range."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000032",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Tundra is a biome (biogeography)."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a5fedc58b0fee063b652a160048c37fac13222446a14c96040b8ca928da08fea",
+        "record": {
+          "claim_id": "PHYS-03-p0048-c01",
+          "page_id": "PHYS-03-p0048",
+          "source_id": "PHY-V03",
+          "pdf_page": 48,
+          "printed_page": "182",
+          "locator": "line 8-9",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0048/scan.png",
+          "previous_staged_quote": "อากาศเย็นจัด อุณหภูมิเฉลี่ย -5° ถึง -40°C ปริมาณฝนน้อยกว่า 250 มิลลิเมตรต่อปี",
+          "scan_excerpt": "อากาศเย็นจัด อุณหภูมิเฉลี่ย -5° ถึง -40°C ปริมาณฝนน้อยกว่า 250 มิลลิเมตรต่อปี",
+          "quote_update_required": false,
+          "original_thai": "อากาศเย็นจัด อุณหภูมิเฉลี่ย -5° ถึง -40°C ปริมาณฝนน้อยกว่า 250 มิลลิเมตรต่อปี",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.957 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "Applies to Arctic tundra; alpine tundra differs.",
+          "evidence": [
+            {
+              "title": "Tundra - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Tundra",
+              "locator": "Arctic tundra: climate paragraph (winter -28 C, summer highs 12 C, 150-250 mm precipitation)",
+              "support": "Gives winter mean and summer highs and precipitation range."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000032",
+            "label": "Biogeography"
+          },
+          "mapping_note": "Tundra is a biome (biogeography).",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0054-c01",
+    "page_id": "PHYS-03-p0054",
+    "source_id": "PHY-V03",
+    "pdf_page": 54,
+    "printed_page": "188",
+    "locator": "line 29",
+    "quote": "ในบรรยากาศมีก๊าซคาร์บอนไดออกไซด์อยู่ประมาณร้อยละ 0.04",
+    "statement": "Atmosphere contains about 0.04 percent CO2.",
+    "subject": {
+      "id": "G000029",
+      "label": "Meteorology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "2d965b18e8be6bc1f794e55625e9c7493802be5bfe47bb1c5fb133646fa6970b",
+      "record": {
+        "claim_id": "PHYS-03-p0054-c01",
+        "subject": "Climatology",
+        "page_id": "PHYS-03-p0054",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 54,
+        "printed_page": "188",
+        "locator": "line 29",
+        "scan_path": "batch/300dpi/PHYS-03-p0054/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ในบรรยากาศมีก๊าซคาร์บอนไดออกไซด์อยู่ประมาณร้อยละ 0.04",
+        "english_gloss": "Atmosphere contains about 0.04 percent CO2.",
+        "verdict": "supported",
+        "issue_types": [
+          "screened_ok"
+        ],
+        "ocr_note": "",
+        "finding": "Dry-air CO2 is about 0.041-0.042 percent by volume (about 412-424 ppm), consistent with about 0.04 percent.",
+        "suggested_thai": "",
+        "uncertainty": "Approximate; value rises about 2.5 ppm per year.",
+        "evidence": [
+          {
+            "title": "Atmosphere of Earth - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+            "locator": "Composition table: CO2 0.0412% (412 ppm); 2024 value about 423.9 ppm",
+            "support": "Supports approx 0.04 percent."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000028",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Atmospheric composition."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "43b671f807f7c16a2cb717633507b7b3cac01e51951def7942c8d9be8ba2a632",
+        "record": {
+          "claim_id": "PHYS-03-p0054-c01",
+          "page_id": "PHYS-03-p0054",
+          "source_id": "PHY-V03",
+          "pdf_page": 54,
+          "printed_page": "188",
+          "locator": "line 29",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0054/scan.png",
+          "previous_staged_quote": "ในบรรยากาศมีก๊าซคาร์บอนไดออกไซด์อยู่ประมาณร้อยละ 0.04",
+          "scan_excerpt": "ในบรรยากาศมีก๊าซคาร์บอนไดออกไซด์อยู่ประมาณร้อยละ 0.04",
+          "quote_update_required": false,
+          "original_thai": "ในบรรยากาศมีก๊าซคาร์บอนไดออกไซด์อยู่ประมาณร้อยละ 0.04",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2024",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Atmosphere of Earth - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+              "locator": "Composition table: CO2 0.0412% (412 ppm); 2024 value about 423.9 ppm",
+              "support": "Supports approx 0.04 percent."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000029",
+            "label": "Meteorology"
+          },
+          "mapping_note": "Atmospheric composition.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0056-c01",
+    "page_id": "PHYS-03-p0056",
+    "source_id": "PHY-V03",
+    "pdf_page": 56,
+    "printed_page": "190",
+    "locator": "line 44-45",
+    "quote": "ฟอสฟอรัสเป็นธาตุที่อยู่ในธรรมชาติน้อยมาก มักเกิดขึ้นจากการเปลี่ยนแปลงทางธรณีวิทยา เช่น แผ่นดินไหว ภูเขาไฟปะทุ",
+    "statement": "Phosphorus is very scarce in nature and mainly released by geological change such as earthquakes and eruptions.",
+    "subject": {
+      "id": "G000032",
+      "label": "Biogeography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "e28bbf50bebc4d228e96aed40c40a57a57060512d0557adc26a7d627d4a18f93",
+      "record": {
+        "claim_id": "PHYS-03-p0056-c01",
+        "subject": "Biogeography",
+        "page_id": "PHYS-03-p0056",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 56,
+        "printed_page": "190",
+        "locator": "line 44-45",
+        "scan_path": "batch/300dpi/PHYS-03-p0056/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ฟอสฟอรัสเป็นธาตุที่อยู่ในธรรมชาติน้อยมาก มักเกิดขึ้นจากการเปลี่ยนแปลงทางธรณีวิทยา เช่น แผ่นดินไหว ภูเขาไฟปะทุ",
+        "english_gloss": "Phosphorus is very scarce in nature and mainly released by geological change such as earthquakes and eruptions.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified",
+          "causal"
+        ],
+        "ocr_note": "",
+        "finding": "Phosphorus enters ecosystems mainly through weathering of phosphate rocks (e.g. apatite), aided by tectonic uplift; earthquakes and eruptions are not cited as the main source. It is abundant in rock but scarce in biologically available form.",
+        "suggested_thai": "ฟอสฟอรัสส่วนใหญ่อยู่ในหินและแร่ฟอสเฟต และถูกปลดปล่อยสู่ระบบนิเวศโดยการผุพังของหิน จึงมีปริมาณที่พืชนำไปใช้ได้จำกัด",
+        "uncertainty": "Source is a general reference; volcanic ash can contribute locally.",
+        "evidence": [
+          {
+            "title": "Phosphorus cycle - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Phosphorus_cycle",
+            "locator": "Weathering and tectonic uplift paragraphs; availability restricted by weathering rate",
+            "support": "Weathering is the main entry route; earthquakes and volcanism not cited."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000032",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Biogeochemical cycle in ecosystems."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "5b7fec833ee8bf118e1d8c10bd4e53e580a15dcd9cdb81158a1797a9470cf799",
+        "record": {
+          "claim_id": "PHYS-03-p0056-c01",
+          "page_id": "PHYS-03-p0056",
+          "source_id": "PHY-V03",
+          "pdf_page": 56,
+          "printed_page": "190",
+          "locator": "line 44-45",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0056/scan.png",
+          "previous_staged_quote": "ฟอสฟอรัสเป็นธาตุที่อยู่ในธรรมชาติน้อยมาก มักเกิดขึ้นจากการเปลี่ยนแปลงทางธรณีวิทยา เช่น แผ่นดินไหว ภูเขาไฟปะทุ",
+          "scan_excerpt": "ฟอสฟอรัสเป็นธาตุที่อยู่ในธรรมชาติน้อยมาก มักเกิดขึ้นจากการเปลี่ยนแปลงทางธรณีวิทยา เช่น แผ่นดินไหว ภูเขาไฟปะทุ",
+          "quote_update_required": false,
+          "original_thai": "ฟอสฟอรัสเป็นธาตุที่อยู่ในธรรมชาติน้อยมาก มักเกิดขึ้นจากการเปลี่ยนแปลงทางธรณีวิทยา เช่น แผ่นดินไหว ภูเขาไฟปะทุ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Phosphorus cycle - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Phosphorus_cycle",
+              "locator": "Weathering and tectonic uplift paragraphs; availability restricted by weathering rate",
+              "support": "Weathering is the main entry route; earthquakes and volcanism not cited."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000032",
+            "label": "Biogeography"
+          },
+          "mapping_note": "Biogeochemical cycle in ecosystems.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0059-c01",
+    "page_id": "PHYS-03-p0059",
+    "source_id": "PHY-V03",
+    "pdf_page": 59,
+    "printed_page": "193",
+    "locator": "line 5-6",
+    "quote": "ถ้าเม็ดฝนนั้นตกผ่านโซนต่างๆ ของอุณหภูมิเช่น อุณหภูมิที่ต่ำกว่าจุดเยือกแข็ง ก็จะกลายเป็นลูกเห็บ",
+    "statement": "Raindrops falling through sub-freezing zones turn into hail.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "2a94ef3e859c19866feb719f41f2b8cf4ce5850957db22ee066a2b96bc5f820d",
+      "record": {
+        "claim_id": "PHYS-03-p0059-c01",
+        "subject": "Hydrology",
+        "page_id": "PHYS-03-p0059",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 59,
+        "printed_page": "193",
+        "locator": "line 5-6",
+        "scan_path": "batch/300dpi/PHYS-03-p0059/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ถ้าเม็ดฝนนั้นตกผ่านโซนต่างๆ ของอุณหภูมิเช่น อุณหภูมิที่ต่ำกว่าจุดเยือกแข็ง ก็จะกลายเป็นลูกเห็บ",
+        "english_gloss": "Raindrops falling through sub-freezing zones turn into hail.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified",
+          "causal"
+        ],
+        "ocr_note": "",
+        "finding": "Hail forms in cumulonimbus clouds with strong updrafts, where supercooled droplets freeze onto nuclei and the stones are cycled up and down, growing in layers; raindrops freezing as they fall through a cold layer give ice pellets (sleet), not hail.",
+        "suggested_thai": "ลูกเห็บเกิดในเมฆคิวมูโลนิมบัสที่มีกระแสอากาศพัดขึ้นแรง เมื่อหยดน้ำเย็นยิ่งยวดแข็งตัวเกาะเป็นชั้นๆ ส่วนเม็ดฝนที่ตกผ่านชั้นอากาศเย็นแล้วแข็งเป็นเม็ดน้ำแข็งเรียกว่าเกล็ดน้ำแข็ง (sleet)",
+        "uncertainty": "",
+        "evidence": [
+          {
+            "title": "Hail - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Hail",
+            "locator": "Formation section (updrafts, supercooled droplets, layering); comparison with ice pellets",
+            "support": "Hail grows in thunderstorm updrafts, distinct from ice pellets."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000030",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Precipitation types."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "dc5fb57a87077fdeb06dc4683629f55abac4ba8963f528c9151d86c418f885cf",
+        "record": {
+          "claim_id": "PHYS-03-p0059-c01",
+          "page_id": "PHYS-03-p0059",
+          "source_id": "PHY-V03",
+          "pdf_page": 59,
+          "printed_page": "193",
+          "locator": "line 5-6",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0059/scan.png",
+          "previous_staged_quote": "ถ้าเม็ดฝนนั้นตกผ่านโซนต่างๆ ของอุณหภูมิเช่น อุณหภูมิที่ต่ำกว่าจุดเยือกแข็ง ก็จะกลายเป็นลูกเห็บ",
+          "scan_excerpt": "ถ้าเม็ดฝนนั้นตกผ่านโซนต่างๆ ของอุณหภูมิเช่น อุณหภูมิที่ต่ำกว่าจุดเยือกแข็ง ก็จะกลายเป็นลูกเห็บ",
+          "quote_update_required": false,
+          "original_thai": "ถ้าเม็ดฝนนั้นตกผ่านโซนต่างๆ ของอุณหภูมิเช่น อุณหภูมิที่ต่ำกว่าจุดเยือกแข็ง ก็จะกลายเป็นลูกเห็บ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Hail - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Hail",
+              "locator": "Formation section (updrafts, supercooled droplets, layering); comparison with ice pellets",
+              "support": "Hail grows in thunderstorm updrafts, distinct from ice pellets."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": "Precipitation types.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0061-c01",
+    "page_id": "PHYS-03-p0061",
+    "source_id": "PHY-V03",
+    "pdf_page": 61,
+    "printed_page": "195",
+    "locator": "line 12",
+    "quote": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (NO2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+    "statement": "The atmosphere consists of nitrogen gas (given as NO2), oxygen, and CO2.",
+    "subject": {
+      "id": "G000029",
+      "label": "Meteorology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "66509ce503489488d36a7943eb58eef8a813bba263dfe087d908e4c0f3b8540d",
+      "record": {
+        "claim_id": "PHYS-03-p0061-c01",
+        "subject": "Climatology",
+        "page_id": "PHYS-03-p0061",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 61,
+        "printed_page": "195",
+        "locator": "line 12",
+        "scan_path": "batch/300dpi/PHYS-03-p0061/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (NO2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+        "english_gloss": "The atmosphere consists of nitrogen gas (given as NO2), oxygen, and CO2.",
+        "verdict": "correct",
+        "issue_types": [
+          "formula_error"
+        ],
+        "ocr_note": "Subscripts printed as NO₂, O₂, CO₂; given here in plain digits.",
+        "finding": "Atmospheric nitrogen gas is diatomic N2, not NO2 (nitrogen dioxide, a pollutant). Percentages 78.09/20.94 agree with standard dry-air values (78.084/20.946).",
+        "suggested_thai": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (N2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+        "uncertainty": "",
+        "evidence": [
+          {
+            "title": "Atmosphere of Earth - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+            "locator": "Composition table: nitrogen N2 78.084%, oxygen 20.946%",
+            "support": "Nitrogen gas is N2."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000028",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Composition of atmosphere."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "c59bc8cf494be6d2260449c5c0d64e6f7c8ef81ad3b5d085295f28a760021cca",
+        "record": {
+          "claim_id": "PHYS-03-p0061-c01",
+          "page_id": "PHYS-03-p0061",
+          "source_id": "PHY-V03",
+          "pdf_page": 61,
+          "printed_page": "195",
+          "locator": "line 12",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0061/scan.png",
+          "previous_staged_quote": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (NO2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+          "scan_excerpt": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (NO2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+          "quote_update_required": false,
+          "original_thai": "ชั้นบรรยากาศดังกล่าวนี้ประกอบด้วย ก๊าซไนโตรเจน (NO2) ก๊าซออกซิเจน (O2) ก๊าซคาร์บอนไดออกไซด์ (CO2)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.89 (tesseract).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Atmosphere of Earth - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+              "locator": "Composition table: nitrogen N2 78.084%, oxygen 20.946%",
+              "support": "Nitrogen gas is N2."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000029",
+            "label": "Meteorology"
+          },
+          "mapping_note": "Composition of atmosphere.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

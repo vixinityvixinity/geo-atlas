@@ -1,0 +1,151 @@
+[
+  {
+    "claim_id": "HUM-01-p0022-c01",
+    "claim_sha256": "5364a5811cc1ff66507224b2de5e8ebdf88c497bf2267d10999486d29c71a38c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The printed figure is titled 'World population by region projected to 2100, 1950 to 2100' and its x-axis runs to 2100, so the caption's end year 2050 contradicts the figure.",
+    "scientific_sources": [
+      {
+        "url": "https://population.un.org/wpp/assets/Files/WPP2019_Highlights.pdf",
+        "locator": "Figure 1 / regional projections to 2100",
+        "title": "UN DESA, World Population Prospects 2019: Highlights"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: figure_caption_mismatch. Finding: The printed figure is titled 'World population by region projected to 2100, 1950 to 2100' and its x-axis runs to 2100, so the caption's end year 2050 contradicts the figure. Uncertainty: Low; read directly from the scan. Reference date: 2019. Qualification: Caption should state 1950-2100 (projection after 2019). Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0026-c01",
+    "claim_sha256": "26e35fcd8828076e6d4cd9ad835945d0afa4f99d8043aa9260c13f20030f8070",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The direction (fertility falls with age) is right, but the percentages come from a parenting website with no stated denominator (per cycle, per year, per attempt) and the chart's own banner says fertility diminishes 'particularly from 50 onwards', which is wrong: the decline starts in the early-to-mid 30s and conception beyond 45 is very rare. Prospective data (Dunson et al. 2004) give roughly 82-87% conceiving within a year for ages 19-39, so 86% at 20-24 falling to 36% at 40-44 is not reproduced by that source.",
+    "scientific_sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14704244/",
+        "locator": "Abstract/results on % failing to conceive within 12 months by age",
+        "title": "Dunson, Baird, Colombo (2004) Increased infertility with age in men and women, Obstet Gynecol 103(1):51-56"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: unsourced_statistic, ambiguous_metric. Finding: The direction (fertility falls with age) is right, but the percentages come from a parenting website with no stated denominator (per cycle, per year, per attempt) and the chart's own banner says fertility diminishes 'particularly from 50 onwards', which is wrong: the decline starts in the early-to-mid 30s and conception beyond 45 is very rare. Prospective data (Dunson et al. 2004) give roughly 82-87% conceiving within a year for ages 19-39, so 86% at 20-24 falling to 36% at 40-44 is not reproduced by that source. Uncertainty: Medium: the exact age-specific figures of the cited chart could not be traced to a primary source. Reference date: 2004. Qualification: Present as illustrative; specify metric and source. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0030-c01",
+    "claim_sha256": "ab33998a097ba5a4b009cc64a4228e0612e0f29fd62131737a1f22e969d22fa9",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Figure 1.12 (UNICEF 2013) shows the Latin America and Caribbean bars at about 4.6 (1990-1995) and about 5.4 (1995-2000), not 5.7 and 5.5. The ranking claim (largest 1990-95 reduction) holds but the 5.7 value is not in the figure; 6.4 for East Asia and Pacific 2000-2005 matches, and 5.4 for 2005-2012 reads about 5.3 on the chart.",
+    "scientific_sources": [
+      {
+        "url": "https://ft.dk/samling/20121/almdel/URU/bilag/241/1280178.pdf",
+        "locator": "Figure on annual rate of reduction in under-five mortality by region",
+        "title": "UNICEF et al., Levels and Trends in Child Mortality 2013 (source of the printed figure)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: text_figure_mismatch. Finding: Figure 1.12 (UNICEF 2013) shows the Latin America and Caribbean bars at about 4.6 (1990-1995) and about 5.4 (1995-2000), not 5.7 and 5.5. The ranking claim (largest 1990-95 reduction) holds but the 5.7 value is not in the figure; 6.4 for East Asia and Pacific 2000-2005 matches, and 5.4 for 2005-2012 reads about 5.3 on the chart. Uncertainty: Medium: values read from unlabeled bars; not cross-checked in the UNICEF annex. Reference date: 2012. Qualification: Align the text with the printed figure. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0030-c02",
+    "claim_sha256": "b28221c3ae4dfa0be58d7b864a3db6ad996420c2a4a42ff8e365ea96d307c769",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Figure 1.13 (p0031) labels its lines 'Under-5 target (25 per 1,000)' and 'Neonatal target (12 per 1,000)'. These are the SDG 3.2 targets for 2030, not targets for 2015 (2015 is the year of the plotted data). The MDG 4 goal for 2015 was a two-thirds cut from the 1990 level.",
+    "scientific_sources": [
+      {
+        "url": "https://data.unicef.org/topic/child-survival/child-survival-sdgs/",
+        "locator": "SDG 3.2 targets",
+        "title": "UNICEF: Looking ahead, Child survival and the SDGs"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: wrong_year, misattributed_target. Finding: Figure 1.13 (p0031) labels its lines 'Under-5 target (25 per 1,000)' and 'Neonatal target (12 per 1,000)'. These are the SDG 3.2 targets for 2030, not targets for 2015 (2015 is the year of the plotted data). The MDG 4 goal for 2015 was a two-thirds cut from the 1990 level. Uncertainty: Low. Reference date: 2030. Qualification: Targets are for 2030; data year is 2015. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0038-c01",
+    "claim_sha256": "2124845705c76f988bd9603a3a1f6c7de006f3603fe759516affe59ae42e7b61",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "World Bank data give 44.2% of Afghanistan's population aged 0-14 in 2020. Since the under-20 share must exceed the under-15 share, 41.8% cannot be the share under 20; 41.8% is plausibly the under-15 share in another vintage (PRB/UN), and the under-20 share is above 50%.",
+    "scientific_sources": [
+      {
+        "url": "https://api.worldbank.org/v2/country/AFG/indicator/SP.POP.0014.TO.ZS?date=2020&format=json",
+        "locator": "Value for 2020",
+        "title": "World Bank: Population ages 0-14 (% of total), Afghanistan 2020 (SP.POP.0014.TO.ZS)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error, threshold_error. Finding: World Bank data give 44.2% of Afghanistan's population aged 0-14 in 2020. Since the under-20 share must exceed the under-15 share, 41.8% cannot be the share under 20; 41.8% is plausibly the under-15 share in another vintage (PRB/UN), and the under-20 share is above 50%. Uncertainty: Medium: the figure 1.20 (p0039) is outside this batch; which threshold was intended is inferred. Reference date: 2020. Qualification: Under-20 share must exceed the 0-14 share. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0042-c01",
+    "claim_sha256": "c63580eb1f2c5a323aba3e01f654708d7986fc58538914a98f50f37483b89bcc",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "In panel (e) of Figure 1.23 the largest bars are 50-54 (male 3.7%, female 4.1%) and 55-59 (3.6%, 4.1%); 45-49 is lower (3.6%, 3.8%). The largest single age group is 50-54 (7.8% vs 7.4% for 45-49).",
+    "scientific_sources": [
+      {
+        "url": "https://www.populationpyramid.net/thailand/2025/",
+        "locator": "Age-group bars of the 2025 pyramid",
+        "title": "Printed Figure 1.23(e), PopulationPyramid.net Thailand 2025"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: text_figure_mismatch. Finding: In panel (e) of Figure 1.23 the largest bars are 50-54 (male 3.7%, female 4.1%) and 55-59 (3.6%, 4.1%); 45-49 is lower (3.6%, 3.8%). The largest single age group is 50-54 (7.8% vs 7.4% for 45-49). Uncertainty: Low: values read from the printed panel; (f) 2050 largest group (text says 55-59) also looks closer to 50-54 but was not asserted. Reference date: 2025. Qualification: Replace 45-49 with 50-54. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0046-c01",
+    "claim_sha256": "4449808851727549296b85c5b1f697e3ce18cc2bfc248b60b33aab3374a7bdf8",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Reference sources give about 2.5 million people (535,000 families) for the 1979-84 peak and describe roughly 20 million as the number of Javanese and other transmigrants (including descendants) now living across Indonesia, not the number the government moved.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Transmigration_program",
+        "locator": "Figures section",
+        "title": "Wikipedia: Transmigration program (Figures)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: overstated_statistic. Finding: Reference sources give about 2.5 million people (535,000 families) for the 1979-84 peak and describe roughly 20 million as the number of Javanese and other transmigrants (including descendants) now living across Indonesia, not the number the government moved. Uncertainty: Medium: the cumulative number of officially moved people varies by source. Reference date: 2020. Qualification: Distinguish people moved from current transmigrant population. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0046-c02",
+    "claim_sha256": "ca7051e74c92150626b74ee21bc1e79cd9aac24ba665a2654635ceca52264be3",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Malthus's own text describes checks as misery and vice (and, in later editions, positive and preventive checks); the phrase 'population crash model' does not appear in his Essay and is a later textbook label.",
+    "scientific_sources": [
+      {
+        "url": "https://www.econlib.org/library/Malthus/malPop2.html",
+        "locator": "Chapter III",
+        "title": "Malthus, An Essay on the Principle of Population (1798), Ch. III, Econlib"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: anachronistic_attribution. Finding: Malthus's own text describes checks as misery and vice (and, in later editions, positive and preventive checks); the phrase 'population crash model' does not appear in his Essay and is a later textbook label. Uncertainty: Medium: only Chapter III of the 1798 text was searched; the term was not found there. Reference date: 1798. Qualification: Attribute the label to later authors, not Malthus. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0047-c01",
+    "claim_sha256": "797d0e57324d3e638b0fd539d1c2be3b6e8fc61a7812f1a55d54204ac580aae2",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "About 9 million is the population of England and Wales in 1801 (8.9 million). Great Britain had about 10.4 million, and the United Kingdom (including Ireland, from 1801) was larger still (Ireland was estimated at over 4 million). 'United Kingdom' is therefore imprecise for 9 million.",
+    "scientific_sources": [
+      {
+        "url": "https://www.visionofbritain.org.uk/unit/10090283/cube/TOT_POP",
+        "locator": "1801 total population",
+        "title": "A Vision of Britain / 1801 Census abstract: Great Britain total population"
+      },
+      {
+        "url": "https://www.thegazette.co.uk/all-notices/content/162",
+        "locator": "1801 England and Wales count",
+        "title": "The Gazette: This month in history, the 1801 Census"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous_entity. Finding: About 9 million is the population of England and Wales in 1801 (8.9 million). Great Britain had about 10.4 million, and the United Kingdom (including Ireland, from 1801) was larger still (Ireland was estimated at over 4 million). 'United Kingdom' is therefore imprecise for 9 million. Uncertainty: Low to medium: sources vary on the Great Britain total (10.4-10.9 million). Reference date: 1801. Qualification: Specify the territory. Original textbook statement kept separately in the claim record."
+  }
+]

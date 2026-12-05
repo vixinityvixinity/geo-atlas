@@ -1,0 +1,589 @@
+{
+  "batch": "C02",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-01-p0022-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0026-c01": {
+      "ocr_similarity": 0.895,
+      "engine": "tesseract"
+    },
+    "HUM-01-p0030-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0030-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0031-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-01-p0032-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0038-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0042-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0045-c01": {
+      "ocr_similarity": 0.956,
+      "engine": "tesseract"
+    },
+    "HUM-01-p0046-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0046-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-01-p0047-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "HUM-01-p0022": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "World population by region projected to 2100, 1950 to 2100",
+          "gloss": "Figure 1.3 chart is titled 1950 to 2100",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2050 รายภูมิภาค",
+          "gloss": "Caption gives 1950-2050",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "ภาพที่ 1.4 แสดงการกระจายของประชากรโลกตามสัดส่วนของประชากรในแต่ละภูมิภาค",
+          "gloss": "Cartogram: South Asia and East Asia are the two most populous regions",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 38,
+          "thai": "ภาพที่ 1.4 การกระจายของประชากรโลก ค.ศ. 2020",
+          "gloss": "Cartogram of world population 2020",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0024": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 19,
+          "thai": "ภาพที่ 1.5 อัตราเจริญพันธุ์รวมของสตรีสิงคโปร์ระหว่าง ค.ศ. 1975-2011",
+          "gloss": "Singapore resident TFR fell to 1.20 in 2011",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "สตรีในประเทศไนเจอร์ได้เรียนหนังสือโดยเฉลี่ยน้อยกว่า 2 ปี และมีบุตรมากกว่า 7 คน",
+          "gloss": "Niger women under 2 years schooling and over 7 children",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ระดับการศึกษาของสตรีมีความสัมพันธ์ในเชิงผกผันกับภาวะเจริญพันธุ์",
+          "gloss": "Female education inversely related to fertility",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Figure values consistent with caption: Singapore 1.20 (2011); Niger and Italy positions match the chart.",
+      "status": "screened_only"
+    },
+    "HUM-01-p0025": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ประเทศในเจอร์ซึ่งมีความเป็นเมืองน้อยกว่าร้อยละ 25 แต่มีภาวะเจริญพันธุ์สูงกว่า 7",
+          "gloss": "Niger under 25% urban, TFR over 7",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 47,
+          "thai": "ประเทศอิรักมีอัตราเจริญพันธุ์รวมสูงถึง 4.1 (Population Reference Bureau, 2018)",
+          "gloss": "Iraq TFR 4.1 (PRB 2018)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 50,
+          "thai": "ประชากรที่นับถือศาสนาอิสลามมีอัตราเจริญพันธุ์สูงถึง 3.1 ในขณะที่ชาวพุทธมีอัตราเจริญพันธุ์รวมเพียง 1.6",
+          "gloss": "Muslim TFR 3.1 vs Buddhist 1.6 (Pew 2010-15)",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Dated statistics consistent with Pew (2010-2015) and with the Iraq figure on p0027 (4.06); screened only.",
+      "status": "screened_only"
+    },
+    "HUM-01-p0026": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "Buddhists 1.6 ... Muslims 3.1 ... World 2.5",
+          "gloss": "Pew TFR by religion 2010-2015",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ 20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86",
+          "gloss": "Chance of pregnancy 86% at age 20-24, 5% after 45",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 52,
+          "thai": "ความมั่งคั่งทางเศรษฐกิจทำให้บิดามารดาสามารถเลี้ยงดูบุตรได้หลายคน",
+          "gloss": "Wealth allows more children but child-rearing costs more",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0027": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "ประเทศไนเจอร์มี GDP ต่ำ แต่มีอัตราเจริญพันธุ์รวมสูงที่สุดในภาพ (6.62)",
+          "gloss": "Niger lowest-GDP, highest TFR 6.62",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 11,
+          "thai": "สหรัฐอเมริกา และประเทศสวิตเซอร์แลนด์มี GDP สูงมาก แต่อัตราเจริญพันธุ์รวมต่ำ (1.87 และ 1.55 ตามลำดับ)",
+          "gloss": "US 1.87, Switzerland 1.55 (2016 est.)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 139,
+          "thai": "(แกนทั้ง 2 อยู่ในสเกลลอการิทึมธรรมชาติ)",
+          "gloss": "Both axes on natural-log scale",
+          "concept_id": "G000071"
+        }
+      ],
+      "note": "Figure values match 2016 estimates (Niger 6.62, Singapore 0.82); axis tick spacing looks decade-based (400/4000/40000), the 'natural' log wording is a minor style point, not flagged.",
+      "status": "screened_only"
+    },
+    "HUM-01-p0029": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "จงวิเคราะห์ข้อมูลในตาราง",
+          "gloss": "Exercise: analyse the TFR / GNI per capita / birth rate table (PRB 2018)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 50,
+          "thai": "IMR = (จำนวนตายของเด็กอายุต่ำกว่า 1 ปีในปีหนึ่ง ÷ จำนวนเกิดมีชีพทั้งหมดในปีนั้น) × 1,000",
+          "gloss": "IMR formula (OCR showed + but scan shows division sign)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 55,
+          "thai": "สาธารณรัฐเซนทรัลแอฟริกา (=80) ในขณะที่ค่าเฉลี่ยของโลก คือ 31 (Population Reference Bureau, 2020)",
+          "gloss": "CAR IMR 80 vs world 31 (PRB 2020)",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Formula verified on scan as division (OCR '+' is an OCR error). PRB 2020 values screened only.",
+      "status": "screened_only"
+    },
+    "HUM-01-p0030": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5",
+          "gloss": "LAC under-5 mortality annual reduction 5.7% and 5.5%",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 7,
+          "thai": "ลดลงมากที่สุด คือ ประมาณร้อยละ 6.4 และในช่วง ค.ศ. 2005-2012 คือ ประมาณร้อยละ 5.4",
+          "gloss": "East Asia & Pacific 6.4% and 5.4%",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 11,
+          "thai": "เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015",
+          "gloss": "Compared with target lines in 2015",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0031": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "Under-5 target (25 per 1,000)",
+          "gloss": "SDG under-5 target line",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "Neonatal target (12 per 1,000)",
+          "gloss": "SDG neonatal target line",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "ภพที่ 1.14 แสดงการกระจายของอัตราตายทารกใน ค.ศ. 2017 ทวีปที่มีอัตราตายทารกสูงกว่าร้อยละ 3 ขึ้นไป คือ ทวีปแอฟริกา",
+          "gloss": "Africa has IMR above 3% in 2017",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0032": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ภาพที่ 1.15 แสดงอัตราตายเด็กใน ค.ศ. 2017 ซึ่งจะเห็นได้ว่าทวีปแอฟริกามีอัตราตายเด็กสูงกว่าร้อยละ 5 ขึ้นไป",
+          "gloss": "Africa child mortality above 5% in 2017",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "ค่าเฉลี่ยอัตราตายของโลกเท่ากับ 7 ต่อประชากร 1 พันคน (Population Reference Bureau, 2020)",
+          "gloss": "World crude death rate 7 per 1,000 (PRB 2020)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "กลุ่มประเทศพัฒนามากกว่ามีอายุคาดเฉลี่ยเฉลี่ย 77 ปี (ชาย) 82 ปี (หญิง)",
+          "gloss": "More developed countries life expectancy 77 M / 82 F (PRB 2020)",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0033": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ประเทศญี่ปุ่นซึ่งเป็นสังคมของผู้สูงอายุ มีสัดส่วนผู้สูงอายุ (อายุมากกว่า 65 ปี) มากถึงร้อยละ 28 แต่มีประชากรวัยเด็ก (อายุต่ำกว่า 15 ปี) เพียงร้อยละ 12",
+          "gloss": "Japan 28% aged 65+, 12% under 15",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "มีอัตราตายเท่ากับ 11 ต่อประชากร 1 พันคน",
+          "gloss": "Japan CDR 11 per 1,000 (PRB 2020)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "ประเทศซูดานในทวีปแอฟริกา มีสัดส่วนประชากรวัยเด็กถึงร้อยละ 41 แต่ประชากรสูงวัยมีเพียงร้อยละ 4",
+          "gloss": "Sudan 41% children, 4% elderly",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 63,
+          "thai": "ภาพที่ 1.16 อัตราตายของทุกกลุ่มอายุต่อประชากร 100,000 คน ในสหรัฐอเมริกา จำแนกตามสาเหตุการตาย เชื้อชาติ และ/หรือชาติพันธุ์ ค.ศ. 2017",
+          "gloss": "US age-adjusted death rates by cause and race 2017",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "PRB 2020 values plausible and dated; Figure 1.16 text consistent with the chart (Asian/Pacific Islander lowest, AIAN highest diabetes).",
+      "status": "screened_only"
+    },
+    "HUM-01-p0034": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "อัตราเกิด = (550/50,000)1,000 = 11",
+          "gloss": "CBR worked example = 11",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "อัตราตาย = (150/50,000)*1,000 = 3",
+          "gloss": "CDR worked example = 3",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "อัตราเพิ่มตามธรรมชาติ = 11-3 = 8 ต่อประชากร 1,000 คน หรือ 0.8 คนต่อประชากร 100 คน",
+          "gloss": "Natural increase 8 per 1,000 = 0.8 per 100",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Arithmetic verified; exercise inputs only.",
+      "status": "screened_only"
+    },
+    "HUM-01-p0035": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "เยอรมนี ซึ่งมีอัตราเพิ่มตามธรรมชาติเท่ากับ -0.2 เนื่องจากมีอัตราเกิดเพียง 10 ต่อประชากร 1 พันคน แต่มีอัตราตายสูงถึง 12",
+          "gloss": "Germany natural increase -0.2 (CBR 10, CDR 12) 2020",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 11,
+          "thai": "บัลแกเรีย (ร้อยละ -0.6) เซอร์เบีย (ร้อยละ-0.5) ฮังการี (ร้อยละ -0.4)",
+          "gloss": "Eastern European natural decrease figures (PRB 2020)",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "แบบจำลองนี้แสดงให้เห็นว่าการขยายตัวของประชากรสามารถแบ่งออกได้เป็น 5 ช่วง",
+          "gloss": "Demographic transition model with 5 stages",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "PRB 2020 values for Niger/Mali/Angola (3.8/3.6/3.5) not independently verified (screened only).",
+      "status": "screened_only"
+    },
+    "HUM-01-p0036": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ช่วงที่ 1 ประชากรเพิ่มสูงคงที่ (high stationary)",
+          "gloss": "Stage 1 high stationary",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "อัตราเจริญพันธุ์รวมใกล้เคียง 2.0",
+          "gloss": "Stage 4 TFR close to 2.0",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 37,
+          "thai": "ช่วงที่ 5 ประชากรลด (declining)",
+          "gloss": "Stage 5 declining",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Stage labels agree with Figure 1.18.",
+      "status": "screened_only"
+    },
+    "HUM-01-p0038": {
+      "page_kind": "exercises",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "จงสร้างกราฟแสดงการเปลี่ยนผ่านทางประชากรของประเทศสิงคโปร์",
+          "gloss": "Exercise: Singapore demographic transition table",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 57,
+          "thai": "6.1 พีระมิดประชากรแบบขยายตัว (expansive population pyramid)",
+          "gloss": "Expansive pyramid definition",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 59,
+          "thai": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 20 ปี (ภาพที่ 1.20)",
+          "gloss": "Afghanistan 41.8% under 20",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0040": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "6.3 พีระมิดประชากรแบบกิ่ว (constrictive population pyramid)",
+          "gloss": "Constrictive pyramid definition",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 7,
+          "thai": "อัตราเพิ่มตามธรรมชาติที่ต่ำมาก (ร้อยละ -0.3)",
+          "gloss": "Italy natural increase -0.3%",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 85,
+          "thai": "Population: 60,461,827",
+          "gloss": "Italy 2020 pyramid population",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Italy: largest group 45-54 (16.2%) matches the pyramid within rounding; -0.3 not independently verified.",
+      "status": "screened_only"
+    },
+    "HUM-01-p0041": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 151,
+          "thai": "Thailand - 1975",
+          "gloss": "Pyramid (b) Thailand 1975",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 308,
+          "thai": "Thailand - 2000",
+          "gloss": "Pyramid (c) Thailand 2000",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 470,
+          "thai": "ภาพที่ 1.23 พีระมิดประชากรประเทศไทย ค.ศ. 1950-2050",
+          "gloss": "Figure 1.23 Thailand pyramids 1950-2050",
+          "concept_id": "G000063"
+        }
+      ],
+      "note": "Panels (a)-(f) correspond to 1950, 1975, 2000, 2015, 2025, 2050; panel (e) 2025 shows largest bars at 50-54 and 55-59 (see HUM-01-p0042-c01).",
+      "status": "screened_only"
+    },
+    "HUM-01-p0042": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ภาพ (b) ค.ศ. 1975 สถานการณ์ประชากรไทยไม่เปลี่ยนแปลงจาก ค.ศ. 1950 เท่าใดนัก",
+          "gloss": "1975 pyramid similar to 1950",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "ประชากรอายุ 40-44 ปี และ 45-49 ปีมีสัดส่วนมากที่สุด",
+          "gloss": "2015: 40-44 and 45-49 largest",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+          "gloss": "2025: 45-49 largest",
+          "concept_id": "G000063"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0045": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "อินโดนีเซียเป็นประเทศที่มีประชากรมากที่สุดในภูมิภาคเอเชียตะวันออกเฉียงใต้ และมีประชากรมากเป็นอันดับ 4 ของโลก ใน ค.ศ. 2020 (271.7 ล้านคน)",
+          "gloss": "Indonesia fourth most populous, 271.7 million in 2020",
+          "concept_id": "G000064"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "จังหวัดอีเรียนจายาบนเกาะนิวกินี (ปัจจุบันคือ จังหวัดปาปัว)",
+          "gloss": "Irian Jaya is now Papua province",
+          "concept_id": "G000064"
+        },
+        {
+          "ocr_line": 47,
+          "thai": "การย้ายถิ่นไปยังที่ใหม่มีค่าใช้จ่ายมหาศาล ประมาณครอบครัวละ 7,000 เหรียญสหรัฐในคริสต์ทศวรรษ 1980",
+          "gloss": "Cost about US$7,000 per family in 1980s",
+          "concept_id": "G000047"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0046": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "ใน ค.ศ. 2001 ทำให้มีผู้เสียชีวิตหลายร้อยคนจากการปะทะระหว่างชาวดายักกับผู้ย้ายถิ่นจากเกาะมาดูรา",
+          "gloss": "2001 Dayak-Madurese clashes killed hundreds",
+          "concept_id": "G000047"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน",
+          "gloss": "Government moved up to 20 million people",
+          "concept_id": "G000047"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "มัลทัสเชื่อว่าประชากรเพิ่มในอัตราเรขาคณิต ... การผลิตอาหารมีอัตราเพิ่มแบบเลขคณิต",
+          "gloss": "Malthus: population geometric, food arithmetic",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-01-p0047": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "ภาพที่ 1.24 Thomas Robert Malthus (ค.ศ. 1766-1834) และผลงาน",
+          "gloss": "Malthus 1766-1834; 1798 Essay title page",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "เธอได้เสนอไว้ใน ค.ศ. 1965 ว่าการเพิ่มประชากรช่วยให้มีการพัฒนาการเกษตร",
+          "gloss": "Boserup 1965: population growth drives agricultural intensification",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "การปฏิวัติเขียว (The Green Revolution) ซึ่งเป็นการเพิ่มผลผลิตข้าวสาลีและข้าวเจ้า",
+          "gloss": "Green Revolution raised wheat and rice yields",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    }
+  }
+}

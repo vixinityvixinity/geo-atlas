@@ -1,0 +1,437 @@
+{
+  "batch": "C18",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "PHYS-02-p0044-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0045-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0045-c02": {
+      "ocr_similarity": 0.935,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0046-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0046-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0049-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0052-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "PHYS-02-p0030": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ประการที่ 1 การสร้างระเบียบกฎเกณฑ์เป็นการสร้างมาตรฐานในการนำทรัพยากรธรรมชาติมาใช้",
+          "gloss": "Concept 1: establishing rules and standards for resource use",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 55,
+          "thai": "1.4.2 ทรัพยากรธรรมชาติที่ทดแทนไม่ได้เป็นทรัพยากรธรรมชาติที่ใช้แล้วหมดไป",
+          "gloss": "Non-renewable resources are used up (petroleum, ores)",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0031": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "หลักการที่ 1 การถนอมเป็นการนำทรัพยากรธรรมชาติมาใช้โดยให้คงสภาพเดิมทั้งปริมาณและคุณภาพไว้",
+          "gloss": "Principle 1: preservation keeps quantity and quality",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 58,
+          "thai": "เศรษฐกิจและสังคมแห่งชาติ ฉบับที่ 5 (2525-2529)",
+          "gloss": "5th National Economic and Social Development Plan (B.E. 2525-2529 = 1982-1986), consistent",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0032": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 18,
+          "thai": "ก. ทรัพยากรที่เป็นทรัพย์สินของรัฐ (state property regime)",
+          "gloss": "State property regime: resources under state control, use needs permission",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ค. ทรัพยากรทั่วไป (common property regime)",
+          "gloss": "Common property regime: group-owned, e.g. community forests",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0036": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 73,
+          "thai": "อัตราการไหล (discharge หรือ runoff) ... ลูกบาศก์เมตรต่อวินาที (cumec)",
+          "gloss": "Discharge in m3/s (cumec)",
+          "concept_id": "G000030"
+        },
+        {
+          "ocr_line": 106,
+          "thai": "Precipitation = Q (runoff/discharge) + E (evapotranspiration) +/- changes in storage",
+          "gloss": "Water balance equation",
+          "concept_id": "G000030"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0037": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "ภาพที่ 2.5 โมเดลของ Bradshaw",
+          "gloss": "Fig 2.5 Bradshaw model: downstream changes in discharge, width, depth, velocity, load",
+          "concept_id": "G000030"
+        },
+        {
+          "ocr_line": 93,
+          "thai": "ดิน คือ เทหวัตถุธรรมชาติที่ปกคลุมพื้นผิวโลกเป็นชั้นบางๆ",
+          "gloss": "Soil definition (Royal Institute / geology dictionary)",
+          "concept_id": "G000033"
+        }
+      ],
+      "note": "Bradshaw figure arrows not individually verified; text description (downstream discharge up, coarse load down) matches the standard model.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0038": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ส่วนประกอบของดินโดยทั่วไป ได้แก่ แร่ร้อยละ 45 อินทรียวัตถุร้อยละ 5 น้ำหรือสารละลายร้อยละ 25 และอากาศ",
+          "gloss": "Soil: 45% mineral, 5% organic matter, 25% water, and air (value not printed; standard 25%)",
+          "concept_id": "G000033"
+        },
+        {
+          "ocr_line": 10,
+          "thai": "นักปฐพีวิทยาแบ่งดินออกเป็น 12 ชนิด (ภาพที่ 2.6)",
+          "gloss": "12 texture classes (USDA triangle)",
+          "concept_id": "G000033"
+        },
+        {
+          "ocr_line": 93,
+          "thai": "อันดับ ... สามารถแบ่งได้ 12 อันดับ",
+          "gloss": "12 soil orders (Soil Taxonomy), consistent",
+          "concept_id": "G000033"
+        }
+      ],
+      "note": "Soil composition and 12 orders/classes agree with standard references; air share simply not printed.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0039": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "Vertisols เป็นดินที่มีดินเหนียว>30% มีรอยไถลหนา>25 เซนติเมตร ภายในความลึก 100 เซนติเมตร",
+          "gloss": "Vertisols clay >30%, slickensides >25 cm within 100 cm",
+          "concept_id": "G000033"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "ประกอบด้วยชั้นดินหลัก 5 ชั้น คือ ชั้น O ชั้น A ชั้น E ชั้น B และ ชั้น C",
+          "gloss": "Soil profile: O, A, E, B, C (plus R)",
+          "concept_id": "G000033"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0041": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "สาเหตุของการเสื่อมคุณภาพของดิน มากกว่าร้อยละ 50 มาจากการเกษตร",
+          "gloss": "More than 50% of soil degradation due to agriculture, >30% grazing",
+          "concept_id": "G000033"
+        },
+        {
+          "ocr_line": 51,
+          "thai": "ภาพที่ 2.9 การใช้ประโยชน์พื้นที่ สิ่งปกคลุมดิน และพื้นที่การสูญเสียดินต่อปี",
+          "gloss": "Fig 2.9 land change vs soil loss by land cover (Borrelli et al. 2017)",
+          "concept_id": "G000035"
+        }
+      ],
+      "note": "Shares broadly consistent with GLASOD-type attributions; figure values not individually verified.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0042": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "การกร่อน (erosion) โดยน้ำและลม มากกว่าร้อยละ 80 ของการเสื่อมโทรมของดิน",
+          "gloss": "Water and wind erosion >80% of soil degradation",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "ภาพที่ 2.10 บริเวณและความรุนแรงของการเสื่อมโทรมของดินแต่ละพื้นที่",
+          "gloss": "Fig 2.10 world map of soil degradation severity",
+          "concept_id": "G000033"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0043": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 34,
+          "thai": "บนพื้นที่ที่มีความลาดชันสูงเกินร้อยละ 35 ไม่ควรทำการเกษตร",
+          "gloss": "No agriculture on slopes over 35%",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 65,
+          "thai": "คันดินขั้นบันได (bench terrace) ... ความลาดชันเกินกว่าร้อยละ 18",
+          "gloss": "Bench terraces on slopes over 18%, soil >=1 m deep",
+          "concept_id": "G000035"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0044": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 66,
+          "thai": "อุณหภูมิสูงสม่ำเสมอ 20°–35° เซลเซียส เป็นถิ่นอาศัยของสิ่งมีชีวิตมากกว่าร้อยละ 50",
+          "gloss": "Tropical forest 20-35 C; home to >50% of living things",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 76,
+          "thai": "รวมแล้วมีพื้นที่ร้อยละ 7 ของผิวโลก",
+          "gloss": "Tropical forests total 7% of Earth's surface",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 78,
+          "thai": "ป่าเขตอบอุ่นบริเวณเส้นละติจูดที่ 23° – 58° เหนือและใต้",
+          "gloss": "Temperate forest at latitudes 23-58 N and S",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0045": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ป่าเขตอบอุ่นคิดเป็น 20 ล้านตารางกิโลเมตรหรือมากกว่าร้อยละ 50 ของป่าทั้งหมดบนโลก",
+          "gloss": "Temperate forests = 20 million km2 or >50% of all forest on Earth",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 11,
+          "thai": "ต้นไจแอนท์เซควอญา (giant sequoia) หรือเรดวูด ในอุทยานแห่งชาติโซเยมิติ (Yosemite National Park)",
+          "gloss": "Largest tree = giant sequoia in Yosemite NP",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 80,
+          "thai": "ภาพที่ 2.11 ชนิดของป่าไม้แบ่งตามเขตสภาพภูมิอากาศ",
+          "gloss": "Fig 2.11 forest types by climatic zone",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0046": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 37,
+          "thai": "ในประเทศแคนาดาเหลือพื้นที่น้อยกว่าร้อยละ 50 ของพื้นที่ป่าเดิม",
+          "gloss": "Canada has less than 50% of its original forest left",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 38,
+          "thai": "ประเทศรัสเซียมีการตัดป่าสนไทกาปีละประมาณ 120,000 ตารางกิโลเมตร ซึ่งเท่ากับพื้นที่ป่าขนาดเกาะสิงคโปร์ 169 เกาะ",
+          "gloss": "Russia logs about 120,000 km2 of taiga per year (=169 Singapores)",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 59,
+          "thai": "ภาพที่ 2.12 (a) ร้อยละการสูญเสียพื้นที่ป่าไม้ของเกาะบอร์เนียว ค.ศ. 1985-2020",
+          "gloss": "Fig 2.12 Borneo forest loss % 1985-2020 (74/26, 58/43, 50/50, 44/56, 33/67)",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0048": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "การประชุมสหประชาชาติว่าด้วยสิ่งแวดล้อมและการพัฒนา (UNCED) ที่เมืองรีอูดีจาเนรูเมื่อ พ.ศ. 2535",
+          "gloss": "UNCED Rio de Janeiro 1992 (B.E. 2535), consistent",
+          "concept_id": null
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0049": {
+      "page_kind": "exercises",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "น้ำมีร้อยละ 0.2 ของมวลโลก และ 3 ใน 4 เป็นน้ำเค็ม แสดงว่าโลกมีน้ำจืดอยู่ร้อยละเท่าใด",
+          "gloss": "Exercise: water is 0.2% of Earth mass and 3/4 is saline; what % is freshwater?",
+          "concept_id": "G000030"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "จากสัดส่วนของดินที่มีร้อยละของ ทราย ทรายแป้ง และ ดินเหนียว เป็น 50 20 และ 30 ตามลำดับ จัดเป็นดินชนิดใด",
+          "gloss": "Exercise: sand 50/silt 20/clay 30 texture class (sandy clay loam)",
+          "concept_id": "G000033"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0050": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "ประเทศไทยอยู่ในสถานะประเทศที่นำเข้าทรัพยากรทั้งแร่และพลังงาน",
+          "gloss": "Thailand is an importer of both minerals and energy",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0051": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "แร่ (mineral) หมายถึงธาตุหรือสารประกอบอนินทรีย์ที่เกิดขึ้นเองตามธรรมชาติ",
+          "gloss": "Mineral definition",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 51,
+          "thai": "ภาพที่ 2.14 องค์ประกอบของแร่ (a) ชั้นเปลือกโลก (b) ทั้งโลก",
+          "gloss": "Fig 2.14 element abundances (a) crust (b) whole Earth (oxygen 49, silicon 26, Al 7.1 ... iron 35, O 29, Si 15 ...)",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Figure is elemental, not mineral, composition although captioned 'องค์ประกอบของแร่'; values are older-edition rounding, not flagged as an error.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0052": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 44,
+          "thai": "ส่วนแร่ในกลุ่มซิลิกาหรือแร่อโลหะ เช่น เพชร เฟลด์สปาร์ ยิปซัม และแร่เกลือ จะเกิดเฉพาะบางภูมิภาค",
+          "gloss": "Silica/non-metallic minerals (diamond, feldspar, gypsum, salt) occur only in some regions",
+          "concept_id": null
+        },
+        {
+          "ocr_line": 7,
+          "thai": "ตารางที่ 2.2 การจำแนกแร่ตามสมบัติและประเภทการใช้ประโยชน์",
+          "gloss": "Table 2.2 metallic vs non-metallic minerals classification",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0053": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 0,
+          "thai": "ภาพที่ 2.15 การกระจายตัวและปริมาณสำรองของแร่ชนิดต่างๆ ในโลก",
+          "gloss": "Fig 2.15 map 'Where the minerals are': national shares of world reserves by metal, with world totals (New Scientist 2013)",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Rotated full-page map; OCR is garbled/inverted. Country shares and reserve totals are too small to read reliably and are not asserted; data are circa 2013 reserves.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0054": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 30,
+          "thai": "กรมอุตสาหกรรมพื้นฐานและการเหมืองแร่ ... เหมืองแร่สีเขียว (green mining) ... 6 ด้าน",
+          "gloss": "DPIM green mining policy, 6 criteria",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Printed abbreviation CSR-DIM vs OCR; no factual issue flagged.",
+      "status": "screened_only"
+    }
+  }
+}

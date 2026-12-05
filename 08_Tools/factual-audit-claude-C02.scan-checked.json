@@ -1,0 +1,881 @@
+[
+  {
+    "id": "HUM-01-p0022-c01",
+    "page_id": "HUM-01-p0022",
+    "source_id": "HUM-V01",
+    "pdf_page": 22,
+    "printed_page": "4",
+    "locator": "Figure 1.3 caption",
+    "quote": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2050 รายภูมิภาค",
+    "statement": "Figure 1.3 world population distribution by region, 1950-2050.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "98b8b23c9ffecf9e65ff608e3e3282e5f347986ded2678203b12001949d4b83c",
+      "record": {
+        "claim_id": "HUM-01-p0022-c01",
+        "subject": "Demography",
+        "page_id": "HUM-01-p0022",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 22,
+        "printed_page": "4",
+        "locator": "Figure 1.3 caption",
+        "scan_path": "batch/300dpi/HUM-01-p0022/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2050 รายภูมิภาค",
+        "english_gloss": "Figure 1.3 world population distribution by region, 1950-2050.",
+        "verdict": "correct",
+        "issue_types": [
+          "figure_caption_mismatch"
+        ],
+        "ocr_note": "",
+        "finding": "The printed figure is titled 'World population by region projected to 2100, 1950 to 2100' and its x-axis runs to 2100, so the caption's end year 2050 contradicts the figure.",
+        "suggested_thai": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2100 รายภูมิภาค",
+        "uncertainty": "Low; read directly from the scan.",
+        "evidence": [
+          {
+            "title": "UN DESA, World Population Prospects 2019: Highlights",
+            "url": "https://population.un.org/wpp/assets/Files/WPP2019_Highlights.pdf",
+            "locator": "Figure 1 / regional projections to 2100",
+            "support": "The WPP 2019 regional population series that the figure reproduces runs from 1950 to 2100."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "World population by region."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "7e7f101a5abb2d15afc670e5e78392647d9594488e2aab042ae251b4632c1aef",
+        "record": {
+          "claim_id": "HUM-01-p0022-c01",
+          "page_id": "HUM-01-p0022",
+          "source_id": "HUM-V01",
+          "pdf_page": 22,
+          "printed_page": "4",
+          "locator": "Figure 1.3 caption",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0022/scan.png",
+          "previous_staged_quote": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2050 รายภูมิภาค",
+          "scan_excerpt": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2050 รายภูมิภาค",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 1.3 การกระจายของประชากรโลก ค.ศ. 1950-2050 รายภูมิภาค",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2019",
+          "qualification": "Caption should state 1950-2100 (projection after 2019).",
+          "evidence": [
+            {
+              "title": "UN DESA, World Population Prospects 2019: Highlights",
+              "url": "https://population.un.org/wpp/assets/Files/WPP2019_Highlights.pdf",
+              "locator": "Figure 1 / regional projections to 2100",
+              "support": "The WPP 2019 regional population series that the figure reproduces runs from 1950 to 2100."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "World population by region.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0026-c01",
+    "page_id": "HUM-01-p0026",
+    "source_id": "HUM-V01",
+    "pdf_page": 26,
+    "printed_page": "8",
+    "locator": "Section 4.1.1 ง (health and age of mother), Figure 1.9",
+    "quote": "ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ 20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86 ในขณะที่มารดาอายุมากกว่า 45 ปีจะมีโอกาสตั้งครรภ์ได้เพียงร้อยละ 5",
+    "statement": "Figure 1.9 shows a 20-24-year-old has up to 86% chance of pregnancy while mothers over 45 have only 5%.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "cc06b3bb5967533819757036227344de76f7ff765233577a05e0905c3f20b3dc",
+      "record": {
+        "claim_id": "HUM-01-p0026-c01",
+        "subject": "Reproductive health",
+        "page_id": "HUM-01-p0026",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 26,
+        "printed_page": "8",
+        "locator": "Section 4.1.1 ง (health and age of mother), Figure 1.9",
+        "scan_path": "batch/300dpi/HUM-01-p0026/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ 20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86 ในขณะที่มารดาอายุมากกว่า 45 ปีจะมีโอกาสตั้งครรภ์ได้เพียงร้อยละ 5",
+        "english_gloss": "Figure 1.9 shows a 20-24-year-old has up to 86% chance of pregnancy while mothers over 45 have only 5%.",
+        "verdict": "qualify",
+        "issue_types": [
+          "unsourced_statistic",
+          "ambiguous_metric"
+        ],
+        "ocr_note": "OCR text matches the printed Thai.",
+        "finding": "The direction (fertility falls with age) is right, but the percentages come from a parenting website with no stated denominator (per cycle, per year, per attempt) and the chart's own banner says fertility diminishes 'particularly from 50 onwards', which is wrong: the decline starts in the early-to-mid 30s and conception beyond 45 is very rare. Prospective data (Dunson et al. 2004) give roughly 82-87% conceiving within a year for ages 19-39, so 86% at 20-24 falling to 36% at 40-44 is not reproduced by that source.",
+        "suggested_thai": "ภาพที่ 1.9 เป็นตัวอย่างเชิงประมาณที่แสดงว่าโอกาสตั้งครรภ์ลดลงตามอายุ โดยเริ่มลดลงตั้งแต่ช่วงอายุราว 30 ปีกลาง ๆ และลดลงมากหลังอายุ 40 ปี (ควรระบุที่มาและหน่วยของร้อยละ)",
+        "uncertainty": "Medium: the exact age-specific figures of the cited chart could not be traced to a primary source.",
+        "evidence": [
+          {
+            "title": "Dunson, Baird, Colombo (2004) Increased infertility with age in men and women, Obstet Gynecol 103(1):51-56",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/14704244/",
+            "locator": "Abstract/results on % failing to conceive within 12 months by age",
+            "support": "About 8% (19-26), 13-14% (27-34), 18% (35-39) fail to conceive within a year."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Fertility and age of mother."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1afc14009c18c4de9ab6869d54c0c0e3ef5fe189c0b537c4180b4de8c31c7af3",
+        "record": {
+          "claim_id": "HUM-01-p0026-c01",
+          "page_id": "HUM-01-p0026",
+          "source_id": "HUM-V01",
+          "pdf_page": 26,
+          "printed_page": "8",
+          "locator": "Section 4.1.1 ง (health and age of mother), Figure 1.9",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0026/scan.png",
+          "previous_staged_quote": "ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ 20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86 ในขณะที่มารดาอายุมากกว่า 45 ปีจะมีโอกาสตั้งครรภ์ได้เพียงร้อยละ 5",
+          "scan_excerpt": "ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ 20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86 ในขณะที่มารดาอายุมากกว่า 45 ปีจะมีโอกาสตั้งครรภ์ได้เพียงร้อยละ 5",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 1.9 แสดงให้เห็นว่ามารดาอายุ 20-24 ปีมีโอกาสตั้งครรภ์ได้สูงถึงร้อยละ 86 ในขณะที่มารดาอายุมากกว่า 45 ปีจะมีโอกาสตั้งครรภ์ได้เพียงร้อยละ 5",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.895 (tesseract).",
+          "reference_date": "2004",
+          "qualification": "Present as illustrative; specify metric and source.",
+          "evidence": [
+            {
+              "title": "Dunson, Baird, Colombo (2004) Increased infertility with age in men and women, Obstet Gynecol 103(1):51-56",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/14704244/",
+              "locator": "Abstract/results on % failing to conceive within 12 months by age",
+              "support": "About 8% (19-26), 13-14% (27-34), 18% (35-39) fail to conceive within a year."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Fertility and age of mother.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0030-c01",
+    "page_id": "HUM-01-p0030",
+    "source_id": "HUM-V01",
+    "pdf_page": 30,
+    "printed_page": "12",
+    "locator": "Section 4.2.1 ง, text vs Figure 1.12",
+    "quote": "ช่วง ค.ศ. 1990-1995 กลุ่มประเทศในลาตินอเมริกา (ตั้งแต่ประเทศเม็กซิโกถึงทวีปอเมริกาใต้) และประเทศในทะเลแคริบเบียน สามารถลดอัตราตายได้มากที่สุด คือ ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5",
+    "statement": "In 1990-1995 Latin America and the Caribbean cut under-5 mortality fastest, about 5.7% a year, and 5.5% in 1995-2000.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "1e8c45eb5a96819be9c3267fc64b86e9ddec7dfa9086dc6d42bbd3408610d9eb",
+      "record": {
+        "claim_id": "HUM-01-p0030-c01",
+        "subject": "Child mortality",
+        "page_id": "HUM-01-p0030",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 30,
+        "printed_page": "12",
+        "locator": "Section 4.2.1 ง, text vs Figure 1.12",
+        "scan_path": "batch/300dpi/HUM-01-p0030/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ช่วง ค.ศ. 1990-1995 กลุ่มประเทศในลาตินอเมริกา (ตั้งแต่ประเทศเม็กซิโกถึงทวีปอเมริกาใต้) และประเทศในทะเลแคริบเบียน สามารถลดอัตราตายได้มากที่สุด คือ ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5",
+        "english_gloss": "In 1990-1995 Latin America and the Caribbean cut under-5 mortality fastest, about 5.7% a year, and 5.5% in 1995-2000.",
+        "verdict": "correct",
+        "issue_types": [
+          "text_figure_mismatch"
+        ],
+        "ocr_note": "Printed text read directly from scan.",
+        "finding": "Figure 1.12 (UNICEF 2013) shows the Latin America and Caribbean bars at about 4.6 (1990-1995) and about 5.4 (1995-2000), not 5.7 and 5.5. The ranking claim (largest 1990-95 reduction) holds but the 5.7 value is not in the figure; 6.4 for East Asia and Pacific 2000-2005 matches, and 5.4 for 2005-2012 reads about 5.3 on the chart.",
+        "suggested_thai": "ประมาณร้อยละ 4.6 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.4",
+        "uncertainty": "Medium: values read from unlabeled bars; not cross-checked in the UNICEF annex.",
+        "evidence": [
+          {
+            "title": "UNICEF et al., Levels and Trends in Child Mortality 2013 (source of the printed figure)",
+            "url": "https://ft.dk/samling/20121/almdel/URU/bilag/241/1280178.pdf",
+            "locator": "Figure on annual rate of reduction in under-five mortality by region",
+            "support": "Source of Figure 1.12; printed bars give ~4.6 and ~5.4 for LAC."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Child mortality trends by region."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1b7406b91a4003eb3a84f4811ddc7205d17a252421e138b58c7d9db5756cb37d",
+        "record": {
+          "claim_id": "HUM-01-p0030-c01",
+          "page_id": "HUM-01-p0030",
+          "source_id": "HUM-V01",
+          "pdf_page": 30,
+          "printed_page": "12",
+          "locator": "Section 4.2.1 ง, text vs Figure 1.12",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0030/scan.png",
+          "previous_staged_quote": "ช่วง ค.ศ. 1990-1995 กลุ่มประเทศในลาตินอเมริกา (ตั้งแต่ประเทศเม็กซิโกถึงทวีปอเมริกาใต้) และประเทศในทะเลแคริบเบียน สามารถลดอัตราตายได้มากที่สุด คือ ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5",
+          "scan_excerpt": "ช่วง ค.ศ. 1990-1995 กลุ่มประเทศในลาตินอเมริกา (ตั้งแต่ประเทศเม็กซิโกถึงทวีปอเมริกาใต้) และประเทศในทะเลแคริบเบียน สามารถลดอัตราตายได้มากที่สุด คือ ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5",
+          "quote_update_required": false,
+          "original_thai": "ช่วง ค.ศ. 1990-1995 กลุ่มประเทศในลาตินอเมริกา (ตั้งแต่ประเทศเม็กซิโกถึงทวีปอเมริกาใต้) และประเทศในทะเลแคริบเบียน สามารถลดอัตราตายได้มากที่สุด คือ ประมาณร้อยละ 5.7 และในช่วง ค.ศ. 1995-2000 ลดลงประมาณร้อยละ 5.5",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2012",
+          "qualification": "Align the text with the printed figure.",
+          "evidence": [
+            {
+              "title": "UNICEF et al., Levels and Trends in Child Mortality 2013 (source of the printed figure)",
+              "url": "https://ft.dk/samling/20121/almdel/URU/bilag/241/1280178.pdf",
+              "locator": "Figure on annual rate of reduction in under-five mortality by region",
+              "support": "Source of Figure 1.12; printed bars give ~4.6 and ~5.4 for LAC."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Child mortality trends by region.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0030-c02",
+    "page_id": "HUM-01-p0030",
+    "source_id": "HUM-V01",
+    "pdf_page": 30,
+    "printed_page": "12",
+    "locator": "Section 4.2.1 ง, paragraph 2 (Figure 1.13)",
+    "quote": "เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015",
+    "statement": "Figure 1.13 compares mortality with the target rates (straight lines) in 2015.",
+    "subject": {
+      "id": "G000044",
+      "label": "Development"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "c357b41f61fd7f1b5e818b4439a90b1311d90f8cee11db6f86f1056234ce7243",
+      "record": {
+        "claim_id": "HUM-01-p0030-c02",
+        "subject": "Child mortality",
+        "page_id": "HUM-01-p0030",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 30,
+        "printed_page": "12",
+        "locator": "Section 4.2.1 ง, paragraph 2 (Figure 1.13)",
+        "scan_path": "batch/300dpi/HUM-01-p0030/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015",
+        "english_gloss": "Figure 1.13 compares mortality with the target rates (straight lines) in 2015.",
+        "verdict": "correct",
+        "issue_types": [
+          "wrong_year",
+          "misattributed_target"
+        ],
+        "ocr_note": "",
+        "finding": "Figure 1.13 (p0031) labels its lines 'Under-5 target (25 per 1,000)' and 'Neonatal target (12 per 1,000)'. These are the SDG 3.2 targets for 2030, not targets for 2015 (2015 is the year of the plotted data). The MDG 4 goal for 2015 was a two-thirds cut from the 1990 level.",
+        "suggested_thai": "เปรียบเทียบกับอัตราตายเป้าหมายของเป้าหมายการพัฒนาที่ยั่งยืน (เส้นตรง) ภายใน ค.ศ. 2030",
+        "uncertainty": "Low.",
+        "evidence": [
+          {
+            "title": "UNICEF: Looking ahead, Child survival and the SDGs",
+            "url": "https://data.unicef.org/topic/child-survival/child-survival-sdgs/",
+            "locator": "SDG 3.2 targets",
+            "support": "SDG 3.2 sets neonatal mortality at or below 12 and under-5 mortality at or below 25 per 1,000 live births by 2030."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Development targets (SDG) for child mortality."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1b7406b91a4003eb3a84f4811ddc7205d17a252421e138b58c7d9db5756cb37d",
+        "record": {
+          "claim_id": "HUM-01-p0030-c02",
+          "page_id": "HUM-01-p0030",
+          "source_id": "HUM-V01",
+          "pdf_page": 30,
+          "printed_page": "12",
+          "locator": "Section 4.2.1 ง, paragraph 2 (Figure 1.13)",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0030/scan.png",
+          "previous_staged_quote": "เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015",
+          "scan_excerpt": "เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015",
+          "quote_update_required": false,
+          "original_thai": "เปรียบเทียบกับอัตราตายเป้าหมาย (เส้นตรง) ใน ค.ศ. 2015",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2030",
+          "qualification": "Targets are for 2030; data year is 2015.",
+          "evidence": [
+            {
+              "title": "UNICEF: Looking ahead, Child survival and the SDGs",
+              "url": "https://data.unicef.org/topic/child-survival/child-survival-sdgs/",
+              "locator": "SDG 3.2 targets",
+              "support": "SDG 3.2 sets neonatal mortality at or below 12 and under-5 mortality at or below 25 per 1,000 live births by 2030."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000044",
+            "label": "Development"
+          },
+          "mapping_note": "Development targets (SDG) for child mortality.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0038-c01",
+    "page_id": "HUM-01-p0038",
+    "source_id": "HUM-V01",
+    "pdf_page": 38,
+    "printed_page": "20",
+    "locator": "Section 6.1, Afghanistan example",
+    "quote": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 20 ปี (ภาพที่ 1.20)",
+    "statement": "41.8% of Afghanistan's population is under 20 (Figure 1.20).",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "c63416f365cc4c2c177aaf23f50ee1c0f4e96a27fa04b6669149c74e467e9e42",
+      "record": {
+        "claim_id": "HUM-01-p0038-c01",
+        "subject": "Demography",
+        "page_id": "HUM-01-p0038",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 38,
+        "printed_page": "20",
+        "locator": "Section 6.1, Afghanistan example",
+        "scan_path": "batch/300dpi/HUM-01-p0038/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 20 ปี (ภาพที่ 1.20)",
+        "english_gloss": "41.8% of Afghanistan's population is under 20 (Figure 1.20).",
+        "verdict": "correct",
+        "issue_types": [
+          "factual_error",
+          "threshold_error"
+        ],
+        "ocr_note": "",
+        "finding": "World Bank data give 44.2% of Afghanistan's population aged 0-14 in 2020. Since the under-20 share must exceed the under-15 share, 41.8% cannot be the share under 20; 41.8% is plausibly the under-15 share in another vintage (PRB/UN), and the under-20 share is above 50%.",
+        "suggested_thai": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 15 ปี (ภาพที่ 1.20)",
+        "uncertainty": "Medium: the figure 1.20 (p0039) is outside this batch; which threshold was intended is inferred.",
+        "evidence": [
+          {
+            "title": "World Bank: Population ages 0-14 (% of total), Afghanistan 2020 (SP.POP.0014.TO.ZS)",
+            "url": "https://api.worldbank.org/v2/country/AFG/indicator/SP.POP.0014.TO.ZS?date=2020&format=json",
+            "locator": "Value for 2020",
+            "support": "44.2%."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Age structure of population."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "df602e00ad16a15582ef02d3a207337b144107b464ac367bb1c012d3c7895129",
+        "record": {
+          "claim_id": "HUM-01-p0038-c01",
+          "page_id": "HUM-01-p0038",
+          "source_id": "HUM-V01",
+          "pdf_page": 38,
+          "printed_page": "20",
+          "locator": "Section 6.1, Afghanistan example",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0038/scan.png",
+          "previous_staged_quote": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 20 ปี (ภาพที่ 1.20)",
+          "scan_excerpt": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 20 ปี (ภาพที่ 1.20)",
+          "quote_update_required": false,
+          "original_thai": "ประชากรร้อยละ 41.8 อายุน้อยกว่า 20 ปี (ภาพที่ 1.20)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2020",
+          "qualification": "Under-20 share must exceed the 0-14 share.",
+          "evidence": [
+            {
+              "title": "World Bank: Population ages 0-14 (% of total), Afghanistan 2020 (SP.POP.0014.TO.ZS)",
+              "url": "https://api.worldbank.org/v2/country/AFG/indicator/SP.POP.0014.TO.ZS?date=2020&format=json",
+              "locator": "Value for 2020",
+              "support": "44.2%."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Age structure of population.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0042-c01",
+    "page_id": "HUM-01-p0042",
+    "source_id": "HUM-V01",
+    "pdf_page": 42,
+    "printed_page": "24",
+    "locator": "Section 6.4, discussion of Figure 1.23 panel (e)",
+    "quote": "ภาพ (e) เป็นการพยากรณ์โครงสร้างอายุประชากรประเทศไทยใน ค.ศ. 2025 ซึ่งฐานพีระมิดแคบกว่าในภาพ (d) ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+    "statement": "Panel (e), the 2025 forecast, has a narrower base than (d); ages 45-49 are the largest group.",
+    "subject": {
+      "id": "G000063",
+      "label": "Thailand"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "a3cac41671387e76a1629db88d4f75eb4eb2477c6954f9bc2d4bd891ed915f62",
+      "record": {
+        "claim_id": "HUM-01-p0042-c01",
+        "subject": "Demography",
+        "page_id": "HUM-01-p0042",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 42,
+        "printed_page": "24",
+        "locator": "Section 6.4, discussion of Figure 1.23 panel (e)",
+        "scan_path": "batch/300dpi/HUM-01-p0042/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภาพ (e) เป็นการพยากรณ์โครงสร้างอายุประชากรประเทศไทยใน ค.ศ. 2025 ซึ่งฐานพีระมิดแคบกว่าในภาพ (d) ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+        "english_gloss": "Panel (e), the 2025 forecast, has a narrower base than (d); ages 45-49 are the largest group.",
+        "verdict": "correct",
+        "issue_types": [
+          "text_figure_mismatch"
+        ],
+        "ocr_note": "",
+        "finding": "In panel (e) of Figure 1.23 the largest bars are 50-54 (male 3.7%, female 4.1%) and 55-59 (3.6%, 4.1%); 45-49 is lower (3.6%, 3.8%). The largest single age group is 50-54 (7.8% vs 7.4% for 45-49).",
+        "suggested_thai": "ประชากรอายุ 50-54 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+        "uncertainty": "Low: values read from the printed panel; (f) 2050 largest group (text says 55-59) also looks closer to 50-54 but was not asserted.",
+        "evidence": [
+          {
+            "title": "Printed Figure 1.23(e), PopulationPyramid.net Thailand 2025",
+            "url": "https://www.populationpyramid.net/thailand/2025/",
+            "locator": "Age-group bars of the 2025 pyramid",
+            "support": "Printed bars give 50-54 as largest."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Thailand age structure."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ac1e1a4e5fa3ac3a78a36a89616ebf97d59ce7c1dfcc2a11245051c4b39b2158",
+        "record": {
+          "claim_id": "HUM-01-p0042-c01",
+          "page_id": "HUM-01-p0042",
+          "source_id": "HUM-V01",
+          "pdf_page": 42,
+          "printed_page": "24",
+          "locator": "Section 6.4, discussion of Figure 1.23 panel (e)",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0042/scan.png",
+          "previous_staged_quote": "ภาพ (e) เป็นการพยากรณ์โครงสร้างอายุประชากรประเทศไทยใน ค.ศ. 2025 ซึ่งฐานพีระมิดแคบกว่าในภาพ (d) ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+          "scan_excerpt": "ภาพ (e) เป็นการพยากรณ์โครงสร้างอายุประชากรประเทศไทยใน ค.ศ. 2025 ซึ่งฐานพีระมิดแคบกว่าในภาพ (d) ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+          "quote_update_required": false,
+          "original_thai": "ภาพ (e) เป็นการพยากรณ์โครงสร้างอายุประชากรประเทศไทยใน ค.ศ. 2025 ซึ่งฐานพีระมิดแคบกว่าในภาพ (d) ประชากรอายุ 45-49 ปีเป็นประชากรกลุ่มใหญ่ที่สุด",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2025",
+          "qualification": "Replace 45-49 with 50-54.",
+          "evidence": [
+            {
+              "title": "Printed Figure 1.23(e), PopulationPyramid.net Thailand 2025",
+              "url": "https://www.populationpyramid.net/thailand/2025/",
+              "locator": "Age-group bars of the 2025 pyramid",
+              "support": "Printed bars give 50-54 as largest."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000063",
+            "label": "Thailand"
+          },
+          "mapping_note": "Thailand age structure.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0046-c01",
+    "page_id": "HUM-01-p0046",
+    "source_id": "HUM-V01",
+    "pdf_page": 46,
+    "printed_page": "28",
+    "locator": "Section 8.2.3 end of transmigration discussion",
+    "quote": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตราและกาลีมันตัน",
+    "statement": "The Indonesian government managed to move up to 20 million people, mostly to Sumatra and Kalimantan.",
+    "subject": {
+      "id": "G000047",
+      "label": "Migration"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "8dc2853ef6c2bd4ecf7787fcc410f54bb02c40ea728300f6582e3c0c34b096c0",
+      "record": {
+        "claim_id": "HUM-01-p0046-c01",
+        "subject": "Population geography",
+        "page_id": "HUM-01-p0046",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 46,
+        "printed_page": "28",
+        "locator": "Section 8.2.3 end of transmigration discussion",
+        "scan_path": "batch/300dpi/HUM-01-p0046/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตราและกาลีมันตัน",
+        "english_gloss": "The Indonesian government managed to move up to 20 million people, mostly to Sumatra and Kalimantan.",
+        "verdict": "qualify",
+        "issue_types": [
+          "overstated_statistic"
+        ],
+        "ocr_note": "",
+        "finding": "Reference sources give about 2.5 million people (535,000 families) for the 1979-84 peak and describe roughly 20 million as the number of Javanese and other transmigrants (including descendants) now living across Indonesia, not the number the government moved.",
+        "suggested_thai": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้หลายล้านคน (ปัจจุบันผู้ย้ายถิ่นและลูกหลานมีราว 20 ล้านคน)",
+        "uncertainty": "Medium: the cumulative number of officially moved people varies by source.",
+        "evidence": [
+          {
+            "title": "Wikipedia: Transmigration program (Figures)",
+            "url": "https://en.wikipedia.org/wiki/Transmigration_program",
+            "locator": "Figures section",
+            "support": "Roughly 20 million transmigrants and descendants; 535,000 families moved at the 1979-84 peak."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Transmigration scale."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "5e4a455c2e8773349a57118f6ae22bd7ee1da6b17c208f75df27e9a1fb4cabdc",
+        "record": {
+          "claim_id": "HUM-01-p0046-c01",
+          "page_id": "HUM-01-p0046",
+          "source_id": "HUM-V01",
+          "pdf_page": 46,
+          "printed_page": "28",
+          "locator": "Section 8.2.3 end of transmigration discussion",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0046/scan.png",
+          "previous_staged_quote": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตราและกาลีมันตัน",
+          "scan_excerpt": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตราและกาลีมันตัน",
+          "quote_update_required": false,
+          "original_thai": "แต่รัฐบาลอินโดนีเซียสามารถย้ายประชากรไปได้มากถึง 20 ล้านคน ส่วนใหญ่เป็นการย้ายไปเกาะสุมาตราและกาลีมันตัน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2020",
+          "qualification": "Distinguish people moved from current transmigrant population.",
+          "evidence": [
+            {
+              "title": "Wikipedia: Transmigration program (Figures)",
+              "url": "https://en.wikipedia.org/wiki/Transmigration_program",
+              "locator": "Figures section",
+              "support": "Roughly 20 million transmigrants and descendants; 535,000 families moved at the 1979-84 peak."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000047",
+            "label": "Migration"
+          },
+          "mapping_note": "Transmigration scale.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0046-c02",
+    "page_id": "HUM-01-p0046",
+    "source_id": "HUM-V01",
+    "pdf_page": 46,
+    "printed_page": "28",
+    "locator": "Section 9.1 Malthusian theory, end of paragraph",
+    "quote": "มัลทัสเรียกสิ่งเหล่านี้ว่า \"population crash model\" (Goddard, 2011)",
+    "statement": "Malthus called these (positive checks) the 'population crash model'.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "e7cb70d619f3a3e20e4c6cc7fab3b5250dffaa503a9954e309f0d585498239d3",
+      "record": {
+        "claim_id": "HUM-01-p0046-c02",
+        "subject": "Population theory",
+        "page_id": "HUM-01-p0046",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 46,
+        "printed_page": "28",
+        "locator": "Section 9.1 Malthusian theory, end of paragraph",
+        "scan_path": "batch/300dpi/HUM-01-p0046/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "มัลทัสเรียกสิ่งเหล่านี้ว่า \"population crash model\" (Goddard, 2011)",
+        "english_gloss": "Malthus called these (positive checks) the 'population crash model'.",
+        "verdict": "qualify",
+        "issue_types": [
+          "anachronistic_attribution"
+        ],
+        "ocr_note": "",
+        "finding": "Malthus's own text describes checks as misery and vice (and, in later editions, positive and preventive checks); the phrase 'population crash model' does not appear in his Essay and is a later textbook label.",
+        "suggested_thai": "ซึ่งต่อมาผู้เขียนตำราบางเล่มเรียกว่า \"population crash\" (Goddard, 2011)",
+        "uncertainty": "Medium: only Chapter III of the 1798 text was searched; the term was not found there.",
+        "evidence": [
+          {
+            "title": "Malthus, An Essay on the Principle of Population (1798), Ch. III, Econlib",
+            "url": "https://www.econlib.org/library/Malthus/malPop2.html",
+            "locator": "Chapter III",
+            "support": "Uses 'misery and vice'; no 'population crash'."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Malthusian population theory."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "5e4a455c2e8773349a57118f6ae22bd7ee1da6b17c208f75df27e9a1fb4cabdc",
+        "record": {
+          "claim_id": "HUM-01-p0046-c02",
+          "page_id": "HUM-01-p0046",
+          "source_id": "HUM-V01",
+          "pdf_page": 46,
+          "printed_page": "28",
+          "locator": "Section 9.1 Malthusian theory, end of paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0046/scan.png",
+          "previous_staged_quote": "มัลทัสเรียกสิ่งเหล่านี้ว่า \"population crash model\" (Goddard, 2011)",
+          "scan_excerpt": "มัลทัสเรียกสิ่งเหล่านี้ว่า \"population crash model\" (Goddard, 2011)",
+          "quote_update_required": false,
+          "original_thai": "มัลทัสเรียกสิ่งเหล่านี้ว่า \"population crash model\" (Goddard, 2011)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "1798",
+          "qualification": "Attribute the label to later authors, not Malthus.",
+          "evidence": [
+            {
+              "title": "Malthus, An Essay on the Principle of Population (1798), Ch. III, Econlib",
+              "url": "https://www.econlib.org/library/Malthus/malPop2.html",
+              "locator": "Chapter III",
+              "support": "Uses 'misery and vice'; no 'population crash'."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Malthusian population theory.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0047-c01",
+    "page_id": "HUM-01-p0047",
+    "source_id": "HUM-V01",
+    "pdf_page": 47,
+    "printed_page": "29",
+    "locator": "Section 9.1 closing paragraph",
+    "quote": "สหราชอาณาจักรในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน",
+    "statement": "The UK in Malthus's time had a population of about 9 million.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "283059fe1ee922037e5dcf273691b700c3856e047c6a4adf9c208cdc9db71c62",
+      "record": {
+        "claim_id": "HUM-01-p0047-c01",
+        "subject": "Population history",
+        "page_id": "HUM-01-p0047",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 47,
+        "printed_page": "29",
+        "locator": "Section 9.1 closing paragraph",
+        "scan_path": "batch/300dpi/HUM-01-p0047/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "สหราชอาณาจักรในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน",
+        "english_gloss": "The UK in Malthus's time had a population of about 9 million.",
+        "verdict": "qualify",
+        "issue_types": [
+          "ambiguous_entity"
+        ],
+        "ocr_note": "",
+        "finding": "About 9 million is the population of England and Wales in 1801 (8.9 million). Great Britain had about 10.4 million, and the United Kingdom (including Ireland, from 1801) was larger still (Ireland was estimated at over 4 million). 'United Kingdom' is therefore imprecise for 9 million.",
+        "suggested_thai": "อังกฤษและเวลส์ในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน (บริเตนใหญ่ประมาณ 10.4 ล้านคน)",
+        "uncertainty": "Low to medium: sources vary on the Great Britain total (10.4-10.9 million).",
+        "evidence": [
+          {
+            "title": "A Vision of Britain / 1801 Census abstract: Great Britain total population",
+            "url": "https://www.visionofbritain.org.uk/unit/10090283/cube/TOT_POP",
+            "locator": "1801 total population",
+            "support": "About 10.43 million for Great Britain."
+          },
+          {
+            "title": "The Gazette: This month in history, the 1801 Census",
+            "url": "https://www.thegazette.co.uk/all-notices/content/162",
+            "locator": "1801 England and Wales count",
+            "support": "About 8.87 million for England and Wales."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Population size at Malthus's time."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "8301c303df45b795b5b337bf5ad94274b61be69ad7d21d04d7e9520996acedb8",
+        "record": {
+          "claim_id": "HUM-01-p0047-c01",
+          "page_id": "HUM-01-p0047",
+          "source_id": "HUM-V01",
+          "pdf_page": 47,
+          "printed_page": "29",
+          "locator": "Section 9.1 closing paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0047/scan.png",
+          "previous_staged_quote": "สหราชอาณาจักรในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน",
+          "scan_excerpt": "สหราชอาณาจักรในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน",
+          "quote_update_required": false,
+          "original_thai": "สหราชอาณาจักรในสมัยมัลทัสมีประชากรประมาณ 9 ล้านคน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "1801",
+          "qualification": "Specify the territory.",
+          "evidence": [
+            {
+              "title": "A Vision of Britain / 1801 Census abstract: Great Britain total population",
+              "url": "https://www.visionofbritain.org.uk/unit/10090283/cube/TOT_POP",
+              "locator": "1801 total population",
+              "support": "About 10.43 million for Great Britain."
+            },
+            {
+              "title": "The Gazette: This month in history, the 1801 Census",
+              "url": "https://www.thegazette.co.uk/all-notices/content/162",
+              "locator": "1801 England and Wales count",
+              "support": "About 8.87 million for England and Wales."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Population size at Malthus's time.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

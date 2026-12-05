@@ -1,0 +1,314 @@
+{
+  "title": "Claude Fact Audit register, batch C22",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C22",
+    "reader_output_sha256": "f9e205c54d0471ac041816ec9f86610c3389e93087ba7399fe668e52c33fe4fc",
+    "pages": [
+      "PHYS-03-p0022",
+      "PHYS-03-p0023",
+      "PHYS-03-p0024",
+      "PHYS-03-p0025",
+      "PHYS-03-p0026",
+      "PHYS-03-p0027",
+      "PHYS-03-p0028",
+      "PHYS-03-p0029",
+      "PHYS-03-p0030",
+      "PHYS-03-p0031",
+      "PHYS-03-p0032",
+      "PHYS-03-p0038",
+      "PHYS-03-p0040",
+      "PHYS-03-p0041",
+      "PHYS-03-p0042",
+      "PHYS-03-p0043",
+      "PHYS-03-p0044",
+      "PHYS-03-p0045",
+      "PHYS-03-p0046",
+      "PHYS-03-p0047"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-03-p0022-c01",
+      "subject": "Climate change",
+      "page_id": "PHYS-03-p0022",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 22,
+      "printed_page": "156",
+      "locator": "section 5.4.1 ก",
+      "scan_path": "batch/300dpi/PHYS-03-p0022/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อุณหภูมิของอากาศที่ระดับผิวโลกจะเพิ่มสูงขึ้นประมาณ 1.4°-5.8°C ในช่วง ค.ศ. 1990 ถึง ค.ศ. 2100 ซึ่งถือเป็นอัตราการเพิ่มที่สูงที่สุดในรอบ 1 หมื่นปีที่ผ่านมา",
+      "english_gloss": "Surface air temperature is projected to rise about 1.4-5.8 C between 1990 and 2100, the fastest rate in the past 10,000 years.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "OCR printed 'เป็้น'; scan reads 'เป็น'. Degree sign placement 1.4°-5.8°C on scan.",
+      "finding": "The 1.4-5.8 C range is the IPCC Third Assessment Report (2001) projection for 1990-2100 across its SRES scenarios. The page presents it as the current IPCC trend; later IPCC reports (AR5 2013, AR6 2021) use different scenario sets and ranges. The 10,000-year rate claim could not be confirmed from an opened source.",
+      "suggested_thai": "ตามรายงานฉบับที่ 3 ของ IPCC (ค.ศ. 2001) คาดว่าอุณหภูมิเฉลี่ยผิวโลกจะเพิ่มขึ้นประมาณ 1.4-5.8°C ในช่วง ค.ศ. 1990-2100 (รายงานฉบับหลังใช้ชุดสถานการณ์และช่วงค่าที่ต่างออกไป)",
+      "uncertainty": "The IPCC AR6 SPM (403 on fetch) was not opened, so the exact current ranges are not cited; the rate claim is unverified.",
+      "evidence": [
+        {
+          "title": "IPCC Third Assessment Report (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+          "locator": "Projections section: temperature rise 1.4 to 5.8 C over 1990-2100",
+          "support": "Confirms the printed range is the TAR (2001) projection."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0024-c01",
+      "subject": "Climate change",
+      "page_id": "PHYS-03-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 24,
+      "printed_page": "158",
+      "locator": "section 5.4.1 จ",
+      "scan_path": "batch/300dpi/PHYS-03-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ระดับความสูงของน้ำทะเลทั่วโลกจะสูงขึ้นโดยเฉลี่ยประมาณ 0.09 ถึง 0.88 เมตร ในระหว่าง ค.ศ. 1990 ถึง ค.ศ. 2100 เนื่องมาจากการขยายตัวขึ้นของน้ำทะเลตามอุณหภูมิและการละลายของหิมะและชั้นน้ำแข็งที่อยู่ในแถบขั้วโลก",
+      "english_gloss": "Global mean sea level is projected to rise 0.09-0.88 m during 1990-2100 from thermal expansion and ice melt.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "",
+      "finding": "0.09-0.88 m (9-88 cm) is the IPCC TAR (2001) projection. IPCC AR6 gives higher, scenario-dependent 2100 ranges relative to 1995-2014 (about 0.28-0.55 m for SSP1-1.9 to 0.63-1.01 m for SSP5-8.5), with a low-confidence upper tail of 1.6 m.",
+      "suggested_thai": "ตามรายงานของ IPCC ฉบับที่ 3 (ค.ศ. 2001) คาดว่าระดับน้ำทะเลจะสูงขึ้น 0.09-0.88 เมตร ใน ค.ศ. 1990-2100 ส่วนรายงานฉบับหลังคาดว่าสูงขึ้นมากกว่านี้ในบางสถานการณ์",
+      "uncertainty": "AR6 ranges were read from a Wikipedia summary, not the IPCC document.",
+      "evidence": [
+        {
+          "title": "IPCC Third Assessment Report (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+          "locator": "Sea level: 9-88 cm as projected in TAR",
+          "support": "Shows the printed range is the TAR projection."
+        },
+        {
+          "title": "Sea level rise (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Sea_level_rise",
+          "locator": "Projections: AR6 ranges by SSP scenario for 2100",
+          "support": "Later ranges differ (28-55 cm to 65-101 cm)."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0026-c01",
+      "subject": "Climate change",
+      "page_id": "PHYS-03-p0026",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 26,
+      "printed_page": "160",
+      "locator": "Figure 3.77 caption (b)",
+      "scan_path": "batch/300dpi/PHYS-03-p0026/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การคาดการณ์ของนักวิทยาศาสตร์ว่าประเทศตูวาลู ซึ่งสูงจากระดับทะเลปานกลางเพียง 3 เมตร จะมีน้ำทะเลท่วมทำให้เกาะเล็กๆ หายไปในอีก 50 ปีข้างหน้า",
+      "english_gloss": "Scientists predict Tuvalu, only 3 m above mean sea level, will be flooded and its small islands vanish within 50 years.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Tuvalu's highest point is 4.6 m (Niulakita); most land is only about 2-3 m, so '3 m' is a rough typical elevation. The 'vanish in 50 years' prediction is a worst-case claim. Wikipedia reports Funafuti sea level rising about 3.9 mm/yr, and an estimate that a 20-40 cm rise over a century could make Tuvalu uninhabitable, which is not the same as disappearing within 50 years.",
+      "suggested_thai": "ตูวาลูมีพื้นที่ส่วนใหญ่สูงจากระดับน้ำทะเลเพียงประมาณ 2-3 เมตร (จุดสูงสุด 4.6 เมตร) และมีความเสี่ยงสูงต่อการท่วมและการอยู่อาศัยไม่ได้ ภายในไม่กี่ทศวรรษถึงหนึ่งศตวรรษ",
+      "uncertainty": "Wikipedia is the only source opened; average elevation not confirmed.",
+      "evidence": [
+        {
+          "title": "Tuvalu (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Tuvalu",
+          "locator": "Geography: highest point 4.6 m; climate change section: sea level rise, 20-40 cm",
+          "support": "Highest point 4.6 m; vulnerability statements."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0027-c01",
+      "subject": "Climate change",
+      "page_id": "PHYS-03-p0027",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 27,
+      "printed_page": "161",
+      "locator": "Figure 3.78 caption",
+      "scan_path": "batch/300dpi/PHYS-03-p0027/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การลดลงของปริมาณน้ำบริเวณทะเลสาบชาดในทวีปแอฟริกา เมื่อ 40 ปีก่อนเป็นทะเลสาบใหญ่ เป็นอันดับ 6 ของโลก",
+      "english_gloss": "Lake Chad's water shrank; 40 years ago it was the 6th largest lake in the world (and now only 1/20 of original size).",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "outdated"
+      ],
+      "ocr_note": "Printed space between 'ใหญ่' and 'เป็นอันดับ' is a line break; 1/20 clause not re-read on crop.",
+      "finding": "Lake Chad did shrink drastically (UNEP: about 90% from the early 1960s; open water 25,000 km2 in 1960). But the shrinkage is attributed to climate variability plus water withdrawals, not warming alone, and the lake is now described as no longer shrinking, with partial recovery after rainfall rose. The '6th largest in the world' ranking was not confirmed.",
+      "suggested_thai": "ทะเลสาบชาดลดขนาดลงอย่างมากตั้งแต่ทศวรรษ 1960 (ราวร้อยละ 90) จากความแปรปรวนของฝนและการใช้น้ำ และปัจจุบันขนาดค่อนข้างคงที่",
+      "uncertainty": "World ranking unverified; Wikipedia is a secondary source.",
+      "evidence": [
+        {
+          "title": "Lake Chad (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Lake_Chad",
+          "locator": "Shrinkage and recent stabilization: UNEP 90% decline; no longer shrinking",
+          "support": "Shrinkage 90-95% but partial recovery."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0028-c01",
+      "subject": "Oceanography",
+      "page_id": "PHYS-03-p0028",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 28,
+      "printed_page": "162",
+      "locator": "section 5.4.3 ข 2)",
+      "scan_path": "batch/300dpi/PHYS-03-p0028/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ผลกระทบที่โลกมีอุณหภูมิสูงขึ้นจะทำลายรูปแบบการไหลของกระแสน้ำในสายพานดังกล่าวซึ่งจะมีผลต่อสภาพอากาศของยุโรปตะวันตกและยุโรปเหนือให้เย็นลง เพราะการอ่อนกำลังของกระแสน้ำอุ่นกัลฟ์สตรีมที่ไหลมาจากเขตร้อน",
+      "english_gloss": "Global warming will disrupt the conveyor-belt flow, cooling the climate of western and northern Europe through a weaker Gulf Stream.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "IPCC AR6 (as summarized on Wikipedia) says the AMOC is very likely to weaken over the 21st century but an abrupt collapse is not expected before 2100. A weaker AMOC would cool the North Atlantic relative to otherwise, but Europe is still projected to warm overall. 'Will destroy' and 'will cool Europe' overstate this, and the Gulf Stream (wind-driven) is not the same as the AMOC.",
+      "suggested_thai": "การอุ่นขึ้นของโลกคาดว่าจะทำให้การหมุนเวียนของสายพานมหาสมุทรแอตแลนติก (AMOC) อ่อนกำลังลงในศตวรรษนี้ ซึ่งอาจลดการอุ่นขึ้นของยุโรปเหนือ/ตะวันตกบางส่วน แต่ยุโรปโดยรวมยังคงอุ่นขึ้น",
+      "uncertainty": "Based on a Wikipedia summary of AR6 (IPCC 403); the statement that Europe still warms overall comes from general knowledge not an opened source, so held with uncertainty.",
+      "evidence": [
+        {
+          "title": "Atlantic meridional overturning circulation (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Atlantic_meridional_overturning_circulation",
+          "locator": "AR6 statement: very likely to weaken in 21st century; no abrupt collapse before 2100",
+          "support": "Weakening expected but not collapse."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0029-c01",
+      "subject": "Climatology",
+      "page_id": "PHYS-03-p0029",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 29,
+      "printed_page": "163",
+      "locator": "section 5.4.3 ข 3)",
+      "scan_path": "batch/300dpi/PHYS-03-p0029/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ปรากฏการณ์เช่นนี้เกิดทุก 7-14 ปี ซึ่งเป็นผลจากการอ่อนกำลังลงของลมค้าตะวันออกเฉียงใต้ในมหาสมุทรแปซิฟิกเขตร้อน",
+      "english_gloss": "El Nino recurs every 7-14 years, resulting from weakening of the southeast trade winds in the tropical Pacific.",
+      "verdict": "correct",
+      "issue_types": [
+        "incorrect"
+      ],
+      "ocr_note": "OCR shows '7-14'; scan shows '7-14' with en dash.",
+      "finding": "NOAA states El Nino and La Nina occur every two to seven years on average, irregularly. The printed 7-14 years is not supported.",
+      "suggested_thai": "ปรากฏการณ์เช่นนี้เกิดทุก 2-7 ปี โดยเฉลี่ย และไม่สม่ำเสมอ",
+      "uncertainty": "",
+      "evidence": [
+        {
+          "title": "What are El Nino and La Nina? (NOAA National Ocean Service)",
+          "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
+          "locator": "Main text: every two to seven years, on average",
+          "support": "Confirms 2-7 year recurrence."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0044-c01",
+      "subject": "Biogeography",
+      "page_id": "PHYS-03-p0044",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 44,
+      "printed_page": "178",
+      "locator": "section 2.1.2",
+      "scan_path": "batch/300dpi/PHYS-03-p0044/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทุ่งหญ้าเขตอบอุ่น เป็นบริเวณที่มีทุ่งหญ้าปกคลุมทั่วไปในเขตละติจูด 10-30 องศาเหนือใต้",
+      "english_gloss": "Temperate grassland covers areas between 10-30 degrees N/S latitude.",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Temperate grasslands (prairies, pampas, steppes) are mid-latitude biomes; 10-30 degrees is largely the tropical and subtropical belt, where savanna and desert dominate. The printed range seems too low, but no source opened gave an explicit latitude range, so this is held with uncertainty.",
+      "suggested_thai": "ทุ่งหญ้าเขตอบอุ่นพบในเขตละติจูดกลาง (ราว 30-60 องศาเหนือและใต้)",
+      "uncertainty": "Wikipedia gives only 'mid-latitude'; the 30-60 degree range is general knowledge not from an opened source.",
+      "evidence": [
+        {
+          "title": "Grassland (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Grassland",
+          "locator": "Temperate grasslands described as mid-latitude grasslands (prairies, Pampas, steppes)",
+          "support": "Mid-latitude, not 10-30 degrees."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0046-c01",
+      "subject": "Biogeography",
+      "page_id": "PHYS-03-p0046",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 46,
+      "printed_page": "180",
+      "locator": "section 2.1.5",
+      "scan_path": "batch/300dpi/PHYS-03-p0046/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทุ่งหญ้าเขตร้อน เป็นเขตอบอุ่นที่มีฝนตก 700-1500 มิลลิเมตรต่อปี อุณหภูมิเฉลี่ย 20°-30°C",
+      "english_gloss": "Tropical grassland (savanna) is described as a temperate zone with 700-1500 mm of rain and mean temperature 20-30 C.",
+      "verdict": "correct",
+      "issue_types": [
+        "incorrect"
+      ],
+      "ocr_note": "",
+      "finding": "A tropical savanna is a tropical or subtropical biome with a warm to hot climate, so 'เขตอบอุ่น' (temperate) contradicts the heading and the stated 20-30 C. The rainfall range also differs from the 500-1,270 mm/yr given in a standard summary.",
+      "suggested_thai": "ทุ่งหญ้าเขตร้อน เป็นเขตร้อนที่มีฝนตกประมาณ 500-1,300 มิลลิเมตรต่อปี อุณหภูมิเฉลี่ย 20-30°C",
+      "uncertainty": "Rainfall range varies by source; the main correction is temperate versus tropical.",
+      "evidence": [
+        {
+          "title": "Savanna (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Savanna",
+          "locator": "Climate section: warm to hot climates; annual rainfall 500-1,270 mm",
+          "support": "Tropical savanna is warm to hot; rainfall 500-1,270 mm."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0047-c01",
+      "subject": "Biogeography",
+      "page_id": "PHYS-03-p0047",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 47,
+      "printed_page": "181",
+      "locator": "section 2.1.8",
+      "scan_path": "batch/300dpi/PHYS-03-p0047/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เขตนี้จะพบเฉพาะบริเวณใกล้ขั้วโลกเหนือเท่านั้น ประมาณเส้นละติจูดที่ 45-69 องศาเหนือ อุณหภูมิเย็นจัดถึง -40°C ปริมาณฝนเฉลี่ย 1000 มิลลิเมตรต่อปี (ตกเป็นหิมะ)",
+      "english_gloss": "Taiga occurs only near the North Pole at about 45-69 N, with temperatures down to -40 C and average rainfall 1,000 mm/yr (falling as snow).",
+      "verdict": "qualify",
+      "issue_types": [
+        "ambiguous",
+        "overstated"
+      ],
+      "ocr_note": "",
+      "finding": "Taiga is generally about 50-70 N with annual precipitation of 200-750 mm (up to 1,000 mm in some areas); 1,000 mm is the upper end rather than the average. Precipitation is not all snow, since summers have rain. It is not 'near the pole'; it lies between tundra and temperate forest.",
+      "suggested_thai": "ไทกาพบในละติจูดสูงของซีกโลกเหนือ ประมาณ 50-70 องศาเหนือ ปริมาณฝนและหิมะรวมเฉลี่ยประมาณ 200-750 มิลลิเมตรต่อปี (บางพื้นที่ถึง 1,000 มิลลิเมตร)",
+      "uncertainty": "Single secondary source.",
+      "evidence": [
+        {
+          "title": "Taiga (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Taiga",
+          "locator": "Geography/climate: 50-70 N; precipitation 200-750 mm (1,000 mm in some areas)",
+          "support": "Range differs from printed average."
+        }
+      ]
+    }
+  ]
+}

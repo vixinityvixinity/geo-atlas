@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TECH-02-p0079-c01",
+    "page_id": "TECH-02-p0079",
+    "source_id": "TEC-V02",
+    "pdf_page": 79,
+    "printed_page": "171",
+    "locator": "Section 4.6.1(ง) vegetation, lines 24-28",
+    "quote": "ตารางสี่เหลี่ยมที่มักจะมีขนาด 50 ตารางเซนติเมตร หรือ 1 ตารางเมตร จะถูกวางลงบนพื้นที่ศึกษา",
+    "statement": "Quadrats are usually 50 square centimetres or 1 square metre, placed on the study area.",
+    "subject": {
+      "id": "G000060",
+      "label": "Fieldwork"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "e985eab8a871c6f7a107ad9ff54f9e57d7c8b4e2085464059221f50af8bbbce7",
+      "record": {
+        "claim_id": "TECH-02-p0079-c01",
+        "subject": "Fieldwork / vegetation sampling",
+        "page_id": "TECH-02-p0079",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 79,
+        "printed_page": "171",
+        "locator": "Section 4.6.1(ง) vegetation, lines 24-28",
+        "scan_path": "batch/300dpi/TECH-02-p0079/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ตารางสี่เหลี่ยมที่มักจะมีขนาด 50 ตารางเซนติเมตร หรือ 1 ตารางเมตร จะถูกวางลงบนพื้นที่ศึกษา",
+        "english_gloss": "Quadrats are usually 50 square centimetres or 1 square metre, placed on the study area.",
+        "verdict": "correct",
+        "issue_types": [
+          "unit_error"
+        ],
+        "ocr_note": "OCR reads quadrat as ฐาลdาลt; the scan prints the misspelling 'gradrat' in the preceding parenthesis (outside the quoted passage).",
+        "finding": "A quadrat of 50 cm2 would be only about 7 cm by 7 cm, which is far too small for vegetation sampling. The common field quadrat is 50 cm x 50 cm (0.25 m2), alongside 1 m x 1 m (1 m2). The printed unit (ตารางเซนติเมตร = cm2) should be a side length of 50 centimetres (50 x 50 เซนติเมตร).",
+        "suggested_thai": "ตารางสี่เหลี่ยมที่มักจะมีขนาด 50 x 50 เซนติเมตร (0.25 ตารางเมตร) หรือ 1 x 1 เมตร (1 ตารางเมตร) จะถูกวางลงบนพื้นที่ศึกษา",
+        "uncertainty": "medium",
+        "evidence": [
+          {
+            "title": "Quadrat (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Quadrat",
+            "locator": "Lead paragraph: quadrats typically occupy an area of 0.25 m2",
+            "support": "Typical quadrat area is 0.25 m2 (= 50 cm x 50 cm), not 50 cm2."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Quadrat sampling is a fieldwork vegetation technique."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "7c3961f2641a94c46d1939ffbca8984400af5e9ecc90f976875fa0c758392ecf",
+        "record": {
+          "claim_id": "TECH-02-p0079-c01",
+          "page_id": "TECH-02-p0079",
+          "source_id": "TEC-V02",
+          "pdf_page": 79,
+          "printed_page": "171",
+          "locator": "Section 4.6.1(ง) vegetation, lines 24-28",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0079/scan.png",
+          "previous_staged_quote": "ตารางสี่เหลี่ยมที่มักจะมีขนาด 50 ตารางเซนติเมตร หรือ 1 ตารางเมตร จะถูกวางลงบนพื้นที่ศึกษา",
+          "scan_excerpt": "ตารางสี่เหลี่ยมที่มักจะมีขนาด 50 ตารางเซนติเมตร หรือ 1 ตารางเมตร จะถูกวางลงบนพื้นที่ศึกษา",
+          "quote_update_required": false,
+          "original_thai": "ตารางสี่เหลี่ยมที่มักจะมีขนาด 50 ตารางเซนติเมตร หรือ 1 ตารางเมตร จะถูกวางลงบนพื้นที่ศึกษา",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Quadrat (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Quadrat",
+              "locator": "Lead paragraph: quadrats typically occupy an area of 0.25 m2",
+              "support": "Typical quadrat area is 0.25 m2 (= 50 cm x 50 cm), not 50 cm2."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000060",
+            "label": "Fieldwork"
+          },
+          "mapping_note": "Quadrat sampling is a fieldwork vegetation technique.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

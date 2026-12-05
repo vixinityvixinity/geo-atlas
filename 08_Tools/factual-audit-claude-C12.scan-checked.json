@@ -1,0 +1,544 @@
+[
+  {
+    "id": "HUM-04-p0002-c01",
+    "page_id": "HUM-04-p0002",
+    "source_id": "HUM-V04",
+    "pdf_page": 2,
+    "printed_page": "260",
+    "locator": "p.260, ecotourism stimuli, item 1",
+    "quote": "การเปลี่ยนแปลงสภาพภูมิอากาศ (climate change) ภาวะอุณหภูมิโลกที่สูงขึ้น 2˚C ทุก 10 ปี นำไปสู่มาตรการต่าง ๆ ที่จะช่วยสร้างความสมดุลให้สภาพอากาศ ลดภาวะโลกร้อน ภาวะเรือนกระจก และการปล่อยพลังงานความร้อน",
+    "statement": "Global temperature rising 2 C every 10 years leads to measures to reduce global warming.",
+    "subject": {
+      "id": "G000052",
+      "label": "Climate change"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "record_sha256": "25ff91efc2fc1664643e6038dfd913a4d64958c33d1d8c528fa0f6889d1a8323",
+      "record": {
+        "claim_id": "HUM-04-p0002-c01",
+        "subject": "Climate change",
+        "page_id": "HUM-04-p0002",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 2,
+        "printed_page": "260",
+        "locator": "p.260, ecotourism stimuli, item 1",
+        "scan_path": "batch/300dpi/HUM-04-p0002/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "การเปลี่ยนแปลงสภาพภูมิอากาศ (climate change) ภาวะอุณหภูมิโลกที่สูงขึ้น 2˚C ทุก 10 ปี นำไปสู่มาตรการต่าง ๆ ที่จะช่วยสร้างความสมดุลให้สภาพอากาศ ลดภาวะโลกร้อน ภาวะเรือนกระจก และการปล่อยพลังงานความร้อน",
+        "english_gloss": "Global temperature rising 2 C every 10 years leads to measures to reduce global warming.",
+        "verdict": "correct",
+        "issue_types": [
+          "numeric_error"
+        ],
+        "ocr_note": "",
+        "finding": "Observed global warming is about 0.2 C per decade (recent estimates about 0.27 C), roughly a tenth of the printed 2 C per decade. 2 C per decade would reach catastrophic levels within decades.",
+        "suggested_thai": "ภาวะอุณหภูมิโลกที่สูงขึ้นประมาณ 0.2°C ทุก 10 ปี",
+        "uncertainty": "Printed 2 may derive from Reiter (2011); not checked. Possible dropped decimal in source.",
+        "evidence": [
+          {
+            "title": "IPCC SR1.5 (search result snippet: warming currently increasing 0.2 C per decade)",
+            "url": "https://www.ipcc.ch/sr15/?p=6284",
+            "locator": "SR1.5 SPM/Chapter 1 statement on current rate 0.2 (+-0.1) C per decade",
+            "support": "Seen in search result snippet; page fetch returned 403"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000052",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Climate change"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "d52ffd149d9bace74a769b066d80b5991ab52ad8e600d4a880dd55281d6bc828",
+        "record": {
+          "claim_id": "HUM-04-p0002-c01",
+          "page_id": "HUM-04-p0002",
+          "source_id": "HUM-V04",
+          "pdf_page": 2,
+          "printed_page": "260",
+          "locator": "p.260, ecotourism stimuli, item 1",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0002/scan.png",
+          "previous_staged_quote": "การเปลี่ยนแปลงสภาพภูมิอากาศ (climate change) ภาวะอุณหภูมิโลกที่สูงขึ้น 2˚C ทุก 10 ปี นำไปสู่มาตรการต่าง ๆ ที่จะช่วยสร้างความสมดุลให้สภาพอากาศ ลดภาวะโลกร้อน ภาวะเรือนกระจก และการปล่อยพลังงานความร้อน",
+          "scan_excerpt": "การเปลี่ยนแปลงสภาพภูมิอากาศ (climate change) ภาวะอุณหภูมิโลกที่สูงขึ้น 2˚C ทุก 10 ปี นำไปสู่มาตรการต่าง ๆ ที่จะช่วยสร้างความสมดุลให้สภาพอากาศ ลดภาวะโลกร้อน ภาวะเรือนกระจก และการปล่อยพลังงานความร้อน",
+          "quote_update_required": false,
+          "original_thai": "การเปลี่ยนแปลงสภาพภูมิอากาศ (climate change) ภาวะอุณหภูมิโลกที่สูงขึ้น 2˚C ทุก 10 ปี นำไปสู่มาตรการต่าง ๆ ที่จะช่วยสร้างความสมดุลให้สภาพอากาศ ลดภาวะโลกร้อน ภาวะเรือนกระจก และการปล่อยพลังงานความร้อน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.957 (paddle).",
+          "reference_date": "2018",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "IPCC SR1.5 (search result snippet: warming currently increasing 0.2 C per decade)",
+              "url": "https://www.ipcc.ch/sr15/?p=6284",
+              "locator": "SR1.5 SPM/Chapter 1 statement on current rate 0.2 (+-0.1) C per decade",
+              "support": "Seen in search result snippet; page fetch returned 403"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000052",
+            "label": "Climate change"
+          },
+          "mapping_note": "Climate change",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-04-p0012-c01",
+    "page_id": "HUM-04-p0012",
+    "source_id": "HUM-V04",
+    "pdf_page": 12,
+    "printed_page": "270",
+    "locator": "p.270, responsible tourism definition",
+    "quote": "คำจำกัดความของ RT ตามคำแถลงการณ์เมืองเคปทาวน์ (Cape Town Declaration) ในการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน ใน ค.ศ. 2002 หมายถึง",
+    "statement": "RT is defined by the Cape Town Declaration at the 2002 World Summit on Sustainable Development.",
+    "subject": {
+      "id": "G000046",
+      "label": "Tourism geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "record_sha256": "d6196b772781f70c5ca116aa85e0efdfbe4acce2de77ff005d0672c4a0a98012",
+      "record": {
+        "claim_id": "HUM-04-p0012-c01",
+        "subject": "Tourism geography",
+        "page_id": "HUM-04-p0012",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 12,
+        "printed_page": "270",
+        "locator": "p.270, responsible tourism definition",
+        "scan_path": "batch/300dpi/HUM-04-p0012/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "คำจำกัดความของ RT ตามคำแถลงการณ์เมืองเคปทาวน์ (Cape Town Declaration) ในการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน ใน ค.ศ. 2002 หมายถึง",
+        "english_gloss": "RT is defined by the Cape Town Declaration at the 2002 World Summit on Sustainable Development.",
+        "verdict": "correct",
+        "issue_types": [
+          "misattribution"
+        ],
+        "ocr_note": "",
+        "finding": "The Cape Town Declaration came from a conference on Responsible Tourism in Destinations held in Cape Town as a side event before the 2002 World Summit on Sustainable Development, which itself was in Johannesburg. The declaration was not adopted at the Summit.",
+        "suggested_thai": "คำแถลงการณ์เมืองเคปทาวน์ ซึ่งเป็นผลจากการประชุมเรื่องการท่องเที่ยวอย่างมีจิตสำนึกที่จัดก่อนการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน (โจฮันเนสเบิร์ก) ใน ค.ศ. 2002",
+        "uncertainty": "Cited source is industry-run; declaration PDF not reachable.",
+        "evidence": [
+          {
+            "title": "WTM Responsible Tourism - history of the show",
+            "url": "https://www.wtm.com/responsible-tourism/en-gb/about/history-of-the-show.html",
+            "locator": "2002 timeline entry: Cape Town conference before the Johannesburg summit",
+            "support": "Opened"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000046",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Tourism geography"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ef49a7dc2644438a66429266327fe66d3ef48276ed899c3f92fc5f8d1f6c4841",
+        "record": {
+          "claim_id": "HUM-04-p0012-c01",
+          "page_id": "HUM-04-p0012",
+          "source_id": "HUM-V04",
+          "pdf_page": 12,
+          "printed_page": "270",
+          "locator": "p.270, responsible tourism definition",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0012/scan.png",
+          "previous_staged_quote": "คำจำกัดความของ RT ตามคำแถลงการณ์เมืองเคปทาวน์ (Cape Town Declaration) ในการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน ใน ค.ศ. 2002 หมายถึง",
+          "scan_excerpt": "คำจำกัดความของ RT ตามคำแถลงการณ์เมืองเคปทาวน์ (Cape Town Declaration) ในการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน ใน ค.ศ. 2002 หมายถึง",
+          "quote_update_required": false,
+          "original_thai": "คำจำกัดความของ RT ตามคำแถลงการณ์เมืองเคปทาวน์ (Cape Town Declaration) ในการประชุมสุดยอดโลกด้านการพัฒนาอย่างยั่งยืน ใน ค.ศ. 2002 หมายถึง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2002",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "WTM Responsible Tourism - history of the show",
+              "url": "https://www.wtm.com/responsible-tourism/en-gb/about/history-of-the-show.html",
+              "locator": "2002 timeline entry: Cape Town conference before the Johannesburg summit",
+              "support": "Opened"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000046",
+            "label": "Tourism geography"
+          },
+          "mapping_note": "Tourism geography",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-04-p0024-c01",
+    "page_id": "HUM-04-p0024",
+    "source_id": "HUM-V04",
+    "pdf_page": 24,
+    "printed_page": "282",
+    "locator": "p.282, 1.1.3 third agricultural revolution",
+    "quote": "การปฏิวัติการเกษตรครั้งที่ 3 เกิดขึ้นในช่วงปลายคริสต์ศตวรรษที่ 20 (เริ่มในช่วงทศวรรษ 1940 และขยายตัวในช่วงทศวรรษ 1960)",
+    "statement": "Third agricultural revolution occurred in the late 20th century (beginning in the 1940s, expanding in the 1960s).",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "record_sha256": "fdb1e50516938bce173e2545ac6c2a5db093ba4d64d6311754abeff95a8e0c5c",
+      "record": {
+        "claim_id": "HUM-04-p0024-c01",
+        "subject": "Agricultural geography",
+        "page_id": "HUM-04-p0024",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 24,
+        "printed_page": "282",
+        "locator": "p.282, 1.1.3 third agricultural revolution",
+        "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "การปฏิวัติการเกษตรครั้งที่ 3 เกิดขึ้นในช่วงปลายคริสต์ศตวรรษที่ 20 (เริ่มในช่วงทศวรรษ 1940 และขยายตัวในช่วงทศวรรษ 1960)",
+        "english_gloss": "Third agricultural revolution occurred in the late 20th century (beginning in the 1940s, expanding in the 1960s).",
+        "verdict": "qualify",
+        "issue_types": [
+          "internal_inconsistency"
+        ],
+        "ocr_note": "Scan crop used; OCR dropped the sentence.",
+        "finding": "The 1940s-1960s Green Revolution is mid-20th century, not late 20th century; the printed dates and the phrase conflict.",
+        "suggested_thai": "เกิดขึ้นในช่วงกลางคริสต์ศตวรรษที่ 20",
+        "uncertainty": "Some authors place a later biotechnology 'third revolution' in the 1990s; the book ties it to the Green Revolution.",
+        "evidence": [
+          {
+            "title": "USDA ARS timeline: Green Revolution",
+            "url": "https://www.ars.usda.gov/oc/timeline/green",
+            "locator": "Green Revolution timeline entry (seen in search results)",
+            "support": "Seen in search result; not opened"
+          },
+          {
+            "title": "Norman Borlaug (Britannica)",
+            "url": "https://www.britannica.com/biography/Norman-Borlaug",
+            "locator": "Mexican wheat work from 1940s; dwarf wheat to India and Pakistan mid-1960s",
+            "support": "Seen in search result"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000045",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000040",
+          "score": 0.9
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Agricultural geography"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "07240f8b6f036edad8b4c0385c21c8bf7e595a521e5101128d4f69a055ed683d",
+        "record": {
+          "claim_id": "HUM-04-p0024-c01",
+          "page_id": "HUM-04-p0024",
+          "source_id": "HUM-V04",
+          "pdf_page": 24,
+          "printed_page": "282",
+          "locator": "p.282, 1.1.3 third agricultural revolution",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+          "previous_staged_quote": "การปฏิวัติการเกษตรครั้งที่ 3 เกิดขึ้นในช่วงปลายคริสต์ศตวรรษที่ 20 (เริ่มในช่วงทศวรรษ 1940 และขยายตัวในช่วงทศวรรษ 1960)",
+          "scan_excerpt": "การปฏิวัติการเกษตรครั้งที่ 3 เกิดขึ้นในช่วงปลายคริสต์ศตวรรษที่ 20 (เริ่มในช่วงทศวรรษ 1940 และขยายตัวในช่วงทศวรรษ 1960)",
+          "quote_update_required": false,
+          "original_thai": "การปฏิวัติการเกษตรครั้งที่ 3 เกิดขึ้นในช่วงปลายคริสต์ศตวรรษที่ 20 (เริ่มในช่วงทศวรรษ 1940 และขยายตัวในช่วงทศวรรษ 1960)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "USDA ARS timeline: Green Revolution",
+              "url": "https://www.ars.usda.gov/oc/timeline/green",
+              "locator": "Green Revolution timeline entry (seen in search results)",
+              "support": "Seen in search result; not opened"
+            },
+            {
+              "title": "Norman Borlaug (Britannica)",
+              "url": "https://www.britannica.com/biography/Norman-Borlaug",
+              "locator": "Mexican wheat work from 1940s; dwarf wheat to India and Pakistan mid-1960s",
+              "support": "Seen in search result"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": "Agricultural geography",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-04-p0024-c02",
+    "page_id": "HUM-04-p0024",
+    "source_id": "HUM-V04",
+    "pdf_page": 24,
+    "printed_page": "282",
+    "locator": "p.282, 1.1.3",
+    "quote": "บางครั้งจึงเรียกการปฏิวัติการเกษตรครั้งที่ 3 นี้ว่า “การปฏิวัติเขียว (Green Revolution)” ซึ่งใช้เทคโนโลยีชีวภาพ (biotechnology) และพันธุวิศวกรรม (genetic engineering) เพื่อปรับปรุงลูกผสมของพืชและสัตว์ให้สามารถเจริญเติบโตได้ในสภาพแวดล้อมที่ไม่เหมือนพื้นเพเดิมตามธรรมชาติ",
+    "statement": "The Green Revolution used biotechnology and genetic engineering to improve hybrids of plants and animals.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "record_sha256": "344953a9a7df5293dceffccd64508c564ea2a1800f02e063f5b8fc80107586fc",
+      "record": {
+        "claim_id": "HUM-04-p0024-c02",
+        "subject": "Agricultural geography",
+        "page_id": "HUM-04-p0024",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 24,
+        "printed_page": "282",
+        "locator": "p.282, 1.1.3",
+        "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "บางครั้งจึงเรียกการปฏิวัติการเกษตรครั้งที่ 3 นี้ว่า “การปฏิวัติเขียว (Green Revolution)” ซึ่งใช้เทคโนโลยีชีวภาพ (biotechnology) และพันธุวิศวกรรม (genetic engineering) เพื่อปรับปรุงลูกผสมของพืชและสัตว์ให้สามารถเจริญเติบโตได้ในสภาพแวดล้อมที่ไม่เหมือนพื้นเพเดิมตามธรรมชาติ",
+        "english_gloss": "The Green Revolution used biotechnology and genetic engineering to improve hybrids of plants and animals.",
+        "verdict": "correct",
+        "issue_types": [
+          "oversimplified"
+        ],
+        "ocr_note": "",
+        "finding": "The Green Revolution's high-yield varieties came mainly from conventional crossing and selection (for example semi-dwarf wheat), together with fertilizer and irrigation; genetic engineering came later. It also concerned crops, not animals.",
+        "suggested_thai": "ซึ่งใช้การปรับปรุงพันธุ์พืชแบบดั้งเดิม (การผสมพันธุ์และคัดเลือก) เพื่อสร้างพันธุ์ผลผลิตสูง",
+        "uncertainty": "Search sources do not state explicitly that no genetic engineering was used; they describe crossing and selection.",
+        "evidence": [
+          {
+            "title": "USDA ARS timeline: Green Revolution",
+            "url": "https://www.ars.usda.gov/oc/timeline/green",
+            "locator": "crossing of germplasm with Mexican wheats by Borlaug",
+            "support": "Seen in search result"
+          },
+          {
+            "title": "Norman Borlaug (Britannica)",
+            "url": "https://www.britannica.com/biography/Norman-Borlaug",
+            "locator": "semi-dwarf high-yield wheat developed by crossing",
+            "support": "Seen in search result"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000045",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000040",
+          "score": 0.9
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Agricultural geography"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "07240f8b6f036edad8b4c0385c21c8bf7e595a521e5101128d4f69a055ed683d",
+        "record": {
+          "claim_id": "HUM-04-p0024-c02",
+          "page_id": "HUM-04-p0024",
+          "source_id": "HUM-V04",
+          "pdf_page": 24,
+          "printed_page": "282",
+          "locator": "p.282, 1.1.3",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+          "previous_staged_quote": "บางครั้งจึงเรียกการปฏิวัติการเกษตรครั้งที่ 3 นี้ว่า “การปฏิวัติเขียว (Green Revolution)” ซึ่งใช้เทคโนโลยีชีวภาพ (biotechnology) และพันธุวิศวกรรม (genetic engineering) เพื่อปรับปรุงลูกผสมของพืชและสัตว์ให้สามารถเจริญเติบโตได้ในสภาพแวดล้อมที่ไม่เหมือนพื้นเพเดิมตามธรรมชาติ",
+          "scan_excerpt": "บางครั้งจึงเรียกการปฏิวัติการเกษตรครั้งที่ 3 นี้ว่า “การปฏิวัติเขียว (Green Revolution)” ซึ่งใช้เทคโนโลยีชีวภาพ (biotechnology) และพันธุวิศวกรรม (genetic engineering) เพื่อปรับปรุงลูกผสมของพืชและสัตว์ให้สามารถเจริญเติบโตได้ในสภาพแวดล้อมที่ไม่เหมือนพื้นเพเดิมตามธรรมชาติ",
+          "quote_update_required": false,
+          "original_thai": "บางครั้งจึงเรียกการปฏิวัติการเกษตรครั้งที่ 3 นี้ว่า “การปฏิวัติเขียว (Green Revolution)” ซึ่งใช้เทคโนโลยีชีวภาพ (biotechnology) และพันธุวิศวกรรม (genetic engineering) เพื่อปรับปรุงลูกผสมของพืชและสัตว์ให้สามารถเจริญเติบโตได้ในสภาพแวดล้อมที่ไม่เหมือนพื้นเพเดิมตามธรรมชาติ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.884 (tesseract).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "USDA ARS timeline: Green Revolution",
+              "url": "https://www.ars.usda.gov/oc/timeline/green",
+              "locator": "crossing of germplasm with Mexican wheats by Borlaug",
+              "support": "Seen in search result"
+            },
+            {
+              "title": "Norman Borlaug (Britannica)",
+              "url": "https://www.britannica.com/biography/Norman-Borlaug",
+              "locator": "semi-dwarf high-yield wheat developed by crossing",
+              "support": "Seen in search result"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": "Agricultural geography",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-04-p0024-c03",
+    "page_id": "HUM-04-p0024",
+    "source_id": "HUM-V04",
+    "pdf_page": 24,
+    "printed_page": "282",
+    "locator": "p.282, Fig 7.4 caption",
+    "quote": "ภาพที่ 7.4 การปฏิวัติการเกษตรครั้งที่ 2 มีพัฒนาการหลายด้าน เช่น (A) การประดิษฐ์เครื่องขุดหลุมหยอดเมล็ดพืชของเจโทร ทัลล์ (Jetro Tull’s seed drill) ในอังกฤษ และ (B) การใช้แรงงานสัตว์ทำการเกษตรในสหรัฐอเมริกา",
+    "statement": "Figure 7.4: Jetro Tull's seed drill in England and animal labour in the USA.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "record_sha256": "6e02d4b02a84784af1216d990d18e8b81f3ceacb6888d64776df3c87774cdbd9",
+      "record": {
+        "claim_id": "HUM-04-p0024-c03",
+        "subject": "Agricultural geography",
+        "page_id": "HUM-04-p0024",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 24,
+        "printed_page": "282",
+        "locator": "p.282, Fig 7.4 caption",
+        "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภาพที่ 7.4 การปฏิวัติการเกษตรครั้งที่ 2 มีพัฒนาการหลายด้าน เช่น (A) การประดิษฐ์เครื่องขุดหลุมหยอดเมล็ดพืชของเจโทร ทัลล์ (Jetro Tull’s seed drill) ในอังกฤษ และ (B) การใช้แรงงานสัตว์ทำการเกษตรในสหรัฐอเมริกา",
+        "english_gloss": "Figure 7.4: Jetro Tull's seed drill in England and animal labour in the USA.",
+        "verdict": "correct",
+        "issue_types": [
+          "spelling_of_name"
+        ],
+        "ocr_note": "",
+        "finding": "The inventor's name is Jethro Tull (seed drill about 1701).",
+        "suggested_thai": "เจโทร -> เจทโร ทัลล์ (Jethro Tull’s seed drill)",
+        "uncertainty": "",
+        "evidence": [
+          {
+            "title": "Science Museum Group collection record (reused from prior finding)",
+            "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077",
+            "locator": "object record co39077",
+            "support": "Reused from 2026-12-02 register"
+          }
+        ],
+        "reused_from": "HUM-04-p0023-c01"
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000045",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000040",
+          "score": 0.9
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Agricultural geography"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "07240f8b6f036edad8b4c0385c21c8bf7e595a521e5101128d4f69a055ed683d",
+        "record": {
+          "claim_id": "HUM-04-p0024-c03",
+          "page_id": "HUM-04-p0024",
+          "source_id": "HUM-V04",
+          "pdf_page": 24,
+          "printed_page": "282",
+          "locator": "p.282, Fig 7.4 caption",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-04-p0024/scan.png",
+          "previous_staged_quote": "ภาพที่ 7.4 การปฏิวัติการเกษตรครั้งที่ 2 มีพัฒนาการหลายด้าน เช่น (A) การประดิษฐ์เครื่องขุดหลุมหยอดเมล็ดพืชของเจโทร ทัลล์ (Jetro Tull’s seed drill) ในอังกฤษ และ (B) การใช้แรงงานสัตว์ทำการเกษตรในสหรัฐอเมริกา",
+          "scan_excerpt": "ภาพที่ 7.4 การปฏิวัติการเกษตรครั้งที่ 2 มีพัฒนาการหลายด้าน เช่น (A) การประดิษฐ์เครื่องขุดหลุมหยอดเมล็ดพืชของเจโทร ทัลล์ (Jetro Tull’s seed drill) ในอังกฤษ และ (B) การใช้แรงงานสัตว์ทำการเกษตรในสหรัฐอเมริกา",
+          "quote_update_required": false,
+          "original_thai": "ภาพที่ 7.4 การปฏิวัติการเกษตรครั้งที่ 2 มีพัฒนาการหลายด้าน เช่น (A) การประดิษฐ์เครื่องขุดหลุมหยอดเมล็ดพืชของเจโทร ทัลล์ (Jetro Tull’s seed drill) ในอังกฤษ และ (B) การใช้แรงงานสัตว์ทำการเกษตรในสหรัฐอเมริกา",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.936 (paddle).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Science Museum Group collection record (reused from prior finding)",
+              "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077",
+              "locator": "object record co39077",
+              "support": "Reused from 2026-12-02 register"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": "Agricultural geography",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

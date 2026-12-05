@@ -1,0 +1,73 @@
+[
+  {
+    "claim_id": "PHYS-03-p0048-c01",
+    "claim_sha256": "efe17186e5be830c8f2921480ff17dbf1f12e07f6d56c508f5eab9239e2d374c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Arctic tundra winter mean is about -28 C (lows to -50 C) while summer daytime highs reach about 12 C, so a single mean range of -5 to -40 C describes winter only; precipitation of about 150-250 mm/yr agrees with the book.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Tundra",
+        "locator": "Arctic tundra: climate paragraph (winter -28 C, summer highs 12 C, 150-250 mm precipitation)",
+        "title": "Tundra - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Arctic tundra winter mean is about -28 C (lows to -50 C) while summer daytime highs reach about 12 C, so a single mean range of -5 to -40 C describes winter only; precipitation of about 150-250 mm/yr agrees with the book. Uncertainty: Source is a general encyclopedia; values vary by site. Reference date: 2026-12. Qualification: Applies to Arctic tundra; alpine tundra differs. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0054-c01",
+    "claim_sha256": "12b92cb3e276ce43bde98f9018c6767e4257cf72f36d23ee0206fc9233347ef2",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: screened_ok. Finding: Dry-air CO2 is about 0.041-0.042 percent by volume (about 412-424 ppm), consistent with about 0.04 percent. Uncertainty: Approximate; value rises about 2.5 ppm per year. Reference date: 2024."
+  },
+  {
+    "claim_id": "PHYS-03-p0056-c01",
+    "claim_sha256": "b35f896315072cf60205d9abf092d2599ae0f0f442d88feb3ab58c841119da04",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Phosphorus enters ecosystems mainly through weathering of phosphate rocks (e.g. apatite), aided by tectonic uplift; earthquakes and eruptions are not cited as the main source. It is abundant in rock but scarce in biologically available form.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Phosphorus_cycle",
+        "locator": "Weathering and tectonic uplift paragraphs; availability restricted by weathering rate",
+        "title": "Phosphorus cycle - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, causal. Finding: Phosphorus enters ecosystems mainly through weathering of phosphate rocks (e.g. apatite), aided by tectonic uplift; earthquakes and eruptions are not cited as the main source. It is abundant in rock but scarce in biologically available form. Uncertainty: Source is a general reference; volcanic ash can contribute locally. Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0059-c01",
+    "claim_sha256": "f880a8a4fdb5900529436499a6a2ba64c367bba2393267146d304ad40a9452c4",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Hail forms in cumulonimbus clouds with strong updrafts, where supercooled droplets freeze onto nuclei and the stones are cycled up and down, growing in layers; raindrops freezing as they fall through a cold layer give ice pellets (sleet), not hail.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hail",
+        "locator": "Formation section (updrafts, supercooled droplets, layering); comparison with ice pellets",
+        "title": "Hail - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, causal. Finding: Hail forms in cumulonimbus clouds with strong updrafts, where supercooled droplets freeze onto nuclei and the stones are cycled up and down, growing in layers; raindrops freezing as they fall through a cold layer give ice pellets (sleet), not hail. Uncertainty: none stated Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0061-c01",
+    "claim_sha256": "b4111d9bdd025c7579e38873bc025a39c1df164a3c4c8fb4cd432245612fa920",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Atmospheric nitrogen gas is diatomic N2, not NO2 (nitrogen dioxide, a pollutant). Percentages 78.09/20.94 agree with standard dry-air values (78.084/20.946).",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+        "locator": "Composition table: nitrogen N2 78.084%, oxygen 20.946%",
+        "title": "Atmosphere of Earth - Wikipedia"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: formula_error. Finding: Atmospheric nitrogen gas is diatomic N2, not NO2 (nitrogen dioxide, a pollutant). Percentages 78.09/20.94 agree with standard dry-air values (78.084/20.946). Uncertainty: none stated Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  }
+]

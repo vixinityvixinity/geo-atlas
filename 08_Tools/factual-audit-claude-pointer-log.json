@@ -1,0 +1,19 @@
+﻿{
+    "purpose":  "Re-point CURRENT.json to the snapshot pinned by 08_Tools/content-integration-audit-handoff-2026-12-05.json for the Content Integration run (19:00 Bangkok, 12:00 UTC, 2026-12-05)",
+    "timestamp":  "2026-12-05T07:16:53Z",
+    "prior_pointer":  {
+                          "version":  "v1-2e8b407a04dfa7638980caef4ccf866a13fa6aac9f94e8370f89643450b95182",
+                          "file_sha256":  "c36f37145212f9e97c5af155b710a12d3f23502936b44dc951f03b84e183268c"
+                      },
+    "new_pointer":  {
+                        "version":  "v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+                        "file_sha256":  "ecfc37c6be1638d35c12cccd52ee2d8815a6a82bfcb29f9937b813d4e13ccc38"
+                    },
+    "manifest_pinned_pointer_sha256":  "ecfc37c6be1638d35c12cccd52ee2d8815a6a82bfcb29f9937b813d4e13ccc38",
+    "pointer_matches_manifest":  true,
+    "pinned_snapshot_check":  "all 33 pinned snapshot/manifest file hashes match locally (CURRENT.json was the only mismatch before re-pointing)",
+    "command_used":  "02_OCR/work/python/python.exe -B -X utf8 08_Tools/atlas_ingest.py --snapshot-dir 08_Tools/atlas-snapshots --select-version v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+    "return_to_latest_audit_snapshot":  "02_OCR/work/python/python.exe -B -X utf8 08_Tools/atlas_ingest.py --snapshot-dir 08_Tools/atlas-snapshots --select-version v1-2e8b407a04dfa7638980caef4ccf866a13fa6aac9f94e8370f89643450b95182",
+    "policy":  "Until the Content Integration run is confirmed finished on issue 3, new Phase C batches are delivered as inactive immutable snapshots chained with --parent; see factual-audit-claude-snapshot-index.json for the newest version and its activation command.",
+    "snapshots_deleted":  0
+}

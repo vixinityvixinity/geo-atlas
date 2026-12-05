@@ -1,0 +1,277 @@
+{
+  "title": "Claude Fact Audit register, batch C13",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C13",
+    "reader_output_sha256": "d02a25aec3e3ab3675bfc6dbf80577d1ca6613b3e270b7183227ab2d00d4e848",
+    "pages": [
+      "HUM-04-p0025",
+      "HUM-04-p0026",
+      "HUM-04-p0027",
+      "HUM-04-p0028",
+      "HUM-04-p0029",
+      "HUM-04-p0030",
+      "HUM-04-p0031",
+      "HUM-04-p0033",
+      "HUM-04-p0034",
+      "HUM-04-p0035",
+      "HUM-04-p0036",
+      "HUM-04-p0037",
+      "HUM-04-p0038",
+      "HUM-04-p0043",
+      "HUM-04-p0046",
+      "HUM-04-p0047",
+      "HUM-04-p0048",
+      "HUM-04-p0049",
+      "HUM-04-p0050",
+      "HUM-04-p0051"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-04-p0027-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0027",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 27,
+      "printed_page": "285",
+      "locator": "1.2.2 political factors paragraph",
+      "scan_path": "batch/300dpi/HUM-04-p0027/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หรือเกษตรกรในกลุ่มสหภาพยุโรปจะได้รับเงินชดเชยจากรัฐบาลของตนในการไม่ปลูกพืชที่มีผลผลิตเกินความต้องการของตลาดเพื่อลดปัญหาผลผลิตล้นตลาด",
+      "english_gloss": "EU farmers receive compensation from their governments for not growing crops that exceed market demand.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated",
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "The EU's compulsory set-aside scheme, which paid farmers to leave land fallow, was abolished in November 2008 through the CAP Health Check, and payments were not made by national governments alone but by the EU. Present-tense wording describes a superseded policy.",
+      "suggested_thai": "ในอดีตเกษตรกรในสหภาพยุโรปเคยได้รับเงินอุดหนุนให้กันที่ดินส่วนหนึ่งไว้ไม่เพาะปลูก (set-aside) เพื่อลดผลผลิตล้นตลาด แต่นโยบายนี้ถูกยกเลิกใน ค.ศ. 2008",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Set-aside (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Set-aside",
+          "locator": "EU section: EC agreed in November 2008 to abolish set-aside through the CAP Health Check",
+          "support": "Compulsory set-aside abolished 2008."
+        },
+        {
+          "title": "Set-aside to go for good, says EU (Farmers Weekly)",
+          "url": "https://www.fwi.co.uk/news/environment/set-aside-to-go-for-good-says-eu",
+          "locator": "article headline and text",
+          "support": "Seen in search results; consistent with abolition."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0029-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0029",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 29,
+      "printed_page": "287",
+      "locator": "nomadic herding paragraph, page lower section",
+      "scan_path": "batch/300dpi/HUM-04-p0029/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "คิดเป็นพื้นที่ประมาณ 1 ใน 3 ของโลก",
+      "english_gloss": "[Nomadic herding areas] amount to about one third of the world.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "possibly_overstated"
+      ],
+      "ocr_note": "",
+      "finding": "The 'one third of the world' is not stated with a base (land area?). Standard textbook figures put nomadic pastoralists' range at about 20% of Earth's land area, and Fig 7.12 on the next page shades well under one third of the land. The basis should be stated or the figure checked.",
+      "suggested_thai": "ครอบคลุมพื้นที่ประมาณ 1 ใน 5 ของพื้นที่แผ่นดินโลก (ตามที่ตำราภูมิศาสตร์ทั่วไปรายงาน)",
+      "uncertainty": "medium: estimates vary with definition (about 20% for nomadism, 25% or more for extensive pastoralism)",
+      "evidence": [
+        {
+          "title": "13.2.02: Pastoralism (LibreTexts, Cultural Geography)",
+          "url": "https://socialsci.libretexts.org/Courses/Coalinga_College/Cultural_Geography__(C-ID_GEOG_120)/13:_Agricultural_Geography_Natural_Resources_and_Sustainable_Development/13.02:_Agricultural_Geography/13.2.02:_Pastoralism",
+          "locator": "nomadic pastoralists occupy about 20 percent of Earth's land area (as shown in search result snippet)",
+          "support": "About 20% for nomadic pastoralism."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0031-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0031",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 31,
+      "printed_page": "289",
+      "locator": "Fig 7.14 caption",
+      "scan_path": "batch/300dpi/HUM-04-p0031/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การเพาะปลูกข้าวเจ้าในพื้นที่ภาคกลางของประเทศไทยเป็นการเกษตรเพื่อยังชีพแบบเข้ม",
+      "english_gloss": "Rice cultivation in central Thailand is intensive subsistence agriculture.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "misleading"
+      ],
+      "ocr_note": "",
+      "finding": "Central Thailand is the country's irrigated, export-oriented rice region; Thailand has been among the world's largest rice exporters, and central-plain farms sell most of their crop. Labour-intensive wet-rice farming is intensive, but the caption labelling it 'subsistence' misleads; the book's own text calls this type semi-subsistence, semi-commercial.",
+      "suggested_thai": "การเพาะปลูกข้าวเจ้าในพื้นที่ภาคกลางของประเทศไทย เป็นการเกษตรแบบเข้มที่ผลิตเพื่อบริโภคและจำหน่าย (กึ่งยังชีพกึ่งการค้า)",
+      "uncertainty": "medium: photo shows transplanting, not farm marketing data",
+      "evidence": [
+        {
+          "title": "FAO: Rice in Thailand (ag089e05), Central Plains",
+          "url": "https://www.fao.org/4/ag089e/AG089E05.htm",
+          "locator": "Central Plains region has largest irrigated area, suited to specialization in rice",
+          "support": "Central Plains is commercially specialised rice region (search-result snippet)."
+        },
+        {
+          "title": "Springer chapter on Thai rice economy",
+          "url": "https://link.springer.com/doi/10.1007/978-1-349-12309-4_21",
+          "locator": "Thailand largest rice exporter; Central Plain farmers affluent",
+          "support": "Export orientation (search-result snippet)."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0035-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0035",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 35,
+      "printed_page": "293",
+      "locator": "plantation crop examples",
+      "scan_path": "batch/300dpi/HUM-04-p0035/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อ้อยในรัฐฮาวายของสหรัฐอเมริกา ประเทศคิวบาและเกาะอื่น ๆ ในทะเลแคริบเบียน ประเทศบราซิล เม็กซิโก อินเดีย และฟิลิปปินส์",
+      "english_gloss": "Sugarcane in Hawaii, Cuba and other Caribbean islands, Brazil, Mexico, India and the Philippines.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "",
+      "finding": "Hawaii's last sugar plantation (HC&S, Maui) ended sugar farming in December 2016, so Hawaii is no longer a sugarcane plantation area.",
+      "suggested_thai": "อ้อยในอดีตเคยปลูกมากในรัฐฮาวาย (ยุติการปลูกเชิงพาณิชย์ใน ค.ศ. 2016) ประเทศคิวบาและเกาะอื่น ๆ ในทะเลแคริบเบียน ...",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "The final days of Hawaiian sugar (NPR)",
+          "url": "https://www.npr.org/sections/thesalt/2016/12/17/505861855/the-final-days-of-hawaiian-sugar",
+          "locator": "article 17 Dec 2016",
+          "support": "Final sugar harvest on Maui, last in Hawaii (search-result summary)."
+        },
+        {
+          "title": "Hawaii's last sugar plantation finishes its final harvest (NBC News)",
+          "url": "https://www.nbcnews.com/news/asian-america/hawaii-s-last-sugar-plantation-finishes-its-final-harvest-n695396",
+          "locator": "headline",
+          "support": "Final harvest completed."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0035-c02",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0035",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 35,
+      "printed_page": "293",
+      "locator": "plantation crop examples",
+      "scan_path": "batch/300dpi/HUM-04-p0035/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โกโก้ในประเทศกินีและประเทศไนจีเรีย",
+      "english_gloss": "Cocoa in Guinea and Nigeria.",
+      "verdict": "qualify",
+      "issue_types": [
+        "incomplete_example"
+      ],
+      "ocr_note": "",
+      "finding": "The leading cocoa producers are Côte d'Ivoire and Ghana (more than half of world output together), then Indonesia, with Nigeria and Cameroon mid-level; Guinea is not a major producer. The examples omit the main producers.",
+      "suggested_thai": "โกโก้ในประเทศโกตดิวัวร์ กานา และไนจีเรีย",
+      "uncertainty": "medium: 'Guinea' may refer to the Gulf of Guinea coast",
+      "evidence": [
+        {
+          "title": "Top cocoa producing countries (WorldAtlas)",
+          "url": "https://www.worldatlas.com/industries/the-top-cocoa-producing-countries-in-the-world.html",
+          "locator": "ranking list",
+          "support": "Côte d'Ivoire, Ghana, Indonesia lead (search-result summary)."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0038-c01",
+      "subject": "Agricultural geography",
+      "page_id": "HUM-04-p0038",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 38,
+      "printed_page": "296",
+      "locator": "paragraph after Fig 7.21",
+      "scan_path": "batch/300dpi/HUM-04-p0038/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยเฉพาะในทวีปเอเชียที่มีการผลิตประมาณ 1 ใน 3 ของโลก และผลผลิตเหล่านั้นส่งไปยังภูมิภาคต่าง ๆ ทั่วโลก",
+      "english_gloss": "Especially in Asia, which produces about one third of the world, and the produce is sent to regions worldwide.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "understated"
+      ],
+      "ocr_note": "printed text read from OCR lines 130-134 and crop",
+      "finding": "If the sentence refers to world vegetable and fruit output, Asia's share is far larger than one third: FAO-based analyses put Asia at about three quarters of world vegetable production, and China alone at roughly half by volume. The sentence is also ambiguous about what 'one third' measures.",
+      "suggested_thai": "โดยเฉพาะในทวีปเอเชียที่ผลิตผักประมาณ 3 ใน 4 ของโลก (ตามข้อมูล FAO ปี 2020)",
+      "uncertainty": "medium: referent of the fraction unclear; fruit share lower than vegetables",
+      "evidence": [
+        {
+          "title": "The role of vegetables in Asia's food and nutrition security (Wopereis et al. 2024)",
+          "url": "https://worldveg.tind.io/record/76088/files/Wopereis%20et%20al_2024_The%20role%20of%20vegetables%20in%20Asia%27s%20food%20and%20nutrition%20security.pdf",
+          "locator": "Asia 78% of 2020 world vegetable production by value (search-result summary)",
+          "support": "Asia share about three quarters."
+        },
+        {
+          "title": "List of countries by vegetable production (Wikipedia, FAOSTAT 2020)",
+          "url": "https://www.wikipedia.org/wiki/List_of_countries_by_vegetable_production",
+          "locator": "China 594 of 1,148 million t",
+          "support": "China about 52% by volume."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-04-p0050-c01",
+      "subject": "Food safety",
+      "page_id": "HUM-04-p0050",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+      "pdf_page": 50,
+      "printed_page": "308",
+      "locator": "aflatoxin sidebar, Thai limit",
+      "scan_path": "batch/300dpi/HUM-04-p0050/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศไทยกำหนดให้มีการปนเปื้อนของอฟลาทอกซินได้ไม่เกิน 20 ไมโครกรัมต่ออาหาร 1 กิโลกรัม หรือ 20 พีพีบี ตามประกาศกระทรวงสาธารณสุข ฉบับที่ 98 พ.ศ. 2529",
+      "english_gloss": "Thailand sets the maximum aflatoxin contamination at 20 micrograms per kg of food (20 ppb) under MoPH Notification No. 98 B.E. 2529.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "outdated_citation"
+      ],
+      "ocr_note": "",
+      "finding": "The cited Notification No. 98 B.E. 2529 was replaced by MoPH Notification No. 414 B.E. 2563 (2020) on contaminants in food, according to a JETRO summary; the current limit is in Annex 1 of the new notification and was not confirmed here. The present-tense citation of the 1986 notification is therefore out of date.",
+      "suggested_thai": "ประเทศไทยกำหนดค่าสูงสุดของอะฟลาทอกซินตามประกาศกระทรวงสาธารณสุข ฉบับที่ 414 พ.ศ. 2563 (ซึ่งยกเลิกฉบับที่ 98 พ.ศ. 2529) [ตรวจค่าในภาคผนวก 1]",
+      "uncertainty": "high on the current numeric value; repeal from secondary summary",
+      "evidence": [
+        {
+          "title": "JETRO: Thai MoPH notifications on food contaminants",
+          "url": "https://www.jetro.go.jp/ext_images/world/asia/th/foods/law/health/14.pdf",
+          "locator": "summary stating No. 414 replaces No. 98 (PDF could not be read; seen in search result)",
+          "support": "Repeal of No. 98 by No. 414."
+        },
+        {
+          "title": "Notification No. 414 B.E. 2563 (UNEP LEAP)",
+          "url": "https://leap.unep.org/en/countries/th/national-legislation/notification-no-414-be-2563-ministry-public-health-thailand",
+          "locator": "record; maximum levels in Annex 1 (page returned 403 when fetched)",
+          "support": "Existence of No. 414."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "batch": "C15",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "PHYS-01-p0019-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-01-p0019-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-01-p0021-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "PHYS-01-p0024-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "PHYS-01-p0001": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Cover page.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0003": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Title page.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0004": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ประเทศไทยส่งนักเรียนเข้าแข่งขันคณิตศาสตร์โอลิมปิกระหว่างประเทศครั้งแรกในปี พ.ศ. 2532 ที่ประเทศเยอรมนี",
+          "gloss": "Thailand first sent students to the IMO in 1989 in Germany.",
+          "concept_id": null
+        }
+      ],
+      "note": "Foundation history; internal totals consistent (17+53+93+35=198; 198/276=72%). Not geography content.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0005": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Preface to geography textbook project.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0006": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Committee and author list.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0007": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "การศึกษาภูมิศาสตร์ที่เป็นระบบเริ่มในยุคกรีก–โรมันหรือยุคคลาสสิก",
+          "gloss": "Systematic geography began in the Greek-Roman classical period.",
+          "concept_id": "G000062"
+        }
+      ],
+      "note": "Foreword: history of geography summary, plausible; 1st printing 2018.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0008": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0009": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0010": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0011": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0012": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0013": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0014": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0015": {
+      "page_kind": "front_matter",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Table of contents.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0016": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "โลกและภูมิลักษณ์ Earth and Landforms",
+          "gloss": "Chapter 1 title: Earth and Landforms.",
+          "concept_id": "G000001"
+        }
+      ],
+      "note": "Chapter 1 opener with hydrological cycle and coast diagram; figure values consistent with common global water-budget values.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0017": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "โลกประกอบด้วยสภาวะแวดล้อมทางธรรมชาติ 4 ภาค ได้แก่ ธรณีภาค อุทกภาค บรรยากาศภาค ชีวภาค",
+          "gloss": "Earth's natural environment has four spheres.",
+          "concept_id": "G000027"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "ปัจจุบันนักวิทยาศาสตร์ยอมรับว่าการกำเนิดโลกและระบบสุริยะ อธิบายได้จากสมมติฐานดาวดวงเดียว",
+          "gloss": "Origin of Earth/solar system better explained by one-star hypothesis.",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": "Four-sphere description standard. Text 'physical environment is controlled by the biosphere' is odd phrasing (likely means interacts); not flagged as a factual claim.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0019": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 60,
+          "thai": "โลกเป็นดาวเคราะห์หินขนาดใหญ่ที่สุดในระบบสุริยะ โดยเป็นดาวเคราะห์ลำดับที่ 3 จากดาวเคราะห์ทั้งหมด 8 ดวง",
+          "gloss": "Earth is the largest rocky planet, third of eight.",
+          "concept_id": "G000027"
+        },
+        {
+          "ocr_line": 65,
+          "thai": "โลกมีลักษณะเป็นทรงรี มีเส้นผ่านศูนย์กลางในแนวดิ่งยาว 12,711 กม. และในแนวนอนยาว 12,755 กม.",
+          "gloss": "Earth is an ellipsoid: polar diameter 12,711 km, equatorial 12,755 km.",
+          "concept_id": "G000027"
+        },
+        {
+          "ocr_line": 66,
+          "thai": "โลกหมุนรอบแกนโลกที่เอียงทำมุมประมาณ 23.5 องศาจากแกนภูมิศาสตร์",
+          "gloss": "Earth rotates about an axis tilted about 23.5 degrees from the geographic axis.",
+          "concept_id": "G000027"
+        },
+        {
+          "ocr_line": 52,
+          "thai": "นักธรณีวิทยาจากหลายๆ ชาติได้ร่วมกันพัฒนามาตราธรณีกาลมามากกว่า 200 ปี",
+          "gloss": "Geological time scale developed over more than 200 years.",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": "Figure 1.3 depths partly illegible at this resolution (e.g. mesosphere/outer-core depth labels) so not audited.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-01-p0021": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ภาพที่ 1.4 โลกแสดงแกน (การหมุน) เอียง (axial tilt) 23.5 องศา จากทิศเหนือภูมิศาสตร์",
+          "gloss": "Figure 1.4: rotation axis tilted 23.5 deg from geographic north.",
+          "concept_id": "G000027"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "พื้นผิวโลกประกอบด้วยพื้นน้ำ 3 ส่วน (ร้อยละ 71) และพื้นดิน 1 ส่วน (ร้อยละ 29)",
+          "gloss": "Surface is 71% water and 29% land.",
+          "concept_id": "G000027"
+        }
+      ],
+      "note": "Land/ocean 71%/29% correct. Fig 1.4 caption flagged with the tilt sentence.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-01-p0022": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "เปลือกทวีป หนา 10-60 กิโลเมตร ส่วนใหญ่ประกอบด้วยซิลิคอนและอะลูมินา เรียกว่า ไซอัล (SIAL)",
+          "gloss": "Continental crust 10-60 km thick, silicon and aluminium rich (SIAL).",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 51,
+          "thai": "ภาพที่ 1.7 แผนที่โลกแสดงความลึกของแนวโมโฮ ให้สังเกตว่าส่วนที่ลึกมากอยู่ในทิเบตและทวีปอเมริกาใต้",
+          "gloss": "Figure 1.7 Moho depth map; deepest under Tibet and South America.",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": "Continental crust thickness 10-60 km within usual ranges; Moho map (deepest under Tibet and Andes) consistent. Sial/sima are dated terms but not wrong as stated.",
+      "status": "screened_only"
+    },
+    "PHYS-01-p0024": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "ประกอบด้วยแผ่นเปลือกโลกอย่างน้อย 11 แผ่น",
+          "gloss": "Lithosphere comprises at least 11 plates.",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 23,
+          "thai": "2) แผ่นแอตแลนติก (Atlantic plate)",
+          "gloss": "Lists an 'Atlantic plate' among important plates.",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 32,
+          "thai": "12) แผ่นอาหรับ (Arabian plate)",
+          "gloss": "Arabian plate listed (item 11 absent).",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": "Plate list has item 11 missing in the printed list; text says at least 11 plates but lists 16.",
+      "status": "claims_reviewed"
+    }
+  }
+}

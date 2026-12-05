@@ -1,0 +1,478 @@
+{
+  "title": "Claude Fact Audit register, batch C06",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C06",
+    "reader_output_sha256": "f380c2148dbcc01421db3aa210206c8bf58c420b207ea141a98f04e94138c052",
+    "pages": [
+      "HUM-02-p0021",
+      "HUM-02-p0022",
+      "HUM-02-p0023",
+      "HUM-02-p0024",
+      "HUM-02-p0026",
+      "HUM-02-p0028",
+      "HUM-02-p0029",
+      "HUM-02-p0034",
+      "HUM-02-p0035",
+      "HUM-02-p0036",
+      "HUM-02-p0037",
+      "HUM-02-p0038",
+      "HUM-02-p0039",
+      "HUM-02-p0040",
+      "HUM-02-p0042",
+      "HUM-02-p0043",
+      "HUM-02-p0044",
+      "HUM-02-p0045",
+      "HUM-02-p0047",
+      "HUM-02-p0048"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-02-p0021-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0021",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 21,
+      "printed_page": "93",
+      "locator": "Section 7.6 Indic culture area, p.93",
+      "scan_path": "batch/300dpi/HUM-02-p0021/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "กลุ่มเชื้อชาตินีกรอยด์ อาศัยอยู่บริเวณที่ราบสูงเดกกัน (Deccan) ทางตอนใต้ของประเทศอินเดีย",
+      "english_gloss": "The Negroid racial group lives on the Deccan Plateau in southern India.",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated_framing",
+        "oversimplification"
+      ],
+      "ocr_note": null,
+      "finding": "Presents the historical racial typology as fact and assigns the peoples of southern India (largely Dravidian-speaking) to a 'Negroid' race. Modern anthropology and genetics reject discrete biological races, and this labelling is also inconsistent with the sister volume HUM-01, which places Dravidians under 'Australoid'. Southern Indians are better described by language family (Dravidian) and ancestry, not a race label.",
+      "suggested_thai": "ควรระบุว่าเป็นการจำแนกเชื้อชาติแบบดั้งเดิมที่ไม่เป็นที่ยอมรับทางวิชาการ และอธิบายประชากรอินเดียใต้ด้วยตระกูลภาษา (ดราวิเดียน) แทน",
+      "uncertainty": "Framing issue common to the whole chapter; severity is framing, not a single wrong number.",
+      "evidence": [
+        {
+          "title": "AAPA Statement on Race and Racism (2019)",
+          "url": "https://physanth.org/about/position-statements/aapa-statement-race-and-racism-2019/",
+          "locator": "Statement text, paragraphs on biological variation",
+          "support": "Race as discrete biological categories is not supported; human variation is continuous and clinal."
+        }
+      ],
+      "reused_from": "HUM-01-p0075-c01"
+    },
+    {
+      "claim_id": "HUM-02-p0022-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0022",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 22,
+      "printed_page": "94",
+      "locator": "Section 7.6, paragraph 1, p.94",
+      "scan_path": "batch/300dpi/HUM-02-p0022/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาษาที่ใช้ในเขตวัฒนธรรมอินเดีย มีหลายตระกูลภาษา ได้แก่ ตระกูลภาษาอินโด-ยูโรเปียน เช่น ภาษาฮินดี เบงกาลี อัสสัม ตระกูลภาษาดราวิเดียน เช่น ภาษาเทเลกู ทมิฬ ตระกูลภาษาจีน–ทิเบต เช่น ภาษาเนปาล ภาษาซงคา ในประเทศภูฎาน",
+      "english_gloss": "Sino-Tibetan examples are given as Nepali and Dzongkha (in Bhutan).",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": null,
+      "finding": "Nepali is an Indo-Aryan (Indo-European) language, not Sino-Tibetan. Dzongkha (Bhutan) is Sino-Tibetan. The sentence reads as if Nepali were Sino-Tibetan; Nepali belongs with Hindi, Bengali and Assamese in the Indo-European group.",
+      "suggested_thai": "ตระกูลภาษาจีน–ทิเบต เช่น ภาษาซงคาในประเทศภูฎาน (ภาษาเนปาลอยู่ในตระกูลภาษาอินโด-ยูโรเปียน)",
+      "uncertainty": "Source is an encyclopedic summary rather than a primary linguistics reference; classification of Nepali is not disputed.",
+      "evidence": [
+        {
+          "title": "Languages of Bhutan (Wikiwand mirror of Wikipedia)",
+          "url": "https://wikiwand.com/en/Languages_of_Bhutan",
+          "locator": "Overview: Dzongkha Sino-Tibetan; Nepali the only Indo-Aryan language",
+          "support": "Nepali is Indo-Aryan; all other Bhutanese languages are Sino-Tibetan."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0023-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0023",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 23,
+      "printed_page": "95",
+      "locator": "Section 7.7 African culture area, p.95",
+      "scan_path": "batch/300dpi/HUM-02-p0023/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาษาเฮาซา (Huasa) เป็นภาษากลางที่ใช้บริเวณอ่าวกินีและบริเวณทางตะวันตกของทวีปแอฟริกา",
+      "english_gloss": "Hausa is a lingua franca used around the Gulf of Guinea and in western Africa.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": "OCR gave 'Hนลรล'; printed spelling is 'Huasa' (sic).",
+      "finding": "Hausa is the major lingua franca of northern Nigeria, Niger and the Sahel/savanna belt of West Africa, spread by Hausa traders. It is not the common language of the Gulf of Guinea coast generally (coastal lingua francas include English/French, Yoruba, Twi, Pidgin). The statement overextends Hausa's range.",
+      "suggested_thai": "ภาษาเฮาซา (Hausa) เป็นภาษากลางที่ใช้ในแถบตอนเหนือของไนจีเรีย ไนเจอร์ และบริเวณซาเฮลของแอฟริกาตะวันตก",
+      "uncertainty": "Britannica summary does not explicitly exclude the Guinea coast; the point is that its core is in the north.",
+      "evidence": [
+        {
+          "title": "Hausa language (Britannica summary)",
+          "url": "https://www.britannica.com/summary/Hausa-language",
+          "locator": "Summary text on speakers and lingua franca role",
+          "support": "Hausa is a West African lingua franca centred on northern Nigeria and southern Niger, spread by traders."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0023-c02",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0023",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 23,
+      "printed_page": "95",
+      "locator": "Section 7.7, p.95",
+      "scan_path": "batch/300dpi/HUM-02-p0023/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประชากรดั้งเดิม คือ กลุ่มเชื้อชาตินีกรอยด์ หรือแอฟริกันผิวดำ ซึ่งมีหลายกลุ่ม เช่น บันตู บุชแมน ซูลู ฮอทเตนตอท มาไซ และอื่น ๆ",
+      "english_gloss": "The original population is the Negroid group or black Africans, with groups such as Bantu, Bushman, Zulu, Hottentot, Masai.",
+      "verdict": "qualify",
+      "issue_types": [
+        "outdated_framing",
+        "terminology"
+      ],
+      "ocr_note": null,
+      "finding": "Uses the historical racial typology as fact. The list also mixes a language group (Bantu) with ethnic groups, and 'Hottentot' is a now-pejorative exonym for the Khoikhoi (a Khoisan, not Niger-Congo, people); 'Bushman' (San) is likewise dated. Madagascar's Malagasy population is largely of Austronesian-Bantu ancestry and the Sahel/north-east have other ancestries, so 'original population is Negroid' is oversimplified.",
+      "suggested_thai": "ควรระบุเป็นกลุ่มชาติพันธุ์/ตระกูลภาษา เช่น บันตู ซาน (บุชแมน) โคอิโคอิ ซูลู มาไซ และไม่ใช้คำว่า ฮอทเตนตอท",
+      "uncertainty": "Terminology and framing issue rather than a numeric error.",
+      "evidence": [
+        {
+          "title": "AAPA Statement on Race and Racism (2019)",
+          "url": "https://physanth.org/about/position-statements/aapa-statement-race-and-racism-2019/",
+          "locator": "Statement text, paragraphs on biological variation",
+          "support": "Race as discrete biological categories is not supported; human variation is continuous and clinal."
+        }
+      ],
+      "reused_from": "HUM-01-p0080-c01"
+    },
+    {
+      "claim_id": "HUM-02-p0024-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 24,
+      "printed_page": "96",
+      "locator": "Section 7.7, p.96",
+      "scan_path": "batch/300dpi/HUM-02-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศในทวีปแอฟริกามีภาษาราชการตามภาษาของประเทศที่เคยปกครอง อาทิ ภาษาอังกฤษ ฝรั่งเศส เยอรมัน โปรตุเกส",
+      "english_gloss": "African countries have official languages following their former rulers, e.g. English, French, German, Portuguese.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": null,
+      "finding": "German is not the official language of any African state today: Germany lost its colonies after WWI, and Namibia, the only plausible case, made English its sole official language at independence in 1990 (German is recognised as a national/community language). Spanish (Equatorial Guinea), Italian (historic) and Arabic are omitted. Table 2.3 on the page presumably lists the country-language pairs, which should be checked against this.",
+      "suggested_thai": "ภาษาอังกฤษ ฝรั่งเศส โปรตุเกส สเปน (เช่น อิเควทอเรียลกินี); นามิเบียใช้ภาษาอังกฤษเป็นภาษาราชการเพียงภาษาเดียว แม้ยังมีผู้พูดภาษาเยอรมัน",
+      "uncertainty": "Source is a Wikipedia article on Namibian languages; the constitution of Namibia (Art. 3) is the primary text. Table 2.3 was not inspected.",
+      "evidence": [
+        {
+          "title": "Languages of Namibia (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Languages_of_Namibia",
+          "locator": "Official status section",
+          "support": "English became sole official language in 1990; German is a recognised national language."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0024-c02",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 24,
+      "printed_page": "96",
+      "locator": "Section 7.7, p.96",
+      "scan_path": "batch/300dpi/HUM-02-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "กลุ่มเชื้อชาติมองโกลอยด์ อาทิ ชาวมาเลเซีย ที่เข้ามาเป็นแรงงานสร้างถนนและทางรถไฟให้ชาวอังกฤษ",
+      "english_gloss": "Mongoloids, e.g. Malaysians, came as labourers building roads and railways for the British.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "possible_factual_error"
+      ],
+      "ocr_note": null,
+      "finding": "The documented railway labour in British East Africa (Uganda Railway) was overwhelmingly Indian (about 32,000-35,000 contracted labourers from Punjab and Gujarat), who are not 'Mongoloid'. Malay/Malaysian labourers in colonial Africa are known mainly as the Cape Malay community of South Africa, who arrived under the Dutch as slaves, exiles and artisans. No source found confirms Malaysian railway labourers for the British; the sentence may refer to Indian labourers or to a different region, but this could not be established.",
+      "suggested_thai": null,
+      "uncertainty": "Could not confirm or rule out; the original source (Fellmann et al.) was not available.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0026-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0026",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 26,
+      "printed_page": "98",
+      "locator": "Section 7.9, p.98",
+      "scan_path": "batch/300dpi/HUM-02-p0026/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "หลายประเทศมีศาสนาอิสลามเป็นศาสนาประจำชาติ เช่น ประเทศอินโดนีเซีย บรูไน",
+      "english_gloss": "Many countries have Islam as the national religion, such as Indonesia and Brunei.",
+      "verdict": "qualify",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": null,
+      "finding": "Brunei does have Islam as its official religion (and Malaysia names Islam the religion of the Federation), but Indonesia has no state religion: its constitution and Pancasila recognise belief in one God and six official religions, although about 87% of Indonesians are Muslim. Indonesia should be described as Muslim-majority rather than as having Islam as state religion.",
+      "suggested_thai": "ประเทศบรูไนและมาเลเซียกำหนดให้ศาสนาอิสลามเป็นศาสนาประจำชาติ/ศาสนาของสหพันธ์ ส่วนอินโดนีเซียมีประชากรส่วนใหญ่นับถือศาสนาอิสลามแต่ไม่มีศาสนาประจำชาติ",
+      "uncertainty": "Primary text of the Indonesian constitution (Art. 29) was not opened; Pew figure supports the Muslim-majority part only.",
+      "evidence": [
+        {
+          "title": "Pew Research Center: The Global Religious Landscape (2012), Muslim population by country",
+          "url": "https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-muslim/",
+          "locator": "Table: Muslim population by country, Indonesia",
+          "support": "Indonesia has the world's largest Muslim population, about 87% of its people."
+        }
+      ],
+      "reused_from": "HUM-01-p0087-c01"
+    },
+    {
+      "claim_id": "HUM-02-p0028-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0028",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 28,
+      "printed_page": "100",
+      "locator": "Section 7.11, p.100",
+      "scan_path": "batch/300dpi/HUM-02-p0028/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนความเชื่อดั้งเดิมเป็นความเชื่อแบบวิญญาณนิยม คือ การนับถือเทพเจ้า",
+      "english_gloss": "Traditional belief is animism, that is, worship of gods.",
+      "verdict": "qualify",
+      "issue_types": [
+        "definition_error"
+      ],
+      "ocr_note": null,
+      "finding": "Animism is the belief that natural objects, places and beings have spirits or souls (belief in innumerable spiritual beings concerned with human affairs), not worship of gods, which is closer to polytheism. Traditional Pacific religions mix ancestor veneration, mana/tapu and named deities, so 'animism = worship of gods' is imprecise.",
+      "suggested_thai": "ความเชื่อแบบวิญญาณนิยม คือ ความเชื่อว่าสิ่งต่าง ๆ ในธรรมชาติมีวิญญาณหรือจิตสิงสถิตอยู่ และการนับถือบรรพบุรุษ/เทพเจ้าในท้องถิ่น",
+      "uncertainty": "Minor definitional issue.",
+      "evidence": [
+        {
+          "title": "Animism (Britannica)",
+          "url": "https://www.britannica.com/topic/animism",
+          "locator": "Introduction",
+          "support": "Animism is belief in innumerable spiritual beings concerned with human affairs and capable of helping or harming human interests."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0035-c01",
+      "subject": "Human geography / cultural geography",
+      "page_id": "HUM-02-p0035",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 35,
+      "printed_page": "107",
+      "locator": "Answer key, item 25",
+      "scan_path": "batch/300dpi/HUM-02-p0035/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาษาอาหรับ ตระกูลภาษาอินโด-ยูโรเปียน",
+      "english_gloss": "Arabic, Indo-European language family.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "Item number '25.' precedes the printed text and is excluded.",
+      "finding": "Arabic belongs to the Semitic branch of the Afro-Asiatic family, not Indo-European. (Item 28, Hindi as Indo-European, is correct.)",
+      "suggested_thai": "ภาษาอาหรับ ตระกูลภาษาแอโฟร-เอเชียติก (กลุ่มเซมิติก)",
+      "uncertainty": "Only the answer key was seen; the question image was not inspected, but the answer is a language-family statement that is wrong regardless.",
+      "evidence": [
+        {
+          "title": "Semitic languages (Britannica)",
+          "url": "https://www.britannica.com/topic/Semitic-languages",
+          "locator": "Introduction: Semitic branch of Afro-Asiatic; Arabic most widely spoken",
+          "support": "Arabic is a Semitic language of the Afro-Asiatic family."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0040-c01",
+      "subject": "Economic geography / agricultural geography",
+      "page_id": "HUM-02-p0040",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 40,
+      "printed_page": "112",
+      "locator": "Section 2.1.1 Agriculture, p.112",
+      "scan_path": "batch/300dpi/HUM-02-p0040/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การปฏิวัติการเกษตรครั้งล่าสุดเกิดขึ้นภายหลังสงครามโลกครั้งที่ 1 (ประมาณ ค.ศ. 1928) ในทวีปอเมริกาเหนือ ภูมิภาคยุโรปตะวันตก ภูมิภาคยุโรปตะวันออก และโซเวียตรัสเซีย",
+      "english_gloss": "The most recent agricultural revolution occurred after WWI (about 1928) in North America, Western and Eastern Europe and Soviet Russia.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification",
+        "dating"
+      ],
+      "ocr_note": null,
+      "finding": "The 'latest' (third) agricultural revolution is usually dated to the mid-20th century Green Revolution (from the 1940s-1960s, centred on high-yielding wheat and rice varieties in Mexico, India and elsewhere in developing countries), preceded by the British Agricultural Revolution. Mechanisation and commercialisation in the US and Europe between the wars was a stage, but an event dated 'about 1928' with Soviet Russia (where collectivisation began in 1929) is an idiosyncratic periodisation and omits the Green Revolution.",
+      "suggested_thai": "การปฏิวัติการเกษตรครั้งที่สาม (การปฏิวัติเขียว) เกิดขึ้นตั้งแต่ราว ค.ศ. 1940-1960 โดยเน้นพันธุ์พืชผลผลิตสูง ปุ๋ย และการชลประทาน",
+      "uncertainty": "The book may be following Fellmann et al.'s own periodisation; scholars differ on counting and dating agricultural revolutions.",
+      "evidence": [
+        {
+          "title": "Green revolution (Britannica)",
+          "url": "https://www.britannica.com/event/green-revolution",
+          "locator": "Introduction/definition; date 1940-present in facts page",
+          "support": "Great increase in grain production from high-yielding varieties beginning in the mid-20th century."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0040-c02",
+      "subject": "Economic geography / agricultural geography",
+      "page_id": "HUM-02-p0040",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 40,
+      "printed_page": "112",
+      "locator": "Fig 3.3 and text, p.112",
+      "scan_path": "batch/300dpi/HUM-02-p0040/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในบริเวณทวีปเอเชียและโอเชียเนียมีการใช้ที่ดินเพื่อการเกษตรเกินกว่าครึ่งหนึ่ง",
+      "english_gloss": "In Asia and Oceania, more than half of land is used for agriculture.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "text_figure_mismatch"
+      ],
+      "ocr_note": "Printed 'เอเชีย' and 'และโอเชียเนีย' are split across a line break; joined by a single space.",
+      "finding": "In Fig 3.3 the agriculture segment (blue) is about 54% for Asia but only about 46% for Oceania, so the text appears to contradict its own figure for Oceania. FAO figures give Oceania about 380 million ha of agricultural land (2021) on roughly 850 million ha of land, consistent with under half, but the FAO regional land-area percentage could not be opened (HTTP 403 and compressed PDF), so this is not confirmed.",
+      "suggested_thai": null,
+      "uncertainty": "Bar values read by eye from the scan; no FAO regional percentage was read directly.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0043-c01",
+      "subject": "Economic geography / agricultural geography",
+      "page_id": "HUM-02-p0043",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 43,
+      "printed_page": "115",
+      "locator": "Section b, status and trend of livestock, Fig 3.6a, p.115",
+      "scan_path": "batch/300dpi/HUM-02-p0043/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เนื้อสุกรที่เพิ่มขึ้นโดยประมาณจาก 220 ล้านตัน เป็น 290 ล้านตัน (หรือเพิ่มขึ้นประมาณร้อยละ 32) และสัตว์ปีกที่เพิ่มขึ้นโดยประมาณจาก 140 ล้านตัน เป็น 180 ล้านตัน (หรือเพิ่มขึ้นประมาณร้อยละ 29)",
+      "english_gloss": "Pork rose from about 220 to 290 million tonnes (+32%) and poultry from about 140 to 180 million tonnes (+29%) in 2000-2010.",
+      "verdict": "correct",
+      "issue_types": [
+        "data_misreading",
+        "text_figure_mismatch"
+      ],
+      "ocr_note": null,
+      "finding": "Fig 3.6(a) is a stacked area chart whose top edge (about 230 rising to about 300 million tonnes) is the total of all meats. The text reads the cumulative stack boundaries as the individual series. The layers themselves are roughly 90 to 110 Mt for pork and 70 to 98 Mt for poultry (consistent with panel b: world poultry about 100 and pork about 110 Mt in 2010). FAO: 2000 pig meat 91.2 Mt and poultry 66.6 Mt; 2009 pork 103.6 Mt and poultry 92.3 Mt; 2010 total about 293 Mt. Growth was therefore about 19% for pork and about 40% for poultry, not 32% and 29%.",
+      "suggested_thai": "เนื้อสุกรเพิ่มจากประมาณ 90 เป็น 110 ล้านตัน (ประมาณร้อยละ 20) และเนื้อสัตว์ปีกเพิ่มจากประมาณ 70 เป็น 100 ล้านตัน (ประมาณร้อยละ 40) ส่วนปริมาณเนื้อสัตว์ทุกชนิดรวมเพิ่มจากประมาณ 230 เป็น 300 ล้านตัน",
+      "uncertainty": "Layer values read from the scan by eye; FAO figures are 2000 and 2009 (not 2010 by type) and later revised.",
+      "evidence": [
+        {
+          "title": "FAO Food Outlook No.1, February 2001, meat table",
+          "url": "https://www.fao.org/4/x9702e/x9702e12.htm",
+          "locator": "Table: world meat production 2000 (poultry 66.6, pig meat 91.2 Mt)",
+          "support": "2000 pig meat about 91 Mt and poultry about 67 Mt, not 220 and 140."
+        },
+        {
+          "title": "WATTAgNet: Global poultry market bounces back (citing FAO)",
+          "url": "https://www.wattagnet.com/articles/7152-global-poultry-market-bounces-back",
+          "locator": "Paragraph on 2009 production: 281.5 Mt total, poultry 92.3, pork 103.6",
+          "support": "2009 pork 103.6 Mt, poultry 92.3 Mt, total 281.5 Mt."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0043-c02",
+      "subject": "Economic geography / agricultural geography",
+      "page_id": "HUM-02-p0043",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 43,
+      "printed_page": "115",
+      "locator": "Fig 3.6b text, p.115",
+      "scan_path": "batch/300dpi/HUM-02-p0043/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทวีปเอเชียเป็นผู้เลี้ยงและส่งออกเนื้อสุกรรายใหญ่ของโลก (มากกว่าครึ่งหนึ่งของการผลิตรวมทั้งโลก)",
+      "english_gloss": "Asia is the world's major raiser and exporter of pork (more than half of world production).",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": null,
+      "finding": "Asia produces more than half of world pork (the chart shows about 63 of about 112 Mt, driven by China), so the production claim is supported. But Asia is not the main pork exporter: the EU and the United States lead exports (with Brazil and Canada next); China is a large importer. 'Producer and exporter' conflates the two.",
+      "suggested_thai": "ทวีปเอเชียเป็นผู้ผลิตเนื้อสุกรรายใหญ่ที่สุดของโลก (มากกว่าครึ่งหนึ่ง) ส่วนผู้ส่งออกรายใหญ่คือสหภาพยุโรปและสหรัฐอเมริกา",
+      "uncertainty": "Export rankings found are for recent years (2025) and older USDA reports; the 2010 ranking was not opened directly.",
+      "evidence": [
+        {
+          "title": "Iowa Farm Bureau: World Pork Trade",
+          "url": "https://www.iowafarmbureau.com/Article/World-Pork-Trade",
+          "locator": "Article on global pork exporters (USDA data)",
+          "support": "The US and the EU are the top pork exporters."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0044-c01",
+      "subject": "Economic geography / development",
+      "page_id": "HUM-02-p0044",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 44,
+      "printed_page": "116",
+      "locator": "Fig 3.7 text, p.116",
+      "scan_path": "batch/300dpi/HUM-02-p0044/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทวีปแอฟริกาและภูมิภาคโอเชียเนียซึ่งจัดเป็นกลุ่มประเทศที่ด้อยพัฒนาหรือกำลังพัฒนานั้นกลับมีปัจจัยการลงทุนทางด้านเครื่องจักรและอุปกรณ์ต่าง ๆ เพื่อใช้ในการปศุสัตว์เป็นสัดส่วนน้อยมาก",
+      "english_gloss": "Africa and Oceania, classed as underdeveloped or developing, invest very little in livestock machinery.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error",
+        "oversimplification"
+      ],
+      "ocr_note": null,
+      "finding": "Oceania is dominated by Australia and New Zealand, which the UN classifies as developed economies; only the Pacific island states are developing. The same paragraph also describes South America (with North America and Europe) as mostly developed, but Latin America is classed as developing in the UN scheme (the Latin American table was not opened). Oceania should not be labelled underdeveloped, and the investment-share comparison needs another explanation than development level.",
+      "suggested_thai": "ทวีปแอฟริกาและหมู่เกาะแปซิฟิกซึ่งเป็นประเทศกำลังพัฒนา (ส่วนออสเตรเลียและนิวซีแลนด์เป็นประเทศพัฒนาแล้ว)",
+      "uncertainty": "Fig 3.7 (2007) shares by region were not read; the machinery-share statement itself is not assessed.",
+      "evidence": [
+        {
+          "title": "UN DESA WESP 2014 country classification",
+          "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519-world-bank-country-and-lending-groups",
+          "locator": "Country classification list: Australia and New Zealand under high income",
+          "support": "Australia and New Zealand are developed economies."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0048-c01",
+      "subject": "Economic geography / fisheries",
+      "page_id": "HUM-02-p0048",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 48,
+      "printed_page": "120",
+      "locator": "Section b, status and trends of fisheries, p.120",
+      "scan_path": "batch/300dpi/HUM-02-p0048/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศขนาดใหญ่ที่มีประชากรมาก เช่น จีน อินเดีย สหรัฐอเมริกา นั้นมีสัดส่วนของการเพาะเลี้ยงสัตว์น้ำในปริมาณที่มากกว่า 3 ใน 4 ของผลผลิตการประมงทั่วโลก",
+      "english_gloss": "Large populous countries such as China, India and the USA have an aquaculture share of more than 3/4 of world fishery output.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "possible_factual_error"
+      ],
+      "ocr_note": null,
+      "finding": "The sentence is ambiguous. Read as 'aquaculture is over three quarters of each country's fish output', it holds at most for China and is doubtful for India and clearly not for the United States, whose output is mostly capture. Read as 'these countries together hold over three quarters of world aquaculture', China alone is about 60% and India about 6% in 2010, with US output small, so the total is probably under 75%. FAO country tables for 2010 could not be read, so no verdict is given.",
+      "suggested_thai": null,
+      "uncertainty": "FAO SOFIA 2012 PDF was not machine-readable; figures above are from memory of the series and unconfirmed.",
+      "evidence": []
+    }
+  ]
+}

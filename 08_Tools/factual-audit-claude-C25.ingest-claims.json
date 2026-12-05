@@ -1,0 +1,196 @@
+[
+  {
+    "id": "PHYS-03-p0103-c01",
+    "page_id": "PHYS-03-p0103",
+    "source_id": "PHY-V03",
+    "pdf_page": 103,
+    "printed_page": "237",
+    "locator": "lines 11-27 (magnitude vs Mercalli table)",
+    "quote": "Magnitude มาตราเมร์กัลลี ต่ำกว่า 2.0 I 2.0 - 2.9 II - III 3.0 - 3.9 III - IV 4.0 - 4.9 IV - V 5.0 - 5.9 V - VI 6.0 - 6.9 VI - VII 7.0 - 7.9 VII หรือมากกว่า 8.0 และมากกว่า VIII หรือมากกว่า",
+    "statement": "Table: M<2.0 = I; 2.0-2.9 = II-III; 3.0-3.9 = III-IV; 4.0-4.9 = IV-V; 5.0-5.9 = V-VI; 6.0-6.9 = VI-VII; 7.0-7.9 = VII or more; 8.0+ = VIII or more.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "4753ab0653cae355af6e8180034d7228456c39c2c219ec3d21e5e775b65f5a3a",
+      "record": {
+        "claim_id": "PHYS-03-p0103-c01",
+        "subject": "Geology (seismology)",
+        "page_id": "PHYS-03-p0103",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 103,
+        "printed_page": "237",
+        "locator": "lines 11-27 (magnitude vs Mercalli table)",
+        "scan_path": "batch/300dpi/PHYS-03-p0103/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "Magnitude มาตราเมร์กัลลี ต่ำกว่า 2.0 I 2.0 - 2.9 II - III 3.0 - 3.9 III - IV 4.0 - 4.9 IV - V 5.0 - 5.9 V - VI 6.0 - 6.9 VI - VII 7.0 - 7.9 VII หรือมากกว่า 8.0 และมากกว่า VIII หรือมากกว่า",
+        "english_gloss": "Table: M<2.0 = I; 2.0-2.9 = II-III; 3.0-3.9 = III-IV; 4.0-4.9 = IV-V; 5.0-5.9 = V-VI; 6.0-6.9 = VI-VII; 7.0-7.9 = VII or more; 8.0+ = VIII or more.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified",
+          "ambiguous"
+        ],
+        "ocr_note": "Roman numerals clean on scan; Paddle OCR garbled them (e.g. VIl).",
+        "finding": "Magnitude and intensity are different quantities, so no fixed conversion exists. The USGS rough guide (as reproduced on Wikipedia) gives typical maximum MMI of III-V for M3.0-3.9, IV-VI for M4.0-4.9, VI-VII for M5.0-5.9, VII-IX for M6.0-6.9 and VIII or higher for M7+. The book's table is shifted about one to two grades lower at M3-4 and M6-7, and implies VII or more (not VIII or higher) for M7-7.9.",
+        "suggested_thai": "ตารางนี้เป็นเพียงค่าประมาณคร่าวๆ ของความรุนแรงสูงสุดที่พบโดยทั่วไป เพราะความรุนแรงขึ้นกับระยะทางจากศูนย์กลาง ความลึก และสภาพชั้นดิน",
+        "uncertainty": "The Thai table may follow a national (Thai Meteorological Department) rule of thumb; the Wikipedia copy of the USGS table was used, not the original USGS page, which would not open.",
+        "evidence": [
+          {
+            "title": "Modified Mercalli intensity scale - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Modified_Mercalli_intensity_scale",
+            "locator": "Section 'Correlation with magnitude' (table attributed to the USGS Magnitude/Intensity Comparison; described as a rough guide)",
+            "support": "Typical maximum MMI by magnitude: 3.0-3.9 III-V, 4.0-4.9 IV-VI, 5.0-5.9 VI-VII, 6.0-6.9 VII-IX, 7.0+ VIII or higher; not a direct conversion."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Seismic magnitude and intensity scales fall under geology/solid-earth science."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "bba0b6f05ffc4a6424f0f90f2a6b0a709173f0b7549750c1ad59afecec6351df",
+        "record": {
+          "claim_id": "PHYS-03-p0103-c01",
+          "page_id": "PHYS-03-p0103",
+          "source_id": "PHY-V03",
+          "pdf_page": 103,
+          "printed_page": "237",
+          "locator": "lines 11-27 (magnitude vs Mercalli table)",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0103/scan.png",
+          "previous_staged_quote": "Magnitude มาตราเมร์กัลลี ต่ำกว่า 2.0 I 2.0 - 2.9 II - III 3.0 - 3.9 III - IV 4.0 - 4.9 IV - V 5.0 - 5.9 V - VI 6.0 - 6.9 VI - VII 7.0 - 7.9 VII หรือมากกว่า 8.0 และมากกว่า VIII หรือมากกว่า",
+          "scan_excerpt": "Magnitude มาตราเมร์กัลลี ต่ำกว่า 2.0 I 2.0 - 2.9 II - III 3.0 - 3.9 III - IV 4.0 - 4.9 IV - V 5.0 - 5.9 V - VI 6.0 - 6.9 VI - VII 7.0 - 7.9 VII หรือมากกว่า 8.0 และมากกว่า VIII หรือมากกว่า",
+          "quote_update_required": false,
+          "original_thai": "Magnitude มาตราเมร์กัลลี ต่ำกว่า 2.0 I 2.0 - 2.9 II - III 3.0 - 3.9 III - IV 4.0 - 4.9 IV - V 5.0 - 5.9 V - VI 6.0 - 6.9 VI - VII 7.0 - 7.9 VII หรือมากกว่า 8.0 และมากกว่า VIII หรือมากกว่า",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.826 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "A rough guide for typical maximum intensity near the epicentre; depth, distance and soil change the result.",
+          "evidence": [
+            {
+              "title": "Modified Mercalli intensity scale - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Modified_Mercalli_intensity_scale",
+              "locator": "Section 'Correlation with magnitude' (table attributed to the USGS Magnitude/Intensity Comparison; described as a rough guide)",
+              "support": "Typical maximum MMI by magnitude: 3.0-3.9 III-V, 4.0-4.9 IV-VI, 5.0-5.9 VI-VII, 6.0-6.9 VII-IX, 7.0+ VIII or higher; not a direct conversion."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": "Seismic magnitude and intensity scales fall under geology/solid-earth science.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0109-c01",
+    "page_id": "PHYS-03-p0109",
+    "source_id": "PHY-V03",
+    "pdf_page": 109,
+    "printed_page": "243",
+    "locator": "line 28",
+    "quote": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มีน้ำเข้ามาเกี่ยวข้องเสมอ",
+    "statement": "Slide: this type of landslide always involves water.",
+    "subject": {
+      "id": "G000035",
+      "label": "Erosion"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "21a7328a997be06e92a3b4da436c7579ea873eefe1f9b3a0714c801636f70cfd",
+      "record": {
+        "claim_id": "PHYS-03-p0109-c01",
+        "subject": "Geomorphology (mass movement)",
+        "page_id": "PHYS-03-p0109",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 109,
+        "printed_page": "243",
+        "locator": "line 28",
+        "scan_path": "batch/300dpi/PHYS-03-p0109/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มีน้ำเข้ามาเกี่ยวข้องเสมอ",
+        "english_gloss": "Slide: this type of landslide always involves water.",
+        "verdict": "qualify",
+        "issue_types": [
+          "absolute",
+          "oversimplified"
+        ],
+        "ocr_note": "Paddle OCR rendered (slide) as (รid); read from scan.",
+        "finding": "Slides are defined by movement along a rupture surface and need no water. Water (pore pressure) is a very common trigger, but earthquake shaking alone can cause slope failure, so 'always' is too strong. The same passage also calls rotational slides slow; the classification gives a range from extremely slow to extremely rapid.",
+        "suggested_thai": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มักมีน้ำเข้ามาเกี่ยวข้อง",
+        "uncertainty": "Low; source is a general encyclopedia summary of Varnes/Cruden classification.",
+        "evidence": [
+          {
+            "title": "Landslide classification - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Landslide_classification",
+            "locator": "Slides section; triggers (earthquake shaking can be sufficient to induce failure)",
+            "support": "Slide is defined by surface of rupture, with no water condition; seismic shaking alone can trigger failure; rotational and translational slides range extremely slow to extremely rapid."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Slope failure is a mass-wasting form of erosion."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9bccd2eeccfa7ff2a94ccbda88ff514b0c31bac53269b24f97cfc06126f36a73",
+        "record": {
+          "claim_id": "PHYS-03-p0109-c01",
+          "page_id": "PHYS-03-p0109",
+          "source_id": "PHY-V03",
+          "pdf_page": 109,
+          "printed_page": "243",
+          "locator": "line 28",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0109/scan.png",
+          "previous_staged_quote": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มีน้ำเข้ามาเกี่ยวข้องเสมอ",
+          "scan_excerpt": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มีน้ำเข้ามาเกี่ยวข้องเสมอ",
+          "quote_update_required": false,
+          "original_thai": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มีน้ำเข้ามาเกี่ยวข้องเสมอ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.938 (tesseract).",
+          "reference_date": "2026-12",
+          "qualification": "Water is a common but not universal factor.",
+          "evidence": [
+            {
+              "title": "Landslide classification - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Landslide_classification",
+              "locator": "Slides section; triggers (earthquake shaking can be sufficient to induce failure)",
+              "support": "Slide is defined by surface of rupture, with no water condition; seismic shaking alone can trigger failure; rotational and translational slides range extremely slow to extremely rapid."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000035",
+            "label": "Erosion"
+          },
+          "mapping_note": "Slope failure is a mass-wasting form of erosion.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]
