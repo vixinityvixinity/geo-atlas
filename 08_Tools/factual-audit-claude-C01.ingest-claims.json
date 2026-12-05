@@ -1,0 +1,501 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0012-c01",
+        "english_gloss": "Tokyo was ranked first in 2018 and Delhi was projected to rank first in 2030.",
+        "evidence": [
+          {
+            "locator": "Population size and ranking of urban agglomerations",
+            "support": "Lists Tokyo first in 2018 and Delhi first in the 2030 projection.",
+            "title": "UN DESA, World Urbanization Prospects 2018 Highlights",
+            "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=35"
+          },
+          {
+            "locator": "Effects of city definitions",
+            "support": "Explains how using harmonized versus country-specific definitions changes results.",
+            "title": "UN DESA, World Urbanization Prospects 2025",
+            "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wup2025_summary_of_results.pdf#page=47"
+          }
+        ],
+        "finding": "Both statements match the 2018 UN DESA revision for urban agglomerations. The 2025 revision introduces a harmonized geospatial city definition and puts Jakarta first in 2025. The revised estimate does not directly disprove a ranking based on earlier, different boundaries.",
+        "issue_types": [],
+        "locator": "Table 5.1 rank 1 and paragraph below the table",
+        "ocr_note": null,
+        "original_thai": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+        "page_id": "HUM-03-p0012",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 12,
+        "printed_page": 190,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0012/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามนิยามกลุ่มพื้นที่เมืองของ UN DESA ฉบับปี 2018 โตเกียวอยู่ที่อันดับหนึ่งในปี 2018 และเดลีถูกคาดการณ์ให้ขึ้นอันดับหนึ่งในปี 2030 ควรระบุฉบับและเกณฑ์ขอบเขตทุกครั้งเมื่อเปรียบเทียบกับฉบับปี 2025",
+        "uncertainty": "High confidence for the historical estimate and forecast. This record does not test the 2030 outcome.",
+        "verdict": "supported"
+      },
+      "record_sha256": "5f11fd1c62a4441b2b9c2363e6859f86839b3bdfb690f2fb7c2ac04af49338d8",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Rank and projection for urban agglomerations"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0280bc7b18a7b72c237fa76a6e2c0a9052d9c54db31c3d7b1b43698123d4059c",
+        "record": {
+          "claim_id": "HUM-03-p0012-c01",
+          "page_id": "HUM-03-p0012",
+          "source_id": "HUM-V03",
+          "pdf_page": 12,
+          "printed_page": 190,
+          "locator": "Table 5.1 rank 1 and paragraph below the table",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0012/scan.png",
+          "previous_staged_quote": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังคงครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+          "scan_excerpt": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+          "quote_update_required": true,
+          "reference_date": "UN DESA World Urbanization Prospects 2018 Revision. Tokyo rank is a 2018 estimate. Delhi rank is a projection for 2030 issued in 2018.",
+          "qualification": "Use the 2018 revision's urban-agglomeration boundaries. Keep the 2030 rank explicitly projected.",
+          "evidence": [
+            {
+              "title": "UN DESA, World Urbanization Prospects 2018 Highlights",
+              "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=35",
+              "locator": "Population size and ranking of urban agglomerations",
+              "support": "Lists Tokyo first in 2018 and Delhi first in the 2030 projection."
+            },
+            {
+              "title": "UN DESA, World Urbanization Prospects 2025",
+              "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wup2025_summary_of_results.pdf#page=47",
+              "locator": "Effects of city definitions",
+              "support": "Explains how using harmonized versus country-specific definitions changes results."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Phase A correction (2026-12-05): the scan prints 'ยังครอง' (not 'ยังคงครอง') and 'กรุงเดลลี' (not 'กรุงเดลี'). Confirmed by the independent QC re-read (reader A, fresh context, scan only) and a separate crop check of scan rows 5-6 below Table 5.1. The audit's original_thai keeps 'กรุงเดลี'; the scan spelling is retained here as printed.",
+          "reviewer": "Claude (visual scan check, phase A)"
+        }
+      }
+    },
+    "id": "HUM-03-p0012-c01",
+    "locator": "Table 5.1 rank 1 and paragraph below the table",
+    "page_id": "HUM-03-p0012",
+    "pdf_page": 12,
+    "printed_page": 190,
+    "quote": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+    "source_id": "HUM-V03",
+    "statement": "Tokyo was ranked first in 2018 and Delhi was projected to rank first in 2030.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  },
+  {
+    "id": "HUM-01-p0019-c01",
+    "page_id": "HUM-01-p0019",
+    "source_id": "HUM-V01",
+    "pdf_page": 19,
+    "printed_page": "1",
+    "locator": "Chapter 1 introduction, first paragraph",
+    "quote": "ปัจจุบันโลกมีประชากรมากกว่า 7 พันล้านคน และกำลังเพิ่มขึ้นทุกขณะ",
+    "statement": "The world now has more than 7 billion people and is growing all the time.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "7191bb39230d9391decede6b3868ad4204dd85b5b13a99aa6a7146886a9dbddc",
+      "record": {
+        "claim_id": "HUM-01-p0019-c01",
+        "subject": "Demography",
+        "page_id": "HUM-01-p0019",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 19,
+        "printed_page": "1",
+        "locator": "Chapter 1 introduction, first paragraph",
+        "scan_path": "batch/300dpi/HUM-01-p0019/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ปัจจุบันโลกมีประชากรมากกว่า 7 พันล้านคน และกำลังเพิ่มขึ้นทุกขณะ",
+        "english_gloss": "The world now has more than 7 billion people and is growing all the time.",
+        "verdict": "qualify",
+        "issue_types": [
+          "outdated_framing"
+        ],
+        "ocr_note": "",
+        "finding": "The statement is literally true (the world exceeded 7 billion in 2011) but understates the present figure. The UN marked the world population reaching 8 billion on 15 November 2022, so for a reader today the current population is above 8 billion.",
+        "suggested_thai": "ปัจจุบันโลกมีประชากรมากกว่า 8 พันล้านคน (สหประชาชาติประมาณว่าถึง 8 พันล้านคนเมื่อวันที่ 15 พฤศจิกายน ค.ศ. 2022) และกำลังเพิ่มขึ้นทุกขณะ",
+        "uncertainty": "Low. The text was written c.2019-2020 when more than 7 billion was a fair description.",
+        "evidence": [
+          {
+            "title": "UN DESA: Day of Eight Billion, 15 November 2022",
+            "url": "https://www.un.org/development/desa/pd/node/4259",
+            "locator": "Event page, milestone statement",
+            "support": "UN states world population projected to reach 8 billion on 15 Nov 2022."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "World population size."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "e2661731b8e3011dbee62de20b135d1127d9be7db618116b197b2e0247d4ef10",
+        "record": {
+          "claim_id": "HUM-01-p0019-c01",
+          "page_id": "HUM-01-p0019",
+          "source_id": "HUM-V01",
+          "pdf_page": 19,
+          "printed_page": "1",
+          "locator": "Chapter 1 introduction, first paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0019/scan.png",
+          "previous_staged_quote": "ปัจจุบันโลกมีประชากรมากกว่า 7 พันล้านคน และกำลังเพิ่มขึ้นทุกขณะ",
+          "scan_excerpt": "ปัจจุบันโลกมีประชากรมากกว่า 7 พันล้านคน และกำลังเพิ่มขึ้นทุกขณะ",
+          "quote_update_required": false,
+          "original_thai": "ปัจจุบันโลกมีประชากรมากกว่า 7 พันล้านคน และกำลังเพิ่มขึ้นทุกขณะ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2022-11-15",
+          "qualification": "Dated statement; mark as 'as of c.2020' or update to over 8 billion.",
+          "evidence": [
+            {
+              "title": "UN DESA: Day of Eight Billion, 15 November 2022",
+              "url": "https://www.un.org/development/desa/pd/node/4259",
+              "locator": "Event page, milestone statement",
+              "support": "UN states world population projected to reach 8 billion on 15 Nov 2022."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "World population size.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0020-c01",
+    "page_id": "HUM-01-p0020",
+    "source_id": "HUM-V01",
+    "pdf_page": 20,
+    "printed_page": "2",
+    "locator": "Table 1.1, last row",
+    "quote": "2030 | 8 billion | 56*",
+    "statement": "Table row presenting 8 billion people in 2030 and a 56-year doubling time from 4 billion.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "6630e4ebdfb54d2ce907f38972b7dedc7241574591a9b7cf3235f8d1e6d460f5",
+      "record": {
+        "claim_id": "HUM-01-p0020-c01",
+        "subject": "Demography",
+        "page_id": "HUM-01-p0020",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 20,
+        "printed_page": "2",
+        "locator": "Table 1.1, last row",
+        "scan_path": "batch/300dpi/HUM-01-p0020/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "2030 | 8 billion | 56*",
+        "english_gloss": "Table row presenting 8 billion people in 2030 and a 56-year doubling time from 4 billion.",
+        "verdict": "correct_and_update",
+        "issue_types": [
+          "superseded_projection"
+        ],
+        "ocr_note": "Table is in English as printed.",
+        "finding": "The UN estimated that world population reached 8 billion on 15 November 2022, not 2030. The 4 to 8 billion doubling therefore took about 48 years (1974 to 2022), not 56. The 2030 row was a projection and is now superseded by the realised date. Other rows (1 bn 1804, 2 bn 1927, 4 bn 1974) agree with UN milestones.",
+        "suggested_thai": "แก้แถวสุดท้ายเป็น 2022 | 8 billion | ประมาณ 48 และระบุว่าเป็นค่าประมาณของสหประชาชาติ",
+        "uncertainty": "The exact day is a UN projection; the year 2022 is well established.",
+        "evidence": [
+          {
+            "title": "UN DESA: Day of Eight Billion, 15 November 2022",
+            "url": "https://www.un.org/development/desa/pd/node/4259",
+            "locator": "Event page",
+            "support": "World population projected to reach 8 billion on 15 Nov 2022; 7 to 8 billion took about 12 years."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "World population doubling and milestones."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "583d04b680c4b50d6ea7134e383aa97ce3d20d82a60af63b77eb199104802ded",
+        "record": {
+          "claim_id": "HUM-01-p0020-c01",
+          "page_id": "HUM-01-p0020",
+          "source_id": "HUM-V01",
+          "pdf_page": 20,
+          "printed_page": "2",
+          "locator": "Table 1.1, last row",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0020/scan.png",
+          "previous_staged_quote": "2030 | 8 billion | 56*",
+          "scan_excerpt": "2030 | 8 billion | 56*",
+          "quote_update_required": false,
+          "original_thai": "2030 | 8 billion | 56*",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.882 (paddle).",
+          "reference_date": "2022-11-15",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "UN DESA: Day of Eight Billion, 15 November 2022",
+              "url": "https://www.un.org/development/desa/pd/node/4259",
+              "locator": "Event page",
+              "support": "World population projected to reach 8 billion on 15 Nov 2022; 7 to 8 billion took about 12 years."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "World population doubling and milestones.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0021-c01",
+    "page_id": "HUM-01-p0021",
+    "source_id": "HUM-V01",
+    "pdf_page": 21,
+    "printed_page": "3",
+    "locator": "Section 2 end of paragraph after Table 1.1",
+    "quote": "แม้นักวิชาการได้คาดประมาณว่าจะต้องใช้เวลาถึง 56 ปี ในการเพิ่มประชากรโลกจาก 4 พันล้านคนเป็น 8 พันล้านคน",
+    "statement": "Scholars estimate it would take 56 years to grow from 4 to 8 billion.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "51e1262e3d73e15a5c31380da1a36cabb03dd6ef81b0b8d7749cf9e329a06bff",
+      "record": {
+        "claim_id": "HUM-01-p0021-c01",
+        "subject": "Demography",
+        "page_id": "HUM-01-p0021",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 21,
+        "printed_page": "3",
+        "locator": "Section 2 end of paragraph after Table 1.1",
+        "scan_path": "batch/300dpi/HUM-01-p0021/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "แม้นักวิชาการได้คาดประมาณว่าจะต้องใช้เวลาถึง 56 ปี ในการเพิ่มประชากรโลกจาก 4 พันล้านคนเป็น 8 พันล้านคน",
+        "english_gloss": "Scholars estimate it would take 56 years to grow from 4 to 8 billion.",
+        "verdict": "correct_and_update",
+        "issue_types": [
+          "superseded_projection"
+        ],
+        "ocr_note": "",
+        "finding": "World population reached 8 billion in November 2022 (UN), about 48 years after 4 billion in 1974, not 56. The projection is outdated.",
+        "suggested_thai": "ใช้เวลาประมาณ 48 ปี (ค.ศ. 1974 ถึง 2022) ในการเพิ่มประชากรโลกจาก 4 พันล้านคนเป็น 8 พันล้านคน",
+        "uncertainty": "Low.",
+        "evidence": [
+          {
+            "title": "UN DESA: Day of Eight Billion, 15 November 2022",
+            "url": "https://www.un.org/development/desa/pd/node/4259",
+            "locator": "Event page",
+            "support": "8 billion on 15 Nov 2022."
+          }
+        ],
+        "reused_from": "HUM-01-p0020-c01"
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "World population doubling."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a2ede01a2eff1d715086e81966f077cff36879d09a1446616129fe34514e29f3",
+        "record": {
+          "claim_id": "HUM-01-p0021-c01",
+          "page_id": "HUM-01-p0021",
+          "source_id": "HUM-V01",
+          "pdf_page": 21,
+          "printed_page": "3",
+          "locator": "Section 2 end of paragraph after Table 1.1",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0021/scan.png",
+          "previous_staged_quote": "แม้นักวิชาการได้คาดประมาณว่าจะต้องใช้เวลาถึง 56 ปี ในการเพิ่มประชากรโลกจาก 4 พันล้านคนเป็น 8 พันล้านคน",
+          "scan_excerpt": "แม้นักวิชาการได้คาดประมาณว่าจะต้องใช้เวลาถึง 56 ปี ในการเพิ่มประชากรโลกจาก 4 พันล้านคนเป็น 8 พันล้านคน",
+          "quote_update_required": false,
+          "original_thai": "แม้นักวิชาการได้คาดประมาณว่าจะต้องใช้เวลาถึง 56 ปี ในการเพิ่มประชากรโลกจาก 4 พันล้านคนเป็น 8 พันล้านคน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2022-11-15",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "UN DESA: Day of Eight Billion, 15 November 2022",
+              "url": "https://www.un.org/development/desa/pd/node/4259",
+              "locator": "Event page",
+              "support": "8 billion on 15 Nov 2022."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "World population doubling.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "HUM-01-p0021-c02",
+    "page_id": "HUM-01-p0021",
+    "source_id": "HUM-V01",
+    "pdf_page": 21,
+    "printed_page": "3",
+    "locator": "Section 3, first paragraph",
+    "quote": "หลังจากการปฏิวัติอุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ในคริสต์ศตวรรษที่ 18 มีการค้นพบเชื้อโรคซึ่งเป็นต้นเหตุของโรคติดเชื้อ",
+    "statement": "After the industrial and scientific revolutions of the 18th century, germs causing infectious disease were discovered.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "record_sha256": "daf6462a897863ded577fd80d6c0cdfe6876343f527fe5204ad8c123d7ad6b4f",
+      "record": {
+        "claim_id": "HUM-01-p0021-c02",
+        "subject": "History of science / demography",
+        "page_id": "HUM-01-p0021",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 21,
+        "printed_page": "3",
+        "locator": "Section 3, first paragraph",
+        "scan_path": "batch/300dpi/HUM-01-p0021/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "หลังจากการปฏิวัติอุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ในคริสต์ศตวรรษที่ 18 มีการค้นพบเชื้อโรคซึ่งเป็นต้นเหตุของโรคติดเชื้อ",
+        "english_gloss": "After the industrial and scientific revolutions of the 18th century, germs causing infectious disease were discovered.",
+        "verdict": "qualify",
+        "issue_types": [
+          "misleading_chronology"
+        ],
+        "ocr_note": "",
+        "finding": "The sentence can be read as placing the discovery of disease-causing germs in the 18th century. The germ theory of disease was established in the 19th century (Pasteur c.1857-1878, Koch's anthrax demonstration 1876). Microbes were first observed in the 17th century, but their role in infectious disease was not shown in the 18th. The industrial revolution is 18th-19th century.",
+        "suggested_thai": "หลังการปฏิวัติอุตสาหกรรมในคริสต์ศตวรรษที่ 18 และการพัฒนาวิทยาศาสตร์ ในคริสต์ศตวรรษที่ 19 มีการยืนยันทฤษฎีเชื้อโรคว่าเป็นต้นเหตุของโรคติดเชื้อ",
+        "uncertainty": "Wording is ambiguous: the 18th-century date may attach only to the revolutions. Sources vary on exact years within the 19th century.",
+        "evidence": [
+          {
+            "title": "Germ Theory (World History Encyclopedia)",
+            "url": "https://worldhistory.org/Germ_Theory",
+            "locator": "Overview; Pasteur and Koch sections",
+            "support": "Germ theory emerged in the 19th century through Pasteur and Koch."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Demographic transition drivers (mortality decline)."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a2ede01a2eff1d715086e81966f077cff36879d09a1446616129fe34514e29f3",
+        "record": {
+          "claim_id": "HUM-01-p0021-c02",
+          "page_id": "HUM-01-p0021",
+          "source_id": "HUM-V01",
+          "pdf_page": 21,
+          "printed_page": "3",
+          "locator": "Section 3, first paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0021/scan.png",
+          "previous_staged_quote": "หลังจากการปฏิวัติอุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ในคริสต์ศตวรรษที่ 18 มีการค้นพบเชื้อโรคซึ่งเป็นต้นเหตุของโรคติดเชื้อ",
+          "scan_excerpt": "หลังจากการปฏิวัติอุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ในคริสต์ศตวรรษที่ 18 มีการค้นพบเชื้อโรคซึ่งเป็นต้นเหตุของโรคติดเชื้อ",
+          "quote_update_required": false,
+          "original_thai": "หลังจากการปฏิวัติอุตสาหกรรมและการปฏิวัติทางวิทยาศาสตร์ในคริสต์ศตวรรษที่ 18 มีการค้นพบเชื้อโรคซึ่งเป็นต้นเหตุของโรคติดเชื้อ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.95 (tesseract).",
+          "reference_date": "",
+          "qualification": "Chronology: germ theory is 19th century.",
+          "evidence": [
+            {
+              "title": "Germ Theory (World History Encyclopedia)",
+              "url": "https://worldhistory.org/Germ_Theory",
+              "locator": "Overview; Pasteur and Koch sections",
+              "support": "Germ theory emerged in the 19th century through Pasteur and Koch."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Demographic transition drivers (mortality decline).",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]
