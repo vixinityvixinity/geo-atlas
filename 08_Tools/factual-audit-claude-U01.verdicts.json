@@ -1,0 +1,581 @@
+[
+  {
+    "claim_id": "HUM-01-p0031-c01",
+    "claim_sha256": "efa2c491358393678d6cd3f4493f8da3ab53893d8201891bf79a54042abd42eb",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 2017 map (Fig 1.14, Our World in Data infant mortality) is read against a 3% class boundary. World Bank infant mortality for Uzbekistan in 2017 was 16.4 per 1,000 (1.6%), well below 3%; UN IGME 2016 under-5 mortality was only 24 per 1,000 (2.4%). So Uzbekistan does not belong among Asian areas above 3%. Turkmenistan was 34.2 per 1,000 (3.4%) in 2017 and does exceed 3%; Tajikistan was 25.5 (2.6%), below 3%.",
+    "scientific_sources": [
+      {
+        "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINUZB",
+        "locator": "Annual table, 2017 row; source field 'World Bank'",
+        "title": "Infant Mortality Rate for Uzbekistan (World Bank series SP.DYN.IMRT.IN, via FRED)"
+      },
+      {
+        "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINTKM",
+        "locator": "Annual table, 2017 row",
+        "title": "Infant Mortality Rate for Turkmenistan (World Bank series, via FRED)"
+      },
+      {
+        "url": "https://documents1.worldbank.org/curated/en/358381508420391876/pdf/120551-REVISED-PUBLIC-IGME-report-2017-child-mortality-final.pdf",
+        "locator": "Statistical table (continued), PDF p.32, under-5 mortality 2016 column",
+        "title": "UN IGME Levels and Trends in Child Mortality 2017 (World Bank copy)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error, map_reading. Finding: The 2017 map (Fig 1.14, Our World in Data infant mortality) is read against a 3% class boundary. World Bank infant mortality for Uzbekistan in 2017 was 16.4 per 1,000 (1.6%), well below 3%; UN IGME 2016 under-5 mortality was only 24 per 1,000 (2.4%). So Uzbekistan does not belong among Asian areas above 3%. Turkmenistan was 34.2 per 1,000 (3.4%) in 2017 and does exceed 3%; Tajikistan was 25.5 (2.6%), below 3%. Uncertainty: medium: values are the current World Bank series (via FRED), the printed map uses the 2017 vintage of the same IGME-based data; the margin for Uzbekistan (1.6% vs 3%) is large enough that vintage differences do not change the verdict. Reference date: 2017. Qualification: Name countries that actually exceed 3%. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0032-c01",
+    "claim_sha256": "fe3916764f77e4dff75ce1d77173c2c2abda220278411ae7055002cd8ed22d57",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The sentence puts Syria, Yemen, Afghanistan, Pakistan, Laos, Papua New Guinea and the Solomon Islands in the 5-7.5% under-5 class. UN IGME under-5 mortality for 2016 (per 1,000): Pakistan 79, Afghanistan 70, Laos 64, Yemen 55, PNG 54, Solomon Islands 26, Syria 18. Syria (1.8%) and the Solomon Islands (2.6%) are clearly outside 5-7.5%; Pakistan (7.9%) is above the class. World Bank 2017 infant mortality alone already shows Syria 24.2 and Solomon Islands 19.4 per 1,000, so their under-5 rates cannot reach 5%. The printed map shows Syria in a light blue (below 5%) class.",
+    "scientific_sources": [
+      {
+        "url": "https://documents1.worldbank.org/curated/en/358381508420391876/pdf/120551-REVISED-PUBLIC-IGME-report-2017-child-mortality-final.pdf",
+        "locator": "Statistical table (continued), PDF p.32, 2016 U5MR column",
+        "title": "UN IGME Levels and Trends in Child Mortality 2017 (World Bank copy)"
+      },
+      {
+        "url": "https://documents1.worldbank.org/curated/en/358381508420391876/pdf/120551-REVISED-PUBLIC-IGME-report-2017-child-mortality-final.pdf",
+        "locator": "Statistical table (continued), PDF p.32",
+        "title": "UN IGME Levels and Trends in Child Mortality 2017 (World Bank copy)"
+      },
+      {
+        "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINSYR",
+        "locator": "Annual table, 2017 row",
+        "title": "Infant Mortality Rate for the Syrian Arab Republic (World Bank, via FRED)"
+      },
+      {
+        "url": "https://fred.stlouisfed.org/data/SPDYNIMRTINSLB",
+        "locator": "Annual table, 2017 row",
+        "title": "Infant Mortality Rate for Solomon Islands (World Bank, via FRED)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error, map_reading. Finding: The sentence puts Syria, Yemen, Afghanistan, Pakistan, Laos, Papua New Guinea and the Solomon Islands in the 5-7.5% under-5 class. UN IGME under-5 mortality for 2016 (per 1,000): Pakistan 79, Afghanistan 70, Laos 64, Yemen 55, PNG 54, Solomon Islands 26, Syria 18. Syria (1.8%) and the Solomon Islands (2.6%) are clearly outside 5-7.5%; Pakistan (7.9%) is above the class. World Bank 2017 infant mortality alone already shows Syria 24.2 and Solomon Islands 19.4 per 1,000, so their under-5 rates cannot reach 5%. The printed map shows Syria in a light blue (below 5%) class. Uncertainty: medium: IGME figures are 2016 estimates (later vintages revised Syria and others upward); but the gap for Syria and the Solomon Islands is too large to be a vintage effect. Exact class of Pakistan/PNG on the printed map not verified. Reference date: 2017. Qualification: Check against the map legend; remove Syria and Solomon Islands. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0083-c02",
+    "claim_sha256": "032d31ed90d85e1d591f0cd674af869fd3ab934dfd913cd5244c6706b784a2d2",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Census of India 2011 counted 4,451,753 Jains. Maharashtra had 1,400,349 (about 31%), Rajasthan 622,023, Gujarat 579,654, Madhya Pradesh 567,028 and Karnataka 440,280. Mumbai City district (about 166,000) and Mumbai Suburban (343,639) together hold roughly 0.5 million, about 11% of India's Jains, so 'most Jains live in Mumbai' is wrong. Mumbai is the most Jain-dense district but not where most Jains live.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Jainism_in_India",
+        "locator": "Lead and 'Census of India, 2011' table",
+        "title": "Jainism in India (Wikipedia, citing Census of India 2011)"
+      },
+      {
+        "url": "https://census2011.co.in/data/religion/6-jainism.html",
+        "locator": "Opening paragraph and state table",
+        "title": "Jain Population in India (census2011.co.in)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: overgeneralisation, factual_error. Finding: Census of India 2011 counted 4,451,753 Jains. Maharashtra had 1,400,349 (about 31%), Rajasthan 622,023, Gujarat 579,654, Madhya Pradesh 567,028 and Karnataka 440,280. Mumbai City district (about 166,000) and Mumbai Suburban (343,639) together hold roughly 0.5 million, about 11% of India's Jains, so 'most Jains live in Mumbai' is wrong. Mumbai is the most Jain-dense district but not where most Jains live. Uncertainty: low: state figures agree across two pages; the Mumbai district figures come from a Wikipedia table (one marked approximate) built on Census 2011, and the Census of India C-1 site itself was not opened. Reference date: 2011. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0048-c01",
+    "claim_sha256": "072f81ba8455079f1cd81e5a97c530e73046f2065593af0bc43a2c8aa8b51537",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The sentence is ambiguous, and neither reading holds. If it means these countries together have over three quarters of world aquaculture, FAO's 2010 table gives China 36.73 Mt, India 4.65 Mt and USA 0.50 Mt out of a world total of 59.87 Mt, i.e. 61.4% + 7.8% + 0.8% = about 70%, under 75%. If it means aquaculture is over three quarters of each country's own fish output, that cannot hold for the USA, whose aquaculture (0.5 Mt) is small next to its capture catch (FAO overview lists the USA among the top four fishing nations), nor clearly for India. Aquaculture was only 59.9 of 148.5 Mt (40%) of world fish production in 2010.",
+    "scientific_sources": [
+      {
+        "url": "http://www.fao.org/fishery/docs/CDrom/CD_yearbook_2010/root/aquaculture/a4.pdf",
+        "locator": "Table A-4, 2010 column: World 59 872 600 t; China 36 734 215; India 4 648 851; USA 495 499",
+        "title": "FAO Fishery and Aquaculture Statistics Yearbook 2010, Table A-4"
+      },
+      {
+        "url": "https://www.fao.org/fishery/docs/STAT/summary/summ_10/YB_Overview.pdf",
+        "locator": "Fish production: capture and aquaculture production",
+        "title": "FAO Fishery and Aquaculture Statistics 2010, Overview: Major trends and issues"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, imprecise. Finding: The sentence is ambiguous, and neither reading holds. If it means these countries together have over three quarters of world aquaculture, FAO's 2010 table gives China 36.73 Mt, India 4.65 Mt and USA 0.50 Mt out of a world total of 59.87 Mt, i.e. 61.4% + 7.8% + 0.8% = about 70%, under 75%. If it means aquaculture is over three quarters of each country's own fish output, that cannot hold for the USA, whose aquaculture (0.5 Mt) is small next to its capture catch (FAO overview lists the USA among the top four fishing nations), nor clearly for India. Aquaculture was only 59.9 of 148.5 Mt (40%) of world fish production in 2010. Uncertainty: medium: aquaculture side verified from the FAO table; per-country capture totals for 2010 were not opened, so the second reading is only partly checked. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0059-c01",
+    "claim_sha256": "f46dd38bd940b54a82fdff51c96096946473b368e3573b7545f142972c05138b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The WTO World Trade Report 2008 defines its 'six NIEs' as Chinese Taipei; Hong Kong, China; Rep. of Korea; Malaysia; Singapore and Thailand. The book's seven-country list (Hong Kong, China, Malaysia, South Korea, Singapore, Taiwan, Thailand) results from reading 'Hong Kong, China' as two separate entries; mainland China is not in the WTO's NIE group (the report treats China as a separate major exporter). The report also dates the NIEs' export surge as starting in the early 1960s, with their share of world merchandise exports rising from 2.4% to 9.7% in the two decades following 1963; the book's 'อีก 2 ทศวรรษต่อมา (ประมาณ ค.ศ. 1963)' garbles this. The report text itself uses 'NIEs', not 'NICs'.",
+    "scientific_sources": [
+      {
+        "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/world_trade_report08_e.pdf",
+        "locator": "p.16 (PDF p.42), Chart 1 note",
+        "title": "WTO, World Trade Report 2008: Trade in a Globalizing World"
+      },
+      {
+        "url": "https://www.wto.org/english/res_e/booksp_e/anrep_e/world_trade_report08_e.pdf",
+        "locator": "p.16 (PDF p.42), text",
+        "title": "WTO, World Trade Report 2008"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error, terminology. Finding: The WTO World Trade Report 2008 defines its 'six NIEs' as Chinese Taipei; Hong Kong, China; Rep. of Korea; Malaysia; Singapore and Thailand. The book's seven-country list (Hong Kong, China, Malaysia, South Korea, Singapore, Taiwan, Thailand) results from reading 'Hong Kong, China' as two separate entries; mainland China is not in the WTO's NIE group (the report treats China as a separate major exporter). The report also dates the NIEs' export surge as starting in the early 1960s, with their share of world merchandise exports rising from 2.4% to 9.7% in the two decades following 1963; the book's 'อีก 2 ทศวรรษต่อมา (ประมาณ ค.ศ. 1963)' garbles this. The report text itself uses 'NIEs', not 'NICs'. Uncertainty: low: direct reading of the cited WTO report; only the Chart 1 note defines the six members. Qualification: Informal term; the book's list is broader than the usual NIE group. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0095-c02",
+    "claim_sha256": "02d04afa87edbb67a387c661a289bf8b6cfb01ad576f4ccfd47df0aad2c99525",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Table 4.1 (2018) prints France 2,828.64 (rank 5) and the UK 2,775.25 (rank 6) billion US dollars. For 2018 the World Bank (WDI, current US dollars) gives the UK 2.897 trillion and France 2.782 trillion, i.e. the UK was larger. The higher figure in the table therefore belongs to the UK, and the country labels in rows 5 and 6 appear swapped. The UK should be rank 5 and France rank 6.",
+    "scientific_sources": [
+      {
+        "url": "https://fred.stlouisfed.org/data/MKTGDPGBA646NWDB",
+        "locator": "2018 row, units Current U.S. Dollars",
+        "title": "Gross Domestic Product for United Kingdom, current US$ (World Bank WDI via FRED)"
+      },
+      {
+        "url": "https://fred.stlouisfed.org/data/MKTGDPFRA646NWDB",
+        "locator": "2018 row, units Current U.S. Dollars",
+        "title": "Gross Domestic Product for France, current US$ (World Bank WDI via FRED)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: possible_label_swap, factual_error. Finding: Table 4.1 (2018) prints France 2,828.64 (rank 5) and the UK 2,775.25 (rank 6) billion US dollars. For 2018 the World Bank (WDI, current US dollars) gives the UK 2.897 trillion and France 2.782 trillion, i.e. the UK was larger. The higher figure in the table therefore belongs to the UK, and the country labels in rows 5 and 6 appear swapped. The UK should be rank 5 and France rank 6. Uncertainty: medium: confirmed with the World Bank series (a different vintage than IMF WEO Oct 2018, which the table cites), both showing the UK ahead of France in 2018; the exact IMF values were not retrieved. Reference date: 2018. Qualification: Possible swapped labels. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0006-c02",
+    "claim_sha256": "e49842e5845aadc027763fe94126a1d3ed35622d6e0a8eedde6fc3f98260ff8f",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Calling mega-urban/extended metropolitan region expansion a feature 'found only in some ASEAN countries' (Thailand, Malaysia, the Philippines, Indonesia) is too strong. McGee's desakota/extended metropolitan regions are described as typical of Asia generally, with comparable features reported in mainland China, India, Nepal, Japan, Taiwan and South Korea as well as in Southeast Asia. The ASEAN examples (Bangkok, Manila, Java/Jakarta) are valid, but 'only' should be dropped.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Desakota",
+        "locator": "Etymology/Occurrence section, footnotes 2-9 (McGee 2002; Guldin 1997; Sui & Zeng 2001)",
+        "title": "Desakota (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: overgeneralization. Finding: Calling mega-urban/extended metropolitan region expansion a feature 'found only in some ASEAN countries' (Thailand, Malaysia, the Philippines, Indonesia) is too strong. McGee's desakota/extended metropolitan regions are described as typical of Asia generally, with comparable features reported in mainland China, India, Nepal, Japan, Taiwan and South Korea as well as in Southeast Asia. The ASEAN examples (Bangkok, Manila, Java/Jakarta) are valid, but 'only' should be dropped. Uncertainty: medium: supported through Wikipedia 'Desakota', which cites Guldin 1997, McGee 2002 and others; the original McGee 1991 volume and the UNU Press chapter (HTTP 503) were not opened. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0045-c01",
+    "claim_sha256": "8d4ff7857c07b4789376d5e66b108ac0bfbb4fc7773ef7c99d195cd79fba4222",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "EPA gives ranges rather than a single 2-4 C average: daytime urban air temperature about 1-7 F (roughly 0.5-4 C) above outlying areas and nighttime about 2-5 F (roughly 1-3 C). EPA says heat islands form 'in any season', so 'winter more than summer' is not supported as a general rule, and calm, clear conditions worsen the effect (consistent with the book's wind point). EPA's figures do not show a larger night than day difference in magnitude, so the night-versus-day claim is not confirmed by this source.",
+    "scientific_sources": [
+      {
+        "url": "https://www.epa.gov/heatislands/learn-about-heat-islands",
+        "locator": "Heat Island Effect overview section",
+        "title": "Learn About Heat Islands (US EPA)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: imprecise, oversimplification. Finding: EPA gives ranges rather than a single 2-4 C average: daytime urban air temperature about 1-7 F (roughly 0.5-4 C) above outlying areas and nighttime about 2-5 F (roughly 1-3 C). EPA says heat islands form 'in any season', so 'winter more than summer' is not supported as a general rule, and calm, clear conditions worsen the effect (consistent with the book's wind point). EPA's figures do not show a larger night than day difference in magnitude, so the night-versus-day claim is not confirmed by this source. Uncertainty: medium: EPA figures are US-based; night/day difference depends on air vs surface temperature Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0006-c01",
+    "claim_sha256": "9f65bf82f324cf191295d87ca037453d747ce33e8d662a71b8923ec43989d74a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The forecast of 1.6 billion international travellers by 2020 did not materialise: UN Tourism reports international arrivals fell 74% in 2020, with 1 billion fewer arrivals than in 2019. It should be presented as a historical forecast. The 1996 baseline of 594 million and the WWF 1992 attribution (a 1992 source cannot report 1996 data) were not verified.",
+    "scientific_sources": [
+      {
+        "url": "https://www.untourism.int/news/2020-worst-year-in-tourism-history-with-1-billion-fewer-international-arrivals",
+        "locator": "headline paragraph",
+        "title": "2020: Worst Year in Tourism History with 1 Billion Fewer International Arrivals (UN Tourism)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: outdated, attribution_inconsistent. Finding: The forecast of 1.6 billion international travellers by 2020 did not materialise: UN Tourism reports international arrivals fell 74% in 2020, with 1 billion fewer arrivals than in 2019. It should be presented as a historical forecast. The 1996 baseline of 594 million and the WWF 1992 attribution (a 1992 source cannot report 1996 data) were not verified. Uncertainty: medium: outcome source solid; baseline and citation year unchecked Reference date: 2021. Qualification: Keep as quoted forecast with date note. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0059-c01",
+    "claim_sha256": "29ac3dd7df3e5dd5645965b772009204942a0c4f033f69fbd544bf95de945a1a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "FAO's 2011 study states roughly one third of food produced for human consumption is lost or wasted globally, about 1.3 billion tonnes per year. The book's 30-50% is not what FAO reports, the base is not stated, and 'rising each year' and 1,400 kcal per person per day are not found in the FAO abstract (other organisations may give 30-50% figures; not checked).",
+    "scientific_sources": [
+      {
+        "url": "http://www.fao.org/4/mb060e/mb060e00.htm",
+        "locator": "Abstract",
+        "title": "Global food losses and food waste (FAO, 2011)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: imprecise_quantity, ambiguous. Finding: FAO's 2011 study states roughly one third of food produced for human consumption is lost or wasted globally, about 1.3 billion tonnes per year. The book's 30-50% is not what FAO reports, the base is not stated, and 'rising each year' and 1,400 kcal per person per day are not found in the FAO abstract (other organisations may give 30-50% figures; not checked). Uncertainty: medium: only the abstract opened; kcal figure unchecked Reference date: 2011. Qualification: Undated percentage presented as current and rising. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0060-c01",
+    "claim_sha256": "d15b394c22c49ff1911c17646f0417d8e8d299a1bbd08aef1ae9173a4f8da84c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The caption calls Fig 7.47 food waste, but the figure (titled regional waste generation, World Bank data) concerns total municipal solid waste. The World Bank What a Waste report is a dataset on municipal solid waste, not food waste. The opened page is the 2022 edition (2.56 billion t in 2022, 3.86 billion t by 2050); the figure's 2016-2050 series comes from the 2018 edition.",
+    "scientific_sources": [
+      {
+        "url": "https://www.worldbank.org/what-a-waste",
+        "locator": "report description",
+        "title": "What a Waste (World Bank)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: figure_caption. Finding: The caption calls Fig 7.47 food waste, but the figure (titled regional waste generation, World Bank data) concerns total municipal solid waste. The World Bank What a Waste report is a dataset on municipal solid waste, not food waste. The opened page is the 2022 edition (2.56 billion t in 2022, 3.86 billion t by 2050); the figure's 2016-2050 series comes from the 2018 edition. Uncertainty: medium: figure title read from scan; the 2018 edition page was not opened Reference date: 2018. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0065-c01",
+    "claim_sha256": "62f00022bbc06353442924d9a1a8e2854efb7a1d00b669790d5f46c08ac7bae7",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 1989 US eosinophilia-myalgia outbreak (over 1,500 cases, at least 37 deaths per Wikipedia citing CDC) was tied to batches of L-tryptophan supplement from one Japanese manufacturer (Showa Denko). The bacterial strain had been genetically engineered, so a GM link exists, but it was a dietary supplement, not 'GM food', and no consistent link to a single impurity or to engineering was firmly established.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Eosinophilia%E2%80%93myalgia_syndrome",
+        "locator": "Cause section",
+        "title": "Eosinophilia-myalgia syndrome (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, misleading. Finding: The 1989 US eosinophilia-myalgia outbreak (over 1,500 cases, at least 37 deaths per Wikipedia citing CDC) was tied to batches of L-tryptophan supplement from one Japanese manufacturer (Showa Denko). The bacterial strain had been genetically engineered, so a GM link exists, but it was a dietary supplement, not 'GM food', and no consistent link to a single impurity or to engineering was firmly established. Uncertainty: medium: Wikipedia fallback; PubMed pages blocked by cookie wall Reference date: 1989-1990. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0024-c01",
+    "claim_sha256": "0fbb6c1bd86344e92ffa27065a9e721958e639c43b1289991b624ba6d2405b55",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Wikipedia's list of tectonic plates names seven major plates (African, Antarctic, Eurasian, Indo-Australian, North American, Pacific, South American) and shows 16 principal plates; it has no Atlantic plate. The book's 'at least 11' is inconsistent with its own list of 16 entries, and an 'Atlantic plate' is not recognised.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_tectonic_plates",
+        "locator": "Major plates section and map caption",
+        "title": "List of tectonic plates (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: inconsistent, non_standard_term. Finding: Wikipedia's list of tectonic plates names seven major plates (African, Antarctic, Eurasian, Indo-Australian, North American, Pacific, South American) and shows 16 principal plates; it has no Atlantic plate. The book's 'at least 11' is inconsistent with its own list of 16 entries, and an 'Atlantic plate' is not recognised. Uncertainty: medium: Wikipedia fallback; USGS pages 403/404 Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0038-c01",
+    "claim_sha256": "b10157b36dffebef1e5c0b1fea0202fb7a0fcf425fcdd5deadbe6838653652eb",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "USGS says the Richter scale is not commonly used anymore except for small local earthquakes, and moment magnitude (Mw) is the more accurate measure for other earthquakes. The book's 0-10 description is not shown wrong, but it uses an outdated term. No USGS statement was found on an upper limit.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+        "locator": "magnitude scales section",
+        "title": "Earthquake Magnitude, Energy Release, and Shaking Intensity (USGS)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: terminology. Finding: USGS says the Richter scale is not commonly used anymore except for small local earthquakes, and moment magnitude (Mw) is the more accurate measure for other earthquakes. The book's 0-10 description is not shown wrong, but it uses an outdated term. No USGS statement was found on an upper limit. Uncertainty: medium: terminology point only Reference date: present. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-01-p0045-c01",
+    "claim_sha256": "1a9280e8b099431ce688b53e6eb62b28f2649373bb93ba49faa9ba095777724c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Compaction under overburden does reduce pore space and raise density, so the density part is right. But grain size is set by the energy of the transporting/depositional medium, not by burial pressure; lower layers are not systematically finer-grained because of the weight above them. The causal link 'finer because of pressure' is misleading.",
+    "scientific_sources": [
+      {
+        "url": "https://www2.tulane.edu/~sanelson/eens1110/sedrx.htm",
+        "locator": "Deposition section",
+        "title": "Sedimentary Rocks (Tulane, S. Nelson, EENS 1110)"
+      },
+      {
+        "url": "https://www2.tulane.edu/~sanelson/eens1110/sedrx.htm",
+        "locator": "Lithification section",
+        "title": "Sedimentary Rocks (Tulane, S. Nelson, EENS 1110)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: causal_error, imprecise. Finding: Compaction under overburden does reduce pore space and raise density, so the density part is right. But grain size is set by the energy of the transporting/depositional medium, not by burial pressure; lower layers are not systematically finer-grained because of the weight above them. The causal link 'finer because of pressure' is misleading. Uncertainty: medium: sources state that texture reflects transport energy and that compaction reduces pore space, but none says explicitly that burial does not change grain size. Reference date: present. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0004-c01",
+    "claim_sha256": "05fff333873d349c54c013cccfea88506386be4b35c40123962858eab2122caf",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Bars in braided rivers are called braid bars or mid-channel bars. 'Barrier bar' and 'barrier island' are coastal landforms (sand bodies formed by wave and tidal action parallel to a coast), so the terms are misapplied to river bars and vegetated river islands.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Braid_bar",
+        "locator": "Lead sentence (cites Bridge 1993)",
+        "title": "Braid bar (Wikipedia)"
+      },
+      {
+        "url": "https://www.nps.gov/articles/braided-stream.htm",
+        "locator": "Braided stream article",
+        "title": "Fluvial Features - Braided Stream (US National Park Service)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Barrier_island",
+        "locator": "Lead sentence",
+        "title": "Barrier island (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: terminology. Finding: Bars in braided rivers are called braid bars or mid-channel bars. 'Barrier bar' and 'barrier island' are coastal landforms (sand bodies formed by wave and tidal action parallel to a coast), so the terms are misapplied to river bars and vegetated river islands. Uncertainty: low: the coastal definition and river-bar terminology are both clear; the term 'channel island' for the vegetated stage is common usage and not quoted from an opened source. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0015-c01",
+    "claim_sha256": "95cfeab4a02467174666f17ca5fb0dc965f31902fcd93410924421c9bc56be38",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The origin of the red sandy soils of the Khorat Plateau (including Khon Kaen) is disputed. Nichol & Nichol (2015) note the sediments are variously called cover sands, loessial soils or loess, support an aeolian origin but also describe alluvial and biological contributions and strong geochemical depletion unlike other loessic soils. Loffler et al. (1996) reportedly argue against a widespread loess origin. Stating flatly that the red soil around Khon Kaen University is loess is oversimplified.",
+    "scientific_sources": [
+      {
+        "url": "https://research.polyu.edu.hk/en/publications/character-and-provenance-of-aeolian-sediments-in-northeast-thaila/",
+        "locator": "Abstract",
+        "title": "Character and provenance of aeolian sediments in northeast Thailand (Nichol & Nichol, Aeolian Research 2015), abstract"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: disputed, oversimplified. Finding: The origin of the red sandy soils of the Khorat Plateau (including Khon Kaen) is disputed. Nichol & Nichol (2015) note the sediments are variously called cover sands, loessial soils or loess, support an aeolian origin but also describe alluvial and biological contributions and strong geochemical depletion unlike other loessic soils. Loffler et al. (1996) reportedly argue against a widespread loess origin. Stating flatly that the red soil around Khon Kaen University is loess is oversimplified. Uncertainty: medium: Nichol & Nichol cover the whole Khorat Plateau, not specifically KKU; the Loffler 1996 PDF could not be read (only known via search snippet). Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0027-c01",
+    "claim_sha256": "341f62eef0b5c9acee81644135584cb2c938f00f747861e7089d98af5ef03aec",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "For fossil fuels, the best-known nonrenewable resources, formation took millions to hundreds of millions of years (EIA: petroleum formed 'millions of years ago'; coal from plants of 'hundreds of millions of years ago'), so 'hundreds of thousands of years' understates the timescale. The general point (not replaceable on human timescales) is correct.",
+    "scientific_sources": [
+      {
+        "url": "https://www.eia.gov/energyexplained/coal/",
+        "locator": "Coal basics",
+        "title": "Coal explained (US EIA)"
+      },
+      {
+        "url": "https://www.eia.gov/energyexplained/oil-and-petroleum-products/",
+        "locator": "Petroleum basics",
+        "title": "Oil and petroleum products explained (US EIA)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: understated_timescale, imprecise. Finding: For fossil fuels, the best-known nonrenewable resources, formation took millions to hundreds of millions of years (EIA: petroleum formed 'millions of years ago'; coal from plants of 'hundreds of millions of years ago'), so 'hundreds of thousands of years' understates the timescale. The general point (not replaceable on human timescales) is correct. Uncertainty: medium: nonrenewable resources include minerals and other materials whose timescales vary; the book's figure may be meant loosely. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0044-c01",
+    "claim_sha256": "42e3b3857788dbd7d51f796a247238fd99dea6017fc9a62f7114fcfe0e737621",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 7% figure is unsupported and probably too high. FAO FRA 2020: forests are 4.06 billion ha and 45% of them are in the tropical zone, about 1.83 billion ha. Earth's surface is about 510 million km2, so this is about 3.6% of the whole surface (about 12% of land). The book's category also includes savanna and grassland, which FAO does not count as forest, so the figure mixes definitions and the denominator is unstated.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en",
+        "locator": "Key findings: world forest area and forest by climatic domain",
+        "title": "Global Forest Resources Assessment 2020 - Key findings (FAO)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "locator": "Infobox: Surface area",
+        "title": "Earth (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, unsourced_quantity. Finding: The 7% figure is unsupported and probably too high. FAO FRA 2020: forests are 4.06 billion ha and 45% of them are in the tropical zone, about 1.83 billion ha. Earth's surface is about 510 million km2, so this is about 3.6% of the whole surface (about 12% of land). The book's category also includes savanna and grassland, which FAO does not count as forest, so the figure mixes definitions and the denominator is unstated. Uncertainty: medium: derived arithmetic from FAO and Wikipedia figures; the book's 7% may use a broader non-FAO definition of tropical vegetation. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0046-c01",
+    "claim_sha256": "acdda4bbb6c86ac9b5cc2d0c73a6c9c27d257287ea3b8095a02c970911792aa9",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Neither figure is supported. Canada's forest area is about 3.7 million km2 (about 40% of land) and annual forest-to-other-use conversion was only about 551 km2 in 2024 (about 640 km2 in 1990), so it has not lost over half of its forest to clearing. Russia lost on average 4.3 million ha (about 43,000 km2) of tree cover per year in 2011-2013, including fire; a felling rate of 120,000 km2/yr of taiga is nearly three times total tree-cover loss from all causes.",
+    "scientific_sources": [
+      {
+        "url": "https://www.canada.ca/en/environment-climate-change/services/environmental-indicators/forest-management-disturbances.html",
+        "locator": "Key results",
+        "title": "Forest management and disturbances (Environment and Climate Change Canada indicator)"
+      },
+      {
+        "url": "https://www.wri.org/insights/tree-cover-loss-spikes-russia-and-canada-remains-high-globally",
+        "locator": "Russia paragraph",
+        "title": "Tree Cover Loss Spikes in Russia and Canada, Remains High Globally (WRI)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: unsourced_quantity, factual_error. Finding: Neither figure is supported. Canada's forest area is about 3.7 million km2 (about 40% of land) and annual forest-to-other-use conversion was only about 551 km2 in 2024 (about 640 km2 in 1990), so it has not lost over half of its forest to clearing. Russia lost on average 4.3 million ha (about 43,000 km2) of tree cover per year in 2011-2013, including fire; a felling rate of 120,000 km2/yr of taiga is nearly three times total tree-cover loss from all causes. Uncertainty: medium: 'original forest' baseline for Canada is not sourced, and WRI figures measure tree-cover loss (incl. fire, regrowth), not net deforestation; FRA 2020 country reports returned 403. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0063-c01",
+    "claim_sha256": "ff97c51af1d653f2023cc7088e75f4ca34f25eb7d01787f17ddfb10594fcd0c5",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The sentence conflates resource and production shares. IEA (2012): unconventional gas was about 14% of global gas output at the time, rising to 32% in 2035 in its Golden Rules Case (not 35%), while remaining technically recoverable unconventional resources 'approach the size' of conventional resources (about half of total), so a share near 45% fits resources, not production. 'Per day' is not meaningful for these shares.",
+    "scientific_sources": [
+      {
+        "url": "https://www.energy.gov/sites/default/files/2023-04/45.%20EIA%20Golden%20Rules%20for%20a%20Golden%20Age%20of%20Gas.pdf",
+        "locator": "PDF p.13 (Executive summary)",
+        "title": "Golden Rules for a Golden Age of Gas (IEA, 2012 WEO special report)"
+      },
+      {
+        "url": "https://www.energy.gov/sites/default/files/2023-04/45.%20EIA%20Golden%20Rules%20for%20a%20Golden%20Age%20of%20Gas.pdf",
+        "locator": "PDF p.20",
+        "title": "Golden Rules for a Golden Age of Gas (IEA, 2012 WEO special report)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, imprecise. Finding: The sentence conflates resource and production shares. IEA (2012): unconventional gas was about 14% of global gas output at the time, rising to 32% in 2035 in its Golden Rules Case (not 35%), while remaining technically recoverable unconventional resources 'approach the size' of conventional resources (about half of total), so a share near 45% fits resources, not production. 'Per day' is not meaningful for these shares. Uncertainty: medium: intended source of the book's 45%/35% is unknown; 2012 IEA figures may be outdated for the book's 2014-era text. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0066-c03",
+    "claim_sha256": "b160a7f1679a32fd04320938f0cbce63e1595914b22f3b75f591f6b72f34c057",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "REN21 GSR 2015 end-2014 global capacity: wind 370 GW, solar PV 177 GW, bio-power 93 GW, geothermal 12.8 GW. Solar PV is about 14 times geothermal, so 'solar and geothermal have similar values' is wrong; solar PV is second after wind and bio-power (not geothermal) is third.",
+    "scientific_sources": [
+      {
+        "url": "https://www.ren21.net/Portals/0/documents/e-paper/GSR2015/page19.html",
+        "locator": "Table 1: Renewable energy indicators (2004, 2013, 2014 columns)",
+        "title": "Renewables 2015 Global Status Report (REN21), Global overview / indicators table"
+      },
+      {
+        "url": "https://www.ren21.net/Portals/0/documents/e-paper/GSR2015/page19.html",
+        "locator": "Table 1: Renewable energy indicators",
+        "title": "Renewables 2015 Global Status Report (REN21), Global overview / indicators table"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: figure_text_contradiction. Finding: REN21 GSR 2015 end-2014 global capacity: wind 370 GW, solar PV 177 GW, bio-power 93 GW, geothermal 12.8 GW. Solar PV is about 14 times geothermal, so 'solar and geothermal have similar values' is wrong; solar PV is second after wind and bio-power (not geothermal) is third. Uncertainty: medium: REN21 reports capacity (GW); the book's Fig 2.25 is described as production and its exact metric/source was not confirmed, though shares are similar on either basis. Reference date: 2014. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0074-c01",
+    "claim_sha256": "29ba96333d6e53672ceac38e37f767df229cf715ca9457d73c8b28b62631ca46",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Earth's hydrosphere is about 0.023% of Earth's mass and only about 2.5% of that water is fresh, so freshwater is about 0.0006% of Earth's mass, roughly 80 times less than 0.05%. The answer follows from the stem on p.49 (water = 0.2% of Earth's mass; 3/4 salt), but both premises are wrong (0.2% vs 0.023%; salt water is 97.5%, not 75%), so the real-world statement is incorrect.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Hydrosphere",
+        "locator": "Introduction",
+        "title": "Hydrosphere (Wikipedia)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Water_distribution_on_Earth",
+        "locator": "Lead paragraph",
+        "title": "Water distribution on Earth (Wikipedia, citing USGS)"
+      },
+      {
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "locator": "Bulk parameters",
+        "title": "Earth Fact Sheet (NASA NSSDC)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error, quantity. Finding: Earth's hydrosphere is about 0.023% of Earth's mass and only about 2.5% of that water is fresh, so freshwater is about 0.0006% of Earth's mass, roughly 80 times less than 0.05%. The answer follows from the stem on p.49 (water = 0.2% of Earth's mass; 3/4 salt), but both premises are wrong (0.2% vs 0.023%; salt water is 97.5%, not 75%), so the real-world statement is incorrect. Uncertainty: low: stem found on PHYS-02-p0049 ('น้ำมีร้อยละ 0.2 ของมวลโลก และ 3 ใน 4 เป็นน้ำเค็ม'); the quoted hydrosphere percentage is uncited in Wikipedia but consistent with USGS volume data (1.386 billion km3) and NASA Earth mass 5.9722e24 kg. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0074-c03",
+    "claim_sha256": "0e9d42e4fde7ffd4b25f35f85dfd8be7321530f014189ca5ab3970a7128d8aee",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Iron is the most abundant element in Earth by mass (32.1%) but is concentrated in the core (about 88.8% iron), not the mantle, so 'iron abundant in the mantle' is imprecise; also 'silicate' is a mineral group, not an element (the stem p.71 asks which of aluminium, silicate, iron, copper is rare). The conclusion that copper is the scarce one is unaffected.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Earth",
+        "locator": "Composition and structure > Chemical composition",
+        "title": "Earth (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, imprecise. Finding: Iron is the most abundant element in Earth by mass (32.1%) but is concentrated in the core (about 88.8% iron), not the mantle, so 'iron abundant in the mantle' is imprecise; also 'silicate' is a mineral group, not an element (the stem p.71 asks which of aluminium, silicate, iron, copper is rare). The conclusion that copper is the scarce one is unaffected. Uncertainty: medium: the book may use 'เนื้อโลก' loosely for the whole interior below the crust; the mantle does contain iron (FeO about 8% in upper mantle per Wikipedia). Qualification: Loose usage of mantle for deep interior. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0008-c01",
+    "claim_sha256": "9ee8a974f65e894756d3c78c38b1c650a1806ee0c5081463f2135f617d19109e",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "NOAA defines storm surge as the rise in water level caused by a storm, measured above the normal predicted astronomical tide; the total observed level (surge plus tide) is the storm tide. Surge is therefore not referenced to mean sea level, and 2-5 m is only an example range (surge varies from under 1 m to over 8 m in extreme cases).",
+    "scientific_sources": [
+      {
+        "url": "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html",
+        "locator": "Storm surge paragraph",
+        "title": "What is the difference between storm surge and storm tide? (NOAA National Ocean Service)"
+      },
+      {
+        "url": "https://oceanservice.noaa.gov/facts/stormsurge-stormtide.html",
+        "locator": "Storm tide paragraph",
+        "title": "What is the difference between storm surge and storm tide? (NOAA National Ocean Service)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, imprecise. Finding: NOAA defines storm surge as the rise in water level caused by a storm, measured above the normal predicted astronomical tide; the total observed level (surge plus tide) is the storm tide. Surge is therefore not referenced to mean sea level, and 2-5 m is only an example range (surge varies from under 1 m to over 8 m in extreme cases). Uncertainty: low for the definition; the 'over 8 m' extreme value was not found in an opened source. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0090-c02",
+    "claim_sha256": "dd7083a63ecd2b2074798695c388349b1f3fdc6fd348e3ba667ed4bbc787832c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Beaufort force 12 as the top of the scale is correct (original scale zero to 12). But the moment magnitude scale is not defined as 0-9: negative magnitudes exist, and the scale has no formal cap (USGS says Mw 10 would need ~30 m average slip and Mw 10.5 is highly unlikely). The usual abbreviation is Mw.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+        "locator": "Moment magnitude discussion",
+        "title": "Earthquake magnitude, energy release and shaking intensity - USGS"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Richter_scale",
+        "locator": "Negative magnitudes",
+        "title": "Richter scale - Wikipedia"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Beaufort_scale",
+        "locator": "History",
+        "title": "Beaufort scale - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: imprecise, oversimplification, terminology. Finding: Beaufort force 12 as the top of the scale is correct (original scale zero to 12). But the moment magnitude scale is not defined as 0-9: negative magnitudes exist, and the scale has no formal cap (USGS says Mw 10 would need ~30 m average slip and Mw 10.5 is highly unlikely). The usual abbreviation is Mw. Uncertainty: medium: '0-9' reads as a practical range; the 9.5 figure was not re-verified in this pass Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0104-c01",
+    "claim_sha256": "d693523702f45cfe333e69d54ba156d4d6fbf3706df0e16932cb9a6fc16b5323",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The passage contradicts itself (no maximum or minimum, then 0 to 9). Magnitude has no theoretical bounds and negative values occur, but the Richter (ML) scale saturates (effective upper limit about 7), so large earthquakes are reported in Mw, which the press often still calls Richter. 'Richter scale 0 to 9' conflates ML and Mw.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Richter_scale",
+        "locator": "Negative magnitudes; saturation; moment magnitude",
+        "title": "Richter scale - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: internal_inconsistency, imprecise, terminology. Finding: The passage contradicts itself (no maximum or minimum, then 0 to 9). Magnitude has no theoretical bounds and negative values occur, but the Richter (ML) scale saturates (effective upper limit about 7), so large earthquakes are reported in Mw, which the press often still calls Richter. 'Richter scale 0 to 9' conflates ML and Mw. Uncertainty: low-medium: the contradiction is internal; the physical points come from Wikipedia and USGS Reference date: 2026-12. Qualification: Applies to the usual practical range of recorded magnitudes. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0083-c01",
+    "claim_sha256": "eb1c0f0461dea718702d771d3304577b3759a59e334ad450ff2bd6a6d5d9d7f3",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The limitation is true of passive sensors that rely on reflected sunlight, but passive remote sensing also includes thermal-infrared and microwave bands that record emitted energy; the opened page lists these bands and notes radiometers are used at night. So 'daytime only' is overgeneralised.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Passive_remote_sensing",
+        "locator": "Sensors / applications",
+        "title": "Passive remote sensing - Wikipedia"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Advanced_very-high-resolution_radiometer",
+        "locator": "Channels",
+        "title": "Advanced very-high-resolution radiometer - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: The limitation is true of passive sensors that rely on reflected sunlight, but passive remote sensing also includes thermal-infrared and microwave bands that record emitted energy; the opened page lists these bands and notes radiometers are used at night. So 'daytime only' is overgeneralised. Uncertainty: medium: cloud-penetration claim for microwave not quoted from an opened source Reference date: 2026-12. Qualification: Applies to reflected-sunlight sensors only. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0023-c01",
+    "claim_sha256": "89390781c8e52084bd6292aebe2ac82a6de4507ccfd71a13c240c6f08c11c568",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Union does not require overlap: the output keeps all features from all inputs, and parts that do not intersect another input get a FID of -1 with empty attributes. Overlap is only needed to combine attributes of both layers. Note the printed sentence says the layers 'will have' overlapping areas (not 'must').",
+    "scientific_sources": [
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/analysis/union.html",
+        "locator": "Output FID fields",
+        "title": "Union (Analysis) - ArcGIS Pro"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: imprecise, oversimplified. Finding: Union does not require overlap: the output keeps all features from all inputs, and parts that do not intersect another input get a FID of -1 with empty attributes. Overlap is only needed to combine attributes of both layers. Note the printed sentence says the layers 'will have' overlapping areas (not 'must'). Uncertainty: low-medium: the book's wording is soft ('will have overlapping areas'), so it is imprecise more than wrong Reference date: 2026-12. Qualification: Wording issue; the printed example (soil quality over subdistricts) is fine. Original textbook statement kept separately in the claim record."
+  }
+]

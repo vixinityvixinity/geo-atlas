@@ -12,8 +12,10 @@ cache, result = {}, {}
 def status(url):
     if url not in cache:
         code = "000"
-        for extra in (["-I"], []):
-            p = subprocess.run(["curl.exe", "-s", "-o", "NUL", "-L", "--max-time", "20", "-A", "Mozilla/5.0 (fact-check link test)",
+        # HEAD, then GET; last, a plain GET with curl's own user agent (some sites stall on unknown agents)
+        for extra, ua in ((["-I"], ["-A", "Mozilla/5.0 (fact-check link test)"]),
+                          ([], ["-A", "Mozilla/5.0 (fact-check link test)"]), ([], [])):
+            p = subprocess.run(["curl.exe", "-s", "-o", "NUL", "-L", "--max-time", "20" if extra else "60", *ua,
                                 "-w", "%{http_code}", *extra, url.split("#")[0]], capture_output=True, text=True)
             code = p.stdout.strip()[-3:] or "000"
             if code.startswith(("2", "3")):
