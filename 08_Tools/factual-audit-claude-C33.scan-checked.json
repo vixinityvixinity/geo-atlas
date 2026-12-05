@@ -1,0 +1,410 @@
+[
+  {
+    "id": "TECH-02-p0089-c01",
+    "page_id": "TECH-02-p0089",
+    "source_id": "TEC-V02",
+    "pdf_page": 89,
+    "printed_page": "181",
+    "locator": "Knowledge box (เกร็ดความรู้), line 17",
+    "quote": "อันตรภาคชั้น (interval scale) คือ ความกว้างของแต่ละชั้นข้อมูล",
+    "statement": "Class interval (written as 'interval scale') is the width of each data class.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "f3e9d1b291dae393112e8c9209d553b1bee8ec267925ba31312f39aa58aa5fa2",
+      "record": {
+        "claim_id": "TECH-02-p0089-c01",
+        "subject": "Statistics / frequency tables",
+        "page_id": "TECH-02-p0089",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 89,
+        "printed_page": "181",
+        "locator": "Knowledge box (เกร็ดความรู้), line 17",
+        "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "อันตรภาคชั้น (interval scale) คือ ความกว้างของแต่ละชั้นข้อมูล",
+        "english_gloss": "Class interval (written as 'interval scale') is the width of each data class.",
+        "verdict": "correct",
+        "issue_types": [
+          "terminology"
+        ],
+        "ocr_note": "Page number is not printed; 181 inferred from the next page (182).",
+        "finding": "The concept described (width of a class in a frequency table) is the class interval or class width. 'Interval scale' is a different statistical term: a level of measurement allowing differences but not ratios (Stevens's typology). The Thai term อันตรภาคชั้น is right for class interval; the English gloss in brackets is wrong.",
+        "suggested_thai": "อันตรภาคชั้น (class interval) คือ ความกว้างของแต่ละชั้นข้อมูล",
+        "uncertainty": "high",
+        "evidence": [
+          {
+            "title": "Level of measurement (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Level_of_measurement",
+            "locator": "Stevens's typology > Interval scale",
+            "support": "Interval scale defines the degree of difference between measurements, not a class width."
+          },
+          {
+            "title": "Concepts involved in frequency tables (Open University OpenLearn)",
+            "url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-4.2.1",
+            "locator": "Class interval and class limits definitions",
+            "support": "A class interval is a group bounded by lower and upper class limits."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Descriptive statistics terminology used in spatial analysis."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6b2e10a09e17556e414e62362ccd29207a1e3bed72a32ba25c2d4b20b75cc5eb",
+        "record": {
+          "claim_id": "TECH-02-p0089-c01",
+          "page_id": "TECH-02-p0089",
+          "source_id": "TEC-V02",
+          "pdf_page": 89,
+          "printed_page": "181",
+          "locator": "Knowledge box (เกร็ดความรู้), line 17",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+          "previous_staged_quote": "อันตรภาคชั้น (interval scale) คือ ความกว้างของแต่ละชั้นข้อมูล",
+          "scan_excerpt": "อันตรภาคชั้น (interval scale) คือ ความกว้างของแต่ละชั้นข้อมูล",
+          "quote_update_required": false,
+          "original_thai": "อันตรภาคชั้น (interval scale) คือ ความกว้างของแต่ละชั้นข้อมูล",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Level of measurement (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Level_of_measurement",
+              "locator": "Stevens's typology > Interval scale",
+              "support": "Interval scale defines the degree of difference between measurements, not a class width."
+            },
+            {
+              "title": "Concepts involved in frequency tables (Open University OpenLearn)",
+              "url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-4.2.1",
+              "locator": "Class interval and class limits definitions",
+              "support": "A class interval is a group bounded by lower and upper class limits."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": "Descriptive statistics terminology used in spatial analysis.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0089-c02",
+    "page_id": "TECH-02-p0089",
+    "source_id": "TEC-V02",
+    "pdf_page": 89,
+    "printed_page": "181",
+    "locator": "Knowledge box (เกร็ดความรู้), last definition",
+    "quote": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน-ขีดจำกัดล่าง) ÷ 2]",
+    "statement": "Midpoint is the value halfway between the upper and lower limits, [(upper limit minus lower limit) / 2].",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "247d6fe744d5da3ebce6ad1b40d4fb22e1216fb24bcd816a8fd4a93d73ad6022",
+      "record": {
+        "claim_id": "TECH-02-p0089-c02",
+        "subject": "Statistics / frequency tables",
+        "page_id": "TECH-02-p0089",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 89,
+        "printed_page": "181",
+        "locator": "Knowledge box (เกร็ดความรู้), last definition",
+        "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน-ขีดจำกัดล่าง) ÷ 2]",
+        "english_gloss": "Midpoint is the value halfway between the upper and lower limits, [(upper limit minus lower limit) / 2].",
+        "verdict": "correct",
+        "issue_types": [
+          "formula_error"
+        ],
+        "ocr_note": "OCR reads the final operator as + 2 and the minus as a hyphen; the scan prints a minus sign and ÷ 2.",
+        "finding": "The class midpoint is the average of the limits, (lower + upper) / 2, as in the book's own Table 7.1 (class 1-10 has midpoint 5.5 = (1+10)/2). The printed formula (upper minus lower) / 2 gives half the class width, i.e. 4.5 for class 1-10, not 5.5.",
+        "suggested_thai": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน + ขีดจำกัดล่าง) ÷ 2]",
+        "uncertainty": "high",
+        "evidence": [
+          {
+            "title": "How to Find Class Midpoints in a Frequency Distribution (Statology)",
+            "url": "https://www.statology.org/class-midpoints/",
+            "locator": "Formula; examples (1+10)/2 = 5.5 and (11+20)/2 = 15.5",
+            "support": "Class midpoint = (lower class limit + upper class limit) / 2."
+          },
+          {
+            "title": "Concepts involved in frequency tables (Open University OpenLearn)",
+            "url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-4.2.1",
+            "locator": "Midpoint or class mark definition",
+            "support": "Midpoint is obtained by dividing the sum of upper and lower class limits by 2."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Descriptive statistics used in spatial analysis."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6b2e10a09e17556e414e62362ccd29207a1e3bed72a32ba25c2d4b20b75cc5eb",
+        "record": {
+          "claim_id": "TECH-02-p0089-c02",
+          "page_id": "TECH-02-p0089",
+          "source_id": "TEC-V02",
+          "pdf_page": 89,
+          "printed_page": "181",
+          "locator": "Knowledge box (เกร็ดความรู้), last definition",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+          "previous_staged_quote": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน-ขีดจำกัดล่าง) ÷ 2]",
+          "scan_excerpt": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน-ขีดจำกัดล่าง) ÷ 2]",
+          "quote_update_required": false,
+          "original_thai": "ค่ากึ่งกลาง (midpoint) คือ ค่าที่อยู่กึ่งกลางระหว่างขีดจำกัดบนและขีดจำกัดล่าง [(ขีดจำกัดบน-ขีดจำกัดล่าง) ÷ 2]",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.883 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "How to Find Class Midpoints in a Frequency Distribution (Statology)",
+              "url": "https://www.statology.org/class-midpoints/",
+              "locator": "Formula; examples (1+10)/2 = 5.5 and (11+20)/2 = 15.5",
+              "support": "Class midpoint = (lower class limit + upper class limit) / 2."
+            },
+            {
+              "title": "Concepts involved in frequency tables (Open University OpenLearn)",
+              "url": "https://www.open.edu/openlearn/science-maths-technology/data-analysis-visualisations-excel/content-section-4.2.1",
+              "locator": "Midpoint or class mark definition",
+              "support": "Midpoint is obtained by dividing the sum of upper and lower class limits by 2."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": "Descriptive statistics used in spatial analysis.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0089-c03",
+    "page_id": "TECH-02-p0089",
+    "source_id": "TEC-V02",
+    "pdf_page": 89,
+    "printed_page": "181",
+    "locator": "Section 1.1.1 histogram, lines 27-30",
+    "quote": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น หรือค่ากึ่งกลางของแต่ละชั้น (midpoint)",
+    "statement": "Each x-axis interval has a width equal to the class width, or to the class midpoint.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "deadfe0add915523413f5dfc0a189d32e530d69427f02fdb51fef023fd86256c",
+      "record": {
+        "claim_id": "TECH-02-p0089-c03",
+        "subject": "Statistics / histograms",
+        "page_id": "TECH-02-p0089",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 89,
+        "printed_page": "181",
+        "locator": "Section 1.1.1 histogram, lines 27-30",
+        "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น หรือค่ากึ่งกลางของแต่ละชั้น (midpoint)",
+        "english_gloss": "Each x-axis interval has a width equal to the class width, or to the class midpoint.",
+        "verdict": "qualify",
+        "issue_types": [
+          "ambiguity"
+        ],
+        "ocr_note": "Printed across a line break (…ความกว้าง / ของชั้น…); joined here.",
+        "finding": "A histogram bar's width equals the class interval (bins are adjacent intervals, usually equal). The midpoint is a position (the bar's centre or its axis label), not a width. 'Or the midpoint of each class' is therefore misleading unless read as 'labelled by the midpoint'.",
+        "suggested_thai": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น และอาจระบุแต่ละช่วงด้วยค่ากึ่งกลางของชั้น (midpoint)",
+        "uncertainty": "medium",
+        "evidence": [
+          {
+            "title": "Histogram (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Histogram",
+            "locator": "Lead and Examples: bins are adjacent intervals; bar widths represent class intervals",
+            "support": "Bar width equals the class interval; midpoint is not a width."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Descriptive statistics."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "6b2e10a09e17556e414e62362ccd29207a1e3bed72a32ba25c2d4b20b75cc5eb",
+        "record": {
+          "claim_id": "TECH-02-p0089-c03",
+          "page_id": "TECH-02-p0089",
+          "source_id": "TEC-V02",
+          "pdf_page": 89,
+          "printed_page": "181",
+          "locator": "Section 1.1.1 histogram, lines 27-30",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0089/scan.png",
+          "previous_staged_quote": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น หรือค่ากึ่งกลางของแต่ละชั้น (midpoint)",
+          "scan_excerpt": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น หรือค่ากึ่งกลางของแต่ละชั้น (midpoint)",
+          "quote_update_required": false,
+          "original_thai": "ความกว้างของแต่ละช่วงเท่ากับความกว้างของชั้น หรือค่ากึ่งกลางของแต่ละชั้น (midpoint)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2026-12",
+          "qualification": "Statement can be read as 'axis labelled by midpoints', as Table 7.1 and Fig 7.1 do; the ambiguity is in the wording.",
+          "evidence": [
+            {
+              "title": "Histogram (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Histogram",
+              "locator": "Lead and Examples: bins are adjacent intervals; bar widths represent class intervals",
+              "support": "Bar width equals the class interval; midpoint is not a width."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": "Descriptive statistics.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0102-c01",
+    "page_id": "TECH-02-p0102",
+    "source_id": "TEC-V02",
+    "pdf_page": 102,
+    "printed_page": "194",
+    "locator": "Section 2.1.1 arithmetic mean, lines 35-39",
+    "quote": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ เป็นค่ากลางเพียงค่าเดียวที่ใช้ทดสอบสมมติฐานได้ และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+    "statement": "The arithmetic mean is the only measure of centre that can be used to test hypotheses, and it is popular in geography.",
+    "subject": {
+      "id": "G000059",
+      "label": "Spatial statistics"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "fb13da392f56a245a854223ca3c55d2eff7b84de058e758f723a80751cb71ad7",
+      "record": {
+        "claim_id": "TECH-02-p0102-c01",
+        "subject": "Statistics / central tendency",
+        "page_id": "TECH-02-p0102",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 102,
+        "printed_page": "194",
+        "locator": "Section 2.1.1 arithmetic mean, lines 35-39",
+        "scan_path": "batch/300dpi/TECH-02-p0102/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ เป็นค่ากลางเพียงค่าเดียวที่ใช้ทดสอบสมมติฐานได้ และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+        "english_gloss": "The arithmetic mean is the only measure of centre that can be used to test hypotheses, and it is popular in geography.",
+        "verdict": "qualify",
+        "issue_types": [
+          "overstatement"
+        ],
+        "ocr_note": "The printed symbol after 'สัญลักษณ์' (x-bar) is not rendered by OCR and is not visible in the crop; the gap is left as printed.",
+        "finding": "Hypotheses are not tested only with the mean: median-based tests such as the sign test examine whether a median differs from a specified value (or whether paired differences have zero median). The mean is the centre used by common parametric tests (t-test, ANOVA), but it is not the sole usable central value.",
+        "suggested_thai": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ x̄ เป็นค่ากลางที่ใช้ในการทดสอบสมมติฐานเชิงพารามิเตอร์ที่พบบ่อย และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+        "uncertainty": "medium",
+        "evidence": [
+          {
+            "title": "Sign test (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Sign_test",
+            "locator": "Lead: tests the hypothesis that paired differences have zero median; non-parametric",
+            "support": "A standard hypothesis test works on the median rather than the mean."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Central tendency and hypothesis testing belong to spatial/geographic statistics."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "2858b84ec926a75cb599ed27898d6c945b8d30bd86c45bb58f1821a04e48d872",
+        "record": {
+          "claim_id": "TECH-02-p0102-c01",
+          "page_id": "TECH-02-p0102",
+          "source_id": "TEC-V02",
+          "pdf_page": 102,
+          "printed_page": "194",
+          "locator": "Section 2.1.1 arithmetic mean, lines 35-39",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0102/scan.png",
+          "previous_staged_quote": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ เป็นค่ากลางเพียงค่าเดียวที่ใช้ทดสอบสมมติฐานได้ และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+          "scan_excerpt": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ เป็นค่ากลางเพียงค่าเดียวที่ใช้ทดสอบสมมติฐานได้ และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+          "quote_update_required": false,
+          "original_thai": "ค่าเฉลี่ยเลขคณิตแทนด้วยสัญลักษณ์ เป็นค่ากลางเพียงค่าเดียวที่ใช้ทดสอบสมมติฐานได้ และเป็นวิธีที่นิยมใช้ในงานภูมิศาสตร์",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2026-12",
+          "qualification": "Mean is the standard centre for parametric tests; the claim fails only in the word 'only'.",
+          "evidence": [
+            {
+              "title": "Sign test (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Sign_test",
+              "locator": "Lead: tests the hypothesis that paired differences have zero median; non-parametric",
+              "support": "A standard hypothesis test works on the median rather than the mean."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000059",
+            "label": "Spatial statistics"
+          },
+          "mapping_note": "Central tendency and hypothesis testing belong to spatial/geographic statistics.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

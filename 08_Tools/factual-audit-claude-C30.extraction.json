@@ -1,0 +1,396 @@
+{
+  "batch": "C30",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "TECH-02-p0021-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-02-p0023-c01": {
+      "ocr_similarity": 0.948,
+      "engine": "tesseract"
+    },
+    "TECH-02-p0024-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "TECH-02-p0001": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "ตารางที่ 3.6 ตัวอย่างการแปลตีความภาพสีผสมของดาวเทียม Landsat 5 TM (RGB 453)",
+          "gloss": "Table 3.6 example visual interpretation of Landsat 5 TM RGB 453 composite",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0002": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "แปลจากสิ่งที่รู้ไปยังสิ่งที่ไม่รู้",
+          "gloss": "Interpret from the known to the unknown",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "การประมวลผลภาพด้วยเครื่องคอมพิวเตอร์ เป็นการแปลจากลักษณะและองค์ประกอบของภาพ",
+          "gloss": "Digital image processing classifies reflectance/grey levels using mathematics and statistics",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0003": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ภาพที่ 3.20 อุปกรณ์ในการประมวลผลภาพด้วยคอมพิวเตอร์",
+          "gloss": "Fig 3.20 devices for computer image processing",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "ภาพที่ 3.21 ขั้นตอนการประมวลผลภาพด้วยคอมพิวเตอร์",
+          "gloss": "Fig 3.21 workflow: pre-processing, enhancement, post-processing, accuracy assessment",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0005": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "ภาพที่ 3.22 ป่าก่อนผลัดใบและหลังผลัดใบ และพื้นที่ไฟไหม้ป่า",
+          "gloss": "Fig 3.22 pre/post leaf-fall forest and burn scar, Landsat 5 TM RGB 742",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ภาพถ่ายจากดาวเทียม IKONOS แสดงพื้นที่ปลูกลิ้นจี่และนาข้าวแบบขั้นบันไดบริเวณดอยสุเทพ",
+          "gloss": "IKONOS image of lychee and terraced rice at Doi Suthep",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0006": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ภาพที่ 3.24 การเปลี่ยนแปลงการใช้ประโยชน์ที่ดินจากพื้นที่เกษตรกรรมไปเป็นสนามกอล์ฟในรัฐฟลอริดา",
+          "gloss": "Land use change from farmland to golf course, Florida, Landsat 5 1984 vs 2011",
+          "concept_id": "G000051"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "ภาพที่ 3.25 โครงสร้างของชั้นหินโค้งรูปประทุน (anticline) และชั้นหินโค้งรูปประทุนหงาย (syncline)",
+          "gloss": "Anticline and syncline structures at Phu Kao-Phu Wiang, Khon Kaen",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0007": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "ภาพที่ 3.26 เขื่อนซานเสียต้าป้า (Threes Gorges Dam) กั้นขวางแม่น้ำแยงซีในประเทศจีน",
+          "gloss": "Three Gorges Dam across Yangtze, imagery 1987, 2000, 2004",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "ภาพที่ 3.27 การเพาะเลี้ยงสัตว์น้ำบริเวณชายฝั่งตะวันตกของประเทศเม็กซิโก",
+          "gloss": "Aquaculture on Mexico's west coast, Landsat 5 1993 vs 2011",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0008": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ภาพที่ 3.28 การปรับปรุงรายละเอียดของแผนที่ภูมิประเทศโดยใช้ภาพถ่ายจากดาวเทียม SPOT",
+          "gloss": "Updating topographic map with SPOT imagery",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "ภาพที่ 3.29 พื้นที่น้ำท่วมในประเทศกัมพูชา",
+          "gloss": "Flooded area in Cambodia, Landsat 8, May and Oct 2013",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0009": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "ภาพที่ 3.30 แผ่นดินถล่มที่เทือกเขาแคสเคด ใกล้เมืองโอโซ รัฐวอชิงตัน",
+          "gloss": "Landslide near Oso, Washington, Landsat 8 Jan/Mar 2014",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "ภาพที่ 3.31 การขยายตัวของเมืองมินนีแอโพลิสและเซนต์พอล",
+          "gloss": "Urban growth Minneapolis-St Paul, Landsat 5 1988 vs 2011",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0010": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "รายละเอียด 1 เมตร",
+          "gloss": "IKONOS resolution 1 m, image 7 Feb 2003",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "ภาพที่ 3.32 พื้นที่ปลูกพืชเสพติด อำเภอแม่อาย จังหวัดเชียงใหม่",
+          "gloss": "Illicit crop plots, Mae Ai, Chiang Mai, six plots 0.7-5.7 rai",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0014": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 4 title page: GIS",
+      "status": "screened_only"
+    },
+    "TECH-02-p0015": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "การรับรู้ระยะไกล, ระบบกำหนดตำแหน่งบนโลก (GPS) และระบบสารสนเทศทางภูมิศาสตร์ (GIS) หรือเรียกรวมกันว่า เทคโนโลยีภูมิสารสนเทศ (3S)",
+          "gloss": "RS, GPS and GIS together called geoinformatics (3S)",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "องค์ประกอบของ GIS ส่วนใหญ่ประกอบด้วย 5 ส่วนหลักๆ",
+          "gloss": "GIS has 5 components: hardware, software, data, people, methods",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0016": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "หน่วยความจำหลัก (main memory หรือ random access memory [RAM])",
+          "gloss": "Main memory (RAM) stores processed data and instructions",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 61,
+          "thai": "ข้อมูล GIS ต้องประกอบด้วย ข้อมูลเชิงพื้นที่ และข้อมูลอรรถาธิบาย",
+          "gloss": "GIS data needs spatial and attribute data",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0019": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 59,
+          "thai": "ข้อมูลอรรถาธิบายสามารถแบ่งออกได้เป็น 2 ประเภทคือ ข้อมูลเชิงคุณภาพ หรือข้อมูลเชิงปริมาณ",
+          "gloss": "Attribute data is qualitative or quantitative",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 88,
+          "thai": "ข้อมูลแบ่งออกด้วยกันเป็น 4 มาตรา",
+          "gloss": "Four measurement scales",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0020": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 21,
+          "thai": "มาตราอันตรภาค ... ศูนย์สมมติ ... อุณหภูมิ",
+          "gloss": "Interval scale has arbitrary zero, e.g. temperature",
+          "concept_id": "G000059"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "มาตราอัตราส่วน ... ศูนย์แท้",
+          "gloss": "Ratio scale has true zero",
+          "concept_id": "G000059"
+        }
+      ],
+      "note": "Table 4.2 checked on scan: nominal classify only; ordinal classify+rank; interval adds calculate; ratio all (cropped, consistent with text). Ordinal example of most-visited provinces is illustrative, undated.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0021": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "ประเทศไทยอยู่ในโซน 47 และ 48 ของระบบพิกัด UTM",
+          "gloss": "Thailand lies in UTM zones 47 and 48",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0022": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "การจัดกลุ่มข้อมูลใหม่ (reclassify)",
+          "gloss": "Reclassify groups by attribute",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "การยุบรวมข้อมูล (dissolve)",
+          "gloss": "Dissolve merges adjacent same-attribute polygons",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "TECH-02-p0023": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "การผสานข้อมูล (merge)",
+          "gloss": "Merge combines layers of same theme",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 41,
+          "thai": "การรวมข้อมูล (union) ... ซึ่งทั้งสองชั้นข้อมูลจะต้องมีพื้นที่ซ้อนทับกัน",
+          "gloss": "Union requires overlapping area",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0024": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลมากกว่า 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, buffer, merge",
+          "gloss": "Multi-layer tools listed include buffer",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "การสร้างแนวกันชนรอบโรงเรียนโดยมีระยะห่าง 1 กิโลเมตร",
+          "gloss": "Buffer around schools 1 km",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-02-p0026": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ชั้นข้อมูลถนน จะต้องมีการสร้างแนวกันชนระยะห่าง 500 เมตร",
+          "gloss": "Road layer buffered 500 m (worked example)",
+          "concept_id": "G000056"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "การใช้ GIS ... มีขั้นตอนหลัก 5 ขั้นตอน Ask Acquire Examine Analyze Act",
+          "gloss": "Five-step GIS problem-solving approach",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": "Suitability grading 'fewer than 1 condition' (printed) leaves a gap for exactly one condition; internal logic wording, no external source, not registered.",
+      "status": "screened_only"
+    },
+    "TECH-02-p0027": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "เส้นทึบแสดงถนนที่เป็นสายหลัก เส้นประแสดงถนนที่เป็นสายรอง",
+          "gloss": "Solid line main roads, dashed minor roads",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "สร้างสาธารณูปโภค ในอำเภอที่มีความหนาแน่นของประชากรต่ำอาจจะไม่คุ้มทุน",
+          "gloss": "Infrastructure in low-density districts may not be cost-effective",
+          "concept_id": "G000056"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    }
+  }
+}

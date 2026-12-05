@@ -1,0 +1,443 @@
+{
+  "batch": "C24",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "PHYS-03-p0073-c01": {
+      "ocr_similarity": 0.952,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0073-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0079-c01": {
+      "ocr_similarity": 0.931,
+      "engine": "tesseract"
+    },
+    "PHYS-03-p0090-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "PHYS-03-p0090-c02": {
+      "ocr_similarity": 0.845,
+      "engine": "tesseract"
+    },
+    "PHYS-03-p0096-c01": {
+      "ocr_similarity": 0.85,
+      "engine": "tesseract"
+    },
+    "PHYS-03-p0100-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0100-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0102-c01": {
+      "ocr_similarity": 0.891,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "PHYS-03-p0073": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 44,
+          "thai": "ประเทศเดนมาร์ค และประเทศนิวซีแลนด์เป็นประเทศที่มีการผลิตขยะชุมชนมากกว่า 2.5 กก. ต่อคนต่อวัน",
+          "gloss": "US, Denmark and New Zealand exceed 2.5 kg municipal waste per person per day (World Bank 2012)",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 54,
+          "thai": "ขยะพลาสติกถูกทิ้งลงมหาสมุทรประมาณ 8 ล้านตัน",
+          "gloss": "About 8 million tonnes of plastic enter the ocean yearly",
+          "concept_id": "G000031"
+        },
+        {
+          "ocr_line": 56,
+          "thai": "ประมาณร้อยละ 80 ของปริมาณขยะมาจากบนบก",
+          "gloss": "About 80% of marine litter is land-sourced",
+          "concept_id": "G000031"
+        },
+        {
+          "ocr_line": 65,
+          "thai": "สมดุลระหว่าง แรงคอริออลิส กับแรงโน้มถ่วงของโลก",
+          "gloss": "Gyres balance Coriolis force and Earth's gravity",
+          "concept_id": "G000031"
+        },
+        {
+          "ocr_line": 73,
+          "thai": "ทั่วโลกมี Geostrophic gyres 5 วง",
+          "gloss": "Five subtropical gyres worldwide",
+          "concept_id": "G000031"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0074": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "1. North pacific gyre ... 5. North Atlantic gyre",
+          "gloss": "List of five gyres",
+          "concept_id": "G000031"
+        },
+        {
+          "ocr_line": 42,
+          "thai": "ภาพที่ 4.31 ธนาคารโลกรายงานปริมาณการผลิตขยะชุมชนใน ค.ศ. 2012",
+          "gloss": "World Bank municipal waste map",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Gyre list and World Bank waste map; country values not legible enough to assert from the crop-free OCR.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0075": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "ภาพที่ 4.32 convergence zone กลางมหาสมุทรแปซิฟิก",
+          "gloss": "Convergence zone in mid-Pacific",
+          "concept_id": "G000031"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "ภาพที่ 4.33 การกระจายของแพขยะขนาดใหญ่ทั่วโลกในมหาสมุทร",
+          "gloss": "Global distribution of garbage patches",
+          "concept_id": "G000031"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0076": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ประเทศผู้ผลิตของเสียอันตรายรายหลักของโลกได้แก่ ประเทศรัสเซียและสหรัฐอเมริกา",
+          "gloss": "Russia and the US are main hazardous waste producers (UNSD 2011 map)",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Hazardous-waste producer claim (Russia, USA) depends on small map; not asserted.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0077": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "การนำขยะไปทิ้งทะเล นิยมทำกันในประเทศที่พัฒนาแล้ว เช่น ในสหรัฐอเมริกา และญี่ปุ่น",
+          "gloss": "Sea dumping described as popular in developed countries",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Waste disposal methods; qualitative.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0078": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "ความร้อนสูงประมาณ 1,700 - 1,800 องศาฟาเรนไฮต์",
+          "gloss": "Incinerators run at about 1,700-1,800 F",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Incineration temperature of 1,700-1,800 F noted, not researched (unresolved lead).",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0079": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "ค.ศ. 2000 ประเทศสมาชิกองค์การสหประชาชาติจำนวน",
+          "gloss": "MDGs adopted in 2000, Goal 7 environment",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "เมื่อวันที่ 27 กันยายน พ.ศ. 2558 ... รวมทั้งสิ้น 191 ประเทศ",
+          "gloss": "SDGs adopted 27 Sep 2015 by 191 states",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "ตั้งแต่กันยายน พ.ศ. 2558 ถึง ธันวาคม พ.ศ. 2573 ครอบคลุมระยะเวลา 15 ปี",
+          "gloss": "Period 2015-2030, 15 years",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 32,
+          "thai": "17 เป้าหมาย 169 เป้าประสงค์",
+          "gloss": "17 goals and 169 targets",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0082": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ฉลากสิ่งแวดล้อมในปัจจุบันมีจำนวนมากพอจะจำแนกได้ 4 ประเภทใหญ่ๆ",
+          "gloss": "Eco-labels classified into 4 types",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "Eco-label types follow ISO 14020 series loosely (Type IV is not an ISO type); not researched.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0083": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 82,
+          "thai": "Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITES)",
+          "gloss": "Acronym glossary",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "Energy label figure, glossary of acronyms (CITES, FAO, GEF, ITTO, IUCN, MAB, UNEP, WWF) standard.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0087": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Answer key depends on images outside the packet.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0088": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 5 title page.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0089": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 19,
+          "thai": "ภัย (hazard) คือ อันตรายจากธรรมชาติหรือมนุษย์",
+          "gloss": "Definition of hazard",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "ความเสี่ยง (risk) คือโอกาสในการเกิดเหตุการณ์ภัยธรรมชาติอันจะก่อให้เกิดความเสียหาย",
+          "gloss": "Definition of risk",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "Definitions of hazard, vulnerability, risk, potential energy; standard.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0090": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "พลังงานจลน์ในวัตถุจะมีมากหรือน้อยขึ้นกับมวลและความเร็วของวัตถุนั้น",
+          "gloss": "Kinetic energy depends on mass and speed",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุและเป็นส่วนหนึ่งของพลังงานศักย์โดยรวมของวัตถุนั้น",
+          "gloss": "Rotational energy is kinetic energy of rotation and part of total potential energy",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 60,
+          "thai": "มาตราโบฟอร์ต ซึ่งมี 12 เป็นระดับค่าสูงที่สุด",
+          "gloss": "Beaufort scale tops at 12",
+          "concept_id": "G000028"
+        },
+        {
+          "ocr_line": 62,
+          "thai": "ขนาดของแผ่นดินไหวกำหนดค่าตั้งแต่ 0-9 ตามมาตราขนาดโมเมนต์",
+          "gloss": "Earthquake magnitude 0-9 on moment magnitude scale",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0092": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 27,
+          "thai": "ภาพที่ 5.1 ... ค.ศ. 2013 ... จำนวนทั้งหมด 880 เหตุการณ์",
+          "gloss": "Munich Re recorded 880 loss events in 2013",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 3,
+          "thai": "ในชุมชนหรือประเทศที่ยากจนจะมีแนวโน้มที่จะได้รับผลกระทบจากภัยธรรมชาติมากกว่า",
+          "gloss": "Poor places more affected",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "880 loss events for 2013 (Munich Re) not verified with an opened source; no flag.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0093": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 82,
+          "thai": "ญี่ปุ่นฟื้นตัวได้เร็วกว่าเฮติ",
+          "gloss": "Japan recovered faster than Haiti",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "Munich Re 2013 loss events map; Japan vs Haiti recovery comparison qualitative.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0094": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 36,
+          "thai": "เส้นผ่านศูนย์กลางไม่ต่ำกว่า 2 องศาละติจูด หรือเป็นระยะ 150-500 กิโลเมตร",
+          "gloss": "Cyclone diameter at least 2 degrees latitude or 150-500 km",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Tropical cyclone definition (2 degrees or 150-500 km, over tropical or extratropical waters) is loose but not researched.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0095": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 43,
+          "thai": "ความเร็วลมได้ถึง 300 กิโลเมตรต่อชั่วโมง",
+          "gloss": "Very large cyclones can reach 300 km/h",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 51,
+          "thai": "ฝนตกได้ถึง 100 มิลลิเมตรต่อวัน ภายในรัศมี 200 กิโลเมตร",
+          "gloss": "Rain to 100 mm/day within 200 km",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "300 km/h and 100 mm/day figures not researched.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0096": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 19,
+          "thai": "แผ่นดินไหวครั้งใหญ่ที่กรุงโตเกียว 1 กันยายน ค.ศ. 1923 เมื่อพายุไต้ฝุ่นพัดผ่านพื้นที่กรุงโตเกียว",
+          "gloss": "Great Kanto earthquake coincided with typhoon passing Tokyo",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "ความเร็วลมตั้งแต่ 118 กิโลเมตรต่อชั่วโมงขึ้นไป",
+          "gloss": "Typhoon winds 118 km/h or more",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "มีเส้นผ่านศูนย์กลาง 15-60 กิโลเมตร",
+          "gloss": "Eye diameter 15-60 km",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "คลื่นพายุซัดฝั่งที่มีความสูง 6-7 เมตรในทะเลตื้น",
+          "gloss": "6-7 m surge in shallow sea",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0100": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 43,
+          "thai": "ภาพที่ 5.6 เหตุการณ์ภัยแล้งที่เกิดขึ้นในภูมิภาคซาเฮล ในทวีปแอฟริกา กินเวลาหลายศตวรรษ และส่งผลกระทบต่อชีวิตมนุษย์นับสิบล้านคน",
+          "gloss": "Caption: Sahel drought lasting centuries affecting tens of millions",
+          "concept_id": "G000028"
+        },
+        {
+          "ocr_line": 46,
+          "thai": "ภูมิภาคซาเฮล ... ในเขตประเทศมอริเตเนีย มาลี ไนเจอร์ ชาด และซูดาน",
+          "gloss": "Sahel in Mauritania, Mali, Niger, Chad, Sudan",
+          "concept_id": "G000062"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "A locust swarm travels up to 200km in a day",
+          "gloss": "Locust figures in infographic",
+          "concept_id": "G000032"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0102": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 37,
+          "thai": "Great Hanshin Earthquake 7.2 ตามมาตราริกเตอร์ คร่าชีวิตประชากรกว่า 6,400 คน",
+          "gloss": "Kobe quake 7.2 Richter, over 6,400 dead",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "micro earthquake ขนาดระหว่าง 2.0 - 3.4",
+          "gloss": "Magnitude class bands",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "shallow earthquake ความลึก 0-70 กิโลเมตร",
+          "gloss": "Depth classes 0-70, 70-300, 300-700 km",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "",
+      "status": "claims_reviewed"
+    }
+  }
+}

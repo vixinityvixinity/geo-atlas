@@ -1,0 +1,267 @@
+[
+  {
+    "claim_id": "TECH-01-p0082-c01",
+    "claim_sha256": "79f547646a48aa9748008e6bb20a6c9ba7057171f0a05a1ab3e8aae742bbd7d7",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: none. Finding: Nadar photographed Paris from a balloon in 1858, generally cited as the first aerial photograph. Those images are lost; the earliest surviving aerial photograph is of Boston, 1860. Uncertainty: low Reference date: 2026-12. Qualification: The 1858 images no longer survive."
+  },
+  {
+    "claim_id": "TECH-01-p0083-c02",
+    "claim_sha256": "fae0ac9f3d23fd1c70fee9dff12e29b2b1e2272014e39cdc947648816f04feeb",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Radar and SAR supply their own illumination so work day and night and largely see through cloud, but 'every weather condition' is overstated (heavy rain affects short-wavelength radar; lidar is blocked by cloud). The cited source only supports 'irrespective of weather' for radar generally.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Synthetic-aperture_radar",
+        "locator": "Intro: imaging during day or night, irrespective of weather; strongly penetrate many atmospheric phenomena",
+        "title": "Synthetic-aperture radar (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Radar and SAR supply their own illumination so work day and night and largely see through cloud, but 'every weather condition' is overstated (heavy rain affects short-wavelength radar; lidar is blocked by cloud). The cited source only supports 'irrespective of weather' for radar generally. Uncertainty: medium Reference date: 2026-12. Qualification: Radar only; lidar is not all-weather. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0083-c03",
+    "claim_sha256": "e4350f2376b09b367b9630a40ed8a106faea7cc91874f976e5c834713fe8df6c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Only long-wavelength radar (e.g. L-band, 24 cm) over very dry sand penetrates meters: lab estimate at least 5 m, field confirmation 1 m in sand sheet and 2+ m in dunes. Not a general property of active remote sensing; moisture and wavelength control depth.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/publications/subsurface-valleys-and-geoarcheology-eastern-sahara-revealed-shuttle-radar",
+        "locator": "Abstract: at least 5 m calculated; field 1 m sand sheet, 2+ m dunes; depends on wavelength and moisture",
+        "title": "Subsurface valleys and geoarcheology of the eastern Sahara revealed by shuttle radar (USGS)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Only long-wavelength radar (e.g. L-band, 24 cm) over very dry sand penetrates meters: lab estimate at least 5 m, field confirmation 1 m in sand sheet and 2+ m in dunes. Not a general property of active remote sensing; moisture and wavelength control depth. Uncertainty: low Reference date: 2026-12. Qualification: Dry sand, L-band. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0091-c02",
+    "claim_sha256": "eea1e4cfce4eac9c46a2da856067dff7657cf6234e84e7a3b350e3fbb61e5f71",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Echo 1 (launched 12 Aug 1960) was a passive metalised balloon that reflected microwave signals; it functioned as a reflector, not a transceiver, so it does not receive, amplify and retransmit as the preceding description requires.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Echo_satellite",
+        "locator": "Intro: passive reflector balloon, not a transceiver; launched 12 Aug 1960",
+        "title": "Echo satellite (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous. Finding: Echo 1 (launched 12 Aug 1960) was a passive metalised balloon that reflected microwave signals; it functioned as a reflector, not a transceiver, so it does not receive, amplify and retransmit as the preceding description requires. Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0092-c01",
+    "claim_sha256": "1e5f58577e654ac659a9699ea483a85d0d13f40a0afdcd6f3ac22623e7d310b7",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "ROSAT was a joint German-US-British X-ray observatory led by DLR (Germany), with NASA a co-operator providing the High Resolution Imager; it launched 1 June 1990 and was switched off 12 Feb 1999. Attributing it to NASA Goddard alone is misleading.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/ROSAT",
+        "locator": "Intro and Mission: DLR-led, NASA co-operator, launched 1 June 1990",
+        "title": "ROSAT (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous. Finding: ROSAT was a joint German-US-British X-ray observatory led by DLR (Germany), with NASA a co-operator providing the High Resolution Imager; it launched 1 June 1990 and was switched off 12 Feb 1999. Attributing it to NASA Goddard alone is misleading. Uncertainty: low Reference date: 2026-12. Qualification: NASA did participate (HRI, co-operator). Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0092-c02",
+    "claim_sha256": "a9f95873dfb009a1e6444c815de225bb1877353f589500c05b862d6271d3de82",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Zero inclination, circular and equatorial describe the geostationary orbit, a special case. A geosynchronous orbit only needs a sidereal-day period and can have any inclination (e.g. Tundra about 63.4 deg). Altitude of about 35,786 km for the circular case is right.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Geosynchronous_orbit",
+        "locator": "Intro: any inclination; geostationary is zero-inclination circular special case; 35,786 km",
+        "title": "Geosynchronous orbit (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: terminology. Finding: Zero inclination, circular and equatorial describe the geostationary orbit, a special case. A geosynchronous orbit only needs a sidereal-day period and can have any inclination (e.g. Tundra about 63.4 deg). Altitude of about 35,786 km for the circular case is right. Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0092-c03",
+    "claim_sha256": "152e7b6485abf4a6b847b0bf39a70f7a4dc1e8360a5a088d1df80250413bd545",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The period equals one sidereal day, 23 h 56 min 4 s (86,164 s), not 24 h (86,400 s); the two printed values disagree. It is the angular rate, not linear speed, that matches Earth's rotation.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Geosynchronous_orbit",
+        "locator": "Intro: period one sidereal day, 23 h 56 min 4 s (86,164 s)",
+        "title": "Geosynchronous orbit (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: internal inconsistency. Finding: The period equals one sidereal day, 23 h 56 min 4 s (86,164 s), not 24 h (86,400 s); the two printed values disagree. It is the angular rate, not linear speed, that matches Earth's rotation. Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0093-c01",
+    "claim_sha256": "49da304049a9ee3b13e907448b3b3222aba1e152f48f8121535c39317b67cdf9",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "A polar sun-synchronous satellite at 700-800 km has a period of about 100 minutes (about 14 orbits per day); '90 revolutions per second' is impossible and should read about 90-100 minutes per revolution. Thaichote (825 km) has a 101.4 min period.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Polar_orbit",
+        "locator": "Sun-synchronous: altitudes 700-800 km give period of about 100 minutes",
+        "title": "Polar orbit (Wikipedia)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Thaichote",
+        "locator": "Orbit: 825 km, 101.4 minute period",
+        "title": "THEOS (Thaichote) (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: unit error. Finding: A polar sun-synchronous satellite at 700-800 km has a period of about 100 minutes (about 14 orbits per day); '90 revolutions per second' is impossible and should read about 90-100 minutes per revolution. Thaichote (825 km) has a 101.4 min period. Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0093-c02",
+    "claim_sha256": "cf7caa525468aa211ebb8884ee9ed6fbabc1c58da4dd6594e166785d4d05bd17",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The inclined orbit is listed as a sub-type of sun-synchronous orbit, but GPS satellites are in medium Earth orbit at about 20,200 km with 55 deg inclination, which is not sun-synchronous (that needs about 98 deg near-polar retrograde, roughly 8 deg from the pole).",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+        "locator": "Orbit: MEO about 20,200 km, inclination about 55 deg",
+        "title": "Global Positioning System (Wikipedia)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Polar_orbit",
+        "locator": "Sun-synchronous: inclination about 8 deg from the pole",
+        "title": "Polar orbit (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous. Finding: The inclined orbit is listed as a sub-type of sun-synchronous orbit, but GPS satellites are in medium Earth orbit at about 20,200 km with 55 deg inclination, which is not sun-synchronous (that needs about 98 deg near-polar retrograde, roughly 8 deg from the pole). Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0093-c03",
+    "claim_sha256": "daccad92a9766348e7e541ff4a53bf936cadef7e06651a636a2cdfd598e95afb",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Geostationary altitude is about 35,786 km above the surface (the page's own figure shows 35,838 km and p0092 gives 35,800); 40,000 km is inconsistent with both.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Geosynchronous_orbit",
+        "locator": "Intro: circular GSO/GEO altitude about 35,786 km",
+        "title": "Geosynchronous orbit (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: numeric. Finding: Geostationary altitude is about 35,786 km above the surface (the page's own figure shows 35,838 km and p0092 gives 35,800); 40,000 km is inconsistent with both. Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0094-c01",
+    "claim_sha256": "008a5200fdf5a5320eb324ec1499dc10065b55d752c0460a260a071e64dca90e",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "WorldView column lists three altitudes (496/770/617, i.e. WV-1/2/3) but only two years: WV-1 2007 (B.E. 2550), WV-2 2009 (2552), WV-3 launched 13 Aug 2014 (2557); 2551 does not match any WorldView launch. QuickBird launched 18 Oct 2001 (2544); 2540 is not a QuickBird launch.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/WorldView-3",
+        "locator": "Launch 13 Aug 2014; WorldView-1 2007, WorldView-2 2009",
+        "title": "WorldView-3 (Wikipedia)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/QuickBird",
+        "locator": "Launch 18 Oct 2001",
+        "title": "QuickBird (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: incomplete. Finding: WorldView column lists three altitudes (496/770/617, i.e. WV-1/2/3) but only two years: WV-1 2007 (B.E. 2550), WV-2 2009 (2552), WV-3 launched 13 Aug 2014 (2557); 2551 does not match any WorldView launch. QuickBird launched 18 Oct 2001 (2544); 2540 is not a QuickBird launch. Uncertainty: medium: GeoEye and IKONOS years not checked. Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0094-c02",
+    "claim_sha256": "74cf07c7bebe7df8b55a28acecd8e7f8a792ac3090a49a762ccb8b9956fa1a89",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "QuickBird orbited at about 450 km (raised to about 482 km in 2011), not 600 km.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/QuickBird",
+        "locator": "Orbit: about 450 km, raised to 482 km in 2011",
+        "title": "QuickBird (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: numeric. Finding: QuickBird orbited at about 450 km (raised to about 482 km in 2011), not 600 km. Uncertainty: low for QuickBird; other altitudes not checked. Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0098-c01",
+    "claim_sha256": "4dc58cbaa1bb29b1b37ab4a568710da19e0bab79f5ff1ace5c0972eae30240d3",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "RADARSAT-1 (launched 4 Nov 1995) was declared no longer operational by the Canadian Space Agency after a technical failure on 29 March 2013, so it is not a current 'new' satellite.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/RADARSAT-1",
+        "locator": "Launch 4 Nov 1995; ended 29 March 2013",
+        "title": "RADARSAT-1 (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: RADARSAT-1 (launched 4 Nov 1995) was declared no longer operational by the Canadian Space Agency after a technical failure on 29 March 2013, so it is not a current 'new' satellite. Uncertainty: low for RADARSAT-1; RADARSAT-2 status not checked. Reference date: 2026-12. Qualification: Book dated about 2015; RADARSAT-2 not assessed. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0098-c02",
+    "claim_sha256": "cc623dfb10d7784ac0b4522674b20db717e1850a15964a9891a3ada064d8fe39",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: none. Finding: RADARSAT-1 orbit repeat cycle is 24 days. Uncertainty: low Reference date: 2026-12. Qualification: Verified for RADARSAT-1 only."
+  },
+  {
+    "claim_id": "TECH-01-p0099-c01",
+    "claim_sha256": "42075f612c64cf4316a0bd299568c80cc6b988e71d02dbadf60d628219dddc82",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "185 km is the nominal swath width; the nominal scene is about 170 km N-S by 183 km E-W (reused finding).",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/landsat-missions/landsat-8",
+        "locator": "Orbital facts",
+        "title": "USGS, Landsat 8"
+      },
+      {
+        "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites",
+        "locator": "Landsat 8–9 scene dimensions",
+        "title": "USGS, Landsat band designations"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: 185 km is the nominal swath width; the nominal scene is about 170 km N-S by 183 km E-W (reused finding). Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0100-c01",
+    "claim_sha256": "964f0526b5100d8f9818ff7f9412758f780d3fd0844675cd0e4c327e6eb2f5af",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: none. Finding: USGS lists 8 bands for Landsat 7 ETM+ and 11 for Landsat 8 (OLI 9 + TIRS 2). Uncertainty: low Reference date: 2026-12."
+  },
+  {
+    "claim_id": "TECH-01-p0100-c02",
+    "claim_sha256": "d6faa7a4113538d030820ae5f93bd4c5c9451df900627a9c431b8552925aad19",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Landsat 8 and 9 each repeat every 16 days but are offset, giving 8 days combined (reused finding); SPOT 26-day cycle not separately verified.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/faqs/what-are-acquisition-schedules-landsat-satellites",
+        "locator": "Landsats 8 and 9 repeat and offset",
+        "title": "USGS, Landsat acquisition schedules"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Landsat 8 and 9 each repeat every 16 days but are offset, giving 8 days combined (reused finding); SPOT 26-day cycle not separately verified. Uncertainty: low Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  }
+]

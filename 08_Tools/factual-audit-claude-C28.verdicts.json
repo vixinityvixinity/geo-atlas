@@ -1,0 +1,74 @@
+[
+  {
+    "claim_id": "TECH-01-p0056-c01",
+    "claim_sha256": "f696f65b21970eaaa1dacf7bdf44a7e3734f7ca55db8916e3e801c00d540a9ad",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Common photo-interpretation convention treats tilt under about 3 degrees as vertical (near-vertical); 3-4 degrees is a slightly looser figure than the usual 3 degree threshold, and thresholds vary by source.",
+    "scientific_sources": [
+      {
+        "url": "https://people.geog.ucsb.edu/~jeff/115a/lectures/geometry_of_aerial_photographs_notes.html",
+        "locator": "vertical vs oblique section: tilt under 3 degrees is considered vertical",
+        "title": "Geometry of Aerial Photography (UCSB Geography 115A lecture notes)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Common photo-interpretation convention treats tilt under about 3 degrees as vertical (near-vertical); 3-4 degrees is a slightly looser figure than the usual 3 degree threshold, and thresholds vary by source. Uncertainty: low Reference date: 2026-12-05. Qualification: Threshold differs slightly among references. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0056-c02",
+    "claim_sha256": "7bd8353dfb3443067fa5fd1223b522a8ec350c0328edc569c17f4853b1fd996a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Low and high obliques are distinguished mainly by whether the horizon appears; numeric tilt ranges are not fixed (one reference gives about 15-30 degrees for low oblique). The 30 degree upper bound is a usable rule of thumb only.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Photo_interpreter",
+        "locator": "viewing angles: low oblique 15-30 degrees from vertical, horizon not visible",
+        "title": "Photo interpreter (Wikipedia)"
+      },
+      {
+        "url": "https://people.geog.ucsb.edu/~jeff/115a/lectures/geometry_of_aerial_photographs_notes.html",
+        "locator": "high vs low oblique",
+        "title": "Geometry of Aerial Photography (UCSB)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: Low and high obliques are distinguished mainly by whether the horizon appears; numeric tilt ranges are not fixed (one reference gives about 15-30 degrees for low oblique). The 30 degree upper bound is a usable rule of thumb only. Uncertainty: medium Reference date: 2026-12-05. Qualification: Angle limits vary by source and camera field of view. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0056-c03",
+    "claim_sha256": "7387dd4fbafcf272463514f0860078656eafc92002f3f5c6908850c814357c3b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "A high oblique is defined by the horizon appearing in the frame, which depends on tilt and field of view; one reference gives about 60 degrees. A fixed 30-60 degree band is a loose rule of thumb and overlaps the low-oblique range.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Photo_interpreter",
+        "locator": "high oblique: about 60 degrees from vertical, horizon visible",
+        "title": "Photo interpreter (Wikipedia)"
+      },
+      {
+        "url": "https://people.geog.ucsb.edu/~jeff/115a/lectures/geometry_of_aerial_photographs_notes.html",
+        "locator": "high vs low oblique",
+        "title": "Geometry of Aerial Photography (UCSB)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: A high oblique is defined by the horizon appearing in the frame, which depends on tilt and field of view; one reference gives about 60 degrees. A fixed 30-60 degree band is a loose rule of thumb and overlaps the low-oblique range. Uncertainty: medium Reference date: 2026-12-05. Qualification: Angle limits vary by source. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0057-c01",
+    "claim_sha256": "e9ec91e4f15a6ecf54271dacdc8c0be8be78ce2b8a3a36c650c591272fb0b7e6",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: none. Finding: CIR film layers are sensitive to green, red and near-infrared; healthy vegetation appears red because of high near-infrared reflectance. Uncertainty: low Reference date: 2026-12-05."
+  },
+  {
+    "claim_id": "TECH-01-p0062-c01",
+    "claim_sha256": "534193d328b7d0b0aa6995cc285302d7aaef67f5c365951ec29c3116e161e909",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: none. Finding: Emi Koussi is a volcano with summit calderas at the southeast end of the Tibesti Mountains in northern Chad. Uncertainty: low Reference date: 2026-12-05."
+  }
+]

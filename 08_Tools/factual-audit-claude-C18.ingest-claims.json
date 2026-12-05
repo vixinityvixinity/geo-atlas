@@ -1,5 +1,199 @@
 [
   {
+    "id": "PHYS-02-p0045-c01",
+    "page_id": "PHYS-02-p0045",
+    "source_id": "PHY-V02",
+    "pdf_page": 45,
+    "printed_page": "81",
+    "locator": "p.81, para 1 above 2.3.3",
+    "quote": "ป่าเขตอบอุ่นคิดเป็น 20 ล้านตารางกิโลเมตรหรือมากกว่าร้อยละ 50 ของป่าทั้งหมดบนโลก",
+    "statement": "Temperate forests are 20 million km2, more than 50% of all forests on Earth.",
+    "subject": {
+      "id": "G000032",
+      "label": "Biogeography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "record_sha256": "86faf5063215e66160e455e32c823d161017163a63e4236c9c40a38c4e267dc3",
+      "record": {
+        "claim_id": "PHYS-02-p0045-c01",
+        "subject": "Biogeography / forest resources",
+        "page_id": "PHYS-02-p0045",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 45,
+        "printed_page": "81",
+        "locator": "p.81, para 1 above 2.3.3",
+        "scan_path": "batch/300dpi/PHYS-02-p0045/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ป่าเขตอบอุ่นคิดเป็น 20 ล้านตารางกิโลเมตรหรือมากกว่าร้อยละ 50 ของป่าทั้งหมดบนโลก",
+        "english_gloss": "Temperate forests are 20 million km2, more than 50% of all forests on Earth.",
+        "verdict": "correct",
+        "issue_types": [
+          "misleading",
+          "unsourced_quantity"
+        ],
+        "ocr_note": "",
+        "finding": "FAO FRA 2020 gives temperate forest only about 16% of world forest area (world total about 4.06 billion ha = 40.6 million km2), i.e. about 6.5 million km2; tropical forest is the largest domain at 45% and boreal 27%. 20 million km2 is itself about half of the world total, so the book's figure looks like temperate+boreal or a misreading; it conflicts with FAO.",
+        "suggested_thai": "ป่าเขตอบอุ่นคิดเป็นประมาณร้อยละ 16 ของพื้นที่ป่าทั้งหมดบนโลก (ราว 6.5 ล้านตารางกิโลเมตร ตามข้อมูล FAO ค.ศ. 2020)",
+        "uncertainty": "Climatic-domain boundaries differ between sources (the book may group subtropical and boreal differently); FAO hectares computed from percentages.",
+        "evidence": [
+          {
+            "title": "FAO Global Forest Resources Assessment 2020 - interactive key findings",
+            "url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en",
+            "locator": "Forest area by climatic domain: tropical 45%, boreal 27%, temperate 16%, subtropical 11%; world forest about 4.06 billion ha",
+            "support": "Temperate forest is about 16% of world forest area (roughly 0.65 billion ha = 6.5 million km2), not more than 50%."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Forest extent not covered by an existing Core concept"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1dafb1694af7d148141ddf2643c71e9d2fdb043f6195130114fa60ba8481e6ae",
+        "record": {
+          "claim_id": "PHYS-02-p0045-c01",
+          "page_id": "PHYS-02-p0045",
+          "source_id": "PHY-V02",
+          "pdf_page": 45,
+          "printed_page": "81",
+          "locator": "p.81, para 1 above 2.3.3",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-02-p0045/scan.png",
+          "previous_staged_quote": "ป่าเขตอบอุ่นคิดเป็น 20 ล้านตารางกิโลเมตรหรือมากกว่าร้อยละ 50 ของป่าทั้งหมดบนโลก",
+          "scan_excerpt": "ป่าเขตอบอุ่นคิดเป็น 20 ล้านตารางกิโลเมตรหรือมากกว่าร้อยละ 50 ของป่าทั้งหมดบนโลก",
+          "quote_update_required": false,
+          "original_thai": "ป่าเขตอบอุ่นคิดเป็น 20 ล้านตารางกิโลเมตรหรือมากกว่าร้อยละ 50 ของป่าทั้งหมดบนโลก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2020",
+          "qualification": "FAO FRA 2020 domain classification (tropical, subtropical, temperate, boreal)",
+          "evidence": [
+            {
+              "title": "FAO Global Forest Resources Assessment 2020 - interactive key findings",
+              "url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en",
+              "locator": "Forest area by climatic domain: tropical 45%, boreal 27%, temperate 16%, subtropical 11%; world forest about 4.06 billion ha",
+              "support": "Temperate forest is about 16% of world forest area (roughly 0.65 billion ha = 6.5 million km2), not more than 50%."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000032",
+            "label": "Biogeography"
+          },
+          "mapping_note": "Forest extent not covered by an existing Core concept",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-02-p0045-c02",
+    "page_id": "PHYS-02-p0045",
+    "source_id": "PHY-V02",
+    "pdf_page": 45,
+    "printed_page": "81",
+    "locator": "p.81, para 1 above 2.3.3 (last sentences)",
+    "quote": "นักพฤกษศาสตร์พบต้นไม้ขนาดใหญ่ที่สุดในโลกในป่าเขตอบอุ่นของสหรัฐอเมริกา คือ ต้นไจแอนท์เซควอญา (giant sequoia [Sequoiadendrongiganteum]) หรือเรดวูดในอุทยานแห่งชาติโซเยมิติ (Yosemite National Park) รัฐแคลิฟอร์เนีย",
+    "statement": "Botanists found the largest tree in the world in US temperate forest: the giant sequoia (redwood) in Yosemite National Park, California.",
+    "subject": {
+      "id": "G000032",
+      "label": "Biogeography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "record_sha256": "43b8f297f6291190d0a769093d946c3e111de45c48e5426084ded7ce48e8a310",
+      "record": {
+        "claim_id": "PHYS-02-p0045-c02",
+        "subject": "Biogeography / forest resources",
+        "page_id": "PHYS-02-p0045",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 45,
+        "printed_page": "81",
+        "locator": "p.81, para 1 above 2.3.3 (last sentences)",
+        "scan_path": "batch/300dpi/PHYS-02-p0045/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "นักพฤกษศาสตร์พบต้นไม้ขนาดใหญ่ที่สุดในโลกในป่าเขตอบอุ่นของสหรัฐอเมริกา คือ ต้นไจแอนท์เซควอญา (giant sequoia [Sequoiadendrongiganteum]) หรือเรดวูดในอุทยานแห่งชาติโซเยมิติ (Yosemite National Park) รัฐแคลิฟอร์เนีย",
+        "english_gloss": "Botanists found the largest tree in the world in US temperate forest: the giant sequoia (redwood) in Yosemite National Park, California.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified",
+          "misleading"
+        ],
+        "ocr_note": "OCR line 12 lacks space and reads in the same sentence; passage joined across line break as printed.",
+        "finding": "The largest tree by volume, General Sherman (a giant sequoia), is in Giant Forest, Sequoia National Park, not Yosemite; giant sequoias also grow in Yosemite groves (e.g. Mariposa Grove), so the species is right but the location given for the largest tree is not. 'Redwood' usually denotes coast redwood (Sequoia sempervirens), a different species; the species name is also misspelled in print.",
+        "suggested_thai": "ต้นไม้ที่มีปริมาตรใหญ่ที่สุดในโลกคือ ต้นไจแอนท์เซควอญา (Sequoiadendron giganteum) ชื่อ General Sherman ในอุทยานแห่งชาติซีควอยา รัฐแคลิฟอร์เนีย",
+        "uncertainty": "Yosemite groves exist for the species; claim read as locating the largest tree.",
+        "evidence": [
+          {
+            "title": "The General Sherman Tree - Sequoia & Kings Canyon National Parks (NPS)",
+            "url": "https://www.nps.gov/seki/learn/nature/sherman.htm",
+            "locator": "Page text: located in Giant Forest, Sequoia & Kings Canyon National Parks; largest tree by volume, 52,500 cubic ft",
+            "support": "The largest tree (General Sherman, a giant sequoia) stands in Sequoia National Park, not Yosemite."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Notable tree not covered by an existing Core concept"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1dafb1694af7d148141ddf2643c71e9d2fdb043f6195130114fa60ba8481e6ae",
+        "record": {
+          "claim_id": "PHYS-02-p0045-c02",
+          "page_id": "PHYS-02-p0045",
+          "source_id": "PHY-V02",
+          "pdf_page": 45,
+          "printed_page": "81",
+          "locator": "p.81, para 1 above 2.3.3 (last sentences)",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-02-p0045/scan.png",
+          "previous_staged_quote": "นักพฤกษศาสตร์พบต้นไม้ขนาดใหญ่ที่สุดในโลกในป่าเขตอบอุ่นของสหรัฐอเมริกา คือ ต้นไจแอนท์เซควอญา (giant sequoia [Sequoiadendrongiganteum]) หรือเรดวูดในอุทยานแห่งชาติโซเยมิติ (Yosemite National Park) รัฐแคลิฟอร์เนีย",
+          "scan_excerpt": "นักพฤกษศาสตร์พบต้นไม้ขนาดใหญ่ที่สุดในโลกในป่าเขตอบอุ่นของสหรัฐอเมริกา คือ ต้นไจแอนท์เซควอญา (giant sequoia [Sequoiadendrongiganteum]) หรือเรดวูดในอุทยานแห่งชาติโซเยมิติ (Yosemite National Park) รัฐแคลิฟอร์เนีย",
+          "quote_update_required": false,
+          "original_thai": "นักพฤกษศาสตร์พบต้นไม้ขนาดใหญ่ที่สุดในโลกในป่าเขตอบอุ่นของสหรัฐอเมริกา คือ ต้นไจแอนท์เซควอญา (giant sequoia [Sequoiadendrongiganteum]) หรือเรดวูดในอุทยานแห่งชาติโซเยมิติ (Yosemite National Park) รัฐแคลิฟอร์เนีย",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.935 (paddle).",
+          "reference_date": "2025",
+          "qualification": "Largest by volume (not tallest or widest)",
+          "evidence": [
+            {
+              "title": "The General Sherman Tree - Sequoia & Kings Canyon National Parks (NPS)",
+              "url": "https://www.nps.gov/seki/learn/nature/sherman.htm",
+              "locator": "Page text: located in Giant Forest, Sequoia & Kings Canyon National Parks; largest tree by volume, 52,500 cubic ft",
+              "support": "The largest tree (General Sherman, a giant sequoia) stands in Sequoia National Park, not Yosemite."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000032",
+            "label": "Biogeography"
+          },
+          "mapping_note": "Notable tree not covered by an existing Core concept",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
     "id": "PHYS-02-p0049-c01",
     "page_id": "PHYS-02-p0049",
     "source_id": "PHY-V02",

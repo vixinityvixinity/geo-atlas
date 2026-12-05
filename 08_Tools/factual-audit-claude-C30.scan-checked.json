@@ -1,0 +1,209 @@
+[
+  {
+    "id": "TECH-02-p0021-c01",
+    "page_id": "TECH-02-p0021",
+    "source_id": "TEC-V02",
+    "pdf_page": 21,
+    "printed_page": "113",
+    "locator": "Tip box, section 4 coordinate system, lines 32-33",
+    "quote": "ประเทศไทยอยู่ในโซน 47 และ 48 ของระบบพิกัด UTM ถ้าจะวิเคราะห์พื้นที่น้ำท่วมในภาคกลาง ทุกชั้นข้อมูลต้องเลือกโซน 47",
+    "statement": "Thailand lies in UTM zones 47 and 48; for central-region flood analysis all layers must use zone 47.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "4bdf663c702f244fe9368648eeee3eabf281bf3e89095d8487a03959335ce274",
+      "record": {
+        "claim_id": "TECH-02-p0021-c01",
+        "subject": "Cartography / coordinate systems",
+        "page_id": "TECH-02-p0021",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 21,
+        "printed_page": "113",
+        "locator": "Tip box, section 4 coordinate system, lines 32-33",
+        "scan_path": "batch/300dpi/TECH-02-p0021/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ประเทศไทยอยู่ในโซน 47 และ 48 ของระบบพิกัด UTM ถ้าจะวิเคราะห์พื้นที่น้ำท่วมในภาคกลาง ทุกชั้นข้อมูลต้องเลือกโซน 47",
+        "english_gloss": "Thailand lies in UTM zones 47 and 48; for central-region flood analysis all layers must use zone 47.",
+        "verdict": "supported",
+        "issue_types": [],
+        "ocr_note": "OCR reads UTM as บTM",
+        "finding": "UTM zone 47 spans 96E-102E and zone 48 spans 102E-108E; Thailand (about 97.3E-105.6E) is covered by both, and the central region falls in zone 47. EPSG lists Thailand under zone 47N.",
+        "suggested_thai": "",
+        "uncertainty": "low",
+        "evidence": [
+          {
+            "title": "EPSG 32647 WGS 84 / UTM zone 47N area of use",
+            "url": "https://epsg.io/32647",
+            "locator": "Area of use: 96E-102E; countries include Thailand",
+            "support": "Zone 47 covers Thailand's western/central part"
+          },
+          {
+            "title": "Universal Transverse Mercator coordinate system (Wikipedia)",
+            "url": "https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system",
+            "locator": "6-degree zones numbered eastward from 180W",
+            "support": "Zones are 6 degrees wide; 47 = 96-102E, 48 = 102-108E"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "UTM grid is a cartographic coordinate system."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0aa80833431cf93e76d7f9ac44042338400c8b6df307aa6b9f8c239ec1acca9e",
+        "record": {
+          "claim_id": "TECH-02-p0021-c01",
+          "page_id": "TECH-02-p0021",
+          "source_id": "TEC-V02",
+          "pdf_page": 21,
+          "printed_page": "113",
+          "locator": "Tip box, section 4 coordinate system, lines 32-33",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0021/scan.png",
+          "previous_staged_quote": "ประเทศไทยอยู่ในโซน 47 และ 48 ของระบบพิกัด UTM ถ้าจะวิเคราะห์พื้นที่น้ำท่วมในภาคกลาง ทุกชั้นข้อมูลต้องเลือกโซน 47",
+          "scan_excerpt": "ประเทศไทยอยู่ในโซน 47 และ 48 ของระบบพิกัด UTM ถ้าจะวิเคราะห์พื้นที่น้ำท่วมในภาคกลาง ทุกชั้นข้อมูลต้องเลือกโซน 47",
+          "quote_update_required": false,
+          "original_thai": "ประเทศไทยอยู่ในโซน 47 และ 48 ของระบบพิกัด UTM ถ้าจะวิเคราะห์พื้นที่น้ำท่วมในภาคกลาง ทุกชั้นข้อมูลต้องเลือกโซน 47",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "EPSG 32647 WGS 84 / UTM zone 47N area of use",
+              "url": "https://epsg.io/32647",
+              "locator": "Area of use: 96E-102E; countries include Thailand",
+              "support": "Zone 47 covers Thailand's western/central part"
+            },
+            {
+              "title": "Universal Transverse Mercator coordinate system (Wikipedia)",
+              "url": "https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system",
+              "locator": "6-degree zones numbered eastward from 180W",
+              "support": "Zones are 6 degrees wide; 47 = 96-102E, 48 = 102-108E"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000055",
+            "label": "Cartography"
+          },
+          "mapping_note": "UTM grid is a cartographic coordinate system.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0024-c01",
+    "page_id": "TECH-02-p0024",
+    "source_id": "TEC-V02",
+    "pdf_page": 24,
+    "printed_page": "116",
+    "locator": "Knowledge box (เกร็ดความรู้), first bullet",
+    "quote": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลมากกว่า 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, buffer, merge",
+    "statement": "Some tools can analyse two or more layers, such as clip, erase, union, intersect, buffer, merge.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "9fe447c63aed5c84e9c29ec77a3d0351b221c75d33d4ccc2764e2b929b3aa011",
+      "record": {
+        "claim_id": "TECH-02-p0024-c01",
+        "subject": "GIS",
+        "page_id": "TECH-02-p0024",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 24,
+        "printed_page": "116",
+        "locator": "Knowledge box (เกร็ดความรู้), first bullet",
+        "scan_path": "batch/300dpi/TECH-02-p0024/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลมากกว่า 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, buffer, merge",
+        "english_gloss": "Some tools can analyse two or more layers, such as clip, erase, union, intersect, buffer, merge.",
+        "verdict": "correct",
+        "issue_types": [
+          "error"
+        ],
+        "ocr_note": "",
+        "finding": "Buffer takes a single input layer (point, line or polygon features) and so cannot be listed with the multi-layer tools; the same page itself buffers one layer. (Merge also combines same-theme layers; wording 'more than 2' also should be 'two or more'.)",
+        "suggested_thai": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลตั้งแต่ 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, merge ส่วน buffer วิเคราะห์ได้ทีละ 1 ชั้นข้อมูล",
+        "uncertainty": "low",
+        "evidence": [
+          {
+            "title": "Buffer (Analysis) - ArcGIS Pro",
+            "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/analysis/buffer.html",
+            "locator": "Input Features parameter",
+            "support": "Buffer takes one input feature layer"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000056",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "GIS geoprocessing tools."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "4c70b79df9338185032cb6f601a89bc1c4deed39e42b0a07cf95200640f5f540",
+        "record": {
+          "claim_id": "TECH-02-p0024-c01",
+          "page_id": "TECH-02-p0024",
+          "source_id": "TEC-V02",
+          "pdf_page": 24,
+          "printed_page": "116",
+          "locator": "Knowledge box (เกร็ดความรู้), first bullet",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0024/scan.png",
+          "previous_staged_quote": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลมากกว่า 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, buffer, merge",
+          "scan_excerpt": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลมากกว่า 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, buffer, merge",
+          "quote_update_required": false,
+          "original_thai": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลมากกว่า 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, buffer, merge",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2026-12",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Buffer (Analysis) - ArcGIS Pro",
+              "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/analysis/buffer.html",
+              "locator": "Input Features parameter",
+              "support": "Buffer takes one input feature layer"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000056",
+            "label": "GIS"
+          },
+          "mapping_note": "GIS geoprocessing tools.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]
