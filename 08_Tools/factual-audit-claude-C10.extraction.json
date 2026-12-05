@@ -1,0 +1,405 @@
+{
+  "batch": "C10",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-03-p0027-c01": {
+      "ocr_similarity": 0.926,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0028-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0044-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-03-p0045-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0048-c01": {
+      "ocr_similarity": 0.891,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "HUM-03-p0026": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ย่านพาณิชยกรรม ... การค้าปลีก การค้าส่ง และพื้นที่เพื่อเป็นสำนักงาน",
+          "gloss": "Commercial area: retail, wholesale, offices",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "เมืองใหญ่บางแห่ง เช่น Moscow หรือ Paris เป็นศูนย์กลางอุตสาหกรรมของชาติ",
+          "gloss": "Moscow and Paris as national industrial centres",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0027": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 37,
+          "thai": "ที่อยู่อาศัย ร้อยละ 30-50 ... คมนาคม 20-30 ... อุตสาหกรรม 5-10 ... พาณิชยกรรม 3-5",
+          "gloss": "Typical urban land-use shares by category",
+          "concept_id": "G000051"
+        }
+      ],
+      "note": "Generic land-use percentage ranges given without source; could not be verified.",
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0028": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 18,
+          "thai": "Burgess Model สร้างโดย Ernest W Burgess เมื่อ ค.ศ. 1924 ... วงแหวน 5 วง",
+          "gloss": "Burgess concentric model, 1924, Chicago, five rings",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "Homer Hoyt ค.ศ. 1939 ... เมืองในสหรัฐอเมริกาประมาณ 140 เมือง",
+          "gloss": "Hoyt sector model 1939, about 140 US cities",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "Harris และ Ullman ค.ศ. 1945 ทฤษฎีหลายศูนย์กลาง",
+          "gloss": "Multiple nuclei model, 1945",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0029": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 43,
+          "thai": "Figure 5.9 (a) Burgess 1925, (b) Hoyt 1939, (c) Harris and Ullman 1945",
+          "gloss": "Figure of three classic models",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 57,
+          "thai": "T. G. McGee (1967, 1979) ... แบบจำลองเมืองในเอเชียตะวันออกเฉียงใต้",
+          "gloss": "McGee models for SE Asian cities",
+          "concept_id": "G000064"
+        }
+      ],
+      "note": "Figure 5.9 legends read on OCR and consistent with standard Burgess/Hoyt/Harris-Ullman zone labels; caption typo 'Ulman/Ullman' not flagged.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0030": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 90,
+          "thai": "1992 Olympic Games and Universal Forum of Cultures 2004",
+          "gloss": "Events that changed Barcelona",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "ตารางสถิติประชากรรายเขต (ความหนาแน่น อายุขัย การศึกษา ผู้เกิดต่างประเทศ)",
+          "gloss": "District population statistics table",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Barcelona case study; table values dated and unsourced year but not demonstrably wrong. 1992 Olympics, 2004 Forum, Gracia annexed 1897 are correct.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0031": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 24,
+          "thai": "ทฤษฎีเส้นโค้งการประมูลค่าเช่า (bid-rent curve)",
+          "gloss": "Bid-rent theory explains land-use location by distance from centre",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0032": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 22,
+          "thai": "บอสตัน ค.ศ. 1970 ราคาที่ดินใน CBD ลดลง",
+          "gloss": "Boston CBD land value fell in 1970",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Figure 5.10 consistent with text. Boston 1970 CBD land value claim (Yeates 1990) not checked.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0033": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "Johann Heinrich von Thünen (1826)",
+          "gloss": "von Thunen agricultural land-use model, 1826",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 50,
+          "thai": "ภาพที่ 5.11 รูปแบบเขตที่อยู่อาศัยของกลุ่มประเทศ MEDC",
+          "gloss": "Residential density curves by era",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0034": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "หลัง ค.ศ. 1918 ... เขตที่อยู่อาศัยขยายห่างออกจากใจกลางเมือง",
+          "gloss": "Post-1918 transport improvement pushes housing outward",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "คลีฟแลนด์ ดิทรอยต์ ฟิลาเดลเฟีย บัฟฟาโล",
+          "gloss": "US cities with inner-city population loss",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0035": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ย่าน Harlem ... แอฟริกัน-อเมริกัน ... Falls / Shankill เบลฟัสต์",
+          "gloss": "Ethnic/religious segregation examples",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "เมื่อ ค.ศ. 1970 John Rex อธิบายวงจรชีวิตกับประเภทที่พักอาศัย",
+          "gloss": "John Rex 1970 life cycle and housing",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0036": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "squatter settlement (ชุมชนแออัด) ... ขอบนอกของเมือง LEDC",
+          "gloss": "Poorest live on outer edge in LEDC cities (stated as 'often')",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0038": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 31,
+          "thai": "การเสื่อมลงของ CBD ในสหราชอาณาจักรเริ่มตั้งแต่ ค.ศ. 1960",
+          "gloss": "UK CBD decline from 1960",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "CBD เมืองขนาดกลางถึงใหญ่ (ประชากรประมาณ 1-2 ล้านคน)",
+          "gloss": "Core and frame CBD form",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0039": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 72,
+          "thai": "ภาพที่ 5.14 ปัจจัยที่ส่งผลต่อการเสื่อมของเขต CBD",
+          "gloss": "Factors in CBD decline",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0040": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "หลัง ค.ศ. 1960 เกิดการรวมกลุ่มของกิจกรรมร้านค้า (agglomeration)",
+          "gloss": "Agglomeration after 1960",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ปัญหาพื้นฐานในเมือง: จราจร อาชญากรรม ความยากจน การแผ่ขยาย มลพิษ",
+          "gloss": "Common urban problems",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0042": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "ภาพที่ 5.16 ร้อยละของชาวเมืองที่อาศัยอยู่ในสลัม ค.ศ. 1990 กับ ค.ศ. 2007",
+          "gloss": "Slum share of urban population 1990 vs 2007",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "China 174.0 India 109.5 Brazil 45.7 Nigeria 45.3",
+          "gloss": "Urban slum population in millions, 2007",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Figure 5.16 caption matches chart (1990 vs 2007 shares; 2007 slum population in millions, UN-Habitat). Dated but correctly dated. Figure 5.17 map not assessed.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0043": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 23,
+          "thai": "5.1 million people in 2006 (up from 1.4 million in 1970)",
+          "gloss": "Atlanta metro population",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 79,
+          "thai": "Atlanta's urban area has more than doubled since 1973",
+          "gloss": "Urban area growth 1973-2008",
+          "concept_id": "G000051"
+        }
+      ],
+      "note": "Atlanta sprawl infographic (2006/2008 data, Cambers and Sibley 2012). Dated figures correctly dated; 'largest metropolitan area in south-east USA' not verified.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0044": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 27,
+          "thai": "A century ago nine in ten lived in villages ... almost 50% ... by 2050 75%",
+          "gloss": "Urbanisation shares",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "Urban sprawl tends to be unplanned in LEDC and planned in MEDC",
+          "gloss": "Sprawl planned vs unplanned",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0045": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "เกาะความร้อนเมืองสูงกว่าชานเมืองโดยเฉลี่ยประมาณ 2 - 4 องศาเซลเซียส",
+          "gloss": "UHI average 2-4 C",
+          "concept_id": "G000028"
+        },
+        {
+          "ocr_line": 6,
+          "thai": "ต่างชัดเจนในช่วงกลางคืนมากกว่ากลางวัน ในฤดูหนาวมากกว่าฤดูร้อน",
+          "gloss": "Larger at night and in winter",
+          "concept_id": "G000028"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0046": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "กรมโยธาธิการและผังเมือง และสำนักการวางผังและพัฒนาเมือง กทม. ทำผังเมือง",
+          "gloss": "Thai planning agencies",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "green belt ... สหราชอาณาจักร สหภาพยุโรป แคนาดา สหรัฐอเมริกา",
+          "gloss": "Green belt policy examples",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": null,
+      "status": "screened_only"
+    },
+    "HUM-03-p0048": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "Baltimore ... population of 650 000",
+          "gloss": "Baltimore population",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "Convention Center 1979, expanded 1996; Harborplace 1980; Aquarium 1981",
+          "gloss": "Redevelopment dates",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Baltimore case study. Dates (convention centre 1979/1996, Harborplace 1980, aquarium 1981, Power Plant 1900) not contradicted.",
+      "status": "claims_reviewed"
+    }
+  }
+}

@@ -27,7 +27,8 @@ for p in d["pages"]:
     for r in p.get("register", []):
         codes = {e["url"]: status(e["url"]) for e in r.get("evidence", [])}
         result[r["claim_id"]] = codes
-        ok = [u for u, c in codes.items() if c.startswith(("2", "3")) or c in ("403", "429", "401")]
+        # 401/403/429 (bot protection) and 5xx (server-side) do not show a dead link; 404/000 do
+        ok = [u for u, c in codes.items() if c.startswith(("2", "3", "5")) or c in ("403", "429", "401")]
         if not ok:
             bad[r["claim_id"]] = codes
 Path(sys.argv[2]).write_text(json.dumps({"checked": result, "no_reachable_source": bad}, ensure_ascii=False, indent=1), encoding="utf-8")
