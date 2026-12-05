@@ -1,5 +1,6 @@
 # Changelog
 
+- Made Overview, Parent and subtopics, Connections, and References collapsible in the website concept inspector. Sections start closed, with map, cluster, and GeoLab actions visible.
 - Added a deterministic `tgeo.py compose-message` sender preflight and persistent agent instructions for role-addressed GitHub comments (#7). The posting connector supplies attribution.
 
 - Limited learner-facing textbook References to audited claims and added an explicit fallback for unavailable original finding wording. Matching excerpts display their recorded scan status (PR #23).

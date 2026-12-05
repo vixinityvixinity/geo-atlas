@@ -11,6 +11,7 @@ const covers = (row, id) => row.subject === id || row.related === id;
 async function check(page, touch) {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
+  page.setDefaultTimeout(8000);
   await page.goto(url);
   const activate = locator => touch ? locator.tap() : locator.click();
   async function openConcept(id) {
@@ -22,13 +23,36 @@ async function check(page, touch) {
   }
 
   const panel = page.locator('#panelContent');
-  const references = panel.locator('section').filter({
-    has: page.getByRole('heading', {name: 'References', exact: true}),
+  const references = panel.locator('details.inspector-section').filter({
+    has: page.getByText('References', {exact: true}),
   });
-  for (const id of ['G000017', 'G000025', 'G000026', 'G000052']) {
+  const toggle = references.locator(':scope > summary', {hasText: 'References'});
+  const isOpen = () => references.evaluate(section => section.open);
+  if (touch) await activate(page.locator('#sheetToggle'));
+  await activate(page.locator('#cross'));
+  await openConcept('G000015');
+  for (const label of ['Overview', 'Parent and subtopics', 'Connections']) {
+    const heading = panel.locator('details.inspector-section > summary').filter({hasText: label});
+    const section = heading.locator('..');
+    assert.equal(await section.evaluate(details => details.open), false);
+    await activate(heading);
+    assert.equal(await section.evaluate(details => details.open), true);
+    await activate(heading);
+    assert.equal(await section.evaluate(details => details.open), false);
+  }
+  for (const id of ['G000017', 'G000025', 'G000026', 'G000039', 'G000052']) {
     await openConcept(id);
     const rows = claims.filter(row => covers(row, id));
     const audited = rows.filter(row => row.graph_policy === 'audited');
+    if (audited.length || findings.some(row => covers(row, id))) {
+      assert.equal(await isOpen(), false);
+      assert.equal(await references.getByRole('heading', {level: 4}).count(), 0);
+      if (touch) await toggle.tap();
+      else await toggle.press('Enter');
+      assert.equal(await isOpen(), true);
+    } else {
+      assert.equal(await references.count(), 0);
+    }
     assert.equal(await references.getByRole('heading', {name: 'Textbook claims'}).count(), Number(audited.length > 0));
     const text = await panel.textContent();
     for (const claim of rows) {
@@ -39,6 +63,10 @@ async function check(page, touch) {
   }
 
   await references.getByRole('heading', {name: 'Scientific findings'}).waitFor();
+  await activate(toggle);
+  assert.equal(await isOpen(), false);
+  assert.equal(await references.getByRole('heading', {level: 4}).count(), 0);
+  await activate(toggle);
   const rows = findings.filter(row => covers(row, 'G000052'));
   assert.equal(rows.length, 4);
   for (const finding of rows) {
@@ -60,6 +88,8 @@ async function check(page, touch) {
     data.finding_sources.find(row => row.id === pending).scan_status = 'pending';
   }, rows.slice(0, 3).map(row => row.id));
   await openConcept('G000052');
+  assert.equal(await isOpen(), false);
+  await activate(toggle);
   for (const [index, finding] of rows.slice(0, 3).entries()) {
     const entry = references.locator('details').filter({
       has: page.getByText(finding.statement, {exact: true}),

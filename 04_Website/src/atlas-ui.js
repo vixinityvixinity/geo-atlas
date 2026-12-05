@@ -102,6 +102,12 @@ function renderBrowse(open = false, headingFocus = false) {
   if (headingFocus) panelContent.querySelector('h2')?.focus({preventScroll:true});
 }
 
+function inspectorSection(label) {
+  const section = element('details','',panelContent,'inspector-section');
+  element('summary',label,section);
+  return element('div','',section,'inspector-section-content');
+}
+
 function renderReferences(id) {
   const covers = row => row.subject === id || row.related === id;
   const claims = (data.claims || []).filter(claim => claim.graph_policy === 'audited' && covers(claim));
@@ -109,8 +115,7 @@ function renderReferences(id) {
   if (!claims.length && !findings.length) return;
   const sources = new Map((data.sources || []).map(source => [source.id,source]));
   const originals = new Map((data.finding_sources || []).map(row => [row.id,row]));
-  const references = element('section','',panelContent);
-  element('h3','References',references,'connections-title');
+  const references = inspectorSection('References');
   function showPages(row, parent) {
     for (const evidence of row.evidence || []) {
       const source = sources.get(evidence.source_id);
@@ -168,26 +173,25 @@ function detail(id) {
     const tag=element('span',classification,panelContent,'classification-tag');
     tag.style.setProperty('--tag-color',color(semantic.classification.get(id)));
   }
-  element('p',concept.summary || 'No description available.',panelContent,'definition');
-  if (concept.review?.scientific) element('p','Scientific review: '+concept.review.scientific,panelContent,'eyebrow');
-  panelContent.insertAdjacentHTML('beforeend',visual(legacyIds.get(id)));
-
   const actions = element('div','',panelContent,'actions');
   button('Center on map',() => locate(id,{collapseSheet:true}),actions);
   button('Browse cluster',() => {selected=null;renderBrowse(true,true);invalidate()},actions);
+  const overview = inspectorSection('Overview');
+  element('p',concept.summary || 'No description available.',overview,'definition');
+  if (concept.review?.scientific) element('p','Scientific review: '+concept.review.scientific,overview,'eyebrow');
+  overview.insertAdjacentHTML('beforeend',visual(legacyIds.get(id)));
   for (const asset of assets.get(id) || []) {
     if (asset.kind === 'simulation' && asset.status === 'integrated' &&
         /^geolab\/[\w-]+\.html$/.test(asset.file)) {
       button('Open '+asset.caption_en,() => openLab(asset),actions);
     } else if (asset.caption_en) {
-      element('p',asset.caption_en,panelContent,'eyebrow');
+      element('p',asset.caption_en,overview,'eyebrow');
     }
   }
 
   const parentAndChildren = navigationByConcept.get(id) || [];
   if (parentAndChildren.length) {
-    element('h3','Parent and subtopics',panelContent,'connections-title');
-    const list = element('div','',panelContent,'concept-list');
+    const list = element('div','',inspectorSection('Parent and subtopics'),'concept-list');
     pageList(list,parentAndChildren,edge => {
       const parent = edge.child === id;
       const other = parent ? edge.parent : edge.child;
@@ -196,8 +200,7 @@ function detail(id) {
   }
   const relations = (adj.get(id) || []).filter(eligible);
   if (relations.length) {
-    element('h3','Connections',panelContent,'connections-title');
-    const list = element('div','',panelContent,'concept-list');
+    const list = element('div','',inspectorSection('Connections'),'concept-list');
     pageList(list,relations,edge => {
       const other = edge.from === id ? edge.to : edge.from;
       const status = edge.visibility === 'provisional' ? ' · Provisional' : '';

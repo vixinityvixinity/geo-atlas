@@ -231,7 +231,31 @@ kbd { font: inherit; font-size: .8rem; font-weight: 500; color: var(--muted); ba
 .actions { display: flex; flex-wrap: wrap; gap: .35rem; margin-block: .85rem; }
 .actions button { min-height: 44px; padding: .25rem .65rem; border-radius: 10px; background: #e3ebdf; color: #244333; font-weight: 650; font-size: .83rem; }
 .actions button:active { background: #cadfc9; }
-.connections-title { margin: 1rem 0 .55rem; font-size: .86rem; }
+.inspector-section { border-top: 1px solid currentColor; border-top-color: color-mix(in srgb, currentColor 18%, transparent); }
+.inspector-section > summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-weight: 700;
+  justify-content: space-between;
+  list-style: none;
+  min-height: 44px;
+  padding: .45rem .35rem;
+}
+.inspector-section > summary::-webkit-details-marker { display: none; }
+.inspector-section > summary::after {
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  content: '';
+  height: .45rem;
+  margin-inline: .5rem;
+  transform: rotate(45deg);
+  width: .45rem;
+}
+.inspector-section[open] > summary::after { transform: rotate(225deg); }
+.inspector-section > summary:active { background: color-mix(in srgb, currentColor 8%, transparent); }
+.inspector-section > summary:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.inspector-section-content { padding: 0 .35rem .75rem; }
 .visual { margin: .8rem 0; border: 1px solid #dce6da; border-radius: 12px; background: #e8efe5; padding: .6rem; }
 .visual svg { width: 100%; height: auto; display: block; background: #435952; border-radius: 8px; }
 .visual small { display: block; font-size: .73rem; color: var(--muted); margin-top: .35rem; }
