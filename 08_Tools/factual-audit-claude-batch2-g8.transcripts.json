@@ -1,0 +1,72 @@
+{
+  "reviewer": "Claude (visual scan check)",
+  "date": "2026-12-05",
+  "method": "Read from crops of 02_OCR/outputs/ocr/batch/300dpi/<page_id>/scan.png at 0.85x-2.5x, with crops located by OCR line boxes. Printed line breaks are joined with no space inside a word or clause, and with a space where the text has a word gap. Where an audit quote joins separate table cells or separated prose, its ellipses are kept and each part is checked exactly. Several pages are skewed, so lines were checked against OCR line boxes.",
+  "skipped": {},
+  "transcripts": {
+    "TECH-02-p0048-c01": {
+      "scan_excerpt": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+      "note": null
+    },
+    "TECH-02-p0048-c02": {
+      "scan_excerpt": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+      "note": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept."
+    },
+    "TECH-02-p0056-c01": {
+      "scan_excerpt": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+      "note": null
+    },
+    "TECH-02-p0057-c01": {
+      "scan_excerpt": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+      "note": "Prose with an omitted span on a skewed page; both parts are checked exactly and the ellipsis is kept."
+    },
+    "TECH-02-p0058-c01": {
+      "scan_excerpt": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+      "note": "Prose with an omitted span; both parts are checked exactly and the ellipsis is kept."
+    },
+    "TECH-02-p0059-c01": {
+      "scan_excerpt": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+      "note": null
+    },
+    "TECH-02-p0059-c02": {
+      "scan_excerpt": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+      "note": null
+    },
+    "TECH-02-p0060-c01": {
+      "scan_excerpt": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+      "note": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept."
+    },
+    "TECH-02-p0077-c01": {
+      "scan_excerpt": "จึงควรนำค่าเฉลี่ยของความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+      "note": "The scan prints 'ค่าเฉลี่ยของความเร็วของการไหล' (read at 2x, and the OCR agrees); the audit quote omits the first 'ของ' ('ค่าเฉลี่ยความเร็วของการไหล')."
+    },
+    "TECH-02-p0091-c01": {
+      "scan_excerpt": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+      "note": null
+    },
+    "TECH-02-p0099-c01": {
+      "scan_excerpt": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+      "note": "Prose with an omitted span; both parts are checked exactly. The printed typo 'กระการจาย' is in the scan."
+    },
+    "TECH-02-p0100-c01": {
+      "scan_excerpt": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+      "note": "Prose with an omitted span on a skewed page; both parts are checked exactly and the ellipsis is kept."
+    },
+    "TECH-02-p0100-c02": {
+      "scan_excerpt": "2553 … 2,644 … 3,835",
+      "note": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly."
+    },
+    "TECH-02-p0100-c03": {
+      "scan_excerpt": "2556 … 2,692 … 2,512",
+      "note": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly."
+    },
+    "TECH-02-p0101-c01": {
+      "scan_excerpt": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+      "note": "Taken from the prose. The Figure 7.15 label prints a rounded form, 'y = 350.8ln(x) + 1728.6'."
+    },
+    "TECH-02-p0101-c02": {
+      "scan_excerpt": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+      "note": null
+    }
+  }
+}

@@ -1,0 +1,2188 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-03-p0108-c01",
+        "english_gloss": "An earthquake triggered a landslide identified as being in San Salvador in 2001.",
+        "evidence": [
+          {
+            "locator": "Las Colinas photo caption",
+            "support": "Names Las Colinas, Santa Tecla, and the January earthquake.",
+            "title": "USGS, Figure 9, Socioeconomic and Environmental Impacts of Landslides",
+            "url": "https://pubs.usgs.gov/of/2001/ofr-01-0276/figure9.html"
+          },
+          {
+            "locator": "Abstract",
+            "support": "Distinguishes impacts of the January and February earthquakes.",
+            "title": "USGS landslide field investigation",
+            "url": "https://pubs.usgs.gov/publication/70217356"
+          }
+        ],
+        "finding": "The 2001 earthquakes triggered numerous landslides in the San Salvador area. USGS locates the best-known January slide at Las Colinas in Santa Tecla, a western suburb. Confirm image identity before changing the caption to that precise location.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Figure 5.12 caption",
+        "ocr_note": null,
+        "original_thai": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+        "page_id": "PHYS-03-p0108",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 108,
+        "printed_page": 242,
+        "region_ids": [
+          "PHYS-03-p0108-r042"
+        ],
+        "scan_path": "batch/300dpi/PHYS-03-p0108/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "หากยืนยันว่าเป็นภาพเหตุการณ์ลัสโกลินัส ให้ระบุย่านลัสโกลินัส เมืองซันตาเตกลา ในเขตมหานครซานซัลวาดอร์ จากแผ่นดินไหววันที่ 13 มกราคม ค.ศ. 2001",
+        "uncertainty": "The year, trigger and location of the USGS-documented Las Colinas event are well established. The identification of the textbook photo with that event is provisional.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "af8685fddc57f8c3bf6d71c79aec8e9ae11a32a5e3d3271a8cc8c5d63e4ed8f4",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "cbe704bca7bff67238b37c544d511670b23ca6b1eb6ca4c6e0219dd7f6f3288f",
+        "record": {
+          "claim_id": "PHYS-03-p0108-c01",
+          "page_id": "PHYS-03-p0108",
+          "source_id": "PHY-V03",
+          "pdf_page": 108,
+          "printed_page": 242,
+          "locator": "Figure 5.12 caption",
+          "region_ids": [
+            "PHYS-03-p0108-r042"
+          ],
+          "scan_path": "batch/300dpi/PHYS-03-p0108/scan.png",
+          "previous_staged_quote": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+          "scan_excerpt": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+          "quote_update_required": false,
+          "original_thai": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Las Colinas photo caption",
+              "support": "Names Las Colinas, Santa Tecla, and the January earthquake.",
+              "title": "USGS, Figure 9, Socioeconomic and Environmental Impacts of Landslides",
+              "url": "https://pubs.usgs.gov/of/2001/ofr-01-0276/figure9.html"
+            },
+            {
+              "locator": "Abstract",
+              "support": "Distinguishes impacts of the January and February earthquakes.",
+              "title": "USGS landslide field investigation",
+              "url": "https://pubs.usgs.gov/publication/70217356"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-03-p0108-c01",
+    "locator": "Figure 5.12 caption",
+    "page_id": "PHYS-03-p0108",
+    "pdf_page": 108,
+    "printed_page": 242,
+    "quote": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+    "source_id": "PHY-V03",
+    "statement": "An earthquake triggered a landslide identified as being in San Salvador in 2001.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0022-c01",
+        "english_gloss": "The worked conversion renders the denominator as 72,0000 cm.",
+        "evidence": [
+          {
+            "locator": "Metric relationships",
+            "support": "Supports conversion using 1 km = 1000 m and 1 m = 100 cm.",
+            "title": "NIST, SI Units–Length",
+            "url": "https://www.nist.gov/pml/owm/si-units-length"
+          }
+        ],
+        "finding": "The value is seven hundred twenty thousand centimetres, conventionally grouped 720,000. The computation and final representative fraction of 1:100,000 are correct when the intended denominator is used.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Map-scale exercise, denominator in the second displayed fraction",
+        "ocr_note": null,
+        "original_thai": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+        "page_id": "TECH-01-p0022",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 22,
+        "printed_page": 10,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-01-p0022/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "จัดหลักตัวเลขเป็น 7.2 กม. = 720,000 ซม. ดังนั้น 7.2 : 720,000 = 1 : 100,000",
+        "uncertainty": "High confidence. The error is the printed digit grouping, and the final ratio is correct.",
+        "verdict": "correct"
+      },
+      "record_sha256": "3723f07a88070f4c7d20a5f95084f909112f7a86d5c9b9892737a93e013f2730",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "8a37c1e03a98b3b34f4f1f54cb646a9b5f92c0032bd5116023b0f529255d110d",
+        "record": {
+          "claim_id": "TECH-01-p0022-c01",
+          "page_id": "TECH-01-p0022",
+          "source_id": "TEC-V01",
+          "pdf_page": 22,
+          "printed_page": 10,
+          "locator": "Map-scale exercise, denominator in the second displayed fraction",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0022/scan.png",
+          "previous_staged_quote": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+          "scan_excerpt": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+          "quote_update_required": false,
+          "original_thai": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Printed as a stacked fraction; the audit's ' / ' stands for the fraction bar. The scan prints '72,0000' as the audit quote does.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Metric relationships",
+              "support": "Supports conversion using 1 km = 1000 m and 1 m = 100 cm.",
+              "title": "NIST, SI Units–Length",
+              "url": "https://www.nist.gov/pml/owm/si-units-length"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000055",
+            "label": "Cartography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0022-c01",
+    "locator": "Map-scale exercise, denominator in the second displayed fraction",
+    "page_id": "TECH-01-p0022",
+    "pdf_page": 22,
+    "printed_page": 10,
+    "quote": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+    "source_id": "TEC-V01",
+    "statement": "The worked conversion renders the denominator as 72,0000 cm.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0024-c01",
+        "english_gloss": "A compass needle always points toward the magnetic pole.",
+        "evidence": [
+          {
+            "locator": "Does the compass needle point toward the magnetic pole?",
+            "support": "Distinguishes local field alignment from pointing to a fixed point.",
+            "title": "NOAA NCEI, Magnetic Declination",
+            "url": "https://www.ncei.noaa.gov/products/magnetic-declination"
+          }
+        ],
+        "finding": "A compass aligns with the horizontal component of the local magnetic field. That direction does not necessarily point along a bearing toward the magnetic dip pole. Declination varies with place and time.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 2.1.2, second definition of north",
+        "ocr_note": null,
+        "original_thai": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+        "page_id": "TECH-01-p0024",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 24,
+        "printed_page": 12,
+        "region_ids": [
+          "TECH-01-p0024-r007"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0024/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "เข็มทิศวางตัวตามองค์ประกอบแนวนอนของสนามแม่เหล็ก ณ จุดสังเกต ทิศเหนือแม่เหล็กจึงขึ้นกับตำแหน่งและเวลา",
+        "uncertainty": "High confidence. The statement concerns a normal magnetic compass and local field direction.",
+        "verdict": "correct"
+      },
+      "record_sha256": "e5ad5678d9ab78cf980a3caedf8718827c540cbc631398974d4b11945b042010",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "f4d97c9c621426484a431eb1639caea6f941741afed6c5493d74f18630715423",
+        "record": {
+          "claim_id": "TECH-01-p0024-c01",
+          "page_id": "TECH-01-p0024",
+          "source_id": "TEC-V01",
+          "pdf_page": 24,
+          "printed_page": 12,
+          "locator": "Section 2.1.2, second definition of north",
+          "region_ids": [
+            "TECH-01-p0024-r007"
+          ],
+          "scan_path": "batch/300dpi/TECH-01-p0024/scan.png",
+          "previous_staged_quote": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+          "scan_excerpt": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+          "quote_update_required": false,
+          "original_thai": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Does the compass needle point toward the magnetic pole?",
+              "support": "Distinguishes local field alignment from pointing to a fixed point.",
+              "title": "NOAA NCEI, Magnetic Declination",
+              "url": "https://www.ncei.noaa.gov/products/magnetic-declination"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000055",
+            "label": "Cartography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0024-c01",
+    "locator": "Section 2.1.2, second definition of north",
+    "page_id": "TECH-01-p0024",
+    "pdf_page": 24,
+    "printed_page": 12,
+    "quote": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+    "source_id": "TEC-V01",
+    "statement": "A compass needle always points toward the magnetic pole.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0025-c01",
+        "english_gloss": "The north dip pole is currently near 70°N, 100°W and the south near 88°S, 143°E.",
+        "evidence": [
+          {
+            "locator": "Magnetic pole coordinates at 2025.0",
+            "support": "Gives both modelled dip-pole positions.",
+            "title": "NOAA and British Geological Survey, US/UK World Magnetic Model for 2025–2030",
+            "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/NESDIS/NCEI/WWM_Report_2025.pdf#page=20"
+          }
+        ],
+        "finding": "These cannot stand as present-day coordinates. For epoch 2025.0, WMM2025 computes north 85.76°N, 139.30°E and south 63.85°S, 135.08°E. Give the year, model, and the definition based on a vertical local field.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Magnetic-pole box, present-day pole locations",
+        "ocr_note": null,
+        "original_thai": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+        "page_id": "TECH-01-p0025",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 25,
+        "printed_page": 13,
+        "region_ids": [
+          "TECH-01-p0025-r007",
+          "TECH-01-p0025-r009"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0025/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ตำแหน่งขั้วแม่เหล็กแบบที่สนามแม่เหล็กตั้งฉากกับผิวโลกเปลี่ยนตามเวลา แบบจำลอง WMM2025 ณ ต้นปี 2025 ให้ขั้วเหนือที่ 85.76°N, 139.30°E และขั้วใต้ที่ 63.85°S, 135.08°E",
+        "uncertainty": "High confidence in the epoch-specific model values. The epoch of the textbook coordinates and their historical accuracy were not established. These are dip poles, which have a different definition from centered geomagnetic poles.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "3c86d6aa538033a3677e1e977842523b1db820d07680f2659b899781c88c5f86",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1b1f09f9b1def0fc0a1c50e75bd97f96249e990f82c99c94c26bb98011f7aa3b",
+        "record": {
+          "claim_id": "TECH-01-p0025-c01",
+          "page_id": "TECH-01-p0025",
+          "source_id": "TEC-V01",
+          "pdf_page": 25,
+          "printed_page": 13,
+          "locator": "Magnetic-pole box, present-day pole locations",
+          "region_ids": [
+            "TECH-01-p0025-r007",
+            "TECH-01-p0025-r009"
+          ],
+          "scan_path": "batch/300dpi/TECH-01-p0025/scan.png",
+          "previous_staged_quote": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+          "scan_excerpt": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+          "quote_update_required": false,
+          "original_thai": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Magnetic pole coordinates at 2025.0",
+              "support": "Gives both modelled dip-pole positions.",
+              "title": "NOAA and British Geological Survey, US/UK World Magnetic Model for 2025–2030",
+              "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/NESDIS/NCEI/WWM_Report_2025.pdf#page=20"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000055",
+            "label": "Cartography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0025-c01",
+    "locator": "Magnetic-pole box, present-day pole locations",
+    "page_id": "TECH-01-p0025",
+    "pdf_page": 25,
+    "printed_page": 13,
+    "quote": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+    "source_id": "TEC-V01",
+    "statement": "The north dip pole is currently near 70°N, 100°W and the south near 88°S, 143°E.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0027-c01",
+        "english_gloss": "UTM divides longitude into 60 zones each 60° wide.",
+        "evidence": [
+          {
+            "locator": "Universal Transverse Mercator",
+            "support": "States the 60 zones, normal 6° width and exceptions.",
+            "title": "U.S. National Geospatial-Intelligence Agency, Coordinate Systems",
+            "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys"
+          }
+        ],
+        "finding": "The printed paragraph gives 60° per zone. Standard width is 6° of longitude. The later paragraph and the worked central meridian at 177°W agree with 6°. There are zone-width exceptions around Norway and Svalbard.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "UTM introductory paragraph above Figure 1.17",
+        "ocr_note": null,
+        "original_thai": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+        "page_id": "TECH-01-p0027",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 27,
+        "printed_page": 15,
+        "region_ids": [
+          "TECH-01-p0027-r004",
+          "TECH-01-p0027-r008",
+          "TECH-01-p0027-r099"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0027/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ระบบ UTM แบ่งลองจิจูดออกเป็น 60 โซน โดยทั่วไปโซนละ 6 องศา มีข้อยกเว้นในบางบริเวณของนอร์เวย์และสฟาลบาร์",
+        "uncertainty": "High confidence. The 60° is visible on the scan and is independently contradicted by the surrounding textbook context.",
+        "verdict": "correct"
+      },
+      "record_sha256": "06109a8446671d5628da9ee90c3aee4f785f2cfca932b1221b8cb5e36fd5aa6b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "99ca4deaa4412db13ff1f8727d87cb069e7a6b2fcd01b286267e7a53b30159a1",
+        "record": {
+          "claim_id": "TECH-01-p0027-c01",
+          "page_id": "TECH-01-p0027",
+          "source_id": "TEC-V01",
+          "pdf_page": 27,
+          "printed_page": 15,
+          "locator": "UTM introductory paragraph above Figure 1.17",
+          "region_ids": [
+            "TECH-01-p0027-r004",
+            "TECH-01-p0027-r008",
+            "TECH-01-p0027-r099"
+          ],
+          "scan_path": "batch/300dpi/TECH-01-p0027/scan.png",
+          "previous_staged_quote": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+          "scan_excerpt": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+          "quote_update_required": false,
+          "original_thai": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Universal Transverse Mercator",
+              "support": "States the 60 zones, normal 6° width and exceptions.",
+              "title": "U.S. National Geospatial-Intelligence Agency, Coordinate Systems",
+              "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000055",
+            "label": "Cartography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0027-c01",
+    "locator": "UTM introductory paragraph above Figure 1.17",
+    "page_id": "TECH-01-p0027",
+    "pdf_page": 27,
+    "printed_page": 15,
+    "quote": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+    "source_id": "TEC-V01",
+    "statement": "UTM divides longitude into 60 zones each 60° wide.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0027-c02",
+        "english_gloss": "The introduction calls UTM global while specifying limits of 84°N and 80°S.",
+        "evidence": [
+          {
+            "locator": "UTM and UPS",
+            "support": "Explains each system’s coverage.",
+            "title": "U.S. National Geospatial-Intelligence Agency, Coordinate Systems",
+            "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys"
+          }
+        ],
+        "finding": "UTM covers longitudes around the Earth within the specified latitude limits. The usual complementary grid in polar areas is UPS, as the following textbook page already explains.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "UTM introductory paragraph, geographical coverage",
+        "ocr_note": null,
+        "original_thai": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+        "page_id": "TECH-01-p0027",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 27,
+        "printed_page": 15,
+        "region_ids": [
+          "TECH-01-p0027-r004",
+          "TECH-01-p0027-r008"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0027/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ระบบ UTM ครอบคลุมทุกลองจิจูดระหว่างละติจูด 80° ใต้ ถึง 84° เหนือ สำหรับบริเวณขั้วโลกนอกช่วงดังกล่าวใช้ระบบ UPS",
+        "uncertainty": "High confidence in the conventional bounds. The phrase may have been intended to describe coverage across longitudes only.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "0e5f8ebc81367e3803ab3b6c8c305dba4bc06a4cb64d8fe5016c05d788d456ac",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "99ca4deaa4412db13ff1f8727d87cb069e7a6b2fcd01b286267e7a53b30159a1",
+        "record": {
+          "claim_id": "TECH-01-p0027-c02",
+          "page_id": "TECH-01-p0027",
+          "source_id": "TEC-V01",
+          "pdf_page": 27,
+          "printed_page": 15,
+          "locator": "UTM introductory paragraph, geographical coverage",
+          "region_ids": [
+            "TECH-01-p0027-r004",
+            "TECH-01-p0027-r008"
+          ],
+          "scan_path": "batch/300dpi/TECH-01-p0027/scan.png",
+          "previous_staged_quote": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+          "scan_excerpt": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+          "quote_update_required": false,
+          "original_thai": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with an omitted span; both parts are checked exactly and the audit quote's ellipsis is kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "UTM and UPS",
+              "support": "Explains each system’s coverage.",
+              "title": "U.S. National Geospatial-Intelligence Agency, Coordinate Systems",
+              "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000055",
+            "label": "Cartography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0027-c02",
+    "locator": "UTM introductory paragraph, geographical coverage",
+    "page_id": "TECH-01-p0027",
+    "pdf_page": 27,
+    "printed_page": 15,
+    "quote": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+    "source_id": "TEC-V01",
+    "statement": "The introduction calls UTM global while specifying limits of 84°N and 80°S.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0084-c01",
+        "english_gloss": "Topographic lidar is described as using laser wavelengths shorter than the visible and near infrared.",
+        "evidence": [
+          {
+            "locator": "Topographic and bathymetric lidar discussion",
+            "support": "Gives typical 1064 nm near-infrared and 532 nm green wavelengths.",
+            "title": "USGS, Eyes on Earth: Geospatial Information Response Team",
+            "url": "https://www.usgs.gov/media/audio/eyes-earth-episode-110-geospatial-information-response-team"
+          }
+        ],
+        "finding": "Terrain-mapping lidar commonly uses near-infrared light near 1,064 nm, longer than visible wavelengths. Green wavelengths near 532 nm are common for bathymetric lidar. Lidar has multiple applications and wavelengths.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "LiDAR box, topographic survey wavelength",
+        "ocr_note": null,
+        "original_thai": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+        "page_id": "TECH-01-p0084",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 84,
+        "printed_page": 72,
+        "region_ids": [
+          "TECH-01-p0084-r005"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0084/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ไลดาร์สำหรับสำรวจภูมิประเทศมักใช้แสงเลเซอร์อินฟราเรดใกล้ เช่น 1,064 นาโนเมตร ส่วนไลดาร์สำหรับวัดความลึกของน้ำมักใช้แสงสีเขียว เช่น 532 นาโนเมตร",
+        "uncertainty": "High confidence for the usual wavelength examples. Specific instruments can use other wavelengths.",
+        "verdict": "correct"
+      },
+      "record_sha256": "8694d641e59ba3c09cebbcc647609377dd6db53501c29b340f630d389d823d6a",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ea995421dbd6715921c06abd21d68e2ca5c426d25e8a1a833260e24e6011d072",
+        "record": {
+          "claim_id": "TECH-01-p0084-c01",
+          "page_id": "TECH-01-p0084",
+          "source_id": "TEC-V01",
+          "pdf_page": 84,
+          "printed_page": 72,
+          "locator": "LiDAR box, topographic survey wavelength",
+          "region_ids": [
+            "TECH-01-p0084-r005"
+          ],
+          "scan_path": "batch/300dpi/TECH-01-p0084/scan.png",
+          "previous_staged_quote": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+          "scan_excerpt": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+          "quote_update_required": false,
+          "original_thai": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Topographic and bathymetric lidar discussion",
+              "support": "Gives typical 1064 nm near-infrared and 532 nm green wavelengths.",
+              "title": "USGS, Eyes on Earth: Geospatial Information Response Team",
+              "url": "https://www.usgs.gov/media/audio/eyes-earth-episode-110-geospatial-information-response-team"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0084-c01",
+    "locator": "LiDAR box, topographic survey wavelength",
+    "page_id": "TECH-01-p0084",
+    "pdf_page": 84,
+    "printed_page": 72,
+    "quote": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+    "source_id": "TEC-V01",
+    "statement": "Topographic lidar is described as using laser wavelengths shorter than the visible and near infrared.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0087-c01",
+        "english_gloss": "The Sun’s reflected energy peaks at 0.5 μm.",
+        "evidence": [
+          {
+            "locator": "Wien displacement law and solar irradiance",
+            "support": "Gives approximately 0.500 μm at photospheric temperature.",
+            "title": "Penn State, Fundamentals of Atmospheric Science",
+            "url": "https://courses.ems.psu.edu/meteo300/book/export/html/2"
+          },
+          {
+            "locator": "Solar spectrum plot",
+            "support": "Shows a maximum near 0.5 μm.",
+            "title": "NASA JPL AIRS science presentation",
+            "url": "https://airs.jpl.nasa.gov/system/presentations/files/169_Yurganov_AIRSreport2014oct2.pdf#page=2"
+          }
+        ],
+        "finding": "About 0.5 μm is a useful approximate peak of the Sun’s spectral emission per unit wavelength. In reflected-light remote sensing, surfaces and the atmosphere reflect incident solar radiation, with the resulting spectrum dependent on the target and conditions.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Table visible range row, energy peak statement",
+        "ocr_note": null,
+        "original_thai": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+        "page_id": "TECH-01-p0087",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 87,
+        "printed_page": 75,
+        "region_ids": [
+          "TECH-01-p0087-r022"
+        ],
+        "scan_path": "batch/300dpi/TECH-01-p0087/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "สเปกตรัมรังสีที่ดวงอาทิตย์แผ่ออกมามีค่าสูงสุดต่อหน่วยความยาวคลื่นที่ประมาณ 0.5 ไมโครเมตร ส่วนรังสีที่เซนเซอร์รับหลังสะท้อนขึ้นอยู่กับสมบัติของพื้นผิวและบรรยากาศ",
+        "uncertainty": "High confidence in the distinction and approximate peak. The detailed solar spectrum varies with spectral representation and conditions.",
+        "verdict": "correct"
+      },
+      "record_sha256": "ba8a2c7c839feb7fa793ff41ffcfbf4ad719a100fb8ef544bdb203cd550cd140",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9280bd60fd11714abd20a5c575f022779e5a9004691c473029ae04ff4c662699",
+        "record": {
+          "claim_id": "TECH-01-p0087-c01",
+          "page_id": "TECH-01-p0087",
+          "source_id": "TEC-V01",
+          "pdf_page": 87,
+          "printed_page": 75,
+          "locator": "Table visible range row, energy peak statement",
+          "region_ids": [
+            "TECH-01-p0087-r022"
+          ],
+          "scan_path": "batch/300dpi/TECH-01-p0087/scan.png",
+          "previous_staged_quote": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+          "scan_excerpt": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+          "quote_update_required": false,
+          "original_thai": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Wien displacement law and solar irradiance",
+              "support": "Gives approximately 0.500 μm at photospheric temperature.",
+              "title": "Penn State, Fundamentals of Atmospheric Science",
+              "url": "https://courses.ems.psu.edu/meteo300/book/export/html/2"
+            },
+            {
+              "locator": "Solar spectrum plot",
+              "support": "Shows a maximum near 0.5 μm.",
+              "title": "NASA JPL AIRS science presentation",
+              "url": "https://airs.jpl.nasa.gov/system/presentations/files/169_Yurganov_AIRSreport2014oct2.pdf#page=2"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0087-c01",
+    "locator": "Table visible range row, energy peak statement",
+    "page_id": "TECH-01-p0087",
+    "pdf_page": 87,
+    "printed_page": 75,
+    "quote": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+    "source_id": "TEC-V01",
+    "statement": "The Sun’s reflected energy peaks at 0.5 μm.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0095-c01",
+        "english_gloss": "Landsat Thematic Mapper thermal band 6 is printed as 100.40–12.05 µm.",
+        "evidence": [
+          {
+            "locator": "Landsat 4–5 TM table",
+            "support": "Gives both correct endpoints.",
+            "title": "USGS, Landsat band designations",
+            "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites"
+          },
+          {
+            "locator": "TM band ranges",
+            "support": "Original technical specification confirms 10.40–12.50 µm.",
+            "title": "Landsat 5 to Ground Station Interface Control Document",
+            "url": "https://landsat.usgs.gov/sites/default/files/documents/LS-ICD-43_L5_to_Ground_Station_ICD.pdf#page=31"
+          }
+        ],
+        "finding": "USGS and the original Landsat 5 instrument interface specification give 10.40 to 12.50 µm for TM band 6. The printed opening and closing values are both wrong.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Table 3.3, Landsat TM spectral band 6, lower-left column",
+        "ocr_note": null,
+        "original_thai": "ระบบ TM 7 แบนด์ … 6) 100.40–12.05",
+        "page_id": "TECH-01-p0095",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 95,
+        "printed_page": 83,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-01-p0095/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "แบนด์ 6 ของเซนเซอร์ Landsat TM เป็นแบนด์อินฟราเรดความร้อน ช่วง 10.40–12.50 ไมโครเมตร",
+        "uncertainty": "High confidence. This correction concerns Landsat 4–5 TM and does not alter other sensor rows.",
+        "verdict": "correct"
+      },
+      "record_sha256": "dfa0288dc278fedf732244a3cac54e26b945ffef4192c64d4bf0385c293f0dba",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "3a94cf56d33aa5f924336dbc87c71bc68af09e1da4e9814597eb22a292173020",
+        "record": {
+          "claim_id": "TECH-01-p0095-c01",
+          "page_id": "TECH-01-p0095",
+          "source_id": "TEC-V01",
+          "pdf_page": 95,
+          "printed_page": 83,
+          "locator": "Table 3.3, Landsat TM spectral band 6, lower-left column",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0095/scan.png",
+          "previous_staged_quote": "ระบบ TM 7 แบนด์ … 6) 100.40–12.05",
+          "scan_excerpt": "ระบบ TM 7 แบนด์ … 6) 100.40-12.05",
+          "quote_update_required": true,
+          "original_thai": "ระบบ TM 7 แบนด์ … 6) 100.40–12.05",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Table 3.3 cells. The scan prints '100.40-12.05' with a hyphen (read at 2.5x); the audit quote has an en dash. The heading is printed with a trailing colon ('แบนด์:').",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Landsat 4–5 TM table",
+              "support": "Gives both correct endpoints.",
+              "title": "USGS, Landsat band designations",
+              "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites"
+            },
+            {
+              "locator": "TM band ranges",
+              "support": "Original technical specification confirms 10.40–12.50 µm.",
+              "title": "Landsat 5 to Ground Station Interface Control Document",
+              "url": "https://landsat.usgs.gov/sites/default/files/documents/LS-ICD-43_L5_to_Ground_Station_ICD.pdf#page=31"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0095-c01",
+    "locator": "Table 3.3, Landsat TM spectral band 6, lower-left column",
+    "page_id": "TECH-01-p0095",
+    "pdf_page": 95,
+    "printed_page": 83,
+    "quote": "ระบบ TM 7 แบนด์ … 6) 100.40-12.05",
+    "source_id": "TEC-V01",
+    "statement": "Landsat Thematic Mapper thermal band 6 is printed as 100.40–12.05 µm.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0096-c01",
+        "english_gloss": "Landsat repeats over the same ground path every 16 days.",
+        "evidence": [
+          {
+            "locator": "Landsats 8 and 9 repeat and offset",
+            "support": "Confirms 16 days per satellite and the eight-day offset.",
+            "title": "USGS, Landsat acquisition schedules",
+            "url": "https://www.usgs.gov/faqs/what-are-acquisition-schedules-landsat-satellites"
+          }
+        ],
+        "finding": "Landsat 8 and Landsat 9 each repeat their ground track every 16 days. Their orbit schedules are offset by eight days, so the pair offers an eight-day nominal repeat at a given path. A usable cloud-free acquisition is a separate matter.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Table 3.3 continuation, Landsat column, repeat cycle",
+        "ocr_note": null,
+        "original_thai": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+        "page_id": "TECH-01-p0096",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 96,
+        "printed_page": 84,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-01-p0096/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "Landsat 8 และ Landsat 9 แต่ละดวงมีรอบซ้ำ 16 วัน เมื่อใช้ข้อมูลทั้งสองดวงร่วมกันจะมีรอบซ้ำตามกำหนดประมาณ 8 วัน",
+        "uncertainty": "High confidence for Landsat 8 and 9. The original table groups multiple Landsat generations and was not checked here for every historical mission.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "a1fa725ad69a2ebf830874a54700cd970cc47a337a7bd495fba6376fc1c4257f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9d6e52baf58fb86d462792ee44a7ba7511f3bdcb5429aa88afb6625f04e5cbdc",
+        "record": {
+          "claim_id": "TECH-01-p0096-c01",
+          "page_id": "TECH-01-p0096",
+          "source_id": "TEC-V01",
+          "pdf_page": 96,
+          "printed_page": 84,
+          "locator": "Table 3.3 continuation, Landsat column, repeat cycle",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0096/scan.png",
+          "previous_staged_quote": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+          "scan_excerpt": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+          "quote_update_required": false,
+          "original_thai": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 3.3 cells; each part is checked exactly and the ellipsis marks the cell boundary.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Landsats 8 and 9 repeat and offset",
+              "support": "Confirms 16 days per satellite and the eight-day offset.",
+              "title": "USGS, Landsat acquisition schedules",
+              "url": "https://www.usgs.gov/faqs/what-are-acquisition-schedules-landsat-satellites"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0096-c01",
+    "locator": "Table 3.3 continuation, Landsat column, repeat cycle",
+    "page_id": "TECH-01-p0096",
+    "pdf_page": 96,
+    "printed_page": 84,
+    "quote": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+    "source_id": "TEC-V01",
+    "statement": "Landsat repeats over the same ground path every 16 days.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0096-c02",
+        "english_gloss": "Landsat scene coverage is listed as 185 km by 185 km.",
+        "evidence": [
+          {
+            "locator": "Orbital facts",
+            "support": "Reports 185 km swath width.",
+            "title": "USGS, Landsat 8",
+            "url": "https://www.usgs.gov/landsat-missions/landsat-8"
+          },
+          {
+            "locator": "Landsat 8–9 scene dimensions",
+            "support": "Gives approximately 170 × 183 km.",
+            "title": "USGS, Landsat band designations",
+            "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites"
+          }
+        ],
+        "finding": "USGS gives a nominal swath width of 185 km. Its band reference lists the Landsat 7 and Landsat 8–9 scene extent as approximately 170 km north–south by 183 km east–west. Swath width and nominal scene dimensions should be distinguished.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Table 3.3 continuation, Landsat column, scene coverage",
+        "ocr_note": null,
+        "original_thai": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+        "page_id": "TECH-01-p0096",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 96,
+        "printed_page": 84,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-01-p0096/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "สำหรับ Landsat 8–9 แนวสแกนกว้างประมาณ 185 กม. ส่วนขนาดฉากโดยประมาณคือ 170 กม. ในแนวเหนือ–ใต้ และ 183 กม. ในแนวตะวันออก–ตะวันตก",
+        "uncertainty": "High confidence in the USGS reference figures. Actual footprint and product geometry depend on acquisition and processing.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "3efcf14041a7eb15e08b29ad62f7b16e5782642b1a6582a519e02da4c194e939",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9d6e52baf58fb86d462792ee44a7ba7511f3bdcb5429aa88afb6625f04e5cbdc",
+        "record": {
+          "claim_id": "TECH-01-p0096-c02",
+          "page_id": "TECH-01-p0096",
+          "source_id": "TEC-V01",
+          "pdf_page": 96,
+          "printed_page": 84,
+          "locator": "Table 3.3 continuation, Landsat column, scene coverage",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0096/scan.png",
+          "previous_staged_quote": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+          "scan_excerpt": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+          "quote_update_required": false,
+          "original_thai": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 3.3 cells. The multiplication sign was read at 3x and matches the OCR; the glyph could also be a Latin x.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Orbital facts",
+              "support": "Reports 185 km swath width.",
+              "title": "USGS, Landsat 8",
+              "url": "https://www.usgs.gov/landsat-missions/landsat-8"
+            },
+            {
+              "locator": "Landsat 8–9 scene dimensions",
+              "support": "Gives approximately 170 × 183 km.",
+              "title": "USGS, Landsat band designations",
+              "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0096-c02",
+    "locator": "Table 3.3 continuation, Landsat column, scene coverage",
+    "page_id": "TECH-01-p0096",
+    "pdf_page": 96,
+    "printed_page": 84,
+    "quote": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+    "source_id": "TEC-V01",
+    "statement": "Landsat scene coverage is listed as 185 km by 185 km.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0097-c02",
+        "english_gloss": "MODIS resolution is stated as 500 m for bands 3–4, omitting bands 5–7.",
+        "evidence": [
+          {
+            "locator": "Spatial Resolution",
+            "support": "Lists all three resolution classes and their band ranges.",
+            "title": "NASA Goddard, MODIS instrument specifications",
+            "url": "https://modis.gsfc.nasa.gov/about/specifications.php"
+          }
+        ],
+        "finding": "NASA’s instrument specification lists bands 3–7 at 500 m nominal nadir resolution. The 250 m and 1 km band ranges printed on either side are consistent with NASA.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Table 3.4, MODIS column, last row for pixel size",
+        "ocr_note": null,
+        "original_thai": "500 เมตร (แบนด์ 3–4)",
+        "page_id": "TECH-01-p0097",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 97,
+        "printed_page": 85,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-01-p0097/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ความละเอียดเชิงพื้นที่ของ MODIS ที่แนวดิ่งใต้ดาวเทียม ได้แก่ 250 ม. สำหรับแบนด์ 1–2, 500 ม. สำหรับแบนด์ 3–7 และ 1 กม. สำหรับแบนด์ 8–36",
+        "uncertainty": "High confidence for the nominal native resolutions. Individual products can have different grid resolutions.",
+        "verdict": "correct"
+      },
+      "record_sha256": "bb61833196bd54b0ad720e8d3dd64b6184fb97d2df4b3377d6be79ae174cb371",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "65cff146b0a23339ace818cb9ae464e5052b9cd35a4d86bad086ba2f627f67aa",
+        "record": {
+          "claim_id": "TECH-01-p0097-c02",
+          "page_id": "TECH-01-p0097",
+          "source_id": "TEC-V01",
+          "pdf_page": 97,
+          "printed_page": 85,
+          "locator": "Table 3.4, MODIS column, last row for pixel size",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0097/scan.png",
+          "previous_staged_quote": "500 เมตร (แบนด์ 3–4)",
+          "scan_excerpt": "500 เมตร (แบนด์ 3-4)",
+          "quote_update_required": true,
+          "original_thai": "500 เมตร (แบนด์ 3–4)",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Table 3.4, MODIS column. The scan prints '3-4' with a hyphen, as in the other band ranges of the table; the audit quote has an en dash. This is the middle line of the pixel-size cell (followed by '1 กม. (แบนด์ 8-36)'), not the last.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Spatial Resolution",
+              "support": "Lists all three resolution classes and their band ranges.",
+              "title": "NASA Goddard, MODIS instrument specifications",
+              "url": "https://modis.gsfc.nasa.gov/about/specifications.php"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0097-c02",
+    "locator": "Table 3.4, MODIS column, last row for pixel size",
+    "page_id": "TECH-01-p0097",
+    "pdf_page": 97,
+    "printed_page": 85,
+    "quote": "500 เมตร (แบนด์ 3-4)",
+    "source_id": "TEC-V01",
+    "statement": "MODIS resolution is stated as 500 m for bands 3–4, omitting bands 5–7.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-01-p0097-c03",
+        "english_gloss": "The table gives a square MODIS coverage dimension of 2,330 × 2,330 km.",
+        "evidence": [
+          {
+            "locator": "Swath Dimensions",
+            "support": "Gives 2,330 km cross-track and 10 km along-track at nadir.",
+            "title": "NASA Goddard, MODIS instrument specifications",
+            "url": "https://modis.gsfc.nasa.gov/about/specifications.php"
+          }
+        ],
+        "finding": "NASA specifies 2,330 km across track and 10 km along track at nadir per scan. Packaged data can span multiple scans, but the table does not specify a product or segment definition for the square.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Table 3.4, MODIS column, area covered row",
+        "ocr_note": null,
+        "original_thai": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+        "page_id": "TECH-01-p0097",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 1.pdf",
+        "pdf_page": 97,
+        "printed_page": 85,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/TECH-01-p0097/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "หน้ากว้างการสแกนของ MODIS ประมาณ 2,330 กม. ตามแนวขวางวงโคจร ส่วนระยะตามแนววงโคจรต่อการสแกนประมาณ 10 กม. ที่แนวดิ่งใต้ดาวเทียม",
+        "uncertainty": "High confidence in instrument dimensions. The source of the textbook’s along-track dimension was not established.",
+        "verdict": "correct"
+      },
+      "record_sha256": "278508222d04e1f100508cbd3ebb93db0fac390bda64c7c8c4dac8709f6aacf5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "30465cc655c3b6a33df1cd29ff8894c0ba39b237398915562bbdb8ec6ac7f74d",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "65cff146b0a23339ace818cb9ae464e5052b9cd35a4d86bad086ba2f627f67aa",
+        "record": {
+          "claim_id": "TECH-01-p0097-c03",
+          "page_id": "TECH-01-p0097",
+          "source_id": "TEC-V01",
+          "pdf_page": 97,
+          "printed_page": 85,
+          "locator": "Table 3.4, MODIS column, area covered row",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-01-p0097/scan.png",
+          "previous_staged_quote": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+          "scan_excerpt": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+          "quote_update_required": false,
+          "original_thai": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 3.4 cells; each part is checked exactly and the ellipsis marks the cell boundary.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Swath Dimensions",
+              "support": "Gives 2,330 km cross-track and 10 km along-track at nadir.",
+              "title": "NASA Goddard, MODIS instrument specifications",
+              "url": "https://modis.gsfc.nasa.gov/about/specifications.php"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-01-p0097-c03",
+    "locator": "Table 3.4, MODIS column, area covered row",
+    "page_id": "TECH-01-p0097",
+    "pdf_page": 97,
+    "printed_page": 85,
+    "quote": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+    "source_id": "TEC-V01",
+    "statement": "The table gives a square MODIS coverage dimension of 2,330 × 2,330 km.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0004-c01",
+        "english_gloss": "Unsupervised image classification is described as computer random sampling and clustering.",
+        "evidence": [
+          {
+            "locator": "Classification Method",
+            "support": "Contrasts unsupervised assignment without training samples and supervised classification.",
+            "title": "Esri, Image Classification Wizard",
+            "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/image-analyst/the-image-classification-wizard.html"
+          }
+        ],
+        "finding": "The defining property is grouping without labeled training examples. Some implementations use random initialization or sampling, but that is not a condition of unsupervised classification.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Image-processing subsection, unsupervised classification definition",
+        "ocr_note": null,
+        "original_thai": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+        "page_id": "TECH-02-p0004",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 4,
+        "printed_page": 96,
+        "region_ids": [
+          "TECH-02-p0004-r008"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0004/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "การจำแนกแบบไม่กำกับดูแลจัดกลุ่มจุดภาพหรือวัตถุตามลักษณะของข้อมูลโดยไม่ใช้ตัวอย่างฝึกที่กำกับประเภทไว้ล่วงหน้า บางอัลกอริทึมอาจใช้การสุ่มในบางขั้นตอน",
+        "uncertainty": "High confidence. Specific algorithms can differ in initialization, sampling and clustering rule.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "55f1b9161c062d15771e50bc69d931f1b9a3b103552d5798f7408698ad841ba6",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "4cab38f6295f626c0d393fb6d656cfcabfeae75e7f6e17709e71cf68fa412875",
+        "record": {
+          "claim_id": "TECH-02-p0004-c01",
+          "page_id": "TECH-02-p0004",
+          "source_id": "TEC-V02",
+          "pdf_page": 4,
+          "printed_page": 96,
+          "locator": "Image-processing subsection, unsupervised classification definition",
+          "region_ids": [
+            "TECH-02-p0004-r008"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0004/scan.png",
+          "previous_staged_quote": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+          "scan_excerpt": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+          "quote_update_required": false,
+          "original_thai": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Classification Method",
+              "support": "Contrasts unsupervised assignment without training samples and supervised classification.",
+              "title": "Esri, Image Classification Wizard",
+              "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/image-analyst/the-image-classification-wizard.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000057",
+            "label": "Remote sensing"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0004-c01",
+    "locator": "Image-processing subsection, unsupervised classification definition",
+    "page_id": "TECH-02-p0004",
+    "pdf_page": 4,
+    "printed_page": 96,
+    "quote": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+    "source_id": "TEC-V02",
+    "statement": "Unsupervised image classification is described as computer random sampling and clustering.",
+    "subject": {
+      "id": "G000057",
+      "label": "Remote sensing"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0017-c01",
+        "english_gloss": "Each raster pixel can store only one value.",
+        "evidence": [
+          {
+            "locator": "Single-band and multiband data",
+            "support": "Describes DEM pixels and imagery with multiple bands.",
+            "title": "Esri ArcGIS Pro, Raster bands",
+            "url": "https://doc.esri.com/en/arcgis-pro/latest/help/data/imagery/raster-bands-pro-.html"
+          }
+        ],
+        "finding": "A cell has a value per band. A single-band elevation raster has one value per location, while a multispectral image may have multiple values at the same location, one from each band.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 3.1.2, description of raster cells",
+        "ocr_note": null,
+        "original_thai": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+        "page_id": "TECH-02-p0017",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 17,
+        "printed_page": 109,
+        "region_ids": [
+          "TECH-02-p0017-r057"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0017/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "แต่ละเซลล์เก็บหนึ่งค่าต่อแบนด์ ในแรสเตอร์หลายแบนด์ ตำแหน่งเดียวกันจึงมีหลายค่าได้",
+        "uncertainty": "High confidence for single-band and multiband rasters. The excerpt presents the one-value rule without specifying bands.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "b0a7cd3b58a3029c693c7161277af988dd2e5c87d247b6cc6ca5f53c1429eb16",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "b2bbda6527ce2f6952c2ef4070fc378897a150d4039f27428e5fc8a66fb5b2b6",
+        "record": {
+          "claim_id": "TECH-02-p0017-c01",
+          "page_id": "TECH-02-p0017",
+          "source_id": "TEC-V02",
+          "pdf_page": 17,
+          "printed_page": 109,
+          "locator": "Section 3.1.2, description of raster cells",
+          "region_ids": [
+            "TECH-02-p0017-r057"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0017/scan.png",
+          "previous_staged_quote": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+          "scan_excerpt": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+          "quote_update_required": false,
+          "original_thai": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Single-band and multiband data",
+              "support": "Describes DEM pixels and imagery with multiple bands.",
+              "title": "Esri ArcGIS Pro, Raster bands",
+              "url": "https://doc.esri.com/en/arcgis-pro/latest/help/data/imagery/raster-bands-pro-.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000056",
+            "label": "GIS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0017-c01",
+    "locator": "Section 3.1.2, description of raster cells",
+    "page_id": "TECH-02-p0017",
+    "pdf_page": 17,
+    "printed_page": 109,
+    "quote": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+    "source_id": "TEC-V02",
+    "statement": "Each raster pixel can store only one value.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0025-c01",
+        "english_gloss": "One GIS layer can store only one characteristic.",
+        "evidence": [
+          {
+            "locator": "Attribute tables and properties",
+            "support": "Shows that feature layers can have multiple attribute fields.",
+            "title": "Esri, Feature layers",
+            "url": "https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/feature-layers.html"
+          }
+        ],
+        "finding": "A vector feature layer commonly represents a theme and a geometry type. Its features can have multiple attributes, and those fields can be used together in symbology. The school example that follows already refers to additional descriptive data.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 6, first paragraph defining an analysis layer",
+        "ocr_note": null,
+        "original_thai": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+        "page_id": "TECH-02-p0025",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 25,
+        "printed_page": 117,
+        "region_ids": [
+          "TECH-02-p0025-r003"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0025/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "ชั้นข้อมูลเวกเตอร์มักแสดงข้อมูลเรื่องเดียวกันและใช้เรขาคณิตชนิดเดียวกัน แต่แต่ละระเบียนมีข้อมูลอรรถาธิบายได้หลายช่อง เช่น ชื่อโรงเรียน จำนวนนักเรียน และจำนวนครู",
+        "uncertainty": "High confidence about vector feature layers. The point is the ambiguity of the one-characteristic wording in this vector-data context.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "5cc0f850659322da11b4984dc7db7a3ad75690f65bfca1bfbc9eca81eb714b50",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "4b8face00fac9aff2e3f70bbe7412482c9606f662ccc354884d01722b4e96351",
+        "record": {
+          "claim_id": "TECH-02-p0025-c01",
+          "page_id": "TECH-02-p0025",
+          "source_id": "TEC-V02",
+          "pdf_page": 25,
+          "printed_page": 117,
+          "locator": "Section 6, first paragraph defining an analysis layer",
+          "region_ids": [
+            "TECH-02-p0025-r003"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0025/scan.png",
+          "previous_staged_quote": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+          "scan_excerpt": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+          "quote_update_required": false,
+          "original_thai": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Attribute tables and properties",
+              "support": "Shows that feature layers can have multiple attribute fields.",
+              "title": "Esri, Feature layers",
+              "url": "https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/feature-layers.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000056",
+            "label": "GIS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0025-c01",
+    "locator": "Section 6, first paragraph defining an analysis layer",
+    "page_id": "TECH-02-p0025",
+    "pdf_page": 25,
+    "printed_page": 117,
+    "quote": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+    "source_id": "TEC-V02",
+    "statement": "One GIS layer can store only one characteristic.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0032-c01",
+        "english_gloss": "Readers can practise online at the ArcGIS Explorer address.",
+        "evidence": [
+          {
+            "locator": "ArcGIS Explorer Online retired",
+            "support": "Confirms retirement and redirection of associated items.",
+            "title": "Esri, December 2013 ArcGIS Online release",
+            "url": "https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/whats-new-in-arcgis-online-december-2013"
+          },
+          {
+            "locator": "ArcGIS Online",
+            "support": "Identifies Map Viewer as the current interface.",
+            "title": "Esri, View maps",
+            "url": "https://doc.esri.com/en/arcgis-online/latest/get-started/view-maps-mv.html"
+          }
+        ],
+        "finding": "Esri retired ArcGIS Explorer Online. Its documentation now directs users to ArcGIS Online Map Viewer. The Windows-style screenshot should be retained only as historical context or replaced when updating exercises.",
+        "issue_types": [
+          "outdated_terminology",
+          "outdated_software"
+        ],
+        "locator": "Instructions above ArcGIS Explorer screenshot",
+        "ocr_note": null,
+        "original_thai": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเว็บไซต์นี้ http://www.arcgis.com/explorer/",
+        "page_id": "TECH-02-p0032",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 32,
+        "printed_page": 124,
+        "region_ids": [
+          "TECH-02-p0032-r002",
+          "TECH-02-p0032-r006"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0032/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "สำหรับแบบฝึกหัดแผนที่ออนไลน์ ให้ใช้ Map Viewer ใน ArcGIS Online และเลือกแบบฝึกหัดตามเอกสารปัจจุบันของ Esri",
+        "uncertainty": "High confidence in the product retirement and current documentation. Account access and individual exercise compatibility were outside this check.",
+        "verdict": "update"
+      },
+      "record_sha256": "c2ec62282e864f1e20d3c644cd43251f10c0635680dad46905f9d4d2116fdc45",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "d1314c6e32b76d96fa10f320c91fbcb45af5b7842d21a9af055e8cc73708e755",
+        "record": {
+          "claim_id": "TECH-02-p0032-c01",
+          "page_id": "TECH-02-p0032",
+          "source_id": "TEC-V02",
+          "pdf_page": 32,
+          "printed_page": 124,
+          "locator": "Instructions above ArcGIS Explorer screenshot",
+          "region_ids": [
+            "TECH-02-p0032-r002",
+            "TECH-02-p0032-r006"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0032/scan.png",
+          "previous_staged_quote": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเว็บไซต์นี้ http://www.arcgis.com/explorer/",
+          "scan_excerpt": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเวบไซต์นี้ http://www.arcgis.com/explorer/",
+          "quote_update_required": true,
+          "original_thai": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเว็บไซต์นี้ http://www.arcgis.com/explorer/",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints 'เวบไซต์' without mai taikhu (read at 2.5x); the audit quote has 'เว็บไซต์'.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "ArcGIS Explorer Online retired",
+              "support": "Confirms retirement and redirection of associated items.",
+              "title": "Esri, December 2013 ArcGIS Online release",
+              "url": "https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/whats-new-in-arcgis-online-december-2013"
+            },
+            {
+              "locator": "ArcGIS Online",
+              "support": "Identifies Map Viewer as the current interface.",
+              "title": "Esri, View maps",
+              "url": "https://doc.esri.com/en/arcgis-online/latest/get-started/view-maps-mv.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000056",
+            "label": "GIS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0032-c01",
+    "locator": "Instructions above ArcGIS Explorer screenshot",
+    "page_id": "TECH-02-p0032",
+    "pdf_page": 32,
+    "printed_page": 124,
+    "quote": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเวบไซต์นี้ http://www.arcgis.com/explorer/",
+    "source_id": "TEC-V02",
+    "statement": "Readers can practise online at the ArcGIS Explorer address.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0036-c01",
+        "english_gloss": "Full GPS operation uses exactly 28 satellites, 24 active and four spares.",
+        "evidence": [
+          {
+            "locator": "Baseline and expanded constellation",
+            "support": "Describes constellation expansion beyond the nominal 24.",
+            "title": "GPS.gov, Space Segment",
+            "url": "https://archive.gps.gov/systems/gps/space/"
+          },
+          {
+            "locator": "GPS Constellation Status",
+            "support": "Provides 38 satellites with 31 set healthy.",
+            "title": "GPS public interface control working group briefing, June 2025",
+            "url": "https://www.gps.gov/sites/default/files/2025-08/2025%20Public%20ICWG%20Post%20Presentation_Approved_20250625.pdf#page=13"
+          }
+        ],
+        "finding": "The nominal baseline is 24 constellation slots. The number of healthy operational satellites varies and is generally higher. The US government’s June 2025 public briefing reported 31 healthy satellites out of 38 in orbit.",
+        "issue_types": [
+          "outdated_figure",
+          "oversimplification"
+        ],
+        "locator": "Section 2.1, GPS space segment constellation size",
+        "ocr_note": null,
+        "original_thai": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+        "page_id": "TECH-02-p0036",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 36,
+        "printed_page": 128,
+        "region_ids": [
+          "TECH-02-p0036-r007"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0036/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "โครงแบบพื้นฐานของกลุ่มดาวเทียม GPS มี 24 ตำแหน่งวงโคจร จำนวนดาวเทียมพร้อมใช้งานจริงเปลี่ยนแปลงได้ เช่น ในรายงานเดือนมิถุนายน ค.ศ. 2025 มีดาวเทียมที่ระบุว่าพร้อมใช้งาน 31 ดวง",
+        "uncertainty": "High confidence in the baseline and dated briefing. Operational count is date-dependent. The historical counts represented by the textbook were not established.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "51bc431b394d3d2ee1654187e72b9a8af36d7d361de67bf09f7b001839104ed9",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "59aae632a00a68fafdda67b18861d76d8a3a88acaddf22127df15ee85337918b",
+        "record": {
+          "claim_id": "TECH-02-p0036-c01",
+          "page_id": "TECH-02-p0036",
+          "source_id": "TEC-V02",
+          "pdf_page": 36,
+          "printed_page": 128,
+          "locator": "Section 2.1, GPS space segment constellation size",
+          "region_ids": [
+            "TECH-02-p0036-r007"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0036/scan.png",
+          "previous_staged_quote": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+          "scan_excerpt": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+          "quote_update_required": false,
+          "original_thai": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Baseline and expanded constellation",
+              "support": "Describes constellation expansion beyond the nominal 24.",
+              "title": "GPS.gov, Space Segment",
+              "url": "https://archive.gps.gov/systems/gps/space/"
+            },
+            {
+              "locator": "GPS Constellation Status",
+              "support": "Provides 38 satellites with 31 set healthy.",
+              "title": "GPS public interface control working group briefing, June 2025",
+              "url": "https://www.gps.gov/sites/default/files/2025-08/2025%20Public%20ICWG%20Post%20Presentation_Approved_20250625.pdf#page=13"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000058",
+            "label": "GNSS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0036-c01",
+    "locator": "Section 2.1, GPS space segment constellation size",
+    "page_id": "TECH-02-p0036",
+    "pdf_page": 36,
+    "printed_page": 128,
+    "quote": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+    "source_id": "TEC-V02",
+    "statement": "Full GPS operation uses exactly 28 satellites, 24 active and four spares.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0036-c03",
+        "english_gloss": "The GPS Master Control Station in Colorado is run by the U.S. Air Force.",
+        "evidence": [
+          {
+            "locator": "GPS operators and control segment",
+            "support": "Identifies the responsible squadron and Colorado location.",
+            "title": "U.S. Space Force Combat Forces Command, Global Positioning System",
+            "url": "https://www.ussf-cfc.spaceforce.mil/About-Us/Fact-Sheets/Display/Article/2381726/global-positioning-system"
+          }
+        ],
+        "finding": "The main station remains at Schriever in Colorado. The U.S. Space Force identifies its 2d Navigational Warfare Squadron under Mission Delta 31 as the operator and controller.",
+        "issue_types": [
+          "outdated_terminology"
+        ],
+        "locator": "Section 2.2, GPS control segment operator",
+        "ocr_note": null,
+        "original_thai": "อยู่ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+        "page_id": "TECH-02-p0036",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 36,
+        "printed_page": 128,
+        "region_ids": [
+          "TECH-02-p0036-r016"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0036/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "สถานีควบคุมหลักอยู่ที่ฐานทัพอวกาศชรีเวอร์ รัฐโคโลราโด ปัจจุบันระบบปฏิบัติการและควบคุมโดยหน่วย 2d Navigational Warfare Squadron ของกองทัพอวกาศสหรัฐฯ",
+        "uncertainty": "High confidence for the operator currently identified in the Space Force fact sheet. Organizational names may change.",
+        "verdict": "update"
+      },
+      "record_sha256": "446d46f1193700d8954addf937e060d86438c18d46ef7d85c535fc31f3b4aee7",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "59aae632a00a68fafdda67b18861d76d8a3a88acaddf22127df15ee85337918b",
+        "record": {
+          "claim_id": "TECH-02-p0036-c03",
+          "page_id": "TECH-02-p0036",
+          "source_id": "TEC-V02",
+          "pdf_page": 36,
+          "printed_page": 128,
+          "locator": "Section 2.2, GPS control segment operator",
+          "region_ids": [
+            "TECH-02-p0036-r016"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0036/scan.png",
+          "previous_staged_quote": "อยู่ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+          "scan_excerpt": "ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+          "quote_update_required": true,
+          "original_thai": "อยู่ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan does not print 'อยู่' at the start: the clause reads '... ภาคพื้นดินหลัก ภายใต้การควบคุมของ...'. The audit quote begins 'อยู่ภายใต้'.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "GPS operators and control segment",
+              "support": "Identifies the responsible squadron and Colorado location.",
+              "title": "U.S. Space Force Combat Forces Command, Global Positioning System",
+              "url": "https://www.ussf-cfc.spaceforce.mil/About-Us/Fact-Sheets/Display/Article/2381726/global-positioning-system"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000058",
+            "label": "GNSS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0036-c03",
+    "locator": "Section 2.2, GPS control segment operator",
+    "page_id": "TECH-02-p0036",
+    "pdf_page": 36,
+    "printed_page": 128,
+    "quote": "ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+    "source_id": "TEC-V02",
+    "statement": "The GPS Master Control Station in Colorado is run by the U.S. Air Force.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000054",
+          "score": 1.0
+        }
+      ],
+      "record": {
+        "claim_id": "TECH-02-p0039-c01",
+        "english_gloss": "Three signals are said to provide a 2D fix and four signals a 3D fix.",
+        "evidence": [
+          {
+            "locator": "Four-satellite example",
+            "support": "Illustrates deriving position using four distances.",
+            "title": "GPS.gov, Trilateration",
+            "url": "https://www.gps.gov/trilateration"
+          },
+          {
+            "locator": "Pseudorange and clock definitions",
+            "support": "Explains why a receiver-clock-dependent pseudorange requires bias treatment.",
+            "title": "GPS Standard Positioning Service Signal Specification",
+            "url": "https://www.gps.gov/sites/default/files/2025-07/1995-SPS-signal-specification.pdf#page=9"
+          }
+        ],
+        "finding": "A standalone unconstrained 3D fix normally solves four unknowns: three position coordinates and receiver clock bias. A three-satellite 2D fix can be possible with a known or assumed altitude or a comparable extra constraint. More than four usable signals are common in practice.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Range-finding analogy below Figure 5.5",
+        "ocr_note": null,
+        "original_thai": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+        "page_id": "TECH-02-p0039",
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 39,
+        "printed_page": 131,
+        "region_ids": [
+          "TECH-02-p0039-r031",
+          "TECH-02-p0039-r032",
+          "TECH-02-p0039-r033",
+          "TECH-02-p0039-r034"
+        ],
+        "scan_path": "batch/300dpi/TECH-02-p0039/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Geographical techniques",
+        "suggested_thai": "โดยทั่วไปต้องใช้สัญญาณจากดาวเทียมอย่างน้อย 4 ดวงเพื่อคำนวณพิกัดสามมิติและความคลาดของนาฬิกาเครื่องรับ การใช้ 3 ดวงเพื่อหาพิกัดสองมิติต้องมีเงื่อนไขเพิ่มเติม เช่น ทราบค่าความสูง",
+        "uncertainty": "High confidence for the conventional standalone solution. The textbook mentions clock mismatch later, but the quoted 2D rule omits the additional spatial constraint.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "489777626269376d4ce1cdc7cd070fd90f4b1135a721097a45c0eecc7b222032",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "fecce48eed64c3c3212d70ecf9d690597c864ccbfef5757c114ac92b02834ee7",
+        "record": {
+          "claim_id": "TECH-02-p0039-c01",
+          "page_id": "TECH-02-p0039",
+          "source_id": "TEC-V02",
+          "pdf_page": 39,
+          "printed_page": 131,
+          "locator": "Range-finding analogy below Figure 5.5",
+          "region_ids": [
+            "TECH-02-p0039-r031",
+            "TECH-02-p0039-r032",
+            "TECH-02-p0039-r033",
+            "TECH-02-p0039-r034"
+          ],
+          "scan_path": "batch/300dpi/TECH-02-p0039/scan.png",
+          "previous_staged_quote": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+          "scan_excerpt": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+          "quote_update_required": false,
+          "original_thai": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Prose with omitted spans; the scan is skewed, so lines were checked against OCR line boxes. Each part is checked exactly and the ellipses are kept.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Four-satellite example",
+              "support": "Illustrates deriving position using four distances.",
+              "title": "GPS.gov, Trilateration",
+              "url": "https://www.gps.gov/trilateration"
+            },
+            {
+              "locator": "Pseudorange and clock definitions",
+              "support": "Explains why a receiver-clock-dependent pseudorange requires bias treatment.",
+              "title": "GPS Standard Positioning Service Signal Specification",
+              "url": "https://www.gps.gov/sites/default/files/2025-07/1995-SPS-signal-specification.pdf#page=9"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000058",
+            "label": "GNSS"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "TECH-02-p0039-c01",
+    "locator": "Range-finding analogy below Figure 5.5",
+    "page_id": "TECH-02-p0039",
+    "pdf_page": 39,
+    "printed_page": 131,
+    "quote": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+    "source_id": "TEC-V02",
+    "statement": "Three signals are said to provide a 2D fix and four signals a 3D fix.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    }
+  }
+]

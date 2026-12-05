@@ -1,0 +1,326 @@
+{
+  "date": "2026-12-05",
+  "issue": 3,
+  "status": "ingested_snapshot_not_activated",
+  "scope": "167 claims with draft verdicts: 23 from batch 1 (supported) and 144 from batch 2 (groups 1-8)",
+  "step1_deterministic": {
+    "script": "08_Tools/factual-audit-claude-qc-compare.py",
+    "rules": [
+      "unicode_nfc",
+      "whitespace",
+      "case",
+      "dash_hyphen",
+      "quotation_marks",
+      "ellipsis_segments_in_order"
+    ],
+    "vs_audit_quote": {
+      "identical": 138,
+      "formatting_only": 22,
+      "needs_semantic_review": 7,
+      "no_reference": 0
+    },
+    "vs_original_thai": {
+      "identical": 117,
+      "formatting_only": 16,
+      "needs_semantic_review": 6,
+      "no_reference": 28
+    },
+    "formatting_only_equivalent": {
+      "HUM-03-p0004-c06": [
+        "whitespace"
+      ],
+      "PHYS-03-p0058-c01": [
+        "whitespace",
+        "audit_segments_in_order_scan_adds_context"
+      ],
+      "PHYS-03-p0107-c01": [
+        "ellipsis_segments_in_order"
+      ],
+      "TECH-01-p0050-c01": [
+        "whitespace",
+        "dash_hyphen",
+        "ellipsis_segments_in_order"
+      ],
+      "TECH-02-p0044-c01": [
+        "whitespace",
+        "ellipsis_segments_in_order"
+      ],
+      "HUM-01-p0052-c01": [
+        "ellipsis_segments_in_order"
+      ],
+      "HUM-02-p0025-c01": [
+        "whitespace",
+        "ellipsis_segments_in_order"
+      ],
+      "HUM-02-p0027-c01": [
+        "whitespace"
+      ],
+      "HUM-02-p0067-c01": [
+        "case"
+      ],
+      "HUM-02-p0101-c02": [
+        "dash_hyphen"
+      ],
+      "HUM-03-p0004-c04": [
+        "ellipsis_segments_in_order"
+      ],
+      "HUM-03-p0005-c02": [
+        "whitespace",
+        "ellipsis_segments_in_order"
+      ],
+      "HUM-03-p0008-c02": [
+        "ellipsis_segments_in_order"
+      ],
+      "HUM-03-p0037-c01": [
+        "quotation_marks"
+      ],
+      "HUM-03-p0041-c02": [
+        "ellipsis_segments_in_order"
+      ],
+      "PHYS-01-p0031-c01": [
+        "whitespace"
+      ],
+      "PHYS-01-p0044-c01": [
+        "whitespace"
+      ],
+      "PHYS-02-p0005-c01": [
+        "ellipsis_segments_in_order"
+      ],
+      "PHYS-02-p0017-c01": [
+        "whitespace"
+      ],
+      "PHYS-02-p0047-c01": [
+        "dash_hyphen"
+      ],
+      "TECH-01-p0095-c01": [
+        "dash_hyphen"
+      ],
+      "TECH-01-p0097-c02": [
+        "dash_hyphen"
+      ]
+    },
+    "needs_semantic_review": [
+      "HUM-03-p0012-c01",
+      "HUM-01-p0079-c02",
+      "HUM-02-p0025-c02",
+      "HUM-02-p0027-c02",
+      "TECH-02-p0032-c01",
+      "TECH-02-p0036-c03",
+      "TECH-02-p0077-c01"
+    ]
+  },
+  "step2_independent_reread": {
+    "method": "independent subagent re-read from scan images only (given scan path, locator and a region hint); deterministic containment check",
+    "reader": "fresh subagent context, given only the scan path, locator and a region hint; no earlier transcripts or audit files",
+    "claims": [
+      "HUM-03-p0012-c01",
+      "HUM-01-p0079-c02",
+      "HUM-02-p0025-c02",
+      "HUM-02-p0027-c02",
+      "TECH-02-p0032-c01",
+      "TECH-02-p0036-c03",
+      "TECH-02-p0077-c01",
+      "HUM-02-p0025-c01"
+    ],
+    "transcript_confirmed_exact": [
+      "HUM-01-p0079-c02",
+      "HUM-02-p0025-c02",
+      "HUM-02-p0027-c02",
+      "TECH-02-p0032-c01",
+      "TECH-02-p0036-c03",
+      "TECH-02-p0077-c01",
+      "HUM-02-p0025-c01"
+    ],
+    "audit_quote_misquotes_scan": [
+      "HUM-01-p0079-c02",
+      "HUM-02-p0025-c02",
+      "HUM-02-p0027-c02",
+      "TECH-02-p0032-c01",
+      "TECH-02-p0036-c03",
+      "TECH-02-p0077-c01"
+    ],
+    "disputed": {
+      "HUM-03-p0012-c01": "disputed after independent re-read: the batch-1 scan transcript, and so the claim quote, reads 'ยังคงครอง' and 'กรุงเดลี'. The independent re-read and my own check show the scan prints 'ยังครอง' and 'กรุงเดลลี'. It needs a corrected transcript, then a new claim hash and verdict."
+    }
+  },
+  "step3_qc_sample": {
+    "seed": 20261205,
+    "population": 159,
+    "method": "random.Random(seed).sample(sorted(undisputed ids), 10)",
+    "sampled_ids": [
+      "HUM-01-p0037-c01",
+      "PHYS-03-p0098-c01",
+      "HUM-01-p0043-c01",
+      "HUM-01-p0039-c01",
+      "PHYS-03-p0081-c01",
+      "PHYS-03-p0114-c01",
+      "TECH-02-p0048-c02",
+      "HUM-04-p0040-c01",
+      "HUM-03-p0004-c02",
+      "TECH-01-p0097-c03"
+    ],
+    "exact_match": [
+      "HUM-01-p0037-c01",
+      "PHYS-03-p0098-c01",
+      "HUM-01-p0043-c01",
+      "HUM-01-p0039-c01",
+      "PHYS-03-p0081-c01",
+      "PHYS-03-p0114-c01",
+      "TECH-02-p0048-c02",
+      "HUM-04-p0040-c01",
+      "HUM-03-p0004-c02"
+    ],
+    "non_meaningful": {
+      "TECH-01-p0097-c03": "the reader read the sign in '2,330×2,330' as the letter x; the transcript and OCR have ×. The glyph is ambiguous at scan resolution and was already noted in the group 7 transcript. No change in meaning."
+    },
+    "meaningful_errors": 0,
+    "expanded": false
+  },
+  "step4_quarantine": {
+    "file": "08_Tools/factual-audit-claude-qc-quarantine.json",
+    "count": 15,
+    "claims": {
+      "HUM-02-p0046-c01": {
+        "batch": "batch2-g1",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "HUM-02-p0046-c02": {
+        "batch": "batch2-g2",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "HUM-04-p0042-c01": {
+        "batch": "batch2-g3",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "HUM-04-p0055-c01": {
+        "batch": "batch2-g3",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "HUM-04-p0055-c02": {
+        "batch": "batch2-g3",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "HUM-04-p0055-c03": {
+        "batch": "batch2-g3",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "PHYS-01-p0018-c01": {
+        "batch": "batch2-g4",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "PHYS-03-p0039-c01": {
+        "batch": "batch2-g5",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "PHYS-03-p0063-c01": {
+        "batch": "batch2-g6",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "PHYS-03-p0063-c02": {
+        "batch": "batch2-g6",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "PHYS-03-p0065-c01": {
+        "batch": "batch2-g6",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "PHYS-03-p0080-c04": {
+        "batch": "batch2-g6",
+        "reason": "unmapped: concept mapping is null; left unresolved"
+      },
+      "HUM-03-p0012-c01": {
+        "batch": "batch1",
+        "reason": "disputed after independent re-read: the batch-1 scan transcript, and so the claim quote, reads 'ยังคงครอง' and 'กรุงเดลี'. The independent re-read and my own check show the scan prints 'ยังครอง' and 'กรุงเดลลี'. It needs a corrected transcript, then a new claim hash and verdict."
+      },
+      "HUM-04-p0041-c01": {
+        "batch": "batch1",
+        "reason": "no verdict: concept_review registry_gap"
+      },
+      "PHYS-03-p0013-c01": {
+        "batch": "batch1",
+        "reason": "no verdict: concept_review registry_gap"
+      }
+    },
+    "eligible": 166
+  },
+  "step5_ingestion": {
+    "command": "02_OCR/work/python/python.exe -B -X utf8 08_Tools/atlas_ingest.py --claims 08_Tools/factual-audit-claude-qc-eligible-claims.json --verifications 08_Tools/factual-audit-claude-qc-eligible-verifications.json --verdicts 08_Tools/factual-audit-claude-qc-eligible-verdicts.json --audit-coverage 08_Tools/factual-audit-cutover-2026-12-04/staged-outputs/tgeo-audit-coverage.json --screening 08_Tools/factual-audit-cutover-2026-12-04/triage-results.json --state 08_Tools/atlas-ingestion.sqlite --snapshot-dir 08_Tools/atlas-snapshots",
+    "prior_state": "none (08_Tools/atlas-ingestion.sqlite and 08_Tools/atlas-snapshots did not exist; nothing to back up)",
+    "dry_run": "exit 0; graph claims 22, scientific findings 144; review-queue claim rows 0",
+    "run1": "exit 0",
+    "run2": "exit 0; report byte-identical to run1 (sha256 ecbe5f4c...); same version id (idempotent)",
+    "snapshot_version": "v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+    "snapshot_path": "08_Tools/atlas-snapshots/v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+    "snapshot_check": {
+      "version": "v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+      "content_digest_matches": true,
+      "counts": {
+        "claims_from_audit": 22,
+        "scientific_findings_from_audit": 144,
+        "hash_chain_entries": 166,
+        "quarantined": 15,
+        "quarantined_present": 0
+      },
+      "core_audited_claims_carried": true,
+      "file_sha256": {
+        "assets.json": "3381bc73820c44da6e3b14ac7625085d801525f6a2a4ffc8c60cf0d181dbe176",
+        "categories.json": "29690bef242ed3e7abce3e21138894e16336505b39b8773f5af02a6e20226b5d",
+        "claims.json": "715a3f3dc1d3626abbeecc3791dcc9b6563dd906b4b12a7a01d5ed6aa5abf1c1",
+        "clusters.json": "831786b32c455aa6ae57f0b85d907cb9945903b680aef8f0f669eee15fcf1aab",
+        "concepts.json": "b93ffa2d90acb35905c439c82c20fcf947c8acabf9c285e47e3fa550295adc36",
+        "coverage.json": "a31cd3400522fb322f3765b76181a2cefcfda744a26b54cd59c163e757bcc53b",
+        "deferred_relationships.json": "70448ffb9cf06f6adf0e67146958754e5f50643c34a4a4f8e3720c6c6e2e5ed1",
+        "id_aliases.json": "105c319ae16d1a4f0e83b3a160140fafa42b2405c3b76171012be9d8570b0a85",
+        "layout.json": "f98cb826fb6198b4843c6f2fdaa798f8cb2e67584241bc1861de5e4ccc2b777f",
+        "memberships.json": "f6cf4811cc95c875276788887f74431cd7503ffdade21e8440bab5f947c176b9",
+        "navigation.json": "35f4c5e30c5987d08b8761aeef77a5207dae006a7c872f181388820bab9bfaa0",
+        "relationships.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "scientific_findings.json": "7aabb6bbed39c268ec5e7dbf4bf2f9aa044e69209b218765ec97087c20b4573c",
+        "sources.json": "db3356cc65923afc178da72336115a683c5e2c5b52547e2fa51314eb008ba960",
+        "spatial_memberships.json": "cc6ce5846f15bc60c6e57d91022274674c5a50d5427823bd1a1c66cac01f8061",
+        "vocabulary.json": "150823155a1b891cd311e4d785ba9177c528ccdbbe9014323adc3a75eaf14f8d",
+        "manifest.json": "1cb7a2b914aa219ceff71e163429c1e30900bb08f9cbe81dc153647331562b18"
+      },
+      "errors": []
+    }
+  },
+  "validation": {
+    "test_atlas_ingest.py": "Ran 15 tests, OK",
+    "validate_release(snapshot)": "OK (read-only)",
+    "verification/run_tests.py": "Ran 65 tests, FAILED (failures=1): test_no_new_warnings. Identical before ingestion.",
+    "verification/tgeo.py all --gate": "PASS: 0 errors, 12 warnings, exit 1 on new_warnings_vs_baseline [\"rebuild/line-endings-only@05_Renderer\"]. Identical before ingestion.",
+    "conditions": {
+      "a_runs_and_idempotence": true,
+      "b_tests_and_gate_pass": false,
+      "c_provenance_and_hash_chain": true,
+      "d_quarantine_absent": true,
+      "e_no_unresolved_scientific_uncertainty": true
+    }
+  },
+  "activation": {
+    "activated": false,
+    "reason": "08_Tools/verification/tgeo.py all --gate and run_tests.py both exit 1 on one warning that is not in the accepted baseline: rebuild/line-endings-only@05_Renderer (05_Renderer/index.html differs from its rebuild only in line endings). The output was identical before ingestion (0 errors, 12 warnings), so ingestion added nothing. However, condition (b) requires the gate to pass, and fixing 05_Renderer or accepting the baseline is outside this task.",
+    "previous_version": "none (no CURRENT.json)",
+    "activate_command": "02_OCR/work/python/python.exe -B -X utf8 08_Tools/atlas_ingest.py --snapshot-dir 08_Tools/atlas-snapshots --select-version v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64",
+    "rollback_after_activation": "There is no earlier version. To roll back, delete 08_Tools/atlas-snapshots/CURRENT.json. For any later version, run atlas_ingest.py --snapshot-dir 08_Tools/atlas-snapshots --select-version <version>.",
+    "full_removal": "delete 08_Tools/atlas-snapshots/v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64 and 08_Tools/atlas-ingestion.sqlite (both created by this run)"
+  },
+  "untouched": "03_Atlas_Core, 04_Website, 05_Renderer, 06_GeoLab and the live site; no existing file modified",
+  "files": {
+    "08_Tools/factual-audit-claude-qc-compare.py": "d8c6c940de5ad02189e54e94871bcdf4c052de23de0b3dfe154afb6da5eaee13",
+    "08_Tools/factual-audit-claude-qc-discrepancies.json": "81507c4785de34ae1a9c439c03ea3f43567c6476a19e72c16f7d7156fd4c46f0",
+    "08_Tools/factual-audit-claude-qc-reread-compare.py": "ffbedd19143706ca5a552aee25938dd27d7021b8f0663619e5f3c31f155717dc",
+    "08_Tools/factual-audit-claude-qc-reread.json": "f28f2745af58480faf04215b778dd3255658f923272d6cd28efd3d94b2b903ca",
+    "08_Tools/factual-audit-claude-qc-eligible.py": "e6b83b1c499e3f5c2f3152cbce57e8b8b665ef9aaad076ff1307f769b5cde1de",
+    "08_Tools/factual-audit-claude-qc-quarantine.json": "146cc8688d20788aa7e963dff33e9ad893bc21cfa2c7e8ac14a5b1dce9bcff52",
+    "08_Tools/factual-audit-claude-qc-eligible-claims.json": "61eb604de26ff1829106a60d870bc779f8af1a54668c99cbcf65c94cfc223f39",
+    "08_Tools/factual-audit-claude-qc-eligible-verifications.json": "e4fbc77cf2d51c54c060aae65f2020ab88aae36e63151cf317f35459a5856e35",
+    "08_Tools/factual-audit-claude-qc-eligible-verdicts.json": "b8475bad12cea14c351ed48fd574f5266b1426b916356736edb7aca6a7730d5e",
+    "08_Tools/factual-audit-claude-qc-hash-chain.json": "0e92a2c6cb2ff40e9474e71bdf4bfbd6996c7def903f49c29a964a1d0d3e3a00",
+    "08_Tools/factual-audit-claude-qc-snapshot-check.py": "ea38cfaf398ace4d8b73983e3056c928a962615af350745556d7a1322c26617c",
+    "08_Tools/factual-audit-claude-qc-ingest-dryrun.json": "424663dc2002060961a492c8788040964df9f5111d5bbdc90bae912148eb6341",
+    "08_Tools/factual-audit-claude-qc-ingest-run1.json": "ecbe5f4cfdfdbcaf3b2c6170d69146005fe9ba62c8c5044d0af90dfb8844119f",
+    "08_Tools/factual-audit-claude-qc-ingest-run2.json": "ecbe5f4cfdfdbcaf3b2c6170d69146005fe9ba62c8c5044d0af90dfb8844119f",
+    "08_Tools/atlas-ingestion.sqlite": "568e30627f8209dcd205dbf479f1b01e596887e7a0803d8c7efa4f0bffcccaf0"
+  }
+}

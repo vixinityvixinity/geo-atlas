@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 1 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 20,
+  "claims_with_verdict": 19,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {"correct": 10, "qualify": 8, "update": 1},
+  "skipped_ids_with_reason": {"HUM-02-p0046-c01": "concept mapping null; left unresolved"},
+  "last_claim_id": "HUM-02-p0027-c02",
+  "flagged_scan_vs_original_thai": {
+    "HUM-01-p0052-c01": "audit quote has an ellipsis; scan passage filled in",
+    "HUM-01-p0079-c02": "scan prints 'ภาษาเบอร์เบอร์', not 'ภาษาคนเบอร์เบอร์'; ellipsis filled in",
+    "HUM-02-p0025-c01": "ellipsis filled in; scan 'เช่นศาสนา' (no space); scan 'ขงจื๊อ' (mai tri) vs audit 'ขงจื้อ' (mai tho), medium-high confidence",
+    "HUM-02-p0025-c02": "scan 'เช่นศาสนา' (no space); scan 'ขงจื๊อ' vs audit 'ขงจื้อ', medium-high confidence",
+    "HUM-02-p0027-c01": "scan 'ค.ศ.1840' (no space) vs audit 'ค.ศ. 1840'",
+    "HUM-02-p0027-c02": "scan prints doubled 'เข้าเข้าสู่' vs audit 'เข้าสู่'"
+  },
+  "hash_validation": "Verification rows copy claim_sha256 and revision from the fresh dry-run queue of the derivative claims. On re-run, all 19 pass the scan check and reach scientific_audit_required. The verdict builder re-checks each queue hash and revision against the verification file and stops on any mismatch; none occurred.",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-mapping.json": "57bd5c2540111eb0783876994c4f713b63f97526c7ab533eeaa27c9e92c6ad35",
+    "08_Tools/factual-audit-claude-batch2-g1.transcripts.json": "2e5d6053f065b72e1dd5aea899571c922115925ee61f241f22d2304ed502bbcf",
+    "08_Tools/factual-audit-claude-batch2-g1-build.py": "42062b6086b3ba75161320701977e2a4c0107ae491dec9730f189e5678783ad7",
+    "08_Tools/factual-audit-claude-batch2-g1.scan-checked.json": "4dbc91fc1b848004eb0eb75423d90cbdcd00358caa4f34b0301145b35eae4265",
+    "08_Tools/factual-audit-claude-batch2-g1-queue.json": "106430365766658673df7846c5776c849864f0664c6687a530a1ffc96640d1ff",
+    "08_Tools/factual-audit-claude-batch2-g1.verifications.json": "cd3bff1888dcc9b4d8281dec997124efe2f554aa721db94789742d99ab2bf50c",
+    "08_Tools/factual-audit-claude-batch2-g1.verdicts.json": "f7e16f8e8f6a54d576d913f700e320a84bc82ab3c704eff4f5264e641250f972",
+    "08_Tools/factual-audit-claude-batch2-g1-dryrun.json": "333360f1284ecd494a06b2925b76e8fca6898146c63c969ed7ee60da35d721d5"
+  },
+  "validation": {
+    "queue_dry_run": "exit 0; claim rows quote_requires_scan_verification 19",
+    "with_verifications": "exit 0; claim rows scientific_audit_required 19",
+    "with_verdicts": "exit 0; claim rows 0 (19 accepted as scientific_findings, validate_findings passed); OCR rows unchanged",
+    "test_atlas_ingest": "Ran 15 tests, OK"
+  },
+  "next": "groups 2-8 (136 claims) are not started"
+}

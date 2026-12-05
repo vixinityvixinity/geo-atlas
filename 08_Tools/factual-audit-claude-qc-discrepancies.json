@@ -1,0 +1,2440 @@
+{
+  "date": "2026-12-05",
+  "script": "08_Tools/factual-audit-claude-qc-compare.py",
+  "rules": [
+    "unicode_nfc",
+    "whitespace",
+    "case",
+    "dash_hyphen",
+    "quotation_marks",
+    "ellipsis_segments_in_order"
+  ],
+  "claims": 167,
+  "vs_audit_quote": {
+    "identical": 138,
+    "formatting_only": 22,
+    "needs_semantic_review": 7,
+    "no_reference": 0
+  },
+  "vs_original_thai": {
+    "identical": 117,
+    "formatting_only": 16,
+    "needs_semantic_review": 6,
+    "no_reference": 28
+  },
+  "needs_semantic_review": [
+    "HUM-03-p0012-c01",
+    "HUM-01-p0079-c02",
+    "HUM-02-p0025-c02",
+    "HUM-02-p0027-c02",
+    "TECH-02-p0032-c01",
+    "TECH-02-p0036-c03",
+    "TECH-02-p0077-c01"
+  ],
+  "rows": [
+    {
+      "claim_id": "HUM-01-p0043-c01",
+      "batch": "batch1",
+      "scan_excerpt": "64,785,909 ÷ 513,115 = 126.26 คน ต่อตารางกิโลเมตร",
+      "audit_quote": "64,785,909 ÷ 513,115 = 126.26 คน ต่อตารางกิโลเมตร",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0041-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ผู้เลี้ยงสัตว์มีการตั้งถิ่นฐานถาวร แต่มีการย้ายเคลื่อนย้ายสัตว์ที่เลี้ยงไปตามฤดูกาล",
+      "audit_quote": "ผู้เลี้ยงสัตว์มีการตั้งถิ่นฐานถาวร แต่มีการย้ายเคลื่อนย้ายสัตว์ที่เลี้ยงไปตามฤดูกาล",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0004-c06",
+      "batch": "batch1",
+      "scan_excerpt": "ประเทศแคนาดากำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐาน อยู่ตั้งแต่ 1,000 คนขึ้นไป และมีความหนาแน่นประชากรตั้งแต่ 400 คนต่อตารางกิโลเมตรขึ้นไป",
+      "audit_quote": "ประเทศแคนาดากำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานอยู่ตั้งแต่ 1,000 คนขึ้นไป และมีความหนาแน่นประชากรตั้งแต่ 400 คนต่อตารางกิโลเมตรขึ้นไป",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0008-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ในภาพรวม ร้อยละ 55.3 ของประชากรโลกอาศัยอยู่ในเมือง และ ร้อยละ 44.7 ของประชากรโลกอาศัยอยู่ในชนบท",
+      "audit_quote": "ในภาพรวม ร้อยละ 55.3 ของประชากรโลกอาศัยอยู่ในเมือง และ ร้อยละ 44.7 ของประชากรโลกอาศัยอยู่ในชนบท",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0012-c01",
+      "batch": "batch1",
+      "scan_excerpt": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังคงครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+      "audit_quote": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "insert",
+            "audit": "",
+            "scan": "งค"
+          }
+        ]
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0074-c01",
+      "batch": "batch1",
+      "scan_excerpt": "พื้นที่การเกษตรเดิม มีศักยภาพในการเพาะปลูกพืชลดลงและในบางพื้นที่ก็ไม่สามารถทำการเพาะปลูกพืชอาหารได้เลย",
+      "audit_quote": "พื้นที่การเกษตรเดิม มีศักยภาพในการเพาะปลูกพืชลดลงและในบางพื้นที่ก็ไม่สามารถทำการเพาะปลูกพืชอาหารได้เลย",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0096-c01",
+      "batch": "batch1",
+      "scan_excerpt": "เมื่อมาปะทะภูเขาจะลอยตัวขึ้นตามลาดเขา อุณหภูมิของมวลอากาศลดลงจนไอน้ำในมวลอากาศเกิดกลั่นตัวเป็นหยดน้ำและฝนบริเวณด้านหน้าภูเขา",
+      "audit_quote": "เมื่อมาปะทะภูเขาจะลอยตัวขึ้นตามลาดเขา อุณหภูมิของมวลอากาศลดลงจนไอน้ำในมวลอากาศเกิดกลั่นตัวเป็นหยดน้ำและฝนบริเวณด้านหน้าภูเขา",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0058-c01",
+      "batch": "batch1",
+      "scan_excerpt": "น้ำฝนส่วนที่เหลือจากการซึมลงดินเมื่ออัตราฝนตกมีค่าสูงกว่าอัตราการซึมลงดินก็จะเกิดขังนองอยู่เหนือพื้นดิน แล้วรวมตัวกันไหลลงสู่ที่ต่ำเรียกว่า overland flow",
+      "audit_quote": "เมื่ออัตราฝนตกมีค่าสูงกว่าอัตราการซึมลงดิน … แล้วรวมตัวกันไหลลงสู่ที่ต่ำเรียกว่า overland flow",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace",
+          "audit_segments_in_order_scan_adds_context"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0107-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ขั้นตอนที่ 2 การขยายตัวของน้ำ (propagation) ที่จะเกิดขึ้นในขณะที่น้ำเคลื่อนตัวไปในมหาสมุทร เมื่อคลื่นสึนามิ ก่อตัวขึ้นจะกระจายออกไปในทุกทิศทาง ขั้นตอนที่ 3 การท่วมท้น (inundation)",
+      "audit_quote": "ขั้นตอนที่ 2 การขยายตัวของน้ำ (propagation) … ขั้นตอนที่ 3 การท่วมท้น (inundation)",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0114-c01",
+      "batch": "batch1",
+      "scan_excerpt": "การมีชุมชนที่อยู่ในที่ราบน้ำท่วมถึง ซึ่งเป็นการง่ายต่อการเกิดอุทกภัยเป็นอย่างมาก",
+      "audit_quote": "การมีชุมชนที่อยู่ในที่ราบน้ำท่วมถึง ซึ่งเป็นการง่ายต่อการเกิดอุทกภัยเป็นอย่างมาก",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0018-c01",
+      "batch": "batch1",
+      "scan_excerpt": "7 แทนมาตราส่วน ระหว่าง 1:70,000 กับ 1:35,000",
+      "audit_quote": "7 แทนมาตราส่วน ระหว่าง 1:70,000 กับ 1:35,000",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0019-c01",
+      "batch": "batch1",
+      "scan_excerpt": "WHEN REPORTING ACROSS A 100,000 METER LINE, PREFIX THE 100,000 METER SQUARE IDENTIFICATION IN WHICH THE POINT LIES.",
+      "audit_quote": "WHEN REPORTING ACROSS A 100,000 METER LINE, PREFIX THE 100,000 METER SQUARE IDENTIFICATION IN WHICH THE POINT LIES.",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0028-c01",
+      "batch": "batch1",
+      "scan_excerpt": "พื้นที่ที่อยู่เหนือ ละติจูด 84 องศาเหนือ และ อยู่ใต้ 80 องศาใต้ จะใช้ระบบพิกัดที่เรียกว่า universal polar stereographic (UPS)",
+      "audit_quote": "พื้นที่ที่อยู่เหนือ ละติจูด 84 องศาเหนือ และ อยู่ใต้ 80 องศาใต้ จะใช้ระบบพิกัดที่เรียกว่า universal polar stereographic (UPS)",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0030-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ลากเส้นเชื่อมบริเวณที่มีความสูงเท่า ๆ กัน",
+      "audit_quote": "ลากเส้นเชื่อมบริเวณที่มีความสูงเท่า ๆ กัน",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0050-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ส่วนซ้อนกัน (endlap หรือ overlap) ประมาณร้อยละ 50-60 (ภาพที่ 2.3 และ 2.4) รูปถ่ายบริเวณที่ส่วนซ้อนกันนี้มีประโยชน์ในการดูภาพสามมิติ",
+      "audit_quote": "ส่วนซ้อนกัน (endlap หรือ overlap) ประมาณร้อยละ 50–60 … มีประโยชน์ในการดูภาพสามมิติ",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace",
+          "dash_hyphen",
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0052-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ส่วนเกย (side lap) ดังภาพที่ 2.6 ประมาณร้อยละ 30 ของแต่ละแนวบิน",
+      "audit_quote": "ส่วนเกย (side lap) ดังภาพที่ 2.6 ประมาณร้อยละ 30 ของแต่ละแนวบิน",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0090-c01",
+      "batch": "batch1",
+      "scan_excerpt": "คลื่นตามองเห็นสีน้ำเงิน (0.45 μm) และคลื่นตามองเห็นสีแดง (0.67 μm) ถูกดูดกลืนมากที่สุด และมีการสะท้อนสูงสุดในช่วงคลื่นตามองเห็นสีเขียว (0.54 μm)",
+      "audit_quote": "คลื่นตามองเห็นสีน้ำเงิน (0.45 μm) และคลื่นตามองเห็นสีแดง (0.67 μm) ถูกดูดกลืนมากที่สุด และมีการสะท้อนสูงสุดในช่วงคลื่นตามองเห็นสีเขียว (0.54 μm)",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0095-c02",
+      "batch": "batch1",
+      "scan_excerpt": "Thaichote ที่เป็นดาวเทียมสำรวจทรัพยากรธรรมชาติดวงแรกของประเทศไทย",
+      "audit_quote": "Thaichote ที่เป็นดาวเทียมสำรวจทรัพยากรธรรมชาติดวงแรกของประเทศไทย",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0097-c01",
+      "batch": "batch1",
+      "scan_excerpt": "เครื่องรับรู้ระบบ MODIS บนดาวเทียม TERRA และ AQUA",
+      "audit_quote": "เครื่องรับรู้ระบบ MODIS บนดาวเทียม TERRA และ AQUA",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0017-c02",
+      "batch": "batch1",
+      "scan_excerpt": "ข้อมูลเชิงพื้นที่ที่จัดเก็บค่าพิกัดในรูปแบบจุด (point) เส้น (line) และพื้นที่ (polygon)",
+      "audit_quote": "ข้อมูลเชิงพื้นที่ที่จัดเก็บค่าพิกัดในรูปแบบจุด (point) เส้น (line) และพื้นที่ (polygon)",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0018-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ข้อมูลเวกเตอร์สามารถแปลงเป็นข้อมูลแรสเตอร์และข้อมูลแรสเตอร์สามารถแปลงเป็นข้อมูลเวกเตอร์ได้เช่นกัน แต่อาจจะมีความคลาดเคลื่อนหรือข้อผิดพลาดของข้อมูลเกิดขึ้นระหว่างการแปลงข้อมูล",
+      "audit_quote": "ข้อมูลเวกเตอร์สามารถแปลงเป็นข้อมูลแรสเตอร์และข้อมูลแรสเตอร์สามารถแปลงเป็นข้อมูลเวกเตอร์ได้เช่นกัน แต่อาจจะมีความคลาดเคลื่อนหรือข้อผิดพลาดของข้อมูลเกิดขึ้นระหว่างการแปลงข้อมูล",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0036-c02",
+      "batch": "batch1",
+      "scan_excerpt": "โคจรที่ความสูงเหนือพื้นดิน 12,500 ไมล์ หรือ 20,110 กิโลเมตร",
+      "audit_quote": "โคจรที่ความสูงเหนือพื้นดิน 12,500 ไมล์ หรือ 20,110 กิโลเมตร",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0044-c01",
+      "batch": "batch1",
+      "scan_excerpt": "ระบบ GPS ใช้ระดับอ้างอิงชื่อ WGS84 ซึ่งอ้างอิงบนทรงรี WGS84 ในการคำนวณค่าพิกัดของตำแหน่งทั่วทุกภูมิภาคบนโลก สำหรับค่าความสูง หรือค่า z ที่ได้จากระบบ GPS จะเป็นค่าระดับเหนือทรงรี WGS84",
+      "audit_quote": "ระบบ GPS ใช้ระดับอ้างอิงชื่อ WGS84 … ค่าความสูง หรือค่า z ที่ได้จากระบบ GPS จะเป็นค่าระดับเหนือทรงรี WGS84",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace",
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0023-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+      "audit_quote": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+      "original_thai": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0023-c02",
+      "batch": "batch2-g1",
+      "scan_excerpt": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+      "audit_quote": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+      "original_thai": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0028-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+      "audit_quote": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+      "original_thai": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0037-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+      "audit_quote": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+      "original_thai": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0039-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+      "audit_quote": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+      "original_thai": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0044-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+      "audit_quote": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+      "original_thai": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0052-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "เรเวนสไตน์ (Ernst George Ravenstein) นักภูมิศาสตร์ชาวเยอรมัน ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+      "audit_quote": "เรเวนสไตน์ … ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+      "original_thai": "เรเวนสไตน์ … ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0057-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+      "audit_quote": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+      "original_thai": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0061-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+      "audit_quote": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+      "original_thai": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0061-c02",
+      "batch": "batch2-g1",
+      "scan_excerpt": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+      "audit_quote": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+      "original_thai": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0079-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+      "audit_quote": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+      "original_thai": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0079-c02",
+      "batch": "batch2-g1",
+      "scan_excerpt": "กลุ่มฮามิโตเป็นภาษาของชนกลุ่มน้อยที่ตั้งถิ่นฐานกระจายอยู่ทางตอนเหนือและทางตะวันออกของทวีปแอฟริกา เช่น ภาษาเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+      "audit_quote": "กลุ่มฮามิโต … เช่น ภาษาคนเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+      "original_thai": "กลุ่มฮามิโต … เช่น ภาษาคนเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+      "vs_audit_quote": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "replace",
+            "audit": " …",
+            "scan": "เป็นภาษาของชนกลุ่มน้อยที่ตั้งถิ่นฐานกระจายอยู่ทางตอนเหนือและทางตะวันออกของทวีปแอฟริกา"
+          },
+          {
+            "op": "delete",
+            "audit": "คน",
+            "scan": ""
+          }
+        ]
+      },
+      "vs_original_thai": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "replace",
+            "audit": " …",
+            "scan": "เป็นภาษาของชนกลุ่มน้อยที่ตั้งถิ่นฐานกระจายอยู่ทางตอนเหนือและทางตะวันออกของทวีปแอฟริกา"
+          },
+          {
+            "op": "delete",
+            "audit": "คน",
+            "scan": ""
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0082-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+      "audit_quote": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+      "original_thai": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0084-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+      "audit_quote": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+      "original_thai": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-01-p0084-c02",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+      "audit_quote": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+      "original_thai": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0025-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน ศาสนาซินโตในประเทศญี่ปุ่น",
+      "audit_quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น … ศาสนาซินโตในประเทศญี่ปุ่น",
+      "original_thai": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น … ศาสนาซินโตในประเทศญี่ปุ่น",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace",
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace",
+          "ellipsis_segments_in_order"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0025-c02",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน",
+      "audit_quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น ศาสนาขงจื้อ เต๋า ในประเทศจีน",
+      "original_thai": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น ศาสนาขงจื้อ เต๋า ในประเทศจีน",
+      "vs_audit_quote": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "delete",
+            "audit": " ",
+            "scan": ""
+          },
+          {
+            "op": "replace",
+            "audit": "้",
+            "scan": "๊"
+          }
+        ]
+      },
+      "vs_original_thai": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "delete",
+            "audit": " ",
+            "scan": ""
+          },
+          {
+            "op": "replace",
+            "audit": "้",
+            "scan": "๊"
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0027-c01",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ.1840",
+      "audit_quote": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ. 1840",
+      "original_thai": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ. 1840",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0027-c02",
+      "batch": "batch2-g1",
+      "scan_excerpt": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+      "audit_quote": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+      "original_thai": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+      "vs_audit_quote": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "insert",
+            "audit": "",
+            "scan": "เข้า"
+          }
+        ]
+      },
+      "vs_original_thai": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "insert",
+            "audit": "",
+            "scan": "เข้า"
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0067-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "6,200 STORES WORLDWIDE, WITH THREE NEW STORES OPENING DAILY",
+      "audit_quote": "6,200 stores worldwide, with three new stores opening daily",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "case"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0072-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+      "audit_quote": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+      "original_thai": "ภาพที่ 3.32 แสดงให้เห็นการใช้แรงงานเด็กใน ค.ศ. 2011",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0096-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+      "audit_quote": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+      "original_thai": "มูลค่าของสินค้าและบริการขั้นสุดท้ายทั้งหมดที่ผลิตขึ้นในระยะเวลาหนึ่ง โดยใช้ทรัพยากรที่คนประเทศนั้น ๆ เป็นเจ้าของทั้งในประเทศและต่างประเทศ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0097-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+      "audit_quote": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+      "original_thai": "ใน ค.ศ. 2017 ธนาคารโลกได้ปรับตัวเลขนี้เป็น 1.90 ดอลลาร์สหรัฐต่อวัน โดยให้เทียบกับความเท่าเทียมกันของอำนาจซื้อ ณ ค.ศ. 2011",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0099-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+      "audit_quote": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+      "original_thai": "ใน ค.ศ. 2019 ประเทศที่มีค่าดัชนีการพัฒนามนุษย์สูงที่สุด ได้แก่ ประเทศนอร์เวย์ มีค่าเฉลี่ย 0.953 รองลงมาคือ ประเทศสวิตเซอร์แลนด์ ออสเตรเลีย ไอร์แลนด์ และเยอรมนี ตามลำดับ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0101-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+      "audit_quote": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+      "original_thai": "ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติน้อยที่สุดอยู่ในทวีปแอฟริกา ได้แก่ ประเทศซูดานใต้ สาธารณรัฐเซ็นทรัลแอฟริกา และอัฟกานิสถาน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0101-c02",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016-2018",
+      "audit_quote": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016–2018",
+      "original_thai": "ตารางที่ 4.2 ประเทศที่มีดัชนีความสุขมวลรวมประชาชาติสูงสุดและต่ำสุด 10 อันดับแรก ใน ค.ศ. 2016–2018",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0102-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+      "audit_quote": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+      "original_thai": "ตั้งแต่เดือนกันยายน ค.ศ. 2015 ถึงเดือนสิงหาคม ค.ศ. 2030 ครอบคลุมระยะเวลา 15 ปี",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-02-p0102-c02",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+      "audit_quote": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+      "original_thai": "ภาพที่ 4.13 สัญลักษณ์เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0004-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+      "audit_quote": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+      "original_thai": "ประชากรเพศชายน้อยกว่าร้อยละ 75 ทำงานนอกภาคการเกษตร",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0004-c02",
+      "batch": "batch2-g2",
+      "scan_excerpt": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+      "audit_quote": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+      "original_thai": "สหรัฐอเมริกากำหนดให้พื้นที่เมืองที่มีประชากร 50,000 คนขึ้นไป เป็น urbanized area (UA) และ กำหนดให้พื้นที่เมืองที่มีประชากรเมืองระหว่าง 10,000 - 50,000 คน เป็น urban cluster (UC)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0004-c03",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+      "audit_quote": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+      "original_thai": "ประเทศไทยกำหนดให้เขตเทศบาลที่มีจำนวนประชากรตั้งแต่ 10,000 คนขึ้นไปเป็นเขตเมือง",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0004-c04",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น (contiguous areas of densely inhabited districts) และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+      "audit_quote": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น … และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+      "original_thai": "ประเทศญี่ปุ่นกำหนดให้เขตที่มีประชากรตั้งถิ่นฐานอยู่ต่อเนื่องอย่างหนาแน่น … และมีความหนาแน่นของประชากรตั้งแต่ 4,000 คน ต่อตารางกิโลเมตรขึ้นไป",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0004-c05",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+      "audit_quote": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+      "original_thai": "ประเทศออสเตรเลียกำหนดให้พื้นที่ที่มีประชากรตั้งถิ่นฐานตั้งแต่ 1,000 คนขึ้นไปและมีความหนาแน่นประชากร 200 คนต่อตารางกิโลเมตรขึ้นไป",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0005-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+      "audit_quote": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+      "original_thai": "megacity (เมกะซิตี) หมายถึง เมืองขนาดใหญ่มากที่มีประชากรเกินกว่า 10 ล้านคน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0005-c02",
+      "batch": "batch2-g2",
+      "scan_excerpt": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคนเช่นเดียวกับ metropolis แต่มีหลายศูนย์กลาง (a polycentric urban area) โดยเมืองเหล่านี้ขยายตัวต่อเนื่องกันจนไม่เห็นพื้นที่ชนบทคั่นกลาง เช่น Ruhr conurbation ประกอบด้วยกลุ่มเมืองอุตสาหกรรมที่มีขนาดใหญ่ที่สุดของประเทศเยอรมนี Randstad conurbation ในประเทศเนเธอร์แลนด์ ประกอบด้วยกลุ่มเมืองใหญ่ 4 เมือง คือ เมืองอัมสเตอร์ดัม (Amsterdam) เมืองรอตเทอร์ดัม (Rotterdam) เดอะ เฮก (The Hague) และเมืองอูเทรกต์ (Utrecht) megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+      "audit_quote": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคน … megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+      "original_thai": "conurbation (เมืองชนเมือง) หมายถึง เมืองที่มีประชากรเกินกว่า 1 ล้านคน … megalopolis (เมกะโลโพลิส หรือ อภิมหานคร) มีความหมายเช่นเดียวกับ conurbation",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace",
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace",
+          "ellipsis_segments_in_order"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0008-c02",
+      "batch": "batch2-g2",
+      "scan_excerpt": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในชนบท",
+      "audit_quote": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 … อาศัยอยู่ในชนบท",
+      "original_thai": "ร้อยละ 49.4 ของประชากรในกลุ่มประเทศ LDC อาศัยอยู่ในเมือง และร้อยละ 50.6 … อาศัยอยู่ในชนบท",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0037-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "“สี่แยกที่เข้าถึงได้สะดวกที่สุด” (peak land value intersection [PLVI])",
+      "audit_quote": "สี่แยกที่เข้าถึงได้สะดวกที่สุด (peak land value intersection [PLVI])",
+      "original_thai": "สี่แยกที่เข้าถึงได้สะดวกที่สุด (peak land value intersection [PLVI])",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "quotation_marks"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "quotation_marks"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0041-c01",
+      "batch": "batch2-g2",
+      "scan_excerpt": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+      "audit_quote": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+      "original_thai": "จำนวนผู้อาศัยอยู่ในสลัมทั่วโลก มีเกินกว่า 1 พันล้านคน และคาดว่าจะเพิ่มเป็นราว 1.4 พันล้านคน ใน ค.ศ. 2020",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0041-c02",
+      "batch": "batch2-g3",
+      "scan_excerpt": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 ภาพที่ 5.16 และ ภาพที่ 5.17 แสดงข้อมูลเปรียบเทียบจำนวนประชากรที่อาศัยอยู่ในประเทศต่าง ๆ และการกระจายของชาวเมืองที่อาศัยอยู่ในสลัมในประเทศต่าง ๆ ตามลำดับ ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+      "audit_quote": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 … ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+      "original_thai": "มีชาวเมืองที่อาศัยอยู่ในสลัมประมาณร้อยละ 70 … ในภาพรวม ประชากรสลัมส่วนใหญ่อยู่ในประเทศต่าง ๆ ของทวีปแอฟริกา",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0047-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+      "audit_quote": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+      "original_thai": "การแปลงพื้นที่เพื่อเปลี่ยนชนชั้น (gentrification) ซึ่งเป็นการปรับปรุง บูรณะ และฟื้นฟูย่านที่อยู่อาศัย (residential restoration) ตอนในของเมือง",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0068-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+      "audit_quote": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+      "original_thai": "ภาพที่ 6.6 สัดส่วนแยกตามประเภทการเดินทางของนักท่องเที่ยวทั่วโลกใน ค.ศ. 2019",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0069-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+      "audit_quote": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+      "original_thai": "คาดการณ์ว่าจำนวนนักท่องเที่ยวจะเพิ่มเป็น 1.4 พันล้านใน ค.ศ. 2020 และจะเพิ่มเป็น 1.8 พันล้านใน ค.ศ. 2030",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0070-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+      "audit_quote": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+      "original_thai": "ยุโรป (ร้อยละ 39.3) มีมูลค่าสูงถึง 483 พันล้านดอลลาร์สหรัฐ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-03-p0070-c02",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+      "audit_quote": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+      "original_thai": "ตั้งแต่ ค.ศ. 1995-2018 มีรายละเอียดตามตารางที่ 6.2",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0023-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+      "audit_quote": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+      "original_thai": "เครื่องขุดหลุมหยอดเมล็ดพืชที่ Jetro Tull ประดิษฐ์ขึ้น",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0032-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+      "audit_quote": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+      "original_thai": "มีปริมาณราว 150 ล้านกิโลกรัม และ 105 ล้านกิโลกรัม หรือคิดเป็นร้อยละ 22 และ ร้อยละ 15 ของการผลิตรวมของโลกใน ค.ศ. 2015 ตามลำดับ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0039-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+      "audit_quote": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+      "original_thai": "ภาพที่ 7.23 แหล่งผลิตผักและผลไม้ที่สำคัญของโลก ค.ศ. 2015",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0040-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+      "audit_quote": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+      "original_thai": "เอเชียตะวันออกเฉียงใต้มีสัดส่วนของผลผลิตมากที่สุดในโลก ผลผลิตใน ค.ศ. 2010 มีประมาณ 14 ล้านตัน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0040-c02",
+      "batch": "batch2-g3",
+      "scan_excerpt": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+      "audit_quote": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+      "original_thai": "การผลิตเนื้อสัตว์เพื่อการบริโภคของโลกมีประมาณ 330 ล้านตัน ใน ค.ศ. 2007",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0044-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+      "audit_quote": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+      "original_thai": "ปัจจุบันประชากรโลกกว่าพันล้านคนยังคงอดอยาก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0045-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+      "audit_quote": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+      "original_thai": "ผลผลิตทางการเกษตรมีแนวโน้มลดลงทุกภูมิภาค … เปรียบเทียบระหว่าง ค.ศ. 2014 กับ ค.ศ. 2050",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0053-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+      "audit_quote": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+      "original_thai": "การจัดลำดับประเทศที่อดอยากใน ค.ศ. 2019 โดยโครงการอาหารโลก (WFP)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0053-c02",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+      "audit_quote": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+      "original_thai": "ดัชนีวัดความอดอยาก (global hunger index) คำนวณจากร้อยละของประชากรที่ขาดสารอาหาร จำนวนเด็กที่มีน้ำหนักน้อย และร้อยละของเด็กที่เสียชีวิตก่อนอายุห้าขวบ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0054-c01",
+      "batch": "batch2-g3",
+      "scan_excerpt": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+      "audit_quote": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+      "original_thai": "ประเทศสิงคโปร์นำเข้าอาหารถึงร้อยละ 90 ของความต้องการบริโภคภายในประเทศจาก 170 ประเทศทั่วโลก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0058-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+      "audit_quote": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+      "original_thai": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "HUM-04-p0063-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+      "audit_quote": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+      "original_thai": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0020-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+      "audit_quote": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+      "original_thai": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0020-c02",
+      "batch": "batch2-g4",
+      "scan_excerpt": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+      "audit_quote": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+      "original_thai": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0020-c03",
+      "batch": "batch2-g4",
+      "scan_excerpt": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+      "audit_quote": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+      "original_thai": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0023-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+      "audit_quote": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+      "original_thai": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0023-c02",
+      "batch": "batch2-g4",
+      "scan_excerpt": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+      "audit_quote": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+      "original_thai": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0026-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+      "audit_quote": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+      "original_thai": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0031-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำๆ ของผิวโลก",
+      "audit_quote": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำ ๆ ของผิวโลก",
+      "original_thai": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำ ๆ ของผิวโลก",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0039-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+      "audit_quote": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+      "original_thai": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0043-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+      "audit_quote": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+      "original_thai": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0044-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อยๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+      "audit_quote": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อย ๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+      "original_thai": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อย ๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0050-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+      "audit_quote": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+      "original_thai": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0052-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+      "audit_quote": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+      "original_thai": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-01-p0052-c02",
+      "batch": "batch2-g4",
+      "scan_excerpt": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+      "audit_quote": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+      "original_thai": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0005-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "น้ำใต้ดินหรือน้ำบาดาล (groundwater หรือ underground water) นับว่าเป็นแหล่งทรัพยากรธรรมชาติที่สำคัญ มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+      "audit_quote": "น้ำใต้ดินหรือน้ำบาดาล … มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+      "original_thai": "น้ำใต้ดินหรือน้ำบาดาล … มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "ellipsis_segments_in_order"
+        ]
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0005-c02",
+      "batch": "batch2-g4",
+      "scan_excerpt": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+      "audit_quote": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+      "original_thai": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0009-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "Riptides can occur when waves approach parallel to a beach",
+      "audit_quote": "Riptides can occur when waves approach parallel to a beach",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0017-c01",
+      "batch": "batch2-g4",
+      "scan_excerpt": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อยๆ จากการละลายมากกว่าการสะสมตัว",
+      "audit_quote": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อย ๆ จากการละลายมากกว่าการสะสมตัว",
+      "original_thai": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อย ๆ จากการละลายมากกว่าการสะสมตัว",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "whitespace"
+        ]
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0018-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+      "audit_quote": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+      "original_thai": "ลักษณะที่สอง คือ การครูดถู (striation) … รอยครูดธารน้ำแข็ง (glacial striation)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0033-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+      "audit_quote": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+      "original_thai": "ทรัพยากรธรรมชาติทดแทนได้ (renewable natural resource) หรือ ทรัพยากรธรรมชาติที่ใช้ไม่หมดสิ้น (inexhaustible natural resource)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0033-c02",
+      "batch": "batch2-g5",
+      "scan_excerpt": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+      "audit_quote": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+      "original_thai": "มวลน้ำมีสัดส่วนร้อยละ 0.2 ของน้ำหนักของโลกและอัตราส่วน 3 ใน 4 ของน้ำบนผิวโลกเป็นน้ำเค็ม",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0034-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+      "audit_quote": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+      "original_thai": "ชั้นน้ำดังกล่าวแบ่งได้ 2 แบบ ตามอัตราการไหลของของเหลวผ่านหนึ่งหน่วยพื้นที่หน้าตัดของมวลสารที่มีรูพรุน (hydraulic conductivity) ได้แก่ ชั้นน้ำไม่มีแรงดัน (unconfined aquifers) และชั้นน้ำมีแรงดัน (confined aquifers)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0034-c02",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+      "audit_quote": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+      "original_thai": "ชั้นหินที่ไม่มีน้ำแทรกอยู่เรียกว่าชั้นหินต้านน้ำ (aquitard)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0035-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+      "audit_quote": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+      "original_thai": "โดย 2 ใน 3 หรือร้อยละ 60–70 ของน้ำจืดทั้งหมดนำไปใช้เพื่อการเกษตร ร้อยละ 20 ใช้ในอุตสาหกรรม และร้อยละ 10 ใช้ในครัวเรือน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0035-c02",
+      "batch": "batch2-g5",
+      "scan_excerpt": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+      "audit_quote": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+      "original_thai": "เมื่อมีการเจาะบ่อบาดาลแรงดันจะดันน้ำขึ้นมาโดยไม่ต้องสูบ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0040-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+      "audit_quote": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+      "original_thai": "แม้ 1 ใน 4 ส่วนของโลกเป็นพื้นดิน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0047-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "พื้นที่ป่าร้อยละ 30-50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10-20 หรือน้อยกว่านั้น",
+      "audit_quote": "พื้นที่ป่าร้อยละ 30–50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10–20 หรือน้อยกว่านั้น",
+      "original_thai": "พื้นที่ป่าร้อยละ 30–50 ได้แก่ ประเทศปารากวัย และประเทศเอกวาดอร์ ที่เหลือมีพื้นที่ป่าร้อยละ 10–20 หรือน้อยกว่านั้น",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0055-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+      "audit_quote": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+      "original_thai": "นอกจากนี้กระดาษยังเป็นวัสดุที่สามารถนำกลับมาแปรสภาพเพื่อใช้ใหม่ได้ร้อยละ 100",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0055-c02",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+      "audit_quote": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+      "original_thai": "ประเทศเยอรมนีเป็นอันดับ 1 ในการรีไซเคิล ซึ่งมีอัตราการรีไซเคิล 65% จากของเสีย 353 ล้านตัน โดย 152.8 ล้านตันนำมารีไซเคิล",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0065-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+      "audit_quote": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+      "original_thai": "พลังงานทางเลือก (alternative energy) หมายถึง พลังงานที่ได้จากแหล่งพลังงานเชื้อเพลิงฟอสซิลจากแหล่งที่มีการผลิตแบบไม่ปกติ เช่น หินน้ำมัน (oil shale)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0065-c02",
+      "batch": "batch2-g5",
+      "scan_excerpt": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+      "audit_quote": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+      "original_thai": "มักเป็นพลังงานสะอาดไม่สร้างผลกระทบต่อสิ่งแวดล้อม เช่น พลังงานแสงอาทิตย์ พลังงานน้ำ พลังงานลม พลังงานคลื่น พลังงานความร้อนใต้พิภพ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0065-c03",
+      "batch": "batch2-g5",
+      "scan_excerpt": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+      "audit_quote": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+      "original_thai": "พลังงานลม (wind energy) เป็นพลังงานธรรมชาติที่เกิดจากความแตกต่างของอุณหภูมิที่ 2°",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0079-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+      "audit_quote": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+      "original_thai": "ชั้นนี้อุณหภูมิของอากาศเปลี่ยนแปลงน้อย",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0079-c02",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+      "audit_quote": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+      "original_thai": "ใช้เวลาเดินทางจากดวงอาทิตย์มายังพื้นโลกประมาณ 9 นาที",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0079-c03",
+      "batch": "batch2-g5",
+      "scan_excerpt": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+      "audit_quote": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+      "original_thai": "ค่าคงตัวพลังงานดวงอาทิตย์ (solar constant) คือ ค่าเฉลี่ยของการแผ่รังสีจากดวงอาทิตย์บนพื้นโลกในลักษณะตั้งฉาก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-02-p0092-c01",
+      "batch": "batch2-g5",
+      "scan_excerpt": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+      "audit_quote": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+      "original_thai": "เมฆนิมโบสเตรตัส (nimbostratus = Ns) … ความสูง 10,000 ฟุตหรือ 3,000 เมตร",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0039-c02",
+      "batch": "batch2-g5",
+      "scan_excerpt": "baobob",
+      "audit_quote": "baobob",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0057-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+      "audit_quote": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+      "original_thai": "การซึมสู่ผิวดินหรือการซึมผ่านผิวดิน (infiltration) และจะกลายเป็นน้ำที่ไหลในดิน เรียกว่า น้ำไหลบ่าหน้าดิน (subsurface runoff)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0062-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+      "audit_quote": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+      "original_thai": "ภาพที่ 4.24 แสดงปริมาณการปลดปล่อยคาร์บอนรายประเทศและการปลดปล่อยคาร์บอนต่อคนใน ค.ศ. 2014",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0080-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+      "audit_quote": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+      "original_thai": "ประเทศไทยได้ลงนามรับรองเมื่อเดือนมิถุนายน ค.ศ. 1992 และได้ให้สัตยาบันเมื่อเดือนสิงหาคม ค.ศ. 1992",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0080-c02",
+      "batch": "batch2-g6",
+      "scan_excerpt": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+      "audit_quote": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+      "original_thai": "สำหรับประเทศไทยได้ร่วมลงนามรับรองเมื่อวันที่ 12 มิถุนายน ค.ศ. 1993 ให้สัตยาบันเมื่อวันที่ 31 ตุลาคม ค.ศ. 2003 และมีผลบังคับใช้ต่อประเทศไทยเมื่อวันที่ 29 มกราคม ค.ศ. 2004",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0080-c03",
+      "batch": "batch2-g6",
+      "scan_excerpt": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+      "audit_quote": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+      "original_thai": "มีวัตถุประสงค์เพื่อรักษาเสถียรภาพของการปล่อยก๊าซเรือนกระจกออกไปในบรรยากาศ เพื่อจะไม่ก่อให้เกิดอันตรายต่อสภาวะอากาศโลก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0081-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+      "audit_quote": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+      "original_thai": "อนุสัญญาฉบับนี้ มีผลบังคับใช้เมื่อวันที่ 21 ธันวาคม ค.ศ. 1971",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0091-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+      "audit_quote": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+      "original_thai": "โดยในการคำนวณจะต้องทราบ seismic moment (Mo) ความยาวของรอยเลื่อน (fault length) ความลึก (depth) และระยะการเลื่อน (slip distance)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0091-c02",
+      "batch": "batch2-g6",
+      "scan_excerpt": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+      "audit_quote": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+      "original_thai": "ความถี่ของการเกิดเหตุการณ์เหล่านี้อาจเรียกว่า ช่วงเวลาของการเกิดซ้ำ (return period)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0097-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+      "audit_quote": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+      "original_thai": "พายุโซนร้อน (tropical storm) คือ พายุที่มีความเร็วลมรอบศูนย์กลาง 62-117 กิโลเมตรต่อชั่วโมง",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0098-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+      "audit_quote": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+      "original_thai": "ผลกระทบจากการเกิดฝนตกหนักเนื่องจากพายุ ทำให้ระดับน้ำทะเลอาจเพิ่มระดับสูงขึ้นอย่างรวดเร็ว ทำให้น้ำท่วมตามที่ลุ่ม",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0099-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+      "audit_quote": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+      "original_thai": "ไม่เกิน 6 ชั่วโมงหลังฝนเริ่มตก (Middlemann, 2007) หรือไม่เกิน 2 ชั่วโมงหลังฝนตกหนัก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0101-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+      "audit_quote": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+      "original_thai": "มักพบการเกิดภูเขาไฟปะทุได้บ่อยครั้งหลังการเกิดแผ่นดินไหวที่มีขนาดมากกว่า 6.5 ตามมาตราริกเตอร์",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0101-c02",
+      "batch": "batch2-g6",
+      "scan_excerpt": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+      "audit_quote": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+      "original_thai": "29 พฤศจิกายน ค.ศ. 1975 หลังเหตุการณ์แผ่นดินไหวขนาด 7.5 ตามมาตราริกเตอร์ เพียง 30 นาที",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0101-c03",
+      "batch": "batch2-g6",
+      "scan_excerpt": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+      "audit_quote": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+      "original_thai": "ภูเขาไฟคอร์โดน โควเย (Cordón Caulle) ทางตอนกลางของประเทศชิลี ปะทุขึ้น 2 วัน ภายหลังจากแผ่นดินไหว 9.5 ตามมาตราริกเตอร์ เมื่อ 22 พฤษภาคม ค.ศ. 1960",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0106-c01",
+      "batch": "batch2-g6",
+      "scan_excerpt": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+      "audit_quote": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+      "original_thai": "เกิดจากการเคลื่อนตัวของพื้นมหาสมุทรในแนวดิ่งเนื่องจากแรงแปรสัณฐาน (tectonic force) หรือแรงที่เกิดจากกระแสการหมุนวนของหินหนืดในชั้นเนื้อโลก (mantle)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0106-c02",
+      "batch": "batch2-g6",
+      "scan_excerpt": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+      "audit_quote": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+      "original_thai": "ยอดคลื่นจะสูงประมาณ 1 เมตร และสามารถเคลื่อนที่ไปในมหาสมุทรด้วยความเร็ว 500-800 กิโลเมตรต่อชั่วโมง โดยจะลดลงเมื่อเข้าใกล้ชายฝั่ง",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "PHYS-03-p0108-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+      "audit_quote": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+      "original_thai": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0022-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+      "audit_quote": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+      "original_thai": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0024-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+      "audit_quote": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+      "original_thai": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0025-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+      "audit_quote": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+      "original_thai": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0027-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+      "audit_quote": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+      "original_thai": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0027-c02",
+      "batch": "batch2-g7",
+      "scan_excerpt": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+      "audit_quote": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+      "original_thai": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0084-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+      "audit_quote": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+      "original_thai": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0087-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+      "audit_quote": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+      "original_thai": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0095-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "ระบบ TM 7 แบนด์ … 6) 100.40-12.05",
+      "audit_quote": "ระบบ TM 7 แบนด์ … 6) 100.40–12.05",
+      "original_thai": "ระบบ TM 7 แบนด์ … 6) 100.40–12.05",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0096-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+      "audit_quote": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+      "original_thai": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0096-c02",
+      "batch": "batch2-g7",
+      "scan_excerpt": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+      "audit_quote": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+      "original_thai": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0097-c02",
+      "batch": "batch2-g7",
+      "scan_excerpt": "500 เมตร (แบนด์ 3-4)",
+      "audit_quote": "500 เมตร (แบนด์ 3–4)",
+      "original_thai": "500 เมตร (แบนด์ 3–4)",
+      "vs_audit_quote": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      },
+      "vs_original_thai": {
+        "class": "formatting_only",
+        "rules": [
+          "dash_hyphen"
+        ]
+      }
+    },
+    {
+      "claim_id": "TECH-01-p0097-c03",
+      "batch": "batch2-g7",
+      "scan_excerpt": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+      "audit_quote": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+      "original_thai": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0004-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+      "audit_quote": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+      "original_thai": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0017-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+      "audit_quote": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+      "original_thai": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0025-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+      "audit_quote": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+      "original_thai": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0032-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเวบไซต์นี้ http://www.arcgis.com/explorer/",
+      "audit_quote": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเว็บไซต์นี้ http://www.arcgis.com/explorer/",
+      "original_thai": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเว็บไซต์นี้ http://www.arcgis.com/explorer/",
+      "vs_audit_quote": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "delete",
+            "audit": "็",
+            "scan": ""
+          }
+        ]
+      },
+      "vs_original_thai": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "delete",
+            "audit": "็",
+            "scan": ""
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0036-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+      "audit_quote": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+      "original_thai": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0036-c03",
+      "batch": "batch2-g7",
+      "scan_excerpt": "ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+      "audit_quote": "อยู่ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+      "original_thai": "อยู่ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+      "vs_audit_quote": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "delete",
+            "audit": "อยู่",
+            "scan": ""
+          }
+        ]
+      },
+      "vs_original_thai": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "delete",
+            "audit": "อยู่",
+            "scan": ""
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0039-c01",
+      "batch": "batch2-g7",
+      "scan_excerpt": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+      "audit_quote": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+      "original_thai": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0048-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+      "audit_quote": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+      "original_thai": "เปิดโปรแกรม ArcMap ภายใต้ ArcToolbox เลือก Conversion Tools > From GPS > GPX To Features",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0048-c02",
+      "batch": "batch2-g8",
+      "scan_excerpt": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+      "audit_quote": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+      "original_thai": "เลือก … ข้อมูลจุดที่มี Type = “TRKPT” จากนั้นใช้คำสั่ง … Points To Line เพื่อแปลงจุดของ track ให้เป็นข้อมูลเส้น",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0056-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+      "audit_quote": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+      "original_thai": "เป็นวิธีการเลือกตัวอย่างเพียงวิธีการเดียวที่สามารถใช้วิธีการทางสถิติในการทดสอบความน่าเชื่อถือ",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0057-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+      "audit_quote": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+      "original_thai": "เลขสุ่มได้เลขตั้งต้น คือ เลข 6 … ตัวอย่างลำดับที่ 6 16 26 36 และ 46",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0058-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+      "audit_quote": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+      "original_thai": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างเลือกมาจากแต่ละชั้นอย่างเท่าเทียมกัน … แล้วจึงชักตัวอย่างร้อยละ 5 หรือร้อยละ 10 จากประชากรของแต่ละกลุ่ม",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0059-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+      "audit_quote": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+      "original_thai": "เป็นการชักตัวอย่างที่สัดส่วนของตัวอย่างที่ถูกเลือกในแต่ละชั้นมีจำนวนไม่เท่ากัน",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0059-c02",
+      "batch": "batch2-g8",
+      "scan_excerpt": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+      "audit_quote": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+      "original_thai": "โดยถือว่าตัวอย่างที่ได้มานั้นเป็นตัวแทนที่ดีของประชากรได้อย่างเพียงพอแล้ว",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0060-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+      "audit_quote": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+      "original_thai": "ตัวอย่างมหาวิทยาลัยจำนวน 100 แห่งจากทั่วโลก … 10 ประเทศ … 5 เมือง ในแต่ละประเทศ … 2 มหาวิทยาลัยที่อยู่ในแต่ละเมือง",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0077-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "จึงควรนำค่าเฉลี่ยของความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+      "audit_quote": "จึงควรนำค่าเฉลี่ยความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+      "original_thai": "จึงควรนำค่าเฉลี่ยความเร็วของการไหลของน้ำที่พื้นผิวคูณด้วย 0.8",
+      "vs_audit_quote": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "insert",
+            "audit": "",
+            "scan": "ของ"
+          }
+        ]
+      },
+      "vs_original_thai": {
+        "class": "needs_semantic_review",
+        "diff": [
+          {
+            "op": "insert",
+            "audit": "",
+            "scan": "ของ"
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0091-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+      "audit_quote": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+      "original_thai": "แบบความโด่งสูง (leptokurtic) เป็นการกระจุกตัวของค่าข้อมูลมากกว่าปกติ ฮิสโตแกรมจึงมีลักษณะยอดแหลม",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0099-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+      "audit_quote": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+      "original_thai": "ทำมุม 45 องศา กับแกน X (หรือเส้นทแยงมุมพอดี) … มีการกระการจายอย่างสม่ำเสมอเท่ากันทั่วพื้นที่",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0100-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+      "audit_quote": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+      "original_thai": "เกือบร้อยละ 80 ของประชากรมีรายได้คิดเป็นร้อยละ 40 ของรายได้ทั้งประเทศ … ประชากรเพียงร้อยละ 20 มีรายได้คิดเป็นร้อยละ 60",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0100-c02",
+      "batch": "batch2-g8",
+      "scan_excerpt": "2553 … 2,644 … 3,835",
+      "audit_quote": "2553 … 2,644 … 3,835",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0100-c03",
+      "batch": "batch2-g8",
+      "scan_excerpt": "2556 … 2,692 … 2,512",
+      "audit_quote": "2556 … 2,692 … 2,512",
+      "original_thai": null,
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "no_reference"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0101-c01",
+      "batch": "batch2-g8",
+      "scan_excerpt": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+      "audit_quote": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+      "original_thai": "ได้สมการของกราฟลอการิทึม คือ y = 350.84 ln (x) + 1728.6",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    },
+    {
+      "claim_id": "TECH-02-p0101-c02",
+      "batch": "batch2-g8",
+      "scan_excerpt": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+      "audit_quote": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+      "original_thai": "ไม่มีความสัมพันธ์หรือสหสัมพันธ์เป็นศูนย์ (zero correlations)",
+      "vs_audit_quote": {
+        "class": "identical"
+      },
+      "vs_original_thai": {
+        "class": "identical"
+      }
+    }
+  ]
+}

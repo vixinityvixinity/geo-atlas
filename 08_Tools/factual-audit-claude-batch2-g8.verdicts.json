@@ -1,0 +1,278 @@
+[
+  {
+    "claim_id": "TECH-02-p0048-c01",
+    "claim_sha256": "bd522245a8458aa4b0c0235462a5a0f1755b598317f9b092a1fd0ee65af232d2",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "This describes the legacy ArcMap tool. Esri retired ArcMap in March 2026 and current ArcGIS Pro supports GPX to Features with a choice that can output tracks directly as lines.",
+    "scientific_sources": [
+      {
+        "url": "https://desktop.arcgis.com/en/arcmap/10.6/tools/conversion-toolbox/gpx-to-features.htm",
+        "locator": "Usage",
+        "title": "Esri, ArcMap GPX To Features"
+      },
+      {
+        "url": "https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/a-farewell-to-arcmap",
+        "locator": "ArcMap retirement",
+        "title": "Esri, A Farewell to ArcMap"
+      },
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/conversion/gpx-to-features.html",
+        "locator": "Output Type",
+        "title": "Esri, ArcGIS Pro GPX To Features"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_software. Uncertainty: High confidence for the documented capabilities and retirement. Legacy installations and files may continue to work in context. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0048-c02",
+    "claim_sha256": "91b339bfe99ecdb18207f5beea15bb22286c33862dfc85f4175851b8a6318a8a",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "For one track, the legacy workflow is plausible. When there are multiple tracks, an appropriate line/group field is needed to keep them separate, and an order field can ensure points are joined in the intended sequence.",
+    "scientific_sources": [
+      {
+        "url": "https://desktop.arcgis.com/en/arcmap/10.6/tools/conversion-toolbox/gpx-to-features.htm",
+        "locator": "Usage and multitrack example",
+        "title": "Esri, ArcMap GPX To Features"
+      },
+      {
+        "url": "https://desktop.arcgis.com/en/arcmap/10.3/tools/data-management-toolbox/points-to-line.htm",
+        "locator": "Line Field and Sort Field",
+        "title": "Esri, ArcMap Points To Line"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence for the tool behavior. The source example may contain a single ordered track. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0056-c01",
+    "claim_sha256": "e23c758692141a145588d5a9be134a429df924e203b69ed3463dbdd1c9ec7dd1",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Other probability designs allow design-based estimation of sampling error when analyzed according to their design. In simple random sampling without replacement each possible sample of the fixed size is equally likely. Equal inclusion probabilities for individuals alone can also arise in systematic sampling.",
+    "scientific_sources": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf",
+        "locator": "Chapters 6–7, sample designs and estimation",
+        "title": "Statistics Canada, Survey Methods and Practices"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence. Some particular designs require additional assumptions or replication for variance estimation. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0057-c01",
+    "claim_sha256": "f8132217301d688d6a70c8547da982f05280247173fbc14d399958600a4d6eda",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The sequence is correct. The start must be randomly drawn from the first ten positions for this equal-probability design. The following suggestions, such as deliberately starting at the first directory entry, do not by themselves constitute a randomized start.",
+    "scientific_sources": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm",
+        "locator": "Systematic sampling",
+        "title": "Statistics Canada, Probability sampling"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence for the integer-interval example. Other systematic procedures may be valid for a different study design. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0058-c01",
+    "claim_sha256": "0bd196035470ba95e56a49e48fd6fc28c5f0975912862474cea0f5ba9138fd71",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The example is correct. The definition leaves the denominator implicit. In proportional allocation the fraction n_h/N_h is common across strata, up to rounding. Equal allocation gives each stratum the same sample count. For strata of 800 and 200, a 10% allocation gives 80 and 20.",
+    "scientific_sources": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2020002/article/00001/04-eng.htm",
+        "locator": "Section 4, equal and proportional allocation",
+        "title": "Statistics Canada, Survey Methodology"
+      },
+      {
+        "url": "https://www.abs.gov.au/websitedbs/d3310114.nsf/home/Basic%2BSurvey%2BDesign%2B-%2BSample%2BDesign",
+        "locator": "Proportional allocation",
+        "title": "Australian Bureau of Statistics, Basic Survey Design"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the reading and method. The example strongly supports interpreting the wording as a common within-stratum sampling fraction. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0059-c01",
+    "claim_sha256": "695e45a6604b37fd88f8ae2d883b0f2892483991c09c0801cc1a0c58636ea169",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The defining comparison is each stratum’s sampling fraction relative to its own population. Equal sample counts can be disproportionate when stratum populations differ. The textbook’s 50%, 30%, and 20% example correctly illustrates unequal within-stratum rates.",
+    "scientific_sources": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2020002/article/00001/04-eng.htm",
+        "locator": "Equal and proportional allocation",
+        "title": "Statistics Canada, Survey Methodology"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence. The line can also be read as referring to fractions because the example correctly uses within-stratum percentages. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0059-c02",
+    "claim_sha256": "943758899578b353a59645b30dae03893a77d71d85a33768e4211c7a8a4b29ce",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A cluster sample can support population inference when clusters and units are selected under an appropriate design. The fact that the units were grouped geographically does not establish representativeness. Precision depends in part on the number and similarity of sampled clusters.",
+    "scientific_sources": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm",
+        "locator": "Cluster sampling",
+        "title": "Statistics Canada, Probability sampling"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the methodological qualification. Specific sample precision needs the sampling design and outcome data. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0060-c01",
+    "claim_sha256": "8f87dd2bbbe1913769d0749698b37ca327ecd59bb1167511764fe12e2a401cab",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The sample-size multiplication is correct if all selected groups have enough eligible units. Fixed sample counts per country and city generally yield unequal university inclusion probabilities across countries and cities of different sizes. Define the sampling frames and use design weights for university-level population estimates.",
+    "scientific_sources": [
+      {
+        "url": "https://www150.statcan.gc.ca/n1/en/pub/12-587-x/12-587-x2003001-eng.pdf#page=133",
+        "locator": "Multistage design weights",
+        "title": "Statistics Canada, Survey Methods and Practices"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the arithmetic and design caveat. As a demonstration of successive stages it is useful. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0077-c01",
+    "claim_sha256": "ecbc16d2465d3d19c7b4bff1808d703cc55cc69f4202b0b730ce8a7d42404eb7",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The multiplier is an empirical approximation. USGS gives 0.85 as commonly used for converting float velocity to mean velocity in a vertical. A reach-wide mean or discharge estimate also needs cross-sectional coverage and weighting.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/wsp/wsp2175/wsp2175.pdf#page=276",
+        "locator": "Surface float coefficient",
+        "title": "USGS, Measurement and Computation of Streamflow"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: 0.8 may be suitable for a given field exercise. A local calibration and error estimate were not provided in the passage. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0091-c01",
+    "claim_sha256": "e7034b080729b890227f316d5b9a77df6b1e9c7ee8c67a0b57df0b0165247e23",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Kurtosis is the standardized fourth central moment and is sensitive to extreme standardized deviations. Relative to the normal distribution, high kurtosis indicates greater fourth-moment contribution from the tails. Peak height or shape alone does not diagnose kurtosis.",
+    "scientific_sources": [
+      {
+        "url": "https://itl.nist.gov/div898/handbook/eda/section3/eda35b.htm",
+        "locator": "Definition and examples",
+        "title": "NIST/SEMATECH e-Handbook, Measures of Skewness and Kurtosis"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the definition. Some illustrative families change both peak shape and kurtosis as parameters vary. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0099-c01",
+    "claim_sha256": "8a98737c967ef860699604dbb613488e549da123997262ba13b48b474908e2ca",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "In Figure 7.14, the diagonal represents equal cumulative shares of regional income and population. It corresponds to equal mean income across regions for the chosen aggregate, regardless of their area or location. An angle of 45° requires equally scaled axes.",
+    "scientific_sources": [
+      {
+        "url": "https://www.census.gov/content/dam/Census/library/working-papers/2006/demo/SEHSD-WP2006-07.pdf#page=5",
+        "locator": "Lorenz curve section",
+        "title": "U.S. Census Bureau, Household Income Inequality Measures Based on ACS Data"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence for the chart axes and interpretation. For another Lorenz-type curve, the interpretation follows the variables and ranking actually plotted. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0100-c01",
+    "claim_sha256": "90dc3139fb50de17bca2f5c37781063ff6d9895e449d1fa55d57d426bf197ae6",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Table 7.4 ranks regions by aggregate income per person. Its relevant breakpoint is 76.03% of population and 40.89% of income. It shows a share for the people living in lower-average regions, including within-region variation. It cannot establish individual income ranks or demonstrate that most individuals have low incomes.",
+    "scientific_sources": [
+      {
+        "url": "https://www.census.gov/content/dam/Census/library/working-papers/2006/demo/SEHSD-WP2006-07.pdf#page=5",
+        "locator": "Lorenz curve section",
+        "title": "U.S. Census Bureau, Household Income Inequality Measures Based on ACS Data"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the table breakpoint and the aggregation issue. The primary Thai statistical series underlying the textbook table was not re-extracted. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0100-c02",
+    "claim_sha256": "384cdf9f835ff57c1083be8543cdbaf68cb6b37a940b1b6415d5e6e35c549b93",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The three observations for B.E. 2551–2553 are 2,612, 3,228 and 2,644 thousand. Their sum is 8,484 and the mean is 2,828 thousand. Other adjacent rows indicate the trailing convention.",
+    "scientific_sources": [
+      {
+        "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm",
+        "locator": "Trailing moving-average equation",
+        "title": "NIST/SEMATECH, Single Moving Average"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence based on the rows printed in the textbook and direct recomputation. The original agricultural statistics were not independently checked. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0100-c03",
+    "claim_sha256": "92f60f53eb84f35e7a621d32bb795ca42c471f2238119957e9e60b1fefc8bb6a",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "2,512 is the mean of the last three listed observations, from B.E. 2553, 2554, and 2556. These years are not consecutive. A three-observation moving average and a three-calendar-year average differ on this row.",
+    "scientific_sources": [
+      {
+        "url": "https://itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm",
+        "locator": "Advancing one period per observation",
+        "title": "NIST/SEMATECH, Single Moving Average"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the exact arithmetic and gap. The cause of the missing year is unknown. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0101-c01",
+    "claim_sha256": "04b7af158a7a2432a23b036d4dd03ccd202e692cf077a17de50d39449918d12d",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The coefficients reproduce the least-squares fit of the 12 printed counts on ln(observation index 1–12): 350.8437 and 1728.6343. B.E. 2555 is missing and the chart spaces 2554 and 2556 one category apart. A model based on time elapsed should use actual time offsets. The thin line plots raw observations, not three-year means.",
+    "scientific_sources": [
+      {
+        "url": "https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd624.htm",
+        "locator": "Transformations of explanatory variables",
+        "title": "NIST/SEMATECH, Transformations to Improve Fit and Equalize Variances"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the numerical reproduction and axis markings. The intended use of the fitted line for prediction is not specified. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0101-c02",
+    "claim_sha256": "db1790fdc260cfe8f77f3ee925f0522b4289cc9e61bc70c00fcf12dc1ff0f492",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A Pearson correlation of zero means no linear association as measured by that coefficient. A strong nonlinear relationship can still have zero Pearson correlation. For x values −1, 0, 1 and y=x², the sample Pearson correlation is exactly zero.",
+    "scientific_sources": [
+      {
+        "url": "https://online.stat.psu.edu/stat501/Lesson01",
+        "locator": "Figure 1.29 and cautions",
+        "title": "Penn State, Simple Linear Regression"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the mathematical distinction. The paragraph does not name Pearson, which is the standard interpretation in this introductory scatterplot context. Original textbook statement kept separately in the claim record."
+  }
+]

@@ -1,0 +1,2315 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0058-c01",
+        "english_gloss": "In 2010, 1.3 million tonnes of food were discarded, equal to one third of global production.",
+        "evidence": [
+          {
+            "locator": "Executive summary",
+            "support": "Gives one third or 1.3 billion tonnes per year, including loss and waste.",
+            "title": "FAO, Global Food Losses and Food Waste",
+            "url": "https://www.fao.org/4/mb060e/mb060e.pdf#page=6"
+          }
+        ],
+        "finding": "The widely cited 2011 FAO study estimates about 1.3 billion tonnes lost or wasted per year across the supply chain, around one third of food produced for human consumption. This is a factor-of-1,000 error, and the estimate covers food loss as well as consumer waste.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 4 last paragraph, first sentence giving worldwide quantity",
+        "ocr_note": null,
+        "original_thai": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+        "page_id": "HUM-04-p0058",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 58,
+        "printed_page": 316,
+        "region_ids": [
+          "HUM-04-p0058-r035"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0058/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "รายงาน FAO ฉบับปี 2011 ประมาณว่าอาหารที่ผลิตเพื่อการบริโภคของมนุษย์ประมาณหนึ่งในสาม หรือราว 1.3 พันล้านตันต่อปี สูญเสียหรือถูกทิ้งตลอดห่วงโซ่อาหาร",
+        "uncertainty": "High confidence on the quantity and scope of the historical estimate. The estimate is annual; the source does not establish the textbook’s year-specific label as an observed 2010 total.",
+        "verdict": "correct"
+      },
+      "record_sha256": "98629b2839452095210e664c6f2c29472340fc163b889c60b1036d629afb7d92",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "f58d684f11e285784ed089871db72f21d5ff3ff844231113d55e92fff2c83a7d",
+        "record": {
+          "claim_id": "HUM-04-p0058-c01",
+          "page_id": "HUM-04-p0058",
+          "source_id": "HUM-V04",
+          "pdf_page": 58,
+          "printed_page": 316,
+          "locator": "Section 4 last paragraph, first sentence giving worldwide quantity",
+          "region_ids": [
+            "HUM-04-p0058-r035"
+          ],
+          "scan_path": "batch/300dpi/HUM-04-p0058/scan.png",
+          "previous_staged_quote": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+          "scan_excerpt": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+          "quote_update_required": false,
+          "original_thai": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Executive summary",
+              "support": "Gives one third or 1.3 billion tonnes per year, including loss and waste.",
+              "title": "FAO, Global Food Losses and Food Waste",
+              "url": "https://www.fao.org/4/mb060e/mb060e.pdf#page=6"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000053",
+            "label": "Sustainability"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0058-c01",
+    "locator": "Section 4 last paragraph, first sentence giving worldwide quantity",
+    "page_id": "HUM-04-p0058",
+    "pdf_page": 58,
+    "printed_page": 316,
+    "quote": "ใน ค.ศ. 2010 มีเศษอาหารที่ถูกทิ้งทั้งหมด 1.3 ล้านตัน คิดเป็น 1 ใน 3 ของจำนวนการผลิตอาหารทั่วโลก",
+    "source_id": "HUM-V04",
+    "statement": "In 2010, 1.3 million tonnes of food were discarded, equal to one third of global production.",
+    "subject": {
+      "id": "G000053",
+      "label": "Sustainability"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-04-p0063-c01",
+        "english_gloss": "Figure 7.53 is labelled 2013, although its leading acreage values are 73.1, 42.2 and 24.3 million hectares.",
+        "evidence": [
+          {
+            "locator": "Country ranks and hectarage",
+            "support": "Lists the same top ranks and nine of ten values, and lists Pakistan at 2.9 million hectares.",
+            "title": "ISAAA Brief 49, Global Status of Commercialized Biotech/GM Crops 2014",
+            "url": "https://www.isaaa.org/resources/publications/briefs/49/download/isaaa-brief-49-2014.pdf#page=23"
+          }
+        ],
+        "finding": "The matching ISAAA table gives those acreage values and ranks for 2014. It also gives Pakistan 2.9 million hectares, whereas the graphic prints 2.6. ISAAA's Pakistan number places it above South Africa's 2.7 million, maintaining the stated ranks.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 7.53 caption and top-three callouts",
+        "ocr_note": null,
+        "original_thai": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+        "page_id": "HUM-04-p0063",
+        "pdf_file": "ภูมิศาสตร์มนุษย์4.pdf",
+        "pdf_page": 63,
+        "printed_page": 321,
+        "region_ids": [
+          "HUM-04-p0063-r016",
+          "HUM-04-p0063-r048"
+        ],
+        "scan_path": "batch/300dpi/HUM-04-p0063/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพที่ 7.53 สิบประเทศที่มีพื้นที่ปลูกพืชดัดแปลงพันธุกรรมมากที่สุดในปี ค.ศ. 2014 ตามข้อมูล ISAAA หน่วยล้านเฮกตาร์ ปากีสถานมีพื้นที่ 2.9 ล้านเฮกตาร์",
+        "uncertainty": "High confidence in the year and Pakistan figure because the other top-ten acreage entries align with the report.",
+        "verdict": "correct"
+      },
+      "record_sha256": "0a71b2756b1eb3d74104409ea0bfd726e4be29f623ef34d69b84d6e36e8ee9d5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a36ca58d9a72ee370c08a2f837e47cb8532ea4e85dd0e3191e37eb0b8b869c69",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "47434b56a887495f1298dac02dda3bd2d9893ca9f5c57386654d74ee05824e59",
+        "record": {
+          "claim_id": "HUM-04-p0063-c01",
+          "page_id": "HUM-04-p0063",
+          "source_id": "HUM-V04",
+          "pdf_page": 63,
+          "printed_page": 321,
+          "locator": "Figure 7.53 caption and top-three callouts",
+          "region_ids": [
+            "HUM-04-p0063-r016",
+            "HUM-04-p0063-r048"
+          ],
+          "scan_path": "batch/300dpi/HUM-04-p0063/scan.png",
+          "previous_staged_quote": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+          "scan_excerpt": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+          "quote_update_required": false,
+          "original_thai": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Country ranks and hectarage",
+              "support": "Lists the same top ranks and nine of ten values, and lists Pakistan at 2.9 million hectares.",
+              "title": "ISAAA Brief 49, Global Status of Commercialized Biotech/GM Crops 2014",
+              "url": "https://www.isaaa.org/resources/publications/briefs/49/download/isaaa-brief-49-2014.pdf#page=23"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000045",
+            "label": "Agricultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-04-p0063-c01",
+    "locator": "Figure 7.53 caption and top-three callouts",
+    "page_id": "HUM-04-p0063",
+    "pdf_page": 63,
+    "printed_page": 321,
+    "quote": "ประเทศที่มีการปลูกพืชจีเอ็มมากที่สุดในโลก 10 อันดับแรก ค.ศ. 2013",
+    "source_id": "HUM-V04",
+    "statement": "Figure 7.53 is labelled 2013, although its leading acreage values are 73.1, 42.2 and 24.3 million hectares.",
+    "subject": {
+      "id": "G000045",
+      "label": "Agricultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0020-c01",
+        "english_gloss": "The table places Archaean and Proterozoic in the era column below a Precambrian eon, and gives 4,600 Ma for its Archaean row.",
+        "evidence": [
+          {
+            "locator": "Precambrian and the eon/eonothem column",
+            "support": "Displays Hadean, Archean and Proterozoic in the eon column and dates the base of the Archean.",
+            "title": "International Commission on Stratigraphy, International Chronostratigraphic Chart",
+            "url": "https://stratigraphy.org/chart/"
+          }
+        ],
+        "finding": "On the ICS chart, Precambrian is a collective label. Its three eons are Hadean, Archean and Proterozoic. The current chart dates the base of the Archean to about 4,031 Ma.",
+        "issue_types": [
+          "factual_error",
+          "outdated_terminology"
+        ],
+        "locator": "Table 1.1, Precambrian rows",
+        "ocr_note": null,
+        "original_thai": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+        "page_id": "PHYS-01-p0020",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 20,
+        "printed_page": 4,
+        "region_ids": [
+          "PHYS-01-p0020-r011",
+          "PHYS-01-p0020-r013"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0020/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ช่วงพรีแคมเบรียนครอบคลุมบรมยุคฮาเดียน อาร์เคียน และโพรเทอโรโซอิก โดยบรมยุคอาร์เคียนเริ่มเมื่อประมาณ 4,031 ล้านปีก่อน ตามมาตราธรณีกาลของ ICS",
+        "uncertainty": "Numerical boundary ages can be revised. This check addresses hierarchy and the placement of the Archean, independent of the exact age of Earth.",
+        "verdict": "correct"
+      },
+      "record_sha256": "50495fb8c1c295bdfb186ea3ce90884dc5f7625bfb461156aec03ad7358cfc83",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ab875eccfe1a6045e634654bc988786d4cebd0dc897e13f547c5d95c63701a7f",
+        "record": {
+          "claim_id": "PHYS-01-p0020-c01",
+          "page_id": "PHYS-01-p0020",
+          "source_id": "PHY-V01",
+          "pdf_page": 20,
+          "printed_page": 4,
+          "locator": "Table 1.1, Precambrian rows",
+          "region_ids": [
+            "PHYS-01-p0020-r011",
+            "PHYS-01-p0020-r013"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0020/scan.png",
+          "previous_staged_quote": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+          "scan_excerpt": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+          "quote_update_required": false,
+          "original_thai": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Precambrian and the eon/eonothem column",
+              "support": "Displays Hadean, Archean and Proterozoic in the eon column and dates the base of the Archean.",
+              "title": "International Commission on Stratigraphy, International Chronostratigraphic Chart",
+              "url": "https://stratigraphy.org/chart/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0020-c01",
+    "locator": "Table 1.1, Precambrian rows",
+    "page_id": "PHYS-01-p0020",
+    "pdf_page": 20,
+    "printed_page": 4,
+    "quote": "พรีแคมเบรียน (Precambrian) … อาร์เคียน (Archaean) … 4,600 … โพรเทอโรโซอิก (Proterozoic)",
+    "source_id": "PHY-V01",
+    "statement": "The table places Archaean and Proterozoic in the era column below a Precambrian eon, and gives 4,600 Ma for its Archaean row.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0020-c02",
+        "english_gloss": "The rows put the Pleistocene at 1.8 Ma and the Holocene at 0.01 Ma.",
+        "evidence": [
+          {
+            "locator": "Quaternary, Pleistocene and Holocene",
+            "support": "Shows the Quaternary/Pleistocene boundary at 2.58 Ma and the Holocene boundary at 0.0117 Ma.",
+            "title": "International Commission on Stratigraphy, International Chronostratigraphic Chart",
+            "url": "https://stratigraphy.org/chart/"
+          }
+        ],
+        "finding": "ICS assigns starts of 2.58 Ma to the Quaternary and Pleistocene, and 0.0117 Ma to the Holocene. The Holocene value in the textbook may be intended as a rough rounding (10,000 years), while the Pleistocene value materially differs.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Table 1.1, Quaternary rows",
+        "ocr_note": null,
+        "original_thai": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+        "page_id": "PHYS-01-p0020",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 20,
+        "printed_page": 4,
+        "region_ids": [
+          "PHYS-01-p0020-r044",
+          "PHYS-01-p0020-r047"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0020/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ยุคควอเทอร์นารีและสมัยไพลสโตซีนเริ่มเมื่อ 2.58 ล้านปีก่อน สมัยโฮโลซีนเริ่มเมื่อประมาณ 11,700 ปีก่อน",
+        "uncertainty": "The textbook column says ‘time interval’ but gives one value per row, consistent with reading these as start ages.",
+        "verdict": "update"
+      },
+      "record_sha256": "fe3ba9e5227ace1293bff0b53b6dec655c81b74d75934a8e661bd5ef339fc049",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ab875eccfe1a6045e634654bc988786d4cebd0dc897e13f547c5d95c63701a7f",
+        "record": {
+          "claim_id": "PHYS-01-p0020-c02",
+          "page_id": "PHYS-01-p0020",
+          "source_id": "PHY-V01",
+          "pdf_page": 20,
+          "printed_page": 4,
+          "locator": "Table 1.1, Quaternary rows",
+          "region_ids": [
+            "PHYS-01-p0020-r044",
+            "PHYS-01-p0020-r047"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0020/scan.png",
+          "previous_staged_quote": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+          "scan_excerpt": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+          "quote_update_required": false,
+          "original_thai": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Quaternary, Pleistocene and Holocene",
+              "support": "Shows the Quaternary/Pleistocene boundary at 2.58 Ma and the Holocene boundary at 0.0117 Ma.",
+              "title": "International Commission on Stratigraphy, International Chronostratigraphic Chart",
+              "url": "https://stratigraphy.org/chart/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0020-c02",
+    "locator": "Table 1.1, Quaternary rows",
+    "page_id": "PHYS-01-p0020",
+    "pdf_page": 20,
+    "printed_page": 4,
+    "quote": "ควอเทอร์นารี (Quaternary) … ไพลสโตซีน (Pleistocene) 1.8 … โฮโลซีน (Holocene) 0.01",
+    "source_id": "PHY-V01",
+    "statement": "The rows put the Pleistocene at 1.8 Ma and the Holocene at 0.01 Ma.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0020-c03",
+        "english_gloss": "The key-event column associates Homo erectus with the Neogene and Homo sapiens with the Holocene.",
+        "evidence": [
+          {
+            "locator": "When lived",
+            "support": "Gives an earliest approximate age of 1.89 million years.",
+            "title": "Smithsonian Human Origins Program, Homo erectus",
+            "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-erectus"
+          },
+          {
+            "locator": "When lived",
+            "support": "Gives an approximate origin of 300,000 years ago.",
+            "title": "Smithsonian Human Origins Program, Homo sapiens",
+            "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens"
+          },
+          {
+            "locator": "Quaternary",
+            "support": "Places both origins in the Pleistocene.",
+            "title": "ICS, International Chronostratigraphic Chart",
+            "url": "https://stratigraphy.org/chart/"
+          }
+        ],
+        "finding": "Smithsonian dates Homo erectus from around 1.89 million years ago, in the Pleistocene under current boundaries. It dates the origin of Homo sapiens to roughly 300,000 years ago, likewise in the Pleistocene.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Table 1.1, key-event cells for Neogene and Holocene",
+        "ocr_note": null,
+        "original_thai": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+        "page_id": "PHYS-01-p0020",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 20,
+        "printed_page": 4,
+        "region_ids": [
+          "PHYS-01-p0020-r038",
+          "PHYS-01-p0020-r039",
+          "PHYS-01-p0020-r047"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0020/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "โฮโมอีเรกตัสปรากฏเมื่อราว 1.9 ล้านปีก่อน และโฮโมเซเปียนส์ปรากฏเมื่อราว 300,000 ปีก่อน ทั้งสองอยู่ในสมัยไพลสโตซีน",
+        "uncertainty": "Approximate species origins depend on the fossil evidence and taxonomic interpretation. Mere presence of Homo sapiens in the Holocene is correct. The concern is its placement as a key event in a time-scale progression.",
+        "verdict": "correct"
+      },
+      "record_sha256": "862a7b632b7dc3add95591de9874803948773201488789acbb8c70135752e842",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ab875eccfe1a6045e634654bc988786d4cebd0dc897e13f547c5d95c63701a7f",
+        "record": {
+          "claim_id": "PHYS-01-p0020-c03",
+          "page_id": "PHYS-01-p0020",
+          "source_id": "PHY-V01",
+          "pdf_page": 20,
+          "printed_page": 4,
+          "locator": "Table 1.1, key-event cells for Neogene and Holocene",
+          "region_ids": [
+            "PHYS-01-p0020-r038",
+            "PHYS-01-p0020-r039",
+            "PHYS-01-p0020-r047"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0020/scan.png",
+          "previous_staged_quote": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+          "scan_excerpt": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+          "quote_update_required": false,
+          "original_thai": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 1.1 cells; each part is checked exactly and the ellipses mark cell boundaries.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "When lived",
+              "support": "Gives an earliest approximate age of 1.89 million years.",
+              "title": "Smithsonian Human Origins Program, Homo erectus",
+              "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-erectus"
+            },
+            {
+              "locator": "When lived",
+              "support": "Gives an approximate origin of 300,000 years ago.",
+              "title": "Smithsonian Human Origins Program, Homo sapiens",
+              "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens"
+            },
+            {
+              "locator": "Quaternary",
+              "support": "Places both origins in the Pleistocene.",
+              "title": "ICS, International Chronostratigraphic Chart",
+              "url": "https://stratigraphy.org/chart/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0020-c03",
+    "locator": "Table 1.1, key-event cells for Neogene and Holocene",
+    "page_id": "PHYS-01-p0020",
+    "pdf_page": 20,
+    "printed_page": 4,
+    "quote": "นีโอจีน (Neogene) … มนุษย์ยืนตรง โฮโมอีเรกตัส (Homo erectus) … โฮโลซีน (Holocene) … มนุษย์โฮโมเซเปียนส์ (Homo sapiens)",
+    "source_id": "PHY-V01",
+    "statement": "The key-event column associates Homo erectus with the Neogene and Homo sapiens with the Holocene.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0023-c01",
+        "english_gloss": "The asthenosphere is described as a fixed depth interval and an exception to the mostly solid mantle because its rock is partly molten.",
+        "evidence": [
+          {
+            "locator": "Footnote 5",
+            "support": "Defines the asthenosphere as nearly or entirely solid but able to deform plastically.",
+            "title": "USGS and Saudi Geological Survey, Styles, Rates, Causes, and Hazards of Volcanism",
+            "url": "https://pubs.usgs.gov/pp/1862/a/pp1862a.pdf#page=18"
+          },
+          {
+            "locator": "Lithosphere and asthenosphere",
+            "support": "Describes the mechanically weaker upper mantle beneath lithosphere of variable thickness.",
+            "title": "USGS, Inside the Earth",
+            "url": "https://pubs.usgs.gov/gip/dynamic/inside.html"
+          }
+        ],
+        "finding": "The asthenosphere is principally solid mantle that can deform and flow over geologic time. Small amounts of melt may occur in some places. The depth varies with the thickness of the overlying lithosphere and the region.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 1.3.2, opening paragraph",
+        "ocr_note": null,
+        "original_thai": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+        "page_id": "PHYS-01-p0023",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 23,
+        "printed_page": 7,
+        "region_ids": [
+          "PHYS-01-p0023-r005"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0023/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ฐานธรณีภาคเป็นส่วนของเนื้อโลกชั้นบนใต้ธรณีภาค หินส่วนใหญ่ยังเป็นของแข็งแต่เปลี่ยนรูปและไหลได้ช้าในช่วงเวลาทางธรณีกาล บางบริเวณอาจมีการหลอมเหลวบางส่วน ความลึกของชั้นนี้แตกต่างกันตามบริเวณ",
+        "uncertainty": "The original says some melting, which can occur locally. The concern is presenting melting and a fixed depth range as general defining properties.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "36d88cc5033e17d486cfc04e3818ffa6289e526f0cc45bebba6c75fdc363a44b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "c82e409d1284f028d2596118a9beb2b2a018c30e35cde2801015592493ef7e96",
+        "record": {
+          "claim_id": "PHYS-01-p0023-c01",
+          "page_id": "PHYS-01-p0023",
+          "source_id": "PHY-V01",
+          "pdf_page": 23,
+          "printed_page": 7,
+          "locator": "Section 1.3.2, opening paragraph",
+          "region_ids": [
+            "PHYS-01-p0023-r005"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0023/scan.png",
+          "previous_staged_quote": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+          "scan_excerpt": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+          "quote_update_required": false,
+          "original_thai": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Footnote 5",
+              "support": "Defines the asthenosphere as nearly or entirely solid but able to deform plastically.",
+              "title": "USGS and Saudi Geological Survey, Styles, Rates, Causes, and Hazards of Volcanism",
+              "url": "https://pubs.usgs.gov/pp/1862/a/pp1862a.pdf#page=18"
+            },
+            {
+              "locator": "Lithosphere and asthenosphere",
+              "support": "Describes the mechanically weaker upper mantle beneath lithosphere of variable thickness.",
+              "title": "USGS, Inside the Earth",
+              "url": "https://pubs.usgs.gov/gip/dynamic/inside.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0023-c01",
+    "locator": "Section 1.3.2, opening paragraph",
+    "page_id": "PHYS-01-p0023",
+    "pdf_page": 23,
+    "printed_page": 7,
+    "quote": "โดยมากเป็นของแข็ง ยกเว้นที่ความลึกประมาณ 70-260 กิโลเมตรหรือเรียกว่า ฐานธรณีภาค (asthenosphere) ที่มีการหลอมละลายของหินเนื้อโลกเป็นบางส่วน",
+    "source_id": "PHY-V01",
+    "statement": "The asthenosphere is described as a fixed depth interval and an exception to the mostly solid mantle because its rock is partly molten.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0023-c02",
+        "english_gloss": "The mantle is said to consist principally of magnesium and iron.",
+        "evidence": [
+          {
+            "locator": "Ultramafic rocks",
+            "support": "Describes mantle rocks as silicate minerals enriched in magnesium and iron.",
+            "title": "USGS Bulletin 2195, geologic rock classification",
+            "url": "https://pubs.usgs.gov/bul/2195/b2195.pdf#page=24"
+          },
+          {
+            "locator": "Mantle composition",
+            "support": "Identifies oxygen, silicon and other major constituents in mantle silicates.",
+            "title": "USGS, What do we know about the interior of the Earth?",
+            "url": "https://www.usgs.gov/media/audio/what-do-we-know-about-interior-earth"
+          }
+        ],
+        "finding": "The mantle consists mainly of silicate minerals. Oxygen and silicon are major constituents, and mantle silicates are enriched in magnesium and iron compared with many crustal rocks.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 1.3.2, mantle composition, second printed line",
+        "ocr_note": null,
+        "original_thai": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+        "page_id": "PHYS-01-p0023",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 23,
+        "printed_page": 7,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-01-p0023/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "เนื้อโลกประกอบด้วยแร่ซิลิเกตเป็นหลัก โดยมีออกซิเจน ซิลิคอน และแมกนีเซียมเป็นองค์ประกอบสำคัญ และมีเหล็กอยู่ด้วย",
+        "uncertainty": "The page later mentions lower-mantle oxides and silicates. The correction concerns the initial bulk-composition statement.",
+        "verdict": "correct"
+      },
+      "record_sha256": "62d079fc0bdb913520f5c95248603c57f00e160764804c2458a6a1200da9eb9e",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "c82e409d1284f028d2596118a9beb2b2a018c30e35cde2801015592493ef7e96",
+        "record": {
+          "claim_id": "PHYS-01-p0023-c02",
+          "page_id": "PHYS-01-p0023",
+          "source_id": "PHY-V01",
+          "pdf_page": 23,
+          "printed_page": 7,
+          "locator": "Section 1.3.2, mantle composition, second printed line",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0023/scan.png",
+          "previous_staged_quote": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+          "scan_excerpt": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+          "quote_update_required": false,
+          "original_thai": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Ultramafic rocks",
+              "support": "Describes mantle rocks as silicate minerals enriched in magnesium and iron.",
+              "title": "USGS Bulletin 2195, geologic rock classification",
+              "url": "https://pubs.usgs.gov/bul/2195/b2195.pdf#page=24"
+            },
+            {
+              "locator": "Mantle composition",
+              "support": "Identifies oxygen, silicon and other major constituents in mantle silicates.",
+              "title": "USGS, What do we know about the interior of the Earth?",
+              "url": "https://www.usgs.gov/media/audio/what-do-we-know-about-interior-earth"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0023-c02",
+    "locator": "Section 1.3.2, mantle composition, second printed line",
+    "page_id": "PHYS-01-p0023",
+    "pdf_page": 23,
+    "printed_page": 7,
+    "quote": "ประกอบด้วยแมกนีเซียมและเหล็กเป็นส่วนใหญ่",
+    "source_id": "PHY-V01",
+    "statement": "The mantle is said to consist principally of magnesium and iron.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0026-c01",
+        "english_gloss": "The label for oceanic crust gives the English term continental crust.",
+        "evidence": [
+          {
+            "locator": "Oceanic and continental crust",
+            "support": "Distinguishes the two types of crust and their physical properties.",
+            "title": "USGS, What is a tectonic plate?",
+            "url": "https://pubs.usgs.gov/gip/dynamic/tectonic.html"
+          }
+        ],
+        "finding": "The Thai and the indicated location identify oceanic crust. The English repeats the term for the separate continental crust label.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 1.10(a), lower of the two crust labels",
+        "ocr_note": null,
+        "original_thai": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+        "page_id": "PHYS-01-p0026",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 26,
+        "printed_page": 10,
+        "region_ids": [
+          "PHYS-01-p0026-r010",
+          "PHYS-01-p0026-r011"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0026/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "เปลือกโลกส่วนมหาสมุทร (oceanic crust)",
+        "uncertainty": "The mismatch is visible in the printed figure.",
+        "verdict": "correct"
+      },
+      "record_sha256": "7aea60b9c4c8cdda36197dd283ebed33992676e160e27b95cafb5d616089c5d6",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "28c3f68f755552473a9e8950ddd09bfaca738ba8912caca1b9ba80cacb049670",
+        "record": {
+          "claim_id": "PHYS-01-p0026-c01",
+          "page_id": "PHYS-01-p0026",
+          "source_id": "PHY-V01",
+          "pdf_page": 26,
+          "printed_page": 10,
+          "locator": "Figure 1.10(a), lower of the two crust labels",
+          "region_ids": [
+            "PHYS-01-p0026-r010",
+            "PHYS-01-p0026-r011"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0026/scan.png",
+          "previous_staged_quote": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+          "scan_excerpt": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+          "quote_update_required": false,
+          "original_thai": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Figure 1.10(a) label, printed exactly as in the audit.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Oceanic and continental crust",
+              "support": "Distinguishes the two types of crust and their physical properties.",
+              "title": "USGS, What is a tectonic plate?",
+              "url": "https://pubs.usgs.gov/gip/dynamic/tectonic.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0026-c01",
+    "locator": "Figure 1.10(a), lower of the two crust labels",
+    "page_id": "PHYS-01-p0026",
+    "pdf_page": 26,
+    "printed_page": 10,
+    "quote": "เปลือกโลกส่วนมหาสมุทร (continental crust)",
+    "source_id": "PHY-V01",
+    "statement": "The label for oceanic crust gives the English term continental crust.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0031-c01",
+        "english_gloss": "Sedimentary rock forms by accumulation, compaction and hardening of sediments, rock fragments or dissolved material transported and deposited by wind and water.",
+        "evidence": [
+          {
+            "locator": "Sedimentary formation",
+            "support": "Describes clastic formation and chemical precipitation.",
+            "title": "USGS, What are sedimentary rocks?",
+            "url": "https://www.usgs.gov/faqs/what-are-sedimentary-rocks"
+          },
+          {
+            "locator": "Sedimentary rocks",
+            "support": "Describes organic and inorganic formation pathways.",
+            "title": "USGS, Collecting Rocks",
+            "url": "https://pubs.usgs.gov/gip/collect1/collectgip.html"
+          }
+        ],
+        "finding": "Compaction and cementation explain many clastic rocks. Some sedimentary rocks form by chemical precipitation or by biogenic accumulation, so the clastic sequence does not explain all cases.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 1.5.2, opening sedimentary-rock definition",
+        "ocr_note": null,
+        "original_thai": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำ ๆ ของผิวโลก",
+        "page_id": "PHYS-01-p0031",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 31,
+        "printed_page": 15,
+        "region_ids": [
+          "PHYS-01-p0031-r005",
+          "PHYS-01-p0031-r013"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0031/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "หินตะกอนอาจเกิดจากการสะสมและเชื่อมประสานของตะกอน การตกตะกอนจากสารละลาย หรือการสะสมของวัสดุจากสิ่งมีชีวิต",
+        "uncertainty": "High confidence in the main formation pathways. The example image identifications were outside this check.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "49d9fbc5d1c8f75b137c584fd7906ebb14149abcfe125f93e9b261cb5c7e2462",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "500c39ab011893de15e0347057fd64fbf39732a7f140c5ab81c9ac168a9ca111",
+        "record": {
+          "claim_id": "PHYS-01-p0031-c01",
+          "page_id": "PHYS-01-p0031",
+          "source_id": "PHY-V01",
+          "pdf_page": 31,
+          "printed_page": 15,
+          "locator": "Section 1.5.2, opening sedimentary-rock definition",
+          "region_ids": [
+            "PHYS-01-p0031-r005",
+            "PHYS-01-p0031-r013"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0031/scan.png",
+          "previous_staged_quote": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำ ๆ ของผิวโลก",
+          "scan_excerpt": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำๆ ของผิวโลก",
+          "quote_update_required": true,
+          "original_thai": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำ ๆ ของผิวโลก",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints 'ต่ำๆ' with no space before mai yamok (read at 2.5x); the audit quote has 'ต่ำ ๆ'. The scan is skewed.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Sedimentary formation",
+              "support": "Describes clastic formation and chemical precipitation.",
+              "title": "USGS, What are sedimentary rocks?",
+              "url": "https://www.usgs.gov/faqs/what-are-sedimentary-rocks"
+            },
+            {
+              "locator": "Sedimentary rocks",
+              "support": "Describes organic and inorganic formation pathways.",
+              "title": "USGS, Collecting Rocks",
+              "url": "https://pubs.usgs.gov/gip/collect1/collectgip.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0031-c01",
+    "locator": "Section 1.5.2, opening sedimentary-rock definition",
+    "page_id": "PHYS-01-p0031",
+    "pdf_page": 31,
+    "printed_page": 15,
+    "quote": "หินที่เกิดจากการสะสม การอัดตัว และการแข็งตัวของตะกอน เศษหิน หรือสารละลายที่ถูกตัวกลาง เช่น ลมและน้ำ พัดพามาและสะสมตัวบนที่ต่ำๆ ของผิวโลก",
+    "source_id": "PHY-V01",
+    "statement": "Sedimentary rock forms by accumulation, compaction and hardening of sediments, rock fragments or dissolved material transported and deposited by wind and water.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0039-c01",
+        "english_gloss": "The table labels a combined scale as Richter magnitude/severity and assigns characteristic damage distances, including a 10-plus class.",
+        "evidence": [
+          {
+            "locator": "Magnitude and intensity",
+            "support": "Explains magnitude versus locally varying intensity and large-event scales.",
+            "title": "USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity",
+            "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+          },
+          {
+            "locator": "Magnitude 10 threshold and largest recorded event",
+            "support": "Explains the fault-size limitation and cites the largest recorded earthquake.",
+            "title": "USGS, Can MegaQuakes really happen?",
+            "url": "https://www.usgs.gov/faqs/can-megaquakes-really-happen-a-magnitude-10-or-larger"
+          }
+        ],
+        "finding": "Moment magnitude Mw is used for large earthquakes. Magnitude measures earthquake size at the source. Local intensity and damage depend on depth, distance, geology and building vulnerability. The 10-plus band has no recorded case and needs to be distinguished from observed classes.",
+        "issue_types": [
+          "factual_error",
+          "oversimplification",
+          "outdated_terminology"
+        ],
+        "locator": "Table 1.2, heading, impact column and 10.0+ row",
+        "ocr_note": null,
+        "original_thai": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+        "page_id": "PHYS-01-p0039",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 39,
+        "printed_page": 23,
+        "region_ids": [
+          "PHYS-01-p0039-r002",
+          "PHYS-01-p0039-r014"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0039/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ใช้ขนาดโมเมนต์ (Mw) สำหรับแผ่นดินไหวขนาดใหญ่ และรายงานความรุนแรงของการสั่นสะเทือนรายพื้นที่แยกต่างหาก ระบุว่าความเสียหายขึ้นอยู่กับความลึก ระยะทาง สภาพพื้นดิน และสิ่งก่อสร้าง แผ่นดินไหวขนาด 10 ขึ้นไปยังไม่เคยมีการบันทึก",
+        "uncertainty": "The table's global frequencies were not re-estimated. The strongest documented event is Mw 9.5 in 1960, so the 10-plus band is not an observed frequency class.",
+        "verdict": "correct_and_update"
+      },
+      "record_sha256": "1c5e234e3cc15a5be0151fb4b932dd7703280baaffe27b0cfbc06ae1d1be95d2",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "845fe03b240cb336e1a8eca1cc641476f9dbef8b36976ea7505534a61f6591db",
+        "record": {
+          "claim_id": "PHYS-01-p0039-c01",
+          "page_id": "PHYS-01-p0039",
+          "source_id": "PHY-V01",
+          "pdf_page": 39,
+          "printed_page": 23,
+          "locator": "Table 1.2, heading, impact column and 10.0+ row",
+          "region_ids": [
+            "PHYS-01-p0039-r002",
+            "PHYS-01-p0039-r014"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0039/scan.png",
+          "previous_staged_quote": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+          "scan_excerpt": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+          "quote_update_required": false,
+          "original_thai": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Table 1.2 title and cells; each part is checked exactly and the ellipses mark cell boundaries.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Magnitude and intensity",
+              "support": "Explains magnitude versus locally varying intensity and large-event scales.",
+              "title": "USGS, Earthquake Magnitude, Energy Release, and Shaking Intensity",
+              "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity"
+            },
+            {
+              "locator": "Magnitude 10 threshold and largest recorded event",
+              "support": "Explains the fault-size limitation and cites the largest recorded earthquake.",
+              "title": "USGS, Can MegaQuakes really happen?",
+              "url": "https://www.usgs.gov/faqs/can-megaquakes-really-happen-a-magnitude-10-or-larger"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000034",
+            "label": "Geology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0039-c01",
+    "locator": "Table 1.2, heading, impact column and 10.0+ row",
+    "page_id": "PHYS-01-p0039",
+    "pdf_page": 39,
+    "printed_page": 23,
+    "quote": "ขนาดความรุนแรงของแผ่นดินไหวตามมาตราริกเตอร์ … 6.0-6.9 … สร้างความเสียหายที่ค่อนข้างรุนแรงได้ในรัศมีประมาณ 80 กิโลเมตร … 10.0 ขึ้นไป",
+    "source_id": "PHY-V01",
+    "statement": "The table labels a combined scale as Richter magnitude/severity and assigns characteristic damage distances, including a 10-plus class.",
+    "subject": {
+      "id": "G000034",
+      "label": "Geology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0043-c01",
+        "english_gloss": "After lowering towards sea level and renewed uplift, erosion starts again in a repeating cycle.",
+        "evidence": [
+          {
+            "locator": "Original paper",
+            "support": "Introduces the staged geographical cycle.",
+            "title": "William Morris Davis, The Geographical Cycle (1899)",
+            "url": "https://geomorphology.sese.asu.edu/Papers/Davis_1899.pdf"
+          },
+          {
+            "locator": "Original paper",
+            "support": "Presents a dynamic-equilibrium interpretation.",
+            "title": "John T. Hack, Interpretation of Erosional Topography (1960)",
+            "url": "https://earth.geology.yale.edu/~ajs/1960/ajs_258A_11.pdf/80.pdf"
+          }
+        ],
+        "finding": "A staged landscape cycle is the Davisian historical model. Erosion and uplift can act concurrently, and the observed terrain can depend on rock type, climate and tectonic history.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Cycle of erosion, paragraph before Figure 1.21",
+        "ocr_note": null,
+        "original_thai": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+        "page_id": "PHYS-01-p0043",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 43,
+        "printed_page": 27,
+        "region_ids": [
+          "PHYS-01-p0043-r019"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0043/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "แบบจำลองวัฏจักรการกร่อนของวิลเลียม มอร์ริส เดวิส อธิบายลำดับการเปลี่ยนแปลงภูมิประเทศในอุดมคติ การยกตัวและการกร่อนในธรรมชาติอาจเกิดขึ้นพร้อมกันได้",
+        "uncertainty": "High confidence in the interpretation. The register concerns the universal phrasing in this passage.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "f324ae502b1d47114acbf226cc6850b5f46b08dfd29cb5ee074561fc43478ff4",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "174755c31b35d523ece622272ae5ea52302ca626b8cbec3d9c2d4a3b4c1c7535",
+        "record": {
+          "claim_id": "PHYS-01-p0043-c01",
+          "page_id": "PHYS-01-p0043",
+          "source_id": "PHY-V01",
+          "pdf_page": 43,
+          "printed_page": 27,
+          "locator": "Cycle of erosion, paragraph before Figure 1.21",
+          "region_ids": [
+            "PHYS-01-p0043-r019"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0043/scan.png",
+          "previous_staged_quote": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+          "scan_excerpt": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+          "quote_update_required": false,
+          "original_thai": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "The scan is skewed.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Original paper",
+              "support": "Introduces the staged geographical cycle.",
+              "title": "William Morris Davis, The Geographical Cycle (1899)",
+              "url": "https://geomorphology.sese.asu.edu/Papers/Davis_1899.pdf"
+            },
+            {
+              "locator": "Original paper",
+              "support": "Presents a dynamic-equilibrium interpretation.",
+              "title": "John T. Hack, Interpretation of Erosional Topography (1960)",
+              "url": "https://earth.geology.yale.edu/~ajs/1960/ajs_258A_11.pdf/80.pdf"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000001",
+            "label": "Geomorphology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0043-c01",
+    "locator": "Cycle of erosion, paragraph before Figure 1.21",
+    "page_id": "PHYS-01-p0043",
+    "pdf_page": 43,
+    "printed_page": 27,
+    "quote": "การกร่อนพังทลายจึงเริ่มต้นดำเนินต่อไปใหม่อีกครั้งหนึ่ง หมุนเวียนเช่นนี้ไม่มีที่สิ้นสุด",
+    "source_id": "PHY-V01",
+    "statement": "After lowering towards sea level and renewed uplift, erosion starts again in a repeating cycle.",
+    "subject": {
+      "id": "G000001",
+      "label": "Geomorphology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0044-c01",
+        "english_gloss": "Deflation removes fine sediment and leaves coarser clasts. The illustration puts this mechanism next to desert pavement.",
+        "evidence": [
+          {
+            "locator": "Deflation",
+            "support": "Describes coarse desert pavement as a residue in deflation zones.",
+            "title": "USGS, Eolian Processes",
+            "url": "https://pubs.usgs.gov/gip/deserts/eolian/"
+          },
+          {
+            "locator": "Abstract",
+            "support": "Links eolian fine deposition and pedogenesis to stone-pavement development.",
+            "title": "Wells et al., Eastern Mojave desert piedmont study",
+            "url": "https://pubs.usgs.gov/publication/70015238"
+          }
+        ],
+        "finding": "Deflation can produce a coarse lag. Research in the Mojave also documents stone pavement development associated with accumulation of windblown fines and soil formation. The figure illustrates one formation pathway.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Figure 1.22, panels ก and ข",
+        "ocr_note": null,
+        "original_thai": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อย ๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+        "page_id": "PHYS-01-p0044",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 44,
+        "printed_page": 28,
+        "region_ids": [
+          "PHYS-01-p0044-r094"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0044/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "การพัดพาตะกอนละเอียดอาจเหลือกรวดปกคลุมผิวดิน ลานกรวดทะเลทรายบางแห่งยังพัฒนาไปพร้อมกับการสะสมของฝุ่นที่ลมพัดมาและการก่อตัวของดินใต้กรวด",
+        "uncertainty": "High confidence on the two processes. The figure’s particular pavement cannot be assigned a formation mechanism from its image alone.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "28f4dd76e5eb3c1f26962de822051f85bdd493fbd47059dd77039c54a7782de8",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "341cdb560b0e4f83c7f8c2c24596f92470f96acc0b77b324268c76a0f8e2a7d8",
+        "record": {
+          "claim_id": "PHYS-01-p0044-c01",
+          "page_id": "PHYS-01-p0044",
+          "source_id": "PHY-V01",
+          "pdf_page": 44,
+          "printed_page": 28,
+          "locator": "Figure 1.22, panels ก and ข",
+          "region_ids": [
+            "PHYS-01-p0044-r094"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0044/scan.png",
+          "previous_staged_quote": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อย ๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+          "scan_excerpt": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อยๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+          "quote_update_required": true,
+          "original_thai": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อย ๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "From the Figure 1.22 caption. The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Deflation",
+              "support": "Describes coarse desert pavement as a residue in deflation zones.",
+              "title": "USGS, Eolian Processes",
+              "url": "https://pubs.usgs.gov/gip/deserts/eolian/"
+            },
+            {
+              "locator": "Abstract",
+              "support": "Links eolian fine deposition and pedogenesis to stone-pavement development.",
+              "title": "Wells et al., Eastern Mojave desert piedmont study",
+              "url": "https://pubs.usgs.gov/publication/70015238"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000010",
+            "label": "Deflation"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0044-c01",
+    "locator": "Figure 1.22, panels ก and ข",
+    "page_id": "PHYS-01-p0044",
+    "pdf_page": 44,
+    "printed_page": 28,
+    "quote": "การพัดกราดที่ทำให้ได้ตะกอนละเอียดถูกพัดพาไปเรื่อยๆ โดยทิ้งตะกอนหยาบที่ใหญ่กว่าและหนักกว่าเอาไว้",
+    "source_id": "PHY-V01",
+    "statement": "Deflation removes fine sediment and leaves coarser clasts. The illustration puts this mechanism next to desert pavement.",
+    "subject": {
+      "id": "G000010",
+      "label": "Deflation"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0050-c01",
+        "english_gloss": "The continental shelf is given a depth of 150–200 m at its seaward end, a width about 80 km, and a slope about 0.5°.",
+        "evidence": [
+          {
+            "locator": "Continental shelf and slope definition",
+            "support": "Describes the break in slope and states that depth and width vary worldwide.",
+            "title": "USGS, Ideal Continental Shelf, Slope and Deep Sea Floor",
+            "url": "https://pubs.usgs.gov/of/1986/0333a/report.pdf#page=66"
+          }
+        ],
+        "finding": "The shelf break is identified by the transition to the steeper continental slope. Shelf width, gradient and shelf-break depth vary considerably worldwide. The printed values are illustrative rather than universal boundaries.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 3.1.2(a), paragraph before Figure 1.26",
+        "ocr_note": null,
+        "original_thai": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+        "page_id": "PHYS-01-p0050",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 50,
+        "printed_page": 34,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/PHYS-01-p0050/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ไหล่ทวีปเป็นพื้นทะเลลาดอ่อนต่อเนื่องจากชายฝั่งไปจนถึงจุดหักไหล่ทวีปที่เริ่มลาดชันขึ้น ความกว้าง ความลึก และความลาดเอียงแตกต่างกันตามพื้นที่",
+        "uncertainty": "The published figures are introduced as approximate. The recommendation is to teach the morphological criterion explicitly.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "6c43d06fcccfe4f07b66c0b642c7bd65e2b8bac553cff2c28f935f674739ed77",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "f5fb038f9f971c888a4cb2395e77457850c3536e423d8b7e4ee2887ef06d02f7",
+        "record": {
+          "claim_id": "PHYS-01-p0050-c01",
+          "page_id": "PHYS-01-p0050",
+          "source_id": "PHY-V01",
+          "pdf_page": 50,
+          "printed_page": 34,
+          "locator": "Section 3.1.2(a), paragraph before Figure 1.26",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-01-p0050/scan.png",
+          "previous_staged_quote": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+          "scan_excerpt": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+          "quote_update_required": false,
+          "original_thai": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "The scan is skewed.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Continental shelf and slope definition",
+              "support": "Describes the break in slope and states that depth and width vary worldwide.",
+              "title": "USGS, Ideal Continental Shelf, Slope and Deep Sea Floor",
+              "url": "https://pubs.usgs.gov/of/1986/0333a/report.pdf#page=66"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000031",
+            "label": "Oceanography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0050-c01",
+    "locator": "Section 3.1.2(a), paragraph before Figure 1.26",
+    "page_id": "PHYS-01-p0050",
+    "pdf_page": 50,
+    "printed_page": 34,
+    "quote": "พื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ 80 กม. มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปสิ้นสุดที่จุดหักไหล่ทวีป",
+    "source_id": "PHY-V01",
+    "statement": "The continental shelf is given a depth of 150–200 m at its seaward end, a width about 80 km, and a slope about 0.5°.",
+    "subject": {
+      "id": "G000031",
+      "label": "Oceanography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0052-c01",
+        "english_gloss": "Straw-yellow jarosite is described as always present in acid sulfate soil.",
+        "evidence": [
+          {
+            "locator": "Field pH table",
+            "support": "Says jarosite may be present.",
+            "title": "Queensland Government, Identifying acid sulfate soils",
+            "url": "https://www.qld.gov.au/environment/land/management/soil/acid-sulfate/identified"
+          },
+          {
+            "locator": "Interpretation of field tests",
+            "support": "Includes actual acid sulfate soil as a possibility even when jarosite is not observed.",
+            "title": "Australian national acid sulfate soils sampling and identification manual",
+            "url": "https://www.waterquality.gov.au/sites/default/files/documents/sampling-identification-methods_1.pdf#page=54"
+          }
+        ],
+        "finding": "Yellow jarosite is one possible indicator of already oxidized acid sulfate soil. Oxidized acid sulfate soil can lack observable jarosite. Potential acid sulfate soil may become strongly acidic after exposure and oxidation.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Soil paragraph, jarosite sentence",
+        "ocr_note": null,
+        "original_thai": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+        "page_id": "PHYS-01-p0052",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 52,
+        "printed_page": 36,
+        "region_ids": [
+          "PHYS-01-p0052-r028"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0052/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ดินเปรี้ยวจัดที่เกิดจากการออกซิไดซ์ของซัลไฟด์อาจพบจาโรไซต์สีเหลืองเป็นตัวบ่งชี้หนึ่ง ควรใช้ข้อมูลอื่นประกอบการจำแนก",
+        "uncertainty": "High confidence that visible jarosite is optional. Specific thresholds depend on testing method and classification system.",
+        "verdict": "correct"
+      },
+      "record_sha256": "ac0c92b9649c9067e897cd670a9e7b4acfed0a36cddcbaf9a982e9835120b71d",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "291a0f8d3f75ba65b02c411ad94dda58b98c7564bbd2e4cbd1897c88f1130dcc",
+        "record": {
+          "claim_id": "PHYS-01-p0052-c01",
+          "page_id": "PHYS-01-p0052",
+          "source_id": "PHY-V01",
+          "pdf_page": 52,
+          "printed_page": 36,
+          "locator": "Soil paragraph, jarosite sentence",
+          "region_ids": [
+            "PHYS-01-p0052-r028"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0052/scan.png",
+          "previous_staged_quote": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+          "scan_excerpt": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+          "quote_update_required": false,
+          "original_thai": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Field pH table",
+              "support": "Says jarosite may be present.",
+              "title": "Queensland Government, Identifying acid sulfate soils",
+              "url": "https://www.qld.gov.au/environment/land/management/soil/acid-sulfate/identified"
+            },
+            {
+              "locator": "Interpretation of field tests",
+              "support": "Includes actual acid sulfate soil as a possibility even when jarosite is not observed.",
+              "title": "Australian national acid sulfate soils sampling and identification manual",
+              "url": "https://www.waterquality.gov.au/sites/default/files/documents/sampling-identification-methods_1.pdf#page=54"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000033",
+            "label": "Soil geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0052-c01",
+    "locator": "Soil paragraph, jarosite sentence",
+    "page_id": "PHYS-01-p0052",
+    "pdf_page": 52,
+    "printed_page": 36,
+    "quote": "มักพบว่ามีแร่จำพวก จาโรไซด์ (jarosite) สีเหลืองคล้ายฟางข้าวอยู่ด้วยเสมอ",
+    "source_id": "PHY-V01",
+    "statement": "Straw-yellow jarosite is described as always present in acid sulfate soil.",
+    "subject": {
+      "id": "G000033",
+      "label": "Soil geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-01-p0052-c02",
+        "english_gloss": "Saline soils contain dissolved salts affecting plants and are described as having pH around 8.5.",
+        "evidence": [
+          {
+            "locator": "Definition based on conductivity",
+            "support": "Defines salinity using electrical conductivity.",
+            "title": "FAO, Saline soils and their management",
+            "url": "https://www.fao.org/4/x5871e/x5871e04.htm"
+          },
+          {
+            "locator": "Table 2.2",
+            "support": "Distinguishes diagnostics for saline, sodic and saline-sodic soils.",
+            "title": "FAO Global Soil Partnership technical manual",
+            "url": "https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf#page=30"
+          }
+        ],
+        "finding": "Salt accumulation can affect plant growth. Saline soils are identified primarily by the electrical conductivity of the saturated soil extract. A pH around 8.5 is not a defining or representative value by itself, and salinity differs from sodicity.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Soil paragraph, last line before stream patterns",
+        "ocr_note": null,
+        "original_thai": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+        "page_id": "PHYS-01-p0052",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 1(1).pdf",
+        "pdf_page": 52,
+        "printed_page": 36,
+        "region_ids": [
+          "PHYS-01-p0052-r028"
+        ],
+        "scan_path": "batch/300dpi/PHYS-01-p0052/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ดินเค็มมีเกลือละลายสะสมจนกระทบการเจริญเติบโตของพืช ประเมินความเค็มจากค่าการนำไฟฟ้าของสารสกัดดินอิ่มตัว ส่วนค่า pH และสถานะโซเดียมใช้ประกอบการจำแนก",
+        "uncertainty": "High confidence in the diagnostic distinction. Numerical classification thresholds can vary by framework and crops respond at different salinities.",
+        "verdict": "correct"
+      },
+      "record_sha256": "65cf38bc78b9f883180b6a82ec71a4a55b677f2be0244de4c6801759c4dc480f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "0fdd53d6ff9c6c329a41e50e96c0c5e536fa2c06904c69c2e61328d0cadafdcc",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "291a0f8d3f75ba65b02c411ad94dda58b98c7564bbd2e4cbd1897c88f1130dcc",
+        "record": {
+          "claim_id": "PHYS-01-p0052-c02",
+          "page_id": "PHYS-01-p0052",
+          "source_id": "PHY-V01",
+          "pdf_page": 52,
+          "printed_page": 36,
+          "locator": "Soil paragraph, last line before stream patterns",
+          "region_ids": [
+            "PHYS-01-p0052-r028"
+          ],
+          "scan_path": "batch/300dpi/PHYS-01-p0052/scan.png",
+          "previous_staged_quote": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+          "scan_excerpt": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+          "quote_update_required": false,
+          "original_thai": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Definition based on conductivity",
+              "support": "Defines salinity using electrical conductivity.",
+              "title": "FAO, Saline soils and their management",
+              "url": "https://www.fao.org/4/x5871e/x5871e04.htm"
+            },
+            {
+              "locator": "Table 2.2",
+              "support": "Distinguishes diagnostics for saline, sodic and saline-sodic soils.",
+              "title": "FAO Global Soil Partnership technical manual",
+              "url": "https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf#page=30"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000033",
+            "label": "Soil geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-01-p0052-c02",
+    "locator": "Soil paragraph, last line before stream patterns",
+    "page_id": "PHYS-01-p0052",
+    "pdf_page": 52,
+    "printed_page": 36,
+    "quote": "เป็นดินที่มีเกลือละลายอยู่ จนมีผลต่อการเจริญเติบโตของพืชและมี pH~8.5",
+    "source_id": "PHY-V01",
+    "statement": "Saline soils contain dissolved salts affecting plants and are described as having pH around 8.5.",
+    "subject": {
+      "id": "G000033",
+      "label": "Soil geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0005-c01",
+        "english_gloss": "Groundwater is about 1% of the amount of surface water.",
+        "evidence": [
+          {
+            "locator": "Global water distribution",
+            "support": "Quantifies groundwater fractions separately for fresh, saline and total groundwater.",
+            "title": "USGS, How Much Water is There on Earth?",
+            "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+          }
+        ],
+        "finding": "This approximation needs a defined numerator and denominator. The classic USGS table estimates fresh groundwater at about 0.76% of all Earth's water and 30.1% of Earth's freshwater, and fresh plus saline groundwater at about 1.69% of all Earth's water. Other estimates include additional deeper groundwater.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Section 3.3, first paragraph",
+        "ocr_note": null,
+        "original_thai": "น้ำใต้ดินหรือน้ำบาดาล … มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+        "page_id": "PHYS-02-p0005",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 5,
+        "printed_page": 41,
+        "region_ids": [
+          "PHYS-02-p0005-r005"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0005/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ตามประมาณการที่ USGS ใช้ น้ำใต้ดินจืดคิดเป็นประมาณร้อยละ 0.76 ของน้ำทั้งหมดบนโลก และประมาณร้อยละ 30 ของน้ำจืดทั้งหมด เมื่อรวมน้ำใต้ดินเค็มด้วย น้ำใต้ดินคิดเป็นประมาณร้อยละ 1.69 ของน้ำทั้งหมดบนโลก",
+        "uncertainty": "The book may use a rounded freshwater groundwater estimate. It refers generically to groundwater and does not specify a salinity split or depth range.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "b605b61a3a9014f6d2350be32585a8530945c20e3d0d6d26ceee3690d6d5bee8",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "89c8bb66c271beb59389e12de420112db65ba9c7e987d9ee3718431d9dc9a790",
+        "record": {
+          "claim_id": "PHYS-02-p0005-c01",
+          "page_id": "PHYS-02-p0005",
+          "source_id": "PHY-V02",
+          "pdf_page": 5,
+          "printed_page": 41,
+          "locator": "Section 3.3, first paragraph",
+          "region_ids": [
+            "PHYS-02-p0005-r005"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0005/scan.png",
+          "previous_staged_quote": "น้ำใต้ดินหรือน้ำบาดาล … มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+          "scan_excerpt": "น้ำใต้ดินหรือน้ำบาดาล (groundwater หรือ underground water) นับว่าเป็นแหล่งทรัพยากรธรรมชาติที่สำคัญ มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+          "quote_update_required": true,
+          "original_thai": "น้ำใต้ดินหรือน้ำบาดาล … มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The audit quote's ellipsis is filled in.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Global water distribution",
+              "support": "Quantifies groundwater fractions separately for fresh, saline and total groundwater.",
+              "title": "USGS, How Much Water is There on Earth?",
+              "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0005-c01",
+    "locator": "Section 3.3, first paragraph",
+    "page_id": "PHYS-02-p0005",
+    "pdf_page": 5,
+    "printed_page": 41,
+    "quote": "น้ำใต้ดินหรือน้ำบาดาล (groundwater หรือ underground water) นับว่าเป็นแหล่งทรัพยากรธรรมชาติที่สำคัญ มีปริมาณเพียงร้อยละ 1 ของปริมาณน้ำบนผิวโลก",
+    "source_id": "PHY-V02",
+    "statement": "Groundwater is about 1% of the amount of surface water.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0005-c02",
+        "english_gloss": "Groundwater normally occurs at depths no greater than 750 m below ground.",
+        "evidence": [
+          {
+            "locator": "Abstract and continental groundwater estimate",
+            "support": "Estimates a substantial volume of groundwater from 2 to 10 km.",
+            "title": "Ferguson et al., Geophysical Research Letters, Crustal Groundwater Volumes Greater Than Previously Thought",
+            "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021GL093549"
+          },
+          {
+            "locator": "Overview of deep water circulation",
+            "support": "Discusses circulation below shallow global groundwater cutoffs.",
+            "title": "Ferguson et al., Deep Meteoric Water Circulation in Earth's Crust",
+            "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020GL090461"
+          }
+        ],
+        "finding": "Water-bearing depth depends on the geological setting and salinity. Research estimates a substantial deep groundwater volume between 2 and 10 km, largely saline, and fresh water can also circulate deeper than a universal 750-m cutoff.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Section 3.3, first paragraph",
+        "ocr_note": null,
+        "original_thai": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+        "page_id": "PHYS-02-p0005",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 5,
+        "printed_page": 41,
+        "region_ids": [
+          "PHYS-02-p0005-r005"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0005/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "น้ำใต้ดินอยู่ได้ทั้งตื้นและลึกตามสภาพธรณีวิทยา ชั้นหิน และความเค็มของน้ำ น้ำใต้ดินระดับลึกมากมักมีความเค็มสูง จึงควรแยกจากแหล่งน้ำบาดาลจืดที่ใช้งานทั่วไป",
+        "uncertainty": "The research estimates deep groundwater volume. It should not be interpreted as an estimate of potable or readily extractable water.",
+        "verdict": "correct"
+      },
+      "record_sha256": "3113527e7e087c65ebb5998cd9f4a06da68ee9edc24df95a1da579c13608f078",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "89c8bb66c271beb59389e12de420112db65ba9c7e987d9ee3718431d9dc9a790",
+        "record": {
+          "claim_id": "PHYS-02-p0005-c02",
+          "page_id": "PHYS-02-p0005",
+          "source_id": "PHY-V02",
+          "pdf_page": 5,
+          "printed_page": 41,
+          "locator": "Section 3.3, first paragraph",
+          "region_ids": [
+            "PHYS-02-p0005-r005"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0005/scan.png",
+          "previous_staged_quote": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+          "scan_excerpt": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+          "quote_update_required": false,
+          "original_thai": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Abstract and continental groundwater estimate",
+              "support": "Estimates a substantial volume of groundwater from 2 to 10 km.",
+              "title": "Ferguson et al., Geophysical Research Letters, Crustal Groundwater Volumes Greater Than Previously Thought",
+              "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021GL093549"
+            },
+            {
+              "locator": "Overview of deep water circulation",
+              "support": "Discusses circulation below shallow global groundwater cutoffs.",
+              "title": "Ferguson et al., Deep Meteoric Water Circulation in Earth's Crust",
+              "url": "https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2020GL090461"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000030",
+            "label": "Hydrology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0005-c02",
+    "locator": "Section 3.3, first paragraph",
+    "page_id": "PHYS-02-p0005",
+    "pdf_page": 5,
+    "printed_page": 41,
+    "quote": "ปกติน้ำใต้ดินปรากฏลึกไม่เกิน 750 เมตรจากผิวดิน",
+    "source_id": "PHY-V02",
+    "statement": "Groundwater normally occurs at depths no greater than 750 m below ground.",
+    "subject": {
+      "id": "G000030",
+      "label": "Hydrology"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0009-c01",
+        "english_gloss": "The figure calls a seaward-flowing wave-driven channel a riptide.",
+        "evidence": [
+          {
+            "locator": "Rip current versus rip tide",
+            "support": "Distinguishes wave-driven rip currents from tides flowing through inlets.",
+            "title": "NOAA Ocean Service, What is a rip current?",
+            "url": "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+          },
+          {
+            "locator": "Formation",
+            "support": "Describes breaking waves and feeder currents.",
+            "title": "NOAA JetStream, Rip Currents",
+            "url": "https://www.noaa.gov/jetstream/ocean/rip-currents"
+          }
+        ],
+        "finding": "Use rip current for the narrow seaward flow driven mainly by breaking waves. A rip tide is a tidal flow through an inlet, estuary mouth or similar constriction. Sandbar gaps and structures can localize rip currents, and the arrows in the diagram show converging feeders then seaward flow.",
+        "issue_types": [
+          "factual_error",
+          "outdated_terminology"
+        ],
+        "locator": "Figure 1.40, right panel heading and Thai caption",
+        "ocr_note": null,
+        "original_source_text": "Riptides can occur when waves approach parallel to a beach",
+        "original_thai": null,
+        "page_id": "PHYS-02-p0009",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 9,
+        "printed_page": 45,
+        "region_ids": [
+          "PHYS-02-p0009-r002"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0009/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "กระแสน้ำไหลออกจากฝั่ง (rip current) เป็นกระแสน้ำแคบที่ไหลออกสู่ทะเล เกิดได้เมื่อคลื่นแตกตัวและน้ำที่สะสมใกล้ฝั่งไหลกลับออกไปตามช่องเปิดหรือข้างสิ่งก่อสร้าง",
+        "uncertainty": "The left panel already uses the correct English term. This correction is for the right panel heading and any caption that implies simple wave reflection is sufficient.",
+        "verdict": "correct"
+      },
+      "record_sha256": "f7f683d0acd334814fbf37495707d2925b4ffdae97bcf3342c22996af64aa906",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "61a629af8c9c7a2bbbfe33575d722050d5006d5fbf8e4fce789b165e33e60cf9",
+        "record": {
+          "claim_id": "PHYS-02-p0009-c01",
+          "page_id": "PHYS-02-p0009",
+          "source_id": "PHY-V02",
+          "pdf_page": 9,
+          "printed_page": 45,
+          "locator": "Figure 1.40, right panel heading and Thai caption",
+          "region_ids": [
+            "PHYS-02-p0009-r002"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0009/scan.png",
+          "previous_staged_quote": "Riptides can occur when waves approach parallel to a beach",
+          "scan_excerpt": "Riptides can occur when waves approach parallel to a beach",
+          "quote_update_required": false,
+          "original_thai": null,
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Figure 1.40 panel heading, on two lines.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Rip current versus rip tide",
+              "support": "Distinguishes wave-driven rip currents from tides flowing through inlets.",
+              "title": "NOAA Ocean Service, What is a rip current?",
+              "url": "https://oceanservice.noaa.gov/facts/ripcurrent.html"
+            },
+            {
+              "locator": "Formation",
+              "support": "Describes breaking waves and feeder currents.",
+              "title": "NOAA JetStream, Rip Currents",
+              "url": "https://www.noaa.gov/jetstream/ocean/rip-currents"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000031",
+            "label": "Oceanography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0009-c01",
+    "locator": "Figure 1.40, right panel heading and Thai caption",
+    "page_id": "PHYS-02-p0009",
+    "pdf_page": 9,
+    "printed_page": 45,
+    "quote": "Riptides can occur when waves approach parallel to a beach",
+    "source_id": "PHY-V02",
+    "statement": "The figure calls a seaward-flowing wave-driven channel a riptide.",
+    "subject": {
+      "id": "G000031",
+      "label": "Oceanography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000027",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000033",
+          "score": 0.8125
+        },
+        {
+          "concept_id": "G000043",
+          "score": 0.8108
+        }
+      ],
+      "record": {
+        "claim_id": "PHYS-02-p0017-c01",
+        "english_gloss": "The lower, ablation part of a glacier is named an erosion/abrasion zone in Thai and defined only by melting exceeding accumulation.",
+        "evidence": [
+          {
+            "locator": "Ablation and ablation area",
+            "support": "Lists mechanisms and defines mass loss.",
+            "title": "USGS Glossary of Glacier Terminology",
+            "url": "https://pubs.usgs.gov/of/2004/1216/a/a.html"
+          },
+          {
+            "locator": "Glacier mass balance",
+            "support": "Identifies the positive accumulation area and negative ablation area.",
+            "title": "USGS Satellite Image Atlas of Glaciers of the World, Figure 72",
+            "url": "https://pubs.usgs.gov/pp/p1386a/gallery2-fig72.html"
+          }
+        ],
+        "finding": "Glacier ablation is mass loss from the glacier. It includes melting, sublimation and sometimes other mechanisms, whereas glacial erosion concerns wearing or removing bedrock. The ablation zone has negative net mass balance over the reference period.",
+        "issue_types": [
+          "factual_error",
+          "oversimplification"
+        ],
+        "locator": "Opening paragraph and Figure 1.52, zone of ablation",
+        "ocr_note": null,
+        "original_thai": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อย ๆ จากการละลายมากกว่าการสะสมตัว",
+        "page_id": "PHYS-02-p0017",
+        "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+        "pdf_page": 17,
+        "printed_page": 53,
+        "region_ids": [
+          "PHYS-02-p0017-r003",
+          "PHYS-02-p0017-r033",
+          "PHYS-02-p0017-r038"
+        ],
+        "scan_path": "batch/300dpi/PHYS-02-p0017/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Physical geography",
+        "suggested_thai": "ส่วนที่ธารน้ำแข็งสูญเสียมวลมากกว่าที่สะสมในช่วงเวลาที่พิจารณา เรียกว่าเขตสูญเสียมวลของธารน้ำแข็ง (zone of ablation) การสูญเสียมวลอาจเกิดจากการละลาย การระเหิด หรือกระบวนการอื่นตามลักษณะของธารน้ำแข็ง",
+        "uncertainty": "Melting is often the main alpine mechanism. The distinction from bedrock erosion remains important.",
+        "verdict": "correct"
+      },
+      "record_sha256": "3a595dc4f18bf1210292ae04fc8c2e8f69ee306f6f8be2c2ebee6922bdbf4682",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "178eee4e57eda18728b2f2060c66d9d5e5f41ae66e09c7abea999f57d331b382",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "15ecddb38de97a257019ce60ff2005ddc51f0db0e9891ba6fc5c3c8615a4646b",
+        "record": {
+          "claim_id": "PHYS-02-p0017-c01",
+          "page_id": "PHYS-02-p0017",
+          "source_id": "PHY-V02",
+          "pdf_page": 17,
+          "printed_page": 53,
+          "locator": "Opening paragraph and Figure 1.52, zone of ablation",
+          "region_ids": [
+            "PHYS-02-p0017-r003",
+            "PHYS-02-p0017-r033",
+            "PHYS-02-p0017-r038"
+          ],
+          "scan_path": "batch/300dpi/PHYS-02-p0017/scan.png",
+          "previous_staged_quote": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อย ๆ จากการละลายมากกว่าการสะสมตัว",
+          "scan_excerpt": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อยๆ จากการละลายมากกว่าการสะสมตัว",
+          "quote_update_required": true,
+          "original_thai": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อย ๆ จากการละลายมากกว่าการสะสมตัว",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints 'เรื่อยๆ' with no space; the audit quote has 'เรื่อย ๆ'.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Ablation and ablation area",
+              "support": "Lists mechanisms and defines mass loss.",
+              "title": "USGS Glossary of Glacier Terminology",
+              "url": "https://pubs.usgs.gov/of/2004/1216/a/a.html"
+            },
+            {
+              "locator": "Glacier mass balance",
+              "support": "Identifies the positive accumulation area and negative ablation area.",
+              "title": "USGS Satellite Image Atlas of Glaciers of the World, Figure 72",
+              "url": "https://pubs.usgs.gov/pp/p1386a/gallery2-fig72.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000001",
+            "label": "Geomorphology"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "PHYS-02-p0017-c01",
+    "locator": "Opening paragraph and Figure 1.52, zone of ablation",
+    "page_id": "PHYS-02-p0017",
+    "pdf_page": 17,
+    "printed_page": 53,
+    "quote": "เรียกส่วนที่ต่ำของธารน้ำแข็งว่า เขตการเสียดกร่อน (zone of ablation) ซึ่งเป็นเขตที่ปริมาณน้ำแข็งลดลงเรื่อยๆ จากการละลายมากกว่าการสะสมตัว",
+    "source_id": "PHY-V02",
+    "statement": "The lower, ablation part of a glacier is named an erosion/abrasion zone in Thai and defined only by melting exceeding accumulation.",
+    "subject": {
+      "id": "G000001",
+      "label": "Geomorphology"
+    }
+  }
+]

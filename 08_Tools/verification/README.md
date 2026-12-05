@@ -26,6 +26,7 @@ Exit code 0 means pass, 1 means findings, 2 means bad usage. `--json` gives mach
 | `tgeo.py ingest-idempotence -- <atlas_ingest inputs>` | Runs `08_Tools/atlas_ingest.py` twice against a throwaway SQLite state and snapshot folder and fails if the second run changes the report, any database row or the snapshot. `--from-state 08_Tools/atlas-ingestion.sqlite` starts from a copy of the real state, which is never modified. |
 | `tgeo.py rebuild` | Runs every `build.py` (loose and inside ZIPs, including `04_Website`, `05_Renderer` and the archives) and the GeoLab `work/integrate.cjs` in temporary copies. Every file the build rewrites must come out byte-identical. |
 | `tgeo.py copies` | Compares the copies listed in `tgeo_tools/copies.json`: the Core data in `03_Atlas_Core`, `05_Renderer` and `04_Website`, the two Core validators, and the three Dune Wind Lab bundles. |
+| `tgeo.py handoff generate / preflight / ingest-dry-run / record` | Versioned audit handoff manifests and a fail-closed preflight (issue #5). See "Audit handoff manifests" below. |
 | `tgeo.py hashes` | Verifies SHA-256 values recorded in Markdown manifest tables and in JSON manifests with `path` and `sha256`. |
 | `tgeo.py simulations` | Validates each `simulation-assets.json` against its `$schema`, checks entry files and resolves concept references through Core aliases. |
 | `tgeo.py viewer` | Parses legacy viewer `const data=[...]` arrays and checks parents, links and Core alias coverage. |
@@ -41,6 +42,30 @@ Example idempotence run for the completed local batch and the supported factual-
 ```
 
 Pass any `atlas_ingest.py` inputs after `--` except `--state`, `--snapshot-dir`, `--dry-run`, `--activate` and `--select-version`, which the check sets itself.
+
+## Audit handoff manifests
+
+A manifest names the exact files of one audit batch so a wrong or altered file is caught before `atlas_ingest.py` sees it. Two kinds of digest stay separate: `inputs[].sha256` is the SHA-256 of a file's raw bytes, and `claims[].claim_sha256` is the claim hash `atlas_ingest.py` computes (`sha256(json.dumps(claim, ensure_ascii=False, sort_keys=True, allow_nan=False).encode("utf-8"))`, whole claim object, default separators). A test compares the two implementations.
+
+Stages say what must exist, so an early handoff carries no future artifacts: `screening` needs `claims`; `scan-checked` adds `verifications`; `adjudicated` adds `verdicts`. Optional inputs are `parent-claims` (the baseline the claims derive from), `checkpoint` and `queue`.
+
+```powershell
+# write a manifest (refused if the inputs fail their own preflight)
+tgeo.py handoff generate --batch-id supported-2026-12-02-scan-checked --stage scan-checked `
+  --claims 08_Tools/factual-audit-supported-2026-12-02.scan-checked.json `
+  --verifications 08_Tools/factual-audit-supported-2026-12-02.verifications.json `
+  --out 08_Tools/<batch>.manifest.json
+# check it (reads only; exit 1 on any error)
+tgeo.py handoff preflight 08_Tools/<batch>.manifest.json [--ledger 08_Tools/handoff-ledger.json]
+# preflight, then atlas_ingest.py --dry-run on the manifest's files; nothing starts if preflight fails
+tgeo.py handoff ingest-dry-run 08_Tools/<batch>.manifest.json
+# after a real import, add the batch to the replay ledger
+tgeo.py handoff record 08_Tools/<batch>.manifest.json --ledger 08_Tools/handoff-ledger.json
+```
+
+Preflight fails on: a missing input, altered file bytes, a record count that differs from the manifest, a claim whose hash differs from the one recorded, claims added or removed, an unsupported schema version or claim hash algorithm, an altered manifest, a page outside the source, an excerpt verification or verdict bound to a different claim hash (stale), duplicate verifications or verdicts, orphans, verifications of one page at different OCR revisions, an approved or corrected verdict without a verified excerpt, and any verdict for a claim whose subject does not resolve in Core. Each diagnostic names the artifact and claim and the expected digest. With `--ledger`, a batch ID that was applied with a different manifest fails (`batch-id-replay`); the identical manifest passes with an `already-applied` note. Only `record` writes the ledger.
+
+Not checked here: a page-level OCR `revision` is recomputed by `atlas_ingest.py` from the OCR checkpoints, which preflight does not read; `ingest-dry-run` surfaces a stale revision in the ingest queue. `examples/handoff-manifest.example.json` is the manifest for the 25-claim supported batch (23 mapped, 2 unresolved).
 
 ## The rules
 

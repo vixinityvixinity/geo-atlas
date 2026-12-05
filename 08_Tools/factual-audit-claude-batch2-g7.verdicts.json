@@ -1,0 +1,357 @@
+[
+  {
+    "claim_id": "PHYS-03-p0108-c01",
+    "claim_sha256": "02dfe02a42488d6526ec831d977ef9dec63b15d1b3e72dc8ea8911c59aacba61",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The 2001 earthquakes triggered numerous landslides in the San Salvador area. USGS locates the best-known January slide at Las Colinas in Santa Tecla, a western suburb. Confirm image identity before changing the caption to that precise location.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/of/2001/ofr-01-0276/figure9.html",
+        "locator": "Las Colinas photo caption",
+        "title": "USGS, Figure 9, Socioeconomic and Environmental Impacts of Landslides"
+      },
+      {
+        "url": "https://pubs.usgs.gov/publication/70217356",
+        "locator": "Abstract",
+        "title": "USGS landslide field investigation"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The year, trigger and location of the USGS-documented Las Colinas event are well established. The identification of the textbook photo with that event is provisional. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0022-c01",
+    "claim_sha256": "35a084f68894938b3009adf764bf51748c5abd53808027798e68a12262149089",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The value is seven hundred twenty thousand centimetres, conventionally grouped 720,000. The computation and final representative fraction of 1:100,000 are correct when the intended denominator is used.",
+    "scientific_sources": [
+      {
+        "url": "https://www.nist.gov/pml/owm/si-units-length",
+        "locator": "Metric relationships",
+        "title": "NIST, SI Units–Length"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence. The error is the printed digit grouping, and the final ratio is correct. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0024-c01",
+    "claim_sha256": "9d027c24857e97d8544ffd5cba3451fdbb7fd99f6811229f357aa5321191dc9f",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A compass aligns with the horizontal component of the local magnetic field. That direction does not necessarily point along a bearing toward the magnetic dip pole. Declination varies with place and time.",
+    "scientific_sources": [
+      {
+        "url": "https://www.ncei.noaa.gov/products/magnetic-declination",
+        "locator": "Does the compass needle point toward the magnetic pole?",
+        "title": "NOAA NCEI, Magnetic Declination"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence. The statement concerns a normal magnetic compass and local field direction. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0025-c01",
+    "claim_sha256": "788dec249aa5af69d65cbe1e65cba09ecb1007a40ef80ee2011482d1ee4e30f6",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "These cannot stand as present-day coordinates. For epoch 2025.0, WMM2025 computes north 85.76°N, 139.30°E and south 63.85°S, 135.08°E. Give the year, model, and the definition based on a vertical local field.",
+    "scientific_sources": [
+      {
+        "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/NESDIS/NCEI/WWM_Report_2025.pdf#page=20",
+        "locator": "Magnetic pole coordinates at 2025.0",
+        "title": "NOAA and British Geological Survey, US/UK World Magnetic Model for 2025–2030"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: outdated_figure. Uncertainty: High confidence in the epoch-specific model values. The epoch of the textbook coordinates and their historical accuracy were not established. These are dip poles, which have a different definition from centered geomagnetic poles. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0027-c01",
+    "claim_sha256": "13c72e565ea311e7b37602a11f9d806e68355ef78a1ba5bdf8dbbe0e4bf31609",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The printed paragraph gives 60° per zone. Standard width is 6° of longitude. The later paragraph and the worked central meridian at 177°W agree with 6°. There are zone-width exceptions around Norway and Svalbard.",
+    "scientific_sources": [
+      {
+        "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys",
+        "locator": "Universal Transverse Mercator",
+        "title": "U.S. National Geospatial-Intelligence Agency, Coordinate Systems"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence. The 60° is visible on the scan and is independently contradicted by the surrounding textbook context. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0027-c02",
+    "claim_sha256": "c42a1c05f12cd00c672db76302677cbe2713bf7da560a2101626b48e3e6c65e0",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "UTM covers longitudes around the Earth within the specified latitude limits. The usual complementary grid in polar areas is UPS, as the following textbook page already explains.",
+    "scientific_sources": [
+      {
+        "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys",
+        "locator": "UTM and UPS",
+        "title": "U.S. National Geospatial-Intelligence Agency, Coordinate Systems"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the conventional bounds. The phrase may have been intended to describe coverage across longitudes only. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0084-c01",
+    "claim_sha256": "4fb9d81e63c54df6f0cb4254d827687412bcea3f6b449d410fa0e105b557e18b",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Terrain-mapping lidar commonly uses near-infrared light near 1,064 nm, longer than visible wavelengths. Green wavelengths near 532 nm are common for bathymetric lidar. Lidar has multiple applications and wavelengths.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/media/audio/eyes-earth-episode-110-geospatial-information-response-team",
+        "locator": "Topographic and bathymetric lidar discussion",
+        "title": "USGS, Eyes on Earth: Geospatial Information Response Team"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence for the usual wavelength examples. Specific instruments can use other wavelengths. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0087-c01",
+    "claim_sha256": "ad3f4cf6be1acb8cfe8b188590aa816cc0d4ff8ca9c418f9299bfed3e91a55fe",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "About 0.5 μm is a useful approximate peak of the Sun’s spectral emission per unit wavelength. In reflected-light remote sensing, surfaces and the atmosphere reflect incident solar radiation, with the resulting spectrum dependent on the target and conditions.",
+    "scientific_sources": [
+      {
+        "url": "https://courses.ems.psu.edu/meteo300/book/export/html/2",
+        "locator": "Wien displacement law and solar irradiance",
+        "title": "Penn State, Fundamentals of Atmospheric Science"
+      },
+      {
+        "url": "https://airs.jpl.nasa.gov/system/presentations/files/169_Yurganov_AIRSreport2014oct2.pdf#page=2",
+        "locator": "Solar spectrum plot",
+        "title": "NASA JPL AIRS science presentation"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the distinction and approximate peak. The detailed solar spectrum varies with spectral representation and conditions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0095-c01",
+    "claim_sha256": "6b2763f166ff0644fe1bec1ae2a2933a03a3c7d4ea22d5ef44e3ddea1118911e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "USGS and the original Landsat 5 instrument interface specification give 10.40 to 12.50 µm for TM band 6. The printed opening and closing values are both wrong.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites",
+        "locator": "Landsat 4–5 TM table",
+        "title": "USGS, Landsat band designations"
+      },
+      {
+        "url": "https://landsat.usgs.gov/sites/default/files/documents/LS-ICD-43_L5_to_Ground_Station_ICD.pdf#page=31",
+        "locator": "TM band ranges",
+        "title": "Landsat 5 to Ground Station Interface Control Document"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence. This correction concerns Landsat 4–5 TM and does not alter other sensor rows. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0096-c01",
+    "claim_sha256": "78a1552aa00fb04d2f1370ceaaf07106a87835ddc5e28721bdb5ee529879b873",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Landsat 8 and Landsat 9 each repeat their ground track every 16 days. Their orbit schedules are offset by eight days, so the pair offers an eight-day nominal repeat at a given path. A usable cloud-free acquisition is a separate matter.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/faqs/what-are-acquisition-schedules-landsat-satellites",
+        "locator": "Landsats 8 and 9 repeat and offset",
+        "title": "USGS, Landsat acquisition schedules"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence for Landsat 8 and 9. The original table groups multiple Landsat generations and was not checked here for every historical mission. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0096-c02",
+    "claim_sha256": "e3239e27b192c4b6a67844f944cedf69c1cfa44eda69d5bac0f784c6ee2bdf0b",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "USGS gives a nominal swath width of 185 km. Its band reference lists the Landsat 7 and Landsat 8–9 scene extent as approximately 170 km north–south by 183 km east–west. Swath width and nominal scene dimensions should be distinguished.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/landsat-missions/landsat-8",
+        "locator": "Orbital facts",
+        "title": "USGS, Landsat 8"
+      },
+      {
+        "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites",
+        "locator": "Landsat 8–9 scene dimensions",
+        "title": "USGS, Landsat band designations"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the USGS reference figures. Actual footprint and product geometry depend on acquisition and processing. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0097-c02",
+    "claim_sha256": "6072c00f61aac0285ad810983a8ad8598a2e88259db4e36470d5cddbdee31a58",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "NASA’s instrument specification lists bands 3–7 at 500 m nominal nadir resolution. The 250 m and 1 km band ranges printed on either side are consistent with NASA.",
+    "scientific_sources": [
+      {
+        "url": "https://modis.gsfc.nasa.gov/about/specifications.php",
+        "locator": "Spatial Resolution",
+        "title": "NASA Goddard, MODIS instrument specifications"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence for the nominal native resolutions. Individual products can have different grid resolutions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-01-p0097-c03",
+    "claim_sha256": "c6b59d50acd282632bf4bbe3227702cd1389b70ee6862fdbbef8696afda5de76",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "NASA specifies 2,330 km across track and 10 km along track at nadir per scan. Packaged data can span multiple scans, but the table does not specify a product or segment definition for the square.",
+    "scientific_sources": [
+      {
+        "url": "https://modis.gsfc.nasa.gov/about/specifications.php",
+        "locator": "Swath Dimensions",
+        "title": "NASA Goddard, MODIS instrument specifications"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in instrument dimensions. The source of the textbook’s along-track dimension was not established. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0004-c01",
+    "claim_sha256": "3145dec1ae0f9857d61248f86c03c8c095419db9e19f75c43ced1007aa119825",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The defining property is grouping without labeled training examples. Some implementations use random initialization or sampling, but that is not a condition of unsupervised classification.",
+    "scientific_sources": [
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/analysis/image-analyst/the-image-classification-wizard.html",
+        "locator": "Classification Method",
+        "title": "Esri, Image Classification Wizard"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence. Specific algorithms can differ in initialization, sampling and clustering rule. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0017-c01",
+    "claim_sha256": "2aebaebee957c38ada9244b9fca68719977ef8879d604c1f00bcecc64e118c6c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A cell has a value per band. A single-band elevation raster has one value per location, while a multispectral image may have multiple values at the same location, one from each band.",
+    "scientific_sources": [
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/data/imagery/raster-bands-pro-.html",
+        "locator": "Single-band and multiband data",
+        "title": "Esri ArcGIS Pro, Raster bands"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence for single-band and multiband rasters. The excerpt presents the one-value rule without specifying bands. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0025-c01",
+    "claim_sha256": "fa20d795cd88bd9fdbc532433e902411a1575cbbc269adb35467e3fbf4e15153",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A vector feature layer commonly represents a theme and a geometry type. Its features can have multiple attributes, and those fields can be used together in symbology. The school example that follows already refers to additional descriptive data.",
+    "scientific_sources": [
+      {
+        "url": "https://doc.esri.com/en/arcgis-pro/latest/help/mapping/layer-properties/feature-layers.html",
+        "locator": "Attribute tables and properties",
+        "title": "Esri, Feature layers"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence about vector feature layers. The point is the ambiguity of the one-characteristic wording in this vector-data context. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0032-c01",
+    "claim_sha256": "aad7c89a6dabb5908bcb125f57e1fa03e502aa55d3f081b81dec5830e2c73f17",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Esri retired ArcGIS Explorer Online. Its documentation now directs users to ArcGIS Online Map Viewer. The Windows-style screenshot should be retained only as historical context or replaced when updating exercises.",
+    "scientific_sources": [
+      {
+        "url": "https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/whats-new-in-arcgis-online-december-2013",
+        "locator": "ArcGIS Explorer Online retired",
+        "title": "Esri, December 2013 ArcGIS Online release"
+      },
+      {
+        "url": "https://doc.esri.com/en/arcgis-online/latest/get-started/view-maps-mv.html",
+        "locator": "ArcGIS Online",
+        "title": "Esri, View maps"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_terminology, outdated_software. Uncertainty: High confidence in the product retirement and current documentation. Account access and individual exercise compatibility were outside this check. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0036-c01",
+    "claim_sha256": "f482499cfcb25d2ef45b4c634205e228cae8bc06e041054b5426fe3ae9ef10d4",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The nominal baseline is 24 constellation slots. The number of healthy operational satellites varies and is generally higher. The US government’s June 2025 public briefing reported 31 healthy satellites out of 38 in orbit.",
+    "scientific_sources": [
+      {
+        "url": "https://archive.gps.gov/systems/gps/space/",
+        "locator": "Baseline and expanded constellation",
+        "title": "GPS.gov, Space Segment"
+      },
+      {
+        "url": "https://www.gps.gov/sites/default/files/2025-08/2025%20Public%20ICWG%20Post%20Presentation_Approved_20250625.pdf#page=13",
+        "locator": "GPS Constellation Status",
+        "title": "GPS public interface control working group briefing, June 2025"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: outdated_figure, oversimplification. Uncertainty: High confidence in the baseline and dated briefing. Operational count is date-dependent. The historical counts represented by the textbook were not established. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0036-c03",
+    "claim_sha256": "289d0161f51af7489de3d1cedb1bf84abba974cdc7d1de976c907146b6bd9e7b",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The main station remains at Schriever in Colorado. The U.S. Space Force identifies its 2d Navigational Warfare Squadron under Mission Delta 31 as the operator and controller.",
+    "scientific_sources": [
+      {
+        "url": "https://www.ussf-cfc.spaceforce.mil/About-Us/Fact-Sheets/Display/Article/2381726/global-positioning-system",
+        "locator": "GPS operators and control segment",
+        "title": "U.S. Space Force Combat Forces Command, Global Positioning System"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_terminology. Uncertainty: High confidence for the operator currently identified in the Space Force fact sheet. Organizational names may change. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0039-c01",
+    "claim_sha256": "76b499281cc8ff1d6e6d932e0d24e8356827983d252b93cc24be94c8e2266a0c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A standalone unconstrained 3D fix normally solves four unknowns: three position coordinates and receiver clock bias. A three-satellite 2D fix can be possible with a known or assumed altitude or a comparable extra constraint. More than four usable signals are common in practice.",
+    "scientific_sources": [
+      {
+        "url": "https://www.gps.gov/trilateration",
+        "locator": "Four-satellite example",
+        "title": "GPS.gov, Trilateration"
+      },
+      {
+        "url": "https://www.gps.gov/sites/default/files/2025-07/1995-SPS-signal-specification.pdf#page=9",
+        "locator": "Pseudorange and clock definitions",
+        "title": "GPS Standard Positioning Service Signal Specification"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence for the conventional standalone solution. The textbook mentions clock mismatch later, but the quoted 2D rule omits the additional spatial constraint. Original textbook statement kept separately in the claim record."
+  }
+]

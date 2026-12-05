@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 (issue 3): 156 non-supported claims",
+  "status": "inventory_done_no_verdicts_possible",
+  "claims_source": "08_Tools/factual-audit-2026-12-02.review.json",
+  "claims_total": 156,
+  "per_verdict": {
+    "correct": 84,
+    "correct_and_update": 10,
+    "qualify": 52,
+    "update": 10
+  },
+  "missing_per_check": {
+    "a_scan_packet": 156,
+    "b_quote_matches": 122,
+    "c_concept_mapping": 156,
+    "d_finding_and_evidence": 0
+  },
+  "gap_patterns": {
+    "a_scan_packet+b_quote_matches+c_concept_mapping": 122,
+    "a_scan_packet+c_concept_mapping": 34
+  },
+  "claims_with_verdict": 0,
+  "complete_subset": 0,
+  "last_claim_id": null,
+  "skipped_ids_with_reason": "all 156: no scan packet/transcript under staged-outputs and no proposed concept mapping (subject namespace factual-audit-unmapped); 122 also lack an OCR quote match",
+  "scan_check_groups": {
+    "file": "08_Tools/factual-audit-claude-batch2-scan-check-groups.json",
+    "groups": 8,
+    "scan_files_missing": 0
+  },
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-inventory.py": "51aa9b18d4591fc19304e4fc735c94325516c21977d36e61d39308a095b10e49",
+    "08_Tools/factual-audit-claude-batch2-inventory.json": "f029e255f873d48a6f4a95f9036600821a4b72e418cadac91777fffdb066f6c5",
+    "08_Tools/factual-audit-claude-batch2-dryrun.json": "9b9b23d723004db28eedc49e3e7ef977001242476c5353f01ac2d463f05b6f5c",
+    "08_Tools/factual-audit-claude-batch2-scan-check-groups.json": "85a8438c3b4fcefbb36b1d90414bc26ce8f4cc7433d09e5f3326773b126a95e5"
+  },
+  "validation": {
+    "inventory": "exit 0",
+    "baseline_dry_run_review_json_no_verdicts": "exit 0; claim rows unresolved_alias 181 (all claims in file, incl. 25 supported unmapped there); graph claims 0",
+    "test_atlas_ingest": "Ran 15 tests, OK"
+  },
+  "next_needed": [
+    "scan packets/transcripts for the 156 claims (scan-check groups)",
+    "proposed concept mappings for the 156 claims",
+    "then: corrected/qualify verdict drafts via deterministic builder"
+  ]
+}

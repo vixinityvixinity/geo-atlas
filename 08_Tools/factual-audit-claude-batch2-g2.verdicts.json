@@ -1,0 +1,361 @@
+[
+  {
+    "claim_id": "HUM-02-p0067-c01",
+    "claim_sha256": "53114b4bc7f3ca3831976aac19f6e9eb95ad9f1c16f435c651038471492e9f6a",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The count is consistent with an early-2000s historical snapshot. Starbucks reported 6,193 stores on December 29, 2002, and 7,225 at fiscal year-end 2003. The original graphic needs an explicit date if retained. The openings rate needs a defined period and a distinction between gross and net additions.",
+    "scientific_sources": [
+      {
+        "url": "https://www.sec.gov/Archives/edgar/data/829224/000089102004000134/v96189e10vq.htm",
+        "locator": "Store-count table, December 29, 2002 comparison",
+        "title": "Starbucks SEC Form 10-Q, December 2003"
+      },
+      {
+        "url": "https://about.starbucks.com/uploads/2023/02/AboutUs-Company-Timeline-2.6.23.pdf#page=3",
+        "locator": "2003 entry",
+        "title": "Starbucks company timeline"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: outdated_figure. Uncertainty: The graphic’s precise reference date and gross daily openings were not independently verified. The store count is broadly consistent with the company filings for the period. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0072-c01",
+    "claim_sha256": "e9a9565f699b492d56c7d7e1a9da876b61e996fb310ca8d51fa6594fb04758ae",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The legend codes assessments of governments’ actions, not the prevalence of child labour. It refers to 2011 country assessments published in 2012, but the rounded 215 million and 115 million global counts in the graphic describe child labour and hazardous work in 2008. The 2024 ILO/UNICEF estimates are 138 million and 54 million, respectively.",
+    "scientific_sources": [
+      {
+        "url": "https://www.ilo.org/sites/default/files/2025-06/2024%20Global%20Estimates%20of%20Child%20Labour%20Report.pdf#page=9",
+        "locator": "Historical trends table",
+        "title": "ILO and UNICEF, 2024 Global Estimates of Child Labour"
+      },
+      {
+        "url": "https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2011/tda2011.pdf",
+        "locator": "Assessment subject and reporting period",
+        "title": "U.S. Department of Labor, 2011 Findings on the Worst Forms of Child Labor"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification, outdated_figure. Uncertainty: No claim about causal contribution from globalization can be inferred from the map. The graphic’s other totals were not checked. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0096-c01",
+    "claim_sha256": "7aa12e9908d8cbddc5218a2b01b7a00e7a5943c8b43d5d4a937c68018fb5d5dd",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The corresponding modern national-accounts term, GNI, uses residence of economic units, not nationality. It equals GDP plus primary income receivable from abroad minus primary income payable abroad. GNI per capita divides by population.",
+    "scientific_sources": [
+      {
+        "url": "https://databank.worldbank.org/metadataglossary/world-development-indicators/series/NY.GNP.PCAP.CD",
+        "locator": "Long definition and methodology",
+        "title": "World Bank DataBank Metadata Glossary, GNI per capita"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: Figure 4.8’s underlying World Bank series identifier and unit were not established from the cropped graphic. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0097-c01",
+    "claim_sha256": "8d7ef12b142c06cb0d16ef7b7847e10b8859cd41e5f4cee36919cd3fa0a80a14",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The $1.90 line in 2011 PPP was introduced in 2015. The 2017 date can refer to map observation, independently of the adoption date. As of the June 2025 update, the Bank uses $3.00 in 2021 PPP for international extreme-poverty comparisons. Preserve the old threshold if retaining the historical map.",
+    "scientific_sources": [
+      {
+        "url": "https://www.worldbank.org/en/news/factsheet/2022/05/02/fact-sheet-an-adjustment-to-global-poverty-lines",
+        "locator": "Prior $1.90 line and its date",
+        "title": "World Bank, An Adjustment to Global Poverty Lines"
+      },
+      {
+        "url": "https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines",
+        "locator": "International extreme poverty threshold",
+        "title": "World Bank, June 2025 Update to Global Poverty Lines"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: factual_error, outdated_figure. Uncertainty: The different PPP vintages cannot be compared as nominal U.S. dollars. The ranking of individual countries in the map was beyond this check. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0099-c01",
+    "claim_sha256": "0741c49b66a7e03f2b9ec4123c05692166ad71c74dc7c2ac70897255cd29a172",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The exact score and sequence match the 2018 Statistical Update’s 2017 HDI observations. The 2019 Human Development Report gives Norway 0.954 in its new 2018 observation. State the observation year and edition independently.",
+    "scientific_sources": [
+      {
+        "url": "https://hdr.undp.org/system/files/documents/2018humandevelopmentstatisticalupdate.pdf#page=32",
+        "locator": "Table 1, HDI for 2017",
+        "title": "UNDP, Human Development Indices and Indicators: 2018 Statistical Update"
+      },
+      {
+        "url": "https://hdr.undp.org/system/files/documents/hdr2019.pdf#page=318",
+        "locator": "Table 2, HDI trends through 2018",
+        "title": "UNDP, Human Development Report 2019"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The exact top-five fingerprint substantiates the intended edition. Historical HDI estimates may be revised by later editions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0101-c01",
+    "claim_sha256": "d77d5b1c200591ca4647669ff930a7ee1ba91ee6e7f48c519661365036ec1dba",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The countries named are the bottom three in the 2019 report’s 2016–2018 life-evaluation ranking. Afghanistan is in Asia. The other two countries are in Africa.",
+    "scientific_sources": [
+      {
+        "url": "https://www.worldhappiness.report/ed/2019/changing-world-happiness/",
+        "locator": "Figure 2.7, Ranking of Happiness 2016–2018",
+        "title": "World Happiness Report 2019, Changing World Happiness"
+      },
+      {
+        "url": "https://unstats.un.org/unsd/methodology/m49/",
+        "locator": "Geographic Regions, Afghanistan",
+        "title": "United Nations Statistics Division, M49"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The ranking is a dated survey result and should not be interpreted as a current ranking. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0101-c02",
+    "claim_sha256": "ab2cd0e2868c0f4bb0eadb2ac961d9eb7ab523f116a73b116d4842578ad0377d",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The 2019 World Happiness Report ranking uses Gallup World Poll life evaluations on the 0–10 Cantril ladder. Bhutan’s GNH index is a separate multidimensional national measure. The table values match the life-evaluation rankings.",
+    "scientific_sources": [
+      {
+        "url": "https://www.worldhappiness.report/ed/2019/changing-world-happiness/",
+        "locator": "Survey method and Figure 2.7",
+        "title": "World Happiness Report 2019, Changing World Happiness"
+      },
+      {
+        "url": "https://files.worldhappiness.report/WHR12.pdf#page=134",
+        "locator": "National measurement of GNH",
+        "title": "World Happiness Report 2012, Bhutan GNH index discussion"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The two indices address related topics and use different instruments and scales. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0102-c01",
+    "claim_sha256": "ee6407eeb75787140fe5f86ea28674afc4a43cc937c21ea3d64b9310884af5a2",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The UN General Assembly adopted the Agenda on 25 September 2015. Paragraph 21 sets 1 January 2016 as the effective date of the SDGs and their targets. The Agenda guides decisions through 2030 and does not set an August 2030 cutoff.",
+    "scientific_sources": [
+      {
+        "url": "https://sdgs.un.org/2030agenda",
+        "locator": "Preamble and paragraph 21",
+        "title": "United Nations General Assembly, A/RES/70/1"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The 17 goals and 169 targets on the page are correct. Some individual targets had earlier deadlines. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0102-c02",
+    "claim_sha256": "075265e2dd51d40965137fdf0b41deadbfe305cc68788a298fcda669b36e3776",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The text inside the figure says Sustainable Development Goals and depicts goals 1–17. The icon grid belongs to the SDGs described in the nearby paragraph.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/sustainabledevelopment/news/communications-material/",
+        "locator": "SDG icons and logo",
+        "title": "United Nations, Sustainable Development Goals communications materials"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence from the visible labels and official UN icon set. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0004-c01",
+    "claim_sha256": "166da007a88618de5d7c8cbd378c059f11cd14e889369165b54d95b7b4ef7eb2",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The threshold direction and denominator are wrong. India's 2011 census-town definition requires at least 75% of male main workers to be engaged in non-agricultural pursuits. The other two stated thresholds, 5,000 inhabitants and 400 inhabitants per square kilometre, agree with the census.",
+    "scientific_sources": [
+      {
+        "url": "https://censusindia.gov.in/nada/index.php/catalog/40511/download/44143/ORGI_circular002_2021.pdf#page=2",
+        "locator": "Urban unit definition",
+        "title": "Census of India, Census Circular No. 2"
+      },
+      {
+        "url": "https://censusindia.gov.in/nada/index.php/catalog/27722/download/30891/DH_24_2001_MAH.pdf#page=20",
+        "locator": "Definition of Census Town",
+        "title": "Census of India, District Census Handbook"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence. Statutory towns are a distinct census category. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0004-c02",
+    "claim_sha256": "3a9617a0bc77544da82f707c5ba388fa2dad0cc3efb93aa354da6786d2d14593",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "In the 2010 Census, urban clusters had 2,500 to fewer than 50,000 people. Urbanized areas started at 50,000. The 2020 Census eliminated the distinction and uses a minimum of 2,000 housing units or 5,000 people for an urban area, with additional delineation criteria.",
+    "scientific_sources": [
+      {
+        "url": "https://cdn.www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural/2010-urban-rural.html",
+        "locator": "Urban Clusters and Urbanized Areas",
+        "title": "U.S. Census Bureau, 2010 Census Urban and Rural Classification"
+      },
+      {
+        "url": "https://www2.census.gov/geo/pdfs/reference/ua/Census_UA_CritDiff_2010_2020.pdf#page=1",
+        "locator": "Comparison of 2020 and 2010 criteria",
+        "title": "U.S. Census Bureau, 2020 Census Urban Area FAQs"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: factual_error, outdated_terminology. Uncertainty: High confidence. The historical and current census methods should be taught with their dates. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0004-c03",
+    "claim_sha256": "62b6fb93aee633749671805abde42bbd1650196fec169a6f23ad3ad54feecb40",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Thailand’s reported census urban definition uses municipal areas, with no blanket 10,000-person floor. Criteria for establishing particular types of municipality are a separate issue.",
+    "scientific_sources": [
+      {
+        "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2021/Notes06.pdf#page=4",
+        "locator": "Urban population definitions, Thailand",
+        "title": "UN Statistics Division, 2021 Demographic Yearbook"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence for the definition used in the UN Demographic Yearbook. Other agencies may use different urban classifications. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0004-c04",
+    "claim_sha256": "0884ac65ad562f37214f3dc6cdcfc740c54fd2e0e46f57fdca8b3df652d18082",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The density number is correct in principle for a Japanese Densely Inhabited District. It applies to adjacent constituent census blocks. The contiguous area generally also requires at least 5,000 inhabitants.",
+    "scientific_sources": [
+      {
+        "url": "https://www.stat.go.jp/english/data/chiri/did/1-1.html",
+        "locator": "Densely Inhabited District criteria",
+        "title": "Statistics Bureau of Japan, What Is a Densely Inhabited District?"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence for the general criteria. The statistical agency allows some facilities and other exceptions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0004-c05",
+    "claim_sha256": "b76a03197210bfa37de6c5ef4ee2c3daf14602de7eb0b4228d07b774060c111e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The 200-person figure reflects an older census-block delineation criterion. ABS uses combinations of qualifying SA1s for Urban Centres, with at least 1,000 inhabitants and shared urban identity. The block qualification criteria include dwelling density, infrastructure and land use.",
+    "scientific_sources": [
+      {
+        "url": "https://www.abs.gov.au/ausstats/abs%40.nsf/2f762f95845417aeca25706c00834efa/6db91bd08c425487ca256f190012eef4%21OpenDocument",
+        "locator": "Population density",
+        "title": "ABS, historical Urban Centre–Locality structure"
+      },
+      {
+        "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/significant-urban-areas-urban-centres-and-localities-section-state/urban-centres-and-localities",
+        "locator": "Urban Centre criteria",
+        "title": "ABS, Urban Centres and Localities"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: outdated_terminology, oversimplification. Uncertainty: High confidence in the old and 2021–2026 methods. This entry corrects the description for the dated 2021 census series. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0005-c01",
+    "claim_sha256": "d6911dacd1cb8eb070246424766993ceaa21d84d455c23312a2c14d40bdfb6dd",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The UN DESA 2018 report defines megacities as urban agglomerations with 10 million inhabitants or more. An agglomeration can extend beyond municipal limits.",
+    "scientific_sources": [
+      {
+        "url": "https://population.un.org/wup/assets/Publications/WUP2018-Report.pdf#page=97",
+        "locator": "Megacities",
+        "title": "UN DESA, World Urbanization Prospects 2018 Revision"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence. The exact boundary of each agglomeration follows the underlying population series. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0005-c02",
+    "claim_sha256": "c9ec1891daddbe22cf7ceb86ecf8a3ac6ea33f2d7a7b85a772f3bd200c5856f1",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The core of conurbation is built-up expansion and joining of previously distinct settlements. The book’s population floor is not intrinsic to Geddes’s concept. Gottmann’s megalopolis describes a broad network or urbanized corridor of metropolitan areas. Terminology can overlap by author.",
+    "scientific_sources": [
+      {
+        "url": "https://app.dundee.ac.uk/geddesinstitute/www.dundee.ac.uk/media/dundeewebsite/geddesinstitute/docs/Volume%201%20The%20Exhibition.pdf#page=8",
+        "locator": "Geddes’s original concept",
+        "title": "University of Dundee, Geddes Institute, Cities in Evolution exhibition"
+      },
+      {
+        "url": "https://doi.org/10.7551/mitpress/4537.001.0001",
+        "locator": "The Urbanized Northeastern Seaboard of the United States",
+        "title": "Jean Gottmann, Megalopolis"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence about the classic concepts. Individual curricula can adopt explicit size conventions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0008-c02",
+    "claim_sha256": "7b5a2110778578eb04db6ead9254104ec071797a8bf936e029a249f507117356",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Yellow denotes urban and blue rural. In panel (c), yellow is labelled 50.6 and blue 49.4, the reverse of the prose. UN DESA’s 2018 revision places the less developed regions near 49% urban, consistent with the prose and the direction of the split.",
+    "scientific_sources": [
+      {
+        "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=27",
+        "locator": "Table A.1, region-level urban population",
+        "title": "UN DESA, World Urbanization Prospects 2018 Highlights"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence that the two panel labels are reversed relative to the adjoining data. UN highlights round the percentages. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0037-c01",
+    "claim_sha256": "4a683bae85aef8195e944a0990059eda042212d034e4a008ea65c2f5c1f66909",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The defining measure is peak land value. Accessibility and pedestrian traffic can explain or correlate with the peak, and the next sentence correctly says it is measured by highest land value. The Thai term should match that measure.",
+    "scientific_sources": [
+      {
+        "url": "https://www.lincolninst.edu/publications/articles/land-values-chicago-1913-2010/",
+        "locator": "Original analysis of Chicago’s spatial land values",
+        "title": "Lincoln Institute of Land Policy, Land Values in Chicago, 1913–2010"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the distinction. How land value relates to accessibility varies among cities. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0041-c01",
+    "claim_sha256": "91a5349e4fddaf9836bb1cf714a75a0e1d619a46c396df49069f97c2a7610260",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The passage explicitly presents the 2020 value as a projection. For the historical outcome, the UN SDG report estimates about 1.1 billion urban residents lived in slums or slum-like conditions in 2020. It reports 1.12 billion in 2022.",
+    "scientific_sources": [
+      {
+        "url": "https://unstats.un.org/sdgs/report/2023/Goal-11/",
+        "locator": "Target 11.1, 2020",
+        "title": "UN Statistics Division, Sustainable Development Goals Report 2023"
+      },
+      {
+        "url": "https://sdgs.un.org/goals/goal11",
+        "locator": "Target 11.1, 2022",
+        "title": "UN DESA, Goal 11"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_figure. Uncertainty: High confidence for UN SDG estimates. The original projection may have used a different statistical scope. Original textbook statement kept separately in the claim record."
+  }
+]

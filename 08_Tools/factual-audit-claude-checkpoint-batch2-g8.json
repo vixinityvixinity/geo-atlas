@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-05",
+  "batch": "fact-audit-batch-2 group 8 (issue 3)",
+  "status": "dry_run_validated",
+  "claims_total": 16,
+  "claims_with_verdict": 16,
+  "verdict_status": "corrected (drafts; finding + scientific_sources copied from audit record)",
+  "audit_verdicts": {
+    "update": 1,
+    "qualify": 11,
+    "correct": 4
+  },
+  "skipped_ids_with_reason": {},
+  "last_claim_id": "TECH-02-p0101-c02",
+  "flagged_scan_vs_original_thai": {
+    "TECH-02-p0077-c01": "The scan prints 'ค่าเฉลี่ยของความเร็วของการไหล' (read at 2x, and the OCR agrees); the audit quote omits the first 'ของ' ('ค่าเฉลี่ยความเร็วของการไหล').",
+    "TECH-02-p0100-c02": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly.",
+    "TECH-02-p0100-c03": "Table 7.5 cells. The table is printed skewed, so rows were matched using the slope of the table rule. Each part is checked exactly."
+  },
+  "hash_validation": "verification rows copy claim_sha256/revision from the fresh queue; on re-run, all claims reach scientific_audit_required; the verdict builder stops on any mismatch (none occurred)",
+  "files": {
+    "08_Tools/factual-audit-claude-batch2-g8.transcripts.json": "4c4f2253befb5fd0a5e1e5957344fbb9757cf6a29e850793cf86c107722934c4",
+    "08_Tools/factual-audit-claude-batch2-g8.scan-checked.json": "2802320c6239ca91d4c2f037d609bf0cabf73653ca6c422c7e7d546bb0797a02",
+    "08_Tools/factual-audit-claude-batch2-g8-queue.json": "cf6cb7eef03995918721d0a6ffee8009675ce02b921f9b2ad1b7651e36b9a562",
+    "08_Tools/factual-audit-claude-batch2-g8.verifications.json": "be0a86f72731f2211276d944f8b5aa2981ae8f2f7b3017f1545e50f0f61c16b0",
+    "08_Tools/factual-audit-claude-batch2-g8.verdicts.json": "0b7dd22ddec40b2135f45a2c29562f9b3f16b327d6b967df9f9e6c298b720d69",
+    "08_Tools/factual-audit-claude-batch2-g8-dryrun.json": "102026aa9c9020b0b78c73a403b3804c3659ddda491a3510af11756b53b13235"
+  },
+  "validation": {
+    "with_verdicts_dry_run": "exit 0; claim rows remaining 0"
+  },
+  "script": "08_Tools/factual-audit-claude-batch2-build.py"
+}

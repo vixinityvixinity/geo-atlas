@@ -1,0 +1,356 @@
+[
+  {
+    "claim_id": "HUM-01-p0023-c01",
+    "claim_sha256": "50cd88e3eebb041ac897a4044473d334df3798faee4857d879c936227e14d4a2",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The basic rule is correct with two clarifications: count live births and use the midyear total population.",
+    "scientific_sources": [
+      {
+        "url": "https://data.un.org/Glossary.aspx?q=crude+birth+rate",
+        "locator": "Vital statistics definition",
+        "title": "UNdata, crude birth rate glossary"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The numerical example is conditional, not a verified 2020 Thai estimate. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0023-c02",
+    "claim_sha256": "035ac9142a6c3aa0f6de113c69b0d1896e27c4890b9bb1d67ba7a30a6961456b",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "For period TFR, rates at each age are those estimated in the reference period. A synthetic woman experiencing those rates and surviving the reproductive ages is used for interpretation; cohort completed fertility is a separate measure.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf",
+        "locator": "Glossary and fertility methodology",
+        "title": "UN DESA, World Fertility 2024"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: This qualifies the period measure used in the chapter’s country comparisons. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0028-c01",
+    "claim_sha256": "2eb3c184cb0472244223c92713b3db4ee1338522ec2d34d8d4b55e19a0844cc9",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "2.1 is a useful approximation in populations with low mortality. The exact level depends on girls’ survival to reproductive ages and the sex ratio at birth. Figure 1.11 labels its separate reference estimate 2.3 in 2015, so the two numbers refer to different benchmarks.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf#page=9",
+        "locator": "Key messages and footnote 1",
+        "title": "UN DESA, World Fertility 2024"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The page’s 2.3 is verified as a graphic annotation; the exact underlying calculation was not reproduced. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0037-c01",
+    "claim_sha256": "f410de7afb34a4b8d3f2f9056e65260d42ec6f1fd8cd9b3bc1b544a9913e1605",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The chart ends in 2010, within the policy era. China introduced a nationwide two-child policy effective 1 January 2016 and amended its law to allow three children in 2021. Explicit dates preserve the historical scope.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2021_wpp-fertility_policies.pdf#page=32",
+        "locator": "China case study",
+        "title": "UN DESA, World Population Policies 2021"
+      },
+      {
+        "url": "https://en.nhc.gov.cn/2021-08/23/c_84455.htm",
+        "locator": "2021 amendment",
+        "title": "China National Health Commission, Third-child policy introduced"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: outdated_figure. Uncertainty: The start can be dated by initial rollout or national formalization; the scope and exceptions varied by time and place. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0039-c01",
+    "claim_sha256": "efc43b6736669c388c0579ec95f811c42be1a5b51bfb65f3a0ddcb22f3bfed63",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A comparatively even age profile is consistent with slow growth. ABS recorded population growth of 136,300 (0.5%) and a positive natural increase of 133,000 in the year to December 2020.",
+    "scientific_sources": [
+      {
+        "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/dec-2020",
+        "locator": "Key statistics and components of annual population change",
+        "title": "Australian Bureau of Statistics, National, state and territory population, December 2020"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, oversimplification. Uncertainty: The shape classification is an approximate teaching convention. These figures come from the contemporaneous ABS release. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0044-c01",
+    "claim_sha256": "5c760fee468a7b37472045fa2ac105d3f267cacd5f9e5089e6d6a6898c29e10e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "India’s national program includes a range of methods, such as male and female sterilization, pills, IUDs and condoms. Saying democracy restricted the policy to one voluntary method is an unsupported generalization.",
+    "scientific_sources": [
+      {
+        "url": "https://www.mohfw.gov.in/sites/default/files/Publication%20Health%20and%20Family%20Welfare%20Statistics%20in%20India%202023.pdf#page=170",
+        "locator": "Section C.2.6, Current Use of Family Planning Methods",
+        "title": "India Ministry of Health and Family Welfare, Health and Family Welfare Statistics in India 2023"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, oversimplification. Uncertainty: A complete history of historical coercion is outside this claim check. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0052-c01",
+    "claim_sha256": "4034021267354e64f6e1b607253b7d5b72cdb6f39af497dfc86df5fc1e5a645a",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Ravenstein’s late-nineteenth-century laws are foundational antecedents. Lee’s 1966 paper explicitly organizes migration factors by origin, destination, intervening obstacles and personal factors, matching this schematic more closely. Calling Ravenstein the first author of a single established push–pull theory obscures the distinction.",
+    "scientific_sources": [
+      {
+        "url": "https://newdoc.nccu.edu.tw/teasyllabus/1102265813001/3_ATheoryOfMigration_EverettLee.pdf#page=4",
+        "locator": "The four groups of migration factors",
+        "title": "Everett S. Lee, A Theory of Migration (1966)"
+      },
+      {
+        "url": "https://journals.sagepub.com/doi/10.1177/01979183241269445",
+        "locator": "Historical usage of push–pull",
+        "title": "Why Do People Migrate? International Migration Review"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: Push–pull is a later umbrella label, so priority depends on what the term is taken to mean. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0057-c01",
+    "claim_sha256": "0bf427db48ae4467fd67afd6686fd60e98415aa59238d5838919ac118fb9c2c1",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The chart reports the percentage with high educational attainment among Moroccan migrants aged 25–34 in each listed destination, using OECD-DIOC 2010–11. It also shows an OECD aggregate and non-migrants in Morocco. The Thai caption omits the age group, denominator and education measure, and can be read as a destination distribution of high-skilled workers.",
+    "scientific_sources": [
+      {
+        "url": "https://cadmus.eui.eu/bitstreams/9a30d350-1c6e-5091-8ecf-e6250de92a53/download#page=6",
+        "locator": "Printed p. 5, Moroccan migrants aged 25–34",
+        "title": "Françoise De Bel-Air, Migration Profile: Morocco"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The original chart gives the age group and education measure. No independent recomputation of its bars was attempted. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0061-c01",
+    "claim_sha256": "70a1db0ce16c53a9f92fd889b86d19c4f8f57888216193e9cbad0a6427dc86b1",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "This is a past projection. NESDC/UNFPA report Thailand crossing the 20% threshold in 2023. The Department of Older Persons’ registered-population series reports 20.83% in 2024.",
+    "scientific_sources": [
+      {
+        "url": "https://thailand.unfpa.org/en/NTA-Global-BKK-2025-English",
+        "locator": "Thai ageing transition",
+        "title": "NESDC/UNFPA Thailand, NTA seminar release"
+      },
+      {
+        "url": "https://www.dop.go.th/download/statistics/th1793240761-2616_0.pdf#page=6",
+        "locator": "Director-General’s note",
+        "title": "Thailand Department of Older Persons, Situation of the Thai older persons"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: outdated_figure. Uncertainty: A different population denominator or age cutoff may yield a different crossing year. The 2031 projection was not assessed. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0061-c02",
+    "claim_sha256": "178fbadfcc60733af97d7017f07ba032b80ba478887eefab265a0233d2676db9",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The 1908 Old Age Pensions Act introduced a means-tested pension for qualifying people aged 70 and over. ONS illustrates the correct method using 1901 remaining life expectancy at age 70 in England and Wales: 8.4 years for men and 9.3 for women. A life-expectancy-at-birth value minus the pension age cannot estimate how long surviving eligible people receive a pension.",
+    "scientific_sources": [
+      {
+        "url": "https://www.gov.uk/government/publications/enews-from-gad-issue-35-april-2019--2/enews-from-gad-issue-35-april-2019",
+        "locator": "History of UK state pensions",
+        "title": "UK Government Actuary’s Department, 1908 pension history"
+      },
+      {
+        "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/articles/howhaslifeexpectancychangedovertime/2015-09-09",
+        "locator": "1908 pension-age comparison",
+        "title": "Office for National Statistics, How has life expectancy changed over time?"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: Age eligibility is not identical to retirement age. The ONS historical figures refer to England and Wales. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0079-c01",
+    "claim_sha256": "6ec0161a1d25fa8281dbfb4eed6833ff4b3e93c39d06257a60f89a37fb6ce568",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Current classification uses Afro-Asiatic for this family. The printed term is historical.",
+    "scientific_sources": [
+      {
+        "url": "https://unstats.un.org/unsd/geoinfo/ungegn/docs/_data_icacourses/_pdf/selfstudy/s09/S09_merge_total.pdf#page=32",
+        "locator": "Language families",
+        "title": "UN Group of Experts on Geographical Names"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_terminology. Uncertainty: High confidence. The historical name can be retained when discussing earlier classification. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0079-c02",
+    "claim_sha256": "6fb0ef62aad8419c68af35e15cb74ee900a482559caa0fa370be933467157bed",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Amharic belongs to the Ethiopic branch of the Semitic languages within Afro-Asiatic. A single Hamitic branch obscures the other branches.",
+    "scientific_sources": [
+      {
+        "url": "https://asjp.clld.org/languages/AMHARIC_2",
+        "locator": "Glottolog classification",
+        "title": "Max Planck Institute, ASJP Amharic wordlist"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, outdated_terminology. Uncertainty: High confidence on Amharic. This entry checks only the classification of Amharic. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0082-c01",
+    "claim_sha256": "7c49ebb021c3d26f16bc49df6f88ddb2c457d80bf14066e2b0ab95587eb5557e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "A similar 90% result in the 2018 Chinese General Social Survey measures adults responding that they had no formal religious affiliation (zongjiao). This does not rule out religious practices or beliefs. The book cites a separate 2015 survey, whose categories should be retained if its results are reproduced.",
+    "scientific_sources": [
+      {
+        "url": "https://www.pewresearch.org/religion/2023/08/30/non-religion/",
+        "locator": "Chinese General Social Survey and questions on non-religion",
+        "title": "Pew Research Center, Measuring Religion in China"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The exact WIN/Gallup statistic is separate from the CGSS estimate. This entry qualifies the broad interpretation. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0084-c01",
+    "claim_sha256": "01d5bf8bcd1cf23117c5db967720b62379621cb69984838c864fcd7bc35021d4",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "1469 is the traditional birth year of Guru Nanak and is also used symbolically as the origin date. His teaching and establishment of a community occurred later. Historical Punjab spans today’s India and Pakistan; Talwandi, his birthplace, is in present-day Pakistan.",
+    "scientific_sources": [
+      {
+        "url": "https://api.pageplace.de/preview/DT0400.9780191004117_A23539375/preview-9780191004117_A23539375.pdf#page=44",
+        "locator": "Early Sikh history",
+        "title": "Oxford Handbook of Sikh Studies, formative period"
+      },
+      {
+        "url": "https://www.wearesikhs.org/origins",
+        "locator": "Guru Nanak biography and community development",
+        "title": "Sikh Coalition, Our Origins"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: Some religious accounts use birth year as a founding convention, so clarify what the year dates. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0084-c02",
+    "claim_sha256": "b3c5785a5cd06a72a67af2d5fa0a3e6482fa6d303d382ee95ea4c59ad74c7313",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Roman forces destroyed the Second Temple in 70 CE. The Western Wall is a surviving section of the retaining wall of the Temple Mount platform, not the surviving west wall of the temple building itself.",
+    "scientific_sources": [
+      {
+        "url": "https://thekotel.org/en/wailing-wall-western-wall/",
+        "locator": "Retaining-wall description and destruction account",
+        "title": "Western Wall Heritage Foundation, What is the Western Wall in Jerusalem?"
+      },
+      {
+        "url": "https://www.metmuseum.org/fr/toah/ht/05/eust.html",
+        "locator": "70 CE entry",
+        "title": "Metropolitan Museum of Art, Heilbrunn Timeline"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The passage’s reference to the Western Wall makes the Second Temple identifiable. Other structures and periods were outside this claim check. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0025-c01",
+    "claim_sha256": "abf772e4885038fc8692f4da3d105cdbb7f38bc12db6f5674369a902912ecb9d",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Shinto is an indigenous Japanese tradition with practices predating Buddhism’s institutional adoption. Historical coexistence, mutual influence and syncretic worship did occur. That history does not support describing the tradition’s origin as a Buddhist offshoot.",
+    "scientific_sources": [
+      {
+        "url": "https://www.metmuseum.org/exhibitions/listings/2019/kyoto-capital-artistic-imagination/exhibition-guide",
+        "locator": "Shinto and Buddhism in Japan",
+        "title": "Metropolitan Museum of Art, Kyoto: Capital of Artistic Imagination"
+      },
+      {
+        "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Arts_of_Japan_The_Metropolitan_Museum_of_Art_Bulletin_v_45_no_1_Summer_1987.pdf#page=15",
+        "locator": "Shinto formalization",
+        "title": "Metropolitan Museum of Art, The Arts of Japan bulletin"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: This row addresses Shinto only. It does not resolve how best to date various Japanese institutions and rites. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0025-c02",
+    "claim_sha256": "47c2cde1ae5aa5bdba02f72619cca1eae1cc0fb715504a13d499824ba9918c95",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The three teachings are historically distinct traditions that later interacted. Confucian thought predates the spread of Buddhism in China, and Daoist traditions have roots in early Chinese thought and practice. Later religious exchange is not evidence of one tradition originating from the others.",
+    "scientific_sources": [
+      {
+        "url": "https://afe.easia.columbia.edu/cosmos/ort/confucianism.htm",
+        "locator": "Early Confucian thought",
+        "title": "Columbia University, Confucianism in the Chinese Cosmos"
+      },
+      {
+        "url": "https://afe.easia.columbia.edu/cosmos/ort/teachings.htm",
+        "locator": "Confucianism, Daoism and Buddhism",
+        "title": "Columbia University, The Three Teachings"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: If further detail is added, distinguish early Daoist thought from later organized religious traditions. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0027-c01",
+    "claim_sha256": "ad60c730af77025eb39fedafd86dd195c46be07cf2f4a82df0b011978d9b4e9c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The 1840 agreement was between the British Crown and Māori rangatira. It addressed Crown governance, Māori authority, and land and rights, with important differences between the Māori and English texts. Armed conflicts between Crown and Māori continued after 1840.",
+    "scientific_sources": [
+      {
+        "url": "https://nzhistory.govt.nz/politics/treaty/the-treaty-in-brief",
+        "locator": "Agreement between Crown and Māori rangatira",
+        "title": "New Zealand Ministry for Culture and Heritage, The Treaty in brief"
+      },
+      {
+        "url": "https://nzhistory.govt.nz/war/new-zealands-19th-century-wars/nzwars-timeline",
+        "locator": "War timeline",
+        "title": "New Zealand Ministry for Culture and Heritage, New Zealand Wars"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The motivations of different signatories varied. The year itself is correct. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-02-p0027-c02",
+    "claim_sha256": "1ca517733c365ec0072d172f9e133c3c0d4179656eb1ce38769b4caa84e4c1a2",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The first documented European contact identified by the National Museum of Australia was the Dutch voyage of 1606. British colonization and settlement at Port Jackson began in 1788, in the eighteenth century.",
+    "scientific_sources": [
+      {
+        "url": "https://www.nma.gov.au/defining-moments/resources/janszoon-maps-northern-australian-coast",
+        "locator": "1606 encounter",
+        "title": "National Museum of Australia, early documented Dutch contact"
+      },
+      {
+        "url": "https://digital-classroom.nma.gov.au/learning-modules/migration-experiences-defining-moments-1945-present/3-australian-immigration-1945-background-information",
+        "locator": "First Fleet",
+        "title": "National Museum of Australia, immigration before 1945"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: These dates apply to written records of contact and the beginning of British settlement, respectively. Original textbook statement kept separately in the claim record."
+  }
+]

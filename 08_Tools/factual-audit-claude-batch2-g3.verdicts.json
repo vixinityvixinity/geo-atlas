@@ -1,0 +1,293 @@
+[
+  {
+    "claim_id": "HUM-03-p0041-c02",
+    "claim_sha256": "67cc7cb3e50e1a269da47ed1ec65934e3fb0514af3e694610a4dd3eb2bf94c9e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The UN SDG series estimates the sub-Saharan share at 50.2% in 2020 and 53.6% in 2022. Eastern and South-Eastern Asia and Central and Southern Asia together accounted for 696 million of the 1.12 billion global slum population in 2022, compared with 265 million for sub-Saharan Africa. The regional prevalence and the absolute regional counts answer different questions.",
+    "scientific_sources": [
+      {
+        "url": "https://unstats.un.org/sdgs/report/2024/Goal-11",
+        "locator": "Target 11.1, regional shares and totals",
+        "title": "UN Statistics Division, Sustainable Development Goals Report 2024"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: outdated_figure, factual_error. Uncertainty: High confidence for the dated SDG series. The original 70% figure lacks a date and may reflect older data or scope. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0047-c01",
+    "claim_sha256": "b4a3b66cec51fbd3a04e01c95cd9e3cb5a310e25400c36bb9695f2cbd847fde0",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Physical reinvestment is one part of gentrification. Neighborhood socioeconomic change, rising housing costs and displacement pressure distinguish it from ordinary building restoration. Displacement can occur in different forms.",
+    "scientific_sources": [
+      {
+        "url": "https://sites.utexas.edu/gentrificationproject/understanding-gentrification-and-displacement/",
+        "locator": "Research definition",
+        "title": "University of Texas at Austin, Uprooted Project"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in the distinction. This entry checks the definition, independently of the Baltimore example. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0068-c01",
+    "claim_sha256": "dd1c82cd5cea6fb49dd12b7b99912f3d0ed12da8405b5dc9d14ea37074af8c35",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The figure’s 57% air, 37% road, 4% water and 2% rail exactly match UNWTO’s 2017 international tourist-arrival split. The report year 2018 is the publication year of the matching edition; the later 2019 edition gives 58% air for 2018.",
+    "scientific_sources": [
+      {
+        "url": "https://www.icao.int/sites/default/files/sp-files/sustainability/Documents/AVIATION-BENEFITS-2019-web.pdf#page=21",
+        "locator": "International tourist arrivals by mode of transport, 2017",
+        "title": "ICAO, Aviation Benefits Report 2019"
+      },
+      {
+        "url": "https://www.untourism.int/global/press-release/2019-08-29/tourism-enjoys-continued-growth-generating-usd-5-billion-day",
+        "locator": "2018 mode share",
+        "title": "UNWTO, tourism highlights launch"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the four-value match and data year. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0069-c01",
+    "claim_sha256": "a498f3d68c8db6465fb42c7bb2b3a4a780f62889c7511a14772b7bd5462385bb",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The 1.4 billion figure was a forecast and was reached in 2018. In 2020, COVID-19 reduced international arrivals by around 72% against 2019, or about 1.1 billion fewer trips. Keep the 2030 value labelled as the earlier projection if preserving the graphic. Arrivals count trips, so the same person may be counted repeatedly.",
+    "scientific_sources": [
+      {
+        "url": "https://www.untourism.int/global/press-release/2019-01-21/international-tourist-arrivals-reach-14-billion-two-years-ahead-forecasts",
+        "locator": "2018 estimate",
+        "title": "UN Tourism, International Tourist Arrivals Reach 1.4 Billion Two Years Ahead of Forecasts"
+      },
+      {
+        "url": "https://www.untourism.int/impact-assessment-of-the-covid-19-outbreak-on-international-tourism",
+        "locator": "2020 tourism outcome",
+        "title": "UN Tourism, Impact assessment of the COVID-19 outbreak"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_figure. Uncertainty: High confidence for 2018 and the relative 2020 decline. UN Tourism may revise aggregate counts. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0070-c01",
+    "claim_sha256": "48a186d3abe4179db9125bfb6243f20c6f69e28287d5d23fd55d0b31e3eae3f6",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The regional amounts 483, 368.7 and 282.5 are billions of euros. The corresponding US dollar values are 570.5, 435.5 and 333.6 billion for Europe, Asia-Pacific and the Americas. The percentage shares are consistent. The prose also says Table 6.2 extends through 2018, while the reproduced table ends with provisional 2017.",
+    "scientific_sources": [
+      {
+        "url": "https://www.untourism.int/publication/international-tourism-highlights-2019-edition",
+        "locator": "International Tourist Arrivals and Tourism Receipts by (Sub)region",
+        "title": "UNWTO, International Tourism Highlights 2019"
+      },
+      {
+        "url": "https://is.slu.cz/el/opf/zima2021/CVABACTA/um/Tourism_UNWTO_2019.pdf#page=17",
+        "locator": "Regional table, US$ and euro columns",
+        "title": "UNWTO 2019 tourism highlights, report copy hosted by Silesian University"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence for the 2019 edition’s currency columns and scope. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0070-c02",
+    "claim_sha256": "05668dc7f3aac91e2e1108dcad02d93119599017b65b3e439770c8f4619f1ff8",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The reproduced table’s last year is 2017, marked provisional; the Thai table title itself reads 1995–2017. The 2019 UNWTO edition provides a different table containing 2018 arrivals and receipts.",
+    "scientific_sources": [
+      {
+        "url": "https://www.untourism.int/publication/international-tourism-highlights-2019-edition",
+        "locator": "Report scope",
+        "title": "UNWTO, International Tourism Highlights 2019"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the printed year range. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0023-c01",
+    "claim_sha256": "98983084e456606d721304f48a9ec00b0348412e407297922e80eb63637ce71f",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Museum collection records spell the inventor’s name Jethro Tull. They identify the drill design with him around 1701.",
+    "scientific_sources": [
+      {
+        "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077",
+        "locator": "Collection catalogue",
+        "title": "Science Museum Group, seed drill model"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in spelling and approximate date. Global priority of seed-drill inventions was outside this check. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0032-c01",
+    "claim_sha256": "b05edca4d4be0b7994df67445b7471a9c3c1f199f80db79163ec2a91ab5ac75c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The scale is millions of tonnes, not millions of kilograms. The matching FAO source’s text confirms the 22% and 15% shares of dairy cattle production; the chart indicates roughly 147 and 102 million tonnes for Western Europe and North America.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/4/ca2929en/ca2929en.pdf#page=17",
+        "locator": "Figure 1, Milk production by region",
+        "title": "FAO, Climate change and the global dairy cattle sector"
+      },
+      {
+        "url": "https://www.fao.org/4/ca2929en/ca2929en.pdf#page=16",
+        "locator": "Trends in milk production and production efficiency",
+        "title": "FAO, Global dairy cattle sector"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence on the unit and regional shares. Values read from the graph are approximate. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0039-c01",
+    "claim_sha256": "2b07483ddda2e6998985f2037207f2433deb16f35083c7afb282c6f26bdf85ed",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The caption assigns the wrong data period. Both series in the cited handbook are headed 2012–13. The World vegetable row in the scan reads 11,59,179 in thousands of metric tonnes (1,159,179,000 tonnes) and 19.7 tonnes per hectare, matching the handbook.",
+    "scientific_sources": [
+      {
+        "url": "https://www.nhb.gov.in/statistics/Publication/handbook2014_0.pdf#page=48",
+        "locator": "Printed p. 34, tables 7.1–7.2, especially the World row of 7.2",
+        "title": "Government of India, Ministry of Agriculture, Hand Book on Horticulture Statistics 2014"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the data period and World row. The reason the textbook caption says 2015 is unknown. The remaining graphic and accompanying prose were outside this claim check. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0040-c01",
+    "claim_sha256": "c059dac34de52f9d5649957ac6a435f29a6b67d5a5ea86a273fe9ffb620c88fe",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The FAO GLEAM 2.0 graphic gives 19.4 million tonnes of protein for East and Southeast Asia. South Asia is 9.7, Western Europe 10.4, North America 10.1, and Latin America and the Caribbean 12.2, also inconsistent with the paragraph’s values. The figure measures protein contained in livestock products rather than total livestock product mass.",
+    "scientific_sources": [
+      {
+        "url": "https://executiveboard.wfp.org/es/document_download/WFP-0000129015#page=21",
+        "locator": "Reproduced FAO GLEAM 2.0 map",
+        "title": "WFP, Climate Change in Southern Africa"
+      },
+      {
+        "url": "https://www.fao.org/family-farming/detail/en/c/1542535/",
+        "locator": "Model description",
+        "title": "FAO GLEAM model"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence for figures and unit in the original reproduced graphic. The text may have drawn its other values from a different GLEAM version or series. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0040-c02",
+    "claim_sha256": "970ba7b79067ac34382a5ef05fd557fef2a2647379f8868d31ce039d23c36d23",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "FAO Market and Trade reports world meat output around 330 million tonnes in 2017. The textbook’s own Figure 7.25 ends in 2017 with the plotted volume near 330 million tonnes. The prose’s 2007 is inconsistent with that scale and date.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/markets-and-trade/publications/meat-archive/2/en",
+        "locator": "2017 world meat output",
+        "title": "FAO, Meat market archive"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the decade correction. Exact tonnage varies by dataset scope and revision. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0044-c01",
+    "claim_sha256": "650d48fc77e9b5f82451f8ccbdf568ffc5beb32938215cf20eb98c3380a8521e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "For the standard chronic-hunger indicator, the 2026 SOFI report estimates 645 million people, or 7.8%, in 2025. Other measures such as food insecurity and inability to afford a healthy diet use different populations and definitions.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/2.1.1-prevalence-of-undernourishment/sdg-2-indicators-of-hunger-and-severity-of-food-insecurity/",
+        "locator": "Prevalence of undernourishment and number affected",
+        "title": "FAO, SDG 2 indicators"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_figure. Uncertainty: High confidence for the SOFI estimate. The undated textbook claim does not define its metric or base year. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0045-c01",
+    "claim_sha256": "5da371e7a331981c936f8eec7644f4133f8c7c3abb6aa288295fddcfa09c8a12",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The World Bank original projects changes in yield for 11 crops in 2046–2055 compared with 1996–2005, averaging three emissions scenarios across five climate models and omitting CO₂ fertilization. Some mapped areas show positive yield changes. The variable is yield rather than total agricultural production.",
+    "scientific_sources": [
+      {
+        "url": "https://documents1.worldbank.org/curated/en/201001468159913657/pdf/530770WDR02010101Official0Use0Only1.pdf#page=169",
+        "locator": "Map 3.3 and methodology note",
+        "title": "World Bank, World Development Report 2010"
+      },
+      {
+        "url": "https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-5/",
+        "locator": "Food production impacts",
+        "title": "IPCC AR6 WGII, Chapter 5"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, oversimplification. Uncertainty: High confidence for the source baseline and mapped indicator. Percent changes are conditional projections, not observed changes. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0053-c01",
+    "claim_sha256": "a348b1f649a813551e6fcd45665d77919de5e9e70558e4e0cf687ad5711539cf",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Hunger Map 2019 is the publication title. The countries are shaded with prevalence bands based on their total population over 2016–2018. It is not a rank-ordered list or a map for the 2019 observation year. The 821 million statement is the historical estimate reported on the map.",
+    "scientific_sources": [
+      {
+        "url": "https://docs.wfp.org/api/documents/52c3c66390dc436da192ea782a2bdb3d/download/",
+        "locator": "Map title, legend, and headline",
+        "title": "World Food Programme, Hunger Map 2019"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the printed legend and official source. The map’s dated overall 821 million headline uses the estimate available at publication. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0053-c02",
+    "claim_sha256": "919417d29ca3234f78ebb9402ab836b4b806b560bb65cdff0155a1575e14a790",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The 2019 methodology already used four indicators: population undernourishment, under-five wasting, under-five stunting, and under-five mortality. Wasting and stunting replaced the older single child-underweight measure. The child components are prevalence shares rather than absolute counts.",
+    "scientific_sources": [
+      {
+        "url": "https://www.globalhungerindex.org/pdf/en/2019.pdf#page=52",
+        "locator": "Appendix A, GHI formula",
+        "title": "2019 Global Hunger Index"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: outdated_terminology, factual_error. Uncertainty: High confidence for the methodology in use by the report year, 2019. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-04-p0054-c01",
+    "claim_sha256": "2207fbbbee161b83fe743ef8444e20a937f9842b041416303e59f032230a4787",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The broad point still holds. An earlier Singapore Food Agency article describes over 90% from about 170 countries and regions. Its more recent food strategy says over 90% and more than 180 countries and regions it can import from. Actual suppliers and permitted source markets may be counted differently.",
+    "scientific_sources": [
+      {
+        "url": "https://www.sfa.gov.sg/food-for-thought/article/detail/levelling-up-singapore-s-food-supply-resilience/1000",
+        "locator": "Import diversification",
+        "title": "SFA, Levelling up Singapore’s food supply resilience"
+      },
+      {
+        "url": "https://www.sfa.gov.sg/about-us/our-singapore-food-story-2",
+        "locator": "Food import sources",
+        "title": "SFA, Our Singapore Food Story 2"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-02): update; issue types: outdated_figure. Uncertainty: The SFA sources establish the general pattern, an earlier approximate figure, and the more recent number of available source markets. The textbook’s exact 2017 denominator and counting rule were not reproduced. Original textbook statement kept separately in the claim record."
+  }
+]

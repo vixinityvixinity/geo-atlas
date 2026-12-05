@@ -1,0 +1,351 @@
+[
+  {
+    "claim_id": "PHYS-02-p0018-c01",
+    "claim_sha256": "41e06a9ae22a40eb0932a47a3c190accdbfe8c18d00e4ac87a17fa8b63a4d52e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Abrasion is the process of ice-entrained rock fragments scraping and grinding bedrock. Striations are linear scratches produced by that process. They can indicate former flow orientation, and other indicators can resolve the direction along the line.",
+    "scientific_sources": [
+      {
+        "url": "https://www.nps.gov/articles/glacialstriations.htm",
+        "locator": "How glacial scratches form",
+        "title": "U.S. National Park Service, Glacial Striations"
+      },
+      {
+        "url": "https://pubs.usgs.gov/sim/3414/sim3414_pamphlet.pdf#page=23",
+        "locator": "Glacial striations",
+        "title": "USGS, Extent of the Last Glacial Maximum in Yosemite"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The process is described recognizably in the text. Its first English label needs correction. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0033-c01",
+    "claim_sha256": "8791e0215633d635af410155c3c32a8f73b636aa5d67bb08fc71fef1c8b7514b",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Some renewable resources are replenishable stocks. Forests and fisheries can be depleted if use exceeds regeneration, unlike sustained energy flows such as sunlight. The page acknowledges deterioration but its heading suggests inexhaustibility.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/fishery/docs/DOCUMENT/UNhandbook/UNhandbook.pdf#page=62",
+        "locator": "Depletion of renewable fish stocks",
+        "title": "FAO/UN Statistical Division handbook on environmental and economic accounting for fisheries"
+      },
+      {
+        "url": "https://www.eia.gov/tools/glossary/index.php?id=Renewable+energy",
+        "locator": "Renewable energy resources",
+        "title": "U.S. EIA, Renewable energy glossary"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: What counts as effectively inexhaustible depends on the scale and time horizon. Distinguish renewable stocks from flows. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0033-c02",
+    "claim_sha256": "d4d0d99c68f422806a23dfa313692b6c90898e581f5c5bd8bc56a0ebeb4f5547",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The USGS water inventory of about 1.386 billion km³ and NASA Earth mass imply an approximate mass share of 0.023% for the reservoirs counted in that inventory. Oceans alone hold about 96.5% of that water, and oceans cover about 71% of Earth’s surface area. A roughly three-quarter share fits area coverage more closely than it fits salinity by volume.",
+    "scientific_sources": [
+      {
+        "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+        "locator": "Opening paragraph and global water distribution table",
+        "title": "USGS, How Much Water is There on Earth?"
+      },
+      {
+        "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+        "locator": "Bulk parameters",
+        "title": "NASA, Earth Fact Sheet"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: Mass calculation uses 1,000 kg per cubic metre as an approximate water density. It excludes water chemically bound in deep Earth minerals. The textbook does not specify any deep-interior inventory. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0034-c01",
+    "claim_sha256": "16817a3205ef2a131dee02e29f65829d2c102a51d7a062b81d72588874785a8c",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Hydraulic conductivity is the coefficient relating specific discharge to hydraulic gradient. Confinement is defined by hydrogeologic boundary conditions: an unconfined aquifer has a water table, while a confined aquifer is bounded above by a layer of much lower permeability and remains saturated under it.",
+    "scientific_sources": [
+      {
+        "url": "https://water.usgs.gov/ogw/pubs/TWRI3-B2/TWRI3-B2-with-links.pdf#page=30",
+        "locator": "Darcy’s law",
+        "title": "USGS, Introduction to Ground-Water Hydraulics"
+      },
+      {
+        "url": "https://pubs.usgs.gov/circ/circ1217/html/boxa.html",
+        "locator": "Unconfined and confined aquifers",
+        "title": "USGS, Groundwater Levels and Aquifers"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the classification and Darcy relation. The textbook compresses both concepts into one sentence. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0034-c02",
+    "claim_sha256": "9b3d278084f7ff0bb306ded00cc1916fdef1e5cf97f4313780fc742036d77e2f",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "An aquitard is a low-permeability layer that slows groundwater flow. It can contain stored water and can transmit water slowly to or from adjacent aquifers.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/wsp/2025/report.pdf#page=7",
+        "locator": "Glossary, Aquitard",
+        "title": "USGS, Mechanics of aquifer systems"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the functional definition. Real leakance varies by layer. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0035-c01",
+    "claim_sha256": "dc1215056019a5cbe596232d046c63258f611a3864e8dfac7ed4e1eec4140cba",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The wording implies a share of all freshwater. Comparable FAO statistics measure the sectoral breakdown of water withdrawals. The undated figures resemble the approximate global breakdown in AQUASTAT’s methodology discussion (69% agriculture, 19% industry, 12% municipal including domestic). FAO’s dated 2023 global freshwater withdrawal breakdown is 72% agriculture, 15% industry and 13% services.",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html",
+        "locator": "Water use and thematic discussion",
+        "title": "FAO, AQUASTAT water-use methodology"
+      },
+      {
+        "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/642-water-stress/",
+        "locator": "Key results, 2023 global sector figures",
+        "title": "FAO, SDG indicator 6.4.2"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct_and_update; issue types: factual_error, outdated_figure, oversimplification. Uncertainty: High confidence in the printed wording and the 2023 figures. The original percentages’ year, source and category definitions are unspecified, so their historical accuracy cannot be determined. FAO’s services and municipal categories should retain their respective source labels. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0035-c02",
+    "claim_sha256": "1ef70b12268b418e2bbc8d94a7fb8b6bb64e70b3345e587544ab820cbac79c48",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Pressure can raise water above the top of a confined aquifer. Natural discharge at the well opening requires the potentiometric surface to be above the outlet. Figure 2.4 itself depicts flowing and nonflowing artesian wells.",
+    "scientific_sources": [
+      {
+        "url": "https://pubs.usgs.gov/circ/circ1217/html/boxa.html",
+        "locator": "Box A, confined aquifers and potentiometric surfaces",
+        "title": "USGS, Groundwater Levels and Aquifers"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence. The original wording allows a literal reading that water rises inside the well, while its contrast with pumping implies discharge. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0040-c01",
+    "claim_sha256": "b667b24262e0419c4f7110fb61a967971d21f1430c51ad32edce45f34ea29e30",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The ocean covers about 71% of Earth's surface, implying the standard rounded land share of about 29%. A quarter understates it by about four percentage points.",
+    "scientific_sources": [
+      {
+        "url": "https://oceanservice.noaa.gov/facts/howmanyoceans.html",
+        "locator": "Opening explanation",
+        "title": "NOAA National Ocean Service, How many oceans are there?"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: This correction concerns Earth's surface cover. The adjoining 10% soil usability figure needs its own definition and evidence. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0047-c01",
+    "claim_sha256": "8bb366b081b610d8a6b217809d275e444fd4f1508de128a07ff78b2e33e2a0aa",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The upstream review note misattached the 10–20% range to Paraguay and Ecuador. Preserve 30–50% for those countries when transcribing, and give a year, forest definition, and country-specific values if updating the textbook. A later FAO-sourced series puts Ecuador near 50%, so the printed band should be treated as approximate and time-dependent.",
+    "scientific_sources": [
+      {
+        "url": "https://data.worldbank.org/indicator/AG.LND.FRST.ZS?locations=EC-PY",
+        "locator": "FAO-sourced series for Ecuador and Paraguay",
+        "title": "World Bank, forest area (% of land area)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: ocr_problem. Uncertainty: High confidence in the corrected reading. The scan does not substantiate the reference year or the broad claim about the remaining countries. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0055-c01",
+    "claim_sha256": "f9bdbbe2799237e2b43df3154f6363abb8c7947d108baac79ce63f6cc1e386c4",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Some products can be manufactured from 100% recovered fiber. This differs from recovering all used paper or all fibers indefinitely. The same paragraph’s description of fiber shortening after several cycles is broadly supported.",
+    "scientific_sources": [
+      {
+        "url": "https://archive.epa.gov/wastes/conserve/materials/paper/web/html/papermaking.html",
+        "locator": "Recovered fibers and recycling cycles",
+        "title": "U.S. EPA, Paper Making and Recycling"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The original could intend 100% recyclability as a property of suitable paper. Clarify the numerator and scope rather than assigning all paper a fixed rate. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0055-c02",
+    "claim_sha256": "a8e77bf53ef446f3290ee5d42b35ecd7af297e92134a717c5dbb9ae41270905a",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "In the 2013 comparison, 65% counts municipal waste recycled or composted. The adjoining 353-million-tonne total cannot be used as that denominator. On the textbook numbers alone, 152.8 divided by 353 is about 43.3%.",
+    "scientific_sources": [
+      {
+        "url": "https://www.statista.com/chart/4470/the-countries-winning-the-recycling-race/",
+        "locator": "Matching original chart and definition",
+        "title": "Statista, The Countries Winning the Recycling Race"
+      },
+      {
+        "url": "https://www.oecd.org/en/data/indicators/municipal-waste.html",
+        "locator": "Indicator definition",
+        "title": "OECD, Municipal waste"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: No independent match was established for the origin, year or categories of 353 and 152.8 million tonnes. The figure's actual denominator is explicit in its subtitle. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0065-c01",
+    "claim_sha256": "fba82dcbec1afc1447e13e0d4e9849859bdc2fe71ce366efbea493d36477f0da",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Oil shale and other unconventional fossil resources remain nonrenewable fossil resources. The term alternative energy can have different policy definitions. In a resource classification, keep conventional and unconventional fossil sources together and classify renewable resources by natural replenishment.",
+    "scientific_sources": [
+      {
+        "url": "https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php",
+        "locator": "Nonrenewable and renewable designations",
+        "title": "U.S. EIA, Sources of energy"
+      },
+      {
+        "url": "https://www.eia.gov/tools/glossary/index.php?id=Renewable+energy",
+        "locator": "Renewable energy resources",
+        "title": "U.S. EIA, Glossary: renewable energy"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error, outdated_terminology. Uncertainty: ‘Alternative’ can depend on what fuel or technology is being replaced. The issue is the incompatible categories within the textbook’s own definition. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0065-c02",
+    "claim_sha256": "f1eec2b52bd9ccad040ad22b55351b48012c687c7374ea353a021b3aa3e56833",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Some renewable technologies produce little pollution while generating electricity. Life-cycle effects can still arise from manufacturing, siting, installation, operation or disposal. For example, large hydropower can alter river systems.",
+    "scientific_sources": [
+      {
+        "url": "https://www.eia.gov/energyexplained/energy-and-the-environment/",
+        "locator": "Energy has environmental impact",
+        "title": "U.S. EIA, Energy and the environment explained"
+      },
+      {
+        "url": "https://www.eia.gov/energyexplained/solar/solar-energy-and-the-environment.php",
+        "locator": "Manufacturing and disposal",
+        "title": "U.S. EIA, Solar energy and the environment"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: Effects depend on technology, site and boundary of assessment. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0065-c03",
+    "claim_sha256": "95ea59749655a96ffed8f769fa727fcc3d6837f50043f8a063135f0c08b10973",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Wind arises from pressure gradients. Unequal heating can generate such gradients, and flow is also influenced by rotation, friction and terrain. A fixed two-degree threshold does not define wind formation.",
+    "scientific_sources": [
+      {
+        "url": "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-wind-blow",
+        "locator": "Pressure and temperature differences",
+        "title": "NOAA NESDIS, Why Does Wind Blow?"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The degree sign is visible in the scan without a stated temperature scale. It may have originated as a numerical example, but is framed as the definition. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0079-c01",
+    "claim_sha256": "24196462ba65eef1216efbceb3c318ee81e98d5273be1a04fa0ddfc9cc6dcd94",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The lower stratosphere has a relatively weak temperature gradient in the standard profile. Across much of the stratosphere the temperature rises with height, owing principally to ultraviolet absorption by ozone.",
+    "scientific_sources": [
+      {
+        "url": "https://science.nasa.gov/earth/earth-atmosphere/earths-atmosphere-a-multi-layered-cake/",
+        "locator": "Stratosphere",
+        "title": "NASA, Earth's Atmosphere: A Multi-layered Cake"
+      },
+      {
+        "url": "https://www.nasa.gov/wp-content/uploads/2023/05/dressing-for-altitude-nov-2017.pdf#page=6",
+        "locator": "Stratospheric temperature",
+        "title": "NASA, Why Do We Really Need Pressure Suits?"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: The concern is the unqualified characterization of the whole layer. Real profiles vary by latitude, season and altitude. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0079-c02",
+    "claim_sha256": "867ba28ea402e2c4a08f8fef953d232e4224f94dff5e07482323b44f30b5203e",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Light takes about eight minutes and 20 seconds from Sun to Earth at the average distance. The distinction between surface and near-Earth space makes negligible difference at the textbook's precision.",
+    "scientific_sources": [
+      {
+        "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+        "locator": "Light travel time from Sun",
+        "title": "NASA, Voyager 1: What Is a Light-Day?"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The Earth–Sun distance and thus travel time vary slightly over the year. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0079-c03",
+    "claim_sha256": "3dda74709aaec303d1f6b7964882809c6364e04d6ceecd92b2a26a038a6e3c7f",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Solar constant means total solar irradiance at the mean Earth–Sun distance on a plane normal to the Sun's rays outside the atmosphere. Ground-level irradiance varies with atmospheric absorption, scattering, clouds and angle.",
+    "scientific_sources": [
+      {
+        "url": "https://science.nasa.gov/earth/earth-observatory/climate-and-earths-energy-budget/",
+        "locator": "Incoming sunlight at the top of the atmosphere",
+        "title": "NASA, Climate and Earth’s Energy Budget"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: The textbook's traditional calorie-based rounded value is close in magnitude. The important correction is its reference to the surface. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0092-c01",
+    "claim_sha256": "be9be0e54641318fe280dbd9b9208bc566bbd16e06219a69b26fd569d2731651",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "Nimbostratus is usually associated with the middle level but often extends into other levels. WMO gives different height ranges by climatic region. A single 3,000 m value is a rough example.",
+    "scientific_sources": [
+      {
+        "url": "https://cloudatlas.wmo.int/en/some-useful-concepts-levels.html",
+        "locator": "Cloud levels and nimbostratus",
+        "title": "WMO, International Cloud Atlas"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-02): qualify; issue types: oversimplification. Uncertainty: High confidence in WMO classification. The table leaves unclear whether its example height refers to the base or another reference point. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0039-c02",
+    "claim_sha256": "ea6639e2cbe2148b8f884e6d4dcb8a358c298c8403212a5edff70cf4f57053a8",
+    "reviewer": "Claude (from audit record)",
+    "status": "corrected",
+    "finding": "The established English spelling is baobab.",
+    "scientific_sources": [
+      {
+        "url": "https://powo.science.kew.org/taxon/urn%3Alsid%3Aipni.org%3Anames%3A558628-1/general-information",
+        "locator": "African baobab species entry",
+        "title": "Royal Botanic Gardens, Kew, Plants of the World Online"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-02): correct; issue types: factual_error. Uncertainty: High confidence in the common-name spelling. The species shown by the exercise photograph was outside this check. Original textbook statement kept separately in the claim record."
+  }
+]

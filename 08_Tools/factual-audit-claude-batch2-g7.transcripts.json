@@ -1,0 +1,88 @@
+{
+  "reviewer": "Claude (visual scan check)",
+  "date": "2026-12-05",
+  "method": "Read from crops of 02_OCR/outputs/ocr/batch/300dpi/<page_id>/scan.png at 0.8x-3x, with crops located by OCR line boxes. Printed line breaks are joined with no space inside a word or clause, and with a space where the text has a word gap. Where an audit quote joins separate table cells or separated prose, its ellipses are kept and each part is checked exactly.",
+  "skipped": {},
+  "transcripts": {
+    "PHYS-03-p0108-c01": {
+      "scan_excerpt": "เหตุการณ์ดินถล่มที่เมืองซานซัลวาดอร์ ประเทศเอลซัลวาดอร์ ใน ค.ศ. 2001 โดยมีสาเหตุจากแผ่นดินไหว",
+      "note": null
+    },
+    "TECH-01-p0022-c01": {
+      "scan_excerpt": "7.2 เซนติเมตร / 72,0000 เซนติเมตร",
+      "note": "Printed as a stacked fraction; the audit's ' / ' stands for the fraction bar. The scan prints '72,0000' as the audit quote does."
+    },
+    "TECH-01-p0024-c01": {
+      "scan_excerpt": "เข็มทิศจะชี้ไปในทิศทางที่เป็นขั้วแม่เหล็กโลกเสมอ",
+      "note": null
+    },
+    "TECH-01-p0025-c01": {
+      "scan_excerpt": "ปัจจุบันขั้วเหนือแม่เหล็กโลกมีตำแหน่งอยู่ที่เกาะพรินซ์ออฟเวลส์ … ละติจูด 70 องศาเหนือ และลองจิจูด 100 องศาตะวันตก … ขั้วใต้แม่เหล็กโลก … ละติจูด 88 องศาใต้ และลองจิจูด 143 องศาตะวันออก",
+      "note": "Prose with omitted spans; each part is checked exactly and the audit quote's ellipses are kept."
+    },
+    "TECH-01-p0027-c01": {
+      "scan_excerpt": "แบ่งออกเป็น 60 โซน แต่ละโซนกว้าง 60 องศา",
+      "note": null
+    },
+    "TECH-01-p0027-c02": {
+      "scan_excerpt": "เป็นระบบที่ครอบคลุมโลกทั้งหมด … ระหว่างละติจูด 84 องศาเหนือ กับ 80 องศาใต้",
+      "note": "Prose with an omitted span; both parts are checked exactly and the audit quote's ellipsis is kept."
+    },
+    "TECH-01-p0084-c01": {
+      "scan_excerpt": "ใช้แสงเลเซอร์ระดับปานกลางในช่วงคลื่นสั้นกว่าช่วงคลื่นตามองเห็นและอินฟราเรดใกล้ในการวัดความสูงของภูมิประเทศ",
+      "note": null
+    },
+    "TECH-01-p0087-c01": {
+      "scan_excerpt": "ดวงอาทิตย์มีการสะท้อนพลังงานสูงสุด (reflected energy peak) ที่ 0.5 ไมโครเมตร",
+      "note": null
+    },
+    "TECH-01-p0095-c01": {
+      "scan_excerpt": "ระบบ TM 7 แบนด์ … 6) 100.40-12.05",
+      "note": "Table 3.3 cells. The scan prints '100.40-12.05' with a hyphen (read at 2.5x); the audit quote has an en dash. The heading is printed with a trailing colon ('แบนด์:')."
+    },
+    "TECH-01-p0096-c01": {
+      "scan_excerpt": "เวลาที่ผ่าน ณ จุดเดิม … ทุก 16 วัน",
+      "note": "Table 3.3 cells; each part is checked exactly and the ellipsis marks the cell boundary."
+    },
+    "TECH-01-p0096-c02": {
+      "scan_excerpt": "พื้นที่ครอบคลุม (ตร.กม.) … 185×185",
+      "note": "Table 3.3 cells. The multiplication sign was read at 3x and matches the OCR; the glyph could also be a Latin x."
+    },
+    "TECH-01-p0097-c02": {
+      "scan_excerpt": "500 เมตร (แบนด์ 3-4)",
+      "note": "Table 3.4, MODIS column. The scan prints '3-4' with a hyphen, as in the other band ranges of the table; the audit quote has an en dash. This is the middle line of the pixel-size cell (followed by '1 กม. (แบนด์ 8-36)'), not the last."
+    },
+    "TECH-01-p0097-c03": {
+      "scan_excerpt": "พื้นที่ครอบคลุม (ตร.กม.) … 2,330×2,330",
+      "note": "Table 3.4 cells; each part is checked exactly and the ellipsis marks the cell boundary."
+    },
+    "TECH-02-p0004-c01": {
+      "scan_excerpt": "ผู้วิเคราะห์ให้คอมพิวเตอร์ทำการสุ่มและจัดกลุ่มข้อมูลดังกล่าว โดยใช้เทคนิคการรวมกลุ่ม (clustering)",
+      "note": null
+    },
+    "TECH-02-p0017-c01": {
+      "scan_excerpt": "แต่ละจุดภาพสามารถเก็บข้อมูลได้เพียง 1 ค่าเท่านั้น",
+      "note": null
+    },
+    "TECH-02-p0025-c01": {
+      "scan_excerpt": "1 ชั้นข้อมูลจะเก็บข้อมูลได้เพียงลักษณะเดียว",
+      "note": null
+    },
+    "TECH-02-p0032-c01": {
+      "scan_excerpt": "สามารถเข้า website เพื่อลองฝึกทำผ่าน ArcGIS online ได้ด้วย ตามเวบไซต์นี้ http://www.arcgis.com/explorer/",
+      "note": "The scan prints 'เวบไซต์' without mai taikhu (read at 2.5x); the audit quote has 'เว็บไซต์'."
+    },
+    "TECH-02-p0036-c01": {
+      "scan_excerpt": "ระบบการทำงานที่สมบูรณ์ของระบบ GPS ประกอบด้วยดาวเทียม 28 ดวงโคจรรอบโลก ใช้งานจริง 24 ดวง และสำรอง 4 ดวง",
+      "note": null
+    },
+    "TECH-02-p0036-c03": {
+      "scan_excerpt": "ภายใต้การควบคุมของกองทัพอากาศสหรัฐอเมริกา (US Air Force) ในรัฐโคโลราโด",
+      "note": "The scan does not print 'อยู่' at the start: the clause reads '... ภาคพื้นดินหลัก ภายใต้การควบคุมของ...'. The audit quote begins 'อยู่ภายใต้'."
+    },
+    "TECH-02-p0039-c01": {
+      "scan_excerpt": "หากรับสัญญาณจากดาวเทียมได้ 3 ดวงในเวลาเดียวกัน เครื่องรับจะสามารถบอกตำแหน่ง x,y ของเครื่องรับสัญญาณได้ … 4 ดวง … x,y,z",
+      "note": "Prose with omitted spans; the scan is skewed, so lines were checked against OCR line boxes. Each part is checked exactly and the ellipses are kept."
+    }
+  }
+}

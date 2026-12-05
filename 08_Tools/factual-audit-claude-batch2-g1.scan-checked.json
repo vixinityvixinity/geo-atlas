@@ -1,0 +1,2182 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0023-c01",
+        "english_gloss": "Crude birth rate is the number of births in a year per thousand people.",
+        "evidence": [
+          {
+            "locator": "Vital statistics definition",
+            "support": "Live births per 1,000 midyear total population.",
+            "title": "UNdata, crude birth rate glossary",
+            "url": "https://data.un.org/Glossary.aspx?q=crude+birth+rate"
+          }
+        ],
+        "finding": "The basic rule is correct with two clarifications: count live births and use the midyear total population.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "§4.1 first sentence",
+        "ocr_note": null,
+        "original_thai": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+        "page_id": "HUM-01-p0023",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 23,
+        "printed_page": 5,
+        "region_ids": [
+          "HUM-01-p0023-r021"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0023/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "อัตราเกิดอย่างหยาบคือจำนวนการเกิดมีชีพในรอบปีต่อประชากรกลางปี 1,000 คน",
+        "uncertainty": "The numerical example is conditional, not a verified 2020 Thai estimate.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "ae2b7c1c097ffbbe409aebe69259bfd32f2c6b9b8ce04b23aa18348b5a7a6c79",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "e94eb514cdfc8a12af2768f5da4df0dbd93f7f8dd97aaa5108a7711a787079cf",
+        "record": {
+          "claim_id": "HUM-01-p0023-c01",
+          "page_id": "HUM-01-p0023",
+          "source_id": "HUM-V01",
+          "pdf_page": 23,
+          "printed_page": 5,
+          "locator": "§4.1 first sentence",
+          "region_ids": [
+            "HUM-01-p0023-r021"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0023/scan.png",
+          "previous_staged_quote": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+          "scan_excerpt": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+          "quote_update_required": false,
+          "original_thai": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Vital statistics definition",
+              "support": "Live births per 1,000 midyear total population.",
+              "title": "UNdata, crude birth rate glossary",
+              "url": "https://data.un.org/Glossary.aspx?q=crude+birth+rate"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0023-c01",
+    "locator": "§4.1 first sentence",
+    "page_id": "HUM-01-p0023",
+    "pdf_page": 23,
+    "printed_page": 5,
+    "quote": "จำนวนทารกที่เกิดใน 1 ปี ต่อประชากร 1 พันคน",
+    "source_id": "HUM-V01",
+    "statement": "Crude birth rate is the number of births in a year per thousand people.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0023-c02",
+        "english_gloss": "The total fertility rate is the average number of children a woman will have over her reproductive years.",
+        "evidence": [
+          {
+            "locator": "Glossary and fertility methodology",
+            "support": "Defines period TFR in terms of age-specific fertility rates.",
+            "title": "UN DESA, World Fertility 2024",
+            "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf"
+          }
+        ],
+        "finding": "For period TFR, rates at each age are those estimated in the reference period. A synthetic woman experiencing those rates and surviving the reproductive ages is used for interpretation; cohort completed fertility is a separate measure.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "§4.1 definition of total fertility rate",
+        "ocr_note": null,
+        "original_thai": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+        "page_id": "HUM-01-p0023",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 23,
+        "printed_page": 5,
+        "region_ids": [
+          "HUM-01-p0023-r024",
+          "HUM-01-p0023-r025"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0023/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "อัตราเจริญพันธุ์รวมของช่วงเวลาหนึ่งคือจำนวนบุตรมีชีพโดยเฉลี่ยที่สตรีสมมุติจะมี หากอยู่ตลอดช่วงวัยเจริญพันธุ์และมีอัตราเจริญพันธุ์รายอายุตามที่วัดได้ในช่วงเวลานั้น",
+        "uncertainty": "This qualifies the period measure used in the chapter’s country comparisons.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "c5338dcf494add4b7198d784865761c99b1ce2ddda7a6e6d88d60af8ada4f1e2",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "e94eb514cdfc8a12af2768f5da4df0dbd93f7f8dd97aaa5108a7711a787079cf",
+        "record": {
+          "claim_id": "HUM-01-p0023-c02",
+          "page_id": "HUM-01-p0023",
+          "source_id": "HUM-V01",
+          "pdf_page": 23,
+          "printed_page": 5,
+          "locator": "§4.1 definition of total fertility rate",
+          "region_ids": [
+            "HUM-01-p0023-r024",
+            "HUM-01-p0023-r025"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0023/scan.png",
+          "previous_staged_quote": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+          "scan_excerpt": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+          "quote_update_required": false,
+          "original_thai": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Glossary and fertility methodology",
+              "support": "Defines period TFR in terms of age-specific fertility rates.",
+              "title": "UN DESA, World Fertility 2024",
+              "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0023-c02",
+    "locator": "§4.1 definition of total fertility rate",
+    "page_id": "HUM-01-p0023",
+    "pdf_page": 23,
+    "printed_page": 5,
+    "quote": "จำนวนบุตรโดยเฉลี่ยที่สตรีคนหนึ่งจะมีตลอดวัยเจริญพันธุ์ของตน",
+    "source_id": "HUM-V01",
+    "statement": "The total fertility rate is the average number of children a woman will have over her reproductive years.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0028-c01",
+        "english_gloss": "Total fertility of 2.1 births per woman is usually taken as replacement level.",
+        "evidence": [
+          {
+            "locator": "Key messages and footnote 1",
+            "support": "Explains the 2.1 benchmark and its low-mortality assumptions.",
+            "title": "UN DESA, World Fertility 2024",
+            "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf#page=9"
+          }
+        ],
+        "finding": "2.1 is a useful approximation in populations with low mortality. The exact level depends on girls’ survival to reproductive ages and the sex ratio at birth. Figure 1.11 labels its separate reference estimate 2.3 in 2015, so the two numbers refer to different benchmarks.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Yellow definition box, compare Figure 1.11 reference line",
+        "ocr_note": null,
+        "original_thai": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+        "page_id": "HUM-01-p0028",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 28,
+        "printed_page": 10,
+        "region_ids": [
+          "HUM-01-p0028-r077"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0028/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ในประชากรที่มีอัตราตายต่ำ ภาวะเจริญพันธุ์ระดับทดแทนมักอยู่ที่ประมาณ 2.1 คนต่อสตรีหนึ่งคน เมื่อไม่คิดการย้ายถิ่น ค่าจริงขึ้นกับการรอดชีวิตของเด็กหญิงจนถึงวัยเจริญพันธุ์และสัดส่วนเพศเมื่อแรกเกิด",
+        "uncertainty": "The page’s 2.3 is verified as a graphic annotation; the exact underlying calculation was not reproduced.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "9c6fe99627c7c4cf5766c923efcddc059e360ea1d0056399a1a6420d86f313d8",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "305af30be2c4568316d6eedf222af5db34d00268bea784bbc1ed93b0f5074629",
+        "record": {
+          "claim_id": "HUM-01-p0028-c01",
+          "page_id": "HUM-01-p0028",
+          "source_id": "HUM-V01",
+          "pdf_page": 28,
+          "printed_page": 10,
+          "locator": "Yellow definition box, compare Figure 1.11 reference line",
+          "region_ids": [
+            "HUM-01-p0028-r077"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0028/scan.png",
+          "previous_staged_quote": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+          "scan_excerpt": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+          "quote_update_required": false,
+          "original_thai": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Key messages and footnote 1",
+              "support": "Explains the 2.1 benchmark and its low-mortality assumptions.",
+              "title": "UN DESA, World Fertility 2024",
+              "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf#page=9"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0028-c01",
+    "locator": "Yellow definition box, compare Figure 1.11 reference line",
+    "page_id": "HUM-01-p0028",
+    "pdf_page": 28,
+    "printed_page": 10,
+    "quote": "ตามปรกติจะถือว่าอัตราเจริญพันธุ์รวม 2.1 เป็นอัตราที่อยู่ในระดับทดแทน",
+    "source_id": "HUM-V01",
+    "statement": "Total fertility of 2.1 births per woman is usually taken as replacement level.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0037-c01",
+        "english_gloss": "The chart’s China example describes the influence of the one-child policy from 1979 onward.",
+        "evidence": [
+          {
+            "locator": "China case study",
+            "support": "Gives the policy chronology and historical phases.",
+            "title": "UN DESA, World Population Policies 2021",
+            "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2021_wpp-fertility_policies.pdf#page=32"
+          },
+          {
+            "locator": "2021 amendment",
+            "support": "Confirms 2021 legal change.",
+            "title": "China National Health Commission, Third-child policy introduced",
+            "url": "https://en.nhc.gov.cn/2021-08/23/c_84455.htm"
+          }
+        ],
+        "finding": "The chart ends in 2010, within the policy era. China introduced a nationwide two-child policy effective 1 January 2016 and amended its law to allow three children in 2021. Explicit dates preserve the historical scope.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Paragraph above Figure 1.19, China discussion",
+        "ocr_note": null,
+        "original_thai": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+        "page_id": "HUM-01-p0037",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 37,
+        "printed_page": 19,
+        "region_ids": [
+          "HUM-01-p0037-r024"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0037/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "กราฟสิ้นสุดใน ค.ศ. 2010 ซึ่งยังอยู่ในช่วงนโยบายจำกัดการมีบุตรที่เริ่มราว ค.ศ. 1979–1980 ต่อมาจีนเปลี่ยนเป็นนโยบายอนุญาตให้มีบุตรสองคนทั่วประเทศใน ค.ศ. 2016 และสามคนใน ค.ศ. 2021",
+        "uncertainty": "The start can be dated by initial rollout or national formalization; the scope and exceptions varied by time and place.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "9bb3cb22693c63037b34049c2bf7b606a18970045dda473013dc821f8442547b",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "e49aa6f79ed39bf769c188f7eafc28e1028153040010f1e5207460b26d4e8623",
+        "record": {
+          "claim_id": "HUM-01-p0037-c01",
+          "page_id": "HUM-01-p0037",
+          "source_id": "HUM-V01",
+          "pdf_page": 37,
+          "printed_page": 19,
+          "locator": "Paragraph above Figure 1.19, China discussion",
+          "region_ids": [
+            "HUM-01-p0037-r024"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0037/scan.png",
+          "previous_staged_quote": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+          "scan_excerpt": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+          "quote_update_required": false,
+          "original_thai": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "China case study",
+              "support": "Gives the policy chronology and historical phases.",
+              "title": "UN DESA, World Population Policies 2021",
+              "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2021_wpp-fertility_policies.pdf#page=32"
+            },
+            {
+              "locator": "2021 amendment",
+              "support": "Confirms 2021 legal change.",
+              "title": "China National Health Commission, Third-child policy introduced",
+              "url": "https://en.nhc.gov.cn/2021-08/23/c_84455.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0037-c01",
+    "locator": "Paragraph above Figure 1.19, China discussion",
+    "page_id": "HUM-01-p0037",
+    "pdf_page": 37,
+    "printed_page": 19,
+    "quote": "จีนอยู่ใต้อิทธิพลของนโยบายบุตร 1 คนตั้งแต่ ค.ศ. 1979",
+    "source_id": "HUM-V01",
+    "statement": "The chart’s China example describes the influence of the one-child policy from 1979 onward.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0039-c01",
+        "english_gloss": "Australia in 2020 is an example of a stationary population whose size neither rises nor falls.",
+        "evidence": [
+          {
+            "locator": "Key statistics and components of annual population change",
+            "support": "Reports both positive total growth and positive natural increase.",
+            "title": "Australian Bureau of Statistics, National, state and territory population, December 2020",
+            "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/dec-2020"
+          }
+        ],
+        "finding": "A comparatively even age profile is consistent with slow growth. ABS recorded population growth of 136,300 (0.5%) and a positive natural increase of 133,000 in the year to December 2020.",
+        "issue_types": [
+          "factual_error",
+          "oversimplification"
+        ],
+        "locator": "Section 6.2, prose above Figure 1.21",
+        "ocr_note": null,
+        "original_thai": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+        "page_id": "HUM-01-p0039",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 39,
+        "printed_page": 21,
+        "region_ids": [
+          "HUM-01-p0039-r052",
+          "HUM-01-p0039-r056",
+          "HUM-01-p0039-r058"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0039/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "พีระมิดประชากรของออสเตรเลียใน ค.ศ. 2020 มีรูปทรงค่อนข้างคงที่ แต่จำนวนประชากรยังเพิ่มขึ้นร้อยละ 0.5 ในรอบปีสิ้นสุดเดือนธันวาคม",
+        "uncertainty": "The shape classification is an approximate teaching convention. These figures come from the contemporaneous ABS release.",
+        "verdict": "correct"
+      },
+      "record_sha256": "e1ebb3c4e820f00d0a573e685c14ff550336885f59c44afd356104e123fd5bed",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "ad2a3ec943829abb48f8dce53ad8282cbf8ec350904f68722b2ade39813bb700",
+        "record": {
+          "claim_id": "HUM-01-p0039-c01",
+          "page_id": "HUM-01-p0039",
+          "source_id": "HUM-V01",
+          "pdf_page": 39,
+          "printed_page": 21,
+          "locator": "Section 6.2, prose above Figure 1.21",
+          "region_ids": [
+            "HUM-01-p0039-r052",
+            "HUM-01-p0039-r056",
+            "HUM-01-p0039-r058"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0039/scan.png",
+          "previous_staged_quote": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+          "scan_excerpt": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+          "quote_update_required": false,
+          "original_thai": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Key statistics and components of annual population change",
+              "support": "Reports both positive total growth and positive natural increase.",
+              "title": "Australian Bureau of Statistics, National, state and territory population, December 2020",
+              "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/dec-2020"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0039-c01",
+    "locator": "Section 6.2, prose above Figure 1.21",
+    "page_id": "HUM-01-p0039",
+    "pdf_page": 39,
+    "printed_page": 21,
+    "quote": "ประชากรไม่เพิ่มและไม่ลด แต่คงที่ เช่น ประเทศออสเตรเลีย",
+    "source_id": "HUM-V01",
+    "statement": "Australia in 2020 is an example of a stationary population whose size neither rises nor falls.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0044-c01",
+        "english_gloss": "India’s family-planning policy is described as consisting solely of voluntary male sterilization.",
+        "evidence": [
+          {
+            "locator": "Section C.2.6, Current Use of Family Planning Methods",
+            "support": "Lists multiple national contraceptive methods.",
+            "title": "India Ministry of Health and Family Welfare, Health and Family Welfare Statistics in India 2023",
+            "url": "https://www.mohfw.gov.in/sites/default/files/Publication%20Health%20and%20Family%20Welfare%20Statistics%20in%20India%202023.pdf#page=170"
+          }
+        ],
+        "finding": "India’s national program includes a range of methods, such as male and female sterilization, pills, IUDs and condoms. Saying democracy restricted the policy to one voluntary method is an unsupported generalization.",
+        "issue_types": [
+          "factual_error",
+          "oversimplification"
+        ],
+        "locator": "§7.2, first paragraph, India family planning",
+        "ocr_note": null,
+        "original_thai": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+        "page_id": "HUM-01-p0044",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 44,
+        "printed_page": 26,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-01-p0044/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "โครงการวางแผนครอบครัวของอินเดียมีวิธีคุมกำเนิดหลายแบบ ทั้งการทำหมันหญิงและชาย ห่วงอนามัย ยาเม็ดคุมกำเนิด และถุงยางอนามัย นโยบายและการปฏิบัติเปลี่ยนไปตามช่วงเวลา",
+        "uncertainty": "A complete history of historical coercion is outside this claim check.",
+        "verdict": "correct"
+      },
+      "record_sha256": "a52326e87275f57d81ea8192012158b8ce9ef51871727232df37b4e76dc10be1",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "2d5b55d6219e0953cfd4fa0a74ac9169cd5deac05a02aca0d7d3e6c5689e26d2",
+        "record": {
+          "claim_id": "HUM-01-p0044-c01",
+          "page_id": "HUM-01-p0044",
+          "source_id": "HUM-V01",
+          "pdf_page": 44,
+          "printed_page": 26,
+          "locator": "§7.2, first paragraph, India family planning",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0044/scan.png",
+          "previous_staged_quote": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+          "scan_excerpt": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+          "quote_update_required": false,
+          "original_thai": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Section C.2.6, Current Use of Family Planning Methods",
+              "support": "Lists multiple national contraceptive methods.",
+              "title": "India Ministry of Health and Family Welfare, Health and Family Welfare Statistics in India 2023",
+              "url": "https://www.mohfw.gov.in/sites/default/files/Publication%20Health%20and%20Family%20Welfare%20Statistics%20in%20India%202023.pdf#page=170"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0044-c01",
+    "locator": "§7.2, first paragraph, India family planning",
+    "page_id": "HUM-01-p0044",
+    "pdf_page": 44,
+    "printed_page": 26,
+    "quote": "ประเทศอินเดียเป็นประเทศประชาธิปไตยจึงมีเพียงนโยบายส่งเสริมการวางแผนครอบครัว ด้วยการทำหมันชายตามความสมัครใจ",
+    "source_id": "HUM-V01",
+    "statement": "India’s family-planning policy is described as consisting solely of voluntary male sterilization.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0052-c01",
+        "english_gloss": "The book attributes the first push–pull migration theory to Ravenstein next to the origin/destination/intervening-obstacles model.",
+        "evidence": [
+          {
+            "locator": "The four groups of migration factors",
+            "support": "Original paper separates Ravenstein’s laws and Lee’s conceptual model.",
+            "title": "Everett S. Lee, A Theory of Migration (1966)",
+            "url": "https://newdoc.nccu.edu.tw/teasyllabus/1102265813001/3_ATheoryOfMigration_EverettLee.pdf#page=4"
+          },
+          {
+            "locator": "Historical usage of push–pull",
+            "support": "Discusses why no single established theory can be attributed to one originator.",
+            "title": "Why Do People Migrate? International Migration Review",
+            "url": "https://journals.sagepub.com/doi/10.1177/01979183241269445"
+          }
+        ],
+        "finding": "Ravenstein’s late-nineteenth-century laws are foundational antecedents. Lee’s 1966 paper explicitly organizes migration factors by origin, destination, intervening obstacles and personal factors, matching this schematic more closely. Calling Ravenstein the first author of a single established push–pull theory obscures the distinction.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "§11.3, attribution below Figure 1.29",
+        "ocr_note": null,
+        "original_thai": "เรเวนสไตน์ … ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+        "page_id": "HUM-01-p0052",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 52,
+        "printed_page": 34,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-01-p0052/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "เรเวนสไตน์เสนอ ‘กฎแห่งการย้ายถิ่น’ จากข้อมูลสำมะโนในคริสต์ศตวรรษที่ 19 ต่อมาเอเวอเร็ตต์ ลี (ค.ศ. 1966) เสนอกรอบปัจจัยต้นทาง ปัจจัยปลายทาง อุปสรรคระหว่างทาง และปัจจัยส่วนบุคคล",
+        "uncertainty": "Push–pull is a later umbrella label, so priority depends on what the term is taken to mean.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "2d45065cd1875f4aa79ebddaf191e832428362bd57715f710bf1ca0f79a1557d",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "3baa7d09006c26a0f65c266682fe8972c7f9c48c479d47f7853abc7f96bcb028",
+        "record": {
+          "claim_id": "HUM-01-p0052-c01",
+          "page_id": "HUM-01-p0052",
+          "source_id": "HUM-V01",
+          "pdf_page": 52,
+          "printed_page": 34,
+          "locator": "§11.3, attribution below Figure 1.29",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0052/scan.png",
+          "previous_staged_quote": "เรเวนสไตน์ … ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+          "scan_excerpt": "เรเวนสไตน์ (Ernst George Ravenstein) นักภูมิศาสตร์ชาวเยอรมัน ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+          "quote_update_required": true,
+          "original_thai": "เรเวนสไตน์ … ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The audit quote has an ellipsis; the excerpt fills in the omitted printed words. The passage is in the §11.3 prose, not in an attribution under Figure 1.29.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "The four groups of migration factors",
+              "support": "Original paper separates Ravenstein’s laws and Lee’s conceptual model.",
+              "title": "Everett S. Lee, A Theory of Migration (1966)",
+              "url": "https://newdoc.nccu.edu.tw/teasyllabus/1102265813001/3_ATheoryOfMigration_EverettLee.pdf#page=4"
+            },
+            {
+              "locator": "Historical usage of push–pull",
+              "support": "Discusses why no single established theory can be attributed to one originator.",
+              "title": "Why Do People Migrate? International Migration Review",
+              "url": "https://journals.sagepub.com/doi/10.1177/01979183241269445"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000047",
+            "label": "Migration"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0052-c01",
+    "locator": "§11.3, attribution below Figure 1.29",
+    "page_id": "HUM-01-p0052",
+    "pdf_page": 52,
+    "printed_page": 34,
+    "quote": "เรเวนสไตน์ (Ernst George Ravenstein) นักภูมิศาสตร์ชาวเยอรมัน ได้เสนอทฤษฎีผลัก-ดึง (push-pull theory) ในการย้ายถิ่นเป็นคนแรก",
+    "source_id": "HUM-V01",
+    "statement": "The book attributes the first push–pull migration theory to Ravenstein next to the origin/destination/intervening-obstacles model.",
+    "subject": {
+      "id": "G000047",
+      "label": "Migration"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0057-c01",
+        "english_gloss": "Caption describes destinations for high-skilled Moroccan workers.",
+        "evidence": [
+          {
+            "locator": "Printed p. 5, Moroccan migrants aged 25–34",
+            "support": "The original published chart and its OECD-DIOC data credit identify the measure and comparison groups.",
+            "title": "Françoise De Bel-Air, Migration Profile: Morocco",
+            "url": "https://cadmus.eui.eu/bitstreams/9a30d350-1c6e-5091-8ecf-e6250de92a53/download#page=6"
+          }
+        ],
+        "finding": "The chart reports the percentage with high educational attainment among Moroccan migrants aged 25–34 in each listed destination, using OECD-DIOC 2010–11. It also shows an OECD aggregate and non-migrants in Morocco. The Thai caption omits the age group, denominator and education measure, and can be read as a destination distribution of high-skilled workers.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Figure 1.35, Thai caption and English chart title and axis",
+        "ocr_note": null,
+        "original_thai": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+        "page_id": "HUM-01-p0057",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 57,
+        "printed_page": 39,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-01-p0057/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ร้อยละของผู้ย้ายถิ่นจากโมร็อกโกอายุ 25–34 ปีที่มีการศึกษาระดับสูง จำแนกตามประเทศปลายทางที่เลือก เทียบกับค่าโดยรวมของ OECD และผู้ไม่ย้ายถิ่นในโมร็อกโก (ประมาณ ค.ศ. 2011)",
+        "uncertainty": "The original chart gives the age group and education measure. No independent recomputation of its bars was attempted.",
+        "verdict": "correct"
+      },
+      "record_sha256": "9ef4e36e0e393ad0c88b340566a9af736736fd051faf0bfe5fcfdd97d66c3c35",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a7a90a125a9dd1a774b2e169aa0c0d95cb5dad51ccf1ca31cd36c48b2d4e93cf",
+        "record": {
+          "claim_id": "HUM-01-p0057-c01",
+          "page_id": "HUM-01-p0057",
+          "source_id": "HUM-V01",
+          "pdf_page": 57,
+          "printed_page": 39,
+          "locator": "Figure 1.35, Thai caption and English chart title and axis",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0057/scan.png",
+          "previous_staged_quote": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+          "scan_excerpt": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+          "quote_update_required": false,
+          "original_thai": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Repeated 'เทศ' is printed.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Printed p. 5, Moroccan migrants aged 25–34",
+              "support": "The original published chart and its OECD-DIOC data credit identify the measure and comparison groups.",
+              "title": "Françoise De Bel-Air, Migration Profile: Morocco",
+              "url": "https://cadmus.eui.eu/bitstreams/9a30d350-1c6e-5091-8ecf-e6250de92a53/download#page=6"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000047",
+            "label": "Migration"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0057-c01",
+    "locator": "Figure 1.35, Thai caption and English chart title and axis",
+    "page_id": "HUM-01-p0057",
+    "pdf_page": 57,
+    "printed_page": 39,
+    "quote": "ประเทศเทศปลายทางการย้ายถิ่นของแรงงานทักษะสูงจากประเทศโมร็อกโก ค.ศ. 2011",
+    "source_id": "HUM-V01",
+    "statement": "Caption describes destinations for high-skilled Moroccan workers.",
+    "subject": {
+      "id": "G000047",
+      "label": "Migration"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0061-c01",
+        "english_gloss": "The graphic projected that Thailand would reach the 20% age-60+ threshold in 2021.",
+        "evidence": [
+          {
+            "locator": "Thai ageing transition",
+            "support": "Reports 2023 crossing and identifies the age-60+ threshold.",
+            "title": "NESDC/UNFPA Thailand, NTA seminar release",
+            "url": "https://thailand.unfpa.org/en/NTA-Global-BKK-2025-English"
+          },
+          {
+            "locator": "Director-General’s note",
+            "support": "Reports registered age-60+ proportion for 2024.",
+            "title": "Thailand Department of Older Persons, Situation of the Thai older persons",
+            "url": "https://www.dop.go.th/download/statistics/th1793240761-2616_0.pdf#page=6"
+          }
+        ],
+        "finding": "This is a past projection. NESDC/UNFPA report Thailand crossing the 20% threshold in 2023. The Department of Older Persons’ registered-population series reports 20.83% in 2024.",
+        "issue_types": [
+          "outdated_figure"
+        ],
+        "locator": "Figure 1.42, threshold and 2021 forecast",
+        "ocr_note": null,
+        "original_thai": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+        "page_id": "HUM-01-p0061",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 61,
+        "printed_page": 43,
+        "region_ids": [
+          "HUM-01-p0061-r011",
+          "HUM-01-p0061-r012",
+          "HUM-01-p0061-r015",
+          "HUM-01-p0061-r041"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0061/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาพเดิมเป็นประมาณการว่าจะถึงเกณฑ์ร้อยละ 20 ใน พ.ศ. 2564 ส่วน NESDC และ UNFPA ระบุว่าประเทศไทยเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ใน พ.ศ. 2566 เมื่อประชากรอายุ 60 ปีขึ้นไปมีสัดส่วนเกินร้อยละ 20",
+        "uncertainty": "A different population denominator or age cutoff may yield a different crossing year. The 2031 projection was not assessed.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "4c60526af042a774b29baf7c3b9c2b3a3c55748c8bb89028dfb5d0ce1b9a58ae",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "fcdf48ca668eaf60ba852ea264724bb469ea0c9cb07d9efa0f950a6868de91f4",
+        "record": {
+          "claim_id": "HUM-01-p0061-c01",
+          "page_id": "HUM-01-p0061",
+          "source_id": "HUM-V01",
+          "pdf_page": 61,
+          "printed_page": 43,
+          "locator": "Figure 1.42, threshold and 2021 forecast",
+          "region_ids": [
+            "HUM-01-p0061-r011",
+            "HUM-01-p0061-r012",
+            "HUM-01-p0061-r015",
+            "HUM-01-p0061-r041"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0061/scan.png",
+          "previous_staged_quote": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+          "scan_excerpt": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+          "quote_update_required": false,
+          "original_thai": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Infographic text set across several lines.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Thai ageing transition",
+              "support": "Reports 2023 crossing and identifies the age-60+ threshold.",
+              "title": "NESDC/UNFPA Thailand, NTA seminar release",
+              "url": "https://thailand.unfpa.org/en/NTA-Global-BKK-2025-English"
+            },
+            {
+              "locator": "Director-General’s note",
+              "support": "Reports registered age-60+ proportion for 2024.",
+              "title": "Thailand Department of Older Persons, Situation of the Thai older persons",
+              "url": "https://www.dop.go.th/download/statistics/th1793240761-2616_0.pdf#page=6"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0061-c01",
+    "locator": "Figure 1.42, threshold and 2021 forecast",
+    "page_id": "HUM-01-p0061",
+    "pdf_page": 61,
+    "printed_page": 43,
+    "quote": "ในปี 2564 ประเทศไทยจะเข้าสู่สังคมสูงวัยอย่างสมบูรณ์ (Complete Aged Society)",
+    "source_id": "HUM-V01",
+    "statement": "The graphic projected that Thailand would reach the 20% age-60+ threshold in 2021.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0061-c02",
+        "english_gloss": "The UK introduced a public pension in 1908, when average life expectancy was 67, and set retirement at 65, leaving two years of pension on average.",
+        "evidence": [
+          {
+            "locator": "History of UK state pensions",
+            "support": "Confirms means test and age 70.",
+            "title": "UK Government Actuary’s Department, 1908 pension history",
+            "url": "https://www.gov.uk/government/publications/enews-from-gad-issue-35-april-2019--2/enews-from-gad-issue-35-april-2019"
+          },
+          {
+            "locator": "1908 pension-age comparison",
+            "support": "Distinguishes life expectancy at birth and at age 70.",
+            "title": "Office for National Statistics, How has life expectancy changed over time?",
+            "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/articles/howhaslifeexpectancychangedovertime/2015-09-09"
+          }
+        ],
+        "finding": "The 1908 Old Age Pensions Act introduced a means-tested pension for qualifying people aged 70 and over. ONS illustrates the correct method using 1901 remaining life expectancy at age 70 in England and Wales: 8.4 years for men and 9.3 for women. A life-expectancy-at-birth value minus the pension age cannot estimate how long surviving eligible people receive a pension.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§12.3 เงินบำนาญ, final paragraph",
+        "ocr_note": null,
+        "original_thai": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+        "page_id": "HUM-01-p0061",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 61,
+        "printed_page": 43,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-01-p0061/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "สหราชอาณาจักรออกกฎหมายบำนาญชราภาพใน ค.ศ. 1908 ให้แก่ผู้มีคุณสมบัติตามเกณฑ์อายุ 70 ปีขึ้นไป หากต้องการประมาณระยะเวลารับบำนาญ ควรใช้อายุคาดเฉลี่ยที่เหลือเมื่อถึงอายุเริ่มรับบำนาญ",
+        "uncertainty": "Age eligibility is not identical to retirement age. The ONS historical figures refer to England and Wales.",
+        "verdict": "correct"
+      },
+      "record_sha256": "8956ee66821240b912e0ea423bb1b923383c505d9141eb5166840b7c7b45b6af",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "fcdf48ca668eaf60ba852ea264724bb469ea0c9cb07d9efa0f950a6868de91f4",
+        "record": {
+          "claim_id": "HUM-01-p0061-c02",
+          "page_id": "HUM-01-p0061",
+          "source_id": "HUM-V01",
+          "pdf_page": 61,
+          "printed_page": 43,
+          "locator": "§12.3 เงินบำนาญ, final paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0061/scan.png",
+          "previous_staged_quote": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+          "scan_excerpt": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+          "quote_update_required": false,
+          "original_thai": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "History of UK state pensions",
+              "support": "Confirms means test and age 70.",
+              "title": "UK Government Actuary’s Department, 1908 pension history",
+              "url": "https://www.gov.uk/government/publications/enews-from-gad-issue-35-april-2019--2/enews-from-gad-issue-35-april-2019"
+            },
+            {
+              "locator": "1908 pension-age comparison",
+              "support": "Distinguishes life expectancy at birth and at age 70.",
+              "title": "Office for National Statistics, How has life expectancy changed over time?",
+              "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/articles/howhaslifeexpectancychangedovertime/2015-09-09"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0061-c02",
+    "locator": "§12.3 เงินบำนาญ, final paragraph",
+    "page_id": "HUM-01-p0061",
+    "pdf_page": 61,
+    "printed_page": 43,
+    "quote": "สหราชอาณาจักร ซึ่งจัดให้มีโครงการเงินบำนาญจากรัฐบาลขึ้นใน ค.ศ. 1908 เมื่ออายุคาดเฉลี่ยอยู่ที่ 67 ปี และกำหนดอายุเกษียณไว้ที่ 65 ปี ดังนั้น สำหรับบุคคลปกติจะได้รับบำนาญเพียง 2 ปี",
+    "source_id": "HUM-V01",
+    "statement": "The UK introduced a public pension in 1908, when average life expectancy was 67, and set retirement at 65, leaving two years of pension on average.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0079-c01",
+        "english_gloss": "The language family is called Hamito–Semitic.",
+        "evidence": [
+          {
+            "locator": "Language families",
+            "support": "Identifies Hamito-Semitic as a former name of Afro-Asiatic.",
+            "title": "UN Group of Experts on Geographical Names",
+            "url": "https://unstats.un.org/unsd/geoinfo/ungegn/docs/_data_icacourses/_pdf/selfstudy/s09/S09_merge_total.pdf#page=32"
+          }
+        ],
+        "finding": "Current classification uses Afro-Asiatic for this family. The printed term is historical.",
+        "issue_types": [
+          "outdated_terminology"
+        ],
+        "locator": "Section 3.2.3 heading",
+        "ocr_note": null,
+        "original_thai": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+        "page_id": "HUM-01-p0079",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 79,
+        "printed_page": 61,
+        "region_ids": [
+          "HUM-01-p0079-r047"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0079/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตระกูลภาษาแอฟโฟร-เอเชียติก (Afro-Asiatic)",
+        "uncertainty": "High confidence. The historical name can be retained when discussing earlier classification.",
+        "verdict": "update"
+      },
+      "record_sha256": "6b1efd3454cf428cfdd8b614057dc02ef54a594262199284cf8c282cde9c35ed",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9744111d3571e00fd9f3ae00dee93c841854d388eac0423de7e169f6c942c4f6",
+        "record": {
+          "claim_id": "HUM-01-p0079-c01",
+          "page_id": "HUM-01-p0079",
+          "source_id": "HUM-V01",
+          "pdf_page": 79,
+          "printed_page": 61,
+          "locator": "Section 3.2.3 heading",
+          "region_ids": [
+            "HUM-01-p0079-r047"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0079/scan.png",
+          "previous_staged_quote": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+          "scan_excerpt": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+          "quote_update_required": false,
+          "original_thai": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Hyphen in the Thai, en dash in the English, as printed.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Language families",
+              "support": "Identifies Hamito-Semitic as a former name of Afro-Asiatic.",
+              "title": "UN Group of Experts on Geographical Names",
+              "url": "https://unstats.un.org/unsd/geoinfo/ungegn/docs/_data_icacourses/_pdf/selfstudy/s09/S09_merge_total.pdf#page=32"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0079-c01",
+    "locator": "Section 3.2.3 heading",
+    "page_id": "HUM-01-p0079",
+    "pdf_page": 79,
+    "printed_page": 61,
+    "quote": "ตระกูลภาษาฮามิโต-เซมิติก (Hamito–Semitic)",
+    "source_id": "HUM-V01",
+    "statement": "The language family is called Hamito–Semitic.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0079-c02",
+        "english_gloss": "Amharic is listed with examples assigned to an old Hamitic grouping, separate from Semitic.",
+        "evidence": [
+          {
+            "locator": "Glottolog classification",
+            "support": "Lists the lineage through Semitic and Ethiosemitic.",
+            "title": "Max Planck Institute, ASJP Amharic wordlist",
+            "url": "https://asjp.clld.org/languages/AMHARIC_2"
+          }
+        ],
+        "finding": "Amharic belongs to the Ethiopic branch of the Semitic languages within Afro-Asiatic. A single Hamitic branch obscures the other branches.",
+        "issue_types": [
+          "factual_error",
+          "outdated_terminology"
+        ],
+        "locator": "Section 3.2.3 examples, line containing อัมมาริค",
+        "ocr_note": null,
+        "original_thai": "กลุ่มฮามิโต … เช่น ภาษาคนเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+        "page_id": "HUM-01-p0079",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 79,
+        "printed_page": 61,
+        "region_ids": [
+          "HUM-01-p0079-r047"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0079/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ภาษาอัมฮาริกอยู่ในกลุ่มภาษาเอธิโอเซมิติกของสาขาเซมิติก ในตระกูลภาษาแอฟโฟร-เอเชียติก",
+        "uncertainty": "High confidence on Amharic. This entry checks only the classification of Amharic.",
+        "verdict": "correct"
+      },
+      "record_sha256": "40e18e855fe17091a6b77f43c4873758c2a846d508a0aa792c2d16c327d0a50c",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9744111d3571e00fd9f3ae00dee93c841854d388eac0423de7e169f6c942c4f6",
+        "record": {
+          "claim_id": "HUM-01-p0079-c02",
+          "page_id": "HUM-01-p0079",
+          "source_id": "HUM-V01",
+          "pdf_page": 79,
+          "printed_page": 61,
+          "locator": "Section 3.2.3 examples, line containing อัมมาริค",
+          "region_ids": [
+            "HUM-01-p0079-r047"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0079/scan.png",
+          "previous_staged_quote": "กลุ่มฮามิโต … เช่น ภาษาคนเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+          "scan_excerpt": "กลุ่มฮามิโตเป็นภาษาของชนกลุ่มน้อยที่ตั้งถิ่นฐานกระจายอยู่ทางตอนเหนือและทางตะวันออกของทวีปแอฟริกา เช่น ภาษาเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+          "quote_update_required": true,
+          "original_thai": "กลุ่มฮามิโต … เช่น ภาษาคนเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints 'ภาษาเบอร์เบอร์'; the audit quote reads 'ภาษาคนเบอร์เบอร์' ('คน' is not printed). The audit quote's ellipsis is filled in.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Glottolog classification",
+              "support": "Lists the lineage through Semitic and Ethiosemitic.",
+              "title": "Max Planck Institute, ASJP Amharic wordlist",
+              "url": "https://asjp.clld.org/languages/AMHARIC_2"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0079-c02",
+    "locator": "Section 3.2.3 examples, line containing อัมมาริค",
+    "page_id": "HUM-01-p0079",
+    "pdf_page": 79,
+    "printed_page": 61,
+    "quote": "กลุ่มฮามิโตเป็นภาษาของชนกลุ่มน้อยที่ตั้งถิ่นฐานกระจายอยู่ทางตอนเหนือและทางตะวันออกของทวีปแอฟริกา เช่น ภาษาเบอร์เบอร์ ทัวเร็ก โซมาลี เฮาซา และอัมมาริค",
+    "source_id": "HUM-V01",
+    "statement": "Amharic is listed with examples assigned to an old Hamitic grouping, separate from Semitic.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0082-c01",
+        "english_gloss": "In China 90% of the population has no religion at all.",
+        "evidence": [
+          {
+            "locator": "Chinese General Social Survey and questions on non-religion",
+            "support": "Provides the 90% 2018 adult estimate and explains differences between affiliation and practice.",
+            "title": "Pew Research Center, Measuring Religion in China",
+            "url": "https://www.pewresearch.org/religion/2023/08/30/non-religion/"
+          }
+        ],
+        "finding": "A similar 90% result in the 2018 Chinese General Social Survey measures adults responding that they had no formal religious affiliation (zongjiao). This does not rule out religious practices or beliefs. The book cites a separate 2015 survey, whose categories should be retained if its results are reproduced.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Yellow sidebar, international non-religion statistic",
+        "ocr_note": null,
+        "original_thai": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+        "page_id": "HUM-01-p0082",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 82,
+        "printed_page": 64,
+        "region_ids": [
+          "HUM-01-p0082-r004"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0082/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ระบุชื่อและปีของการสำรวจ ตลอดจนความหมายของคำว่า ‘ไม่นับถือศาสนา’ ในแบบสอบถาม ตัวอย่างเช่น การสำรวจ CGSS ปี ค.ศ. 2018 พบว่าผู้ใหญ่ชาวจีนร้อยละ 90 ระบุว่าไม่มีศาสนาในความหมายของจงเจี้ยว (zongjiao) ซึ่งเป็นการวัดการระบุศาสนาอย่างเป็นทางการ",
+        "uncertainty": "The exact WIN/Gallup statistic is separate from the CGSS estimate. This entry qualifies the broad interpretation.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "4e0f18b8779175459d879a3b5ad5060a5a934d0a94ffd22c0de9f447c0e95732",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9f763d6f9117ab9e342c31f04102040622b8f7fb1da6931cff12d7ae60a58576",
+        "record": {
+          "claim_id": "HUM-01-p0082-c01",
+          "page_id": "HUM-01-p0082",
+          "source_id": "HUM-V01",
+          "pdf_page": 82,
+          "printed_page": 64,
+          "locator": "Yellow sidebar, international non-religion statistic",
+          "region_ids": [
+            "HUM-01-p0082-r004"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0082/scan.png",
+          "previous_staged_quote": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+          "scan_excerpt": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+          "quote_update_required": false,
+          "original_thai": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Chinese General Social Survey and questions on non-religion",
+              "support": "Provides the 90% 2018 adult estimate and explains differences between affiliation and practice.",
+              "title": "Pew Research Center, Measuring Religion in China",
+              "url": "https://www.pewresearch.org/religion/2023/08/30/non-religion/"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0082-c01",
+    "locator": "Yellow sidebar, international non-religion statistic",
+    "page_id": "HUM-01-p0082",
+    "pdf_page": 82,
+    "printed_page": 64,
+    "quote": "ในประเทศจีนประชากรร้อยละ 90 ไม่นับถือศาสนาใดเลย",
+    "source_id": "HUM-V01",
+    "statement": "In China 90% of the population has no religion at all.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0084-c01",
+        "english_gloss": "Sikhism arose in the Punjab in what the page calls northwestern India in 1469.",
+        "evidence": [
+          {
+            "locator": "Early Sikh history",
+            "support": "Distinguishes Nanak’s life and Sikh community formation.",
+            "title": "Oxford Handbook of Sikh Studies, formative period",
+            "url": "https://api.pageplace.de/preview/DT0400.9780191004117_A23539375/preview-9780191004117_A23539375.pdf#page=44"
+          },
+          {
+            "locator": "Guru Nanak biography and community development",
+            "support": "Dates his birth and describes the community forming through his later life.",
+            "title": "Sikh Coalition, Our Origins",
+            "url": "https://www.wearesikhs.org/origins"
+          }
+        ],
+        "finding": "1469 is the traditional birth year of Guru Nanak and is also used symbolically as the origin date. His teaching and establishment of a community occurred later. Historical Punjab spans today’s India and Pakistan; Talwandi, his birthplace, is in present-day Pakistan.",
+        "issue_types": [
+          "oversimplification"
+        ],
+        "locator": "Yellow Sikhism sidebar, first two lines",
+        "ocr_note": null,
+        "original_thai": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+        "page_id": "HUM-01-p0084",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 84,
+        "printed_page": 66,
+        "region_ids": [
+          "HUM-01-p0084-r003",
+          "HUM-01-p0084-r004"
+        ],
+        "scan_path": "batch/300dpi/HUM-01-p0084/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ศาสนาสิขมีต้นกำเนิดในภูมิภาคปัญจาบจากคำสอนของคุรุนานัก ผู้เกิดเมื่อ ค.ศ. 1469 ที่ตัลวันดี ซึ่งปัจจุบันคือนันกานาสาหิบในประเทศปากีสถาน",
+        "uncertainty": "Some religious accounts use birth year as a founding convention, so clarify what the year dates.",
+        "verdict": "qualify"
+      },
+      "record_sha256": "35bdb9d693f7a0e8c134ae8b79280d884c1febc60136da817fbe441d0da51340",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "dd8c68f963e6a3d3e4a67664fd5e1946db4cdc4efa3eb591258607bbed64a74e",
+        "record": {
+          "claim_id": "HUM-01-p0084-c01",
+          "page_id": "HUM-01-p0084",
+          "source_id": "HUM-V01",
+          "pdf_page": 84,
+          "printed_page": 66,
+          "locator": "Yellow Sikhism sidebar, first two lines",
+          "region_ids": [
+            "HUM-01-p0084-r003",
+            "HUM-01-p0084-r004"
+          ],
+          "scan_path": "batch/300dpi/HUM-01-p0084/scan.png",
+          "previous_staged_quote": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+          "scan_excerpt": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+          "quote_update_required": false,
+          "original_thai": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Early Sikh history",
+              "support": "Distinguishes Nanak’s life and Sikh community formation.",
+              "title": "Oxford Handbook of Sikh Studies, formative period",
+              "url": "https://api.pageplace.de/preview/DT0400.9780191004117_A23539375/preview-9780191004117_A23539375.pdf#page=44"
+            },
+            {
+              "locator": "Guru Nanak biography and community development",
+              "support": "Dates his birth and describes the community forming through his later life.",
+              "title": "Sikh Coalition, Our Origins",
+              "url": "https://www.wearesikhs.org/origins"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0084-c01",
+    "locator": "Yellow Sikhism sidebar, first two lines",
+    "page_id": "HUM-01-p0084",
+    "pdf_page": 84,
+    "printed_page": 66,
+    "quote": "เกิดขึ้นในแคว้นปัญจาบ ทางตะวันตกเฉียงเหนือของประเทศอินเดีย เมื่อ ค.ศ. 1469",
+    "source_id": "HUM-V01",
+    "statement": "Sikhism arose in the Punjab in what the page calls northwestern India in 1469.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-01-p0084-c02",
+        "english_gloss": "The Jewish sanctuary in Jerusalem was destroyed by Muslims, leaving the Western Wall as the west wall of the sanctuary.",
+        "evidence": [
+          {
+            "locator": "Retaining-wall description and destruction account",
+            "support": "Distinguishes the retaining wall from the temple and discusses the Roman destruction.",
+            "title": "Western Wall Heritage Foundation, What is the Western Wall in Jerusalem?",
+            "url": "https://thekotel.org/en/wailing-wall-western-wall/"
+          },
+          {
+            "locator": "70 CE entry",
+            "support": "Dates the Roman destruction of the Temple.",
+            "title": "Metropolitan Museum of Art, Heilbrunn Timeline",
+            "url": "https://www.metmuseum.org/fr/toah/ht/05/eust.html"
+          }
+        ],
+        "finding": "Roman forces destroyed the Second Temple in 70 CE. The Western Wall is a surviving section of the retaining wall of the Temple Mount platform, not the surviving west wall of the temple building itself.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§4.2.1 ศาสนายูดาห์, paragraph ending with Western Wall reference",
+        "ocr_note": null,
+        "original_thai": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+        "page_id": "HUM-01-p0084",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 1.pdf",
+        "pdf_page": 84,
+        "printed_page": 66,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-01-p0084/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "กองทัพโรมันทำลายวิหารแห่งที่สองในกรุงเยรูซาเลมใน ค.ศ. 70 กำแพงตะวันตกเป็นส่วนหนึ่งของกำแพงกันดินที่รองรับลานบนเนินพระวิหาร",
+        "uncertainty": "The passage’s reference to the Western Wall makes the Second Temple identifiable. Other structures and periods were outside this claim check.",
+        "verdict": "correct"
+      },
+      "record_sha256": "ce5d32b101381702915bfb441839928933ddb4a623f2071f88ff13c2b536e610",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "a685ec815a3c909391f5a8fbe37e38073efd37bd2235b31b820ee64b2e6c36ae",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "dd8c68f963e6a3d3e4a67664fd5e1946db4cdc4efa3eb591258607bbed64a74e",
+        "record": {
+          "claim_id": "HUM-01-p0084-c02",
+          "page_id": "HUM-01-p0084",
+          "source_id": "HUM-V01",
+          "pdf_page": 84,
+          "printed_page": 66,
+          "locator": "§4.2.1 ศาสนายูดาห์, paragraph ending with Western Wall reference",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-01-p0084/scan.png",
+          "previous_staged_quote": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+          "scan_excerpt": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+          "quote_update_required": false,
+          "original_thai": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": null,
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Retaining-wall description and destruction account",
+              "support": "Distinguishes the retaining wall from the temple and discusses the Roman destruction.",
+              "title": "Western Wall Heritage Foundation, What is the Western Wall in Jerusalem?",
+              "url": "https://thekotel.org/en/wailing-wall-western-wall/"
+            },
+            {
+              "locator": "70 CE entry",
+              "support": "Dates the Roman destruction of the Temple.",
+              "title": "Metropolitan Museum of Art, Heilbrunn Timeline",
+              "url": "https://www.metmuseum.org/fr/toah/ht/05/eust.html"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-01-p0084-c02",
+    "locator": "§4.2.1 ศาสนายูดาห์, paragraph ending with Western Wall reference",
+    "page_id": "HUM-01-p0084",
+    "pdf_page": 84,
+    "printed_page": 66,
+    "quote": "ศาสนสถานของชาวยิวในเมืองเยรูซาเลมถูกทำลายโดยชาวมุสลิมเหลือเพียงกำแพงโบสถ์ด้านตะวันตก",
+    "source_id": "HUM-V01",
+    "statement": "The Jewish sanctuary in Jerusalem was destroyed by Muslims, leaving the Western Wall as the west wall of the sanctuary.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0025-c01",
+        "english_gloss": "The paragraph gives Shinto as a new religion created through Buddhism blending with earlier beliefs.",
+        "evidence": [
+          {
+            "locator": "Shinto and Buddhism in Japan",
+            "support": "Identifies Shinto as indigenous and explains later side-by-side veneration.",
+            "title": "Metropolitan Museum of Art, Kyoto: Capital of Artistic Imagination",
+            "url": "https://www.metmuseum.org/exhibitions/listings/2019/kyoto-capital-artistic-imagination/exhibition-guide"
+          },
+          {
+            "locator": "Shinto formalization",
+            "support": "Distinguishes indigenous roots and organization in response to Buddhism.",
+            "title": "Metropolitan Museum of Art, The Arts of Japan bulletin",
+            "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Arts_of_Japan_The_Metropolitan_Museum_of_Art_Bulletin_v_45_no_1_Summer_1987.pdf#page=15"
+          }
+        ],
+        "finding": "Shinto is an indigenous Japanese tradition with practices predating Buddhism’s institutional adoption. Historical coexistence, mutual influence and syncretic worship did occur. That history does not support describing the tradition’s origin as a Buddhist offshoot.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Paragraph below Figure 2.55, Buddhist syncretism example",
+        "ocr_note": null,
+        "original_thai": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น … ศาสนาซินโตในประเทศญี่ปุ่น",
+        "page_id": "HUM-02-p0025",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 25,
+        "printed_page": 97,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-02-p0025/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ชินโตเป็นประเพณีความเชื่อพื้นถิ่นของญี่ปุ่นที่มีมาก่อนการสถาปนาพระพุทธศาสนา ต่อมาความเชื่อชินโตและพุทธศาสนาอยู่ร่วมกันและผสมผสานในหลายบริบท",
+        "uncertainty": "This row addresses Shinto only. It does not resolve how best to date various Japanese institutions and rites.",
+        "verdict": "correct"
+      },
+      "record_sha256": "29bc0e0f494ca27f7069f3265e2b99b7a0ce01bedc51e6ad71497127a2bd1d28",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a375b47fcea359c087f279d64ab0228b2072c91e85cc79794769654c811db83e",
+        "record": {
+          "claim_id": "HUM-02-p0025-c01",
+          "page_id": "HUM-02-p0025",
+          "source_id": "HUM-V02",
+          "pdf_page": 25,
+          "printed_page": 97,
+          "locator": "Paragraph below Figure 2.55, Buddhist syncretism example",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-02-p0025/scan.png",
+          "previous_staged_quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น … ศาสนาซินโตในประเทศญี่ปุ่น",
+          "scan_excerpt": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน ศาสนาซินโตในประเทศญี่ปุ่น",
+          "quote_update_required": true,
+          "original_thai": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น … ศาสนาซินโตในประเทศญี่ปุ่น",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The audit quote's ellipsis is filled in. Printed 'เช่นศาสนา' has no space. The scan's 'ขงจื๊อ' has mai tri (๊); the audit quote and OCR have mai tho ('ขงจื้อ'). Read at 3x; confidence medium-high.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Shinto and Buddhism in Japan",
+              "support": "Identifies Shinto as indigenous and explains later side-by-side veneration.",
+              "title": "Metropolitan Museum of Art, Kyoto: Capital of Artistic Imagination",
+              "url": "https://www.metmuseum.org/exhibitions/listings/2019/kyoto-capital-artistic-imagination/exhibition-guide"
+            },
+            {
+              "locator": "Shinto formalization",
+              "support": "Distinguishes indigenous roots and organization in response to Buddhism.",
+              "title": "Metropolitan Museum of Art, The Arts of Japan bulletin",
+              "url": "https://resources.metmuseum.org/resources/metpublications/pdf/The_Arts_of_Japan_The_Metropolitan_Museum_of_Art_Bulletin_v_45_no_1_Summer_1987.pdf#page=15"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0025-c01",
+    "locator": "Paragraph below Figure 2.55, Buddhist syncretism example",
+    "page_id": "HUM-02-p0025",
+    "pdf_page": 25,
+    "printed_page": 97,
+    "quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน ศาสนาซินโตในประเทศญี่ปุ่น",
+    "source_id": "HUM-V02",
+    "statement": "The paragraph gives Shinto as a new religion created through Buddhism blending with earlier beliefs.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0025-c02",
+        "english_gloss": "The book presents Chinese Confucianism and Daoism as products of Buddhism blending with local beliefs.",
+        "evidence": [
+          {
+            "locator": "Early Confucian thought",
+            "support": "Discusses pre-Buddhist Han-era Confucian elaboration.",
+            "title": "Columbia University, Confucianism in the Chinese Cosmos",
+            "url": "https://afe.easia.columbia.edu/cosmos/ort/confucianism.htm"
+          },
+          {
+            "locator": "Confucianism, Daoism and Buddhism",
+            "support": "Distinguishes three teachings and describes coexistence.",
+            "title": "Columbia University, The Three Teachings",
+            "url": "https://afe.easia.columbia.edu/cosmos/ort/teachings.htm"
+          }
+        ],
+        "finding": "The three teachings are historically distinct traditions that later interacted. Confucian thought predates the spread of Buddhism in China, and Daoist traditions have roots in early Chinese thought and practice. Later religious exchange is not evidence of one tradition originating from the others.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "Paragraph below Figure 2.55, Chinese traditions",
+        "ocr_note": null,
+        "original_thai": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น ศาสนาขงจื้อ เต๋า ในประเทศจีน",
+        "page_id": "HUM-02-p0025",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 25,
+        "printed_page": 97,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-02-p0025/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ลัทธิขงจื้อ ลัทธิเต๋า และพุทธศาสนามีรากฐานต่างกัน ต่อมามีการแลกเปลี่ยนและผสมผสานทางความเชื่อและพิธีกรรมในสังคมจีน",
+        "uncertainty": "If further detail is added, distinguish early Daoist thought from later organized religious traditions.",
+        "verdict": "correct"
+      },
+      "record_sha256": "5908586c03d06a47f254bf71947f6918bb4a6bb74db47cd092963f5c4b0090b5",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a375b47fcea359c087f279d64ab0228b2072c91e85cc79794769654c811db83e",
+        "record": {
+          "claim_id": "HUM-02-p0025-c02",
+          "page_id": "HUM-02-p0025",
+          "source_id": "HUM-V02",
+          "pdf_page": 25,
+          "printed_page": 97,
+          "locator": "Paragraph below Figure 2.55, Chinese traditions",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-02-p0025/scan.png",
+          "previous_staged_quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น ศาสนาขงจื้อ เต๋า ในประเทศจีน",
+          "scan_excerpt": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน",
+          "quote_update_required": true,
+          "original_thai": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่น ศาสนาขงจื้อ เต๋า ในประเทศจีน",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Printed 'เช่นศาสนา' has no space. The scan's 'ขงจื๊อ' has mai tri (๊); the audit quote has mai tho ('ขงจื้อ'). Read at 3x; confidence medium-high.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Early Confucian thought",
+              "support": "Discusses pre-Buddhist Han-era Confucian elaboration.",
+              "title": "Columbia University, Confucianism in the Chinese Cosmos",
+              "url": "https://afe.easia.columbia.edu/cosmos/ort/confucianism.htm"
+            },
+            {
+              "locator": "Confucianism, Daoism and Buddhism",
+              "support": "Distinguishes three teachings and describes coexistence.",
+              "title": "Columbia University, The Three Teachings",
+              "url": "https://afe.easia.columbia.edu/cosmos/ort/teachings.htm"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0025-c02",
+    "locator": "Paragraph below Figure 2.55, Chinese traditions",
+    "page_id": "HUM-02-p0025",
+    "pdf_page": 25,
+    "printed_page": 97,
+    "quote": "ศาสนาพุทธผสมผสานกับความเชื่อดั้งเดิมของสังคมเกิดเป็นศาสนาใหม่ขึ้นมาในลักษณะศาสนาชาติพันธุ์ เช่นศาสนาขงจื๊อ เต๋า ในประเทศจีน",
+    "source_id": "HUM-V02",
+    "statement": "The book presents Chinese Confucianism and Daoism as products of Buddhism blending with local beliefs.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0027-c01",
+        "english_gloss": "Māori and the British made the Treaty of Waitangi in 1840 to end their fighting.",
+        "evidence": [
+          {
+            "locator": "Agreement between Crown and Māori rangatira",
+            "support": "Summarizes the purpose, participants, and the two texts.",
+            "title": "New Zealand Ministry for Culture and Heritage, The Treaty in brief",
+            "url": "https://nzhistory.govt.nz/politics/treaty/the-treaty-in-brief"
+          },
+          {
+            "locator": "War timeline",
+            "support": "Documents Crown/Māori armed conflicts after the Treaty.",
+            "title": "New Zealand Ministry for Culture and Heritage, New Zealand Wars",
+            "url": "https://nzhistory.govt.nz/war/new-zealands-19th-century-wars/nzwars-timeline"
+          }
+        ],
+        "finding": "The 1840 agreement was between the British Crown and Māori rangatira. It addressed Crown governance, Māori authority, and land and rights, with important differences between the Māori and English texts. Armed conflicts between Crown and Māori continued after 1840.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§7.10, second paragraph, Te Tiriti o Waitangi",
+        "ocr_note": null,
+        "original_thai": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ. 1840",
+        "page_id": "HUM-02-p0027",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 27,
+        "printed_page": 99,
+        "region_ids": [
+          "HUM-02-p0027-r024"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0027/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ใน ค.ศ. 1840 ผู้แทนราชบัลลังก์อังกฤษและบรรดาผู้นำชาวเมารีลงนามในสนธิสัญญาไวตังกิ ซึ่งว่าด้วยการปกครอง อำนาจของชาวเมารี และสิทธิในที่ดิน โดยตัวบทภาษาเมารีและภาษาอังกฤษมีความแตกต่างสำคัญ",
+        "uncertainty": "The motivations of different signatories varied. The year itself is correct.",
+        "verdict": "correct"
+      },
+      "record_sha256": "6b5ad497cd030c3d88d48ce0ebac37d5d8f161b982cfc9285ed1a68bbfdecc63",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0a1947fb42f7cfaa08433f0b2c2ffc7f775dff9405d2a124c067d7cefcf636a9",
+        "record": {
+          "claim_id": "HUM-02-p0027-c01",
+          "page_id": "HUM-02-p0027",
+          "source_id": "HUM-V02",
+          "pdf_page": 27,
+          "printed_page": 99,
+          "locator": "§7.10, second paragraph, Te Tiriti o Waitangi",
+          "region_ids": [
+            "HUM-02-p0027-r024"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0027/scan.png",
+          "previous_staged_quote": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ. 1840",
+          "scan_excerpt": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ.1840",
+          "quote_update_required": true,
+          "original_thai": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ. 1840",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Printed 'ค.ศ.1840' has no space; the audit quote has 'ค.ศ. 1840'.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "Agreement between Crown and Māori rangatira",
+              "support": "Summarizes the purpose, participants, and the two texts.",
+              "title": "New Zealand Ministry for Culture and Heritage, The Treaty in brief",
+              "url": "https://nzhistory.govt.nz/politics/treaty/the-treaty-in-brief"
+            },
+            {
+              "locator": "War timeline",
+              "support": "Documents Crown/Māori armed conflicts after the Treaty.",
+              "title": "New Zealand Ministry for Culture and Heritage, New Zealand Wars",
+              "url": "https://nzhistory.govt.nz/war/new-zealands-19th-century-wars/nzwars-timeline"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000043",
+            "label": "Political geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0027-c01",
+    "locator": "§7.10, second paragraph, Te Tiriti o Waitangi",
+    "page_id": "HUM-02-p0027",
+    "pdf_page": 27,
+    "printed_page": 99,
+    "quote": "ชาวเมารีและอังกฤษจึงทำสนธิสัญญาไวตังกิ (The Treaty of Waitangi) เพื่อยุติการสู้รบเมื่อ ค.ศ.1840",
+    "source_id": "HUM-V02",
+    "statement": "Māori and the British made the Treaty of Waitangi in 1840 to end their fighting.",
+    "subject": {
+      "id": "G000043",
+      "label": "Political geography"
+    }
+  },
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-02-p0027-c02",
+        "english_gloss": "British settlement spread European culture into Australia in the 16th century.",
+        "evidence": [
+          {
+            "locator": "1606 encounter",
+            "support": "Identifies the Dutch voyage as the first recorded European contact.",
+            "title": "National Museum of Australia, early documented Dutch contact",
+            "url": "https://www.nma.gov.au/defining-moments/resources/janszoon-maps-northern-australian-coast"
+          },
+          {
+            "locator": "First Fleet",
+            "support": "Dates the beginning of European colonization to 1788.",
+            "title": "National Museum of Australia, immigration before 1945",
+            "url": "https://digital-classroom.nma.gov.au/learning-modules/migration-experiences-defining-moments-1945-present/3-australian-immigration-1945-background-information"
+          }
+        ],
+        "finding": "The first documented European contact identified by the National Museum of Australia was the Dutch voyage of 1606. British colonization and settlement at Port Jackson began in 1788, in the eighteenth century.",
+        "issue_types": [
+          "factual_error"
+        ],
+        "locator": "§7.10, first paragraph, Australia settlement chronology",
+        "ocr_note": null,
+        "original_thai": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+        "page_id": "HUM-02-p0027",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+        "pdf_page": 27,
+        "printed_page": 99,
+        "region_ids": [
+          "HUM-02-p0027-r011"
+        ],
+        "scan_path": "batch/300dpi/HUM-02-p0027/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "การตั้งถิ่นฐานของชาวอังกฤษในออสเตรเลียเริ่มขึ้นใน ค.ศ. 1788 หรือคริสต์ศตวรรษที่ 18 ส่วนการติดต่อครั้งแรกของชาวยุโรปที่มีหลักฐานบันทึกเกิดขึ้นใน ค.ศ. 1606 โดยชาวดัตช์",
+        "uncertainty": "These dates apply to written records of contact and the beginning of British settlement, respectively.",
+        "verdict": "correct"
+      },
+      "record_sha256": "6302c33791d376f03fcf3bce24b90b0faeb96ca56d4d6a39d0b468a22892564f",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "source_pdf_sha256": "9aed340d191bc28753f0017f09e3b6f233795ba58888c45d9b84805c215173f4",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "ChatGPT concept mapping (08_Tools/factual-audit-claude-batch2-mapping.json)"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0a1947fb42f7cfaa08433f0b2c2ffc7f775dff9405d2a124c067d7cefcf636a9",
+        "record": {
+          "claim_id": "HUM-02-p0027-c02",
+          "page_id": "HUM-02-p0027",
+          "source_id": "HUM-V02",
+          "pdf_page": 27,
+          "printed_page": 99,
+          "locator": "§7.10, first paragraph, Australia settlement chronology",
+          "region_ids": [
+            "HUM-02-p0027-r011"
+          ],
+          "scan_path": "batch/300dpi/HUM-02-p0027/scan.png",
+          "previous_staged_quote": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+          "scan_excerpt": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+          "quote_update_required": true,
+          "original_thai": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+          "scan_differs_from_original_thai": true,
+          "scan_note": "The scan prints the doubled 'เข้าเข้าสู่'; the audit quote has 'เข้าสู่'.",
+          "reference_date": null,
+          "qualification": null,
+          "evidence": [
+            {
+              "locator": "1606 encounter",
+              "support": "Identifies the Dutch voyage as the first recorded European contact.",
+              "title": "National Museum of Australia, early documented Dutch contact",
+              "url": "https://www.nma.gov.au/defining-moments/resources/janszoon-maps-northern-australian-coast"
+            },
+            {
+              "locator": "First Fleet",
+              "support": "Dates the beginning of European colonization to 1788.",
+              "title": "National Museum of Australia, immigration before 1945",
+              "url": "https://digital-classroom.nma.gov.au/learning-modules/migration-experiences-defining-moments-1945-present/3-australian-immigration-1945-background-information"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000040",
+            "label": "Cultural geography"
+          },
+          "mapping_note": null,
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    },
+    "id": "HUM-02-p0027-c02",
+    "locator": "§7.10, first paragraph, Australia settlement chronology",
+    "page_id": "HUM-02-p0027",
+    "pdf_page": 27,
+    "printed_page": 99,
+    "quote": "ชาวอังกฤษ ทำให้วัฒนธรรมยุโรปแพร่กระจายเข้าเข้าสู่ประเทศออสเตรเลียในคริสต์ศตวรรษที่ 16",
+    "source_id": "HUM-V02",
+    "statement": "British settlement spread European culture into Australia in the 16th century.",
+    "subject": {
+      "id": "G000040",
+      "label": "Cultural geography"
+    }
+  }
+]
