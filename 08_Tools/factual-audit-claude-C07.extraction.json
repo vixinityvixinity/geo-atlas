@@ -1,0 +1,415 @@
+{
+  "batch": "C07",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-02-p0053-c01": {
+      "ocr_similarity": 0.925,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0057-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0058-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0059-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0063-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0063-c02": {
+      "ocr_similarity": 0.957,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0065-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0068-c01": {
+      "ocr_similarity": 0.605,
+      "engine": "paddle"
+    },
+    "HUM-02-p0069-c01": {
+      "ocr_similarity": 0.829,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "HUM-02-p0049": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 35,
+          "thai": "ภาพที่ 3.12 แนวโน้มการประมงในแต่ละภูมิภาคของโลกระหว่าง ค.ศ. 2000-2010 (a) การจับสัตว์น้ำ และ (b) การเพาะเลี้ยงสัตว์น้ำ",
+          "gloss": "Figure 3.12 regional fisheries trends 2000-2010, capture and aquaculture, kg per capita",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "การเพิ่มขึ้นของประชากรโลกส่งผลให้เกิดความไม่เพียงพอต่อการผลิตอาหารตามธรรมชาติ",
+          "gloss": "Population growth makes natural food production insufficient",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Figure 3.12 fisheries trends by region 2000-2010 (capture a, aquaculture b; kg per capita; FAO 2013); caption matches panels. Exercise box.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0050": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 69,
+          "thai": "เกิดขึ้นในราวทศวรรษที่ 1760 ซึ่งประเทศอังกฤษในขณะนั้นถือว่าเป็นชาติแรกที่สามารถทำการปฏิวัติอุตสาหกรรมได้สำเร็จ",
+          "gloss": "Industrial Revolution began around the 1760s, Britain first",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 123,
+          "thai": "ภาพที่ 3.14 การกระจายของเหมืองถ่านหินในสหราชอาณาจักร",
+          "gloss": "Figure 3.14 distribution of coal mines in the UK",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Secondary activities; Industrial Revolution c.1760s in Britain; Figure 3.14 UK coalfields map.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0051": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "อาจเนื่องมาจาก 4 สาเหตุที่สำคัญ",
+          "gloss": "Four causes of British industrialisation (machines, coal, capital, markets)",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "ภาพที่ 3.15 แสดงการกระจายของแหล่งถ่านหินของทวีปยุโรปใน ค.ศ. 1875",
+          "gloss": "Figure 3.15 European coalfields in 1875",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Four causes of British industrialisation; industrial geography; location factors. English-city list is loosely stated but not clearly wrong.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0052": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 121,
+          "thai": "อัลเฟรด เวเบอร์ เป็นนักเศรษฐศาสตร์ชาวเยอรมันที่มีชีวิตอยู่ระหว่าง ค.ศ.1868-1958",
+          "gloss": "Alfred Weber, German economist 1868-1958",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 131,
+          "thai": "ค่าแรง (labour costs) และการเกาะกลุ่ม (agglomerations)",
+          "gloss": "Weber's factors: transport cost, labour cost, agglomeration",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figure 3.15 Europe industrialisation map; Weber lived 1868-1958 and the three Weber factors (transport, labour, agglomeration) are standard.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0053": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 119,
+          "thai": "กลุ่มประเทศเศรษฐกิจใหม่ เช่น กลุ่ม BRICS ประกอบด้วย บราซิล รัสเซีย อินเดีย จีน และแอฟริกาใต้",
+          "gloss": "BRICS = Brazil, Russia, India, China, South Africa",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 108,
+          "thai": "ภายหลังทศวรรษที่ 1960 เป็นต้นมา เป็นช่วงที่แนวโน้มของผลผลิตทางอุตสาหกรรมเพิ่มขึ้นอย่างรวดเร็ว",
+          "gloss": "After the 1960s industrial output grew rapidly in developing countries",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figure 3.16 Weber isodapane diagram is consistent with text. BRICS passage is dated.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0054": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "เขตอุตสาหกรรมที่สำคัญของโลกมากกว่าร้อยละ 80 นั้นตั้งอยู่ใน 4 ภูมิภาคที่สำคัญ",
+          "gloss": "More than 80% of major industrial regions lie in four regions (Stutz and Warf 2012)",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 123,
+          "thai": "ภาพที่ 3.17 การกระจายตัวของเขตอุตสาหกรรมโลก",
+          "gloss": "Figure 3.17 world distribution of industrial regions",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figure 3.17 world manufacturing regions (Stutz and Warf 2012); text attributes the >80% in four regions to the source.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0055": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 47,
+          "thai": "ประเทศที่มีการพัฒนาเศรษฐกิจแล้วจะมีสัดส่วนแรงงานในกิจกรรมขั้นนี้สูงกว่าในประเทศกำลังพัฒนา",
+          "gloss": "Developed countries have a higher share of labour in tertiary activities",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Consequences of industrialisation; tertiary activities definition; Dr. Martens exercise.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0056": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 18,
+          "thai": "วอลเทอร์ คริสทาลเลอร์ นำเสนอเมื่อ ค.ศ. 1933 หรือเรียกอีกชื่อหนึ่งว่า ทฤษฎีแหล่งกลาง",
+          "gloss": "Walter Christaller central place theory, 1933",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Christaller central place theory, 1933; correct.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0057": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 92,
+          "thai": "ภาพที่ 3.20 (a) สัดส่วนการเปลี่ยนแปลงการประกอบอาชีพของประชากรในสหรัฐอเมริกา ค.ศ. 1975-2009",
+          "gloss": "Figure 3.20(a) caption: proportion of occupations in the US 1975-2009; axis shows million jobs",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 93,
+          "thai": "(b) สัดส่วนของรายได้ประชาชาติจากการประกอบกิจกรรมทางเศรษฐกิจด้านเกษตรกรรม อุตสาหกรรม และการบริการ ของทวีปต่าง ๆ ใน ค.ศ. 2009",
+          "gloss": "Figure 3.20(b) shares of national income by sector for continents, 2009",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figure 3.20 (a) US jobs 1975-2009 and (b) sector shares by continent 2009. Caption of (a) says 'proportion' but the axis is Million Jobs.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0058": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "จำนวนแรงงาน มาก ปานกลางถึงมาก น้อยถึงปานกลาง",
+          "gloss": "Table 3.1 labour amount: primary many, secondary moderate-many, tertiary few-moderate",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 49,
+          "thai": "โลกาภิวัตน์ คือ การแพร่กระจายไปทั่วโลก",
+          "gloss": "Definition of globalisation (Royal Institute, 1999)",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Table 3.1 and definition of globalisation (Royal Institute 1999). Table row on labour amount for tertiary conflicts with Fig 3.20(b) and p.127 text.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0059": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 30,
+          "thai": "ช่วงแรกเกิดขึ้นราวกลางคริสต์ศตวรรษที่ 19 และสิ้นสุดในช่วงสงครามโลกครั้งที่ 1",
+          "gloss": "First wave of globalisation mid-19th century to WWI (WTO)",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 42,
+          "thai": "ประเทศอุตสาหกรรมใหม่ของเอเชีย (NICs) ซึ่งประกอบด้วยฮ่องกง จีน มาเลเซีย เกาหลีใต้ สิงคโปร์ ไต้หวัน และไทย",
+          "gloss": "Asian NICs listed as HK, China, Malaysia, S. Korea, Singapore, Taiwan, Thailand",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "WTO two waves of globalisation, then Japan/NIC trade history with a garbled date.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0060": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 33,
+          "thai": "ความเร็วเฉลี่ยที่ดีที่สุดของรถเทียมม้าและการล่องเรืออยู่ที่ 10 ไมล์/ชม.",
+          "gloss": "1500-1840 best average speed 10 mph",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "รถจักรไอน้ำมีความเร็วเฉลี่ย 65 ไมล์/ชม. และเรือกลไฟมีความเร็วเฉลี่ย 36 ไมล์/ชม.",
+          "gloss": "1850-1930 steam locomotive 65 mph, steamship 36 mph",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figure 3.22 speeds (10, 65, 36, 300-400, 500-600 mph) match the Dicken (2007) time-space convergence graphic; ratio 'more than 50 times' is consistent with 10 to 500-600 mph.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0061": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "ภาพที่ 3.23 ตู้คอนเทนเนอร์และเทคโนโลยีห้องเย็นเพื่อการขนส่ง",
+          "gloss": "Figure 3.23 containers and refrigeration technology",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figure 3.23 containers and refrigeration; Figure 3.24 imported food (promotional images).",
+      "status": "screened_only"
+    },
+    "HUM-02-p0062": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "การเติบโตของธุรกิจการพาณิชย์อิเล็กทรอนิกส์ในประเทศจีน (ฐานเศรษฐกิจ, 7 พฤษภาคม 2557)",
+          "gloss": "Growth of e-commerce in China (Thansettakij, 7 May 2014)",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "E-commerce, Amazon (Fig 3.25), international organisations; 2014 media quote is dated but correctly attributed.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0063": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ทวีปยุโรปและทวีปเอเชียที่มีการส่งออกสินค้าไปยังพื้นที่ต่าง ๆ ของโลกที่ร้อยละ 38 และร้อยละ 31",
+          "gloss": "Europe and Asia export 38% and 31% of world exports",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 93,
+          "thai": "ภาพที่ 3.26 การนำเข้าและการส่งออกสินค้าจำแนกรายภูมิภาค ค.ศ. 2011 ของประเทศกลุ่มสมาชิก WTO",
+          "gloss": "Figure 3.26 merchandise exports/imports by region 2011, WTO members",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 106,
+          "thai": "เคลื่อนย้ายอย่างเสรีใน 5 ภาคได้แก่สินค้า บริการ การลงทุน เงินทุนและแรงงานฝีมือ",
+          "gloss": "AEC free movement in 5 sectors: goods, services, investment, capital, skilled labour",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Figure 3.26 WTO 2011 trade by region; text misreads Europe's export share. AEC passage dated and loose on capital.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0064": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "ตารางที่ 3.2 มูลค่ากิจการค้าปลีก 10 อันดับแรกของโลกใน ค.ศ. 2017",
+          "gloss": "Table 3.2 top 10 retailers in 2017",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 64,
+          "thai": "Wal-Mart Stores, Inc. US 500,343 3.0% 2.1% 5.1% 1.3% 29 23.9%",
+          "gloss": "Walmart revenue US$500,343M, 29 countries, 23.9% foreign",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Table 3.2 top-10 retailers FY2017 (Deloitte 2019); values match the Deloitte table (Walmart 500,343; Costco 129,025; Kroger 118,982; Amazon 118,573; Schwarz 111,766).",
+      "status": "screened_only"
+    },
+    "HUM-02-p0065": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ผลกำไรมากเป็นอันดับ 1 ของโลก มีการประกอบการในลักษณะเดียวกันอยู่ถึง 29 ประเทศทั่วโลก คิดเป็นร้อยละ 23.9",
+          "gloss": "Walmart ranked 1 'in profit', 29 countries, 23.9% of operations",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 4,
+          "thai": "9 ใน 10 ของบริษัทค้าปลีกที่มีผลประกอบการมากที่สุด 10 อันดับแรกของโลกมีการดำเนินกิจการในระดับระหว่างประเทศ",
+          "gloss": "9 of 10 top retailers operate internationally (Kroger 1 country)",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Text interprets Table 3.2's revenue ranking as profit.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0066": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "โซ่อุปทาน (supply chain) คือ แนวคิดในเรื่องของการจัดการซึ่งเกี่ยวข้องกับกิจกรรมที่อยู่โดยรอบตั้งแต่การเคลื่อนย้ายวัตถุดิบจนได้เป็นผลิตภัณฑ์",
+          "gloss": "Definition of supply chain",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Supply-chain box and schematic (Fernie and Sparks 2009); definitional.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0068": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 70,
+          "thai": "ไฮเปอร์มาร์เก็ต (hypermarket) Tesco Lotus, Big C 10,000-30,000",
+          "gloss": "Hypermarket examples Tesco Lotus, Big C, 10,000-30,000 sq m",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Retail-format table lists Thai examples. Tesco Lotus brand no longer exists.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0069": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "ภาพที่ 3.29 อธิบายจำนวนแรงงานที่เคลื่อนย้ายในกลุ่มประเทศอาเซียน ระหว่าง ค.ศ. 1995 และ ค.ศ. 2015",
+          "gloss": "Figure 3.29 labour moving within ASEAN 1995 and 2015 (figure: total migrant stock 2.1M and 6.9M)",
+          "concept_id": "G000047"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "ประเทศที่มีแรงงานเดินทางไปทำงานมากที่สุด 3 ลำดับแรก คือ มาเลเซีย ไทย และสิงคโปร์ ตามลำดับ",
+          "gloss": "Top three destinations: Malaysia, Thailand, Singapore",
+          "concept_id": "G000047"
+        }
+      ],
+      "note": "Figure 3.29 ASEAN migration chord diagrams 1995 (2.1M) and 2015 (6.9M); text mislabels migrant stock as workers and orders destinations wrongly.",
+      "status": "claims_reviewed"
+    }
+  }
+}

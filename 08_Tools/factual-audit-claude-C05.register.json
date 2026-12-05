@@ -1,0 +1,431 @@
+{
+  "title": "Claude Fact Audit register, batch C05",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C05",
+    "reader_output_sha256": "4900c75991f6bfc7b06ad1ac045afc6acc3f78be7811fdf93cf51800eaab0084",
+    "pages": [
+      "HUM-02-p0001",
+      "HUM-02-p0002",
+      "HUM-02-p0003",
+      "HUM-02-p0004",
+      "HUM-02-p0005",
+      "HUM-02-p0006",
+      "HUM-02-p0007",
+      "HUM-02-p0008",
+      "HUM-02-p0009",
+      "HUM-02-p0010",
+      "HUM-02-p0011",
+      "HUM-02-p0012",
+      "HUM-02-p0013",
+      "HUM-02-p0014",
+      "HUM-02-p0015",
+      "HUM-02-p0016",
+      "HUM-02-p0017",
+      "HUM-02-p0018",
+      "HUM-02-p0019",
+      "HUM-02-p0020"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "HUM-02-p0001-c01",
+      "subject": "Cultural geography",
+      "page_id": "HUM-02-p0001",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 1,
+      "printed_page": "73",
+      "locator": "Figure 2.18 caption, part (c)",
+      "scan_path": "batch/300dpi/HUM-02-p0001/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "(c) หมู่บ้านที่อยู่รอบ ๆ พระราชวังชาร์ลอทเทนบูร์ก (Charlottenburg) ในภูมิภาค ทรานซิลเวเนีย (Transylvania) ประเทศโรมาเนีย",
+      "english_gloss": "(c) a village around Charlottenburg Palace in the Transylvania region of Romania.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_caption_location"
+      ],
+      "ocr_note": "Paddle misread Latin letters inside Thai words; scan caption reads cleanly.",
+      "finding": "Charlottenburg Palace is the well-known palace in Berlin, Germany; the caption's Romanian location and the 'palace' wording could not be reconciled with a source in this pass. A Romanian circular-plan settlement named Charlottenburg may exist elsewhere in the Banat, not Transylvania, but this was not confirmed.",
+      "suggested_thai": "",
+      "uncertainty": "High: not researched to a source; needs a check of the original Radio Romania International image caption.",
+      "evidence": []
+    },
+    {
+      "claim_id": "HUM-02-p0002-c01",
+      "subject": "Cultural geography",
+      "page_id": "HUM-02-p0002",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 2,
+      "printed_page": "74",
+      "locator": "Item 5 (grid village), first sentence",
+      "scan_path": "batch/300dpi/HUM-02-p0002/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เป็นรูปแบบของหมู่บ้านสมัยใหม่ ในคริสต์ศตวรรษที่ 20",
+      "english_gloss": "It is a form of modern village in the 20th century.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": "Printed 'ทีมีผัง' (missing ่) in the item heading, not in this passage.",
+      "finding": "Grid street plans are far older than the 20th century: Mohenjo-daro (about 2600 BCE) had streets laid out on a north-south/east-west grid, and Greek, Chinese and Spanish-colonial towns used grids. The statement is only defensible if it means that regular grid-pattern farm villages became common in modern planned settlement.",
+      "suggested_thai": "เป็นรูปแบบที่พบมากในหมู่บ้านที่วางผังสมัยใหม่ แม้ผังตารางกริดจะมีมาตั้งแต่สมัยโบราณ",
+      "uncertainty": "Moderate: depends on the author's intent (villages vs cities).",
+      "evidence": [
+        {
+          "title": "Grid plan (overview of ancient grid cities)",
+          "url": "https://en.wikipedia.org/wiki/Grid_plan",
+          "locator": "History: Indus Valley, Greek and Chinese grid cities",
+          "support": "Documents grid plans in antiquity, long before the 20th century."
+        },
+        {
+          "title": "Streets of Mohenjo-daro, Harappa.com",
+          "url": "https://www.harappa.com/blog/streets-mohenjo-daro",
+          "locator": "Text on strict grid orientation of streets",
+          "support": "Streets and alleys of Mohenjo-daro are usually oriented along a strict grid plan."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0006-c01",
+      "subject": "Cultural geography",
+      "page_id": "HUM-02-p0006",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 6,
+      "printed_page": "78",
+      "locator": "Fact box (เกร็ดความรู้), first sentence",
+      "scan_path": "batch/300dpi/HUM-02-p0006/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "นาขั้นบันได (terrace paddy field) ของชาวฮานี ในมณฑลยูนนาน ทางตะวันออกเฉียงใต้ของประเทศจีน ได้รับการขึ้นทะเบียนเป็นมรดกโลกประเภท ภูมิทัศน์วัฒนธรรม ใน ค.ศ. 2013",
+      "english_gloss": "The Hani terrace paddy fields in Yunnan Province, in southeastern China, were inscribed as a World Heritage cultural landscape in 2013.",
+      "verdict": "correct",
+      "issue_types": [
+        "location_error"
+      ],
+      "ocr_note": "Paddle shows 'ค.ศ. 2013เนื่องจาก' with a missing space; printed passage runs across lines.",
+      "finding": "The 2013 inscription as a cultural landscape is correct (Cultural Landscape of Honghe Hani Rice Terraces, ref. 1111, 37th session). However, Yunnan lies in south-western China, not south-eastern; the UNESCO record places the site in southern Yunnan (Yuanyang County, Honghe prefecture).",
+      "suggested_thai": "นาขั้นบันได (terrace paddy field) ของชาวฮานี ในมณฑลยูนนาน ทางตะวันตกเฉียงใต้ของประเทศจีน ได้รับการขึ้นทะเบียนเป็นมรดกโลกประเภท ภูมิทัศน์วัฒนธรรม ใน ค.ศ. 2013",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "UNESCO World Heritage Centre: Cultural Landscape of Honghe Hani Rice Terraces",
+          "url": "https://whc.unesco.org/en/list/1111/documents",
+          "locator": "Property 1111; inscribed 2013, 37th session, 37 COM 8B.24; Yuanyang County, Honghe, Yunnan",
+          "support": "Confirms the 2013 cultural-landscape inscription and that the site lies in southern Yunnan Province, China; Yunnan is a south-western province."
+        },
+        {
+          "title": "UNESCO news item 1044 (22 June 2013)",
+          "url": "https://whc.unesco.org/en/news/1044",
+          "locator": "News item on the 2013 inscription",
+          "support": "Dates the inscription to June 2013."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0006-c02",
+      "subject": "Cultural geography",
+      "page_id": "HUM-02-p0006",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 6,
+      "printed_page": "78",
+      "locator": "Figure 2.29 caption, part (b)",
+      "scan_path": "batch/300dpi/HUM-02-p0006/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "(b) โบสถ์สร้างด้วยดินเหนียว เมืองเจนเน (Djenne) ประเทศมาลี",
+      "english_gloss": "(b) A church built of clay, Djenne, Mali (under a caption on Christian sacred sites).",
+      "verdict": "correct",
+      "issue_types": [
+        "figure_caption_mismatch"
+      ],
+      "ocr_note": "Printed 'โบสถ์' with OCR garbling of Latin letters elsewhere; caption itself is clean.",
+      "finding": "The photo shows the Great Mosque of Djenne, a mud-brick mosque in Mali, not a church. It belongs under the Islamic sacred-site figures (it fits Fig 2.30). The caption and the 'Christian' heading are inconsistent with the building.",
+      "suggested_thai": "(b) มัสยิดสร้างด้วยดินเหนียว เมืองเจนเน (Djenne) ประเทศมาลี (ควรย้ายไปอยู่ในกลุ่มศาสนสถานศาสนาอิสลาม)",
+      "uncertainty": "Low: the structure pictured (mud buttresses, pinnacles) is unmistakably the Great Mosque of Djenne.",
+      "evidence": [
+        {
+          "title": "Old Towns of Djenne (Mali), UNESCO",
+          "url": "https://whc.unesco.org/en/activities/1294",
+          "locator": "Old Towns of Djenne entry",
+          "support": "World Heritage property whose landmark is the mud-brick Great Mosque."
+        },
+        {
+          "title": "Mosque of Djenne, Harvard Whose Culture",
+          "url": "https://whoseculture.hsites.harvard.edu/mosque-djenne",
+          "locator": "Page on the Mosque of Djenne",
+          "support": "Describes the mud-brick Great Mosque at Djenne."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0010-c01",
+      "subject": "Cultural geography",
+      "page_id": "HUM-02-p0010",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 10,
+      "printed_page": "82",
+      "locator": "Table 2.3, row Chad",
+      "scan_path": "batch/300dpi/HUM-02-p0010/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "Chad French",
+      "english_gloss": "Table: Chad, official language French.",
+      "verdict": "correct",
+      "issue_types": [
+        "incomplete_data"
+      ],
+      "ocr_note": "Table cells joined with a single space.",
+      "finding": "Chad's 1996 constitution (Art. 9) names both French and Arabic as official languages, so listing French alone is incomplete.",
+      "suggested_thai": "Chad French, Arabic",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "Constitution of Chad 1996, Art. 9 (language policies compilation)",
+          "url": "https://www.bowdoin.edu/profiles/faculty/ealbaugh/pdf/Language-Policies-Updated_2012.pdf",
+          "locator": "Chad entry: official languages French and Arabic",
+          "support": "States that the official languages of Chad are French and Arabic."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0010-c02",
+      "subject": "Cultural geography",
+      "page_id": "HUM-02-p0010",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 10,
+      "printed_page": "82",
+      "locator": "Table 2.3, row Equatorial Guinea",
+      "scan_path": "batch/300dpi/HUM-02-p0010/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "Equatorial Guinea Spanish",
+      "english_gloss": "Table: Equatorial Guinea, official language Spanish.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated_value"
+      ],
+      "ocr_note": "Table cells joined with a single space.",
+      "finding": "Spanish was long the sole official language, but French and Portuguese have since been added as official languages (sources give 1998 for French and 2010-2011 for Portuguese), so the single-language entry is outdated.",
+      "suggested_thai": "Equatorial Guinea Spanish, French, Portuguese",
+      "uncertainty": "Moderate: sources differ on exact dates of the additions.",
+      "evidence": [
+        {
+          "title": "Constitute Project: Equatorial Guinea constitution 1991 (rev. 1995)",
+          "url": "https://www.constituteproject.org/constitution/Equatorial_Guinea_1995",
+          "locator": "Article 1 (Spanish official language)",
+          "support": "Baseline text naming Spanish; later amendments added French and Portuguese."
+        },
+        {
+          "title": "Language Policies Updated 2012 (Albaugh)",
+          "url": "https://www.bowdoin.edu/profiles/faculty/ealbaugh/pdf/Language-Policies-Updated_2012.pdf",
+          "locator": "Equatorial Guinea entry",
+          "support": "Lists Spanish with French/Portuguese added by 2012."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0014-c01",
+      "subject": "Cultural geography / religion",
+      "page_id": "HUM-02-p0014",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 14,
+      "printed_page": "86",
+      "locator": "Paragraph on religion, sentence on France",
+      "scan_path": "batch/300dpi/HUM-02-p0014/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศฝรั่งเศสมีชาวมุสลิมมากที่สุดในทวีปยุโรป มีจำนวนถึง 5 ล้านคน",
+      "english_gloss": "France has the most Muslims in Europe, up to 5 million.",
+      "verdict": "qualify",
+      "issue_types": [
+        "scope_ambiguity"
+      ],
+      "ocr_note": "Paddle shows spurious characters; scan text is 'ประเทศฝรั่งเศสมีชาวมุสลิมมากที่สุดในทวีปยุโรป'.",
+      "finding": "France has the largest Muslim population in Western Europe, but Russia has more in Europe as a whole (Pew estimate about 16 million in 2010), as does Turkey if counted. 'Most in Europe' is true only for Western/EU Europe. The statistic is dated (printed as 2003).",
+      "suggested_thai": "ประเทศฝรั่งเศสมีชาวมุสลิมมากที่สุดในยุโรปตะวันตก มีจำนวนถึง 5 ล้านคน (รัสเซียมีมากกว่าหากนับทั้งทวีป)",
+      "uncertainty": "Moderate: depends on whether Russia and Turkey are counted in Europe.",
+      "evidence": [
+        {
+          "title": "Pew Research Center: Future of the Global Muslim Population, Europe",
+          "url": "https://www.pewresearch.org/religion/2011/01/27/future-of-the-global-muslim-population-regional-europe/",
+          "locator": "Europe section: Russia has the largest Muslim population in Europe (16.4 million in 2010)",
+          "support": "Russia's Muslim population exceeds France's."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0014-c02",
+      "subject": "Cultural geography / human variation",
+      "page_id": "HUM-02-p0014",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 14,
+      "printed_page": "86",
+      "locator": "Paragraph on population, sentence on Sami",
+      "scan_path": "batch/300dpi/HUM-02-p0014/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนใหญ่เป็นกลุ่มเชื้อชาติคอเคซอยด์ มีเชื้อชาติมองโกลอยด์เป็นชนกลุ่มน้อย คือ ซามีหรือแลปป์ ในภูมิภาคสแกนดิเนเวีย",
+      "english_gloss": "Mostly Caucasoid; Mongoloid minority are the Sami or Lapps in Scandinavia.",
+      "verdict": "update",
+      "issue_types": [
+        "obsolete_racial_classification"
+      ],
+      "ocr_note": "",
+      "finding": "The Caucasoid/Mongoloid/Negroid scheme is an obsolete typology that does not describe human biological variation; labelling the Sami as 'Mongoloid' is not supported. Same issue as the earlier register entry on the three-race division.",
+      "suggested_thai": "ประชากรส่วนใหญ่เป็นชาวยุโรป มีชนพื้นเมืองซามี (แลปป์) เป็นชนกลุ่มน้อยในภูมิภาคสแกนดิเนเวีย",
+      "uncertainty": "Low on the typology; the Sami-specific genetic point was not separately sourced.",
+      "evidence": [
+        {
+          "title": "AABA Statement on Race & Racism",
+          "url": "https://bioanth.org/about/aaba-statement-on-race-racism/",
+          "locator": "Statement text: race does not accurately represent human biological diversity",
+          "support": "Typological race categories are scientifically invalid."
+        }
+      ],
+      "reused_from": "HUM-01-p0073-c01"
+    },
+    {
+      "claim_id": "HUM-02-p0017-c01",
+      "subject": "Cultural geography / history",
+      "page_id": "HUM-02-p0017",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 17,
+      "printed_page": "89",
+      "locator": "7.3.2, first sentence",
+      "scan_path": "batch/300dpi/HUM-02-p0017/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "สืบเชื้อสายจากชาวสเปน โปรตุเกส ที่อพยพเข้ามาตั้งถิ่นฐานตั้งแต่คริสต์ศตวรรษที่ 13",
+      "english_gloss": "Descended from Spanish and Portuguese who migrated and settled since the 13th century.",
+      "verdict": "correct",
+      "issue_types": [
+        "date_error"
+      ],
+      "ocr_note": "Printed 'คริสต์ศตวรรษที่13' with no space before 13.",
+      "finding": "Spanish and Portuguese settlement in the Americas began after Columbus (1492-1493) and expanded in the 16th century (Cusco fell to the Spaniards in 1533). The 13th century is a century too early by about 300 years; probably the 16th century was intended.",
+      "suggested_thai": "สืบเชื้อสายจากชาวสเปน โปรตุเกส ที่อพยพเข้ามาตั้งถิ่นฐานตั้งแต่คริสต์ศตวรรษที่ 16",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "Spanish colonization of the Americas",
+          "url": "https://www.wikipedia.com/wiki/Spanish_Conquest",
+          "locator": "Lead: permanent Spanish settlement began 1493 on Hispaniola",
+          "support": "Spanish settlement of the Americas starts in the 1490s."
+        },
+        {
+          "title": "Battle of Cuzco, Britannica",
+          "url": "https://www.britannica.com/print/article/2096104",
+          "locator": "Article on the Battle of Cuzco (1533)",
+          "support": "Spanish took Cusco in 1533."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0018-c01",
+      "subject": "Cultural geography / prehistory",
+      "page_id": "HUM-02-p0018",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 18,
+      "printed_page": "90",
+      "locator": "7.4.1, first sentence",
+      "scan_path": "batch/300dpi/HUM-02-p0018/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เป็นประชากรดั้งเดิมของเขตแองโกลอเมริกัน อพยพมาจากทวีปเอเชียข้ามช่องแคบเบริงเข้ามาในเขตแองโกลอเมริกาเมื่อประมาณ 12,500 ปีก่อน",
+      "english_gloss": "They are the original population of Anglo-America, who migrated from Asia across the Bering Strait about 12,500 years ago.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated_value"
+      ],
+      "ocr_note": "",
+      "finding": "Human footprints at White Sands, New Mexico, are dated by seeds and two other methods to about 21,000-23,000 years ago, so people were in North America well before 12,500 years ago; 12,500 reflects the older 'Clovis-first' timeline. The Bering-route origin is still widely accepted, though the exact timing and route (coastal or inland) are debated.",
+      "suggested_thai": "อพยพมาจากทวีปเอเชียเข้ามาในทวีปอเมริกาเหนือเมื่อไม่น้อยกว่า 15,000-20,000 ปีก่อน (หลักฐานบางแห่งเก่ากว่า 21,000 ปี)",
+      "uncertainty": "Moderate: the earliest dates are debated, but 12,500 is too young.",
+      "evidence": [
+        {
+          "title": "USGS: Study confirms age of oldest fossil human footprints in North America",
+          "url": "https://www.usgs.gov/news/national-news-release/study-confirms-age-oldest-fossil-human-footprints-north-america",
+          "locator": "News release",
+          "support": "White Sands footprints confirmed by independent methods at 21,000-23,000 years."
+        },
+        {
+          "title": "NPR: Ancient footprints, New Mexico, White Sands",
+          "url": "https://www.npr.org/2021/09/24/1040381802/ancient-footprints-new-mexico-white-sands-humans",
+          "locator": "Article on Bennett et al., Science 2021",
+          "support": "Footprints push arrival back several thousand years."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0019-c01",
+      "subject": "Cultural geography / language",
+      "page_id": "HUM-02-p0019",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 19,
+      "printed_page": "91",
+      "locator": "Item ก, second sentence",
+      "scan_path": "batch/300dpi/HUM-02-p0019/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ดังนั้น ในเมืองควิเบกจึงใช้ 2 ภาษา คือ ภาษาอังกฤษและภาษาฝรั่งเศสในราชการและการสื่อสารสาธารณะ",
+      "english_gloss": "Therefore Quebec City uses two languages, English and French, in official and public communication.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": "",
+      "finding": "French is the sole official language of Quebec under the Charter of the French Language (Bill 101, 1977; reaffirmed by Bill 96 in 2022). English services are guaranteed mainly in the courts and National Assembly and in some federal services. Public signage, government and civic communication in Quebec City are predominantly French; English appears alongside French only in limited cases. Bilingualism is a federal-level feature, not Quebec's official policy.",
+      "suggested_thai": "ดังนั้น ในเมืองควิเบกจึงใช้ภาษาฝรั่งเศสเป็นภาษาราชการและภาษาหลักในการสื่อสารสาธารณะ โดยมีการใช้ภาษาอังกฤษควบคู่ในบางบริบท",
+      "uncertainty": "Low on law; Moderate on how the book's photo (bilingual sign) is meant.",
+      "evidence": [
+        {
+          "title": "Charter of the French Language, Legisquebec (C-11)",
+          "url": "https://www.legisquebec.gouv.qc.ca/en/document/cs/C-11",
+          "locator": "Preamble and s.1: French is the official language of Quebec",
+          "support": "Establishes French as Quebec's official language."
+        },
+        {
+          "title": "Bill 101, The Canadian Encyclopedia",
+          "url": "https://www.thecanadianencyclopedia.ca/article/bill-101",
+          "locator": "Article summary",
+          "support": "Bill 101 made French the sole official language."
+        }
+      ]
+    },
+    {
+      "claim_id": "HUM-02-p0020-c01",
+      "subject": "Human geography / migration",
+      "page_id": "HUM-02-p0020",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์มนุษย์ 2.pdf",
+      "pdf_page": 20,
+      "printed_page": "92",
+      "locator": "7.4.5, second to last sentence",
+      "scan_path": "batch/300dpi/HUM-02-p0020/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนใหญ่เป็นกลุ่มที่มีการศึกษาและสถานภาพทางสังคมสูง เป็นนักวิชาการ แพทย์ นักธุรกิจ ค้าขายและอื่น ๆ ดังภาพที่ 2.48 ส่วนชาวฟิลิปปินส์ เวียดนาม ลาว กัมพูชา ส่วนใหญ่เป็นแรงงานรับจ้าง",
+      "english_gloss": "Most (Chinese, Korean, Japanese, Indian) are educated, high-status professionals; Filipinos, Vietnamese, Lao and Cambodians are mostly wage labourers.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplification",
+        "stereotype"
+      ],
+      "ocr_note": "",
+      "finding": "Pew data show large differences within and across Asian-origin groups. Filipino households have among the highest median incomes (about 90,400 USD, above the Asian American median in the 2019-era Pew analysis), while many Chinese and Korean Americans are in service and small-business roles; Vietnamese, Lao and Cambodian communities include many professionals and a wide income range. The split into 'high-status' vs 'wage labourer' groups is a stereotype that does not fit the data.",
+      "suggested_thai": "ชาวเอเชียในสหรัฐอเมริกามีความหลากหลายสูง ทั้งด้านการศึกษา อาชีพ และรายได้ แม้ในกลุ่มเชื้อสายเดียวกัน",
+      "uncertainty": "Moderate: book's statement may reflect earlier migration waves.",
+      "evidence": [
+        {
+          "title": "Pew Research Center: Key facts about Asian origin groups in the U.S.",
+          "url": "https://www.pewresearch.org/short-reads/2021/04/29/key-facts-about-asian-origin-groups-in-the-u-s/",
+          "locator": "Income and education by origin group",
+          "support": "Shows wide variation, with Indians and Filipinos above the Asian median household income."
+        }
+      ]
+    }
+  ]
+}

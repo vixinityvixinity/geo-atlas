@@ -1,0 +1,475 @@
+{
+  "batch": "C05",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-02-p0001-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0002-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0006-c01": {
+      "ocr_similarity": 0.946,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0006-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0010-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0010-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0014-c01": {
+      "ocr_similarity": 0.919,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0014-c02": {
+      "ocr_similarity": 0.833,
+      "engine": "paddle"
+    },
+    "HUM-02-p0017-c01": {
+      "ocr_similarity": 0.844,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0018-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0019-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0020-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "HUM-02-p0001": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 14,
+          "thai": "หมู่บ้านรูปวงกลม (round village) บ้านเรือนตั้งล้อมรอบพื้นที่โล่งแจ้งกลางหมู่บ้าน",
+          "gloss": "Round village: houses surround an open central space",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "ภาพที่ 2.18 ... (c) หมู่บ้านที่อยู่รอบ ๆ พระราชวังชาร์ลอทเทนบูร์ก (Charlottenburg) ในภูมิภาคทรานซิลเวเนีย ประเทศโรมาเนีย",
+          "gloss": "Fig 2.18(c): village around Charlottenburg palace in Transylvania, Romania",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Settlement-pattern text and figures 2.16-2.18; one caption location unresolved.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0002": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "หมู่บ้านบริเวณลุ่มแม่น้ำไทกริส-ยูเฟรทีส มีกำแพงล้อมรอบหมู่บ้านเพื่อป้องกันการโจมตีของกลุ่มคนที่มาจากทุ่งหญ้า",
+          "gloss": "Walled villages in Tigris-Euphrates basin defended against grassland raiders",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "เป็นรูปแบบของหมู่บ้านสมัยใหม่ ในคริสต์ศตวรรษที่ 20",
+          "gloss": "Grid villages are a modern form from the 20th century",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 23,
+          "thai": "การเกษตรเพื่อการค้า เช่น ทำสวนผลไม้และทำปศุสัตว์",
+          "gloss": "Dispersed settlement occurs in commercial farming areas",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Walled and grid villages.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0003": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "รูปแบบที่นาแปลงเล็ก ๆ กระจายไม่เป็นระเบียบ ... พบโดยทั่วไปในทวีปเอเชีย แอฟริกา และอเมริกาใต้",
+          "gloss": "Small irregular fields common in Asia, Africa, South America",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 38,
+          "thai": "บริเวณลุ่มแม่น้ำเซนต์ลอว์เรนซ์ รัฐควิเบก ประเทศแคนาดา ลุ่มแม่น้ำมิสซิสซิปปี รัฐลุยเซียนา",
+          "gloss": "Long-lot farms in St Lawrence and Mississippi/Louisiana French areas",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Field patterns (scattered, long-lot) and dispersed settlement figure.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0004": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "รูปแบบที่นาเป็นตารางกริดหรือเป็นสี่เหลี่ยม เป็นการแบ่งที่นาที่มีการรังวัดอย่างเป็นระเบียบ",
+          "gloss": "Grid-pattern surveyed fields",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "ภาพที่ 2.24 ... (c) ตัวอย่างพื้นที่เกษตรในเมืองซานลุยส์รีโอโกโลราโด ประเทศเม็กซิโก ค.ศ. 2014",
+          "gloss": "Fig 2.24(c) farmland at San Luis Rio Colorado, Mexico, 2014",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Long-lot and rectangular field figures; discussion of agricultural landscape variation.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0005": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ภาพที่ 2.25 ภูมิทัศน์การเพาะปลูกเพื่อยังชีพกับการเพาะปลูกเพื่อการค้า",
+          "gloss": "Subsistence vs commercial cultivation landscapes",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "ภาพที่ 2.27 ... (b) นาขั้นบันไดในเกาะลูซอนประเทศฟิลิปปินส์",
+          "gloss": "Rice terraces on Luzon, Philippines",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Figures 2.25-2.27 captions only; locations plausible (Brazil swidden, Netherlands flowers, Rhine vineyards, Sri Lanka paddy, Luzon terraces).",
+      "status": "screened_only"
+    },
+    "HUM-02-p0006": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ในมณฑลยูนนาน ทางตะวันออกเฉียงใต้ของประเทศจีน ได้รับการขึ้นทะเบียนเป็นมรดกโลกประเภท ภูมิทัศน์วัฒนธรรม ใน ค.ศ. 2013",
+          "gloss": "Hani terraces in Yunnan, 'southeast' China, World Heritage cultural landscape in 2013",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "ภาพที่ 2.28 ภูมิทัศน์การเพาะปลูกในเขตแห้งแล้งที่ใช้แกนหมุนพ่นน้ำในการให้น้ำ (pivot irrigation)",
+          "gloss": "Pivot irrigation landscapes, Nevada and Morelos",
+          "concept_id": "G000045"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "ภาพที่ 2.29 ภูมิทัศน์วัฒนธรรมของศาสนสถานศาสนาคริสต์ (a) มหาวิหารเมืองบอร์โดซ์ ประเทศฝรั่งเศส (b) โบสถ์สร้างด้วยดินเหนียว เมืองเจนเน ประเทศมาลี",
+          "gloss": "Fig 2.29 Christian sacred sites: Bordeaux cathedral; mud church at Djenne, Mali",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Fact box on Hani terraces; Figure 2.29(b) caption contradicts its own heading and the photo.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0007": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "ภาพที่ 2.30 ภูมิทัศน์วัฒนธรรมของศาสนสถานศาสนาอิสลาม (a) มัสยิดเมืองมอมบาซา ประเทศเคนยา (b) มัสยิดเมืองเคอร์มาน ประเทศอิหร่าน",
+          "gloss": "Mosques at Mombasa, Kenya and Kerman, Iran",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "(d) เจดีย์ต้าเอี้ยนถ่าหรือเจดีย์ห่านป่าใหญ่ เมืองซีอาน ประเทศจีน",
+          "gloss": "Giant Wild Goose Pagoda, Xi'an",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Figures 2.30-2.31, Islamic and Buddhist sacred sites; captions plausible.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0008": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 20,
+          "thai": "นวัตกรรมมีรากศัพท์มาจากภาษาละติน คำว่า innovare แปลว่า ทำสิ่งใหม่ขึ้นมา",
+          "gloss": "Innovation derives from Latin innovare",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "นวัตกรรมใหม่อย่างสิ้นเชิง (radical innovation) ... อินเทอร์เน็ต",
+          "gloss": "Radical innovation example: the Internet",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Religion-driven architecture; start of cultural change/innovation section.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0009": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 32,
+          "thai": "การแต่งกายในราชสำนักไทยสมัยรัชกาลที่ 5 ที่รับวัฒนธรรมจากตะวันตกเข้ามา",
+          "gloss": "Hierarchical diffusion example: Rama V court dress",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "แบบติดต่อ (contagious diffusion) เป็นการแพร่กระจายคล้ายโรคติดต่อ",
+          "gloss": "Contagious diffusion defined",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Diffusion types (expansion: hierarchical, contagious).",
+      "status": "screened_only"
+    },
+    "HUM-02-p0010": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "Chad French",
+          "gloss": "Table row: Chad official language French",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "Equatorial Guinea Spanish",
+          "gloss": "Table row: Equatorial Guinea Spanish",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "Zimbabwe English",
+          "gloss": "Table row: Zimbabwe English",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Table 2.3, official languages of some African countries; two rows are wrong or outdated.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0011": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "การอพยพของชาวสเปนเข้าไปยังทวีปอเมริกาใต้ การอพยพของชาวอังกฤษเข้าไปยังทวีปออสเตรเลีย",
+          "gloss": "Relocation diffusion examples",
+          "concept_id": "G000047"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "ประเทศที่เผยแพร่รายการโทรทัศน์ที่สำคัญ ได้แก่ สหรัฐอเมริกา ฝรั่งเศส เยอรมนี และสหราชอาณาจักร",
+          "gloss": "Major TV exporting countries",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Relocation diffusion, globalization, sports and TV; exercises 17-19. Ranked claims on TV exporters are vague and left unresearched.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0012": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "จุดกำเนิดหรือแหล่งของสินค้าที่สำคัญมาจาก 3 แหล่ง คือ สหภาพยุโรป สหรัฐอเมริกา และประเทศญี่ปุ่น",
+          "gloss": "Main origins of globalized goods: EU, USA, Japan",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "ภาพที่ 2.34 การโฆษณาสินค้าที่มาจากประเทศอุตสาหกรรม",
+          "gloss": "Ads for products from industrial countries",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Globalized food culture; claim that goods come from EU, USA and Japan is dated (China now a leading manufacturer) but was not researched.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0013": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 31,
+          "thai": "แบ่งความแตกต่างทางวัฒนธรรมของโลกเป็น 11 เขตวัฒนธรรม ดังภาพที่ 2.35",
+          "gloss": "World divided into 11 culture regions",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "ปัจจุบันคนส่วนใหญ่ใช้ภาษา 2 ภาษา แต่งกายแบบสากล",
+          "gloss": "Most people today use 2 languages and dress internationally",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Identity and culture regions. The sentence that most people today use two languages is a loose generalization, not researched.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0014": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 37,
+          "thai": "ส่วนใหญ่เป็นกลุ่มเชื้อชาติคอเคซอยด์ มีเชื้อชาติมองโกลอยด์เป็นชนกลุ่มน้อยคือ ซามีหรือแลปป์ ในภูมิภาคสแกนดิเนเวีย",
+          "gloss": "Mostly Caucasoid; Sami as Mongoloid minority",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 63,
+          "thai": "ฝรั่งเศสมีชาวมุสลิมมากที่สุดในทวีปยุโรป มีจำนวนถึง 5 ล้านคน",
+          "gloss": "France has most Muslims in Europe, 5 million",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "European culture area: Muslim population ranking and racial typology.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0015": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 41,
+          "thai": "ใน ค.ศ. 1917 ประเทศรัสเซียมีการปฏิวัติทางสังคม",
+          "gloss": "Russian revolution in 1917",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "เศรษฐกิจขึ้นอยู่กับเกษตรกรรมเป็นหลัก",
+          "gloss": "Slavic area economy mainly agricultural",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Religion map, Slavic culture area, colonialism spread. 'Economy mainly agriculture' for the Slavic area and 16th-century colonization of Australia are loose but not researched.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0016": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "ภาษาฝรั่งเศสใช้ในบริเวณกวาเดอลูป มาร์ตินีก ภาษาดัตซ์ใช้ในประเทศซูรินาม ภาษาอังกฤษใช้ในประเทศกายอานา",
+          "gloss": "French, Dutch, English in the Guianas/Caribbean",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ภาษาที่ใช้กันกว้างขวางที่สุดคือ ภาษาเกชัว",
+          "gloss": "Quechua most widespread indigenous language",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Latin American culture area; language distribution and Quechua are consistent with standard sources.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0017": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "คริสต์ศตวรรษที่ 13 ชาวยุโรปตั้งถิ่นฐานอยู่ในเขตที่ราบหุบเขาหรือที่ราบชายฝั่ง",
+          "gloss": "From the 13th century Europeans settled valley and coastal plains",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "เมสติโซเป็นกลุ่มที่มีจำนวนมากที่สุด",
+          "gloss": "Mestizos are the largest group",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Date of European settlement in Latin America.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0018": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "ข้ามช่องแคบเบริงเข้ามาในเขตแองโกลอเมริกาเมื่อประมาณ 12,500 ปีก่อน",
+          "gloss": "Crossed Bering Strait about 12,500 years ago",
+          "concept_id": "G000047"
+        },
+        {
+          "ocr_line": 32,
+          "thai": "แต่ละเชื้อชาติจะอยู่รวมกันเป็นกลุ่มมีศูนย์กลางวัฒนธรรม 4 แห่ง",
+          "gloss": "Four culture centres of European settlers",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Date of first peopling of the Americas.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0019": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ในเมืองควิเบกจึงใช้ 2 ภาษา คือ ภาษาอังกฤษและภาษาฝรั่งเศสในราชการและการสื่อสารสาธารณะ",
+          "gloss": "Quebec City uses English and French in official and public communication",
+          "concept_id": "G000040"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "กลุ่มใหญ่ที่สุด คือ ชาวเม็กซิกัน รองลงมา คือ ชาวเปอร์โตริกันและคิวบัน",
+          "gloss": "Hispanic Americans: Mexicans largest, then Puerto Ricans and Cubans",
+          "concept_id": "G000047"
+        }
+      ],
+      "note": "Quebec language situation.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0020": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ส่วนใหญ่เป็นกลุ่มที่มีการศึกษาและสถานภาพทางสังคมสูง ... ส่วนชาวฟิลิปปินส์ เวียดนาม ลาว กัมพูชา ส่วนใหญ่เป็นแรงงานรับจ้าง",
+          "gloss": "Chinese, Korean, Japanese, Indian are educated high status; Filipino, Vietnamese, Lao, Cambodian mostly wage labourers",
+          "concept_id": "G000047"
+        },
+        {
+          "ocr_line": 27,
+          "thai": "เป็นแหล่งกำเนิดของศาสนา 3 ศาสนา คือ ศาสนายูดาห์ ศาสนาคริสต์ และศาสนาอิสลาม",
+          "gloss": "Birthplace of three religions",
+          "concept_id": "G000040"
+        }
+      ],
+      "note": "Asian Americans generalization; Islamic culture area start.",
+      "status": "claims_reviewed"
+    }
+  }
+}
