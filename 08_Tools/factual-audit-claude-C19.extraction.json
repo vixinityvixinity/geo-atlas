@@ -1,0 +1,536 @@
+{
+  "batch": "C19",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "PHYS-02-p0058-c01": {
+      "ocr_similarity": 0.955,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0058-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0061-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0063-c01": {
+      "ocr_similarity": 0.926,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0066-c01": {
+      "ocr_similarity": 0.935,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0066-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0066-c03": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0070-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0070-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0074-c01": {
+      "ocr_similarity": 0.891,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0074-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0074-c03": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0077-c01": {
+      "ocr_similarity": 0.632,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0077-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "PHYS-02-p0056": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "Recycled & composted waste as a share of total municipal waste in OEcD countries (2013)",
+          "gloss": "Fig 2.16 chart title, OECD recycling+composting share 2013",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "Germany 65%",
+          "gloss": "Germany top at 65%",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 107,
+          "thai": "Auto Batteries 96.2%",
+          "gloss": "Fig 2.17 auto batteries 96.2% recycling rate (US 2011)",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.16 OECD recycling shares and Fig 2.17 US product recycling rates; values as printed, not contradicted by text on this page.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0057": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "รวมแล้วมีการนำกระดาษกลับมาใช้ใหม่มากกว่าร้อยละ 50 ของการผลิตกระดาษทั้งหมด",
+          "gloss": "More than 50% of paper is recycled",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 8,
+          "thai": "อัตราวัสดุที่มีการนำกลับมาใช้ใหม่ที่สูงที่สุดคือแบตเตอรี่ ที่มีการนำกลับมาใช้ใหม่ถึงร้อยละ 90",
+          "gloss": "Batteries have the highest recycling rate, about 90%",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 107,
+          "thai": "ภาพที่ 2.18 ความต้องการทรัพยากรแร่และแหล่งที่มาของแร่อะลูมิเนียมเหล็ก ทองแดง ค.ศ. 2012-2077",
+          "gloss": "Fig 2.18 demand and supply sources of Al, Fe, Cu 2012-2077",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Text on paper (>50%) and batteries (about 90%) is consistent with Fig 2.17 (96.2% batteries). Fig 2.18 copper chart relates to the p0058 claim.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0058": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "แร่ทองแดงที่ได้จากการรีไซเคิลจะเข้ามาแทนที่แร่จากเหมืองแร่ได้ใน พ.ศ. 2542",
+          "gloss": "Recycled copper replaces mined ore in B.E. 2542",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "ถ่านหิน เป็นทรัพยากรเชื้อเพลิงฟอสซิลที่มีโมเลกุลของอินทรีย์สารแต่ไม่มีอะตอมของไฮโดรเจน",
+          "gloss": "Coal has organic molecules but no hydrogen atoms",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 46,
+          "thai": "ก๊าซธรรมชาติประกอบด้วยมีเทน อีเทน โพรเพน และบิวเทน แต่โดยส่วนใหญ่จะมีก๊าซมีเทนร้อยละ 70 ขึ้นไป",
+          "gloss": "Natural gas is mostly 70%+ methane",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Two register claims: coal hydrogen statement; copper recycling year.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0059": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "จนเกิดการแปรสภาพเป็น พีต (peat) ซึ่งเป็นขั้นแรกในกระบวนการเกิดถ่านหิน",
+          "gloss": "Peat is first stage of coal formation",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 10,
+          "thai": "กระบวนการเปลี่ยนแปลงกลายเป็นถ่านหิน เรียกว่าโคลิฟิเคชัน (coalification)",
+          "gloss": "Coalification has biochemical and geochemical stages",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Peat and coalification description is standard; carbon 50-60% for peat is plausible.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0060": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "peat 60 >53 16800 >75",
+          "gloss": "Table 2.3 peat row",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "anthracite >87 29-8 >36250 <8",
+          "gloss": "Table 2.3 anthracite row",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 46,
+          "thai": "กลุ่มฮาร์ดโคล (hard coal) เป็นถ่านหินอายุแก่ ส่วนใหญ่อยู่ในยุคคาร์บอนิเฟอรัส",
+          "gloss": "Hard coal mostly Carboniferous",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 65,
+          "thai": "ประเทศผู้ส่งออกน้ำมันรายใหญ่ของโลก คือ ซาอุดีอาระเบียรัสเซีย และสหรัฐอเมริกา",
+          "gloss": "Major oil exporters: Saudi Arabia, Russia, US",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Table 2.3 (rank vs carbon, volatiles, heating value, moisture) read from crop; cited from Craig et al. 1988 and not individually checked. Exporter sentence (Saudi, Russia, US) is a loose statement of its time, not flagged.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0061": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "81.5 ของปริมาณน้ำมันในโลก (ภาพที่ 2.20)",
+          "gloss": "OPEC holds 81.5% of world oil reserves",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 67,
+          "thai": "ทวีปเอเชีย ตลาด SIMEX (Singapore International Monetary Exchange) ที่ประเทศสิงคโปร์",
+          "gloss": "Asia oil trading hub SIMEX Singapore",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 69,
+          "thai": "Saudi Aramco รัฐวิสาหกิจของประเทศซาอุดีอาระเบีย ผลิตน้ำมัน 8.2 ล้านบาร์เรล/วัน",
+          "gloss": "Aramco 8.2 mb/d",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.20 OPEC 81.5% is internally consistent (1216.78/(1216.78+275.38)). Aramco 8.2 mb/d company ranking left unflagged (not researched).",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0062": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "Global Primary Energy Consumption 2016",
+          "gloss": "Fig 2.21 world energy mix",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "33% 28% 24%",
+          "gloss": "Oil 33, coal 28, gas 24",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "พลังงานนิวเคลียร์ (nuclear energy) จัดเป็นทรัพยากรพลังงานที่ใช้แล้วหมดไป",
+          "gloss": "Nuclear is nonrenewable",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.21 shares (oil 33, coal 28, gas 24, hydro 7, nuclear 4, others 3) are consistent with BP 2016 pattern; Russia-top-gas statement varies by source and was not flagged.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0063": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "WORLD PROVEN CRUDE OIL RESERVES BY REGION",
+          "gloss": "Fig 2.22 oil reserves by region",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 47,
+          "thai": "UNITED STATES 237,295 RUSSIA 157,010 CHINA 114,500",
+          "gloss": "Top coal reserves (million tonnes)",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 108,
+          "thai": "ความต้องการใช้ก๊าซทั่วโลกว่าจะเพิ่มขึ้นระหว่าง ค.ศ. 2010-2035",
+          "gloss": "IEA: gas demand up 2010-2035",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 118,
+          "thai": "ประมาณร้อยละ 45 ของก๊าซธรรมชาติในโลกเป็นก๊าซธรรมชาติจากแหล่งผลิตก๊าซนอกรูปแบบ",
+          "gloss": "About 45% of world natural gas is unconventional",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.22 infographic: the 802,848,000,000 figure labels the Middle East bar (48.3% of about 1.66 trillion), not the world total; a reader could misread it. One unresolved text claim.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0064": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "Recoverable natural-gas reserves 2011, trn cubic metres",
+          "gloss": "Fig 2.23 recoverable gas by type and country",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "ก๊าซธรรมชาติจากแหล่งนอกรูปแบบจะแผ่กระจายไปทั่วโลก โดยมีมากในประเทศจีน สหรัฐอเมริกา ประเทศอาร์เจนตินา และประเทศเม็กซิโก",
+          "gloss": "Unconventional gas is widespread: China, US, Argentina, Mexico",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.23 (IEA/Economist 2011 recoverable gas by country) read only for labels; text on unconventional gas distribution is consistent with its leads.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0066": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "อุณหภูมิจะมีค่าเฉลี่ยประมาณ 250°-1,000°C",
+          "gloss": "Lower crust temperature 250-1000C",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 11,
+          "thai": "ตรงจุดศูนย์กลางของโลกอุณหภูมิอาจจะสูงถึง 3,500°-4,500°C",
+          "gloss": "Earth centre up to 3,500-4,500C",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "พื้นผิวโลกมีน้ำอยู่ร้อยละ 70",
+          "gloss": "70% of surface is water",
+          "concept_id": "G000030"
+        },
+        {
+          "ocr_line": 72,
+          "thai": "ส่วนพลังงานแสงอาทิตย์และพลังงานแสงอาทิตย์ความร้อนสูงอันดับหนึ่งเป็นของประเทศเยอรมนี และประเทศสเปน ตามลำดับ",
+          "gloss": "Germany #1 solar PV, Spain #1 CSP",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Three claims: geothermal core temperature (correct), PV leader text vs Fig 2.26 (qualify), solar vs geothermal similar values vs Fig 2.25 (unresolved).",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0067": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "Renewable Power Capacities* in World, EU-28, BRICS, and Top Seven Countries, 2014",
+          "gloss": "Fig 2.25 world total 657 GW excl. hydro",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 54,
+          "thai": "Top Countries with Installed Renewable Electricity by Technology (2015)",
+          "gloss": "Fig 2.26 map: PV China, Germany; CSP Spain, US",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.25 (REN21 2014 capacities, world 657 GW) and Fig 2.26 map of leading countries; read, discussed in p0066 claims.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0068": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "กรมพัฒนาพลังงานทดแทนและอนุรักษ์พลังงาน (พพ.) กระทรวงพลังงาน ได้กำหนดมาตรฐานหลักเกณฑ์และวิธีการจัดการพลังงาน",
+          "gloss": "DEDE sets 8-step energy management standard",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 52,
+          "thai": "พลังงานหมุนเวียนที่ได้รับความนิยม คือ พลังงานลมและพลังงานแสงอาทิตย์",
+          "gloss": "Wind and solar are the popular renewables",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Energy management steps (Thai DEDE standard) and wind/solar popularity are descriptive; not flagged.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0069": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 68,
+          "thai": "ภาพที่ 2.27 การบริโภคพลังงานของประเทศที่พัฒนาแล้วและประเทศกำลังพัฒนา ค.ศ.1990-2040",
+          "gloss": "Fig 2.27 energy consumption OECD vs non-OECD 1990-2040",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 70,
+          "thai": "ตารางที2.4 เปรียบเทียบผลกระทบด้านสิ่งแวดล้อมของการผลิตไฟฟ้าจากทรัพยากรทดแทนได้กับทรัพยากรทดแทนไม่ได้",
+          "gloss": "Table 2.4 environmental impacts of power sources",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.27 EIA 2013 projections and Table 2.4 environmental impact matrix; row/column alignment of Table 2.4 is hard to read so not assessed.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0070": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 34,
+          "thai": "ภาพที่ 2.28 แสดงว่าราคาเริ่มต้นของพลังงานจากทรัพยากรหมุนเวียนของสหรัฐ ส่วนใหญ่เริ่มที่ 100 ดอลลาร์สหรัฐขึ้นไป",
+          "gloss": "Fig 2.28 shows US renewable prices mostly start at USD 100+",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 80,
+          "thai": "ภาพที่ 2.28 ต้นทุนการผลิตเชื้อเพลิงจากพลังงานหมุนเวียนชนิดต่างๆ (ดอลลาร์สหรัฐอเมริกาต่อมิลลิแอมป์)",
+          "gloss": "Fig 2.28 caption: fuel production cost, USD per milliamp",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 2.28 is IRENA LCOE in USD/kWh (global); both the text and caption misdescribe it.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0071": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "12. จากองค์ประกอบของธาตุในโลก แร่ใดต่อไปนี้หาได้ยาก",
+          "gloss": "Q12 which mineral is scarce",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "Fossil fuels and nuclear 77.2%",
+          "gloss": "Pie: fossil+nuclear 77.2%, renewables 22.8%",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Exercise questions 12-20 and pie chart (renewables 22.8% of electricity: hydro 16.6, wind 3.1, bio 1.8, PV 0.9, other 0.4) read; no claim flagged.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0074": {
+      "page_kind": "exercises",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "โลกมีน้ำจืดอยู่ร้อยละ 0.05 ของมวลโลก",
+          "gloss": "Freshwater is 0.05% of Earth's mass",
+          "concept_id": "G000030"
+        },
+        {
+          "ocr_line": 93,
+          "thai": "ป่าสน มากกว่าร้อยละ 50 ของโลกเป็นป่าในเขตอบอุ่น",
+          "gloss": "Over 50% of world forest is temperate",
+          "concept_id": "G000032"
+        },
+        {
+          "ocr_line": 110,
+          "thai": "ธาตุเหล็กพบมากในเนื้อโลก",
+          "gloss": "Iron abundant in the mantle",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": "Answer key: three claims flagged (freshwater mass, temperate forest share, iron location).",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0075": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ถ่านหิน จัดเป็นทรัพยากรที่ใช้แล้วหมดไป",
+          "gloss": "Coal is nonrenewable",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 48,
+          "thai": "ก. Hydropower ข. Wind ค.Bio-power",
+          "gloss": "Q20 answers: hydro, wind, bio-power",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Answer key 13-20; reasoning-based answers; Q20 hydro/wind/bio matches the pie on p0071.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0076": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 3 title page, Climate and Climate Change.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0077": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "ภูมิอากาศ หรือ อากาศประจำถิ่น (climate) หมายถึง ลักษณะอากาศเฉลี่ยของภูมิอากาศแห่งใดแห่งหนึ่งในช่วงระยะเวลาหนึ่ง",
+          "gloss": "Definition of climate",
+          "concept_id": "G000028"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "Carbon dioxide 0.035%",
+          "gloss": "Fig 3.1 CO2 0.035%",
+          "concept_id": "G000052"
+        },
+        {
+          "ocr_line": 38,
+          "thai": "มีความสูงจากผิวโลกไม่เกิน 25 กิโลเมตร (16 ไมล์)",
+          "gloss": "Dry air up to 25 km",
+          "concept_id": "G000028"
+        }
+      ],
+      "note": "Fig 3.1 air composition uses old CO2; dry air height statement conflicts with p0078 homosphere 90 km.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0078": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 19,
+          "thai": "บรรยากาศชั้นโฮโมสเฟียร์ (homosphere) อยู่ระดับความสูงจากพื้นดินจนถึง 90 กิโลเมตร (55 ไมล์)",
+          "gloss": "Homosphere up to 90 km",
+          "concept_id": "G000028"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "แถบศูนย์สูตรมีความหนาจากผิวโลกถึงประมาณ 16 กิโลเมตร (10 ไมล์) บริเวณขั้วโลกความหนาประมาณ 8 กิโลเมตร (5 ไมล์)",
+          "gloss": "Troposphere 16 km equator, 8 km poles",
+          "concept_id": "G000028"
+        },
+        {
+          "ocr_line": 57,
+          "thai": "อุณหภูมิของอากาศลดลง 6.4°C ต่อ 1,000 เมตร",
+          "gloss": "Lapse rate 6.4C per km",
+          "concept_id": "G000028"
+        }
+      ],
+      "note": "Homosphere to 90 km, troposphere 16 km equator / 8 km poles, lapse rate 6.4 C/km: all standard textbook values; Figs 3.2-3.4 read at label level.",
+      "status": "screened_only"
+    }
+  }
+}

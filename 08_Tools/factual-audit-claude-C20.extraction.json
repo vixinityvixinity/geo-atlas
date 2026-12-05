@@ -1,0 +1,415 @@
+{
+  "batch": "C20",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "PHYS-02-p0080-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0081-c01": {
+      "ocr_similarity": 0.974,
+      "engine": "tesseract"
+    },
+    "PHYS-02-p0081-c02": {
+      "ocr_similarity": 0.969,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0089-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0097-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-02-p0098-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "PHYS-02-p0080": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ตารางที่ 3.1 ระยะเวลากลางวัน ทุก 10 องศาละติจูด",
+          "gloss": "Table 3.1 day length at every 10 degrees of latitude",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "13 hrs. 50 min.",
+          "gloss": "30 deg N, 21 June day length 13 h 50 min",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 48,
+          "thai": "18 hrs. 27 min.",
+          "gloss": "60 deg, 21 June day length 18 h 27 min",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Table 3.1 row 30 deg disagrees with Fig 3.6 (p0082) and solar geometry.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0081": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 50,
+          "thai": "อุณหภูมิจะลดลงต่ำสุดเวลาประมาณ 02.00-04.00 น.",
+          "gloss": "Daily minimum temperature at about 02:00-04:00",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 50,
+          "thai": "อุณหภูมิสูงสุดใน 1 วัน จะอยู่เวลาประมาณ 14.00-15.00 น.",
+          "gloss": "Daily maximum about 14:00-15:00",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 60,
+          "thai": "ละติจูด 66 30 เหนือถึงขั้วโลกเหนือมีเวลากลางวันตลอด 24 ชั่วโมงหลายเดือนติดต่อกัน",
+          "gloss": "From 66.5 N to the pole, 24 h daylight for several consecutive months",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Exercise 2/3 plus section 2.2 temperature variation.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0082": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 129,
+          "thai": "อัตรา 6.4C ต่อ 1,000 เมตร หรือ 3.5 F ต่อ 1,000 ฟุต",
+          "gloss": "Normal lapse rate 6.4 C per 1000 m",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 81,
+          "thai": "ภาพที่ 3.6 ระยะเวลา ณ ละติจูดต่างๆ ได้รับแสงอาทิตย์ในแต่ละฤดูกาล",
+          "gloss": "Fig 3.6 day length by latitude (13H56M at 30 deg)",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Normal lapse rate 6.4 C/km (3.5 F/1000 ft) is the textbook value, close to ISA 6.5.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0083": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 33,
+          "thai": "อัตรา 10C ต่อ 1,000 เมตร หรือ 5.5 F ต่อ 1,000 ฟุต เรียกว่า อัตราแอเดียแบติกของอากาศแห้ง",
+          "gloss": "Dry adiabatic rate 10 C/km",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Dry adiabatic 10 C/1000 m (5.5 F/1000 ft) correct.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0084": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 24,
+          "thai": "ลมชีนุก อยู่บริเวณเทือกเขาร็อกกี ... ลมเฟิน ... เทือกเขาแอลป์ ... ลมซอนดา ... เทือกเขาแอนดีส",
+          "gloss": "Chinook Rockies, Foehn Alps, Zonda Andes",
+          "concept_id": "G000003"
+        }
+      ],
+      "note": "Exercises 4-5 and foehn note; foehn/chinook/zonda locations correct.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0085": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "ความกดอากาศมาตรฐานจะเท่ากับ 1,013.25 mb",
+          "gloss": "Standard sea-level pressure 1013.25 mb",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 27,
+          "thai": "ความกดอากาศจะลดลงประมาณ 34 mb ต่อความสูง 1,000 ฟุต",
+          "gloss": "Pressure drops about 34 mb per 1000 ft",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 33,
+          "thai": "ประมาณ 1,008-1,011 mb อยู่ประมาณละติจูด 5 องศาเหนือถึง 5 องศาใต้",
+          "gloss": "Equatorial low 1008-1011 mb",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Pressure belt values consistent with standard textbook (McKnight) figures.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0086": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "ลมจะพัดไปตามเส้นความกดอากาศเท่าโดยทำมุมเฉียงๆ ประมาณ 20-45 องศา",
+          "gloss": "Surface wind crosses isobars at 20-45 deg",
+          "concept_id": "G000003"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ซีกโลกเหนือ ... ความกดอากาศสูงลมพัดออก ตามเข็มนาฬิกา ... ความกดอากาศต่ำ ทวนเข็มนาฬิกา",
+          "gloss": "NH anticyclone clockwise, cyclone counterclockwise",
+          "concept_id": "G000003"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0087": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "บริเวณใกล้ผิวโลกระดับ 600 ถึง 900 เมตร (2,000 ถึง 3,000 ฟุต) จะมีแรงที่เรียกว่า force",
+          "gloss": "Friction layer 600-900 m",
+          "concept_id": "G000003"
+        },
+        {
+          "ocr_line": 70,
+          "thai": "เขตลมค้า อยู่ประมาณละติจูด 5 องศาถึง 30 องศาเหนือและใต้",
+          "gloss": "Trade winds 5-30 deg",
+          "concept_id": "G000003"
+        },
+        {
+          "ocr_line": 82,
+          "thai": "เขตลมตะวันตก อยู่ประมาณละติจูด 30 องศาถึง 60 องศาเหนือและใต้",
+          "gloss": "Westerlies 30-60 deg",
+          "concept_id": "G000003"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0088": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "อยู่ประมาณละติจูด 60 องศาถึง 70 องศาเหนือและใต้",
+          "gloss": "Subpolar low 60-70 deg",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "ลมตะวันออกแถบขั้วโลก อยู่ประมาณละติจูด 70 องศาถึง 90 องศา",
+          "gloss": "Polar easterlies 70-90 deg",
+          "concept_id": "G000003"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "หมอกพื้นดิน หมอกที่เกิดจากการแผ่รังสีความร้อน",
+          "gloss": "Radiation fog",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0089": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 27,
+          "thai": "หมอกชนิดนี้อาจยกตัวขึ้นระดับสูงถึง 5,000 ฟุต",
+          "gloss": "Arctic sea smoke may rise to 5,000 ft",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "อุณหภูมิของมวลอากาศจะลดลงเท่ากับอุณหภูมิของจุดน้ำค้าง",
+          "gloss": "Upslope fog forms when air cools to dew point",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Sea smoke height claim unresolved.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0090": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "นำคำตอบข้างล่างนี้เติมในช่องว่างให้สัมพันธ์กับภาพว่าเป็นหมอกชนิดใด",
+          "gloss": "Match fog type to photo",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Fog-identification photo exercises; no checkable claims.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0091": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "คำว่า smog มาจากคำ 2 คำรวมกัน คือ smoke และ fog",
+          "gloss": "Smog = smoke + fog",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ประเภทของเมฆตามลักษณะและระดับความสูงเป็น 3 ประเภท",
+          "gloss": "Clouds classified into 3 types by form and height",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Table 3.2 is on the next page (outside packet).",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0093": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "เมฆที่เป็นคำตอบที่ถูกต้องในข้อ 12. ส่วนใหญ่จะเกิดขึ้นบริเวณภูมิอากาศแบบใด",
+          "gloss": "Climate type where the cloud mostly forms",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Cloud identification exercises.",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0094": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "มวลอากาศ หมายถึง กลุ่มอากาศขนาดใหญ่ที่มีสมบัติ เช่น อุณหภูมิ ความชื้น ความกดอากาศ",
+          "gloss": "Air mass definition",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 75,
+          "thai": "Maritime polar mP Oceans in vicinity of 50-60 latitude",
+          "gloss": "mP source 50-60 deg",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 96,
+          "thai": "การแบ่งประเภทแนวปะทะอากาศเป็น 4 ประเภท",
+          "gloss": "Four front types",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0095": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "มวลอากาศเย็นเคลื่อนตัวเข้าหามวลอากาศอุ่นและดันให้มวลอากาศอุ่นลอยสูงขึ้น",
+          "gloss": "Cold front mechanism",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 47,
+          "thai": "แนวปะทะอากาศรวม เกิดจากการรวมตัวของแนวปะทะอากาศเย็นกับแนวปะทะอากาศอุ่น",
+          "gloss": "Occluded front formation",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "",
+      "status": "screened_only"
+    },
+    "PHYS-02-p0097": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "ในซีกโลกเหนือลมจะพัดเข้าหาศูนย์กลางในลักษณะทวนเข็มนาฬิกา ... ซีกโลกใต้ ตามเข็มนาฬิกา",
+          "gloss": "Cyclone rotation direction by hemisphere",
+          "concept_id": "G000003"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "สำหรับบริเวณศูนย์กลางลมมีความเร็วที่สุดและพัดเกือบเป็นวงกลม เรียกว่า ตาพายุ",
+          "gloss": "Center has fastest winds, called eye",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "บราซิล ละติจูด 28 องศาใต้",
+          "gloss": "Fig 3.31 off Brazil 28 S",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "พายุทอร์นาโดเกิดกระจายทุกภูมิภาคของโลก",
+          "gloss": "Tornadoes occur in all regions of the world",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Eye-of-storm wording.",
+      "status": "claims_reviewed"
+    },
+    "PHYS-02-p0098": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 25,
+          "thai": "Depression TD 50 - 61 กิโลเมตรต่อชั่วโมง (27-33 knots)",
+          "gloss": "TD 50-61 km/h",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "Tropical storm TS 62 - 117 กิโลเมตรต่อชั่วโมง (34-63 knots)",
+          "gloss": "TS 62-117 km/h",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "Typhoon TY 118 - 239 กิโลเมตรต่อชั่วโมง (64-129 knots)",
+          "gloss": "Typhoon 118-239 km/h",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 32,
+          "thai": "1 นอต มีค่าเท่ากับ 1 ไมล์ทะเลต่อชั่วโมง (1 ไมล์ทะเลมีค่าเท่ากับ 1.852 กิโลเมตร)",
+          "gloss": "1 knot = 1 nm/h, 1 nm = 1.852 km",
+          "concept_id": "G000029"
+        },
+        {
+          "ocr_line": 37,
+          "thai": "เฮอร์ริเคน เกิดมากที่สุดช่วงเดือนสิงหาคมถึงเดือนตุลาคม",
+          "gloss": "Hurricane peak Aug-Oct",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Table 3.4 wind classes.",
+      "status": "claims_reviewed"
+    }
+  }
+}
