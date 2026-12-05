@@ -1,0 +1,146 @@
+[
+  {
+    "claim_id": "PHYS-02-p0058-c01",
+    "claim_sha256": "734a25be5a9df4a59134283d8e09475f2a06ae694255bff80a76752e03275b2a",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Coal is not hydrogen-free. Bituminous coal is about 5% hydrogen by weight on a dry ash-free basis (84.4% C, 5.4% H, 6.7% O). The correct contrast is that coal has a lower hydrogen to carbon ratio than petroleum, not zero hydrogen.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Coal",
+        "locator": "Chemistry/composition: dry ash-free bituminous coal 84.4% carbon, 5.4% hydrogen",
+        "title": "Coal (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error. Finding: Coal is not hydrogen-free. Bituminous coal is about 5% hydrogen by weight on a dry ash-free basis (84.4% C, 5.4% H, 6.7% O). The correct contrast is that coal has a lower hydrogen to carbon ratio than petroleum, not zero hydrogen. Uncertainty: Low. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0061-c01",
+    "claim_sha256": "64640c89282ff856fcf345f639557fffe481fdb58a773ddbb529145f53f48666",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "SIMEX was absorbed into Singapore Exchange (SGX) on 1 December 1999 and no longer exists as a separate exchange; derivatives trade on SGX.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Singapore_Exchange",
+        "locator": "History: SGX formed 1 Dec 1999, SIMEX assets transferred to SGX",
+        "title": "Singapore Exchange (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: SIMEX was absorbed into Singapore Exchange (SGX) on 1 December 1999 and no longer exists as a separate exchange; derivatives trade on SGX. Uncertainty: Low on the merger; the book's other two hubs (NYMEX, ICE) were not checked. Reference date: 2026-12. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0066-c01",
+    "claim_sha256": "f74641ff774ca8735aff105b0eee129a8399db29ccf44e9b90d0e5d1815ce62d",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The surface of the inner core is estimated at about 5,700 K (about 5,430 C), and the centre is at least that hot, so 3,500-4,500 C is too low. Commonly cited value is about 5,000-6,000 C.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Earth%27s_inner_core",
+        "locator": "Lead and Temperature sections: about 5,700 K (5,430 C) at inner-core surface",
+        "title": "Earth's inner core (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error. Finding: The surface of the inner core is estimated at about 5,700 K (about 5,430 C), and the centre is at least that hot, so 3,500-4,500 C is too low. Commonly cited value is about 5,000-6,000 C. Uncertainty: Estimates are model-based and vary (5,400-6,200 K at the inner-core boundary); the 25-30 km crust-base figure in the same sentence was not checked. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0066-c02",
+    "claim_sha256": "a0aa9366c0fa13827796aa868853eaa199fa7333e5a4070f5c90cacbf490aaf2",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The book says this agrees with Fig 2.26 (2015), but that map ranks China first and Germany second for PV; Spain is first for CSP. Germany led PV only until about 2015, when China overtook it.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Solar_power_by_country",
+        "locator": "Lead: China overtook Germany in 2015",
+        "title": "Solar power by country (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: figure_text_contradiction, outdated. Finding: The book says this agrees with Fig 2.26 (2015), but that map ranks China first and Germany second for PV; Spain is first for CSP. Germany led PV only until about 2015, when China overtook it. Uncertainty: Wikipedia gives the 2015 overtaking but no capacity figures; ranking read from the legible Fig 2.26 legend. Reference date: 2015. Qualification: Germany was first at end-2014 (Fig 2.25 year); text mixes years. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0070-c01",
+    "claim_sha256": "fc4f7dea2a54a8417634b45b9011d6a451b49c0973bef107cb1eb9b2760ad3c7",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Fig 2.28 is IRENA's global levelised cost of electricity in 2016 USD per kWh, with bars between about 0.00 and 0.40 USD/kWh, not USD 100 and not US-only. IRENA gives 2016 global weighted averages of USD 0.07/kWh onshore wind, 0.11 solar PV, 0.064 geothermal and 0.066 bioenergy, with fossil range USD 0.045-0.14/kWh.",
+    "scientific_sources": [
+      {
+        "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Nov/IRENA_Sharply_falling_costs_2017.pdf",
+        "locator": "Figure 1, axis '2016 USD/kWh' (global levelised cost of electricity by technology)",
+        "title": "IRENA, Renewable Power: Sharply Falling Generation Costs (2017)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: figure_text_contradiction, unit_error. Finding: Fig 2.28 is IRENA's global levelised cost of electricity in 2016 USD per kWh, with bars between about 0.00 and 0.40 USD/kWh, not USD 100 and not US-only. IRENA gives 2016 global weighted averages of USD 0.07/kWh onshore wind, 0.11 solar PV, 0.064 geothermal and 0.066 bioenergy, with fossil range USD 0.045-0.14/kWh. Uncertainty: The 50-100 USD sentence that follows is the same misreading and was not separately counted. Reference date: 2016. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0070-c02",
+    "claim_sha256": "c6323c13f5029bc751ae853b3fec6103c4dd0154419a69e0fab7008701fda85d",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The figure's own title is levelised cost of electricity, 2016 USD per kWh; it is electricity, not fuel, and the unit is per kilowatt-hour, not per milliamp (a current unit).",
+    "scientific_sources": [
+      {
+        "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Nov/IRENA_Sharply_falling_costs_2017.pdf",
+        "locator": "Figure 1, axis '2016 USD/kWh' (global levelised cost of electricity by technology)",
+        "title": "IRENA, Renewable Power: Sharply Falling Generation Costs (2017)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: figure_text_contradiction, unit_error. Finding: The figure's own title is levelised cost of electricity, 2016 USD per kWh; it is electricity, not fuel, and the unit is per kilowatt-hour, not per milliamp (a current unit). Uncertainty: Low. Reference date: 2016. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0074-c02",
+    "claim_sha256": "6fb52ab8494a3359d129828348464451497d8bf376fe711e7a04dbf9e5cdbbfc",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "By FAO FRA 2020, the tropical domain holds 45% of world forest, boreal 27%, temperate 16%, subtropical 11%. Temperate forest is not over 50%; the coniferous-dominated zone is mainly boreal (27%).",
+    "scientific_sources": [
+      {
+        "url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en",
+        "locator": "Forest area by climatic domain figure",
+        "title": "FAO Global Forest Resources Assessment 2020 (interactive)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: factual_error. Finding: By FAO FRA 2020, the tropical domain holds 45% of world forest, boreal 27%, temperate 16%, subtropical 11%. Temperate forest is not over 50%; the coniferous-dominated zone is mainly boreal (27%). Uncertainty: Question stem (p.73) not seen; the answer may refer to a different quantity. Reference date: 2020. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0077-c01",
+    "claim_sha256": "c8a155d05241b82e214b52ec8b024195d355e799873bb6e00e1dad43e2dfb49c",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "0.035% (350 ppm) matches roughly the late 1980s. NOAA's Mauna Loa monthly mean was 426.69 ppm (about 0.043%) in October 2026.",
+    "scientific_sources": [
+      {
+        "url": "https://gml.noaa.gov/ccgg/trends/",
+        "locator": "Mauna Loa monthly mean, October 2026: 426.69 ppm",
+        "title": "NOAA GML, Trends in atmospheric carbon dioxide"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: 0.035% (350 ppm) matches roughly the late 1980s. NOAA's Mauna Loa monthly mean was 426.69 ppm (about 0.043%) in October 2026. Uncertainty: Mauna Loa is a single-site record, close to the global mean (about 1-3 ppm higher). Reference date: 2026-10. Qualification: The figure was a correct value for the cited 2002 edition's data era; the book presents it without a date. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-02-p0077-c02",
+    "claim_sha256": "11052011e1bb24653e70738f4aa19e7d3b2ea96ff918134db2c5f385cad4a5ce",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Dry-air composition is uniform up to the turbopause at about 100 km, and the book itself puts the homosphere at 90 km on the next page. A 25 km limit contradicts that (it matches roughly the ozone layer top / most of the atmosphere's mass, not the dry-air extent).",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+        "locator": "Composition: uniform up to turbopause at about 100 km",
+        "title": "Atmosphere of Earth (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: inconsistency, oversimplified. Finding: Dry-air composition is uniform up to the turbopause at about 100 km, and the book itself puts the homosphere at 90 km on the next page. A 25 km limit contradicts that (it matches roughly the ozone layer top / most of the atmosphere's mass, not the dry-air extent). Uncertainty: Wording may mean the layer containing nearly all water vapour-free bulk air; ambiguous. Original textbook statement kept separately in the claim record."
+  }
+]

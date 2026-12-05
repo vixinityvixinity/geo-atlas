@@ -1,0 +1,96 @@
+[
+  {
+    "claim_id": "TECH-02-p0029-c01",
+    "claim_sha256": "3bbf46a8a186931df3b4f22ec96991c99c5699789a445366bcebbb151eb09ba3",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: quantity_or_unit. Finding: Asia holds roughly 60% of world population (about 4.7 billion). 'Up to' (ถึง) is loose but the figure matches the current share. Uncertainty: low Reference date: 2026-12-05. Qualification: Figure 4.19 itself labels Asia 60%; value is approximate and changes slowly."
+  },
+  {
+    "claim_id": "TECH-02-p0029-c02",
+    "claim_sha256": "d6a0a9d3700af788b774becb0ad19520e4ed930916372ed2720287a29c81f45b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The set {China, India} is still the top two, but the ranking implied by the order China then India is superseded: India has been the most populous country since 2023. Current listings put India first and China second.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+        "locator": "Table top rows: India rank 1, China rank 2",
+        "title": "List of countries and dependencies by population - Wikipedia"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: The set {China, India} is still the top two, but the ranking implied by the order China then India is superseded: India has been the most populous country since 2023. Current listings put India first and China second. Uncertainty: low Reference date: 2026-12-05. Qualification: The book lists the two without stating an order, so only the implicit order is outdated; the text is acceptable if the dated source (2014) is understood. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0031-c01",
+    "claim_sha256": "045c29f9bbb9a903ca9c3e8218a331b4441b21e0d1cf445c1af2cdf9b8a572ea",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Esri retired ArcGIS Explorer Desktop on 1 October 2017; the printed Esri download link is obsolete. Suggest a current free route (ArcGIS Online / ArcGIS Pro trial or QGIS).",
+    "scientific_sources": [
+      {
+        "url": "https://community.esri.com/t5/arcgis-explorer-desktop-blog/arcgis-explorer-desktop-retired-10-1-2017/ba-p/883791",
+        "locator": "Post title: 'ArcGIS Explorer Desktop - retired 10/1/2017'",
+        "title": "ArcGIS Explorer Desktop - retired 10/1/2017 (Esri Community)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: Esri retired ArcGIS Explorer Desktop on 1 October 2017; the printed Esri download link is obsolete. Suggest a current free route (ArcGIS Online / ArcGIS Pro trial or QGIS). Uncertainty: low Reference date: 2026-12-05. Qualification: The book predates retirement; the statement was correct when written. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0035-c01",
+    "claim_sha256": "d12d0e44228052081f52120652b25916ef4a0dac349eaab9f52812153793be7e",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "GPS declared Initial Operational Capability in December 1993 with a 24-satellite constellation, consistent with the December date. But the 24 satellites were not all launched in August 1993 (they accumulated over several launches from 1989), and the system reached Full Operational Capability only in April 1995. The August 1993 date could not be confirmed from an opened source.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+        "locator": "History: IOC Dec 1993 with 24 satellites; FOC April 1995",
+        "title": "Global Positioning System - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: GPS declared Initial Operational Capability in December 1993 with a 24-satellite constellation, consistent with the December date. But the 24 satellites were not all launched in August 1993 (they accumulated over several launches from 1989), and the system reached Full Operational Capability only in April 1995. The August 1993 date could not be confirmed from an opened source. Uncertainty: medium Reference date: 2026-12-05. Qualification: The 'launched in August 1993' wording and 'from 1989' are not confirmed by an opened source; only IOC/FOC dates are. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0035-c02",
+    "claim_sha256": "09ebbada3be697152f6b8923f2a76a269cf73b8177076484bff099e7bce8b3e7",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "IRNSS (now named NavIC) is a regional system covering India and surroundings, so it is not a global GNSS; Wikipedia lists NavIC (and QZSS) as regional systems (RNSS). BeiDou has moved from BeiDou-2 (regional, 2011-12) to global BeiDou-3 service (global service Dec 2018; constellation completed 23 June 2020). Galileo has been operational since 15 December 2016.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Satellite_navigation",
+        "locator": "Sections on BeiDou, Galileo, NavIC and regional systems (RNSS vs GNSS)",
+        "title": "Satellite navigation - Wikipedia"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: oversimplified, outdated. Finding: IRNSS (now named NavIC) is a regional system covering India and surroundings, so it is not a global GNSS; Wikipedia lists NavIC (and QZSS) as regional systems (RNSS). BeiDou has moved from BeiDou-2 (regional, 2011-12) to global BeiDou-3 service (global service Dec 2018; constellation completed 23 June 2020). Galileo has been operational since 15 December 2016. Uncertainty: low Reference date: 2026-12-05. Qualification: 'Compass' was the earlier name for BeiDou-2 (not confirmed by the opened page). Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0035-c03",
+    "claim_sha256": "795562433a6d470d059abfb502e0795fa63e59aad83601863da8c66c644d7880",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "QZSS is a regional system whose coverage is the Asia-Oceania region with a focus on Japan, not Japan only. It is also an augmentation system for GPS.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Quasi-Zenith_Satellite_System",
+        "locator": "Lead and coverage section: Asia-Oceania, focus on Japan",
+        "title": "Quasi-Zenith Satellite System - Wikipedia"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified. Finding: QZSS is a regional system whose coverage is the Asia-Oceania region with a focus on Japan, not Japan only. It is also an augmentation system for GPS. Uncertainty: low Reference date: 2026-12-05. Qualification: Wording 'เฉพาะในญี่ปุ่น' describes design focus; signals are receivable over a wider region. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "TECH-02-p0042-c01",
+    "claim_sha256": "0f41948bc056d68545ff7403f7b751b4ff5770d1b01f65401daf84a44e650472",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-05): supported; issue types: temporal. Finding: Indian 1975 is the datum used in Thailand and is defined on the Everest 1830 (1937 adjustment) ellipsoid, matching the text. The L7017/L7018 series designations were not verified from an opened source; 'ในปัจจุบัน' is a dated statement meaning the series is superseded. Uncertainty: medium Reference date: 2026-12-05. Qualification: Datum and ellipsoid confirmed; map series codes not verified."
+  }
+]

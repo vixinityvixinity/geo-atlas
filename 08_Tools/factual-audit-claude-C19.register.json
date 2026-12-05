@@ -1,0 +1,445 @@
+{
+  "title": "Claude Fact Audit register, batch C19",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C19",
+    "reader_output_sha256": "01f02ec219e80a0696e28c749024522402bcac731d081b3b865e7096df64f068",
+    "pages": [
+      "PHYS-02-p0056",
+      "PHYS-02-p0057",
+      "PHYS-02-p0058",
+      "PHYS-02-p0059",
+      "PHYS-02-p0060",
+      "PHYS-02-p0061",
+      "PHYS-02-p0062",
+      "PHYS-02-p0063",
+      "PHYS-02-p0064",
+      "PHYS-02-p0066",
+      "PHYS-02-p0067",
+      "PHYS-02-p0068",
+      "PHYS-02-p0069",
+      "PHYS-02-p0070",
+      "PHYS-02-p0071",
+      "PHYS-02-p0074",
+      "PHYS-02-p0075",
+      "PHYS-02-p0076",
+      "PHYS-02-p0077",
+      "PHYS-02-p0078"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-02-p0058-c01",
+      "subject": "Energy resources / coal",
+      "page_id": "PHYS-02-p0058",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 58,
+      "printed_page": "94",
+      "locator": "p.94, 3.2 intro, line 3 of the paragraph",
+      "scan_path": "batch/300dpi/PHYS-02-p0058/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โดยถ่านหิน เป็นทรัพยากรเชื้อเพลิงฟอสซิลที่มีโมเลกุลของอินทรีย์สารแต่ไม่มีอะตอมของไฮโดรเจน",
+      "english_gloss": "Coal is a fossil fuel with organic molecules but no hydrogen atoms.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "Coal is not hydrogen-free. Bituminous coal is about 5% hydrogen by weight on a dry ash-free basis (84.4% C, 5.4% H, 6.7% O). The correct contrast is that coal has a lower hydrogen to carbon ratio than petroleum, not zero hydrogen.",
+      "suggested_thai": "โดยถ่านหิน เป็นทรัพยากรเชื้อเพลิงฟอสซิลที่มีสารอินทรีย์เป็นองค์ประกอบ มีคาร์บอนสูงและมีไฮโดรเจนต่ำกว่าปิโตรเลียม",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "Coal (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Coal",
+          "locator": "Chemistry/composition: dry ash-free bituminous coal 84.4% carbon, 5.4% hydrogen",
+          "support": "Coal contains hydrogen (about 5% by weight)."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0058-c02",
+      "subject": "Mineral resources",
+      "page_id": "PHYS-02-p0058",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 58,
+      "printed_page": "94",
+      "locator": "p.94, paragraph on Fig 2.18, last lines",
+      "scan_path": "batch/300dpi/PHYS-02-p0058/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "แร่ทองแดงที่ได้จากการรีไซเคิลจะเข้ามาแทนที่แร่จากเหมืองแร่ได้ใน พ.ศ. 2542",
+      "english_gloss": "Recycled copper will replace mined ore by B.E. 2542 (1999 CE).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_text_contradiction",
+        "era_error"
+      ],
+      "ocr_note": "",
+      "finding": "B.E. 2542 is 1999 CE, before the chart even starts (Fig 2.18 axis 2012-2077, CE) and in the past relative to a text about the next 70 years. The copper panel shows the mined-supply share line falling through the recycling-rate line at roughly 2037-2042 CE and below 50% about 2050 CE, so the intended year is likely a 2040s-2050s CE value, but the figure is read by eye only.",
+      "suggested_thai": "",
+      "uncertainty": "The original data source (thebusinessofmining.com, 2012) could not be opened (host not found), so no evidence is cited; the exact intended year is not confirmed.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0061-c01",
+      "subject": "Energy economics",
+      "page_id": "PHYS-02-p0061",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 61,
+      "printed_page": "97",
+      "locator": "p.97, Knowledge box, item 3",
+      "scan_path": "batch/300dpi/PHYS-02-p0061/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ทวีปเอเชีย ตลาด SIMEX (Singapore International Monetary Exchange) ที่ประเทศสิงคโปร์",
+      "english_gloss": "Asia's oil trading centre is SIMEX in Singapore.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "",
+      "finding": "SIMEX was absorbed into Singapore Exchange (SGX) on 1 December 1999 and no longer exists as a separate exchange; derivatives trade on SGX.",
+      "suggested_thai": "ทวีปเอเชีย ตลาดตราสารอนุพันธ์ของ SGX (Singapore Exchange; เดิมคือ SIMEX) ที่ประเทศสิงคโปร์",
+      "uncertainty": "Low on the merger; the book's other two hubs (NYMEX, ICE) were not checked.",
+      "evidence": [
+        {
+          "title": "Singapore Exchange (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Singapore_Exchange",
+          "locator": "History: SGX formed 1 Dec 1999, SIMEX assets transferred to SGX",
+          "support": "SIMEX ceased as a separate entity in 1999."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0063-c01",
+      "subject": "Energy resources",
+      "page_id": "PHYS-02-p0063",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 63,
+      "printed_page": "99",
+      "locator": "p.99, last paragraph",
+      "scan_path": "batch/300dpi/PHYS-02-p0063/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประมาณร้อยละ 45 ของก๊าซธรรมชาติในโลกเป็นก๊าซธรรมชาติจากแหล่งผลิตก๊าซนอกรูปแบบซึ่งจะมีมากขึ้นร้อยละ 35 จากเดิมร้อยละ 14 ต่อวันของการผลิตก๊าซธรรมชาติทั้งหมด",
+      "english_gloss": "About 45% of world gas is unconventional, rising to 35% from 14% of total daily gas production.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "The sentence mixes a resource share (45%) with production shares (14% to 35%); the 'per day' wording and the 45% vs 35% relation are unclear.",
+      "suggested_thai": "",
+      "uncertainty": "No source opened; IEA figures not checked.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0066-c01",
+      "subject": "Geology / geothermal",
+      "page_id": "PHYS-02-p0066",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 66,
+      "printed_page": "102",
+      "locator": "p.102, item ค geothermal, lines 3-4",
+      "scan_path": "batch/300dpi/PHYS-02-p0066/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในขณะที่ตรงจุดศูนย์กลางของโลกอุณหภูมิอาจจะสูงถึง 3,500°-4,500°C",
+      "english_gloss": "At Earth's centre the temperature may reach 3,500-4,500 C.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "The surface of the inner core is estimated at about 5,700 K (about 5,430 C), and the centre is at least that hot, so 3,500-4,500 C is too low. Commonly cited value is about 5,000-6,000 C.",
+      "suggested_thai": "ในขณะที่ตรงจุดศูนย์กลางของโลกอุณหภูมิอาจจะสูงถึงประมาณ 5,000°-6,000°C",
+      "uncertainty": "Estimates are model-based and vary (5,400-6,200 K at the inner-core boundary); the 25-30 km crust-base figure in the same sentence was not checked.",
+      "evidence": [
+        {
+          "title": "Earth's inner core (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Earth%27s_inner_core",
+          "locator": "Lead and Temperature sections: about 5,700 K (5,430 C) at inner-core surface",
+          "support": "Inner-core surface about 5,430 C, above the book's centre figure."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0066-c02",
+      "subject": "Renewable energy",
+      "page_id": "PHYS-02-p0066",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 66,
+      "printed_page": "102",
+      "locator": "p.102, paragraph after Fig 2.24, lines 7-8",
+      "scan_path": "batch/300dpi/PHYS-02-p0066/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ส่วนพลังงานแสงอาทิตย์และพลังงานแสงอาทิตย์ความร้อนสูงอันดับหนึ่งเป็นของประเทศเยอรมนี และประเทศสเปน ตามลำดับ",
+      "english_gloss": "Solar PV and CSP first places belong to Germany and Spain respectively.",
+      "verdict": "qualify",
+      "issue_types": [
+        "figure_text_contradiction",
+        "outdated"
+      ],
+      "ocr_note": "",
+      "finding": "The book says this agrees with Fig 2.26 (2015), but that map ranks China first and Germany second for PV; Spain is first for CSP. Germany led PV only until about 2015, when China overtook it.",
+      "suggested_thai": "ส่วนพลังงานแสงอาทิตย์ (PV) อันดับหนึ่งเป็นของประเทศจีน รองลงมาคือเยอรมนี และพลังงานแสงอาทิตย์ความร้อนสูง (CSP) อันดับหนึ่งเป็นของประเทศสเปน",
+      "uncertainty": "Wikipedia gives the 2015 overtaking but no capacity figures; ranking read from the legible Fig 2.26 legend.",
+      "evidence": [
+        {
+          "title": "Solar power by country (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Solar_power_by_country",
+          "locator": "Lead: China overtook Germany in 2015",
+          "support": "China has been #1 in solar since 2015, so the figure year 2015 puts China first."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0066-c03",
+      "subject": "Renewable energy",
+      "page_id": "PHYS-02-p0066",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 66,
+      "printed_page": "102",
+      "locator": "p.102, paragraph after Fig 2.24, lines 2-4",
+      "scan_path": "batch/300dpi/PHYS-02-p0066/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "รองลงมา คือ พลังงานแสงอาทิตย์และพลังงานความร้อนใต้พิภพที่มีค่าใกล้เคียงกัน",
+      "english_gloss": "After wind, solar and geothermal come next with similar values.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "figure_text_contradiction"
+      ],
+      "ocr_note": "OCR line merged; printed text read from crop.",
+      "finding": "In Fig 2.25 (world, 2014, excluding hydro) wind is about 370 GW, solar PV about 180 GW, bio-power about 95 GW and geothermal only about 13 GW, so solar and geothermal are not similar; the sentence may have intended bio-power. Reading is by eye from the stacked bar.",
+      "suggested_thai": "",
+      "uncertainty": "REN21 GSR 2015 was not opened, so the values are not source-confirmed.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-02-p0070-c01",
+      "subject": "Energy economics",
+      "page_id": "PHYS-02-p0070",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 70,
+      "printed_page": "106",
+      "locator": "p.106, section ค. economics, lines 5-7",
+      "scan_path": "batch/300dpi/PHYS-02-p0070/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 2.28 แสดงว่าราคาเริ่มต้นของพลังงานจากทรัพยากรหมุนเวียนของสหรัฐ ส่วนใหญ่เริ่มที่ 100 ดอลลาร์สหรัฐขึ้นไป",
+      "english_gloss": "Fig 2.28 shows renewable energy prices in the US mostly start at USD 100 or more.",
+      "verdict": "correct",
+      "issue_types": [
+        "figure_text_contradiction",
+        "unit_error"
+      ],
+      "ocr_note": "",
+      "finding": "Fig 2.28 is IRENA's global levelised cost of electricity in 2016 USD per kWh, with bars between about 0.00 and 0.40 USD/kWh, not USD 100 and not US-only. IRENA gives 2016 global weighted averages of USD 0.07/kWh onshore wind, 0.11 solar PV, 0.064 geothermal and 0.066 bioenergy, with fossil range USD 0.045-0.14/kWh.",
+      "suggested_thai": "ภาพที่ 2.28 แสดงว่าต้นทุนการผลิตไฟฟ้าจากพลังงานหมุนเวียนทั่วโลกในปี ค.ศ. 2016 ส่วนใหญ่อยู่ที่ประมาณ 0.05-0.15 ดอลลาร์สหรัฐต่อกิโลวัตต์ชั่วโมง และบางชนิดเริ่มแข่งขันกับเชื้อเพลิงฟอสซิลได้",
+      "uncertainty": "The 50-100 USD sentence that follows is the same misreading and was not separately counted.",
+      "evidence": [
+        {
+          "title": "IRENA, Renewable Power: Sharply Falling Generation Costs (2017)",
+          "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Nov/IRENA_Sharply_falling_costs_2017.pdf",
+          "locator": "Figure 1, axis '2016 USD/kWh' (global levelised cost of electricity by technology)",
+          "support": "Figure source reports LCOE in USD/kWh with these 2016 values."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0070-c02",
+      "subject": "Energy economics",
+      "page_id": "PHYS-02-p0070",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 70,
+      "printed_page": "106",
+      "locator": "p.106, Fig 2.28 caption",
+      "scan_path": "batch/300dpi/PHYS-02-p0070/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภาพที่ 2.28 ต้นทุนการผลิตเชื้อเพลิงจากพลังงานหมุนเวียนชนิดต่างๆ (ดอลลาร์สหรัฐอเมริกาต่อมิลลิแอมป์)",
+      "english_gloss": "Fig 2.28 production cost of fuel from renewable energy types (USD per milliamp).",
+      "verdict": "correct",
+      "issue_types": [
+        "figure_text_contradiction",
+        "unit_error"
+      ],
+      "ocr_note": "",
+      "finding": "The figure's own title is levelised cost of electricity, 2016 USD per kWh; it is electricity, not fuel, and the unit is per kilowatt-hour, not per milliamp (a current unit).",
+      "suggested_thai": "ภาพที่ 2.28 ต้นทุนการผลิตไฟฟ้าจากพลังงานหมุนเวียนชนิดต่างๆ (ดอลลาร์สหรัฐอเมริกา ค.ศ. 2016 ต่อกิโลวัตต์ชั่วโมง)",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "IRENA, Renewable Power: Sharply Falling Generation Costs (2017)",
+          "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2017/Nov/IRENA_Sharply_falling_costs_2017.pdf",
+          "locator": "Figure 1, axis '2016 USD/kWh' (global levelised cost of electricity by technology)",
+          "support": "Original figure is in USD/kWh."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0074-c01",
+      "subject": "Hydrology",
+      "page_id": "PHYS-02-p0074",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 74,
+      "printed_page": "110",
+      "locator": "p.110, answer 4",
+      "scan_path": "batch/300dpi/PHYS-02-p0074/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "โลกมีน้ำจืดอยู่ร้อยละ 0.05 ของมวลโลก (¼ × 0.2 = 0.05)",
+      "english_gloss": "Earth has freshwater equal to 0.05% of Earth's mass (1/4 x 0.2 = 0.05).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "factual_error",
+        "quantity"
+      ],
+      "ocr_note": "",
+      "finding": "Total water is about 1.4e21 kg and only about 2.5% of it is fresh (about 3.5e19 kg); Earth's mass is 5.97e24 kg, so freshwater is about 0.0006% of Earth's mass, roughly 80 times less than 0.05%. The factor of 1/4 for freshwater is also not supported (2.5%).",
+      "suggested_thai": "",
+      "uncertainty": "The question stem (p.73) is outside this batch, so the intended premise (for example another quantity) is unknown; figure is a computed estimate from two sources.",
+      "evidence": [
+        {
+          "title": "Water distribution on Earth (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Water_distribution_on_Earth",
+          "locator": "Total water 1.386 billion km3; 2.5% freshwater; about 1 trillion tonnes per 1,000 km3",
+          "support": "Freshwater is about 2.5% of Earth's water."
+        },
+        {
+          "title": "Earth (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "locator": "Infobox/Composition: mass about 5.97e24 kg",
+          "support": "Denominator for the mass fraction."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0074-c02",
+      "subject": "Biogeography / forests",
+      "page_id": "PHYS-02-p0074",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 74,
+      "printed_page": "110",
+      "locator": "p.110, answer 9",
+      "scan_path": "batch/300dpi/PHYS-02-p0074/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มากกว่าร้อยละ 50 ของโลกเป็นป่าในเขตอบอุ่น ซึ่งป่าส่วนใหญ่ในเขตนี้เป็นป่าสน",
+      "english_gloss": "More than 50% of the world's forest is temperate, mostly coniferous.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "",
+      "finding": "By FAO FRA 2020, the tropical domain holds 45% of world forest, boreal 27%, temperate 16%, subtropical 11%. Temperate forest is not over 50%; the coniferous-dominated zone is mainly boreal (27%).",
+      "suggested_thai": "ป่าสน ป่าไทกา (ป่าเขตหนาว/โบเรียล) คิดเป็นประมาณร้อยละ 27 ของป่าทั่วโลก ส่วนป่าเขตอบอุ่นคิดเป็นประมาณร้อยละ 16",
+      "uncertainty": "Question stem (p.73) not seen; the answer may refer to a different quantity.",
+      "evidence": [
+        {
+          "title": "FAO Global Forest Resources Assessment 2020 (interactive)",
+          "url": "https://www.fao.org/interactive/forest-resources-assessment/2020/en",
+          "locator": "Forest area by climatic domain figure",
+          "support": "Tropical 45%, boreal 27%, temperate 16%, subtropical 11%."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0074-c03",
+      "subject": "Geology",
+      "page_id": "PHYS-02-p0074",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 74,
+      "printed_page": "110",
+      "locator": "p.110, answer 12",
+      "scan_path": "batch/300dpi/PHYS-02-p0074/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ธาตุอลูมิเนียมและซิลิเกตพบมากในชั้นเปลือกโลก ธาตุเหล็กพบมากในเนื้อโลก",
+      "english_gloss": "Aluminium and silicate are abundant in the crust; iron is abundant in the mantle.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Iron is the most abundant element in Earth by mass (32.1%), but it is concentrated in the core (about 88.8% iron), not the mantle. Silicon is also not itself a 'silicate' mineral in the crust sense. The conclusion that copper is the scarce one is unaffected.",
+      "suggested_thai": "ธาตุเหล็กพบมากในแก่นโลก",
+      "uncertainty": "The book may use 'เนื้อโลก' loosely for the whole interior below the crust.",
+      "evidence": [
+        {
+          "title": "Earth (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Earth",
+          "locator": "Composition: iron 32.1% of Earth's mass; core about 88.8% iron",
+          "support": "Iron concentrated in the core."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0077-c01",
+      "subject": "Atmosphere",
+      "page_id": "PHYS-02-p0077",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 77,
+      "printed_page": "113",
+      "locator": "p.113, Fig 3.1 label",
+      "scan_path": "batch/300dpi/PHYS-02-p0077/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "Carbon dioxide 0.035%",
+      "english_gloss": "Fig 3.1: carbon dioxide makes up 0.035% of air.",
+      "verdict": "update",
+      "issue_types": [
+        "outdated"
+      ],
+      "ocr_note": "Label printed as 'Carbon dioxide 0.035%' across line breaks in the figure.",
+      "finding": "0.035% (350 ppm) matches roughly the late 1980s. NOAA's Mauna Loa monthly mean was 426.69 ppm (about 0.043%) in October 2026.",
+      "suggested_thai": "Carbon dioxide ประมาณ 0.043% (ประมาณ 427 ppm ใน ค.ศ. 2026)",
+      "uncertainty": "Mauna Loa is a single-site record, close to the global mean (about 1-3 ppm higher).",
+      "evidence": [
+        {
+          "title": "NOAA GML, Trends in atmospheric carbon dioxide",
+          "url": "https://gml.noaa.gov/ccgg/trends/",
+          "locator": "Mauna Loa monthly mean, October 2026: 426.69 ppm",
+          "support": "Present concentration is about 427 ppm."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-02-p0077-c02",
+      "subject": "Atmosphere",
+      "page_id": "PHYS-02-p0077",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 2(1).pdf",
+      "pdf_page": 77,
+      "printed_page": "113",
+      "locator": "p.113, section 1.1.1, lines 4-5",
+      "scan_path": "batch/300dpi/PHYS-02-p0077/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีความสูงจากผิวโลกไม่เกิน 25 กิโลเมตร (16 ไมล์)",
+      "english_gloss": "Dry air extends from the surface to no more than 25 km (16 miles).",
+      "verdict": "qualify",
+      "issue_types": [
+        "inconsistency",
+        "oversimplified"
+      ],
+      "ocr_note": "",
+      "finding": "Dry-air composition is uniform up to the turbopause at about 100 km, and the book itself puts the homosphere at 90 km on the next page. A 25 km limit contradicts that (it matches roughly the ozone layer top / most of the atmosphere's mass, not the dry-air extent).",
+      "suggested_thai": "มีองค์ประกอบสม่ำเสมอจากผิวโลกขึ้นไปจนถึงประมาณ 90-100 กิโลเมตร",
+      "uncertainty": "Wording may mean the layer containing nearly all water vapour-free bulk air; ambiguous.",
+      "evidence": [
+        {
+          "title": "Atmosphere of Earth (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+          "locator": "Composition: uniform up to turbopause at about 100 km",
+          "support": "Homosphere extends to about 100 km."
+        }
+      ]
+    }
+  ]
+}

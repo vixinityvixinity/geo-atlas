@@ -1,0 +1,128 @@
+{
+  "title": "Claude Fact Audit register, batch C30",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C30",
+    "reader_output_sha256": "d8ca5d10c0a132677f81f77e51a69e69cd7e11ceaf6086e4fbec800eda3ef62e",
+    "pages": [
+      "TECH-02-p0001",
+      "TECH-02-p0002",
+      "TECH-02-p0003",
+      "TECH-02-p0005",
+      "TECH-02-p0006",
+      "TECH-02-p0007",
+      "TECH-02-p0008",
+      "TECH-02-p0009",
+      "TECH-02-p0010",
+      "TECH-02-p0014",
+      "TECH-02-p0015",
+      "TECH-02-p0016",
+      "TECH-02-p0019",
+      "TECH-02-p0020",
+      "TECH-02-p0021",
+      "TECH-02-p0022",
+      "TECH-02-p0023",
+      "TECH-02-p0024",
+      "TECH-02-p0026",
+      "TECH-02-p0027"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "TECH-02-p0021-c01",
+      "subject": "Cartography / coordinate systems",
+      "page_id": "TECH-02-p0021",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 21,
+      "printed_page": "113",
+      "locator": "Tip box, section 4 coordinate system, lines 32-33",
+      "scan_path": "batch/300dpi/TECH-02-p0021/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ประเทศไทยอยู่ในโซน 47 และ 48 ของระบบพิกัด UTM ถ้าจะวิเคราะห์พื้นที่น้ำท่วมในภาคกลาง ทุกชั้นข้อมูลต้องเลือกโซน 47",
+      "english_gloss": "Thailand lies in UTM zones 47 and 48; for central-region flood analysis all layers must use zone 47.",
+      "verdict": "supported",
+      "issue_types": [],
+      "ocr_note": "OCR reads UTM as บTM",
+      "finding": "UTM zone 47 spans 96E-102E and zone 48 spans 102E-108E; Thailand (about 97.3E-105.6E) is covered by both, and the central region falls in zone 47. EPSG lists Thailand under zone 47N.",
+      "suggested_thai": "",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "EPSG 32647 WGS 84 / UTM zone 47N area of use",
+          "url": "https://epsg.io/32647",
+          "locator": "Area of use: 96E-102E; countries include Thailand",
+          "support": "Zone 47 covers Thailand's western/central part"
+        },
+        {
+          "title": "Universal Transverse Mercator coordinate system (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system",
+          "locator": "6-degree zones numbered eastward from 180W",
+          "support": "Zones are 6 degrees wide; 47 = 96-102E, 48 = 102-108E"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0023-c01",
+      "subject": "GIS",
+      "page_id": "TECH-02-p0023",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 23,
+      "printed_page": "115",
+      "locator": "Section 5.8 union definition",
+      "scan_path": "batch/300dpi/TECH-02-p0023/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "การรวมข้อมูล (union) คือ การรวมข้อมูลระหว่าง 2 ชั้นข้อมูลขึ้นไปเข้าด้วยกัน ซึ่งทั้งสองชั้นข้อมูลจะต้องมีพื้นที่ซ้อนทับกัน",
+      "english_gloss": "Union combines two or more layers, which must have overlapping areas.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplified"
+      ],
+      "ocr_note": "Passage from OCR lead; the first line of the sentence was partly cut at the crop top, OCR spelling 'ซึ่งทั้งสอง...' taken from Paddle line",
+      "finding": "A union does not require the inputs to overlap; non-overlapping parts are kept in the output with empty attributes from the other layer. Overlap is only needed for attributes of both layers to be combined in the same feature.",
+      "suggested_thai": "การรวมข้อมูล (union) คือ การรวมข้อมูลระหว่าง 2 ชั้นข้อมูลขึ้นไปเข้าด้วยกัน โดยส่วนที่ซ้อนทับกันจะได้ข้อมูลของทั้งสองชั้น และส่วนที่ไม่ซ้อนทับจะยังคงอยู่ในผลลัพธ์",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Union (Analysis) - ArcGIS Pro",
+          "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/analysis/union.html",
+          "locator": "Usage/summary: all features and attributes are written to output; non-overlapping parts get FID -1",
+          "support": "Union does not require overlap"
+        }
+      ]
+    },
+    {
+      "claim_id": "TECH-02-p0024-c01",
+      "subject": "GIS",
+      "page_id": "TECH-02-p0024",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+      "pdf_page": 24,
+      "printed_page": "116",
+      "locator": "Knowledge box (เกร็ดความรู้), first bullet",
+      "scan_path": "batch/300dpi/TECH-02-p0024/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลมากกว่า 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, buffer, merge",
+      "english_gloss": "Some tools can analyse two or more layers, such as clip, erase, union, intersect, buffer, merge.",
+      "verdict": "correct",
+      "issue_types": [
+        "error"
+      ],
+      "ocr_note": "",
+      "finding": "Buffer takes a single input layer (point, line or polygon features) and so cannot be listed with the multi-layer tools; the same page itself buffers one layer. (Merge also combines same-theme layers; wording 'more than 2' also should be 'two or more'.)",
+      "suggested_thai": "บางเครื่องมือสามารถวิเคราะห์ข้อมูลตั้งแต่ 2 ชั้นข้อมูลขึ้นไป เช่น clip, erase, union, intersect, merge ส่วน buffer วิเคราะห์ได้ทีละ 1 ชั้นข้อมูล",
+      "uncertainty": "low",
+      "evidence": [
+        {
+          "title": "Buffer (Analysis) - ArcGIS Pro",
+          "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/analysis/buffer.html",
+          "locator": "Input Features parameter",
+          "support": "Buffer takes one input feature layer"
+        }
+      ]
+    }
+  ]
+}

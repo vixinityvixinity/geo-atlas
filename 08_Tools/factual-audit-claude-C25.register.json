@@ -1,0 +1,186 @@
+{
+  "title": "Claude Fact Audit register, batch C25",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C25",
+    "reader_output_sha256": "3f76c9f4b7b3a9f3998cc7806a2fc8a2191b43479fe0ad795fad863190e5f6d7",
+    "pages": [
+      "PHYS-03-p0103",
+      "PHYS-03-p0104",
+      "PHYS-03-p0105",
+      "PHYS-03-p0109",
+      "PHYS-03-p0110",
+      "PHYS-03-p0111",
+      "PHYS-03-p0112",
+      "PHYS-03-p0113"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-03-p0103-c01",
+      "subject": "Geology (seismology)",
+      "page_id": "PHYS-03-p0103",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 103,
+      "printed_page": "237",
+      "locator": "lines 11-27 (magnitude vs Mercalli table)",
+      "scan_path": "batch/300dpi/PHYS-03-p0103/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "Magnitude มาตราเมร์กัลลี ต่ำกว่า 2.0 I 2.0 - 2.9 II - III 3.0 - 3.9 III - IV 4.0 - 4.9 IV - V 5.0 - 5.9 V - VI 6.0 - 6.9 VI - VII 7.0 - 7.9 VII หรือมากกว่า 8.0 และมากกว่า VIII หรือมากกว่า",
+      "english_gloss": "Table: M<2.0 = I; 2.0-2.9 = II-III; 3.0-3.9 = III-IV; 4.0-4.9 = IV-V; 5.0-5.9 = V-VI; 6.0-6.9 = VI-VII; 7.0-7.9 = VII or more; 8.0+ = VIII or more.",
+      "verdict": "qualify",
+      "issue_types": [
+        "oversimplified",
+        "ambiguous"
+      ],
+      "ocr_note": "Roman numerals clean on scan; Paddle OCR garbled them (e.g. VIl).",
+      "finding": "Magnitude and intensity are different quantities, so no fixed conversion exists. The USGS rough guide (as reproduced on Wikipedia) gives typical maximum MMI of III-V for M3.0-3.9, IV-VI for M4.0-4.9, VI-VII for M5.0-5.9, VII-IX for M6.0-6.9 and VIII or higher for M7+. The book's table is shifted about one to two grades lower at M3-4 and M6-7, and implies VII or more (not VIII or higher) for M7-7.9.",
+      "suggested_thai": "ตารางนี้เป็นเพียงค่าประมาณคร่าวๆ ของความรุนแรงสูงสุดที่พบโดยทั่วไป เพราะความรุนแรงขึ้นกับระยะทางจากศูนย์กลาง ความลึก และสภาพชั้นดิน",
+      "uncertainty": "The Thai table may follow a national (Thai Meteorological Department) rule of thumb; the Wikipedia copy of the USGS table was used, not the original USGS page, which would not open.",
+      "evidence": [
+        {
+          "title": "Modified Mercalli intensity scale - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Modified_Mercalli_intensity_scale",
+          "locator": "Section 'Correlation with magnitude' (table attributed to the USGS Magnitude/Intensity Comparison; described as a rough guide)",
+          "support": "Typical maximum MMI by magnitude: 3.0-3.9 III-V, 4.0-4.9 IV-VI, 5.0-5.9 VI-VII, 6.0-6.9 VII-IX, 7.0+ VIII or higher; not a direct conversion."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0104-c01",
+      "subject": "Geology (seismology)",
+      "page_id": "PHYS-03-p0104",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 104,
+      "printed_page": "238",
+      "locator": "lines 30-35",
+      "scan_path": "batch/300dpi/PHYS-03-p0104/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ความแตกต่างระหว่างขนาดแผ่นดินไหวและความรุนแรงแผ่นดินไหว คือขนาดแผ่นดินไหว ไม่มีค่าสูงสุดหรือต่ำสุด อาจเทียบได้กับอุณหภูมิ ขนาดแผ่นดินไหวแต่ละครั้งมีขนาดเดียว ซึ่งหาได้โดยการคำนวณจากสูตรทางคณิตศาสตร์ที่ใช้ความสูงของคลื่นแผ่นดินไหวที่ตรวจได้จากเครื่องมือตรวจแผ่นดินไหว มีค่าตั้งแต่ 0 ถึง 9 ตามมาตราริกเตอร์",
+      "english_gloss": "Magnitude has no maximum or minimum, one value per earthquake, calculated from seismic wave amplitude, and ranges from 0 to 9 on the Richter scale.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous",
+        "internal_inconsistency"
+      ],
+      "ocr_note": "Passage spans OCR lines 30-34 (lines 31 and 33 are stray fragments); text read from scan.",
+      "finding": "The passage says magnitude has no maximum or minimum, then says it runs from 0 to 9. In practice the scale is open-ended: negative magnitudes occur for very small events, the largest instrumentally recorded event (Chile 1960) is Mw 9.5, and the original Richter (ML) scale saturates, so large events are now reported in moment magnitude (Mw), which the press often still calls 'Richter'. '0 to 9' is only the usual practical range.",
+      "suggested_thai": "ขนาดแผ่นดินไหวไม่มีค่าสูงสุดหรือต่ำสุดตามทฤษฎี โดยทั่วไปที่ตรวจพบมีตั้งแต่ใกล้ 0 หรือติดลบเล็กน้อยจนถึงประมาณ 9 (แผ่นดินไหวชิลี พ.ศ. 2503 ขนาด 9.5 Mw) และแผ่นดินไหวขนาดใหญ่ปัจจุบันรายงานเป็นขนาดโมเมนต์ (Mw)",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "Richter scale - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Richter_scale",
+          "locator": "Lead and footnote on negative magnitudes; discussion of saturation and moment magnitude",
+          "support": "Negative magnitudes exist (down to about -0.7 felt); ML saturates near 7-8 and most agencies now use Mw, which is often reported in the press as Richter."
+        }
+      ],
+      "reused_from": "PHYS-03-p0101-c03"
+    },
+    {
+      "claim_id": "PHYS-03-p0109-c01",
+      "subject": "Geomorphology (mass movement)",
+      "page_id": "PHYS-03-p0109",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 109,
+      "printed_page": "243",
+      "locator": "line 28",
+      "scan_path": "batch/300dpi/PHYS-03-p0109/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มีน้ำเข้ามาเกี่ยวข้องเสมอ",
+      "english_gloss": "Slide: this type of landslide always involves water.",
+      "verdict": "qualify",
+      "issue_types": [
+        "absolute",
+        "oversimplified"
+      ],
+      "ocr_note": "Paddle OCR rendered (slide) as (รid); read from scan.",
+      "finding": "Slides are defined by movement along a rupture surface and need no water. Water (pore pressure) is a very common trigger, but earthquake shaking alone can cause slope failure, so 'always' is too strong. The same passage also calls rotational slides slow; the classification gives a range from extremely slow to extremely rapid.",
+      "suggested_thai": "ค. การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มักมีน้ำเข้ามาเกี่ยวข้อง",
+      "uncertainty": "Low; source is a general encyclopedia summary of Varnes/Cruden classification.",
+      "evidence": [
+        {
+          "title": "Landslide classification - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Landslide_classification",
+          "locator": "Slides section; triggers (earthquake shaking can be sufficient to induce failure)",
+          "support": "Slide is defined by surface of rupture, with no water condition; seismic shaking alone can trigger failure; rotational and translational slides range extremely slow to extremely rapid."
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0109-c02",
+      "subject": "Hydrology / hazards",
+      "page_id": "PHYS-03-p0109",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 109,
+      "printed_page": "243",
+      "locator": "line 16-17",
+      "scan_path": "batch/300dpi/PHYS-03-p0109/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีฝนตกหนักต่อเนื่องกันเป็นระยะเวลานาน (มากกว่า 100 มิลลิเมตรต่อวัน) และภัยธรรมชาติอื่นๆ เช่น พายุ แผ่นดินไหว และไฟป่า",
+      "english_gloss": "Prolonged heavy rain (more than 100 mm per day) and other hazards (storms, earthquakes, forest fires) are factors causing landslides.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "quantity"
+      ],
+      "ocr_note": "Printed 'ดินถล่ม' heading reads 'ดินถลุ่ม' in OCR; passage read from scan.",
+      "finding": "The 100 mm/day figure is presented as a threshold. Landslide rainfall thresholds are site-specific (intensity-duration and antecedent rainfall), and I could not open a Thai agency source (Thai Meteorological Department or DMR) giving the 100 mm/day criterion or the TMD heavy/very heavy rain classes, so the figure is neither confirmed nor refuted.",
+      "suggested_thai": "",
+      "uncertainty": "TMD page returned error and the PDF was not readable; no opened source supports or contradicts the figure.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-03-p0110-c01",
+      "subject": "Hydrology / hazards",
+      "page_id": "PHYS-03-p0110",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 110,
+      "printed_page": "244",
+      "locator": "line 4",
+      "scan_path": "batch/300dpi/PHYS-03-p0110/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "มีฝนตกหนักถึงหนักมาก (มากกว่า 100 มิลลิเมตรต่อวัน)",
+      "english_gloss": "Warning sign: heavy to very heavy rain (more than 100 mm per day).",
+      "verdict": "unresolved",
+      "issue_types": [
+        "quantity",
+        "ambiguous"
+      ],
+      "ocr_note": "",
+      "finding": "Same 100 mm/day figure as PHYS-03-p0109-c02. Here it is labelled 'heavy to very heavy', but I could not open the Thai Meteorological Department rain-class definitions to check that labelling (I recall heavy rain as roughly 35-90 mm/day and very heavy above 90 mm/day, which would make the label and the number not match, but this is unverified).",
+      "suggested_thai": "",
+      "uncertainty": "Could not open an official TMD definition.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-03-p0111-c01",
+      "subject": "Political geography (Thai administration)",
+      "page_id": "PHYS-03-p0111",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 111,
+      "printed_page": "245",
+      "locator": "lines 67-68",
+      "scan_path": "batch/300dpi/PHYS-03-p0111/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "4.2.13 การรับบริจาค สำหรับองค์กรปกครองส่วนท้องถิ่นจัดอยู่ในขอบเขตของส่วนภูมิภาคทำให้การรับบริจาคจึงเป็นภารกิจของจังหวัดในการรับบริจาคสิ่งของสาธารณะและส่งมอบให้แก่องค์กรปกครองส่วนท้องถิ่นต่อไป",
+      "english_gloss": "For local administrative organisations, which are placed within the regional administration, receiving donations is a provincial task, passing public donations on to the local organisations.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "ambiguous"
+      ],
+      "ocr_note": "Spacing around 'ส่วนภูมิภาคทำให้การ' joined as printed across a line break.",
+      "finding": "Thai public administration is normally divided into central, provincial/regional (ส่วนภูมิภาค) and local (ส่วนท้องถิ่น), so saying local organisations are 'within the regional administration' reads as a mislabel, likely a paraphrase of the national plan meaning that a local organisation's area lies within a province. The opened Wikipedia page lists local bodies under a separate heading from provincial administration but does not describe the relationship, and I could not open the national plan text, so I cannot confirm.",
+      "suggested_thai": "",
+      "uncertainty": "Source plan text not opened; could be a faithful paraphrase of the plan.",
+      "evidence": []
+    }
+  ]
+}

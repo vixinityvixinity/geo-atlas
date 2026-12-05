@@ -1,0 +1,685 @@
+[
+  {
+    "id": "TECH-02-p0029-c01",
+    "page_id": "TECH-02-p0029",
+    "source_id": "TEC-V02",
+    "pdf_page": 29,
+    "printed_page": "121",
+    "locator": "p0029 body, Fig. 4.19 discussion, OCR line 36",
+    "quote": "ทวีปเอเชีย มีจำนวนประชากรมากที่สุดถึงร้อยละ 60 ของประชากรโลก",
+    "statement": "Asia has the largest population, up to 60% of the world's population.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "ac20fd745ecd236ee0023cc6abac132135623d1437342a06cadaf54e9b903146",
+      "record": {
+        "claim_id": "TECH-02-p0029-c01",
+        "subject": "Human geography / population",
+        "page_id": "TECH-02-p0029",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 29,
+        "printed_page": "121",
+        "locator": "p0029 body, Fig. 4.19 discussion, OCR line 36",
+        "scan_path": "batch/300dpi/TECH-02-p0029/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ทวีปเอเชีย มีจำนวนประชากรมากที่สุดถึงร้อยละ 60 ของประชากรโลก",
+        "english_gloss": "Asia has the largest population, up to 60% of the world's population.",
+        "verdict": "supported",
+        "issue_types": [
+          "quantity_or_unit"
+        ],
+        "ocr_note": "OCR line splits the sentence across lines 36-37; scan shows 'ทวีปเอเชีย มีจำนวนประชากรมากที่สุดถึงร้อยละ 60 ของประชากรโลก'.",
+        "finding": "Asia holds roughly 60% of world population (about 4.7 billion). 'Up to' (ถึง) is loose but the figure matches the current share.",
+        "suggested_thai": "",
+        "uncertainty": "low",
+        "evidence": [
+          {
+            "title": "Asia - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Asia",
+            "locator": "Lead: home to about 4.7 billion people, roughly 60% of world population",
+            "support": "Share is about 60%."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Regional share of world population."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9bdf466b488fd3c15342ab161a000afeeb718ce0315745777bd43cb770564876",
+        "record": {
+          "claim_id": "TECH-02-p0029-c01",
+          "page_id": "TECH-02-p0029",
+          "source_id": "TEC-V02",
+          "pdf_page": 29,
+          "printed_page": "121",
+          "locator": "p0029 body, Fig. 4.19 discussion, OCR line 36",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0029/scan.png",
+          "previous_staged_quote": "ทวีปเอเชีย มีจำนวนประชากรมากที่สุดถึงร้อยละ 60 ของประชากรโลก",
+          "scan_excerpt": "ทวีปเอเชีย มีจำนวนประชากรมากที่สุดถึงร้อยละ 60 ของประชากรโลก",
+          "quote_update_required": false,
+          "original_thai": "ทวีปเอเชีย มีจำนวนประชากรมากที่สุดถึงร้อยละ 60 ของประชากรโลก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.895 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "Figure 4.19 itself labels Asia 60%; value is approximate and changes slowly.",
+          "evidence": [
+            {
+              "title": "Asia - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Asia",
+              "locator": "Lead: home to about 4.7 billion people, roughly 60% of world population",
+              "support": "Share is about 60%."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Regional share of world population.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0029-c02",
+    "page_id": "TECH-02-p0029",
+    "source_id": "TEC-V02",
+    "pdf_page": 29,
+    "printed_page": "121",
+    "locator": "p0029 body, Fig. 4.19 discussion, OCR line 36",
+    "quote": "โดยประเทศที่มีประชากรสูงสุดคือ จีน และอินเดีย",
+    "statement": "The countries with the highest populations are China and India.",
+    "subject": {
+      "id": "G000039",
+      "label": "Population"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "24ead983cecb961c92948213cc8adc8d45f9f48666004d150ab9b674196732d5",
+      "record": {
+        "claim_id": "TECH-02-p0029-c02",
+        "subject": "Human geography / population",
+        "page_id": "TECH-02-p0029",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 29,
+        "printed_page": "121",
+        "locator": "p0029 body, Fig. 4.19 discussion, OCR line 36",
+        "scan_path": "batch/300dpi/TECH-02-p0029/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "โดยประเทศที่มีประชากรสูงสุดคือ จีน และอินเดีย",
+        "english_gloss": "The countries with the highest populations are China and India.",
+        "verdict": "update",
+        "issue_types": [
+          "outdated"
+        ],
+        "ocr_note": "",
+        "finding": "The set {China, India} is still the top two, but the ranking implied by the order China then India is superseded: India has been the most populous country since 2023. Current listings put India first and China second.",
+        "suggested_thai": "โดยประเทศที่มีประชากรสูงสุดคือ อินเดียและจีน (อินเดียมีประชากรมากที่สุดตั้งแต่ ค.ศ. 2023)",
+        "uncertainty": "low",
+        "evidence": [
+          {
+            "title": "List of countries and dependencies by population - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+            "locator": "Table top rows: India rank 1, China rank 2",
+            "support": "India currently ranked first, China second."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Country population ranking."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9bdf466b488fd3c15342ab161a000afeeb718ce0315745777bd43cb770564876",
+        "record": {
+          "claim_id": "TECH-02-p0029-c02",
+          "page_id": "TECH-02-p0029",
+          "source_id": "TEC-V02",
+          "pdf_page": 29,
+          "printed_page": "121",
+          "locator": "p0029 body, Fig. 4.19 discussion, OCR line 36",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0029/scan.png",
+          "previous_staged_quote": "โดยประเทศที่มีประชากรสูงสุดคือ จีน และอินเดีย",
+          "scan_excerpt": "โดยประเทศที่มีประชากรสูงสุดคือ จีน และอินเดีย",
+          "quote_update_required": false,
+          "original_thai": "โดยประเทศที่มีประชากรสูงสุดคือ จีน และอินเดีย",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "2026-12-05",
+          "qualification": "The book lists the two without stating an order, so only the implicit order is outdated; the text is acceptable if the dated source (2014) is understood.",
+          "evidence": [
+            {
+              "title": "List of countries and dependencies by population - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+              "locator": "Table top rows: India rank 1, China rank 2",
+              "support": "India currently ranked first, China second."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000039",
+            "label": "Population"
+          },
+          "mapping_note": "Country population ranking.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0031-c01",
+    "page_id": "TECH-02-p0031",
+    "source_id": "TEC-V02",
+    "pdf_page": 31,
+    "printed_page": "123",
+    "locator": "p0031 body, section 9, OCR lines 37-43",
+    "quote": "สำหรับการเรียนรู้การใช้งาน ArcGIS เบื้องต้น สามารถ download โปรแกรม ArcGIS Explorer for Desktop ได้จาก",
+    "statement": "To learn basic ArcGIS, one can download ArcGIS Explorer for Desktop from the given link.",
+    "subject": {
+      "id": "G000056",
+      "label": "GIS"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "9c1fb9b470944eea61aa5fd38a1201c34158780a3ff6feadb61cc26caab39d4e",
+      "record": {
+        "claim_id": "TECH-02-p0031-c01",
+        "subject": "GIS software",
+        "page_id": "TECH-02-p0031",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 31,
+        "printed_page": "123",
+        "locator": "p0031 body, section 9, OCR lines 37-43",
+        "scan_path": "batch/300dpi/TECH-02-p0031/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "สำหรับการเรียนรู้การใช้งาน ArcGIS เบื้องต้น สามารถ download โปรแกรม ArcGIS Explorer for Desktop ได้จาก",
+        "english_gloss": "To learn basic ArcGIS, one can download ArcGIS Explorer for Desktop from the given link.",
+        "verdict": "update",
+        "issue_types": [
+          "outdated"
+        ],
+        "ocr_note": "OCR garbles ArcGIS as ArcGIs; URL follows on next printed line.",
+        "finding": "Esri retired ArcGIS Explorer Desktop on 1 October 2017; the printed Esri download link is obsolete. Suggest a current free route (ArcGIS Online / ArcGIS Pro trial or QGIS).",
+        "suggested_thai": "ปัจจุบัน ArcGIS Explorer Desktop ถูกยกเลิกแล้ว (1 ต.ค. 2017) ควรใช้ซอฟต์แวร์ GIS ที่ยังสนับสนุน เช่น ArcGIS Online หรือ QGIS",
+        "uncertainty": "low",
+        "evidence": [
+          {
+            "title": "ArcGIS Explorer Desktop - retired 10/1/2017 (Esri Community)",
+            "url": "https://community.esri.com/t5/arcgis-explorer-desktop-blog/arcgis-explorer-desktop-retired-10-1-2017/ba-p/883791",
+            "locator": "Post title: 'ArcGIS Explorer Desktop - retired 10/1/2017'",
+            "support": "Product retired on 1 October 2017."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "GIS software."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "9f9e81d91fdc403cdedba5281fd62d0bbc065dbc16664f4dcec0f1a297895805",
+        "record": {
+          "claim_id": "TECH-02-p0031-c01",
+          "page_id": "TECH-02-p0031",
+          "source_id": "TEC-V02",
+          "pdf_page": 31,
+          "printed_page": "123",
+          "locator": "p0031 body, section 9, OCR lines 37-43",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0031/scan.png",
+          "previous_staged_quote": "สำหรับการเรียนรู้การใช้งาน ArcGIS เบื้องต้น สามารถ download โปรแกรม ArcGIS Explorer for Desktop ได้จาก",
+          "scan_excerpt": "สำหรับการเรียนรู้การใช้งาน ArcGIS เบื้องต้น สามารถ download โปรแกรม ArcGIS Explorer for Desktop ได้จาก",
+          "quote_update_required": false,
+          "original_thai": "สำหรับการเรียนรู้การใช้งาน ArcGIS เบื้องต้น สามารถ download โปรแกรม ArcGIS Explorer for Desktop ได้จาก",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "The book predates retirement; the statement was correct when written.",
+          "evidence": [
+            {
+              "title": "ArcGIS Explorer Desktop - retired 10/1/2017 (Esri Community)",
+              "url": "https://community.esri.com/t5/arcgis-explorer-desktop-blog/arcgis-explorer-desktop-retired-10-1-2017/ba-p/883791",
+              "locator": "Post title: 'ArcGIS Explorer Desktop - retired 10/1/2017'",
+              "support": "Product retired on 1 October 2017."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000056",
+            "label": "GIS"
+          },
+          "mapping_note": "GIS software.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0035-c01",
+    "page_id": "TECH-02-p0035",
+    "source_id": "TEC-V02",
+    "pdf_page": 35,
+    "printed_page": "127",
+    "locator": "p0035 body, section 1, OCR lines 43-45",
+    "quote": "ในเดือนสิงหาคม ค.ศ. 1993 ได้มีการปล่อยดาวเทียมในระบบ GPS ออกไปโคจรรอบโลกจำนวน 24 ดวง และเริ่มปฏิบัติงานจริงในเดือนธันวาคมของปีเดียวกัน",
+    "statement": "In August 1993 24 GPS satellites were launched into orbit, and real operation began in December of the same year.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "52131bb9d344e25c6640521a6a861c82b81c1946b38f04d5bd0251f5951135b4",
+      "record": {
+        "claim_id": "TECH-02-p0035-c01",
+        "subject": "GNSS / GPS history",
+        "page_id": "TECH-02-p0035",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 35,
+        "printed_page": "127",
+        "locator": "p0035 body, section 1, OCR lines 43-45",
+        "scan_path": "batch/300dpi/TECH-02-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ในเดือนสิงหาคม ค.ศ. 1993 ได้มีการปล่อยดาวเทียมในระบบ GPS ออกไปโคจรรอบโลกจำนวน 24 ดวง และเริ่มปฏิบัติงานจริงในเดือนธันวาคมของปีเดียวกัน",
+        "english_gloss": "In August 1993 24 GPS satellites were launched into orbit, and real operation began in December of the same year.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified"
+        ],
+        "ocr_note": "OCR splits the sentence across lines 43-45 and misreads (Tsui, 2005).",
+        "finding": "GPS declared Initial Operational Capability in December 1993 with a 24-satellite constellation, consistent with the December date. But the 24 satellites were not all launched in August 1993 (they accumulated over several launches from 1989), and the system reached Full Operational Capability only in April 1995. The August 1993 date could not be confirmed from an opened source.",
+        "suggested_thai": "ใน ค.ศ. 1993 ระบบ GPS มีดาวเทียมครบ 24 ดวง (ปล่อยสะสมตั้งแต่ ค.ศ. 1989) และประกาศความพร้อมปฏิบัติการเบื้องต้นในเดือนธันวาคม ค.ศ. 1993 ความพร้อมปฏิบัติการเต็มรูปแบบเกิดในเดือนเมษายน ค.ศ. 1995",
+        "uncertainty": "medium",
+        "evidence": [
+          {
+            "title": "Global Positioning System - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+            "locator": "History: IOC Dec 1993 with 24 satellites; FOC April 1995",
+            "support": "IOC Dec 1993, FOC April 1995."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "GPS constellation history."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a4d76f3ecc1ff95f66a53ad9b3356491c73e20a6474c0a1643bdaba482958c10",
+        "record": {
+          "claim_id": "TECH-02-p0035-c01",
+          "page_id": "TECH-02-p0035",
+          "source_id": "TEC-V02",
+          "pdf_page": 35,
+          "printed_page": "127",
+          "locator": "p0035 body, section 1, OCR lines 43-45",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0035/scan.png",
+          "previous_staged_quote": "ในเดือนสิงหาคม ค.ศ. 1993 ได้มีการปล่อยดาวเทียมในระบบ GPS ออกไปโคจรรอบโลกจำนวน 24 ดวง และเริ่มปฏิบัติงานจริงในเดือนธันวาคมของปีเดียวกัน",
+          "scan_excerpt": "ในเดือนสิงหาคม ค.ศ. 1993 ได้มีการปล่อยดาวเทียมในระบบ GPS ออกไปโคจรรอบโลกจำนวน 24 ดวง และเริ่มปฏิบัติงานจริงในเดือนธันวาคมของปีเดียวกัน",
+          "quote_update_required": false,
+          "original_thai": "ในเดือนสิงหาคม ค.ศ. 1993 ได้มีการปล่อยดาวเทียมในระบบ GPS ออกไปโคจรรอบโลกจำนวน 24 ดวง และเริ่มปฏิบัติงานจริงในเดือนธันวาคมของปีเดียวกัน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "The 'launched in August 1993' wording and 'from 1989' are not confirmed by an opened source; only IOC/FOC dates are.",
+          "evidence": [
+            {
+              "title": "Global Positioning System - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Global_Positioning_System",
+              "locator": "History: IOC Dec 1993 with 24 satellites; FOC April 1995",
+              "support": "IOC Dec 1993, FOC April 1995."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000058",
+            "label": "GNSS"
+          },
+          "mapping_note": "GPS constellation history.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0035-c02",
+    "page_id": "TECH-02-p0035",
+    "source_id": "TEC-V02",
+    "pdf_page": 35,
+    "printed_page": "127",
+    "locator": "p0035 body, section 1, OCR lines 47-49",
+    "quote": "แต่มีอีกหลายระบบที่พัฒนาขึ้นโดยประเทศต่างๆ เช่น Galileo ของกลุ่มสหภาพยุโรป GLONASS ของรัสเซีย Compass หรือเรียกอีกชื่อหนึ่งว่า Beidou-2 ของจีน IRNSS ของอินเดีย ระบบนำหนด้วยดาวเทียมที่มีวงโคจรครอบคลุมทั่วทั้งโลกเหล่านี้เรียกว่า Global Navigation Satellite System (GNSS)",
+    "statement": "There are other systems: Galileo (EU), GLONASS (Russia), Compass a.k.a. BeiDou-2 (China), IRNSS (India); these globally covering systems are called GNSS.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "11c43573542cbb3c8ea85c889510534d8651f3f2fec7ab0e5a0b970e230370f8",
+      "record": {
+        "claim_id": "TECH-02-p0035-c02",
+        "subject": "GNSS",
+        "page_id": "TECH-02-p0035",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 35,
+        "printed_page": "127",
+        "locator": "p0035 body, section 1, OCR lines 47-49",
+        "scan_path": "batch/300dpi/TECH-02-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "แต่มีอีกหลายระบบที่พัฒนาขึ้นโดยประเทศต่างๆ เช่น Galileo ของกลุ่มสหภาพยุโรป GLONASS ของรัสเซีย Compass หรือเรียกอีกชื่อหนึ่งว่า Beidou-2 ของจีน IRNSS ของอินเดีย ระบบนำหนด้วยดาวเทียมที่มีวงโคจรครอบคลุมทั่วทั้งโลกเหล่านี้เรียกว่า Global Navigation Satellite System (GNSS)",
+        "english_gloss": "There are other systems: Galileo (EU), GLONASS (Russia), Compass a.k.a. BeiDou-2 (China), IRNSS (India); these globally covering systems are called GNSS.",
+        "verdict": "correct",
+        "issue_types": [
+          "oversimplified",
+          "outdated"
+        ],
+        "ocr_note": "OCR garbles Galileo/GLONASS/IRNSS letters; scan reads 'นำหนด' (printed) as in the book.",
+        "finding": "IRNSS (now named NavIC) is a regional system covering India and surroundings, so it is not a global GNSS; Wikipedia lists NavIC (and QZSS) as regional systems (RNSS). BeiDou has moved from BeiDou-2 (regional, 2011-12) to global BeiDou-3 service (global service Dec 2018; constellation completed 23 June 2020). Galileo has been operational since 15 December 2016.",
+        "suggested_thai": "แต่มีอีกหลายระบบ เช่น Galileo ของสหภาพยุโรป GLONASS ของรัสเซีย BeiDou (BDS-3) ของจีน ซึ่งครอบคลุมทั่วโลก ส่วน NavIC (เดิมชื่อ IRNSS) ของอินเดียและ QZSS ของญี่ปุ่นเป็นระบบระดับภูมิภาค (RNSS)",
+        "uncertainty": "low",
+        "evidence": [
+          {
+            "title": "Satellite navigation - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Satellite_navigation",
+            "locator": "Sections on BeiDou, Galileo, NavIC and regional systems (RNSS vs GNSS)",
+            "support": "NavIC and QZSS are regional; BeiDou-3 global by 2018-2020; Galileo operational 2016."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000058",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "GNSS constellations."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a4d76f3ecc1ff95f66a53ad9b3356491c73e20a6474c0a1643bdaba482958c10",
+        "record": {
+          "claim_id": "TECH-02-p0035-c02",
+          "page_id": "TECH-02-p0035",
+          "source_id": "TEC-V02",
+          "pdf_page": 35,
+          "printed_page": "127",
+          "locator": "p0035 body, section 1, OCR lines 47-49",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0035/scan.png",
+          "previous_staged_quote": "แต่มีอีกหลายระบบที่พัฒนาขึ้นโดยประเทศต่างๆ เช่น Galileo ของกลุ่มสหภาพยุโรป GLONASS ของรัสเซีย Compass หรือเรียกอีกชื่อหนึ่งว่า Beidou-2 ของจีน IRNSS ของอินเดีย ระบบนำหนด้วยดาวเทียมที่มีวงโคจรครอบคลุมทั่วทั้งโลกเหล่านี้เรียกว่า Global Navigation Satellite System (GNSS)",
+          "scan_excerpt": "แต่มีอีกหลายระบบที่พัฒนาขึ้นโดยประเทศต่างๆ เช่น Galileo ของกลุ่มสหภาพยุโรป GLONASS ของรัสเซีย Compass หรือเรียกอีกชื่อหนึ่งว่า Beidou-2 ของจีน IRNSS ของอินเดีย ระบบนำหนด้วยดาวเทียมที่มีวงโคจรครอบคลุมทั่วทั้งโลกเหล่านี้เรียกว่า Global Navigation Satellite System (GNSS)",
+          "quote_update_required": false,
+          "original_thai": "แต่มีอีกหลายระบบที่พัฒนาขึ้นโดยประเทศต่างๆ เช่น Galileo ของกลุ่มสหภาพยุโรป GLONASS ของรัสเซีย Compass หรือเรียกอีกชื่อหนึ่งว่า Beidou-2 ของจีน IRNSS ของอินเดีย ระบบนำหนด้วยดาวเทียมที่มีวงโคจรครอบคลุมทั่วทั้งโลกเหล่านี้เรียกว่า Global Navigation Satellite System (GNSS)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.964 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "'Compass' was the earlier name for BeiDou-2 (not confirmed by the opened page).",
+          "evidence": [
+            {
+              "title": "Satellite navigation - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Satellite_navigation",
+              "locator": "Sections on BeiDou, Galileo, NavIC and regional systems (RNSS vs GNSS)",
+              "support": "NavIC and QZSS are regional; BeiDou-3 global by 2018-2020; Galileo operational 2016."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000058",
+            "label": "GNSS"
+          },
+          "mapping_note": "GNSS constellations.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0035-c03",
+    "page_id": "TECH-02-p0035",
+    "source_id": "TEC-V02",
+    "pdf_page": 35,
+    "printed_page": "127",
+    "locator": "p0035 body, section 1, OCR lines 51-53",
+    "quote": "นอกจากนี้ยังมีระบบ QZSS ของญี่ปุ่นซึ่งพัฒนาขึ้นเพื่อรับสัญญาณเฉพาะในญี่ปุ่น แต่ใช้หลักการเดียวกับระบบ GNSS อื่นๆ",
+    "statement": "There is also Japan's QZSS, developed to receive signals only in Japan, but using the same principle as other GNSS.",
+    "subject": {
+      "id": "G000058",
+      "label": "GNSS"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "e7109d7e4dba3e1dc6f9413ccb2e5d1b4373f981ba184fc141ff18889eae35f0",
+      "record": {
+        "claim_id": "TECH-02-p0035-c03",
+        "subject": "GNSS",
+        "page_id": "TECH-02-p0035",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 35,
+        "printed_page": "127",
+        "locator": "p0035 body, section 1, OCR lines 51-53",
+        "scan_path": "batch/300dpi/TECH-02-p0035/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "นอกจากนี้ยังมีระบบ QZSS ของญี่ปุ่นซึ่งพัฒนาขึ้นเพื่อรับสัญญาณเฉพาะในญี่ปุ่น แต่ใช้หลักการเดียวกับระบบ GNSS อื่นๆ",
+        "english_gloss": "There is also Japan's QZSS, developed to receive signals only in Japan, but using the same principle as other GNSS.",
+        "verdict": "qualify",
+        "issue_types": [
+          "oversimplified"
+        ],
+        "ocr_note": "OCR reads 'ร' as 'ร'; line 51 carries start, line 53 the tail.",
+        "finding": "QZSS is a regional system whose coverage is the Asia-Oceania region with a focus on Japan, not Japan only. It is also an augmentation system for GPS.",
+        "suggested_thai": "นอกจากนี้ยังมีระบบ QZSS ของญี่ปุ่นซึ่งเป็นระบบระดับภูมิภาค เน้นพื้นที่ญี่ปุ่นและครอบคลุมเอเชีย-โอเชียเนีย ใช้หลักการเดียวกับระบบ GNSS อื่นๆ",
+        "uncertainty": "low",
+        "evidence": [
+          {
+            "title": "Quasi-Zenith Satellite System - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Quasi-Zenith_Satellite_System",
+            "locator": "Lead and coverage section: Asia-Oceania, focus on Japan",
+            "support": "Coverage is Asia-Oceania with Japan focus."
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000058",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Regional navigation satellite system."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "a4d76f3ecc1ff95f66a53ad9b3356491c73e20a6474c0a1643bdaba482958c10",
+        "record": {
+          "claim_id": "TECH-02-p0035-c03",
+          "page_id": "TECH-02-p0035",
+          "source_id": "TEC-V02",
+          "pdf_page": 35,
+          "printed_page": "127",
+          "locator": "p0035 body, section 1, OCR lines 51-53",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0035/scan.png",
+          "previous_staged_quote": "นอกจากนี้ยังมีระบบ QZSS ของญี่ปุ่นซึ่งพัฒนาขึ้นเพื่อรับสัญญาณเฉพาะในญี่ปุ่น แต่ใช้หลักการเดียวกับระบบ GNSS อื่นๆ",
+          "scan_excerpt": "นอกจากนี้ยังมีระบบ QZSS ของญี่ปุ่นซึ่งพัฒนาขึ้นเพื่อรับสัญญาณเฉพาะในญี่ปุ่น แต่ใช้หลักการเดียวกับระบบ GNSS อื่นๆ",
+          "quote_update_required": false,
+          "original_thai": "นอกจากนี้ยังมีระบบ QZSS ของญี่ปุ่นซึ่งพัฒนาขึ้นเพื่อรับสัญญาณเฉพาะในญี่ปุ่น แต่ใช้หลักการเดียวกับระบบ GNSS อื่นๆ",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.832 (paddle).",
+          "reference_date": "2026-12-05",
+          "qualification": "Wording 'เฉพาะในญี่ปุ่น' describes design focus; signals are receivable over a wider region.",
+          "evidence": [
+            {
+              "title": "Quasi-Zenith Satellite System - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Quasi-Zenith_Satellite_System",
+              "locator": "Lead and coverage section: Asia-Oceania, focus on Japan",
+              "support": "Coverage is Asia-Oceania with Japan focus."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000058",
+            "label": "GNSS"
+          },
+          "mapping_note": "Regional navigation satellite system.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "TECH-02-p0042-c01",
+    "page_id": "TECH-02-p0042",
+    "source_id": "TEC-V02",
+    "pdf_page": 42,
+    "printed_page": "134",
+    "locator": "p0042 body, Q&A box, OCR lines 33-34",
+    "quote": "สำหรับแผนที่ภูมิประเทศ 1:50,000 ของประเทศไทย ชุด L7017 ซึ่งเป็นชุดเดิมใช้ระดับอ้างอิงเป็น Indian Datum 1975 อ้างอิงบนทรงรี Everest",
+    "statement": "For Thailand's 1:50,000 topographic maps, the old series L7017 used the Indian Datum 1975 referenced to the Everest ellipsoid.",
+    "subject": {
+      "id": "G000055",
+      "label": "Cartography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "f2ef2db6ee0ee0fc97056f5e0af784e4bf41eee08f16e6f190e1971810a492eb",
+      "record_sha256": "52540312b606fbab94c36884f7199787cd88e71382e5ce68a02d6a8babe4a625",
+      "record": {
+        "claim_id": "TECH-02-p0042-c01",
+        "subject": "Geodesy / datums",
+        "page_id": "TECH-02-p0042",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์เทคนิค 2.pdf",
+        "pdf_page": 42,
+        "printed_page": "134",
+        "locator": "p0042 body, Q&A box, OCR lines 33-34",
+        "scan_path": "batch/300dpi/TECH-02-p0042/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "สำหรับแผนที่ภูมิประเทศ 1:50,000 ของประเทศไทย ชุด L7017 ซึ่งเป็นชุดเดิมใช้ระดับอ้างอิงเป็น Indian Datum 1975 อ้างอิงบนทรงรี Everest",
+        "english_gloss": "For Thailand's 1:50,000 topographic maps, the old series L7017 used the Indian Datum 1975 referenced to the Everest ellipsoid.",
+        "verdict": "supported",
+        "issue_types": [
+          "temporal"
+        ],
+        "ocr_note": "OCR garbles 'Indian Datum' as 'Indiลท Datนm'; the word 'ในปัจจุบัน' precedes L7018 on the scan.",
+        "finding": "Indian 1975 is the datum used in Thailand and is defined on the Everest 1830 (1937 adjustment) ellipsoid, matching the text. The L7017/L7018 series designations were not verified from an opened source; 'ในปัจจุบัน' is a dated statement meaning the series is superseded.",
+        "suggested_thai": "",
+        "uncertainty": "medium",
+        "evidence": [
+          {
+            "title": "EPSG:4240 Indian 1975 (epsg.io)",
+            "url": "https://epsg.io/4240",
+            "locator": "Datum: Indian 1975; Ellipsoid: Everest 1830 (1937 Adjustment); Area of use: Thailand",
+            "support": "Indian 1975 for Thailand is on Everest 1830 (1937 adjustment)."
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Datum / map reference system."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "3e20096c26df61a61dda07cffd549882b911faa23d8e873e7b49f50ce74cd1be",
+        "record": {
+          "claim_id": "TECH-02-p0042-c01",
+          "page_id": "TECH-02-p0042",
+          "source_id": "TEC-V02",
+          "pdf_page": 42,
+          "printed_page": "134",
+          "locator": "p0042 body, Q&A box, OCR lines 33-34",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/TECH-02-p0042/scan.png",
+          "previous_staged_quote": "สำหรับแผนที่ภูมิประเทศ 1:50,000 ของประเทศไทย ชุด L7017 ซึ่งเป็นชุดเดิมใช้ระดับอ้างอิงเป็น Indian Datum 1975 อ้างอิงบนทรงรี Everest",
+          "scan_excerpt": "สำหรับแผนที่ภูมิประเทศ 1:50,000 ของประเทศไทย ชุด L7017 ซึ่งเป็นชุดเดิมใช้ระดับอ้างอิงเป็น Indian Datum 1975 อ้างอิงบนทรงรี Everest",
+          "quote_update_required": false,
+          "original_thai": "สำหรับแผนที่ภูมิประเทศ 1:50,000 ของประเทศไทย ชุด L7017 ซึ่งเป็นชุดเดิมใช้ระดับอ้างอิงเป็น Indian Datum 1975 อ้างอิงบนทรงรี Everest",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.942 (tesseract).",
+          "reference_date": "2026-12-05",
+          "qualification": "Datum and ellipsoid confirmed; map series codes not verified.",
+          "evidence": [
+            {
+              "title": "EPSG:4240 Indian 1975 (epsg.io)",
+              "url": "https://epsg.io/4240",
+              "locator": "Datum: Indian 1975; Ellipsoid: Everest 1830 (1937 Adjustment); Area of use: Thailand",
+              "support": "Indian 1975 for Thailand is on Everest 1830 (1937 adjustment)."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000055",
+            "label": "Cartography"
+          },
+          "mapping_note": "Datum / map reference system.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]

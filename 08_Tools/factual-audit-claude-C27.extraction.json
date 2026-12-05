@@ -1,0 +1,378 @@
+{
+  "batch": "C27",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "TECH-01-p0034-c01": {
+      "ocr_similarity": 0.957,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0035-c01": {
+      "ocr_similarity": 0.967,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0035-c02": {
+      "ocr_similarity": 0.868,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0044-c01": {
+      "ocr_similarity": 0.906,
+      "engine": "paddle"
+    },
+    "TECH-01-p0049-c01": {
+      "ocr_similarity": 0.862,
+      "engine": "paddle"
+    },
+    "TECH-01-p0049-c02": {
+      "ocr_similarity": 0.896,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "TECH-01-p0026": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "Grid Azimuth = 25°  True Azimuth = 35  Magnetic Azimuth = 49°",
+          "gloss": "Example azimuths from different north lines",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "ค่าระยะเชิงมุมที่วัดค่าของมุมออกไปทั้งซีกโลกเหนือและซีกโลกใต้มีค่าเชิงมุม 90 องศาพอดี",
+          "gloss": "Latitude ranges exactly 90 degrees to each hemisphere",
+          "concept_id": "G000055"
+        },
+        {
+          "ocr_line": 38,
+          "thai": "ละติจูด 55 องศาเหนือ ลองจิจูด 45 องศาตะวันตก",
+          "gloss": "Example coordinate 55N 45W",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Azimuth figure (grid 25, true 35, magnetic 49) and latitude/longitude description are internally consistent; no checkable error found.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0029": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 78,
+          "thai": "สำนักงานธรณีวิทยาของประเทศสหรัฐอเมริกา (U.S. Geological Survey) หรือที่รู้จักกันในชื่อ USGS ได้กำหนดมาตรฐานสัญลักษณ์พื้นฐานของแผนที่ภูมิประเทศ",
+          "gloss": "USGS set standard topographic map symbols",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Map symbol legends (USGS and Thai topographic map).",
+      "status": "screened_only"
+    },
+    "TECH-01-p0031": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "แผนที่เส้นชั้นความสูงจึงสามารถใช้อธิบายรูปทรงและลักษณะต่างๆ ของภูมิประเทศได้",
+          "gloss": "Contour maps can describe terrain shapes",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Contour figures; caption of Fig 1.25 prints a non-standard term for concave slope (typo-level, not registered).",
+      "status": "screened_only"
+    },
+    "TECH-01-p0032": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 31,
+          "thai": "ภาพที่ 1.27 เส้นชั้นความสูงและรูปสถานที่จริงของภูมิประเทศแบบสันเขาอานม้าและยอดเขา",
+          "gloss": "Contours and photos of saddle and peak",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Contour examples of ridge, knoll, saddle, peak.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0033": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ประชากรส่วนใหญ่อาศัยอยู่บริเวณชายฝั่งตะวันออกและตะวันออกเฉียงใต้ของประเทศ จากคำอธิบายสัญลักษณ์ 1 จุด แทนประชากร 100,000 คน",
+          "gloss": "Most Brazilians live on east and southeast coast; 1 dot = 100,000 people",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Dot map description of Brazil; claim that population is concentrated on the east/southeast coast is standard.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0034": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 28,
+          "thai": "estimated population change in the world's largest cities between 2008-2030",
+          "gloss": "Fig 1.29 city population change",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 52,
+          "thai": "ภาพที่ 1.31 จำนวนผู้เสียชีวิตในเหตุการณ์แผ่นดินไหว วันที่ 22 พฤษภาคม ค.ศ. 1960",
+          "gloss": "Fig 1.31 deaths in earthquake of 22 May 1960",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "Text introducing Fig 1.31 describes the 22 May 1960 earthquake, but the figure on the next page maps historical China earthquakes.",
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0035": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 39,
+          "thai": "Chilean earthquake of 22 May 1960 was measured at 9.5",
+          "gloss": "Chile 1960 quake magnitude 9.5 (Richter wording)",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 46,
+          "thai": "Sichuan area is vulnerable to earthquakes because it is close to the boundary of two converging plates",
+          "gloss": "Sichuan quake-prone due to plate boundary",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 131,
+          "thai": "ภาพที่1.32 จำนวนผู้มีงานทำตามโครงสร้างการจ้างงานในประเทศโปรตุเกส ค.ศ. 1970",
+          "gloss": "Portugal employment 1970",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "English figure text on China earthquakes.",
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0036": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 39,
+          "thai": "ภาพที่ 1.34 แสดงจำนวนคนว่างงานเป็นรายภูมิภาคของสหราชอาณาจักร เปรียบเทียบ ระหว่าง ค.ศ. 1979 กับ ค.ศ. 1983",
+          "gloss": "UK regional unemployment 1979 vs 1983",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "UK coal 1977 and unemployment 1979/1983 proportional-circle figures; captions agree with figure legends (May 1979, February 1983).",
+      "status": "screened_only"
+    },
+    "TECH-01-p0037": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ภาพที่ 1.35 แสดงจำนวนประชากรในเมืองสำคัญของประเทศในภูมิภาคลาตินอเมริกา",
+          "gloss": "City populations in Latin America",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Latin American city population proportional circles; no dated claim.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0038": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 46,
+          "thai": "ภาพที่ 1.36 แผนที่อากาศผิวพื้น วันที่ 25 สิงหาคม 2557 เวลา 07.00 น.",
+          "gloss": "Surface weather map 25 Aug 2014 07.00",
+          "concept_id": "G000029"
+        }
+      ],
+      "note": "Weather chart 25 Aug 2014 00 UTC equals 07.00 Thai time, consistent with caption.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0039": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "เส้นไหลเวียน (flow lines) ใช้แสดงทิศทางการไหลของข้อมูล เช่น การจราจร",
+          "gloss": "Flow lines show direction of flow e.g. traffic",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Flow-line map definition.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0040": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "ความกว้างของเส้น 1 มม. เท่ากับ ยานพาหนะ 100 คัน",
+          "gloss": "1 mm = 100 vehicles",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Flow-line scale in text matches legend (1 mm = 100 vehicles).",
+      "status": "screened_only"
+    },
+    "TECH-01-p0041": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 49,
+          "thai": "ภาพที่ 1.43 การผลิตและการค้าข้าวของโลก",
+          "gloss": "World rice production and trade",
+          "concept_id": "G000045"
+        }
+      ],
+      "note": "Cairo migration and rice trade flow maps.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0042": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 20,
+          "thai": "แผนที่โคโรเพลท (choropleth map) เป็นเทคนิคการทำแผนที่ที่นิยมอย่างแพร่หลาย เพื่อแสดงข้อมูลเชิงปริมาณในพื้นที่โดยใช้สีเป็นสัญลักษณ์อย่างมีระบบ",
+          "gloss": "Choropleth maps show area quantities with systematic colour",
+          "concept_id": "G000055"
+        }
+      ],
+      "note": "Choropleth definition; Fig 1.44-1.46 captions. Dengue legend is a rate per 1000 while caption says number of patients; not verifiable without the source, not registered.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0043": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 13,
+          "thai": "ภาพที่ 1.46 จำนวนผู้ป่วยโรคไข้เลือดออกในประเทศอินโดนีเซีย ระหว่างเดือนมกราคมถึงมีนาคม ค.ศ. 2004",
+          "gloss": "Dengue cases Indonesia Jan-Mar 2004",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "ภาพที่ 1.47 ความหนาแน่นของประชากรโลก",
+          "gloss": "World population density",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Indonesia dengue Jan-Mar 2004 and world population density maps.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0044": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 23,
+          "thai": "ภาพที่ 1.49 จำนวนผู้ติดเชื้อ HIV ที่เป็นผู้ใหญ่ และเด็กในทวีปยุโรป ค.ศ. 2005 ต่อประชากรล้านคน",
+          "gloss": "HIV cases in Europe 2005 per million",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "HIV map unit label looks implausible; could not confirm with an opened 2005 source.",
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0048": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 2 title page.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0049": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 21,
+          "thai": "ภาพถ่ายทางอากาศ หมายถึง รูปถ่ายภูมิประเทศที่ได้จากการถ่ายรูปทางอากาศ",
+          "gloss": "Definition of aerial photograph",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 24,
+          "thai": "ช่วงคลื่นแสงที่มองเห็นได้ (visible light) และช่วงคลื่นอินฟราเรดใกล้ (near infrared [NIR])",
+          "gloss": "Aerial photos record visible and near-infrared",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 26,
+          "thai": "ขนาดของภาพถ่ายทางอากาศปกติจะมีขนาดประมาณ 9×9 นิ้ว หรือ 24×24 เซนติเมตร",
+          "gloss": "Typical photo 9x9 in or 24x24 cm",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "เครื่องหมายดัชนีหรือเครื่องหมายฟองระดับ (fiducial marks [FM])",
+          "gloss": "Fiducial marks called index or level-bubble marks",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Photo size conversion and fiducial-mark naming.",
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0051": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "60% overlap between photos (forward overlap)",
+          "gloss": "60% forward overlap",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "20-40% overlap between flight lines (lateral overlap)",
+          "gloss": "Lateral overlap 20-40%",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Overlap figures 60% forward, 20-40% lateral; same question as prior TECH-01-p0050-c01 and p0052-c01 (supported).",
+      "status": "screened_only"
+    },
+    "TECH-01-p0053": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ชุดโครงการบินถ่ายภาพ World Wide Survey (WWS) ถือเป็นภาพถ่ายทางอากาศชุดแรกของประเทศ",
+          "gloss": "WWS series is the country's first aerial photo set",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "Heavy Photographic Squadron (VAP 61) ของสหรัฐอเมริกา ภาพมีขนาด 9×9 นิ้ว มาตราส่วน 1:50,000 บินถ่ายภาพเมื่อ พ.ศ. 2510-2513",
+          "gloss": "VAP 61 1967-70 at 1:50,000",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "กระจกทุกอันติดทำมุม 45 องศากับแนวราบ",
+          "gloss": "Mirror stereoscope mirrors at 45 degrees",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Thai aerial photo series (1952-56 at 1:40,000; 1967-70 at 1:50,000) consistent with the opened UNC archive listing (1954 at 1:40,000; 1967-9 at 1:50,000). Photo counts, the 'first set' wording and the 45-degree mirror stereoscope text could not be checked against opened sources; not registered.",
+      "status": "screened_only"
+    }
+  }
+}

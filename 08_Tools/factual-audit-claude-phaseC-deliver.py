@@ -38,13 +38,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("batch"); ap.add_argument("report_dir")
     ap.add_argument("--extra-claims", nargs="*", default=[]); ap.add_argument("--no-activate", action="store_true")
+    ap.add_argument("--parent", help="build on this snapshot version instead of CURRENT.json (for unactivated chains)")
     a = ap.parse_args()
     b, rd = a.batch, Path(a.report_dir); rd.mkdir(parents=True, exist_ok=True)
     f = lambda k: T / f"factual-audit-claude-{b}.{k}.json"
     for k in ("ingest-claims", "verifications", "verdicts", "delivery"):
         if f(k).exists():
             sys.exit(f"STOP: {f(k).name} exists")
-    prev = load(SNAPS / "CURRENT.json")["version"]
+    prev = a.parent or load(SNAPS / "CURRENT.json")["version"]
+    if not (SNAPS / prev).is_dir():
+        sys.exit(f"STOP: parent snapshot {prev} not found")
     claims = [*[c for x in a.extra_claims for c in load(x)], *load(f("scan-checked"))]
     ids = [c["id"] for c in claims]
     if len(ids) != len(set(ids)):
@@ -88,6 +91,9 @@ def main():
     if ok and not a.no_activate:
         run(["08_Tools/atlas_ingest.py", "--snapshot-dir", "08_Tools/atlas-snapshots", "--select-version", version])
         log["activated"] = load(SNAPS / "CURRENT.json")["version"] == version
+    log["active_at_delivery"] = load(SNAPS / "CURRENT.json")["version"]
+    log["activation_command"] = (f"02_OCR/work/python/python.exe -B -X utf8 08_Tools/atlas_ingest.py --snapshot-dir "
+                                 f"08_Tools/atlas-snapshots --select-version {version}")
     log["rollback"] = (f"02_OCR/work/python/python.exe -B -X utf8 08_Tools/atlas_ingest.py --snapshot-dir "
                        f"08_Tools/atlas-snapshots --select-version {prev}")
     f("delivery").write_text(json.dumps(log, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

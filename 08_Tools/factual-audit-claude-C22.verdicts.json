@@ -1,0 +1,151 @@
+[
+  {
+    "claim_id": "PHYS-03-p0022-c01",
+    "claim_sha256": "8d43f56e5aa01575c947c6b33888332b852ebe67676c3cf2bb17f95dea93f50f",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The 1.4-5.8 C range is the IPCC Third Assessment Report (2001) projection for 1990-2100 across its SRES scenarios. The page presents it as the current IPCC trend; later IPCC reports (AR5 2013, AR6 2021) use different scenario sets and ranges. The 10,000-year rate claim could not be confirmed from an opened source.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+        "locator": "Projections section: temperature rise 1.4 to 5.8 C over 1990-2100",
+        "title": "IPCC Third Assessment Report (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: The 1.4-5.8 C range is the IPCC Third Assessment Report (2001) projection for 1990-2100 across its SRES scenarios. The page presents it as the current IPCC trend; later IPCC reports (AR5 2013, AR6 2021) use different scenario sets and ranges. The 10,000-year rate claim could not be confirmed from an opened source. Uncertainty: The IPCC AR6 SPM (403 on fetch) was not opened, so the exact current ranges are not cited; the rate claim is unverified. Reference date: 2001 (TAR) vs later reports. Qualification: Treat as the TAR projection, with a date. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0024-c01",
+    "claim_sha256": "8e10c7a7563d77a78e5c2573c46defb7c435129c5d59f701b00268d0c91a8cdc",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "0.09-0.88 m (9-88 cm) is the IPCC TAR (2001) projection. IPCC AR6 gives higher, scenario-dependent 2100 ranges relative to 1995-2014 (about 0.28-0.55 m for SSP1-1.9 to 0.63-1.01 m for SSP5-8.5), with a low-confidence upper tail of 1.6 m.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/IPCC_Third_Assessment_Report",
+        "locator": "Sea level: 9-88 cm as projected in TAR",
+        "title": "IPCC Third Assessment Report (Wikipedia)"
+      },
+      {
+        "url": "https://en.wikipedia.org/wiki/Sea_level_rise",
+        "locator": "Projections: AR6 ranges by SSP scenario for 2100",
+        "title": "Sea level rise (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "update",
+    "rationale": "Audit verdict (record dated 2026-12-05): update; issue types: outdated. Finding: 0.09-0.88 m (9-88 cm) is the IPCC TAR (2001) projection. IPCC AR6 gives higher, scenario-dependent 2100 ranges relative to 1995-2014 (about 0.28-0.55 m for SSP1-1.9 to 0.63-1.01 m for SSP5-8.5), with a low-confidence upper tail of 1.6 m. Uncertainty: AR6 ranges were read from a Wikipedia summary, not the IPCC document. Reference date: 2001 (TAR) vs 2021 (AR6). Qualification: Label as TAR projection. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0026-c01",
+    "claim_sha256": "272978944c940886565c2ffabd3037e204e55831a59dd0a9cda23d792c628c37",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Tuvalu's highest point is 4.6 m (Niulakita); most land is only about 2-3 m, so '3 m' is a rough typical elevation. The 'vanish in 50 years' prediction is a worst-case claim. Wikipedia reports Funafuti sea level rising about 3.9 mm/yr, and an estimate that a 20-40 cm rise over a century could make Tuvalu uninhabitable, which is not the same as disappearing within 50 years.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Tuvalu",
+        "locator": "Geography: highest point 4.6 m; climate change section: sea level rise, 20-40 cm",
+        "title": "Tuvalu (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, ambiguous. Finding: Tuvalu's highest point is 4.6 m (Niulakita); most land is only about 2-3 m, so '3 m' is a rough typical elevation. The 'vanish in 50 years' prediction is a worst-case claim. Wikipedia reports Funafuti sea level rising about 3.9 mm/yr, and an estimate that a 20-40 cm rise over a century could make Tuvalu uninhabitable, which is not the same as disappearing within 50 years. Uncertainty: Wikipedia is the only source opened; average elevation not confirmed. Reference date: 2012 prediction; current. Qualification: Qualify as a projection of risk, not certainty. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0027-c01",
+    "claim_sha256": "3220eff55dbadbc0f890b1db3e352fb8f6df9a619a406669df54931c693c361b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Lake Chad did shrink drastically (UNEP: about 90% from the early 1960s; open water 25,000 km2 in 1960). But the shrinkage is attributed to climate variability plus water withdrawals, not warming alone, and the lake is now described as no longer shrinking, with partial recovery after rainfall rose. The '6th largest in the world' ranking was not confirmed.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Lake_Chad",
+        "locator": "Shrinkage and recent stabilization: UNEP 90% decline; no longer shrinking",
+        "title": "Lake Chad (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, outdated. Finding: Lake Chad did shrink drastically (UNEP: about 90% from the early 1960s; open water 25,000 km2 in 1960). But the shrinkage is attributed to climate variability plus water withdrawals, not warming alone, and the lake is now described as no longer shrinking, with partial recovery after rainfall rose. The '6th largest in the world' ranking was not confirmed. Uncertainty: World ranking unverified; Wikipedia is a secondary source. Reference date: 1960s-2016. Qualification: Qualify: add causes and current status. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0028-c01",
+    "claim_sha256": "14bcfbcdca31a475d287a9322fb2876ce5311e72a44201a10bf5351d66f99d04",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "IPCC AR6 (as summarized on Wikipedia) says the AMOC is very likely to weaken over the 21st century but an abrupt collapse is not expected before 2100. A weaker AMOC would cool the North Atlantic relative to otherwise, but Europe is still projected to warm overall. 'Will destroy' and 'will cool Europe' overstate this, and the Gulf Stream (wind-driven) is not the same as the AMOC.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Atlantic_meridional_overturning_circulation",
+        "locator": "AR6 statement: very likely to weaken in 21st century; no abrupt collapse before 2100",
+        "title": "Atlantic meridional overturning circulation (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: oversimplified, ambiguous. Finding: IPCC AR6 (as summarized on Wikipedia) says the AMOC is very likely to weaken over the 21st century but an abrupt collapse is not expected before 2100. A weaker AMOC would cool the North Atlantic relative to otherwise, but Europe is still projected to warm overall. 'Will destroy' and 'will cool Europe' overstate this, and the Gulf Stream (wind-driven) is not the same as the AMOC. Uncertainty: Based on a Wikipedia summary of AR6 (IPCC 403); the statement that Europe still warms overall comes from general knowledge not an opened source, so held with uncertainty. Reference date: AR6 2021-2023. Qualification: Qualify magnitude and regional effect. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0029-c01",
+    "claim_sha256": "24a22489ef2c11ce0828cf4e6096c4e67375d3cab7ddc9145d9a7e552c5ded7b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "NOAA states El Nino and La Nina occur every two to seven years on average, irregularly. The printed 7-14 years is not supported.",
+    "scientific_sources": [
+      {
+        "url": "https://oceanservice.noaa.gov/facts/ninonina.html",
+        "locator": "Main text: every two to seven years, on average",
+        "title": "What are El Nino and La Nina? (NOAA National Ocean Service)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: incorrect. Finding: NOAA states El Nino and La Nina occur every two to seven years on average, irregularly. The printed 7-14 years is not supported. Uncertainty: none stated Reference date: current. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0044-c01",
+    "claim_sha256": "f378c534217ead7649ab0c93125ed93cb0a6e1f54f68be2573788b457ed36e62",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Temperate grasslands (prairies, pampas, steppes) are mid-latitude biomes; 10-30 degrees is largely the tropical and subtropical belt, where savanna and desert dominate. The printed range seems too low, but no source opened gave an explicit latitude range, so this is held with uncertainty.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Grassland",
+        "locator": "Temperate grasslands described as mid-latitude grasslands (prairies, Pampas, steppes)",
+        "title": "Grassland (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous. Finding: Temperate grasslands (prairies, pampas, steppes) are mid-latitude biomes; 10-30 degrees is largely the tropical and subtropical belt, where savanna and desert dominate. The printed range seems too low, but no source opened gave an explicit latitude range, so this is held with uncertainty. Uncertainty: Wikipedia gives only 'mid-latitude'; the 30-60 degree range is general knowledge not from an opened source. Reference date: current. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0046-c01",
+    "claim_sha256": "404ba2591b6ca389968a55319602e9102d47a45587aef416a07603da307040e4",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "A tropical savanna is a tropical or subtropical biome with a warm to hot climate, so 'เขตอบอุ่น' (temperate) contradicts the heading and the stated 20-30 C. The rainfall range also differs from the 500-1,270 mm/yr given in a standard summary.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Savanna",
+        "locator": "Climate section: warm to hot climates; annual rainfall 500-1,270 mm",
+        "title": "Savanna (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "correct",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct; issue types: incorrect. Finding: A tropical savanna is a tropical or subtropical biome with a warm to hot climate, so 'เขตอบอุ่น' (temperate) contradicts the heading and the stated 20-30 C. The rainfall range also differs from the 500-1,270 mm/yr given in a standard summary. Uncertainty: Rainfall range varies by source; the main correction is temperate versus tropical. Reference date: current. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "PHYS-03-p0047-c01",
+    "claim_sha256": "487c3bf8fd3830be2d1545a656365ae952d11b9018532cccabf31d2d5e2c9f1b",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "Taiga is generally about 50-70 N with annual precipitation of 200-750 mm (up to 1,000 mm in some areas); 1,000 mm is the upper end rather than the average. Precipitation is not all snow, since summers have rain. It is not 'near the pole'; it lies between tundra and temperate forest.",
+    "scientific_sources": [
+      {
+        "url": "https://en.wikipedia.org/wiki/Taiga",
+        "locator": "Geography/climate: 50-70 N; precipitation 200-750 mm (1,000 mm in some areas)",
+        "title": "Taiga (Wikipedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: ambiguous, overstated. Finding: Taiga is generally about 50-70 N with annual precipitation of 200-750 mm (up to 1,000 mm in some areas); 1,000 mm is the upper end rather than the average. Precipitation is not all snow, since summers have rain. It is not 'near the pole'; it lies between tundra and temperate forest. Uncertainty: Single secondary source. Reference date: current. Original textbook statement kept separately in the claim record."
+  }
+]

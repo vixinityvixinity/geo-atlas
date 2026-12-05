@@ -1,0 +1,428 @@
+{
+  "batch": "C29",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "TECH-01-p0082-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0083-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0083-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0083-c03": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0091-c01": {
+      "ocr_similarity": 0.962,
+      "engine": "paddle"
+    },
+    "TECH-01-p0091-c02": {
+      "ocr_similarity": 0.963,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0092-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0092-c02": {
+      "ocr_similarity": 0.917,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0092-c03": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0093-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0093-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0093-c03": {
+      "ocr_similarity": 0.955,
+      "engine": "paddle"
+    },
+    "TECH-01-p0094-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0094-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0098-c01": {
+      "ocr_similarity": 0.946,
+      "engine": "paddle"
+    },
+    "TECH-01-p0098-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "TECH-01-p0099-c01": {
+      "ocr_similarity": 0.811,
+      "engine": "paddle"
+    },
+    "TECH-01-p0099-c02": {
+      "ocr_similarity": 0.946,
+      "engine": "paddle"
+    },
+    "TECH-01-p0100-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "TECH-01-p0100-c02": {
+      "ocr_similarity": 0.901,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "TECH-01-p0074": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 24,
+          "thai": "ภาพที่ 2.41 ผังปราสาทนครวัด (Angkor Wat) เมืองเสียมราฐ กัมพูชา",
+          "gloss": "Plan of Angkor Wat, Siem Reap, Cambodia",
+          "concept_id": "G000064"
+        }
+      ],
+      "note": "Angkor Wat plan and Preah Vihear photos; captions only.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0080": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 3 title page.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0081": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 19,
+          "thai": "ราชบัณฑิตยสถาน (2549) ได้ให้ความหมายของการรับรู้จากระยะไกลว่า เป็นระบบสำรวจเก็บข้อมูลเกี่ยวกับพื้นผิวโลก",
+          "gloss": "Royal Society definition of remote sensing",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Definition of remote sensing (Royal Society of Thailand 2006); standard.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0082": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 55,
+          "thai": "ค.ศ. 1858 ได้มีการถ่ายรูปจากทางอากาศครั้งแรกบนบอลลูนที่กรุงปารีส",
+          "gloss": "First aerial photograph from a balloon over Paris in 1858",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0083": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 18,
+          "thai": "รับและบันทึกข้อมูลได้ในช่วงเวลากลางวันเท่านั้น",
+          "gloss": "Passive RS records only in daytime",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "โดยไม่มีข้อจำกัดด้านสภาพเวลาและอากาศ",
+          "gloss": "Active RS has no time or weather limits",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 30,
+          "thai": "ได้ลึกประมาณ 3-5 เมตร",
+          "gloss": "Active RS penetrates ground 3-5 m",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0085": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 30,
+          "thai": "การแปลภาพด้วยสายตา (visual image interpretation)",
+          "gloss": "Visual interpretation elements",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "EM radiation chain and analysis methods; standard.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0086": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "C = ความเร็วของแสง (3 X108เมตร/วินาที)",
+          "gloss": "Speed of light 3x10^8 m/s",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "EM wave diagram and spectrum figure (NASA); values consistent with standard spectrum.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0088": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 68,
+          "thai": "ช่วงที่สอง เป็นช่วงความยาวคลื่นตั้งแต่ 3-5 μm และ 8-14 μm",
+          "gloss": "Thermal IR atmospheric windows",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Atmospheric windows (3-5 and 8-14 um), unit definitions; standard.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0089": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "E(λ) = ER(λ) + A(λ) + Eτ(λ)",
+          "gloss": "Incident = reflected + absorbed + transmitted",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Energy balance and reflectance equations; standard.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0091": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 35,
+          "thai": "ปัจจุบันมีดาวเทียมจำนวนมากที่โคจรอยู่ในบรรยากาศ",
+          "gloss": "Many satellites orbit in the atmosphere",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 49,
+          "thai": "ดาวเทียมเอคโค 1 (Echo 1) ดาวเทียมอินเทลแซต 8 (Intelsat 8) และดาวเทียมไทยคม (Thaicom)",
+          "gloss": "Communication satellite examples",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0092": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ดาวเทียมโรแซต (ROSAT) ของศูนย์การบินอวกาศก็อดดาร์ด นาซา",
+          "gloss": "ROSAT of NASA Goddard",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "มีมุมเอียงของวงโคจร (i) เท่ากับศูนย์ ... ระดับความสูง 35,800 (≈36,000) กิโลเมตร",
+          "gloss": "Geosynchronous orbit definition",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "small-satellite (ต่ำกว่า 1,000 กิโลกรัม) mini-satellite (200-500 กิโลกรัม)",
+          "gloss": "Small satellite mass classes",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0093": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "เคลื่อนที่ด้วยความเร็ว 28,000 กิโลเมตรต่อชั่วโมง ใช้เวลาในการโคจรเพียง 90 รอบต่อวินาที",
+          "gloss": "Polar orbit speed and period",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "ดาวเทียม NAVSTAR ในระบบ GPS",
+          "gloss": "NAVSTAR as inclined orbit example",
+          "concept_id": "G000058"
+        },
+        {
+          "ocr_line": 29,
+          "thai": "วงโคจรค้างฟ้า ... ประมาณ 40,000 กิโลเมตรเหนือผิวโลก",
+          "gloss": "GEO about 40,000 km",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0094": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 29,
+          "thai": "ปีที่เริ่มปฏิบัติการ 2542 2540, 2544 2550, 2551 2551",
+          "gloss": "Launch years in B.E.",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "ระดับความสูง (กม.) 681 600 496/ 770/ 617 684",
+          "gloss": "Altitudes",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0098": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ดาวเทียม RADARSAT 1 และ 2 เป็นดาวเทียมเรดาร์เชิงพาณิชย์รุ่นใหม่ของประเทศแคนาดา",
+          "gloss": "RADARSAT 1 and 2 are new Canadian commercial radar satellites",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 6,
+          "thai": "โคจรบันทึกภาพซ้ำที่เดิมทุกๆ 24 วัน",
+          "gloss": "24-day repeat",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0099": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 102,
+          "thai": "ดาวเทียม Landsat 8 ครอบคลุมพื้นที่ 185×185 ตารางกิโลเมตร หรือ 34,225 ตารางกิโลเมตร",
+          "gloss": "Landsat 8 scene 185x185 km",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 105,
+          "thai": "ไทยโชต หนึ่งระวางครอบคลุมพื้นที่ 90×90 ตารางกิโลเมตร",
+          "gloss": "Thaichote MS scene 90x90 km",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0100": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "Landsat 7 ETM+ ... 8 ช่วงคลื่น ... Landsat 8 LDCM ... 11 ช่วงคลื่น",
+          "gloss": "Band counts",
+          "concept_id": "G000057"
+        },
+        {
+          "ocr_line": 32,
+          "thai": "Landsat กลับมาบันทึกข้อมูลที่บริเวณเดิมทุกๆ 16 วัน ดาวเทียม SPOT ... ทุกๆ 26 วัน",
+          "gloss": "Revisit cycles",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "TECH-01-p0101": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "ดาวเทียม IKONOS ในระบบหลายช่วงคลื่น มีความละเอียดเชิงพื้นที่ 4 เมตร",
+          "gloss": "IKONOS 4 m multispectral",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Resolution examples (IKONOS 4 m MS, Landsat 30 m, SPOT4 20 m, ASTER 15 m) and additive/subtractive colours are standard.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0102": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 57,
+          "thai": "ภาพที่ 3.14 การทำข้อมูลภาพสีผสมจริง (RGB 321) จากดาวเทียม Landsat 5 TM",
+          "gloss": "True colour RGB 321",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Colour-mixing figure and Landsat 5 TM band wavelengths (0.45-0.52, 0.52-0.60, 0.63-0.69, 0.76-0.90, 1.55-1.75, 10.40-12.50, 2.08-2.35 um) match USGS; RGB 321 true colour correct.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0103": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "ภาพที่ 3.15 การทำข้อมูลภาพสีผสมเท็จ (RGB 453) จากดาวเทียม Landsat 5 TM",
+          "gloss": "False colour RGB 453",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "False colour RGB 453 and pseudo colour captions; band ranges as before.",
+      "status": "screened_only"
+    },
+    "TECH-01-p0104": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 23,
+          "thai": "การแปลภาพด้วยสายตา (visual image interpretation) และการประมวลผลภาพด้วยคอมพิวเตอร์",
+          "gloss": "Two interpretation methods",
+          "concept_id": "G000057"
+        }
+      ],
+      "note": "Visual interpretation elements and equipment list; histogram stretch figure.",
+      "status": "screened_only"
+    }
+  }
+}

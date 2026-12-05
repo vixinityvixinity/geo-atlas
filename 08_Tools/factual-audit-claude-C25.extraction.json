@@ -1,0 +1,265 @@
+{
+  "batch": "C25",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "PHYS-03-p0103-c01": {
+      "ocr_similarity": 0.826,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0104-c01": {
+      "ocr_similarity": 0.99,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0109-c01": {
+      "ocr_similarity": 0.938,
+      "engine": "tesseract"
+    },
+    "PHYS-03-p0109-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0110-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "PHYS-03-p0111-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    }
+  },
+  "pages": {
+    "PHYS-03-p0103": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ภาพที่ 5.9 เหตุการณ์แผ่นดินไหว ที่เมืองโคเบะ ประเทศญี่ปุ่น เมื่อ ค.ศ. 1995",
+          "gloss": "Figure 5.9: the 1995 earthquake at Kobe, Japan (Hanshin/Awaji earthquake of 17 January 1995)",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 8,
+          "thai": "โดยทั่วไปบริเวณใกล้ศูนย์กลางแผ่นดินไหวจะมีความรุนแรงสูงสุด",
+          "gloss": "Intensity is generally highest near the epicentre",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "สำหรับประเทศไทยใช้มาตราวัดอันดับความรุนแรงแบบเมร์กัลลี ซึ่งมี 12 อันดับ",
+          "gloss": "Thailand uses the 12-level Mercalli intensity scale",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 11,
+          "thai": "มาตราเมร์กัลลี / Magnitude (ตาราง)",
+          "gloss": "Table relating magnitude ranges to Mercalli intensity",
+          "concept_id": "G000034"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0104": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ตารางที่ 5.1 เปรียบเทียบขนาดเหตุการณ์ตามมาตราริกเตอร์และความรุนแรงของเหตุการณ์ที่สัมพันธ์กัน",
+          "gloss": "Table 5.1: Richter magnitude ranges and associated event effects",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 30,
+          "thai": "ขนาดแผ่นดินไหว ไม่มีค่าสูงสุดหรือต่ำสุด อาจเทียบได้กับอุณหภูมิ",
+          "gloss": "Earthquake magnitude has no maximum or minimum, comparable to temperature",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "มีค่าตั้งแต่ 0 ถึง 9 ตามมาตราริกเตอร์",
+          "gloss": "Magnitude ranges from 0 to 9 on the Richter scale",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 35,
+          "thai": "ความรุนแรงแผ่นดินไหว คือ ผลกระทบหรือความเสียหายที่เกิดจากแผ่นดินไหว",
+          "gloss": "Intensity is the effect or damage caused by the earthquake",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 38,
+          "thai": "เหตุการณ์วันที่ 22 เมษายน พ.ศ. 2526 เกิดแผ่นดินไหวที่เหนือเขื่อนศรีนครินทร์ ขนาด 5.9",
+          "gloss": "22 April 1983 earthquake north of Srinagarind Dam, magnitude 5.9",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ที่กรุงเทพฯ ความรุนแรงอยู่ในอันดับ 5 ตามมาตราเมร์กัลลี",
+          "gloss": "Bangkok intensity V on the Mercalli scale",
+          "concept_id": "G000063"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0105": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ระดับความรุนแรงตามมาตราเมร์กัลลีแบบปรับปรุง (Modified Mercalli Intensity [MMI])",
+          "gloss": "Modified Mercalli Intensity levels",
+          "concept_id": "G000034"
+        },
+        {
+          "ocr_line": 5,
+          "thai": "I. เครื่องมือตรวจวัด ... XII. ภัยพิบัติ",
+          "gloss": "Twelve MMI levels with descriptions: instrumental, weak, slight, moderate, rather strong, strong, very strong, destructive, violent, intense, extreme, catastrophic",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "MMI descriptions match the standard 12-level scale in names and order; no issue found.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0109": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "3.3.2 กระบวนการเกิดดินถล่ม",
+          "gloss": "Landslide process section",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 4,
+          "thai": "เมื่อฝนตกหนัก น้ำจะซึมลงไปในดินอย่างรวดเร็วในขณะที่ดินอุ้มน้ำจนอิ่มตัว แรงยึดเกาะระหว่างมวลดินจะลดลง",
+          "gloss": "Heavy rain saturates soil and cohesion falls",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "มีฝนตกหนักต่อเนื่องกันเป็นระยะเวลานาน (มากกว่า 100 มิลลิเมตรต่อวัน)",
+          "gloss": "Prolonged heavy rain (>100 mm/day) as a landslide factor",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "ค.การลื่นไถล (slide) การเกิดดินถล่มชนิดนี้มีน้ำเข้ามาเกี่ยวข้องเสมอ",
+          "gloss": "Slides always involve water",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 30,
+          "thai": "การลื่นไถลในลักษณะครึ่งวงกลม (rotational slide) การเคลื่อนที่จะเป็นไปอย่างช้าๆ",
+          "gloss": "Rotational slide moves slowly",
+          "concept_id": "G000035"
+        },
+        {
+          "ocr_line": 54,
+          "thai": "จ.การไหล (flow) กระบวนการเกิดดินถล่มมีน้ำเข้ามาเกี่ยวข้องมากที่สุด",
+          "gloss": "Flows involve the most water",
+          "concept_id": "G000035"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0110": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "มีฝนตกหนักถึงหนักมาก (มากกว่า 100 มิลลิเมตรต่อวัน)",
+          "gloss": "Warning sign: heavy to very heavy rain (>100 mm/day)",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "4. การจัดการภัยพิบัติทางธรรมชาติ",
+          "gloss": "Section 4: natural disaster management",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 50,
+          "thai": "แผนการป้องกันและบรรเทาสาธารณภัยแห่งชาติ พ.ศ. 2553-2557",
+          "gloss": "National Disaster Prevention and Mitigation Plan 2010-2014",
+          "concept_id": "G000063"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0111": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "4.2.2 การจัดตั้งศูนย์อำนวยการเฉพาะกิจเมื่อเกิดสาธารณภัยขึ้น",
+          "gloss": "Establishing a specific command centre when a disaster occurs",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 56,
+          "thai": "4.2.10 การพิสูจน์อัตลักษณ์บุคคล เป็นหน้าที่หลักของสำนักงานตำรวจแห่งชาติ",
+          "gloss": "Victim identification is mainly the Royal Thai Police's duty",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 67,
+          "thai": "4.2.13 การรับบริจาค สำหรับองค์กรปกครองส่วนท้องถิ่นจัดอยู่ในขอบเขตของส่วนภูมิภาค",
+          "gloss": "Donations: local administrative organisations fall within the regional administration, so the province receives donations",
+          "concept_id": "G000063"
+        }
+      ],
+      "note": null,
+      "status": "claims_reviewed"
+    },
+    "PHYS-03-p0112": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "4.2.15 การประสานความช่วยเหลือจากต่างประเทศ ให้เป็นภารกิจของกรมป้องกันและบรรเทาสาธารณภัยประสานไปยังกระทรวงการต่างประเทศ",
+          "gloss": "Foreign aid is coordinated by the Department of Disaster Prevention and Mitigation via the Ministry of Foreign Affairs",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 19,
+          "thai": "5.1 ภัยหลักก่อให้เกิดภัยอื่นที่ตามมา (compound hazard)",
+          "gloss": "Compound hazards: a primary hazard triggers others (e.g. tsunami then disease)",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "Descriptive disaster-management text; no checkable error found.",
+      "status": "screened_only"
+    },
+    "PHYS-03-p0113": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "5.5.1 การดำเนินการก่อนเกิดภัยเพื่อป้องกันและลดผลกระทบจากสาธารณภัย (mitigation and preparedness)",
+          "gloss": "Pre-disaster actions: mitigation and preparedness",
+          "concept_id": "G000049"
+        },
+        {
+          "ocr_line": 61,
+          "thai": "จังหวัดชายฝั่งทะเลอันดามันพยายามให้ความรู้และเตรียมพร้อมในเรื่องสึนามิและพายุ",
+          "gloss": "Andaman coast provinces prepare for tsunami and storms",
+          "concept_id": "G000049"
+        }
+      ],
+      "note": "Descriptive disaster-management lists; no checkable error found.",
+      "status": "screened_only"
+    }
+  }
+}
