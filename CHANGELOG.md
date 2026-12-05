@@ -1,5 +1,6 @@
 # Changelog
 
+- Fact Audit phase C batches C21, C23, C24 and C18 remap (2026-12-05): 60 pages of PHYS-03; 34 register claims, 28 ingested, 6 quarantined; C18 forest claims remapped to G000032 and redelivered; active snapshot v1-598be09d...; rollback via atlas_ingest --select-version with the previous version in each delivery.json.
 - Fact Audit phase C batches C19, C20, C22 (2026-12-05): 57 pages; 29 register claims, 23 ingested, 6 quarantined; active snapshot v1-8fb00a8c...; C21 pending; rollback via atlas_ingest --select-version with the previous version in each delivery.json.
 - Fact Audit phase C batches C14-C18 (2026-12-05): 92 pages through PHYS-02-p0054; 36 register claims, 16 ingested, 20 quarantined (unresolved or unmapped; 5 C18 forest claims need a forest/biome concept); active snapshot v1-93e5c1e8...; rollback via atlas_ingest --select-version with the previous version in each 08_Tools/factual-audit-claude-C??.delivery.json.
 - Fact Audit phase C batches C08-C13 (2026-12-05): 131 pages through HUM-04-p0051; 50 register claims, 33 ingested, 17 quarantined (unresolved); active snapshot v1-a3c4fcfc...; rollback via atlas_ingest --select-version with the previous version recorded in each 08_Tools/factual-audit-claude-C??.delivery.json.

@@ -1,0 +1,300 @@
+{
+  "title": "Claude Fact Audit register, batch C24",
+  "schema_version": 1,
+  "audit_date": "2026-12-05",
+  "status": "claims_reviewed",
+  "provenance": {
+    "batch": "C24",
+    "reader_output_sha256": "25ea0af4b3cbe8fad40a7ae72a6c68dc06e01161040f5b24dce303e656adcbd5",
+    "pages": [
+      "PHYS-03-p0073",
+      "PHYS-03-p0074",
+      "PHYS-03-p0075",
+      "PHYS-03-p0076",
+      "PHYS-03-p0077",
+      "PHYS-03-p0078",
+      "PHYS-03-p0079",
+      "PHYS-03-p0082",
+      "PHYS-03-p0083",
+      "PHYS-03-p0087",
+      "PHYS-03-p0088",
+      "PHYS-03-p0089",
+      "PHYS-03-p0090",
+      "PHYS-03-p0092",
+      "PHYS-03-p0093",
+      "PHYS-03-p0094",
+      "PHYS-03-p0095",
+      "PHYS-03-p0096",
+      "PHYS-03-p0100",
+      "PHYS-03-p0102"
+    ]
+  },
+  "claims": [
+    {
+      "claim_id": "PHYS-03-p0073-c01",
+      "subject": "Oceanography",
+      "page_id": "PHYS-03-p0073",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 73,
+      "printed_page": "207",
+      "locator": "p.207, paragraph on gyres, lines 65-67",
+      "scan_path": "batch/300dpi/PHYS-03-p0073/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "กระแสน้ำบริเวณผิวหน้าน้ำในมหาสมุทรจะเคลื่อนที่เป็นวง (gyre) โดยมีสมดุลระหว่าง แรงคอริออลิส (Coriolis force) กับแรงโน้มถ่วงของโลก ขึ้นอยู่กับทิศทางของลมและการวางตัวของพื้นทวีป",
+      "english_gloss": "Surface ocean currents move in gyres, balancing Coriolis force against Earth's gravity, depending on wind direction and continental layout.",
+      "verdict": "correct",
+      "issue_types": [
+        "inaccurate_cause"
+      ],
+      "ocr_note": "",
+      "finding": "Geostrophic balance is between the Coriolis force and the horizontal pressure-gradient force (from sea-surface slope), not gravity as such. Gravity acts on the sea-surface slope that creates the pressure gradient, so the wording is misleading.",
+      "suggested_thai": "สมดุลระหว่างแรงคอริออลิสกับแรงเนื่องจากความต่างของความกดดัน (pressure gradient force)",
+      "uncertainty": "Low; mechanism is standard.",
+      "evidence": [
+        {
+          "title": "Geostrophic current - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Geostrophic_current",
+          "locator": "Lead: exact balance between the Coriolis force and the pressure gradient force",
+          "support": "Names the pressure gradient force, not gravity, as the balancing force"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0073-c02",
+      "subject": "Oceanography",
+      "page_id": "PHYS-03-p0073",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 73,
+      "printed_page": "207",
+      "locator": "p.207, plastic paragraph, lines 53-54",
+      "scan_path": "batch/300dpi/PHYS-03-p0073/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ข้อมูลขององค์กรอนุรักษ์ท้องทะเล ปี 2018 ระบุว่า แต่ละปีมีขยะพลาสติกถูกทิ้งลงมหาสมุทรประมาณ 8 ล้านตัน และขยะพลาสติกในมหาสมุทรมากกว่าครึ่งหนึ่งของโลกมาจากประเทศในทวีปเอเชีย",
+      "english_gloss": "A 2018 ocean-conservation source says about 8 million tonnes of plastic enter the ocean each year, and over half of ocean plastic comes from Asian countries.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": "OCR dropped nothing material.",
+      "finding": "About 8 Mt/yr is a commonly cited central estimate for macroplastic, but published ranges are wide (4.8-12.7 Mt for 2010) and other totals are higher. Land-based dominance (~80%) is supported; Asia is the main source region but the opened page gives no exact Asian share, so 'more than half' is not confirmed here.",
+      "suggested_thai": "",
+      "uncertainty": "Estimates vary widely; Asian share not confirmed from an opened source.",
+      "evidence": [
+        {
+          "title": "Marine plastic pollution - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Marine_plastic_pollution",
+          "locator": "Lead and 'Land-based sources'",
+          "support": "About 8 Mt/yr macroplastic; 4.8-12.7 Mt (2015 estimate); just over 80% of ocean plastic debris is land-sourced; most land-based input from South, Southeast and East Asia"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0079-c01",
+      "subject": "Human/Global development",
+      "page_id": "PHYS-03-p0079",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 79,
+      "printed_page": "213",
+      "locator": "p.213, lines 22-23",
+      "scan_path": "batch/300dpi/PHYS-03-p0079/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เพื่อให้เกิดการพัฒนาอย่างต่อเนื่อง เมื่อวันที่ 27 กันยายน พ.ศ. 2558 ในการประชุมสมัชชาสหประชาชาติ ครั้งที่ 70 ณ เมืองนิวยอร์ค ประเทศสหรัฐอเมริกา ประเทศไทยและประเทศต่างๆ ทั่วโลกซึ่งเป็นประเทศสมาชิกองค์การสหประชาชาติรวมทั้งสิ้น 191 ประเทศ ได้มีมติกำหนดและรับรองเป้าหมายแห่งการพัฒนาของโลกขึ้นใหม่",
+      "english_gloss": "On 27 September 2015 at the 70th UN General Assembly, 191 member states adopted the new SDGs.",
+      "verdict": "qualify",
+      "issue_types": [
+        "date_imprecision",
+        "unverified_number"
+      ],
+      "ocr_note": "",
+      "finding": "The UN 2030 Agenda summit ran 25-27 September 2015 and the Agenda was adopted on 25 September (prior register claim HUM-02-p0102-c01). 27 September is the summit's last day, not the adoption date. The page opened does not state a member-state count; 191 is not confirmed.",
+      "suggested_thai": "เมื่อวันที่ 25 กันยายน พ.ศ. 2558 ... (ตรวจจำนวนประเทศสมาชิกจากแหล่งทางการ)",
+      "uncertainty": "Member count unverified.",
+      "evidence": [
+        {
+          "title": "Transforming our world: the 2030 Agenda - UN DESA",
+          "url": "https://sdgs.un.org/2030agenda",
+          "locator": "Summit 25-27 September 2015; 17 goals, 169 targets; effective 1 January 2016",
+          "support": "Dates and goal/target counts"
+        }
+      ],
+      "reused_from": "HUM-02-p0102-c01"
+    },
+    {
+      "claim_id": "PHYS-03-p0090-c01",
+      "subject": "Physics of hazards",
+      "page_id": "PHYS-03-p0090",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 90,
+      "printed_page": "224",
+      "locator": "p.224, lines 18-20",
+      "scan_path": "batch/300dpi/PHYS-03-p0090/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "อาจกล่าวได้ว่า พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุและเป็นส่วนหนึ่งของพลังงานศักย์โดยรวมของวัตถุนั้น",
+      "english_gloss": "Rotational energy is kinetic energy due to rotation and is part of the object's total potential energy.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "Crop checked.",
+      "finding": "Rotational energy is a form of kinetic energy and part of an object's total kinetic energy, not of its potential energy. The first half of the sentence is right; the second half is wrong.",
+      "suggested_thai": "พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุ และเป็นส่วนหนึ่งของพลังงานจลน์โดยรวมของวัตถุนั้น",
+      "uncertainty": "Low.",
+      "evidence": [
+        {
+          "title": "Rotational energy - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Rotational_energy",
+          "locator": "Lead sentence",
+          "support": "Rotational energy is kinetic energy due to rotation and part of total kinetic energy"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0090-c02",
+      "subject": "Seismology",
+      "page_id": "PHYS-03-p0090",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 90,
+      "printed_page": "224",
+      "locator": "p.224, section 1.2.2 item ก",
+      "scan_path": "batch/300dpi/PHYS-03-p0090/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ขนาดของพลังงานหรือขนาดของเหตุการณ์ เช่น ค่าความรุนแรงของลมตามมาตราโบฟอร์ต (Beaufort scale) ซึ่งมี 12 เป็นระดับค่าสูงที่สุด นั่นคือ มีพลังมากที่สุดเมื่อกล่าวถึงลมพายุ และขนาดของแผ่นดินไหวกำหนดค่าตั้งแต่ 0-9 ตามมาตราขนาดโมเมนต์ (moment magnitude scale, MMS) ของ สำนักงานสำรวจทางธรณีวิทยาของสหรัฐอเมริกา (U.S. Geological Survey [USGS])",
+      "english_gloss": "Wind force is scaled on Beaufort 0-12 and earthquake size is set from 0-9 on the moment magnitude scale of USGS.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "oversimplification"
+      ],
+      "ocr_note": "Crop checked.",
+      "finding": "The moment magnitude scale (Mw) has no formal upper cap at 9; USGS discusses Mw 10 as physically conceivable though unlikely, and it is not limited to 0-9 (Mw can be negative for tiny events). The abbreviation is normally Mw, not MMS. The Beaufort 12 maximum is correct for the original scale.",
+      "suggested_thai": "ขนาดแผ่นดินไหวตามมาตราขนาดโมเมนต์ (Mw) ไม่มีขีดจำกัดบนที่ 9 (โดยทั่วไปที่บันทึกได้สูงสุดประมาณ 9.5)",
+      "uncertainty": "Medium; wording could be read as the typical range.",
+      "evidence": [
+        {
+          "title": "Earthquake magnitude, energy release and shaking intensity - USGS",
+          "url": "https://www.usgs.gov/programs/earthquake-hazards/earthquake-magnitude-energy-release-and-shaking-intensity",
+          "locator": "Discussion of Mw 10 and Mw 10.5 and the Mw formula",
+          "support": "Mw defined from seismic moment; no cap at 9; Mw 10 hypothetical"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0096-c01",
+      "subject": "Seismology",
+      "page_id": "PHYS-03-p0096",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 96,
+      "printed_page": "230",
+      "locator": "p.230, lines 19-23",
+      "scan_path": "batch/300dpi/PHYS-03-p0096/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เช่น เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่กรุงโตเกียว ประเทศญี่ปุ่น ในวันที่ 1 กันยายน ค.ศ. 1923 เมื่อพายุไต้ฝุ่นพัดผ่านพื้นที่กรุงโตเกียว และเกิดแผ่นดินไหวครั้งใหญ่ (Great Kanto Earthquake) ตามมาในเย็นวันเดียวกัน ซึ่งมีขนาด 7.9 ตามมาตราโมเมนต์ (Mw)",
+      "english_gloss": "The 1 Sept 1923 Tokyo quake is presented as an example of a typhoon passing over Tokyo with the Great Kanto earthquake following that evening, magnitude 7.9 Mw, as a storm-triggered earthquake.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error",
+        "causal_claim"
+      ],
+      "ocr_note": "Crop checked.",
+      "finding": "The Great Kanto earthquake struck at 11:58 JST (late morning), not evening, and is attributed to subduction on the Sagami Trough. A typhoon passing off the coast only fanned the post-quake fires; it did not trigger the earthquake. Magnitude is about 7.9-8.2 Mw, so 7.9 is at the low end.",
+      "suggested_thai": "เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่คันโต ... ตอนสายวันเดียวกัน (ประมาณ 11:58 น.) ขณะที่มีไต้ฝุ่นอยู่นอกชายฝั่งซึ่งทำให้ลมแรงเร่งไฟไหม้",
+      "uncertainty": "Medium; trigger by storms is not demonstrated for this event.",
+      "evidence": [
+        {
+          "title": "1923 Great Kanto earthquake - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1923_Great_Kant%C5%8D_earthquake",
+          "locator": "Lead and 'Fire' sections",
+          "support": "11:58:32 JST; Mw ~7.9-8.2; typhoon off coast fanned fires; tectonic cause (Sagami Trough)"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0100-c01",
+      "subject": "Climatology",
+      "page_id": "PHYS-03-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 100,
+      "printed_page": "234",
+      "locator": "p.234, Figure 5.6 caption",
+      "scan_path": "batch/300dpi/PHYS-03-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "เหตุการณ์ภัยแล้งที่เกิดขึ้นในภูมิภาคซาเฮล ในทวีปแอฟริกา กินเวลาหลายศตวรรษ และส่งผลกระทบต่อชีวิตมนุษย์นับสิบล้านคน",
+      "english_gloss": "Caption says the Sahel drought lasted centuries and affected tens of millions; the infographic shows the 2012 food crisis with 15.6 million affected and a 25% drop in production since 2010.",
+      "verdict": "unresolved",
+      "issue_types": [
+        "caption_figure_mismatch"
+      ],
+      "ocr_note": "Crop checked.",
+      "finding": "The infographic (Oxfam/UN, via Metro UK 2012) describes a 2012 crisis with 15.6 million people affected; the caption's 'centuries' and 'tens of millions' do not match the figure. Original data source not opened, so the correction is not confirmed.",
+      "suggested_thai": "",
+      "uncertainty": "Oxfam/UN source not opened.",
+      "evidence": []
+    },
+    {
+      "claim_id": "PHYS-03-p0100-c02",
+      "subject": "Regional geography",
+      "page_id": "PHYS-03-p0100",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 100,
+      "printed_page": "234",
+      "locator": "p.234, text below caption",
+      "scan_path": "batch/300dpi/PHYS-03-p0100/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ภูมิภาคซาเฮล เป็นบริเวณกึ่งทะเลทรายในทวีแอฟริกา อยู่ทางตอนใต้ของทะเลทรายสะฮารา ในเขตประเทศมอริเตเนีย มาลี ไนเจอร์ ชาด และซูดาน ดังแสดงในภาพที่ 5.7",
+      "english_gloss": "The Sahel is a semi-desert belt south of the Sahara in Mauritania, Mali, Niger, Chad and Sudan.",
+      "verdict": "qualify",
+      "issue_types": [
+        "incomplete"
+      ],
+      "ocr_note": "Second line of the sentence taken from OCR; crop showed only the first line, tail read from the Paddle OCR; original_thai tail ('ดังแสดงในภาพที่ 5.7') not visually confirmed.",
+      "finding": "The Sahel is a transition zone south of the Sahara but spans more countries than the five listed (for example Senegal, Burkina Faso, Nigeria, South Sudan, Eritrea), as the textbook's own Figure 5.7 shows.",
+      "suggested_thai": "ในเขตประเทศ เช่น มอริเตเนีย เซเนกัล มาลี บูร์กินาฟาโซ ไนเจอร์ ไนจีเรีย ชาด และซูดาน",
+      "uncertainty": "Low; definitions of the Sahel vary.",
+      "evidence": [
+        {
+          "title": "Sahel - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Sahel",
+          "locator": "Lead / country list",
+          "support": "Lists 15 countries including Senegal, Burkina Faso, Nigeria, South Sudan, Eritrea"
+        }
+      ]
+    },
+    {
+      "claim_id": "PHYS-03-p0102-c01",
+      "subject": "Seismology",
+      "page_id": "PHYS-03-p0102",
+      "region_ids": [],
+      "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+      "pdf_page": 102,
+      "printed_page": "236",
+      "locator": "p.236, last paragraph",
+      "scan_path": "batch/300dpi/PHYS-03-p0102/scan.png",
+      "scan_status": "visually_verified",
+      "original_thai": "ในภาพที่ 5.9 เหตุการณ์ Great Hanshin Earthquake วัดขนาดแรงสั่นสะเทือนใกล้จุดศูนย์กลางแผ่นดินไหวได้ 7.2 ตามมาตราริกเตอร์ คร่าชีวิตประชากรกว่า 6,400 คน",
+      "english_gloss": "The Great Hanshin earthquake measured 7.2 on the Richter scale near the epicentre and killed over 6,400.",
+      "verdict": "correct",
+      "issue_types": [
+        "factual_error"
+      ],
+      "ocr_note": "Crop checked.",
+      "finding": "The 1995 Great Hanshin (Kobe) earthquake is rated Mw 6.9 and JMA magnitude 7.3, not 7.2 Richter. The death toll ranges 5,502-6,434, so 'over 6,400' matches only the upper figure.",
+      "suggested_thai": "ขนาด 6.9 Mw (7.3 ตามมาตราของ JMA) เสียชีวิตประมาณ 6,400 คน",
+      "uncertainty": "Medium on tolls; sources differ.",
+      "evidence": [
+        {
+          "title": "1995 Great Hanshin earthquake - Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/1995_Great_Hanshin_earthquake",
+          "locator": "Infobox",
+          "support": "Mw 6.9, Mj 7.3, deaths 5,502-6,434"
+        }
+      ]
+    }
+  ]
+}

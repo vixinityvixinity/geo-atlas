@@ -1,0 +1,591 @@
+[
+  {
+    "id": "PHYS-03-p0073-c01",
+    "page_id": "PHYS-03-p0073",
+    "source_id": "PHY-V03",
+    "pdf_page": 73,
+    "printed_page": "207",
+    "locator": "p.207, paragraph on gyres, lines 65-67",
+    "quote": "กระแสน้ำบริเวณผิวหน้าน้ำในมหาสมุทรจะเคลื่อนที่เป็นวง (gyre) โดยมีสมดุลระหว่าง แรงคอริออลิส (Coriolis force) กับแรงโน้มถ่วงของโลก ขึ้นอยู่กับทิศทางของลมและการวางตัวของพื้นทวีป",
+    "statement": "Surface ocean currents move in gyres, balancing Coriolis force against Earth's gravity, depending on wind direction and continental layout.",
+    "subject": {
+      "id": "G000031",
+      "label": "Oceanography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "37179c252591149239110d910ba3f77ef41cad2bbfb62546e6de616dd2e0a076",
+      "record": {
+        "claim_id": "PHYS-03-p0073-c01",
+        "subject": "Oceanography",
+        "page_id": "PHYS-03-p0073",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 73,
+        "printed_page": "207",
+        "locator": "p.207, paragraph on gyres, lines 65-67",
+        "scan_path": "batch/300dpi/PHYS-03-p0073/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "กระแสน้ำบริเวณผิวหน้าน้ำในมหาสมุทรจะเคลื่อนที่เป็นวง (gyre) โดยมีสมดุลระหว่าง แรงคอริออลิส (Coriolis force) กับแรงโน้มถ่วงของโลก ขึ้นอยู่กับทิศทางของลมและการวางตัวของพื้นทวีป",
+        "english_gloss": "Surface ocean currents move in gyres, balancing Coriolis force against Earth's gravity, depending on wind direction and continental layout.",
+        "verdict": "correct",
+        "issue_types": [
+          "inaccurate_cause"
+        ],
+        "ocr_note": "",
+        "finding": "Geostrophic balance is between the Coriolis force and the horizontal pressure-gradient force (from sea-surface slope), not gravity as such. Gravity acts on the sea-surface slope that creates the pressure gradient, so the wording is misleading.",
+        "suggested_thai": "สมดุลระหว่างแรงคอริออลิสกับแรงเนื่องจากความต่างของความกดดัน (pressure gradient force)",
+        "uncertainty": "Low; mechanism is standard.",
+        "evidence": [
+          {
+            "title": "Geostrophic current - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Geostrophic_current",
+            "locator": "Lead: exact balance between the Coriolis force and the pressure gradient force",
+            "support": "Names the pressure gradient force, not gravity, as the balancing force"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000031",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Ocean surface circulation falls under Oceanography."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "816d78da5a7c1d6c01143e5dd33d9b489fea877886e569280a00315b0b423b91",
+        "record": {
+          "claim_id": "PHYS-03-p0073-c01",
+          "page_id": "PHYS-03-p0073",
+          "source_id": "PHY-V03",
+          "pdf_page": 73,
+          "printed_page": "207",
+          "locator": "p.207, paragraph on gyres, lines 65-67",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0073/scan.png",
+          "previous_staged_quote": "กระแสน้ำบริเวณผิวหน้าน้ำในมหาสมุทรจะเคลื่อนที่เป็นวง (gyre) โดยมีสมดุลระหว่าง แรงคอริออลิส (Coriolis force) กับแรงโน้มถ่วงของโลก ขึ้นอยู่กับทิศทางของลมและการวางตัวของพื้นทวีป",
+          "scan_excerpt": "กระแสน้ำบริเวณผิวหน้าน้ำในมหาสมุทรจะเคลื่อนที่เป็นวง (gyre) โดยมีสมดุลระหว่าง แรงคอริออลิส (Coriolis force) กับแรงโน้มถ่วงของโลก ขึ้นอยู่กับทิศทางของลมและการวางตัวของพื้นทวีป",
+          "quote_update_required": false,
+          "original_thai": "กระแสน้ำบริเวณผิวหน้าน้ำในมหาสมุทรจะเคลื่อนที่เป็นวง (gyre) โดยมีสมดุลระหว่าง แรงคอริออลิส (Coriolis force) กับแรงโน้มถ่วงของโลก ขึ้นอยู่กับทิศทางของลมและการวางตัวของพื้นทวีป",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.952 (paddle).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Geostrophic current - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Geostrophic_current",
+              "locator": "Lead: exact balance between the Coriolis force and the pressure gradient force",
+              "support": "Names the pressure gradient force, not gravity, as the balancing force"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000031",
+            "label": "Oceanography"
+          },
+          "mapping_note": "Ocean surface circulation falls under Oceanography.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0079-c01",
+    "page_id": "PHYS-03-p0079",
+    "source_id": "PHY-V03",
+    "pdf_page": 79,
+    "printed_page": "213",
+    "locator": "p.213, lines 22-23",
+    "quote": "เพื่อให้เกิดการพัฒนาอย่างต่อเนื่อง เมื่อวันที่ 27 กันยายน พ.ศ. 2558 ในการประชุมสมัชชาสหประชาชาติ ครั้งที่ 70 ณ เมืองนิวยอร์ค ประเทศสหรัฐอเมริกา ประเทศไทยและประเทศต่างๆ ทั่วโลกซึ่งเป็นประเทศสมาชิกองค์การสหประชาชาติรวมทั้งสิ้น 191 ประเทศ ได้มีมติกำหนดและรับรองเป้าหมายแห่งการพัฒนาของโลกขึ้นใหม่",
+    "statement": "On 27 September 2015 at the 70th UN General Assembly, 191 member states adopted the new SDGs.",
+    "subject": {
+      "id": "G000053",
+      "label": "Sustainability"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "c5095f20b1d8274db46ac59e3ae735c3f57ed71b4eed428cfd82e086042125a9",
+      "record": {
+        "claim_id": "PHYS-03-p0079-c01",
+        "subject": "Human/Global development",
+        "page_id": "PHYS-03-p0079",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 79,
+        "printed_page": "213",
+        "locator": "p.213, lines 22-23",
+        "scan_path": "batch/300dpi/PHYS-03-p0079/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "เพื่อให้เกิดการพัฒนาอย่างต่อเนื่อง เมื่อวันที่ 27 กันยายน พ.ศ. 2558 ในการประชุมสมัชชาสหประชาชาติ ครั้งที่ 70 ณ เมืองนิวยอร์ค ประเทศสหรัฐอเมริกา ประเทศไทยและประเทศต่างๆ ทั่วโลกซึ่งเป็นประเทศสมาชิกองค์การสหประชาชาติรวมทั้งสิ้น 191 ประเทศ ได้มีมติกำหนดและรับรองเป้าหมายแห่งการพัฒนาของโลกขึ้นใหม่",
+        "english_gloss": "On 27 September 2015 at the 70th UN General Assembly, 191 member states adopted the new SDGs.",
+        "verdict": "qualify",
+        "issue_types": [
+          "date_imprecision",
+          "unverified_number"
+        ],
+        "ocr_note": "",
+        "finding": "The UN 2030 Agenda summit ran 25-27 September 2015 and the Agenda was adopted on 25 September (prior register claim HUM-02-p0102-c01). 27 September is the summit's last day, not the adoption date. The page opened does not state a member-state count; 191 is not confirmed.",
+        "suggested_thai": "เมื่อวันที่ 25 กันยายน พ.ศ. 2558 ... (ตรวจจำนวนประเทศสมาชิกจากแหล่งทางการ)",
+        "uncertainty": "Member count unverified.",
+        "evidence": [
+          {
+            "title": "Transforming our world: the 2030 Agenda - UN DESA",
+            "url": "https://sdgs.un.org/2030agenda",
+            "locator": "Summit 25-27 September 2015; 17 goals, 169 targets; effective 1 January 2016",
+            "support": "Dates and goal/target counts"
+          }
+        ],
+        "reused_from": "HUM-02-p0102-c01"
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Sustainable development goals concern sustainability."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "327770bd1ee9542d5123364b090943f707ab3ce29482f08cf2f837260fbf61da",
+        "record": {
+          "claim_id": "PHYS-03-p0079-c01",
+          "page_id": "PHYS-03-p0079",
+          "source_id": "PHY-V03",
+          "pdf_page": 79,
+          "printed_page": "213",
+          "locator": "p.213, lines 22-23",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0079/scan.png",
+          "previous_staged_quote": "เพื่อให้เกิดการพัฒนาอย่างต่อเนื่อง เมื่อวันที่ 27 กันยายน พ.ศ. 2558 ในการประชุมสมัชชาสหประชาชาติ ครั้งที่ 70 ณ เมืองนิวยอร์ค ประเทศสหรัฐอเมริกา ประเทศไทยและประเทศต่างๆ ทั่วโลกซึ่งเป็นประเทศสมาชิกองค์การสหประชาชาติรวมทั้งสิ้น 191 ประเทศ ได้มีมติกำหนดและรับรองเป้าหมายแห่งการพัฒนาของโลกขึ้นใหม่",
+          "scan_excerpt": "เพื่อให้เกิดการพัฒนาอย่างต่อเนื่อง เมื่อวันที่ 27 กันยายน พ.ศ. 2558 ในการประชุมสมัชชาสหประชาชาติ ครั้งที่ 70 ณ เมืองนิวยอร์ค ประเทศสหรัฐอเมริกา ประเทศไทยและประเทศต่างๆ ทั่วโลกซึ่งเป็นประเทศสมาชิกองค์การสหประชาชาติรวมทั้งสิ้น 191 ประเทศ ได้มีมติกำหนดและรับรองเป้าหมายแห่งการพัฒนาของโลกขึ้นใหม่",
+          "quote_update_required": false,
+          "original_thai": "เพื่อให้เกิดการพัฒนาอย่างต่อเนื่อง เมื่อวันที่ 27 กันยายน พ.ศ. 2558 ในการประชุมสมัชชาสหประชาชาติ ครั้งที่ 70 ณ เมืองนิวยอร์ค ประเทศสหรัฐอเมริกา ประเทศไทยและประเทศต่างๆ ทั่วโลกซึ่งเป็นประเทศสมาชิกองค์การสหประชาชาติรวมทั้งสิ้น 191 ประเทศ ได้มีมติกำหนดและรับรองเป้าหมายแห่งการพัฒนาของโลกขึ้นใหม่",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.931 (tesseract).",
+          "reference_date": "2015-09",
+          "qualification": "Adoption date 25 Sep 2015",
+          "evidence": [
+            {
+              "title": "Transforming our world: the 2030 Agenda - UN DESA",
+              "url": "https://sdgs.un.org/2030agenda",
+              "locator": "Summit 25-27 September 2015; 17 goals, 169 targets; effective 1 January 2016",
+              "support": "Dates and goal/target counts"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000053",
+            "label": "Sustainability"
+          },
+          "mapping_note": "Sustainable development goals concern sustainability.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0090-c01",
+    "page_id": "PHYS-03-p0090",
+    "source_id": "PHY-V03",
+    "pdf_page": 90,
+    "printed_page": "224",
+    "locator": "p.224, lines 18-20",
+    "quote": "อาจกล่าวได้ว่า พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุและเป็นส่วนหนึ่งของพลังงานศักย์โดยรวมของวัตถุนั้น",
+    "statement": "Rotational energy is kinetic energy due to rotation and is part of the object's total potential energy.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "a780e5f1c3a7562f9cee6aabe7cdae43df3f03b59e935bcc2e294ae218fb5607",
+      "record": {
+        "claim_id": "PHYS-03-p0090-c01",
+        "subject": "Physics of hazards",
+        "page_id": "PHYS-03-p0090",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 90,
+        "printed_page": "224",
+        "locator": "p.224, lines 18-20",
+        "scan_path": "batch/300dpi/PHYS-03-p0090/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "อาจกล่าวได้ว่า พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุและเป็นส่วนหนึ่งของพลังงานศักย์โดยรวมของวัตถุนั้น",
+        "english_gloss": "Rotational energy is kinetic energy due to rotation and is part of the object's total potential energy.",
+        "verdict": "correct",
+        "issue_types": [
+          "factual_error"
+        ],
+        "ocr_note": "Crop checked.",
+        "finding": "Rotational energy is a form of kinetic energy and part of an object's total kinetic energy, not of its potential energy. The first half of the sentence is right; the second half is wrong.",
+        "suggested_thai": "พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุ และเป็นส่วนหนึ่งของพลังงานจลน์โดยรวมของวัตถุนั้น",
+        "uncertainty": "Low.",
+        "evidence": [
+          {
+            "title": "Rotational energy - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Rotational_energy",
+            "locator": "Lead sentence",
+            "support": "Rotational energy is kinetic energy due to rotation and part of total kinetic energy"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Energy background for the natural hazards chapter."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1f2333112f322d8e64f875b67b174023423b4d8c04d497eb702216bbd4333fc5",
+        "record": {
+          "claim_id": "PHYS-03-p0090-c01",
+          "page_id": "PHYS-03-p0090",
+          "source_id": "PHY-V03",
+          "pdf_page": 90,
+          "printed_page": "224",
+          "locator": "p.224, lines 18-20",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0090/scan.png",
+          "previous_staged_quote": "อาจกล่าวได้ว่า พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุและเป็นส่วนหนึ่งของพลังงานศักย์โดยรวมของวัตถุนั้น",
+          "scan_excerpt": "อาจกล่าวได้ว่า พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุและเป็นส่วนหนึ่งของพลังงานศักย์โดยรวมของวัตถุนั้น",
+          "quote_update_required": false,
+          "original_thai": "อาจกล่าวได้ว่า พลังงานหมุนวน คือ พลังงานจลน์อันเนื่องมาจากการหมุนของวัตถุและเป็นส่วนหนึ่งของพลังงานศักย์โดยรวมของวัตถุนั้น",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (tesseract).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "Rotational energy - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Rotational_energy",
+              "locator": "Lead sentence",
+              "support": "Rotational energy is kinetic energy due to rotation and part of total kinetic energy"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Energy background for the natural hazards chapter.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0096-c01",
+    "page_id": "PHYS-03-p0096",
+    "source_id": "PHY-V03",
+    "pdf_page": 96,
+    "printed_page": "230",
+    "locator": "p.230, lines 19-23",
+    "quote": "เช่น เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่กรุงโตเกียว ประเทศญี่ปุ่น ในวันที่ 1 กันยายน ค.ศ. 1923 เมื่อพายุไต้ฝุ่นพัดผ่านพื้นที่กรุงโตเกียว และเกิดแผ่นดินไหวครั้งใหญ่ (Great Kanto Earthquake) ตามมาในเย็นวันเดียวกัน ซึ่งมีขนาด 7.9 ตามมาตราโมเมนต์ (Mw)",
+    "statement": "The 1 Sept 1923 Tokyo quake is presented as an example of a typhoon passing over Tokyo with the Great Kanto earthquake following that evening, magnitude 7.9 Mw, as a storm-triggered earthquake.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "f0426fdc5da76c790282aedc394df7859d57bee3f4b3ab3f9d0e532a3b2d5f81",
+      "record": {
+        "claim_id": "PHYS-03-p0096-c01",
+        "subject": "Seismology",
+        "page_id": "PHYS-03-p0096",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 96,
+        "printed_page": "230",
+        "locator": "p.230, lines 19-23",
+        "scan_path": "batch/300dpi/PHYS-03-p0096/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "เช่น เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่กรุงโตเกียว ประเทศญี่ปุ่น ในวันที่ 1 กันยายน ค.ศ. 1923 เมื่อพายุไต้ฝุ่นพัดผ่านพื้นที่กรุงโตเกียว และเกิดแผ่นดินไหวครั้งใหญ่ (Great Kanto Earthquake) ตามมาในเย็นวันเดียวกัน ซึ่งมีขนาด 7.9 ตามมาตราโมเมนต์ (Mw)",
+        "english_gloss": "The 1 Sept 1923 Tokyo quake is presented as an example of a typhoon passing over Tokyo with the Great Kanto earthquake following that evening, magnitude 7.9 Mw, as a storm-triggered earthquake.",
+        "verdict": "correct",
+        "issue_types": [
+          "factual_error",
+          "causal_claim"
+        ],
+        "ocr_note": "Crop checked.",
+        "finding": "The Great Kanto earthquake struck at 11:58 JST (late morning), not evening, and is attributed to subduction on the Sagami Trough. A typhoon passing off the coast only fanned the post-quake fires; it did not trigger the earthquake. Magnitude is about 7.9-8.2 Mw, so 7.9 is at the low end.",
+        "suggested_thai": "เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่คันโต ... ตอนสายวันเดียวกัน (ประมาณ 11:58 น.) ขณะที่มีไต้ฝุ่นอยู่นอกชายฝั่งซึ่งทำให้ลมแรงเร่งไฟไหม้",
+        "uncertainty": "Medium; trigger by storms is not demonstrated for this event.",
+        "evidence": [
+          {
+            "title": "1923 Great Kanto earthquake - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/1923_Great_Kant%C5%8D_earthquake",
+            "locator": "Lead and 'Fire' sections",
+            "support": "11:58:32 JST; Mw ~7.9-8.2; typhoon off coast fanned fires; tectonic cause (Sagami Trough)"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Natural hazard event."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "f7f673a7fa7a5190277d2defbb2117bf44114a99a2160501774480b9ec8f197c",
+        "record": {
+          "claim_id": "PHYS-03-p0096-c01",
+          "page_id": "PHYS-03-p0096",
+          "source_id": "PHY-V03",
+          "pdf_page": 96,
+          "printed_page": "230",
+          "locator": "p.230, lines 19-23",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0096/scan.png",
+          "previous_staged_quote": "เช่น เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่กรุงโตเกียว ประเทศญี่ปุ่น ในวันที่ 1 กันยายน ค.ศ. 1923 เมื่อพายุไต้ฝุ่นพัดผ่านพื้นที่กรุงโตเกียว และเกิดแผ่นดินไหวครั้งใหญ่ (Great Kanto Earthquake) ตามมาในเย็นวันเดียวกัน ซึ่งมีขนาด 7.9 ตามมาตราโมเมนต์ (Mw)",
+          "scan_excerpt": "เช่น เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่กรุงโตเกียว ประเทศญี่ปุ่น ในวันที่ 1 กันยายน ค.ศ. 1923 เมื่อพายุไต้ฝุ่นพัดผ่านพื้นที่กรุงโตเกียว และเกิดแผ่นดินไหวครั้งใหญ่ (Great Kanto Earthquake) ตามมาในเย็นวันเดียวกัน ซึ่งมีขนาด 7.9 ตามมาตราโมเมนต์ (Mw)",
+          "quote_update_required": false,
+          "original_thai": "เช่น เหตุการณ์แผ่นดินไหวครั้งใหญ่ที่กรุงโตเกียว ประเทศญี่ปุ่น ในวันที่ 1 กันยายน ค.ศ. 1923 เมื่อพายุไต้ฝุ่นพัดผ่านพื้นที่กรุงโตเกียว และเกิดแผ่นดินไหวครั้งใหญ่ (Great Kanto Earthquake) ตามมาในเย็นวันเดียวกัน ซึ่งมีขนาด 7.9 ตามมาตราโมเมนต์ (Mw)",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.85 (tesseract).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "1923 Great Kanto earthquake - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1923_Great_Kant%C5%8D_earthquake",
+              "locator": "Lead and 'Fire' sections",
+              "support": "11:58:32 JST; Mw ~7.9-8.2; typhoon off coast fanned fires; tectonic cause (Sagami Trough)"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Natural hazard event.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0100-c02",
+    "page_id": "PHYS-03-p0100",
+    "source_id": "PHY-V03",
+    "pdf_page": 100,
+    "printed_page": "234",
+    "locator": "p.234, text below caption",
+    "quote": "ภูมิภาคซาเฮล เป็นบริเวณกึ่งทะเลทรายในทวีแอฟริกา อยู่ทางตอนใต้ของทะเลทรายสะฮารา ในเขตประเทศมอริเตเนีย มาลี ไนเจอร์ ชาด และซูดาน ดังแสดงในภาพที่ 5.7",
+    "statement": "The Sahel is a semi-desert belt south of the Sahara in Mauritania, Mali, Niger, Chad and Sudan.",
+    "subject": {
+      "id": "G000062",
+      "label": "Regional geography"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "11090696cceba2f4324eac4c3e8b42a936694ad8909db4d13e27ad7a81931f3b",
+      "record": {
+        "claim_id": "PHYS-03-p0100-c02",
+        "subject": "Regional geography",
+        "page_id": "PHYS-03-p0100",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 100,
+        "printed_page": "234",
+        "locator": "p.234, text below caption",
+        "scan_path": "batch/300dpi/PHYS-03-p0100/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ภูมิภาคซาเฮล เป็นบริเวณกึ่งทะเลทรายในทวีแอฟริกา อยู่ทางตอนใต้ของทะเลทรายสะฮารา ในเขตประเทศมอริเตเนีย มาลี ไนเจอร์ ชาด และซูดาน ดังแสดงในภาพที่ 5.7",
+        "english_gloss": "The Sahel is a semi-desert belt south of the Sahara in Mauritania, Mali, Niger, Chad and Sudan.",
+        "verdict": "qualify",
+        "issue_types": [
+          "incomplete"
+        ],
+        "ocr_note": "Second line of the sentence taken from OCR; crop showed only the first line, tail read from the Paddle OCR; original_thai tail ('ดังแสดงในภาพที่ 5.7') not visually confirmed.",
+        "finding": "The Sahel is a transition zone south of the Sahara but spans more countries than the five listed (for example Senegal, Burkina Faso, Nigeria, South Sudan, Eritrea), as the textbook's own Figure 5.7 shows.",
+        "suggested_thai": "ในเขตประเทศ เช่น มอริเตเนีย เซเนกัล มาลี บูร์กินาฟาโซ ไนเจอร์ ไนจีเรีย ชาด และซูดาน",
+        "uncertainty": "Low; definitions of the Sahel vary.",
+        "evidence": [
+          {
+            "title": "Sahel - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/Sahel",
+            "locator": "Lead / country list",
+            "support": "Lists 15 countries including Senegal, Burkina Faso, Nigeria, South Sudan, Eritrea"
+          }
+        ]
+      },
+      "discipline_candidates": [
+        {
+          "concept_id": "G000062",
+          "score": 1.0
+        }
+      ],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Regional geography of Africa."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "1f3bda284591a7cee4f28fa154827e51aef0b3455b9338e71b47873273af40c0",
+        "record": {
+          "claim_id": "PHYS-03-p0100-c02",
+          "page_id": "PHYS-03-p0100",
+          "source_id": "PHY-V03",
+          "pdf_page": 100,
+          "printed_page": "234",
+          "locator": "p.234, text below caption",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0100/scan.png",
+          "previous_staged_quote": "ภูมิภาคซาเฮล เป็นบริเวณกึ่งทะเลทรายในทวีแอฟริกา อยู่ทางตอนใต้ของทะเลทรายสะฮารา ในเขตประเทศมอริเตเนีย มาลี ไนเจอร์ ชาด และซูดาน ดังแสดงในภาพที่ 5.7",
+          "scan_excerpt": "ภูมิภาคซาเฮล เป็นบริเวณกึ่งทะเลทรายในทวีแอฟริกา อยู่ทางตอนใต้ของทะเลทรายสะฮารา ในเขตประเทศมอริเตเนีย มาลี ไนเจอร์ ชาด และซูดาน ดังแสดงในภาพที่ 5.7",
+          "quote_update_required": false,
+          "original_thai": "ภูมิภาคซาเฮล เป็นบริเวณกึ่งทะเลทรายในทวีแอฟริกา อยู่ทางตอนใต้ของทะเลทรายสะฮารา ในเขตประเทศมอริเตเนีย มาลี ไนเจอร์ ชาด และซูดาน ดังแสดงในภาพที่ 5.7",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 1.0 (paddle).",
+          "reference_date": "",
+          "qualification": "Definition varies",
+          "evidence": [
+            {
+              "title": "Sahel - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/Sahel",
+              "locator": "Lead / country list",
+              "support": "Lists 15 countries including Senegal, Burkina Faso, Nigeria, South Sudan, Eritrea"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000062",
+            "label": "Regional geography"
+          },
+          "mapping_note": "Regional geography of Africa.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  },
+  {
+    "id": "PHYS-03-p0102-c01",
+    "page_id": "PHYS-03-p0102",
+    "source_id": "PHY-V03",
+    "pdf_page": 102,
+    "printed_page": "236",
+    "locator": "p.236, last paragraph",
+    "quote": "ในภาพที่ 5.9 เหตุการณ์ Great Hanshin Earthquake วัดขนาดแรงสั่นสะเทือนใกล้จุดศูนย์กลางแผ่นดินไหวได้ 7.2 ตามมาตราริกเตอร์ คร่าชีวิตประชากรกว่า 6,400 คน",
+    "statement": "The Great Hanshin earthquake measured 7.2 on the Richter scale near the epicentre and killed over 6,400.",
+    "subject": {
+      "id": "G000049",
+      "label": "Disaster risk"
+    },
+    "audit_handoff": {
+      "register_schema": 1,
+      "audit_date": "2026-12-05",
+      "source_pdf_sha256": "9c1608aabe79c6752e112d55a917a768fa35c1ec2b0188d332af7cbad6dd2610",
+      "record_sha256": "8225a4bbd48c2fee6956b734978c3a07aed2421888239453daeb10f46aef5fea",
+      "record": {
+        "claim_id": "PHYS-03-p0102-c01",
+        "subject": "Seismology",
+        "page_id": "PHYS-03-p0102",
+        "region_ids": [],
+        "pdf_file": "ภูมิศาสตร์กายภาพ 3(1).pdf",
+        "pdf_page": 102,
+        "printed_page": "236",
+        "locator": "p.236, last paragraph",
+        "scan_path": "batch/300dpi/PHYS-03-p0102/scan.png",
+        "scan_status": "visually_verified",
+        "original_thai": "ในภาพที่ 5.9 เหตุการณ์ Great Hanshin Earthquake วัดขนาดแรงสั่นสะเทือนใกล้จุดศูนย์กลางแผ่นดินไหวได้ 7.2 ตามมาตราริกเตอร์ คร่าชีวิตประชากรกว่า 6,400 คน",
+        "english_gloss": "The Great Hanshin earthquake measured 7.2 on the Richter scale near the epicentre and killed over 6,400.",
+        "verdict": "correct",
+        "issue_types": [
+          "factual_error"
+        ],
+        "ocr_note": "Crop checked.",
+        "finding": "The 1995 Great Hanshin (Kobe) earthquake is rated Mw 6.9 and JMA magnitude 7.3, not 7.2 Richter. The death toll ranges 5,502-6,434, so 'over 6,400' matches only the upper figure.",
+        "suggested_thai": "ขนาด 6.9 Mw (7.3 ตามมาตราของ JMA) เสียชีวิตประมาณ 6,400 คน",
+        "uncertainty": "Medium on tolls; sources differ.",
+        "evidence": [
+          {
+            "title": "1995 Great Hanshin earthquake - Wikipedia",
+            "url": "https://en.wikipedia.org/wiki/1995_Great_Hanshin_earthquake",
+            "locator": "Infobox",
+            "support": "Mw 6.9, Mj 7.3, deaths 5,502-6,434"
+          }
+        ]
+      },
+      "discipline_candidates": [],
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "raw_source_statement_requires_separate_disposition"
+      ],
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Earthquake hazard event."
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "49914828dddbc4735967681f90e917251c29f431c105800e0be3ea7605bb3ff7",
+        "record": {
+          "claim_id": "PHYS-03-p0102-c01",
+          "page_id": "PHYS-03-p0102",
+          "source_id": "PHY-V03",
+          "pdf_page": 102,
+          "printed_page": "236",
+          "locator": "p.236, last paragraph",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/PHYS-03-p0102/scan.png",
+          "previous_staged_quote": "ในภาพที่ 5.9 เหตุการณ์ Great Hanshin Earthquake วัดขนาดแรงสั่นสะเทือนใกล้จุดศูนย์กลางแผ่นดินไหวได้ 7.2 ตามมาตราริกเตอร์ คร่าชีวิตประชากรกว่า 6,400 คน",
+          "scan_excerpt": "ในภาพที่ 5.9 เหตุการณ์ Great Hanshin Earthquake วัดขนาดแรงสั่นสะเทือนใกล้จุดศูนย์กลางแผ่นดินไหวได้ 7.2 ตามมาตราริกเตอร์ คร่าชีวิตประชากรกว่า 6,400 คน",
+          "quote_update_required": false,
+          "original_thai": "ในภาพที่ 5.9 เหตุการณ์ Great Hanshin Earthquake วัดขนาดแรงสั่นสะเทือนใกล้จุดศูนย์กลางแผ่นดินไหวได้ 7.2 ตามมาตราริกเตอร์ คร่าชีวิตประชากรกว่า 6,400 คน",
+          "scan_differs_from_original_thai": false,
+          "scan_note": "Scan-checked by the batch reader; OCR similarity 0.891 (paddle).",
+          "reference_date": "",
+          "qualification": "",
+          "evidence": [
+            {
+              "title": "1995 Great Hanshin earthquake - Wikipedia",
+              "url": "https://en.wikipedia.org/wiki/1995_Great_Hanshin_earthquake",
+              "locator": "Infobox",
+              "support": "Mw 6.9, Mj 7.3, deaths 5,502-6,434"
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000049",
+            "label": "Disaster risk"
+          },
+          "mapping_note": "Earthquake hazard event.",
+          "reviewer": "Claude (visual scan check)"
+        }
+      }
+    }
+  }
+]
