@@ -1,0 +1,96 @@
+P|PHYS-03-p0041|body|
+I|1|definition|50|new:environmental-geography|environmental geography|ภูมิศาสตร์สิ่งแวดล้อม|Study of relationships between organisms and their external environment in various regions
+I|2|concept|51-53|new:environmental-geography|scope of environmental geography|ขอบเขตการศึกษาภูมิศาสตร์สิ่งแวดล้อม|Studies organisms' living and coexistence, matter and energy flow via food chains, webs, biogeochemical cycles
+I|3|classification|52|new:biogeochemical-cycle|biogeochemical cycles|วัฏจักรชีวธรณีเคมี|Examples: nitrogen, carbon, water and phosphorus cycles
+I|4|process|52-54|new:biogeochemical-cycle|nutrient cycling|การหมุนเวียนของสารอาหาร|Cycles circulate nutrients endlessly through organisms and environment, letting life persist in balance
+I|5|causal|54-55|new:organism-dispersal|crowding drives dispersal||Same-species grouping causes shortage of food and habitat, so organisms disperse to reduce competition
+I|6|concept|55-56|new:dispersal-barrier|dispersal barriers|สิ่งกีดขวางการแพร่กระจาย|Dispersal of organisms often encounters barriers
+I|7|classification|56-57|new:physical-barrier|physical barrier|สิ่งกีดขวางทางกายภาพ|Examples: land, islands, mountains, water bodies, deserts, seas
+I|8|classification|57|new:climatic-barrier|climatic barrier|สิ่งกีดขวางทางภูมิอากาศ|Examples: temperature, light, humidity
+I|9|classification|58|new:biological-barrier|biological barrier|สิ่งกีดขวางทางชีวภาพ|Examples: food, enemies, disease, competition
+I|10|mechanism|58-59|new:organism-dispersal|carrier-assisted dispersal|การแพร่กระจายโดยมีสิ่งพาไป|Carried by wind, water or animals; this pattern can occur at any time
+I|11|mechanism|60-61|new:organism-dispersal|self-movement and geographic change dispersal|การแพร่กระจายโดยเคลื่อนที่เองและการเปลี่ยนแปลงทางภูมิศาสตร์|Self-movement such as migration, and geographic changes such as tectonic plate movement
+I|12|causal|62-63|new:environmental-imbalance|natural causes of environmental imbalance||Environment loses balance naturally, for example through volcanic eruptions and earthquakes
+I|13|causal|62-64|new:environmental-imbalance|human causes of environmental imbalance||Human-caused pollution: bad air, wastewater, degraded soil, global warming, climate change
+X|13|น้ำเสีย ดินเสื่อมโทรม ภาวะโลกร้อน
+I|14|causal|64-65|new:environmental-imbalance|impacts of environmental imbalance||Organisms are affected, with consequent effects on economy and society
+I|15|principle|65-66|new:environmental-conservation|conservation-based management|การจัดการสิ่งแวดล้อมและทรัพยากรด้วยแนวคิดการอนุรักษ์|Manage environment and resources by conservation, balanced coexistence, aiming at future sustainability
+I|16|process|68-69|-|organismal internal balance|การรักษาสภาวะภายในร่างกาย|Organisms survive when organs work systematically to keep internal conditions balanced
+I|17|principle|69-72|new:environment|dependence of organisms on environment|การพึ่งพาสิ่งแวดล้อมของสิ่งมีชีวิต|No organism lives without environment; relations direct or indirect, positive or negative; environmental change affects organisms
+I|18|concept|72-74|new:biogeochemical-cycle|matter cycling and energy transfer|การหมุนเวียนของมวลสารและการถ่ายทอดพลังงาน|Important for persistence of life; key cycles are carbon, nitrogen, water, phosphorus
+I|19|process|74|new:biogeochemical-cycle|exchange between environment and organisms|การหมุนเวียนระหว่างสิ่งแวดล้อมกับสิ่งมีชีวิต|Matter cycles from environment into organisms and is released back to environment
+I|20|mechanism|76-77|new:biogeochemical-cycle|processes driving matter cycles|กระบวนการที่ทำให้มวลสารหมุนเวียน|Joint biological, physical and chemical processes in organisms and environment
+I|21|classification|77-78,80|new:environment|types of environment|ประเภทของสิ่งแวดล้อม|Two main types: natural environment and man-made environment
+I|22|definition|78-79|new:natural-environment|natural environment|สิ่งแวดล้อมตามธรรมชาติ|Everything arising naturally around humans, living and nonliving: trees, mountains, rivers, air, animals
+X|22|ต้นไม้ ภูเขา แม่น้ำ อากาศ สัตว์
+I|23|definition|80,83-85|new:man-made-environment|man-made environment|สิ่งแวดล้อมที่มนุษย์สร้างขึ้น|Created by human ability; tangible (buildings, cars, art) or intangible (customs, culture, beliefs, rituals, attitudes)
+R|new:environmental-geography|proposed:studies|new:environment|1,2|S
+R|new:biogeochemical-cycle|includes|TGP-e10758f3d9|3|S
+R|new:carbon-cycle|is_type_of|new:biogeochemical-cycle|3|S
+R|new:nitrogen-cycle|is_type_of|new:biogeochemical-cycle|3|S
+R|new:phosphorus-cycle|is_type_of|new:biogeochemical-cycle|3|S
+R|new:physical-barrier|is_type_of|new:dispersal-barrier|7|S
+R|new:climatic-barrier|is_type_of|new:dispersal-barrier|8|S
+R|new:biological-barrier|is_type_of|new:dispersal-barrier|9|S
+R|new:dispersal-barrier|modulates|new:organism-dispersal|6|S
+R|G000021|exemplifies|new:physical-barrier|7|S
+R|G000003|contributes_to|new:organism-dispersal|10|S
+R|TGP-984ed54e4d|contributes_to|new:environmental-imbalance|12|S
+R|new:natural-environment|is_type_of|new:environment|21,22|S
+R|new:man-made-environment|is_type_of|new:environment|21,23|S
+N|environmental-geography|2|environmental geography|ภูมิศาสตร์สิ่งแวดล้อม|discipline|cat-integrated||Chapter subject linking organisms and environment
+N|biogeochemical-cycle|2|biogeochemical cycle|วัฏจักรชีวธรณีเคมี|process|cat-bio|nutrient cycle|Core cycling process with subtypes
+N|carbon-cycle|3|carbon cycle|วัฏจักรคาร์บอน|process|cat-bio||Named biogeochemical cycle
+N|nitrogen-cycle|3|nitrogen cycle|วัฏจักรไนโตรเจน|process|cat-bio||Named biogeochemical cycle
+N|phosphorus-cycle|3|phosphorus cycle|วัฏจักรฟอสฟอรัส|process|cat-bio||Named biogeochemical cycle
+N|organism-dispersal|3|dispersal of organisms|การแพร่กระจายของสิ่งมีชีวิต|process|cat-bio||Has causes, modes and barriers
+N|dispersal-barrier|3|dispersal barrier|สิ่งกีดขวางการแพร่กระจาย|concept|cat-bio|barrier|Controls dispersal and has subtypes
+N|physical-barrier|3|physical barrier|สิ่งกีดขวางทางกายภาพ|concept|cat-bio||Genuine barrier subtype
+N|climatic-barrier|3|climatic barrier|สิ่งกีดขวางทางภูมิอากาศ|concept|cat-bio||Genuine barrier subtype
+N|biological-barrier|3|biological barrier|สิ่งกีดขวางทางชีวภาพ|concept|cat-bio||Genuine barrier subtype
+N|environmental-imbalance|3|environmental imbalance|สิ่งแวดล้อมเสียสมดุล|phenomenon|cat-integrated||Has natural and human causes and impacts
+N|environmental-conservation|3|environmental conservation|การอนุรักษ์สิ่งแวดล้อมและทรัพยากร|concept|cat-development|conservation|Management approach for sustainability
+N|environment|2|environment|สิ่งแวดล้อม|environment|cat-integrated||Core concept with types
+N|natural-environment|3|natural environment|สิ่งแวดล้อมตามธรรมชาติ|environment|cat-integrated||Main environment type
+N|man-made-environment|3|man-made environment|สิ่งแวดล้อมที่มนุษย์สร้างขึ้น|environment|cat-integrated|human-made environment|Main environment type
+E|PHYS-03-p0041
+P|PHYS-03-p0042|body|176
+I|1|definition|86,88-91|new:ecosystem|ecosystem|ระบบนิเวศ|Plants, animals, microbes living with nonliving things, interacting systematically via nutrient cycles and energy flow
+I|2|process|91-93|new:ecosystem-energy-flow|ecosystem energy flow|การไหลเวียนของพลังงานในระบบนิเวศ|Source calls it an energy cycle; starts at Sun, enters through photosynthesis
+Q|2|Source refers to an energy cycle (วัฏจักรพลังงาน) flowing through the ecosystem, although it also describes heat loss.
+I|3|process|92-93|new:carbon-fixation|carbon fixation|การตรึงธาตุคาร์บอน|Plants fix carbon from the atmosphere
+X|3|carbon fixation
+I|4|mechanism|93-94|new:ecosystem-energy-flow|animal role in nutrient and energy flow|บทบาทของสัตว์ในการไหลเวียนสารอาหารและพลังงาน|Animals move nutrients and energy by eating plants and other animals
+I|5|process|94-97|new:decomposition|decomposition by microorganisms|การย่อยสลายโดยจุลินทรีย์|Microbes decompose dead remains, return carbon to air, convert nutrients into forms reusable by plants and microbes
+X|5|กลับคืนสู่รูปที่พืชและจุลินทรีย์อื่นสามารถนำไปใช้ประโยชน์ได้
+I|6|process|97,99|new:ecosystem-energy-flow|heat loss through respiration|การสูญเสียความร้อนจากการหายใจ|Successive feeding and decomposition lose heat through respiration
+I|7|classification|99-100|new:ecosystem|external factors of ecosystem|ปัจจัยภายนอก|One of two main influences: climate, soil parent material, topography
+I|8|classification|99-101|new:ecosystem|internal factors of ecosystem|ปัจจัยภายใน|Other main influence: disturbance, succession, biodiversity
+X|8|internal factors
+I|9|causal|101,103|new:ecosystem|human influence on ecosystem factors||Humans are part of internal factors but strongly influence change in external factors such as climate
+I|10|diagram|104-121|new:ecosystem-energy-flow|Figure 4.1 energy and nutrient flow|ภาพที่ 4.1 การไหลเวียนของพลังงานและสารอาหารในระบบนิเวศ|Solar energy, abiotic chemicals, producers, consumers, decomposers linked in a loop with heat released
+V|10|Figure 4.1 ecosystem energy and nutrient flow (Laman Ashaario 2010)|Solar energy enters producers (plants); consumers (herbivores, carnivores) and decomposers (bacteria, fungi) link to abiotic chemicals (CO2, oxygen, nitrogen, minerals); heat is lost|new:ecosystem-energy-flow,new:ecosystem
+I|11|definition|123-124|new:biome|biome|ชีวนิเวศ|Area with similar environment: physical traits such as temperature and rainfall, and plant, animal, microbe communities
+I|12|classification|124-127|new:biome|biomes by community structure|การแบ่งชีวนิเวศตามโครงสร้างกลุ่มสิ่งมีชีวิต|Divided into terrestrial biomes and aquatic biomes
+X|12|aquatic biome
+I|13|classification|127-128|new:aquatic-biome|aquatic biome types|ประเภทชีวนิเวศในน้ำ|Broadly divided into freshwater and marine biomes
+I|14|causal|128|new:biome|factors differentiating biomes||Factors include distribution of solar heat and occurrence of seasons; sentence continues beyond page
+R|new:ecosystem-energy-flow|part_of|new:ecosystem|1,2|S
+R|new:carbon-fixation|part_of|new:ecosystem-energy-flow|2,3|S
+R|new:decomposition|part_of|new:ecosystem|5|I
+R|new:decomposition|contributes_to|new:carbon-cycle|5|I
+R|TGP-73cd6ab4fd|modulates|new:ecosystem|7|S
+R|new:terrestrial-biome|is_type_of|new:biome|12|S
+R|new:aquatic-biome|is_type_of|new:biome|12|S
+R|new:freshwater-biome|is_type_of|new:aquatic-biome|13|S
+R|new:marine-biome|is_type_of|new:aquatic-biome|13|S
+N|ecosystem|2|ecosystem|ระบบนิเวศ|system|cat-bio||Core system of interacting living and nonliving components
+N|ecosystem-energy-flow|3|ecosystem energy flow|การไหลเวียนของพลังงานในระบบนิเวศ|process|cat-bio|energy flow|Central ecosystem process with diagram
+N|carbon-fixation|3|carbon fixation|การตรึงคาร์บอน|process|cat-bio||Entry process for carbon via plants
+N|decomposition|3|decomposition|การย่อยสลาย|process|cat-bio||Returns carbon and nutrients
+N|biome|2|biome|ชีวนิเวศ|environment|cat-bio||Core concept with subtypes
+N|terrestrial-biome|3|terrestrial biome|ชีวนิเวศบนบก|environment|cat-bio||Biome subtype
+N|aquatic-biome|3|aquatic biome|ชีวนิเวศในน้ำ|environment|cat-bio||Biome subtype with further types
+N|freshwater-biome|3|freshwater biome|ชีวนิเวศน้ำจืด|environment|cat-bio||Aquatic biome subtype
+N|marine-biome|3|marine biome|ชีวนิเวศน้ำเค็ม|environment|cat-bio||Aquatic biome subtype
+E|PHYS-03-p0042

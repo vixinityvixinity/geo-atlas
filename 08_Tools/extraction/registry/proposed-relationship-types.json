@@ -1,0 +1,47 @@
+{
+ "status": "proposed_not_in_core_vocabulary",
+ "approval": "controller",
+ "types": {
+  "proposed:precedes": [
+   {
+    "relationship": "PHYS-02-p0010-r02",
+    "from": "new:sea-notch",
+    "to": "new:sea-cave",
+    "basis": "source",
+    "review_status": "pending_editorial"
+   },
+   {
+    "relationship": "PHYS-02-p0010-r03",
+    "from": "new:sea-arch",
+    "to": "new:sea-stack",
+    "basis": "source",
+    "review_status": "pending_editorial"
+   },
+   {
+    "relationship": "TECH-02-p0004-r05",
+    "from": "new:image-preprocessing",
+    "to": "new:image-classification",
+    "basis": "source",
+    "review_status": "pending_editorial"
+   }
+  ],
+  "proposed:increases_demand_for": [
+   {
+    "relationship": "TECH-02-p0029-r04",
+    "from": "G000039",
+    "to": "G000050",
+    "basis": "source",
+    "review_status": "pending_editorial"
+   }
+  ],
+  "proposed:studies": [
+   {
+    "relationship": "PHYS-03-p0041-xr01",
+    "from": "TGP-acf3b3ad30",
+    "to": "TGP-d8ca561fda",
+    "basis": "source",
+    "review_status": "pending_editorial"
+   }
+  ]
+ }
+}

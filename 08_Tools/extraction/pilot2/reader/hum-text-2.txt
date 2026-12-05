@@ -1,0 +1,31 @@
+P|HUM-04-p0038|dense|296
+I|1|classification|40,42,43|new:fruit-crop|fruit crops by climatic zone|ไม้ผลแบ่งตามเขตภูมิอากาศ|Fruit crops listed as tropical, subtropical and temperate groups.
+I|2|concept|40|new:tropical-fruit-crop|tropical fruit crop|ไม้ผลเขตร้อน|Tropical fruit crops, for example durian, mango and pineapple.
+I|3|concept|42|new:subtropical-fruit-crop|subtropical fruit crop|ไม้ผลเขตกึ่งร้อน|Subtropical fruit crops, for example orange, grape, lychee and avocado.
+X|3|ไม้ผลเขตกึ่งร้อน (subtropical fruit crops) เช่น ส้ม องุ่น ลิ้นจี่ อาโวคาโด
+I|4|concept|43|new:temperate-fruit-crop|temperate fruit crop|ไม้ผลเขตอบอุ่น|Temperate fruit crops, for example apple, pear, peach, plum and cherry.
+X|4|ไม้ผลเขตอบอุ่น (temperate fruit crops) เช่น แอปเปิล สาลี่ ท้อ พลัม เชอร์รี
+I|5|fact|45-46|-|diversity and distribution of vegetables and fruits||Vegetable and fruit foods are diverse and distributed differently, as Figure 7.21 shows.
+I|6|causal|46-47|-|perishability and near-settlement cultivation|การเน่าเสียง่ายและการเพาะปลูกใกล้ชุมชน|Formerly perishable vegetables and fruits were usually grown near communities or cities to ease transport.
+I|7|map|48-77|-|world origins and diversity of vegetables and fruits|ต้นกำเนิดและความหลากหลายของผักและผลไม้ของโลก|Figure 7.21 world map links regions to crop icons; source International Center for Tropical Agriculture (2016a).
+X|7|Region labels: Southwestern Europe; Southeastern Europe; Northern Europe; Andes; Central Asia; Southeast Asia; North America, Central America and Mexico, Caribbean, Tropical South America, Temperate South America, South and East Mediterranean, West Africa, Central Africa, Southern Africa, East Africa, West Asia, South Asia, East Asia, Pacific Region
+X|7|Legend: Alfalfa, Almonds, Apples, Apricots, Artichokes, Asparagus, Avocados, Bananas & plantains, Barley, Beans, Blueberries, Cabbages, Carrots, Cassava, Cherries, Chickpeas, Chillies & peppers, Cinnamon, Clover, Cocoa beans, Coconuts, Coffee, Cottonseed oil, Cowpeas, Cranberries, Cucumbers, Dates
+X|7|Legend: Eggplants, Faba beans, Figs, Garlic, Ginger, Grapefruit, Grapes, Groundnut, Hazelnuts, Hops, Kiwi, Leeks, Lemons & limes, Lentils, Lettuce, Maize, Mangoes, Mate, Melons, Millets, Oats, Olives, Onions, Oranges, Palm oil, Papayas, Peaches & nectarines
+X|7|Legend: Pears, Peas, Pigeonpeas, Pineapples, Plums, Potatoes, Pumpkins, Quinoa, Rape & mustard seed, Rice, Rye, Sesame, Sorghum, Soybean, Spinach, Strawberries, Sugar beet, Sugarcane, Sunflower, Sweet potatoes, Taro, Tea, Tomatoes, Vanilla, Watermelons, Wheat, Yams
+V|7|Figure 7.21 crop origins map|Different world regions are origins of different sets of vegetable and fruit crops.|new:fruit-crop
+I|8|causal|78,80|new:cold-storage|cold storage technology|เทคโนโลยีห้องเย็น|Cold storage lets vegetables and fruits be kept long and transported long distances.
+I|9|fact|80,82|new:interregional-food-trade|growth of interregional food exchange|การแลกเปลี่ยนสินค้าอาหารระหว่างภูมิภาค|The proportion of food exchanged between world regions is now much higher than in the past.
+I|10|fact|82,84-85|new:interregional-food-trade|Asian food production and worldwide shipment||Text introduces Figure 7.22 on food exchange; Asian produce is shipped worldwide; production-share figure is audited.
+A|10|HUM-04-p0038-c01
+I|11|example|85-86|new:interregional-food-trade|Southeast Asian food exports||Southeast Asian food goes to Central America, South America, Africa, Europe and other Asian regions.
+R|new:tropical-fruit-crop|is_type_of|new:fruit-crop|1,2|S
+R|new:subtropical-fruit-crop|is_type_of|new:fruit-crop|1,3|S
+R|new:temperate-fruit-crop|is_type_of|new:fruit-crop|1,4|S
+R|new:cold-storage|contributes_to|new:interregional-food-trade|8,9|S
+N|new:fruit-crop|2|fruit crop|ไม้ผล|entity|cat-agriculture|fruit crops|Crop group with climatic-zone subtypes, origins and trade.
+N|new:tropical-fruit-crop|3|tropical fruit crop|ไม้ผลเขตร้อน|entity|cat-agriculture|tropical fruit|Genuine climatic subtype of fruit crops.
+N|new:subtropical-fruit-crop|3|subtropical fruit crop|ไม้ผลเขตกึ่งร้อน|entity|cat-agriculture|subtropical fruit|Genuine climatic subtype of fruit crops.
+N|new:temperate-fruit-crop|3|temperate fruit crop|ไม้ผลเขตอบอุ่น|entity|cat-agriculture|temperate fruit|Genuine climatic subtype of fruit crops.
+N|new:cold-storage|3|cold storage technology|เทคโนโลยีห้องเย็น|technique|cat-agriculture|refrigerated storage|Technique enabling long storage and long-distance transport of perishables.
+N|new:interregional-food-trade|2|interregional food trade|การแลกเปลี่ยนสินค้าอาหารระหว่างภูมิภาค|process|cat-economic|food exchange between regions|Spatial flow of food among world regions with its own drivers.
+E|HUM-04-p0038

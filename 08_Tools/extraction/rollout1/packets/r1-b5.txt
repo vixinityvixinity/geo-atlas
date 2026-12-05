@@ -1,0 +1,320 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+G000036 Delta
+TGP-3e31db5fab Soil / ดิน
+G000003 Wind / ลม
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+TGP-8fd7621732 precipitation / หยาดน้ำฟ้า
+TGP-bedcdcc088 evaporation / การระเหย
+G000022 Sand / ทราย
+TGP-15cc70f900 transpiration / การคายน้ำ
+TGP-e10758f3d9 water cycle / วัฏจักรของน้ำ
+G000029 Meteorology
+G000021 Desert / ทะเลทราย
+G000035 Erosion
+TGP-55b4a88e0f dispersal barrier / สิ่งกีดขวางการแพร่กระจาย
+TGP-35ca036eff groundwater flow / การไหลของน้ำใต้ดิน
+=== PAGE PHYS-01-p0046 | image: OUT\work\images\PHYS-01-p0046.jpg
+--- context: end of PHYS-01-p0045
+? มิลักษณ์ หม ายถึง รู ปแบบหร ือลักษณะพื้นผิวโลกห รือภู มิประเทศที่เกิดขึ้นตา มธรรมข ซิ มีร ูป พรร ณสัณฐาน  ⟨alt: 9  ซ⟩
+ต่างๆ ซีสุ่งแสดงถึงความสูงตัาของผิวโลกดังนั้นภูมิประเทศแต่ละแห่งจึงขึ้นกับสภาพทั่วไปของผิวโลกทีอย ณ บริเวณ
+นั้นๆ ตามธรรมชาติ (ภาพที่ 1.26) รวมกับสิ่งที่มนุษย์ดัดแปลงขึ้น เช่น ทางนำและแหล่งนำถนน เมอง จึงนับว่า
+ภูมิลักษณ์มีความสำคัญต่อชีวิตและความเป็นอยู่ของมนุษย์
+--- text of PHYS-01-p0046
+30 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+(9)
+ภาพที่ 1.24 โครงสร้างทางธรณีวิทยาชนิดต่างๆ ที่ควบคุมรูปร่างของธรณีสัณฐานหรือภูมิประเทศบนพื้นผิวโลก(ก) บริเวณที่ราบชายฝั่ง
+(coastal pลiท) ที่มีลักษณะเกือบราบโดยมีหินรองรับที่ซั้นการวางตัวเกือบราบ (ข) ลักษณะของร่องน้ำที่แสดงการกัดเซาะ
+ในแนวดิ่ง หรือ แคนยอน (caทyon) โดยที่หินรองรับด้านล่างมีชั้นการวางตัวในแนวราบ (horizoทtal รtrata)
+(ค) โครงสร้างบนพื้นผิวที่หินด้านล่างมีการคดโค้งโก่งงอ (fold) แบบประทุนหงาย(รyทcline)
+(ง)พื้นผิวรูปร่างโดม ที่เกิดจากความคงทนหรือความแข็งแกร่งของชั้นหินที่แตกต่างกันและเกิดโครงสร้างแบบประทุน
+คว่า (anticline) (จ) พื้นผิวเป็นแอ่งที่เกิดจากรอยเลื่อน (faนlt) (ฉ) พื้นผิวเป็นเนินเขามีความสูงต่ำเกือบสม่ำเสมอโดยที่มี
+และ (ซ)พื้นผิวแบบวงผุพังจากบริเวณปล่องภูเขาไฟ (eroded volcano)
+ที่มา: Department ofGeography, Virginia Tech (2014)
+หินอัคนีระดับลึกอยู่ด้านล่าง (ซ) พื้นผิวที่ซับซ้อนจากหินรองรับที่ประกอบด้วยแนวหินแปร (mาะtลmoาrphic belt)
+? 3.1 พื้นผิวโลก โดยทั่วไปภูมิประเทศแบ ่งออกอย่างง่ายเป็น 2 ส่วน คือ ภูมิประเทศพื้นผิวดิน(!กส surface  ⟨alt: 2 ซ⟩
+topography) และภูมิประเทศพื้นทะเล (ocean surface topography, โดยทั้งสองส่วนนี้ประกอบด้วย 2 ภูมิ
+ประเทศหลัก เช่น ภูเขา ที่ราบ ทะเลทราย ไหล่ทวีป ภูเขาใต้ทะเล และภูมิประเทศรองเป็นภูมิประเทศที่แบ่งย่อยจาก 
+ภูมิประเทศหลัก เช่น เกาะ แก่ง หาดทราย ที่ราบลุ่มน้้า เนินเขา ที่ราบสูง
+3.1.1 ภูมิประเทศพื้นผิวดิน ภูมิประเทศพื้นผิวดินแบ่งเป็น 5 ส่วน ดังนี้
+ก. ที่ราบ (plain) คือ พื้นที่ซึ่งมีค วามต่างระดับไม่มากนัก แบ ่งตามความเร ียบ (smoothness) ออก
+เป็นที่ราบเรียบ (fat plain) และที่ราบลอนลาด (undulating) โดยทั่วไปจัดเป็นที่ราบตำมักมีความสูงจากระดับทะเล
+น้อยกว่า 100 เมตร ถ้าสูงกว่า100 เมตร เรียก ที่ราบสูง ที่ราบแบ่งย่อย ดังนี้
+ที่วางตัวในแนวราบ โดยมีหินแข็งวางปิดทับข้างบน เช่น ที่ราบไคมูร (Kaimนr เลกd) ที่ตั้งอยู่สูงจากแม่น้ำคงคา
+300 เมตร
+=== PAGE PHYS-01-p0047 | image: none
+ภูมิลักษณ์ 31
+2) ที่ราบกร่อนตัว (erosional plain) คือ ที่ราบที่มีการปรับราบโดยการกร่อนเนื่องจากธารน้า
+? ลม และธารน้า แข็ง ซึ่งเมื่อกา ลเวล าผ่านไปนานมากๆ (หล า ยล้านปี) อาจไปถึงที่ราบอุดมคติ (ideal plain) ที่เป็นพื้นที่
+เกือบเรียบ หรือพื้นที่ปรับราบ (peneplain)
+3) ที่ราบสะสมตัว (depositional plain) หมายถึง ที่ราบที่เกิดจากการสะสมตัวของธารน้า
+หรือแม ่น้าเป็ นเวลายาวน าน โดยในการรวมป ร ะก อ บด้วยที่ ราบลุ่ม (alluvial plain) ที่ราบรูปพัด (alluvial fan) way
+ที่ราบน้าท่วมถึง (flood plain)
+? a) ที ่ราบธารน้าแข็ง (glacial plain) เป็นที่ราบที่เกิดจากการสะสมตัวของตะกอนที่เกิดจาก  ⟨alt: 0⟩
+การกระทำของธารน้ำแข็ง  8
+5) ที่ราบลุ่มทะเลสาบ (ake plain) หรือ ที่ราบทะเลสาบเก่า (lacustrine plain) เป็นที่ราบที่เกิด
+จากการสะสมตัวของตะกอนในทะะเลสาบ
+6) ที่ราบกันสมุทร (abyssal plain) เป็นการสะสมของตะกอนในทะเลลึกหรือมหาสมุทวี
+7) ที่ราบหินละลาย (lava plain) เป็นที่ราบที่เกิดจากการแผ่กว้างของธารหินละลายหลาก
+(lava flow)
+aU. ที่ราบสูง (plateau, high plain หรือ table land) คือ บริเวณที่เป็นที่สูง (มากกว่า 100 เมตร
+? จากระดั บ ทะเลปานกล า ง ) ประก อ บด้วยพื้นที่ซึ่งเป็นทั้งภูมิประเทศราบเรียบ (flat terrain) หรื อเป็นล อนๆ ก ็ได้  ⟨alt: 0 ซี ส่ส่⟩
+ที่ราบสูงแบ่งย่อยตามสภาพแวดล้อมหลายรูปแบบ ได้แก่
+1) ที่ราบสูงระหว่ างเขา (intermontane plateau) เป็นที่ราบที่ล้อมร อบด้วยทิวเข เช่น
+ที่ราบสูงทิเบต (Tibetan Plateau) ซึ่งสูงที่สุดในโลก จึงเรียกว่า หลังคาโลก (roofofthe world) ครอบค ลุมพื้นที่ถึง
+2.5ล้าน ตร.กม. และสูงจากระดับทะเลปานกลาง 5 กม.
+2) ที่ราบสูงภูเขาไฟ (volcanic plateau) เป็นผลจากการปะทุของภูเขาไฟ เช่น ที่ราบสูง
+Tau (Columbia Plateau) ทางตะวันตกเฉียงเหนือของสหรัฐอเมริกา ที่ราบสูงเดกกัน (Deccan Trap) ใน
+ประเทศอินเดีย
+3) ที่ราบสูงซอยแบ่ง หรือที่ราบสูงแยกส่วน (dissected plateau) เป็นที่ราบสูงที่ตัดซอย
+ออกเป็นส่วนๆ หรือจัดแบ่งจากกันโดยการกร่อนของแม่น้้า เช่น ที่ราบสูงโอซาร์ค (Ozark plateau) ในสหรัฐอเมริกา
+ที่ราบสูงนครไทย (Nakhonthai Plateau) ของประเทศไทย
+4) ที่ราบสูงในทวีป (continental platens เป็นที่ราบสูงที่อยู่ห่างจากทะเลออกไป เช่น
+ที่ราบสูงโคราช (Khorat Plateau) และที่ราบสูงที่ล้อมรอบด้วยที่ราบหรือทะเล
+5) ที่ราบสูงเชิงเขา (piedmont plateau) เป็นที่ราบสูงที่อยู่ระหว่างภูเขากับที่ราบ หรือ
+ะหว่างภูเขากับทะเล เช่น ที่ราบสูงปาตาโกเนีย (Patagonia Plateau) ทางตอนใต้ของประเทศอาร์เจนตินาและตอนใต้
+ของประเทศชิลี ซึ่งอยู่ระหว่างเทือกเขาแอนดีสกับมหาสมุทรแอตแลนติก
+ค. ภูเขา (mountain) หรือ เทือกเขา (mountain ranges) หมายถึง ภูมิประเทศที่มีความสูง
+? ตั้งแต่600 เมตรขึ้นไปจา กพื้นที่โดยรอบ ส่วนเนินเขา (ก เป Ae เขาที่สูงไม่มากนักหรือเขา เตี้ย ซึ่งสูงจา กบริเวณ  ⟨alt: ซ⟩
+โดยรอบประมาณ 150 เมตร แต่ไม่เกิน 600 เมตร ภูเขาและเนินเขาแบ่งเป็นประเภทต่างๆ ตามกระบวนการ
+ธรรมชาติได้แก่
+1) ภูเขาหินคดโค้ง (folded mountain) เกิดจากโครงสร้างที่เป็นรอยโค้งจากการบีบอัดของ
+หินเปลือกโลก
+2 ภูเขาจากรอยเลื่อน (faulted mountain) เกิดจากการเลื่อนตัวของหินด้านหนึ่ง ทำให้เกิด
+การยุบตัวจนทำให้หินอีกด้านหนึ่งสูงกว่า
+=== PAGE PHYS-01-p0048 | image: OUT\work\images\PHYS-01-p0048.jpg
+32 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ก็เย็นลง หรือเกิ ดจา กกา รบีบอัดตั วของหินหนึดในแนวขนาน
+4) ภูเขาไฟ (volcanic mountain) เกิดจากการที่หินหนึ ดแทรกดันตามรอยแตกและโผล่พันผิวโลก
+เป็นหินละลายที่ก่อตัวและทับถมกัน
+ง. ผม่น้้า (river) หมายถึง สำนำหรือลำธารขนาดใหญ่ที่มีนไหลตลอดเวลาอันเป็นที่รวมของลำธาร
+ต่างๆ ตามธรรมชาติ รวมทั้งลำธารขนาดเล็ก เช่น ลำธาร (creek หรือ stream) คลอง (channel) เกิดจากน้้าฝนที่
+ตกลงบนพื้นดินและไหลไปยังที่ต่ำลงสู่แม่น้ำ ทะเลและมหาสมุทรหรือแอ่งน้ำขนาดใหญ่อื่นๆ เช่น ทะเลสาบ (lake บ ม
+? หรือ lagoon) หรืออ่างเก็บน้้าเหนือเขื่อน (reservoir) แม่น้ามีแหล่งกำเนิดจากต้นน้้า (upstream) ในที่สูง หรือน้้าซับ  ⟨alt: 9 บ 0⟩
+(seep) แล้วไหลสู่สายน้้าหลัก ไปสิ้นสุดที่ปลายน้้า (downstream) ของแม่น้้าหรือปากแม่น้้า ซึ่งมักมีลักษณะแผ่ขยาย
+ออกสู่ทะเลเปิด เรียกว่าชะวากทะเล (estuary) ส่วนบริเวณปากนั้าที่มีตะกอนแม่น้้าสะสมตัวเรียกว่า เบินตะกอน
+ปากน้้าหรือดินดอนสามเหลี่ยม (delta) (คำหลังนีทำให้เข้าใจผิดคิดว่ามีลักษณะเป็นรูปสามเหลื่ยมซึ่งไม่ถูกต้อง)
+เนินตะกอนปากน้ำหรือดินดอนสามเหลี่ยมแบ่งเป็น 3 ประเภท (ภาพที่ 1.25) ได้แก่ เนินตะกอน
+ปากน้้าโดยแม่น้า (river-dominated delta) เช่น ปากแม่น้้ามิสซิสซิปปิ (Mississippi) เนินตะกอนปากนั้วโดยคลื่น
+? ทะเล (wave-dominated delta) เช่น ปาก แม่น้้าไนล์ (Nite) และ เนินตะกอนปากนั้าโดยนั้าขึ้น-ลง (tide.
+dominated delta) เช่น ปากแม่น้้าคงคา- พรหมบุตร (Ganges-Brahmaputra) โดยทั่วไป เนินตะกอนปากน้้าหรือ
+ดินดอนสามเหลี่ยมประกอบด้วย เนินตะกอนส่วนนำ (prodelta) เนินตะกอนส่วนหน้า (delta front) และที่ราบเนิน
+ตะกอน (delta plain)
+3)ภูเขารูปโดม (dome moนทtลin)เกิดจากการที่หินหนืดดันตัวขึ้นมา แต่ยังไม่พ้นพื้นผิวโลก
+1eน
+จ. ชายฝั่ง (coast) fe ส่วนของแผ่นดินซึ่งนับจากชายทะเล (shore) ขึ้นไปบนบกจนถึงบริเวณที่
+ภูมิประเทศเปลี่ยนแปลงอย่างชัดเจน ชายฝั่งมีความกว้างไม่แน่นอน ตั้งแต่หลายสิบหรือหลายร้อยเมตรจนถึงเป็น 9
+กิโลเมตร ชา ยฝั่งมักมีลักษณะโค้งและเว ้าแต กต่างกัน บางแห ่งเป็น หน้าผาหินส ูงชันและบ าง แห่งก็เป็นชา ยหา ดระ ดับ
+ตํที่แผ่ขยายออกไปกว้าง ขวางแทรกสลับอยู่ระหว ่างภูเขากับโขดหิน แรงที่ทำให้เกิดรูปร่างชายฝั่งแบบต่างๆ มักมา
+จากกระแสคลื่นและลมในทะเล ชายฝั่งแบ่งตามลักษณะตัวการเป็น 2 ชนิด ได้แก่
+1) ชายฝั่งปฐมภูมิ (primary coast) เป็นชายฝั่งที่เกิดจากตัวการบนบก เช่น ชายฝั่งกร่อนตัว
+ชายฝั่งจากการผันแปรเปลือกโลก (coast formed by diastrophism) และชายฝั่งธารน้ำแข็ง(glacial coast)
+สิ่งมีชีวิตในทะเล ที่สำคัญได้แก่ ชายฝั่งกร่อนโดยคลื่น (wave-erosion coast)ได้แก่ (ก) ชายฝั่งแนวตรง  ⟨alt: สิ่งมีชีวิตในทะเล ที่สำคัญได้แก่ ชายฝั่งกร่อนโดยคลื่น (พave-erosion coast) ได้แก่ (ก) ชายฝั่งแนวตรง 2)ชายฝั่งทุติยภูมิ (รecoทdary cอลรt) เป็นชายฝั่งที่เป็นผลจากการกระทำจากคลื่น ลมและ⟩
+(straightened coast line) และชายฝั่งเว้าแหว่ง (iregular coast line) (2) ชายฝั่งสะสมโดยคลื่น (marine-deposit
+coast) เช่น ชายฝั่งสันทราย(barrier coast) ชายฝั่งยื่นงอกหรือแหลมรูปเขี้ยว (cuspate foreland) ชายหาดเรียบ
+(beach plain) และหาดโคลน (mud flat) และ (ค) ชายฝั่งจากชีวิตทะเล (coast by marine organism) เช่น
+ชายฝั่งโขดหินปะการัง (coral-reef coast) ชายฝั่งโขดหินหนอนไซ (serpulid-reef coast) และชายฝั่งโขดหินหอย
+นางรม (๐51@๒๑๕ธ์coast)
+นอกจากนั้นชายฝั่งทะเลยังแบ่งออกตามสภาพของระดับทะเลได้ 2 แบบ คือ ชายฝั่งที่จม
+? ตัวลงเนื่องจากระดับทะเลสูงขึ้นเรื่อยๆ ที่เรียกว่าชายฝั่งจมตัว (submergent shoreline) และ ชายฝั่งที่โผล่ขึ้น  ⟨alt: 4⟩
+เนื่องจากระดับทะเลลดต ำลงเรื่อยๆ ที่เรียกว่า ชายฝั่งยกตัว (emergent shoreline)
+=== PAGE PHYS-01-p0049 | image: OUT\work\images\PHYS-01-p0049.jpg
+33
+Active
+Deta Abando ned Delta
+(จ) (ฉ)
+ภาพที่ 1.25 ตัวอย่างสำคัญๆ ของเนินตะกอนปากน้้าหรือดินตอนสามเหลี่ยมปากแม่น้า (ก) และ (ข) เนินตะกอนปากน้้าเบงกอล (Bengal
+Delta) ระหว่างแม่น้าคงคา-พรหมบุตรในบังกลาเทศี (ค) และ (ง) แม่น้าในล์ในอียิปต์ (จ) แม่น้้ามิสซิสซิปปีในสหรัฐอเมริกา
+ua (ฉ) ส่ วนประกอบหลัก ของเนินตะก อนป ากน้า
+ที่มา: (ก) Fotaun (2014)  ⟨alt: fan: (ก) Fotaun (2016)⟩
+(ข) Pinchon (2014)
+(ค) ChrisO (2008)
+(ง) Michna (1992)
+(จ) Bellini (2011)
+(ฉ) Thai Marine Meteorology (2004)
+ภูมิลักษณ์
+Mediterranean Sea
+Busiris
+Buto
+Rosetta
+Damietta
+Sals
+Tanis
+Alexandria
+Pelusium
+Naucratis
+Avaris
+Wadi Natrun
+Bubastis
+Nile Delta
+Merimda
+Heliopolis
+Cairo
+Giza
+Memphis
+20ml
+Saqqara
+Helwan
+50 km
+Dahshur
+Lower
+Faiyum
+Meydum
+Egypt
+Lahun.
+Herakleopolis
+Deta
+Pla in
+Delta
+Font
+Pro-Delta
+=== PAGE PHYS-01-p0050 | image: OUT\work\images\PHYS-01-p0050.jpg
+AUDIT PHYS-01-p0050-c01 admitted_correction: The continental shelf is given a depth of 150–200 m at its seaward end, a width about 80 km, and a slope about 0.5°. || The shelf break is identified by the transition to the steeper continental slope. Shelf width, gradient and shelf-break depth vary considerably worldwide. The printed values are illustrative rather than universal boundar
+34 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+? a & ao ๑ ¦ เ ฆ่= % ¦ บ ม บ  ⟨alt: ol ซู⟩
+3.1.2 ภูมิประเทศพื้นทะเล มีลักษณะคล้ายกับอ่างขนาดใหญ่ที่มีน้ำอยู่ประกอบด้วยพื้นท้องทะเล (อตeaท
+? e De  ⟨alt: : 0ู { ซี a = i ๑7 ฆ่ 1⟩
+basin) และขอบอ่างที่แสดงพื่น/ภูมิประเทศลาดชัน คือขอบทวีป (continental margin) ดังภาพที่ 1.26 ส่วน
+สำคัญๆ ดังนี้
+ก. ไหล่ทวีป (continental shelf) เป็นผืนแผ่นดินใต้ทะเล (underwater landmass) ที่ลาดเอียงไปใน
+ทะเลโดยเริ่มจากชายทะเลไปจนถึงพื้นทะเลที่ระดับความลึก 150-200 เมตร จากระดับทะเลปานกลาง กว้างประมาณ
+80 กม . มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปลิ้นสุดที่จุดหักไหล่ทวีป (shelf break) ในปัจจุบันเมื่ออยู่
+รอบเกาะเรียกว่า ไหล่เกาะ (insular shelf) และส่วนใหญ่ประกอบด้วยตะกอนบก (terrigeneous sediment)
+cross-section through a typical ocean
+continental margin ocean basin continental
+ocean basin
+km margin
+1
+0 continental shelf
+ocean
+2
+continentalslope
+continental
+-3
+ridge
+rise abyssal
+-4
+plain
+-5
+-6
+-7
+trench
+a ¦ ¦ & & ¦ y ซู บ
+ภาพที 1.26 การแบ่งเขตต่างๆ ของพันทะเลตั้งแต่ขอบชายฝั่งไปจนถึงก้นสมุทร  ⟨alt: ที่มา: Anthoni (2000) ภาพที่ 1.26 การแบ่งเขตต่างๆ ของพื้นทะเลตั้งแต่ขอบชายฝั่งไปจนถึงกั้นสมุทร⟩
+ทมา: Anthoni (2000)
+ข. ลาดทวีป (continental slope) เริ่มจากจุดหักไหล่ทวีปจนถึงลาดตีนทวีป ระดับความลึก
+ประมาณ 180 ถึง 3,000 เมตร และมีความลาดเอียงตั้งแต่ 1-10 องศา เฉลี่ยประมาณ 3 องศา และมักถูกตัดด้วย
+โตรกเขาใต้ทะเล (submarine canyon) ตะกอนส่วนใหญ่เป็นตะกอนขุ่นข้นหรือเทอร์บิไดต์ (turbidite)
+ค. ลาดตีนทวีป (continental rise) พื้นที่ระหว่างลาดทวีปกับพื้นแอ่งสมุทร (ocean-basin
+floor หรือ ocean basin) หรือที่ราบก้นสมุทร ตั้งแต่ความลึก 4,000 ถึง 5,000 เมตร และความลาดชัน 0.5-1.0
+? องศา ทั้งไหล่ทวีป ลาดทวีป และลาดตีนทวี ปรวมกัน เรียกว่า ขอบทวีป (continental margin) ครอบคลุมพื้นทิ
+ประมาณร้อยละ 28 ของพื้นทะเลทั้งหมด
+เรียบกว้างขวางมาก มีความลาดชันน้อยมาก (น้อยกว่า 1 องศา) อยู่ระหว่างความลึก 3,000 ถึง 6,000 เมตร และ 0 ม 0 "พื้มมี่ชี่
+ปกคลุมพืนผิวโลกมากกว่าร้อยละ 50 ตะกอนส่วนใหญ่เป็นตะกอนขุ่นขันและตะกอนนั้าลึก (pelagic sediment)
+จ. เขากันสมุทร (abyssal hill) เขาที่ปรากฏอยู่เหนือที่ราบก้นสมุทร ปกคลุมประมาณร้อยละ
+? ซี = 1 ฆ่ 1 ๑ 1 a I ! ณุ ฆ 1  ⟨alt: 2⟩
+30 ของพื้นทะเล มีทั้งส่วนที่อยู่กันเป็นแนวยาว และส่วนที่อยู่กันเป็นกลุ่มหรือกระจุก เรียกว่า มณฑลเขาใต้ทะเล
+=== PAGE PHYS-01-p0051 | image: OUT\work\images\PHYS-01-p0051.jpg
+AUDIT PHYS-01-p0051-c01 admitted_correction: Units: thousand km3 for storage and km3/yr for exchange. || Figure fluxes (e.g. land precipitation 113, ocean precipitation 373, ocean evaporation 413) are in thousand km3/yr in the source figure (Trenberth et al. 2007 / Dai and Trenberth). The caption note drops 'พัน' for exchan
+ภูมิลักษณ์ 35
+YG
+(abyssal hill province) โดยเฉพาะในมหาสมุทรแปซิฟิก ซึ่งส่วนใหญ่สูง 50-300 เมตรี ยาวประมาณ 10-20 กม .
+และกว้างประมาณ 2-5 กม.
+a ร่องลึกใต้สมุทรหรือร่องลึกก้นสมุทร (oceanic trench, submarine trench หรือ sea-floor
+trench) ร่องลึกที่พื้นสมุทรซึ่งมีลักษณะแคบ ยาว และมีขอบชัน มีความลึกเฉลี่ยน้อยกว่า 8,000 WAT เช่น ร่องสมุทร
+wg (Peru Trench) ร่องลึกชวา (/ลงล Trench) ร่องสมุทรที่ลึกที่สุด คือ ร่องลึกมาเรียนา (Mariana Trench) มีความลึก
+ถึง 11 กม . อยู่ทางตะวันตกของมหาสมุทรแปซิฟิก
+ช . สันเขาใต้สมุทรหรือสันเขากลางสมุทร (oceanic ridge หรือ mid-oceanic ridge) สันเขา
+? ที่เป็นแนวยาวอยู่ที่พื้นของสมุทร เลิดจากแผ่นเปลือกโลกที่รองรับอยู่ใต้สมุทรเคลื่อนตัวแยกออกจากกันทำให้ชินหนี#
+จากชั้นฐานธรณีภาคไหลแทรกขึ้นมา เย็นตัวลงและแข็งตัวตามรอยแยกนั้น จนเกิดเป็นสันเขานูนสูงขึ้นมาที่ ซู d9 ซู
+พื้นท้องมหาสมุทร เรียกอีกอย่างหนึ่งว่า สันเขาใต้ทะเล (submarine ridge)
+3.2 ภูมิลักษณ์จากน้้าผิวดิน
+วัฏจักรน้า หรือวัฏจักรอุทกวิทยา (hydrologic cycle หรือ water cycle) หมายถึง ระบบการไหลเวียน
+? และเปลี่ยนแปลงสถานะของน ั้าระหว ่างของแข็ง ของเหลว และก้าซ ซึ่งมีการหมุนเวียนไปเรื่อยไม่มีที่ลิ้นสุด
+กระบวน ก า ร เปลี่ย นแปลง นี้แยกเป็น 4 ประ เภทได้แก่ (ก) การระเท ยเป็นไอ (evaporation) ซิ่งรวมถึงการคาย น้ า
+? (transpiration)ที่เรียกรวมกันว ่า การระเหยคาย เป็นการเปลี่ย นแปลงน้้าในรูปของของเหลวไป เป็นไอส ูบบรรยากาค
+(evapotranspiration) (ข) การเกิดหยาดน้้าฟ้า (precipitation) เป็นการตกลงมาของน้้าฟ้าในบรรยากาศในรูปของ
+เซ a a = =% a ๕ =% อ . 1 Va ๐ ฆ
+เมฆลงสู่พืนดิน ในลักษณะของของเหลวซึ่งรวมถึงฝนหิมะ และลูกเห็บ (ค) การซึม (เกกิเพลพ์อท) ผ่านลงใต้ดิน ทำให้
+เกิดการไหลของนำใต้ดิน และ (ง) การไหลบ่าของนำท่า (นก๐ก็) คือการไหลผ่านของน้าบนพื่นดินสู่ทะเลและทะเดต้าป
+? เว a a บ น a ง 6 เซ่ a  ⟨alt: :⟩
+น้า บนผิวดินระเทยเป็นไอน้อยกว่า ฝนทัตกลงม า ในขณะที่น้าทะเลระเทยเป็นไอมากกว่าที่ฝนตกลงมาในทะ เล (ภาพท 1.27)
+HydrologicalCycle
+Ocean
+Land
+Atmosphere
+12.7
+Ocean to land
+Watervaportransport
+40
+Surface flow
+Precipitation
+Precipitation
+113
+Ocean
+373
+Evaporation, transpiration 73
+lce
+Evaporation 413
+Land
+Vegetation
+Ocean
+26,350
+Rivers
+Percalation
+Ocean
+Permafrost
+Lakes
+178
+1,335,040
+22
+Soil moisture
+40
+122
+Groundwater
+Ground waterflow
+15,300
+1 a .ฉ7 ๑ o ม ๕ 1 ซ่ ๐ 7 a
+หน่วยเป็นพัน ลบ.กม . สำหรับการกักเก็บและหน่วยเป็น ลบ .กม ./ปี สำหรับการแลกเปลี่ยน
+ภาพที่ 1.27 วัฎจักรน้ำ
+ที่มา:Dai (2012)  ⟨alt: ที่มา: 0ล¦ (2012)⟩
+--- context: start of PHYS-01-p0052
+36 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+? ao :  ⟨alt: ฆ่ VY a ¥ a ย PY) + Ya a ๑ ๑7 '⟩
+เพื่อให้เกิดคว า มสมดุล นาทะ เลทีขาดไปร้ อยละ 3 จะได้ชดเชยจาก แม่นั้าที่ไหลลงทะ เล เมอเกิดฝนตกมักไม่ตกทุก
+? ฆซั 4 ๑ v ¦ เว ร " ๐ ๑ wv a a vy 1  ⟨alt: ซู⟩
+=== END OF PACKET

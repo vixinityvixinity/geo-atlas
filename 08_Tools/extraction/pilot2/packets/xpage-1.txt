@@ -1,0 +1,129 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-3e31db5fab Soil / ดิน
+TGP-5f7784958b Thermal energy / พลังงานความร้อน
+TGP-73cd6ab4fd Soil parent material / วัตถุต้นกำเนิดดิน
+TGP-984ed54e4d Earthquake / แผ่นดินไหว
+G000021 Desert / ทะเลทราย
+G000022 Sand / ทราย
+G000003 Wind / ลม
+TGP-8fd7621732 precipitation / หยาดน้ำฟ้า
+TGP-e10758f3d9 water cycle / วัฏจักรของน้ำ
+=== PAGE PHYS-03-p0041 | image: OUT\work\images\PHYS-03-p0041.jpg
+บทที 4
+a ia บ
+ภูมิศาสตร์สิ่งแวดล้อม
+๑ 6๕
+ภูมิศาสตร์สิ่งแวดล้อมเป็นการศึกษาความสัมพันธ์ระหว่างสิ่งมีชีวิตกับสิ่งแวดล้อมภายนอกในภูมิภาคต่างๆ
+ศึกษารูปแบบการดำรงชีวิตและการอยู่ร่วมกันของสิ่งมีชีวิต การไหลเวียนของมวลสารและพลังงานผ่านโซ่อาหาร
+สายใยอาห า ร แล ะ วัฏจักรชี วธรณีเคมี wu วัฏจัก รในโตรเจน วัฏจักรคา ร์บอน วัฏจักรน้า และวัฏจั ก รฟอสฟอรัส
+ทำให้เกิดการหมุนเวียนของสารอาหารผ่านสิ่งมีชีวิตและสิ่งแวดล้อมอย่างไม่มีที่สิ้นสุด ทำให้สิ่งมีชีวิตสามารถดำรงชีวิต
+อยู่บนโลกได้อย่างสมดุลสิ่งมีชีวิตชนิดเดียวกันมักอยู่รวมกันเป็นกลุ่ม ส่งผลให้เกิดความขาดแคลนปัจจัยที่ใช้ใน
+การดำรงชีวิต เช่น อาหาร แหล่งที่อยู่อาศัย ทำให้สิ่งมีชีวิตมีการแพร่กระจายสู่บริเวณอื่น เพื่อลดการแข่งขัน แต่
+การแพร่กระจายมักมีสิ่งกีดขวาง (barriers) ได้แก่สิ่งกีดขวางทางกายภาพ (physical barrier) เช่น พื้นดิน เกาะ
+ภูเขา พื้นน้า ทะเลทราย ทะเลสิ่งกีดขวางทางภูมิอากาศ (climatic barrier) เช่น อุณหภูมิ แสง ความชื้น และ
+สิ่งกีดขวางทางชีวภาพ (biological barrier) อาทิอาหาร ศัตรูโรค การแก่งแย่งแข่งขัน สิ่งมีชีวิตจะมีรูปแบบ
+การแพร่กระจายที่แตกต่างกัน เช่น มีสิ่งพาไป อาทิลม น้ำ สัตว์ต่างๆ รูปแบบการแพร่กระจายแบบนี้เกิดได้ตลอดเวลา
+การเคลื่อนที่ไปด้วยตัวเอง เช่น การอพยพ และการเปลี่ยนแปลงสภาพทางภูมิศาสตร์ อาทิ การเคลื่อนที่ของ
+แผ่นเปลือกโลก
+เมื่อใดก็ตามที่สิ่งแวดล้อมเสียสมดุล ไม่ว่าจะเกิดขึ้นเองจากธรรมชาติ wu ปรากฏการณ์ภูเขาไฟปะทุ
+? แผ่นดินไหว หร ือจา กการก ร ะทำ ของมนุษย์ จา กมลพิษต่างๆ ที่เกิดขึ้น wu อากาศเสีย dude ดินเสื่อมโทรม ane
+โลกร้อน และการเปลี่ยนแปลงสภาพภูมิอากาศ สิ่งมีชีวิตย่อมได้รับผลกระทบด้วยเช่นกัน ส่งผลกระทบต่อเศรษฐกิจ
+และสังคมตามมา การหาแนวทางการจัดการสิ่งแวดล้อมและทรัพยากรที่เหมาะสมผ่านแนวคิดของการอนุรักษ์ เป็น )
+แนวทางที่คำนึงถึงการอยู่ร่วมกันระหว่างสิ่งมีชีวิตกับสิ่งแวดล้อมอย่างสมดุล เพื่อให้เกิดความยั่งยืนในอนาคต
+1. สิ่งแวดล้อม
+สิ่งมีชีวิต(organism) จะดำรงชีวิตอยู่ได้เมื่ออวัยวะต่างๆ ภายในร่างกายทำงานร่วมกันอย่างมีระบบเพื่อรักษา
+สภาวะภายในร่างกายได้อย่างสมดุล การดำรงชีวิตของสิ่งมีชีวิตจะมีความเกี่ยวข้องกับสิ่งแวดล้อมทั้งทางตรงและทางอ้อม ญ ซ
+และอาจเป็นความสัมพันธ์ทางบวกหรือทางลบ จะเห็นได้ว่าไม่มีสิ่งมีชีวิตชนิดใดสามารถดำรงชีวิตอยู่ได้โดยลำพังโดย 2
+? ไม่ต้องพึ่งพาสิ่งแวดล้อม ดังนั้น ถ้าสิ่งแวดล้อมมีการเปลี่ยนแปลงย่อมส่งผลกระทบต่อสิ่งมีชีวิตที่อาศัยในสิ่งแวดล้อม
+นั้นด้วยการหมุนเวียนของมวลสารและการถ่ายทอดพลังงานนับว่ามีสำคัญต่อโลกของสิ่งมีชีวิต ทำให้สิ่งมีชีวิตสามารถ ซ 
+คงอยู่และดำรงชีวิตต่อไปได้ การหมุนเวียนของมวลสารที่สำคัญ เช่น วัฏจักรคาร์บอน ไนโตรเจน น้า และฟอสฟอรัส
+เป็นวัฏจักรจากสิ่งแวดล้อมเข้าสู่สิ่งมีชีวิตและจากสิ่งมีชีวิตปลดปล่อยออกสู่สิ่งแวดล้อมโดยหมุนเวียนสับเปลี่ยนกันไป 
+1
+การหมุนเวียนของมวลสารเหล่านี้เกิดจากการทำงานร่วมกันระหว่างกระบวนการทางชีวภาพ กระบวนการทางกายภาพ
+และกระบวนการทางเคมีที่เกิดขึ้นทั้งในสิ่งมีชีวิตและสิ่งแวดล้อมโดยทั่วไปสามารถจำแนกสิ่งแวดล้อมต่างๆ ได้เป็น
+2 ประเภทหลักๆ ได้แก่ สิ่งแวดล้อมตามธรรมชาติ (natural environment) หมายถึง ทุกสิ่งทุกอย่างซึ่งเกิดขึ้นเอง
+ตามธรรมชาติแวดล้อมตัวมนุษย์อยู่เป็นทั้งสิ่งมีชีวิตและไม่มีชีวิต เช่น ต้นไม้ภูเขา with อากาศ สัตว์และสิ่งแวดล้อม
+ที่มนุษย์สร้างขึ้น (man-made environment) ซึ่งเป็นสิ่งแวดล้อมที่มนุษย์ใช้ความรู้ความสามารถสร้างขึ้นซึ่งอาจ
+=== PAGE PHYS-03-p0042 | image: OUT\work\images\PHYS-03-p0042.jpg
+176 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+เป็นสิงทิจับต้องได้เช่น อาคาร บ้านเรือนรถยนต์ ศิลปกรรม และบางสิ่งที่ไม่สามารถจับต้องได้ เช่น ขนบธรรมเนียม
+a ๑ ฆ่
+ประเพณีวัฒนธรรม ความเชือ พิธีกรรม เจตคติ
+2. ระบบน่เวศ (ecosystem)
+? = ฆ ซ่ 1 a daa io od. Wd A 9) เง vay ada ¦ เว  ⟨alt: :⟩
+ระบบนิเวศ fie การทีกลุ่มสิงมีชีวิต ได้แก่ พืช สัตว์ และจุลินทรีย์ อาศัยอยู่ร่วมกับสิงไม่มีชีวิต wu อากาศ น้า
+ดินแร่โดยมีปฏิสัมพันธ์ซึ่งกันและกันระหว่างสิงมีชีวิตด้วยกันเองและระหว่างสิ่งมีชีวิตกับสิ่งไม่มีชีวิตอย่างเป็นระบบ
+? 1 ๑7 ๑7 al ๑7 ๑ฉ7 ๑7 ๑ al 1 a a ¥  ⟨alt: 9⟩
+ผ่านทางวัฏจักรสารอาหารและการไหลเวียนของพลังงานโดยวัฏจักรพลังงานที่ไหลเวียนผ่านระบบนิเวศเริ่มต้น
+จากดวงอาทิตย์และเข้าสู่ระบบโดยกระบวนการสังเคราะห์แสงและมีการตรึงธาตุคาร์บอน (cลrออท fixation)
+จากบรรยากาศโดยพืช หลังจากนัน สัตว์มีบทบาทสำคัญในการไหลเวียนสารอาหารและพลังงานโดยการกินพืชและ
+สัตว์อื่นๆ เมื่อพืชและสัตว์ตาย จุลินทรีย์จะย่อยสลายซากพืชซากสัตว์ที่ตายแล้วและปล่อยธาตุคาร์บอนกลับคืน
+? ๐ บ ฆ่ เอ่ a a ¥ ¢ wu ฆ เ da a aed ๐
+สู่บรรยากาศ และทำหน้าที่เปลี่ยนสารอาหารที่อยู่ในซากพืชซากสัตว์กลับคืนสู่รูที่พืชและจุินทรีย์อื่นสามารถนำไป
+ใช้ประโยชน์ได้ การกินต่อกันเป็นทอดๆ รวมทั้งการย่อยสลายจะมีการสูญเสียความร้อนออกมาจากกระบวนการ 
+จ่ NN) Vas _ “a ๑7 ๑ เ ¦ ๑7 1
+หายใจ (ภาพที่ 4.1) ระบบนิเวศได้รับอิทธิพลจาก 2ปัจจัยหลักได้แก่ปัจจัยภายนอก (external factors) เช่น
+ภูมิอากาศ วัตถุต้นกำเนิดดิน และภูมิประเทศ และปัจจัยภายใน (iทteาทลl factors) เช่น การรบกวน การแทนที่ และ
+ความหลากหลายของสิ่งมีชีวิต ถึงแม้ว่ามนุษย์จะเป็นองค์ประกอบหนึ่งของปัจจัยภายในระบบนิเวศ แต่มนุษย์ก็มี
+a a a ๑ w 1 a a 1 a
+อิทธิพลทีสำคัญต่อการเปลี่ยนแปลงของปัจจัยภายนอก เช่น ภูมิอากาศ
+HEAT
+Abiotic Chem icals
+HEAT
+Solar
+Energy
+(Carbon dioxide
+oxygen.nitrogen,
+minerals)
+HEAT
+Decomposers Producers
+bacteria, fungi) (plants)
+HEAT
+HEAT
+Consumers
+(he rbivores,
+camivores)
+ภาพที่ 4.1 การไหลเวียนของพลังงานและสารอาหารในระบบนิเวศ
+ที่มา: Laman Ashaario (2010)
+a a ¦ = & dda v oa บย ซ% ง๓ ย ' ๓% ¦
+? 2.1 ชีวนิเวศ (biome) หม ายถึง พื้นทีท ีมีส ภาพแวดล้อมทีค ล้า ยคลึงกัน ได้แก่ ล ักษณะทาง กายภาพ wu  ⟨alt: บ⟩
+อุณหภูมิ ปริมาณนำฝน และลักษณะของกลุ่มสิงมีชีวิตได้แก่พืช สัตว์และจุลินทรีย์ถ้าแบ่งชีวนิเวศตามโครงสร้าง
+ของกลุ่มสิ่งมีชีวิต (community structure) จะสามารถแบ่งออกเป็นชีวนิเวศบนบก (terrestrial biome)และ
+? a a ¥ 3 : ๐ เว & a a HP a a 5 ๕  ⟨alt: 0  8⟩
+ชีวนิเวศในนำ (ลนลบ์6 biome) สามารถจํ าแนกกว้างๆ ออกเป็นชีวนิเวศนำจิด (freshwater) และชีวนิเวศนำเค็ม
+(marine) ปัจจัยที่ทำให้เกิดชีวนิเวศที่แตกต่างกัน ได้แก่ การกระจายความร้อนของดวงอาทิตย์และการเกิดฤดูกาลใน
+=== END OF PACKET

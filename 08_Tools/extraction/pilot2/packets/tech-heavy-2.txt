@@ -1,0 +1,260 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: QUARANTINED claims must not be
+restated as established; if the page repeats an audited claim add an A record.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+TGP-63cdb66aee Reflectance / ค่าการสะท้อน
+TGP-da4704f9ec Energy-surface interaction / ปฏิสัมพันธ์ระหว่างพลังงานกับพื้นผิวโลก
+TGP-ed6b83fc41 Spectral reflectance / ค่าการสะท้อนเชิงสเปกตรัม
+TGP-3e31db5fab Soil / ดิน
+TGP-9e7218f91c Wavelength / ความยาวคลื่น
+G000068 Space
+G000022 Sand / ทราย
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+=== PAGE TECH-01-p0089 | quantitative | image: OUT\work\images\TECH-01-p0089.jpg
+การรับรู้จากระยะไกล 77
+? aw o 1 os ณ ๓ A a . . จ ง
+4.4 ปฏิสัมพันธ์ระ หว่าง พล ั งงา นกับลักษณ ะพื้นผิวโลก (energy interaction with the Earth’s surface
+features)
+วัตถุแต่ละชนิดจะะมีปฏิสัมพันธ์ของพลังงานแม่เหล็กไฟฟ้าที่แตกต่างกันไป โดยขึ้นอยู่กับความสัมพันธ์
+๑7 ๑
+ระหว่างโมเลกุลและอะตอมของวัตถุกับพลังงานแม่เหล็กไฟฟ้าในแต่ละช่วงคลื่น พลังงานแม่เหล็กไฟฟ้าที่เดินทางผ่าน
+ชั้นบรรยากาศมายังพื้นผิวโลก จะเกิดปฏิสัมพันธ์ 3ลักษณะ คือ การสะท้อน(reflection)การดูดกลืน ซ ซ
+(absorption) และการส่งผ่าน (transmission) ซิ่งเป็นไปตามหลักความสมดุลของพลังงาน ดังสมการนี้
+? E(λ) = ER(λ) + A(λ) + Eτ(λ)  ⟨alt: EA)ร รด+EA)⟩
+EA) = พลังงานแม่เหล็กไฟฟ้าที่ตกกระทบผิววัตถุ (incident energy)
+EA) = พลังงานที่วัตถุสะท้อนกลับ (reflected energy)
+? EA) = พลังงานที่วัตถุดูดกลืน (absorbed energy)  ⟨alt: EA(λ) =⟩
+ELA) = พลังงานที่วัตถุส่งผ่าน(transmitted energy)
+ดังนั้น พลังงานคลื่นแม่เหล็กไฟฟ้า ณ ช่วงคลื่นหนึ่งที่ตกกระทบวัตถุใดๆ จะมีค่าเท่ากับผลรวมของพลังงาน
+ที่สะท้อน พลังงานที่ถูกดูดกลืน และพลังงานที่ส่งผ่าน (ภาพที่3.6)
+วIncidentenergy
+EfA)= Reflectedenergy
+? E{=Absorbed energy Ef=Transmitted energy  ⟨alt: บ ปป "FfA=Trnsmitiedenergy⟩
+? a o av ๓ & ฆ่ ' ๓ Xa
+ภาพที่ 3.6 ลักษณะของปฏิสัมพันธ์ของคลื่นแม่เหล็กไฟฟ้ากับพื้นผิวโลก
+ที่มา: Center for Space Research (1999)
+? พลัง งานสะท้อนกลับ มีความสำคัญอย่ า ง มาก เรียกค่านี้ว่ า ตา การ ณท้อน (reflectance) ซึ่งหมายถึง  ⟨alt: 1I ซ ซ ซึ่งหมายถึง⟩
+อัตราส่วนระหว่างพลังงานที่ตกก ระทบบนพื้นผิวใดๆ กั บพลังงานที่สะ ท้อนจา กพื้นผิวนั้น ค่ ากา ร สะท้อนของวัตถุชนิด
+เดียวกันจะมีความแตกต่างกันไปตามความยาวคลื่นเรียกว่า ค่าการสะท้อนเชิงสเปกตรัม (spectral reflectance)
+โดยวัตถุแต่ละชนิดจะมีลักษณะเฉพาะตัว ดังนั้น จึงใช้เป็นสมบัติที่สำคัญในการตีความ แยกแยะวัตถต่างๆ ออกจากกัน e ซี
+ค่าการสะะท้อนเชิงคลื่นสามารถคำนวณเป็นร้อยละ ได้ดังสมการนี้
+ρ(λ) = Ex(2) ×100  ⟨alt: pA) = EAA) 1100⟩
+ρ(λ) = ร้อยละของค่าการสะท้อนเชิงคลื่น
+ELA) = พพลังงานสะท้อนจากพันผววัตถุ  ⟨alt: Ep(λ) = พลังงานสะท้อนจากพืนผิววัตถุ 2⟩
+E(A) พลังงานตกกระทบจากพื้นผิววัตถุ
+=== PAGE TECH-02-p0010 | quantitative | image: OUT\work\images\TECH-02-p0010.jpg
+102 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+8.10 ด้านความมั่นคงของชาติ
+ข้อมูลดาวเทียมสามารถถ่ายภาพที่มีรายละเอียดสูงเพียงพอที่ใช้สังเกตการณ์ต่างๆ โดยสามารถใช้ถ่ายภาพ
+พื้นที่ซึ่งมีความเสี่ยงด้านความมั่นคงสูง เพื่อติด ตามความ เคลื ่อนไห วและก ารเปลี ่ยนแปล งอย ่างสม่าเสมอ จัดทำเป็น
+คลังข้อมูลการข่าวได้ น อ กจา ก นี้ใช้ในกา รตรวจการปลูกพืชเสพติด แล ะตร ว จจับพื้นที่อาจ มีก ารขนย้ายยาเสพติดซึ่งได้
+รับผลประโยชน์ด้านความมั่นคงที่ไม่อาจประเมินค่าได้ (ภาพที่ 3.32
+5
+ข้อมูลจากดาวเทียม IKONOS
+วันที่ 7 กุมภาพันธ์ 2546
+รายละเอียด 1 เมตร
+พื้นที่เป้าหมาย: ห่างจากชายแดนไทย
+(แม่อาย/เชียงใหม่)
+ประมาณ 30 กิโลเมตร
+ขนาดเนื้อที่(7 แปลง) = 19 ไร่(ใน 390ไร่)
+แปลง 1 =5.7 ไร่ แปลง 2 = 2.5 ไร่
+แปลง 3 = 1.8 ไร่ แปลง 4 = 3.8 ไร่
+แปลง 5 = 3.7 ไร่แปลง 6 = 0.7 ไร่
+? ซ่ ฆ้ ซ่ ซ่ a o 1 vow oa i
+ภาพที่ 3.32 พื้นที่ปลูกพืชเสพติด อำเภอแม่อาย จังหวัดเชียงใหม่
+ที่มา: สำนักงานพัฒนาเทคโนโลยีอวกาศและภูมิสารสนเทศ (องค์การมหาชน) (2556)
+=== PAGE TECH-02-p0082 | visual | image: OUT\work\images\TECH-02-p0082.jpg
+174
+โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+newhousingdemand
+Supply and demand  ⟨alt: YOU CAN TRUST ต๑๓๓ SUpply and d⟩
+ Fboth in 30% free fall bu  ⟨alt: FO 6 Flcboth in 30% freefall⟩
+? Bangkok Post pootdees THENEWSVARER TOU CANTUST  ⟨alt: BanghokPost⟩
+Ns oneis
+135
+21
+27
+to
+KANANA KATHARANGSIPORN
+projects in Bangkok Me
+LOSING STEAM
+Newly 2aunched rasid
+18775
+2.12
+2374
+5.056
+of
+35
+25
+il euiber af brtjects
+I eumiber af unt
+4.845
+? S Value (hilion batt
+9.94
+17.38
+26.87
+bocuse dheriirgol prices hsecut deeply
+5.05
+54.80
+227
+? o the cveceal propety inide seucim
+3.34
+402
+23
+NA
+Source: Agency tor Reiat Estate AMsiens
+? conouting lirn Aovney fore Weal Eutae
+frons the previous month.
+? Aftain (Areo).
+? the mariet afe being buit mostly at the low end of ndicating that new resldential projecis  ⟨alt: aeDeegballmonlyttort Ee⟩
+? shatter Yala, Ten bombs et erty in the Banglk Metrepoliuan Wegien o hie 4s,oo units by the ead of the yeat. an overall devg of o frons the ts,0o aoflostm Kongchan of Aave sand shicre were Bs minuim. 755 wery townhoose. 506 were peperty in May waas 2 3a maillion baht, Aimong 2t23 unis, a12 were condo Meanwbde, ats average price for sew while the eumber from new eatrand focused on pre-buit units, and eos projecis consisted af no more than 56 uinits, in an lower price cangn, he said. decfeased ts juat 17 of the total Most Though interest rates and the cost of  ⟨alt: A. iarecondo “Thoughteredrtesd esof⟩
+? detached bomes, 41 weene dopleses and wine weve shoghane. The fargost nuanber are not hurying to buy a unit. They study heuabing anits are lkaly to tise, conamers information  ⟨alt: 7 townhouse, ศวพฟศดูเซฟารค¦ 00five,Consumers⟩
+? killing two wys foohadsn Chao Phraya on the brink whuibe ovesall residential demand in 2005 wnits in 2004 sapply in 200 s estinsated at n0,000 sanites. Meahie, theacandaed sesidetia  ⟨alt: RUST Fe shatterYala, E ol⟩
+? ! น Ty killingtwo
+more before maingA
+? were priced lower than one million buaht and toumbeoses folownd in the sane  ⟨alt: 20d0พพะหมอยพสนfollowedรักthesame⟩
+? pitice ramge. said Me Wasint. Heaid thereseuchabio showedhoas-  ⟨alt: iceเลคทsaidMeWasser.⟩
+of newdy Laanchedunits condonlinians
+decision, and at the sae time propery
+developery ave more carefat whens tunch
+vmald be 53,0o0 uuits, hie sait
+e to wihetaad
+FHGE CAN I G0
+ing a progect he said.
+A of the end of May, ifhere wene 27
+? pated real deraed frons ciussumer's with middle pieed oackre, ficting thve antici ing buailr this year wndd be mosty in the  ⟨alt: hilepeormarket,fingteลดศร⟩
+Me Wasant aid most campaigns during
+newdly launchod real eitate
+peopects
+May focusef on pricing strnategy o antract
+recorded shis yeat. withe a sotal of 2120
+custoenens Houaing units being lamnched
+Mnits, a cnog of 10%, froen the 2374 uinits
+? in the secoed haif of the year will be in a
+ii
+8
+In Apeil The 27 peopgcts were vadued ir
+stabde incnmes.
+Of z sew proiects beguns in May.
+costs and thees by as ecomonie
+ตุ่มญี่ปุ่นรายแรงลตูรจบ 140 ม
+สนยนรัหมื่นพันหนีกัยันตูกาหังส200ม
+แท็กเีอิน
+13120
+18.20
+20120
+คนเทย4หมื่นปล่อดภัย
+เจ้าขรงได้เสน
+พลงทัมแต่ยดเร่น
+แอมเขาไปทามุ
+ข่าวเครษฐกิจ
+? : เลือแผมห า หคีนผืนปำอทย าน เท
+? ออินดีเทม่ดัองเดินทน้าต่ก
+กุาก
+? สตุมพd องกูคาม สาม
+หยิงสิอลิมณ์ประ ชากรอมกรัวชาวสุลว
+ระมะ620 เลร
+ฉบับนที่ 1804 ประจำวันที่ 16 มิถุนายน พ.ด, 258
+นางศมเจตน์
+? สักาสการยีอนพีนธทีการเคระเทอส
+มืองกันและบรรทา
+ได้กล่าวว่า พณะก
+? อัลส้ดอเคอลาเนขกรัาวัลอกายยร์
+ได้มีหนังสือด่านร์
+งานเถี่ยวกันการ
+? เร่างสาะขุกจังทัตสุรานริอนะราริการ
+ประสนกัยนร้
+บอรังหรัด
+หนั่งสือพิมพมาดรฐานเพื
+โริงพยาบาลเฉกวตร
+? มลพ.ทัล0ถิ่นที่มิยเพจำหน่าย[๐ๆตยองประเทศ  ⟨alt: Ipnewsdhotmaill.com นล.หทลอตินศมยอคจหนายฎูอสุดนลถประเทศ⟩
+il.com
+? ปีที่ 15 ฉบันที่ 766 วันที่ 2-8 มีนาคม พ.ศ.2552 10.-  ⟨alt: ili 15 ฉบบท 7686 งนท 2-8 ม นาคม พ .6⟩
+ซ่ ๑/ ' ฉ/ ร ค .
+ภาพท 6.23 ตัวอย่างหนังสือพิมพ์ระดับท้องถิ่น
+AIS
+สาว
+ทุบโ
+uanphon Flapto
+MIVI
+U20-228.ค.
+เมื่อผนกลัม
+ดงกฤษกก
+มกรุฟ
+เฉลิม
+ท.ปิค
+เอมร
+กายแลาก
+ภาพที่ 6.22 ตัวอย่างหนังสือพิมพ์ระดับชาติ
+หนังสือยิ่ยมก
+รักบ้านเกิด
+นครศรีธรรมราช
+เสนอ ครม.สัญจร
+คนยคนบวัดรมหารTG
+รายงาน
+? ัันดนคนad จีป
+เพลิงกระทนำ
+โพnต์
+? 20า2ปายขารนกั
+www.wetin.com
+ช่องแค่วอค2ลัา
+? อาล สุดอัน์ สาวสานงธุ์
+? S ald an d ie p o a
+ข่าวท้องถิ่น
+? นกรครนีตdัก ผู้ว่าฯ
+รวบรพนัก
+mo
+ทลาย "นกกรงหัวจุก
+สอาก
+ฉักลอนศ์
+เพยรภูมิ
+iyua
+? คาอมรากรนกแหหา
+Mnn
+กระทบป้แรงกาะชน
+ตำรวจกาคลิโชว์
+ซิ้นทะเบียนนรศกโอก
+มชแก่รา นีคือ
+รานตัวค้ยาน้า
+รางแยนสักธิก
+กำนันอึด" คประธาน
+krmn
+จังหัคเหลานรี
+เมอง
+แล้ว!!
+มยาเลพศิกใหเต๊ก
+ฮาาบ้านร้อง 'ส.า.สุมล'คิสูจน์สี
+เซนอ
+ออกโฉนดทับที่ปาส
+=== END OF PACKET

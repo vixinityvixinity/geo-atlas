@@ -1,0 +1,103 @@
+P|PHYS-02-p0095|body|131
+I|1|process|42-43,46|new:cold-front|cold front|แนวปะทะอากาศเย็น|Cold air mass advances into warm air mass and pushes the warm air upward.
+I|2|causal|46-47|new:cold-front|cold front thunderstorms and rain||Lifted warm air causes thunderstorms; rain often accompanies the moving cold front.
+I|3|fact|47|new:cold-front|temperature behind cold front||Air temperature falls in the area behind the cold front.
+I|4|diagram|48-57|new:cold-front|cold front cross-section|แนวปะทะอากาศเย็น|Figure 3.25 (Ahrens 2007: 299): cold air wedge lifting warm air, with clouds and rain.
+X|4|Figure labels: Wind, Cs, Ci, Cb, Ac, Warm air, Cold air, Cold front, 32°F, Altitude (km) 0 and 1, 50km, 25°, 42°, 39°, 50°, 55°, N, X, X'
+V|4|Cold front vertical structure|Steep cold-air wedge lifts warm air into Cb with rain; Ac, Cs, Ci aloft; temperatures lower behind front.|new:cold-front,G000003
+I|5|process|59,61|new:warm-front|warm front|แนวปะทะอากาศอุ่น|Warm air from low latitudes advances, replaces and rises over cold air of high latitudes.
+I|6|fact|61-62|new:warm-front|conditions behind warm front||Air behind the warm front becomes warmer and is humid.
+I|7|diagram|63-82|new:warm-front|warm front cross-section|แนวปะทะอากาศอุ่น|Figure 3.26 (Ahrens 2007: 301): warm air gliding up over receding cold air, with cloud sequence.
+X|7|Figure labels: Wind, Warm air, Cold air, Cold air receding, Warm front, fog, Sc, St, Ns, As, Cs, Ci, 0 km, 4 km, 8 km, 0 ft, 26,000 ft, 53°, 32°, 22°, P, P', N
+V|7|Warm front vertical structure|Gently sloping front; clouds St, Ns, As, Cs, Ci rise toward cold side; fog, rain and snow near front.|new:warm-front,G000003
+I|8|definition|83,85|new:stationary-front|stationary front|แนวปะทะอากาศคงที่|Front along which the warm and cold air masses do not move.
+I|9|process|86-87|new:occluded-front|occluded front|แนวปะทะอากาศรวม|Also called แนวปะทะอากาศซ้อน; cold and warm fronts merge, cold air replacing the lifted warm air.
+X|9|หรือแนวปะทะอากาศซ้อน
+I|10|diagram|88-97|new:occluded-front|occluded front types diagram|แนวปะทะอากาศรวม|Figure 3.27 (Ahrens 2007: 304): cold occluded front and warm occluded front block diagrams.
+X|10|Left panel: Very cold, Cold, Warm, Cold occluded front. Right panel: Cool, Cold, Warm, Warm occluded front
+V|10|Cold versus warm occlusion|Cold occlusion: very cold air undercuts cold air. Warm occlusion: cool air rides over colder air. Warm air is aloft.|new:occluded-front,new:cold-front,new:warm-front
+R|new:cold-front|is_type_of|new:weather-front|1|I
+R|new:warm-front|is_type_of|new:weather-front|5|I
+R|new:stationary-front|is_type_of|new:weather-front|8|I
+R|new:occluded-front|is_type_of|new:weather-front|9|I
+R|new:cold-front|contributes_to|new:precipitation|2|S
+R|new:cold-front|part_of|new:occluded-front|9|S
+R|new:warm-front|part_of|new:occluded-front|9|S
+N|new:weather-front|2|weather front|แนวปะทะอากาศ|phenomenon|cat-meteo|air mass front|Parent of the four front types listed on the page.
+N|new:cold-front|3|cold front|แนวปะทะอากาศเย็น|phenomenon|cat-meteo|-|Distinct front type with its own mechanism and weather.
+N|new:warm-front|3|warm front|แนวปะทะอากาศอุ่น|phenomenon|cat-meteo|-|Distinct front type with its own mechanism and weather.
+N|new:stationary-front|3|stationary front|แนวปะทะอากาศคงที่|phenomenon|cat-meteo|-|Genuine front subtype.
+N|new:occluded-front|3|occluded front|แนวปะทะอากาศรวม|phenomenon|cat-meteo|แนวปะทะอากาศซ้อน|Front subtype formed by merging cold and warm fronts.
+N|new:precipitation|2|precipitation|หยาดน้ำฟ้า|process|cat-meteo|ฝน;rainfall|Links atmospheric processes with the water cycle.
+E|PHYS-02-p0095
+P|PHYS-03-p0058|body|192
+I|1|process|103|new:groundwater-flow|groundwater discharge|การไหลของน้ำใต้ดิน|Water reaching underground storage may discharge to lower-lying streams or directly to the sea.
+I|2|definition|105,107|new:interflow|interflow|น้ำไหลใต้ดิน|Infiltrated water blocked by a dense soil layer flows downslope below the surface, parallel to that layer.
+I|3|process|107|new:interflow|interflow resurfacing||Interflow emerges at the surface again as slowly seeping spring-like water.
+I|4|definition|108,110|new:transpiration|transpiration|การคายน้ำ|Roots take up infiltrated water to nourish the plant, which releases it through leaves.
+I|5|fact|110|new:transpiration|transpiration amount||The amount transpired depends on the plant.
+I|6|process|110,112|new:overland-flow|overland flow|การไหลบนผิวดิน|When rainfall rate exceeds infiltration rate, excess water ponds, then gathers and flows to lower ground.
+X|6|overland flow
+I|7|concept|112-113|new:surface-storage|surface storage|การกักเก็บน้ำบนผิวดิน|Some overland flow collects in small depressions.
+I|8|process|113-114|new:overland-flow|channel formation by runoff||Most flow combines, grows in volume and erodes soil into rills, streams and rivers.
+I|9|definition|115|new:surface-runoff|surface runoff|น้ำท่า|Water flowing in rivers and streams.
+X|9|น้ำท่า (surface runoff)
+I|10|process|115,117|new:surface-runoff|runoff to ocean||This channel water eventually flows out to seas and oceans.
+I|11|definition|117,119|new:evaporation|evaporation|การระเหย|Water changes into vapor and rises to the atmosphere; occurs throughout all stages of the cycle.
+I|12|fact|119,121|new:evaporation|sources of evaporation||From wet leaves, saturated soil, rivers, lakes, swamps, reservoirs, but mostly seas and oceans.
+I|13|process|121,123|new:condensation|condensation and rainfall|การกลั่นตัว|Rising vapor cools, condenses into droplets and falls again as rain.
+I|14|concept|123,125|new:water-cycle|water cycle|วัฏจักรของน้ำ|Has no beginning or end; water circulates continuously.
+I|15|fact|125,127|new:water-cycle|variability of cycle quantities||Quantities in each stage can vary, depending on factors controlling those stages.
+I|16|definition|127|new:water-balance|water balance|สมดุลน้ำ|Study of how much water quantity is in each stage.
+I|17|diagram|128-158|new:water-cycle|water cycle diagram|วัฏจักรน้ำ|Figure 4.22 (Tutorvista.com 2014): stores and fluxes of water among atmosphere, land, subsurface and ocean.
+X|17|Labels include PERCOLATION, SOIL MOISTURE, WATER TABLE, STREAM FLOW, SURFACE RUNOFF, INFILTRATION, WATER MANAGEMENT, CLOUDS & WATER VAPOR
+V|17|Water cycle stores and fluxes|Precipitation, snow/ice storage, runoff, infiltration, percolation, groundwater and stream flow, evapotranspiration, evaporation, transport, condensation, radiative and boundary-layer exchange.|new:water-cycle,new:evaporation,new:condensation,TGP-3e31db5fab
+Q|9|Source equates water flowing in river channels with the term surface runoff.
+A|PHYS-03-p0058-c01
+R|new:water-cycle|includes|new:interflow|2,14|I
+R|new:water-cycle|includes|new:transpiration|4,14|I
+R|new:water-cycle|includes|new:overland-flow|6,14|I
+R|new:water-cycle|includes|new:evaporation|11,14|S
+R|new:water-cycle|includes|new:condensation|13,14|S
+R|new:water-cycle|includes|new:precipitation|13,14|S
+R|new:water-cycle|includes|new:surface-runoff|9,14|I
+R|new:water-cycle|includes|new:groundwater-flow|1,17|I
+R|new:overland-flow|contributes_to|new:surface-storage|7|S
+R|new:overland-flow|contributes_to|new:surface-runoff|8,9|I
+R|new:condensation|contributes_to|new:precipitation|13|S
+R|new:water-balance|depends_on|new:water-cycle|16|I
+N|new:water-cycle|2|water cycle|วัฏจักรของน้ำ|system|cat-hydro|hydrologic cycle;วัฏจักรน้ำ|Core system linking all water stores and fluxes.
+N|new:groundwater-flow|3|groundwater flow|การไหลของน้ำใต้ดิน|process|cat-hydro|-|Subsurface flux to streams and sea.
+N|new:interflow|3|interflow|น้ำไหลใต้ดิน|process|cat-hydro|-|Distinct shallow subsurface flow pathway.
+N|new:transpiration|3|transpiration|การคายน้ำ|process|cat-hydro|-|Plant-mediated water flux.
+N|new:overland-flow|3|overland flow|การไหลบนผิวดิน|process|cat-hydro|-|Surface flow mechanism that forms channels.
+N|new:surface-storage|3|surface storage|การกักเก็บน้ำบนผิวดิน|concept|cat-hydro|depression storage|Water store in small depressions.
+N|new:surface-runoff|3|surface runoff|น้ำท่า|process|cat-hydro|-|Channel water returning to the ocean.
+N|new:evaporation|3|evaporation|การระเหย|process|cat-hydro|-|Major flux from surfaces to atmosphere.
+N|new:condensation|3|condensation|การกลั่นตัว|process|cat-meteo|-|Phase change leading to rain.
+N|new:water-balance|2|water balance|สมดุลน้ำ|concept|cat-hydro|water budget|Quantitative study of the water cycle.
+E|PHYS-03-p0058
+P|PHYS-03-p0062|body|196
+I|1|illustration|163-164,363|new:carbon-emissions|national and per capita carbon emissions||Text introduces Figure 4.24, comparing carbon emissions by nation and per capita across regions; stated year is audited.
+V|1|Total versus per capita emissions|National total and per capita rankings differ sharply; compare both measures by region.|new:carbon-emissions,G000039
+I|2|example|164-165|new:carbon-emissions|Asia total emissions ranking||In Asia, China has the highest total carbon emissions, followed by India and Japan.
+I|3|example|166|new:carbon-emissions|Africa total emissions ranking||In Africa, South Africa emits the most total carbon, followed by Egypt.
+I|4|example|166-167|new:carbon-emissions|Europe total emissions ranking||In Europe, Russia emits the most total carbon, followed by Germany.
+I|5|example|167-168|new:carbon-emissions|North America total emissions ranking||In North America, the United States emits the most, followed by Canada.
+I|6|example|168,170|new:carbon-emissions|South America total emissions ranking||In South America, Brazil emits the most, followed by Venezuela.
+I|7|example|170-171|new:per-capita-carbon-emissions|per capita emissions ranking||Gibraltar has the highest per capita carbon emissions, followed by the US Virgin Islands.
+I|8|diagram|172-306,332-364|new:carbon-emissions|carbon footprint bubble chart||Figure 4.24: two footprint-shaped bubble charts, total by nation and per capita, colored by region; source ritholtz.com.
+X|8|Titles: Total Carbon Emissions by Nation; Total Carbon Emissions Per Capita. KEY: Africa, Asia, Middle East, Caribbean, Central America, Europe, North America, Oceania, South America
+V|8|Carbon footprint bubble chart|Circle size shows relative emissions; large totals include China and United States; per capita highlights Gibraltar and Virgin Islands, U.S.|new:carbon-emissions,new:per-capita-carbon-emissions
+I|9|fact|315-319|new:per-capita-carbon-emissions|China total versus per capita||Chart callout: China leads world total emissions but drops down per capita list due to huge population.
+X|9|China's total emissions lead the world, but when diluted by its huge population, its ranking drops down the per capita list.
+I|10|fact|308-314|new:per-capita-carbon-emissions|United States total versus per capita||Chart callout: United States is second in total emissions; per capita rank resembles other industrialized citizens.
+X|10|The United States is no. 2 for total emissions but Americans shrink down to a respectable rank in line with other industrialized citizens.
+I|11|causal|324-331|new:per-capita-carbon-emissions|Gibraltar per capita explanation||Chart callout: Gibraltar tops per capita list from importing most manufactured goods, also seen in small island nations.
+X|11|Tiny Gibraltar tops the per capita list due to its need to import most manufactured goods— a reality also seen in many small island nations.
+A|PHYS-03-p0062-c01
+R|new:per-capita-carbon-emissions|is_type_of|new:carbon-emissions|1,7|I
+R|G000039|modulates|new:per-capita-carbon-emissions|9|S
+N|new:carbon-emissions|2|carbon emissions|การปลดปล่อยคาร์บอน|variable|cat-climate|total carbon emissions|Key variable compared across nations and regions.
+N|new:per-capita-carbon-emissions|3|per capita carbon emissions|การปลดปล่อยคาร์บอนต่อคน|variable|cat-climate|-|Distinct measure with different national rankings.
+E|PHYS-03-p0062

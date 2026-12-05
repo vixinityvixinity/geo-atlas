@@ -1,0 +1,34 @@
+{
+ "batch": "r1-b3",
+ "pass": true,
+ "thresholds": {
+  "high_error_share": 0.05,
+  "high_misses": 1,
+  "sample_share": 0.1
+ },
+ "checks": {
+  "idempotent_rebuild": {
+   "pass": true,
+   "changed": []
+  },
+  "validator": {
+   "pass": true,
+   "errors": [],
+   "warnings": []
+  },
+  "smoke_gate_passed_first": {
+   "pass": true
+  },
+  "quality_review": {
+   "pass": true,
+   "reviewed": 22,
+   "unjudged": [],
+   "errors": 15,
+   "high_errors": 0,
+   "high_error_share": 0.0,
+   "misses": 0,
+   "high_misses": 0,
+   "malformed": []
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "merge_version": "merge-3",
+ "pages": 338,
+ "results": {
+  "all/development": {
+   "merged": {
+    "passages": 293,
+    "cer": 0.0459,
+    "near_exact_share": 0.724,
+    "failed_share": 0.085,
+    "number_recall": 0.983,
+    "latin_word_recall": 0.922
+   },
+   "paddle": {
+    "passages": 293,
+    "cer": 0.2033,
+    "near_exact_share": 0.474,
+    "failed_share": 0.331,
+    "number_recall": 0.9,
+    "latin_word_recall": 0.707
+   },
+   "tesseract": {
+    "passages": 293,
+    "cer": 0.0549,
+    "near_exact_share": 0.689,
+    "failed_share": 0.096,
+    "number_recall": 0.952,
+    "latin_word_recall": 0.903
+   }
+  },
+  "all/test": {
+   "merged": {
+    "passages": 308,
+    "cer": 0.0495,
+    "near_exact_share": 0.682,
+    "failed_share": 0.101,
+    "number_recall": 0.981,
+    "latin_word_recall": 0.958
+   },
+   "paddle": {
+    "passages": 308,
+    "cer": 0.1766,
+    "near_exact_share": 0.51,
+    "failed_share": 0.325,
+    "number_recall": 0.916,
+    "latin_word_recall": 0.63
+   },
+   "tesseract": {
+    "passages": 308,
+    "cer": 0.064,
+    "near_exact_share": 0.662,
+    "failed_share": 0.13,
+    "number_recall": 0.971,
+    "latin_word_recall": 0.927
+   }
+  },
+  "fact_audit_scan_checked/development": {
+   "merged": {
+    "passages": 211,
+    "cer": 0.0376,
+    "near_exact_share": 0.735,
+    "failed_share": 0.066,
+    "number_recall": 0.987,
+    "latin_word_recall": 0.909
+   },
+   "paddle": {
+    "passages": 211,
+    "cer": 0.1378,
+    "near_exact_share": 0.55,
+    "failed_share": 0.232,
+    "number_recall": 0.918,
+    "latin_word_recall": 0.745
+   },
+   "tesseract": {
+    "passages": 211,
+    "cer": 0.0511,
+    "near_exact_share": 0.687,
+    "failed_share": 0.09,
+    "number_recall": 0.959,
+    "latin_word_recall": 0.942
+   }
+  },
+  "fact_audit_scan_checked/test": {
+   "merged": {
+    "passages": 245,
+    "cer": 0.0611,
+    "near_exact_share": 0.669,
+    "failed_share": 0.122,
+    "number_recall": 0.978,
+    "latin_word_recall": 0.943
+   },
+   "paddle": {
+    "passages": 245,
+    "cer": 0.1438,
+    "near_exact_share": 0.576,
+    "failed_share": 0.273,
+    "number_recall": 0.916,
+    "latin_word_recall": 0.732
+   },
+   "tesseract": {
+    "passages": 245,
+    "cer": 0.0796,
+    "near_exact_share": 0.645,
+    "failed_share": 0.147,
+    "number_recall": 0.967,
+    "latin_word_recall": 0.893
+   }
+  },
+  "pilot1_reader_from_scan/development": {
+   "merged": {
+    "passages": 82,
+    "cer": 0.0567,
+    "near_exact_share": 0.695,
+    "failed_share": 0.134,
+    "number_recall": 0.966,
+    "latin_word_recall": 0.936
+   },
+   "paddle": {
+    "passages": 82,
+    "cer": 0.2886,
+    "near_exact_share": 0.28,
+    "failed_share": 0.585,
+    "number_recall": 0.82,
+    "latin_word_recall": 0.665
+   },
+   "tesseract": {
+    "passages": 82,
+    "cer": 0.0597,
+    "near_exact_share": 0.695,
+    "failed_share": 0.11,
+    "number_recall": 0.921,
+    "latin_word_recall": 0.861
+   }
+  },
+  "pilot1_reader_from_scan/test": {
+   "merged": {
+    "passages": 63,
+    "cer": 0.0283,
+    "near_exact_share": 0.73,
+    "failed_share": 0.016,
+    "number_recall": 0.991,
+    "latin_word_recall": 0.982
+   },
+   "paddle": {
+    "passages": 63,
+    "cer": 0.2367,
+    "near_exact_share": 0.254,
+    "failed_share": 0.524,
+    "number_recall": 0.919,
+    "latin_word_recall": 0.462
+   },
+   "tesseract": {
+    "passages": 63,
+    "cer": 0.0355,
+    "near_exact_share": 0.73,
+    "failed_share": 0.063,
+    "number_recall": 0.982,
+    "latin_word_recall": 0.982
+   }
+  }
+ }
+}

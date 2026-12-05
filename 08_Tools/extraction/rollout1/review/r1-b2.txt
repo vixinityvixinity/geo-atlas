@@ -1,0 +1,73 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE TECH-01-p0054 | image: OUT\work\images\TECH-01-p0054.jpg
+*1 definition: Two convex lenses on a frame; lens spacing adjusts to the user's eye separation. || wording: 2. กล้องสามมิติแบบกระเป๋า (lens or pocket stereoscope) ประกอบด้วยเลนส์นูนสองอันติดอยู่ บนกรอบ ระ ะระหว่างเลนส์ปรับให้พอดีกับความห่างของตาของผู้ใช้ได้ ขาของกรอบพับเก็บหรือถอดออกได้
+- fact: Legs fold or detach; suited to field work; cheapest and commonly used.
+*2 illustration: Pocket stereoscope labelled with lenses, folding legs, approximately 15 cm. || wording: approx. 15 cm Lenses Folding legs ที่มา: Fisheries Aquaculture Department, Food and Agriculture Organization of the Uniterd Nations (n.d.).
+   visual: {"subject": "pocket stereoscope parts", "purpose": "Identify lenses and folding legs; the figure marks a dimension of about 15 cm.", "concepts": ["TGP-fe6e14576f"]}
+- method: Place photos slightly closer than eye base, usually about 2 inches for 9x9-inch aerial photos.
+- definition: Pair of photographs used to view detail in three dimensions (relief).
+- prerequisite: Both cover the same area at equal or similar scale; camera axes at exposure on same level plane.
+- fact: Viewing the pair through a stereoscope reveals the terrain's relief.
+=== PAGE TECH-01-p0055 | image: OUT\work\images\TECH-01-p0055.jpg
+*3 illustration: Two adjacent aerial photographs of dissected terrain with a winding valley, forming a stereo pair. || wording: ภาพที่ 2.8ภาพถ่ายคู่ทรวดทรง ที่มา: Harwood (2011)
+   visual: {"subject": "stereo pair example (Harwood 2011)", "purpose": "Two overlapping views of the same terrain; left image marked A, B, C.", "concepts": ["TGP-a71bcb5dc3"]}
+- classification: Three types by camera axis attitude: vertical, high oblique and low oblique.
+*4 diagram: Compares camera axis and ground-grid appearance for vertical, low oblique and high oblique photos. || wording: xOptical axis -Field of view XCamera lens Vertical LowOblique HighOblique Cameraorientationforvarioustypesofaerial photographs Horizon 1 1 1 1 ya x Vertical LowOblique HighOblique Howagrid ofsectionlinesappearsonvarioustypesofphotos. ภาพที่ 2.9 การถ่ายภาพตามแกนของกลอง ที่มา: Schuckman and Dutton (2014)
+   visual: {"subject": "camera orientation for aerial photograph types", "purpose": "Vertical axis points straight down and grid stays square; low oblique tilts, grid converges without horizon; high oblique shows horizon. Labels: camera lens, optical axis, field of view.", "concepts": ["TGP-09f35dfe22", "TGP-0c1e8e90a9", "TGP-a6d9c9927a"]}
+*5 definition: Photo taken with camera axis vertical or as close to vertical as possible. || wording: 41 ภาพถ่ายดิ่ง (vertical photograph) คือ ภาพที่ถ่ายโดยให้แกนของกล้องอยู่ในแนวดิ่งหรือใกล้เคียงกับ แนวดิ่งมากที่สุด (ภาพที่ 2.10) อย่างไรก็ตามเป็นการยากที่จะได้ภาพดิ่งจริง เพราะแนวแกนของก้องมักจะเอียงจาก
+- limitation: Camera axis usually tilts from vertical because of uncontrollable aircraft tilt or deviation.
+=== PAGE TECH-01-p0056 | image: OUT\work\images\TECH-01-p0056.jpg
+*6 fact: Source claims tilt normally does not exceed 3-4 degrees; such photos are treated as near vertical. || wording: แนวดิ่ง เนื่องจากการเอียงหรือการเบนของเครื่องบิน ที่ไม่สามารถควบคุมได้ โดยปกติจะเอียงไม่เกิน 3-4° ในทาง ปฏิบัติถือว่าภาพถ่ายเอียงดังกล่าว เป็นภาพถ่ายใกล้ดิ่ง(near vertical photograph) (ภาพที 2.11)
+*7 diagram: Projection of ground area through the lens along the optical axis onto the image plane. || wording: Optical hxi ภาพที่ 2.10 ลักษณะการถ่ายภาพดิ่ง ภาพท 2.10 ลกษณ ะ การถายภาพดิง ภาพท 2.11 ภาพถ่ายดิง
+   visual: {"subject": "geometry of vertical photograph (Fahsi n.d.)", "purpose": "Ground corners A, B, C, D and centre O project through the lens to image planes (a, b, c, d and primed letters); optical axis vertical.", "concepts": ["TGP-09f35dfe22"]}
+*8 illustration: Example vertical photograph showing a roundabout, roads, buildings and parked cars from above. || wording: ภาพท 2.10 ลกษณ ะ การถายภาพดิง ภาพท 2.11 ภาพถ่ายดิง ที่มา: aerialphotosofnj.com/_images/
+   visual: {"subject": "vertical photograph example", "purpose": "Objects appear in plan view, seen from directly above.", "concepts": ["TGP-09f35dfe22"]}
+- definition: Source claims camera axis tilted from vertical toward aircraft side by no more than 30 degrees.
+- distinction: Covers more area than vertical but less than high oblique; scale varies; no horizon visible.
+*9 illustration: Low oblique view of buildings and parking areas, without horizon. || wording: ภาพที่ 2.12 ภาพถ่ายเฉียงต่ำ ที่มา: groupwebsites.dcseurope.com
+   visual: {"subject": "low oblique photograph example", "purpose": "Building sides are visible and no horizon appears.", "concepts": ["TGP-0c1e8e90a9"]}
+- definition: Source claims camera axis tilted 30-60 degrees from vertical toward the aircraft side.
+- distinction: Covers more area than low oblique; scale varies; horizon line appears in the photo.
+*10 illustration: High oblique view of a coastline with distant mountains and horizon. || wording: ภาพที่2.13 ภาพถ่ายเฉียงสูง ที่มา: Hemphill (2012)
+   visual: {"subject": "high oblique photograph example", "purpose": "Wide coastal area with horizon and sky visible.", "concepts": ["TGP-a6d9c9927a"]}
+=== PAGE TECH-01-p0057 | image: OUT\work\images\TECH-01-p0057.jpg
+- definition: Film sensitive to visible radiation, giving grey tones from black to white.
+- fact: Most economical film for photography used in measurement (surveying) and interpretation.
+*11 illustration: Black and white panchromatic aerial image of Washington, D.C. || wording: 2.14 ภาพฟิล์มขาวดำแพน์โครมาติกบริเวณ Washington, D.C. ที่มา: U.S. Department of the Interior (2006)
+   visual: {"subject": "panchromatic aerial photograph", "purpose": "Urban blocks, roads, park and water body shown in grey tones.", "concepts": ["TGP-28bf406615"]}
+*12 definition: Used for photography that studies natural vegetation well. || wording: 5.2 ฟิล์มขาวดำอินฟราเรด (black and white infrared film) ใช้สำหรับภาพถ่ายเพื่อการศึกษาเรืองของ พืชพรรณธรรมชาติได้ดี
+- definition: Used for work needing high accuracy and detail, such as surveying or map production.
+*13 illustration: Captioned as autumn trees south of the "Merania Sea" in Poland. || wording: ภาพที่ 2.15 ต้นไม้ในฤดูใบไม้ร่วงตอนใต้ของทะเลเมอราเนีย ในประเทศโปแลนด์ ที่มา: Kowalski Kacper (n.d.)
+   visual: {"subject": "colour film photograph example (printed in grey)", "purpose": "Forest surrounding a small water body viewed from above.", "concepts": ["TGP-706c8e1c35"]}
+- definition: Film sensitive to visible red and green and to invisible near-infrared radiation.
+- concept: Image colours differ from natural reality; for example vegetation appears in red tones.
+- causal: Explained by plants reflecting light well in the near-infrared region.
+- fact: Used in military activities, forestry and agriculture.
+- classification: Four films: B&W panchromatic, B&W infrared, natural colour, colour infrared.
+=== PAGE TECH-01-p0058 | image: OUT\work\images\TECH-01-p0058.jpg
+*14 illustration: Colour infrared photograph of the US Department of Defense building and surroundings. || wording: ภาพที่ 2.16 ภาพถ่ายฟิล์มสีอินฟราเรดอาคารกระทรวงกลาโหม สหรัฐอเมริกาและบริเวณข้างเคียง ทมา: U.S. Department of the Interior (2006)
+   visual: {"subject": "colour infrared aerial photograph (printed in grey)", "purpose": "Pentagon, highways, bridges and river seen from above.", "concepts": ["TGP-ffaf4f183f"]}
+- definition: Examining image points on photos to identify objects and judge their significance.
+*15 prerequisite: Depends on interpreter's knowledge and expertise; other data like maps and field reports should be studied. || wording: จิวาลัยและปรีชา วงศ์วิทวัส, 2531: 494) การแปลและตีความด้วยสายตา ขึ้นอยู่กับความรู้และความชำนาญของ ผู้แปล และควรศึกษาข้อมูลอื่นประกอบ เช่น แผนที่และรายงานภาคสนาม ในการแปลภาพควรแปลอย่างมีระบบและ
+- method: Interpret systematically, ordering image elements from easy to difficult.
+*16 diagram: Pyramid ranking image elements by increasing degree of complexity, adapted from Van Zuidam (1979). || wording: PRIMARY ORDERING OF IMAGE ELEMENTS FUNDAMENTAL TO THE ANALYSIS PROCES Basic Element Primary COLOR Secondary Arrangements of Spatial SIZE SHAPETEXTURE Degree of Tone Complexity Tone Tertiary PATTERN HEIGHT SHADOW Higher SITE ASSOCIATION = อ w & ล ภาพที่ 2.17 ลำดับและขั้นตอนขององค์ประกอบภาพในการแปลและวิเคราะห์ภาพ ที่มา: ปรับปรุงจาก Van Zuidam (1979)
+   visual: {"subject": "primary ordering of image elements", "purpose": "Primary (basic element): tone/colour. Secondary: size, shape, texture. Tertiary: pattern, height, shadow. Higher: site, association. Spatial arrangements of tone labels the middle levels; complexity increases downward.", "concepts": ["TGP-7cf57a65be", "TGP-543bc577b0", "TGP-27bbdce62b"]}
+=== PAGE TECH-01-p0059 | image: OUT\work\images\TECH-01-p0059.jpg
+- principle: Image interpretation should generally consider the important elements listed afterwards.
+- definition: Portrayal of terrain or detail as the outline or boundary of each object.
+- prerequisite: Interpreter needs some familiarity with terrain shapes to interpret them.
+- distinction: Naturally formed objects usually have irregular, indefinite shapes and boundaries.
+*17 illustration: Google Earth view of mountainous terrain illustrating irregular natural shapes. || wording: ภาพท 2.18 รูปร่างวัตถุทเกิดจากธรรมชาติ ที่มา: Google Earth
+   visual: {"subject": "natural shapes on imagery", "purpose": "Ridges and valleys show irregular, indefinite outlines.", "concepts": ["TGP-27bbdce62b"]}
+*18 distinction: Human-made objects such as roads and buildings are usually geometric with clear boundaries. || wording: 6.1.2 รูปร่างของวัตถุที่มนุษย์ทำขึ้นมักเป็นทรงเรขาคณิตและมขอบเขตทรดเจน เชซ่นถนน อาคารตางๆ (ภาพที่ 2.19)
+*19 illustration: US Department of Defense building and surroundings illustrating geometric human-made shapes. || wording: ภาพท 2.19 อาคารกระทรวงกลาโหม สหรัฐอเมริกาและบริเวณข้างเคยง ที่มา: U.S. Department of the Interior (2014).
+   visual: {"subject": "human-made shapes on imagery", "purpose": "Pentagonal building, roads and parking lots show regular geometry and sharp boundaries.", "concepts": ["TGP-27bbdce62b"]}

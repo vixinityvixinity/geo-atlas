@@ -1,0 +1,205 @@
+# TGeo compact reader protocol (packet-2)
+Extract ALL meaningful geographical knowledge on every PAGE below, ordinary content included. OCR lines are
+merged from two engines and are NOT verified. Cite them by the line number shown at the left of this file.
+When a page lists an image, read it once and check formulas, numbers, operators, super/subscripts, units,
+diagram and map labels, and any line marked ? against it. Never invent text, G-ids or TGP-ids. Do not research.
+Skip running headers, page numbers, credits and answer options. AUDIT notes: every audited passage on the page
+still gets an item with an A record, quarantined ones included (the build stores those as quarantined). Gloss
+them as what the source claims, never as established fact.
+
+Output: one record per line, fields separated by |, no blank commentary, no markdown.
+P|page_id|page_kind|printed_page            starts a page. page_kind: body figures exercises front_matter title bibliography blank other
+I|n|type|lines|ref|english|thai|gloss       n counts from 1 on each page. lines like 40-43,47
+   type: concept term definition process mechanism model theory principle method classification formula
+         diagram map table illustration example case_study fact causal distinction limitation prerequisite
+   ref: a known G000000 or TGP id, or new:kebab-key (declare it with N), or - (index only)
+   english/thai: normalized term; both required for concept term definition process mechanism model theory
+         principle method classification; otherwise english is a short label and thai may be empty
+   gloss: what the SOURCE says, concise English (about 6-20 words). Never silently correct the source.
+X|n|corrected original wording             RARE: only when a term, name, number, symbol or the meaning is wrong or
+   missing in the cited lines. Never for spacing, Thai vowel/tone slips or punctuation. Give the wording as printed.
+F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability     required for formula
+V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
+Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
+A|n|claim_id
+R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers
+N|key|level|english|thai|node_type|category|synonym;synonym|why
+   level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
+   numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if
+   it has independent explanatory value and relationships; genuine subtypes (e.g. cloud genera) qualify.
+   category: an id below, or gap:short reason
+E|page_id                                  ends the page. A page without its E line is discarded.
+An item that continues across pages is written once, citing lines from both pages (context lines included).
+CATEGORIES cat-physical cat-geomorph cat-climate cat-meteo cat-hydro cat-ocean cat-bio cat-soil cat-geo cat-human cat-population cat-culture cat-economic cat-urban cat-political cat-development cat-agriculture cat-tourism cat-integrated cat-technical cat-carto cat-gis cat-rs cat-gnss cat-stats cat-field cat-regional cat-core cat-aeolian
+NODE TYPES discipline system entity process mechanism landform deposit material property variable classification theory model index technique region event phenomenon environment concept
+RELATIONS (from->to) includes: whole to member or subprocess; is_type_of: subtype to broader class; part_of: component to whole; drives: driving factor to process; contributes_to: factor or process to outcome; modulates: variable to affected process; composes: material to entity; measures: metric to measured property; maps: technique to mapped phenomenon; exemplifies: example to concept; occurs_in: phenomenon to location; depends_on: dependent concept to prerequisite; contrasts_with: symmetric contrast; associated_with: symmetric noncausal association; observed_using: phenomenon to observation technique; studied_by: phenomenon to discipline; exemplified_by: concept to example; overlaps: symmetric overlap; or proposed:name when none fits
+KNOWN CONCEPTS (matched to these pages)
+G000003 Wind / ลม
+TGP-543bc577b0 Size (interpretation element) / ขนาด
+=== PAGE TECH-01-p0054 | image: none
+--- context: end of TECH-01-p0053
+กันได้อย่างสมบูรณ์ในเวลามองภาพสามมิติ ทำให้ขจัด
+ปัญหาภาพบังกันและสามารถมองเห็นทั้งรูปจำลอง ที่มา: Kats Enterprises, Environmental Division (2014)
+พร้อมกันได้ในทีเดียว
+41
+--- text of TECH-01-p0054
+42 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+เกร็ดความรู้
+ที่มา: Domesticali (2009)
+2. กล้องสามมิติแบบกระเป๋า (lens or pocket stereoscope) ประกอบด้วยเลนส์นูนสองอันติดอยู่
+บนกรอบ ระ ะระหว่างเลนส์ปรับให้พอดีกับความห่างของตาของผู้ใช้ได้ ขาของกรอบพับเก็บหรือถอดออกได้
+เพื่อความสะดวกในการเก็บและถือติดตัว ทำให้กล้องชนิดนี้เหมาะสำหรับใข้งานในสนาม เป็นกล้องราคาถูก
+ที่สุดและใช้กันทั่วไป
+approx. 15 cm
+Lenses
+Folding legs
+ที่มา: Fisheries Aquaculture Department,
+Food and Agriculture Organization of
+the Uniterd Nations (n.d.).
+การใช้กล้องแบบกระเป๋ ามองภาพ จะวางภาพให้ห่างกันน้อยกว่าระยะะฐานของตาเล็กน้อย ปกติห่างกัน
+ประมาณ 2 นิ้วสำหรับภาพถ่ายทางอากาศขนาด 9%9 นิ้วที่ ใช้กันอยู่
+? SHEP
+ที่มา: Defense Mapping School (2014)
+3. ภาพถ่ายคู่ทรวดทรง (stereo pair of photograph)
+ภาพถ่ายคู่ทรวดทรง หมายถึง ภาพถ่ายคู่ที่นำมาใช้ในการมองรายละเอียดของภาพเป็นสามมิติหรือเป็นทรวดทรง ะ
+ภาพถ่ายคู่ทรวดทรงท ั้งสองต้องมีส่วนครอบคลุมพื้นที่บริเวณเดียวกัน มีมาตราส่วนขน า ดเดียวกันหรือใกล้เคี ยงกั นและ
+=== PAGE TECH-01-p0055 | image: OUT\work\images\TECH-01-p0055.jpg
+ภาพถ่ายทางอากาศและการตีความ 43
+? ฆ i a ov ' & a 7 a ฆ่ ¦  ⟨alt: 2⟩
+แกนกล้องถ่ายภาพขณะที่ถ่ายต้องอยู่บนพื้นราบเดียวกัน (ภาพที่ 2.8) เมื่อมองภาพถ่ายคู่ผ่านกล้องสามมิติจะเห็น
+คู่ผ่านกล้องสามมิติจะเห็น
+ลักษณะทรวดทรงของภูมิประเทศ
+ภาพที่ 2.8ภาพถ่ายคู่ทรวดทรง
+ที่มา: Harwood (2011)
+4.ชนิดของภาพถ่ายทางอากาศ
+ภาพถ่ายทางอากาศสามารถแบ่งตามสภาพของแกนกล้องได้เป็น 3 ประเภท คือ ภาพถ่ายดิ่ง ภาพถ่ายเฉียงสูง
+และภาพถ่ายเฉียงตำ (ภาพที่ 2.9)ดังนี่
+xOptical axis
+-Field of view
+XCamera lens
+Vertical LowOblique HighOblique
+Cameraorientationforvarioustypesofaerial photographs
+Horizon
+1
+1
+1
+1
+ya x
+Vertical LowOblique
+HighOblique
+Howagrid ofsectionlinesappearsonvarioustypesofphotos.
+ภาพที่ 2.9 การถ่ายภาพตามแกนของกลอง
+ที่มา: Schuckman and Dutton (2014)
+41 ภาพถ่ายดิ่ง (vertical photograph) คือ ภาพที่ถ่ายโดยให้แกนของกล้องอยู่ในแนวดิ่งหรือใกล้เคียงกับ
+แนวดิ่งมากที่สุด (ภาพที่ 2.10) อย่างไรก็ตามเป็นการยากที่จะได้ภาพดิ่งจริง เพราะแนวแกนของก้องมักจะเอียงจาก
+=== PAGE TECH-01-p0056 | image: OUT\work\images\TECH-01-p0056.jpg
+AUDIT TECH-01-p0056-c01 admitted_correction: Aircraft tilt is normally no more than 3-4 degrees; such photos are treated in practice as near-vertical photographs. || Common photo-interpretation convention treats tilt under about 3 degrees as vertical (near-vertical); 3-4 degrees is a slightly looser figure than the usual 3 degree threshold, and thresholds vary by source.
+AUDIT TECH-01-p0056-c02 admitted_correction: A low oblique photo has the camera axis tilted from the vertical toward the side of the aircraft by no more than 30 degrees. || Low and high obliques are distinguished mainly by whether the horizon appears; numeric tilt ranges are not fixed (one reference gives about 15-30 degrees for low oblique). The 30 degree upper bound is a usable rule of th
+AUDIT TECH-01-p0056-c03 admitted_correction: A high oblique photo has the camera axis tilted 30-60 degrees from the vertical toward the side of the aircraft. || A high oblique is defined by the horizon appearing in the frame, which depends on tilt and field of view; one reference gives about 60 degrees. A fixed 30-60 degree band is a loose rule of thumb and overlaps the low-obli
+44 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+แนวดิ่ง เนื่องจากการเอียงหรือการเบนของเครื่องบิน ที่ไม่สามารถควบคุมได้ โดยปกติจะเอียงไม่เกิน 3-4° ในทาง
+ปฏิบัติถือว่าภาพถ่ายเอียงดังกล่าว เป็นภาพถ่ายใกล้ดิ่ง(near vertical photograph) (ภาพที 2.11)
+Optical
+hxi
+? ภาพที่ 2.10 ลักษณะการถ่ายภาพดิ่ง  ⟨alt: ซ่ ๑7 ง a a เณ⟩
+ภาพท 2.10 ลกษณ ะ การถายภาพดิง ภาพท 2.11 ภาพถ่ายดิง  ⟨alt: ภาพที่ 2.11 ภาพถ่ายดิึ่ง⟩
+? ที่มา: Fahsi (n.d.)  ⟨alt: ซ่ : ซ่ . : y⟩
+ที่มา: aerialphotosofnj.com/_images/
+? ง 3 อ ม ay wv ย 4 ฉ่
+4.2 ภาพถ่ายเฉียงตำ (low oblique photograph) คือ ภาพที่ถ่ายโดยให้แกนกล้องเอียงออกจากแนวดิ่งไป
+ทางข้างลำตัวของเครื่องบินไม่เกิน 300 ลักษณะของภาพถ่ายเฉียงต่ำจะครอบคุลมพื้นที่มากกว่าภาพถ่ายดิ่ง แต่น้อยกว่า
+ภาพถ่ายเฉียงสูง มีมาตราส่วนไม่คงที่และไม่ปรากฏเส้นแนวขอบฟ้าบนภาพถ่าย
+ซ่ ' a ๐
+ภาพที่ 2.12 ภาพถ่ายเฉียงต่ำ
+ที่มา: groupwebsites.dcseurope.com
+4.3ภาพถ่ายเฉียงสูง(high angle oblique photograph) ภาพที่ถ่ายโดยให้แกนกล้องเอียงออกจาก
+? a LY) da ๐ & A i 1 a 6 a ¦ ¦ จ่  ⟨alt: ซ⟩
+แนวดิ งไปทางข้างลำตัวของเครื่องบินเป็นมุม 30-60" ครอบคุลมพื้นที่มากกว่าภาพถ่ายเฉียงต่า มัมาตราส่วนไม่คงที่
+และปรากฏเส้นแนวขอบฟ้าบนภาพถ่าย
+ภาพที่2.13 ภาพถ่ายเฉียงสูง
+ที่มา: Hemphill (2012)
+=== PAGE TECH-01-p0057 | image: OUT\work\images\TECH-01-p0057.jpg
+AUDIT TECH-01-p0057-c01 admitted_supported: Colour infrared (false colour) film is sensitive to red and green visible light and near-infrared radiation. || CIR film layers are sensitive to green, red and near-infrared; healthy vegetation appears red because of high near-infrared reflectance.
+ภาพถ่ายทางอากาศและการตีความ 45
+5.ชนิดของฟิล์มถ่ายภาพ
+5.1 ฟิล์มขาวดํ าแพนโครม าติก (black
+การรับรังสีที ่ตามอง เห็นได้ และให้ ภาพในโทนสีเทา คือ จา
+ที่สุดที่ใช้ถ่ายภาพเพื่อนำมาใช้ในงานรังวัดและแปลภาพ (ภาพที่ 2.14)
+and white panchromatic Tifilm [BW]) เป็นฟิลม์ถ่ายรูปที่ไวต่อ  ⟨alt: 5.1ฟิล์มขาวดำแพนโครมาติก (black and white panchromatic film[Bw]) เป็นฟิลม์ถ่ายรูปที่ไวต่อ⟩
+กสีดำไปจนกร ะทั่งสีขาว เป็นฟิลม์ที่มีค่าใช้จ ่ายประหยัด
+การรับรังสีที่ตามองเห็นได้ และให้ภาพในโทนสีเทา คือ จากสีดำไปจนกระทั่งสีขาว เป็นฟิลม์ที่มีค่าใช้จ่ายประหยัด
+2.14 ภาพฟิล์มขาวดำแพน์โครมาติกบริเวณ Washington, D.C.
+ภาพที่
+ที่มา: U.S. Department of the Interior (2006)
+5.2 ฟิล์มขาวดำอินฟราเรด (black and white infrared film) ใช้สำหรับภาพถ่ายเพื่อการศึกษาเรืองของ
+พืชพรรณธรรมชาติได้ดี
+53 ฟิล์มสีธรรมชาติ (color film) ใช้ในงานที่ต้องการความละเอียดถูกต้องสูง เช่น งานรังวัด หรืองานผลิต
+แผนที่ (ภาพที่ 2.15)
+ภาพที่ 2.15 ต้นไม้ในฤดูใบไม้ร่วงตอนใต้ของทะเลเมอราเนีย ในประเทศโปแลนด์
+ที่มา: Kowalski Kacper (n.d.)
+) เป็นฟิล์มที่มีความไวต่อ
+olor infrared [CIR]) หรือฟิล์มสีเท็จ (false color film
+ภาพที่ได้จาก
+เห็นได้และในช่วงคลื่นอินฟราเรดใกล้ของรังสีที่มองไม่เห็น
+ภาพสีเท็จ (false color) เช่ น พืชพรรณ จ ะเป็นโทนสีแดง
+5.4 ฟิล์มสีอินฟราเรด (๕
+ช่วงคลื่นสีแดง และะเขียวในส่วนของรังสีที่มอง
+ฟิล์มชนิดนี้สีจะผิดไปจากความจริงในธรรมชาติ ที่เรียกว่า
+5.4ฟิล์มสีอินฟราเรด(color infrared [CIR]) หรือฟิล์มสีเท็จ (false color film) เป็นฟิล์มที่มีความไวต่อ
+ช่วงคลื่นสีแดงและเขียวในส่วนของรังสีที่มองเห็นได้และในช่วงคลื่นอินฟราเรดใกล้ของรังสีที่มองไม่เห็น ภาพที่ได้จาก
+ฟิล์มชนิดนี้สีจะผิดไปจากความจริงในธรรมชาติ ที่รียกว่า ภาพสีเท็จ (faลเรe c๐or) เช่น พืชพรรณจะเป็นโทนสีแดง
+=== PAGE TECH-01-p0058 | image: OUT\work\images\TECH-01-p0058.jpg
+46 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน.
+ฆ่ ฆ เ va ¦ a ฆ ๐ ๑ ag va ๕ a ท 15 ๑
+เนื่องจากพืชสะท้อนแสงได้ดีในส่วนของแสงอินฟราเรดใกล้ สำหรับงานที่ใช้ฟิล์มชนิดนี้ ได้แก่ กิจกรรมทางทหาร
+การปาไม้ และด้านการเกษตร (ภาพที่ 2.16)
+ซ่ Loaf aa ฆ a a va
+ภาพที่ 2.16 ภาพถ่ายฟิล์มสีอินฟราเรดอาคารกระทรวงกลาโหม สหรัฐอเมริกาและบริเวณข้างเคียง
+ทมา: U.S. Department of the Interior (2006)
+6. การแปลและตีความด้วยสายตา
+การแปลภาพ คือ การพิจารณาตรวจสอบจุดภาพบนภาพถ่ายเพื่อชี้จำแนกวัตถุและพิจารณานัยสำคัญ (วิชา
+จิวาลัยและปรีชา วงศ์วิทวัส, 2531: 494) การแปลและตีความด้วยสายตา ขึ้นอยู่กับความรู้และความชำนาญของ
+ผู้แปล และควรศึกษาข้อมูลอื่นประกอบ เช่น แผนที่และรายงานภาคสนาม ในการแปลภาพควรแปลอย่างมีระบบและ
+ควรเลือกลำดับขององค์ประกอบภาพจากง่ายไปหายากตามลำดับ เพื่อให้แปลภาพได้ง่ายขึ้น (ภาพที่ 2.17)
+PRIMARY ORDERING OF IMAGE ELEMENTS
+FUNDAMENTAL TO THE ANALYSIS PROCES
+Basic Element Primary
+? COLOR  ⟨alt: ๆ ก9ก9กทกรเทท ท รกรร พกาย ร9เยพร พพรท ท ก ทก ยกรทรยเรทกพกรพกรพเทพ ย พ ท พ ทงารทย⟩
+Secondary
+? Arrangements of Spatial SIZE SHAPETEXTURE Degree of  ⟨alt: =พรทระศกซ=ช Ty Degree of⟩
+Tone Complexity
+Tone
+Tertiary
+PATTERN HEIGHT SHADOW
+Higher
+SITE ASSOCIATION
+= อ w & ล
+ภาพที่ 2.17 ลำดับและขั้นตอนขององค์ประกอบภาพในการแปลและวิเคราะห์ภาพ
+ที่มา: ปรับปรุงจาก Van Zuidam (1979)
+=== PAGE TECH-01-p0059 | image: OUT\work\images\TECH-01-p0059.jpg
+ภาพถ่ายทางอากาศและการติความ 47
+โดยทั่วไปแล้วการแปลภาพและตีความควรพิจารณาองค์ประกอบที่สำคัญ (elements of image
+interpretation)ดังต่อไปนี่
+6.1 รูปร่าง (shape) หม ายถึง การแสดงลักษณ
+กับรูปร่างของภู มิป ร ะเทศมาบ้างจึงจะตีความได ้ ดัดังนี้
+? างรวมทั้งขอบเขตไม่แน่นอน (ภาพที่ 2.18)  ⟨alt: ะ⟩
+ะภูม ิประเทศหรือรายล ะเอียดในล้กษณะโค รงร่ างหรือ ขอบ เขต
+6.1 รูปร่าง (รhลpอ) หมายถึง การแสดงลักษณะภูมิประเทศหรือรายละเอียดในลักษณะโครงร่างหรือขอบเขต
+ขอ งวัตถุแต่ละชนิด ผู้แปลต้องมีความคุ้นเคยก็
+6.1.1 รูปร่างของวัตถุที่เกิดจากธรรมชาติมักมีรูปร่างรวมทั้งขอบเขตไม่แน่นอน (ภาพที่ 2.18)  ⟨alt: 6.1.1 รูปร่างของวัตถุที่เกิดจากธรรมชาติมักมีรูปร่⟩
+Goog
+? ซ่ เ แ ๑๕ ๓ลชี่ เล a
+ภาพท 2.18 รูปร่างวัตถุทเกิดจากธรรมชาติ
+ที่มา: Google Earth
+1 -# a ๕6 ๐ X ๓ a ณส สซ่ ¦ 1
+6.1.2 รูปร่างของวัตถุที่มนุษย์ทำขึ้นมักเป็นทรงเรขาคณิตและมขอบเขตทรดเจน เชซ่นถนน อาคารตางๆ
+(ภาพที่ 2.19)
+a ม a a ya
+ภาพท 2.19 อาคารกระทรวงกลาโหม สหรัฐอเมริกาและบริเวณข้างเคยง
+ที่มา: U.S. Department of the Interior (2014).
+--- context: start of TECH-01-p0060
+(ภาพที่2.23)หรือแบบรูปฟี้'
+48 โครงการตำราวิทยาศาสตร์และคณิตศาสตร์มูลนิธิ สอวน .
+6.2 ขนาด (size) ขนาดของสิงที่ ปรากฏให้เห็นในภาพ ถ่า ยจะ
+แปรเปลี่ยนไปตา มมาต ราส ่ วนของภา พถ่ายได้
+=== END OF PACKET

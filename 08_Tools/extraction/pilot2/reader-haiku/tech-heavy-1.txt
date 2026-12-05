@@ -1,0 +1,37 @@
+P|TECH-01-p0022|body|10
+N|map-scale|2|map scale|มาตราส่วนแผนที่|concept|cat-carto|representative fraction;scale ratio|Links map distance to ground distance; core for reading and measuring maps.
+I|1|definition|45-46,48-52|new:map-scale|map scale|มาตราส่วนแผนที่|Map scale is found by dividing the map distance by the actual ground distance.
+I|2|formula|52|new:map-scale|map scale formula||Source writes scale as map distance over ground distance, shown as a fraction.
+I|3|process|48-55|new:map-scale|map scale calculation steps|การคำนวณมาตราส่วนแผนที่|Three steps: divide the distances, match units, then reduce the ratio to a unit-numerator fraction.
+I|4|principle|53,69|new:map-scale|distances must share one unit|ปรับหน่วยระยะทางให้เหมือนกัน|Source says to convert ground-distance units to smaller units until both distances use the same unit.
+I|5|method|55|new:map-scale|reduce ratio to unit-numerator fraction|ทำเศษส่วนอย่างต่ำโดยมีเศษเป็นหนึ่ง|Source reduces the ratio to lowest terms with numerator one, giving the form 1:n.
+I|6|example|57-67|new:map-scale|worked example: 7.2 cm on map, 7.2 km on ground||Two places measure 7.2 cm apart on the map and 7.2 km apart on the ground.
+I|7|formula|70-71|new:map-scale|worked scale computation||Source computes 7.2 cm over 7.2 x 1,000 x 100 cm, which should total 720,000 cm.
+I|8|fact|72|new:map-scale|worked result 1:100,000||Source concludes this map's scale is 1:100,000.
+I|9|map|78,90|-|San Saba city map with 7.2 cm measured line||Figure 1.11 shows a city map with a labelled 7.2 cm measured line.
+F|2|S = d_map / d_ground|S=map scale ratio[-]; d_map=distance on map[cm]; d_ground=distance on ground[cm]|distances in matching units|any map with a known ground distance
+F|7|S = 7.2 cm / (7.2 x 1,000 x 100) cm = 1 / 100,000|S=scale ratio[-]; d_map=7.2 cm[cm]; d_ground=7.2 km[cm]|ground distance converted to cm|worked example for this map only
+X|7|720,000 cm|printed as 72,0000 cm on line 71
+A|7|TECH-01-p0022-c01
+V|9|San Saba city map, Texas|learner should measure a map distance and convert it to ground distance using the stated scale|-
+E|TECH-01-p0022
+P|TECH-01-p0036|figures|24
+I|1|diagram|94-96,127-128|TGP-a23bf057a4|coal use and type by UK region, 1977||Map shows coal use and coal type by UK region in 1977, with saleable output per region.
+V|1|coal use and type by UK region, 1977|learner should read circle size as coal quantity and pie slices as shares of coal use or type|TGP-a23bf057a4,TGP-543bc577b0
+I|2|concept|95-96,114|TGP-543bc577b0|proportional circle size|ขนาด|Circle size represents quantity; the legend circle shows 12.9 million tons saleable output.
+I|3|classification|96,100-107|-|coal use categories as pie slices|ชนิดของถ่านหิน|Pie slices split each region's coal into categories such as exports, coke ovens and power stations.
+I|4|diagram|129-130,155-158|-|UK regional unemployment maps, May 1979 and February 1983||Two maps compare regional unemployment between May 1979 and February 1983.
+V|4|UK regional unemployment, 1979 and 1983|learner should compare the two dates using circle size for unemployed count and shading for percentage|-
+I|5|distinction|130,135-137,144-146|-|count vs percentage representation||Circles show number unemployed in thousands; shading shows percentage unemployed.
+I|6|fact|137-141,144-146|-|legend ranges: 50 to 738 thousand; 0 to 18.0 percent||Circle legend runs from 50 to 738 thousand unemployed; shading legend runs from 0 to 18.0 percent.
+E|TECH-01-p0036
+P|TECH-01-p0041|figures|29
+I|1|diagram|160,162-163,170|-|migration flows into Cairo, Egypt||Map shows migrants from Egyptian towns moving into Cairo; flow width and arrowheads show size and direction.
+V|1|Cairo migration flow map|learner should read flow size from line width and arrowheads, and see movement toward Cairo|-
+I|2|fact|164,177,179-181|-|migration converges on Cairo from Nile valley and Delta towns||Arrows start at towns such as Matruh, Asyut, Sohag, Qena and Aswan and point toward Cairo.
+I|3|fact|183-189|-|flow legend and populated area||Flow legend spans 5,000 to 30,000 population counts; grey shading marks populated area along the Nile.
+I|4|diagram|191-192,193-209|-|world rice production and export flows||Map shows rice production by bar height and export flows by arrows; reference lines mark the tropics and equator.
+V|4|world rice production and export flows|learner should read production from bar height and export direction from arrows across producer countries|-
+I|5|fact|195,203,208|-|tropics and equator as location reference lines||Tropic of Cancer, Equator and Tropic of Capricorn lines help place rice producers.
+I|6|fact|207|G000063|Thailand shown with a rice quantity bar||Thailand is labelled with a bar on the rice map.
+E|TECH-01-p0041

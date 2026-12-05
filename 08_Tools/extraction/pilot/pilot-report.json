@@ -1,0 +1,316 @@
+{
+ "pages": {
+  "total": 30,
+  "extracted": 27,
+  "reused_from_existing_inventories": 3,
+  "by_discipline": {
+   "HUM": 9,
+   "PHYS": 10,
+   "TECH": 11
+  },
+  "by_stratum": {
+   "classification": 9,
+   "diagram": 6,
+   "existing_inventory": 3,
+   "prose": 6,
+   "quantitative": 6
+  }
+ },
+ "items": {
+  "total": 332,
+  "new": 305,
+  "reused": 27,
+  "by_item_type": {
+   "case_study": 8,
+   "causal": 32,
+   "classification": 44,
+   "concept": 18,
+   "definition": 51,
+   "diagram": 7,
+   "distinction": 6,
+   "example": 27,
+   "fact": 27,
+   "formula": 2,
+   "illustration": 16,
+   "limitation": 4,
+   "map": 3,
+   "mechanism": 2,
+   "method": 13,
+   "model": 5,
+   "prerequisite": 1,
+   "principle": 13,
+   "process": 24,
+   "table": 2,
+   "term": 27
+  },
+  "by_contract_kind": {
+   "classification": 44,
+   "concept": 75,
+   "example": 105,
+   "figure": 28,
+   "formula": 2,
+   "terminology": 78
+  },
+  "source_text_status_new": {
+   "ocr_engines_agree": 140,
+   "ocr_unverified": 20,
+   "scan_correction_ocr_supported": 141,
+   "scan_correction_single_reader": 4
+  },
+  "review_status": {
+   "has_reviewed_correction": 24,
+   "pending_editorial": 305,
+   "quarantined": 3
+  }
+ },
+ "extraction_coverage": {
+  "mean_line_coverage": 0.959,
+  "lowest": [
+   [
+    "PHYS-02-p0010",
+    0.788
+   ],
+   [
+    "TECH-01-p0060",
+    0.867
+   ],
+   [
+    "HUM-01-p0058",
+    0.903
+   ],
+   [
+    "TECH-02-p0010",
+    0.914
+   ],
+   [
+    "HUM-01-p0078",
+    0.933
+   ]
+  ],
+  "measure": "share of OCR characters (lines of 8+ characters) cited by at least one item; headers, credits and diagram debris count against it"
+ },
+ "concepts": {
+  "existing_matches": {
+   "G000021": 1,
+   "G000039": 1,
+   "G000041": 1,
+   "G000044": 1,
+   "G000048": 1,
+   "G000056": 4,
+   "G000057": 9
+  },
+  "items_mapped_existing": 18,
+  "items_mapped_proposed": 274,
+  "items_index_only": 13,
+  "proposed_new": 129,
+  "proposed_by_category": {
+   "cat-agriculture": 2,
+   "cat-bio": 2,
+   "cat-carto": 1,
+   "cat-climate": 2,
+   "cat-culture": 3,
+   "cat-economic": 6,
+   "cat-geo": 15,
+   "cat-geomorph": 11,
+   "cat-gis": 1,
+   "cat-gnss": 1,
+   "cat-human": 1,
+   "cat-integrated": 5,
+   "cat-meteo": 15,
+   "cat-physical": 9,
+   "cat-rs": 30,
+   "cat-soil": 8,
+   "cat-stats": 5,
+   "cat-tourism": 7,
+   "cat-urban": 5
+  },
+  "proposed_cited_by_one_item_or_edge": [
+   "carrying-capacity",
+   "environmental-performance-evaluation",
+   "photo-scale",
+   "spatial-resolution",
+   "thermal-energy",
+   "wave-built-terrace"
+  ]
+ },
+ "relationships": {
+  "total": 124,
+  "by_type": {
+   "associated_with": 6,
+   "composes": 3,
+   "contrasts_with": 3,
+   "contributes_to": 6,
+   "depends_on": 9,
+   "drives": 2,
+   "exemplified_by": 1,
+   "includes": 24,
+   "is_type_of": 36,
+   "maps": 3,
+   "measures": 3,
+   "modulates": 2,
+   "occurs_in": 1,
+   "part_of": 14,
+   "proposed:increases_demand_for": 1,
+   "proposed:precedes": 3,
+   "studied_by": 7
+  },
+  "by_basis": {
+   "inferred": 42,
+   "source": 82
+  },
+  "by_review_status": {
+   "needs_audit_reconciliation": 14,
+   "pending_editorial": 110
+  }
+ },
+ "duplicates": {
+  "proposals_merged": [],
+  "near_duplicate_proposals": [
+   {
+    "a": "altocumulus",
+    "b": "stratocumulus",
+    "score": 0.833
+   },
+   {
+    "a": "climate-classification",
+    "b": "image-classification",
+    "score": 0.9
+   },
+   {
+    "a": "climate-classification",
+    "b": "koppen-classification",
+    "score": 0.875
+   },
+   {
+    "a": "economic-activity",
+    "b": "primary-activity",
+    "score": 0.821
+   },
+   {
+    "a": "image-pattern",
+    "b": "image-size",
+    "score": 0.83
+   },
+   {
+    "a": "image-postprocessing",
+    "b": "image-preprocessing",
+    "score": 0.865
+   },
+   {
+    "a": "maturation",
+    "b": "petroleum-migration",
+    "score": 0.865
+   },
+   {
+    "a": "nominal-scale",
+    "b": "ordinal-scale",
+    "score": 0.833
+   },
+   {
+    "a": "supervised-classification",
+    "b": "unsupervised-classification",
+    "score": 0.96
+   },
+   {
+    "a": "wave-built-terrace",
+    "b": "wave-cut-terrace",
+    "score": 0.867
+   }
+  ],
+  "proposals_colliding_with_core": [],
+  "repeated_labels": {
+   "rotationalenergy": [
+    "PHYS-03-p0090-i003",
+    "PHYS-03-p0090-i005"
+   ]
+  }
+ },
+ "scientific": {
+  "audit_claims_on_pilot_pages": 19,
+  "by_state": {
+   "admitted_correction": 15,
+   "admitted_supported": 2,
+   "quarantined_unresolved": 2
+  },
+  "claims_linked_to_items": 19,
+  "claims_without_item": [],
+  "unaudited_reader_concerns": [
+   {
+    "item": "HUM-01-p0078-i001",
+    "concern": "Language families are conventionally defined by common descent (genetic relationship), not by structural features such as tone."
+   },
+   {
+    "item": "HUM-01-p0078-i002",
+    "concern": "The count of 9 reflects only the map's major groups; linguistic catalogues recognise far more families."
+   },
+   {
+    "item": "HUM-01-p0078-i005",
+    "concern": "Hamitic is an obsolete grouping, not a recognised branch of Afro-Asiatic."
+   },
+   {
+    "item": "HUM-01-p0078-i006",
+    "concern": "Altaic is a disputed family; Japanese and Korean are not an established single family."
+   },
+   {
+    "item": "HUM-02-p0069-i002",
+    "concern": "Text announces 5 factors but names only 4."
+   },
+   {
+    "item": "HUM-04-p0049-i002",
+    "concern": "Calling locusts the most common pest and the main cause of subsistence crop decline in Africa is a likely overgeneralisation."
+   },
+   {
+    "item": "PHYS-02-p0038-i004",
+    "concern": "No percentage is printed for air; the listed shares total only 75%."
+   },
+   {
+    "item": "PHYS-02-p0038-i016",
+    "concern": "The kandic alternative appears oversimplified; the Oxisol criterion involves further conditions on clay content and kandic horizon properties."
+   },
+   {
+    "item": "PHYS-02-p0058-i011",
+    "concern": "Slate (หินชนวน) is a metamorphic rock and is not normally an effective petroleum source rock."
+   },
+   {
+    "item": "PHYS-02-p0058-i021",
+    "concern": "'Wet gas' normally means natural gas rich in condensable hydrocarbons, not the condensate liquid itself."
+   },
+   {
+    "item": "PHYS-03-p0047-i002",
+    "concern": "Moss campion is a cushion-forming herbaceous perennial rather than a shrub."
+   },
+   {
+    "item": "PHYS-03-p0083-i014",
+    "concern": "Name should read 'World Wide Fund for Nature'; 'Wind' appears to be a typo in the source."
+   },
+   {
+    "item": "PHYS-03-p0090-i007",
+    "concern": "General definition says heat transfer relies on a medium, which conflicts with radiation needing none."
+   },
+   {
+    "item": "PHYS-03-p0090-i014",
+    "concern": "Lava flowing from a volcano is a doubtful example of kinetic-to-potential conversion; downslope flow mainly converts potential to kinetic energy."
+   },
+   {
+    "item": "PHYS-03-p0102-i005",
+    "concern": "Class boundaries differ from commonly used magnitude classes (e.g. USGS: major 7-7.9, great 8+), and 'minor' is merged with 'moderate'."
+   },
+   {
+    "item": "TECH-01-p0085-i015",
+    "concern": "The electromagnetic spectrum extends well beyond several metres (radio waves reach kilometres)."
+   },
+   {
+    "item": "TECH-01-p0089-i006",
+    "concern": "Wording reads as ratio of incident to reflected energy; the page's own formula is reflected divided by incident."
+   },
+   {
+    "item": "TECH-01-p0093-i002",
+    "concern": "Not every polar orbit is sun-synchronous."
+   },
+   {
+    "item": "TECH-02-p0010-i003",
+    "concern": "Figure states 7 plots totalling 19 rai but lists only 6 plots, which sum to 18.2 rai."
+   }
+  ]
+ }
+}

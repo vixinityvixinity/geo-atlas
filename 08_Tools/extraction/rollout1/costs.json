@@ -1,0 +1,258 @@
+{
+ "pages_read": 30,
+ "coordinator": {
+  "requests": 46,
+  "input_tokens": 128,
+  "cache_write_tokens": 108705,
+  "cache_read_tokens": 5372911,
+  "output_tokens": 14888
+ },
+ "readers_total": {
+  "requests": 63,
+  "input_tokens": 126,
+  "cache_write_tokens": 400974,
+  "cache_read_tokens": 795717,
+  "output_tokens": 89256
+ },
+ "combined": {
+  "requests": 109,
+  "input_tokens": 254,
+  "cache_write_tokens": 509679,
+  "cache_read_tokens": 6168628,
+  "output_tokens": 104144
+ },
+ "per_page": {
+  "readers": {
+   "input_tokens": 4,
+   "cache_write_tokens": 13366,
+   "cache_read_tokens": 26524,
+   "output_tokens": 2975
+  },
+  "coordinator": {
+   "input_tokens": 4,
+   "cache_write_tokens": 3624,
+   "cache_read_tokens": 179097,
+   "output_tokens": 496
+  },
+  "combined": {
+   "input_tokens": 8,
+   "cache_write_tokens": 16989,
+   "cache_read_tokens": 205621,
+   "output_tokens": 3471
+  },
+  "reader_final_context": 14520
+ },
+ "readers": [
+  {
+   "task": "Smoke reader, interrupted run",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3420,
+   "final_request_context": 25937,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 25851,
+   "cache_read_tokens": 40255,
+   "output_tokens": 5753
+  },
+  {
+   "task": "Review batch r1-b4",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3359,
+   "final_request_context": 35062,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 32648,
+   "cache_read_tokens": 55491,
+   "output_tokens": 4867
+  },
+  {
+   "task": "Reader batch r1-b3",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3360,
+   "final_request_context": 39581,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 37121,
+   "cache_read_tokens": 57262,
+   "output_tokens": 8499
+  },
+  {
+   "task": "Reader batch r1-b4",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3360,
+   "final_request_context": 51881,
+   "requests": 5,
+   "input_tokens": 10,
+   "cache_write_tokens": 49351,
+   "cache_read_tokens": 115293,
+   "output_tokens": 15451
+  },
+  {
+   "task": "Retry r1-b4",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3373,
+   "final_request_context": 14028,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 11614,
+   "cache_read_tokens": 32024,
+   "output_tokens": 1060
+  },
+  {
+   "task": "Reader batch r1-b2",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3360,
+   "final_request_context": 35149,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 32160,
+   "cache_read_tokens": 48661,
+   "output_tokens": 9251
+  },
+  {
+   "task": "Retry r1-b5",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3373,
+   "final_request_context": 15718,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 13304,
+   "cache_read_tokens": 34275,
+   "output_tokens": 1903
+  },
+  {
+   "task": "Retry r1-b2",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3373,
+   "final_request_context": 12640,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 10226,
+   "cache_read_tokens": 28760,
+   "output_tokens": 1151
+  },
+  {
+   "task": "Review batch r1-b2",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3359,
+   "final_request_context": 28491,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 26077,
+   "cache_read_tokens": 43499,
+   "output_tokens": 4289
+  },
+  {
+   "task": "Smoke quality review",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3362,
+   "final_request_context": 31111,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 28697,
+   "cache_read_tokens": 48146,
+   "output_tokens": 4587
+  },
+  {
+   "task": "Review batch r1-b5",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3359,
+   "final_request_context": 33005,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 30591,
+   "cache_read_tokens": 50203,
+   "output_tokens": 5454
+  },
+  {
+   "task": "Smoke reader, resume run",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3592,
+   "final_request_context": 21948,
+   "requests": 5,
+   "input_tokens": 10,
+   "cache_write_tokens": 19534,
+   "cache_read_tokens": 58573,
+   "output_tokens": 4634
+  },
+  {
+   "task": "Reader batch r1-b5",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3360,
+   "final_request_context": 48746,
+   "requests": 5,
+   "input_tokens": 10,
+   "cache_write_tokens": 46332,
+   "cache_read_tokens": 107467,
+   "output_tokens": 17352
+  },
+  {
+   "task": "Review batch r1-b3",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3359,
+   "final_request_context": 30889,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 28475,
+   "cache_read_tokens": 48723,
+   "output_tokens": 4107
+  },
+  {
+   "task": "Smoke reader, field retry",
+   "agent_type": "tgeo-reader",
+   "models": [
+    "claude-sonnet-5-5"
+   ],
+   "first_request_context": 3376,
+   "final_request_context": 11407,
+   "requests": 4,
+   "input_tokens": 8,
+   "cache_write_tokens": 8993,
+   "cache_read_tokens": 27085,
+   "output_tokens": 898
+  }
+ ],
+ "note": "measured up to the moment this command ran; the coordinator's closing report is not included"
+}

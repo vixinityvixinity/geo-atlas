@@ -1,0 +1,109 @@
+# TGeo quality review
+Check extracted items against the page images. Open each listed image once. Items marked * need exactly one
+verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
+super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
+Judge fidelity to the page only. Do not research and do not correct the textbook.
+Output one record per line:
+OK|n
+ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
+MISS|page_id|high or low|formula, figure, table or fact on the page that no item covers
+E|review                                           last line; without it the review is incomplete
+=== PAGE PHYS-01-p0046 | image: OUT\work\images\PHYS-01-p0046.jpg
+*1 illustration: Eight block diagrams: underlying structures control landform or topography shape on Earth's surface. || wording: (coastal plain) ... (canyon) ... (horizontal strata) ... แบบประทุนหงาย (syncline) ... รอยเลื่อน (fault) ... (ช) พื้นผิวที่ซับซ้อนจากหินรองรับที่ประกอบด้วยแนวหินแปร (metamorphic belt)
+   visual: {"subject": "Fig. 1.24 block diagrams (ก)-(ซ)", "purpose": "Coastal plain on near-flat beds; canyon in horizontal strata; synclinal folds; dome (anticline, differing rock resistance); fault basin; even low hills over plutons; complex metamorphic belt; eroded volcano.", "concepts": ["TGP-1bd3ece54f"]}
+*2 classification: Earth's surface topography is simply divided into land surface and ocean (seafloor) topography. || wording: ภูมิประเทศพื้นผิวดิน (land surface topography) และภูมิประเทศพื้นทะเล (ocean surface topography)
+- classification: Both divisions have major forms (mountain, plain, desert, shelf, seamount) and minor subdivisions (island, beach, floodplain, hill, plateau).
+- classification: Land surface topography is divided into five parts.
+- definition: An area with little difference in elevation.
+*3 classification: By smoothness, plains divide into flat and undulating plains. || wording: ที่ราบเรียบ (flat plain)
+- fact: Low plains are generally under 100 m above sea level; higher ones are called plateaus.
+*4 definition: Plain underlain by horizontal rock beds, with hard rock capping above. || wording: 1) ที่ราบโครงสร้าง (structural plain) หมายถึง ที่ราบหรือพื้นราบที่รองรับด้วยชั้นหิน ที่วางตัวในแนวราบ
+*5 example: Kaimur land, standing 300 m above the Ganges River, exemplifies a structural plain. || wording: ที่ราบไคมูร (Kaimur land)
+=== PAGE PHYS-01-p0047 | image: OUT\work\images\PHYS-01-p0047.jpg
+- definition: Plain levelled by erosion from streams, wind and glaciers.
+- process: Over millions of years erosion may produce an ideal, nearly level plain (peneplain).
+- definition: Plain formed by long-term deposition by streams or rivers.
+- classification: Depositional plains include alluvial plains, alluvial fans and flood plains.
+*6 definition: Plain formed by deposition of sediment from glacier action. || wording: a) ที ่ราบธารน้าแข็ง (glacial plain) เป็นที่ราบที่เกิดจากการสะสมตัวของตะกอนที่เกิดจาก การกระทำของธารน้ำแข็ง 8
+- definition: Also old lake plain; formed by sediment deposited in lakes.
+- definition: Sediment accumulation in the deep sea or ocean.
+- definition: Plain formed by widespread flood lava flows.
+*7 definition: High area above 100 m mean sea level, with flat or undulating terrain. || wording: aU. ที่ราบสูง (plateau, high plain หรือ table land) คือ บริเวณที่เป็นที่สูง (มากกว่า 100 เมตร จากระดั บ ทะเลปานกล า ง ) ประก อ บด้วยพื้นที่ซึ่งเป็นทั้งภูมิประเทศราบเรียบ (flat terrain) หรื อเป็นล อนๆ ก ็ได้
+- classification: Plateaus are subdivided according to several environmental settings.
+- definition: Plateau surrounded by mountain ranges.
+- example: World's highest, "roof of the world"; up to 2.5 million sq km, 5 km above MSL.
+- definition: Plateau resulting from volcanic eruption.
+- example: Columbia Plateau in northwestern USA and Deccan Trap in India.
+- definition: Plateau cut into separate parts by river erosion.
+- example: Ozark Plateau in USA and Nakhon Thai Plateau in Thailand.
+- definition: Plateau located away from the sea, surrounded by plains or sea; e.g. Khorat Plateau.
+- definition: Plateau lying between mountain and plain, or between mountain and sea.
+*8 example: In southern Argentina and Chile, between the Andes and the Atlantic. || wording: ะหว่างภูเขากับทะเล เช่น ที่ราบสูงปาตาโกเนีย (Patagonia Plateau) ทางตอนใต้ของประเทศอาร์เจนตินาและตอนใต้ ของประเทศชิลี ซึ่งอยู่ระหว่างเทือกเขาแอนดีสกับมหาสมุทรแอตแลนติก
+*9 definition: Terrain rising 600 m or more above its surroundings. || wording: ค. ภูเขา (mountain) หรือ เทือกเขา (mountain ranges) หมายถึง ภูมิประเทศที่มีความสูง ตั้งแต่600 เมตรขึ้นไปจา กพื้นที่โดยรอบ ส่วนเนินเขา (ก เป Ae เขาที่สูงไม่มากนักหรือเขา เตี้ย ซึ่งสูงจา กบริเวณ
+*10 definition: Low mountain rising about 150 m but not over 600 m above surroundings. || wording: ตั้งแต่600 เมตรขึ้นไปจา กพื้นที่โดยรอบ ส่วนเนินเขา (ก เป Ae เขาที่สูงไม่มากนักหรือเขา เตี้ย ซึ่งสูงจา กบริเวณ โดยรอบประมาณ 150 เมตร แต่ไม่เกิน 600 เมตร ภูเขาและเนินเขาแบ่งเป็นประเภทต่างๆ ตามกระบวนการ
+- classification: Mountains and hills are classified by the natural processes forming them.
+*11 definition: Formed from fold structures produced by compression of crustal rock. || wording: 1) ภูเขาหินคดโค้ง (folded mountain) เกิดจากโครงสร้างที่เป็นรอยโค้งจากการบีบอัดของ หินเปลือกโลก
+- definition: Fault movement drops rock on one side, leaving the other side higher.
+=== PAGE PHYS-01-p0048 | image: OUT\work\images\PHYS-01-p0048.jpg
+- definition: Magma pushes up without breaking the surface then cools, or magma compresses in parallel.
+- definition: Magma intrudes along fractures and emerges at the surface, building up as accumulated lava.
+- definition: Large watercourse flowing all the time, gathering natural streams, including small creeks and channels.
+*12 process: Rain falling on land flows downslope into rivers, seas, oceans, lakes, lagoons or reservoirs. || wording: ต่างๆ ตามธรรมชาติ รวมทั้งลำธารขนาดเล็ก เช่น ลำธาร (creek หรือ stream) คลอง (channel) เกิดจากน้้าฝนที่ ตกลงบนพื้นดินและไหลไปยังที่ต่ำลงสู่แม่น้ำ ทะเลและมหาสมุทรหรือแอ่งน้ำขนาดใหญ่อื่นๆ เช่น ทะเลสาบ (lake บ ม หรือ lagoon) หรืออ่างเก็บน้้าเหนือเขื่อน (reservoir) แม่น้ามีแหล่งกำเนิดจากต้นน้้า (upstream) ในที่สูง หรือน้้าซับ
+*13 fact: Rivers start upstream in highlands or at seeps, join main channels and end downstream at the mouth. || wording: หรือ lagoon) หรืออ่างเก็บน้้าเหนือเขื่อน (reservoir) แม่น้ามีแหล่งกำเนิดจากต้นน้้า (upstream) ในที่สูง หรือน้้าซับ (seep) แล้วไหลสู่สายน้้าหลัก ไปสิ้นสุดที่ปลายน้้า (downstream) ของแม่น้้าหรือปากแม่น้้า ซึ่งมักมีลักษณะแผ่ขยาย
+- definition: River mouth that typically widens out to the open sea.
+- definition: River-mouth area where river sediment accumulates.
+- limitation: The term wrongly suggests the landform is triangular in shape.
+- classification: Three delta types according to dominance by river, sea waves or tides.
+- example: Mississippi is river-dominated, Nile wave-dominated, Ganges-Brahmaputra tide-dominated.
+- concept: A delta generally comprises prodelta, delta front and delta plain.
+- definition: Land from the shore inland to where the topography changes distinctly.
+- fact: Width varies from tens or hundreds of metres to kilometres; forms range from high cliffs to wide low beaches.
+- causal: Forces shaping the various coastal forms usually come from sea waves and wind.
+- classification: Coasts divide into two kinds according to the shaping agent.
+- definition: Coast produced by land-based agents.
+*14 classification: Land erosion, land deposition, volcanic, diastrophic and glacial coasts. || wording: ชายฝั่งกร่อนตัวบนบก (land erosion coast) ชายฝั่งสะสมตัวบนบก (land deposition coast) ชายฝั่งภูเขาไฟ (volcanic coast)
+- definition: Coast resulting from action of waves, wind and marine organisms.
+- classification: Wave-erosion coasts include straightened and irregular coastlines.
+*15 classification: Includes barrier coast, cuspate foreland, beach plain and mud flat. || wording: (straightened coast line) และชายฝั่งเว้าแหว่ง (iregular coast line) (2) ชายฝั่งสะสมโดยคลื่น (marine-deposit coast) เช่น ชายฝั่งสันทราย(barrier coast) ชายฝั่งยื่นงอกหรือแหลมรูปเขี้ยว (cuspate foreland) ชายหาดเรียบ (beach plain) และหาดโคลน (mud flat) และ (ค) ชายฝั่งจากชีวิตทะเล (coast by marine organism) เช่น
+*16 classification: Includes coral-reef, serpulid-reef and oyster-reef coasts. || wording: ชายฝั่งโขดหินหอยนางรม (oyster-reef coast)
+*17 definition: Shore sinking because sea level keeps rising; one of two sea-level-based classes. || wording: นอกจากนั้นชายฝั่งทะเลยังแบ่งออกตามสภาพของระดับทะเลได้ 2 แบบ คือ ชายฝั่งที่จม ตัวลงเนื่องจากระดับทะเลสูงขึ้นเรื่อยๆ ที่เรียกว่าชายฝั่งจมตัว (submergent shoreline) และ ชายฝั่งที่โผล่ขึ้น
+*18 definition: Shore emerging because sea level keeps falling. || wording: ตัวลงเนื่องจากระดับทะเลสูงขึ้นเรื่อยๆ ที่เรียกว่าชายฝั่งจมตัว (submergent shoreline) และ ชายฝั่งที่โผล่ขึ้น เนื่องจากระดับทะเลลดต ำลงเรื่อยๆ ที่เรียกว่า ชายฝั่งยกตัว (emergent shoreline)
+=== PAGE PHYS-01-p0049 | image: OUT\work\images\PHYS-01-p0049.jpg
+*19 illustration: Images of Bengal Delta (Bangladesh), Nile (Egypt) and Mississippi (USA). || wording: ภาพที่ 1.25 ตัวอย่างสำคัญๆ ของเนินตะกอนปากน้้าหรือดินตอนสามเหลี่ยมปากแม่น้า (ก) และ (ข) เนินตะกอนปากน้้าเบงกอล (Bengal Delta) ระหว่างแม่น้าคงคา-พรหมบุตรในบังกลาเทศี (ค) และ (ง) แม่น้าในล์ในอียิปต์ (จ) แม่น้้ามิสซิสซิปปีในสหรัฐอเมริกา ที่มา: (ก) Fotaun (2014) (ข) Pinchon (2014) (ค) ChrisO (2008) (ง) Michna (1992) (จ) Bellini (2011)
+   visual: {"subject": "Fig. 1.25 (a),(b),(d),(e) delta imagery", "purpose": "Compare the Bengal (a, b), Nile (d) and Mississippi (e) delta forms.", "concepts": ["G000036"]}
+*20 map: Map of the Nile Delta and Lower Egypt on the Mediterranean, with towns and scale bar. || wording: Sais ... Delta ... 20 mi
+   visual: {"subject": "Fig. 1.25 (c) Nile Delta map", "purpose": "Fan-shaped Nile Delta with branches to Rosetta and Damietta; Cairo near apex; Faiyum to southwest; scale 20 mi / 50 km.", "concepts": ["G000036"]}
+*21 diagram: Block diagram labelling delta plain, active delta, abandoned delta, delta front and pro-delta. || wording: Delta Plain; Active Delta; Abandoned Delta; Delta Front; Pro-Delta
+   visual: {"subject": "Fig. 1.25 (f) delta block diagram", "purpose": "Locate delta plain, active and abandoned delta lobes, delta front, and offshore pro-delta.", "concepts": ["G000036"]}
+=== PAGE PHYS-01-p0050 | image: OUT\work\images\PHYS-01-p0050.jpg
+*22 concept: Like a large water-filled basin: ocean basin floor plus sloping rim, the continental margin. || wording: พื้นท้องทะเล (ocean basin)
+- definition: Source claims: submerged land sloping from shore to 150-200 m depth, about 80 km wide, about 0.5 degrees, ending at shelf break.
+*23 definition: A shelf surrounding an island is called an insular shelf. || wording: 80 กม . มีความลาดเอียงน้อยมากประมาณ 0.5 องศา และไปลิ้นสุดที่จุดหักไหล่ทวีป (shelf break) ในปัจจุบันเมื่ออยู่ รอบเกาะเรียกว่า ไหล่เกาะ (insular shelf) และส่วนใหญ่ประกอบด้วยตะกอนบก (terrigeneous sediment)
+- fact: The shelf consists mostly of terrigenous (land-derived) sediment.
+*24 diagram: Zones of the seafloor from the coast margin to the ocean bottom. || wording: cross-section through a typical ocean continental margin ocean basin continental ocean basin km margin 1 0 continental shelf ocean 2 continentalslope continental -3 ridge rise abyssal -4 plain -5 -6 -7 trench a | | & & | y ซู บ ภาพที 1.26 การแบ่งเขตต่างๆ ของพันทะเลตั้งแต่ขอบชายฝั่งไปจนถึงก้นสมุทร ทมา: Anthoni (2000)
+   visual: {"subject": "Fig. 1.26 cross-section through a typical ocean", "purpose": "Depth scale 1 to -7 km; continental margins (shelf, slope, rise) flank the ocean basin with abyssal plain, ocean ridge and trench.", "concepts": ["TGP-91bebd3d10", "TGP-eb6257d19e", "TGP-bd25641d08", "TGP-f234728481", "TGP-555988f500", "TGP-bfe5ebf45a"]}
+- definition: Extends from shelf break to continental rise, about 180-3,000 m deep.
+- fact: Slope ranges 1-10 degrees, averaging about 3 degrees.
+- concept: The continental slope is often cut by submarine canyons.
+- fact: Sediment is mostly turbidity-current deposit, turbidite.
+*25 definition: Between continental slope and ocean-basin floor, 4,000-5,000 m deep, gradient 0.5-1.0 degrees. || wording: ค. ลาดตีนทวีป (continental rise) พื้นที่ระหว่างลาดทวีปกับพื้นแอ่งสมุทร (ocean-basin floor หรือ ocean basin) หรือที่ราบก้นสมุทร ตั้งแต่ความลึก 4,000 ถึง 5,000 เมตร และความลาดชัน 0.5-1.0 องศา ทั้งไหล่ทวีป ลาดทวีป และลาดตีนทวี ปรวมกัน เรียกว่า ขอบทวีป (continental margin) ครอบคลุมพื้นทิ
+- definition: Shelf, slope and rise together; covers about 28 percent of the total seafloor.
+*26 definition: Very broad flat area below the rise, slope under 1 degree, depth 3,000-6,000 m. || wording: ง. ที่ราบก้นสมุทร (abyssal plain) พื้นราบส่วนที่ต่อจากลาดตีนทวีปลงไป จัดเป็นพื้นที่ซึ่งราบเรียบกว้างขวางมาก
+*27 fact: Source says it covers over 50 percent of Earth's surface; mostly turbidite and pelagic sediment. || wording: ปกคลุมพืนผิวโลกมากกว่าร้อยละ 50 ตะกอนส่วนใหญ่เป็นตะกอนขุ่นขันและตะกอนนั้าลึก (pelagic sediment)
+- definition: Hills rising above the abyssal plain, in long lines or clusters called abyssal hill provinces.
+*28 fact: Cover about 30 percent of seafloor, especially Pacific; mostly 50-300 m high, 10-20 km long, 2-5 km wide. || wording: จ. เขากันสมุทร (abyssal hill) เขาที่ปรากฏอยู่เหนือที่ราบก้นสมุทร ปกคลุมประมาณร้อยละ ซี = 1 ฆ่ 1 ๑ 1 a I ! ณุ ฆ 1 30 ของพื้นทะเล มีทั้งส่วนที่อยู่กันเป็นแนวยาว และส่วนที่อยู่กันเป็นกลุ่มหรือกระจุก เรียกว่า มณฑลเขาใต้ทะเล (abyssal hill province) โดยเฉพาะในมหาสมุทรแปซิฟิก ซึ่งส่วนใหญ่สูง 50-300 เมตรี ยาวประมาณ 10-20 กม . และกว้างประมาณ 2-5 กม.
+=== PAGE PHYS-01-p0051 | image: OUT\work\images\PHYS-01-p0051.jpg
+- definition: Narrow, long, steep-sided deep on the seafloor; also submarine or sea-floor trench.
+- fact: Source gives average depth as less than 8,000 m.
+- example: Mariana Trench in western Pacific is deepest, reaching 11 km.
+- definition: Elongated ridge on the ocean floor, also called submarine ridge.
+- mechanism: Diverging oceanic plates let asthenosphere magma rise, cool and solidify along the rift, building a ridge.
+*29 definition: Endless system of water circulation and phase change among solid, liquid and gas. || wording: วัฏจักรน้า หรือวัฏจักรอุทกวิทยา (hydrologic cycle หรือ water cycle) หมายถึง ระบบการไหลเวียน และเปลี่ยนแปลงสถานะของน ั้าระหว ่างของแข็ง ของเหลว และก้าซ ซึ่งมีการหมุนเวียนไปเรื่อยไม่มีที่ลิ้นสุด
+- classification: Evaporation (with transpiration), precipitation, infiltration and runoff.
+- process: Evaporation plus transpiration: liquid water changing to vapour entering the atmosphere.
+*30 definition: Atmospheric water falling from clouds to ground, described as liquid, including rain, snow, hail. || wording: (evapotranspiration) (ข) การเกิดหยาดน้้าฟ้า (precipitation) เป็นการตกลงมาของน้้าฟ้าในบรรยากาศในรูปของ เซ a a = =% a ๕ =% อ . 1 Va ๐ ฆ เมฆลงสู่พืนดิน ในลักษณะของของเหลวซึ่งรวมถึงฝนหิมะ และลูกเห็บ (ค) การซึม (เกกิเพลพ์อท) ผ่านลงใต้ดิน ทำให้
+- process: Water seeps underground, producing groundwater flow.
+- definition: Water flowing over the land surface to seas and lakes.
+*31 fact: Land evaporates less than it receives, sea evaporates more than rains on it; rivers compensate the 3 percent deficit. || wording: เว a a บ น a ง 6 เซ่ a น้า บนผิวดินระเทยเป็นไอน้อยกว่า ฝนทัตกลงม า ในขณะที่น้าทะเลระเทยเป็นไอมากกว่าที่ฝนตกลงมาในทะ เล (ภาพท 1.27) เพื่อให้เกิดคว า มสมดุล นาทะ เลทีขาดไปร้ อยละ 3 จะได้ชดเชยจาก แม่นั้าที่ไหลลงทะ เล เมอเกิดฝนตกมักไม่ตกทุก
+*32 diagram: Water cycle reservoirs and fluxes; note gives thousand km3 for storage and km3/yr for exchange. || wording: Percolation
+   visual: {"subject": "Fig. 1.27 Hydrological Cycle with storages and fluxes", "purpose": "Storage: ocean 1,335,040; ice 26,350; groundwater 15,300; atmosphere 12.7; rivers/lakes 178; soil 122; permafrost 22. Flux: ocean evaporation 413, ocean rain 373, land rain 113, evapotranspiration 73, vapour transport 40, surface flow 40; percolation, groundwater flow.", "concepts": ["TGP-e10758f3d9", "TGP-8fd7621732", "TGP-bedcdcc088", "TGP-35ca036eff"]}
