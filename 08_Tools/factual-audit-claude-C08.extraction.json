@@ -1,0 +1,622 @@
+{
+  "batch": "C08",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-02-p0071-c01": {
+      "ocr_similarity": 0.757,
+      "engine": "paddle"
+    },
+    "HUM-02-p0073-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0076-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0083-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0086-c01": {
+      "ocr_similarity": 0.99,
+      "engine": "paddle"
+    },
+    "HUM-02-p0087-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0089-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0090-c01": {
+      "ocr_similarity": 0.973,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0095-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0095-c02": {
+      "ocr_similarity": 0.676,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0098-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0100-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-02-p0100-c02": {
+      "ocr_similarity": 0.964,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0100-c03": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-02-p0103-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "HUM-02-p0070": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "ขอบเขตตลาดกว้างกว่าย่อมมีความหลากหลายของสินค้าและบริการที่หลากหลายกว่าเมืองที่มีขนาดเล็ก",
+          "gloss": "Larger market areas support greater variety of goods and services than small towns",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 69,
+          "thai": "ภาพที่ 3.30 การนำบัตรสมาชิกภายในร้านค้า Tesco สหราชอาณาจักรที่ประสบความสำเร็จมาใช้กับร้านค้า Tesco Lotus ในประเทศไทย",
+          "gloss": "Fig 3.30 Tesco Clubcard loyalty scheme transferred from UK to Thailand",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Product variety and customer-satisfaction systems; Fig 3.30 Tesco Clubcard (UK) as example.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0071": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 17,
+          "thai": "การผลิตที่ฟุมเฟือย การผลิตในยุคโลกาภิวัตน์ส่วนมากเป็นการผลิตจำนวนมากเพื่อให้เกิดการประหยัดต้นทุนการผลิตต่อหน่วย",
+          "gloss": "Mass production for unit-cost savings leads to wasteful production",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "1KG OF MEAT ON YOUR TABLE = 10 MONTHS OF AN AVERAGE HOUSEHOLD'S WATER USE (50 LITRES)",
+          "gloss": "UNEP poster: 1 kg meat equals 10 months of household water use",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 54,
+          "thai": "AGRICULTURE INCLUDING UNEATEN FOOD CONTRIBUTES MORE THAN 30% OF TOTAL GREENHOUSE GAS EMISSIONS",
+          "gloss": "UNEP poster: agriculture incl. uneaten food >30% of GHG emissions",
+          "concept_id": "G000052"
+        }
+      ],
+      "note": "Globalisation downsides; Fig 3.31 UNEP Think.Eat.Save posters.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0073": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 22,
+          "thai": "ตัวอย่างที่แสดงให้เห็นถึงภาพจำลองของการทิ้งขยะอาหารที่ซื้อมาเกินความต้องการของครัวเรือนในสหรัฐอเมริกาโดยเฉลี่ย 122 ปอนด์ (55.338 กิโลกรัม) ต่อเดือน",
+          "gloss": "Fig 3.33: average US household discards 122 lb (55.338 kg) food per month",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 30,
+          "thai": "A federal study found that 96.4 billion pounds of edible food was wasted by U.S. retailers, food service businesses and consumers in 1995",
+          "gloss": "Graphic: 96.4 billion lb wasted in the US in 1995",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 63,
+          "thai": "ภาพที่ 3.33 การซื้อของเกินความจำเป็นในครัวเรือนอันก่อให้เกิดความสูญเสียทางเศรษฐกิจและสิ่งแวดล้อม",
+          "gloss": "Fig 3.33 caption: over-purchasing in households",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Consumption downsides; food waste; Fig 3.33 NYT graphic on US food waste 1995.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0074": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "จากภาพที่ 3.34 เป็นเพียงตัวอย่างที่แสดงให้เห็นถึงขยะมูลฝอยจากครัวเรือนส่วนหนึ่งในสหราชอาณาจักร",
+          "gloss": "Fig 3.34 household waste example in the UK",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 20,
+          "thai": "หลุมฝังกลบขยะที่ตำบลแพรกษา อำเภอเมืองสมุทรปราการ จังหวัดสมุทรปราการ ที่เกิดเหตุการณ์ไฟไหม้ในพื้นที่เดียวกัน 3 ครั้ง ในช่วงมีนาคม เมษายน และพฤษภาคม พ.ศ. 2557",
+          "gloss": "Phraeksa landfill fires three times Mar-May 2014",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "ประชาชนในสวิตเซอร์แลนด์คิดว่าอาหารเหลือทิ้งจากครัวเรือนโดยเฉลี่ยมีแค่ร้อยละ 5 ในขณะที่อาหารเหลือทิ้งตามสถิติมีถึงร้อยละ 18",
+          "gloss": "Swiss think 5% household food waste, statistics say 18%",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Household waste, landfill, perceived vs actual food waste; Swiss 5% vs 18% matches Fig 3.35. Phraeksa landfill fires (2014) not independently checked.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0075": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "Households Waste More Food Than Estimated",
+          "gloss": "Chart title",
+          "concept_id": "G000050"
+        },
+        {
+          "ocr_line": 80,
+          "thai": "ภาพที่ 3.35 ปัญหาอาหารเหลือทิ้งเกิดขึ้นมากกว่าการประมาณการณ์ ค.ศ. 2018",
+          "gloss": "Fig 3.35 food waste exceeds estimates, 2018",
+          "concept_id": "G000050"
+        }
+      ],
+      "note": "Fig 3.35 Statista/Movinga perceived vs actual household food waste 2017/18; values read (CH 5/18, CA 10/21, UK 5/15, US 15/24, FR 5/14, MX 6/13, DE 6/12); caption matches chart.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0076": {
+      "page_kind": "exercises",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "Tesco UK Plc. จากสหราชอาณาจักรได้ดำเนินการประกอบกิจการค้าปลีกในประเทศไทยในนาม เทสโก้ โลตัส (Tesco Lotus) ตั้งแต่ พ.ศ. 2541 จนถึงปัจจุบัน",
+          "gloss": "Tesco UK operates retail in Thailand as Tesco Lotus from 1998 to the present",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ข้อเสียของโลกาภิวัตน์ต่อการพัฒนาทางเศรษฐกิจก็มีอยู่ไม่น้อยเช่นกัน เช่น ปัญหาอาหารเหลือทิ้ง (food waste) ที่เกินกว่าความต้องการในการบริโภค ปัญหาการใช้แรงงานเด็ก",
+          "gloss": "Downsides: food waste, child labour",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "Think-and-do box on Tesco Lotus; chapter summary.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0081": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 4 title page: Geography of Development.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0083": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "แนวคิดเกี่ยวกับการพัฒนาเริ่มจากการพัฒนาความเจริญเติบโตทางเศรษฐกิจเป็นหลัก โดยได้รับอิทธิพลจากวิชาเศรษฐศาสตร์ในระยะแรก ๆ",
+          "gloss": "Development concept began with economic growth, influenced by economics",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "การพัฒนา ตามความหมายที่เราใช้ในปัจจุบันเป็นวาทกรรมที่เริ่มปรากฏอย่างชัดเจนภายหลังการสิ้นสุดสงครามโลกครั้งที่ 2 โดยกว่าร้อยละ 90 ของกลุ่มประเทศกำลังพัฒนาเป็นประเทศอดีตอาณานิคม",
+          "gloss": "Development discourse after WWII; over 90% of developing countries are ex-colonies",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Development concept, multidisciplinary Fig 1; post-WWII context.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0084": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 24,
+          "thai": "ประธานาธิบดีแฮรี่ เอส ทรูแมน ได้ประกาศสุนทรพจน์ เมื่อวันที่ 20 มกราคม ค.ศ. 1949",
+          "gloss": "Truman speech 20 January 1949",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 41,
+          "thai": "ประธานาธิบดีลำดับที่ 33 ของสหรัฐอเมริกา",
+          "gloss": "Truman 33rd US president",
+          "concept_id": "G000043"
+        }
+      ],
+      "note": "Post-colonial difficulties; Truman's inaugural address 20 Jan 1949 (correct), Truman 33rd US president (correct).",
+      "status": "screened_only"
+    },
+    "HUM-02-p0085": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "ภูมิศาสตร์การพัฒนาเป็นส่วนหนึ่งของสาขาวิชาภูมิศาสตร์มนุษย์ซึ่งเป็นแขนงกลุ่มวิชาของภูมิศาสตร์",
+          "gloss": "Development geography is part of human geography",
+          "concept_id": "G000038"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "นักภูมิศาสตร์จะทำการศึกษาแบบรูปเชิงพื้นที่ (spatial pattern) ของการพัฒนา",
+          "gloss": "Geographers study spatial patterns of development",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Definition and scope of development geography with author citations.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0086": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "แนวคิดสิ่งแวดล้อมเป็นตัวกำหนด (environmental determinism) เป็นแนวคิดที่มีความเห็นว่า สิ่งแวดล้อมทางกายภาพที่สังคมนั้นอาศัยอยู่ เป็นสิ่งที่ควบคุม ชี้แนะวิถีชีวิต",
+          "gloss": "Environmental determinism: physical environment controls way of life",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "ใน ค.ศ. 2011 องค์การสหประชาชาติได้ให้นิยามของ least developed countries [LDCs] หรือ low-income countries โดยกำหนดเกณฑ์พิจารณา 3 ด้าน",
+          "gloss": "UN defined LDCs in 2011 with 3 criteria",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Development concepts, environmental determinism, rich/poor countries, LDC definition.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0087": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "กลุ่มทฤษฎีคลาสสิก คือ กลุ่มทฤษฎีที่พัฒนาขึ้นในช่วงปลายคริสต์ศตวรรษที่ 18 โดยนักเศรษฐศาสตร์",
+          "gloss": "Classical theory developed in late 18th century",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 30,
+          "thai": "แอดัม สมิธ (ค.ศ. 1723-1790)",
+          "gloss": "Adam Smith 1723-1790",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 34,
+          "thai": "ทฤษฎีการทำให้ทันสมัย (Modernization Theory) คือ ทฤษฎีการพัฒนาที่มองว่าสังคมที่ล้าหลังในประเทศพัฒนาน้อยจะต้องผ่านกระบวนการพัฒนาประเทศให้ทันสมัย",
+          "gloss": "Modernization theory",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Classical theory (Smith, Ferguson, Millar; Smith 1723-1790 correct) and modernization theory.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0088": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ทฤษฎีของเคนส์ เสนอโดย เซอร์ จอห์น เมย์นาร์ด เคนส์ มีความเห็นว่า นโยบายของภาครัฐสามารถช่วยกระตุ้นเศรษฐกิจโดยการเพิ่มอุปสงค์รวม",
+          "gloss": "Keynes: state policy can stimulate demand",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 105,
+          "thai": "ภาพที่ 4.2 ประเทศอาณานิคมของลัทธิจักรวรรดินิยมยุคใหม่ ค.ศ. 1900",
+          "gloss": "Fig 4.2 colonies of new imperialism, 1900",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Keynes box (1883-1946) and imperialism theory; Fig 4.2 map of colonial empires c.1900, labels read only coarsely.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0089": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 8,
+          "thai": "จักรวรรดินิยมยุคแรก เริ่มต้นตั้งแต่การสำรวจทางทะเล ในคริสต์ศตวรรษที่ 15 จนถึงคริสต์ศตวรรษที่ 19",
+          "gloss": "Early imperialism from 15th to 19th century",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "จักรวรรดินิยมยุคใหม่ เริ่มตั้งแต่ต้นคริสต์ศตวรรษที่ 19 เป็นการล่าอาณานิคมโดยอังกฤษ ฮอลันดาและฝรั่งเศส",
+          "gloss": "New imperialism from early 19th century",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 23,
+          "thai": "ทฤษฎีพึ่งพิง (Dependency Theory) เป็นแนวคิดที่ว่าการพัฒนาหรือการด้อยพัฒนาทางเศรษฐกิจและสังคมในประเทศกำลังพัฒนากำหนดโดยปัจจัยภายนอก",
+          "gloss": "Dependency theory: external factors determine underdevelopment",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Imperialism knowledge box and dependency theory introduction.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0090": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ภาพที่ 4.3 การแบ่งภูมิภาคตามตัวแบบ The North-South Model",
+          "gloss": "Fig 4.3 North-South model",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 10,
+          "thai": "ทฤษฎีพึ่งพิง (Dependency Theory) พัฒนาโดย เอ. โอ. เฮิร์ชแมน (A. O. Hirschman)",
+          "gloss": "Dependency theory developed by A. O. Hirschman",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 21,
+          "thai": "(ค.ศ. 1915-2012)",
+          "gloss": "Hirschman 1915-2012",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Fig 4.3 North-South map; Hirschman box; core-periphery model.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0091": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 12,
+          "thai": "ภาพที่ 4.4 ตัวแบบการพัฒนาพื้นที่แกนและชายขอบ",
+          "gloss": "Fig 4.4 core-periphery model",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "ประเทศกำลังพัฒนา มีรายได้ต่ำ อยู่ในฐานะเป็นพื้นที่ชายขอบ (periphery) ดังแสดงในภาพที่ 4.5",
+          "gloss": "Low-income developing countries are the periphery, Fig 4.5",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Fig 4.4 core-periphery model schematic; text links periphery to low-income developing countries.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0092": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ภาพที่ 4.5 การพัฒนาเศรษฐกิจระหว่างประเทศที่เกิดขึ้นตามตัวแบบการพัฒนาพื้นที่แกนและชายขอบ",
+          "gloss": "Fig 4.5 core-periphery world map",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "ทฤษฎีความพึงพอใจในความต้องการพื้นฐานเป็นที่มาของแนวคิดการพัฒนาอย่างยั่งยืน",
+          "gloss": "Basic-needs theory is the origin of sustainable development concept",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "Fig 4.5 world core/semi-periphery/periphery map (Wu 2016), only coarsely read; basic-needs theory.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0093": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 26,
+          "thai": "การพัฒนาอย่างยั่งยืน คือ การพัฒนาที่สามารถบรรลุความต้องการทั้งหลายในปัจจุบัน โดยที่การพัฒนานี้จะไม่ทำให้เกิดผลเสียหายต่อความสามารถในการพัฒนาของคนรุ่นต่อไปในอนาคต",
+          "gloss": "Brundtland definition of sustainable development",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 31,
+          "thai": "เป้าหมายของการพัฒนาอย่างยั่งยืน มี 3 ด้าน คือ ด้านสังคม ด้านเศรษฐกิจ และด้านสิ่งแวดล้อม",
+          "gloss": "Three goals: social, economic, environmental",
+          "concept_id": "G000053"
+        }
+      ],
+      "note": "Exercise on Fig OECD trade flows; Brundtland sustainable development definition (correct), 3 goal dimensions.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0094": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 16,
+          "thai": "ผลิตภัณฑ์มวลรวมในประเทศ (gross domestic products [GDP]) คือ มูลค่าของสินค้าและบริการขั้นสุดท้ายที่ผลิตขึ้นภายในประเทศระยะเวลาหนึ่ง",
+          "gloss": "GDP definition",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 22,
+          "thai": "ประเทศที่มีมูลค่าผลิตภัณฑ์มวลรวมในประเทศสูง ได้แก่ สหรัฐอเมริกา จีน ญี่ปุ่น และกลุ่มประเทศในภูมิภาคยุโรปตะวันตก",
+          "gloss": "High GDP: US, China, Japan, Western Europe",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "ภาพที่ 4.6 มูลค่าผลิตภัณฑ์มวลรวมในประเทศ ค.ศ. 2018",
+          "gloss": "Fig 4.6 GDP 2018",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Measuring development; GDP definition; Fig 4.6 GDP map 2018 (World Bank).",
+      "status": "screened_only"
+    },
+    "HUM-02-p0095": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "สหรัฐอเมริกามีมูลค่าผลิตภัณฑ์มวลรวมในประเทศสูงที่สุดในโลกถึง 20.49 ล้านล้านดอลลาร์สหรัฐ รองลงมาคือ ประเทศจีน ญี่ปุ่นและเยอรมนี",
+          "gloss": "US GDP 2018 $20.49 trillion, then China, Japan, Germany",
+          "concept_id": "G000041"
+        },
+        {
+          "ocr_line": 7,
+          "thai": "ประเทศไทยมีมูลค่าผลิตภัณฑ์มวลรวมในประเทศอยู่ที่ 487.24 พันล้านดอลลาร์สหรัฐ จัดเป็นลำดับที่ 30 ของโลก",
+          "gloss": "Thailand GDP $487.24bn, rank 30",
+          "concept_id": "G000063"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "ตารางที่ 4.1 ประเทศที่มีมูลค่าผลิตภัณฑ์มวลรวมในประเทศสูงสุด 10 อันดับแรก ใน ค.ศ. 2000 และ ค.ศ. 2018",
+          "gloss": "Table 4.1 top-10 GDP 2000 and 2018",
+          "concept_id": "G000041"
+        }
+      ],
+      "note": "GDP ranking text and Table 4.1 (IMF 2000 and 2018); Thailand rank text vs table; Fig 4.7 NYC and Shanghai.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0098": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ใน ค.ศ. 2018 ประเทศไนเจอร์มีค่าดัชนีสูงที่สุดคือ 0.591 รองลงมาคือ ประเทศเอธิโอเปีย มาลี บูร์กินาฟาโซ และบุรุนดี ตามลำดับ",
+          "gloss": "Niger highest MPI 0.591, then Ethiopia, Mali, Burkina Faso, Burundi",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "Where Do 1.3 billion MPI Poor People Live?",
+          "gloss": "1.3 billion MPI poor",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 59,
+          "thai": "INDIA (364 million) NIGERIA (97 million) ETHIOPIA (86 million) PAKISTAN (85 million) BANGLADESH (67 million)",
+          "gloss": "Countries with most MPI poor",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Multidimensional poverty index text and Fig 4.10 (OPHI 2018 infographic).",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0100": {
+      "page_kind": "figures",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "World map representing Human Development Index categories (based on 2017 data, published in 2018).",
+          "gloss": "HDI map based on 2017 data",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 9,
+          "thai": "ภาพที่ 4.11 ระดับการพัฒนามนุษย์ ใน ค.ศ. 2018",
+          "gloss": "Fig 4.11 HDI in 2018",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 16,
+          "thai": "ดัชนีการพัฒนามนุษย์ (Human Development Index: [HDI]) เป็นดัชนีการวัดและเปรียบเทียบความยากจน การรู้หนังสือ การศึกษา อายุขัยคาดหวัง การคลอดบุตร",
+          "gloss": "HDI definition",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Fig 4.11 HDI map (Wikipedia), Fig 4.12 photos, HDI knowledge box.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0103": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 3,
+          "thai": "เป้าหมายที่ 1 ถึง 6 ได้แก่ เป้าหมายการขจัดความยากจนในทุกรูปแบบทุกที่",
+          "gloss": "Goals 1-6 are basic life goals starting with ending poverty",
+          "concept_id": "G000053"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "ในปัจจุบันมีผู้คนทั่วโลกมากกว่า 800 ล้านคน ที่มีรายได้น้อยกว่า 1.25 ดอลลาร์สหรัฐต่อวัน",
+          "gloss": "Over 800 million earn under $1.25 a day",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 17,
+          "thai": "ประชากรหญิงมีสัดส่วนที่อยู่ในความยากจนมากกว่าประชากรชาย",
+          "gloss": "Women are over-represented among the poor",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "SDG goals grouped into 1-6 and 7-17 and rationale.",
+      "status": "claims_reviewed"
+    },
+    "HUM-02-p0104": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 11,
+          "thai": "อัตราการรู้หนังสือในเยาวชน คือ ความสามารถในการอ่านและเขียนได้ ... ในช่วงอายุ 15 ถึง 24 ปี",
+          "gloss": "Youth literacy ages 15-24",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 15,
+          "thai": "อัตราตายของทารก (Infant mortality rate) คือ จำนวนการตายของทารก (อายุต่ำกว่า 1 ปี) ต่อจำนวนการเกิดมีชีพ 1,000 คนในปีหนึ่ง",
+          "gloss": "Infant mortality: deaths under 1 per 1,000 live births",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Literacy (youth 15-24, adult 15+) and infant mortality definitions correct.",
+      "status": "screened_only"
+    },
+    "HUM-02-p0105": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "Literacy rate, 2015 - share of population older than 14 years able to read and write",
+          "gloss": "Literacy map 2015",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 28,
+          "thai": "องค์การแรงงานระหว่างประเทศ (ILO) ได้ให้นิยาม แรงงานเด็ก ... แบ่งได้ 3 ประเภท",
+          "gloss": "ILO child labour in 3 types",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Our World in Data literacy map 2015 (population older than 14) with exercise questions; ILO child-labour box (3 categories).",
+      "status": "screened_only"
+    }
+  }
+}

@@ -1,0 +1,442 @@
+{
+  "batch": "C09",
+  "date": "2026-12-05",
+  "scientific_status": "screened_only_unless_in_register",
+  "ocr_check": {
+    "HUM-03-p0006-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-03-p0006-c02": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0011-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0011-c02": {
+      "ocr_similarity": 0.94,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0011-c03": {
+      "ocr_similarity": 1.0,
+      "engine": "tesseract"
+    },
+    "HUM-03-p0015-c01": {
+      "ocr_similarity": 1.0,
+      "engine": "paddle"
+    },
+    "HUM-03-p0015-c02": {
+      "ocr_similarity": 0.898,
+      "engine": "tesseract"
+    }
+  },
+  "pages": {
+    "HUM-03-p0002": {
+      "page_kind": "title",
+      "screen": "no_issue",
+      "extracted": [],
+      "note": "Chapter 5 title page.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0003": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 4,
+          "thai": "ในทางภูมิศาสตร์การศึกษาเมืองแบ่งเป็น 2 แนวทางหลัก",
+          "gloss": "Urban study has two main approaches: city system and city as system.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 42,
+          "thai": "จำนวนประชากร ความหนาแน่นของประชากร ประเภทของกิจกรรมทางเศรษฐกิจ การแบ่งเขตตามกฎหมาย",
+          "gloss": "Common criteria for delimiting urban areas.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Definitions of urban geography, urban area and urban/rural boundary criteria.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0006": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "โดดเด่นที่พบเฉพาะในประเทศสมาชิกบางประเทศของกลุ่มอาเซียน",
+          "gloss": "MUR/EMR is found only in some ASEAN countries.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 6,
+          "thai": "ห่างจากใจกลางเมืองเดิมออกไปถึง 100 กิโลเมตร",
+          "gloss": "Urban expansion up to 100 km from old core along transport corridors.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 11,
+          "thai": "เมืองใหญ่บางเมืองมีประชากรเกินกว่า 10 ล้านคนที่เรียกว่า megacity",
+          "gloss": "Megacity: over 10 million.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 13,
+          "thai": "นิวเดลี (New Delhi) และ จาการ์ตา (Jakarta) เป็น megacity แต่ไม่จัดเป็น global city",
+          "gloss": "New Delhi and Jakarta are megacities but not global cities.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Mega-urban region and megacity vs global city box.",
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0007": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 10,
+          "thai": "สหราชอาณาจักร เมื่อ ค.ศ. 1950 และ ค.ศ. 2014 มีประชากรเมืองร้อยละ 79.0 และ 82.3",
+          "gloss": "UK urban share 79.0% (1950) and 82.3% (2014), projected 88.6% in 2050.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 12,
+          "thai": "สหรัฐอเมริกา ... ร้อยละ 64.2 และ 81.4 ... 87.4",
+          "gloss": "US 64.2% and 81.4%, projected 87.4%.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 14,
+          "thai": "ประเทศญี่ปุ่น ... ร้อยละ 53.4 และ 93.0 ... 97.7",
+          "gloss": "Japan 53.4% and 93.0%, projected 97.7%.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "UN 2014 urbanization percentages for UK, US, Japan are plausible and consistent with WUP 2014 series; not researched.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0009": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 27,
+          "thai": "ภาพที่ 5.1 ประชากรเมืองและประชากรชนบท ระหว่าง ค.ศ. 1950 - 2050",
+          "gloss": "Figure 5.1 world urban and rural population 1950-2050.",
+          "concept_id": "G000039"
+        }
+      ],
+      "note": "Figure 5.1 world urban/rural population 1950-2050 (UN 2010 source label); consistent with the text.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0010": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 59,
+          "thai": "ภูมิภาคเอเชียมีประชากรมากที่สุด",
+          "gloss": "Asia has the largest population.",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 62,
+          "thai": "โดยเฉพาะในทวีปเอเชียและทวีปแอฟริกา มีแนวโน้มเพิ่มขึ้นโดดเด่น",
+          "gloss": "Urbanization rises most markedly in Asia and Africa.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Figure 5.2 (a)(b): bars by region, 1950/2011/2050. Crop: Asia largest total; text claim that urbanization rises most in Asia and Africa is consistent.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0011": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "ในกลุ่มประเทศ MEDC ประชากรเมืองมีจำนวนมากกว่าประชากรชนบทตั้งแต่ ค.ศ. 1950",
+          "gloss": "In MEDCs urban population exceeds rural since 1950.",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 18,
+          "thai": "ประชากรชนบทมีแนวโน้มที่จะลดลงอย่างต่อเนื่อง",
+          "gloss": "In LEDCs rural population tends to decline continuously.",
+          "concept_id": "G000039"
+        },
+        {
+          "ocr_line": 44,
+          "thai": "ครึ่งแรกของคริสต์ศตวรรษที่ 20 เมืองที่มีประชากรเกินกว่า 1 ล้านคนเป็นเมืองที่พบในทวีปยุโรปและภูมิภาคอเมริกาเหนือ ได้แก่ London และ New York",
+          "gloss": "Million-plus cities of 1900-1950 were only in Europe and North America (London, New York).",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 48,
+          "thai": "ใน ค.ศ. 2000 เมืองที่ประชากรเกินกว่า 1 ล้านคนมีทั้งสิ้น 371 เมือง และใน ค.ศ. 2018 ... 548 เมือง",
+          "gloss": "371 million-plus cities in 2000, 548 in 2018, 706 projected in 2030.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Figure 5.3 and city-size section.",
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0013": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 37,
+          "thai": "มีพัฒนาการ 4 ลำดับขั้น (Pacione, 2009)",
+          "gloss": "Urban development in MEDCs has four stages.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 40,
+          "thai": "ยุคการปฏิวัติอุตสาหกรรม ในปลายคริสต์ศตวรรษที่18 ถึงต้นคริสต์ศตวรรษที่ 19",
+          "gloss": "Industrial Revolution late 18th to early 19th century.",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Choropleth map of % urban (Cambers and Sibley) with exercises; stage-of-urbanization text (Pacione 2009, Industrial Revolution late 18th to early 19th century) is standard. Map not read at country level.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0014": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 44,
+          "thai": "กลุ่มประเทศ LEDC และกลุ่มประเทศ LLEDC มีระดับการพัฒนาทางเศรษฐกิจอยู่ในระดับที่ 1 หรือ 2",
+          "gloss": "LEDC/LLEDC at development level 1 or 2.",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 50,
+          "thai": "NICs มีระดับการพัฒนาทางเศรษฐกิจอยู่ในระดับที่ 3 ถึงระดับที่ 4",
+          "gloss": "NICs at level 3 to 4.",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "LEDC urbanization causes and S-shaped urbanization curve; levels 1-2 LEDC/LLEDC, 4-5 MEDC, 3-4 NICs read against Figure 5.4 on the next page.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0015": {
+      "page_kind": "body",
+      "screen": "flagged",
+      "extracted": [
+        {
+          "ocr_line": 56,
+          "thai": "ภาพที่5.4 กระบวนการ urbanization ในกลุ่มประเทศ MEDCs กลุ่มประเทศ LEDCs และกลุ่มประเทศ LLEDCs",
+          "gloss": "Figure 5.4 S-shaped urbanization process by country group.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 63,
+          "thai": "ธนาคารโลกถือว่าประเทศที่มีมูลค่าการผลิตของภาคอุตสาหกรรม ระหว่างร้อยละ 22-27 ของผลิตภัณฑ์มวลรวมภายในประเทศ",
+          "gloss": "World Bank treats countries with industry at 22-27% of GDP as NICs.",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 64,
+          "thai": "ไต้หวัน ฮ่องกง เกาหลีใต้ และสิงคโปร์",
+          "gloss": "Asian NICs: Taiwan, Hong Kong, South Korea, Singapore.",
+          "concept_id": "G000044"
+        },
+        {
+          "ocr_line": 67,
+          "thai": "ร้อยละ 48 ใน พ.ศ. 2538 และร้อยละ 38 ใน พ.ศ. 2556",
+          "gloss": "Thai industry share about 48% (1995) and 38% (2013).",
+          "concept_id": "G000044"
+        }
+      ],
+      "note": "Figure 5.4 and NICs knowledge box.",
+      "status": "claims_reviewed"
+    },
+    "HUM-03-p0016": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 7,
+          "thai": "ใน ค.ศ. 1940 Lima มีประชากรเมืองประมาณ 600,000 คน หรือ คิดเป็นร้อยละ 10 ของประชากรทั้งประเทศ",
+          "gloss": "Lima had about 600,000 people (10% of Peru) in 1940.",
+          "concept_id": "G000047"
+        },
+        {
+          "ocr_line": 8,
+          "thai": "ปัจจุบัน Lima มีประชากรเมืองคิดเป็นร้อยละ 35 ของประชากรทั้งประเทศ",
+          "gloss": "Lima is now about 35% of the national population.",
+          "concept_id": "G000047"
+        }
+      ],
+      "note": "Peru case: Lima share 10% (1940, about 600,000) to 35% now; pyramids. Crop shows rural Peru with high child share and Lima with high working-age share, consistent with annotations. Lima share not researched.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0017": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 41,
+          "thai": "George Kingsley Zipf (1941, 1949) ได้สังเกตเมืองต่าง ๆ ในอเมริกาเหนือ",
+          "gloss": "Zipf observed North American cities and proposed rank-size rule.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 43,
+          "thai": "เมืองใหญ่อันดับที่ 2 จะมีประชากรครึ่งหนึ่งของเมืองใหญ่สุด เมืองใหญ่อันดับที่ 3 มีประชากรหนึ่งในสาม",
+          "gloss": "Rank-size: nth city has 1/n of the largest.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Urban function and rank-size rule; the 12/6/4/3 million example is arithmetically correct.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0018": {
+      "page_kind": "figures",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 5,
+          "thai": "Market town / Port / Industrial town / Resort",
+          "gloss": "Four functional town types with identifying features.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Urban function classification figure from Cambers and Sibley; examples Newark, Olbia, Leicester, Nice; flowchart consistent.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0019": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 9,
+          "thai": "Mark Jefferson (1939) เรียกกฎดังกล่าวว่า 'Law of Primate City' หรือ กฎแห่งเอกนคร",
+          "gloss": "Jefferson (1939) named the Law of the Primate City.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 52,
+          "thai": "Capital city Above 2 million; Regional centre 150000-500000; Large town 25000-150000; Small town 2500-25000; Village 100-2500; Hamlet 10-100",
+          "gloss": "Settlement hierarchy population bands.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Primate city (Jefferson 1939 correct) and settlement hierarchy Figure 5.5 (crop matches OCR; the pyramid leaves 500,000 to 2 million unassigned, as in the source figure).",
+      "status": "screened_only"
+    },
+    "HUM-03-p0020": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 6,
+          "thai": "Santiago 4,230 ... Valparaiso 282",
+          "gloss": "Chile city populations in thousands.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 47,
+          "thai": "เมืองลำดับที่ 5 คือ เมืองวัลปาไรโซ",
+          "gloss": "Fifth-ranked city is Valparaiso.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Chile city table (undated, thousands) with rank-size exercise; rank 5 is Valparaiso (282) as stated. Table date not stated, so it may be outdated; not researched.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0021": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 78,
+          "thai": "Sardinia ... total population of about 1.7 million people",
+          "gloss": "Sardinia population about 1.7 million.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 100,
+          "thai": "Since the mines closed in the 1970s, Carbonia has had to deal with high unemployment.",
+          "gloss": "Carbonia unemployment after 1970s mine closures.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Sardinia case study from Cambers and Sibley; statements plausible and not flagged (population about 1.7 million, Carbonia mines closed in the 1970s).",
+      "status": "screened_only"
+    },
+    "HUM-03-p0022": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 67,
+          "thai": "Walter Christaller ผู้ซึ่งเสนอวิทยานิพนธ์ปริญญาเอกในหัวข้อ \"Central Places in Southern Germany\" ใน ค.ศ. 1933",
+          "gloss": "Christaller's doctoral thesis, 1933.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 39,
+          "thai": "พิสัยของสินค้า หมายถึง ระยะทางไกลที่สุดหรือระยะเวลามากที่สุดที่ลูกค้ายอมเดินทางมาซื้อสินค้า",
+          "gloss": "Range of a good is the maximum distance customers will travel.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Hierarchical settlement model; Christaller's 1933 date is the publication year of Die zentralen Orte in Suddeutschland (per Wikipedia), a minor imprecision about a thesis; not registered.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0023": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 43,
+          "thai": "ในภาพที่ 5.7 แสดงการกระจายของแหล่งกลางของลำดับชั้นต่าง ๆ ซ้อนกัน 5 ลำดับ",
+          "gloss": "Figure 5.7 shows five nested levels.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Central place theory principles; figure 5.7 shows five levels, matching the text.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0024": {
+      "page_kind": "body",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 19,
+          "thai": "โครงสร้างเมืองประกอบด้วย 2 องค์ประกอบหลัก ได้แก่ องค์ประกอบทางกายภาพ และ องค์ประกอบทางหน้าที่",
+          "gloss": "Urban structure has physical and functional components.",
+          "concept_id": "G000042"
+        },
+        {
+          "ocr_line": 36,
+          "thai": "ออกเป็น 6 ประเภท ได้แก่ ที่อยู่อาศัย พาณิชยกรรม อุตสาหกรรม สถาบันหรือหน่วยงาน พื้นที่คมนาคม ที่ว่างหรือที่โล่ง",
+          "gloss": "Six land use types.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Figure 5.7 labels and start of urban structure section.",
+      "status": "screened_only"
+    },
+    "HUM-03-p0025": {
+      "page_kind": "exercises",
+      "screen": "no_issue",
+      "extracted": [
+        {
+          "ocr_line": 15,
+          "thai": "มีประชากรประมาณ 50,000 คน ประกอบด้วยร้านค้าและบริการตามตัวอย่างภาพด้านบน",
+          "gloss": "Town of about 50,000 with listed shops and services.",
+          "concept_id": "G000042"
+        }
+      ],
+      "note": "Sardinia services exercise; Olbia population about 50,000 matches legend band.",
+      "status": "screened_only"
+    }
+  }
+}

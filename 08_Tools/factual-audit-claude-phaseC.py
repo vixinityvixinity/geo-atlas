@@ -162,6 +162,15 @@ def build(batch, reader):
                     errors.append(f"{r.get('claim_id')}: reused_from {r['reused_from']} has no evidence to reuse")
                 else:
                     r["evidence"] = copy.deepcopy(reuse[r["reused_from"]])
+    # dead evidence links: require a fresh urlcheck beside the reader output (BATCH-urls.json)
+    urls = Path(reader).with_name(f"{batch}-urls.json")
+    if not urls.exists() or urls.stat().st_mtime < Path(reader).stat().st_mtime:
+        errors.append(f"run factual-audit-claude-urlcheck.py on the current reader output first ({urls.name})")
+    else:
+        unresolved_ids = {r["claim_id"] for pg in data["pages"] for r in pg.get("register", []) if r.get("verdict") == "unresolved"}
+        for cid, codes in load(urls).get("no_reachable_source", {}).items():
+            if cid not in unresolved_ids and codes:
+                errors.append(f"{cid}: no reachable evidence URL {codes}")
     got = {p["page_id"] for p in data["pages"]}
     if got != set(pages):
         errors.append(f"pages mismatch: missing {sorted(set(pages) - got)} extra {sorted(got - set(pages))}")
