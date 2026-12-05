@@ -18,6 +18,13 @@ CORE = Path("03_Atlas_Core/data")
 WEB = Path("04_Website/src/data")
 
 
+class ContentConflict(ValueError):
+    def __init__(self, dataset, existing, incoming):
+        super().__init__(f"Conflicting {dataset} ID: {incoming['id']}")
+        self.record = {"dataset": dataset, "id": incoming["id"],
+                       "existing": existing, "incoming": incoming}
+
+
 def require(condition, message):
     if not condition:
         raise ValueError(message)
@@ -114,11 +121,12 @@ def audited_records(inputs, snapshot, core, excluded):
     return list(supported.values()), list(findings.values()), originals
 
 
-def merge(existing, incoming):
+def merge(dataset, existing, incoming):
     rows = indexed(existing, "id")
     for row in incoming:
         identifier = row["id"]
-        require(identifier not in rows or rows[identifier] == row, f"Conflicting Core ID: {identifier}")
+        if identifier in rows and rows[identifier] != row:
+            raise ContentConflict(dataset, rows[identifier], row)
         rows[identifier] = row
     return list(rows.values())
 
@@ -127,7 +135,7 @@ def write(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
 
 
-def stage(root, inputs, output, version, pilot):
+def build_candidate(root, inputs, output, version, pilot):
     snapshot, excluded = preflight(inputs, version)
     _, core = graph(root / CORE)
     supported, findings, originals = audited_records(root, snapshot, core, excluded)
@@ -167,9 +175,9 @@ def stage(root, inputs, output, version, pilot):
                 }
             coverage = list(coverage_by_source.values())
             additions = {"coverage": coverage,
-                         "claims": merge(dest["claims"], supported),
-                         "scientific_findings": merge(dest.get("scientific_findings", []), findings),
-                         "finding_sources": merge(dest.get("finding_sources", []), originals)}
+                         "claims": merge("claims", dest["claims"], supported),
+                         "scientific_findings": merge("scientific_findings", dest.get("scientific_findings", []), findings),
+                         "finding_sources": merge("finding_sources", dest.get("finding_sources", []), originals)}
             for key, rows in additions.items():
                 filename = dest_manifest["files"].setdefault(key, key + ".json")
                 write(path / filename, rows)
@@ -182,6 +190,19 @@ def stage(root, inputs, output, version, pilot):
         subprocess.run([sys.executable, "-B", "-X", "utf8", "build.py"],
                        cwd=candidate / "04_Website", check=True)
         candidate.rename(output)
+
+
+def stage(root, inputs, output, version, pilot):
+    try:
+        build_candidate(root, inputs, output, version, pilot)
+    except ContentConflict as conflict:
+        report = output.with_name(output.name + "-conflicts.json").resolve()
+        if not report.exists():
+            with tempfile.TemporaryDirectory(prefix=".tgeo-conflict-", dir=report.parent) as temp:
+                staged = Path(temp) / "conflict.json"
+                write(staged, {"snapshot": version, **conflict.record})
+                staged.rename(report)
+        raise
 
 
 def main():
