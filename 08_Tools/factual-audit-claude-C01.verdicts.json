@@ -1,0 +1,73 @@
+[
+  {
+    "claim_id": "HUM-01-p0019-c01",
+    "claim_sha256": "745e5e51b7e5f88c3683dadbd18bd42f8e451047891461f195c3c1c6a4cd14a1",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The statement is literally true (the world exceeded 7 billion in 2011) but understates the present figure. The UN marked the world population reaching 8 billion on 15 November 2022, so for a reader today the current population is above 8 billion.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/development/desa/pd/node/4259",
+        "locator": "Event page, milestone statement",
+        "title": "UN DESA: Day of Eight Billion, 15 November 2022"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: outdated_framing. Finding: The statement is literally true (the world exceeded 7 billion in 2011) but understates the present figure. The UN marked the world population reaching 8 billion on 15 November 2022, so for a reader today the current population is above 8 billion. Uncertainty: Low. The text was written c.2019-2020 when more than 7 billion was a fair description. Reference date: 2022-11-15. Qualification: Dated statement; mark as 'as of c.2020' or update to over 8 billion. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0020-c01",
+    "claim_sha256": "63ea55f26c216e995ef620a363fbbc5a1d2f61665e3fbf65f1950c5999d55667",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The UN estimated that world population reached 8 billion on 15 November 2022, not 2030. The 4 to 8 billion doubling therefore took about 48 years (1974 to 2022), not 56. The 2030 row was a projection and is now superseded by the realised date. Other rows (1 bn 1804, 2 bn 1927, 4 bn 1974) agree with UN milestones.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/development/desa/pd/node/4259",
+        "locator": "Event page",
+        "title": "UN DESA: Day of Eight Billion, 15 November 2022"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct_and_update; issue types: superseded_projection. Finding: The UN estimated that world population reached 8 billion on 15 November 2022, not 2030. The 4 to 8 billion doubling therefore took about 48 years (1974 to 2022), not 56. The 2030 row was a projection and is now superseded by the realised date. Other rows (1 bn 1804, 2 bn 1927, 4 bn 1974) agree with UN milestones. Uncertainty: The exact day is a UN projection; the year 2022 is well established. Reference date: 2022-11-15. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0021-c01",
+    "claim_sha256": "12d4ecb74a9eba205154a2f43f5feafdf72d4922bce1de29c11584935342ed28",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "World population reached 8 billion in November 2022 (UN), about 48 years after 4 billion in 1974, not 56. The projection is outdated.",
+    "scientific_sources": [
+      {
+        "url": "https://www.un.org/development/desa/pd/node/4259",
+        "locator": "Event page",
+        "title": "UN DESA: Day of Eight Billion, 15 November 2022"
+      }
+    ],
+    "audit_verdict": "correct_and_update",
+    "rationale": "Audit verdict (record dated 2026-12-05): correct_and_update; issue types: superseded_projection. Finding: World population reached 8 billion in November 2022 (UN), about 48 years after 4 billion in 1974, not 56. The projection is outdated. Uncertainty: Low. Reference date: 2022-11-15. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-01-p0021-c02",
+    "claim_sha256": "c465e89191f6f0b7219bb14f753151932f5390f22be5fb91c488344a5a33db61",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "corrected",
+    "finding": "The sentence can be read as placing the discovery of disease-causing germs in the 18th century. The germ theory of disease was established in the 19th century (Pasteur c.1857-1878, Koch's anthrax demonstration 1876). Microbes were first observed in the 17th century, but their role in infectious disease was not shown in the 18th. The industrial revolution is 18th-19th century.",
+    "scientific_sources": [
+      {
+        "url": "https://worldhistory.org/Germ_Theory",
+        "locator": "Overview; Pasteur and Koch sections",
+        "title": "Germ Theory (World History Encyclopedia)"
+      }
+    ],
+    "audit_verdict": "qualify",
+    "rationale": "Audit verdict (record dated 2026-12-05): qualify; issue types: misleading_chronology. Finding: The sentence can be read as placing the discovery of disease-causing germs in the 18th century. The germ theory of disease was established in the 19th century (Pasteur c.1857-1878, Koch's anthrax demonstration 1876). Microbes were first observed in the 17th century, but their role in infectious disease was not shown in the 18th. The industrial revolution is 18th-19th century. Uncertainty: Wording is ambiguous: the 18th-century date may attach only to the revolutions. Sources vary on exact years within the 19th century. Qualification: Chronology: germ theory is 19th century. Original textbook statement kept separately in the claim record."
+  },
+  {
+    "claim_id": "HUM-03-p0012-c01",
+    "claim_sha256": "3aaf21b8c6d490de7c3ae88358e216641aff3863ac729ffb43da9c304b9b13de",
+    "reviewer": "Claude (Fact Audit record)",
+    "status": "approved",
+    "rationale": "Audit verdict (record dated 2026-12-02): supported; issue types: none. Finding: Both statements match the 2018 UN DESA revision for urban agglomerations. The 2025 revision introduces a harmonized geospatial city definition and puts Jakarta first in 2025. The revised estimate does not directly disprove a ranking based on earlier, different boundaries. Uncertainty: High confidence for the historical estimate and forecast. This record does not test the 2030 outcome. Reference date: UN DESA World Urbanization Prospects 2018 Revision. Tokyo rank is a 2018 estimate. Delhi rank is a projection for 2030 issued in 2018.. Qualification: Use the 2018 revision's urban-agglomeration boundaries. Keep the 2030 rank explicitly projected."
+  }
+]

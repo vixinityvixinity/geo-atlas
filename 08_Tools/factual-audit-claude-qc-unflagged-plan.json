@@ -1,0 +1,101 @@
+{
+  "seed": 20261206,
+  "per_stratum": 5,
+  "method": "random.Random(seed).sample(sorted(stratum_ids), min(n, len)) per series",
+  "population_rule": "coverage status awaiting_claim_review AND screening_status screened_no_validated_flags",
+  "population": {
+    "HUM": 25,
+    "PHYS": 19,
+    "TECH": 15
+  },
+  "population_ids": {
+    "HUM": [
+      "HUM-01-p0001",
+      "HUM-01-p0005",
+      "HUM-01-p0008",
+      "HUM-01-p0009",
+      "HUM-01-p0010",
+      "HUM-01-p0012",
+      "HUM-01-p0014",
+      "HUM-01-p0017",
+      "HUM-01-p0018",
+      "HUM-01-p0068",
+      "HUM-01-p0069",
+      "HUM-01-p0070",
+      "HUM-01-p0073",
+      "HUM-01-p0074",
+      "HUM-02-p0026",
+      "HUM-02-p0036",
+      "HUM-02-p0081",
+      "HUM-02-p0090",
+      "HUM-02-p0105",
+      "HUM-03-p0024",
+      "HUM-03-p0059",
+      "HUM-04-p0020",
+      "HUM-04-p0030",
+      "HUM-04-p0051",
+      "HUM-04-p0062"
+    ],
+    "PHYS": [
+      "PHYS-01-p0001",
+      "PHYS-01-p0003",
+      "PHYS-01-p0005",
+      "PHYS-01-p0011",
+      "PHYS-01-p0015",
+      "PHYS-02-p0006",
+      "PHYS-02-p0012",
+      "PHYS-02-p0019",
+      "PHYS-02-p0026",
+      "PHYS-02-p0090",
+      "PHYS-02-p0094",
+      "PHYS-03-p0040",
+      "PHYS-03-p0052",
+      "PHYS-03-p0059",
+      "PHYS-03-p0066",
+      "PHYS-03-p0070",
+      "PHYS-03-p0072",
+      "PHYS-03-p0075",
+      "PHYS-03-p0087"
+    ],
+    "TECH": [
+      "TECH-01-p0001",
+      "TECH-01-p0004",
+      "TECH-01-p0006",
+      "TECH-01-p0009",
+      "TECH-01-p0010",
+      "TECH-01-p0012",
+      "TECH-01-p0013",
+      "TECH-01-p0016",
+      "TECH-01-p0031",
+      "TECH-01-p0051",
+      "TECH-01-p0056",
+      "TECH-01-p0067",
+      "TECH-01-p0069",
+      "TECH-02-p0002",
+      "TECH-02-p0019"
+    ]
+  },
+  "sample": {
+    "HUM": [
+      "HUM-01-p0008",
+      "HUM-01-p0018",
+      "HUM-03-p0024",
+      "HUM-03-p0059",
+      "HUM-04-p0062"
+    ],
+    "PHYS": [
+      "PHYS-01-p0005",
+      "PHYS-02-p0012",
+      "PHYS-02-p0026",
+      "PHYS-02-p0094",
+      "PHYS-03-p0040"
+    ],
+    "TECH": [
+      "TECH-01-p0004",
+      "TECH-01-p0010",
+      "TECH-01-p0051",
+      "TECH-01-p0056",
+      "TECH-02-p0002"
+    ]
+  }
+}

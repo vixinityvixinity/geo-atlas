@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-05",
+  "issue": 3,
+  "phase": "B: stratified QC of unflagged pages",
+  "plan": "08_Tools/factual-audit-claude-qc-unflagged-plan.json",
+  "seed": 20261206,
+  "population_rule": "coverage status awaiting_claim_review AND screening-v2 screening_status screened_no_validated_flags",
+  "population": {"HUM": 25, "PHYS": 19, "TECH": 15},
+  "method": "Each stratum read by a separate fresh-context subagent given only the scan images (two overlapping halves per page, 0.6x of 300 dpi). It extracted checkable claims and judged them incorrect/outdated/ambiguous/ok. Every non-ok judgement was then checked by Claude against the scan; 'confirmed' requires a specific error visible on the page or a well-established fact.",
+  "reader_outputs_sha256_note": "reader JSONs kept in the session scratchpad; summarized here",
+  "strata": {
+    "HUM": {
+      "pages": {
+        "HUM-01-p0008": {"kind": "table of contents", "claims": 0, "non_ok": 0},
+        "HUM-01-p0018": {"kind": "chapter title page", "claims": 0, "non_ok": 0},
+        "HUM-03-p0024": {"kind": "body text", "claims": 4, "non_ok": 1, "confirmed": 0,
+          "note": "low-confidence oversimplification (housing mostly at the urban fringe); a general tendency, not an error"},
+        "HUM-03-p0059": {"kind": "body text", "claims": 3, "non_ok": 0},
+        "HUM-04-p0062": {"kind": "figures + body text", "claims": 7, "non_ok": 5, "confirmed": 2,
+          "confirmed_items": [
+            "Fig. 7.51 caption places the 'Inglorious Fruits and Vegetables' food-waste ads in London, UK; the ads carry the Intermarche logo and are the French supermarket's 2014 campaign (caption follows a UK web source).",
+            "Fig. 7.52 reproduces a third-party infographic (cited Muanya 2016) stating GM salmon 'has not been approved by the FDA'; the FDA approved AquAdvantage salmon in Nov 2015."],
+          "not_confirmed": ["GM rice and GM wheat status lines are time-dependent statements of the infographic's date (later approvals 2020-2022)", "'70% of corn' label on a sweet-corn picture (refers to US field corn)"]}
+      },
+      "pages_with_confirmed_error": 1,
+      "miss_rate_pages": "1/5"
+    },
+    "PHYS": {
+      "pages": {
+        "PHYS-01-p0005": {"kind": "front matter (foreword)", "claims": 4, "non_ok": 0},
+        "PHYS-02-p0012": {"kind": "body text", "claims": 7, "non_ok": 2, "confirmed": 0,
+          "note": "plausible terminology issue: peneplain described as a near-sea-level plain graded after coastal uplift (Davis's peneplain is the end-stage of subaerial/fluvial erosion); and 'strongly uplifted coasts erode more'. Both low confidence; queued for Phase C research, not confirmed."},
+        "PHYS-02-p0026": {"kind": "chapter title page", "claims": 0, "non_ok": 0},
+        "PHYS-02-p0094": {"kind": "body text, figures, table", "claims": 9, "non_ok": 0},
+        "PHYS-03-p0040": {"kind": "chapter title page", "claims": 0, "non_ok": 0}
+      },
+      "pages_with_confirmed_error": 0,
+      "miss_rate_pages": "0/5"
+    },
+    "TECH": {
+      "pages": {
+        "TECH-01-p0004": {"kind": "table of contents", "claims": 1, "non_ok": 0},
+        "TECH-01-p0010": {"kind": "table of contents", "claims": 1, "non_ok": 0},
+        "TECH-01-p0051": {"kind": "figure page", "claims": 3, "non_ok": 0},
+        "TECH-01-p0056": {"kind": "body text", "claims": 4, "non_ok": 1, "confirmed": 0,
+          "note": "high-oblique photo defined as 30-60 degree tilt with horizon visible; textbook definitions vary, low confidence, not confirmed"},
+        "TECH-02-p0002": {"kind": "front matter", "claims": 4, "non_ok": 0}
+      },
+      "pages_with_confirmed_error": 0,
+      "miss_rate_pages": "0/5"
+    }
+  },
+  "decision": {
+    "expansion_rule": "expand a stratum if a confirmed factual error occurs on more than 1 sampled page of that stratum",
+    "expanded": [],
+    "result": "No stratum meets the expansion rule. HUM has 1/5 pages with confirmed errors (both in figure captions/reproduced infographics on HUM-04-p0062), PHYS 0/5, TECH 0/5. 7 of 15 sampled pages are front matter, TOC or title pages. Unflagged material stays 'screened only' and is never marked scientifically verified.",
+    "caveat": "Figure captions and reproduced third-party graphics are a weak spot of the OCR screening rules; Phase C reads captions and figure text on every page.",
+    "follow_up": "HUM-04-p0062 and PHYS-02-p0012 are processed in Phase C with full claim records."
+  }
+}

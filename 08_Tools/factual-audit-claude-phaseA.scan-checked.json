@@ -1,0 +1,116 @@
+[
+  {
+    "audit_handoff": {
+      "audit_date": "2026-12-02",
+      "discipline_candidates": [
+        {
+          "concept_id": "G000038",
+          "score": 1.0
+        },
+        {
+          "concept_id": "G000042",
+          "score": 0.8667
+        }
+      ],
+      "record": {
+        "claim_id": "HUM-03-p0012-c01",
+        "english_gloss": "Tokyo was ranked first in 2018 and Delhi was projected to rank first in 2030.",
+        "evidence": [
+          {
+            "locator": "Population size and ranking of urban agglomerations",
+            "support": "Lists Tokyo first in 2018 and Delhi first in the 2030 projection.",
+            "title": "UN DESA, World Urbanization Prospects 2018 Highlights",
+            "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=35"
+          },
+          {
+            "locator": "Effects of city definitions",
+            "support": "Explains how using harmonized versus country-specific definitions changes results.",
+            "title": "UN DESA, World Urbanization Prospects 2025",
+            "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wup2025_summary_of_results.pdf#page=47"
+          }
+        ],
+        "finding": "Both statements match the 2018 UN DESA revision for urban agglomerations. The 2025 revision introduces a harmonized geospatial city definition and puts Jakarta first in 2025. The revised estimate does not directly disprove a ranking based on earlier, different boundaries.",
+        "issue_types": [],
+        "locator": "Table 5.1 rank 1 and paragraph below the table",
+        "ocr_note": null,
+        "original_thai": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+        "page_id": "HUM-03-p0012",
+        "pdf_file": "ภูมิศาสตร์มนุษย์ 3.pdf",
+        "pdf_page": 12,
+        "printed_page": 190,
+        "region_ids": [],
+        "scan_path": "batch/300dpi/HUM-03-p0012/scan.png",
+        "scan_status": "visually_verified",
+        "subject": "Human geography",
+        "suggested_thai": "ตามนิยามกลุ่มพื้นที่เมืองของ UN DESA ฉบับปี 2018 โตเกียวอยู่ที่อันดับหนึ่งในปี 2018 และเดลีถูกคาดการณ์ให้ขึ้นอันดับหนึ่งในปี 2030 ควรระบุฉบับและเกณฑ์ขอบเขตทุกครั้งเมื่อเปรียบเทียบกับฉบับปี 2025",
+        "uncertainty": "High confidence for the historical estimate and forecast. This record does not test the 2030 outcome.",
+        "verdict": "supported"
+      },
+      "record_sha256": "5f11fd1c62a4441b2b9c2363e6859f86839b3bdfb690f2fb7c2ac04af49338d8",
+      "register_schema": 1,
+      "review_requirements": [
+        "concept_mapping_required",
+        "revision_bound_scan_transcript_required",
+        "approval_bound_to_mapped_claim_required"
+      ],
+      "source_pdf_sha256": "5776e005ffc866552ea9119a84f3b4c8394b5520f3cef07ebdc74d3ab467e11f",
+      "concept_review": {
+        "status": "proposed",
+        "rationale": "Rank and projection for urban agglomerations"
+      },
+      "scan_packet": {
+        "schema_version": 1,
+        "scan_sha256": "0280bc7b18a7b72c237fa76a6e2c0a9052d9c54db31c3d7b1b43698123d4059c",
+        "record": {
+          "claim_id": "HUM-03-p0012-c01",
+          "page_id": "HUM-03-p0012",
+          "source_id": "HUM-V03",
+          "pdf_page": 12,
+          "printed_page": 190,
+          "locator": "Table 5.1 rank 1 and paragraph below the table",
+          "region_ids": [],
+          "scan_path": "batch/300dpi/HUM-03-p0012/scan.png",
+          "previous_staged_quote": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังคงครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+          "scan_excerpt": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+          "quote_update_required": true,
+          "reference_date": "UN DESA World Urbanization Prospects 2018 Revision. Tokyo rank is a 2018 estimate. Delhi rank is a projection for 2030 issued in 2018.",
+          "qualification": "Use the 2018 revision's urban-agglomeration boundaries. Keep the 2030 rank explicitly projected.",
+          "evidence": [
+            {
+              "title": "UN DESA, World Urbanization Prospects 2018 Highlights",
+              "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=35",
+              "locator": "Population size and ranking of urban agglomerations",
+              "support": "Lists Tokyo first in 2018 and Delhi first in the 2030 projection."
+            },
+            {
+              "title": "UN DESA, World Urbanization Prospects 2025",
+              "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wup2025_summary_of_results.pdf#page=47",
+              "locator": "Effects of city definitions",
+              "support": "Explains how using harmonized versus country-specific definitions changes results."
+            }
+          ],
+          "proposed_subject": {
+            "id": "G000042",
+            "label": "Urban geography"
+          },
+          "mapping_note": null,
+          "scan_differs_from_original_thai": true,
+          "scan_note": "Phase A correction (2026-12-05): the scan prints 'ยังครอง' (not 'ยังคงครอง') and 'กรุงเดลลี' (not 'กรุงเดลี'). Confirmed by the independent QC re-read (reader A, fresh context, scan only) and a separate crop check of scan rows 5-6 below Table 5.1. The audit's original_thai keeps 'กรุงเดลี'; the scan spelling is retained here as printed.",
+          "reviewer": "Claude (visual scan check, phase A)"
+        }
+      }
+    },
+    "id": "HUM-03-p0012-c01",
+    "locator": "Table 5.1 rank 1 and paragraph below the table",
+    "page_id": "HUM-03-p0012",
+    "pdf_page": 12,
+    "printed_page": 190,
+    "quote": "กรุงโตเกียว (Tokyo) ประเทศญี่ปุ่น ยังครองอันดับเมืองขนาดใหญ่ที่สุดในโลกใน ค.ศ. 2018 อย่างไรก็ดี คาดว่า ใน ค.ศ. 2030 กรุงเดลลี (Delhi) ประเทศอินเดีย จะขึ้นมาครองตำแหน่งนี้แทน",
+    "source_id": "HUM-V03",
+    "statement": "Tokyo was ranked first in 2018 and Delhi was projected to rank first in 2030.",
+    "subject": {
+      "id": "G000042",
+      "label": "Urban geography"
+    }
+  }
+]
