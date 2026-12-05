@@ -101,3 +101,7 @@ Not checked here: a page-level OCR `revision` is recomputed by `atlas_ingest.py`
   tgeo_tools/copies.json  copy groups to compare
   tests/                  unit tests, fixtures/core_min, workspace gate and baseline
 ```
+
+## Role-addressed messages (`route`)
+
+`tgeo.py route --role <role> --event comment.json [--history comments.json]` decides what a worker does with one GitHub comment: ignore, record a receipt, or handle (after a reaction claim with HTTP 201). No network and no writes. Roles and wake mechanisms are in `tgeo_tools/roles.json`; the format and rules are in `ROUTING.md`. Tests: `tests/test_routing.py`.
