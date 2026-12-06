@@ -51,6 +51,19 @@ class Service(unittest.TestCase):
     def tick(self, db, may_start=True):
         return service.step(db, self.approval, self.remote, self.remote.comments(), may_start=may_start)
 
+    def test_one_unexpired_recovery_approval_is_persisted(self):
+        request = Namespace(request_id="TGEO-934", after=1000, hours=1, batch="batch-0002", recover=True,
+                            manifest_ref="MANIFEST.json@" + "b" * 40, manifest_sha256="c" * 64,
+                            confirm_usage_credits_off=True)
+        with (patch.object(service, "load_installation", return_value={"terminal_usage_version": 1}),
+              patch.object(worker, "approve_plan", return_value="a" * 64)):
+            service.authorize(request)
+            self.assertTrue(next(row for row in service.approvals(self.state) if row.request_id == "TGEO-934").recover)
+            request.request_id = "TGEO-935"
+            with self.assertRaisesRegex(ValueError, "unexpired recovery"):
+                service.authorize(request)
+        self.assertFalse((self.state / "approvals" / "TGEO-935.json").exists())
+
     def test_live_terminal_usage_survives_restart_and_duplicate_delivery(self):
         self.approval.batch = "batch-0002"
         self.approval.approved_plan = "a" * 64

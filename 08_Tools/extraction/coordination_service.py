@@ -43,15 +43,15 @@ def authorize(args):
     elif args.manifest_ref or args.manifest_sha256 or args.confirm_usage_credits_off:
         raise ValueError("Live options require a prepared batch")
     args.expires = int(time.time()) + args.hours * 3600
-    approvals = worker.STATE / "approvals"
-    approvals.mkdir(parents=True, exist_ok=True)
+    approval_dir = worker.STATE / "approvals"
+    approval_dir.mkdir(parents=True, exist_ok=True)
     # Serialize creation with all worker passes. A stopped pass never rewrites an approval.
     with worker.controller.exclusive(worker.STATE), closing(worker.open_state()) as db:
         if db.execute("SELECT 1 FROM requests WHERE id=?", (args.request_id,)).fetchone():
             raise ValueError("The request ID already exists in the journal")
         if recover and any(entry.recover and entry.expires > time.time() for entry in approvals(worker.STATE)):
             raise ValueError("An unexpired recovery authorization already exists")
-        file = approvals / (args.request_id + ".json")
+        file = approval_dir / (args.request_id + ".json")
         with file.open("x", encoding="utf-8") as stream:
             entry = {key: getattr(args, key) for key in sorted(FIELDS)}
             if recover:
