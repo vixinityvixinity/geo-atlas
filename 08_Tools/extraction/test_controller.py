@@ -131,6 +131,28 @@ class SixPageBatch(unittest.TestCase):
         self.assertTrue(result["pass"])
         self.assertEqual([len(call) for call in cli.calls], [6, 1, 6])
 
+    def test_retry_packet_requires_all_pages_when_only_one_has_an_audit_repair(self):
+        first, audited, third = self.pages[:3]
+        extract.write(self.out / "reader" / "cli-six.txt", "".join(self.records))
+        extract.write(self.out / "build-problems.json", [
+            {"batch": controller.BATCH, "page": first, "record": "I|1", "errors": ["bad reference"]},
+            {"batch": controller.BATCH, "page": audited, "record": "A|fixture-c01", "errors": ["missing audit"]},
+            {"batch": controller.BATCH, "page": third, "record": "R|fixture", "errors": ["bad endpoint"]},
+        ])
+        self.assertEqual(pipeline.retry_packet(self.out, controller.BATCH), 3)
+        prompt, images = controller.packet_prompt(self.out, [first, audited, third], "retry")
+        self.assertEqual({path.stem for path in images}, {first, audited, third})
+        self.assertLess(prompt.index("Required page blocks (3):"), prompt.index("# TGeo compact reader protocol"))
+        self.assertIn(f"Required page blocks (3): {first}, {audited}, {third}", prompt)
+        audit_hint = prompt.index("For missing audit items")
+        self.assertLess(prompt.index(f"## {audited}"), audit_hint)
+        self.assertLess(audit_hint, prompt.index(f"## {third}"))
+        self.assertLess(prompt.index("BAD I|1"), audit_hint)
+        with self.assertRaisesRegex(claude_cli.StopRun, "exactly its requested pages"):
+            controller.reader_records(self.records[1], [first, audited, third])
+        _, pages = controller.reader_records("".join(self.records[:3]), [first, audited, third])
+        self.assertEqual(pages, [first, audited, third])
+
     def test_interrupted_call_requires_explicit_recovery_and_keeps_completed_pages(self):
         cli = FakeCLI(["".join(self.records[:3]), subprocess.TimeoutExpired("claude", 1)])
         with self.assertRaisesRegex(claude_cli.StopRun, "interrupted"):

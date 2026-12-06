@@ -3,6 +3,7 @@ from contextlib import closing
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -84,6 +85,28 @@ class Coordination(unittest.TestCase):
         execute.assert_not_called()
         body = worker.dispatch(self.db, self.args.request_id, "result")
         self.assertTrue(body.endswith("note: state=execution_interrupted"))
+
+    def test_child_failure_records_stderr_locally_and_keeps_reply_generic(self):
+        claim = self.claim()
+        body = worker.compose(self.args.request_id, "BLOCKED", "extraction", "controller",
+                              parent=self.request["html_url"], note="state=controller_failed")
+        error = subprocess.CalledProcessError(
+            1, ["private executable path"], output=b"private textbook content", stderr=b"private scan path"
+        )
+        with (patch.object(worker, "command", side_effect=error),
+              patch.object(worker, "compose", return_value=body) as compose):
+            self.assertEqual(self.advance(self.request, claim), "awaiting_result")
+            self.assertEqual(compose.call_args.kwargs["note"], "state=controller_failed")
+        diagnostic = worker.STATE / "diagnostics" / f"{self.args.request_id}.json"
+        local = json.loads(diagnostic.read_bytes())
+        self.assertEqual(local["exit_code"], 1)
+        self.assertEqual(local["action"], "status")
+        self.assertEqual(local["local_stderr"], "private scan path")
+        self.assertEqual(local["stdout_bytes"], len(b"private textbook content"))
+        self.assertNotIn("private textbook content", diagnostic.read_text(encoding="utf-8"))
+        posted = worker.dispatch(self.db, self.args.request_id, "result")
+        self.assertEqual(posted, body)
+        self.assertNotIn("private", posted)
 
     def test_only_metadata_can_leave_controller(self):
         self.assertFalse(worker.in_scope({**self.request, "issue_url": worker.ISSUE + "0"}))

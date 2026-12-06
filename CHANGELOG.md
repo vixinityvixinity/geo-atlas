@@ -1,5 +1,7 @@
 # Changelog
 
+- Made multi-page extraction repairs list every required page before the shared protocol and keep audit repair context in its own page section. Record controller subprocess failures locally while keeping the GitHub status coarse. TGEO-932 remains quarantined.
+
 - Prepared an opt-in unattended extraction worker and an unregistered Windows Task Scheduler definition. The worker reuses the durable request journal and can report through a dedicated scratch-only GitHub App after approval. Added synthetic lifecycle and transport tests. Restored the exact historical Content Integration pointer in the test fixture, leaving the live audit pointer and the handoff pins intact.
 
 - Added a bounded GitHub inbox worker for the six-page extraction controller (2026-12-06). It reuses TGEO-MSG, keeps a private SQLite request journal and outbox, and exposes only correlated status metadata to the existing Ingestion Receiver. The synthetic loop ran the controller's read-only status check and returned a verified result through GitHub. See 08_Tools/extraction/COORDINATION.md for the local execution and connector boundaries.

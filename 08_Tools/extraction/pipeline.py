@@ -768,28 +768,39 @@ def build(out, registry_path=reg.PATH):
 
 def retry_packet(out, batch_id):
     problems = [p for p in extract.load(out / "build-problems.json") if p["batch"] == batch_id]
+    by_page = defaultdict(list)
+    for problem in problems:
+        by_page[problem["page"]].append(problem)
     packet = (out / "packets" / f"{batch_id}.txt").read_text(encoding="utf-8").split("\n")
     header = []
     for line in packet:
         if line.startswith("=== PAGE "):
             break
         header.append(line)
-    parts = header + ["", "=== TARGETED RETRY",
-                      "Return ONLY corrected records, inside P|page|kind|printed ... E|page blocks. A corrected record keeps its n.",
-                      "To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.",
-                      "A relation rejected only because its evidence item was bad must be repeated once the item is fixed."]
+    pages = ", ".join(str(page) for page in by_page)
+    parts = ["=== TARGETED RETRY",
+             f"Required page blocks ({len(by_page)}): {pages}",
+             "Return one complete P|page|kind|printed ... E|page block for every required page and no other pages.",
+             "Address every BAD record under each page heading, including item, relation and audit repairs.",
+             "Only emit corrected or explicitly dropped records. A corrected record keeps its n.",
+             "Use a known concept ID or a new:key with a matching N record. For index-only items, use -.",
+             "To delete a bad item answer I|n|drop|-|-|-|-|- ; for a bad relation repeat the R line with last field drop.",
+             "A relation rejected only because its evidence item was bad must be repeated once the item is fixed.",
+             "", "Shared record syntax and vocabulary. The targeted scope above overrides the initial extraction scope.",
+             *header]
     reader = (out / "reader" / f"{batch_id}.txt").read_text(encoding="utf-8-sig")
     declared = [line for line in reader.splitlines() if line.startswith("N|")]
     ranges = page_ranges("\n".join(packet))
-    for page_id in dict.fromkeys(p["page"] for p in problems if (p["record"] or "").startswith("A|")):
-        first, last = ranges[page_id]
-        numbers = [int(r[1]) for r in parse(reader)[0][page_id]["records"] if r[0] == "I"]
-        parts += [f"Page {page_id} for the audit record; new items start at n={max(numbers, default=0) + 1}. Cite these line numbers:",
-                  *(f"{n}: {packet[n - 1]}" for n in range(first, last + 1))]
+    original, _ = parse(reader)
     parts += ["Concepts you already declared (reuse as new:key):", *declared]
-    for page in dict.fromkeys(p["page"] for p in problems):
-        parts.append(f"## {page}")
-        for problem in (p for p in problems if p["page"] == page):
+    for page_id, page_problems in by_page.items():
+        parts.append(f"## {page_id}")
+        if any((p["record"] or "").startswith("A|") for p in page_problems):
+            first, last = ranges[page_id]
+            numbers = [int(r[1]) for r in original[page_id]["records"] if r[0] == "I"]
+            parts += [f"For missing audit items, new items start at n={max(numbers, default=0) + 1}. Cite these line numbers:",
+                      *(f"{n}: {packet[n - 1]}" for n in range(first, last + 1))]
+        for problem in page_problems:
             parts.append(f"BAD {problem.get('text', problem['record'])}")
             parts.append(f"WHY {'; '.join(problem['errors'])}")
             fields = problem.get("text", "").split("|")
@@ -799,6 +810,7 @@ def retry_packet(out, batch_id):
                         parts.append(f"{n}: {packet[n - 1]}")
                 except ValueError:
                     pass
+    parts.extend(["", f"Before returning, check that the complete page blocks cover exactly: {pages}."])
     extract.write(out / "packets" / f"{batch_id}.retry-input.txt", "\n".join(parts) + "\n")
     if problems:
         next_round(out, batch_id, "retry")

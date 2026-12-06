@@ -104,10 +104,33 @@ def posted(comments, body, after, publisher=APP):
                  and item.get("created_at") and item["created_at"] == item.get("updated_at")), None)
 
 
+def controller_command(args, action, batch, *options, timeout=None):
+    started = time.monotonic()
+    try:
+        return command(Path(controller.__file__), action, batch, *options, timeout=timeout)
+    except (OSError, subprocess.SubprocessError) as error:
+        stderr = getattr(error, "stderr", None) or b""
+        stdout = getattr(error, "stdout", None) or b""
+        diagnostic = {
+            "request_id": args.request_id, "batch": batch, "action": action,
+            "error_type": type(error).__name__, "exit_code": getattr(error, "returncode", None),
+            "elapsed_ms": round((time.monotonic() - started) * 1000),
+            "os_error": getattr(error, "winerror", None) or getattr(error, "errno", None),
+            "stdout_bytes": len(stdout), "stderr_bytes": len(stderr),
+            "local_stderr": stderr[-4096:].decode("utf-8", errors="replace"),
+        }
+        path = STATE / "diagnostics" / f"{args.request_id}.json"
+        try:
+            controller.atomic(path, diagnostic)
+        except OSError:
+            # Diagnostics are local only. A disk error must not suppress BLOCKED.
+            print("Could not save the local controller diagnostic.", file=sys.stderr)
+        raise
+
+
 def execute(args):
-    script = Path(controller.__file__)
     if args.batch is None:
-        report = json.loads(command(script, "status", "batch-0001", timeout=30))
+        report = json.loads(controller_command(args, "status", "batch-0001", timeout=30))
         if report["complete"] and len(report["pages_complete"]) == 6:
             return "PONG", "synthetic controller status passed"
         return "BLOCKED", "state=synthetic_check_failed"
@@ -119,8 +142,8 @@ def execute(args):
         return "BLOCKED", "state=batch_not_fresh"
     if hashlib.sha256((out / "plan.json").read_bytes()).hexdigest() != args.approved_plan:
         return "BLOCKED", "state=batch_not_fresh"
-    command(script, "run", args.batch, "--confirm-usage-credits-off")
-    report = json.loads(command(script, "status", args.batch, timeout=30))
+    controller_command(args, "run", args.batch, "--confirm-usage-credits-off")
+    report = json.loads(controller_command(args, "status", args.batch, timeout=30))
     tokens = report["tokens"]
     if (report["complete"] and report["stage"] == "pending_editorial_review"
             and len(report["pages_complete"]) == 6 and type(tokens) is int and tokens >= 0
