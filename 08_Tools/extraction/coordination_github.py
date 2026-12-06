@@ -4,11 +4,13 @@ import ctypes
 from ctypes import wintypes
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 import re
+import ssl
 import time
 from urllib.error import HTTPError
-from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
+from urllib.request import HTTPSHandler, HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 import coordination as worker
 
@@ -49,6 +51,16 @@ class TransportError(RuntimeError):
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
+
+
+def github_opener():
+    handlers = [ProxyHandler({}), NoRedirect()]
+    if os.name == "nt":
+        # Let Windows build the chain using the same trust policy as Schannel.
+        import truststore
+
+        handlers.append(HTTPSHandler(context=truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)))
+    return build_opener(*handlers)
 
 
 def load_installation(state):
@@ -103,7 +115,7 @@ class AppTransport:
         self.key_path = key_path
         self.token = ""
         self.expires = 0
-        self.opener = build_opener(ProxyHandler({}), NoRedirect())
+        self.opener = github_opener()
 
     def request(self, path, token, *, body=None):
         request = Request(API + path, data=json.dumps(body).encode() if body is not None else None,
