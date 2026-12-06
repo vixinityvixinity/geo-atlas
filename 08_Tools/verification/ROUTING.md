@@ -1,6 +1,6 @@
 # Role-addressed agent messages (proposal for #7)
 
-Status: design plus offline router and tests. Not wired to any watcher or trigger. The issue workflow in `00_Master/COORDINATION.md` and the VERIFY-WORKFLOW inbox (PR #6) are unchanged.
+The offline router is the shared format and identity reference. The existing hosted Ingestion test and the bounded [extraction coordination worker](../extraction/COORDINATION.md) use the scratch inbox. The issue workflow and VERIFY-WORKFLOW rules remain separate.
 
 ## Role directory
 
@@ -11,11 +11,12 @@ Data: `tgeo_tools/roles.json`. Each role has its destination, its execution envi
 | controller | ChatGPT main conversation | existing conversation | manual | none for event or schedule wake |
 | claude (audit + engineering) | geo-atlas issues for Claude | scheduled worker | next run (3 h) | Claude routine "geo-atlas GitHub inbox check" |
 | verification | geo-atlas-event-test PR #1 | existing conversation | event, seconds | TGEO-001..003; saved rules accept VERIFY-WORKFLOW only |
-| ingestion | inbox PR, test PINGs only | standalone automation run | event | TGEO-907 produced CLAIM and PONG |
+| ingestion | inbox PR, Claude test PINGs and extraction receipts | hosted automation, same task chat | event | TGEO-907 produced CLAIM and PONG, and TGEO-930 produced a hosted receipt |
+| extraction | inbox PR, locally authorized requests | local Python worker | outbound poll while armed | TGEO-930 reached reported after a read-only controller status check |
 | content-integration | unassigned | unverified | unknown | called "scheduled" on #3; schedule not evidenced |
 | legacy-audit-handoff | none | retired | none | ChatGPT audit automations paused (#4) |
 
-The Claude routine, verification watcher and standalone Ingestion task have evidenced wake mechanisms. Event wake for existing ChatGPT worker conversations remains unverified.
+The Claude routine, verification watcher and hosted Ingestion task have evidenced wake mechanisms. The TGEO-930 event reached the hosted Ingestion task chat without an authorized local Windows execution tool. The local extraction worker used outbound polling.
 
 ## Identity limit
 

@@ -15,3 +15,7 @@ The canonical production address is https://geography-concept-space.cladant8.cha
 - 03_Atlas_Core is the working Core package. From that directory, run python -X utf8 -m unittest test_core to read the Thai-language JSON correctly on Windows. 05_Renderer is the standalone renderer package. Treat their copies embedded in 04_Website as integration inputs and review changes before updating the integrated site.
 - 06_GeoLab contains the standalone lab and source archive. 07_Visual_Assets holds recovered previews.
 - 00_Master/Skills/apple-design holds the upstream project-local design skill. 09_Archives holds previous exports and packages.
+
+## Extraction coordination
+
+The six-page Python controller has an outbound GitHub inbox worker for authorized requests. It records claims and results locally and hands exact message bodies to the approved connector. The existing Ingestion Receiver can record the terminal metadata for editorial review. See [the extraction coordination runbook](08_Tools/extraction/COORDINATION.md) for the synthetic result and operating limits.

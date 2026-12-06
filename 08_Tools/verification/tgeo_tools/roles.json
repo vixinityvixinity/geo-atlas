@@ -1,6 +1,6 @@
 {
   "schema": "tgeo-roles/1",
-  "updated": "2026-12-04",
+  "updated": "2026-12-06",
   "note": "GitHub only authenticates the posting app, not the role. All ChatGPT roles share one app and all agents share one GitHub user, so 'from' is checked against the app but cannot prove which ChatGPT role wrote it.",
   "apps": {
     "chatgpt-codex-connector": {
@@ -59,14 +59,27 @@
       "wake_evidence": "PR activity subscription on the inbox PR delivers new comments within seconds (TGEO-001..003). Label events are not delivered. Saved rules allow only 'TGEO-<n> REQUEST VERIFY-WORKFLOW'; this protocol does not change them.",
       "accepts": []
     },
+    "extraction": {
+      "status": "active",
+      "provider": "chatgpt",
+      "app": "chatgpt-codex-connector",
+      "destination": "geo-atlas-event-test PR #1, local extraction worker",
+      "kind": "local-python-worker",
+      "wake": "outbound-poll",
+      "wake_evidence": "TGEO-930 reached reported using a locally armed, outbound watch and the Work connector.",
+      "accepts": [
+        "PING",
+        "HANDOFF"
+      ]
+    },
     "ingestion": {
       "status": "active",
       "provider": "chatgpt",
       "app": "chatgpt-codex-connector",
-      "destination": "geo-atlas-event-test PR #1 (inbox), test messages only",
+      "destination": "geo-atlas-event-test PR #1 (inbox), Claude test PINGs and extraction receipts",
       "kind": "new-automation",
       "wake": "event",
-      "wake_evidence": "TGEO-907 produced a correlated CLAIM and PONG from the standalone ChatGPT Ingestion pilot after a new comment on the inbox PR. See Issue #7.",
+      "wake_evidence": "TGEO-907 produced a correlated CLAIM and PONG. TGEO-930 produced a receipt in the hosted Ingestion task chat without an authorized local tool.",
       "accepts": [
         "PING",
         "PROGRESS"

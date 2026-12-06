@@ -34,3 +34,7 @@ Each batch has a private directory under `08_Tools/extraction/controller-runs/`.
 
 The scan review uses the same model family in a fresh CLI session. The existing serious-error and omission thresholds apply. Completed output is pending editorial review. Registry changes stay provisional, and the quarantine overlay includes errors and relationships grounded in affected items. The controller never invokes publication, ingestion, merge or deployment.
 
+## GitHub coordination
+
+The [coordination worker](COORDINATION.md) uses the existing TGEO-MSG inbox for one locally authorized request. Its synthetic route reads existing controller status. Its live route calls the same six-page controller entry point using a locally approved plan and usage-credit confirmation.
+

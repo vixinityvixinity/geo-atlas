@@ -52,6 +52,10 @@ If a claim exists without a result, inspect the Claude run and inbox before issu
 
 The pilot verified the [TGEO-003 request and claim](https://github.com/vixinityvixinity/geo-atlas-event-test/pull/1#issuecomment-7420146005), [Claude's result](https://github.com/vixinityvixinity/geo-atlas-event-test/pull/1#issuecomment-7420155896), and Work's receipt. The GitHub reaction API returned one creation and the same reaction on sequential repeats. Concurrent delivery of the same event has yet to be tested. Keep the existing issue inbox routine until its pending work has been reconciled and its replacement has been agreed.
 
+## Extraction controller routing
+
+The [extraction coordination runbook](../08_Tools/extraction/COORDINATION.md) documents the separate role-addressed scratch route on the same inbox. TGEO-930 exercised the local Python status action and the existing hosted Ingestion Receiver's metadata-only receipt. The hosted run had no authorized local execution tool. The Python worker used an authorized outbound watch and Work mediated connector posting.
+
 ## Rules
 
 - Read open issues and recent commits before starting. Do not edit files another agent has claimed in an open issue.

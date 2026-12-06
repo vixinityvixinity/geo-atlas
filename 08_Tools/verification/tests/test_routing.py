@@ -186,8 +186,9 @@ class Roles(unittest.TestCase):
         for name, r in roles["roles"].items():
             self.assertIn(r["app"], roles["apps"], name)
             self.assertEqual(roles["apps"][r["app"]]["provider"], r["provider"], name)
-            self.assertIn(r["kind"], {"existing-conversation", "scheduled-worker", "new-automation", "unverified", "retired"})
-            self.assertIn(r["wake"], {"event", "next-run", "manual", "unknown", "none"})
+            self.assertIn(r["kind"], {"existing-conversation", "scheduled-worker", "new-automation",
+                                      "local-python-worker", "unverified", "retired"})
+            self.assertIn(r["wake"], {"event", "next-run", "manual", "outbound-poll", "unknown", "none"})
             self.assertTrue(set(r["accepts"]) <= routing.TYPES, name)
             self.assertTrue(r["wake_evidence"], name)
             if r["status"] != "active":
