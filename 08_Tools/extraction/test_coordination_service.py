@@ -134,7 +134,7 @@ class Transport(unittest.TestCase):
         self.app = AppTransport({"app_id": 543210, "installation_id": 21, "repository_id": 30}, Path("fixture"))
 
     def test_token_requests_are_repo_and_permission_scoped(self):
-        response = {"permissions": {"issues": "write", "metadata": "read"}, "token": "synthetic",
+        response = {"permissions": {"pull_requests": "write", "metadata": "read"}, "token": "synthetic",
                     "expires_at": "2099-01-01T00:00:00Z"}
         rows = {"total_count": 1, "repositories": [{"id": 30, "full_name": worker.REPO}]}
         replies = [{"slug": SLUG, "id": 543210}, response, rows]
@@ -144,7 +144,7 @@ class Transport(unittest.TestCase):
             self.assertEqual(self.app.authorized(), "synthetic")
             self.assertEqual(self.app.authorized(), "synthetic")
             self.assertEqual(api.call_args_list[1].kwargs["body"],
-                             {"repository_ids": [30], "permissions": {"issues": "write"}})
+                             {"repository_ids": [30], "permissions": {"pull_requests": "write"}})
         self.app.token = ""
         response["permissions"]["contents"] = "write"
         with patch("coordination_github.unprotect", return_value=b"fixture"), \

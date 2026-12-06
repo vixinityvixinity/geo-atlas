@@ -58,6 +58,8 @@ The ID namespace `TGEO-nnn` is shared with the VERIFY-WORKFLOW inbox, so an ID i
 
 The [accepted TGEO-907](https://github.com/vixinityvixinity/geo-atlas-event-test/pull/1#issuecomment-7434617805) stored two LF characters before the generated delimiter. [TGEO-908](https://github.com/vixinityvixinity/geo-atlas-event-test/pull/1#issuecomment-7438844232) stored three LF characters before its visible footer, outside the receiver's saved format. Formatting output and passing it through unchanged removes sender-added separators and blank lines. Receiver authentication uses GitHub app metadata.
 
+The scheduled extraction route has an approved publisher specific to scratch PR #1. The local worker gives exact formatter output to the private `tgeo-atlas-extraction-worker` App (ID `6082761`) for its CLAIM and terminal reports only. The original request must still be from `chatgpt-codex-connector` (ID `1144995`). The receiver enforces the two identities separately and keeps the earlier TGEO-930 identity rule for that historical request only. [Scheduled worker and live evidence](../extraction/COORDINATION.md#scheduled-synthetic-trial)
+
 ## Decision (`tgeo.py route`, `routing.decide`)
 
 In order; every outcome except `handle` and `receipt` means no write and no further reasoning:

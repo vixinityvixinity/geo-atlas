@@ -17,6 +17,7 @@ import coordination as worker
 SLUG = "tgeo-atlas-extraction-worker"
 COMMENT_PATH = f"/repos/{worker.REPO}/issues/1/comments"
 API = "https://api.github.com"
+COMMENT_PERMISSION = {"pull_requests": "write"}
 NOTES = {
     "PONG": r"synthetic controller status passed",
     "DONE": r"batch=batch-[0-9]{4} state=pending_editorial_review pages=6 tokens=[0-9]+",
@@ -140,11 +141,11 @@ class AppTransport:
             raise TransportError("GitHub App identity mismatch")
         response = self.request(
             f"/app/installations/{self.settings['installation_id']}/access_tokens", assertion,
-            body={"repository_ids": [self.settings["repository_id"]], "permissions": {"issues": "write"}},
+            body={"repository_ids": [self.settings["repository_id"]], "permissions": COMMENT_PERMISSION},
         )
         token = response["token"]
         permissions = response["permissions"]
-        if permissions != {"issues": "write", "metadata": "read"}:
+        if permissions != {**COMMENT_PERMISSION, "metadata": "read"}:
             raise TransportError("Unexpected GitHub installation permissions")
         access = self.request("/installation/repositories?per_page=2", token)
         if (access.get("total_count") != 1 or
