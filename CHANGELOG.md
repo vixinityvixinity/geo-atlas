@@ -1,5 +1,7 @@
 # Changelog
 
+- Added durable extraction usage accounting and optional, backward-compatible DONE and BLOCKED telemetry. Reconciled the TGEO-932 checkpoints offline and documented a recovery path that preserves the observed 86,203 tokens and two launch slots already used. The active receiver and local publisher settings remain unchanged.
+
 - Made multi-page extraction repairs list every required page before the shared protocol and keep audit repair context in its own page section. Record controller subprocess failures locally while keeping the GitHub status coarse. TGEO-932 remains quarantined.
 
 - Prepared an opt-in unattended extraction worker and an unregistered Windows Task Scheduler definition. The worker reuses the durable request journal and can report through a dedicated scratch-only GitHub App after approval. Added synthetic lifecycle and transport tests. Restored the exact historical Content Integration pointer in the test fixture, leaving the live audit pointer and the handoff pins intact.

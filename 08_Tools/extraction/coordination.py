@@ -165,7 +165,27 @@ def open_state():
     return db
 
 
-def advance(db, args, comments, expected, publisher=APP, *, may_start=True):
+def terminal_usage(args, kind, note):
+    try:
+        out = controller.RUNS / args.batch
+        if not (out / "plan.json").is_file():
+            raise FileNotFoundError
+        report = controller.status(out)
+        attempts, unknown = report["attempts"], report["unknown_usage_attempts"]
+        tokens = report["tokens"]
+        limit = report["limits"]["tokens"]
+    except (OSError, ValueError, KeyError, TypeError):
+        # Zero observed evidence is not a confirmed zero if local accounting cannot be read.
+        attempts, unknown, tokens, limit = "unknown", "unknown", 0, "unknown"
+    if kind == "DONE":
+        if unknown != 0 or note.rsplit(" ", 1)[-1] != f"tokens={tokens}":
+            kind, note = "BLOCKED", "state=batch_not_complete"
+    if kind == "BLOCKED":
+        note += f" tokens={tokens}"
+    return kind, f"{note} attempts={attempts} unknown_usage={unknown} token_limit={limit}"
+
+
+def advance(db, args, comments, expected, publisher=APP, *, may_start=True, usage_v1=False):
     policy = json.dumps([expected, args.after, args.batch] +
                         ([args.approved_plan] if args.batch is not None else []) +
                         ([publisher, args.expires] if publisher != APP else []))
@@ -217,6 +237,18 @@ def advance(db, args, comments, expected, publisher=APP, *, may_start=True):
         db.commit()
         return phase
     if phase == "running":
+        if args.batch is not None and usage_v1:
+            if note == "state=execution_interrupted":
+                # The controller may outlive a terminated polling worker. Wait for its
+                # journal to stop changing before freezing an interrupted usage report.
+                try:
+                    with controller.exclusive(controller.RUNS):
+                        kind, note = terminal_usage(args, kind, note)
+                except controller.StopRun:
+                    db.commit()
+                    return phase
+            else:
+                kind, note = terminal_usage(args, kind, note)
         result = compose(args.request_id, kind, "extraction", "controller",
                          parent=INBOX + str(row["request_comment"]), note=note)
         db.execute("UPDATE requests SET phase='awaiting_result', result=? WHERE id=?",

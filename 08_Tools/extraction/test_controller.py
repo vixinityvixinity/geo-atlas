@@ -11,6 +11,7 @@ import controller
 import extract
 import pipeline
 import registry
+import telemetry
 from test_pipeline import CORE, fake_transcript
 
 
@@ -24,12 +25,31 @@ def stream(text, images=(), *, warning=False, read_error=False, model="claude-so
         {"type": "rate_limit_event", "rate_limit_info": {"status": "allowed_warning" if warning else "allowed"}},
         {"type": "result", "subtype": "success", "is_error": False,
          "usage": {"input_tokens": 1, "cache_creation_input_tokens": 2, "cache_read_input_tokens": 3,
-                   "output_tokens": 4}, "result": text, "permission_denials": []},
+                   "output_tokens": 4}, "duration_ms": 500, "duration_api_ms": 400,
+         "result": text, "permission_denials": []},
     ]
     return "\n".join(json.dumps(event) for event in events)
 
 
 class Transport(unittest.TestCase):
+    def test_partial_usage_deduplicates_turns_and_never_counts_a_final_twice(self):
+        def turn(id, **counts):
+            return {"type": "assistant", "message": {"id": id, "usage": counts}}
+
+        turns = [turn("one", input_tokens=4, output_tokens=1), turn("one", input_tokens=4, output_tokens=6),
+                 turn("two", cache_read_input_tokens=30, output_tokens=2)]
+        final = {"type": "result", "usage": dict(zip(telemetry.FIELDS, (4, 11, 31, 8)))}
+        self.assertEqual(telemetry.observe(turns + [final])["usage"], final["usage"])
+        self.assertTrue(telemetry.observe(turns + [final])["usage_known"])
+        for events in (turns, turns + [final, final]):
+            observed = telemetry.observe(events)
+            self.assertFalse(observed["usage_known"])
+            self.assertEqual(list(observed["usage"].values()), [4, 0, 30, 8])
+        final["usage"]["output_tokens"] = True
+        partial = telemetry.observe(turns + [final])
+        self.assertFalse(partial["usage_known"])
+        self.assertEqual(list(partial["usage"].values()), [4, 11, 31, 8])
+
     def test_rejects_alternate_billing_configuration(self):
         claude_cli.validate_auth({"loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty",
                                   "subscriptionType": "pro"})
@@ -119,6 +139,11 @@ class SixPageBatch(unittest.TestCase):
         self.assertTrue(result["pass"])
         self.assertEqual(result["inventory"]["items"], 6)
         self.assertEqual(result["usage"]["tokens"], 30)
+        accounted = controller.status(self.out)
+        self.assertEqual(accounted["usage"], dict(zip(telemetry.FIELDS, (3, 6, 9, 12))))
+        self.assertEqual(accounted["tokens_per_completed_page"], 5)
+        self.assertEqual(accounted["request_count"], 3)
+        self.assertEqual((accounted["duration_ms"], accounted["api_duration_ms"]), (1500, 1200))
         self.assertEqual([len(call) for call in cli.calls], [6, 3, 6])
         self.assertTrue(result["gate"]["checks"]["idempotent_rebuild"]["pass"])
         overlay = extract.load(self.out / "quarantine" / "overlay.json")
@@ -158,6 +183,12 @@ class SixPageBatch(unittest.TestCase):
         with self.assertRaisesRegex(claude_cli.StopRun, "interrupted"):
             self.run_with(cli)
         self.assertEqual(len(controller.status(self.out)["pages_complete"]), 3)
+        interrupted = controller.attempts(self.out)[1] / "stdout.jsonl"
+        turn = {"type": "assistant", "message": {"id": "received", "usage": {"input_tokens": 7}}}
+        interrupted.write_text(json.dumps(turn) + "\n" + json.dumps(turn) + "\n{", encoding="utf-8")
+        partial = controller.status(self.out)
+        self.assertEqual((partial["tokens"], partial["usage_state"]), (17, "partial"))
+        self.assertEqual(partial["tokens_per_completed_page"], 17 / 3)
         recovering = FakeCLI(["".join(self.records[3:]), self.review])
         with self.assertRaisesRegex(claude_cli.StopRun, "unknown usage"):
             self.run_with(recovering)
@@ -165,6 +196,44 @@ class SixPageBatch(unittest.TestCase):
         self.assertTrue(self.run_with(recovering, resume=True)["pass"])
         self.assertEqual([len(call) for call in recovering.calls], [3, 6])
         self.assertEqual(controller.status(self.out)["unknown_usage_attempts"], 1)
+        self.assertEqual(controller.status(self.out)["tokens"], 37)
+
+    def test_failed_auth_and_failed_process_creation_are_confirmed_zero(self):
+        cli = FakeCLI([claude_cli.LaunchNotStarted("test")])
+        with patch.object(cli, "auth", side_effect=claude_cli.StopRun("auth rejected")):
+            with self.assertRaisesRegex(claude_cli.StopRun, "auth rejected"):
+                self.run_with(cli)
+        before = controller.status(self.out)
+        self.assertEqual((before["tokens"], before["attempts"], before["usage_state"]), (0, 0, "confirmed"))
+        with self.assertRaisesRegex(claude_cli.StopRun, "could not start"):
+            self.run_with(cli)
+        failed = controller.status(self.out)
+        self.assertEqual((failed["tokens"], failed["attempts"], failed["usage_state"]), (0, 1, "confirmed"))
+        self.assertEqual(failed["confirmed_launches"], 0)
+        self.assertIsNone(failed["tokens_per_completed_page"])
+
+    def test_incomplete_repair_retains_usage_and_original_checkpoint(self):
+        wrong = [row.replace(f"|{self.lines[page]}|", "|0|") for page, row in
+                 zip(self.pages[:2], self.records[:2])]
+        cli = FakeCLI(["".join(wrong + self.records[2:]), self.records[1]])
+        with self.assertRaisesRegex(claude_cli.StopRun, "exactly its requested pages"):
+            self.run_with(cli)
+        saved = controller.status(self.out)
+        self.assertEqual((saved["tokens"], saved["confirmed_launches"], saved["unknown_usage_attempts"]), (20, 2, 0))
+        self.assertEqual(saved["pages_complete"], self.pages)
+        self.assertEqual(saved["limits"]["repairs"], "approaching")
+        self.assertFalse(saved["complete"])
+
+    def test_interrupted_repairs_still_reserve_the_repair_limit(self):
+        cli = FakeCLI([subprocess.TimeoutExpired("claude", 1), subprocess.TimeoutExpired("claude", 1)])
+        runner = controller.Runner(self.out, self.plan, cli, True, False)
+        with patch.object(controller, "packet_prompt", return_value=("prefix\n\nrequest", set())):
+            for _ in range(2):
+                with self.assertRaisesRegex(claude_cli.StopRun, "interrupted"):
+                    runner.call("retry", self.pages[:1])
+            with self.assertRaisesRegex(claude_cli.StopRun, "repair limit"):
+                runner.call("retry", self.pages[:1])
+        self.assertEqual(len(cli.calls), 2)
 
     def test_billing_stop_and_observed_token_cap_stop_before_next_call(self):
         cli = FakeCLI(["".join(self.records), self.review])

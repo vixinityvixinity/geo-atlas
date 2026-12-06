@@ -8,6 +8,7 @@ import re
 import subprocess
 import signal
 import sys
+import time
 
 import claude_cli
 from claude_cli import StopRun
@@ -15,6 +16,7 @@ import extract
 import pipeline
 import registry as reg
 import rollout
+import telemetry
 import transcript
 
 HERE = Path(__file__).resolve().parent
@@ -22,6 +24,7 @@ RUNS = HERE / "controller-runs"
 VERSION = 1
 BATCH = "cli-six"
 MAX_CALLS = 6
+MAX_REPAIRS = 2
 TOKEN_LIMIT = 250_000
 TIMEOUT = 480
 
@@ -51,7 +54,7 @@ def source_fingerprint():
     return pipeline.digest({"core": extract.core(), "audit": extract.audit_index(),
                             "code": {name: extract.sha((HERE / name).read_bytes()) for name in
                                      ("controller.py", "claude_cli.py", "extract.py", "pipeline.py",
-                                      "registry.py", "rollout.py", "transcript.py")},
+                                      "registry.py", "rollout.py", "telemetry.py", "transcript.py")},
                             "quarantine": {path.name: extract.sha(path.read_bytes()) for path in
                                            (HERE / "quarantine" / "concern-triage.json",
                                             HERE / "pilot2" / "verification-queue.json",
@@ -178,17 +181,62 @@ def receipt(folder):
     return rollout.read_optional(folder / "receipt.json", {})
 
 
+def attempt_usage(folder, row):
+    request = extract.load(folder / "request.json")
+    execution = rollout.read_optional(folder / "execution.json", {})
+    end = rollout.read_optional(folder / "exit.json", {})
+    stream = folder / "stdout.jsonl"
+    if stream.is_file():
+        accounting = telemetry.observe(telemetry.events(stream))
+    else:
+        usage = telemetry.usage_fields(row.get("usage"))
+        accounting = {"usage": usage, "usage_known": row.get("usage_known") is True
+                      and len(usage) == len(telemetry.FIELDS), "model_activity": bool(usage),
+                      "rate_limits": row.get("rate_limits", []),
+                      **{key: row[key] for key in ("duration_ms", "duration_api_ms")
+                         if telemetry.nonnegative(row.get(key))}}
+    known = accounting["usage_known"] or (execution.get("model_started") is False
+                                         and not accounting["model_activity"])
+    duration = accounting.get("duration_ms", end.get("elapsed_ms", execution.get("elapsed_ms")))
+    return {"attempt": int(folder.name), "stage": request["stage"],
+            "usage": {field: accounting["usage"].get(field, 0) for field in telemetry.FIELDS},
+            "usage_known": known, "duration_ms": duration, "api_duration_ms": accounting.get("duration_api_ms"),
+            "rate_limits": accounting["rate_limits"],
+            "model_started": (True if end or accounting["model_activity"]
+                              else execution.get("model_started"))}
+
+
 def status(out):
     paths = attempts(out)
     rows = [receipt(folder) for folder in paths]
-    usage = {field: sum(row.get("usage", {}).get(field, 0) for row in rows) for field in claude_cli.USAGE_FIELDS}
+    accounting = [attempt_usage(folder, row) for folder, row in zip(paths, rows)]
+    usage = {field: sum(row["usage"][field] for row in accounting) for field in telemetry.FIELDS}
+    tokens = sum(usage.values())
+    repairs = sum(row["stage"] == "retry" for row in accounting)
+    plan = rollout.read_optional(out / "plan.json", {})
+    cap = plan.get("token_limit", TOKEN_LIMIT)
+    unknown = sum(not row["usage_known"] for row in accounting)
     completed = {p for row in rows if row.get("stage") == "extract" and not row.get("problem")
                  for p in row.get("pages_complete", [])}
-    return {"attempts": len(paths), "usage": usage, "tokens": sum(usage.values()),
-            "unknown_usage_attempts": sum(not row.get("usage") or not row.get("usage_known", True) for row in rows),
+    unknown_duration = sum(row["duration_ms"] is None for row in accounting)
+    return {"attempts": len(paths), "request_count": len(paths), "usage": usage, "tokens": tokens,
+            "unknown_usage_attempts": unknown, "usage_state": ("partial" if tokens else "unknown") if unknown else "confirmed",
+            "confirmed_launches": sum(row["model_started"] is True for row in accounting),
+            "unknown_launch_attempts": sum(row["model_started"] is None for row in accounting),
+            "duration_ms": sum(row["duration_ms"] or 0 for row in accounting),
+            "api_duration_ms": sum(row["api_duration_ms"] or 0 for row in accounting),
+            "unknown_duration_attempts": unknown_duration,
+            "unknown_api_duration_attempts": sum(row["api_duration_ms"] is None and row["model_started"] is not False
+                                                 for row in accounting),
+            "tokens_per_completed_page": tokens / len(completed) if completed else None,
+            "attempt_usage": accounting,
+            "limits": {"tokens": telemetry.threshold(tokens, cap), "token_ceiling": cap,
+                       "launches": telemetry.threshold(len(paths), MAX_CALLS, MAX_CALLS - 1), "launch_max": MAX_CALLS,
+                       "repairs": telemetry.threshold(repairs, MAX_REPAIRS, MAX_REPAIRS - 1), "repair_max": MAX_REPAIRS,
+                       "repairs_reserved": repairs},
             "pages_complete": sorted(completed), "complete": (out / "complete.json").exists(),
             "stage": rollout.read_optional(out / "complete.json", {}).get("state", "pending"),
-            "rate_limits": [event for row in rows for event in row.get("rate_limits", [])]}
+            "rate_limits": [event for row in accounting for event in row["rate_limits"]]}
 
 
 class Runner:
@@ -203,10 +251,12 @@ class Runner:
         request = extract.load(folder / "request.json")
         ended = folder / "exit.json"
         if not ended.exists():
+            if rollout.read_optional(folder / "execution.json", {}).get("model_started") is False:
+                return {"stage": request["stage"], "problem": "Claude model subprocess could not start"}
             if not self.resume_uncertain or not self.credits_off:
                 raise StopRun("An interrupted request has unknown usage. Inspect the attempt before explicitly resuming it")
             self.resume_uncertain = False
-            if any(claude_cli.limit_problem(event) for event in interrupted_events(folder / "stdout.jsonl")):
+            if any(claude_cli.limit_problem(event) for event in telemetry.events(folder / "stdout.jsonl")):
                 raise StopRun("Interrupted request reported a plan limit or use of credits")
             row = {"stage": request["stage"], "interrupted": True}
         else:
@@ -235,6 +285,8 @@ class Runner:
             raise StopRun("STOP file present")
         if current["attempts"] >= MAX_CALLS or current["tokens"] >= self.plan["token_limit"]:
             raise StopRun("Batch call or observed token limit reached")
+        if stage == "retry" and current["limits"]["repairs_reserved"] >= MAX_REPAIRS:
+            self.quarantine("build", "Batch repair limit reached", None)
         if not self.credits_off:
             raise StopRun("Verify usage credits are off in Claude Settings > Usage before authorizing calls")
         self.cli.auth(extract.ROOT, out)
@@ -244,12 +296,18 @@ class Runner:
         folder = out / "attempts" / f"{current['attempts'] + 1:02d}"
         atomic(folder / "request.json", {"stage": stage, "pages": pages, "images": [str(p) for p in sorted(images)],
                                          "prompt_sha256": extract.sha(prompt.encode("utf-8"))})
+        started = time.monotonic()
         try:
             code = self.cli.run(out, prompt, folder / "stdout.jsonl", folder / "stderr.txt",
                                 TIMEOUT, 2 * len(images) + 2)
+        except claude_cli.LaunchNotStarted:
+            atomic(folder / "execution.json", {"model_started": False, "elapsed_ms": round(
+                (time.monotonic() - started) * 1000)})
+            return self.settle(folder)
         except (subprocess.TimeoutExpired, KeyboardInterrupt, OSError, StopRun):
+            atomic(folder / "execution.json", {"elapsed_ms": round((time.monotonic() - started) * 1000)})
             raise StopRun("Claude request interrupted; usage and log preserved for inspection") from None
-        atomic(folder / "exit.json", {"code": code})
+        atomic(folder / "exit.json", {"code": code, "elapsed_ms": round((time.monotonic() - started) * 1000)})
         return self.settle(folder)
 
     def execute(self):
@@ -278,7 +336,7 @@ class Runner:
         while built["problems"]:
             problems = extract.load(out / "build-problems.json")
             retry_pages = sorted({row["page"] for row in problems if row["page"]})
-            if len(retries) >= 2 or not retry_pages or any(row["page"] not in wanted for row in problems):
+            if not retry_pages or any(row["page"] not in wanted for row in problems):
                 self.quarantine("build", "Unresolved extraction validation problems", problems)
             pipeline.retry_packet(out, BATCH)
             row = self.call("retry", retry_pages)
@@ -329,17 +387,6 @@ class Runner:
     def quarantine(self, category, reason, details):
         atomic(self.out / "quarantine" / "blocked.json", {"category": category, "reason": reason, "details": details})
         raise StopRun(reason)
-
-
-def interrupted_events(path):
-    if path.exists():
-        for line in path.read_bytes().splitlines():
-            try:
-                event = json.loads(line)
-            except ValueError:
-                continue
-            if isinstance(event, dict):
-                yield event
 
 
 def main(argv=None):

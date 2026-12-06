@@ -10,7 +10,7 @@ from unittest.mock import Mock, patch
 
 import coordination as worker
 import coordination_service as service
-from coordination_github import AppTransport, SLUG, TransportError
+from coordination_github import AppTransport, SLUG, TransportError, approved_message
 from test_coordination import comment
 
 
@@ -50,6 +50,68 @@ class Service(unittest.TestCase):
 
     def tick(self, db, may_start=True):
         return service.step(db, self.approval, self.remote, self.remote.comments(), may_start=may_start)
+
+    def test_live_terminal_usage_survives_restart_and_duplicate_delivery(self):
+        self.approval.batch = "batch-0002"
+        self.approval.approved_plan = "a" * 64
+        self.approval.manifest_ref = "MANIFEST.json@" + "b" * 40
+        self.approval.manifest_sha256 = "c" * 64
+        expected = service.expected_request(self.approval)
+        self.remote = Scratch(comment(1001, expected))
+        self.remote.usage_v1 = True
+        runs = self.state / "runs"
+        worker.controller.atomic(runs / "batch-0002" / "plan.json", {"token_limit": 250_000})
+        self.enterContext(patch.object(worker.controller, "RUNS", runs))
+        with closing(worker.open_state()) as db:
+            self.tick(db)
+            with patch.object(worker, "execute", side_effect=KeyboardInterrupt):
+                with self.assertRaises(KeyboardInterrupt):
+                    self.tick(db)
+        folder = runs / "batch-0002" / "attempts" / "01"
+        worker.controller.atomic(folder / "request.json", {"stage": "extract"})
+        (folder / "stdout.jsonl").write_text(
+            '{"type":"assistant","message":{"id":"test","usage":{"input_tokens":7}}}\n', encoding="utf-8")
+        with closing(worker.open_state()) as db, patch.object(worker, "execute") as execute:
+            with patch.object(worker.controller, "exclusive", side_effect=worker.controller.StopRun):
+                self.assertEqual(self.tick(db), "running")
+                self.assertEqual(len(self.remote.sent), 1)
+            self.remote.drop_response = True
+            with self.assertRaises(TransportError):
+                self.tick(db)
+            execute.assert_not_called()
+        body = self.remote.sent[-1]
+        self.assertTrue(body.endswith("state=execution_interrupted tokens=7 attempts=1 unknown_usage=1 token_limit=below"))
+        self.assertTrue(approved_message(body))
+        self.assertFalse(approved_message(body.replace("unknown_usage=1", "unknown_usage=2")))
+        self.assertFalse(approved_message(body + " raw=C:/private"))
+        worker.controller.atomic(folder / "exit.json", {"code": 0})
+        with closing(worker.open_state()) as db:
+            self.assertEqual(self.tick(db), "reported")
+            self.assertEqual(db.execute("SELECT result FROM requests").fetchone()[0], body)
+        self.assertEqual(len(self.remote.sent), 2)
+
+    def test_done_and_blocked_usage_notes_and_legacy_are_allowed(self):
+        self.approval.batch = "batch-0002"
+        runs = self.state / "runs"
+        worker.controller.atomic(runs / "batch-0002" / "plan.json", {})
+        self.enterContext(patch.object(worker.controller, "RUNS", runs))
+        done = "batch=batch-0002 state=pending_editorial_review pages=6 tokens=15"
+        report = {"tokens": 15, "attempts": 1, "unknown_usage_attempts": 0, "limits": {"tokens": "below"}}
+        with patch.object(worker.controller, "status", return_value=report):
+            self.assertEqual(worker.terminal_usage(self.approval, "DONE", done),
+                             ("DONE", done + " attempts=1 unknown_usage=0 token_limit=below"))
+        for kind, note in [
+            ("DONE", done),
+            ("DONE", done + " attempts=1 unknown_usage=0 token_limit=below"),
+            ("BLOCKED", "state=controller_failed"),
+            worker.terminal_usage(self.approval, "BLOCKED", "state=controller_failed"),
+        ]:
+            body = worker.compose("TGEO-932", kind, "extraction", "controller", parent=worker.INBOX + "1001", note=note)
+            self.assertTrue(approved_message(body), body)
+        with patch.object(worker.controller, "status", side_effect=OSError("private path")):
+            self.assertEqual(worker.terminal_usage(self.approval, "BLOCKED", "state=controller_failed"),
+                             ("BLOCKED", "state=controller_failed tokens=0 attempts=unknown "
+                                         "unknown_usage=unknown token_limit=unknown"))
 
     def test_independent_worker_reconciles_claim_and_terminal_after_lost_responses(self):
         result = ("PONG", "synthetic controller status passed")

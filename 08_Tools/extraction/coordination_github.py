@@ -18,11 +18,17 @@ SLUG = "tgeo-atlas-extraction-worker"
 COMMENT_PATH = f"/repos/{worker.REPO}/issues/1/comments"
 API = "https://api.github.com"
 COMMENT_PERMISSION = {"pull_requests": "write"}
+LIMIT = r"(?:below|approaching|reached|exceeded)"
+COUNT = r"(?:0|[1-9][0-9]{0,15})"
+BLOCKED = (r"state=(?:synthetic_check_failed|batch_not_fresh|batch_not_complete|controller_failed"
+           r"|execution_interrupted|authorization_expired)")
 NOTES = {
     "PONG": r"synthetic controller status passed",
-    "DONE": r"batch=batch-[0-9]{4} state=pending_editorial_review pages=6 tokens=[0-9]+",
-    "BLOCKED": r"state=(synthetic_check_failed|batch_not_fresh|batch_not_complete|controller_failed"
-               r"|execution_interrupted|authorization_expired)",
+    "DONE": (rf"batch=batch-[0-9]{{4}} state=pending_editorial_review pages=6 tokens=[0-9]+"
+             rf"(?: attempts=[0-6] unknown_usage=0 token_limit={LIMIT})?"),
+    "BLOCKED": (rf"{BLOCKED}(?: tokens={COUNT} attempts=(?P<attempts>[0-6]) "
+                rf"unknown_usage=(?P<unknown>[0-6]) token_limit={LIMIT}"
+                r"| tokens=0 attempts=unknown unknown_usage=unknown token_limit=unknown)?"),
 }
 
 
@@ -40,6 +46,11 @@ def approved_message(body):
     else:
         valid = (kind in NOTES and fields.keys() == {"parent", "note"}
                  and re.fullmatch(NOTES[kind], fields["note"]))
+        if valid and kind == "BLOCKED":
+            if fields["note"].startswith("state=synthetic_check_failed "):
+                valid = False
+            elif valid["attempts"] is not None:
+                valid = int(valid["unknown"]) <= int(valid["attempts"])
     return bool(valid and body == worker.routing.compose(
         message["id"], kind, "extraction", "controller", **fields
     ))
@@ -67,7 +78,9 @@ def github_opener():
 def load_installation(state):
     settings = json.loads((state / "approved-publisher.json").read_bytes())
     keys = {"app_id", "installation_id", "repository_id", "approved_scratch_publisher"}
-    if (settings.keys() != keys or settings["approved_scratch_publisher"] is not True
+    version = settings.get("terminal_usage_version", 0)
+    if (set(settings) - {"terminal_usage_version"} != keys or settings["approved_scratch_publisher"] is not True
+            or ("terminal_usage_version" in settings and (type(version) is not int or version != 1))
             or any(type(settings[key]) is not int or settings[key] <= 0
                    for key in keys - {"approved_scratch_publisher"})
             or settings["app_id"] in (worker.APP[1], 1236702)):
@@ -113,6 +126,7 @@ class AppTransport:
     def __init__(self, settings, key_path):
         self.settings = settings
         self.identity = (SLUG, settings["app_id"])
+        self.usage_v1 = settings.get("terminal_usage_version") == 1
         self.key_path = key_path
         self.token = ""
         self.expires = 0

@@ -6,12 +6,18 @@ import re
 import shutil
 import subprocess
 import sys
-import time
 import tempfile
+import time
+
+import telemetry
 
 
 class StopRun(RuntimeError):
     pass
+
+
+class LaunchNotStarted(StopRun):
+    """The operating system did not start the Claude model subprocess."""
 
 
 # Refuse alternate routes instead of silently replacing account or permission settings.
@@ -20,7 +26,6 @@ ROUTING = re.compile(
     r"|CLAUDE_CODE_(?:USE_|OAUTH|SKIP_.*AUTH|API_|.*BASE_URL|.*GATEWAY)"
     r"|CLAUDE_CONFIG_DIR$|(?:HTTP|HTTPS|ALL)_PROXY$)", re.I
 )
-USAGE_FIELDS = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
 STOP_MESSAGE = re.compile(
     r"rate.limit|(?:session|weekly|usage) limit|limit reached|overage|pay.as.you.go|"
     r"(?:usage|extra) credits|extra usage|credit balance|billing|authentication|permission denied", re.I
@@ -108,7 +113,11 @@ class ClaudeCLI:
         with tempfile.TemporaryFile() as request, stdout.open("xb") as output, stderr.open("xb") as errors:
             request.write(prompt.encode("utf-8"))
             request.seek(0)
-            with subprocess.Popen(args, cwd=cwd, stdin=request, stdout=output, stderr=errors) as child:
+            try:
+                process = subprocess.Popen(args, cwd=cwd, stdin=request, stdout=output, stderr=errors)
+            except OSError:
+                raise LaunchNotStarted("Claude model subprocess could not start") from None
+            with process as child:
                 try:
                     deadline = time.monotonic() + timeout
                     with stdout.open("rb") as events:
@@ -171,15 +180,12 @@ def inspect_stream(stdout, returncode, images):
     events = [json.loads(line) for line in stdout.splitlines() if line.strip()]
     if not all(isinstance(event, dict) for event in events):
         raise StopRun("Malformed Claude stream event")
-    usage = dict.fromkeys(USAGE_FIELDS, 0)
-    limits, results, models, reads, read_ok = [], [], [], {}, set()
+    accounting = telemetry.observe(events)
+    results, models, reads, read_ok = [], [], {}, set()
     problem = None
     for event in events:
         kind = event.get("type")
         if kind == "rate_limit_event":
-            info = event.get("rate_limit_info") or {}
-            limits.append({k: info[k] for k in ("status", "rateLimitType", "resetsAt", "utilization",
-                                                "isUsingOverage", "overageStatus") if k in info})
             # overageStatus can indicate eligibility even when the request is in-plan.
             if limit_problem(event):
                 problem = "Claude reported a plan limit warning or consumption of usage credits"
@@ -204,18 +210,11 @@ def inspect_stream(stdout, returncode, images):
         if kind == "result":
             results.append(event)
     result = results[-1] if results else {}
-    raw_usage = result.get("usage") or {}
-    for field in USAGE_FIELDS:
-        value = raw_usage.get(field, 0)
-        if type(value) is int and value >= 0:
-            usage[field] = value
-        else:
-            problem = "Invalid Claude token accounting"
     text = result.get("result", "")
     if returncode != 0 or len(results) != 1 or result.get("subtype") != "success" or result.get("is_error") is not False:
         problem = problem or "Claude did not return one successful result"
-    if not raw_usage or not {"input_tokens", "output_tokens"} <= raw_usage.keys():
-        problem = problem or "Claude did not report token usage"
+    if not accounting["usage_known"]:
+        problem = problem or "Claude did not report all four token counters"
     if not models or any(not isinstance(m, str) or not m.startswith("claude-sonnet-") for m in models):
         problem = problem or "Claude did not report the Sonnet model"
     if (set(reads.values()) != images or len(reads) != len(images) or set(reads) != read_ok
@@ -225,6 +224,6 @@ def inspect_stream(stdout, returncode, images):
         problem = problem or "Claude returned no records"
     if isinstance(text, str) and "|" not in text and STOP_MESSAGE.search(text):
         problem = "Claude reported a usage, billing, authentication or permission problem"
-    return {"problem": problem, "usage": usage, "usage_known": bool(raw_usage), "rate_limits": limits,
+    return {"problem": problem, **accounting,
             "model": next((m for m in models if isinstance(m, str)), None), "text": text}
 

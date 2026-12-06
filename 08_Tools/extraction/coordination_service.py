@@ -71,7 +71,8 @@ def approvals(state):
 
 def step(db, args, transport, comments, *, may_start):
     expected = expected_request(args)
-    phase = worker.advance(db, args, comments, expected, transport.identity, may_start=may_start)
+    phase = worker.advance(db, args, comments, expected, transport.identity, may_start=may_start,
+                           usage_v1=getattr(transport, "usage_v1", False))
     kind = {"awaiting_claim": "claim", "awaiting_result": "result"}.get(phase)
     if kind is None or kind == "claim" and not may_start:
         return phase
