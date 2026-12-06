@@ -5,7 +5,7 @@ const {chromium} = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
 const url = pathToFileURL(path.join(__dirname,'dist','index.html')).href;
 const points = (x,y,id) => ({x,y,id});
 const send = (cdp,type,touchPoints) => cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
-const idle = page => page.waitForFunction(() => !raf && !moving.size);
+const idle = page => page.waitForFunction(() => !raf && !moving.size && !sheet.frame);
 
 async function check(page, touch) {
   const errors = [];
@@ -27,14 +27,14 @@ async function check(page, touch) {
   assert.match(await page.locator('#overviewHint').textContent(),/only the main branches/);
   await overview.click();
   await idle(page);
-  assert.equal(await page.evaluate(() => nodes.length),6);
+  assert.equal(await page.evaluate(() => paintedNodes.length),6);
   assert.equal(await overview.getAttribute('aria-pressed'),'true');
   await overview.click();
   await idle(page);
   assert.deepEqual(await page.evaluate(() => ({...camera})),opening);
   assert.equal(await page.evaluate(() => nodes.length),71);
   assert.equal(await page.evaluate(() => contourGroups.filter(group=>group.path instanceof Path2D).length),6);
-  assert.ok(await page.evaluate(() => branchLabelHits.length>=5));
+  assert.ok(await page.evaluate(() => labelHits.filter(({n})=>n.kind==='cluster').length>=5));
   const contour=await page.evaluate(() => {
     const n=sceneNodes.get(aliases.get('agriculture'));
     const group=contourGroups.find(g=>g.items.includes(n));
@@ -55,8 +55,8 @@ async function check(page, touch) {
   assert.deepEqual(contour,{tinted:true,cached:true,hasGradient:true});
   await idle(page);
   const model = await page.evaluate(() => {
-    const id=aliases.get('agriculture'), p=semanticPositions(W<H*.92).get(id);
-    const anchor=semanticPositions(W<H*.92).get(clusters.get('cluster-physical').anchor);
+    const id=aliases.get('agriculture'), p=semanticPositions().get(id);
+    const anchor=semanticPositions().get(clusters.get('cluster-physical').anchor);
     const originDistance=Math.hypot(p.hx-anchor.x,p.hy-anchor.y);
     return {
       towardPhysical:Math.hypot(p.x-anchor.x,p.y-anchor.y)<originDistance,
@@ -101,7 +101,13 @@ async function check(page, touch) {
     await page.screenshot({path:process.env.ATLAS_SCREENSHOT});
   }
   if (touch) await page.waitForFunction(() => !sheet.frame);
-  await page.evaluate(() => go('cluster-physical'));
+  const continuity = await page.evaluate(() => {
+    const n=sceneNodes.get(aliases.get('agriculture'));
+    const edges=sceneEdges.get(n.id);
+    go('cluster-physical');
+    return sceneNodes.get(n.id)===n && sceneEdges.get(n.id)===edges && nodes.length===71;
+  });
+  assert.ok(continuity);
   await idle(page);
   assert.equal(await page.evaluate(() => focus),'cluster-physical');
   await page.evaluate(() => go('cluster-human'));
@@ -111,9 +117,16 @@ async function check(page, touch) {
   }),model.position);
   await page.locator('#reset').click();
   await idle(page);
-  assert.deepEqual(await page.evaluate(() => ({fullAtlas,focus,band,selected,count:nodes.length})),
-    {fullAtlas:true,focus:null,band:null,selected:null,count:71});
+  assert.deepEqual(await page.evaluate(() => ({fullAtlas,focus,selected,count:nodes.length})),
+    {fullAtlas:true,focus:null,selected:null,count:71});
   assert.deepEqual(await page.evaluate(() => ({...camera})),opening);
+  const viewport=page.viewportSize();
+  const homes=await page.evaluate(() => nodes.map(n=>[n.id,n.hx,n.hy]));
+  await page.setViewportSize({width:viewport.height,height:viewport.width});
+  await idle(page);
+  assert.deepEqual(await page.evaluate(() => nodes.map(n=>[n.id,n.hx,n.hy])),homes);
+  await page.setViewportSize(viewport);
+  await idle(page);
   if (touch) await page.locator('#sheetToggle').tap();
   await page.locator('#cross').click();
   assert.equal(await page.locator('#cross').getAttribute('aria-pressed'),'true');
@@ -227,18 +240,10 @@ async function check(page, touch) {
       fullAtlas=false;
       showProvisional=true;
       install(fixture);
+      const targetBefore=sceneNodes.get('S'+Math.floor(size/2));
       go(cluster.id);
-      const grouping=nodes.length, latency=performance.now()-start;
-      const samples=[];
-      for (const group of [0,Math.floor(size/192),Math.floor((size-1)/96)]) {
-        go(cluster.id,group);
-        for (let i=0;i<10;i++) {
-          zoomAt(1.1,W/2+20,H/2-20);
-          cancelAnimationFrame(raf);
-          draw(performance.now());
-          samples.push({ms:renderMs,scene:nodes.length});
-        }
-      }
+      const browseCount=browseNodes().length, latency=performance.now()-start;
+      const sameWorld=sceneNodes.get(targetBefore.id)===targetBefore && nodes.length===size+71;
       fullAtlas=true;
       go(null);
       const fullCount=nodes.length, fullDraws=[];
@@ -265,13 +270,13 @@ async function check(page, touch) {
       camera.y=1000000;
       const emptyOutside=candidates(56,{overview:true}).length===0;
       const percentile=series=>series.map(x=>x.ms).sort((a,b)=>a-b)[Math.ceil(series.length*.95)-1];
-      return {fullCount,farCount,unfilteredFarCount,nearCount:nearby.length,nearbyMatches,containsTarget,stable,emptyOutside,grouping,latency,scene:Math.max(...samples.map(x=>x.scene)),
-        detailP95:percentile(samples),fullP95:percentile(fullDraws),
+      return {fullCount,farCount,unfilteredFarCount,nearCount:nearby.length,nearbyMatches,containsTarget,stable,emptyOutside,browseCount,sameWorld,latency,
+        fullP95:percentile(fullDraws),
         maxShown:Math.max(...fullDraws.map(x=>x.visible)),exam:semantic.scores.get('S2').exam};
     },size);
     assert.equal(stats.fullCount,size+71);
-    assert.equal(stats.grouping,1+Math.ceil((size-1)/96));
-    assert.ok(stats.scene<=97);
+    assert.equal(stats.browseCount,size);
+    assert.ok(stats.sameWorld);
     assert.ok(stats.nearbyMatches && stats.containsTarget && stats.stable && stats.emptyOutside);
     assert.ok(stats.nearCount<size/2);
     if (size===10000) assert.ok(stats.farCount<stats.unfilteredFarCount/2);

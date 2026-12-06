@@ -89,35 +89,31 @@ const legacyBranchNames = {
   human:{label:'Human',x:569,y:405}, integrated:{label:'Integrated',x:394,y:560},
   technical:{label:'Techniques',x:183,y:745}, regional:{label:'Regional',x:550,y:775}
 };
-const branchLabelHits = [];
 const branchLabelTop = new Map();
 let contourGroups = [], contourUnit = 1;
-
-function isFullView() { return fullAtlas && focus === null; }
 
 function rootBranch(id) {
   while (clusters.get(id)?.parent_cluster) id = clusters.get(id).parent_cluster;
   return id;
 }
 
-function arrangeGlobal(items, portrait) {
+function arrangeGlobal(items) {
   const seeds = new Map(data.layout.map(seed => [seed.concept_id,seed]));
   const branches = new Map();
   for (const node of items) add(branches,rootBranch(node.cluster),node);
   let branchIndex = 0;
   for (const branch of branches.values()) {
     const root = branch[0];
-    const name = legacyIds.get(root.id);
     const origin = seeds.get(root.id) || {x:300+branchIndex*350,y:350};
-    const center = portrait ? legacyBranchNames[name] || origin : origin;
+    const center = origin;
     branchIndex++;
     const unplaced = [];
     const used = [];
     for (const n of branch) {
       const seed = seeds.get(n.id);
       if (!seed && n !== root) { unplaced.push(n); continue; }
-      n.x = n.hx = center.x + ((seed?.x ?? origin.x)-origin.x)*(portrait?.63:1);
-      n.y = n.hy = center.y + ((seed?.y ?? origin.y)-origin.y)*(portrait?.66:1);
+      n.x = n.hx = center.x + ((seed?.x ?? origin.x)-origin.x);
+      n.y = n.hy = center.y + ((seed?.y ?? origin.y)-origin.y);
       used.push(n);
     }
     // Unseeded concepts stay near their own branch and clear space for seeded dots.
@@ -143,7 +139,7 @@ function refreshGeometry() {
   branchLabelTop.clear();
   const groups = new Map();
   for (const n of nodes) {
-    const id = isFullView() ? rootBranch(n.cluster) : focus || n.cluster;
+    const id = rootBranch(n.cluster);
     add(groups,id,n);
     branchLabelTop.set(id,Math.min(branchLabelTop.get(id) ?? Infinity,n.y));
   }

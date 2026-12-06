@@ -16,6 +16,7 @@ function sheetDistance() { return Math.max(0, inspector.offsetHeight-sheetToggle
 function renderSheet() {
   inspector.style.transform = mobile.matches ? 'translateY(' + sheet.y + 'px)' : '';
   inspector.classList.toggle('closed', !sheet.open && !sheet.frame && !sheet.grab);
+  if (mobile.matches && !sheet.frame && !sheet.grab) invalidate();
 }
 function moveSheet(now) {
   const dt = sheet.time ? Math.min(.05, (now-sheet.time)/1000) : 1/60;

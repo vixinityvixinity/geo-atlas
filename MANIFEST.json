@@ -25,11 +25,15 @@
       "test": "04_Website/check-references.cjs"
     },
     "renderer": {
-      "layout": "weighted-semantic",
+      "layout": "continuous-world",
       "model": "04_Website/src/atlas-semantic.js",
       "tests": "04_Website/check-atlas.cjs",
       "importanceStatus": "provisional",
-      "examRelevance": "optional concepts[].exam_relevance"
+      "examRelevance": "optional concepts[].exam_relevance",
+      "detail": "offline viewport and zoom indexes",
+      "specification": "04_Website/RENDERER.md",
+      "baseline": "04_Website/renderer-baseline.json",
+      "candidateBenchmark": "04_Website/renderer-candidate.json"
     }
   },
   "entries": {
@@ -83,6 +87,8 @@
     "contentIntegrationAdapter": "08_Tools/stage_content_integration.py",
     "contentIntegrationResult": "08_Tools/content-integration-result-2026-12-05.json",
     "scientificFindings": "03_Atlas_Core/data/scientific_findings.json",
-    "verificationHandoff": "08_Tools/verification/examples/handoff-manifest.example.json"
+    "verificationHandoff": "08_Tools/verification/examples/handoff-manifest.example.json",
+    "rendererSkills": "00_Master/Skills/RENDERER.md",
+    "rendererSkillLock": "00_Master/Skills/renderer-skills.lock.json"
   }
 }
