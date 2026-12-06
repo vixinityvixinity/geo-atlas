@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import signal
+import shutil
 import sys
 import time
 
@@ -244,6 +245,9 @@ class Runner:
         self.out, self.plan, self.cli = out, plan, cli
         self.credits_off, self.resume_uncertain = credits_off, resume_uncertain
 
+    def stopped(self):
+        return (self.out / "STOP").exists() or ("recovery" in self.plan and (self.out.parent / "STOP").exists())
+
     def settle(self, folder):
         saved = receipt(folder)
         if saved:
@@ -281,7 +285,7 @@ class Runner:
     def call(self, stage, pages):
         out = self.out
         current = status(out)
-        if (out / "STOP").exists():
+        if self.stopped():
             raise StopRun("STOP file present")
         if current["attempts"] >= MAX_CALLS or current["tokens"] >= self.plan["token_limit"]:
             raise StopRun("Batch call or observed token limit reached")
@@ -291,7 +295,7 @@ class Runner:
             raise StopRun("Verify usage credits are off in Claude Settings > Usage before authorizing calls")
         self.cli.auth(extract.ROOT, out)
         prompt, images = packet_prompt(out, pages, stage)
-        if (out / "STOP").exists():
+        if self.stopped():
             raise StopRun("STOP file present")
         folder = out / "attempts" / f"{current['attempts'] + 1:02d}"
         atomic(folder / "request.json", {"stage": stage, "pages": pages, "images": [str(p) for p in sorted(images)],
@@ -312,21 +316,27 @@ class Runner:
 
     def execute(self):
         out = self.out
-        if (out / "STOP").exists():
+        if self.stopped():
             raise StopRun("STOP file present")
         wanted = self.plan["pages"]
-        for folder in attempts(out):
+        recovery = self.plan.get("recovery")
+        inherited = recovery["attempts"] if recovery else 0
+        for folder in attempts(out)[inherited:]:
             self.require_acceptable(self.settle(folder), folder)
         while True:
             records = [receipt(folder) for folder in attempts(out)]
             remaining = [p for p in wanted if p not in status(out)["pages_complete"]]
             if not remaining:
                 break
+            if recovery:
+                self.quarantine("recovery", "Recovery requires all original extraction checkpoints", None)
             row = self.call("extract", remaining)
             self.require_acceptable(row, attempts(out)[-1])
         primary = out / "reader" / f"{BATCH}.txt"
         atomic(primary, "".join(r["records"] for r in records if r["stage"] == "extract" and "records" in r))
         retries = [r for r in records if r["stage"] == "retry" and "records" in r]
+        if recovery:
+            retries.insert(0, {"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
         for number, row in enumerate(retries, 1):
             atomic(pipeline.round_path(out, BATCH, "retry", number), row["records"])
         registry = out / "registry.json"
@@ -336,7 +346,8 @@ class Runner:
         while built["problems"]:
             problems = extract.load(out / "build-problems.json")
             retry_pages = sorted({row["page"] for row in problems if row["page"]})
-            if not retry_pages or any(row["page"] not in wanted for row in problems):
+            if (not retry_pages or any(row["page"] not in wanted for row in problems)
+                    or recovery and len(retry_pages) != 1):
                 self.quarantine("build", "Unresolved extraction validation problems", problems)
             pipeline.retry_packet(out, BATCH)
             row = self.call("retry", retry_pages)
@@ -376,6 +387,10 @@ class Runner:
         gate = rollout.gate(out, BATCH, registry, require_smoke_resume=False)
         if not gate["pass"]:
             self.quarantine("quality-gate", "Rollout quality gate failed", gate)
+        if recovery:
+            accounted = status(out)
+            if accounted["tokens"] > self.plan["token_limit"] or accounted["unknown_usage_attempts"]:
+                self.quarantine("recovery", "Recovered batch has over-ceiling or unknown token usage", None)
         atomic(out / "complete.json", {"pass": True, "state": "pending_editorial_review",
                                        "gate": gate, "usage": status(out), "inventory": built})
         return extract.load(out / "complete.json")
@@ -389,18 +404,98 @@ class Runner:
         raise StopRun(reason)
 
 
+def archived_files(out):
+    files = [p for folder in attempts(out)[:2] for p in folder.iterdir() if p.is_file()]
+    return sorted(p.relative_to(out).as_posix() for p in files)
+
+
+def file_hashes(out, names):
+    return {name: extract.sha((out / name).read_bytes()) for name in names}
+
+
+def prepare_recovery(original):
+    """Stage the reviewed TGEO-932 checkpoint in an isolated, one-shot directory."""
+    out = original / "recovery"
+    if original.name != "batch-0002" or out.exists() or (original / "STOP").exists():
+        raise StopRun("The recovery stage is unavailable")
+    old = extract.load(original / "plan.json")
+    report = extract.load(original / "offline-reconciliation" / "report.json")
+    patch_path = original / "offline-reconciliation" / "proposed-reader-patch.txt"
+    archived = archived_files(original)
+    baseline = status(original)
+    if (report["request"] != "TGEO-932" or report["validator_errors"] or baseline["complete"]
+            or baseline["attempts"] != 2 or baseline["confirmed_launches"] != 2
+            or baseline["unknown_usage_attempts"] or baseline["tokens"] != 86203
+            or baseline["limits"]["repairs_reserved"] != 1 or baseline["pages_complete"] != sorted(old["pages"])
+            or old["token_limit"] != TOKEN_LIMIT or old["frozen"] != frozen_inputs(original)
+            or not (original / "quarantine" / "blocked.json").is_file()):
+        raise StopRun("Original recovery evidence or budget differs from TGEO-932")
+    extra = ["registry.json", "id-ledger.json", "quarantine/blocked.json", "plan.json", *archived]
+    originals = file_hashes(original, [*old["frozen"], *extra])
+    recorded = {name.replace("\\", "/"): digest for name, digest in report["original_sha256"].items()}
+    if any(recorded.get(name) != digest for name, digest in originals.items()):
+        raise StopRun("Original recovery evidence no longer matches the offline reconciliation")
+    text = patch_path.read_text(encoding="utf-8")
+    scoped, malformed = pipeline.parse(text)
+    if not scoped or malformed:
+        raise StopRun("Recovery patch is malformed")
+    reader_records(text, sorted(scoped))
+    if not set(scoped) <= set(old["pages"]):
+        raise StopRun("Recovery patch is out of scope")
+    source = source_fingerprint()
+    out.mkdir()
+    for name in [*old["frozen"], "registry.json", "id-ledger.json", *archived]:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(original / name, out / name)
+    shutil.copy2(patch_path, out / "reconciled.txt")
+    atomic(out / "reader" / f"{BATCH}.txt", receipt(out / "attempts" / "01")["records"])
+    atomic(pipeline.round_path(out, BATCH, "retry", 1), text)
+    built = pipeline.build(out, out / "registry.json")
+    result = {key: extract.load(out / (name + ".json")) for key, name in
+              (("inventory", "inventory"), ("relationships", "relationships"),
+               ("coverage", "page-coverage"), ("problems", "build-problems"))}
+    errors, _ = pipeline.check(extract.load(out / "selection.json"), extract.core(), reg.load(out / "registry.json"), result)
+    if (errors or built != report["candidate"] or built["pending_pages"] or source != source_fingerprint()
+            or originals != file_hashes(original, originals)):
+        raise StopRun("Staged records do not reproduce the verified offline reconciliation")
+    plan = {"version": VERSION, "pages": old["pages"], "source": source, "token_limit": old["token_limit"],
+            "frozen": frozen_inputs(out), "recovery": {"origin_request": "TGEO-932", "attempts": 2,
+            "originals": originals, "frozen": file_hashes(out, ["reconciled.txt", "registry.json", "id-ledger.json", *archived])}}
+    atomic(out / "plan.json", plan)
+    return plan
+
+
+def check_recovery(out, plan):
+    recovery = plan["recovery"]
+    if (out.parent.name != "batch-0002" or recovery["origin_request"] != "TGEO-932"
+            or (out / "started.json").exists() or (out.parent / "STOP").exists()
+            or (out / "STOP").exists() or plan["source"] != source_fingerprint() or plan["frozen"] != frozen_inputs(out)
+            or len(attempts(out)) != recovery["attempts"]
+            or file_hashes(out, recovery["frozen"]) != recovery["frozen"]
+            or file_hashes(out.parent, recovery["originals"]) != recovery["originals"]):
+        raise StopRun("Recovery evidence changed, was stopped, or was already used")
+    accounting = status(out)
+    if (accounting["tokens"] != 86203 or accounting["unknown_usage_attempts"] or accounting["confirmed_launches"] != 2
+            or accounting["limits"]["repairs_reserved"] != 1 or accounting["pages_complete"] != sorted(plan["pages"])
+            or plan["token_limit"] != TOKEN_LIMIT):
+        raise StopRun("Recovery accounting does not match the original budget")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     plan = commands.add_parser("plan", help="Prepare one six-page batch without calling Claude")
     plan.add_argument("--token-limit", type=int, default=TOKEN_LIMIT)
-    for name in ("run", "status"):
+    for name in ("run", "status", "prepare-recovery"):
         command = commands.add_parser(name)
         command.add_argument("batch", help="Batch directory name printed by plan")
+        if name != "prepare-recovery":
+            command.add_argument("--recover", action="store_true")
         if name == "run":
             command.add_argument("--claude", help="Path to the native Claude Code executable")
             command.add_argument("--confirm-usage-credits-off", action="store_true")
             command.add_argument("--resume-uncertain", action="store_true")
+            command.add_argument("--approved-plan")
     args = parser.parse_args(argv)
     try:
         if args.command == "plan":
@@ -421,12 +516,21 @@ def main(argv=None):
             out = (RUNS / args.batch).resolve()
             if out.parent != RUNS.resolve() or not (out / "plan.json").is_file():
                 raise StopRun("No prepared controller batch at that path")
+            if args.command == "prepare-recovery":
+                with exclusive(RUNS):
+                    staged = prepare_recovery(out)
+                    print(json.dumps({"batch": args.batch, "pages": len(staged["pages"])}))
+                return 0
+            if args.recover:
+                out = out / "recovery"
+                if out.resolve() != out or not (out / "plan.json").is_file():
+                    raise StopRun("No isolated recovery stage")
             if args.command == "status":
                 blocked = rollout.read_optional(out / "quarantine" / "blocked.json", None)
                 print(json.dumps({**status(out), "blocked": blocked, "stop_requested": (out / "STOP").exists()}))
             else:
                 with exclusive(RUNS):
-                    if (out / "complete.json").exists():
+                    if (out / "complete.json").exists() and not args.recover:
                         print(json.dumps(extract.load(out / "complete.json")))
                         return 0
                     if (out / "quarantine" / "blocked.json").exists():
@@ -436,6 +540,12 @@ def main(argv=None):
                             or planned["frozen"] != frozen_inputs(out)):
                         raise StopRun("Prepared batch inputs changed")
                     cli = claude_cli.ClaudeCLI(args.claude)
+                    if args.recover:
+                        if (args.resume_uncertain or not args.confirm_usage_credits_off
+                                or args.approved_plan != extract.sha((out / "plan.json").read_bytes())):
+                            raise StopRun("Recovery needs exact, one-shot local approval")
+                        check_recovery(out, planned)
+                        atomic(out / "started.json", {"state": "started"})
                     runner = Runner(out, planned, cli, args.confirm_usage_credits_off, args.resume_uncertain)
                     print(json.dumps(runner.execute()))
         return 0

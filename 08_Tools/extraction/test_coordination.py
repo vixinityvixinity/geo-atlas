@@ -136,6 +136,30 @@ class Coordination(unittest.TestCase):
             self.assertEqual(worker.execute(self.args), ("BLOCKED", "state=batch_not_fresh"))
             self.assertEqual(call.call_count, 2)
 
+    def test_recovery_uses_only_the_approved_isolated_stage_and_cannot_replay(self):
+        self.args.batch = "batch-0002"
+        self.args.recover = True
+        runs = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(worker.controller, "RUNS", runs))
+        stage = runs / self.args.batch / "recovery"
+        plan = stage / "plan.json"
+        worker.controller.atomic(plan, {"recovery": True})
+        (stage / "attempts").mkdir()
+        self.args.approved_plan = hashlib.sha256(plan.read_bytes()).hexdigest()
+        result = json.dumps({"complete": True, "stage": "pending_editorial_review", "tokens": 96203,
+                             "pages_complete": list(range(6)), "unknown_usage_attempts": 0,
+                             "blocked": None}).encode()
+        with patch.object(worker, "controller_command", side_effect=[b"", result]) as invoke:
+            self.assertEqual(worker.execute(self.args),
+                             ("DONE", "batch=batch-0002 state=pending_editorial_review pages=6 tokens=96203"))
+            self.assertEqual(invoke.call_args_list[0].args[2:],
+                             ("batch-0002", "--confirm-usage-credits-off", "--recover",
+                              "--approved-plan", self.args.approved_plan))
+            self.assertEqual(invoke.call_args_list[1].args[2:], ("batch-0002", "--recover"))
+            worker.controller.atomic(stage / "started.json", {})
+            self.assertEqual(worker.execute(self.args), ("BLOCKED", "state=batch_not_fresh"))
+            self.assertEqual(invoke.call_count, 2)
+
 
 if __name__ == "__main__":
     unittest.main()

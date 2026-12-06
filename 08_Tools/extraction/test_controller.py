@@ -224,6 +224,55 @@ class SixPageBatch(unittest.TestCase):
         self.assertEqual(saved["limits"]["repairs"], "approaching")
         self.assertFalse(saved["complete"])
 
+    def test_recovery_reuses_checkpoints_and_accounts_for_the_rejected_repair(self):
+        extract.write(self.out / "packets" / "cli-six.retry-input.txt", "archived repair fixture")
+        archived = FakeCLI(["".join(self.records), self.records[0]])
+        seed = controller.Runner(self.out, self.plan, archived, True, False)
+        seed.call("extract", self.pages)
+        self.assertTrue(seed.call("retry", self.pages[:2])["problem"])
+        extract.write(self.out / "reconciled.txt", self.records[0])
+        evidence = [(folder / "receipt.json").read_bytes() for folder in controller.attempts(self.out)]
+        self.plan["recovery"] = {"attempts": 2}
+        recovered = FakeCLI([self.review])
+        result = self.run_with(recovered)
+        self.assertTrue(result["pass"])
+        self.assertEqual([len(images) for images in recovered.calls], [6])
+        self.assertEqual(result["usage"]["tokens"], 30)
+        self.assertEqual([row["stage"] for row in result["usage"]["attempt_usage"]], ["extract", "retry", "review"])
+        self.assertEqual([(f / "receipt.json").read_bytes() for f in controller.attempts(self.out)[:2]], evidence)
+
+    def test_recovery_stops_if_multiple_pages_need_model_repair(self):
+        extract.write(self.out / "packets" / "cli-six.retry-input.txt", "archived repair fixture")
+        bad = [row.replace(f"|{self.lines[page]}|", "|0|") for page, row in
+               zip(self.pages[:2], self.records[:2])]
+        archived = FakeCLI(["".join(bad + self.records[2:]), self.records[2]])
+        seed = controller.Runner(self.out, self.plan, archived, True, False)
+        seed.call("extract", self.pages)
+        seed.call("retry", self.pages[:3])
+        extract.write(self.out / "reconciled.txt", self.records[2])
+        self.plan["recovery"] = {"attempts": 2}
+        recovered = FakeCLI([])
+        with self.assertRaisesRegex(claude_cli.StopRun, "Unresolved extraction validation"):
+            self.run_with(recovered)
+        self.assertEqual(recovered.calls, [])
+        self.assertEqual(controller.status(self.out)["tokens"], 20)
+
+    def test_recovery_can_use_the_last_repair_slot_for_one_page(self):
+        extract.write(self.out / "packets" / "cli-six.retry-input.txt", "archived repair fixture")
+        bad = self.records[0].replace(f"|{self.lines[self.pages[0]]}|", "|0|")
+        archived = FakeCLI([bad + "".join(self.records[1:]), self.records[1]])
+        seed = controller.Runner(self.out, self.plan, archived, True, False)
+        seed.call("extract", self.pages)
+        seed.call("retry", self.pages[:3])
+        extract.write(self.out / "reconciled.txt", self.records[1])
+        self.plan["recovery"] = {"attempts": 2}
+        recovered = FakeCLI([self.records[0], self.review])
+        result = self.run_with(recovered)
+        self.assertTrue(result["pass"])
+        self.assertEqual([len(images) for images in recovered.calls], [1, 6])
+        self.assertEqual(result["usage"]["tokens"], 40)
+        self.assertEqual(result["usage"]["limits"]["repairs_reserved"], 2)
+
     def test_interrupted_repairs_still_reserve_the_repair_limit(self):
         cli = FakeCLI([subprocess.TimeoutExpired("claude", 1), subprocess.TimeoutExpired("claude", 1)])
         runner = controller.Runner(self.out, self.plan, cli, True, False)

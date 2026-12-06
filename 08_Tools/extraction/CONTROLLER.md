@@ -38,6 +38,12 @@ Each batch has a private directory under `08_Tools/extraction/controller-runs/`.
 
 The scan review uses the same model family in a fresh CLI session. The existing serious-error and omission thresholds apply. Completed output is pending editorial review. Registry changes stay provisional, and the quarantine overlay includes errors and relationships grounded in affected items. The controller never invokes publication, ingestion, merge or deployment.
 
+### TGEO-932 checkpoint recovery
+
+The one-shot batch-0002 recovery stages the six original extraction blocks, both attempt journals, the reviewed offline patch and the existing ID ledger in a separate ignored directory. `prepare-recovery batch-0002` is offline. It verifies the original hashes, frozen inputs and 86,203-token baseline, then reproduces the checked offline candidate. The local approval binds the staged plan and the current controller code. Recovery rechecks these inputs before reserving the one-shot start. The original batch, quarantine and attempt records remain intact.
+
+Recovery never launches extraction. It uses the last repair slot only if structural validation isolates a repair to exactly one page. It always requires the independent scan review and the original final quality gate. A scan-review failure leaves the proposal quarantined. The original and recovery STOP files both halt the approved run. Use `status batch-0002 --recover` for cumulative usage and review state.
+
 ## GitHub coordination
 
 The [coordination worker](COORDINATION.md) uses the existing TGEO-MSG inbox for one locally authorized request. Its synthetic route reads existing controller status. Its live route calls the same six-page controller entry point using a locally approved plan and usage-credit confirmation.

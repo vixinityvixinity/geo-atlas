@@ -58,13 +58,24 @@ def approve_plan(args):
     if (blob.get("encoding") != "base64"
             or hashlib.sha256(base64.b64decode(blob["content"])).hexdigest() != args.manifest_sha256):
         raise ValueError("Pinned project manifest does not match the approved hash")
-    pinned = (controller.RUNS / args.batch / "plan.json").read_bytes()
+    out = execution_dir(args)
+    pinned = (out / "plan.json").read_bytes()
     plan = json.loads(pinned)
     tokens = plan["token_limit"]
     if (len(plan["pages"]) != 6 or len(set(plan["pages"])) != 6
             or type(tokens) is not int or not 0 < tokens <= controller.TOKEN_LIMIT):
         raise ValueError("The prepared batch exceeds a controller limit")
+    if getattr(args, "recover", False):
+        with closing(open_state()) as db:
+            if not db.execute("SELECT 1 FROM requests WHERE id='TGEO-932' AND phase='reported'").fetchone():
+                raise ValueError("The original request has no terminal journal record")
+        controller.check_recovery(out, plan)
     return hashlib.sha256(pinned).hexdigest()
+
+
+def execution_dir(args):
+    out = controller.RUNS / args.batch
+    return out / "recovery" if getattr(args, "recover", False) else out
 
 
 def in_scope(comment):
@@ -137,13 +148,17 @@ def execute(args):
 
     # The batch and billing confirmation come exclusively from the local invocation.
     # The controller checks packet fingerprints, limits, OAuth, STOP and quarantine.
-    out = controller.RUNS / args.batch
-    if (out / "complete.json").exists() or (out / "attempts").exists():
+    out = execution_dir(args)
+    recovering = getattr(args, "recover", False)
+    if ((out / "complete.json").exists() or (out / "started.json").exists()
+            or (out / "attempts").exists() and not recovering):
         return "BLOCKED", "state=batch_not_fresh"
     if hashlib.sha256((out / "plan.json").read_bytes()).hexdigest() != args.approved_plan:
         return "BLOCKED", "state=batch_not_fresh"
-    controller_command(args, "run", args.batch, "--confirm-usage-credits-off")
-    report = json.loads(controller_command(args, "status", args.batch, timeout=30))
+    options = ("--recover", "--approved-plan", args.approved_plan) if recovering else ()
+    controller_command(args, "run", args.batch, "--confirm-usage-credits-off", *options)
+    report = json.loads(controller_command(args, "status", args.batch, *(("--recover",) if recovering else ()),
+                                           timeout=30))
     tokens = report["tokens"]
     if (report["complete"] and report["stage"] == "pending_editorial_review"
             and len(report["pages_complete"]) == 6 and type(tokens) is int and tokens >= 0
@@ -167,7 +182,7 @@ def open_state():
 
 def terminal_usage(args, kind, note):
     try:
-        out = controller.RUNS / args.batch
+        out = execution_dir(args)
         if not (out / "plan.json").is_file():
             raise FileNotFoundError
         report = controller.status(out)
@@ -188,6 +203,7 @@ def terminal_usage(args, kind, note):
 def advance(db, args, comments, expected, publisher=APP, *, may_start=True, usage_v1=False):
     policy = json.dumps([expected, args.after, args.batch] +
                         ([args.approved_plan] if args.batch is not None else []) +
+                        (["recover"] if getattr(args, "recover", False) else []) +
                         ([publisher, args.expires] if publisher != APP else []))
     db.execute("BEGIN IMMEDIATE")
     row = db.execute("SELECT * FROM requests WHERE id = ?", (args.request_id,)).fetchone()

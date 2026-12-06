@@ -29,6 +29,11 @@ def authorize(args):
     if not worker.REQUEST_ID.fullmatch(args.request_id) or args.after <= 0 or not 1 <= args.hours <= 24:
         raise ValueError("Expected a reserved ID, verified inbox baseline and 1–24 approval hours")
     args.approved_plan = None
+    recover = getattr(args, "recover", False)
+    if recover and (args.batch != "batch-0002" or args.request_id == "TGEO-932"):
+        raise ValueError("Recovery requires the original batch and a fresh request ID")
+    if recover and load_installation(worker.STATE).get("terminal_usage_version") != 1:
+        raise ValueError("Enable the approved terminal telemetry before arming recovery")
     if args.batch is not None:
         if (not worker.BATCH.fullmatch(args.batch) or not args.confirm_usage_credits_off
                 or not re.fullmatch(r"MANIFEST\.json@[0-9a-f]{40}", args.manifest_ref or "")
@@ -44,9 +49,14 @@ def authorize(args):
     with worker.controller.exclusive(worker.STATE), closing(worker.open_state()) as db:
         if db.execute("SELECT 1 FROM requests WHERE id=?", (args.request_id,)).fetchone():
             raise ValueError("The request ID already exists in the journal")
+        if recover and any(entry.recover and entry.expires > time.time() for entry in approvals(worker.STATE)):
+            raise ValueError("An unexpired recovery authorization already exists")
         file = approvals / (args.request_id + ".json")
         with file.open("x", encoding="utf-8") as stream:
-            json.dump({key: getattr(args, key) for key in sorted(FIELDS)}, stream)
+            entry = {key: getattr(args, key) for key in sorted(FIELDS)}
+            if recover:
+                entry["recover"] = True
+            json.dump(entry, stream)
             stream.flush()
             os.fsync(stream.fileno())
 
@@ -54,7 +64,8 @@ def authorize(args):
 def approvals(state):
     for path in sorted((state / "approvals").glob("TGEO-*.json")):
         entry = json.loads(path.read_bytes())
-        if (entry.keys() != FIELDS or not worker.REQUEST_ID.fullmatch(path.stem)
+        recover = entry.pop("recover", False)
+        if (entry.keys() != FIELDS or type(recover) is not bool or not worker.REQUEST_ID.fullmatch(path.stem)
                 or entry["request_id"] != path.stem or type(entry["after"]) is not int
                 or entry["after"] <= 0 or type(entry["expires"]) is not int):
             raise ValueError("Invalid local approval file")
@@ -66,7 +77,9 @@ def approvals(state):
               or not re.fullmatch(r"MANIFEST\.json@[0-9a-f]{40}", entry["manifest_ref"])
               or not worker.routing.SHA.fullmatch(entry["manifest_sha256"])):
             raise ValueError("Invalid local batch approval")
-        yield argparse.Namespace(**entry)
+        if recover and (entry["batch"] != "batch-0002" or path.stem == "TGEO-932"):
+            raise ValueError("Invalid recovery approval")
+        yield argparse.Namespace(**entry, recover=recover)
 
 
 def step(db, args, transport, comments, *, may_start):
@@ -122,6 +135,7 @@ def main():
     arm.add_argument("--after", type=int, required=True)
     arm.add_argument("--hours", type=int, default=1)
     arm.add_argument("--batch")
+    arm.add_argument("--recover", action="store_true")
     arm.add_argument("--manifest-ref")
     arm.add_argument("--manifest-sha256")
     arm.add_argument("--confirm-usage-credits-off", action="store_true")

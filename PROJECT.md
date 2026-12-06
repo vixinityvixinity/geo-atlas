@@ -18,4 +18,4 @@ The canonical production address is https://geography-concept-space.cladant8.cha
 
 ## Extraction coordination
 
-The six-page Python controller has an outbound GitHub inbox worker for authorized requests. It records claims and results locally and hands exact message bodies to the approved connector. The existing Ingestion Receiver can record the terminal metadata for editorial review. See [the extraction coordination runbook](08_Tools/extraction/COORDINATION.md) for the synthetic result and operating limits.
+The six-page Python controller receives expiring, locally authorized requests through the GitHub inbox. Its scheduled worker records claims and results locally and sends terminal metadata through the dedicated GitHub App. The existing Ingestion Receiver records correlated receipts for editorial review. The one-shot batch-0002 recovery preserves the original checkpoints and usage budget. See [the extraction coordination runbook](08_Tools/extraction/COORDINATION.md).

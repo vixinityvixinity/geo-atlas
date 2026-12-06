@@ -122,7 +122,7 @@ class ClaudeCLI:
                     deadline = time.monotonic() + timeout
                     with stdout.open("rb") as events:
                         while child.poll() is None:
-                            if (cwd / "STOP").exists():
+                            if (cwd / "STOP").exists() or (cwd.name == "recovery" and (cwd.parent / "STOP").exists()):
                                 raise StopRun("STOP requested during Claude execution")
                             if time.monotonic() >= deadline:
                                 raise subprocess.TimeoutExpired(args[0], timeout)
