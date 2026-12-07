@@ -55,18 +55,18 @@ function setPanel(title, template) {
 
 function renderBrowse(open = false, headingFocus = false) {
   const cluster = clusters.get(focus);
-  $('mapTitle').textContent = cluster?.label || (isFullView() ? 'Full atlas' : 'All clusters');
+  $('mapTitle').textContent = cluster?.label || (lightweightView() ? 'All clusters' : 'Full atlas');
   $('count').textContent = concepts.size+' concepts · '+children.get(null).length+' branches';
   setPanel(cluster?.label || 'Browse clusters');
   if (!cluster) {
     panelContent.append($('browseTemplate').content.cloneNode(true));
   } else {
-    element('h2',band === null ? cluster.label : cluster.label+' · Group '+(band+1),panelContent).tabIndex = -1;
+    element('h2',cluster.label,panelContent).tabIndex = -1;
     const controls = element('div','',panelContent,'actions');
     button('Up one level',() => {up(); panelContent.querySelector('h2').focus()},controls);
   }
   const list = panelContent.querySelector('.cluster-list') || element('div','',panelContent,'concept-list');
-  pageList(list,isFullView() ? nodes.filter(n => n.kind==='cluster') : nodes,n => listButton(list,n.label,n.count ? n.count+' concepts' :
+  pageList(list,browseNodes(),n => listButton(list,n.label,n.count ? n.count+' concepts' :
     concepts.get(n.id)?.label?.th || concepts.get(n.id)?.type,() => {
       if (n.kind === 'anchor' || n.kind === 'concept') locate(n.id);
       else { activate(n); setSheet(true); panelContent.querySelector('h2').focus(); }
@@ -76,8 +76,7 @@ function renderBrowse(open = false, headingFocus = false) {
     overview.setAttribute('aria-pressed',!fullAtlas);
     overview.onclick = () => {
       fullAtlas = !fullAtlas;
-      selected = null;
-      buildView();
+      go(null);
       if (mobile.matches && fullAtlas) setSheet(false);
       else $('lightweightOverview').focus({preventScroll:true});
     };
@@ -252,7 +251,7 @@ function resetMotion() {
     if (drag?.n === n) continue;
     n.x=n.hx; n.y=n.hy; n.vx=n.vy=0;
     moving.delete(n);
-    
+    updateGrid(n);
   }
 }
 function resetPosition() {

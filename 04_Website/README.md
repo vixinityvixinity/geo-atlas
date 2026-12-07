@@ -12,7 +12,8 @@ The atlas graph and the bundled Dune Wind Lab work without network access.
   retain their separate contracts. The browser build embeds these files as JSON.
 - `src/atlas-renderer.js` adapts Renderer v0.3 to the recovered atlas shell,
   theme, drawer and controls. It retains Canvas 2D, local springs, screen-space
-  label collision, grid culling and 96-concept groups in large clusters.
+  label collision and grid culling across a single world. Cluster browsing fits
+  the camera while the Explore list stays paginated.
 - `src/geolab/` contains the supplied standalone lab and its original manifest.
   The atlas launches that page from Core asset V000006 on G000015. The legacy
   atlas fragment `#dunes` opens that same concept. The modal returns to the
@@ -53,13 +54,15 @@ views blend global importance with the local cluster range. Optional
 `concepts[].exam_relevance` stores a separate 0–1 editorial score; omitted or
 null means unassessed. No actual exam scores have been entered.
 
-Desktop and portrait layouts cache their own world positions. Shared concept
-IDs retain the same positions between views at a given orientation. Cross-
+Desktop and portrait share a single world. Concepts retain the same positions
+across views, zoom levels and resize. Cross-
 discipline attraction uses existing Core relationships. The agriculture
 example draws toward physical geography through the recorded Delta, Monsoon
 and Soil geography relationships while keeping its human-geography color.
 Drag uses a fixed return spring with small weight-dependent neighbor tugs.
 Contours show a single blended footprint of nearby dots and ties. Very large
 branches skip the contour pass, and dense views progressively display at most
-520 candidates per frame. The normal grouped navigation remains available.
+520 candidates per frame. The browse hierarchy remains available in Explore.
 
+
+See [the renderer specification and benchmark protocol](RENDERER.md).

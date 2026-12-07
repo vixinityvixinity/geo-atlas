@@ -14,7 +14,7 @@ packed["manifest"] = manifest
 html = (src / "atlas-shell.html").read_text(encoding="utf-8-sig")
 styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 script = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in [
-    "atlas-renderer.js", "atlas-branch-contours.js", "atlas-semantic.js", "atlas-diagrams.js", "atlas-ui.js", "atlas-sheet.js"
+    "atlas-renderer.js", "atlas-labels.js", "atlas-branch-contours.js", "atlas-semantic.js", "atlas-diagrams.js", "atlas-ui.js", "atlas-sheet.js"
 ])
 payload = json.dumps(packed,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
 html = html.replace("<!-- styles -->",styles).replace("<!-- data -->",payload).replace("<!-- logic -->",script)

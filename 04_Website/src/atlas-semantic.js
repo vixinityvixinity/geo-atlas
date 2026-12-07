@@ -97,21 +97,21 @@ function buildSemanticModel(dataset) {
     const name=category.get(categoryId)?.label;
     if (name) categoryLabels.set(id,name);
   }
-  return {scores,classification,categoryLabels,colorContacts,relationships,topAnchors,layouts:new Map()};
+  return {scores,classification,categoryLabels,colorContacts,relationships,topAnchors};
 }
 
 function equilibriumDistance(weight) {
   return weight === null ? null : 52+118*(1-weight);
 }
 
-function semanticPositions(portrait) {
-  if (semantic.layouts.has(portrait)) return semantic.layouts.get(portrait);
+function semanticPositions() {
+  if (conceptPositions) return conceptPositions;
   const anchors = (children.get(null)||[]).map(c=>({id:c.anchor,cluster:c.id}));
   const items = [...anchors];
   for (const c of concepts.values()) {
     if (!semantic.topAnchors.has(c.id)) items.push({id:c.id,cluster:primary.get(c.id)});
   }
-  arrangeGlobal(items,portrait);
+  arrangeGlobal(items);
   const positions = new Map(items.map(p=>[p.id,p]));
 
   // Scoped relaxation on known assessments. Fixed anchors give each scene and
@@ -141,34 +141,26 @@ function semanticPositions(portrait) {
       p.x=p.hx+dx*bound; p.y=p.hy+dy*bound;
     }
   }
-  semantic.layouts.set(portrait,positions);
+  conceptPositions = positions;
   return positions;
 }
 
 function layoutScene() {
-  const positions = semanticPositions(W<H*.92);
+  const positions = semanticPositions();
   for (const n of nodes) {
-    let p = positions.get(n.id);
-    if (n.kind==='band') {
-      const anchor=positions.get(clusters.get(n.cluster).anchor);
-      const index=Number(n.id.split(':')[1]);
-      const angle=index*2.399963, radius=62*Math.sqrt(index+1);
-      p={x:anchor.x+Math.cos(angle)*radius,y:anchor.y+Math.sin(angle)*radius};
-    }
-    if (!p) continue;
+    const p = positions.get(n.id);
     n.x=n.hx=p.x; n.y=n.hy=p.y;
   }
 }
 
 function sceneImportance(n) {
   const score=semantic.scores.get(n.id);
-  return score ? (focus===null?score.global:score.local) : .45;
+  return score ? score.global : .45;
 }
 
 function nodeRadius(n) {
   const importance=sceneImportance(n);
-  if (n.kind==='cluster' && !isFullView()) return 12+15*importance;
-  if (n.kind==='band') return 12;
+  if (n.kind==='cluster' && lightweightView()) return 12+15*importance;
   return (n.kind==='anchor'||n.kind==='cluster'?5:2.5) + importance*(3+Math.min(2,camera.z));
 }
 
@@ -179,7 +171,8 @@ function progressiveNodes(items) {
     const p=screen(n);
     const id=key(Math.floor(p.x/11),Math.floor(p.y/11));
     const prior=cells.get(id);
-    if (!prior || sceneImportance(n)>sceneImportance(prior)) cells.set(id,n);
+    if (!prior || sceneImportance(n)>sceneImportance(prior) ||
+        (sceneImportance(n)===sceneImportance(prior) && n.id<prior.id)) cells.set(id,n);
   }
   const priority = items.filter(n=>n.kind==='cluster' || n.id===selected);
   const ordered = [...new Set([...priority,...[...cells.values()].sort((a,b)=>sceneImportance(b)-sceneImportance(a))])];
@@ -197,7 +190,7 @@ function rgbChannels(hex) {
 
 function dotPaint(n) {
   if (!moving.size && n.dotPaint) return n.dotPaint;
-  if (n.kind==='band' || semantic.topAnchors.has(n.id)) return {fill:n.color,alpha:1};
+  if (semantic.topAnchors.has(n.id)) return {fill:n.color,alpha:1};
 
   const branch=semantic.classification.get(n.id) || rootBranch(n.cluster);
   const world=semanticPositions(W<H*.92);

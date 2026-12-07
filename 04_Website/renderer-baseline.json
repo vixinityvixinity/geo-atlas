@@ -1,0 +1,183 @@
+{
+  "browser": "146.0.7680.153",
+  "node": "v24.22.3",
+  "platform": "win32",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400",
+  "trials": 3,
+  "devices": {
+    "desktop": {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "deviceScaleFactor": 1
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "isMobile": true,
+      "hasTouch": true,
+      "deviceScaleFactor": 3
+    }
+  },
+  "rows": [
+    {
+      "device": "desktop",
+      "count": 71,
+      "relationships": 37,
+      "farCount": 71,
+      "nearCount": 27,
+      "installMedian": 2,
+      "readyMedian": 13.4,
+      "farDrawP95": 1,
+      "nearDrawP95": 0.6,
+      "farFrameP95": 13.8,
+      "nearFrameP95": 7
+    },
+    {
+      "device": "desktop",
+      "count": 200,
+      "relationships": 424,
+      "farCount": 200,
+      "nearCount": 31,
+      "installMedian": 6,
+      "readyMedian": 27.4,
+      "farDrawP95": 2,
+      "nearDrawP95": 0.8,
+      "farFrameP95": 20.9,
+      "nearFrameP95": 27.9
+    },
+    {
+      "device": "desktop",
+      "count": 500,
+      "relationships": 1324,
+      "farCount": 500,
+      "nearCount": 107,
+      "installMedian": 13.8,
+      "readyMedian": 82.9,
+      "farDrawP95": 3.5,
+      "nearDrawP95": 2.4,
+      "farFrameP95": 34.8,
+      "nearFrameP95": 104.2
+    },
+    {
+      "device": "desktop",
+      "count": 1000,
+      "relationships": 2824,
+      "farCount": 520,
+      "nearCount": 299,
+      "installMedian": 25.9,
+      "readyMedian": 97.8,
+      "farDrawP95": 4.5,
+      "nearDrawP95": 3.6,
+      "farFrameP95": 27.8,
+      "nearFrameP95": 83.3
+    },
+    {
+      "device": "desktop",
+      "count": 1900,
+      "relationships": 5524,
+      "farCount": 520,
+      "nearCount": 394,
+      "installMedian": 45.3,
+      "readyMedian": 142.2,
+      "farDrawP95": 5.8,
+      "nearDrawP95": 5.3,
+      "farFrameP95": 27.8,
+      "nearFrameP95": 55.6
+    },
+    {
+      "device": "desktop",
+      "count": 5000,
+      "relationships": 14824,
+      "farCount": 520,
+      "nearCount": 520,
+      "installMedian": 108.3,
+      "readyMedian": 120.8,
+      "farDrawP95": 7.4,
+      "nearDrawP95": 6.1,
+      "farFrameP95": 7,
+      "nearFrameP95": 83.3
+    },
+    {
+      "device": "mobile",
+      "count": 71,
+      "relationships": 37,
+      "farCount": 71,
+      "nearCount": 25,
+      "installMedian": 2.2,
+      "readyMedian": 12,
+      "farDrawP95": 0.9,
+      "nearDrawP95": 0.7,
+      "farFrameP95": 13.9,
+      "nearFrameP95": 13.9
+    },
+    {
+      "device": "mobile",
+      "count": 200,
+      "relationships": 424,
+      "farCount": 200,
+      "nearCount": 41,
+      "installMedian": 6,
+      "readyMedian": 28.4,
+      "farDrawP95": 2.2,
+      "nearDrawP95": 1.1,
+      "farFrameP95": 27.7,
+      "nearFrameP95": 55.6
+    },
+    {
+      "device": "mobile",
+      "count": 500,
+      "relationships": 1324,
+      "farCount": 500,
+      "nearCount": 136,
+      "installMedian": 15.3,
+      "readyMedian": 163.3,
+      "farDrawP95": 3.5,
+      "nearDrawP95": 2.8,
+      "farFrameP95": 62.5,
+      "nearFrameP95": 257.1
+    },
+    {
+      "device": "mobile",
+      "count": 1000,
+      "relationships": 2824,
+      "farCount": 520,
+      "nearCount": 208,
+      "installMedian": 31.1,
+      "readyMedian": 118.9,
+      "farDrawP95": 5.8,
+      "nearDrawP95": 2.9,
+      "farFrameP95": 62.6,
+      "nearFrameP95": 76.4
+    },
+    {
+      "device": "mobile",
+      "count": 1900,
+      "relationships": 5524,
+      "farCount": 520,
+      "nearCount": 211,
+      "installMedian": 46.9,
+      "readyMedian": 176.1,
+      "farDrawP95": 5.7,
+      "nearDrawP95": 3,
+      "farFrameP95": 41.8,
+      "nearFrameP95": 62.6
+    },
+    {
+      "device": "mobile",
+      "count": 5000,
+      "relationships": 14824,
+      "farCount": 363,
+      "nearCount": 279,
+      "installMedian": 102.2,
+      "readyMedian": 107.7,
+      "farDrawP95": 3.8,
+      "nearDrawP95": 3,
+      "farFrameP95": 13.9,
+      "nearFrameP95": 27.8
+    }
+  ]
+}
