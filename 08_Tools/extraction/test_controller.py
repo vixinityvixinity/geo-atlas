@@ -360,6 +360,32 @@ class SixPageBatch(unittest.TestCase):
         self.assertEqual((result["usage"]["attempts"], result["usage"]["tokens"],
                           result["usage"]["limits"]["repairs_reserved"]), (3, 30, 1))
 
+    def released_batch(self, released):
+        """Extraction read, then a targeted repair stopped by a plan-limit warning before any reply."""
+        bad = self.records[0].replace(f"|{self.lines[self.pages[0]]}|", "|0|")
+        seed = controller.Runner(self.out, self.plan, FakeCLI([bad + "".join(self.records[1:]), "unused"]), True, False)
+        seed.call("extract", self.pages)
+        extract.write(self.out / "packets" / "cli-six.retry-input.txt", "archived repair fixture")
+        seed.call("retry", self.pages[:1])
+        last = controller.attempts(self.out)[-1]
+        extract.write(last / "receipt.json", {"stage": "retry", "problem": controller.LIMIT_WARNING})
+        (last / "stdout.jsonl").write_text('{"type":"assistant"}\n', encoding="utf-8")
+        self.plan["recovery"] = {"origin_request": "owner-batch-0011", "attempts": 2, "released_limit": released}
+        return FakeCLI([self.records[0], self.review])
+
+    def test_released_limit_stop_resumes_with_the_warned_launch_still_counted(self):
+        cli = self.released_batch(1)
+        self.assertEqual(controller.status(self.out)["unknown_usage_attempts"], 1)
+        result = self.run_with(cli)
+        self.assertTrue(result["pass"])
+        self.assertEqual([len(images) for images in cli.calls], [1, 6])
+        self.assertEqual((result["usage"]["attempts"], result["usage"]["limits"]["repairs_reserved"],
+                          result["usage"]["unknown_usage_attempts"]), (4, 2, 1))
+
+    def test_unknown_usage_beyond_the_release_still_quarantines(self):
+        with self.assertRaisesRegex(claude_cli.StopRun, "unknown token usage"):
+            self.run_with(self.released_batch(0))
+
     def test_saved_reply_recovery_refuses_any_other_defect(self):
         short = self.records[0].replace("\nE|", "\nV|1|subject|TGP-x\nE|")
         for text in ("".join([short, *self.records[1:5]]), "".join(self.records),
