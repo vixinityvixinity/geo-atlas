@@ -27,10 +27,10 @@ BATCH = "cli-six"
 MAX_CALLS = 6
 MAX_REPAIRS = 2
 RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935", "batch-0004": "TGEO-937",
-                    "batch-0005": "owner-batch-0005"}
+                    "batch-0005": "owner-batch-0005", "batch-0007": "owner-batch-0007"}
 # Observed tokens, repairs and launches each recovery must carry forward.
 RECOVERY_BUDGET = {"batch-0002": (86203, 1, 2), "batch-0003": (74819, 0, 2), "batch-0004": (131868, 2, 6),
-                   "batch-0005": (79258, 2, 3)}
+                   "batch-0005": (79258, 2, 3), "batch-0007": (53018, 0, 1)}
 # The owner approved one launch beyond the cap, for the fresh verdict on this corrected item only (2026-12-07).
 EXTRA_LAUNCH_ITEM = "HUM-02-p0010-x006"
 # Recoveries that apply reviewed offline corrections: the stop they answer and the only pages they may touch.
@@ -477,9 +477,10 @@ class Runner:
         item_only = origin == "TGEO-937"
         corrected = origin in {RECOVERY_ORIGINS[name] for name in OFFLINE_CORRECTIONS}
         review_only = origin == "TGEO-935" or corrected
+        saved_reply = origin == "owner-batch-0007"
         if corrected:
             retries.append({"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
-        elif recovery and not review_only:
+        elif recovery and not review_only and not saved_reply:
             retries.insert(0, {"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
         for number, row in enumerate(retries, 1):
             atomic(pipeline.round_path(out, BATCH, "retry", number), row["records"])
@@ -493,7 +494,7 @@ class Runner:
             problems = extract.load(out / "build-problems.json")
             retry_pages = sorted({row["page"] for row in problems if row["page"]})
             if (review_only or not retry_pages or any(row["page"] not in wanted for row in problems)
-                    or recovery and len(retry_pages) != 1):
+                    or recovery and not saved_reply and len(retry_pages) != 1):
                 self.quarantine("build", "Unresolved extraction validation problems", problems)
             pipeline.retry_packet(out, BATCH)
             row = self.call("retry", retry_pages)
@@ -574,6 +575,8 @@ def prepare_recovery(original):
         raise StopRun("The recovery stage is unavailable")
     if original.name == "batch-0003":
         return prepare_review_recovery(original, out)
+    if original.name == "batch-0007":
+        return prepare_saved_reply_recovery(original, out)
     if original.name in OFFLINE_CORRECTIONS:
         return prepare_corrected_recovery(original, out)
     old = extract.load(original / "plan.json")
@@ -716,6 +719,54 @@ def prepare_corrected_recovery(original, out):
             "frozen": frozen_inputs(out), "recovery": {"origin_request": origin, "attempts": launches,
             "withdrawn": report["review_scope_after_correction"]["withdrawn"], "originals": originals,
             "frozen": file_hashes(out, frozen), "candidate": file_hashes(out, candidates)}}
+    atomic(out / "plan.json", plan)
+    return plan
+
+
+def saved_reply_records(text, expected):
+    """A saved extraction reply that framed every page but left short V records for the normal targeted repair."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    pages, malformed = pipeline.parse("\n".join(lines))
+    framing = [line.split("|")[:2] for line in lines if line.startswith(("P|", "E|"))]
+    if (framing != [[tag, page] for page in expected for tag in "PE"] or not malformed
+            or lines[0][0] != "P" or lines[-1][0] != "E" or any(m["error"] != "V needs 4 fields" for m in malformed)):
+        raise StopRun("Saved reply has defects beyond short V records")
+    return "\n".join(lines) + "\n", list(pages)
+
+
+def prepare_saved_reply_recovery(original, out):
+    """Stage batch-0007's complete reply. The original rejected receipt stays in place; only the staged copy is accepted."""
+    old = extract.load(original / "plan.json")
+    baseline = status(original)
+    tokens, repairs, launches = RECOVERY_BUDGET[original.name]
+    if (baseline["complete"] or (baseline["tokens"], baseline["limits"]["repairs_reserved"],
+                                 baseline["confirmed_launches"], baseline["attempts"]) != (tokens, repairs, launches, launches)
+            or baseline["unknown_usage_attempts"] or old["token_limit"] != TOKEN_LIMIT
+            or old["frozen"] != frozen_inputs(original)
+            or extract.load(original / "quarantine" / "blocked.json")["category"] != "attempt"):
+        raise StopRun("Original evidence or budget differs from the approved batch-0007 recovery")
+    folder = attempts(original)[0]
+    request = extract.load(folder / "request.json")
+    reply = claude_cli.inspect_stream((folder / "stdout.jsonl").read_text(encoding="utf-8"),
+                                      extract.load(folder / "exit.json")["code"], {Path(p) for p in request["images"]})
+    if reply["problem"] or request["stage"] != "extract" or request["pages"] != old["pages"]:
+        raise StopRun("The saved reply did not end normally")
+    records, pages = saved_reply_records(reply["text"], old["pages"])
+    originals = file_hashes(original, [p.relative_to(original).as_posix() for p in sorted(original.rglob("*")) if p.is_file()])
+    attempted = [p.relative_to(original).as_posix() for p in sorted(folder.iterdir()) if p.is_file()]
+    source = source_fingerprint()
+    out.mkdir()
+    for name in [*old["frozen"], *attempted]:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(original / name, out / name)
+    staged = {**receipt(folder), "records": records, "pages_complete": pages}
+    staged["recovered_from"] = staged.pop("problem")
+    atomic(out / "attempts" / folder.name / "receipt.json", staged)
+    if source != source_fingerprint() or file_hashes(original, originals) != originals:
+        raise StopRun("Original evidence changed during staging")
+    plan = {"version": VERSION, "pages": old["pages"], "source": source, "token_limit": old["token_limit"],
+            "frozen": frozen_inputs(out), "recovery": {"origin_request": RECOVERY_ORIGINS[original.name],
+            "attempts": launches, "originals": originals, "frozen": file_hashes(out, attempted)}}
     atomic(out / "plan.json", plan)
     return plan
 

@@ -343,6 +343,31 @@ class SixPageBatch(unittest.TestCase):
         self.assertEqual(pages, self.pages[:1])
         self.assertNotIn("*23", prompt)
 
+    def test_saved_reply_recovery_repairs_only_its_bad_pages_within_the_remaining_budget(self):
+        short = [r.replace("\nE|", "\nV|1|subject|TGP-x\nE|") for r in self.records[:2]]
+        text = "".join(short + self.records[2:])
+        seed = controller.Runner(self.out, self.plan, FakeCLI([text]), True, False)
+        row = seed.call("extract", self.pages)
+        self.assertIn("malformed", row["problem"])
+        records, pages = controller.saved_reply_records(text, self.pages)
+        extract.write(self.out / "attempts" / "01" / "receipt.json",
+                      {**{k: v for k, v in row.items() if k != "problem"}, "records": records, "pages_complete": pages})
+        self.plan["recovery"] = {"origin_request": "owner-batch-0007", "attempts": 1}
+        recovered = FakeCLI(["".join(self.records[:2]), self.review])
+        result = self.run_with(recovered)
+        self.assertTrue(result["pass"])
+        self.assertEqual([len(images) for images in recovered.calls], [2, 6])
+        self.assertEqual((result["usage"]["attempts"], result["usage"]["tokens"],
+                          result["usage"]["limits"]["repairs_reserved"]), (3, 30, 1))
+
+    def test_saved_reply_recovery_refuses_any_other_defect(self):
+        short = self.records[0].replace("\nE|", "\nV|1|subject|TGP-x\nE|")
+        for text in ("".join([short, *self.records[1:5]]), "".join(self.records),
+                     "".join([short, self.records[1].replace("I|1|", "Z|1|"), *self.records[2:]]),
+                     "commentary\n" + "".join([short, *self.records[1:]])):
+            with self.subTest(text[:30]), self.assertRaises(claude_cli.StopRun):
+                controller.saved_reply_records(text, self.pages)
+
     def corrected_recovery(self, replies):
         for n in range(1, 4):
             extract.write(self.out / "attempts" / f"{n:02d}" / "request.json",

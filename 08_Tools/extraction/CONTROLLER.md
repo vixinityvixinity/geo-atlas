@@ -62,6 +62,10 @@ Batch-0005 spent both repairs because each corrected relationship was added besi
 
 `prepare-recovery batch-0005` uses the TGEO-937 staging checks. It withdraws `HUM-02-p0023-x001` and `HUM-02-p0028-x006`, which scans place on p0022 and p0029. No extraction or model repair is allowed. The three remaining launches review the candidate in groups of up to seven, and the launch, repair and quality limits are unchanged.
 
+### Batch-0007 saved-reply recovery
+
+Batch-0007's extraction reply framed all six pages but had four figure records with a missing field, so the format check rejected it. The owner approved recovery from that reply. `prepare-recovery batch-0007` is offline and accepts only that defect. The original receipt and quarantine stay in place, and the staged copy carries forward the launch and tokens already used. The bad records go through the normal targeted repair, then the usual validator, review and gate. The strict format check is unchanged for new replies.
+
 ## GitHub coordination
 
 The [coordination worker](COORDINATION.md) uses the existing TGEO-MSG inbox for one locally authorized request. Its synthetic route reads existing controller status. Its live route calls the same six-page controller entry point using a locally approved plan and usage-credit confirmation.
