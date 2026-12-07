@@ -319,6 +319,26 @@ class SixPageBatch(unittest.TestCase):
 
 
 class Planning(unittest.TestCase):
+    def test_recovered_batch_is_a_planning_checkpoint_with_unchanged_origin(self):
+        with tempfile.TemporaryDirectory() as path:
+            original = Path(path) / "batch-0002"
+            recovery = original / "recovery"
+            blocked = original / "quarantine/blocked.json"
+            extract.write(blocked, {"reason": "original episode"})
+            originals = controller.file_hashes(original, ["quarantine/blocked.json"])
+            pages = [f"HUM-01-p{n:04d}" for n in range(71, 77)]
+            extract.write(recovery / "plan.json", {"pages": pages, "recovery": {
+                "origin_request": "TGEO-932", "originals": originals}})
+            result = {"pass": True, "state": "pending_editorial_review",
+                      "gate": {"pass": True}, "usage": {"pages_complete": pages}}
+            with self.assertRaises(claude_cli.StopRun):
+                controller.completed_checkpoint(original)
+            extract.write(recovery / "complete.json", result)
+            self.assertEqual(controller.completed_checkpoint(original), recovery)
+            extract.write(blocked, {"reason": "changed"})
+            with self.assertRaises(claude_cli.StopRun):
+                controller.completed_checkpoint(original)
+
     def test_selects_first_unread_window_and_pins_source_changes(self):
         with tempfile.TemporaryDirectory() as path:
             root = Path(path)
@@ -335,6 +355,10 @@ class Planning(unittest.TestCase):
                   patch.object(pipeline, "scored", return_value=({}, {"formula": 0})),
                   patch.object(pipeline, "complexity", return_value="prose")):
                 planned, seed = controller.selection(out)
+                selected, _ = controller.selection(out, first_page=pages[3])
+                self.assertEqual(selected["batches"][0]["pages"], pages[3:9])
+                with self.assertRaises(claude_cli.StopRun):
+                    controller.selection(out, first_page=pages[1])
             self.assertEqual(planned["batches"][0]["pages"], pages[2:8])
             self.assertEqual(planned["context_pages"], [pages[1], pages[8]])
             self.assertEqual(seed, registry.PATH)

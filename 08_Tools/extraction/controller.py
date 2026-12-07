@@ -69,16 +69,34 @@ def frozen_inputs(out):
     return {p.relative_to(out).as_posix(): extract.sha(p.read_bytes()) for p in sorted(paths)}
 
 
-def selection(out):
+def completed_checkpoint(path):
+    if rollout.read_optional(path / "complete.json", {}).get("pass") is True:
+        return path
+    if path.name == "batch-0002":
+        staged = path / "recovery"
+        plan = rollout.read_optional(staged / "plan.json", {})
+        recovery = plan.get("recovery", {})
+        result = rollout.read_optional(staged / "complete.json", {})
+        if (recovery.get("origin_request") == "TGEO-932" and recovery.get("originals")
+                and result.get("pass") is True and result.get("state") == "pending_editorial_review"
+                and result.get("gate", {}).get("pass") is True
+                and result.get("usage", {}).get("pages_complete") == sorted(plan["pages"])
+                and not (staged / "quarantine" / "blocked.json").exists()
+                and file_hashes(path, recovery["originals"]) == recovery["originals"]):
+            return staged
+    raise StopRun(f"Finish or review the stop in {path.name} before planning another batch")
+
+
+def selection(out, first_page=None):
     previous = sorted(p for p in RUNS.glob("batch-*") if p.is_dir() and p != out)
-    for path in previous:
-        if not rollout.read_optional(path / "complete.json", {}).get("pass"):
-            raise StopRun(f"Finish or review the stop in {path.name} before planning another batch")
+    checkpoints = [completed_checkpoint(path) for path in previous]
     used = set()
     for folder in [HERE / "pilot", HERE / "pilot2", *sorted(HERE.glob("rollout[0-9]*")), *previous]:
         used.update(row["page_id"] for row in extract.load(folder / "selection.json")["pages"])
     rows = extract.ledger()
     chosen = rollout.windows(rows, used)
+    if first_page is not None:
+        chosen = [group for group in chosen if group[0] == first_page]
     if not chosen:
         raise StopRun("No unread six-page content window is available")
     group = chosen[0]
@@ -97,17 +115,17 @@ def selection(out):
             "pages": pages, "context_pages": context,
             "batches": [{"id": BATCH, "pages": group, "context": context,
                          "complexity": {p["page_id"]: p["complexity"] for p in pages}}]}
-    previous_registry = previous[-1] / "registry.json" if previous else reg.PATH
+    previous_registry = checkpoints[-1] / "registry.json" if checkpoints else reg.PATH
     return plan, previous_registry
 
 
-def prepare(out, token_limit):
+def prepare(out, token_limit, first_page=None):
     if (out / "plan.json").exists():
         raise StopRun("This batch is already planned")
     if (out / "attempts").exists():
         raise StopRun("A prepared batch with an attempt cannot be replanned")
     before = source_fingerprint()
-    plan, registry = selection(out)
+    plan, registry = selection(out, first_page)
     atomic(out / "selection.json", plan)
     atomic(out / "registry-seed.json", extract.load(registry))
     pipeline.make_transcripts(out, [p["page_id"] for p in plan["pages"]] + plan["context_pages"])
@@ -486,6 +504,7 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     plan = commands.add_parser("plan", help="Prepare one six-page batch without calling Claude")
     plan.add_argument("--token-limit", type=int, default=TOKEN_LIMIT)
+    plan.add_argument("--first-page", help="Start at an eligible unread page instead of the first available window")
     for name in ("run", "status", "prepare-recovery"):
         command = commands.add_parser(name)
         command.add_argument("batch", help="Batch directory name printed by plan")
@@ -507,7 +526,7 @@ def main(argv=None):
                     out = existing[-1]
                 else:
                     out = RUNS / f"batch-{len(existing) + 1:04d}"
-                planned = prepare(out, args.token_limit)
+                planned = prepare(out, args.token_limit, args.first_page)
                 atomic(out / "plan.json", planned)
                 print(json.dumps({"batch": out.name, "pages": planned["pages"]}))
         else:

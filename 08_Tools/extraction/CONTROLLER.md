@@ -16,6 +16,8 @@ $controller = '08_Tools/extraction/controller.py'
 
 Planning makes no model requests. It pins the selected pages, packets, scans, transcripts, seed registry, extraction code, audit and Core inputs. It excludes pages in Pilots 1 and 2, rollout 1 and 2, and prior controller batches. Use the batch name printed by planning.
 
+For an authorized rollout, `plan --first-page <page-id>` selects that page's eligible six-page window. The previous batch must pass before the next can be planned because its registry seeds the next batch. The passed TGEO-934 recovery provides batch-0002's registry and completion evidence while the original quarantine remains in place.
+
 Before starting a live batch, open Claude **Settings > Usage** and verify that usage credits (previously Extra usage) are off on the same Pro account. OAuth status alone cannot establish this billing setting. Keep credits off throughout the run. Confirm only after verifying the setting. The controller also checks first-party Pro OAuth and rejects alternate provider or billing configuration before each Claude launch. Use an explicit native executable path with `--claude` when the CLI is outside PATH and the usual per-user installation directory.
 
 ```powershell
