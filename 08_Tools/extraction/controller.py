@@ -32,9 +32,7 @@ RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935", "batch-0
 # Observed tokens, repairs and launches each recovery must carry forward.
 RECOVERY_BUDGET = {"batch-0002": (86203, 1, 2), "batch-0003": (74819, 0, 2), "batch-0004": (131868, 2, 6),
                    "batch-0005": (79258, 2, 3), "batch-0007": (53018, 0, 1), "batch-0009": (130257, 1, 5),
-                   "batch-0010": (113121, 1, 5), "batch-0011": (55886, 1, 2)}
-# The owner released this batch after a plan-limit warning stopped its repair before any reply (2026-12-07).
-LIMIT_WARNING = "Claude reported a plan limit warning or consumption of usage credits"
+                   "batch-0010": (113121, 1, 5), "batch-0011": (84514, 2, 3)}
 # The owner approved one launch beyond the cap, for the fresh verdict on this corrected item only (2026-12-07).
 EXTRA_LAUNCH_ITEM = "HUM-02-p0010-x006"
 # Recoveries that apply reviewed offline corrections: the stop they answer and the only pages they may touch.
@@ -492,9 +490,9 @@ class Runner:
         review_only = origin == "TGEO-935" or corrected
         saved_reply = origin == "owner-batch-0007"
         released = origin == "owner-batch-0011"
-        if corrected:
+        if corrected or released:
             retries.append({"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
-        elif recovery and not review_only and not saved_reply and not released:
+        elif recovery and not review_only and not saved_reply:
             retries.insert(0, {"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
         for number, row in enumerate(retries, 1):
             atomic(pipeline.round_path(out, BATCH, "retry", number), row["records"])
@@ -789,39 +787,41 @@ def prepare_saved_reply_recovery(original, out):
 
 
 def prepare_released_recovery(original, out):
-    """Stage a batch whose targeted repair was stopped by a plan-limit warning before any reply. The warned launch
-    keeps counting as a launch and a repair, and its usage stays a lower bound; nothing else is carried over."""
-    old = extract.load(original / "plan.json")
-    baseline = status(original)
+    """Second stage of batch-0011. The owner released its plan-limit stop; that stage (kept as recovery-1) then ran out
+    of repairs with one record citing an AUDIT note. The owner approved removing that one line number, nothing else."""
+    prior = original / "recovery-1"
+    old = extract.load(prior / "plan.json")
+    baseline = status(prior)
     tokens, repairs, launches = RECOVERY_BUDGET[original.name]
-    folders = attempts(original)
-    last = folders[-1]
-    request, saved = extract.load(last / "request.json"), receipt(last)
-    events = telemetry.events(last / "stdout.jsonl")
-    warned = [e["rate_limit_info"] for e in events if e.get("type") == "rate_limit_event"]
+    problems = extract.load(prior / "build-problems.json")
     if (baseline["complete"] or (baseline["tokens"], baseline["limits"]["repairs_reserved"],
                                  baseline["confirmed_launches"], baseline["attempts"]) != (tokens, repairs, launches, launches)
             or baseline["unknown_usage_attempts"] != 1 or old["token_limit"] != TOKEN_LIMIT
-            or old["frozen"] != frozen_inputs(original) or len(folders) != launches
-            or extract.load(original / "quarantine" / "blocked.json") != {
-                "category": "attempt", "reason": LIMIT_WARNING, "details": last.name}
-            or request["stage"] != "retry" or saved.get("problem") != LIMIT_WARNING or "records" in saved
-            or receipt(folders[0]).get("problem") or baseline["pages_complete"] != sorted(old["pages"])
-            or not warned or any(w.get("status") != "allowed_warning" or w.get("isUsingOverage") for w in warned
-                                 if w.get("status") != "allowed")):
-        raise StopRun("Original evidence or budget differs from the approved batch-0011 release")
+            or baseline["pages_complete"] != sorted(old["pages"]) or old["frozen"] != frozen_inputs(prior)
+            or old["recovery"]["origin_request"] != RECOVERY_ORIGINS[original.name]
+            or file_hashes(original, old["recovery"]["originals"]) != old["recovery"]["originals"]
+            or extract.load(prior / "quarantine" / "blocked.json") != {
+                "category": "build", "reason": "Batch repair limit reached", "details": None}
+            or [(p["page"], p["record"], p["errors"]) for p in problems] != [
+                ("HUM-02-p0089", "I|12", ["line 50 is not a text line of this packet"])]
+            or problems[0]["text"].count("|50,71-75|") != 1):
+        raise StopRun("Original evidence or budget differs from the approved batch-0011 correction")
+    text = f"P|HUM-02-p0089|body|161\n{problems[0]['text'].replace('|50,71-75|', '|71-75|')}\nE|HUM-02-p0089\n"
+    reader_records(text, ["HUM-02-p0089"])
     originals = file_hashes(original, [p.relative_to(original).as_posix() for p in sorted(original.rglob("*")) if p.is_file()])
-    attempted = [p.relative_to(original).as_posix() for folder in folders for p in sorted(folder.iterdir()) if p.is_file()]
+    attempted = [p.relative_to(prior).as_posix() for folder in attempts(prior) for p in sorted(folder.iterdir()) if p.is_file()]
     source = source_fingerprint()
     out.mkdir()
     for name in [*old["frozen"], *attempted]:
         (out / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(original / name, out / name)
+        shutil.copy2(prior / name, out / name)
+    atomic(out / "reconciled.txt", text)
     if source != source_fingerprint() or file_hashes(original, originals) != originals:
         raise StopRun("Original evidence changed during staging")
     plan = {"version": VERSION, "pages": old["pages"], "source": source, "token_limit": old["token_limit"],
             "frozen": frozen_inputs(out), "recovery": {"origin_request": RECOVERY_ORIGINS[original.name],
-            "attempts": launches, "originals": originals, "frozen": file_hashes(out, attempted), "released_limit": 1}}
+            "attempts": launches, "originals": originals,
+            "frozen": file_hashes(out, [*attempted, "reconciled.txt"]), "released_limit": 1}}
     atomic(out / "plan.json", plan)
     return plan
 
