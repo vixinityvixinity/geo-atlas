@@ -26,7 +26,11 @@ VERSION = 1
 BATCH = "cli-six"
 MAX_CALLS = 6
 MAX_REPAIRS = 2
-RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935"}
+RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935", "batch-0004": "TGEO-937"}
+# Observed tokens, repairs and launches each recovery must carry forward.
+RECOVERY_BUDGET = {"batch-0002": (86203, 1, 2), "batch-0003": (74819, 0, 2), "batch-0004": (131868, 2, 6)}
+# The owner approved one launch beyond the cap, for the fresh verdict on this corrected item only (2026-12-07).
+EXTRA_LAUNCH_ITEM = "HUM-02-p0010-x006"
 TOKEN_LIMIT = 250_000
 TIMEOUT = 480
 
@@ -242,6 +246,10 @@ def receipt(folder):
     return rollout.read_optional(folder / "receipt.json", {})
 
 
+def launch_max(plan):
+    return MAX_CALLS + (plan.get("recovery", {}).get("origin_request") == "TGEO-937")
+
+
 def attempt_usage(folder, row):
     request = extract.load(folder / "request.json")
     execution = rollout.read_optional(folder / "execution.json", {})
@@ -293,7 +301,8 @@ def status(out):
             "tokens_per_completed_page": tokens / len(completed) if completed else None,
             "attempt_usage": accounting,
             "limits": {"tokens": telemetry.threshold(tokens, cap), "token_ceiling": cap,
-                       "launches": telemetry.threshold(len(paths), MAX_CALLS, MAX_CALLS - 1), "launch_max": MAX_CALLS,
+                       "launches": telemetry.threshold(len(paths), launch_max(plan), launch_max(plan) - 1),
+                       "launch_max": launch_max(plan),
                        "repairs": telemetry.threshold(repairs, MAX_REPAIRS, MAX_REPAIRS - 1), "repair_max": MAX_REPAIRS,
                        "repairs_reserved": repairs},
             "pages_complete": sorted(completed), "complete": (out / "complete.json").exists(),
@@ -348,7 +357,7 @@ class Runner:
         current = status(out)
         if self.stopped():
             raise StopRun("STOP file present")
-        if current["attempts"] >= MAX_CALLS or current["tokens"] >= self.plan["token_limit"]:
+        if current["attempts"] >= launch_max(self.plan) or current["tokens"] >= self.plan["token_limit"]:
             raise StopRun("Batch call or observed token limit reached")
         if (stage == "retry" or review_retry) and current["limits"]["repairs_reserved"] >= MAX_REPAIRS:
             self.quarantine("build", "Batch repair limit reached", None)
@@ -416,6 +425,28 @@ class Runner:
             ask(sorted(expected - verdicts.keys())[:8], True)
         return "\n".join([*(verdicts[n] for n in sorted(verdicts)), *misses, "E|review", ""])
 
+    def item_review(self, mapping):
+        """Carry each saved verdict to its unchanged item and ask only for the corrected one."""
+        saved = extract.load(self.out / "original-review" / "map.json")["items"]
+        lines, misses = review_lines((self.out / "original-review" / "out.txt").read_text(encoding="utf-8"),
+                                     self.plan["pages"], set(map(int, saved)))
+        old = {item: lines[int(n)].split("|", 2) for n, item in saved.items()}
+        numbers = {item: int(n) for n, item in mapping["items"].items()}
+        if (EXTRA_LAUNCH_ITEM not in numbers or not set(numbers) <= set(old)
+                or set(old) - set(numbers) != set(self.plan["recovery"]["withdrawn"])):
+            self.quarantine("recovery", "Corrected review scope differs from the saved verdicts", None)
+        wanted = numbers[EXTRA_LAUNCH_ITEM]
+        folders = attempts(self.out)[self.plan["recovery"]["attempts"]:]
+        if not folders:
+            row = self.call("review", self.plan["pages"], review_ids=[wanted])
+            folders = attempts(self.out)[-1:]
+            self.require_acceptable(row, folders[0])
+        fresh, more = review_lines(receipt(folders[0])["text"],
+                                   extract.load(folders[0] / "request.json")["pages"], {wanted})
+        verdicts = {n: "|".join([old[item][0], str(n), *old[item][2:]]) for item, n in numbers.items() if n != wanted}
+        verdicts.update(fresh)
+        return "\n".join([*(verdicts[n] for n in sorted(verdicts)), *dict.fromkeys([*misses, *more]), "E|review", ""])
+
     def execute(self):
         out = self.out
         if self.stopped():
@@ -437,8 +468,12 @@ class Runner:
         primary = out / "reader" / f"{BATCH}.txt"
         atomic(primary, "".join(r["records"] for r in records if r["stage"] == "extract" and "records" in r))
         retries = [r for r in records if r["stage"] == "retry" and "records" in r]
-        review_only = recovery and recovery.get("origin_request") == "TGEO-935"
-        if recovery and not review_only:
+        origin = recovery.get("origin_request") if recovery else None
+        item_only = origin == "TGEO-937"
+        review_only = origin == "TGEO-935" or item_only
+        if item_only:
+            retries.append({"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
+        elif recovery and not review_only:
             retries.insert(0, {"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
         for number, row in enumerate(retries, 1):
             atomic(pipeline.round_path(out, BATCH, "retry", number), row["records"])
@@ -472,11 +507,13 @@ class Runner:
             self.quarantine("validator", "Inventory failed the extraction validator", errors)
         rollout.review(out, BATCH, images=False)
         mapping = extract.load(out / "review" / f"{BATCH}.map.json")
-        if review_only and file_hashes(out, [f"review/{BATCH}.map.json"]) != {
+        if review_only and not item_only and file_hashes(out, [f"review/{BATCH}.map.json"]) != {
                 f"review/{BATCH}.map.json": recovery["originals"][f"review/{BATCH}.map.json"]}:
             self.quarantine("recovery", "Scientific review IDs no longer match the original scope", None)
         try:
-            if review_only or len(mapping["items"]) > 8:
+            if item_only:
+                review = self.item_review(mapping)
+            elif review_only or len(mapping["items"]) > 8:
                 review = self.grouped_review(wanted, mapping)
             else:
                 prior = next((folder for folder in reversed(attempts(out)) if
@@ -531,6 +568,8 @@ def prepare_recovery(original):
         raise StopRun("The recovery stage is unavailable")
     if original.name == "batch-0003":
         return prepare_review_recovery(original, out)
+    if original.name == "batch-0004":
+        return prepare_item_recovery(original, out)
     old = extract.load(original / "plan.json")
     report = extract.load(original / "offline-reconciliation" / "report.json")
     patch_path = original / "offline-reconciliation" / "proposed-reader-patch.txt"
@@ -620,6 +659,55 @@ def prepare_review_recovery(original, out):
     return plan
 
 
+def prepare_item_recovery(original, out):
+    """Stage TGEO-937's reviewed offline corrections. Only the corrected item needs a fresh verdict."""
+    old = extract.load(original / "plan.json")
+    offline = original / "offline-reconciliation"
+    report = extract.load(offline / "report.json")
+    text = (offline / "proposed-reader-patch.txt").read_text(encoding="utf-8")
+    baseline = status(original)
+    tokens, repairs, launches = RECOVERY_BUDGET[original.name]
+    originals = report["original_sha256"]
+    if (report["request"] != "TGEO-937" or report["validator_errors"] or baseline["complete"]
+            or (baseline["tokens"], baseline["limits"]["repairs_reserved"], baseline["confirmed_launches"],
+                baseline["attempts"]) != (tokens, repairs, launches, launches)
+            or baseline["unknown_usage_attempts"] or baseline["pages_complete"] != sorted(old["pages"])
+            or old["token_limit"] != TOKEN_LIMIT or old["frozen"] != frozen_inputs(original)
+            or extract.load(original / "quarantine" / "blocked.json")["category"] != "quality-gate"
+            or file_hashes(original, originals) != originals):
+        raise StopRun("Original evidence or budget differs from TGEO-937")
+    reader_records(text, ["HUM-02-p0007", "HUM-02-p0010"])
+    attempted = [p.relative_to(original).as_posix() for folder in attempts(original)
+                 for p in sorted(folder.iterdir()) if p.is_file()]
+    copies = [*old["frozen"], *attempted, "registry.json", "id-ledger.json"]
+    source = source_fingerprint()
+    out.mkdir()
+    for name in copies:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(original / name, out / name)
+    (out / "original-review").mkdir()
+    for name in ("map.json", "out.txt"):
+        shutil.copy2(original / "review" / f"{BATCH}.{name}", out / "original-review" / name)
+    atomic(out / "reconciled.txt", text)
+    records = [receipt(folder) for folder in attempts(out)]
+    atomic(out / "reader" / f"{BATCH}.txt", "".join(r["records"] for r in records if r["stage"] == "extract"))
+    repaired = [r["records"] for r in records if r["stage"] == "retry"]
+    for number, value in enumerate([*repaired, text], 1):
+        atomic(pipeline.round_path(out, BATCH, "retry", number), value)
+    built = pipeline.build(out, out / "registry.json")
+    candidates = ["inventory.json", "relationships.json"]
+    if (built != report["candidate"] or file_hashes(out, candidates) != file_hashes(offline / "candidate", candidates)
+            or source != source_fingerprint() or file_hashes(original, originals) != originals):
+        raise StopRun("Staged records do not reproduce the verified offline reconciliation")
+    frozen = [*attempted, "id-ledger.json", "reconciled.txt", "original-review/map.json", "original-review/out.txt"]
+    plan = {"version": VERSION, "pages": old["pages"], "source": source, "token_limit": old["token_limit"],
+            "frozen": frozen_inputs(out), "recovery": {"origin_request": "TGEO-937", "attempts": launches,
+            "withdrawn": report["review_scope_after_correction"]["withdrawn"], "originals": originals,
+            "frozen": file_hashes(out, frozen), "candidate": file_hashes(out, candidates)}}
+    atomic(out / "plan.json", plan)
+    return plan
+
+
 def check_recovery(out, plan):
     recovery = plan["recovery"]
     if (out.parent.name not in RECOVERY_ORIGINS or recovery["origin_request"] != RECOVERY_ORIGINS[out.parent.name]
@@ -630,8 +718,8 @@ def check_recovery(out, plan):
             or file_hashes(out.parent, recovery["originals"]) != recovery["originals"]):
         raise StopRun("Recovery evidence changed, was stopped, or was already used")
     accounting = status(out)
-    tokens, repairs = (86203, 1) if out.parent.name == "batch-0002" else (74819, 0)
-    if (accounting["tokens"] != tokens or accounting["unknown_usage_attempts"] or accounting["confirmed_launches"] != 2
+    tokens, repairs, launches = RECOVERY_BUDGET[out.parent.name]
+    if (accounting["tokens"] != tokens or accounting["unknown_usage_attempts"] or accounting["confirmed_launches"] != launches
             or accounting["limits"]["repairs_reserved"] != repairs or accounting["pages_complete"] != sorted(plan["pages"])
             or plan["token_limit"] != TOKEN_LIMIT):
         raise StopRun("Recovery accounting does not match the original budget")

@@ -1,5 +1,7 @@
 # Changelog
 
+- Added a single-item recovery for extraction batch-0004 (TGEO-937, 2026-12-07). It carries forward the original evidence, usage and unchanged verdicts, and uses one owner-approved launch beyond the cap for a fresh verdict on HUM-02-p0010-x006. The batch passed the unchanged gate and awaits editorial review. Batch-0005 stopped at its repair limit.
+
 - Enabled optional terminal token telemetry on the existing receiver and publisher. Added a one-shot batch-0002 recovery route that binds the offline proposal and preserves all six checkpoints plus the original Claude usage and repair counts.
 
 - Added durable extraction usage accounting and optional, backward-compatible DONE and BLOCKED telemetry. Reconciled the TGEO-932 checkpoints offline and documented a recovery path that preserves the observed 86,203 tokens and two launch slots already used. The active receiver and local publisher settings remain unchanged.
