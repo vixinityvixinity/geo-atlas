@@ -52,6 +52,16 @@ TGEO-935's review ended normally after six successful scan reads. The saved prom
 
 The controller lists the exact outstanding IDs at the start of each grouped review packet. It requests up to eight IDs per launch, retains other items on the selected pages as omission-check context, and repeats only missing IDs. A missing-verdict retry counts toward the existing repair cap. Extra, duplicate or malformed verdicts do not pass. The original quality gate runs on the combined verdicts. The scan review checks fidelity to the source. Claims still require separate editorial and scientific admission.
 
+### TGEO-937 single-item recovery
+
+Batch-0004 spent all six launches and both repairs, then failed the gate with two high-severity findings in 18 verdicts. `prepare-recovery batch-0004` is offline. It checks every original file against the offline reconciliation, replays the saved extraction and repairs, applies the correction patch and requires the exact reconciled candidate. Verdicts on unchanged items carry over by item ID. The misattributed figure is withdrawn from this candidate. The owner approved one launch beyond the cap, so the recovery requests one fresh verdict on `HUM-02-p0010-x006`. The thresholds are unchanged, and all other batches keep the six-launch cap.
+
+### Batch-0005 offline-correction recovery
+
+Batch-0005 spent both repairs because each corrected relationship was added beside the invalid one. The merge now treats a repair as a replacement only when the endpoints and evidence match, the old type is invalid, the new type is valid, and there is exactly one candidate on each side. It logs the original and replacement as `relation_superseded_by_retry`. Anything ambiguous stays a build problem.
+
+`prepare-recovery batch-0005` uses the TGEO-937 staging checks. It withdraws `HUM-02-p0023-x001` and `HUM-02-p0028-x006`, which scans place on p0022 and p0029. No extraction or model repair is allowed. The three remaining launches review the candidate in groups of up to seven, and the launch, repair and quality limits are unchanged.
+
 ## GitHub coordination
 
 The [coordination worker](COORDINATION.md) uses the existing TGEO-MSG inbox for one locally authorized request. Its synthetic route reads existing controller status. Its live route calls the same six-page controller entry point using a locally approved plan and usage-credit confirmation.

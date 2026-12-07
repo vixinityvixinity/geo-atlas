@@ -1,5 +1,9 @@
 # Changelog
 
+- Added a single-item recovery for extraction batch-0004 (TGEO-937, 2026-12-07). It carries forward the original evidence, usage and unchanged verdicts, and uses one owner-approved launch beyond the cap for a fresh verdict on HUM-02-p0010-x006. The batch passed the unchanged gate and awaits editorial review.
+
+- Fixed the extraction repair merge (2026-12-07). A repair that corrects an invalid relationship type now supersedes that record when both endpoints and the evidence match and the match is unique. The original is logged in `duplicates.json` and stays in the reader file. Repairs on a page also keep every audit claim attached to an item. Batch-0005 was recovered without new extraction and, with batch-0006, passed the unchanged gate and awaits editorial review. Batch-0007 is quarantined because its first reply had four malformed figure records. The Human Geography rollout stands at 24 of 30 pages passed.
+
 - Enabled optional terminal token telemetry on the existing receiver and publisher. Added a one-shot batch-0002 recovery route that binds the offline proposal and preserves all six checkpoints plus the original Claude usage and repair counts.
 
 - Added durable extraction usage accounting and optional, backward-compatible DONE and BLOCKED telemetry. Reconciled the TGEO-932 checkpoints offline and documented a recovery path that preserves the observed 86,203 tokens and two launch slots already used. The active receiver and local publisher settings remain unchanged.

@@ -343,6 +343,85 @@ class SixPageBatch(unittest.TestCase):
         self.assertEqual(pages, self.pages[:1])
         self.assertNotIn("*23", prompt)
 
+    def corrected_recovery(self, replies):
+        for n in range(1, 4):
+            extract.write(self.out / "attempts" / f"{n:02d}" / "request.json",
+                          {"stage": "extract" if n == 1 else "retry"})
+        extract.write(self.out / "review" / "cli-six.txt", "Rules.\n" + "".join(
+            f"=== PAGE {page} | image: x\n" + "".join(f"*{n} fact: item || wording: x\n" for n in range(4 * i + 1, 4 * i + 5))
+            for i, page in enumerate(self.pages[:5])))
+        self.plan["recovery"] = {"origin_request": "owner-batch-0005", "attempts": 3}
+        extract.write(self.out / "plan.json", self.plan)
+        cli = FakeCLI(replies)
+        runner = controller.Runner(self.out, self.plan, cli, True, False)
+        return runner, cli, {"items": {str(n): f"item-{n}" for n in range(1, 21)}}
+
+    def test_corrected_recovery_reviews_twenty_items_in_its_three_remaining_launches(self):
+        groups = [range(1, 8), range(8, 15), range(15, 21)]
+        runner, cli, mapping = self.corrected_recovery(
+            ["\n".join([*(f"OK|{n}" for n in group), "E|review"]) for group in groups])
+        controller.check_review(runner.grouped_review(self.pages, mapping, 7), self.pages, mapping)
+        requests = [extract.load(f / "request.json") for f in controller.attempts(self.out)[3:]]
+        self.assertEqual([r["review_ids"] for r in requests], [list(g) for g in groups])
+        self.assertEqual((len(cli.calls), controller.launch_max(self.plan)), (3, 6))
+        with self.assertRaisesRegex(claude_cli.StopRun, "limit reached"):
+            runner.call("review", self.pages, review_ids=[1])
+
+    def test_corrected_recovery_cannot_re_ask_for_a_missing_verdict(self):
+        runner, cli, mapping = self.corrected_recovery(["OK|1\nE|review"] + [
+            "\n".join([*(f"OK|{n}" for n in group), "E|review"]) for group in (range(8, 15), range(15, 21))])
+        with self.assertRaisesRegex(claude_cli.StopRun, "limit reached"):
+            runner.grouped_review(self.pages, mapping, 7)
+        self.assertEqual(len(cli.calls), 3)
+
+    def item_recovery(self, reply):
+        ids = [f"fixture-{n}" for n in range(1, 21)]
+        target = controller.EXTRA_LAUNCH_ITEM
+        saved = {"1": "withdrawn", "2": target, **{str(n): ids[n - 3] for n in range(3, 23)}}
+        extract.write(self.out / "original-review" / "map.json", {"items": saved})
+        extract.write(self.out / "original-review" / "out.txt", "\n".join([
+            "ERR|1|high|wrong page", "ERR|2|high|audit text", "ERR|3|low|spelling",
+            *(f"OK|{n}" for n in range(4, 23)), f"MISS|{self.pages[1]}|low|photo", "E|review"]))
+        extract.write(self.out / "review" / "cli-six.txt",
+                      f"Rules.\n=== PAGE {self.pages[0]} | image: x\n*1 fact: corrected || wording: checked\n")
+        for n in range(1, 7):
+            extract.write(self.out / "attempts" / f"{n:02d}" / "request.json", {"stage": "review"})
+        self.plan["recovery"] = {"origin_request": "TGEO-937", "attempts": 6, "withdrawn": ["withdrawn"]}
+        extract.write(self.out / "plan.json", self.plan)
+        mapping = {"items": {"1": target, **{str(n): ids[n - 2] for n in range(2, 22)}}}
+        cli = FakeCLI([reply])
+        runner = controller.Runner(self.out, self.plan, cli, True, False)
+        return runner, cli, mapping
+
+    def test_item_recovery_carries_verdicts_and_spends_exactly_one_extra_launch(self):
+        runner, cli, mapping = self.item_recovery("OK|1\nE|review")
+        text = runner.item_review(mapping)
+        controller.check_review(text, self.pages, mapping)
+        self.assertEqual(text.splitlines()[:3], ["OK|1", "ERR|2|low|spelling", "OK|3"])
+        self.assertIn(f"MISS|{self.pages[1]}|low|photo", text)
+        self.assertEqual([len(images) for images in cli.calls], [1])
+        request = extract.load(controller.attempts(self.out)[-1] / "request.json")
+        self.assertEqual((request["review_ids"], request["review_retry"]), ([1], False))
+        with self.assertRaisesRegex(claude_cli.StopRun, "limit reached"):
+            runner.call("review", self.pages, review_ids=[1])
+        self.assertEqual(len(cli.calls), 1)
+
+    def test_item_recovery_keeps_a_bad_verdict_and_rejects_a_missing_one(self):
+        runner, _, mapping = self.item_recovery("ERR|1|high|still wrong\nE|review")
+        self.assertIn("ERR|1|high|still wrong", runner.item_review(mapping))
+        runner, _, mapping = self.item_recovery("E|review")
+        for path in (self.out / "attempts" / "07").iterdir():
+            path.unlink()
+        with self.assertRaises(claude_cli.StopRun):
+            controller.check_review(runner.item_review(mapping), self.pages, mapping)
+
+    def test_item_recovery_refuses_an_unexplained_scope_change_before_calling(self):
+        runner, cli, mapping = self.item_recovery("OK|1\nE|review")
+        del mapping["items"]["21"]
+        with self.assertRaisesRegex(claude_cli.StopRun, "scope differs"):
+            runner.item_review(mapping)
+        self.assertEqual(cli.calls, [])
+
 
 class Planning(unittest.TestCase):
     def test_recovered_batch_is_a_planning_checkpoint_with_unchanged_origin(self):

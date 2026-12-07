@@ -284,11 +284,33 @@ def parse(text):
 
 
 def record_key(fields):
-    return (fields[0], fields[1]) if fields[0] != "R" else ("R", "|".join(fields[1:4]))
+    if fields[0] == "R":
+        return ("R", "|".join(fields[1:4]))
+    # one item may carry several audited claims, so the claim is part of an A record's identity
+    return tuple(fields[:3] if fields[0] == "A" else fields[:2])
 
 
-def apply_retry(pages, retry_pages):
-    """A retry replaces records of the same kind and number, or adds missing ones; nothing else changes."""
+def relation_identity(fields):
+    """The assertion an R record makes apart from its type: endpoints and evidence items."""
+    return fields[1], fields[3], frozenset(n.strip() for n in fields[4].split(","))
+
+
+def superseded_relation(records, row, reply, relation_types):
+    """Key of the one invalid-type relation this retry record corrects, or None. Ambiguity replaces nothing."""
+    valid = lambda r: r[2] in relation_types or r[2].startswith("proposed:")
+    same = lambda r: r[0] == "R" and r[5] != "drop" and relation_identity(r) == relation_identity(row)
+    if not relation_types or not valid(row):
+        return None
+    bad = [k for k, r in records.items() if same(r) and not valid(r)]
+    fixes = {record_key(r) for r in reply if same(r)}
+    return bad[0] if len(bad) == 1 and len(fixes) == 1 else None
+
+
+def apply_retry(pages, retry_pages, relation_types=(), history=None, source=None):
+    """A retry replaces records of the same kind and number, or adds missing ones; nothing else changes.
+
+    A relation's type is part of its key, so a retry that corrects an invalid type names a new key. It
+    supersedes the invalid record in place; the original goes to history and stays in the reader file."""
     for page_id, fixed in retry_pages.items():
         if page_id not in pages:
             continue
@@ -302,6 +324,13 @@ def apply_retry(pages, retry_pages):
                 records = {k: v for k, v in records.items() if not (v[0] in "IXFVQA" and v[1] == row[1])}
             elif row[0] == "R" and row[5] == "drop":
                 records.pop(record_key(row), None)
+            elif row[0] == "R" and (bad := superseded_relation(records, row, fixed["records"], relation_types)):
+                if history is not None:
+                    history.append({"kind": "relation_superseded_by_retry", "page": page_id, "retry": source,
+                                    "original": "|".join(records[bad]), "replacement": "|".join(row)})
+                key = record_key(row)
+                records = {(key if k == bad else k): (row if k == bad else r) for k, r in records.items()
+                           if k != key}
             else:
                 records[record_key(row)] = row
         pages[page_id]["records"] = list(records.values())
@@ -337,7 +366,7 @@ def next_round(out, batch_id, kind):
     return path
 
 
-def collect(out, batches):
+def collect(out, batches, relation_types=()):
     """Merge reader output across batches. Incomplete pages are left for a resumed run."""
     pages, problems, duplicates = {}, [], []
     for batch in batches:
@@ -357,7 +386,7 @@ def collect(out, batches):
         # retry rounds apply in order: <batch>.retry.txt, <batch>.retry2.txt, ...
         for retry in rounds(out, batch["id"], "retry"):
             fixes, more = parse(retry.read_text(encoding="utf-8-sig"))
-            apply_retry(found, fixes)
+            apply_retry(found, fixes, relation_types, duplicates, retry.name)
             fixed_pages = set(fixes)
             malformed = [m for m in malformed if m["page"] not in fixed_pages] + more
         problems += [{"batch": batch["id"], "page": m["page"], "record": None, "errors": [m["error"]], "text": m["text"]}
@@ -440,14 +469,14 @@ def cited(spec, linemap):
 
 def assemble(out, selection, core, audit, registry, id_ledger):
     """Turn parsed reader output into records. Pure apart from the registry and ID ledger it extends."""
-    pages, problems, duplicates = collect(out, selection["batches"])
+    relation_types = set(core["vocabulary"]["relationship_types"])
+    pages, problems, duplicates = collect(out, selection["batches"], relation_types)
     maps = {b["id"]: extract.load(out / "packets" / f"{b['id']}.map.json") for b in selection["batches"]
             if (out / "packets" / f"{b['id']}.map.json").exists()}
     transcripts = {p.stem: extract.load(p) for p in sorted((out / "transcripts").glob("*.json"))}
     concept_ids = {c["id"] for c in core["concepts"]}
     categories = {c["id"] for c in core["categories"]}
     node_types = set(core["vocabulary"]["node_types"])
-    relation_types = set(core["vocabulary"]["relationship_types"])
     core_terms = {}
     for concept in core["concepts"]:
         for name in (*concept["label"].values(), *concept.get("aliases", [])):

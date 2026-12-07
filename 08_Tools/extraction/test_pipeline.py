@@ -2,6 +2,7 @@
 and committed files only, so it runs in CI. LocalOCR* tests need the OCR artifacts of the workspace."""
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 
@@ -249,6 +250,53 @@ class Assembly(Fixture):
         self.assertEqual(repaired["problems"], [])
         self.assertEqual(len(repaired["inventory"]), 3)
 
+    def invalid_relation(self, *retries):
+        self.reader("b1.txt", self.good().replace("R|new:wind-reversal|drives|G000001|2|S\n",
+                                                  "R|new:wind-reversal|contains|G000001|2|S\n"
+                                                  "R|G000002|associated_with|G000001|2|S\n"))
+        for number, rows in enumerate(retries, 1):
+            pipeline.round_path(self.out, "b1", "retry", number).parent.mkdir(exist_ok=True)
+            extract.write(pipeline.round_path(self.out, "b1", "retry", number),
+                          f"P|HUM-01-p0001|body|1\n{rows}\nE|HUM-01-p0001\n")
+        result = self.assemble()[0]
+        return result, [d for d in result["duplicates"] if d["kind"] == "relation_superseded_by_retry"]
+
+    def test_a_retry_that_corrects_a_relation_type_supersedes_the_invalid_record(self):
+        before, _ = self.invalid_relation()
+        self.assertEqual(before["problems"][0]["errors"], ["unknown relation contains"])
+        fix = "R|new:wind-reversal|drives|G000001|2|S"
+        once, history = self.invalid_relation(fix)
+        twice, again = self.invalid_relation(fix, fix)
+        self.assertEqual(once["problems"], [])
+        self.assertEqual(once["relationships"], twice["relationships"])
+        self.assertEqual(history, again)
+        self.assertEqual([(h["original"], h["replacement"], h["retry"]) for h in history],
+                         [("R|new:wind-reversal|contains|G000001|2|S", fix, "b1.retry.txt")])
+        self.assertEqual([r["type"] for r in once["relationships"]], ["drives", "associated_with", "drives"])
+        self.assertIn("|contains|", (self.out / "reader" / "b1.txt").read_text(encoding="utf-8"))
+
+    def test_a_retry_never_supersedes_on_partial_or_ambiguous_identity(self):
+        for rows in ("R|new:wind-reversal|drives|G000001|1|S",      # other evidence
+                     "R|G000001|drives|new:wind-reversal|2|S",      # reversed
+                     "R|new:wind-reversal|causes|G000001|2|S",      # replacement is invalid too
+                     "R|new:wind-reversal|drives|G000001|2|S\nR|new:wind-reversal|associated_with|G000001|2|S"):
+            with self.subTest(rows):
+                result, history = self.invalid_relation(rows)
+                self.assertEqual(history, [])
+                self.assertIn("unknown relation contains", [e for p in result["problems"] for e in p["errors"]])
+
+    def test_a_retry_never_supersedes_a_valid_relation(self):
+        result, history = self.invalid_relation("R|new:wind-reversal|drives|G000001|2|S\n"
+                                                "R|G000002|drives|G000001|2|S")
+        self.assertEqual(len(history), 1)
+        self.assertIn("associated_with", [r["type"] for r in result["relationships"]])
+        self.assertEqual(len(result["relationships"]), 4)
+
+    def test_a_retry_keeps_every_audit_claim_of_an_untouched_item(self):
+        pages = {"p": {"records": [["A", "2", "c01"], ["A", "2", "c02"]]}}
+        pipeline.apply_retry(pages, {"p": {"records": []}})
+        self.assertEqual(pages["p"]["records"], [["A", "2", "c01"], ["A", "2", "c02"]])
+
     def test_an_audited_passage_without_an_item_is_reported_and_repaired_in_a_later_retry_round(self):
         d = self.L["HUM-01-p0002", 2]
         good = self.good()
@@ -322,6 +370,44 @@ class CommittedPilot2(unittest.TestCase):
             expected = "\n".join(pages[x["page_id"]]["lines"][x["n"] - 1]["text"] for x in lines)
             actual = item["provenance"]["ocr_text"] or item["source_text"]
             self.assertEqual(actual, expected, item["id"])
+
+
+SAVED = HERE / "controller-runs" / "batch-0005"
+
+
+class LocalOCRSavedBatch(unittest.TestCase):
+    """The batch that stopped because each repair of one relation was added beside the bad record."""
+
+    def test_saved_repairs_resolve_the_failed_batch(self):
+        if not (SAVED / "attempts" / "03" / "receipt.json").exists():
+            self.skipTest("saved controller batch is local only")
+        with tempfile.TemporaryDirectory() as path:
+            out = Path(path) / "batch"
+            shutil.copytree(SAVED, out, ignore=shutil.ignore_patterns("recovery", "offline-reconciliation", "*.jsonl"))
+            old = extract.load(out / "relationships.json")
+            inventory = (out / "inventory.json").read_bytes()
+            first = pipeline.build(out, out / "registry.json")
+            built = {n: (out / n).read_bytes() for n in ("inventory.json", "relationships.json", "duplicates.json")}
+            self.assertEqual((first["items"], first["relationships"], first["problems"]), (38, 7, 0))
+            # the old merge also lost one of two reader-declared audit links on an untouched item
+            changed = [(new["id"], [(x["claim_id"], x["linked_by"], y["linked_by"]) for x, y in zip(was["audit"], new["audit"]) if x != y])
+                       for was, new in zip(json.loads(inventory), json.loads(built["inventory.json"])) if was != new]
+            self.assertEqual(changed, [("HUM-02-p0025-x002", [("HUM-02-p0025-c01", "text_overlap", "reader")])])
+            # the same correction is already accepted beside the bad record, so no relationship is lost or added
+            self.assertEqual(sorted((r["from"], r["type"], r["to"]) for r in old),
+                             sorted((r["from"], r["type"], r["to"]) for r in extract.load(out / "relationships.json")))
+            [entry] = [d for d in extract.load(out / "duplicates.json") if d["kind"] == "relation_superseded_by_retry"]
+            self.assertEqual(entry["original"], "R|new:african-culture-area|contains|TGP-51ca3b0fe8|8|S")
+            # repeat the repair as a further round, and rebuild
+            shutil.copy2(out / "reader" / "cli-six.retry2.txt", out / "reader" / "cli-six.retry3.txt")
+            self.assertEqual(pipeline.build(out, out / "registry.json"), first)
+            self.assertEqual({n: (out / n).read_bytes() for n in built}, built)
+            result = {k: extract.load(out / (n + ".json")) for k, n in (
+                ("inventory", "inventory"), ("relationships", "relationships"),
+                ("coverage", "page-coverage"), ("problems", "build-problems"))}
+            errors, _ = pipeline.check(extract.load(out / "selection.json"), extract.core(),
+                                       reg.load(out / "registry.json"), result)
+            self.assertEqual(errors, [])
 
 
 @unittest.skipUnless(extract.BATCH.exists() and (PILOT2 / "selection.json").exists(), "requires local OCR artifacts")
