@@ -62,7 +62,8 @@ F|n|notation|sym=meaning[unit]; sym=meaning[-]|assumptions or -|applicability   
 V|n|subject|what a learner should get|ref,ref                                    required for diagram map table illustration
 Q|n|suspected scientific error not already in an AUDIT note (state it, do not correct)
 A|n|claim_id
-R|from_ref|relation|to_ref|n,n|S or I       S = stated by the source, I = your inference. evidence = item numbers of this same page
+R|from_ref|relation|to_ref|n,n|S            S = stated by the source. evidence = item numbers of this same page
+   Propose a relation only when the cited lines state it. Never infer one; a page may have none.
 N|key|level|english|thai|node_type|category|synonym;synonym|why
    level 2 core concept, 3 detailed concept/subtype/mechanism/technique. Definitions, examples, properties,
    numbers and limitations are level 4: attach them as items to a concept, never as N. Propose a node only if

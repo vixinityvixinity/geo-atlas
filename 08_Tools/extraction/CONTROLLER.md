@@ -40,6 +40,8 @@ Each batch has a private directory under `08_Tools/extraction/controller-runs/`.
 
 An item that cites only a neighboring page is a build problem. The existing targeted repair must cite its own page or drop it.
 
+The reader is told to propose only relationships the page states, not its own inferences.
+
 Every candidate relationship gets its own verdict, shown with the evidence items it cites. These verdicts are gated apart from items, so they cannot dilute the 5% item threshold. A relationship judged wrong is quarantined, and a second high-severity one fails the batch. Review groups hold eight verdicts and grow to at most twelve only when the remaining launches could not cover the review otherwise.
 
 The scan review uses the same model family in a fresh CLI session. The existing serious-error and omission thresholds apply. Completed output is pending editorial review. Registry changes stay provisional, and the quarantine overlay includes errors and relationships grounded in affected items. The controller never invokes publication, ingestion, merge or deployment.
