@@ -94,7 +94,7 @@ class Gate(Fixture):
         self.assertEqual(pipeline.resume_plan(self.out, self.selection), {})
 
     def review(self, verdict):
-        made = rollout.review(self.out, "b1", images=False)
+        made = rollout.review(self.out, "b1", images=False, registry_path=self.registry)
         lines = [verdict.format(n=n) for n in range(1, made["marked"] + 1)]
         self.reader("unused.txt", "")
         extract.write(self.out / "review" / "b1.out.txt", "\n".join(lines + ["E|review"]) + "\n")
@@ -121,8 +121,43 @@ class Gate(Fixture):
         self.assertTrue(findings)
         inventory = extract.load(self.out / "inventory.json")
         result = rollout.overlay([], {}, [("r", inventory, extract.load(self.out / "relationships.json"), findings)], [])
-        self.assertLessEqual(set(findings), {i["item"] for i in result["items"]})
+        self.assertEqual(set(findings), {i["item"] for i in result["items"]} | set(result["relationships"]))
         self.assertIn("quarantined_pending_check", {r["state"] for r in result["relationships"].values()})
+
+
+    def judge_relations(self, bad, keep=None):
+        self.reader("b1.txt", self.good())
+        rollout.gate(self.out, "b1", self.registry)
+        self.review("OK|{n}")
+        mapping = extract.load(self.out / "review" / "b1.map.json")
+        rows = [f"OK|{n}" for n in map(int, mapping["items"]) if n not in mapping["relations"]]
+        rows += [f"ERR|{n}|high|evidence is about something else" if i < bad else f"OK|{n}"
+                 for i, n in enumerate(mapping["relations"][:keep])]
+        extract.write(self.out / "review" / "b1.out.txt", "\n".join(rows + ["E|review"]) + "\n")
+        return rollout.gate(self.out, "b1", self.registry)["checks"], mapping
+
+    def test_every_relationship_is_reviewed_with_its_evidence(self):
+        checks, mapping = self.judge_relations(0)
+        edges = extract.load(self.out / "relationships.json")
+        self.assertEqual({mapping["items"][str(n)] for n in mapping["relations"]}, {r["id"] for r in edges})
+        text = (self.out / "review" / "b1.txt").read_text(encoding="utf-8")
+        self.assertIn("relation: Wind reversal --drives--> Monsoon || evidence: HUM-01-p0001-x002 Wind reversal", text)
+        self.assertTrue(checks["relationship_review"]["pass"])
+
+    def test_an_unsupported_relationship_is_quarantined_and_a_second_fails_the_gate(self):
+        checks, _ = self.judge_relations(1)
+        self.assertTrue(checks["relationship_review"]["pass"])
+        # a bad relationship never changes the item error share
+        self.assertEqual((checks["quality_review"]["high_errors"], checks["quality_review"]["errors"]), (0, 0))
+        [bad] = checks["relationship_review"]["quarantined"]
+        overlay = rollout.overlay([], {}, [("r", extract.load(self.out / "inventory.json"), extract.load(
+            self.out / "relationships.json"), rollout.review_findings(self.out / "review"))], [])
+        self.assertEqual(overlay["relationships"][bad]["state"], "quarantined_pending_check")
+        self.assertNotIn(bad, {i["item"] for i in overlay["items"]})
+        self.assertFalse(self.judge_relations(2)[0]["relationship_review"]["pass"])
+
+    def test_an_unjudged_relationship_fails_the_gate(self):
+        self.assertFalse(self.judge_relations(0, keep=1)[0]["relationship_review"]["pass"])
 
 
 @unittest.skipUnless(extract.BATCH.exists(), "needs workspace OCR artifacts")

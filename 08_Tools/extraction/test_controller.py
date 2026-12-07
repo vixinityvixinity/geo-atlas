@@ -392,6 +392,13 @@ class SixPageBatch(unittest.TestCase):
         with self.assertRaisesRegex(claude_cli.StopRun, "limit reached"):
             runner.call("review", self.pages, review_ids=[1])
 
+    def test_review_groups_grow_only_to_fit_the_remaining_launches(self):
+        runner, cli, mapping = self.corrected_recovery(
+            ["\n".join([*(f"OK|{n}" for n in group), "E|review"]) for group in (range(1, 11), range(11, 21))])
+        extract.write(self.out / "attempts" / "04" / "request.json", {"stage": "extract"})
+        controller.check_review(runner.grouped_review(self.pages, mapping), self.pages, mapping)
+        self.assertEqual(len(cli.calls), 2)
+
     def test_corrected_recovery_cannot_re_ask_for_a_missing_verdict(self):
         runner, cli, mapping = self.corrected_recovery(["OK|1\nE|review"] + [
             "\n".join([*(f"OK|{n}" for n in group), "E|review"]) for group in (range(8, 15), range(15, 21))])

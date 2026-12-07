@@ -38,6 +38,8 @@ Create an empty `STOP` file in the batch directory or press Ctrl+C to stop. On a
 
 Each batch has a private directory under `08_Tools/extraction/controller-runs/`. Its inventory, proposal registry, review, gate report and overlay stay there. A blocked batch records its issue in `quarantine/blocked.json` and keeps its evidence for inspection. The original model stream and stderr are local and may contain textbook material. Keep the run directory out of Git.
 
+Every candidate relationship gets its own verdict, shown with the evidence items it cites. These verdicts are gated apart from items, so they cannot dilute the 5% item threshold. A relationship judged wrong is quarantined, and a second high-severity one fails the batch. Review groups hold eight verdicts and grow to at most twelve only when the remaining launches could not cover the review otherwise.
+
 The scan review uses the same model family in a fresh CLI session. The existing serious-error and omission thresholds apply. Completed output is pending editorial review. Registry changes stay provisional, and the quarantine overlay includes errors and relationships grounded in affected items. The controller never invokes publication, ingestion, merge or deployment.
 
 ### TGEO-932 checkpoint recovery

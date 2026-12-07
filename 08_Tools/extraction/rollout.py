@@ -31,6 +31,7 @@ QUOTA = {"PHYS": 2, "HUM": 2, "TECH": 1}
 SAMPLE_SHARE = 0.10
 HIGH_ERROR_SHARE = 0.05
 HIGH_MISSES = 1
+HIGH_RELATION_ERRORS = 1  # each one is quarantined; a second fails the batch
 # educational harm, worst first
 TIERS = ["formula_units", "causal_process", "classification_definition", "numeric_fact", "source_inconsistency", "typo"]
 BUILT = ("inventory", "relationships", "page-coverage", "build-problems", "duplicates", "id-ledger")
@@ -40,6 +41,8 @@ Check extracted items against the page images. Open each listed image once. Item
 verdict line; unmarked items are shown so that you can tell what is missing. Judge: wording, numbers, operators,
 super/subscripts, units, diagram or map labels, item type, and whether the gloss says what the page says.
 Judge fidelity to the page only. Do not research and do not correct the textbook.
+A marked relation needs a verdict too. Its evidence items are quoted after it. Answer ERR high when that evidence
+does not support the relation or its direction, even if the relation is true in general.
 Output one record per line:
 OK|n
 ERR|n|high or low|what differs from the page      high = a learner would learn something wrong
@@ -180,11 +183,16 @@ def review_selection(items, seed=SEED):
     return {k: v for k, v in marked.items() if v}
 
 
-def review(out, batch_id, images=True):
+def review(out, batch_id, images=True, registry_path=reg.PATH):
     selection = extract.load(out / "selection.json")
     batch = next(b for b in selection["batches"] if b["id"] == batch_id)
     items = [i for i in extract.load(out / "inventory.json") if i["page_id"] in batch["pages"]]
     marked = review_selection(items)
+    relations = [r for r in extract.load(out / "relationships.json") if r["page_id"] in batch["pages"]]
+    by_id = {i["id"]: i for i in items}
+    names = {**{c["id"]: c["label"]["en"] for c in extract.core()["concepts"]},
+             **{e["pid"]: e["en"] for e in reg.load(registry_path)["entries"]}}
+    reasons = {**marked, **{r["id"]: ["relation"] for r in relations}}
     lines, numbers, n = REVIEW.rstrip("\n").split("\n"), {}, 0
     for page_id in batch["pages"]:
         mine = [i for i in items if i["page_id"] == page_id]
@@ -208,14 +216,21 @@ def review(out, batch_id, images=True):
             for field in ("formula", "visual"):
                 if field in item:
                     lines.append(f"   {field}: {json.dumps(item[field], ensure_ascii=False)}")
+        for row in (r for r in relations if r["page_id"] == page_id):
+            n += 1
+            numbers[str(n)] = row["id"]
+            proof = "; ".join(f"{e} {by_id[e]['label']}: {by_id[e]['gloss_en']}" for e in row["evidence_item_ids"] if e in by_id)
+            lines.append(f"*{n} relation: {names.get(row['from'], row['from'])} --{row['type']}--> "
+                         f"{names.get(row['to'], row['to'])} || evidence: {proof}")
     extract.write(out / "review" / f"{batch_id}.txt", "\n".join(lines) + "\n")
     extract.write(out / "review" / f"{batch_id}.map.json",
-                  {"items": numbers, "reasons": {k: marked[k] for k in numbers.values()}})
+                  {"items": numbers, "reasons": {k: reasons[k] for k in numbers.values()},
+                   "relations": [int(k) for k, v in numbers.items() if reasons[v] == ["relation"]]})
     target = out / "review" / f"{batch_id}.out.txt"
     if not target.exists() or pipeline.unwritten(target):
         extract.write(target, pipeline.STUB + "\n")
     return {"marked": n, "items": len(items), "read": f"review/{batch_id}.txt", "write_to": f"review/{batch_id}.out.txt",
-            "reasons": dict(Counter(r for k in numbers.values() for r in marked[k]))}
+            "reasons": dict(Counter(r for k in numbers.values() for r in reasons[k]))}
 
 
 def review_findings(folder):
@@ -245,23 +260,27 @@ def overlay(queue, triage, all_runs, reconciliation):
     for row in queue:
         assertions[row["item"]] = {"tier": triage[row["queue_id"]]["tier"], "why": triage[row["queue_id"]]["why"],
                                    "origin": "verification_queue", "concern": row["concern"]}
-    for name, inventory, _, findings in all_runs:
+    for name, inventory, rows, findings in all_runs:
+        edges = {row["id"] for row in rows}
         for item in inventory:
             if item.get("reader_concern") and item["id"] not in assertions:
                 assertions[item["id"]] = {"tier": "untriaged", "why": f"new reader concern in {name}",
                                           "origin": "reader_concern", "concern": item["reader_concern"]}
         for identifier, verdict in findings.items():
-            if identifier not in assertions:
+            if identifier not in assertions and identifier not in edges:
                 assertions[identifier] = {"tier": "untriaged", "why": f"quality review ({verdict['severity']}) in {name}",
                                           "origin": "quality_review", "concern": verdict["problem"]}
     withheld = {d["id"] for d in reconciliation if d["decision"] == "withhold"}
     candidates = sorted(d["id"] for d in reconciliation if d["decision"] != "withhold")
     relationships = {}
-    for _, _, rows, _ in all_runs:
+    for _, _, rows, findings in all_runs:
         for row in rows:
             cause = sorted(set(row["evidence_item_ids"]) & set(assertions))
             if row["id"] in withheld:
                 relationships[row["id"]] = {"state": "withheld", "evidence": cause}
+            elif row["id"] in findings:
+                relationships[row["id"]] = {"state": "quarantined_pending_check", "evidence": cause,
+                                            "concern": findings[row["id"]]["problem"]}
             elif cause:
                 relationships[row["id"]] = {"state": "quarantined_pending_check", "evidence": cause}
     rank = {t: n for n, t in enumerate(["untriaged", *TIERS])}
@@ -305,7 +324,7 @@ def review_result(out, batch_id):
     mapping, output = out / "review" / f"{batch_id}.map.json", out / "review" / f"{batch_id}.out.txt"
     if not mapping.exists() or not output.exists() or pipeline.unwritten(output):
         return {"pass": False, "detail": "review not run"}
-    numbers = {int(n) for n in extract.load(mapping)["items"]}
+    numbers = {int(n) for n in extract.load(mapping)["items"]} - set(extract.load(mapping).get("relations", []))
     found = parse_review(output.read_text(encoding="utf-8-sig"))
     errors = {n: v for n, v in found["verdicts"].items() if v and n in numbers}
     high = sum(v["severity"] == "high" for v in errors.values())
@@ -317,6 +336,20 @@ def review_result(out, batch_id):
             "reviewed": len(numbers), "unjudged": unjudged, "errors": len(errors), "high_errors": high,
             "high_error_share": round(share, 3), "misses": len(found["misses"]), "high_misses": len(misses),
             "malformed": found["malformed"]}
+
+
+def relation_result(out, batch_id):
+    """Relations are judged apart from items, so they cannot dilute the item error share."""
+    mapping, output = out / "review" / f"{batch_id}.map.json", out / "review" / f"{batch_id}.out.txt"
+    saved = read_optional(mapping, {})
+    if "relations" not in saved or not output.exists() or pipeline.unwritten(output):
+        return {"pass": False, "detail": "relationship review not run"}
+    found = parse_review(output.read_text(encoding="utf-8-sig"))
+    unjudged = [n for n in saved["relations"] if n not in found["verdicts"]]
+    errors = {saved["items"][str(n)]: found["verdicts"][n] for n in saved["relations"] if found["verdicts"].get(n)}
+    high = sum(v["severity"] == "high" for v in errors.values())
+    return {"pass": found["complete"] and not unjudged and high <= HIGH_RELATION_ERRORS,
+            "reviewed": len(saved["relations"]), "unjudged": unjudged, "high_errors": high, "quarantined": sorted(errors)}
 
 
 def gate(out, batch_id, registry_path=reg.PATH, *, require_smoke_resume=True):
@@ -343,8 +376,10 @@ def gate(out, batch_id, registry_path=reg.PATH, *, require_smoke_resume=True):
         passed = read_optional(out / "gate" / f"{smoke}.json", {}).get("pass", False)
         checks["smoke_gate_passed_first"] = {"pass": passed}
     checks["quality_review"] = review_result(out, batch_id)
+    checks["relationship_review"] = relation_result(out, batch_id)
     report = {"batch": batch_id, "pass": all(c["pass"] for c in checks.values()),
-              "thresholds": {"high_error_share": HIGH_ERROR_SHARE, "high_misses": HIGH_MISSES, "sample_share": SAMPLE_SHARE},
+              "thresholds": {"high_error_share": HIGH_ERROR_SHARE, "high_misses": HIGH_MISSES,
+                             "high_relation_errors": HIGH_RELATION_ERRORS, "sample_share": SAMPLE_SHARE},
               "checks": checks}
     extract.write(out / "gate" / f"{batch_id}.json", report)
     return report

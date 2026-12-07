@@ -395,7 +395,7 @@ class Runner:
         atomic(folder / "exit.json", {"code": code, "elapsed_ms": round((time.monotonic() - started) * 1000)})
         return self.settle(folder)
 
-    def grouped_review(self, pages, mapping, size=8):
+    def grouped_review(self, pages, mapping, size=None):
         expected = set(map(int, mapping["items"]))
         verdicts, misses = {}, {}
         requested = set()
@@ -424,6 +424,9 @@ class Runner:
             ingest(row, set(ids), extract.load(folder / "request.json")["pages"])
 
         pending = sorted(expected - requested)
+        # Groups grow past eight only when the remaining launches could not cover the review otherwise.
+        left = max(launch_max(self.plan) - status(self.out)["attempts"], 1)
+        size = size or min(max(8, -(-len(pending) // left)), 12)
         for start in range(0, len(pending), size):
             ask(pending[start:start + size], False)
         while expected - verdicts.keys():
@@ -512,7 +515,7 @@ class Runner:
         errors, _ = pipeline.check(extract.load(out / "selection.json"), extract.core(), reg.load(registry), result)
         if errors:
             self.quarantine("validator", "Inventory failed the extraction validator", errors)
-        rollout.review(out, BATCH, images=False)
+        rollout.review(out, BATCH, images=False, registry_path=registry)
         mapping = extract.load(out / "review" / f"{BATCH}.map.json")
         if review_only and not corrected and file_hashes(out, [f"review/{BATCH}.map.json"]) != {
                 f"review/{BATCH}.map.json": recovery["originals"][f"review/{BATCH}.map.json"]}:
@@ -521,7 +524,7 @@ class Runner:
             if item_only:
                 review = self.item_review(mapping)
             elif review_only or len(mapping["items"]) > 8:
-                review = self.grouped_review(wanted, mapping, 7 if corrected else 8)
+                review = self.grouped_review(wanted, mapping, 7 if corrected else None)
             else:
                 prior = next((folder for folder in reversed(attempts(out)) if
                               receipt(folder).get("stage") == "review" and not receipt(folder).get("interrupted")), None)
