@@ -168,11 +168,22 @@ def available_events(stream):
             yield event
 
 
+# The owner approved running past Claude's weekly-limit warning below this share (2026-12-07). Nothing else is tolerated.
+WEEKLY_WARNING_MAX = 0.90
+
+
 def limit_problem(event):
     if event.get("type") != "rate_limit_event":
         return False
     info = event.get("rate_limit_info") or {}
-    return info.get("status") != "allowed" or bool(info.get("isUsingOverage"))
+    if info.get("status") == "allowed":
+        return bool(info.get("isUsingOverage"))
+    used, windows = info.get("utilization"), info.get("unifiedWindows")
+    return not (info.get("status") == "allowed_warning" and info.get("rateLimitType") == "seven_day"
+                and info.get("isUsingOverage") is False and type(used) in (int, float) and 0 <= used < WEEKLY_WARNING_MAX
+                and isinstance(windows, dict) and "five_hour" in windows
+                and all(isinstance(w, dict) and w.get("status") == "allowed"
+                        for name, w in windows.items() if name != "seven_day"))
 
 
 def inspect_stream(stdout, returncode, images):

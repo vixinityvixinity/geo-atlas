@@ -29,11 +29,12 @@ MAX_REPAIRS = 2
 RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935", "batch-0004": "TGEO-937",
                     "batch-0005": "owner-batch-0005", "batch-0007": "owner-batch-0007",
                     "batch-0009": "owner-batch-0009", "batch-0010": "owner-batch-0010", "batch-0011": "owner-batch-0011",
-                    "batch-0014": "owner-batch-0014"}
+                    "batch-0014": "owner-batch-0014", "batch-0017": "owner-batch-0017"}
 # Observed tokens, repairs and launches each recovery must carry forward.
 RECOVERY_BUDGET = {"batch-0002": (86203, 1, 2), "batch-0003": (74819, 0, 2), "batch-0004": (131868, 2, 6),
                    "batch-0005": (79258, 2, 3), "batch-0007": (53018, 0, 1), "batch-0009": (130257, 1, 5),
-                   "batch-0010": (113121, 1, 5), "batch-0011": (84514, 2, 3), "batch-0014": (124757, 1, 5)}
+                   "batch-0010": (113121, 1, 5), "batch-0011": (84514, 2, 3), "batch-0014": (124757, 1, 5),
+                   "batch-0017": (15848, 0, 1)}
 # The owner approved one launch beyond the cap, for the fresh verdict on this corrected item only (2026-12-07).
 EXTRA_LAUNCH_ITEM = "HUM-02-p0010-x006"
 # Recoveries that apply reviewed offline corrections: the stop they answer and the only pages they may touch.
@@ -44,6 +45,8 @@ OFFLINE_CORRECTIONS = {"batch-0004": ("quality-gate", ["HUM-02-p0007", "HUM-02-p
                        "batch-0014": ("quality-gate", ["HUM-03-p0021", "HUM-03-p0022"])}
 # Corrections after a finished review: saved verdicts carry over, with a fresh verdict only for the item named (if any).
 CARRIED_REVIEW = {"TGEO-937": EXTRA_LAUNCH_ITEM, "owner-batch-0009": None, "owner-batch-0010": None, "owner-batch-0014": None}
+# A first launch stopped by a plan-limit warning before any reply, restarted with that launch still counted.
+RESTARTED = "owner-batch-0017"
 TOKEN_LIMIT = 250_000
 TIMEOUT = 480
 
@@ -479,7 +482,7 @@ class Runner:
             remaining = [p for p in wanted if p not in status(out)["pages_complete"]]
             if not remaining:
                 break
-            if recovery:
+            if recovery and recovery["origin_request"] != RESTARTED:
                 self.quarantine("recovery", "Recovery requires all original extraction checkpoints", None)
             row = self.call("extract", remaining)
             self.require_acceptable(row, attempts(out)[-1])
@@ -492,9 +495,10 @@ class Runner:
         review_only = origin == "TGEO-935" or corrected
         saved_reply = origin == "owner-batch-0007"
         released = origin == "owner-batch-0011"
+        restarted = origin == RESTARTED
         if corrected or released:
             retries.append({"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
-        elif recovery and not review_only and not saved_reply:
+        elif recovery and not review_only and not saved_reply and not restarted:
             retries.insert(0, {"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
         for number, row in enumerate(retries, 1):
             atomic(pipeline.round_path(out, BATCH, "retry", number), row["records"])
@@ -508,7 +512,7 @@ class Runner:
             problems = extract.load(out / "build-problems.json")
             retry_pages = sorted({row["page"] for row in problems if row["page"]})
             if (review_only or not retry_pages or any(row["page"] not in wanted for row in problems)
-                    or recovery and not saved_reply and not released and len(retry_pages) != 1):
+                    or recovery and not saved_reply and not released and not restarted and len(retry_pages) != 1):
                 self.quarantine("build", "Unresolved extraction validation problems", problems)
             pipeline.retry_packet(out, BATCH)
             row = self.call("retry", retry_pages)
@@ -594,6 +598,8 @@ def prepare_recovery(original):
         return prepare_saved_reply_recovery(original, out)
     if original.name == "batch-0011":
         return prepare_released_recovery(original, out)
+    if RECOVERY_ORIGINS[original.name] == RESTARTED:
+        return prepare_restarted_recovery(original, out)
     if original.name in OFFLINE_CORRECTIONS:
         return prepare_corrected_recovery(original, out)
     old = extract.load(original / "plan.json")
@@ -828,6 +834,37 @@ def prepare_released_recovery(original, out):
     return plan
 
 
+def prepare_restarted_recovery(original, out):
+    """Restart a batch whose first launch was stopped by a plan-limit warning. That launch and its usage keep counting."""
+    old = extract.load(original / "plan.json")
+    baseline = status(original)
+    tokens, repairs, launches = RECOVERY_BUDGET[original.name]
+    if (baseline["complete"] or baseline["pages_complete"] or old["token_limit"] != TOKEN_LIMIT
+            or (baseline["tokens"], baseline["limits"]["repairs_reserved"], baseline["confirmed_launches"],
+                baseline["attempts"], baseline["unknown_usage_attempts"]) != (tokens, repairs, launches, launches, 1)
+            or old["frozen"] != frozen_inputs(original)
+            or extract.load(original / "quarantine" / "blocked.json") != {
+                "category": "attempt", "details": "01",
+                "reason": "Claude reported a plan limit warning or consumption of usage credits"}
+            or any(claude_cli.limit_problem(event) for event in telemetry.events(attempts(original)[0] / "stdout.jsonl"))):
+        raise StopRun("Original evidence or budget differs from the approved restart")
+    originals = file_hashes(original, [p.relative_to(original).as_posix() for p in sorted(original.rglob("*")) if p.is_file()])
+    attempted = [p.relative_to(original).as_posix() for folder in attempts(original)
+                 for p in sorted(folder.iterdir()) if p.is_file()]
+    source = source_fingerprint()
+    out.mkdir()
+    for name in [*old["frozen"], *attempted]:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(original / name, out / name)
+    if source != source_fingerprint() or file_hashes(original, originals) != originals:
+        raise StopRun("Original evidence changed during staging")
+    plan = {"version": VERSION, "pages": old["pages"], "source": source, "token_limit": old["token_limit"],
+            "frozen": frozen_inputs(out), "recovery": {"origin_request": RECOVERY_ORIGINS[original.name],
+            "attempts": launches, "originals": originals, "frozen": file_hashes(out, attempted), "released_limit": 1}}
+    atomic(out / "plan.json", plan)
+    return plan
+
+
 def check_recovery(out, plan):
     recovery = plan["recovery"]
     if (out.parent.name not in RECOVERY_ORIGINS or recovery["origin_request"] != RECOVERY_ORIGINS[out.parent.name]
@@ -841,7 +878,8 @@ def check_recovery(out, plan):
     tokens, repairs, launches = RECOVERY_BUDGET[out.parent.name]
     if (accounting["tokens"] != tokens or accounting["unknown_usage_attempts"] > recovery.get("released_limit", 0)
             or accounting["confirmed_launches"] != launches
-            or accounting["limits"]["repairs_reserved"] != repairs or accounting["pages_complete"] != sorted(plan["pages"])
+            or accounting["limits"]["repairs_reserved"] != repairs
+            or accounting["pages_complete"] != ([] if recovery["origin_request"] == RESTARTED else sorted(plan["pages"]))
             or plan["token_limit"] != TOKEN_LIMIT):
         raise StopRun("Recovery accounting does not match the original budget")
 

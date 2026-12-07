@@ -74,6 +74,22 @@ class Transport(unittest.TestCase):
                 self.assertTrue(claude_cli.inspect_stream(stream("E|review", [image], **flagged), 0, {image})["problem"])
         self.assertTrue(claude_cli.inspect_stream(stream("E|review", [image]), 0, set())["problem"])
 
+    def test_only_a_weekly_warning_below_ninety_percent_is_tolerated(self):
+        def stops(**changes):
+            info = {"status": "allowed_warning", "rateLimitType": "seven_day", "utilization": 0.75, "isUsingOverage": False,
+                    "unifiedWindows": {"five_hour": {"status": "allowed"}, "seven_day": {"status": "allowed_warning"}}}
+            return claude_cli.limit_problem({"type": "rate_limit_event", "rate_limit_info": {**info, **changes}})
+
+        self.assertFalse(stops())
+        self.assertFalse(stops(utilization=0.89))
+        for changes in ({"utilization": 0.9}, {"utilization": None}, {"utilization": True}, {"isUsingOverage": True},
+                        {"isUsingOverage": None}, {"status": "rejected"}, {"rateLimitType": "five_hour"},
+                        {"unifiedWindows": None}, {"unifiedWindows": {}},
+                        {"unifiedWindows": {"five_hour": {"status": "allowed_warning"}}},
+                        {"status": "allowed", "isUsingOverage": True}):
+            with self.subTest(changes=changes):
+                self.assertTrue(stops(**changes))
+
 
 class FakeCLI:
     def __init__(self, outputs):
@@ -382,6 +398,19 @@ class SixPageBatch(unittest.TestCase):
         self.assertEqual([len(images) for images in cli.calls], [6])
         self.assertEqual((result["usage"]["attempts"], result["usage"]["limits"]["repairs_reserved"],
                           result["usage"]["unknown_usage_attempts"]), (3, 1, 1))
+
+    def test_restart_after_a_first_launch_warning_still_counts_that_launch(self):
+        seed = controller.Runner(self.out, self.plan, FakeCLI(["unused"]), True, False)
+        seed.call("extract", self.pages)
+        first = controller.attempts(self.out)[0]
+        extract.write(first / "receipt.json", {"stage": "extract", "problem": "plan limit warning"})
+        (first / "stdout.jsonl").write_text('{"type":"assistant"}\n', encoding="utf-8")
+        self.plan["recovery"] = {"origin_request": controller.RESTARTED, "attempts": 1, "released_limit": 1}
+        cli = FakeCLI(["".join(self.records), self.review])
+        result = self.run_with(cli)
+        self.assertTrue(result["pass"])
+        self.assertEqual([len(images) for images in cli.calls], [6, 6])
+        self.assertEqual((result["usage"]["attempts"], result["usage"]["unknown_usage_attempts"]), (3, 1))
 
     def test_unknown_usage_beyond_the_release_still_quarantines(self):
         with self.assertRaisesRegex(claude_cli.StopRun, "unknown token usage"):
