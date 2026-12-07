@@ -78,7 +78,7 @@ class PinnedInputsTest(unittest.TestCase):
                 target = baseline / rel
                 target.parent.mkdir(parents=True, exist_ok=True)
                 backup = fixtures / source.name
-                if rel in {"03_Atlas_Core/data/claims.json", "03_Atlas_Core/data/manifest.json"}:
+                if rel in {"03_Atlas_Core/data/claims.json", "03_Atlas_Core/data/concepts.json", "03_Atlas_Core/data/manifest.json"}:
                     source = backup
                 shutil.copyfile(source, target)
             self.assertEqual(cpi.main(["--root", str(baseline)]), 0)
@@ -88,7 +88,9 @@ class PinnedInputsTest(unittest.TestCase):
             _, integrated = graph(REPO / "03_Atlas_Core/data")
             supported, findings, originals = audited_records(baseline, snapshot, integrated, excluded)
             legacy = json.loads((fixtures / "claims.json").read_text(encoding="utf-8"))
-            self.assertEqual(integrated["claims"], legacy + supported)
+            historical_claims = legacy + supported
+            # This historical import stays intact when later approved content is appended.
+            self.assertEqual(integrated["claims"][:len(historical_claims)], historical_claims)
             self.assertEqual(integrated["scientific_findings"], findings)
             self.assertEqual(integrated["finding_sources"], originals)
             for name in ("claims", "coverage", "scientific_findings", "finding_sources", "manifest"):
