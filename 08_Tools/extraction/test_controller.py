@@ -514,6 +514,22 @@ class SixPageBatch(unittest.TestCase):
             runner.item_review(mapping)
         self.assertEqual(cli.calls, [])
 
+    def test_item_recovery_asks_for_the_approved_new_sample_and_refuses_any_other(self):
+        runner, cli, mapping = self.item_recovery("OK|1\nE|review")
+        path = self.out / "original-review" / "map.json"
+        saved = extract.load(path)
+        saved["items"]["2"] = "also withdrawn"  # the target was not in the original sample
+        extract.write(path, saved)
+        self.plan["recovery"]["withdrawn"].append("also withdrawn")
+        extra = {"items": {**mapping["items"], "22": "unapproved"}}
+        with self.assertRaisesRegex(claude_cli.StopRun, "scope differs"):
+            runner.item_review(extra)
+        self.assertEqual(cli.calls, [])
+        text = runner.item_review(mapping)
+        controller.check_review(text, self.pages, mapping)
+        self.assertEqual(text.splitlines()[:3], ["OK|1", "ERR|2|low|spelling", "OK|3"])
+        self.assertEqual(len(cli.calls), 1)
+
     def test_item_recovery_refuses_an_unexplained_scope_change_before_calling(self):
         runner, cli, mapping = self.item_recovery("OK|1\nE|review")
         del mapping["items"]["21"]

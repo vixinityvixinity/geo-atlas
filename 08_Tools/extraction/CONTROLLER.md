@@ -44,6 +44,8 @@ An item that cites only a neighboring page is a build problem. The existing targ
 
 The reader is told to propose only relationships the page states, not its own inferences.
 
+Withdrawing an item can bring another into the review sample. Recovery then asks only for that item's verdict, if the owner approved it by ID and a launch remains.
+
 Withdrawing a relationship never renumbers the others on its page, so saved verdicts stay with the right IDs.
 
 Every candidate relationship gets its own verdict, shown with the evidence items it cites. These verdicts are gated apart from items, so they cannot dilute the 5% item threshold. A relationship judged wrong is quarantined, and a second high-severity one fails the batch. Review groups hold eight verdicts and grow to at most twelve only when the remaining launches could not cover the review otherwise.

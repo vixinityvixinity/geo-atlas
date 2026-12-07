@@ -1,5 +1,7 @@
 # Changelog
 
+- Added a recovery for extraction batch-0019 (2026-12-07). It withdraws one wrong-page item and uses the batch's last allowed launch to review the item that replaces it in the sample, as the owner approved. The thresholds and caps are unchanged.
+
 - Let extraction run past Claude's weekly-limit warning below 90%, with the owner's approval (2026-12-07). Usage credits, 5-hour warnings and higher weekly use still stop a batch. Added a restart for batch-0017, which the warning stopped on its first launch; that launch still counts.
 
 - Kept extraction relationship IDs stable when one is withdrawn (2026-12-07). The next relationship on the page used to take over the withdrawn ID and could inherit its saved verdict. An offline recovery for batch-0014 withdraws two relationships. It passed the unchanged gate without new model calls and awaits editorial review.

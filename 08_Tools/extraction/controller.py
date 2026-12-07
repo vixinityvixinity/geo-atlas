@@ -29,12 +29,13 @@ MAX_REPAIRS = 2
 RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935", "batch-0004": "TGEO-937",
                     "batch-0005": "owner-batch-0005", "batch-0007": "owner-batch-0007",
                     "batch-0009": "owner-batch-0009", "batch-0010": "owner-batch-0010", "batch-0011": "owner-batch-0011",
-                    "batch-0014": "owner-batch-0014", "batch-0017": "owner-batch-0017"}
+                    "batch-0014": "owner-batch-0014", "batch-0017": "owner-batch-0017",
+                    "batch-0019": "owner-batch-0019"}
 # Observed tokens, repairs and launches each recovery must carry forward.
 RECOVERY_BUDGET = {"batch-0002": (86203, 1, 2), "batch-0003": (74819, 0, 2), "batch-0004": (131868, 2, 6),
                    "batch-0005": (79258, 2, 3), "batch-0007": (53018, 0, 1), "batch-0009": (130257, 1, 5),
                    "batch-0010": (113121, 1, 5), "batch-0011": (84514, 2, 3), "batch-0014": (124757, 1, 5),
-                   "batch-0017": (15848, 0, 1)}
+                   "batch-0017": (15848, 0, 1), "batch-0019": (111182, 1, 5)}
 # The owner approved one launch beyond the cap, for the fresh verdict on this corrected item only (2026-12-07).
 EXTRA_LAUNCH_ITEM = "HUM-02-p0010-x006"
 # Recoveries that apply reviewed offline corrections: the stop they answer and the only pages they may touch.
@@ -42,9 +43,11 @@ OFFLINE_CORRECTIONS = {"batch-0004": ("quality-gate", ["HUM-02-p0007", "HUM-02-p
                        "batch-0005": ("build", ["HUM-02-p0023", "HUM-02-p0028"]),
                        "batch-0009": ("quality-gate", ["HUM-02-p0063", "HUM-02-p0065"]),
                        "batch-0010": ("quality-gate", ["HUM-02-p0083", "HUM-02-p0086", "HUM-02-p0087"]),
-                       "batch-0014": ("quality-gate", ["HUM-03-p0021", "HUM-03-p0022"])}
+                       "batch-0014": ("quality-gate", ["HUM-03-p0021", "HUM-03-p0022"]),
+                       "batch-0019": ("quality-gate", ["HUM-03-p0074"])}
 # Corrections after a finished review: saved verdicts carry over, with a fresh verdict only for the item named (if any).
-CARRIED_REVIEW = {"TGEO-937": EXTRA_LAUNCH_ITEM, "owner-batch-0009": None, "owner-batch-0010": None, "owner-batch-0014": None}
+CARRIED_REVIEW = {"TGEO-937": EXTRA_LAUNCH_ITEM, "owner-batch-0009": None, "owner-batch-0010": None, "owner-batch-0014": None,
+                  "owner-batch-0019": "HUM-03-p0074-x003"}
 # A first launch stopped by a plan-limit warning before any reply, restarted with that launch still counted.
 RESTARTED = "owner-batch-0017"
 TOKEN_LIMIT = 250_000
@@ -445,14 +448,14 @@ class Runner:
         return "\n".join([*(verdicts[n] for n in sorted(verdicts)), *misses, "E|review", ""])
 
     def item_review(self, mapping):
-        """Carry each saved verdict to its unchanged item and ask only for the corrected one, if there is one."""
+        """Carry each saved verdict to its unchanged item and ask only for the corrected or newly sampled one, if there is one."""
         target = CARRIED_REVIEW[self.plan["recovery"]["origin_request"]]
         saved = extract.load(self.out / "original-review" / "map.json")["items"]
         lines, misses = review_lines((self.out / "original-review" / "out.txt").read_text(encoding="utf-8"),
                                      self.plan["pages"], set(map(int, saved)))
         old = {item: lines[int(n)].split("|", 2) for n, item in saved.items()}
         numbers = {item: int(n) for n, item in mapping["items"].items()}
-        if (target and target not in numbers or not set(numbers) <= set(old)
+        if (target and target not in numbers or not set(numbers) - {target} <= set(old)
                 or set(old) - set(numbers) != set(self.plan["recovery"]["withdrawn"])):
             self.quarantine("recovery", "Corrected review scope differs from the saved verdicts", None)
         wanted, fresh, more = numbers.get(target), {}, []
