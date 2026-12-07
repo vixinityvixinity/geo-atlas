@@ -27,15 +27,19 @@ BATCH = "cli-six"
 MAX_CALLS = 6
 MAX_REPAIRS = 2
 RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935", "batch-0004": "TGEO-937",
-                    "batch-0005": "owner-batch-0005", "batch-0007": "owner-batch-0007"}
+                    "batch-0005": "owner-batch-0005", "batch-0007": "owner-batch-0007",
+                    "batch-0009": "owner-batch-0009"}
 # Observed tokens, repairs and launches each recovery must carry forward.
 RECOVERY_BUDGET = {"batch-0002": (86203, 1, 2), "batch-0003": (74819, 0, 2), "batch-0004": (131868, 2, 6),
-                   "batch-0005": (79258, 2, 3), "batch-0007": (53018, 0, 1)}
+                   "batch-0005": (79258, 2, 3), "batch-0007": (53018, 0, 1), "batch-0009": (130257, 1, 5)}
 # The owner approved one launch beyond the cap, for the fresh verdict on this corrected item only (2026-12-07).
 EXTRA_LAUNCH_ITEM = "HUM-02-p0010-x006"
 # Recoveries that apply reviewed offline corrections: the stop they answer and the only pages they may touch.
 OFFLINE_CORRECTIONS = {"batch-0004": ("quality-gate", ["HUM-02-p0007", "HUM-02-p0010"]),
-                       "batch-0005": ("build", ["HUM-02-p0023", "HUM-02-p0028"])}
+                       "batch-0005": ("build", ["HUM-02-p0023", "HUM-02-p0028"]),
+                       "batch-0009": ("quality-gate", ["HUM-02-p0063", "HUM-02-p0065"])}
+# Corrections after a finished review: saved verdicts carry over, with a fresh verdict only for the item named (if any).
+CARRIED_REVIEW = {"TGEO-937": EXTRA_LAUNCH_ITEM, "owner-batch-0009": None}
 TOKEN_LIMIT = 250_000
 TIMEOUT = 480
 
@@ -434,23 +438,25 @@ class Runner:
         return "\n".join([*(verdicts[n] for n in sorted(verdicts)), *misses, "E|review", ""])
 
     def item_review(self, mapping):
-        """Carry each saved verdict to its unchanged item and ask only for the corrected one."""
+        """Carry each saved verdict to its unchanged item and ask only for the corrected one, if there is one."""
+        target = CARRIED_REVIEW[self.plan["recovery"]["origin_request"]]
         saved = extract.load(self.out / "original-review" / "map.json")["items"]
         lines, misses = review_lines((self.out / "original-review" / "out.txt").read_text(encoding="utf-8"),
                                      self.plan["pages"], set(map(int, saved)))
         old = {item: lines[int(n)].split("|", 2) for n, item in saved.items()}
         numbers = {item: int(n) for n, item in mapping["items"].items()}
-        if (EXTRA_LAUNCH_ITEM not in numbers or not set(numbers) <= set(old)
+        if (target and target not in numbers or not set(numbers) <= set(old)
                 or set(old) - set(numbers) != set(self.plan["recovery"]["withdrawn"])):
             self.quarantine("recovery", "Corrected review scope differs from the saved verdicts", None)
-        wanted = numbers[EXTRA_LAUNCH_ITEM]
-        folders = attempts(self.out)[self.plan["recovery"]["attempts"]:]
-        if not folders:
-            row = self.call("review", self.plan["pages"], review_ids=[wanted])
-            folders = attempts(self.out)[-1:]
-            self.require_acceptable(row, folders[0])
-        fresh, more = review_lines(receipt(folders[0])["text"],
-                                   extract.load(folders[0] / "request.json")["pages"], {wanted})
+        wanted, fresh, more = numbers.get(target), {}, []
+        if target:
+            folders = attempts(self.out)[self.plan["recovery"]["attempts"]:]
+            if not folders:
+                row = self.call("review", self.plan["pages"], review_ids=[wanted])
+                folders = attempts(self.out)[-1:]
+                self.require_acceptable(row, folders[0])
+            fresh, more = review_lines(receipt(folders[0])["text"],
+                                       extract.load(folders[0] / "request.json")["pages"], {wanted})
         verdicts = {n: "|".join([old[item][0], str(n), *old[item][2:]]) for item, n in numbers.items() if n != wanted}
         verdicts.update(fresh)
         return "\n".join([*(verdicts[n] for n in sorted(verdicts)), *dict.fromkeys([*misses, *more]), "E|review", ""])
@@ -477,7 +483,7 @@ class Runner:
         atomic(primary, "".join(r["records"] for r in records if r["stage"] == "extract" and "records" in r))
         retries = [r for r in records if r["stage"] == "retry" and "records" in r]
         origin = recovery.get("origin_request") if recovery else None
-        item_only = origin == "TGEO-937"
+        item_only = origin in CARRIED_REVIEW
         corrected = origin in {RECOVERY_ORIGINS[name] for name in OFFLINE_CORRECTIONS}
         review_only = origin == "TGEO-935" or corrected
         saved_reply = origin == "owner-batch-0007"
@@ -699,7 +705,7 @@ def prepare_corrected_recovery(original, out):
         (out / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(original / name, out / name)
     verdicts = []
-    if origin == "TGEO-937":
+    if origin in CARRIED_REVIEW:
         (out / "original-review").mkdir()
         for name in ("map.json", "out.txt"):
             verdicts.append(f"original-review/{name}")

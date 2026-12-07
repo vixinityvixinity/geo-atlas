@@ -70,6 +70,7 @@ N|key|level|english|thai|node_type|category|synonym;synonym|why
    category: an id below, or gap:short reason
 E|page_id                                  ends the page. A page without its E line is discarded.
 An item that continues across pages is written once, citing lines from both pages (context lines included).
+Every item must cite at least one line of its own page. Never write an item from context lines alone.
 """
 
 
@@ -614,6 +615,10 @@ def assemble(out, selection, core, audit, registry, id_ledger):
                 local[n] = twin[2]
                 duplicates.append({"kind": "item_extracted_twice", "page": page_id, "n": n, "kept": twin[2]})
                 used.update(own)
+                continue
+            if not own:
+                # its knowledge belongs to the page it was printed on, where it is or will be read
+                fail(page_id, row, f"cites only {', '.join(elsewhere)}, not its own page: cite this page or drop the item")
                 continue
             lines = [transcripts[p]["lines"][i - 1] for p, i in where]
             merged_text = "\n".join(x["text"] for x in lines)

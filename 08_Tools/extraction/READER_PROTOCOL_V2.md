@@ -57,4 +57,5 @@ N|key|level|english|thai|node_type|category|synonym;synonym|why
    category: an id below, or gap:short reason
 E|page_id                                  ends the page. A page without its E line is discarded.
 An item that continues across pages is written once, citing lines from both pages (context lines included).
+Every item must cite at least one line of its own page. Never write an item from context lines alone.
 ```

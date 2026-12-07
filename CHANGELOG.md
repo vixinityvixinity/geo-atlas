@@ -1,5 +1,7 @@
 # Changelog
 
+- Made the extraction build reject items that cite only a neighboring page (2026-12-07), and added an offline recovery for batch-0009 that withdraws one wrong-page item and two rejected relationships. It passed the unchanged gate without new model calls and awaits editorial review.
+
 - Added a relationship check to the extraction quality gate (2026-12-07). The scan review now judges every candidate relationship with its cited evidence; a wrong one is quarantined and a second high-severity one fails the batch. The 5% item threshold is unchanged. Batch-0008 passed. Batch-0009 failed the new check and stopped. The 18 approved editorial corrections to batches 0003 to 0007 are applied to private copies only.
 
 - Added a single-item recovery for extraction batch-0004 (TGEO-937, 2026-12-07). It carries forward the original evidence, usage and unchanged verdicts, and uses one owner-approved launch beyond the cap for a fresh verdict on HUM-02-p0010-x006. The batch passed the unchanged gate and awaits editorial review.

@@ -196,7 +196,7 @@ def review(out, batch_id, images=True, registry_path=reg.PATH):
     lines, numbers, n = REVIEW.rstrip("\n").split("\n"), {}, 0
     for page_id in batch["pages"]:
         mine = [i for i in items if i["page_id"] == page_id]
-        if not any(i["id"] in marked for i in mine):
+        if not any(i["id"] in marked for i in mine) and not any(r["page_id"] == page_id for r in relations):
             continue
         path = out / "work" / "images" / f"{page_id}.jpg"
         if images and not path.exists():

@@ -447,6 +447,17 @@ class SixPageBatch(unittest.TestCase):
         with self.assertRaises(claude_cli.StopRun):
             controller.check_review(runner.item_review(mapping), self.pages, mapping)
 
+    def test_withdrawals_after_a_finished_review_carry_verdicts_without_any_call(self):
+        runner, cli, mapping = self.item_recovery("unused")
+        self.plan["recovery"]["origin_request"] = "owner-batch-0009"
+        text = runner.item_review(mapping)
+        controller.check_review(text, self.pages, mapping)
+        self.assertEqual(text.splitlines()[:3], ["ERR|1|high|audit text", "ERR|2|low|spelling", "OK|3"])
+        del mapping["items"]["21"]  # only the recorded withdrawals may leave the review
+        with self.assertRaisesRegex(claude_cli.StopRun, "scope differs"):
+            runner.item_review(mapping)
+        self.assertEqual(cli.calls, [])
+
     def test_item_recovery_refuses_an_unexplained_scope_change_before_calling(self):
         runner, cli, mapping = self.item_recovery("OK|1\nE|review")
         del mapping["items"]["21"]

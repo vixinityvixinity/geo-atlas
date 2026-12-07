@@ -205,6 +205,17 @@ class Assembly(Fixture):
         errors, _ = pipeline.check(self.selection, CORE, registry, result)
         self.assertEqual(errors, [])
 
+    def test_an_item_that_cites_only_another_page_is_rejected_until_repaired(self):
+        extra = f"I|2|fact|{self.L['HUM-01-p0001', 1]}|G000001|Heavy rain||Monsoon brings rain\n"
+        self.reader("b1.txt", self.good().replace("E|HUM-01-p0002", extra + "E|HUM-01-p0002"))
+        result, _ = self.assemble()
+        [problem] = result["problems"]
+        self.assertEqual((problem["page"], problem["record"]), ("HUM-01-p0002", "I|2"))
+        self.assertIn("cites only HUM-01-p0001", problem["errors"][0])
+        self.reader("b1.retry.txt", "P|HUM-01-p0002|body|2\nI|2|drop|-|-|-|-|-\nE|HUM-01-p0002\n")
+        result, _ = self.assemble()
+        self.assertEqual(([], 3), (result["problems"], len(result["inventory"])))
+
     def test_inferred_relationships_stay_provisional(self):
         self.reader("b1.txt", self.good().replace("|G000002|Soil erosion rises||", "|G000002|Soil change||")
                     .replace("A|1|HUM-01-p0002-c01\n", ""))
@@ -388,10 +399,13 @@ class LocalOCRSavedBatch(unittest.TestCase):
             inventory = (out / "inventory.json").read_bytes()
             first = pipeline.build(out, out / "registry.json")
             built = {n: (out / n).read_bytes() for n in ("inventory.json", "relationships.json", "duplicates.json")}
-            self.assertEqual((first["items"], first["relationships"], first["problems"]), (38, 7, 0))
+            self.assertEqual((first["items"], first["relationships"], first["problems"]), (36, 7, 2))
+            # two saved items cite only a neighbouring page, which the build has rejected since batch-0009
+            wrong_page = {"HUM-02-p0023-x001", "HUM-02-p0028-x006"}
             # the old merge also lost one of two reader-declared audit links on an untouched item
             changed = [(new["id"], [(x["claim_id"], x["linked_by"], y["linked_by"]) for x, y in zip(was["audit"], new["audit"]) if x != y])
-                       for was, new in zip(json.loads(inventory), json.loads(built["inventory.json"])) if was != new]
+                       for was, new in zip([i for i in json.loads(inventory) if i["id"] not in wrong_page],
+                                            json.loads(built["inventory.json"]), strict=True) if was != new]
             self.assertEqual(changed, [("HUM-02-p0025-x002", [("HUM-02-p0025-c01", "text_overlap", "reader")])])
             # the same correction is already accepted beside the bad record, so no relationship is lost or added
             self.assertEqual(sorted((r["from"], r["type"], r["to"]) for r in old),
@@ -407,7 +421,8 @@ class LocalOCRSavedBatch(unittest.TestCase):
                 ("coverage", "page-coverage"), ("problems", "build-problems"))}
             errors, _ = pipeline.check(extract.load(out / "selection.json"), extract.core(),
                                        reg.load(out / "registry.json"), result)
-            self.assertEqual(errors, [])
+            self.assertEqual(len(errors), 2)
+            self.assertTrue(all("cites only" in e for e in errors), errors)
 
 
 @unittest.skipUnless(extract.BATCH.exists() and (PILOT2 / "selection.json").exists(), "requires local OCR artifacts")
