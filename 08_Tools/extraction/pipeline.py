@@ -325,7 +325,8 @@ def apply_retry(pages, retry_pages, relation_types=(), history=None, source=None
             if row[0] == "I" and len(row) > 2 and row[2] == "drop":
                 records = {k: v for k, v in records.items() if not (v[0] in "IXFVQA" and v[1] == row[1])}
             elif row[0] == "R" and row[5] == "drop":
-                records.pop(record_key(row), None)
+                if old:  # keeps its place, so later relations of the page keep their IDs and saved verdicts
+                    records[record_key(row)] = [*old[:5], "drop"]
             elif row[0] == "R" and (bad := superseded_relation(records, row, fixed["records"], relation_types)):
                 if history is not None:
                     history.append({"kind": "relation_superseded_by_retry", "page": page_id, "retry": source,
@@ -702,8 +703,11 @@ def assemble(out, selection, core, audit, registry, id_ledger):
                 errors.append(f"unknown relation {kind}")
             if None in proof:
                 errors.append("evidence item unknown or rejected")
-            if basis not in ("S", "I"):
+            if basis not in ("S", "I", "drop"):
                 errors.append("basis must be S or I")
+            if basis == "drop":
+                index += not errors  # an accepted relation's number is never reused
+                continue
             if errors:
                 problems.append({"batch": page["batch"], "page": page_id, "record": "R|" + "|".join(row[1:4]),
                                  "errors": errors, "text": "|".join(row)})

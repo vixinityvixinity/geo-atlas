@@ -1,5 +1,7 @@
 # Changelog
 
+- Kept extraction relationship IDs stable when one is withdrawn (2026-12-07). The next relationship on the page used to take over the withdrawn ID and could inherit its saved verdict. An offline recovery for batch-0014 withdraws two relationships. It passed the unchanged gate without new model calls and awaits editorial review.
+
 - Added an owner-approved release for an extraction batch stopped by a plan-limit warning before any reply (2026-12-07, batch-0011). The warned launch keeps counting as a launch and a repair, and every cap is unchanged. A second stage fixed one citation, and the batch passed the unchanged gate.
 
 - Told the extraction reader to propose only relationships the page states (2026-12-07), and added an offline recovery for batch-0010 that withdraws three relationships. It passed the unchanged gate without new model calls and awaits editorial review.

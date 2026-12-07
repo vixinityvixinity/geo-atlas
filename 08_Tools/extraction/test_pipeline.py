@@ -261,6 +261,19 @@ class Assembly(Fixture):
         self.assertEqual(repaired["problems"], [])
         self.assertEqual(len(repaired["inventory"]), 3)
 
+    def test_dropping_a_relation_does_not_renumber_the_next_one(self):
+        self.reader("b1.txt", self.good().replace("R|new:wind-reversal|drives|G000001|2|S\n",
+                                                  "R|new:wind-reversal|drives|G000001|2|S\n"
+                                                  "R|G000002|associated_with|G000001|2|S\n"))
+        before = {r["id"]: r for r in self.assemble()[0]["relationships"]}
+        self.reader("b1.retry.txt", "P|HUM-01-p0001|body|1\nR|new:wind-reversal|drives|G000001|2|drop\nE|HUM-01-p0001\n")
+        result, _ = self.assemble()
+        gone = "HUM-01-p0001-xr01"
+        self.assertIn(gone, before)
+        self.assertEqual({r["id"]: r for r in result["relationships"]}, {k: v for k, v in before.items() if k != gone})
+        self.assertIn("HUM-01-p0001-xr02", before)
+        self.assertEqual(result["problems"], [])
+
     def invalid_relation(self, *retries):
         self.reader("b1.txt", self.good().replace("R|new:wind-reversal|drives|G000001|2|S\n",
                                                   "R|new:wind-reversal|contains|G000001|2|S\n"
