@@ -317,6 +317,32 @@ class SixPageBatch(unittest.TestCase):
             with self.subTest(text=text), self.assertRaises(claude_cli.StopRun):
                 controller.check_review(text, self.pages, expected)
 
+    def test_grouped_review_keeps_original_finding_and_retries_only_missing_ids(self):
+        ids = {str(n): f"fixture-{n}" for n in range(1, 24)}
+        content = ["Review.", f"=== PAGE {self.pages[0]} | image: fixture",
+                   *(f"*{n} fact: example {n} || wording: checked" for n in range(1, 24))]
+        extract.write(self.out / "review" / "cli-six.txt", "\n".join(content))
+        archived = FakeCLI(["ERR|23|high|Archived finding\nE|review"])
+        seed = controller.Runner(self.out, self.plan, archived, True, False)
+        seed.call("review", self.pages)
+
+        def reply(numbers):
+            return "\n".join([*(f"OK|{n}" for n in numbers), "E|review"])
+
+        recovered = FakeCLI([reply(range(1, 8)), reply(range(9, 17)), reply(range(17, 23)), reply([8])])
+        result = controller.Runner(self.out, self.plan, recovered, True, False).grouped_review(self.pages, {"items": ids})
+        controller.check_review(result, self.pages, {"items": ids})
+        self.assertIn("ERR|23|high|Archived finding", result)
+        requested = [extract.load(folder / "request.json") for folder in controller.attempts(self.out)[1:]]
+        self.assertEqual([r["review_ids"] for r in requested], [
+            list(range(1, 9)), list(range(9, 17)), list(range(17, 23)), [8]])
+        self.assertEqual([r["review_retry"] for r in requested], [False, False, False, True])
+        self.assertEqual(controller.status(self.out)["limits"]["repairs_reserved"], 1)
+        prompt, pages, _ = controller.scoped_review(self.out, [8])
+        self.assertIn("Required verdict IDs (1): 8.", prompt)
+        self.assertEqual(pages, self.pages[:1])
+        self.assertNotIn("*23", prompt)
+
 
 class Planning(unittest.TestCase):
     def test_recovered_batch_is_a_planning_checkpoint_with_unchanged_origin(self):

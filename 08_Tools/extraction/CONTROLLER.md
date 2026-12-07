@@ -46,6 +46,12 @@ The one-shot batch-0002 recovery stages the six original extraction blocks, both
 
 Recovery never launches extraction. It uses the last repair slot only if structural validation isolates a repair to exactly one page. It always requires the independent scan review and the original final quality gate. A scan-review failure leaves the proposal quarantined. The original and recovery STOP files both halt the approved run. Use `status batch-0002 --recover` for cumulative usage and review state.
 
+### TGEO-935 review-only recovery
+
+TGEO-935's review ended normally after six successful scan reads. The saved prompt and response show a required set of 23 verdicts and only one returned verdict. The review-only stage preserves that high-severity finding, the two original attempts, and all 27 items, eight relationships and six extraction checkpoints. It checks the original files, prompt fingerprint and review IDs before allowing a fresh recovery request.
+
+The controller lists the exact outstanding IDs at the start of each grouped review packet. It requests up to eight IDs per launch, retains other items on the selected pages as omission-check context, and repeats only missing IDs. A missing-verdict retry counts toward the existing repair cap. Extra, duplicate or malformed verdicts do not pass. The original quality gate runs on the combined verdicts. The scan review checks fidelity to the source. Claims still require separate editorial and scientific admission.
+
 ## GitHub coordination
 
 The [coordination worker](COORDINATION.md) uses the existing TGEO-MSG inbox for one locally authorized request. Its synthetic route reads existing controller status. Its live route calls the same six-page controller entry point using a locally approved plan and usage-credit confirmation.

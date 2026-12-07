@@ -26,6 +26,7 @@ VERSION = 1
 BATCH = "cli-six"
 MAX_CALLS = 6
 MAX_REPAIRS = 2
+RECOVERY_ORIGINS = {"batch-0002": "TGEO-932", "batch-0003": "TGEO-935"}
 TOKEN_LIMIT = 250_000
 TIMEOUT = 480
 
@@ -72,12 +73,12 @@ def frozen_inputs(out):
 def completed_checkpoint(path):
     if rollout.read_optional(path / "complete.json", {}).get("pass") is True:
         return path
-    if path.name == "batch-0002":
+    if path.name in RECOVERY_ORIGINS:
         staged = path / "recovery"
         plan = rollout.read_optional(staged / "plan.json", {})
         recovery = plan.get("recovery", {})
         result = rollout.read_optional(staged / "complete.json", {})
-        if (recovery.get("origin_request") == "TGEO-932" and recovery.get("originals")
+        if (recovery.get("origin_request") == RECOVERY_ORIGINS[path.name] and recovery.get("originals")
                 and result.get("pass") is True and result.get("state") == "pending_editorial_review"
                 and result.get("gate", {}).get("pass") is True
                 and result.get("usage", {}).get("pages_complete") == sorted(plan["pages"])
@@ -178,18 +179,59 @@ def reader_records(text, expected, partial=False):
     return "\n".join(lines) + "\n", list(pages)
 
 
-def check_review(text, pages, mapping):
+class ReviewFormat(StopRun):
+    """An otherwise successful review returned invalid verdict records."""
+
+
+def review_lines(text, pages, expected):
     found = rollout.parse_review(text)
-    expected = {int(n) for n in mapping["items"]}
-    verdict_lines = [line for line in text.splitlines() if line.strip().startswith(("OK|", "ERR|"))]
     lines = [line.strip() for line in text.splitlines() if line.strip()]
+    verdict_lines = [line for line in lines if line.startswith(("OK|", "ERR|"))]
     if (not lines or lines[-1] != "E|review" or lines.count("E|review") != 1
             or any(line.startswith(("#", chr(96))) for line in lines) or found["malformed"]
-            or len(verdict_lines) != len(expected) or set(found["verdicts"]) != expected
+            or len(verdict_lines) != len(found["verdicts"]) or not set(found["verdicts"]) <= expected
             or any(not e["problem"] for e in found["misses"])
             or any(e and not e["problem"] for e in found["verdicts"].values())
             or any(e["page_id"] not in pages for e in found["misses"])):
-        raise StopRun("Review reply is incomplete or contains duplicate or out-of-scope verdicts")
+        raise ReviewFormat("Review reply is incomplete or contains duplicate or out-of-scope verdicts")
+    return {int(line.split("|")[1]): line for line in verdict_lines}, [
+        line for line in lines if line.startswith("MISS|")]
+
+
+def check_review(text, pages, mapping):
+    expected = set(map(int, mapping["items"]))
+    verdicts, _ = review_lines(text, pages, expected)
+    if verdicts.keys() != expected:
+        raise ReviewFormat("Review reply is incomplete or contains duplicate or out-of-scope verdicts")
+
+
+def scoped_review(out, ids):
+    """Use one stable verdict ID per item and all inventory context on the selected pages."""
+    content = (out / "review" / f"{BATCH}.txt").read_text(encoding="utf-8")
+    rules, *sections = content.split("=== PAGE ")
+    pages, blocks = [], []
+    for section in sections:
+        header, *lines = section.splitlines()
+        marked = {int(m[1]) for line in lines if (m := re.match(r"^\*(\d+) ", line))}
+        if not marked.intersection(ids):
+            continue
+        pages.append(header.split()[0])
+        reduced = []
+        keep_details = False
+        for line in lines:
+            item = re.match(r"^\*(\d+) (.*)", line)
+            if item:
+                keep_details = int(item[1]) in ids
+                reduced.append(line if keep_details else "- " + item[2].split(" || wording:")[0])
+            elif not line.startswith("   ") or keep_details:
+                reduced.append(line)
+        blocks.extend(["=== PAGE " + header, *reduced])
+    checklist = ", ".join(map(str, ids))
+    prefix = (f"Required verdict IDs ({len(ids)}): {checklist}. Return one explicit OK or ERR for each. "
+              "Correct items still require OK. Check the complete list before E|review.\n\n")
+    images = {out / "work" / "images" / f"{page}.jpg" for page in pages}
+    listing = "\n".join(f"- {path}" for path in sorted(images))
+    return f"Read each of these scan files once with Read:\n{listing}\n\n{prefix}{rules}" + "\n".join(blocks) + "\n", pages, images
 
 
 def attempts(out):
@@ -231,7 +273,8 @@ def status(out):
     accounting = [attempt_usage(folder, row) for folder, row in zip(paths, rows)]
     usage = {field: sum(row["usage"][field] for row in accounting) for field in telemetry.FIELDS}
     tokens = sum(usage.values())
-    repairs = sum(row["stage"] == "retry" for row in accounting)
+    repairs = sum(extract.load(folder / "request.json").get("review_retry") is True
+                  or row["stage"] == "retry" for folder, row in zip(paths, accounting))
     plan = rollout.read_optional(out / "plan.json", {})
     cap = plan.get("token_limit", TOKEN_LIMIT)
     unknown = sum(not row["usage_known"] for row in accounting)
@@ -300,24 +343,30 @@ class Runner:
         atomic(folder / "receipt.json", row)
         return row
 
-    def call(self, stage, pages):
+    def call(self, stage, pages, *, review_ids=None, review_retry=False):
         out = self.out
         current = status(out)
         if self.stopped():
             raise StopRun("STOP file present")
         if current["attempts"] >= MAX_CALLS or current["tokens"] >= self.plan["token_limit"]:
             raise StopRun("Batch call or observed token limit reached")
-        if stage == "retry" and current["limits"]["repairs_reserved"] >= MAX_REPAIRS:
+        if (stage == "retry" or review_retry) and current["limits"]["repairs_reserved"] >= MAX_REPAIRS:
             self.quarantine("build", "Batch repair limit reached", None)
         if not self.credits_off:
             raise StopRun("Verify usage credits are off in Claude Settings > Usage before authorizing calls")
         self.cli.auth(extract.ROOT, out)
-        prompt, images = packet_prompt(out, pages, stage)
+        if review_ids is None:
+            prompt, images = packet_prompt(out, pages, stage)
+        else:
+            prompt, pages, images = scoped_review(out, review_ids)
         if self.stopped():
             raise StopRun("STOP file present")
         folder = out / "attempts" / f"{current['attempts'] + 1:02d}"
-        atomic(folder / "request.json", {"stage": stage, "pages": pages, "images": [str(p) for p in sorted(images)],
-                                         "prompt_sha256": extract.sha(prompt.encode("utf-8"))})
+        request = {"stage": stage, "pages": pages, "images": [str(p) for p in sorted(images)],
+                   "prompt_sha256": extract.sha(prompt.encode("utf-8"))}
+        if review_ids is not None:
+            request.update(review_ids=review_ids, review_retry=review_retry)
+        atomic(folder / "request.json", request)
         started = time.monotonic()
         try:
             code = self.cli.run(out, prompt, folder / "stdout.jsonl", folder / "stderr.txt",
@@ -331,6 +380,41 @@ class Runner:
             raise StopRun("Claude request interrupted; usage and log preserved for inspection") from None
         atomic(folder / "exit.json", {"code": code, "elapsed_ms": round((time.monotonic() - started) * 1000)})
         return self.settle(folder)
+
+    def grouped_review(self, pages, mapping):
+        expected = set(map(int, mapping["items"]))
+        verdicts, misses = {}, {}
+        requested = set()
+
+        def ingest(row, ids, scope):
+            lines, omissions = review_lines(row["text"], scope, ids)
+            if verdicts.keys() & lines.keys():
+                raise ReviewFormat("Duplicate scientific review verdict across requests")
+            verdicts.update(lines)
+            misses.update(dict.fromkeys(omissions))
+            requested.update(ids)
+
+        for folder in attempts(self.out):
+            row = receipt(folder)
+            if row.get("stage") == "review" and not row.get("interrupted"):
+                request = extract.load(folder / "request.json")
+                ids = set(request.get("review_ids", expected)) & expected
+                ingest(row, ids, request["pages"])
+                if "review_ids" not in request:
+                    requested.intersection_update(verdicts)
+
+        def ask(ids, retry):
+            row = self.call("review", pages, review_ids=ids, review_retry=retry)
+            folder = attempts(self.out)[-1]
+            self.require_acceptable(row, folder)
+            ingest(row, set(ids), extract.load(folder / "request.json")["pages"])
+
+        pending = sorted(expected - requested)
+        for start in range(0, len(pending), 8):
+            ask(pending[start:start + 8], False)
+        while expected - verdicts.keys():
+            ask(sorted(expected - verdicts.keys())[:8], True)
+        return "\n".join([*(verdicts[n] for n in sorted(verdicts)), *misses, "E|review", ""])
 
     def execute(self):
         out = self.out
@@ -353,7 +437,8 @@ class Runner:
         primary = out / "reader" / f"{BATCH}.txt"
         atomic(primary, "".join(r["records"] for r in records if r["stage"] == "extract" and "records" in r))
         retries = [r for r in records if r["stage"] == "retry" and "records" in r]
-        if recovery:
+        review_only = recovery and recovery.get("origin_request") == "TGEO-935"
+        if recovery and not review_only:
             retries.insert(0, {"records": (out / "reconciled.txt").read_text(encoding="utf-8")})
         for number, row in enumerate(retries, 1):
             atomic(pipeline.round_path(out, BATCH, "retry", number), row["records"])
@@ -361,10 +446,12 @@ class Runner:
         if not registry.exists():
             atomic(registry, extract.load(out / "registry-seed.json"))
         built = pipeline.build(out, registry)
+        if review_only and file_hashes(out, recovery["candidate"]) != recovery["candidate"]:
+            self.quarantine("recovery", "Saved extraction candidates did not rebuild identically", None)
         while built["problems"]:
             problems = extract.load(out / "build-problems.json")
             retry_pages = sorted({row["page"] for row in problems if row["page"]})
-            if (not retry_pages or any(row["page"] not in wanted for row in problems)
+            if (review_only or not retry_pages or any(row["page"] not in wanted for row in problems)
                     or recovery and len(retry_pages) != 1):
                 self.quarantine("build", "Unresolved extraction validation problems", problems)
             pipeline.retry_packet(out, BATCH)
@@ -385,17 +472,23 @@ class Runner:
             self.quarantine("validator", "Inventory failed the extraction validator", errors)
         rollout.review(out, BATCH, images=False)
         mapping = extract.load(out / "review" / f"{BATCH}.map.json")
-        prior = next((folder for folder in reversed(attempts(out)) if
-                      receipt(folder).get("stage") == "review" and not receipt(folder).get("interrupted")), None)
-        if prior is None:
-            row = self.call("review", wanted)
-            prior = attempts(out)[-1]
-            self.require_acceptable(row, prior)
-        review = receipt(prior)["text"]
+        if review_only and file_hashes(out, [f"review/{BATCH}.map.json"]) != {
+                f"review/{BATCH}.map.json": recovery["originals"][f"review/{BATCH}.map.json"]}:
+            self.quarantine("recovery", "Scientific review IDs no longer match the original scope", None)
         try:
+            if review_only or len(mapping["items"]) > 8:
+                review = self.grouped_review(wanted, mapping)
+            else:
+                prior = next((folder for folder in reversed(attempts(out)) if
+                              receipt(folder).get("stage") == "review" and not receipt(folder).get("interrupted")), None)
+                if prior is None:
+                    row = self.call("review", wanted)
+                    prior = attempts(out)[-1]
+                    self.require_acceptable(row, prior)
+                review = receipt(prior)["text"]
             check_review(review, wanted, mapping)
-        except StopRun as exc:
-            self.quarantine("review-format", str(exc), prior.name)
+        except ReviewFormat as exc:
+            self.quarantine("review-format", str(exc), None)
         atomic(out / "review" / f"{BATCH}.out.txt", review)
         overlay = rollout.overlay(extract.load(HERE / "pilot2" / "verification-queue.json"),
                                   extract.load(HERE / "quarantine" / "concern-triage.json"),
@@ -434,8 +527,10 @@ def file_hashes(out, names):
 def prepare_recovery(original):
     """Stage the reviewed TGEO-932 checkpoint in an isolated, one-shot directory."""
     out = original / "recovery"
-    if original.name != "batch-0002" or out.exists() or (original / "STOP").exists():
+    if original.name not in RECOVERY_ORIGINS or out.exists() or (original / "STOP").exists():
         raise StopRun("The recovery stage is unavailable")
+    if original.name == "batch-0003":
+        return prepare_review_recovery(original, out)
     old = extract.load(original / "plan.json")
     report = extract.load(original / "offline-reconciliation" / "report.json")
     patch_path = original / "offline-reconciliation" / "proposed-reader-patch.txt"
@@ -483,9 +578,51 @@ def prepare_recovery(original):
     return plan
 
 
+def prepare_review_recovery(original, out):
+    old = extract.load(original / "plan.json")
+    paths = attempts(original)
+    saved = receipt(paths[-1])
+    request = extract.load(paths[-1] / "request.json")
+    mapping = f"review/{BATCH}.map.json"
+    number_map = extract.load(original / mapping)["items"]
+    required = set(map(int, number_map))
+    expected_prompt, images = packet_prompt(original, old["pages"], "review")
+    archived = claude_cli.inspect_stream((paths[-1] / "stdout.jsonl").read_text(encoding="utf-8"),
+                                         extract.load(paths[-1] / "exit.json")["code"], images)
+    baseline = status(original)
+    if (baseline["complete"] or len(paths) != 2 or baseline["tokens"] != 74819
+            or baseline["confirmed_launches"] != 2 or baseline["unknown_usage_attempts"]
+            or baseline["limits"]["repairs_reserved"] != 0 or baseline["pages_complete"] != sorted(old["pages"])
+            or old["token_limit"] != TOKEN_LIMIT or old["frozen"] != frozen_inputs(original)
+            or request["stage"] != "review" or request["pages"] != old["pages"]
+            or request["prompt_sha256"] != extract.sha(expected_prompt.encode("utf-8"))
+            or archived["problem"] or archived["text"] != saved.get("text")
+            or extract.load(original / "quarantine" / "blocked.json")["category"] != "review-format"
+            or len(required) != 23 or review_lines(saved["text"], old["pages"], required)[0].keys() != {23}):
+        raise StopRun("Original review evidence or budget differs from TGEO-935")
+    candidates = ["inventory.json", "relationships.json"]
+    if [len(extract.load(original / name)) for name in candidates] != [27, 8]:
+        raise StopRun("Original extraction candidates differ from TGEO-935")
+    copies = [*old["frozen"], *archived_files(original), "registry.json", "id-ledger.json", *candidates,
+              "page-coverage.json", "build-problems.json", f"reader/{BATCH}.txt", mapping]
+    source = source_fingerprint()
+    originals = file_hashes(original, [*copies, "plan.json", "quarantine/blocked.json", f"review/{BATCH}.txt"])
+    out.mkdir()
+    for name in copies:
+        (out / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(original / name, out / name)
+    if source != source_fingerprint() or originals != file_hashes(original, originals):
+        raise StopRun("Original review evidence changed during staging")
+    plan = {"version": VERSION, "pages": old["pages"], "source": source, "token_limit": old["token_limit"],
+            "frozen": frozen_inputs(out), "recovery": {"origin_request": "TGEO-935", "attempts": 2,
+            "originals": originals, "frozen": file_hashes(out, copies), "candidate": file_hashes(out, candidates)}}
+    atomic(out / "plan.json", plan)
+    return plan
+
+
 def check_recovery(out, plan):
     recovery = plan["recovery"]
-    if (out.parent.name != "batch-0002" or recovery["origin_request"] != "TGEO-932"
+    if (out.parent.name not in RECOVERY_ORIGINS or recovery["origin_request"] != RECOVERY_ORIGINS[out.parent.name]
             or (out / "started.json").exists() or (out.parent / "STOP").exists()
             or (out / "STOP").exists() or plan["source"] != source_fingerprint() or plan["frozen"] != frozen_inputs(out)
             or len(attempts(out)) != recovery["attempts"]
@@ -493,8 +630,9 @@ def check_recovery(out, plan):
             or file_hashes(out.parent, recovery["originals"]) != recovery["originals"]):
         raise StopRun("Recovery evidence changed, was stopped, or was already used")
     accounting = status(out)
-    if (accounting["tokens"] != 86203 or accounting["unknown_usage_attempts"] or accounting["confirmed_launches"] != 2
-            or accounting["limits"]["repairs_reserved"] != 1 or accounting["pages_complete"] != sorted(plan["pages"])
+    tokens, repairs = (86203, 1) if out.parent.name == "batch-0002" else (74819, 0)
+    if (accounting["tokens"] != tokens or accounting["unknown_usage_attempts"] or accounting["confirmed_launches"] != 2
+            or accounting["limits"]["repairs_reserved"] != repairs or accounting["pages_complete"] != sorted(plan["pages"])
             or plan["token_limit"] != TOKEN_LIMIT):
         raise StopRun("Recovery accounting does not match the original budget")
 

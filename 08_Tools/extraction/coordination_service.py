@@ -30,7 +30,8 @@ def authorize(args):
         raise ValueError("Expected a reserved ID, verified inbox baseline and 1–24 approval hours")
     args.approved_plan = None
     recover = getattr(args, "recover", False)
-    if recover and (args.batch != "batch-0002" or args.request_id == "TGEO-932"):
+    if recover and (args.batch not in worker.controller.RECOVERY_ORIGINS
+                    or args.request_id == worker.controller.RECOVERY_ORIGINS[args.batch]):
         raise ValueError("Recovery requires the original batch and a fresh request ID")
     if recover and load_installation(worker.STATE).get("terminal_usage_version") != 1:
         raise ValueError("Enable the approved terminal telemetry before arming recovery")
@@ -77,7 +78,8 @@ def approvals(state):
               or not re.fullmatch(r"MANIFEST\.json@[0-9a-f]{40}", entry["manifest_ref"])
               or not worker.routing.SHA.fullmatch(entry["manifest_sha256"])):
             raise ValueError("Invalid local batch approval")
-        if recover and (entry["batch"] != "batch-0002" or path.stem == "TGEO-932"):
+        if recover and (entry["batch"] not in worker.controller.RECOVERY_ORIGINS
+                        or path.stem == worker.controller.RECOVERY_ORIGINS[entry["batch"]]):
             raise ValueError("Invalid recovery approval")
         yield argparse.Namespace(**entry, recover=recover)
 

@@ -66,8 +66,9 @@ def approve_plan(args):
             or type(tokens) is not int or not 0 < tokens <= controller.TOKEN_LIMIT):
         raise ValueError("The prepared batch exceeds a controller limit")
     if getattr(args, "recover", False):
+        origin = controller.RECOVERY_ORIGINS[args.batch]
         with closing(open_state()) as db:
-            if not db.execute("SELECT 1 FROM requests WHERE id='TGEO-932' AND phase='reported'").fetchone():
+            if not db.execute("SELECT 1 FROM requests WHERE id=? AND phase='reported'", (origin,)).fetchone():
                 raise ValueError("The original request has no terminal journal record")
         controller.check_recovery(out, plan)
     return hashlib.sha256(pinned).hexdigest()
