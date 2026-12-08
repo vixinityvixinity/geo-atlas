@@ -1,0 +1,71 @@
+{
+ "counts": {
+  "approved_items_total": 594,
+  "attached_knowledge": 385,
+  "core_concepts": 72,
+  "item_kinds": {
+   "classification": 34,
+   "concept": 152,
+   "example": 132,
+   "figure": 29,
+   "formula": 1,
+   "terminology": 37
+  },
+  "proposed_by_category": {
+   "cat-agriculture": 10,
+   "cat-culture": 38,
+   "cat-development": 10,
+   "cat-economic": 17,
+   "cat-geo": 1,
+   "cat-geomorph": 3,
+   "cat-human": 7,
+   "cat-integrated": 1,
+   "cat-ocean": 1,
+   "cat-political": 6,
+   "cat-population": 6,
+   "cat-tourism": 56,
+   "cat-urban": 34
+  },
+  "queue": {
+   "held_items": 47,
+   "held_relationships": 33,
+   "items_waiting_on_ontology": 19,
+   "ontology_questions": 18,
+   "withdrawn": {
+    "items": 19,
+    "relationships": 16
+   }
+  },
+  "routing": {
+   "attached to concept": 381,
+   "attached to parent core concept (decided index-only)": 4,
+   "held: editorial hold": 1,
+   "held: ontology review open": 19,
+   "index-only, no concept": 189
+  },
+  "staged_proposed_concepts": 190
+ },
+ "inputs": {
+  "approved-inventory.json": "737943a3b59873d7399408e3c16fe9b7c055973696e7ac609e782cb867b04538",
+  "approved-relationships.json": "b5ac4a0e83df30d175de069c011ede1f4f333ff8e402ba47fc5fab069e888205",
+  "classification-decisions.json": "48680732a8dec0cf4ddaa97b0236e16825c4c0920e9c0028d237e55868b62147",
+  "ontology-review.json": "b40b26e51c38ab139b07d0d1e69cca9e601e7a4bc4e883195c4557660c305d40",
+  "proposals.json": "a60389116ac962c3748823b4fa81d0a0fb6411f9e62950271c1aab56d130e616",
+  "staged-von-thunen.json": "a4d3496fa4c49d3cc2fc932ba55f877ff7227886e5278459e1ce55499bd628ba"
+ },
+ "merged_or_refused": [
+  {
+   "into": "G000073",
+   "reason": "label equals a Core concept",
+   "ref": "TGP-77ccafc421"
+  }
+ ],
+ "refused_racial_labels": [],
+ "relationships": {
+  "admitted_to_preview": 79,
+  "skipped": {
+   "duplicate": 1,
+   "endpoint not a node": 2
+  }
+ }
+}

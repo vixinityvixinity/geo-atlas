@@ -34,6 +34,14 @@
       "specification": "04_Website/RENDERER.md",
       "baseline": "04_Website/renderer-baseline.json",
       "candidateBenchmark": "04_Website/renderer-candidate.json"
+    },
+    "worldRenderer": {
+      "status": "draft, not deployed",
+      "readme": "04_Website/world/README.md",
+      "build": "04_Website/build_world.py",
+      "stagedData": "04_Website/world/data/staged",
+      "staging": "08_Tools/atlas_world/stage_dataset.py",
+      "tests": ["08_Tools/atlas_world/test_stage.py", "04_Website/world/layout-check.cjs"]
     }
   },
   "entries": {
