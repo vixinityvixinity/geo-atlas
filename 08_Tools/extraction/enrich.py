@@ -1,18 +1,22 @@
-"""Post-editorial ontology enrichment (stage 4 of the extraction chain).
+"""Post-editorial ontology enrichment (stage 4 of the extraction chain), version 2.
 
-Runs after editorial review and before ingestion. It never calls a model. It reads the editorially approved
-items and classification decisions plus current Core, and writes a *proposal* for ChatGPT ontology review:
-taxonomy placement, grouping candidates, category changes, secondary memberships, typed relationship
-candidates and a batch of ambiguous cases. Nothing here is authoritative: proposals carry provisional `ENR-`
-identifiers, permanent concept IDs stay with the controller, and only approved items ever reach ingestion.
+Three separated steps, so that no relationship reaches review without passing deterministic validation:
 
-  python enrich.py collect  --editorial DIR --core DATA --proposals FILE --out scope-input.json
-  python enrich.py enrich   --input scope-input.json --core DATA --out-dir DIR
-  python enrich.py preview  --input scope-input.json --proposal proposal.json --core DATA --out preview.html
-  python enrich.py validate --input scope-input.json --proposal proposal.json --core DATA
+  1. collect   (Python)  Slice the editorially approved items, relationships and classification decisions for the
+                         scopes into a portable `scope-input.json`. Reads workspace-only editorial files.
+  2. discovery (AI-assisted, outside this script) A reviewer-assistant reads the approved passages, Core and
+                         reference works and writes `candidates.json`: intermediate classes, cross-passage
+                         relationships, a type audit, rejected ideas and open questions, each with provenance.
+                         `hints` lists lexical patterns to look at; hints are never evidence.
+  3. build     (Python)  Validate candidates against the evidence and Core, compute coverage and classification
+                         depth before and after, and write the report, the review batch and the local preview.
+  4. review    (ChatGPT or a person) answers each case; only accepted candidates go on to ingestion.
 
-`collect` needs the workspace-only editorial decision files; everything after it runs from committed files.
-Output is deterministic: sorted keys, no timestamps, same input gives the same bytes.
+  python enrich.py collect --editorial DIR --core DATA --proposals FILE --out scope-input.json
+  python enrich.py hints   --input scope-input.json --out hints.json
+  python enrich.py build   --input scope-input.json --candidates candidates.json --core DATA --out-dir DIR
+
+The script never calls a model and never writes Core. Output is byte-stable for the same inputs.
 """
 import argparse
 import hashlib
@@ -21,44 +25,29 @@ from pathlib import Path
 import re
 import sys
 
-SCHEMA = 1
+SCHEMA = 2
 STAGE = "post-editorial-ontology-enrichment"
 HERE = Path(__file__).resolve().parent
 
-# Scope definitions are data, not code paths: a scope is a set of categories plus optional keyword pulls from
-# a broader category. `proposed_category` is an ontology change proposal tied to the scope, not an applied change.
 SCOPES = {
-    "development": {
-        "label": "Development geography",
-        "categories": ["cat-development"],
-        "keyword_categories": [],
-        "keywords": [],
-    },
-    "settlement": {
-        "label": "Settlement geography",
-        "categories": ["cat-urban"],
-        "keyword_categories": ["cat-human"],
-        "keywords": ["village", "settlement", "hamlet"],
-        "proposed_category": {
-            "id": "cat-settlement",
-            "label": {"en": "Settlement geography", "th": "ภูมิศาสตร์การตั้งถิ่นฐาน"},
-            "parents": ["cat-human"],
-            "child_categories": ["cat-urban"],
-            "rationale": "Rural settlement patterns and urban settlement concepts share one subject domain that Core "
-                         "has no category for; rural patterns are currently filed under Human geography itself.",
-        },
-    },
+    "development": {"label": "Development geography", "categories": ["cat-development"],
+                    "keyword_categories": [], "keywords": []},
+    "settlement": {"label": "Settlement geography", "categories": ["cat-urban"],
+                   "keyword_categories": ["cat-human"], "keywords": ["village", "settlement", "hamlet"]},
 }
 
-# Tokens that mark one side of a deliberate contrast and are folded together when looking for variant pairs.
-VARIANT_TOKENS = {"medc": "<ECON>", "medcs": "<ECON>", "ledc": "<ECON>", "ledcs": "<ECON>",
-                  "mdc": "<ECON>", "mdcs": "<ECON>", "ldc": "<ECON>", "ldcs": "<ECON>"}
-STOP = {"the", "a", "an", "of", "in", "and", "or", "for", "to", "on", "by", "with"}
+TIERS = {
+    "textbook": "stated in editorially approved textbook passages (item ids)",
+    "textbook_unreviewed": "stated in a textbook passage that has not passed editorial review (OCR locator); blocked",
+    "external": "supported by cited reference works (citations with locator and quote)",
+    "inferred": "reasoned from two or more approved passages that do not state it directly",
+}
+REVIEW_STATUS = {"pending", "blocked_on_editorial", "accepted", "rejected"}
+SOURCE_CLASS = {"encyclopedia", "textbook_cited", "academic", "agency"}
 SYMMETRIC = {"contrasts_with", "associated_with", "overlaps"}
-HIERARCHICAL = {"is_type_of", "part_of", "includes"}
-HEAD_NODE_TYPE = {"theory": "theory", "model": "model", "index": "index", "rule": "theory", "law": "theory"}
-STATUS = "proposed_pending_ontology_review"
-# Gap proposals carry no node type of their own; take the most specific type among their approved items.
+HIERARCHICAL = {"is_type_of", "part_of"}  # child -> parent; `includes` is read the other way
+VARIANT_TOKENS = {"medc": "<ECON>", "medcs": "<ECON>", "ledc": "<ECON>", "ledcs": "<ECON>"}
+STOP = {"the", "a", "an", "of", "in", "and", "or", "for", "to", "on", "by", "with"}
 ITEM_NODE_TYPE = {"theory": "theory", "model": "model", "classification": "classification", "process": "process",
                   "mechanism": "mechanism"}
 TYPE_PRIORITY = ["theory", "model", "classification", "mechanism", "process"]
@@ -78,14 +67,16 @@ def load(path):
 
 def dump(path, data):
     Path(path).parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf8", newline="\n")
+
+
+def write(path, text):
+    Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(text, encoding="utf8", newline="\n")
 
 
 def tokens(label):
-    """Lowercase alphanumeric tokens without parentheticals and punctuation."""
-    label = re.sub(r"\([^)]*\)", " ", label or "")
-    return [t for t in re.findall(r"[a-z0-9]+", label.lower())]
+    return re.findall(r"[a-z0-9]+", re.sub(r"\([^)]*\)", " ", label or "").lower())
 
 
 def norm(label):
@@ -93,11 +84,10 @@ def norm(label):
 
 
 def head_noun(label):
-    """Head of a label: 'Theory of X' -> theory, 'X in MEDCs' -> X's head, otherwise the last token."""
     t = tokens(label)
     if not t:
         return None
-    if len(t) > 2 and t[1] in {"of"}:
+    if len(t) > 2 and t[1] == "of":
         return t[0]
     for i, tok in enumerate(t):
         if tok in {"in", "of", "for"} and i > 0:
@@ -107,562 +97,659 @@ def head_noun(label):
 
 
 def variant_key(label):
-    t = [VARIANT_TOKENS.get(x, x) for x in tokens(label)]
-    t = [x for x in t if x not in STOP]
+    t = [VARIANT_TOKENS.get(x, x) for x in tokens(label) if x not in STOP]
     return " ".join(t) if "<ECON>" in t else None
 
 
-# ---------------------------------------------------------------- collect
+def relationship_id(frm, to, rtype):
+    if rtype in SYMMETRIC:
+        frm, to = sorted((frm, to))
+    return f"ENR-{digest('rel', frm, to, rtype)}"
+
+
+def class_id(label_en):
+    return f"ENR-{digest('class', norm(label_en))}"
+
+
+# ---------------------------------------------------------------- 1. collect
 
 def collect(editorial, core_dir, proposals_path):
-    """Gather the approved, scope-relevant slice of the editorial decisions into one portable file."""
-    editorial = Path(editorial)
+    editorial, core_dir = Path(editorial), Path(core_dir)
     cls = {c["ref"]: c for c in load(editorial / "classification-decisions.json")}
     items = load(editorial / "approved-inventory.json")
     rels = load(editorial / "approved-relationships.json")
     cases = {c["ref"]: c for c in load(editorial / "ontology-review.json")}
     proposals = {e["pid"]: e for e in load(proposals_path)["entries"]}
-    core = {c["id"]: c for c in load(Path(core_dir) / "concepts.json")}
+    core = {c["id"]: c for c in load(core_dir / "concepts.json")}
+
+    # Proposals already admitted to Core keep their permanent ID (for example von Thunen, G000073).
+    admitted = {}
+    by_item = {i["id"]: i for i in items}
+    for review in sorted((core_dir.parent / "source-index").glob("*-review.json")):
+        adm = load(review).get("graph_admission")
+        for a in adm if isinstance(adm, list) else [adm] if adm else []:
+            item = by_item.get(a["inventory_id"])
+            if item and item["concept_mapping"]["ref"] and a["concept_id"] in core:
+                admitted[item["concept_mapping"]["ref"]] = a["concept_id"]
+
+    def ref_of(item):
+        ref = item["concept_mapping"]["ref"]
+        return admitted.get(ref, ref)
 
     by_ref = {}
     for item in items:
-        ref = item["concept_mapping"]["ref"]
-        if ref:
-            by_ref.setdefault(ref, []).append(item)
+        if ref_of(item):
+            by_ref.setdefault(ref_of(item), []).append(item)
 
-    def in_scope(ref, c):
-        found = []
+    def scopes_of(ref, c):
         text = " ".join([c["label"]["en"] or ""] + [i["label"] for i in by_ref.get(ref, [])]).lower()
-        for sid, scope in SCOPES.items():
-            if c.get("category") in scope["categories"]:
-                found.append(sid)
-            elif c.get("category") in scope["keyword_categories"] and any(k in text for k in scope["keywords"]):
-                found.append(sid)
-        return found
+        return [sid for sid, s in SCOPES.items() if c.get("category") in s["categories"]
+                or (c.get("category") in s["keyword_categories"] and any(k in text for k in s["keywords"]))]
 
     concepts, not_staged = {}, []
     for ref, c in cls.items():
-        if ref.startswith("G"):
-            continue  # Core concepts enter only as parents or relationship context
-        scopes = in_scope(ref, c)
+        if ref.startswith("G") or ref in admitted:
+            continue
+        scopes = scopes_of(ref, c)
         if scopes and not by_ref.get(ref):
             not_staged.append({"ref": ref, "label": c["label"], "result": c["result"], "disposition": c.get("disposition")})
         elif scopes:
-            concepts[ref] = {"ref": ref, "scopes": scopes, "context": False, "result": c["result"], "item_count": c["items"]}
+            concepts[ref] = scopes
 
-    def staged_row(ref):
-        c, p = cls.get(ref) or {}, proposals.get(ref)
-        base = {
-            "ref": ref, "scopes": [], "context": True, "result": c["result"] if c else None,
-        }
+    pages = {i["page_id"] for r in concepts for i in by_ref[r]}
+    context_items = sorted((i for i in items if i["page_id"] in pages), key=lambda i: i["id"])
+    for r in rels:
+        if r["from"] in concepts or r["to"] in concepts:
+            for e in (admitted.get(r["from"], r["from"]), admitted.get(r["to"], r["to"])):
+                concepts.setdefault(e, [])
+    for i in context_items:
+        if ref_of(i):
+            concepts.setdefault(ref_of(i), [])
+
+    def row(ref):
         if ref.startswith("G"):
             g = core[ref]
-            base.update(kind="core", id=ref, label=g["label"], type=g["type"], category=None, level=None)
-            return base
-        label = dict(c["label"]) if c else {"en": p["en"], "th": p["th"]}
+            return {"ref": ref, "kind": "core", "label": g["label"], "type": g["type"], "category": None,
+                    "admitted_from": sorted(k for k, v in admitted.items() if v == ref)}
+        c, p = cls.get(ref) or {}, proposals.get(ref) or {}
         kinds = {ITEM_NODE_TYPE[i["item_type"]] for i in by_ref.get(ref, []) if i["item_type"] in ITEM_NODE_TYPE}
-        inferred = next((t for t in TYPE_PRIORITY if t in kinds), "concept")
-        base.update(kind="staged", id=None, label=label, type=(p or {}).get("type") or inferred,
-                    type_basis="proposal" if (p or {}).get("type") else "item-type", category=c.get("category") or (p or {}).get("category"),
-                    level=(p or {}).get("level"), parent_core_concept=c.get("parent_core_concept"),
-                    aliases=sorted({a["label"] for a in (p or {}).get("aliases", [])}),
-                    possible_duplicates=(p or {}).get("possible_duplicates", []),
-                    question=c.get("question"), decided_by=c.get("decided_by"), decision=c.get("decision"),
-                    disposition=c.get("disposition"))
-        return base
-
-    # Relationships touching the scope keep their other endpoint as context.
-    kept = []
-    for r in rels:
-        ends = (r["from"], r["to"])
-        if any(e in concepts and concepts[e]["scopes"] for e in ends):
-            kept.append(r)
-            for e in ends:
-                if e not in concepts:
-                    concepts[e] = {"ref": e, "scopes": [], "context": True, "result": (cls.get(e) or {}).get("result"), "item_count": (cls.get(e) or {}).get("items")}
+        out = {"ref": ref, "kind": "staged", "label": dict(c["label"]) if c else {"en": p.get("en"), "th": p.get("th")},
+               "type": p.get("type") or next((t for t in TYPE_PRIORITY if t in kinds), "concept"),
+               "type_basis": "proposal" if p.get("type") else "item-type",
+               "category": c.get("category") or p.get("category"), "parent_core_concept": c.get("parent_core_concept"),
+               "result": c.get("result"), "question": (cases.get(ref) or {}).get("question") or c.get("question"),
+               "decided_by": c.get("decided_by")}
+        return out
 
     out_concepts = []
     for ref in sorted(concepts):
-        row = staged_row(ref)
-        row["scopes"] = concepts[ref]["scopes"]
-        row["context"] = concepts[ref]["context"]
-        its = sorted(by_ref.get(ref, []), key=lambda i: i["id"])
-        row["items"] = [{"id": i["id"], "kind": i["kind"], "label": i["label"], "source_id": i["source_id"],
-                         "pdf_page": i["pdf_page"], "printed_page": i.get("printed_page"),
-                         "review_status": i["review_status"]} for i in its]
-        if ref in cases and cases[ref].get("question"):
-            row["question"] = cases[ref]["question"]
-        out_concepts.append(row)
-
-    out_rels = [{"id": r["id"], "from": r["from"], "to": r["to"], "type": r["type"], "basis": r["basis"],
-                 "evidence_item_ids": r["evidence_item_ids"]} for r in sorted(kept, key=lambda r: r["id"])]
+        r = row(ref)
+        r["scopes"] = concepts[ref]
+        r["items"] = [i["id"] for i in sorted(by_ref.get(ref, []), key=lambda i: i["id"])]
+        out_concepts.append(r)
+    kept = [r for r in rels if admitted.get(r["from"], r["from"]) in concepts and admitted.get(r["to"], r["to"]) in concepts
+            and (concepts.get(admitted.get(r["from"], r["from"])) or concepts.get(admitted.get(r["to"], r["to"])))]
     files = ["classification-decisions.json", "approved-inventory.json", "approved-relationships.json", "ontology-review.json"]
     return {
-        "schema": SCHEMA,
-        "stage": STAGE,
-        "scopes": {k: {kk: vv for kk, vv in v.items()} for k, v in SCOPES.items()},
-        "provenance": {
-            "editorial_input_sha256": {f: sha256(editorial / f) for f in files},
-            "proposals_sha256": sha256(proposals_path),
-            "note": "Editorial files are workspace-only; this file carries only ids, labels and locators.",
-        },
+        "schema": SCHEMA, "stage": STAGE, "scopes": SCOPES,
+        "provenance": {"editorial_input_sha256": {f: sha256(editorial / f) for f in files},
+                       "proposals_sha256": sha256(proposals_path), "admitted_to_core": admitted,
+                       "note": "Editorial files are workspace-only. Items carry the reader's English gloss, never source text."},
         "concepts": out_concepts,
+        "items": [{"id": i["id"], "ref": ref_of(i), "kind": i["kind"], "item_type": i["item_type"], "label": i["label"],
+                   "gloss_en": i.get("gloss_en"), "source_id": i["source_id"], "page_id": i["page_id"],
+                   "pdf_page": i["pdf_page"], "printed_page": i.get("printed_page"), "locator": i["locator"],
+                   "review_status": i["review_status"]} for i in context_items],
         "not_staged": sorted(not_staged, key=lambda n: n["ref"]),
-        "relationships": out_rels,
+        "relationships": [{"id": r["id"], "from": admitted.get(r["from"], r["from"]), "to": admitted.get(r["to"], r["to"]),
+                           "type": r["type"], "basis": r["basis"], "evidence_item_ids": r["evidence_item_ids"]}
+                          for r in sorted(kept, key=lambda r: r["id"])],
     }
 
 
-# ---------------------------------------------------------------- enrich
+# ---------------------------------------------------------------- 2. hints (discovery aid, never evidence)
 
-class Graph:
-    def __init__(self, data, core_dir):
-        self.data = data
-        self.concepts = {c["ref"]: c for c in data["concepts"]}
+def hints(data):
+    staged = [c for c in data["concepts"] if c["scopes"] and c["kind"] == "staged"]
+    heads, variants = {}, {}
+    for c in staged:
+        heads.setdefault(head_noun(c["label"]["en"]), []).append(c["ref"])
+        if variant_key(c["label"]["en"]):
+            variants.setdefault(variant_key(c["label"]["en"]), []).append(c["ref"])
+    return {"warning": "Lexical patterns only. Shared words and shared categories are not grounds for a relationship; "
+                       "check each against the passages before writing a candidate.",
+            "shared_head_noun": {h: sorted(r) for h, r in sorted(heads.items()) if h and len(r) >= 2},
+            "variant_pairs": [sorted(v) for _, v in sorted(variants.items()) if len(v) >= 2]}
+
+
+# ---------------------------------------------------------------- 3. build: validation
+
+class Ctx:
+    def __init__(self, data, cand, core_dir):
         core_dir = Path(core_dir)
+        self.data, self.cand = data, cand
         self.core = {c["id"]: c for c in load(core_dir / "concepts.json")}
         self.vocab = load(core_dir / "vocabulary.json")
         self.categories = {c["id"]: c for c in load(core_dir / "categories.json")}
-        self.rels = data["relationships"]
-        self.core_labels = {}
+        self.navigation = load(core_dir / "navigation.json")
+        self.concepts = {c["ref"]: c for c in data["concepts"]}
+        self.items = {i["id"]: i for i in data["items"]}
+        self.classes = {c["id"]: c for c in cand.get("classes", [])}
+        self.not_staged = {n["ref"]: n for n in data["not_staged"]}
+        self.scoped = sorted(r for r, c in self.concepts.items() if c["scopes"] and c["kind"] == "staged")
+        self.labels = {}
         for g in self.core.values():
             for name in [g["label"].get("en")] + list(g.get("aliases", [])):
                 if name:
-                    self.core_labels.setdefault(norm(name), g["id"])
+                    self.labels.setdefault(norm(name), g["id"])
+        for c in data["concepts"]:
+            self.labels.setdefault(norm(c["label"]["en"]), c["ref"])
+
+    def known(self, ref):
+        return ref in self.concepts or ref in self.core or ref in self.classes or ref in self.not_staged
 
     def label(self, ref):
-        c = self.concepts.get(ref)
-        return (c["label"].get("en") if c else None) or ref
-
-    def scoped(self, scope):
-        return sorted(r for r, c in self.concepts.items() if scope in c["scopes"])
-
-
-def sibling_groups(g, scope):
-    """Head-noun groups of three or more concepts that share a parent: candidates for an intermediate concept."""
-    buckets = {}
-    for ref in g.scoped(scope):
-        c = g.concepts[ref]
-        if c["kind"] != "staged" or not c["items"]:
-            continue
-        head = head_noun(c["label"]["en"])
-        if head and head not in STOP:
-            buckets.setdefault((c.get("parent_core_concept"), head), []).append(ref)
-    out = []
-    for (parent, head), members in sorted(buckets.items()):
-        if any(norm(g.label(m)) == head for m in members):
-            continue  # the head noun is itself a member: that is a base concept with variants, not an umbrella
-        shared = set.intersection(*[{r["to"] for r in g.rels if r["from"] == m and r["type"] in {"is_type_of", "part_of"}} for m in members])
-        if shared:
-            continue  # approved relationships already place every member under one concept
-        if len(members) >= (2 if head in HEAD_NODE_TYPE else 3):
-            out.append({"parent": parent, "head": head, "members": sorted(members)})
-    return out
+        for pool in (self.concepts, self.classes, self.not_staged):
+            if ref in pool:
+                return pool[ref]["label"].get("en") or ref
+        if ref in self.core:
+            return self.core[ref]["label"]["en"]
+        return ref
 
 
-def head_concept_links(g, scope):
-    """Variants whose head noun equals another in-scope concept's whole label ('Re-urbanization' -> 'Urbanization')."""
-    whole = {norm(g.label(r)): r for r in g.scoped(scope) if g.concepts[r]["kind"] == "staged"}
-    out = []
-    for ref in g.scoped(scope):
-        c = g.concepts[ref]
-        head = head_noun(c["label"]["en"])
-        base = whole.get(head)
-        if c["kind"] == "staged" and base and base != ref and norm(c["label"]["en"]) != head:
-            out.append((ref, base))
-    return sorted(out)
+def check_evidence(ctx, where, ev, tier, status, endpoints, problems, warnings):
+    items = ev.get("items", [])
+    cites = ev.get("citations", [])
+    unreviewed = ev.get("unreviewed_locators", [])
+    for i in items:
+        if i not in ctx.items:
+            problems.append(f"{where}: evidence item {i} is not an approved item on a scope page")
+    for c in cites:
+        missing = [k for k in ("url", "title", "source_class", "locator", "quote", "accessed") if not c.get(k)]
+        if missing:
+            problems.append(f"{where}: citation lacks {', '.join(missing)}")
+        if c.get("url") and not c["url"].startswith("https://"):
+            problems.append(f"{where}: citation url must be https")
+        if c.get("source_class") and c["source_class"] not in SOURCE_CLASS:
+            problems.append(f"{where}: unknown source_class {c['source_class']}")
+        if len(c.get("quote") or "") > 300:
+            problems.append(f"{where}: citation quote over 300 characters")
+        if c.get("accessed") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["accessed"]):
+            problems.append(f"{where}: accessed must be YYYY-MM-DD")
+    for u in unreviewed:
+        if not all(u.get(k) for k in ("source_id", "pdf_page", "locator")):
+            problems.append(f"{where}: unreviewed locator needs source_id, pdf_page and locator")
+    if tier not in TIERS:
+        problems.append(f"{where}: unknown tier {tier}")
+    elif tier == "textbook":
+        if not items:
+            problems.append(f"{where}: textbook tier needs approved evidence items")
+        for e in endpoints:
+            c = ctx.concepts.get(e)
+            if c and c["kind"] == "staged" and c["items"] and not any(ctx.items.get(i, {}).get("ref") == e for i in items):
+                problems.append(f"{where}: textbook tier needs an evidence item mapped to endpoint {e} ({ctx.label(e)})")
+    elif tier == "textbook_unreviewed":
+        if not unreviewed:
+            problems.append(f"{where}: textbook_unreviewed tier needs an unreviewed locator")
+        if status not in {"blocked_on_editorial", "rejected"}:
+            problems.append(f"{where}: textbook_unreviewed evidence must stay blocked_on_editorial")
+    elif tier == "external":
+        if not cites:
+            problems.append(f"{where}: external tier needs at least one citation")
+        elif all(c.get("source_class") == "encyclopedia" for c in cites):
+            warnings.append(f"{where}: encyclopedia citations only; reviewer should confirm with an authoritative source")
+    elif tier == "inferred":
+        if len(set(items)) < 2:
+            problems.append(f"{where}: inferred tier needs two or more approved evidence items")
+    if unreviewed and status not in {"blocked_on_editorial", "rejected"}:
+        problems.append(f"{where}: relies on unreviewed passages, so it must be blocked_on_editorial")
+    if cites and tier != "external" and not ev.get("corroborates"):
+        pass
 
 
-def variant_pairs(g, scope):
-    by_key = {}
-    for ref in g.scoped(scope):
-        c = g.concepts[ref]
-        key = variant_key(c["label"]["en"])
-        if key:
-            by_key.setdefault(key, []).append(ref)
-    return [sorted(v) for _, v in sorted(by_key.items()) if len(v) >= 2]
+def validate(ctx):
+    problems, warnings = [], []
+    vt, nt = ctx.vocab["relationship_types"], set(ctx.vocab["node_types"])
+    cand = ctx.cand
+    for key in ("classes", "placements", "relationships", "type_audit", "rejected", "unresolved"):
+        if not isinstance(cand.get(key), list):
+            problems.append(f"candidates: '{key}' list is required")
+    if problems:
+        return problems, warnings
 
+    # Classes (intermediate concepts).
+    for c in cand["classes"]:
+        w = f"class {c.get('id')}"
+        if c.get("id") != class_id(c["label"]["en"]):
+            problems.append(f"{w}: id should be {class_id(c['label']['en'])}")
+        if not c["label"].get("th"):
+            problems.append(f"{w}: Thai label required (mark th_status needs_review if unsure)")
+        if c.get("node_type") not in nt:
+            problems.append(f"{w}: node_type {c.get('node_type')} not in Core vocabulary")
+        dup = ctx.labels.get(norm(c["label"]["en"]))
+        if dup:
+            problems.append(f"{w}: label duplicates {dup}")
+        for a in c.get("aliases", []):
+            if ctx.labels.get(norm(a)):
+                problems.append(f"{w}: alias {a} duplicates {ctx.labels[norm(a)]}")
+        if not (c.get("parent") in ctx.core or c.get("parent") in ctx.classes or c.get("parent") in ctx.not_staged):
+            problems.append(f"{w}: parent {c.get('parent')} must be a Core concept, a class or a known proposal")
+        if c.get("review_status") not in REVIEW_STATUS:
+            problems.append(f"{w}: review_status {c.get('review_status')} invalid")
+        if len(c.get("rationale") or "") < 40:
+            problems.append(f"{w}: rationale too short")
+        if len(c.get("members", [])) < 2:
+            problems.append(f"{w}: a class needs two or more members, otherwise it is an unnecessary node")
+        if c.get("member_type") not in HIERARCHICAL:
+            problems.append(f"{w}: member_type must be one of {sorted(HIERARCHICAL)}")
+        for m in c.get("members", []):
+            mref = m["ref"]
+            if not ctx.known(mref):
+                problems.append(f"{w}: unknown member {mref}")
+            if mref in ctx.not_staged and m.get("review_status") != "blocked_on_editorial":
+                problems.append(f"{w}: member {mref} has no approved item, so it must be blocked_on_editorial")
+            check_evidence(ctx, f"{w} member {mref}", m.get("evidence", {}), m.get("tier"), m.get("review_status"), [mref], problems, warnings)
+        check_evidence(ctx, w, c.get("evidence", {}), c.get("tier"), c.get("review_status"), [], problems, warnings)
 
-def near_duplicates(g, scope, threshold=0.67):
-    refs = g.scoped(scope)
-    out = []
-    for i, a in enumerate(refs):
-        ta = set(tokens(g.label(a))) - STOP
-        for b in refs[i + 1:]:
-            tb = set(tokens(g.label(b))) - STOP
-            if ta and tb and len(ta & tb) / len(ta | tb) >= threshold:
-                out.append((a, b, round(len(ta & tb) / len(ta | tb), 2)))
-    return out
+    placed = set()
+    for pl in cand["placements"]:
+        w = f"placement {pl.get('ref')}"
+        if pl.get("ref") not in ctx.scoped:
+            problems.append(f"{w}: only staged scope concepts can be placed")
+        if pl["ref"] in placed:
+            problems.append(f"{w}: placed twice")
+        placed.add(pl["ref"])
+        if not (pl.get("parent") in ctx.concepts or pl.get("parent") in ctx.classes or pl.get("parent") in ctx.core):
+            problems.append(f"{w}: unknown parent {pl.get('parent')}")
+        if pl.get("review_status") not in REVIEW_STATUS:
+            problems.append(f"{w}: review_status invalid")
+        if len(pl.get("rationale") or "") < 30:
+            problems.append(f"{w}: rationale too short")
+        check_evidence(ctx, w, pl.get("evidence", {}), pl.get("tier"), pl.get("review_status"), [pl["ref"], pl.get("parent")], problems, warnings)
 
-
-def run_checks(g):
-    """Deterministic checks. Returns findings (problems with the staged graph) and proposals (changes to review)."""
-    findings, proposals = [], {"concepts": [], "categories": [], "memberships": [], "relationships": [], "placements": []}
-    node_types = set(g.vocab["node_types"])
-    rel_types = set(g.vocab["relationship_types"])
-    known_cats = set(g.categories)
-
-    def finding(rule, severity, refs, message):
-        findings.append({"rule": rule, "severity": severity, "refs": sorted(refs), "message": message})
-
-    # Relationship integrity.
-    seen_pairs = {}
-    for r in g.rels:
-        if r["type"] not in rel_types:
-            finding("rel-type", "error", [r["from"], r["to"]], f"{r['id']}: type {r['type']} is not in Core vocabulary")
-        for e in (r["from"], r["to"]):
-            if e not in g.concepts and e not in g.core:
-                finding("rel-endpoint", "error", [e], f"{r['id']}: unknown endpoint {e}")
+    approved = {}
+    for r in ctx.data["relationships"]:
+        approved[relationship_id(r["from"], r["to"], r["type"])] = r["id"]
+    seen = set()
+    for r in cand["relationships"]:
+        w = f"relationship {r.get('id')}"
+        if r.get("id") != relationship_id(r["from"], r["to"], r["type"]):
+            problems.append(f"{w}: id should be {relationship_id(r['from'], r['to'], r['type'])}")
+        if r["id"] in seen:
+            problems.append(f"{w}: duplicate")
+        seen.add(r["id"])
+        if r["id"] in approved:
+            problems.append(f"{w}: repeats approved relationship {approved[r['id']]}")
+        if r["type"] not in vt:
+            problems.append(f"{w}: type {r['type']} not in Core vocabulary")
         if r["from"] == r["to"]:
-            finding("rel-self", "error", [r["from"]], f"{r['id']}: self relationship")
-        key = (frozenset((r["from"], r["to"])) if r["type"] in SYMMETRIC else (r["from"], r["to"]), r["type"])
-        if key in seen_pairs:
-            finding("rel-duplicate", "warning", [r["from"], r["to"]], f"{r['id']} repeats {seen_pairs[key]}")
-        seen_pairs[key] = r["id"]
-    graph = {}
-    for r in g.rels:
+            problems.append(f"{w}: self relationship")
+        for e in (r["from"], r["to"]):
+            if not ctx.known(e):
+                problems.append(f"{w}: unknown endpoint {e}")
+            if e in ctx.not_staged and r.get("review_status") not in {"blocked_on_editorial", "rejected"}:
+                problems.append(f"{w}: endpoint {e} has no approved item, so it must be blocked_on_editorial")
+        if r.get("review_status") not in REVIEW_STATUS:
+            problems.append(f"{w}: review_status invalid")
+        if len(r.get("rationale") or "") < 40:
+            problems.append(f"{w}: rationale too short")
+        if r["type"] == "associated_with" and r.get("tier") != "textbook":
+            problems.append(f"{w}: associated_with is accepted only when a textbook passage states the association")
+        check_evidence(ctx, w, r.get("evidence", {}), r.get("tier"), r.get("review_status"), [r["from"], r["to"]], problems, warnings)
+
+    audited = {}
+    for a in cand["type_audit"]:
+        audited[a["ref"]] = a
+        if a["proposed_type"] not in nt:
+            problems.append(f"type audit {a['ref']}: {a['proposed_type']} not in Core vocabulary")
+        if a["ref"] not in ctx.concepts:
+            problems.append(f"type audit {a['ref']}: unknown concept")
+        if not a.get("rationale"):
+            problems.append(f"type audit {a['ref']}: rationale required")
+    for ref in ctx.scoped:
+        if ref not in audited:
+            problems.append(f"type audit: staged concept {ref} ({ctx.label(ref)}) is not audited")
+    for x in cand["rejected"]:
+        if not x.get("reason"):
+            problems.append(f"rejected idea {x.get('from')}->{x.get('to')}: reason required")
+
+    # Hierarchy must stay acyclic once accepted candidates and classes are added.
+    up = {}
+    for r in list(ctx.data["relationships"]) + [r for r in cand["relationships"] if r.get("review_status") != "rejected"]:
         if r["type"] in HIERARCHICAL:
-            a, b = (r["from"], r["to"]) if r["type"] != "includes" else (r["to"], r["from"])
-            graph.setdefault(a, set()).add(b)
-    for start in sorted(graph):
-        stack, seen = list(graph[start]), set()
+            up.setdefault(r["from"], set()).add(r["to"])
+        elif r["type"] == "includes":
+            up.setdefault(r["to"], set()).add(r["from"])
+    for pl in cand["placements"]:
+        up.setdefault(pl["ref"], set()).add(pl["parent"])
+    for c in cand["classes"]:
+        up.setdefault(c["id"], set()).add(c["parent"])
+        for m in c["members"]:
+            up.setdefault(m["ref"], set()).add(c["id"])
+    for start in sorted(up):
+        stack, seen_n = list(up[start]), set()
         while stack:
             n = stack.pop()
             if n == start:
-                finding("rel-cycle", "error", [start], "hierarchical relationships form a cycle")
+                problems.append(f"hierarchy cycle through {start} ({ctx.label(start)})")
                 break
-            if n not in seen:
-                seen.add(n)
-                stack.extend(graph.get(n, ()))
-    for a in sorted(graph):
-        for b in sorted(graph[a]):
-            if any(b in graph.get(m, ()) for m in graph[a] if m != b):
-                finding("rel-redundant", "info", [a, b], f"{g.label(a)} -> {g.label(b)} is implied by a longer path")
-
-    for scope in sorted(g.data["scopes"]):
-        refs = g.scoped(scope)
-        spec = g.data["scopes"][scope]
-        related = {e for r in g.rels for e in (r["from"], r["to"])}
-        isolated = []
-        for ref in refs:
-            c = g.concepts[ref]
-            if c["kind"] == "core":
-                continue
-            if c["type"] not in node_types:
-                finding("node-type", "error", [ref], f"{g.label(ref)}: type {c['type']} is not a Core node type")
-            head = head_noun(c["label"]["en"])
-            want = HEAD_NODE_TYPE.get(head)
-            if want and c["type"] != want and c["items"]:
-                finding("type-head-mismatch", "info", [ref], f"{g.label(ref)} ends in '{head}' but is typed {c['type']}")
-            if c["category"] not in known_cats:
-                finding("category", "error", [ref], f"{g.label(ref)}: unknown category {c['category']}")
-            if not c["label"].get("th"):
-                finding("missing-th", "warning", [ref], f"{g.label(ref)} has no Thai label")
-            if norm(c["label"]["en"]) in g.core_labels:
-                finding("core-duplicate", "error", [ref], f"{g.label(ref)} matches Core {g.core_labels[norm(c['label']['en'])]}")
-            if ref not in related and c["items"]:
-                isolated.append(ref)
-        if isolated:
-            finding("isolated", "info", isolated, f"{scope}: {len(isolated)} staged concepts have no approved relationship")
-        for a, b, s in near_duplicates(g, scope):
-            finding("near-duplicate", "warning", [a, b], f"'{g.label(a)}' and '{g.label(b)}' share most tokens (Jaccard {s})")
-
-        # Category change: scope concepts living in a broader category than the scope's own.
-        pc = spec.get("proposed_category")
-        moved_to = {}
-        if pc:
-            moving = [r for r in refs if g.concepts[r]["kind"] == "staged" and g.concepts[r]["category"] in spec["keyword_categories"]]
-            stay = [r for r in refs if g.concepts[r]["kind"] == "staged" and g.concepts[r]["category"] in spec["categories"]]
-            if moving:
-                case = f"ENR-{digest('category', pc['id'])}"
-                proposals["categories"].append({
-                    "id": case, "op": "add_category", "scope": scope, "category": pc,
-                    "anchor_concept": {"label": pc["label"], "status": "needs_permanent_id"},
-                    "recategorize": [{"ref": r, "from": g.concepts[r]["category"], "to": pc["id"]} for r in moving],
-                    "keep_in_category": sorted(stay),
-                    "rule": "scope-category", "confidence": "medium", "status": STATUS,
-                })
-                moved_to = {r: case for r in moving}
-        # Placement: every staged concept needs a navigation parent; the category anchor is the default.
-        for ref in refs:
-            c = g.concepts[ref]
-            if c["kind"] == "staged" and c["items"]:
-                parent = c.get("parent_core_concept") or (g.categories.get(c["category"]) or {}).get("anchor")
-                row = {"ref": ref, "navigation_parent": parent, "category": c["category"],
-                       "rule": "category-anchor", "status": STATUS}
-                if ref in moved_to:  # the anchor of a proposed category has no permanent id yet
-                    row.update(navigation_parent=None, pending_parent=moved_to[ref], category=pc["id"],
-                               category_before=c["category"], rule="proposed-category-anchor")
-                proposals["placements"].append(row)
-
-        # Grouping candidates from shared head nouns.
-        for grp in sibling_groups(g, scope):
-            gid = f"ENR-{digest('group', scope, grp['parent'], grp['head'])}"
-            proposals["concepts"].append({
-                "id": gid, "kind": "group", "scope": scope, "working_label": {"en": grp["head"].capitalize() + " (grouping)", "th": None},
-                "head": grp["head"], "navigation_parent": grp["parent"], "members": grp["members"],
-                "member_labels": [g.label(m) for m in grp["members"]],
-                "relationships": [{"from": m, "to": gid, "type": "is_type_of"} for m in grp["members"]],
-                "rule": "shared-head-noun", "confidence": "low", "status": STATUS,
-                "question": f"{spec['label']}: {len(grp['members'])} sibling concepts end in '{grp['head']}' ({'; '.join(g.label(m) for m in grp['members'])}). "
-                            "Is there a recognised umbrella concept, and what is its established name? Answer 'none' to leave them as siblings.",
-            })
-
-        for variant, base in head_concept_links(g, scope):
-            proposals["relationships"].append({
-                "id": f"ENR-{digest('head', variant, base)}", "scope": scope, "from": variant, "to": base,
-                "type": "associated_with", "basis": "label-pattern", "rule": "head-concept-link", "confidence": "low",
-                "already_in_review": False,
-                "note": f"'{g.label(variant)}' is a variant of the concept '{g.label(base)}'; the reviewer chooses the specific type "
-                        "(is_type_of, part_of, contrasts_with) or rejects the link.",
-                "status": STATUS,
-            })
-
-        # Variant pairs: either one concept with variants (already a review case) or two contrasting concepts.
-        for pair in variant_pairs(g, scope):
-            flagged = all(g.concepts[p].get("question") for p in pair)
-            proposals["relationships"].append({
-                "id": f"ENR-{digest('variant', *pair)}", "scope": scope, "from": pair[0], "to": pair[1],
-                "type": "contrasts_with", "basis": "label-pattern", "rule": "variant-pair",
-                "confidence": "low", "already_in_review": flagged,
-                "note": "Labels differ only in the MEDC/LEDC token; the editorial case already asks whether this is one concept." if flagged
-                        else "Labels differ only in the MEDC/LEDC token.",
-                "status": STATUS,
-            })
-
-        # Cross-category approved relationships suggest a secondary membership (needs review, low confidence).
-        for r in g.rels:
-            a, b = g.concepts.get(r["from"]), g.concepts.get(r["to"])
-            if not a or not b or r["type"] in SYMMETRIC or r["basis"] != "source":
-                continue
-            if not (scope in a["scopes"] or scope in b["scopes"]):
-                continue
-            ca, cb = a.get("category"), b.get("category")
-            if ca and cb and ca != cb and a["kind"] == b["kind"] == "staged":
-                for src, dst in ((a, b), (b, a)):
-                    if src["category"] != dst["category"] and scope in src["scopes"]:
-                        proposals["memberships"].append({
-                            "id": f"ENR-{digest('member', src['ref'], dst['category'])}", "scope": scope,
-                            "concept": src["ref"], "category": dst["category"], "role": "secondary",
-                            "basis": f"relationship {r['id']} ({r['type']}) to {dst['label']['en']}",
-                            "rule": "cross-category-relationship",
-                            "confidence": "medium" if r["type"] in HIERARCHICAL else "low", "status": STATUS,
-                        })
-    # Deduplicate membership proposals.
-    uniq = {m["id"]: m for m in proposals["memberships"]}
-    proposals["memberships"] = [uniq[k] for k in sorted(uniq)]
-    return findings, proposals
+            if n not in seen_n:
+                seen_n.add(n)
+                stack.extend(up.get(n, ()))
+    return problems, warnings
 
 
-def review_cases(g, findings, proposals):
-    """Ambiguous items, one per decision, with stable ids so a reviewer can answer them by id."""
-    cases = []
-    for ref, c in sorted(g.concepts.items()):
-        if c["scopes"] and c.get("question"):
-            cases.append({"id": f"CASE-{digest('editorial', ref)}", "origin": "editorial-ontology-review", "refs": [ref],
-                          "question": c["question"], "decided_by": c.get("decided_by"), "open": not c.get("decided_by")})
-    for p in proposals["concepts"]:
-        cases.append({"id": f"CASE-{digest(p['id'])}", "origin": "enrichment", "proposal": p["id"], "refs": p["members"],
-                      "question": p["question"], "open": True})
-    for p in proposals["categories"]:
-        cases.append({"id": f"CASE-{digest(p['id'])}", "origin": "enrichment", "proposal": p["id"], "refs": [x["ref"] for x in p["recategorize"]],
-                      "question": f"Create category '{p['category']['label']['en']}' under {', '.join(p['category']['parents'])}, "
-                                  f"make {', '.join(p['category']['child_categories'])} one of its children, and move "
-                                  f"{len(p['recategorize'])} concepts into it?", "open": True})
-    for f in findings:
-        if f["severity"] in {"error", "warning"}:
-            cases.append({"id": f"CASE-{digest(f['rule'], *f['refs'])}", "origin": "finding", "rule": f["rule"], "refs": f["refs"],
-                          "question": f["message"], "open": True})
-    return sorted(cases, key=lambda c: c["id"])
+# ---------------------------------------------------------------- 3. build: metrics
+
+def parents_before(ctx):
+    nav = {}
+    for n in ctx.navigation:
+        nav.setdefault(n["child"], n["parent"])
+    out = dict(nav)
+    for ref in ctx.scoped:
+        c = ctx.concepts[ref]
+        out[ref] = c.get("parent_core_concept") or (ctx.categories.get(c["category"]) or {}).get("anchor")
+    return out
 
 
-def render_cases(cases, data):
-    """Markdown body for the GitHub ontology-review issue; answers are given by case id."""
-    labels = {c["ref"]: (c["label"].get("en") or c["ref"]) for c in data["concepts"]}
-    lines = ["# Ontology review batch: post-editorial enrichment pilot", "",
-             "Answer each open case by id with one of: `accept`, `reject`, `change: <what>`. Nothing is applied until answered.", ""]
-    for c in cases:
-        if not c["open"]:
-            continue
-        names = ", ".join(labels.get(r, r) for r in c["refs"][:8]) + (" …" if len(c["refs"]) > 8 else "")
-        lines += [f"## {c['id']} ({c['origin']})", c["question"], f"Concepts: {names}", ""]
-    return "\n".join(lines).rstrip() + "\n"
-
-
-def enrich(data, core_dir):
-    g = Graph(data, core_dir)
-    findings, proposals = run_checks(g)
-    cases = review_cases(g, findings, proposals)
-    counts = {
-        "concepts_in_scope": {s: len(g.scoped(s)) for s in sorted(data["scopes"])},
-        "staged_with_items": sum(1 for c in data["concepts"] if c["scopes"] and c["kind"] == "staged" and c["items"]),
-        "approved_relationships": len(g.rels),
-        "findings": {sev: sum(1 for f in findings if f["severity"] == sev) for sev in ("error", "warning", "info")},
-        "proposals": {k: len(v) for k, v in proposals.items()},
-        "open_cases": sum(1 for c in cases if c["open"]),
-    }
-    return {
-        "schema": SCHEMA, "stage": STAGE, "policy": {
-            "authority": "proposal only; nothing here is Core data",
-            "ids": "ENR- ids are provisional; permanent concept IDs are allocated by the controller",
-            "ingestion": "only editorially approved items reach ingestion; this stage adds no source claims",
-        },
-        "input_sha256": hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode("utf8")).hexdigest(),
-        "counts": counts, "findings": sorted(findings, key=lambda f: (f["severity"], f["rule"], f["refs"])),
-        "proposals": proposals,
-    }, cases
-
-
-# ---------------------------------------------------------------- graph view model
-
-def view_model(data, proposal, core_dir):
-    """Nodes and typed edge layers for the local preview. Taxonomy, relationships and candidates stay separate."""
-    g = Graph(data, core_dir)
-    nodes, edges = {}, []
-    cats = g.categories
-
-    def add_core(gid):
-        c = g.core[gid]
-        nodes.setdefault(gid, {"id": gid, "label": c["label"], "kind": "core", "type": c["type"], "category": None, "items": 0, "scopes": []})
-
-    for ref, c in sorted(g.concepts.items()):
-        if c["kind"] == "core":
-            add_core(ref)
-            nodes[ref]["scopes"] = c["scopes"]
+def parents_after(ctx, include_blocked):
+    """Navigation after enrichment. A staged concept moves under its hierarchical parent (is_type_of or part_of target,
+    or the source of includes) when one exists; class membership wins over a relationship. Textbook tier first."""
+    out = parents_before(ctx)
+    ok = {"pending", "accepted"} | ({"blocked_on_editorial"} if include_blocked else set())
+    rank = {"source": 0, "textbook": 0, "inferred": 2, "external": 1, "textbook_unreviewed": 3}
+    hier = [(r.get("tier", r.get("basis")), r["id"], r) for r in ctx.data["relationships"]]
+    hier += [(r["tier"], r["id"], r) for r in ctx.cand["relationships"] if r["review_status"] in ok]
+    for tier, rid, r in sorted(hier, key=lambda x: (-rank.get(x[0], 9), x[1])):  # strongest written last, so it wins
+        if r["type"] in HIERARCHICAL:
+            child, parent = r["from"], r["to"]
+        elif r["type"] == "includes":
+            child, parent = r["to"], r["from"]
         else:
-            nodes[ref] = {"id": ref, "label": c["label"], "kind": "staged", "type": c["type"], "category": c["category"],
-                          "items": len(c["items"]), "scopes": c["scopes"], "context": c["context"],
-                          "pending": bool(c.get("question")) and not c.get("decided_by"),
-                          "pages": sorted({f"{i['source_id']} p.{i['printed_page'] or i['pdf_page']}" for i in c["items"]})[:6]}
-    for p in proposal["proposals"]["placements"]:
-        parent = p["navigation_parent"]
-        if parent and parent in g.core:
-            add_core(parent)
-            edges.append({"from": parent, "to": p["ref"], "layer": "taxonomy", "type": "navigation"})
-    for gid, c in sorted(g.core.items()):
-        pass
-    for r in g.rels:
-        if r["from"] in nodes and r["to"] in nodes:
-            edges.append({"from": r["from"], "to": r["to"], "layer": "relationship", "type": r["type"], "id": r["id"], "basis": r["basis"]})
-    for p in proposal["proposals"]["concepts"]:
-        nodes[p["id"]] = {"id": p["id"], "label": p["working_label"], "kind": "proposed-group", "type": "concept", "category": None,
-                          "items": 0, "scopes": [p["scope"]], "head": p["head"]}
-        if p["navigation_parent"] in g.core:
-            add_core(p["navigation_parent"])
-            edges.append({"from": p["navigation_parent"], "to": p["id"], "layer": "candidate", "type": "navigation"})
-        for rel in p["relationships"]:
-            edges.append({"from": rel["from"], "to": rel["to"], "layer": "candidate", "type": rel["type"], "id": p["id"]})
-    for p in proposal["proposals"]["categories"]:
-        cid = p["category"]["id"]
-        nodes[cid] = {"id": cid, "label": p["category"]["label"], "kind": "proposed-category", "type": "category", "category": None,
-                      "items": 0, "scopes": [p["scope"]]}
-        for parent in p["category"]["parents"]:
-            anchor = cats[parent]["anchor"]
-            add_core(anchor)
-            edges.append({"from": anchor, "to": cid, "layer": "candidate", "type": "navigation"})
-        for child in p["category"]["child_categories"]:
-            anchor = cats[child]["anchor"]
-            add_core(anchor)
-            edges.append({"from": cid, "to": anchor, "layer": "candidate", "type": "navigation"})
-        for mv in p["recategorize"]:
-            edges.append({"from": cid, "to": mv["ref"], "layer": "candidate", "type": "recategorize"})
-    for p in proposal["proposals"]["relationships"]:
-        edges.append({"from": p["from"], "to": p["to"], "layer": "candidate", "type": p["type"], "id": p["id"]})
-    edges = [e for e in edges if e["from"] in nodes and e["to"] in nodes]
+            continue
+        if child in ctx.scoped and parent != child:
+            out[child] = parent
+    for pl in ctx.cand["placements"]:  # explicit navigation decisions override relationship-derived placement
+        if pl["review_status"] in ok:
+            out[pl["ref"]] = pl["parent"]
+    for c in ctx.cand["classes"]:
+        if c["review_status"] not in ok:
+            continue
+        out[c["id"]] = c["parent"]
+        for m in c["members"]:
+            if m.get("review_status", c["review_status"]) in ok:
+                out[m["ref"]] = c["id"]
+    return out
+
+
+def depth(parents, ref):
+    d, seen = 0, set()
+    while ref in parents and ref not in seen and parents[ref]:
+        seen.add(ref)
+        ref = parents[ref]
+        d += 1
+    return d
+
+
+def metrics(ctx):
+    disciplines = {g for g, c in ctx.core.items() if c["type"] == "discipline"}
+    scoped = ctx.scoped
+
+    def linked(rels):
+        s = set()
+        for r in rels:
+            s.update((r["from"], r["to"]))
+        return s
+
+    approved = ctx.data["relationships"]
+    live = [r for r in ctx.cand["relationships"] if r["review_status"] in {"pending", "accepted"}]
+    blocked = [r for r in ctx.cand["relationships"] if r["review_status"] == "blocked_on_editorial"]
+    member_links = [{"from": m["ref"], "to": c["id"]} for c in ctx.cand["classes"] if c["review_status"] in {"pending", "accepted"}
+                    for m in c["members"] if m.get("review_status", c["review_status"]) in {"pending", "accepted"}]
+
+    def cov(rels):
+        s = linked(rels)
+        n = sum(1 for r in scoped if r in s)
+        return {"concepts": n, "of": len(scoped), "share": round(n / len(scoped), 3) if scoped else 0}
+
+    def depth_stats(parents):
+        ds = [depth(parents, r) for r in scoped]
+        direct = sum(1 for r in scoped if parents.get(r) in disciplines)
+        return {"mean": round(sum(ds) / len(ds), 2), "max": max(ds), "histogram": {str(k): ds.count(k) for k in sorted(set(ds))},
+                "attached_directly_to_discipline": direct}
+
+    by_scope = {}
+    for s in sorted(ctx.data["scopes"]):
+        refs = [r for r in scoped if s in ctx.concepts[r]["scopes"]]
+        sl = linked(approved)
+        sa = linked(approved + live)
+        by_scope[s] = {"staged": len(refs), "linked_before": sum(1 for r in refs if r in sl),
+                       "linked_after": sum(1 for r in refs if r in sa)}
+    tiers = {}
+    for r in ctx.cand["relationships"]:
+        tiers.setdefault(r["review_status"], {}).setdefault(r["tier"], 0)
+        tiers[r["review_status"]][r["tier"]] += 1
+    types = {}
+    for r in live + blocked:
+        types[r["type"]] = types.get(r["type"], 0) + 1
+    return {
+        "semantic_coverage": {
+            "before": cov(approved),
+            "after_pending_semantic": cov(approved + live),
+            "after_pending_semantic_and_classification": cov(approved + live + member_links),
+            "after_including_blocked": cov(approved + live + blocked + member_links),
+            "by_scope": by_scope,
+            "note": "A staged concept counts as covered when it has at least one typed relationship. Navigation placement does not count.",
+        },
+        "relationship_counts": {"approved_before": len(approved), "candidates_by_status_and_tier": tiers, "candidate_types": dict(sorted(types.items()))},
+        "classification_depth": {"before": depth_stats(parents_before(ctx)), "after_pending": depth_stats(parents_after(ctx, False)),
+                                 "after_including_blocked": depth_stats(parents_after(ctx, True)),
+                                 "note": "Navigation steps from the root discipline (Human geography = 0). Classes count as levels."},
+        "type_audit": {"audited": len(ctx.cand["type_audit"]),
+                       "changes": sum(1 for a in ctx.cand["type_audit"] if a["proposed_type"] != ctx.concepts[a["ref"]]["type"])},
+    }
+
+
+# ---------------------------------------------------------------- 3. build: review batch, report, preview
+
+def review_cases(ctx):
+    cases = []
+    for c in ctx.cand["classes"]:
+        cases.append({"id": f"CASE-{digest(c['id'])}", "kind": "class", "ref": c["id"], "status": c["review_status"],
+                      "question": c["question"]})
+    for r in ctx.cand["relationships"]:
+        cases.append({"id": f"CASE-{digest(r['id'])}", "kind": "relationship", "ref": r["id"], "status": r["review_status"],
+                      "question": f"{ctx.label(r['from'])} {r['type']} {ctx.label(r['to'])} ({r['tier']}). Accept?"})
+    for pl in ctx.cand["placements"]:
+        cases.append({"id": f"CASE-{digest('place', pl['ref'])}", "kind": "placement", "ref": pl["ref"], "status": pl["review_status"],
+                      "question": f"Place {ctx.label(pl['ref'])} under {ctx.label(pl['parent'])} in navigation (not a semantic link)?"})
+    changes = [a for a in ctx.cand["type_audit"] if a["proposed_type"] != ctx.concepts[a["ref"]]["type"]]
+    if changes:
+        cases.append({"id": f"CASE-{digest('type-audit', *[a['ref'] for a in changes])}", "kind": "type_audit", "ref": "type_audit",
+                      "status": "pending", "question": f"Accept the {len(changes)} node-type changes in the type audit table?"})
+    for u in ctx.cand["unresolved"]:
+        cases.append({"id": f"CASE-{digest('open', u['question'])}", "kind": "open_question", "ref": ",".join(u.get("refs", [])),
+                      "status": "pending", "question": u["question"]})
+    for c in ctx.data["concepts"]:
+        if c["scopes"] and c.get("question") and not c.get("decided_by"):
+            cases.append({"id": f"CASE-{digest('editorial', c['ref'])}", "kind": "editorial_ontology_case", "ref": c["ref"],
+                          "status": "pending", "question": c["question"]})
+    return sorted(cases, key=lambda c: (c["kind"], c["id"]))
+
+
+def evidence_md(ctx, ev):
+    out = []
+    for i in ev.get("items", []):
+        it = ctx.items[i]
+        out.append(f"`{i}` {it['source_id']} p.{it['printed_page']}: {it['label']}")
+    for u in ev.get("unreviewed_locators", []):
+        out.append(f"unreviewed {u['source_id']} pdf p.{u['pdf_page']} {u['locator']}: {u.get('note', '')}")
+    for c in ev.get("citations", []):
+        out.append(f"[{c['title']}]({c['url']}) ({c['source_class']}, {c['locator']}): \"{c['quote']}\"")
+    return "<br>".join(out) or "none"
+
+
+def report_md(ctx, m, problems, warnings):
+    sc, dp = m["semantic_coverage"], m["classification_depth"]
+    L = ctx.label
+    lines = ["# Ontology enrichment V2: Development and Settlement geography", "",
+             "Generated by `enrich.py build` from `scope-input.json` and `candidates.json`. Candidates come from AI-assisted discovery; "
+             "this report is the deterministic validation. Nothing here is Core data.", "",
+             f"Validation: {len(problems)} errors, {len(warnings)} warnings.", "",
+             "## Semantic relationship coverage", "",
+             "| | Staged concepts with a typed relationship | Share |", "|---|---|---|"]
+    for k, title in (("before", "Before (approved only)"), ("after_pending_semantic", "After, semantic candidates"),
+                     ("after_pending_semantic_and_classification", "After, plus class membership"),
+                     ("after_including_blocked", "After, if blocked items clear editorial review")):
+        lines.append(f"| {title} | {sc[k]['concepts']} of {sc[k]['of']} | {sc[k]['share']:.0%} |")
+    lines += ["", "| Scope | Staged | Linked before | Linked after (semantic) |", "|---|---|---|---|"]
+    for s, v in sc["by_scope"].items():
+        lines.append(f"| {s} | {v['staged']} | {v['linked_before']} | {v['linked_after']} |")
+    lines += ["", "## Classification depth", "", "| | Mean | Max | Attached directly to a discipline anchor |", "|---|---|---|---|"]
+    for k, title in (("before", "Before"), ("after_pending", "After"), ("after_including_blocked", "After, if blocked items clear")):
+        lines.append(f"| {title} | {dp[k]['mean']} | {dp[k]['max']} | {dp[k]['attached_directly_to_discipline']} |")
+    lines += ["", "## Proposed intermediate classes", ""]
+    for c in ctx.cand["classes"]:
+        lines += [f"### {c['label']['en']} ({c['label']['th']}) `{c['id']}`",
+                  f"Type `{c['node_type']}`, parent {L(c['parent'])}, members `{c['member_type']}`, tier `{c['tier']}`, status `{c['review_status']}`.", "",
+                  c["rationale"], "", f"Evidence: {evidence_md(ctx, c['evidence'])}", "",
+                  "| Member | Tier | Status | Evidence |", "|---|---|---|---|"]
+        for mm in c["members"]:
+            lines.append(f"| {L(mm['ref'])} | {mm['tier']} | {mm.get('review_status', c['review_status'])} | {evidence_md(ctx, mm['evidence'])} |")
+        lines.append("")
+    lines += ["## Proposed navigation placements", "", "Navigation only: these move a concept under a narrower parent and add no semantic relationship.", "",
+              "| Concept | New parent | Tier | Status | Rationale | Evidence |", "|---|---|---|---|---|---|"]
+    for pl in sorted(ctx.cand["placements"], key=lambda x: L(x["ref"])):
+        lines.append(f"| {L(pl['ref'])} | {L(pl['parent'])} | {pl['tier']} | {pl['review_status']} | {pl['rationale']} | {evidence_md(ctx, pl['evidence'])} |")
+    lines += ["", "## Proposed relationships", "", "| From | Type | To | Tier | Status | Rationale | Evidence |", "|---|---|---|---|---|---|---|"]
+    for r in sorted(ctx.cand["relationships"], key=lambda r: (r["review_status"], L(r["from"]))):
+        lines.append(f"| {L(r['from'])} | {r['type']} | {L(r['to'])} | {r['tier']} | {r['review_status']} | {r['rationale']} | {evidence_md(ctx, r['evidence'])} |")
+    lines += ["", "## Type audit (changes only)", "", "| Concept | Current | Proposed | Rationale |", "|---|---|---|---|"]
+    for a in sorted(ctx.cand["type_audit"], key=lambda a: L(a["ref"])):
+        cur = ctx.concepts[a["ref"]]["type"]
+        if a["proposed_type"] != cur:
+            lines.append(f"| {L(a['ref'])} | {cur} | {a['proposed_type']} | {a['rationale']} |")
+    lines += ["", f"{m['type_audit']['audited']} staged concepts audited; {m['type_audit']['changes']} changes.", "",
+              "## Considered and not proposed", "", "| Idea | Why not |", "|---|---|"]
+    for x in ctx.cand["rejected"]:
+        lines.append(f"| {L(x['from'])} {x.get('type', '?')} {L(x['to'])} | {x['reason']} |")
+    lines += ["", "## Unresolved", ""]
+    for u in ctx.cand["unresolved"]:
+        lines.append(f"- {u['question']}")
+    still = [L(r) for r in ctx.scoped if r not in {e for x in ctx.data["relationships"] + [y for y in ctx.cand["relationships"] if y["review_status"] != "rejected"] for e in (x["from"], x["to"])}]
+    lines += ["", f"Staged concepts still without any typed relationship ({len(still)}): " + ", ".join(sorted(still)) + ".", ""]
+    if problems or warnings:
+        lines += ["## Validation messages", ""] + [f"- error: {p}" for p in problems] + [f"- warning: {w}" for w in warnings] + [""]
+    return "\n".join(lines)
+
+
+def cases_md(cases):
+    lines = ["# Ontology review batch: enrichment V2 (Development and Settlement)", "",
+             "Answer each case by id with `accept`, `reject` or `change: <what>`. Blocked cases need an editorial decision first.", ""]
+    for c in cases:
+        lines += [f"- **{c['id']}** ({c['kind']}, {c['status']}): {c['question']}"]
+    return "\n".join(lines) + "\n"
+
+
+def view_model(ctx):
+    nodes, edges = {}, []
+
+    def add(ref):
+        if ref in nodes:
+            return
+        if ref in ctx.classes:
+            c = ctx.classes[ref]
+            nodes[ref] = {"id": ref, "label": c["label"], "kind": "class", "type": c["node_type"], "status": c["review_status"], "items": 0, "scopes": [c["scope"]]}
+        elif ref in ctx.core:
+            g = ctx.core[ref]
+            nodes[ref] = {"id": ref, "label": g["label"], "kind": "core", "type": g["type"], "items": 0, "scopes": []}
+        elif ref in ctx.not_staged:
+            n = ctx.not_staged[ref]
+            nodes[ref] = {"id": ref, "label": n["label"], "kind": "unstaged", "type": "concept", "items": 0, "scopes": []}
+        else:
+            c = ctx.concepts[ref]
+            audit = next((a for a in ctx.cand["type_audit"] if a["ref"] == ref), None)
+            nodes[ref] = {"id": ref, "label": c["label"], "kind": c["kind"], "type": audit["proposed_type"] if audit else c["type"],
+                          "items": len(c.get("items", [])), "scopes": c["scopes"], "pending": bool(c.get("question")) and not c.get("decided_by"),
+                          "pages": sorted({f"{ctx.items[i]['source_id']} p.{ctx.items[i]['printed_page']}" for i in c.get("items", []) if i in ctx.items})[:6]}
+
+    for ref in ctx.scoped:
+        add(ref)
+    parents = parents_after(ctx, True)
+    for ref in list(ctx.scoped) + list(ctx.classes):
+        p = parents.get(ref)
+        if p:
+            add(p)
+            add(ref)
+            layer = "taxonomy" if ref in ctx.scoped and p in ctx.core else "class"
+            edges.append({"from": p, "to": ref, "layer": layer, "type": "navigation"})
+    for c in ctx.cand["classes"]:
+        for m in c["members"]:
+            add(m["ref"])
+            if parents.get(m["ref"]) != c["id"]:
+                edges.append({"from": c["id"], "to": m["ref"], "layer": "class", "type": "navigation", "status": m.get("review_status", c["review_status"])})
+    for r in ctx.data["relationships"]:
+        add(r["from"]), add(r["to"])
+        edges.append({"from": r["from"], "to": r["to"], "layer": "approved", "type": r["type"], "tier": r["basis"]})
+    for r in ctx.cand["relationships"]:
+        if r["review_status"] == "rejected":
+            continue
+        add(r["from"]), add(r["to"])
+        edges.append({"from": r["from"], "to": r["to"], "layer": "candidate", "type": r["type"], "tier": r["tier"], "status": r["review_status"], "id": r["id"],
+                      "rationale": r["rationale"]})
+    for c in ctx.cand["classes"]:
+        add(c["parent"])
     return {"nodes": [nodes[k] for k in sorted(nodes)], "edges": sorted(edges, key=lambda e: (e["layer"], e["from"], e["to"], e["type"])),
-            "scopes": {k: v["label"] for k, v in data["scopes"].items()}, "counts": proposal["counts"]}
+            "scopes": {k: v["label"] for k, v in ctx.data["scopes"].items()}}
 
 
 def preview_html(view):
     template = (HERE / "enrich_preview.html").read_text(encoding="utf8")
-    payload = json.dumps(view, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
-    return template.replace("/*DATA*/null", payload)
+    return template.replace("/*DATA*/null", json.dumps(view, ensure_ascii=False, sort_keys=True).replace("</", "<\\/"))
 
 
-# ---------------------------------------------------------------- validate
-
-def validate(proposal, data, core_dir):
-    """Hard invariants on a proposal file; returns a list of problems (empty means it is consistent)."""
-    g = Graph(data, core_dir)
-    problems = []
-    seen = set()
-    all_items = [i for k in ("concepts", "categories", "memberships", "relationships") for i in proposal["proposals"][k]]
-    for item in all_items:
-        if item["id"] in seen:
-            problems.append(f"duplicate proposal id {item['id']}")
-        seen.add(item["id"])
-        if not item["id"].startswith("ENR-"):
-            problems.append(f"{item['id']}: proposals must use provisional ENR- ids")
-        if not item.get("rule") or item.get("status") != STATUS:
-            problems.append(f"{item['id']}: missing rule or status")
-    for p in proposal["proposals"]["concepts"]:
-        for m in p["members"]:
-            if m not in g.concepts:
-                problems.append(f"{p['id']}: unknown member {m}")
-    for p in proposal["proposals"]["relationships"]:
-        for e in (p["from"], p["to"]):
-            if e not in g.concepts:
-                problems.append(f"{p['id']}: unknown endpoint {e}")
-        if p["type"] not in g.vocab["relationship_types"]:
-            problems.append(f"{p['id']}: type {p['type']} not in Core vocabulary")
-    for p in proposal["proposals"]["memberships"]:
-        if p["category"] not in g.categories:
-            problems.append(f"{p['id']}: unknown category {p['category']}")
-    for p in proposal["proposals"]["categories"]:
-        cid = p["category"]["id"]
-        if cid in g.categories:
-            problems.append(f"{p['id']}: category {cid} already exists")
-        for parent in p["category"]["parents"] + p["category"]["child_categories"]:
-            if parent not in g.categories:
-                problems.append(f"{p['id']}: unknown category {parent}")
-    for p in proposal["proposals"]["placements"]:
-        if p.get("pending_parent"):
-            if not any(c["id"] == p["pending_parent"] for c in proposal["proposals"]["categories"]):
-                problems.append(f"placement {p['ref']}: pending parent {p['pending_parent']} is not proposed")
-        elif p["navigation_parent"] not in g.core:
-            problems.append(f"placement {p['ref']}: parent {p['navigation_parent']} not in Core")
-    for gid in g.core:
-        if any(c["ref"] == gid and c["kind"] != "core" for c in data["concepts"]):
-            problems.append(f"permanent id {gid} used for a staged concept")
-    return problems
+def build(data, cand, core_dir):
+    ctx = Ctx(data, cand, core_dir)
+    problems, warnings = validate(ctx)
+    m = metrics(ctx) if not problems else None
+    return ctx, problems, warnings, m
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("collect")
-    c.add_argument("--editorial", required=True)
-    c.add_argument("--core", required=True)
-    c.add_argument("--proposals", required=True)
-    c.add_argument("--out", required=True)
-    e = sub.add_parser("enrich")
-    e.add_argument("--input", required=True)
-    e.add_argument("--core", required=True)
-    e.add_argument("--out-dir", required=True)
-    p = sub.add_parser("preview")
-    p.add_argument("--input", required=True)
-    p.add_argument("--proposal", required=True)
-    p.add_argument("--core", required=True)
-    p.add_argument("--out", required=True)
-    v = sub.add_parser("validate")
-    v.add_argument("--input", required=True)
-    v.add_argument("--proposal", required=True)
-    v.add_argument("--core", required=True)
+    for k in ("--editorial", "--core", "--proposals", "--out"):
+        c.add_argument(k, required=True)
+    h = sub.add_parser("hints")
+    h.add_argument("--input", required=True)
+    h.add_argument("--out", required=True)
+    b = sub.add_parser("build")
+    for k in ("--input", "--candidates", "--core", "--out-dir"):
+        b.add_argument(k, required=True)
     a = ap.parse_args(argv)
     if a.cmd == "collect":
         dump(a.out, collect(a.editorial, a.core, a.proposals))
-    elif a.cmd == "enrich":
-        proposal, cases = enrich(load(a.input), a.core)
+    elif a.cmd == "hints":
+        dump(a.out, hints(load(a.input)))
+    else:
+        data, cand = load(a.input), load(a.candidates)
+        ctx, problems, warnings, m = build(data, cand, a.core)
         out = Path(a.out_dir)
-        dump(out / "proposal.json", proposal)
+        result = {"schema": SCHEMA, "stage": STAGE, "errors": problems, "warnings": warnings, "metrics": m,
+                  "inputs_sha256": {"scope_input": hashlib.sha256(json.dumps(data, sort_keys=True, ensure_ascii=False).encode()).hexdigest(),
+                                    "candidates": hashlib.sha256(json.dumps(cand, sort_keys=True, ensure_ascii=False).encode()).hexdigest()}}
+        dump(out / "validation.json", result)
+        if problems:
+            print("\n".join(problems))
+            return 1
+        cases = review_cases(ctx)
         dump(out / "review-batch.json", {"schema": SCHEMA, "stage": STAGE, "cases": cases})
-        (out / "review-batch.md").write_text(render_cases(cases, load(a.input)), encoding="utf8", newline="\n")
-        print(json.dumps(proposal["counts"], indent=1))
-    elif a.cmd == "preview":
-        Path(a.out).write_text(preview_html(view_model(load(a.input), load(a.proposal), a.core)), encoding="utf8", newline="\n")
-    elif a.cmd == "validate":
-        problems = validate(load(a.proposal), load(a.input), a.core)
-        print("\n".join(problems) or "proposal consistent")
-        return 1 if problems else 0
+        write(out / "review-batch.md", cases_md(cases))
+        write(out / "REPORT.md", report_md(ctx, m, problems, warnings))
+        write(out / "preview.html", preview_html(view_model(ctx)))
+        print(json.dumps({"warnings": len(warnings), "coverage": m["semantic_coverage"]["before"]["share"],
+                          "coverage_after": m["semantic_coverage"]["after_pending_semantic"]["share"]}))
     return 0
 
 

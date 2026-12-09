@@ -1,4 +1,4 @@
-"""Tests for the post-editorial enrichment stage: synthetic rule cases plus the committed pilot on real Core data."""
+"""Tests for enrichment V2: the deterministic validator on synthetic candidates, and the committed pilot on real Core data."""
 import copy
 import json
 from pathlib import Path
@@ -11,153 +11,168 @@ ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "03_Atlas_Core" / "data"
 PILOT = ROOT / "03_Atlas_Core" / "enrichment" / "pilot-development-settlement"
 PERSONAL = re.compile("|".join(["[A-Za-z]:\\\\+Us" + "ers\\\\", "/Us" + "ers/", "App" + "Data", "@gm" + "ail\\."]))
+CITE = {"url": "https://example.org/a", "title": "Ref", "source_class": "academic", "locator": "p. 1", "quote": "A contrasts with B.",
+        "accessed": "2026-12-09"}
 
 
-def concept(ref, en, category="cat-urban", parent="G000042", items=1, scopes=("t",), type_="concept", question=None):
-    return {"ref": ref, "scopes": list(scopes), "context": False, "kind": "staged", "id": None, "result": "gap_proposed",
-            "label": {"en": en, "th": "ไทย"}, "type": type_, "category": category, "level": None, "parent_core_concept": parent,
-            "aliases": [], "possible_duplicates": [], "question": question, "decided_by": None,
-            "items": [{"id": f"{ref}-x{i}", "kind": "concept", "label": en, "source_id": "S", "pdf_page": 1, "printed_page": "1",
-                       "review_status": "pending_editorial"} for i in range(items)]}
+def concept(ref, en, items=("x",), scopes=("t",), type_="concept"):
+    return {"ref": ref, "kind": "staged", "label": {"en": en, "th": "ไทย"}, "type": type_, "category": "cat-urban",
+            "parent_core_concept": "G000042", "scopes": list(scopes), "items": [f"{ref}-{i}" for i in items]}
 
 
-def dataset(concepts, rels=(), scope=None):
-    return {"schema": 1, "stage": enrich.STAGE, "concepts": concepts, "relationships": list(rels),
-            "scopes": {"t": scope or {"label": "Test", "categories": ["cat-urban"], "keyword_categories": [], "keywords": []}}}
+def item(iid, ref):
+    return {"id": iid, "ref": ref, "kind": "concept", "item_type": "concept", "label": iid, "gloss_en": "", "source_id": "S",
+            "page_id": "S-p1", "pdf_page": 1, "printed_page": "1", "locator": "l", "review_status": "pending_editorial"}
 
 
-class Helpers(unittest.TestCase):
-    def test_head_and_normalisation(self):
-        self.assertEqual(enrich.head_noun("Theory of imperialism"), "theory")
-        self.assertEqual(enrich.head_noun("Urbanization in LEDC"), "urbanization")
-        self.assertEqual(enrich.head_noun("grid village (checkerboard)"), "village")
-        self.assertEqual(enrich.norm("Re-urbanization"), "re urbanization")
-
-    def test_variant_key_folds_economic_groups(self):
-        a = enrich.variant_key("residential pattern in MEDCs")
-        self.assertEqual(a, enrich.variant_key("residential pattern in LEDCs"))
-        self.assertIsNone(enrich.variant_key("residential pattern"))
+def dataset():
+    cs = [concept("TGP-a", "Alpha theory"), concept("TGP-b", "Beta theory"), concept("TGP-c", "Gamma town")]
+    return {"schema": 2, "scopes": {"t": {"label": "Test"}}, "concepts": cs,
+            "items": [item(i, c["ref"]) for c in cs for i in c["items"]] + [item("free", None)],
+            "not_staged": [{"ref": "TGP-z", "label": {"en": "Zeta", "th": None}}], "relationships": []}
 
 
-class Rules(unittest.TestCase):
-    def run_rules(self, data):
-        return enrich.enrich(data, CORE)
+def rel(frm, rtype, to, tier="textbook", items=None, cites=(), status="pending", rationale="x" * 50, unreviewed=()):
+    return {"id": enrich.relationship_id(frm, to, rtype), "from": frm, "to": to, "type": rtype, "tier": tier, "rationale": rationale,
+            "review_status": status, "evidence": {"items": items if items is not None else [f"{frm}-x", f"{to}-x"],
+                                                  "citations": list(cites), "unreviewed_locators": list(unreviewed)}}
 
-    def test_village_group_and_head_exclusion(self):
-        data = dataset([concept("TGP-a", "round village"), concept("TGP-b", "walled village"), concept("TGP-c", "grid village"),
-                        concept("TGP-d", "Urbanization"), concept("TGP-e", "Re-urbanization"), concept("TGP-f", "Urbanization in LEDC")])
-        proposal, cases = self.run_rules(data)
-        groups = proposal["proposals"]["concepts"]
-        self.assertEqual([g["head"] for g in groups], ["village"])
-        self.assertEqual(len(groups[0]["members"]), 3)
-        heads = [(r["from"], r["to"]) for r in proposal["proposals"]["relationships"] if r["rule"] == "head-concept-link"]
-        self.assertEqual(sorted(heads), [("TGP-e", "TGP-d"), ("TGP-f", "TGP-d")])
-        self.assertTrue(all(c["id"].startswith("CASE-") for c in cases))
 
-    def test_group_skipped_when_members_already_share_a_parent(self):
-        data = dataset([concept("TGP-a", "North-South model"), concept("TGP-b", "Core-periphery model"), concept("TGP-c", "Dependency theory")],
-                       [{"id": "R1", "from": "TGP-a", "to": "TGP-c", "type": "part_of", "basis": "source", "evidence_item_ids": []},
-                        {"id": "R2", "from": "TGP-b", "to": "TGP-c", "type": "part_of", "basis": "source", "evidence_item_ids": []}])
-        proposal, _ = self.run_rules(data)
-        self.assertEqual(proposal["proposals"]["concepts"], [])
+def candidates(**kw):
+    base = {"classes": [], "placements": [], "relationships": [], "rejected": [], "unresolved": [],
+            "type_audit": [{"ref": r, "proposed_type": "concept", "rationale": "r"} for r in ("TGP-a", "TGP-b", "TGP-c")]}
+    base.update(kw)
+    return base
 
-    def test_theory_group_needs_only_two(self):
-        data = dataset([concept("TGP-a", "Dependency theory"), concept("TGP-b", "Modernization theory")])
-        proposal, _ = self.run_rules(data)
-        self.assertEqual(len(proposal["proposals"]["concepts"]), 1)
 
-    def test_variant_pair_flagged_when_editorially_open(self):
-        data = dataset([concept("TGP-a", "residential pattern in MEDCs", question="one concept?"),
-                        concept("TGP-b", "residential pattern in LEDCs", question="one concept?")])
-        proposal, _ = self.run_rules(data)
-        (pair,) = [r for r in proposal["proposals"]["relationships"] if r["rule"] == "variant-pair"]
-        self.assertTrue(pair["already_in_review"])
+def problems(cand, data=None):
+    ctx = enrich.Ctx(data or dataset(), cand, CORE)
+    return enrich.validate(ctx)
 
-    def test_relationship_integrity_findings(self):
-        data = dataset([concept("TGP-a", "alpha one"), concept("TGP-b", "beta two"), concept("TGP-c", "gamma three", type_="nonsense")],
-                       [{"id": "R1", "from": "TGP-a", "to": "TGP-b", "type": "is_type_of", "basis": "source", "evidence_item_ids": []},
-                        {"id": "R2", "from": "TGP-b", "to": "TGP-a", "type": "is_type_of", "basis": "source", "evidence_item_ids": []},
-                        {"id": "R3", "from": "TGP-a", "to": "TGP-b", "type": "bogus", "basis": "source", "evidence_item_ids": []}])
-        proposal, _ = self.run_rules(data)
-        rules = {f["rule"] for f in proposal["findings"]}
-        self.assertLessEqual({"rel-cycle", "rel-type", "node-type"}, rules)
 
-    def test_core_duplicate_is_an_error(self):
-        data = dataset([concept("TGP-a", "Sahara")])
-        proposal, _ = self.run_rules(data)
-        self.assertIn("core-duplicate", {f["rule"] for f in proposal["findings"]})
+class Validator(unittest.TestCase):
+    def test_clean_textbook_relationship_passes(self):
+        p, w = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-b")]))
+        self.assertEqual(p, [])
 
-    def test_hierarchical_cross_category_membership_is_medium(self):
-        data = dataset([concept("TGP-a", "alpha town", category="cat-urban"), concept("TGP-b", "beta rent", category="cat-economic", scopes=())],
-                       [{"id": "R1", "from": "TGP-a", "to": "TGP-b", "type": "is_type_of", "basis": "source", "evidence_item_ids": []}])
-        proposal, _ = self.run_rules(data)
-        (m,) = proposal["proposals"]["memberships"]
-        self.assertEqual((m["category"], m["role"], m["confidence"]), ("cat-economic", "secondary", "medium"))
+    def test_textbook_needs_an_item_for_each_endpoint(self):
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-b", items=["TGP-a-x"])]))
+        self.assertTrue(any("mapped to endpoint TGP-b" in x for x in p))
 
-    def test_inferred_relationship_gives_no_membership(self):
-        data = dataset([concept("TGP-a", "alpha town", category="cat-urban"), concept("TGP-b", "beta rent", category="cat-economic", scopes=())],
-                       [{"id": "R1", "from": "TGP-a", "to": "TGP-b", "type": "is_type_of", "basis": "inferred", "evidence_item_ids": []}])
-        proposal, _ = self.run_rules(data)
-        self.assertEqual(proposal["proposals"]["memberships"], [])
+    def test_unknown_evidence_item_rejected(self):
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-b", items=["TGP-a-x", "TGP-b-x", "nope"])]))
+        self.assertTrue(any("nope" in x for x in p))
 
-    def test_output_is_deterministic_and_valid(self):
-        data = dataset([concept("TGP-a", "round village"), concept("TGP-b", "walled village"), concept("TGP-c", "grid village")])
-        one, _ = self.run_rules(copy.deepcopy(data))
-        two, _ = self.run_rules(copy.deepcopy(data))
-        self.assertEqual(json.dumps(one, sort_keys=True), json.dumps(two, sort_keys=True))
-        self.assertEqual(enrich.validate(one, data, CORE), [])
+    def test_external_tier_requires_complete_citation(self):
+        bad = dict(CITE, quote="")
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-b", tier="external", items=[], cites=[bad])]))
+        self.assertTrue(any("citation lacks quote" in x for x in p))
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-b", tier="external", items=[])]))
+        self.assertTrue(any("needs at least one citation" in x for x in p))
+        p, w = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-b", tier="external", items=[],
+                                                       cites=[dict(CITE, source_class="encyclopedia")])]))
+        self.assertEqual(p, [])
+        self.assertTrue(any("encyclopedia" in x for x in w))
 
-    def test_validate_rejects_permanent_style_ids_and_unknown_refs(self):
-        data = dataset([concept("TGP-a", "round village"), concept("TGP-b", "walled village"), concept("TGP-c", "grid village")])
-        proposal, _ = self.run_rules(data)
-        bad = copy.deepcopy(proposal)
-        bad["proposals"]["concepts"][0]["id"] = "G000099"
-        bad["proposals"]["concepts"][0]["members"].append("TGP-missing")
-        problems = enrich.validate(bad, data, CORE)
-        self.assertTrue(any("provisional ENR-" in p for p in problems))
-        self.assertTrue(any("unknown member" in p for p in problems))
+    def test_associated_with_needs_textbook_statement(self):
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "associated_with", "TGP-b", tier="external", items=[], cites=[CITE])]))
+        self.assertTrue(any("associated_with" in x for x in p))
+
+    def test_inferred_needs_two_items(self):
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "is_type_of", "TGP-b", tier="inferred", items=["TGP-a-x"])]))
+        self.assertTrue(any("two or more" in x for x in p))
+
+    def test_unreviewed_or_unstaged_must_stay_blocked(self):
+        loc = {"source_id": "S", "pdf_page": 2, "locator": "ocr"}
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-z", tier="textbook_unreviewed", items=[], unreviewed=[loc])]))
+        self.assertTrue(any("blocked_on_editorial" in x for x in p))
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "contrasts_with", "TGP-z", tier="textbook_unreviewed", items=[],
+                                                       unreviewed=[loc], status="blocked_on_editorial")]))
+        self.assertEqual(p, [])
+
+    def test_wrong_id_and_vocabulary_and_short_rationale(self):
+        r = rel("TGP-a", "explains", "TGP-b", rationale="short")
+        r["id"] = "ENR-0000000000"
+        p, _ = problems(candidates(relationships=[r]))
+        joined = " ".join(p)
+        self.assertIn("id should be", joined)
+        self.assertIn("not in Core vocabulary", joined)
+        self.assertIn("rationale too short", joined)
+
+    def test_hierarchy_cycle_detected(self):
+        p, _ = problems(candidates(relationships=[rel("TGP-a", "is_type_of", "TGP-b"), rel("TGP-b", "part_of", "TGP-a")]))
+        self.assertTrue(any("cycle" in x for x in p))
+
+    def test_every_staged_concept_must_be_type_audited(self):
+        c = candidates()
+        c["type_audit"] = c["type_audit"][:2]
+        p, _ = problems(c)
+        self.assertTrue(any("TGP-c" in x and "not audited" in x for x in p))
+
+    def test_class_rules(self):
+        good = {"id": enrich.class_id("Test theories"), "label": {"en": "Test theories", "th": "ทดสอบ"}, "node_type": "classification",
+                "parent": "G000042", "member_type": "is_type_of", "tier": "textbook", "rationale": "y" * 50, "review_status": "pending",
+                "question": "q", "scope": "t", "evidence": {"items": ["free"]},
+                "members": [{"ref": "TGP-a", "tier": "textbook", "evidence": {"items": ["TGP-a-x"]}},
+                            {"ref": "TGP-b", "tier": "textbook", "evidence": {"items": ["TGP-b-x"]}}]}
+        self.assertEqual(problems(candidates(classes=[good]))[0], [])
+        one = copy.deepcopy(good)
+        one["members"] = one["members"][:1]
+        self.assertTrue(any("unnecessary node" in x for x in problems(candidates(classes=[one]))[0]))
+        dup = copy.deepcopy(good)
+        dup["label"]["en"] = "Urban geography"
+        dup["id"] = enrich.class_id("Urban geography")
+        self.assertTrue(any("duplicates G000042" in x for x in problems(candidates(classes=[dup]))[0]))
+
+    def test_shared_head_noun_is_only_a_hint(self):
+        h = enrich.hints(dataset())
+        self.assertIn("theory", h["shared_head_noun"])
+        self.assertIn("not grounds", h["warning"])
 
 
 class Pilot(unittest.TestCase):
-    """The committed pilot on real Core and real approved Human Geography items."""
-
     @classmethod
     def setUpClass(cls):
         cls.data = json.loads((PILOT / "scope-input.json").read_text(encoding="utf8"))
-        cls.proposal = json.loads((PILOT / "proposal.json").read_text(encoding="utf8"))
+        cls.cand = json.loads((PILOT / "candidates.json").read_text(encoding="utf8"))
+        cls.ctx, cls.problems, cls.warnings, cls.metrics = enrich.build(cls.data, cls.cand, CORE)
 
-    def test_proposal_matches_a_fresh_run(self):
-        fresh, cases = enrich.enrich(self.data, CORE)
-        self.assertEqual(json.dumps(fresh, sort_keys=True), json.dumps(self.proposal, sort_keys=True))
+    def test_candidates_validate_against_real_core(self):
+        self.assertEqual(self.problems, [])
+
+    def test_committed_outputs_match_a_fresh_build(self):
+        saved = json.loads((PILOT / "validation.json").read_text(encoding="utf8"))
+        self.assertEqual(saved["metrics"], self.metrics)
+        self.assertEqual((PILOT / "REPORT.md").read_text(encoding="utf8"), enrich.report_md(self.ctx, self.metrics, self.problems, self.warnings))
         batch = json.loads((PILOT / "review-batch.json").read_text(encoding="utf8"))
-        self.assertEqual(cases, batch["cases"])
+        self.assertEqual(batch["cases"], enrich.review_cases(self.ctx))
 
-    def test_proposal_is_consistent_with_core(self):
-        self.assertEqual(enrich.validate(self.proposal, self.data, CORE), [])
-        self.assertEqual(self.proposal["counts"]["findings"]["error"], 0)
+    def test_permanent_ids_preserved(self):
+        self.assertEqual(self.data["provenance"]["admitted_to_core"], {"TGP-77ccafc421": "G000073"})
+        ids = {c["id"] for c in self.cand["classes"]} | {r["id"] for r in self.cand["relationships"]}
+        self.assertTrue(all(i.startswith("ENR-") for i in ids))
 
-    def test_scope_covers_both_areas(self):
-        self.assertGreater(self.proposal["counts"]["concepts_in_scope"]["development"], 0)
-        self.assertGreater(self.proposal["counts"]["concepts_in_scope"]["settlement"], 0)
+    def test_requested_investigations_are_present(self):
+        labels = {c["label"]["en"] for c in self.cand["classes"]}
+        self.assertLessEqual({"Development theories", "Settlement patterns", "Village morphology"}, labels)
+        pair = enrich.relationship_id("TGP-641966a7c8", "TGP-cebfb80f23", "contrasts_with")
+        self.assertIn(pair, {r["id"] for r in self.cand["relationships"]})
 
-    def test_every_staged_concept_has_an_item_and_no_permanent_id(self):
-        for c in self.data["concepts"]:
-            if c["kind"] == "staged" and c["scopes"]:
-                self.assertTrue(c["items"], c["ref"])
-                self.assertTrue(c["ref"].startswith("TGP-"))
+    def test_coverage_improves_without_counting_navigation(self):
+        sc = self.metrics["semantic_coverage"]
+        self.assertGreater(sc["after_pending_semantic"]["concepts"], sc["before"]["concepts"])
+        depth = self.metrics["classification_depth"]
+        self.assertLess(depth["after_pending"]["attached_directly_to_discipline"], depth["before"]["attached_directly_to_discipline"])
 
-    def test_preview_embeds_valid_data_and_is_portable(self):
-        html = enrich.preview_html(enrich.view_model(self.data, self.proposal, CORE))
-        self.assertNotIn("/*DATA*/null", html)
-        self.assertNotRegex(html, r"https?://(?!www\.w3\.org)")  # no network dependency
-        payload = re.search(r"const DATA=(\{.*?\});\nconst \$", html, re.S).group(1)
-        view = json.loads(payload.replace("<\\/", "</"))
-        ids = {n["id"] for n in view["nodes"]}
-        self.assertTrue(all(e["from"] in ids and e["to"] in ids for e in view["edges"]))
+    def test_preview_is_self_contained(self):
+        html = (PILOT / "preview.html").read_text(encoding="utf8")
+        self.assertEqual(html, enrich.preview_html(enrich.view_model(self.ctx)))
+        self.assertNotRegex(html, r"https?://(?!www\.w3\.org)")
 
     def test_committed_files_hold_no_personal_paths(self):
-        for name in ("scope-input.json", "proposal.json", "review-batch.json", "review-batch.md"):
-            self.assertIsNone(PERSONAL.search((PILOT / name).read_text(encoding="utf8")), name)
+        for f in PILOT.iterdir():
+            if f.suffix in {".json", ".md", ".html"}:
+                self.assertIsNone(PERSONAL.search(f.read_text(encoding="utf8")), f.name)
 
 
 if __name__ == "__main__":

@@ -42,7 +42,7 @@ A `new_concept` decision for a concept, term or classification requires an unuse
 
 ## Post-editorial ontology enrichment
 
-Between editorial review and these ingestion inputs sits a deterministic enrichment stage ([ONTOLOGY_ENRICHMENT.md](../00_Master/ONTOLOGY_ENRICHMENT.md)). It proposes taxonomy placement, grouping concepts, category changes, secondary memberships and relationship candidates from approved items only, with provisional `ENR-` ids and a batch of `CASE-` questions for ontology review. Its output is never an ingestion input by itself: only proposals the reviewer accepts are copied into the `--inventory-decisions` and relationship inputs above, where controller-allocated permanent IDs and every existing check apply. Held, withdrawn and unapproved items stay out.
+Between editorial review and these ingestion inputs sits the enrichment stage ([ONTOLOGY_ENRICHMENT.md](../00_Master/ONTOLOGY_ENRICHMENT.md)). AI-assisted discovery proposes intermediate classes, navigation placements, cross-passage relationships and node-type corrections; a deterministic validator admits only candidates with a provenance tier, evidence (approved items, or full citations for the external tier), a rationale and a review status, and batches them as `CASE-` questions for ontology review, with provisional `ENR-` ids. Its output is never an ingestion input by itself: only proposals the reviewer accepts are copied into the `--inventory-decisions` and relationship inputs above, where controller-allocated permanent IDs and every existing check apply. Held, withdrawn and unapproved items stay out.
 
 ## Versions and local publication
 

@@ -1,6 +1,6 @@
 """Commit named workspace files to an existing pull-request branch through the GitHub API (this PC has no git).
 
-  python publish.py --branch B --parent SHA --message "..." PATH [PATH ...] [--push]
+  python publish.py --branch B --parent SHA --message "..." PATH [PATH ...] [--remove REPO_PATH ...] [--push]
 
 Without --push it only lists what would change. It refuses to run if the branch head is not SHA, replaces
 machine paths with OUT, keeps each file's line endings and rejects newly introduced personal paths.
@@ -48,6 +48,7 @@ def portable(file, data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("paths", nargs="+")
+    parser.add_argument("--remove", nargs="*", default=[], help="repository paths to delete from the branch")
     parser.add_argument("--branch", required=True)
     parser.add_argument("--parent", required=True)
     parser.add_argument("--message", required=True)
@@ -70,12 +71,15 @@ def main():
         sha = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
         if old.get(path) != sha:
             changed.append((path, data, sha))
+    removed = [r for r in args.remove if r in old]
     for path, data, _ in changed:
         print("modified" if path in old else "new     ", len(data), path)
-    print(len(changed), "files")
-    if not args.push or not changed:
+    for path in removed:
+        print("removed ", path)
+    print(len(changed) + len(removed), "files")
+    if not args.push or not (changed or removed):
         return
-    entries = []
+    entries = [{"path": path, "mode": "100644", "type": "blob", "sha": None} for path in removed]
     for path, data, sha in changed:
         assert api("git/blobs", {"content": base64.b64encode(data).decode(), "encoding": "base64"})["sha"] == sha
         entries.append({"path": path, "mode": "100644", "type": "blob", "sha": sha})

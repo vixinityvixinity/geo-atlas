@@ -1,76 +1,87 @@
 # Post-editorial ontology enrichment
 
-Stage 4 of the knowledge chain. It turns editorially approved extraction output into reviewable ontology structure before anything is ingested into Core. It is deterministic and calls no model; the model-heavy work stays with the readers and with ChatGPT's ontology review.
+Stage 4 of the knowledge chain. It turns editorially approved extraction output into reviewable ontology structure (intermediate classes, navigation placements, cross-passage relationships and node-type corrections) before anything is ingested into Core.
 
 ```
-1 extract (readers)  ->  2 gate (validators)  ->  3 editorial review (items, relationships, classification)
-   ->  4 ontology enrichment (this stage)  ->  5 ontology review (ChatGPT)  ->  6 ingestion (controller-allocated IDs)  ->  Core
+1 extract (readers) -> 2 gate (validators) -> 3 editorial review
+  -> 4 ontology enrichment: 4a collect (Python) -> 4b discovery (AI-assisted) -> 4c build and validate (Python)
+  -> 5 ontology review (ChatGPT or a person, by CASE id) -> 6 ingestion (controller-allocated IDs) -> Core
 ```
+
+## Three separated responsibilities
+
+| Step | Who | Output | May decide |
+|---|---|---|---|
+| 4a `collect` | Python, deterministic | `scope-input.json` | Nothing: a portable slice of approved items, concepts and relationships |
+| 4b discovery | AI-assisted (Claude), by hand | `candidates.json` | Only what to *propose*, each with tier, evidence, rationale and review status |
+| 4c `build` | Python, deterministic | `validation.json`, `REPORT.md`, `review-batch.*`, `preview.html` | Whether a candidate is admissible for review; never whether it is true |
+| 5 review | ChatGPT or a person | answers by `CASE-` id | Accept, reject or change |
+
+`hints` (lexical heuristics: shared head nouns, MEDC/LEDC label pairs) is an optional aid for 4b. Its output says so: a hint is never evidence. Shared words and shared category membership are not grounds for a semantic relationship, and the validator cannot be satisfied by them, because every candidate must cite items or sources.
 
 ## Boundary
 
-- Input: only editorially approved items, approved relationships and classification decisions, plus current Core. Held, withdrawn and pending items never enter.
-- Output: a *proposal*. It is not Core data, adds no source claims and allocates no permanent IDs. Provisional identifiers use the `ENR-` prefix; permanent `G` IDs come from the controller at ingestion.
-- Taxonomy (categories and navigation), semantic relationships and spatial layout stay independent. This stage proposes taxonomy and relationships only; layout is untouched.
-- Existing permanent IDs, aliases and the approved ontology decisions on PR 31 are reused, never reopened. A staged concept whose normalised label matches a Core label or alias is an error finding.
-- Ambiguity is batched, not decided: each case gets a stable `CASE-` id and goes to ChatGPT ontology review through one GitHub issue.
+- Input: only editorially approved items, relationships and classification decisions, plus current Core. Held, withdrawn and pending items never enter. Unreviewed pages may be cited only at the `textbook_unreviewed` tier, which is always blocked.
+- Output: a proposal. Not Core data, no permanent IDs. Provisional ids are content hashes with the `ENR-` prefix (`relationship_id`, `class_id` in `enrich.py`), so the same proposal keeps its id across runs.
+- Taxonomy (navigation), semantic relationships and layout stay independent. Class membership and navigation placements are reported separately from semantic relationships, and coverage is measured both with and without them.
+- Existing permanent IDs (for example G000073 for von Thünen), aliases and editorial decisions are reused, never reopened. A class that duplicates a Core label or alias is an error.
+- No relationship is proposed to raise connectivity. Concepts that remain unlinked are listed in the report.
 
-## What it does
+## Provenance tiers
 
-| Rule | Output | Confidence |
-|---|---|---|
-| `category-anchor` | Navigation parent for every staged concept: the decided parent, else its category anchor | high |
-| `scope-category` | Add a category when a scope's concepts live in a broader category than their own subject (a proposed `cat-…`, its parents and children, which concepts move) | medium |
-| `proposed-category-anchor` | Placement of moved concepts under the proposed category's anchor, whose permanent ID is still to be issued | medium |
-| `shared-head-noun` | Intermediate grouping concept when siblings under one parent share a head noun (three or more; two for theory and model heads). Skipped when the head noun is itself a member | low |
-| `head-concept-link` | Variants such as *Re-urbanization* linked to the base concept *Urbanization*; the reviewer picks the specific type or rejects | low |
-| `variant-pair` | MEDC and LEDC label pairs: contrast candidate, flagged when the editorial case already asks whether they are one concept | low |
-| `cross-category-relationship` | Secondary category membership when a source-basis relationship crosses categories. Hierarchical types are medium; other types are low and weakest. Inferred relationships never produce one | medium or low |
+| Tier | Meaning | Required evidence | Review status |
+|---|---|---|---|
+| `textbook` | Stated or directly structured by approved passages | Approved item ids, including one mapped to each staged endpoint | `pending` |
+| `external` | Supported by an outside reference, not stated in approved passages | At least one citation: https `url`, `title`, `source_class` (encyclopedia, textbook_cited, academic, agency), `locator`, verbatim `quote` (300 characters or fewer), `accessed` date; `revision` where the source has one | `pending`; encyclopedia-only support raises a warning so the reviewer confirms against an authoritative text |
+| `inferred` | Follows from two or more approved passages that do not state it together | Two or more approved items | `pending` |
+| `textbook_unreviewed` | Stated on a page that has not passed editorial review | `unreviewed_locators` (source, page, locator, note) | Must be `blocked_on_editorial` |
 
-Findings (problems with the staged graph, not proposals): unknown relationship type or endpoint, self links, duplicate links, hierarchical cycles, redundant transitive links, node type outside the Core vocabulary, unknown category, missing Thai label, Core label duplicates, near-duplicate labels, label-head versus type mismatch, isolated concepts.
-
-Not done, on purpose: no relationship strengths, no scientific claims, no Wikipedia-style gap filling. Gap filling needs a reliable source check and belongs to ontology review; the grouping and category cases are the data-driven prompts for it.
+Other rules the validator enforces: relationship types come from the Core vocabulary; `associated_with` is allowed only at the textbook tier, so it cannot be used as a catch-all for external ideas; rationales are at least 40 characters; no self links, duplicates or repeats of approved relationships; no hierarchy cycles through relationships, classes and placements; any endpoint that is not staged must be blocked; every scoped staged concept has exactly one type-audit row with a type from the vocabulary; every rejected idea gives a reason; a class needs a Thai label, two or more members and a parent that exists.
 
 ## Commands
 
 From the repository root, with the bundled Python on the Windows workspace:
 
 ```powershell
-python -B -X utf8 08_Tools/extraction/enrich.py collect  --editorial <editorial-decisions-dir> --core 03_Atlas_Core/data --proposals 08_Tools/extraction/registry/proposals.json --out 03_Atlas_Core/enrichment/<run>/scope-input.json
-python -B -X utf8 08_Tools/extraction/enrich.py enrich   --input 03_Atlas_Core/enrichment/<run>/scope-input.json --core 03_Atlas_Core/data --out-dir 03_Atlas_Core/enrichment/<run>
-python -B -X utf8 08_Tools/extraction/enrich.py validate --input <scope-input> --proposal <proposal> --core 03_Atlas_Core/data
-python -B -X utf8 08_Tools/extraction/enrich.py preview  --input <scope-input> --proposal <proposal> --core 03_Atlas_Core/data --out <preview.html>
+python -B -X utf8 08_Tools/extraction/enrich.py collect --editorial <editorial-decisions-dir> --core 03_Atlas_Core/data --proposals 08_Tools/extraction/registry/proposals.json --out 03_Atlas_Core/enrichment/<run>/scope-input.json
+python -B -X utf8 08_Tools/extraction/enrich.py hints   --input 03_Atlas_Core/enrichment/<run>/scope-input.json --out 03_Atlas_Core/enrichment/<run>/hints.json
+python -B -X utf8 08_Tools/extraction/enrich.py build   --input 03_Atlas_Core/enrichment/<run>/scope-input.json --candidates 03_Atlas_Core/enrichment/<run>/candidates.json --core 03_Atlas_Core/data --out-dir 03_Atlas_Core/enrichment/<run>
 python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_enrich.py"
 ```
 
-`collect` is the only step that needs the workspace-only editorial decision files. Its output carries ids, labels and locators, no source text, and records the SHA-256 of each input. Everything after it runs from committed files, so CI and ChatGPT can reproduce a run. Output is byte-stable: same input, same bytes.
-
-Scopes are data (`SCOPES` in `enrich.py`): a set of categories plus optional keyword pulls from a broader category. Adding a scope is a data change; add a regression test for any new rule.
+`collect` is the only step that needs the workspace-only editorial files; it records their SHA-256 and copies ids, labels, glosses and locators, not source text. `build` exits 1 on any error and is byte-stable. The tests rebuild the committed pilot and fail if any committed output differs, so CI catches a hand-edited report.
 
 ## Outputs per run (`03_Atlas_Core/enrichment/<run>/`)
 
 | File | Use |
 |---|---|
-| `scope-input.json` | Portable slice of approved concepts, items and relationships for the run |
-| `proposal.json` | Findings and proposals (placements, categories, groupings, memberships, relationship candidates) |
-| `review-batch.json` and `.md` | Open cases by `CASE-` id; the Markdown is the body for the ontology-review issue |
+| `scope-input.json` | Portable slice of approved concepts, items and relationships |
+| `hints.json` | Lexical hints for discovery; not evidence |
+| `candidates.json` | Discovery output: classes, placements, relationships, type audit, rejected ideas, unresolved questions |
+| `validation.json` | Errors, warnings and metrics |
+| `REPORT.md` | Coverage before and after, classification depth, every candidate with its evidence, type-audit changes, rejected ideas, unresolved items |
+| `review-batch.json` and `.md` | One `CASE-` per decision; the Markdown is the ontology-review issue body |
 | `preview.html` | Local graph preview, no network, not part of the website |
-| `CHANGE_PROPOSAL.md` | Reader-facing ontology change proposal for the run |
+| `CHANGE_PROPOSAL.md` | Short reader-facing summary of the run |
+
+## Metrics
+
+- Semantic coverage: share of scoped staged concepts with at least one typed semantic relationship, before (approved only) and after (pending candidates), then with class membership and with blocked candidates cleared. Navigation is never counted as a semantic relationship.
+- Classification depth: navigation steps from a concept to the Human geography root, and how many concepts sit directly under a discipline anchor.
 
 ## Review protocol
 
-1. Claude runs the stage, validates, opens a branch and PR, and posts the review batch to a GitHub issue assigned to ChatGPT.
-2. ChatGPT answers each case by id: `accept`, `reject` or `change: …`. Naming an umbrella concept or approving a category settles its Thai and English labels.
-3. A later run applies the decisions. Accepted proposals are copied into the ingestion inputs, where controller-allocated IDs, the claim and item decisions, and the existing ingestion checks apply. Rejected proposals are recorded so they are not proposed again.
+1. Claude runs 4a to 4c, opens a branch and PR, and posts the review batch to a GitHub issue for ChatGPT.
+2. The reviewer answers each case by id: `accept`, `reject` or `change: …`, and confirms external citations against an authoritative text where the validator warned.
+3. A later run applies the decisions. Accepted items go into the ingestion inputs, where controller-allocated IDs and the existing checks apply. Rejected ideas move to `rejected` so they are not proposed again.
 4. Core changes only through ingestion, never from this stage.
 
 ## Local graph preview
 
-`preview.html` is a self-contained page (data inline, no network). It shows Core concepts, staged concepts, proposed groupings and proposed categories as distinct node styles, with the three edge layers (taxonomy, approved relationships, candidates) toggled independently. Dashed lines are never Core. Nodes drag with continued relaxation, the camera pans and pinches with spring easing, labels thin out at low zoom, and Thai and English labels switch in place. It respects reduced motion and the light and dark schemes. It is a review aid, deliberately separate from the renderer work on draft PR 34, and does not replace it.
+`preview.html` is self-contained. Core, staged, class and awaiting-review nodes are styled apart; the navigation, class, approved and candidate edge layers toggle independently; candidate edges are styled by tier (solid textbook, dotted external, dashed inferred, faint blocked). Hovering an edge shows its type, tier, status and rationale. It supports drag, spring pan and pinch, a Thai and English switch, reduced motion and both colour schemes. It is a review aid, separate from the renderer work on draft PR 34.
 
 ## Limits
 
-- Head-noun grouping reads only English labels. Thai wording is not analysed.
-- A group's working label is the bare head noun; the real name is the reviewer's call.
-- Proposals reflect the label and classification quality of the editorial files. Source wording flagged as unverified OCR is not repaired here.
-- Concepts decided with zero approved items are listed under `not_staged` and excluded.
+- Discovery is AI-assisted, so its recall depends on what the reader noticed; the validator checks admissibility, not truth or completeness.
+- External support in the pilot is encyclopedic only (Wikipedia, with revision ids). The reviewer should confirm it against an authoritative geography text.
+- Concepts decided with zero approved items stay in `not_staged`; candidates touching them are blocked.

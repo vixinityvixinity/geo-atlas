@@ -1,0 +1,110 @@
+{
+ "errors": [],
+ "inputs_sha256": {
+  "candidates": "b953c7f060bb0a1c2e99dfcc9b38c219abb2b7c3aff1076c0e134195c6332348",
+  "scope_input": "93f9fef03c804372c6f20f96545b9e8d1d230d7c64d16f160908b8356910bedb"
+ },
+ "metrics": {
+  "classification_depth": {
+   "after_including_blocked": {
+    "attached_directly_to_discipline": 22,
+    "histogram": {
+     "2": 23,
+     "3": 28,
+     "4": 3,
+     "5": 1
+    },
+    "max": 5,
+    "mean": 2.67
+   },
+   "after_pending": {
+    "attached_directly_to_discipline": 22,
+    "histogram": {
+     "2": 23,
+     "3": 28,
+     "4": 3,
+     "5": 1
+    },
+    "max": 5,
+    "mean": 2.67
+   },
+   "before": {
+    "attached_directly_to_discipline": 55,
+    "histogram": {
+     "1": 5,
+     "2": 50
+    },
+    "max": 2,
+    "mean": 1.91
+   },
+   "note": "Navigation steps from the root discipline (Human geography = 0). Classes count as levels."
+  },
+  "relationship_counts": {
+   "approved_before": 17,
+   "candidate_types": {
+    "associated_with": 5,
+    "contrasts_with": 5,
+    "contributes_to": 5,
+    "depends_on": 1,
+    "includes": 6,
+    "is_type_of": 1,
+    "part_of": 5
+   },
+   "candidates_by_status_and_tier": {
+    "blocked_on_editorial": {
+     "textbook_unreviewed": 1
+    },
+    "pending": {
+     "external": 1,
+     "inferred": 2,
+     "textbook": 24
+    }
+   }
+  },
+  "semantic_coverage": {
+   "after_including_blocked": {
+    "concepts": 48,
+    "of": 55,
+    "share": 0.873
+   },
+   "after_pending_semantic": {
+    "concepts": 42,
+    "of": 55,
+    "share": 0.764
+   },
+   "after_pending_semantic_and_classification": {
+    "concepts": 48,
+    "of": 55,
+    "share": 0.873
+   },
+   "before": {
+    "concepts": 21,
+    "of": 55,
+    "share": 0.382
+   },
+   "by_scope": {
+    "development": {
+     "linked_after": 11,
+     "linked_before": 7,
+     "staged": 12
+    },
+    "settlement": {
+     "linked_after": 31,
+     "linked_before": 14,
+     "staged": 43
+    }
+   },
+   "note": "A staged concept counts as covered when it has at least one typed relationship. Navigation placement does not count."
+  },
+  "type_audit": {
+   "audited": 55,
+   "changes": 30
+  }
+ },
+ "schema": 2,
+ "stage": "post-editorial-ontology-enrichment",
+ "warnings": [
+  "class ENR-bcf0279404: encyclopedia citations only; reviewer should confirm with an authoritative source",
+  "relationship ENR-f22b43e7f6: encyclopedia citations only; reviewer should confirm with an authoritative source"
+ ]
+}
