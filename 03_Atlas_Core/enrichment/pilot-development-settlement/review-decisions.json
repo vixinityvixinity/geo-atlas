@@ -176,8 +176,38 @@
   },
   {
    "level": "flagged",
-   "rationale": "Village morphology is a class whose members mostly depend on the unextracted HUM-01 pdf page 90 and on non-exclusive placement; the independent review should confirm the class once its members are staged.",
+   "rationale": "Village morphology is an organising class; all five Fig 2.14 forms are now staged and linked after the p.90 extraction, but the class label is derived from a figure caption and its Thai wording should be confirmed by the independent review.",
    "ref": "ENR-fb3f435728"
+  },
+  {
+   "level": "confirmed",
+   "rationale": "The scan states the two main forms of rural settlement outright and the contrast is corroborated by an open textbook and an encyclopedia lead. Evidence items: HUM-02-p0002-x005, HUM-01-p0090-x002, HUM-01-p0090-x001.",
+   "ref": "ENR-192f89ca1e"
+  },
+  {
+   "level": "flagged",
+   "rationale": "The scan's Fig 2.14(b) is labelled 'cluster village' while HUM-02 calls the plan an irregular cluster village; the two were matched by plan and position, so the independent review should confirm they are the same concept. Evidence items: HUM-02-p0001-x001, HUM-01-p0090-x003, HUM-01-p0090-x001.",
+   "ref": "ENR-9788e7c161"
+  },
+  {
+   "level": "confirmed",
+   "rationale": "Round village is one of the five named forms in Fig 2.14 under cluster settlement. Evidence items: HUM-02-p0001-x003, HUM-01-p0090-x003, HUM-01-p0090-x001.",
+   "ref": "ENR-c6f0a2659c"
+  },
+  {
+   "level": "confirmed",
+   "rationale": "Walled village is one of the five named forms in Fig 2.14 under cluster settlement. Evidence items: HUM-02-p0002-x001, HUM-01-p0090-x003, HUM-01-p0090-x001.",
+   "ref": "ENR-149fa6265f"
+  },
+  {
+   "level": "confirmed",
+   "rationale": "Grid village is one of the five named forms in Fig 2.14 under cluster settlement. Evidence items: HUM-02-p0002-x003, HUM-01-p0090-x003, HUM-01-p0090-x001.",
+   "ref": "ENR-597ba4c161"
+  },
+  {
+   "level": "flagged",
+   "rationale": "The linear village is defined on the scan, but its Thai label is coined from the definition (the textbook gives only the English term), so the independent review should confirm the label. Evidence items: HUM-01-p0090-x004, HUM-01-p0090-x003, HUM-01-p0090-x001.",
+   "ref": "ENR-d3e774933d"
   }
  ],
  "decisions": [
@@ -276,7 +306,7 @@
   {
    "case": "CASE-18d884f34c",
    "decision": "change",
-   "rationale": "Placed under the proposed Settlement geography category, not directly under Human geography. Dispersed settlement admitted on its approved passage (HUM-02 p.74); clustered stays blocked on HUM-01 p.90. External support upgraded from encyclopedia-only to a university-press textbook.",
+   "rationale": "Placed under the proposed Settlement geography category, not directly under Human geography. Dispersed and clustered settlement are admitted on their approved passages (HUM-02 p.74 and the HUM-01 p.90 scan). External support upgraded from encyclopedia-only to a university-press textbook.",
    "results": [
     "ENR-bcf0279404",
     "cat-settlement"
@@ -340,8 +370,13 @@
   {
    "case": "CASE-513bcd5bf2",
    "decision": "change",
-   "rationale": "Village morphology accepted under Settlement patterns with non-exclusive membership, since shape, arrangement and enclosure overlap. Clustered membership and the linear village are reassessed after HUM-01 p.90 review.",
+   "rationale": "Village morphology accepted under Settlement patterns with non-exclusive membership, since shape, arrangement and enclosure overlap. After the p.90 extraction the linear village joined it and each of the five forms is linked as a form of clustered settlement.",
    "results": [
+    "ENR-149fa6265f",
+    "ENR-597ba4c161",
+    "ENR-9788e7c161",
+    "ENR-c6f0a2659c",
+    "ENR-d3e774933d",
     "ENR-fb3f435728"
    ],
    "verification": "verified"
@@ -441,13 +476,13 @@
   {
    "case": "CASE-8a75bb0911",
    "decision": "accept",
-   "rationale": "ทฤษฎีการพัฒนา matches section 2.2. รูปแบบการตั้งถิ่นฐาน (heading 5.2.1) and รูปแบบหมู่บ้าน (Fig 2.14 caption) match the HUM-01 p.90 scan wording, which is unreviewed OCR, so those two are conditional.",
+   "rationale": "ทฤษฎีการพัฒนา matches section 2.2. รูปแบบการตั้งถิ่นฐาน (heading 5.2.1) and รูปแบบหมู่บ้าน (Fig 2.14 caption) were checked against the p.90 scan, which Claude read directly (provisional).",
    "results": [
     "ENR-95895c5261",
     "ENR-bcf0279404",
     "ENR-fb3f435728"
    ],
-   "verification": "conditional"
+   "verification": "verified"
   },
   {
    "case": "CASE-92745b0ff1",
@@ -496,12 +531,12 @@
   },
   {
    "case": "CASE-9b74859ada",
-   "decision": "hold",
-   "rationale": "Kept blocked: the clustered endpoint rests on HUM-01 pdf p.90, which has not been extracted or reviewed. An open-textbook source now corroborates the contrast.",
+   "decision": "accept",
+   "rationale": "Accepted after the owner-authorized extraction of HUM-01 pdf p.90 only. The scan states two main forms of rural settlement, cluster and disperse, so the contrast now rests on textbook items; the open textbook and the encyclopedia lead corroborate it. Provisional self-review.",
    "results": [
     "ENR-192f89ca1e"
    ],
-   "verification": "conditional"
+   "verification": "verified"
   },
   {
    "case": "CASE-9e9ebc341a",
@@ -516,7 +551,7 @@
   {
    "case": "CASE-a922409ad2",
    "decision": "accept",
-   "rationale": "Clustered settlement stays blocked; a bounded extraction of p.90 needs explicit owner authorization and has not been started.",
+   "rationale": "The owner authorized a bounded extraction of HUM-01 pdf p.90 only on 2026-12-09. It was done as four items glossed from the scan, with scan verification and a provisional editorial approval by Claude; the wider extraction stays paused.",
    "results": [
     "unresolved:p90-extraction"
    ],
@@ -543,11 +578,11 @@
   {
    "case": "CASE-b367466515",
    "decision": "change",
-   "rationale": "The textbook's linear village (a clustered form, Fig 2.14) is kept distinct from general linear settlement; both wait for p.90 review. The open textbook also lists linear among clustered forms, which supports the textbook structure.",
+   "rationale": "The textbook's linear village is kept distinct from general linear settlement. It is now staged from the p.90 scan as a form of clustered settlement and a member of Village morphology; general linear settlement stays held until a source supports it. The open textbook also lists linear among clustered forms.",
    "results": [
     "unresolved:linear-settlement"
    ],
-   "verification": "conditional"
+   "verification": "verified"
   },
   {
    "case": "CASE-be458be5ee",

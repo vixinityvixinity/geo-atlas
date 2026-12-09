@@ -74,6 +74,14 @@
     "type": "includes"
    },
    {
+    "from": "TGP-e6e13d7ba2",
+    "id": "ENR-149fa6265f",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
+   },
+   {
     "from": "TGP-b768874445",
     "id": "ENR-15a1a3ad04",
     "status": "accepted_provisional",
@@ -84,7 +92,7 @@
    {
     "from": "TGP-a9b3931f65",
     "id": "ENR-192f89ca1e",
-    "status": "blocked_on_editorial",
+    "status": "accepted_provisional",
     "strength": null,
     "to": "TGP-9694924b8e",
     "type": "contrasts_with"
@@ -130,6 +138,14 @@
     "type": "associated_with"
    },
    {
+    "from": "TGP-c0f28a2ba5",
+    "id": "ENR-597ba4c161",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
+   },
+   {
     "from": "TGP-bdff6599e5",
     "id": "ENR-5a3e9f0146",
     "status": "accepted_provisional",
@@ -152,6 +168,14 @@
     "strength": null,
     "to": "TGP-80c7f9f4e4",
     "type": "explains"
+   },
+   {
+    "from": "TGP-c25073f7ee",
+    "id": "ENR-9788e7c161",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
    },
    {
     "from": "TGP-7594964b0f",
@@ -178,6 +202,14 @@
     "type": "associated_with"
    },
    {
+    "from": "TGP-8191b11a49",
+    "id": "ENR-c6f0a2659c",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
+   },
+   {
     "from": "TGP-ac5d9baada",
     "id": "ENR-c8102fb0d3",
     "status": "accepted_provisional",
@@ -200,6 +232,14 @@
     "strength": null,
     "to": "TGP-12da9fee93",
     "type": "contributes_to"
+   },
+   {
+    "from": "TGP-591e092525",
+    "id": "ENR-d3e774933d",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
    },
    {
     "from": "TGP-09b0032532",
@@ -381,12 +421,12 @@
   "include_blocked": true,
   "ingestion_needs": {
    "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
-   "independent_review": 24,
+   "independent_review": 30,
    "new_categories": [
     "cat-settlement"
    ],
-   "permanent_concept_ids": 57,
-   "relationship_strengths": 39,
+   "permanent_concept_ids": 58,
+   "relationship_strengths": 44,
    "schema_types_blocked": []
   },
   "nodes": [
@@ -617,6 +657,18 @@
    },
    {
     "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-591e092525",
+    "kind": "staged",
+    "label": {
+     "en": "linear village",
+     "th": "หมู่บ้านแนวยาว"
+    },
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
     "category": "cat-development",
     "cluster": "cluster-human",
     "id": "TGP-641966a7c8",
@@ -797,14 +849,15 @@
    },
    {
     "branch": "cluster-human",
-    "category": null,
+    "category": "cat-human",
+    "cluster": "cluster-human",
     "id": "TGP-9694924b8e",
-    "kind": "awaiting_editorial",
+    "kind": "staged",
     "label": {
      "en": "clustered settlement",
      "th": "การตั้งถิ่นฐานแบบรวมกลุ่ม"
     },
-    "type": "concept"
+    "type": "entity"
    },
    {
     "branch": "cluster-human",
@@ -1157,7 +1210,7 @@
   "renderer": {
    "cross_branch_edges": 0,
    "cross_cluster_edges": 4,
-   "edges": 39,
+   "edges": 44,
    "edges_by_type": {
     "associated_with": 7,
     "builds_on": 1,
@@ -1167,39 +1220,35 @@
     "exemplifies": 2,
     "explains": 2,
     "includes": 5,
+    "is_type_of": 5,
     "part_of": 6
    },
-   "edges_without_strength": 39,
+   "edges_without_strength": 44,
    "labels_over_32_chars": [
     "TGP-95753ffb02",
     "TGP-ac5d9baada"
    ],
-   "max_degree": 4,
+   "max_degree": 6,
    "navigation_only": [
     "TGP-11e76aa4b6",
     "TGP-12406d5286",
     "TGP-2cf5ba9e0f",
     "TGP-2e35f5dd1a",
-    "TGP-8191b11a49",
     "TGP-826a611c95",
     "TGP-8446a8577f",
     "TGP-874d8819c3",
-    "TGP-c0f28a2ba5",
     "TGP-c1f4381e84",
-    "TGP-c25073f7ee",
-    "TGP-e6e13d7ba2",
     "TGP-f17e69c90c"
    ],
-   "new_nodes": 64,
+   "new_nodes": 65,
    "new_nodes_by_branch": {
-    "cluster-human": 64
+    "cluster-human": 65
    },
    "new_nodes_by_kind": {
-    "awaiting_editorial": 1,
     "category_anchor": 1,
     "class": 3,
     "context": 7,
-    "staged": 52
+    "staged": 54
    },
    "notes": [
     "RENDERER.md: null strength supplies no layout force, so every enrichment edge draws but does not attract until strengths are assessed at ingestion.",
@@ -1207,8 +1256,8 @@
     "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
     "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
    ],
-   "projected_node_count": 136,
-   "staged_nodes_with_navigation_only": 13,
+   "projected_node_count": 137,
+   "staged_nodes_with_navigation_only": 9,
    "within_benchmarked_range": true
   },
   "schema": 3,
@@ -1289,12 +1338,28 @@
     "type": "includes"
    },
    {
+    "from": "TGP-e6e13d7ba2",
+    "id": "ENR-149fa6265f",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
+   },
+   {
     "from": "TGP-b768874445",
     "id": "ENR-15a1a3ad04",
     "status": "accepted_provisional",
     "strength": null,
     "to": "TGP-12da9fee93",
     "type": "contributes_to"
+   },
+   {
+    "from": "TGP-a9b3931f65",
+    "id": "ENR-192f89ca1e",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "contrasts_with"
    },
    {
     "from": "TGP-b2350e6af5",
@@ -1337,6 +1402,14 @@
     "type": "associated_with"
    },
    {
+    "from": "TGP-c0f28a2ba5",
+    "id": "ENR-597ba4c161",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
+   },
+   {
     "from": "TGP-bdff6599e5",
     "id": "ENR-5a3e9f0146",
     "status": "accepted_provisional",
@@ -1359,6 +1432,14 @@
     "strength": null,
     "to": "TGP-80c7f9f4e4",
     "type": "explains"
+   },
+   {
+    "from": "TGP-c25073f7ee",
+    "id": "ENR-9788e7c161",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
    },
    {
     "from": "TGP-7594964b0f",
@@ -1385,6 +1466,14 @@
     "type": "associated_with"
    },
    {
+    "from": "TGP-8191b11a49",
+    "id": "ENR-c6f0a2659c",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
+   },
+   {
     "from": "TGP-ac5d9baada",
     "id": "ENR-c8102fb0d3",
     "status": "accepted_provisional",
@@ -1407,6 +1496,14 @@
     "strength": null,
     "to": "TGP-12da9fee93",
     "type": "contributes_to"
+   },
+   {
+    "from": "TGP-591e092525",
+    "id": "ENR-d3e774933d",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-9694924b8e",
+    "type": "is_type_of"
    },
    {
     "from": "TGP-09b0032532",
@@ -1588,12 +1685,12 @@
   "include_blocked": false,
   "ingestion_needs": {
    "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
-   "independent_review": 24,
+   "independent_review": 30,
    "new_categories": [
     "cat-settlement"
    ],
-   "permanent_concept_ids": 56,
-   "relationship_strengths": 38,
+   "permanent_concept_ids": 58,
+   "relationship_strengths": 44,
    "schema_types_blocked": []
   },
   "nodes": [
@@ -1824,6 +1921,18 @@
    },
    {
     "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-591e092525",
+    "kind": "staged",
+    "label": {
+     "en": "linear village",
+     "th": "หมู่บ้านแนวยาว"
+    },
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
     "category": "cat-development",
     "cluster": "cluster-human",
     "id": "TGP-641966a7c8",
@@ -2001,6 +2110,18 @@
      "th": "ทฤษฎีความพึงพอใจในความต้องการพื้นฐาน"
     },
     "type": "theory"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-9694924b8e",
+    "kind": "staged",
+    "label": {
+     "en": "clustered settlement",
+     "th": "การตั้งถิ่นฐานแบบรวมกลุ่ม"
+    },
+    "type": "entity"
    },
    {
     "branch": "cluster-human",
@@ -2353,49 +2474,45 @@
   "renderer": {
    "cross_branch_edges": 0,
    "cross_cluster_edges": 4,
-   "edges": 38,
+   "edges": 44,
    "edges_by_type": {
     "associated_with": 7,
     "builds_on": 1,
-    "contrasts_with": 3,
+    "contrasts_with": 4,
     "contributes_to": 11,
     "depends_on": 1,
     "exemplifies": 2,
     "explains": 2,
     "includes": 5,
+    "is_type_of": 5,
     "part_of": 6
    },
-   "edges_without_strength": 38,
+   "edges_without_strength": 44,
    "labels_over_32_chars": [
     "TGP-95753ffb02",
     "TGP-ac5d9baada"
    ],
-   "max_degree": 4,
+   "max_degree": 6,
    "navigation_only": [
     "TGP-11e76aa4b6",
     "TGP-12406d5286",
     "TGP-2cf5ba9e0f",
     "TGP-2e35f5dd1a",
-    "TGP-8191b11a49",
     "TGP-826a611c95",
     "TGP-8446a8577f",
     "TGP-874d8819c3",
-    "TGP-a9b3931f65",
-    "TGP-c0f28a2ba5",
     "TGP-c1f4381e84",
-    "TGP-c25073f7ee",
-    "TGP-e6e13d7ba2",
     "TGP-f17e69c90c"
    ],
-   "new_nodes": 63,
+   "new_nodes": 65,
    "new_nodes_by_branch": {
-    "cluster-human": 63
+    "cluster-human": 65
    },
    "new_nodes_by_kind": {
     "category_anchor": 1,
     "class": 3,
     "context": 7,
-    "staged": 52
+    "staged": 54
    },
    "notes": [
     "RENDERER.md: null strength supplies no layout force, so every enrichment edge draws but does not attract until strengths are assessed at ingestion.",
@@ -2403,8 +2520,8 @@
     "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
     "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
    ],
-   "projected_node_count": 135,
-   "staged_nodes_with_navigation_only": 14,
+   "projected_node_count": 137,
+   "staged_nodes_with_navigation_only": 9,
    "within_benchmarked_range": true
   },
   "schema": 3,

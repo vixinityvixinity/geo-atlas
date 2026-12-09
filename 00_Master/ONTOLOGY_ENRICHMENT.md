@@ -44,6 +44,10 @@ Durable decisions, partly from the 2026-12-09 handoff brief ([HANDOFF-2026-12-09
 - New relationship types are proposed in `schema_extension` with definition, direction, domain, range, inverse and Thai labels. Links that use a proposed type stay `blocked_on_schema` until the owner adopts it in the Core vocabulary. `explains`, `builds_on` and `counteracts` were adopted on 2026-12-09 as vocabulary 0.2.1 with `relationship_semantics` (see `03_Atlas_Core/README.md`); the enrichment validator now reads their domain and range from the vocabulary, and links that use them can be accepted like any other type.
 - A concept may stay unlinked when no evidence supports a link.
 
+## Bounded page extractions
+
+When a link rests on a page that was never extracted, the owner may authorize that page alone. The result is a `scan_extractions` entry in the candidates' `editorial_overlay`: the cited authorization, a verification record (who read the scan, how, and whether it is independent), items with the id pattern `<page id>-xNNN` and an English gloss (never source text), and the concepts the page promotes from `not_staged` or proposes as new. The validator applies it on top of `scope-input.json`, requires a type-audit row for each promoted concept, and rejects an unverified or mis-numbered entry. It does not replace the extraction controller's gates for a rollout; the controller stays paused. Items stay `pending_editorial` for the independent review. The first use was HUM-01 pdf page 90 on 2026-12-09.
+
 ## Provenance tiers
 
 | Tier | Meaning | Required evidence | Review status |

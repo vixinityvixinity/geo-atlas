@@ -182,20 +182,15 @@
     {
      "evidence": {
       "citations": [],
-      "items": [],
-      "unreviewed_locators": [
-       {
-        "locator": "OCR HUM-01-p0090 (tesseract and paddle), last third",
-        "note": "Rural settlement has two main patterns, clustered (cluster settlement) and dispersed; clustered villages take five forms (Fig 2.14, after de Blij and Murphy 2003: 295), form 1 the linear village. Page not yet extracted or editorially reviewed.",
-        "pdf_page": 90,
-        "printed_page": null,
-        "source_id": "HUM-V01"
-       }
-      ]
+      "items": [
+       "HUM-01-p0090-x001",
+       "HUM-01-p0090-x002"
+      ],
+      "unreviewed_locators": []
      },
      "ref": "TGP-9694924b8e",
-     "review_status": "blocked_on_editorial",
-     "tier": "textbook_unreviewed"
+     "review_status": "accepted_provisional",
+     "tier": "textbook"
     }
    ],
    "node_type": "classification",
@@ -225,7 +220,8 @@
     "items": [
      "HUM-02-p0001-x001",
      "HUM-02-p0001-x004",
-     "HUM-02-p0002-x003"
+     "HUM-02-p0002-x003",
+     "HUM-01-p0090-x003"
     ],
     "unreviewed_locators": []
    },
@@ -284,12 +280,25 @@
      "ref": "TGP-c0f28a2ba5",
      "review_status": "accepted_provisional",
      "tier": "textbook"
+    },
+    {
+     "evidence": {
+      "citations": [],
+      "items": [
+       "HUM-01-p0090-x004",
+       "HUM-01-p0090-x003"
+      ],
+      "unreviewed_locators": []
+     },
+     "ref": "TGP-591e092525",
+     "review_status": "accepted_provisional",
+     "tier": "textbook"
     }
    ],
    "node_type": "classification",
    "parent": "ENR-bcf0279404",
    "question": "Add 'Village morphology' (village forms) for the four approved village forms, under Settlement patterns now and clustered settlement later?",
-   "rationale": "The approved passages number the village forms 2) to 5) and point to Fig 2.14 (village forms of clustered settlement). The irregular cluster, round, walled and grid villages are forms of one classification by plan, so one class replaces four direct links to the discipline anchor. The textbook places these forms under clustered settlement; this class sits under Settlement patterns until clustered settlement is admitted, then the reviewer can reparent it. The forms combine shape, arrangement and enclosure, so a village can show more than one; membership is not exclusive. The textbook's linear village joins once HUM-01 p.90 is reviewed; general linear settlement stays a separate idea.",
+   "rationale": "The approved passages number the village forms 2) to 5) and point to Fig 2.14 (village forms of clustered settlement). The irregular cluster, round, walled and grid villages are forms of one classification by plan, so one class replaces four direct links to the discipline anchor. The textbook places these forms under clustered settlement; this class sits under Settlement patterns until clustered settlement is admitted, then the reviewer can reparent it. The forms combine shape, arrangement and enclosure, so a village can show more than one; membership is not exclusive. The textbook's linear village joined after the bounded HUM-01 p.90 extraction (Fig 2.14(a)); general linear settlement stays a separate idea.",
    "review_status": "accepted_provisional",
    "scope": "settlement",
    "th_status": "needs_review",
@@ -349,6 +358,99 @@
   ],
   "resolved_cases": [
    "TGP-f5d1d76f94"
+  ],
+  "scan_extractions": [
+   {
+    "authorization": "Owner instruction 2026-12-09 15:03Z: proceed with HUM-01 PDF page 90 only as a bounded job; wider extraction stays paused.",
+    "concepts": [
+     {
+      "category": "cat-human",
+      "label": {
+       "en": "clustered settlement",
+       "th": "การตั้งถิ่นฐานแบบรวมกลุ่ม"
+      },
+      "parent_core_concept": "G000038",
+      "ref": "TGP-9694924b8e",
+      "result": "scan_extracted",
+      "scopes": [
+       "settlement"
+      ],
+      "type": "concept"
+     },
+     {
+      "category": "cat-human",
+      "label": {
+       "en": "linear village",
+       "th": "หมู่บ้านแนวยาว"
+      },
+      "new": true,
+      "parent_core_concept": "G000038",
+      "ref": "TGP-591e092525",
+      "result": "scan_extracted",
+      "scopes": [
+       "settlement"
+      ],
+      "th_status": "coined from the definition; the textbook gives only the English term and the description",
+      "type": "concept"
+     }
+    ],
+    "editorial": {
+     "by": "Claude",
+     "note": "Items are the reader's English gloss, never source text. Independent editorial review is left to ChatGPT.",
+     "status": "approved_provisional"
+    },
+    "id": "p90",
+    "items": [
+     {
+      "gloss_en": "One of the two main forms of rural settlement; its villages take five forms, shown in Fig 2.14.",
+      "id": "HUM-01-p0090-x001",
+      "item_type": "concept",
+      "kind": "concept",
+      "label": "cluster settlement",
+      "locator": "5.2.1, rural settlement paragraph",
+      "ref": "TGP-9694924b8e"
+     },
+     {
+      "gloss_en": "The second of the two main forms of rural settlement, set against cluster settlement.",
+      "id": "HUM-01-p0090-x002",
+      "item_type": "concept",
+      "kind": "concept",
+      "label": "disperse settlement",
+      "locator": "5.2.1, rural settlement paragraph",
+      "ref": "TGP-a9b3931f65"
+     },
+     {
+      "gloss_en": "Five village forms: (a) linear, (b) cluster, (c) round, (d) walled, (e) grid; modified from Spencer and Thomas 1978, after de Blij and Murphy 2003: 295.",
+      "id": "HUM-01-p0090-x003",
+      "item_type": "illustration",
+      "kind": "figure",
+      "label": "Fig 2.14 village forms of cluster settlement",
+      "locator": "Fig 2.14 and its caption",
+      "ref": null
+     },
+     {
+      "gloss_en": "Houses stand in a continuous row along a road or stream, with farmland behind the village; shown in Fig 2.14(a) and Fig 2.15.",
+      "id": "HUM-01-p0090-x004",
+      "item_type": "concept",
+      "kind": "concept",
+      "label": "linear village",
+      "locator": "item 1) under the cluster settlement heading",
+      "ref": "TGP-591e092525"
+     }
+    ],
+    "page_id": "HUM-01-p0090",
+    "pdf_page": 90,
+    "printed_page": "72",
+    "source_id": "HUM-V01",
+    "verification": {
+     "by": "Claude",
+     "date": "2026-12-09",
+     "independent": false,
+     "kind": "provisional_self_review",
+     "method": "Read the page-90 scan image directly (no controller run, no OCR trust); each gloss was written from the scan, and the Thai labels were copied from it, except the linear village label, which is coined from the definition.",
+     "scope": "Minimal: only the passages the clustered settlement, dispersed settlement and village-form links need. The rest of the page (the 5.2 landscape paragraph, Fig 2.15 photographs) was not extracted."
+    }
+   }
   ]
  },
  "placements": [
@@ -662,23 +764,18 @@
      }
     ],
     "items": [
-     "HUM-02-p0002-x005"
+     "HUM-02-p0002-x005",
+     "HUM-01-p0090-x002",
+     "HUM-01-p0090-x001"
     ],
-    "unreviewed_locators": [
-     {
-      "locator": "OCR HUM-01-p0090 (tesseract and paddle), last third",
-      "note": "Rural settlement has two main patterns, clustered (cluster settlement) and dispersed; clustered villages take five forms (Fig 2.14, after de Blij and Murphy 2003: 295), form 1 the linear village. Page not yet extracted or editorially reviewed.",
-      "pdf_page": 90,
-      "printed_page": null,
-      "source_id": "HUM-V01"
-     }
-    ]
+    "unreviewed_locators": []
    },
    "from": "TGP-a9b3931f65",
    "id": "ENR-192f89ca1e",
-   "rationale": "Dispersed settlement is the second of the two rural settlement patterns, opposed to clustered settlement; reference works state the contrast directly.",
-   "review_status": "blocked_on_editorial",
-   "tier": "textbook_unreviewed",
+   "qualifier": "The two main forms of rural settlement; not a claim about urban settlement.",
+   "rationale": "The scan of HUM-01 pdf p.90 (printed p.72) states that rural settlement has two main forms, cluster settlement and disperse settlement, and the HUM-02 passage defines dispersed settlement. An open-textbook and an encyclopedia lead corroborate the contrast. Accepted provisionally after the bounded p.90 extraction.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
    "to": "TGP-9694924b8e",
    "type": "contrasts_with"
   },
@@ -1245,6 +1342,101 @@
    "tier": "textbook",
    "to": "TGP-dd9d35bf66",
    "type": "includes"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0001-x001",
+     "HUM-01-p0090-x003",
+     "HUM-01-p0090-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-c25073f7ee",
+   "id": "ENR-9788e7c161",
+   "qualifier": "The scan labels Fig 2.14(b) 'cluster village'; the HUM-02 passage calls the same plan an irregular cluster village. Matched by plan and position in the figure, which needs the independent reviewer's confirmation.",
+   "rationale": "The scan states that cluster settlement has five different village forms and Fig 2.14 names irregular cluster village as one of them, so it is a form (subtype) of clustered settlement.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-9694924b8e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0001-x003",
+     "HUM-01-p0090-x003",
+     "HUM-01-p0090-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-8191b11a49",
+   "id": "ENR-c6f0a2659c",
+   "qualifier": "Form of clustered settlement per Fig 2.14 (de Blij and Murphy 2003: 295).",
+   "rationale": "The scan states that cluster settlement has five different village forms and Fig 2.14 names round village as one of them, so it is a form (subtype) of clustered settlement.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-9694924b8e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0002-x001",
+     "HUM-01-p0090-x003",
+     "HUM-01-p0090-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-e6e13d7ba2",
+   "id": "ENR-149fa6265f",
+   "qualifier": "Form of clustered settlement per Fig 2.14 (de Blij and Murphy 2003: 295).",
+   "rationale": "The scan states that cluster settlement has five different village forms and Fig 2.14 names walled village as one of them, so it is a form (subtype) of clustered settlement.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-9694924b8e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0002-x003",
+     "HUM-01-p0090-x003",
+     "HUM-01-p0090-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-c0f28a2ba5",
+   "id": "ENR-597ba4c161",
+   "qualifier": "Form of clustered settlement per Fig 2.14 (de Blij and Murphy 2003: 295).",
+   "rationale": "The scan states that cluster settlement has five different village forms and Fig 2.14 names grid village as one of them, so it is a form (subtype) of clustered settlement.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-9694924b8e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-01-p0090-x004",
+     "HUM-01-p0090-x003",
+     "HUM-01-p0090-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-591e092525",
+   "id": "ENR-d3e774933d",
+   "qualifier": "Form of clustered settlement per Fig 2.14 (de Blij and Murphy 2003: 295).",
+   "rationale": "The scan states that cluster settlement has five different village forms and Fig 2.14 names linear village as one of them, so it is a form (subtype) of clustered settlement.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-9694924b8e",
+   "type": "is_type_of"
   }
  ],
  "schema": 2,
@@ -1642,20 +1834,36 @@
    "rationale": "A kind of town; member of the urban function classification.",
    "ref": "TGP-fabb6ec2d2",
    "review_rationale": "Not a classification scheme itself; a kind of town within the urban function classification. Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
+  },
+  {
+   "decision": "accept",
+   "final_type": "entity",
+   "proposed_type": "entity",
+   "rationale": "A kind of rural settlement.",
+   "ref": "TGP-9694924b8e",
+   "review_rationale": "Kinds of settlement are typed entity, as for the other village forms and as Core types kinds of landform; the vocabulary defines no node types, which stays an open question."
+  },
+  {
+   "decision": "accept",
+   "final_type": "entity",
+   "proposed_type": "entity",
+   "rationale": "A village form; member of Village morphology.",
+   "ref": "TGP-591e092525",
+   "review_rationale": "Kinds of settlement are typed entity, as for the other village forms and as Core types kinds of landform; the vocabulary defines no node types, which stays an open question."
   }
  ],
  "unresolved": [
   {
    "id": "p90-extraction",
-   "question": "Owner authorization needed: a bounded extraction of HUM-01 pdf p.90 only (rural settlement patterns, Fig 2.14 village forms). It would unblock clustered settlement, its contrast with dispersed settlement and the textbook's linear village. Extraction was not resumed.",
+   "question": "Done 2026-12-09 on the owner's authorization: only HUM-01 pdf p.90 was extracted, as four items checked against the scan; clustered settlement, its contrast with dispersed settlement and the linear village are now staged and linked.",
    "refs": [
     "TGP-9694924b8e"
    ],
-   "status": "blocked_on_editorial"
+   "status": "accepted_provisional"
   },
   {
    "id": "linear-settlement",
-   "question": "After p.90 review: add the textbook's linear village under Village morphology, and keep general linear settlement as a separate settlement pattern only if a source supports it; alias them only if they mean the same in context.",
+   "question": "The textbook's linear village is now a staged concept under Village morphology and a form of clustered settlement. Keep general linear settlement as a separate pattern only if a source supports it; alias them only if they mean the same in context.",
    "refs": [],
    "status": "held"
   },

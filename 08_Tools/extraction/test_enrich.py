@@ -165,6 +165,35 @@ class Validator(unittest.TestCase):
         p, _ = problems(candidates(type_audit=audit, relationships=[rel("TGP-a", "builds_on", "TGP-b", status="accepted_provisional")]))
         self.assertTrue(any("outside the range of builds_on" in x for x in p))
 
+    def test_a_bounded_page_extraction_promotes_a_concept_and_unblocks_its_link(self):
+        scan = {"id": "p1", "source_id": "S", "page_id": "S-p9", "pdf_page": 9, "printed_page": "7",
+                "authorization": "Owner instruction, page 9 only.",
+                "verification": {"by": "Claude", "kind": "provisional_self_review", "independent": False, "method": "read the scan"},
+                "items": [{"id": "S-p9-x001", "ref": "TGP-z", "kind": "concept", "item_type": "concept", "label": "Zeta", "gloss_en": "Zeta is a form of alpha, as the page states.",
+                           "locator": "para 2"}],
+                "concepts": [{"ref": "TGP-z", "label": {"en": "Zeta", "th": "ซีตา"}, "type": "concept", "category": "cat-human", "scopes": ["t"]}]}
+        overlay = {"scan_extractions": [scan]}
+        blocked = rel("TGP-a", "contrasts_with", "TGP-z", tier="textbook_unreviewed", items=[], status="blocked_on_editorial",
+                      unreviewed=[{"locator": "OCR S-p9", "pdf_page": 9, "source_id": "S", "printed_page": None, "note": "n"}])
+        audit = candidates()["type_audit"] + [{"ref": "TGP-z", "proposed_type": "concept", "rationale": "r"}]
+        p, _ = problems(candidates(editorial_overlay=overlay, relationships=[blocked]))
+        self.assertTrue(any("TGP-z" in x and "not audited" in x for x in p), p)  # a promoted concept needs a type audit row
+        p, _ = problems(candidates(editorial_overlay=overlay, relationships=[blocked], type_audit=audit))
+        self.assertEqual(p, [])
+        live = rel("TGP-a", "contrasts_with", "TGP-z", items=["TGP-a-x", "S-p9-x001"], status="accepted_provisional")
+        p, _ = problems(candidates(editorial_overlay=overlay, relationships=[live], type_audit=audit))
+        self.assertEqual(p, [])
+        ctx = enrich.Ctx(dataset(), candidates(editorial_overlay=overlay), CORE)
+        self.assertNotIn("TGP-z", ctx.not_staged)
+        self.assertIn("TGP-z", ctx.scoped)
+        self.assertEqual(ctx.items["S-p9-x001"]["ref"], "TGP-z")
+        bad = dict(scan, verification={"by": "Claude", "kind": "provisional_self_review", "independent": True, "method": "m"}, authorization="")
+        bad["items"] = [dict(scan["items"][0], id="wrong")]
+        p, _ = problems(candidates(editorial_overlay={"scan_extractions": [bad]}))
+        joined = " ".join(p)
+        for text in ("never independent", "authorization", "must be S-p9-xNNN"):
+            self.assertIn(text, joined)
+
     def test_decision_ledger(self):
         r = rel("TGP-a", "contrasts_with", "TGP-b", status="accepted_provisional")
         c = candidates(relationships=[r])

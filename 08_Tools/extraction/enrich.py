@@ -258,6 +258,21 @@ class Ctx:
         self.extension = {k: v for k, v in record.items() if k not in self.vocab["relationship_types"]}
         self.adopted_types = sorted(k for k in record if k in self.semantics)
         self.not_staged = {n["ref"]: n for n in data["not_staged"]}
+        self.scans = overlay.get("scan_extractions", [])
+        for s in self.scans:  # a bounded extraction of one page: its items join the approved inventory view
+            for it in s.get("items", []):
+                self.items[it["id"]] = dict(it, source_id=s["source_id"], page_id=s["page_id"], pdf_page=s["pdf_page"],
+                                            printed_page=s["printed_page"], review_status="pending_editorial")
+            for c in s.get("concepts", []):  # concepts the page promotes from not_staged, or proposes new
+                self.not_staged.pop(c["ref"], None)
+                self.concepts[c["ref"]] = {"ref": c["ref"], "label": c["label"], "type": c["type"], "category": c.get("category"), "kind": "staged",
+                                           "scopes": c.get("scopes", []), "items": [i["id"] for i in s["items"] if i.get("ref") == c["ref"]],
+                                           "parent_core_concept": c.get("parent_core_concept"), "type_basis": "scan-extraction",
+                                           "admitted_from": s["page_id"], "decided_by": None, "question": None, "result": c.get("result", "scan_extracted")}
+            for it in s.get("items", []):  # items for concepts that were already staged
+                c = self.concepts.get(it.get("ref"))
+                if c and it["id"] not in c["items"]:
+                    c["items"] = sorted(set(c["items"]) | {it["id"]})
         self.scoped = sorted(r for r, c in self.concepts.items() if c["scopes"] and c["kind"] == "staged"
                              and r not in self.merged and r not in self.index_only)
         self.labels = {}
@@ -372,6 +387,31 @@ def validate(ctx):
         for i in x.get("retained_claims", []):
             if i not in ctx.items:
                 problems.append(f"index-only {r}: retained claim {i} is not an approved item")
+    for s in ctx.scans:
+        w = f"scan extraction {s.get('page_id')}"
+        v = s.get("verification") or {}
+        if v.get("kind") not in {"provisional_self_review", "independent_review", "owner"} or not v.get("method") or v.get("by") is None:
+            problems.append(f"{w}: verification needs by, kind and method")
+        if v.get("kind") == "provisional_self_review" and v.get("independent"):
+            problems.append(f"{w}: a self-review is never independent")
+        if not s.get("authorization"):
+            problems.append(f"{w}: the owner authorization it rests on must be cited")
+        for it in s.get("items", []):
+            if not re.fullmatch(re.escape(s["page_id"]) + r"-x\d{3}", it.get("id", "")):
+                problems.append(f"{w}: item id {it.get('id')} must be {s['page_id']}-xNNN")
+            if len(it.get("gloss_en") or "") < 20 or not it.get("label") or not it.get("kind") or not it.get("locator"):
+                problems.append(f"{w}: item {it.get('id')} needs label, kind, locator and an English gloss")
+            if it.get("ref") and it["ref"] not in ctx.concepts:
+                problems.append(f"{w}: item {it['id']} points at unknown concept {it['ref']}")
+        for c in s.get("concepts", []):
+            if c["ref"] in {x["ref"] for x in ctx.data["concepts"]}:
+                problems.append(f"{w}: {c['ref']} is already staged")
+            if c["ref"] not in {n["ref"] for n in ctx.data["not_staged"]} and not c.get("new"):
+                problems.append(f"{w}: {c['ref']} is neither a not_staged concept nor marked new")
+            if not c.get("label", {}).get("en") or not c.get("label", {}).get("th"):
+                problems.append(f"{w}: {c['ref']} needs English and Thai labels")
+            if c["type"] not in nt:
+                problems.append(f"{w}: {c['ref']} type {c['type']} not in Core vocabulary")
     for name, t in ctx.extension.items():
         w = f"schema extension {name}"
         if name in vt:

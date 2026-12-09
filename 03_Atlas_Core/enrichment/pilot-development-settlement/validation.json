@@ -1,8 +1,8 @@
 {
  "errors": [],
  "inputs_sha256": {
-  "candidates": "bb7b4cec52dac0409fc76a9ebf9669ec7ce520d512ea24f6a62e8cb8e72bb378",
-  "decisions": "1bde4898b4cbaec6ca15c97608648472143f752a6de0b8f4ac336324387957bd",
+  "candidates": "4baec13912d25d24587d9e2bbf0444f938dc9be6e46e323a18aea5e79815e38f",
+  "decisions": "3fda885c867a6d641e08d0781828563676d4378e20bbf5b87a9d7ce1760894ab",
   "scope_input": "81fd17295ead4a1522099b85882e5f60abdaaa69bce12cb72b0f6d54f2cfc843"
  },
  "metrics": {
@@ -11,30 +11,30 @@
     "attached_directly_to_discipline": 23,
     "histogram": {
      "2": 23,
-     "3": 22,
-     "4": 7
+     "3": 23,
+     "4": 8
     },
     "max": 4,
-    "mean": 2.69
+    "mean": 2.72
    },
    "after_pending": {
     "attached_directly_to_discipline": 23,
     "histogram": {
      "2": 23,
-     "3": 22,
-     "4": 7
+     "3": 23,
+     "4": 8
     },
     "max": 4,
-    "mean": 2.69
+    "mean": 2.72
    },
    "before": {
-    "attached_directly_to_discipline": 52,
+    "attached_directly_to_discipline": 54,
     "histogram": {
-     "1": 5,
+     "1": 7,
      "2": 47
     },
     "max": 2,
-    "mean": 1.9
+    "mean": 1.87
    },
    "note": "Navigation steps from the root discipline (Human geography = 0). Classes count as levels."
   },
@@ -47,15 +47,13 @@
     "contributes_to": 4,
     "explains": 2,
     "includes": 5,
+    "is_type_of": 5,
     "part_of": 4
    },
    "candidates_by_status_and_tier": {
     "accepted_provisional": {
      "external": 1,
-     "textbook": 20
-    },
-    "blocked_on_editorial": {
-     "textbook_unreviewed": 1
+     "textbook": 26
     },
     "held": {
      "textbook": 3
@@ -68,24 +66,24 @@
   },
   "semantic_coverage": {
    "after_including_blocked": {
-    "concepts": 44,
-    "of": 52,
-    "share": 0.846
+    "concepts": 46,
+    "of": 54,
+    "share": 0.852
    },
    "after_pending_semantic": {
-    "concepts": 38,
-    "of": 52,
-    "share": 0.731
+    "concepts": 45,
+    "of": 54,
+    "share": 0.833
    },
    "after_pending_semantic_and_classification": {
-    "concepts": 44,
-    "of": 52,
-    "share": 0.846
+    "concepts": 46,
+    "of": 54,
+    "share": 0.852
    },
    "before": {
     "concepts": 21,
-    "of": 52,
-    "share": 0.404
+    "of": 54,
+    "share": 0.389
    },
    "by_scope": {
     "development": {
@@ -94,9 +92,9 @@
      "staged": 12
     },
     "settlement": {
-     "linked_after": 28,
+     "linked_after": 35,
      "linked_before": 14,
-     "staged": 40
+     "staged": 42
     }
    },
    "note": "A staged concept counts as covered when it has at least one typed relationship. Navigation placement does not count."
@@ -104,18 +102,18 @@
   "staged_after_overlay": {
    "consolidated_away": 1,
    "index_only": 2,
-   "scoped": 52
+   "scoped": 54
   },
   "type_audit": {
-   "audited": 52,
+   "audited": 54,
    "decisions": {
-    "accept": 51,
+    "accept": 53,
     "change": 0,
     "hold": 0,
     "reject": 1
    },
-   "final_changes": 28,
-   "proposed_changes": 29
+   "final_changes": 30,
+   "proposed_changes": 31
   }
  },
  "schema": 3,
