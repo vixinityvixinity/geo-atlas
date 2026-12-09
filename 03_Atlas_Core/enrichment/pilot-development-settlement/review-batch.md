@@ -1,57 +1,18 @@
-# Ontology review batch: enrichment V2 (Development and Settlement)
+# Ontology review batch: open cases (Development and Settlement)
 
-Answer each case by id with `accept`, `reject` or `change: <what>`. Blocked cases need an editorial decision first.
+Cases still open after the recorded review. Answer each by id with `accept`, `reject` or `change: <what>`. Blocked cases need a schema or editorial decision first.
 
-- **CASE-18d884f34c** (class, pending): Add 'Settlement patterns' under Human geography with dispersed and clustered settlement as types (clustered once HUM-01 p.90 is reviewed)?
-- **CASE-513bcd5bf2** (class, pending): Add 'Village morphology' (village forms) for the four approved village forms, under Settlement patterns now and clustered settlement later?
-- **CASE-e80ea2383f** (class, pending): Add 'Development theories' (section 2.2) under Development, with the five numbered theories as members?
-- **CASE-4fe0f32d28** (editorial_ontology_case, pending): Residential pattern in LEDCs: see Residential pattern in MEDCs (TGP-09b0032532).
-- **CASE-92745b0ff1** (editorial_ontology_case, pending): Residential pattern in MEDCs: it and the LEDC version (TGP-d5f1825279) are two section headings. Recommend one concept, "Residential pattern".
-- **CASE-ae11516ba4** (editorial_ontology_case, pending): Sustainable development: its proposal lists "sustainability" as an alias, which is the Core label of G000053. Recommend a separate concept without that alias.
-- **CASE-eb7d4cbf9b** (editorial_ontology_case, pending): Improved communications: in HUM-03 p0014 it is one listed cause of urbanization in LEDCs. Recommend an index-only heading under Urbanization.
-- **CASE-f1bd63febf** (editorial_ontology_case, pending): Hierarchical settlement model: it overlaps Settlement hierarchy (TGP-24dc953f58) and Central place theory. Recommend an index-only heading, with Sphere of influence linked to Central place theory once a passage supports it.
-- **CASE-094052e749** (open_question, pending): Every external citation is encyclopedic (Wikipedia, revision recorded). Confirm each against an authoritative geography text before acceptance.
-- **CASE-1c1d43fc6e** (open_question, pending): Should Settlement geography also become a navigation category (cat-settlement, parent cat-human, with cat-urban as a child)? The classes above work without it.
-- **CASE-73dec84ed6** (open_question, pending): The Core vocabulary lacks types for 'explains' (theory to phenomenon), intellectual lineage and counteraction. Three links were downgraded to associated_with or not proposed. Extend the vocabulary, or keep it closed?
-- **CASE-8a75bb0911** (open_question, pending): Thai labels for the three classes are editorial proposals (ทฤษฎีการพัฒนา from the section heading; รูปแบบการตั้งถิ่นฐาน and รูปแบบหมู่บ้าน from the textbook's wording). Confirm them.
-- **CASE-a922409ad2** (open_question, pending): HUM-01 pdf p.90 has not been extracted. It states the two rural settlement patterns and the five clustered village forms (Fig 2.14, after de Blij and Murphy 2003: 295). Clustered settlement and the linear village stay blocked until that page is extracted and editorially reviewed. Extraction was not resumed.
-- **CASE-b367466515** (open_question, pending): Linear settlement: reference works list it as a settlement pattern beside nucleated and dispersed, while the textbook treats the linear village as a form of clustered settlement. Recommend the textbook structure, with 'linear settlement' as an alias, once the page is reviewed. Which do you prefer?
-- **CASE-02f443f874** (placement, pending): Place residential segregation under residential area in navigation (not a semantic link)?
-- **CASE-1607f5c75e** (placement, pending): Place core and frame model under Central business district in navigation (not a semantic link)?
-- **CASE-43a26026aa** (placement, pending): Place tent-shaped land value surface under bid-rent curve theory in navigation (not a semantic link)?
-- **CASE-797a96f564** (placement, pending): Place resort town under urban function in navigation (not a semantic link)?
-- **CASE-7cf2a00437** (placement, pending): Place Spatial inequality under Core-periphery model in navigation (not a semantic link)?
-- **CASE-88a44c3ed1** (placement, pending): Place residential pattern in MEDCs under residential area in navigation (not a semantic link)?
-- **CASE-946a3c334f** (placement, pending): Place port town under urban function in navigation (not a semantic link)?
-- **CASE-d80404b631** (placement, pending): Place location rent under bid-rent curve theory in navigation (not a semantic link)?
-- **CASE-ea247a3efb** (placement, pending): Place residential pattern in LEDCs under residential area in navigation (not a semantic link)?
-- **CASE-ebe98afb17** (placement, pending): Place housing and family life cycle under residential area in navigation (not a semantic link)?
-- **CASE-015a6f6288** (relationship, pending): Industrial competition contributes_to Urbanization in LEDC (textbook). Accept?
-- **CASE-01abf22346** (relationship, pending): hierarchical settlement model contrasts_with rank-size rule (textbook). Accept?
-- **CASE-18a6e64388** (relationship, pending): order of goods and services part_of Central place theory (textbook). Accept?
-- **CASE-1d9cea234f** (relationship, pending): Counterurbanization contrasts_with Urbanization (external). Accept?
-- **CASE-3d61e06617** (relationship, pending): Four-stage urban development in MEDC includes Re-urbanization (textbook). Accept?
-- **CASE-42791ed589** (relationship, pending): range of goods part_of Central place theory (textbook). Accept?
-- **CASE-53f00691c6** (relationship, pending): Four-stage urban development in MEDC includes Suburbanization (textbook). Accept?
-- **CASE-56abf56d23** (relationship, pending): sphere of influence associated_with settlement hierarchy (textbook). Accept?
-- **CASE-5c756c010e** (relationship, pending): Gross domestic product part_of Measuring development (textbook). Accept?
-- **CASE-5eaf5e8779** (relationship, pending): Four-stage urban development in MEDC includes Urbanization (textbook). Accept?
-- **CASE-6fddf52b48** (relationship, pending): threshold population part_of Central place theory (textbook). Accept?
-- **CASE-73b0f9bf4b** (relationship, pending): Urban problems includes slum (inferred). Accept?
-- **CASE-934dea5713** (relationship, pending): Improved communications contributes_to Urbanization in LEDC (textbook). Accept?
-- **CASE-959ecf6d8a** (relationship, pending): Four-stage urban development in MEDC includes Counterurbanization (textbook). Accept?
-- **CASE-96b97704ad** (relationship, pending): Primate city contributes_to slum (textbook). Accept?
+- **CASE-24cfd15def** (open_question, blocked_on_editorial): Owner authorization needed: a bounded extraction of HUM-01 pdf p.90 only (rural settlement patterns, Fig 2.14 village forms). It would unblock clustered settlement, its contrast with dispersed settlement and the textbook's linear village. Extraction was not resumed.
+- **CASE-4bd92253db** (open_question, held): After p.90 review: add the textbook's linear village under Village morphology, and keep general linear settlement as a separate settlement pattern only if a source supports it; alias them only if they mean the same in context.
+- **CASE-748501e305** (open_question, held): GDP measures a level of development; a property concept is needed as the endpoint of `measures` before the link can be made.
+- **CASE-a901f59f05** (open_question, pending): The Core vocabulary lists node types without definitions. This review types kinds of settlement and country groups as entity, by analogy with landform kinds. Add one-line definitions to the vocabulary so the reading is explicit.
+- **CASE-b928adef9c** (open_question, pending): Every accepted_provisional decision is Claude's self-review. It needs independent (ChatGPT) or owner confirmation before ingestion.
+- **CASE-d2d0c7d320** (open_question, held): Keep Urbanization in LEDC as a separate contextual concept, or consolidate it into Urbanization with LEDC qualifiers? Its contrast with the four-stage MEDC model is held until this is settled.
+- **CASE-01abf22346** (relationship, held): hierarchical settlement model contrasts_with rank-size rule (textbook). Accept?
+- **CASE-450043bb71** (relationship, blocked_on_schema): bid-rent curve theory builds_on Von Thünen's agricultural land-use model (textbook). Accept?
+- **CASE-5c756c010e** (relationship, held): Gross domestic product part_of Measuring development (textbook). Accept?
+- **CASE-8642027840** (relationship, blocked_on_schema): Theory of imperialism explains Imperialism (textbook). Accept?
 - **CASE-9b74859ada** (relationship, blocked_on_editorial): dispersed settlement contrasts_with clustered settlement (textbook_unreviewed). Accept?
-- **CASE-9e9ebc341a** (relationship, pending): Theory of imperialism associated_with Imperialism (textbook). Accept?
-- **CASE-b0aeeffc93** (relationship, pending): Dependency theory contrasts_with Modernization theory (textbook). Accept?
-- **CASE-be458be5ee** (relationship, pending): peak land value intersection part_of Central business district (textbook). Accept?
-- **CASE-bedebe8b34** (relationship, pending): Modernization of agriculture contributes_to Urbanization in LEDC (textbook). Accept?
-- **CASE-d520bf36fe** (relationship, pending): Urbanization in LEDC is_type_of Urbanization (inferred). Accept?
-- **CASE-d5d771cf72** (relationship, pending): Urbanization curve associated_with Development (textbook). Accept?
-- **CASE-de131a3862** (relationship, pending): residential pattern in LEDCs associated_with slum (textbook). Accept?
-- **CASE-dea2b60780** (relationship, pending): Urbanization in LEDC contrasts_with Four-stage urban development in MEDC (textbook). Accept?
-- **CASE-e0020a136e** (relationship, pending): population growth contributes_to Urbanization in LEDC (textbook). Accept?
-- **CASE-e4757501f1** (relationship, pending): Development country groups includes Newly industrialized countries (textbook). Accept?
-- **CASE-f4e200f779** (relationship, pending): Central place theory associated_with settlement hierarchy (textbook). Accept?
-- **CASE-fbd03cf368** (relationship, pending): bid-rent curve theory depends_on Von Thünen's agricultural land-use model (textbook). Accept?
-- **CASE-0a701c3f87** (type_audit, pending): Accept the 30 node-type changes in the type audit table?
+- **CASE-ae492cc2aa** (relationship, blocked_on_schema): Central place theory explains settlement hierarchy (textbook). Accept?
+- **CASE-dea2b60780** (relationship, held): Urbanization in LEDC contrasts_with Four-stage urban development in MEDC (textbook). Accept?
+- **CASE-33fca4f63a** (schema_extension, blocked_on_schema): Adopt the proposed relationship types builds_on, counteracts, explains in the Core vocabulary?

@@ -124,6 +124,53 @@ class Validator(unittest.TestCase):
         dup["id"] = enrich.class_id("Urban geography")
         self.assertTrue(any("duplicates G000042" in x for x in problems(candidates(classes=[dup]))[0]))
 
+    def test_consolidated_and_index_only_endpoints(self):
+        overlay = {"consolidations": [{"survivor": "TGP-a", "merged": ["TGP-b"], "label": {"en": "Alpha", "th": "ก"}, "case": "CASE-x", "rationale": "r" * 50}],
+                   "index_only": [{"ref": "TGP-c", "case": "CASE-y", "rationale": "r" * 50}]}
+        p, _ = problems(candidates(editorial_overlay=overlay, relationships=[rel("TGP-b", "contrasts_with", "TGP-a")]))
+        self.assertTrue(any("consolidated into TGP-a" in x for x in p))
+        p, _ = problems(candidates(editorial_overlay=overlay, relationships=[rel("TGP-a", "contrasts_with", "TGP-c")]))
+        self.assertTrue(any("index-only" in x for x in p))
+        ok = rel("TGP-a", "contrasts_with", "TGP-c", status="held")
+        p, _ = problems(candidates(editorial_overlay=overlay, relationships=[ok]))
+        self.assertEqual(p, [])
+        ctx = enrich.Ctx(dataset(), candidates(editorial_overlay=overlay), CORE)
+        self.assertEqual(ctx.scoped, ["TGP-a"])
+        self.assertEqual(ctx.items["TGP-b-x"]["ref"], "TGP-a")
+
+    def test_proposed_types_stay_blocked_and_respect_domain(self):
+        ext = {"types": {"explains": {"definition": "d" * 40, "domain": ["theory"], "range": ["concept"], "symmetric": False,
+                                      "inverse_label": "explained by", "label_th": "อธิบาย"}}}
+        audit = [{"ref": "TGP-a", "proposed_type": "theory", "rationale": "r"}, {"ref": "TGP-b", "proposed_type": "concept", "rationale": "r"},
+                 {"ref": "TGP-c", "proposed_type": "concept", "rationale": "r"}]
+        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-a", "explains", "TGP-b")]))
+        self.assertTrue(any("blocked_on_schema" in x for x in p))
+        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-a", "explains", "TGP-b", status="blocked_on_schema")]))
+        self.assertEqual(p, [])
+        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-b", "explains", "TGP-a", status="blocked_on_schema")]))
+        self.assertTrue(any("outside the domain" in x for x in p))
+
+    def test_decision_ledger(self):
+        r = rel("TGP-a", "contrasts_with", "TGP-b", status="accepted_provisional")
+        c = candidates(relationships=[r])
+        for a in c["type_audit"]:
+            a["decision"] = "accept"
+        ctx = enrich.Ctx(dataset(), c, CORE)
+        good = {"reviewer": {"name": "Claude", "kind": "provisional_self_review", "independent": False, "date": "2026-12-09"},
+                "batch": {"case_ids": ["CASE-1"]},
+                "decisions": [{"case": "CASE-1", "decision": "accept", "verification": "verified", "rationale": "r" * 50, "results": [r["id"]]}]}
+        self.assertEqual(enrich.validate_decisions(ctx, good), [])
+        bad = copy.deepcopy(good)
+        bad["reviewer"]["independent"] = True
+        bad["batch"]["case_ids"].append("CASE-2")
+        bad["decisions"][0]["results"] = ["ENR-missing"]
+        joined = " ".join(enrich.validate_decisions(ctx, bad))
+        self.assertIn("independent", joined)
+        self.assertIn("CASE-2 has no decision", joined)
+        self.assertIn("not in the candidates", joined)
+        c2 = candidates(relationships=[dict(r, review_status="pending")])
+        self.assertTrue(any("still pending" in x for x in enrich.validate_decisions(enrich.Ctx(dataset(), c2, CORE), good)))
+
     def test_shared_head_noun_is_only_a_hint(self):
         h = enrich.hints(dataset())
         self.assertIn("theory", h["shared_head_noun"])
@@ -135,7 +182,8 @@ class Pilot(unittest.TestCase):
     def setUpClass(cls):
         cls.data = json.loads((PILOT / "scope-input.json").read_text(encoding="utf8"))
         cls.cand = json.loads((PILOT / "candidates.json").read_text(encoding="utf8"))
-        cls.ctx, cls.problems, cls.warnings, cls.metrics = enrich.build(cls.data, cls.cand, CORE)
+        cls.ledger = json.loads((PILOT / "review-decisions.json").read_text(encoding="utf8"))
+        cls.ctx, cls.problems, cls.warnings, cls.metrics = enrich.build(cls.data, cls.cand, CORE, cls.ledger)
 
     def test_candidates_validate_against_real_core(self):
         self.assertEqual(self.problems, [])
@@ -143,7 +191,7 @@ class Pilot(unittest.TestCase):
     def test_committed_outputs_match_a_fresh_build(self):
         saved = json.loads((PILOT / "validation.json").read_text(encoding="utf8"))
         self.assertEqual(saved["metrics"], self.metrics)
-        self.assertEqual((PILOT / "REPORT.md").read_text(encoding="utf8"), enrich.report_md(self.ctx, self.metrics, self.problems, self.warnings))
+        self.assertEqual((PILOT / "REPORT.md").read_text(encoding="utf8"), enrich.report_md(self.ctx, self.metrics, self.problems, self.warnings, self.ledger))
         batch = json.loads((PILOT / "review-batch.json").read_text(encoding="utf8"))
         self.assertEqual(batch["cases"], enrich.review_cases(self.ctx))
 
@@ -158,11 +206,28 @@ class Pilot(unittest.TestCase):
         pair = enrich.relationship_id("TGP-641966a7c8", "TGP-cebfb80f23", "contrasts_with")
         self.assertIn(pair, {r["id"] for r in self.cand["relationships"]})
 
+    def test_review_is_recorded_as_provisional_self_review(self):
+        self.assertEqual(self.ledger["reviewer"]["kind"], "provisional_self_review")
+        self.assertFalse(self.ledger["reviewer"]["independent"])
+        self.assertEqual(len(self.ledger["batch"]["case_ids"]), 53)
+        statuses = {r["review_status"] for r in self.cand["relationships"]}
+        self.assertNotIn("accepted", statuses)  # only an independent reviewer or the owner may set it
+
     def test_coverage_improves_without_counting_navigation(self):
         sc = self.metrics["semantic_coverage"]
         self.assertGreater(sc["after_pending_semantic"]["concepts"], sc["before"]["concepts"])
         depth = self.metrics["classification_depth"]
         self.assertLess(depth["after_pending"]["attached_directly_to_discipline"], depth["before"]["attached_directly_to_discipline"])
+
+    def test_integration_dry_run_is_reproducible_and_passes_blocking_checks(self):
+        web = ROOT / "04_Website" / "src" / "data"
+        live, blocked = enrich.integration_dry_run(self.ctx, web), enrich.integration_dry_run(self.ctx, web, True)
+        saved = json.loads((PILOT / "integration-dry-run.json").read_text(encoding="utf8"))
+        self.assertEqual(saved, json.loads(json.dumps({"live": live, "if_blocked_clear": blocked})))
+        self.assertEqual((PILOT / "INTEGRATION_DRY_RUN.md").read_text(encoding="utf8"), enrich.dry_run_md(live, blocked))
+        for run in (live, blocked):
+            self.assertEqual([c["check"] for c in run["checks"] if not c["pass"] and c["severity"] == "blocking"], [])
+        self.assertTrue(all(not n["id"].startswith("G") for n in live["nodes"]))  # no permanent IDs allocated
 
     def test_preview_is_self_contained(self):
         html = (PILOT / "preview.html").read_text(encoding="utf8")

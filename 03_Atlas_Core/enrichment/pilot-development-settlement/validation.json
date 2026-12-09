@@ -1,110 +1,127 @@
 {
  "errors": [],
  "inputs_sha256": {
-  "candidates": "b953c7f060bb0a1c2e99dfcc9b38c219abb2b7c3aff1076c0e134195c6332348",
-  "scope_input": "93f9fef03c804372c6f20f96545b9e8d1d230d7c64d16f160908b8356910bedb"
+  "candidates": "684cf90faaddb069f0aa69a2454ea20b79912d65624876804b97e097b4cbf7ef",
+  "decisions": "bd5b6f51feb8dae97f5bdc5585df804733d62b7907a30dfeb81621a185a5bfbd",
+  "scope_input": "81fd17295ead4a1522099b85882e5f60abdaaa69bce12cb72b0f6d54f2cfc843"
  },
  "metrics": {
   "classification_depth": {
    "after_including_blocked": {
-    "attached_directly_to_discipline": 22,
+    "attached_directly_to_discipline": 23,
     "histogram": {
      "2": 23,
-     "3": 28,
-     "4": 3,
-     "5": 1
+     "3": 22,
+     "4": 7
     },
-    "max": 5,
-    "mean": 2.67
+    "max": 4,
+    "mean": 2.69
    },
    "after_pending": {
-    "attached_directly_to_discipline": 22,
+    "attached_directly_to_discipline": 23,
     "histogram": {
      "2": 23,
-     "3": 28,
-     "4": 3,
-     "5": 1
+     "3": 22,
+     "4": 7
     },
-    "max": 5,
-    "mean": 2.67
+    "max": 4,
+    "mean": 2.69
    },
    "before": {
-    "attached_directly_to_discipline": 55,
+    "attached_directly_to_discipline": 52,
     "histogram": {
      "1": 5,
-     "2": 50
+     "2": 47
     },
     "max": 2,
-    "mean": 1.91
+    "mean": 1.9
    },
    "note": "Navigation steps from the root discipline (Human geography = 0). Classes count as levels."
   },
   "relationship_counts": {
    "approved_before": 17,
    "candidate_types": {
-    "associated_with": 5,
-    "contrasts_with": 5,
-    "contributes_to": 5,
-    "depends_on": 1,
-    "includes": 6,
-    "is_type_of": 1,
-    "part_of": 5
+    "associated_with": 3,
+    "builds_on": 1,
+    "contrasts_with": 3,
+    "contributes_to": 4,
+    "explains": 2,
+    "includes": 5,
+    "part_of": 4
    },
    "candidates_by_status_and_tier": {
+    "accepted_provisional": {
+     "external": 1,
+     "textbook": 17
+    },
     "blocked_on_editorial": {
      "textbook_unreviewed": 1
     },
-    "pending": {
-     "external": 1,
+    "blocked_on_schema": {
+     "textbook": 3
+    },
+    "held": {
+     "textbook": 3
+    },
+    "rejected": {
      "inferred": 2,
-     "textbook": 24
+     "textbook": 4
     }
    }
   },
   "semantic_coverage": {
    "after_including_blocked": {
-    "concepts": 48,
-    "of": 55,
-    "share": 0.873
+    "concepts": 44,
+    "of": 52,
+    "share": 0.846
    },
    "after_pending_semantic": {
-    "concepts": 42,
-    "of": 55,
-    "share": 0.764
+    "concepts": 37,
+    "of": 52,
+    "share": 0.712
    },
    "after_pending_semantic_and_classification": {
-    "concepts": 48,
-    "of": 55,
-    "share": 0.873
+    "concepts": 44,
+    "of": 52,
+    "share": 0.846
    },
    "before": {
     "concepts": 21,
-    "of": 55,
-    "share": 0.382
+    "of": 52,
+    "share": 0.404
    },
    "by_scope": {
     "development": {
-     "linked_after": 11,
+     "linked_after": 9,
      "linked_before": 7,
      "staged": 12
     },
     "settlement": {
-     "linked_after": 31,
+     "linked_after": 28,
      "linked_before": 14,
-     "staged": 43
+     "staged": 40
     }
    },
    "note": "A staged concept counts as covered when it has at least one typed relationship. Navigation placement does not count."
   },
+  "staged_after_overlay": {
+   "consolidated_away": 1,
+   "index_only": 2,
+   "scoped": 52
+  },
   "type_audit": {
-   "audited": 55,
-   "changes": 30
+   "audited": 52,
+   "decisions": {
+    "accept": 51,
+    "change": 0,
+    "hold": 0,
+    "reject": 1
+   },
+   "final_changes": 28,
+   "proposed_changes": 29
   }
  },
- "schema": 2,
+ "schema": 3,
  "stage": "post-editorial-ontology-enrichment",
- "warnings": [
-  "class ENR-bcf0279404: encyclopedia citations only; reviewer should confirm with an authoritative source",
-  "relationship ENR-f22b43e7f6: encyclopedia citations only; reviewer should confirm with an authoritative source"
- ]
+ "warnings": []
 }

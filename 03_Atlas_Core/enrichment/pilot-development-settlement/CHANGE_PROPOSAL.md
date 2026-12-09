@@ -1,30 +1,28 @@
-# Ontology change proposal: Development and Settlement geography (V2 pilot)
+# Ontology change proposal: Development and Settlement geography (V2, reviewed)
 
-Status: proposal for ontology review. Nothing here changes Core, and no permanent IDs are allocated. The full evidence for every item is in [REPORT.md](REPORT.md); the review questions are in [review-batch.md](review-batch.md).
+Status: reviewed proposal. Claude is acting lead and recorded the review as a provisional self-review, not an independent one. Nothing here changes Core, and no permanent IDs are allocated. Evidence for every item: [REPORT.md](REPORT.md). Decisions: [review-decisions.json](review-decisions.json). Open cases: [review-batch.md](review-batch.md). Integration check: [INTEGRATION_DRY_RUN.md](INTEGRATION_DRY_RUN.md).
 
-## Process
+## What the review decided (53 cases: 30 accept, 22 change, 1 hold)
 
-Candidates in `candidates.json` were found by AI-assisted reading of the approved passages for both scopes, the current Core and cited reference pages. `enrich.py build` then checked each one deterministically (tier, evidence, citation fields, vocabulary, ids, cycles) and produced the report. Lexical hints were consulted but are not evidence. Ideas that rested only on shared words or shared categories were rejected and recorded.
-
-## Headline changes
-
-1. **Development theories** (classification, under Development G000044). The textbook's own section 2.2 lists five theories classified by era: classical, modernization, imperialism, dependency, basic needs. Textbook tier.
-2. **Settlement patterns** (classification, under Human geography G000038). Dispersed settlement now; clustered settlement once HUM-01 pdf p.90 clears editorial review. External tier until then.
-3. **Village morphology** (classification, under Settlement patterns). Irregular cluster, round, walled and grid villages. The textbook places these under clustered settlement, so the reviewer can reparent the class when that concept is admitted.
-4. **Dependency theory contrasts_with Modernization theory.** Textbook tier from HUM-02 pp.159 to 162 (internal factors against external domination, and Hirschman's two Latin American explanations), with Wikipedia corroboration.
-5. Cross-passage links: four stages of MEDC urban development, four causes of LEDC urbanization, building blocks of central place theory, bid-rent theory depends on von Thünen (G000073), the primate city and slum link, and others: 28 candidates in all.
-6. A type audit of all 55 staged concepts, with 30 corrections (for example village forms to `entity`, threshold and range to `variable`, measuring development to `technique`).
+1. **Development theories** under Development: the five theories of textbook section 2.2, accepted.
+2. **Settlement geography** as a navigation category under Human geography, with Urban geography as a child. **Settlement patterns** sits inside it, with dispersed settlement admitted and clustered settlement blocked on HUM-01 p.90. **Village morphology** sits under Settlement patterns with four non-exclusive village forms.
+3. **Dependency theory contrasts with Modernization theory**, accepted with the qualifier that they are opposed explanations, not a subtype.
+4. Precise predicates: central place theory *explains* the settlement hierarchy, the theory of imperialism *explains* imperialism, and bid-rent theory *builds on* von Thünen (G000073). All three wait for the proposed schema extension (`explains`, `builds_on`, `counteracts`).
+5. Every causal or contextual link now carries a qualifier (for example "in LEDCs", "within the four-stage MEDC model").
+6. Editorial overlay: one consolidated Residential pattern; Improved communications and Hierarchical settlement model become index-only, with their statements kept as evidence; the "sustainability" alias is removed from Sustainable development.
+7. Rejected: Urban problems includes slum (slums are settlement areas, not a problem in themselves), the urbanization subtype claim, and the link through the index-only heading. Held: GDP (needs a property endpoint), the hierarchical model contrast, and the LEDC versus MEDC contrast.
+8. Type audit: all rows decided individually. 28 changes accepted, peak land value intersection stays `concept`.
 
 ## Effect
 
-| | Before | After (pending candidates) |
-|---|---|---|
-| Staged concepts with a semantic relationship | 21 of 55 (38%) | 42 of 55 (76%) |
-| Concepts attached directly to a discipline anchor | 55 | 22 |
-| Mean and maximum classification depth | 1.91 and 2 | 2.67 and 5 |
+| | Before | After review (live) | If blocked items clear |
+|---|---|---|---|
+| Staged concepts with a semantic relationship | 21 of 52 (40%) | 37 of 52 (71%) | 44 of 52 (85%) |
+| Concepts attached directly to a discipline anchor | 52 | 23 | 23 |
+| Mean and maximum classification depth | 1.9 and 2 | 2.69 and 4 | 2.69 and 4 |
 
-Twelve staged concepts stay unlinked because no approved passage supports a typed relationship for them.
+## Owner decisions needed
 
-## Decisions needed
-
-See the Unresolved section of REPORT.md: the HUM-01 p.90 extraction dependency, linear settlement placement, vocabulary gaps ("explains", lineage, counteraction), a possible cat-settlement category, Thai class labels, and confirming the encyclopedic citations against authoritative texts.
+- Authorize, or not, a bounded extraction of HUM-01 pdf p.90 only. It unblocks clustered settlement and the linear village.
+- Adopt, or not, the three proposed relationship types in the Core vocabulary.
+- Confirm the provisional acceptances (or leave them for ChatGPT) before any ingestion with permanent IDs.

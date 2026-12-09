@@ -1,277 +1,263 @@
 {
  "cases": [
   {
+   "id": "CASE-5719e195fc",
+   "kind": "category",
+   "question": "Add the navigation category Settlement geography under Human geography, with Urban geography as a child category?",
+   "ref": "cat-settlement",
+   "status": "accepted_provisional"
+  },
+  {
    "id": "CASE-18d884f34c",
    "kind": "class",
    "question": "Add 'Settlement patterns' under Human geography with dispersed and clustered settlement as types (clustered once HUM-01 p.90 is reviewed)?",
    "ref": "ENR-bcf0279404",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-513bcd5bf2",
    "kind": "class",
    "question": "Add 'Village morphology' (village forms) for the four approved village forms, under Settlement patterns now and clustered settlement later?",
    "ref": "ENR-fb3f435728",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-e80ea2383f",
    "kind": "class",
    "question": "Add 'Development theories' (section 2.2) under Development, with the five numbered theories as members?",
    "ref": "ENR-95895c5261",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
-   "id": "CASE-4fe0f32d28",
-   "kind": "editorial_ontology_case",
-   "question": "Residential pattern in LEDCs: see Residential pattern in MEDCs (TGP-09b0032532).",
-   "ref": "TGP-d5f1825279",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-92745b0ff1",
-   "kind": "editorial_ontology_case",
-   "question": "Residential pattern in MEDCs: it and the LEDC version (TGP-d5f1825279) are two section headings. Recommend one concept, \"Residential pattern\".",
-   "ref": "TGP-09b0032532",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-ae11516ba4",
-   "kind": "editorial_ontology_case",
-   "question": "Sustainable development: its proposal lists \"sustainability\" as an alias, which is the Core label of G000053. Recommend a separate concept without that alias.",
-   "ref": "TGP-f5d1d76f94",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-eb7d4cbf9b",
-   "kind": "editorial_ontology_case",
-   "question": "Improved communications: in HUM-03 p0014 it is one listed cause of urbanization in LEDCs. Recommend an index-only heading under Urbanization.",
-   "ref": "TGP-fba9551549",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-f1bd63febf",
-   "kind": "editorial_ontology_case",
-   "question": "Hierarchical settlement model: it overlaps Settlement hierarchy (TGP-24dc953f58) and Central place theory. Recommend an index-only heading, with Sphere of influence linked to Central place theory once a passage supports it.",
-   "ref": "TGP-49d3143d85",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-094052e749",
+   "id": "CASE-24cfd15def",
    "kind": "open_question",
-   "question": "Every external citation is encyclopedic (Wikipedia, revision recorded). Confirm each against an authoritative geography text before acceptance.",
-   "ref": "",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-1c1d43fc6e",
-   "kind": "open_question",
-   "question": "Should Settlement geography also become a navigation category (cat-settlement, parent cat-human, with cat-urban as a child)? The classes above work without it.",
-   "ref": "",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-73dec84ed6",
-   "kind": "open_question",
-   "question": "The Core vocabulary lacks types for 'explains' (theory to phenomenon), intellectual lineage and counteraction. Three links were downgraded to associated_with or not proposed. Extend the vocabulary, or keep it closed?",
-   "ref": "",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-8a75bb0911",
-   "kind": "open_question",
-   "question": "Thai labels for the three classes are editorial proposals (ทฤษฎีการพัฒนา from the section heading; รูปแบบการตั้งถิ่นฐาน and รูปแบบหมู่บ้าน from the textbook's wording). Confirm them.",
-   "ref": "",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-a922409ad2",
-   "kind": "open_question",
-   "question": "HUM-01 pdf p.90 has not been extracted. It states the two rural settlement patterns and the five clustered village forms (Fig 2.14, after de Blij and Murphy 2003: 295). Clustered settlement and the linear village stay blocked until that page is extracted and editorially reviewed. Extraction was not resumed.",
+   "question": "Owner authorization needed: a bounded extraction of HUM-01 pdf p.90 only (rural settlement patterns, Fig 2.14 village forms). It would unblock clustered settlement, its contrast with dispersed settlement and the textbook's linear village. Extraction was not resumed.",
    "ref": "TGP-9694924b8e",
+   "status": "blocked_on_editorial"
+  },
+  {
+   "id": "CASE-4bd92253db",
+   "kind": "open_question",
+   "question": "After p.90 review: add the textbook's linear village under Village morphology, and keep general linear settlement as a separate settlement pattern only if a source supports it; alias them only if they mean the same in context.",
+   "ref": "",
+   "status": "held"
+  },
+  {
+   "id": "CASE-748501e305",
+   "kind": "open_question",
+   "question": "GDP measures a level of development; a property concept is needed as the endpoint of `measures` before the link can be made.",
+   "ref": "TGP-980d9b7ce1",
+   "status": "held"
+  },
+  {
+   "id": "CASE-a901f59f05",
+   "kind": "open_question",
+   "question": "The Core vocabulary lists node types without definitions. This review types kinds of settlement and country groups as entity, by analogy with landform kinds. Add one-line definitions to the vocabulary so the reading is explicit.",
+   "ref": "",
    "status": "pending"
   },
   {
-   "id": "CASE-b367466515",
+   "id": "CASE-b928adef9c",
    "kind": "open_question",
-   "question": "Linear settlement: reference works list it as a settlement pattern beside nucleated and dispersed, while the textbook treats the linear village as a form of clustered settlement. Recommend the textbook structure, with 'linear settlement' as an alias, once the page is reviewed. Which do you prefer?",
+   "question": "Every accepted_provisional decision is Claude's self-review. It needs independent (ChatGPT) or owner confirmation before ingestion.",
    "ref": "",
    "status": "pending"
+  },
+  {
+   "id": "CASE-d2d0c7d320",
+   "kind": "open_question",
+   "question": "Keep Urbanization in LEDC as a separate contextual concept, or consolidate it into Urbanization with LEDC qualifiers? Its contrast with the four-stage MEDC model is held until this is settled.",
+   "ref": "TGP-12da9fee93",
+   "status": "held"
   },
   {
    "id": "CASE-02f443f874",
    "kind": "placement",
-   "question": "Place residential segregation under residential area in navigation (not a semantic link)?",
+   "question": "Place residential segregation under residential area in navigation (primary; not a semantic link)?",
    "ref": "TGP-caf251119d",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-1607f5c75e",
    "kind": "placement",
-   "question": "Place core and frame model under Central business district in navigation (not a semantic link)?",
+   "question": "Place core and frame model under Central business district in navigation (primary; not a semantic link)?",
    "ref": "TGP-f942595ae0",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-43a26026aa",
    "kind": "placement",
-   "question": "Place tent-shaped land value surface under bid-rent curve theory in navigation (not a semantic link)?",
+   "question": "Place tent-shaped land value surface under bid-rent curve theory in navigation (primary; not a semantic link)?",
    "ref": "TGP-4744b9f73f",
-   "status": "pending"
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-55d300b324",
+   "kind": "placement",
+   "question": "Place Spatial inequality under Core-periphery model in navigation (secondary, keeping its primary parent; not a semantic link)?",
+   "ref": "TGP-727d475c77",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-6c8e6199bd",
+   "kind": "placement",
+   "question": "Place Urbanization in LEDC under Urbanization in navigation (primary; not a semantic link)?",
+   "ref": "TGP-12da9fee93",
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-797a96f564",
    "kind": "placement",
-   "question": "Place resort town under urban function in navigation (not a semantic link)?",
+   "question": "Place resort town under urban function in navigation (primary; not a semantic link)?",
    "ref": "TGP-0a9eb91b2a",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-7cf2a00437",
-   "kind": "placement",
-   "question": "Place Spatial inequality under Core-periphery model in navigation (not a semantic link)?",
-   "ref": "TGP-727d475c77",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-88a44c3ed1",
    "kind": "placement",
-   "question": "Place residential pattern in MEDCs under residential area in navigation (not a semantic link)?",
+   "question": "Place Residential pattern under residential area in navigation (primary; not a semantic link)?",
    "ref": "TGP-09b0032532",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-946a3c334f",
    "kind": "placement",
-   "question": "Place port town under urban function in navigation (not a semantic link)?",
+   "question": "Place port town under urban function in navigation (primary; not a semantic link)?",
    "ref": "TGP-fabb6ec2d2",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
-   "id": "CASE-d80404b631",
+   "id": "CASE-c31c7587ae",
    "kind": "placement",
-   "question": "Place location rent under bid-rent curve theory in navigation (not a semantic link)?",
+   "question": "Place location rent under bid-rent curve theory in navigation (secondary, keeping its primary parent; not a semantic link)?",
    "ref": "TGP-e589622d61",
-   "status": "pending"
-  },
-  {
-   "id": "CASE-ea247a3efb",
-   "kind": "placement",
-   "question": "Place residential pattern in LEDCs under residential area in navigation (not a semantic link)?",
-   "ref": "TGP-d5f1825279",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-ebe98afb17",
    "kind": "placement",
-   "question": "Place housing and family life cycle under residential area in navigation (not a semantic link)?",
+   "question": "Place housing and family life cycle under residential area in navigation (primary; not a semantic link)?",
    "ref": "TGP-f17e69c90c",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-015a6f6288",
    "kind": "relationship",
    "question": "Industrial competition contributes_to Urbanization in LEDC (textbook). Accept?",
    "ref": "ENR-2ea023ea91",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-01abf22346",
    "kind": "relationship",
    "question": "hierarchical settlement model contrasts_with rank-size rule (textbook). Accept?",
    "ref": "ENR-ab7807b6d3",
-   "status": "pending"
+   "status": "held"
   },
   {
    "id": "CASE-18a6e64388",
    "kind": "relationship",
    "question": "order of goods and services part_of Central place theory (textbook). Accept?",
    "ref": "ENR-474d2b1a1f",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-1d9cea234f",
    "kind": "relationship",
    "question": "Counterurbanization contrasts_with Urbanization (external). Accept?",
    "ref": "ENR-f22b43e7f6",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-3d61e06617",
    "kind": "relationship",
    "question": "Four-stage urban development in MEDC includes Re-urbanization (textbook). Accept?",
    "ref": "ENR-e9401a233c",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-42791ed589",
    "kind": "relationship",
    "question": "range of goods part_of Central place theory (textbook). Accept?",
    "ref": "ENR-99b69633e2",
-   "status": "pending"
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-450043bb71",
+   "kind": "relationship",
+   "question": "bid-rent curve theory builds_on Von Thünen's agricultural land-use model (textbook). Accept?",
+   "ref": "ENR-fa43663985",
+   "status": "blocked_on_schema"
   },
   {
    "id": "CASE-53f00691c6",
    "kind": "relationship",
    "question": "Four-stage urban development in MEDC includes Suburbanization (textbook). Accept?",
    "ref": "ENR-9c63e9411a",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-56abf56d23",
    "kind": "relationship",
    "question": "sphere of influence associated_with settlement hierarchy (textbook). Accept?",
    "ref": "ENR-a90302123c",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-5c756c010e",
    "kind": "relationship",
    "question": "Gross domestic product part_of Measuring development (textbook). Accept?",
    "ref": "ENR-81057795a0",
-   "status": "pending"
+   "status": "held"
   },
   {
    "id": "CASE-5eaf5e8779",
    "kind": "relationship",
    "question": "Four-stage urban development in MEDC includes Urbanization (textbook). Accept?",
    "ref": "ENR-c8102fb0d3",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-6fddf52b48",
    "kind": "relationship",
    "question": "threshold population part_of Central place theory (textbook). Accept?",
    "ref": "ENR-6866fdfe20",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-73b0f9bf4b",
    "kind": "relationship",
    "question": "Urban problems includes slum (inferred). Accept?",
    "ref": "ENR-18c9b986f7",
-   "status": "pending"
+   "status": "rejected"
+  },
+  {
+   "id": "CASE-8642027840",
+   "kind": "relationship",
+   "question": "Theory of imperialism explains Imperialism (textbook). Accept?",
+   "ref": "ENR-6ba457e375",
+   "status": "blocked_on_schema"
   },
   {
    "id": "CASE-934dea5713",
    "kind": "relationship",
    "question": "Improved communications contributes_to Urbanization in LEDC (textbook). Accept?",
    "ref": "ENR-023fd9cc74",
-   "status": "pending"
+   "status": "rejected"
   },
   {
    "id": "CASE-959ecf6d8a",
    "kind": "relationship",
    "question": "Four-stage urban development in MEDC includes Counterurbanization (textbook). Accept?",
    "ref": "ENR-119ca8a066",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-96b97704ad",
    "kind": "relationship",
    "question": "Primate city contributes_to slum (textbook). Accept?",
    "ref": "ENR-3c708377e2",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-9b74859ada",
@@ -285,93 +271,100 @@
    "kind": "relationship",
    "question": "Theory of imperialism associated_with Imperialism (textbook). Accept?",
    "ref": "ENR-d1c534bb6c",
-   "status": "pending"
+   "status": "rejected"
+  },
+  {
+   "id": "CASE-ae492cc2aa",
+   "kind": "relationship",
+   "question": "Central place theory explains settlement hierarchy (textbook). Accept?",
+   "ref": "ENR-5a3e9f0146",
+   "status": "blocked_on_schema"
   },
   {
    "id": "CASE-b0aeeffc93",
    "kind": "relationship",
    "question": "Dependency theory contrasts_with Modernization theory (textbook). Accept?",
    "ref": "ENR-cd2b93ab1f",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-be458be5ee",
    "kind": "relationship",
    "question": "peak land value intersection part_of Central business district (textbook). Accept?",
    "ref": "ENR-436cff6e86",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-bedebe8b34",
    "kind": "relationship",
    "question": "Modernization of agriculture contributes_to Urbanization in LEDC (textbook). Accept?",
    "ref": "ENR-15a1a3ad04",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-d520bf36fe",
    "kind": "relationship",
    "question": "Urbanization in LEDC is_type_of Urbanization (inferred). Accept?",
    "ref": "ENR-bf38bd9b85",
-   "status": "pending"
+   "status": "rejected"
   },
   {
    "id": "CASE-d5d771cf72",
    "kind": "relationship",
    "question": "Urbanization curve associated_with Development (textbook). Accept?",
    "ref": "ENR-55e08fa092",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
-   "id": "CASE-de131a3862",
+   "id": "CASE-ddb7085844",
    "kind": "relationship",
-   "question": "residential pattern in LEDCs associated_with slum (textbook). Accept?",
-   "ref": "ENR-8b11ec0b25",
-   "status": "pending"
+   "question": "Residential pattern associated_with slum (textbook). Accept?",
+   "ref": "ENR-d7b3e4e9c8",
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-dea2b60780",
    "kind": "relationship",
    "question": "Urbanization in LEDC contrasts_with Four-stage urban development in MEDC (textbook). Accept?",
    "ref": "ENR-7d0a15e25b",
-   "status": "pending"
+   "status": "held"
   },
   {
    "id": "CASE-e0020a136e",
    "kind": "relationship",
    "question": "population growth contributes_to Urbanization in LEDC (textbook). Accept?",
    "ref": "ENR-cdd1983651",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-e4757501f1",
    "kind": "relationship",
    "question": "Development country groups includes Newly industrialized countries (textbook). Accept?",
    "ref": "ENR-feb63d7f73",
-   "status": "pending"
+   "status": "accepted_provisional"
   },
   {
    "id": "CASE-f4e200f779",
    "kind": "relationship",
    "question": "Central place theory associated_with settlement hierarchy (textbook). Accept?",
    "ref": "ENR-57c8ca69a1",
-   "status": "pending"
+   "status": "rejected"
   },
   {
    "id": "CASE-fbd03cf368",
    "kind": "relationship",
    "question": "bid-rent curve theory depends_on Von Thünen's agricultural land-use model (textbook). Accept?",
    "ref": "ENR-fa2b053fee",
-   "status": "pending"
+   "status": "rejected"
   },
   {
-   "id": "CASE-0a701c3f87",
-   "kind": "type_audit",
-   "question": "Accept the 30 node-type changes in the type audit table?",
-   "ref": "type_audit",
-   "status": "pending"
+   "id": "CASE-33fca4f63a",
+   "kind": "schema_extension",
+   "question": "Adopt the proposed relationship types builds_on, counteracts, explains in the Core vocabulary?",
+   "ref": "builds_on,counteracts,explains",
+   "status": "blocked_on_schema"
   }
  ],
- "schema": 2,
+ "schema": 3,
  "stage": "post-editorial-ontology-enrichment"
 }

@@ -1,4 +1,23 @@
 {
+ "categories": [
+  {
+   "children": [
+    "cat-urban"
+   ],
+   "id": "cat-settlement",
+   "label": {
+    "en": "Settlement geography",
+    "th": "ภูมิศาสตร์การตั้งถิ่นฐาน"
+   },
+   "navigation_parent": "G000038",
+   "parents": [
+    "cat-human"
+   ],
+   "question": "Add the navigation category Settlement geography under Human geography, with Urban geography as a child category?",
+   "rationale": "Rural settlement patterns, village morphology and urban geography need a shared navigation home under Human geography. Urban geography keeps its existing parents; the category is navigation, not a semantic assertion. Its anchor concept needs a permanent ID at ingestion.",
+   "review_status": "accepted_provisional"
+  }
+ ],
  "classes": [
   {
    "aliases": [],
@@ -35,6 +54,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-c1f4381e84",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -46,6 +66,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-cebfb80f23",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -57,6 +78,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-e1a16ae57e",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -68,6 +90,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-641966a7c8",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -79,6 +102,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-95753ffb02",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     }
    ],
@@ -86,7 +110,7 @@
    "parent": "G000044",
    "question": "Add 'Development theories' (section 2.2) under Development, with the five numbered theories as members?",
    "rationale": "Section 2.2 of the Human Geography text is headed 'development theories' and says they are classified by era; subsections 2.2.1 to 2.2.5 are the five member theories. The grouping is the textbook's own, not a lexical one.",
-   "review_status": "pending",
+   "review_status": "accepted_provisional",
    "scope": "development",
    "th_status": "needs_review",
    "tier": "textbook"
@@ -97,6 +121,14 @@
    ],
    "evidence": {
     "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "12.2 opening paragraph",
+      "quote": "Using as classification criteria the shape, internal structure, and streets texture, settlements can be classified into two broad categories: clustered and dispersed.",
+      "source_class": "open_textbook",
+      "title": "Dorrell and Henderson, Introduction to Human Geography (University of North Georgia Press, via LibreTexts), 12.2 Rural Settlement Patterns",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Geography_(Human)/Introduction_to_Human_Geography_(Dorrell_and_Henderson)/12%3A_Human_Settlements/12.02%3A_Rural_Settlement_Patterns"
+     },
      {
       "accessed": "2026-12-09",
       "locator": "lead",
@@ -144,6 +176,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-a9b3931f65",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -166,10 +199,10 @@
     }
    ],
    "node_type": "classification",
-   "parent": "G000038",
+   "parent": "cat-settlement",
    "question": "Add 'Settlement patterns' under Human geography with dispersed and clustered settlement as types (clustered once HUM-01 p.90 is reviewed)?",
-   "rationale": "Reference works classify settlements by spatial arrangement (nucleated or clustered, linear, dispersed). The textbook makes the same two-way split for rural settlement on HUM-01 pdf p.90, which is not yet editorially reviewed, so the class rests on external support until that page clears review. Dispersed settlement is itself headed 'b' in the approved passage.",
-   "review_status": "pending",
+   "rationale": "A geography textbook classifies rural settlements into two broad patterns, clustered and dispersed, by shape, internal structure and street texture; our own textbook makes the same split on HUM-01 pdf p.90, which is not yet reviewed. The class is a pattern classification under the proposed Settlement geography category, distinct from the category itself. Dispersed settlement has an approved passage; clustered stays blocked.",
+   "review_status": "accepted_provisional",
    "scope": "settlement",
    "th_status": "needs_review",
    "tier": "external"
@@ -179,7 +212,16 @@
     "Village forms"
    ],
    "evidence": {
-    "citations": [],
+    "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "12.2.1 Clustered Rural Settlements",
+      "quote": "The rural settlement patterns range from compact to linear, to circular, and grid.",
+      "source_class": "open_textbook",
+      "title": "Dorrell and Henderson, Introduction to Human Geography (University of North Georgia Press, via LibreTexts), 12.2 Rural Settlement Patterns",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Geography_(Human)/Introduction_to_Human_Geography_(Dorrell_and_Henderson)/12%3A_Human_Settlements/12.02%3A_Rural_Settlement_Patterns"
+     }
+    ],
     "items": [
      "HUM-02-p0001-x001",
      "HUM-02-p0001-x004",
@@ -187,6 +229,7 @@
     ],
     "unreviewed_locators": []
    },
+   "exclusive": false,
    "id": "ENR-fb3f435728",
    "label": {
     "en": "Village morphology",
@@ -203,6 +246,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-c25073f7ee",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -214,6 +258,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-8191b11a49",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -225,6 +270,7 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-e6e13d7ba2",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     },
     {
@@ -236,14 +282,15 @@
       "unreviewed_locators": []
      },
      "ref": "TGP-c0f28a2ba5",
+     "review_status": "accepted_provisional",
      "tier": "textbook"
     }
    ],
    "node_type": "classification",
    "parent": "ENR-bcf0279404",
    "question": "Add 'Village morphology' (village forms) for the four approved village forms, under Settlement patterns now and clustered settlement later?",
-   "rationale": "The approved passages number the village forms 2) to 5) and point to Fig 2.14 (village forms of clustered settlement). The irregular cluster, round, walled and grid villages are forms of one classification by plan, so one class replaces four direct links to the discipline anchor. The textbook places these forms under clustered settlement; this class sits under Settlement patterns until clustered settlement is admitted, then the reviewer can reparent it.",
-   "review_status": "pending",
+   "rationale": "The approved passages number the village forms 2) to 5) and point to Fig 2.14 (village forms of clustered settlement). The irregular cluster, round, walled and grid villages are forms of one classification by plan, so one class replaces four direct links to the discipline anchor. The textbook places these forms under clustered settlement; this class sits under Settlement patterns until clustered settlement is admitted, then the reviewer can reparent it. The forms combine shape, arrangement and enclosure, so a village can show more than one; membership is not exclusive. The textbook's linear village joins once HUM-01 p.90 is reviewed; general linear settlement stays a separate idea.",
+   "review_status": "accepted_provisional",
    "scope": "settlement",
    "th_status": "needs_review",
    "tier": "textbook"
@@ -259,80 +306,66 @@
   ],
   "method": "AI-assisted: Claude read the approved item glosses on every scope page, the Core concepts and the cited reference pages, and wrote candidates by hand. Lexical hints were consulted but are never evidence."
  },
+ "editorial_overlay": {
+  "alias_removals": [
+   {
+    "alias": "sustainability",
+    "case": "CASE-ae11516ba4",
+    "rationale": "'sustainability' is the Core label of G000053; Sustainable development stays a distinct concept without that alias.",
+    "ref": "TGP-f5d1d76f94"
+   }
+  ],
+  "consolidations": [
+   {
+    "case": "CASE-92745b0ff1",
+    "label": {
+     "en": "Residential pattern",
+     "th": "แบบรูปที่อยู่อาศัย"
+    },
+    "merged": [
+     "TGP-d5f1825279"
+    ],
+    "rationale": "The MEDC and LEDC entries are two section headings of one concept. Both source records are kept under one provisional node; MEDC and LEDC context stays in the evidence and qualifiers.",
+    "survivor": "TGP-09b0032532"
+   }
+  ],
+  "index_only": [
+   {
+    "case": "CASE-eb7d4cbf9b",
+    "rationale": "One listed cause under LEDC urbanization, not an enduring concept. Kept as an index heading; its causal statement stays as evidence.",
+    "ref": "TGP-fba9551549",
+    "retained_claims": [
+     "HUM-03-p0014-x007"
+    ]
+   },
+   {
+    "case": "CASE-f1bd63febf",
+    "rationale": "Overlaps settlement hierarchy and central place theory. Kept as an index heading; the horizontal-versus-vertical statement stays as evidence.",
+    "ref": "TGP-49d3143d85",
+    "retained_claims": [
+     "HUM-03-p0022-x001"
+    ]
+   }
+  ],
+  "resolved_cases": [
+   "TGP-f5d1d76f94"
+  ]
+ },
  "placements": [
   {
    "evidence": {
     "citations": [],
     "items": [
      "HUM-03-p0033-x004",
-     "HUM-03-p0033-x002"
-    ],
-    "unreviewed_locators": []
-   },
-   "parent": "TGP-8446a8577f",
-   "rationale": "The residential area section (HUM-03 pp.33-36) opens with the study of where residents live and then describes the MEDC pattern.",
-   "ref": "TGP-09b0032532",
-   "review_status": "pending",
-   "tier": "textbook"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0033-x004",
+     "HUM-03-p0033-x002",
      "HUM-03-p0036-x002"
     ],
     "unreviewed_locators": []
    },
    "parent": "TGP-8446a8577f",
-   "rationale": "The LEDC residential pattern is the counterpart in the same residential area section.",
-   "ref": "TGP-d5f1825279",
-   "review_status": "pending",
-   "tier": "textbook"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0033-x004",
-     "HUM-03-p0034-x004"
-    ],
-    "unreviewed_locators": []
-   },
-   "parent": "TGP-8446a8577f",
-   "rationale": "Residential segregation by social group is described in the same residential area section.",
-   "ref": "TGP-caf251119d",
-   "review_status": "pending",
-   "tier": "textbook"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0033-x004",
-     "HUM-03-p0035-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "parent": "TGP-8446a8577f",
-   "rationale": "Housing choice by family life cycle is the section's answer to why residents choose or move between areas.",
-   "ref": "TGP-f17e69c90c",
-   "review_status": "pending",
-   "tier": "textbook"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0018-x002",
-     "HUM-03-p0018-x001"
-    ],
-    "unreviewed_locators": []
-   },
-   "parent": "TGP-4d2f508c0a",
-   "rationale": "Port is one of the four towns in the classification of settlements by function (market, port, industrial, resort).",
-   "ref": "TGP-fabb6ec2d2",
-   "review_status": "pending",
+   "rationale": "The consolidated Residential pattern is described in the residential area section (HUM-03 pp.211-214).",
+   "ref": "TGP-09b0032532",
+   "review_status": "accepted_provisional",
    "tier": "textbook"
   },
   {
@@ -347,22 +380,22 @@
    "parent": "TGP-4d2f508c0a",
    "rationale": "Resort is one of the four towns in the classification of settlements by function.",
    "ref": "TGP-0a9eb91b2a",
-   "review_status": "pending",
+   "review_status": "accepted_provisional",
    "tier": "textbook"
   },
   {
    "evidence": {
     "citations": [],
     "items": [
-     "HUM-03-p0031-x002",
-     "HUM-03-p0031-x003"
+     "HUM-03-p0014-x003",
+     "HUM-03-p0013-x004"
     ],
     "unreviewed_locators": []
    },
-   "parent": "TGP-94d977ed7e",
-   "rationale": "Location rent is the quantity the bid-rent curves plot against distance; both sit in the urban land value section.",
-   "ref": "TGP-e589622d61",
-   "review_status": "pending",
+   "parent": "TGP-7cd7b54e30",
+   "rationale": "Urbanization in LEDCs is a contextual instance of urbanization, so it sits under Urbanization in navigation without a subtype claim.",
+   "ref": "TGP-12da9fee93",
+   "review_status": "accepted_provisional",
    "tier": "textbook"
   },
   {
@@ -377,22 +410,7 @@
    "parent": "TGP-94d977ed7e",
    "rationale": "The tent-shaped land value surface is the second panel of the same land value figure (Fig 5.10) as the bid-rent curves.",
    "ref": "TGP-4744b9f73f",
-   "review_status": "pending",
-   "tier": "textbook"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0037-x003",
-     "HUM-03-p0037-x001"
-    ],
-    "unreviewed_locators": []
-   },
-   "parent": "TGP-ba0a0d9ddd",
-   "rationale": "The core and frame model describes the internal structure of the central business district.",
-   "ref": "TGP-f942595ae0",
-   "review_status": "pending",
+   "review_status": "accepted_provisional",
    "tier": "textbook"
   },
   {
@@ -407,7 +425,84 @@
    "parent": "TGP-b31415d495",
    "rationale": "Spatial inequality is introduced in the core-periphery section as the growing gap between core and periphery.",
    "ref": "TGP-727d475c77",
-   "review_status": "pending",
+   "review_status": "accepted_provisional",
+   "secondary": true,
+   "tier": "textbook"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0033-x004",
+     "HUM-03-p0034-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-8446a8577f",
+   "rationale": "Residential segregation by social group is described in the same residential area section.",
+   "ref": "TGP-caf251119d",
+   "review_status": "accepted_provisional",
+   "tier": "textbook"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0031-x002",
+     "HUM-03-p0031-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-94d977ed7e",
+   "rationale": "Location rent is the quantity the bid-rent curves plot against distance; both sit in the urban land value section.",
+   "ref": "TGP-e589622d61",
+   "review_status": "accepted_provisional",
+   "secondary": true,
+   "tier": "textbook"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0033-x004",
+     "HUM-03-p0035-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-8446a8577f",
+   "rationale": "Housing choice by family life cycle is the section's answer to why residents choose or move between areas.",
+   "ref": "TGP-f17e69c90c",
+   "review_status": "accepted_provisional",
+   "tier": "textbook"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0037-x003",
+     "HUM-03-p0037-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-ba0a0d9ddd",
+   "rationale": "The core and frame model describes the internal structure of the central business district.",
+   "ref": "TGP-f942595ae0",
+   "review_status": "accepted_provisional",
+   "tier": "textbook"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0018-x002",
+     "HUM-03-p0018-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-4d2f508c0a",
+   "rationale": "Port is one of the four towns in the classification of settlements by function (market, port, industrial, resort).",
+   "ref": "TGP-fabb6ec2d2",
+   "review_status": "accepted_provisional",
    "tier": "textbook"
   }
  ],
@@ -476,6 +571,467 @@
  "relationships": [
   {
    "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x007",
+     "HUM-03-p0014-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-fba9551549",
+   "id": "ENR-023fd9cc74",
+   "rationale": "Improved communications are listed as a cause of LEDC urbanization. Depends on the open editorial case that may make this heading index-only under Urbanization.",
+   "review_status": "rejected",
+   "tier": "textbook",
+   "to": "TGP-12da9fee93",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0013-x003",
+     "HUM-03-p0014-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-ac5d9baada",
+   "id": "ENR-119ca8a066",
+   "qualifier": "One stage of Pacione's (2009) four-stage model of urban development in MEDCs; the model describes a typical sequence, not an inevitable one for every city.",
+   "rationale": "Stage c of the four-stage MEDC sequence is counterurbanization (disurbanization).",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-e440f6c30a",
+   "type": "includes"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x005",
+     "HUM-03-p0014-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-b768874445",
+   "id": "ENR-15a1a3ad04",
+   "qualifier": "Listed by the textbook (after Flint and Flint 2001) as a main cause of urban growth in LEDCs; context-specific, not a general law.",
+   "rationale": "Modernization of agriculture displaces farm labour to cities and is listed as a main cause of LEDC urbanization.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-12da9fee93",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0040-x004",
+     "HUM-03-p0041-x001",
+     "HUM-03-p0041-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-826a611c95",
+   "id": "ENR-18c9b986f7",
+   "rationale": "The urban problems passage lists poverty, and the next passage says poor urban residents in LEDCs live in slums; slums are therefore an instance of the listed problems, by inference.",
+   "review_status": "rejected",
+   "tier": "inferred",
+   "to": "TGP-41a23849da",
+   "type": "includes"
+  },
+  {
+   "evidence": {
+    "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "lead",
+      "quote": "A dispersed settlement contrasts with a nucleated village.",
+      "revision": 1347624682,
+      "source_class": "encyclopedia",
+      "title": "Wikipedia: Dispersed settlement",
+      "url": "https://en.wikipedia.org/wiki/Dispersed_settlement"
+     },
+     {
+      "accessed": "2026-12-09",
+      "locator": "12.2.2 Dispersed Rural Settlements",
+      "quote": "Typically, in stark contrast to a nucleated settlement, dispersed settlements range from a scattered to an isolated pattern.",
+      "source_class": "open_textbook",
+      "title": "Dorrell and Henderson, Introduction to Human Geography (University of North Georgia Press, via LibreTexts), 12.2 Rural Settlement Patterns",
+      "url": "https://socialsci.libretexts.org/Bookshelves/Geography_(Human)/Introduction_to_Human_Geography_(Dorrell_and_Henderson)/12%3A_Human_Settlements/12.02%3A_Rural_Settlement_Patterns"
+     }
+    ],
+    "items": [
+     "HUM-02-p0002-x005"
+    ],
+    "unreviewed_locators": [
+     {
+      "locator": "OCR HUM-01-p0090 (tesseract and paddle), last third",
+      "note": "Rural settlement has two main patterns, clustered (cluster settlement) and dispersed; clustered villages take five forms (Fig 2.14, after de Blij and Murphy 2003: 295), form 1 the linear village. Page not yet extracted or editorially reviewed.",
+      "pdf_page": 90,
+      "printed_page": null,
+      "source_id": "HUM-V01"
+     }
+    ]
+   },
+   "from": "TGP-a9b3931f65",
+   "id": "ENR-192f89ca1e",
+   "rationale": "Dispersed settlement is the second of the two rural settlement patterns, opposed to clustered settlement; reference works state the contrast directly.",
+   "review_status": "blocked_on_editorial",
+   "tier": "textbook_unreviewed",
+   "to": "TGP-9694924b8e",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x006",
+     "HUM-03-p0014-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-b2350e6af5",
+   "id": "ENR-2ea023ea91",
+   "qualifier": "Listed by the textbook (after Flint and Flint 2001) as a main cause of urban growth in LEDCs; context-specific, not a general law.",
+   "rationale": "Competition from cheap MEDC imports undercuts local crafts and is listed as a main cause of LEDC urbanization.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-12da9fee93",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0019-x004",
+     "HUM-03-p0041-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-d064abb1f2",
+   "id": "ENR-3c708377e2",
+   "qualifier": "In LEDCs, where economy, government and education concentrate in the primate city and housing and services fall short of migration; not every primate city produces slums.",
+   "rationale": "In LEDCs, concentration of economy, government and education in the primate capital overloads utilities and produces slums. The qualifier 'in LEDCs' must stay with the link.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-41a23849da",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0037-x004",
+     "HUM-03-p0037-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-2a23105a99",
+   "id": "ENR-436cff6e86",
+   "qualifier": "Within the urban land value model of the CBD; not a universal rule for every city.",
+   "rationale": "The peak land value intersection is the point of highest land value inside the core of the central business district.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-ba0a0d9ddd",
+   "type": "part_of"
+  },
+  {
+   "evidence": {
+    "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "Building the theory",
+      "quote": "Each centre will supply particular types of goods forming levels of hierarchy.",
+      "revision": 1376462397,
+      "source_class": "encyclopedia",
+      "title": "Wikipedia: Central place theory",
+      "url": "https://en.wikipedia.org/wiki/Central_place_theory"
+     }
+    ],
+    "items": [
+     "HUM-03-p0022-x006",
+     "HUM-02-p0056-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-c9977861d8",
+   "id": "ENR-474d2b1a1f",
+   "qualifier": "Conceptual component of central place theory (a building concept), not spatial containment.",
+   "rationale": "The central place passage relates range to the order of goods and services; low- and high-order goods define the levels of central places.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-bdff6599e5",
+   "type": "part_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x008",
+     "HUM-03-p0014-x009"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-ed4b9240da",
+   "id": "ENR-55e08fa092",
+   "qualifier": "The curve relates the urbanization level to the level of economic development across country groups; a generalisation, not a fixed path.",
+   "rationale": "The urbanization curve relates the level of urbanization to the level of economic development, phased by development group.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "G000044",
+   "type": "associated_with"
+  },
+  {
+   "evidence": {
+    "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "lead",
+      "quote": "Central place theory explains settlement patterns in terms of the provision of goods and services, while ekistics approaches settlements as part of a comprehensive system of human habitation.",
+      "revision": 1385040293,
+      "source_class": "encyclopedia",
+      "title": "Wikipedia: Human settlement",
+      "url": "https://en.wikipedia.org/wiki/Human_settlement"
+     }
+    ],
+    "items": [
+     "HUM-03-p0022-x005",
+     "HUM-03-p0019-x005"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-bdff6599e5",
+   "id": "ENR-57c8ca69a1",
+   "rationale": "The textbook states that the settlement hierarchy is explained by Christaller's central place theory. The Core vocabulary has no 'explains' type, so the link is recorded as an association. Superseded in review by ENR-5a3e9f0146.",
+   "review_status": "rejected",
+   "tier": "textbook",
+   "to": "TGP-24dc953f58",
+   "type": "associated_with"
+  },
+  {
+   "evidence": {
+    "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "lead",
+      "quote": "Central place theory explains settlement patterns in terms of the provision of goods and services, while ekistics approaches settlements as part of a comprehensive system of human habitation.",
+      "revision": 1385040293,
+      "source_class": "encyclopedia",
+      "title": "Wikipedia: Human settlement",
+      "url": "https://en.wikipedia.org/wiki/Human_settlement"
+     }
+    ],
+    "items": [
+     "HUM-03-p0022-x005",
+     "HUM-03-p0019-x005"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-bdff6599e5",
+   "id": "ENR-5a3e9f0146",
+   "rationale": "The textbook states that Christaller's central place theory explains the settlement hierarchy (HUM-03 p.200). `explains` is a proposed type, so the link waits for the schema decision.",
+   "review_status": "blocked_on_schema",
+   "tier": "textbook",
+   "to": "TGP-24dc953f58",
+   "type": "explains"
+  },
+  {
+   "evidence": {
+    "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "Building the theory",
+      "quote": "The theory then relied on two concepts: threshold and range.",
+      "revision": 1376462397,
+      "source_class": "encyclopedia",
+      "title": "Wikipedia: Central place theory",
+      "url": "https://en.wikipedia.org/wiki/Central_place_theory"
+     }
+    ],
+    "items": [
+     "HUM-03-p0022-x002",
+     "HUM-02-p0056-x005"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-cd2d1c3d59",
+   "id": "ENR-6866fdfe20",
+   "qualifier": "Conceptual component of central place theory (a building concept), not spatial containment.",
+   "rationale": "Threshold is one of the two building concepts of central place theory; the textbook defines it inside its central place and hierarchy passages.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-bdff6599e5",
+   "type": "part_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0088-x002",
+     "HUM-02-p0089-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-e1a16ae57e",
+   "id": "ENR-6ba457e375",
+   "rationale": "Section 2.2.3 presents the Marxist-derived theory that capitalism expands by colonizing other countries (HUM-02 p.160), which is an explanation of imperialism as defined on p.161.",
+   "review_status": "blocked_on_schema",
+   "tier": "textbook",
+   "to": "TGP-80c7f9f4e4",
+   "type": "explains"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x003",
+     "HUM-03-p0013-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-12da9fee93",
+   "id": "ENR-7d0a15e25b",
+   "rationale": "LEDC urban population grows by sudden leaps, which the textbook contrasts explicitly with the gradual MEDC sequence.",
+   "review_status": "held",
+   "tier": "textbook",
+   "to": "TGP-ac5d9baada",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0094-x001",
+     "HUM-02-p0094-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-980d9b7ce1",
+   "id": "ENR-81057795a0",
+   "rationale": "The measuring-development passage introduces economic and social indicators, and GDP is defined and mapped as the first economic indicator in that section.",
+   "review_status": "held",
+   "tier": "textbook",
+   "to": "TGP-2e35f5dd1a",
+   "type": "part_of"
+  },
+  {
+   "evidence": {
+    "citations": [
+     {
+      "accessed": "2026-12-09",
+      "locator": "Building the theory",
+      "quote": "The theory then relied on two concepts: threshold and range.",
+      "revision": 1376462397,
+      "source_class": "encyclopedia",
+      "title": "Wikipedia: Central place theory",
+      "url": "https://en.wikipedia.org/wiki/Central_place_theory"
+     }
+    ],
+    "items": [
+     "HUM-03-p0022-x003",
+     "HUM-02-p0056-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-7594964b0f",
+   "id": "ENR-99b69633e2",
+   "qualifier": "Conceptual component of central place theory (a building concept), not spatial containment.",
+   "rationale": "Range of goods is the second building concept of central place theory, defined in both the economic and the urban passages.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-bdff6599e5",
+   "type": "part_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0013-x003",
+     "HUM-03-p0013-x005"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-ac5d9baada",
+   "id": "ENR-9c63e9411a",
+   "qualifier": "One stage of Pacione's (2009) four-stage model of urban development in MEDCs; the model describes a typical sequence, not an inevitable one for every city.",
+   "rationale": "Stage b of the four-stage MEDC sequence is suburbanization.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-2161b50558",
+   "type": "includes"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0022-x004",
+     "HUM-03-p0019-x006"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-f628998512",
+   "id": "ENR-a90302123c",
+   "rationale": "Higher-rank settlements supply more goods and so have wider spheres of influence; rank in the settlement hierarchy relates to population and services.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-24dc953f58",
+   "type": "associated_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0022-x001",
+     "HUM-03-p0019-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-49d3143d85",
+   "id": "ENR-ab7807b6d3",
+   "rationale": "The textbook sets the hierarchical settlement model (horizontal distribution of service centres) against the rank-size rule (a vertical, size-based view). Depends on the open editorial case that may make the hierarchical settlement model index-only.",
+   "review_status": "held",
+   "tier": "textbook",
+   "to": "TGP-ccd835ee42",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x003",
+     "HUM-03-p0013-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-12da9fee93",
+   "id": "ENR-bf38bd9b85",
+   "rationale": "Two approved passages describe urbanization in MEDCs (stage a) and in LEDCs as different forms of the same process; the textbook never says 'type of', so this is inferred.",
+   "review_status": "rejected",
+   "tier": "inferred",
+   "to": "TGP-7cd7b54e30",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0013-x003",
+     "HUM-03-p0013-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-ac5d9baada",
+   "id": "ENR-c8102fb0d3",
+   "qualifier": "One stage of Pacione's (2009) four-stage model of urban development in MEDCs; the model describes a typical sequence, not an inevitable one for every city.",
+   "rationale": "Stage a of the four-stage MEDC urban development sequence is urbanization.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-7cd7b54e30",
+   "type": "includes"
+  },
+  {
+   "evidence": {
     "citations": [
      {
       "accessed": "2026-12-09",
@@ -505,8 +1061,9 @@
    },
    "from": "TGP-641966a7c8",
    "id": "ENR-cd2b93ab1f",
+   "qualifier": "Opposed explanations of underdevelopment (internal factors versus external dependence); dependency theory is a critique of modernization theory, not a subtype of it.",
    "rationale": "Modernization theory attributes slow development to internal factors and expects every society to follow the developed countries' path of industrialization; dependency theory attributes underdevelopment to external domination through exchange relations. The Hirschman passage sets the two Latin American explanations side by side. Reference works describe dependency theory as a reaction to modernization theory.",
-   "review_status": "pending",
+   "review_status": "accepted_provisional",
    "tier": "textbook",
    "to": "TGP-cebfb80f23",
    "type": "contrasts_with"
@@ -515,36 +1072,19 @@
    "evidence": {
     "citations": [],
     "items": [
-     "HUM-02-p0094-x002",
-     "HUM-03-p0014-x009",
-     "HUM-03-p0015-x002"
+     "HUM-03-p0014-x004",
+     "HUM-03-p0014-x003"
     ],
     "unreviewed_locators": []
    },
-   "from": "TGP-475c73c8fd",
-   "id": "ENR-feb63d7f73",
-   "rationale": "The development groups used for urbanization levels run LLEDC, LEDC, NICs, MEDC, and NICs are defined as LEDCs changing toward industrial status, so NICs is one group in the development classification of countries.",
-   "review_status": "pending",
+   "from": "TGP-83081dfa00",
+   "id": "ENR-cdd1983651",
+   "qualifier": "Raises the absolute urban population of LEDCs (urban natural increase plus rural-urban migration); it raises the urbanization share only where urban growth outpaces rural growth.",
+   "rationale": "Rapid population growth is listed as a main cause of LEDC urbanization (Flint and Flint 2001).",
+   "review_status": "accepted_provisional",
    "tier": "textbook",
-   "to": "TGP-dd9d35bf66",
-   "type": "includes"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-02-p0094-x001",
-     "HUM-02-p0094-x004"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-980d9b7ce1",
-   "id": "ENR-81057795a0",
-   "rationale": "The measuring-development passage introduces economic and social indicators, and GDP is defined and mapped as the first economic indicator in that section.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-2e35f5dd1a",
-   "type": "part_of"
+   "to": "TGP-12da9fee93",
+   "type": "contributes_to"
   },
   {
    "evidence": {
@@ -557,8 +1097,8 @@
    },
    "from": "TGP-e1a16ae57e",
    "id": "ENR-d1c534bb6c",
-   "rationale": "Section 2.2.3 presents the Marxist-derived theory of imperialism; the following passage defines imperialism as the expansion it explains.",
-   "review_status": "pending",
+   "rationale": "Section 2.2.3 presents the Marxist-derived theory of imperialism; the following passage defines imperialism as the expansion it explains. Superseded in review by ENR-6ba457e375.",
+   "review_status": "rejected",
    "tier": "textbook",
    "to": "TGP-80c7f9f4e4",
    "type": "associated_with"
@@ -567,18 +1107,38 @@
    "evidence": {
     "citations": [],
     "items": [
-     "HUM-03-p0014-x008",
-     "HUM-03-p0014-x009"
+     "HUM-03-p0036-x002",
+     "HUM-03-p0041-x001",
+     "HUM-03-p0041-x003"
     ],
     "unreviewed_locators": []
    },
-   "from": "TGP-ed4b9240da",
-   "id": "ENR-55e08fa092",
-   "rationale": "The urbanization curve relates the level of urbanization to the level of economic development, phased by development group.",
-   "review_status": "pending",
+   "from": "TGP-09b0032532",
+   "id": "ENR-d7b3e4e9c8",
+   "qualifier": "In LEDCs only: the poorest, often rural migrants, live in unplanned squatter settlements at the edge or on vacant land.",
+   "rationale": "In the LEDC residential pattern the poorest live in unplanned squatter settlements or shanty towns at the city edge (HUM-03 p.214), which the slum passage describes (p.219).",
+   "review_status": "accepted_provisional",
    "tier": "textbook",
-   "to": "G000044",
+   "to": "TGP-41a23849da",
    "type": "associated_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0013-x003",
+     "HUM-03-p0014-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-ac5d9baada",
+   "id": "ENR-e9401a233c",
+   "qualifier": "One stage of Pacione's (2009) four-stage model of urban development in MEDCs; the model describes a typical sequence, not an inevitable one for every city.",
+   "rationale": "Stage d of the four-stage MEDC sequence is re-urbanization, driven by urban renewal policy.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-89cb60ac84",
+   "type": "includes"
   },
   {
    "evidence": {
@@ -586,174 +1146,31 @@
      {
       "accessed": "2026-12-09",
       "locator": "lead",
-      "quote": "A dispersed settlement contrasts with a nucleated village.",
-      "revision": 1347624682,
+      "quote": "It, as suburbanization, is inversely related to urbanization, and can occur as a reaction to inner-city deprivation.",
+      "revision": 1379994575,
       "source_class": "encyclopedia",
-      "title": "Wikipedia: Dispersed settlement",
-      "url": "https://en.wikipedia.org/wiki/Dispersed_settlement"
-     }
-    ],
-    "items": [
-     "HUM-02-p0002-x005"
-    ],
-    "unreviewed_locators": [
-     {
-      "locator": "OCR HUM-01-p0090 (tesseract and paddle), last third",
-      "note": "Rural settlement has two main patterns, clustered (cluster settlement) and dispersed; clustered villages take five forms (Fig 2.14, after de Blij and Murphy 2003: 295), form 1 the linear village. Page not yet extracted or editorially reviewed.",
-      "pdf_page": 90,
-      "printed_page": null,
-      "source_id": "HUM-V01"
-     }
-    ]
-   },
-   "from": "TGP-a9b3931f65",
-   "id": "ENR-192f89ca1e",
-   "rationale": "Dispersed settlement is the second of the two rural settlement patterns, opposed to clustered settlement; reference works state the contrast directly.",
-   "review_status": "blocked_on_editorial",
-   "tier": "textbook_unreviewed",
-   "to": "TGP-9694924b8e",
-   "type": "contrasts_with"
-  },
-  {
-   "evidence": {
-    "citations": [
+      "title": "Wikipedia: Counterurbanization",
+      "url": "https://en.wikipedia.org/wiki/Counterurbanization"
+     },
      {
       "accessed": "2026-12-09",
-      "locator": "lead",
-      "quote": "Central place theory explains settlement patterns in terms of the provision of goods and services, while ekistics approaches settlements as part of a comprehensive system of human habitation.",
-      "revision": 1385040293,
-      "source_class": "encyclopedia",
-      "title": "Wikipedia: Human settlement",
-      "url": "https://en.wikipedia.org/wiki/Human_settlement"
+      "locator": "abstract",
+      "quote": "Urbanization, the process of population concentration, has been succeeded in the United States by counterurbanization, a process of population deconcentration",
+      "source_class": "academic",
+      "title": "Berry, B. J. L. (1980). Urbanization and counterurbanization in the United States. Annals of the American Academy of Political and Social Science 451: 13-20",
+      "url": "https://econpapers.repec.org/RePEc:sae:anname:v:451:y:1980:i:1:p:13-20"
      }
     ],
-    "items": [
-     "HUM-03-p0022-x005",
-     "HUM-03-p0019-x005"
-    ],
+    "items": [],
     "unreviewed_locators": []
    },
-   "from": "TGP-bdff6599e5",
-   "id": "ENR-57c8ca69a1",
-   "rationale": "The textbook states that the settlement hierarchy is explained by Christaller's central place theory. The Core vocabulary has no 'explains' type, so the link is recorded as an association.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-24dc953f58",
-   "type": "associated_with"
-  },
-  {
-   "evidence": {
-    "citations": [
-     {
-      "accessed": "2026-12-09",
-      "locator": "Building the theory",
-      "quote": "The theory then relied on two concepts: threshold and range.",
-      "revision": 1376462397,
-      "source_class": "encyclopedia",
-      "title": "Wikipedia: Central place theory",
-      "url": "https://en.wikipedia.org/wiki/Central_place_theory"
-     }
-    ],
-    "items": [
-     "HUM-03-p0022-x002",
-     "HUM-02-p0056-x005"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-cd2d1c3d59",
-   "id": "ENR-6866fdfe20",
-   "rationale": "Threshold is one of the two building concepts of central place theory; the textbook defines it inside its central place and hierarchy passages.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-bdff6599e5",
-   "type": "part_of"
-  },
-  {
-   "evidence": {
-    "citations": [
-     {
-      "accessed": "2026-12-09",
-      "locator": "Building the theory",
-      "quote": "The theory then relied on two concepts: threshold and range.",
-      "revision": 1376462397,
-      "source_class": "encyclopedia",
-      "title": "Wikipedia: Central place theory",
-      "url": "https://en.wikipedia.org/wiki/Central_place_theory"
-     }
-    ],
-    "items": [
-     "HUM-03-p0022-x003",
-     "HUM-02-p0056-x004"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-7594964b0f",
-   "id": "ENR-99b69633e2",
-   "rationale": "Range of goods is the second building concept of central place theory, defined in both the economic and the urban passages.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-bdff6599e5",
-   "type": "part_of"
-  },
-  {
-   "evidence": {
-    "citations": [
-     {
-      "accessed": "2026-12-09",
-      "locator": "Building the theory",
-      "quote": "Each centre will supply particular types of goods forming levels of hierarchy.",
-      "revision": 1376462397,
-      "source_class": "encyclopedia",
-      "title": "Wikipedia: Central place theory",
-      "url": "https://en.wikipedia.org/wiki/Central_place_theory"
-     }
-    ],
-    "items": [
-     "HUM-03-p0022-x006",
-     "HUM-02-p0056-x004"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-c9977861d8",
-   "id": "ENR-474d2b1a1f",
-   "rationale": "The central place passage relates range to the order of goods and services; low- and high-order goods define the levels of central places.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-bdff6599e5",
-   "type": "part_of"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0022-x004",
-     "HUM-03-p0019-x006"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-f628998512",
-   "id": "ENR-a90302123c",
-   "rationale": "Higher-rank settlements supply more goods and so have wider spheres of influence; rank in the settlement hierarchy relates to population and services.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-24dc953f58",
-   "type": "associated_with"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0022-x001",
-     "HUM-03-p0019-x001"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-49d3143d85",
-   "id": "ENR-ab7807b6d3",
-   "rationale": "The textbook sets the hierarchical settlement model (horizontal distribution of service centres) against the rank-size rule (a vertical, size-based view). Depends on the open editorial case that may make the hierarchical settlement model index-only.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-ccd835ee42",
+   "from": "TGP-e440f6c30a",
+   "id": "ENR-f22b43e7f6",
+   "qualifier": "Opposite directions of population redistribution (concentration versus deconcentration); both can run at once in different places, so not universal opposites.",
+   "rationale": "Counterurbanization moves population out of cities, the reverse of urbanization; the approved passages describe each but do not state the contrast.",
+   "review_status": "accepted_provisional",
+   "tier": "external",
+   "to": "TGP-7cd7b54e30",
    "type": "contrasts_with"
   },
   {
@@ -777,251 +1194,11 @@
    },
    "from": "TGP-94d977ed7e",
    "id": "ENR-fa2b053fee",
-   "rationale": "The urban land value model is stated to derive from von Thünen's 1826 agricultural land-use model; this links the staged bid-rent concept to the permanent Core concept G000073.",
-   "review_status": "pending",
+   "rationale": "The urban land value model is stated to derive from von Thünen's 1826 agricultural land-use model; this links the staged bid-rent concept to the permanent Core concept G000073. Superseded in review by ENR-fa43663985.",
+   "review_status": "rejected",
    "tier": "textbook",
    "to": "G000073",
    "type": "depends_on"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0037-x004",
-     "HUM-03-p0037-x001"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-2a23105a99",
-   "id": "ENR-436cff6e86",
-   "rationale": "The peak land value intersection is the point of highest land value inside the core of the central business district.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-ba0a0d9ddd",
-   "type": "part_of"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0013-x003",
-     "HUM-03-p0013-x004"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-ac5d9baada",
-   "id": "ENR-c8102fb0d3",
-   "rationale": "Stage a of the four-stage MEDC urban development sequence is urbanization.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-7cd7b54e30",
-   "type": "includes"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0013-x003",
-     "HUM-03-p0013-x005"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-ac5d9baada",
-   "id": "ENR-9c63e9411a",
-   "rationale": "Stage b of the four-stage MEDC sequence is suburbanization.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-2161b50558",
-   "type": "includes"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0013-x003",
-     "HUM-03-p0014-x001"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-ac5d9baada",
-   "id": "ENR-119ca8a066",
-   "rationale": "Stage c of the four-stage MEDC sequence is counterurbanization (disurbanization).",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-e440f6c30a",
-   "type": "includes"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0013-x003",
-     "HUM-03-p0014-x002"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-ac5d9baada",
-   "id": "ENR-e9401a233c",
-   "rationale": "Stage d of the four-stage MEDC sequence is re-urbanization, driven by urban renewal policy.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-89cb60ac84",
-   "type": "includes"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0014-x003",
-     "HUM-03-p0013-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-12da9fee93",
-   "id": "ENR-7d0a15e25b",
-   "rationale": "LEDC urban population grows by sudden leaps, which the textbook contrasts explicitly with the gradual MEDC sequence.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-ac5d9baada",
-   "type": "contrasts_with"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0014-x004",
-     "HUM-03-p0014-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-83081dfa00",
-   "id": "ENR-cdd1983651",
-   "rationale": "Rapid population growth is listed as a main cause of LEDC urbanization (Flint and Flint 2001).",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-12da9fee93",
-   "type": "contributes_to"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0014-x005",
-     "HUM-03-p0014-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-b768874445",
-   "id": "ENR-15a1a3ad04",
-   "rationale": "Modernization of agriculture displaces farm labour to cities and is listed as a main cause of LEDC urbanization.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-12da9fee93",
-   "type": "contributes_to"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0014-x006",
-     "HUM-03-p0014-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-b2350e6af5",
-   "id": "ENR-2ea023ea91",
-   "rationale": "Competition from cheap MEDC imports undercuts local crafts and is listed as a main cause of LEDC urbanization.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-12da9fee93",
-   "type": "contributes_to"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0014-x007",
-     "HUM-03-p0014-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-fba9551549",
-   "id": "ENR-023fd9cc74",
-   "rationale": "Improved communications are listed as a cause of LEDC urbanization. Depends on the open editorial case that may make this heading index-only under Urbanization.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-12da9fee93",
-   "type": "contributes_to"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0019-x004",
-     "HUM-03-p0041-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-d064abb1f2",
-   "id": "ENR-3c708377e2",
-   "rationale": "In LEDCs, concentration of economy, government and education in the primate capital overloads utilities and produces slums. The qualifier 'in LEDCs' must stay with the link.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-41a23849da",
-   "type": "contributes_to"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0036-x002",
-     "HUM-03-p0041-x001",
-     "HUM-03-p0041-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-d5f1825279",
-   "id": "ENR-8b11ec0b25",
-   "rationale": "The LEDC residential pattern places the poorest in unplanned squatter settlements or shanty towns, which the poverty and slum passages identify with slums.",
-   "review_status": "pending",
-   "tier": "textbook",
-   "to": "TGP-41a23849da",
-   "type": "associated_with"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0014-x003",
-     "HUM-03-p0013-x004"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-12da9fee93",
-   "id": "ENR-bf38bd9b85",
-   "rationale": "Two approved passages describe urbanization in MEDCs (stage a) and in LEDCs as different forms of the same process; the textbook never says 'type of', so this is inferred.",
-   "review_status": "pending",
-   "tier": "inferred",
-   "to": "TGP-7cd7b54e30",
-   "type": "is_type_of"
-  },
-  {
-   "evidence": {
-    "citations": [],
-    "items": [
-     "HUM-03-p0040-x004",
-     "HUM-03-p0041-x001",
-     "HUM-03-p0041-x003"
-    ],
-    "unreviewed_locators": []
-   },
-   "from": "TGP-826a611c95",
-   "id": "ENR-18c9b986f7",
-   "rationale": "The urban problems passage lists poverty, and the next passage says poor urban residents in LEDCs live in slums; slums are therefore an instance of the listed problems, by inference.",
-   "review_status": "pending",
-   "tier": "inferred",
-   "to": "TGP-41a23849da",
-   "type": "includes"
   },
   {
    "evidence": {
@@ -1029,330 +1206,486 @@
      {
       "accessed": "2026-12-09",
       "locator": "lead",
-      "quote": "It, as suburbanization, is inversely related to urbanization, and can occur as a reaction to inner-city deprivation.",
-      "revision": 1379994575,
+      "quote": "Bid rent theory was developed by William Alonso in 1964, it was extended from the von Thünen model, who analyzed agricultural land use.",
+      "revision": 1353830909,
       "source_class": "encyclopedia",
-      "title": "Wikipedia: Counterurbanization",
-      "url": "https://en.wikipedia.org/wiki/Counterurbanization"
+      "title": "Wikipedia: Bid rent theory",
+      "url": "https://en.wikipedia.org/wiki/Bid_rent_theory"
      }
     ],
-    "items": [],
+    "items": [
+     "HUM-03-p0033-x001",
+     "HUM-03-p0031-x003"
+    ],
     "unreviewed_locators": []
    },
-   "from": "TGP-e440f6c30a",
-   "id": "ENR-f22b43e7f6",
-   "rationale": "Counterurbanization moves population out of cities, the reverse of urbanization; the approved passages describe each but do not state the contrast.",
-   "review_status": "pending",
-   "tier": "external",
-   "to": "TGP-7cd7b54e30",
-   "type": "contrasts_with"
+   "from": "TGP-94d977ed7e",
+   "id": "ENR-fa43663985",
+   "rationale": "The urban land value (bid-rent) model is stated to derive from von Thünen's agricultural land-use model (HUM-03 p.211); this is intellectual lineage, not logical dependence. Links to permanent Core concept G000073.",
+   "review_status": "blocked_on_schema",
+   "tier": "textbook",
+   "to": "G000073",
+   "type": "builds_on"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0094-x002",
+     "HUM-03-p0014-x009",
+     "HUM-03-p0015-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-475c73c8fd",
+   "id": "ENR-feb63d7f73",
+   "qualifier": "A group in the textbook's development classification of countries; membership is historically contingent.",
+   "rationale": "The development groups used for urbanization levels run LLEDC, LEDC, NICs, MEDC, and NICs are defined as LEDCs changing toward industrial status, so NICs is one group in the development classification of countries.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-dd9d35bf66",
+   "type": "includes"
   }
  ],
  "schema": 2,
+ "schema_extension": {
+  "note": "Proposed additions to 03_Atlas_Core/data/vocabulary.json, not adopted. Adoption needs owner authorization, a vocabulary version bump, renderer labels and the ingestion checks. Until then every link that uses them is blocked_on_schema and does not count in live coverage.",
+  "review_status": "blocked_on_schema",
+  "types": {
+   "builds_on": {
+    "definition": "A theory or model develops from an earlier theory or model (intellectual lineage); it does not imply logical dependence.",
+    "domain": [
+     "theory",
+     "model"
+    ],
+    "inverse_label": "basis for",
+    "label_th": "พัฒนาต่อยอดจาก",
+    "range": [
+     "theory",
+     "model"
+    ],
+    "symmetric": false
+   },
+   "counteracts": {
+    "definition": "A process works against another process or its outcome through a demonstrated mechanism.",
+    "domain": [
+     "process",
+     "mechanism"
+    ],
+    "inverse_label": "counteracted by",
+    "label_th": "ต้านทาน",
+    "range": [
+     "process",
+     "phenomenon"
+    ],
+    "symmetric": false
+   },
+   "explains": {
+    "definition": "A theory or model gives an account of why or how a phenomenon, process or classification arises.",
+    "domain": [
+     "theory",
+     "model"
+    ],
+    "inverse_label": "explained by",
+    "label_th": "อธิบาย",
+    "range": [
+     "phenomenon",
+     "process",
+     "classification",
+     "concept"
+    ],
+    "symmetric": false
+   }
+  }
+ },
  "stage": "post-editorial-ontology-enrichment",
+ "title": "Ontology enrichment V2, reviewed: Development and Settlement geography",
  "type_audit": [
   {
+   "decision": "accept",
    "proposed_type": "phenomenon",
    "rationale": "A spatial pattern of residential density, not a process.",
-   "ref": "TGP-09b0032532"
+   "ref": "TGP-09b0032532",
+   "review_rationale": "The consolidated Residential pattern is a spatial pattern, not a process."
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A kind of town; the classification is urban function, of which it is a member.",
-   "ref": "TGP-0a9eb91b2a"
+   "ref": "TGP-0a9eb91b2a",
+   "review_rationale": "Not a classification scheme itself; a kind of town within the urban function classification. Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "process",
    "rationale": "Growth of urban areas over time.",
    "ref": "TGP-11e76aa4b6"
   },
   {
+   "decision": "accept",
    "proposed_type": "region",
    "rationale": "A zone within a town, like the CBD (typed region).",
-   "ref": "TGP-12406d5286"
+   "ref": "TGP-12406d5286",
+   "review_rationale": "A functional zone of a town, typed like the CBD."
   },
   {
+   "decision": "accept",
    "proposed_type": "process",
    "rationale": "Urbanization as it runs in LEDCs.",
-   "ref": "TGP-12da9fee93"
+   "ref": "TGP-12da9fee93",
+   "review_rationale": "The urbanization process in its LEDC context."
   },
   {
+   "decision": "accept",
    "proposed_type": "process",
    "rationale": "Stage b of urban development.",
    "ref": "TGP-2161b50558"
   },
   {
+   "decision": "accept",
    "proposed_type": "classification",
    "rationale": "A ranking scheme of settlements by size and services.",
    "ref": "TGP-24dc953f58"
   },
   {
+   "decision": "reject",
+   "final_type": "concept",
    "proposed_type": "entity",
    "rationale": "A specific point within the CBD core.",
-   "ref": "TGP-2a23105a99"
+   "ref": "TGP-2a23105a99",
+   "review_rationale": "A model-defined point of peak land value; neither entity nor region fits a point location, so it stays concept."
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A kind of city.",
-   "ref": "TGP-2cf5ba9e0f"
+   "ref": "TGP-2cf5ba9e0f",
+   "review_rationale": "Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "process",
    "rationale": "Decline of the central city over time.",
    "ref": "TGP-2d7dd57995"
   },
   {
+   "decision": "accept",
    "proposed_type": "technique",
    "rationale": "Using indicators to measure development levels.",
-   "ref": "TGP-2e35f5dd1a"
+   "ref": "TGP-2e35f5dd1a",
+   "review_rationale": "The passage describes a method (economic and social indicators), not a collection heading."
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A kind of settlement area or housing.",
-   "ref": "TGP-41a23849da"
+   "ref": "TGP-41a23849da",
+   "review_rationale": "A generic type of settlement area and housing, not an individual place and not a problem in itself. Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "A generalised land value surface, drawn as a model.",
-   "ref": "TGP-4744b9f73f"
+   "ref": "TGP-4744b9f73f",
+   "review_rationale": "A generalised land value surface drawn as a model."
   },
   {
+   "decision": "accept",
    "proposed_type": "classification",
    "rationale": "A scheme grouping countries by development.",
    "ref": "TGP-475c73c8fd"
   },
   {
-   "proposed_type": "model",
-   "rationale": "Named and described as a model.",
-   "ref": "TGP-49d3143d85"
-  },
-  {
+   "decision": "accept",
    "proposed_type": "classification",
    "rationale": "Classifies towns by function (market, port, industrial, resort).",
    "ref": "TGP-4d2f508c0a"
   },
   {
+   "decision": "accept",
    "proposed_type": "theory",
    "rationale": "Section 2.2.4 names it a theory.",
    "ref": "TGP-641966a7c8"
   },
   {
+   "decision": "accept",
    "proposed_type": "phenomenon",
    "rationale": "An observed unequal distribution, not a theory or process.",
-   "ref": "TGP-727d475c77"
+   "ref": "TGP-727d475c77",
+   "review_rationale": "An observed unequal distribution."
   },
   {
+   "decision": "accept",
    "proposed_type": "variable",
    "rationale": "A distance or time that varies by good.",
-   "ref": "TGP-7594964b0f"
+   "ref": "TGP-7594964b0f",
+   "review_rationale": "Defined as a distance people travel for a good, a measurable quantity."
   },
   {
+   "decision": "accept",
    "proposed_type": "process",
    "rationale": "Shift of population to cities.",
    "ref": "TGP-7cd7b54e30"
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A village form; member of Village morphology.",
-   "ref": "TGP-8191b11a49"
+   "ref": "TGP-8191b11a49",
+   "review_rationale": "Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "phenomenon",
    "rationale": "Observed urban problems.",
    "ref": "TGP-826a611c95"
   },
   {
+   "decision": "accept",
    "proposed_type": "region",
    "rationale": "An area of a city used for housing.",
-   "ref": "TGP-8446a8577f"
+   "ref": "TGP-8446a8577f",
+   "review_rationale": "A generic area of the city used for housing; region covers generic spatial areas in Core."
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A kind of city defined by population size.",
    "ref": "TGP-874d8819c3"
   },
   {
+   "decision": "accept",
    "proposed_type": "process",
    "rationale": "Stage d of urban development.",
    "ref": "TGP-89cb60ac84"
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "A rent-distance curve model; the textbook calls it both theory and land value model, so the model type is kept.",
    "ref": "TGP-94d977ed7e"
   },
   {
+   "decision": "accept",
    "proposed_type": "theory",
    "rationale": "Section 2.2.5 names it a theory.",
    "ref": "TGP-95753ffb02"
   },
   {
+   "decision": "accept",
    "proposed_type": "phenomenon",
    "rationale": "A settlement pattern, i.e. a spatial arrangement.",
-   "ref": "TGP-a9b3931f65"
+   "ref": "TGP-a9b3931f65",
+   "review_rationale": "A spatial arrangement of settlement."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "A stage model of urban development (Pacione 2009).",
-   "ref": "TGP-ac5d9baada"
+   "ref": "TGP-ac5d9baada",
+   "review_rationale": "Stage model of urban development (Pacione 2009)."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "Named and described as a model.",
    "ref": "TGP-b31415d495"
   },
   {
+   "decision": "accept",
    "proposed_type": "region",
    "rationale": "A zone of the city.",
    "ref": "TGP-ba0a0d9ddd"
   },
   {
+   "decision": "accept",
    "proposed_type": "theory",
    "rationale": "Christaller's theory.",
    "ref": "TGP-bdff6599e5"
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A village form; member of Village morphology.",
-   "ref": "TGP-c0f28a2ba5"
+   "ref": "TGP-c0f28a2ba5",
+   "review_rationale": "Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "theory",
    "rationale": "Section 2.2.1, a group of theories.",
    "ref": "TGP-c1f4381e84"
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A village form; member of Village morphology.",
-   "ref": "TGP-c25073f7ee"
+   "ref": "TGP-c25073f7ee",
+   "review_rationale": "Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "classification",
    "rationale": "Divides goods into low and high order.",
-   "ref": "TGP-c9977861d8"
+   "ref": "TGP-c9977861d8",
+   "review_rationale": "Divides goods and services into low and high order."
   },
   {
+   "decision": "accept",
    "proposed_type": "phenomenon",
    "rationale": "Social groups living apart; an observed spatial pattern.",
-   "ref": "TGP-caf251119d"
+   "ref": "TGP-caf251119d",
+   "review_rationale": "Social groups living apart; an observed spatial pattern."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "An empirical regularity (Zipf) used as a descriptive model, not an explanatory theory.",
-   "ref": "TGP-ccd835ee42"
+   "ref": "TGP-ccd835ee42",
+   "review_rationale": "An empirical regularity (Zipf), descriptive rather than explanatory."
   },
   {
+   "decision": "accept",
    "proposed_type": "variable",
    "rationale": "A minimum number of customers that varies by service.",
-   "ref": "TGP-cd2d1c3d59"
+   "ref": "TGP-cd2d1c3d59",
+   "review_rationale": "Defined as a minimum number of customers, a measurable quantity."
   },
   {
+   "decision": "accept",
    "proposed_type": "theory",
    "rationale": "Section 2.2.2 names it a theory.",
    "ref": "TGP-cebfb80f23"
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A kind of city (rank 1, at least twice the second).",
-   "ref": "TGP-d064abb1f2"
+   "ref": "TGP-d064abb1f2",
+   "review_rationale": "Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "Named and described as a model.",
    "ref": "TGP-d592d1ea93"
   },
   {
-   "proposed_type": "phenomenon",
-   "rationale": "A spatial pattern of residence.",
-   "ref": "TGP-d5f1825279"
-  },
-  {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A group of countries; member of the development groups classification.",
-   "ref": "TGP-dd9d35bf66"
+   "ref": "TGP-dd9d35bf66",
+   "review_rationale": "A kind of country within the development classification, typed like other kinds. Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "theory",
    "rationale": "Section 2.2.3 names it a theory.",
    "ref": "TGP-e1a16ae57e"
   },
   {
+   "decision": "accept",
    "proposed_type": "process",
    "rationale": "Stage c of urban development.",
    "ref": "TGP-e440f6c30a"
   },
   {
+   "decision": "accept",
    "proposed_type": "variable",
    "rationale": "Profit per unit of land, varying with location.",
-   "ref": "TGP-e589622d61"
+   "ref": "TGP-e589622d61",
+   "review_rationale": "Defined as profit per unit of land, a measurable quantity that varies with location."
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A village form; member of Village morphology.",
-   "ref": "TGP-e6e13d7ba2"
+   "ref": "TGP-e6e13d7ba2",
+   "review_rationale": "Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "An S-curve model of urbanization against development.",
-   "ref": "TGP-ed4b9240da"
+   "ref": "TGP-ed4b9240da",
+   "review_rationale": "An S-curve model of urbanization against development."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "A stage model of household moves.",
-   "ref": "TGP-f17e69c90c"
+   "ref": "TGP-f17e69c90c",
+   "review_rationale": "A stage model of household moves."
   },
   {
+   "decision": "accept",
    "proposed_type": "concept",
    "rationale": "A normative development concept; no narrower vocabulary type fits.",
    "ref": "TGP-f5d1d76f94"
   },
   {
+   "decision": "accept",
    "proposed_type": "region",
    "rationale": "The service area of a settlement.",
-   "ref": "TGP-f628998512"
+   "ref": "TGP-f628998512",
+   "review_rationale": "The service area of a settlement, a generic spatial area."
   },
   {
+   "decision": "accept",
    "proposed_type": "model",
    "rationale": "Named and described as a model.",
    "ref": "TGP-f942595ae0"
   },
   {
+   "decision": "accept",
    "proposed_type": "entity",
    "rationale": "A kind of town; member of the urban function classification.",
-   "ref": "TGP-fabb6ec2d2"
-  },
-  {
-   "proposed_type": "mechanism",
-   "rationale": "A listed cause of LEDC urbanization.",
-   "ref": "TGP-fba9551549"
+   "ref": "TGP-fabb6ec2d2",
+   "review_rationale": "Not a classification scheme itself; a kind of town within the urban function classification. Core types kinds by what they are (its landform concepts are kinds of landform), so a kind of settlement is typed entity. It is a type of settlement, not one named place; the vocabulary defines no node types, which is raised as an open question."
   }
  ],
  "unresolved": [
   {
-   "question": "HUM-01 pdf p.90 has not been extracted. It states the two rural settlement patterns and the five clustered village forms (Fig 2.14, after de Blij and Murphy 2003: 295). Clustered settlement and the linear village stay blocked until that page is extracted and editorially reviewed. Extraction was not resumed.",
+   "id": "p90-extraction",
+   "question": "Owner authorization needed: a bounded extraction of HUM-01 pdf p.90 only (rural settlement patterns, Fig 2.14 village forms). It would unblock clustered settlement, its contrast with dispersed settlement and the textbook's linear village. Extraction was not resumed.",
    "refs": [
     "TGP-9694924b8e"
-   ]
+   ],
+   "status": "blocked_on_editorial"
   },
   {
-   "question": "Linear settlement: reference works list it as a settlement pattern beside nucleated and dispersed, while the textbook treats the linear village as a form of clustered settlement. Recommend the textbook structure, with 'linear settlement' as an alias, once the page is reviewed. Which do you prefer?",
-   "refs": []
+   "id": "linear-settlement",
+   "question": "After p.90 review: add the textbook's linear village under Village morphology, and keep general linear settlement as a separate settlement pattern only if a source supports it; alias them only if they mean the same in context.",
+   "refs": [],
+   "status": "held"
   },
   {
-   "question": "The Core vocabulary lacks types for 'explains' (theory to phenomenon), intellectual lineage and counteraction. Three links were downgraded to associated_with or not proposed. Extend the vocabulary, or keep it closed?",
-   "refs": []
+   "id": "node-type-definitions",
+   "question": "The Core vocabulary lists node types without definitions. This review types kinds of settlement and country groups as entity, by analogy with landform kinds. Add one-line definitions to the vocabulary so the reading is explicit.",
+   "refs": [],
+   "status": "pending"
   },
   {
-   "question": "Should Settlement geography also become a navigation category (cat-settlement, parent cat-human, with cat-urban as a child)? The classes above work without it.",
-   "refs": []
+   "id": "ledc-urbanization",
+   "question": "Keep Urbanization in LEDC as a separate contextual concept, or consolidate it into Urbanization with LEDC qualifiers? Its contrast with the four-stage MEDC model is held until this is settled.",
+   "refs": [
+    "TGP-12da9fee93"
+   ],
+   "status": "held"
   },
   {
-   "question": "Thai labels for the three classes are editorial proposals (ทฤษฎีการพัฒนา from the section heading; รูปแบบการตั้งถิ่นฐาน and รูปแบบหมู่บ้าน from the textbook's wording). Confirm them.",
-   "refs": []
+   "id": "gdp-measures",
+   "question": "GDP measures a level of development; a property concept is needed as the endpoint of `measures` before the link can be made.",
+   "refs": [
+    "TGP-980d9b7ce1"
+   ],
+   "status": "held"
   },
   {
-   "question": "Every external citation is encyclopedic (Wikipedia, revision recorded). Confirm each against an authoritative geography text before acceptance.",
-   "refs": []
+   "id": "independent-confirmation",
+   "question": "Every accepted_provisional decision is Claude's self-review. It needs independent (ChatGPT) or owner confirmation before ingestion.",
+   "refs": [],
+   "status": "pending"
   }
  ]
 }
