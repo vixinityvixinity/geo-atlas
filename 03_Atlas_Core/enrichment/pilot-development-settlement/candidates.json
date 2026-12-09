@@ -830,8 +830,8 @@
    },
    "from": "TGP-bdff6599e5",
    "id": "ENR-5a3e9f0146",
-   "rationale": "The textbook states that Christaller's central place theory explains the settlement hierarchy (HUM-03 p.200). `explains` is a proposed type, so the link waits for the schema decision.",
-   "review_status": "blocked_on_schema",
+   "rationale": "The textbook states that Christaller's central place theory explains the settlement hierarchy (HUM-03 p.200), and the encyclopedia lead corroborates it. The adopted `explains` type fits: a theory accounts for a classification. Provisional until independent review.",
+   "review_status": "accepted_provisional",
    "tier": "textbook",
    "to": "TGP-24dc953f58",
    "type": "explains"
@@ -875,8 +875,8 @@
    },
    "from": "TGP-e1a16ae57e",
    "id": "ENR-6ba457e375",
-   "rationale": "Section 2.2.3 presents the Marxist-derived theory that capitalism expands by colonizing other countries (HUM-02 p.160), which is an explanation of imperialism as defined on p.161.",
-   "review_status": "blocked_on_schema",
+   "rationale": "Section 2.2.3 presents the Marxist-derived theory that capitalism expands by colonizing other countries (HUM-02 p.160), which is an explanation of imperialism as defined on p.161. The adopted `explains` type fits the theory-to-phenomenon direction. Provisional until independent review.",
+   "review_status": "accepted_provisional",
    "tier": "textbook",
    "to": "TGP-80c7f9f4e4",
    "type": "explains"
@@ -1221,8 +1221,8 @@
    },
    "from": "TGP-94d977ed7e",
    "id": "ENR-fa43663985",
-   "rationale": "The urban land value (bid-rent) model is stated to derive from von Thünen's agricultural land-use model (HUM-03 p.211); this is intellectual lineage, not logical dependence. Links to permanent Core concept G000073.",
-   "review_status": "blocked_on_schema",
+   "rationale": "The urban land value (bid-rent) model is stated to derive from von Thünen's agricultural land-use model (HUM-03 p.211), and the Wikipedia lead corroborates the lineage; this is intellectual lineage, not logical dependence, which is what the adopted `builds_on` records. Links to permanent Core concept G000073. Provisional until independent review.",
+   "review_status": "accepted_provisional",
    "tier": "textbook",
    "to": "G000073",
    "type": "builds_on"
@@ -1249,8 +1249,8 @@
  ],
  "schema": 2,
  "schema_extension": {
-  "note": "Proposed additions to 03_Atlas_Core/data/vocabulary.json, not adopted. Adoption needs owner authorization, a vocabulary version bump, renderer labels and the ingestion checks. Until then every link that uses them is blocked_on_schema and does not count in live coverage.",
-  "review_status": "blocked_on_schema",
+  "note": "Adopted 2026-12-09 on the owner's instruction (explains, builds_on, counteracts). The definitions, domain, range, direction, evidence and acyclicity rules now live in 03_Atlas_Core/data/vocabulary.json (relationship_semantics) and are enforced by the Core checks; this block is kept as the record of the proposal.",
+  "review_status": "adopted",
   "types": {
    "builds_on": {
     "definition": "A theory or model develops from an earlier theory or model (intellectual lineage); it does not imply logical dependence.",

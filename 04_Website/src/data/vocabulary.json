@@ -1,5 +1,5 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "node_types": [
     "discipline",
     "system",
@@ -40,7 +40,10 @@
     "observed_using": "phenomenon to observation technique",
     "studied_by": "phenomenon to discipline",
     "exemplified_by": "concept to example",
-    "overlaps": "symmetric overlap"
+    "overlaps": "symmetric overlap",
+    "explains": "theory or model to the phenomenon, process or classification it accounts for",
+    "builds_on": "later theory or model to the earlier one it develops from",
+    "counteracts": "process or mechanism to the process or outcome it works against"
   },
   "origin": [
     "source",
@@ -60,5 +63,75 @@
     "challenge",
     "photograph",
     "table"
-  ]
+  ],
+  "relationship_semantics": {
+    "explains": {
+      "definition": "A theory or model gives an account of why or how a phenomenon, process or classification arises. It is an explanatory link, not a causal one: it asserts no mechanism, so use drives or contributes_to for causes.",
+      "symmetric": false,
+      "domain": [
+        "theory",
+        "model"
+      ],
+      "range": [
+        "phenomenon",
+        "process",
+        "classification",
+        "concept"
+      ],
+      "label_th": "อธิบาย",
+      "inverse_label": "explained by",
+      "inverse_label_th": "ถูกอธิบายโดย",
+      "requires_evidence": true,
+      "acyclic": false,
+      "renderer": {
+        "arrowhead": true,
+        "prerequisite_weight": false,
+        "layout_force": "assessed strength only"
+      }
+    },
+    "builds_on": {
+      "definition": "A later theory or model develops from an earlier one (intellectual lineage). It does not make the earlier one a logical or learning prerequisite, so use depends_on for prerequisites.",
+      "symmetric": false,
+      "domain": [
+        "theory",
+        "model"
+      ],
+      "range": [
+        "theory",
+        "model"
+      ],
+      "label_th": "พัฒนาต่อยอดจาก",
+      "inverse_label": "basis for",
+      "inverse_label_th": "เป็นฐานของ",
+      "requires_evidence": true,
+      "acyclic": true,
+      "renderer": {
+        "arrowhead": true,
+        "prerequisite_weight": false,
+        "layout_force": "assessed strength only"
+      }
+    },
+    "counteracts": {
+      "definition": "A process or mechanism works against another process or its outcome through a stated mechanism. It is not a contrast (contrasts_with) and not a mere negative correlation.",
+      "symmetric": false,
+      "domain": [
+        "process",
+        "mechanism"
+      ],
+      "range": [
+        "process",
+        "phenomenon"
+      ],
+      "label_th": "ต้านทาน",
+      "inverse_label": "counteracted by",
+      "inverse_label_th": "ถูกต้านทานโดย",
+      "requires_evidence": true,
+      "acyclic": false,
+      "renderer": {
+        "arrowhead": true,
+        "prerequisite_weight": false,
+        "layout_force": "assessed strength only"
+      }
+    }
+  }
 }

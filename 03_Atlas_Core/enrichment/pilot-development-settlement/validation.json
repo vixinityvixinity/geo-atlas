@@ -1,8 +1,8 @@
 {
  "errors": [],
  "inputs_sha256": {
-  "candidates": "684cf90faaddb069f0aa69a2454ea20b79912d65624876804b97e097b4cbf7ef",
-  "decisions": "bd5b6f51feb8dae97f5bdc5585df804733d62b7907a30dfeb81621a185a5bfbd",
+  "candidates": "bb7b4cec52dac0409fc76a9ebf9669ec7ce520d512ea24f6a62e8cb8e72bb378",
+  "decisions": "1bde4898b4cbaec6ca15c97608648472143f752a6de0b8f4ac336324387957bd",
   "scope_input": "81fd17295ead4a1522099b85882e5f60abdaaa69bce12cb72b0f6d54f2cfc843"
  },
  "metrics": {
@@ -52,13 +52,10 @@
    "candidates_by_status_and_tier": {
     "accepted_provisional": {
      "external": 1,
-     "textbook": 17
+     "textbook": 20
     },
     "blocked_on_editorial": {
      "textbook_unreviewed": 1
-    },
-    "blocked_on_schema": {
-     "textbook": 3
     },
     "held": {
      "textbook": 3
@@ -76,9 +73,9 @@
     "share": 0.846
    },
    "after_pending_semantic": {
-    "concepts": 37,
+    "concepts": 38,
     "of": 52,
-    "share": 0.712
+    "share": 0.731
    },
    "after_pending_semantic_and_classification": {
     "concepts": 44,
@@ -92,7 +89,7 @@
    },
    "by_scope": {
     "development": {
-     "linked_after": 9,
+     "linked_after": 10,
      "linked_before": 7,
      "staged": 12
     },

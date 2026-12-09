@@ -91,7 +91,7 @@ class Validator(unittest.TestCase):
         self.assertEqual(p, [])
 
     def test_wrong_id_and_vocabulary_and_short_rationale(self):
-        r = rel("TGP-a", "explains", "TGP-b", rationale="short")
+        r = rel("TGP-a", "invented_type", "TGP-b", rationale="short")
         r["id"] = "ENR-0000000000"
         p, _ = problems(candidates(relationships=[r]))
         joined = " ".join(p)
@@ -139,16 +139,31 @@ class Validator(unittest.TestCase):
         self.assertEqual(ctx.items["TGP-b-x"]["ref"], "TGP-a")
 
     def test_proposed_types_stay_blocked_and_respect_domain(self):
-        ext = {"types": {"explains": {"definition": "d" * 40, "domain": ["theory"], "range": ["concept"], "symmetric": False,
+        ext = {"types": {"reinforces": {"definition": "d" * 40, "domain": ["theory"], "range": ["concept"], "symmetric": False,
                                       "inverse_label": "explained by", "label_th": "อธิบาย"}}}
         audit = [{"ref": "TGP-a", "proposed_type": "theory", "rationale": "r"}, {"ref": "TGP-b", "proposed_type": "concept", "rationale": "r"},
                  {"ref": "TGP-c", "proposed_type": "concept", "rationale": "r"}]
-        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-a", "explains", "TGP-b")]))
+        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-a", "reinforces", "TGP-b")]))
         self.assertTrue(any("blocked_on_schema" in x for x in p))
-        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-a", "explains", "TGP-b", status="blocked_on_schema")]))
+        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-a", "reinforces", "TGP-b", status="blocked_on_schema")]))
         self.assertEqual(p, [])
-        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-b", "explains", "TGP-a", status="blocked_on_schema")]))
+        p, _ = problems(candidates(schema_extension=ext, type_audit=audit, relationships=[rel("TGP-b", "reinforces", "TGP-a", status="blocked_on_schema")]))
         self.assertTrue(any("outside the domain" in x for x in p))
+
+    def test_adopted_types_are_live_and_obey_the_vocabulary_semantics(self):
+        audit = [{"ref": "TGP-a", "proposed_type": "theory", "rationale": "r"}, {"ref": "TGP-b", "proposed_type": "concept", "rationale": "r"},
+                 {"ref": "TGP-c", "proposed_type": "concept", "rationale": "r"}]
+        ctx = enrich.Ctx(dataset(), candidates(type_audit=audit), CORE)
+        self.assertEqual(sorted(ctx.adopted_types), [])  # nothing recorded in these candidates
+        for name in ("explains", "builds_on", "counteracts"):
+            self.assertIn(name, ctx.semantics)
+            self.assertIn(name, ctx.vocab["relationship_types"])
+        p, _ = problems(candidates(type_audit=audit, relationships=[rel("TGP-a", "explains", "TGP-b", status="accepted_provisional")]))
+        self.assertEqual(p, [])  # in the vocabulary now, so no schema block
+        p, _ = problems(candidates(type_audit=audit, relationships=[rel("TGP-b", "explains", "TGP-a", status="accepted_provisional")]))
+        self.assertTrue(any("outside the domain of explains" in x for x in p))
+        p, _ = problems(candidates(type_audit=audit, relationships=[rel("TGP-a", "builds_on", "TGP-b", status="accepted_provisional")]))
+        self.assertTrue(any("outside the range of builds_on" in x for x in p))
 
     def test_decision_ledger(self):
         r = rel("TGP-a", "contrasts_with", "TGP-b", status="accepted_provisional")
@@ -159,7 +174,16 @@ class Validator(unittest.TestCase):
         good = {"reviewer": {"name": "Claude", "kind": "provisional_self_review", "independent": False, "date": "2026-12-09"},
                 "batch": {"case_ids": ["CASE-1"]},
                 "decisions": [{"case": "CASE-1", "decision": "accept", "verification": "verified", "rationale": "r" * 50, "results": [r["id"]]}]}
+        problems_ = enrich.validate_decisions(ctx, good)
+        self.assertEqual(problems_, [f"confirmations: provisional acceptance {r['id']} was neither confirmed nor flagged"])
+        good["confirmations"] = [{"ref": r["id"], "level": "flagged", "rationale": "x" * 50}]
         self.assertEqual(enrich.validate_decisions(ctx, good), [])
+        worse = copy.deepcopy(good)
+        worse["confirmations"] = [{"ref": r["id"], "level": "fine", "rationale": "short"}, {"ref": "ENR-other", "level": "confirmed", "rationale": "x" * 50}]
+        joined_ = " ".join(enrich.validate_decisions(ctx, worse))
+        self.assertIn("level must be one of", joined_)
+        self.assertIn("rationale too short", joined_)
+        self.assertIn("not a provisional acceptance", joined_)
         bad = copy.deepcopy(good)
         bad["reviewer"]["independent"] = True
         bad["batch"]["case_ids"].append("CASE-2")

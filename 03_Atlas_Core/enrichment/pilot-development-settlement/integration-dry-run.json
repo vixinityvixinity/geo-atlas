@@ -34,6 +34,12 @@
     "severity": "blocking"
    },
    {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
     "check": "edge endpoints exist in the projection",
     "detail": "ok",
     "pass": true,
@@ -126,7 +132,7 @@
    {
     "from": "TGP-bdff6599e5",
     "id": "ENR-5a3e9f0146",
-    "status": "blocked_on_schema",
+    "status": "accepted_provisional",
     "strength": null,
     "to": "TGP-24dc953f58",
     "type": "explains"
@@ -142,7 +148,7 @@
    {
     "from": "TGP-e1a16ae57e",
     "id": "ENR-6ba457e375",
-    "status": "blocked_on_schema",
+    "status": "accepted_provisional",
     "strength": null,
     "to": "TGP-80c7f9f4e4",
     "type": "explains"
@@ -222,7 +228,7 @@
    {
     "from": "TGP-94d977ed7e",
     "id": "ENR-fa43663985",
-    "status": "blocked_on_schema",
+    "status": "accepted_provisional",
     "strength": null,
     "to": "G000073",
     "type": "builds_on"
@@ -375,16 +381,13 @@
   "include_blocked": true,
   "ingestion_needs": {
    "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
-   "independent_review": 21,
+   "independent_review": 24,
    "new_categories": [
     "cat-settlement"
    ],
    "permanent_concept_ids": 57,
    "relationship_strengths": 39,
-   "schema_types_blocked": [
-    "builds_on",
-    "explains"
-   ]
+   "schema_types_blocked": []
   },
   "nodes": [
    {
@@ -1246,6 +1249,12 @@
     "severity": "blocking"
    },
    {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
     "check": "edge endpoints exist in the projection",
     "detail": "ok",
     "pass": true,
@@ -1328,12 +1337,28 @@
     "type": "associated_with"
    },
    {
+    "from": "TGP-bdff6599e5",
+    "id": "ENR-5a3e9f0146",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-24dc953f58",
+    "type": "explains"
+   },
+   {
     "from": "TGP-cd2d1c3d59",
     "id": "ENR-6866fdfe20",
     "status": "accepted_provisional",
     "strength": null,
     "to": "TGP-bdff6599e5",
     "type": "part_of"
+   },
+   {
+    "from": "TGP-e1a16ae57e",
+    "id": "ENR-6ba457e375",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "TGP-80c7f9f4e4",
+    "type": "explains"
    },
    {
     "from": "TGP-7594964b0f",
@@ -1406,6 +1431,14 @@
     "strength": null,
     "to": "TGP-7cd7b54e30",
     "type": "contrasts_with"
+   },
+   {
+    "from": "TGP-94d977ed7e",
+    "id": "ENR-fa43663985",
+    "status": "accepted_provisional",
+    "strength": null,
+    "to": "G000073",
+    "type": "builds_on"
    },
    {
     "from": "TGP-475c73c8fd",
@@ -1555,16 +1588,13 @@
   "include_blocked": false,
   "ingestion_needs": {
    "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
-   "independent_review": 21,
+   "independent_review": 24,
    "new_categories": [
     "cat-settlement"
    ],
    "permanent_concept_ids": 56,
-   "relationship_strengths": 35,
-   "schema_types_blocked": [
-    "builds_on",
-    "explains"
-   ]
+   "relationship_strengths": 38,
+   "schema_types_blocked": []
   },
   "nodes": [
    {
@@ -1851,6 +1881,18 @@
      "th": "ปัจจัยดึง"
     },
     "type": "variable"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-80c7f9f4e4",
+    "kind": "context",
+    "label": {
+     "en": "Imperialism",
+     "th": "ลัทธิจักรวรรดินิยม"
+    },
+    "type": "concept"
    },
    {
     "branch": "cluster-human",
@@ -2310,18 +2352,20 @@
   ],
   "renderer": {
    "cross_branch_edges": 0,
-   "cross_cluster_edges": 3,
-   "edges": 35,
+   "cross_cluster_edges": 4,
+   "edges": 38,
    "edges_by_type": {
     "associated_with": 7,
+    "builds_on": 1,
     "contrasts_with": 3,
     "contributes_to": 11,
     "depends_on": 1,
     "exemplifies": 2,
+    "explains": 2,
     "includes": 5,
     "part_of": 6
    },
-   "edges_without_strength": 35,
+   "edges_without_strength": 38,
    "labels_over_32_chars": [
     "TGP-95753ffb02",
     "TGP-ac5d9baada"
@@ -2340,18 +2384,17 @@
     "TGP-c0f28a2ba5",
     "TGP-c1f4381e84",
     "TGP-c25073f7ee",
-    "TGP-e1a16ae57e",
     "TGP-e6e13d7ba2",
     "TGP-f17e69c90c"
    ],
-   "new_nodes": 62,
+   "new_nodes": 63,
    "new_nodes_by_branch": {
-    "cluster-human": 62
+    "cluster-human": 63
    },
    "new_nodes_by_kind": {
     "category_anchor": 1,
     "class": 3,
-    "context": 6,
+    "context": 7,
     "staged": 52
    },
    "notes": [
@@ -2360,8 +2403,8 @@
     "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
     "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
    ],
-   "projected_node_count": 134,
-   "staged_nodes_with_navigation_only": 15,
+   "projected_node_count": 135,
+   "staged_nodes_with_navigation_only": 14,
    "within_benchmarked_range": true
   },
   "schema": 3,

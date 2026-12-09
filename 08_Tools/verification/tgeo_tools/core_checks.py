@@ -154,6 +154,50 @@ def check_duplicates(manifest, data):
 
 
 # ----------------------------------------------------------------- references
+def _check_relationship_semantics(r, vocab, data):
+    """Types that declare relationship_semantics are checked beyond their name: the endpoint
+    node types must sit in the declared domain and range, evidence may be required and a type
+    may be declared acyclic. Types without semantics (the original vocabulary) are unchanged."""
+    semantics = vocab.get("relationship_semantics") or {}
+    types = set(vocab.get("relationship_types", {}))
+    node_types = set(vocab.get("node_types", []))
+    for name, spec in sorted(semantics.items()):
+        if name not in types:
+            r.error("references", "semantics-for-unknown-type", f"semantics declared for {name!r}, which is not a relationship type", name)
+        if len(spec.get("definition") or "") < 30:
+            r.error("references", "semantics-definition", "definition of at least 30 characters required", name)
+        for side in ("domain", "range"):
+            bad = [t for t in spec.get(side, []) if t not in node_types]
+            if not spec.get(side) or bad:
+                r.error("references", "semantics-node-type", f"{side} must list vocabulary node types {bad}", name)
+        if not spec.get("label_th") or not spec.get("inverse_label"):
+            r.error("references", "semantics-labels", "label_th and inverse_label are required for rendering", name)
+    ctype = {c.get("id"): c.get("type") for c in data.get("concepts", [])}
+    lineage = defaultdict(list)
+    for rel in data.get("relationships", []):
+        spec = semantics.get(rel.get("type"))
+        if not spec:
+            continue
+        rid, a, b = rel.get("id"), ctype.get(rel.get("from")), ctype.get(rel.get("to"))
+        ok = a in spec["domain"] and b in spec["range"]
+        if spec.get("symmetric"):
+            ok = ok or (b in spec["domain"] and a in spec["range"])
+        if not ok:
+            r.error("references", "relationship-domain-range",
+                    f"{rel.get('type')} runs from {a!r} to {b!r}, outside domain {spec['domain']} and range {spec['range']}", rid)
+        if spec.get("requires_evidence") and not rel.get("evidence"):
+            r.error("references", "relationship-evidence-required", f"{rel.get('type')} needs at least one evidence record", rid)
+        if spec.get("acyclic"):
+            lineage[rel.get("type")].append((rel.get("from"), rel.get("to")))
+    for name, pairs in sorted(lineage.items()):
+        graph = defaultdict(list)
+        for a, b in pairs:
+            graph[a].append(b)
+        cyc = find_cycle(graph)
+        if cyc:
+            r.error("references", "relationship-cycle", f"{name} cycle: {' -> '.join(cyc)}", name)
+
+
 def check_references(manifest, data):
     r = Report()
     concepts = _ids(data, "concepts")
@@ -211,6 +255,8 @@ def check_references(manifest, data):
         need(rel.get("origin") in origins, "unknown-origin", f"origin {rel.get('origin')!r} not in vocabulary", rid)
         need(rel.get("visibility") != "verified" or rel.get("scientific_status") == "verified",
              "unverified-edge-shown", "visibility is verified but scientific_status is not", rid)
+
+    _check_relationship_semantics(r, vocab, data)
 
     for cl in data.get("claims", []):
         need(cl.get("subject") in concepts, "dangling-claim", f"subject {cl.get('subject')} does not exist", cl.get("id"))

@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 from helpers import fixture
 
@@ -264,6 +266,67 @@ class CurrentContractTests(unittest.TestCase):
             (data_dir.parent / "geolab").mkdir()
             (data_dir.parent / "geolab" / "lab.html").write_text("x", encoding="utf-8")
             self.assertNotIn("asset-file-missing", core_checks.run_core_checks(m, d, base=data_dir).codes(ERROR))
+
+
+class RelationshipSemanticsTests(unittest.TestCase):
+    """Types that declare relationship_semantics are checked for domain, range, evidence and cycles."""
+
+    @staticmethod
+    def adopted():
+        m, d = fixture()
+        d["vocabulary"]["node_types"] = d["vocabulary"]["node_types"] + ["theory"]
+        d["vocabulary"]["relationship_types"]["builds_on"] = "later theory to the earlier one it develops from"
+        d["vocabulary"]["relationship_semantics"] = {"builds_on": {
+            "definition": "A later theory develops from an earlier one (intellectual lineage), not a prerequisite.",
+            "symmetric": False, "domain": ["theory"], "range": ["theory"], "label_th": "พัฒนาต่อยอดจาก",
+            "inverse_label": "basis for", "requires_evidence": True, "acyclic": True}}
+        for cid in ("G000002", "G000004"):
+            next(c for c in d["concepts"] if c["id"] == cid)["type"] = "theory"
+        d["relationships"].append({**d["relationships"][0], "id": "R000090", "type": "builds_on", "from": "G000002", "to": "G000004"})
+        return m, d
+
+    def test_a_declared_type_is_clean_when_it_meets_its_rules(self):
+        m, d = self.adopted()
+        self.assertEqual(codes(m, d), [])
+
+    def test_endpoint_types_must_sit_in_domain_and_range(self):
+        m, d = self.adopted()
+        next(c for c in d["concepts"] if c["id"] == "G000004")["type"] = "process"
+        self.assertIn("relationship-domain-range", codes(m, d))
+
+    def test_evidence_is_required(self):
+        m, d = self.adopted()
+        d["relationships"][-1]["evidence"] = []
+        self.assertIn("relationship-evidence-required", codes(m, d))
+
+    def test_lineage_must_be_acyclic(self):
+        m, d = self.adopted()
+        d["relationships"].append({**d["relationships"][-1], "id": "R000091", "from": "G000004", "to": "G000002"})
+        self.assertIn("relationship-cycle", codes(m, d))
+
+    def test_bad_declaration_is_reported(self):
+        m, d = self.adopted()
+        d["vocabulary"]["relationship_semantics"]["builds_on"]["domain"] = ["planet"]
+        d["vocabulary"]["relationship_semantics"]["ghost"] = {**d["vocabulary"]["relationship_semantics"]["builds_on"], "domain": ["theory"]}
+        found = codes(m, d)
+        self.assertIn("semantics-node-type", found)
+        self.assertIn("semantics-for-unknown-type", found)
+
+    def test_types_without_semantics_are_unchanged(self):
+        m, d = fixture()
+        d["relationships"][0]["evidence"] = []
+        self.assertNotIn("relationship-evidence-required", codes(m, d))
+        self.assertNotIn("relationship-domain-range", codes(m, d))
+
+    def test_core_vocabulary_declares_the_adopted_types(self):
+        root = Path(__file__).resolve().parents[3] / "03_Atlas_Core" / "data" / "vocabulary.json"
+        vocab = json.loads(root.read_text(encoding="utf-8"))
+        for name in ("explains", "builds_on", "counteracts"):
+            self.assertIn(name, vocab["relationship_types"])
+            spec = vocab["relationship_semantics"][name]
+            self.assertFalse(spec["symmetric"])
+            self.assertTrue(set(spec["domain"] + spec["range"]) <= set(vocab["node_types"]))
+        self.assertTrue(vocab["relationship_semantics"]["builds_on"]["acyclic"])
 
 
 if __name__ == "__main__":

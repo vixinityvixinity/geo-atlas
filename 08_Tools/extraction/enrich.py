@@ -46,6 +46,7 @@ TIERS = {
 }
 REVIEW_STATUS = {"pending", "blocked_on_editorial", "blocked_on_schema", "held", "accepted_provisional", "accepted", "rejected"}
 LIVE = {"pending", "accepted_provisional", "accepted"}  # counted in "after" metrics
+CONFIRMATION = {"confirmed", "flagged"}  # flagged = left for the independent (ChatGPT) review
 BLOCKED = {"blocked_on_editorial", "blocked_on_schema"}  # counted only in "if blocked items clear"
 CLOSED = {"held", "rejected"}  # neither
 SOURCE_CLASS = {"encyclopedia", "open_textbook", "textbook_cited", "academic", "agency"}
@@ -251,7 +252,11 @@ class Ctx:
         self.items = {i["id"]: dict(i, ref=self.merged.get(i["ref"], i["ref"])) for i in data["items"]}
         self.classes = {c["id"]: c for c in cand.get("classes", [])}
         self.proposed_categories = {c["id"]: c for c in cand.get("categories", [])}
-        self.extension = (cand.get("schema_extension") or {}).get("types", {})
+        # Types the owner adopted live in the Core vocabulary with their semantics; only the rest stay proposals.
+        self.semantics = self.vocab.get("relationship_semantics", {})
+        record = (cand.get("schema_extension") or {}).get("types", {})
+        self.extension = {k: v for k, v in record.items() if k not in self.vocab["relationship_types"]}
+        self.adopted_types = sorted(k for k in record if k in self.semantics)
         self.not_staged = {n["ref"]: n for n in data["not_staged"]}
         self.scoped = sorted(r for r, c in self.concepts.items() if c["scopes"] and c["kind"] == "staged"
                              and r not in self.merged and r not in self.index_only)
@@ -485,8 +490,8 @@ def validate(ctx):
             problems.append(f"{w}: review_status invalid")
         if len(r.get("rationale") or "") < 40:
             problems.append(f"{w}: rationale too short")
-        if r["type"] in ctx.extension:
-            t = ctx.extension[r["type"]]
+        if r["type"] in ctx.extension or r["type"] in ctx.semantics:
+            t = ctx.extension.get(r["type"]) or ctx.semantics[r["type"]]
             for e, side in ((r["from"], "domain"), (r["to"], "range")):
                 if ctx.node_type(e) not in t[side]:
                     problems.append(f"{w}: {ctx.label(e)} is typed {ctx.node_type(e)}, outside the {side} of {r['type']}")
@@ -556,7 +561,7 @@ def validate_decisions(ctx, ledger):
     produced = set()
     for c in ctx.cand["classes"]:
         produced.add(c["id"])
-    produced |= {r["id"] for r in ctx.cand["relationships"]} | set(ctx.proposed_categories) | set(ctx.extension)
+    produced |= {r["id"] for r in ctx.cand["relationships"]} | set(ctx.proposed_categories) | set(ctx.extension) | set(ctx.adopted_types)
     produced |= {f"placement:{pl['ref']}" + (":secondary" if pl.get("secondary") else "") for pl in ctx.cand["placements"]}
     produced |= {f"index_only:{r}" for r in ctx.index_only} | {f"consolidation:{s}" for s in {v for v in ctx.merged.values()}}
     produced |= {f"type_audit:{a['ref']}" for a in ctx.cand["type_audit"]} | {f"unresolved:{u['id']}" for u in ctx.cand["unresolved"] if u.get("id")}
@@ -592,6 +597,23 @@ def validate_decisions(ctx, ledger):
     for a in ctx.cand["type_audit"]:
         if "decision" not in a:
             problems.append(f"decisions: type audit row {a['ref']} has no decision")
+    # Confirmation pass: every provisional acceptance is confirmed or flagged for independent review, with a reason.
+    needs = {r["id"] for r in ctx.cand["relationships"] if r["review_status"] == "accepted_provisional"} | \
+            {c["id"] for c in ctx.classes.values() if c["review_status"] == "accepted_provisional"}
+    confirmed = {}
+    for c in ledger.get("confirmations", []):
+        w = f"confirmation {c.get('ref')}"
+        if c.get("ref") in confirmed:
+            problems.append(f"{w}: listed twice")
+        confirmed[c.get("ref")] = c
+        if c.get("ref") not in needs:
+            problems.append(f"{w}: not a provisional acceptance")
+        if c.get("level") not in CONFIRMATION:
+            problems.append(f"{w}: level must be one of {sorted(CONFIRMATION)}")
+        if len(c.get("rationale") or "") < 40:
+            problems.append(f"{w}: rationale too short")
+    for ref in sorted(needs - set(confirmed)):
+        problems.append(f"confirmations: provisional acceptance {ref} was neither confirmed nor flagged")
     return problems
 
 
@@ -818,6 +840,16 @@ def report_md(ctx, m, problems, warnings, ledger=None):
             lines.append(f"| {d['case']} | {d['decision']} | {d['verification']} | {d['rationale']} | {', '.join('`' + r + '`' for r in d['results'])} |")
         counts = {k: sum(1 for d in ledger["decisions"] if d["decision"] == k) for k in sorted(DECISIONS)}
         lines += ["", "Decisions: " + ", ".join(f"{v} {k}" for k, v in counts.items()) + f" ({len(ledger['decisions'])} cases)."]
+    if ledger and ledger.get("confirmations"):
+        cf = ledger["confirmations"]
+        lines += ["", "## Confirmation pass over provisional acceptances", "",
+                  f"{sum(1 for c in cf if c['level'] == 'confirmed')} confirmed by the acting lead (still provisional: the reviewer is not independent) and "
+                  f"{sum(1 for c in cf if c['level'] == 'flagged')} flagged for the independent ChatGPT review.", "",
+                  "| Item | Level | Why |", "|---|---|---|"]
+        by_id = {r["id"]: f"{L(r['from'])} {r['type']} {L(r['to'])}" for r in ctx.cand["relationships"]}
+        by_id.update({k: f"class {v['label']['en']}" for k, v in ctx.classes.items()})
+        for c in sorted(cf, key=lambda c: (c["level"], c["ref"])):
+            lines.append(f"| {by_id.get(c['ref'], c['ref'])} `{c['ref']}` | {c['level']} | {c['rationale']} |")
     if ov:
         lines += ["", "## Editorial overlay", "", "Applied on top of `scope-input.json` without changing the editorial files; ingestion must carry the same decisions.", ""]
         for c in ov.get("consolidations", []):
@@ -838,6 +870,14 @@ def report_md(ctx, m, problems, warnings, ledger=None):
                   "| Type | Definition | Domain | Range | Symmetric | Inverse label | Thai |", "|---|---|---|---|---|---|---|"]
         for name, t in sorted(ctx.extension.items()):
             lines.append(f"| `{name}` | {t['definition']} | {', '.join(t['domain'])} | {', '.join(t['range'])} | {t['symmetric']} | {t['inverse_label']} | {t['label_th']} |")
+    if ctx.adopted_types:
+        lines += ["", "## Adopted relationship types", "",
+                  "Declared in `03_Atlas_Core/data/vocabulary.json` (`relationship_semantics`) with domain, range, direction and evidence rules, "
+                  "and enforced by the Core checks. The enrichment validator applies the same domain and range.", "",
+                  "| Type | Domain | Range | Inverse label | Acyclic |", "|---|---|---|---|---|"]
+        for name in ctx.adopted_types:
+            t = ctx.semantics[name]
+            lines.append(f"| `{name}` | {', '.join(t['domain'])} | {', '.join(t['range'])} | {t['inverse_label']} | {t.get('acyclic', False)} |")
     if ctx.proposed_categories:
         lines += ["", "## Proposed navigation categories", ""]
         for c in ctx.proposed_categories.values():
@@ -1042,6 +1082,10 @@ def integration_dry_run(ctx, website_dir, include_blocked=False):
     check("Thai labels on Core concepts the projection touches (pre-existing Core gap)", not used, used or "ok", "finding")
     bad_types = sorted({e["type"] for e in edges if e["type"] not in vt})
     check("edge types in Core vocabulary", not bad_types, bad_types or "ok")
+    spec_of = lambda t: ctx.semantics.get(t) or ctx.extension.get(t)
+    outside = sorted(e["id"] for e in edges if spec_of(e["type"]) and not (
+        ctx.node_type(e["from"]) in spec_of(e["type"])["domain"] and ctx.node_type(e["to"]) in spec_of(e["type"])["range"]))
+    check("edges obey the declared domain and range of their type", not outside, outside or "ok")
     dangling = [e["id"] for e in edges if not (e["from"] in nodes or e["from"] in ctx.core) or not (e["to"] in nodes or e["to"] in ctx.core)]
     check("edge endpoints exist in the projection", not dangling, dangling or "ok")
     nt = set(ctx.vocab["node_types"])
