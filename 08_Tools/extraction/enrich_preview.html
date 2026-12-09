@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TGeo Atlas — enrichment preview (local, not published)</title>
+<style>
+:root{--bg:#f6f5f2;--ink:#1d1d1f;--mute:#6e6e73;--line:#c9c7c1;--core:#2b2b2e;--staged:#2f6fb0;--prop:#b0731f;--pend:#b3402f;--panel:rgba(255,255,255,.82)}
+@media (prefers-color-scheme:dark){:root{--bg:#161618;--ink:#f2f2f4;--mute:#9a9aa1;--line:#48484d;--core:#e6e6ea;--staged:#6aa7e6;--prop:#e0a64f;--pend:#e57a67;--panel:rgba(36,36,40,.82)}}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.4 -apple-system,"SF Pro Text","Segoe UI",system-ui,"Noto Sans Thai",sans-serif;overscroll-behavior:none}
+svg{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}svg.drag{cursor:grabbing}
+.bar{position:fixed;top:max(10px,env(safe-area-inset-top));left:10px;right:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;pointer-events:none}
+.bar>*{pointer-events:auto;background:var(--panel);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-radius:12px;padding:6px 10px;border:1px solid var(--line)}
+.bar button,.bar select,.bar input{font:inherit;color:inherit;background:none;border:0;outline:0}
+.bar button{cursor:pointer;opacity:.5;padding:2px 6px;border-radius:8px}.bar button[aria-pressed=true]{opacity:1;background:rgba(127,127,127,.18)}
+.bar input{width:150px}.title{font-weight:600}
+.legend{position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));font-size:12px;color:var(--mute);background:var(--panel);backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:3px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sheet{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:min(360px,calc(100vw - 20px));max-height:55vh;overflow:auto;background:var(--panel);backdrop-filter:blur(22px) saturate(1.4);border:1px solid var(--line);border-radius:16px;padding:14px 16px;transform:translateY(calc(100% + 30px));transition:transform .38s cubic-bezier(.2,.9,.2,1)}
+.sheet.open{transform:none}.sheet h2{margin:0 0 2px;font-size:17px}.sheet .th{color:var(--mute);margin-bottom:8px}.sheet dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13px}.sheet dt{color:var(--mute)}.sheet dd{margin:0}.sheet ul{margin:6px 0 0;padding-left:18px;font-size:13px}
+@media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+text{font-size:11px;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.node{cursor:pointer}.dim{opacity:.12}
+</style>
+</head>
+<body>
+<svg id="stage" role="img" aria-label="Concept graph preview"><defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="var(--mute)"/></marker></defs><g id="world"><g id="edges"></g><g id="nodes"></g><g id="labels"></g></g></svg>
+<div class="bar">
+  <span class="title">Enrichment preview</span>
+  <span id="scopes"></span>
+  <span><button data-layer="taxonomy" aria-pressed="true">Taxonomy</button><button data-layer="relationship" aria-pressed="true">Approved</button><button data-layer="candidate" aria-pressed="true">Candidates</button></span>
+  <span><button id="lang" aria-pressed="false">ไทย</button></span>
+  <span><input id="q" type="search" placeholder="Find concept" aria-label="Find concept"></span>
+</div>
+<div class="legend" id="legend"></div>
+<aside class="sheet" id="sheet" aria-live="polite"></aside>
+<script>
+"use strict";
+const DATA=/*DATA*/null;
+const $=s=>document.querySelector(s),NS="http://www.w3.org/2000/svg";
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const KIND={core:["Core concept","--core"],staged:["Staged (approved items)","--staged"],"proposed-group":["Proposed grouping","--prop"],"proposed-category":["Proposed category","--prop"]};
+const state={scope:"all",layers:{taxonomy:true,relationship:true,candidate:true},th:false,sel:null,q:""};
+const nodes=DATA.nodes.map(n=>({...n,x:0,y:0,vx:0,vy:0,fixed:false}));
+const byId=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const edges=DATA.edges.map(e=>({...e,s:byId[e.from],t:byId[e.to]}));
+const deg={};edges.forEach(e=>{deg[e.from]=(deg[e.from]||0)+1;deg[e.to]=(deg[e.to]||0)+1});
+nodes.forEach(n=>{n.r=n.kind==="core"?9:n.kind==="staged"?4+Math.min(5,Math.sqrt(n.items||1)*1.6):n.kind==="proposed-category"?9:6;n.w=(deg[n.id]||0)+(n.kind==="core"?6:0)+(n.items||0)*.5});
+// initial placement: groups by category around a ring, deterministic
+const cats=[...new Set(nodes.map(n=>n.category||n.id))];
+nodes.forEach((n,i)=>{const k=cats.indexOf(n.category||n.id),a=k/cats.length*6.283,j=(i*2654435761%1000)/1000;n.x=Math.cos(a)*220+(j-.5)*90;n.y=Math.sin(a)*220+(((i*40503)%1000)/1000-.5)*90});
+const label=n=>(state.th&&n.label.th)||n.label.en||n.id;
+const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||0)&&p.appendChild(e);return e};
+const gE=$("#edges"),gN=$("#nodes"),gL=$("#labels");
+edges.forEach(e=>{e.el=mk("line",{},gE);const c=e.layer==="relationship";e.el.setAttribute("stroke",e.layer==="taxonomy"?css("--line"):css(e.layer==="candidate"?"--prop":"--mute"));e.el.setAttribute("stroke-width",e.layer==="taxonomy"?1:1.4);if(e.layer==="candidate")e.el.setAttribute("stroke-dasharray","4 3");if(e.layer!=="taxonomy"&&e.type!=="navigation"&&e.type!=="contrasts_with"&&e.type!=="associated_with"&&e.type!=="overlaps")e.el.setAttribute("marker-end","url(#arrow)");mk("title",{},e.el).textContent=e.type+(e.basis?" · "+e.basis:"")});
+nodes.forEach(n=>{const g=mk("g",{class:"node",tabindex:0,role:"button","aria-label":n.label.en},gN);n.el=g;
+ const col=css(KIND[n.kind][1]);const c=mk("circle",{r:n.r,fill:n.kind==="staged"?(n.pending?"none":col):n.kind==="core"?col:"var(--bg)",stroke:n.pending?css("--pend"):col,"stroke-width":n.kind==="staged"&&!n.pending?0:2},g);
+ if(n.kind.startsWith("proposed"))c.setAttribute("stroke-dasharray","3 2");if(n.context&&n.kind==="staged")c.setAttribute("opacity",.55);
+ n.lab=mk("text",{"text-anchor":"middle"},gL);
+ g.addEventListener("pointerdown",ev=>startDrag(ev,n));g.addEventListener("keydown",ev=>{if(ev.key==="Enter")select(n)})});
+// layout: velocity-based relaxation, interruptible by dragging
+let alpha=1,raf=0;
+function step(){const A=alpha;
+ for(let i=0;i<nodes.length;i++){const a=nodes[i];for(let j=i+1;j<nodes.length;j++){const b=nodes[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+.01;if(d2>90000)continue;const f=2200/d2*A,d=Math.sqrt(d2);dx/=d;dy/=d;a.vx-=dx*f;a.vy-=dy*f;b.vx+=dx*f;b.vy+=dy*f}}
+ for(const e of edges){if(!e.s||!e.t||!on(e))continue;const dx=e.t.x-e.s.x,dy=e.t.y-e.s.y,d=Math.hypot(dx,dy)||1,len=e.layer==="taxonomy"?70:90,f=(d-len)*.02*A;e.s.vx+=dx/d*f;e.s.vy+=dy/d*f;e.t.vx-=dx/d*f;e.t.vy-=dy/d*f}
+ for(const n of nodes){n.vx-=n.x*.004*A;n.vy-=n.y*.004*A;if(n.fixed){n.vx=n.vy=0;continue}n.vx*=.78;n.vy*=.78;n.x+=n.vx;n.y+=n.vy}
+ alpha*=.992;}
+function on(e){return state.layers[e.layer]&&vis(e.s)&&vis(e.t)}
+function vis(n){return state.scope==="all"||n.scopes.includes(state.scope)||n.kind==="core"&&edges.some(e=>(e.s===n||e.t===n)&&(e.s.scopes.includes(state.scope)||e.t.scopes.includes(state.scope)))}
+// camera with spring toward target
+const cam={x:0,y:0,k:1,tx:0,ty:0,tk:1};
+function fit(){const v=nodes.filter(vis);if(!v.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;v.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)});const W=innerWidth,H=innerHeight;cam.tk=Math.min(2.2,.85*Math.min(W/(x1-x0+120),H/(y1-y0+160)));cam.tx=-(x0+x1)/2*cam.tk;cam.ty=-(y0+y1)/2*cam.tk}
+function frame(){if(alpha>.02||dragging)step();
+ if(reduce){cam.x=cam.tx;cam.y=cam.ty;cam.k=cam.tk}else{const s=.16;cam.x+=(cam.tx-cam.x)*s;cam.y+=(cam.ty-cam.y)*s;cam.k+=(cam.tk-cam.k)*s}
+ $("#world").setAttribute("transform",`translate(${innerWidth/2+cam.x},${innerHeight/2+cam.y}) scale(${cam.k})`);
+ const q=state.q.toLowerCase(),sel=state.sel;
+ for(const e of edges){const o=on(e);e.el.style.display=o?"":"none";if(!o)continue;e.el.setAttribute("x1",e.s.x);e.el.setAttribute("y1",e.s.y);e.el.setAttribute("x2",e.t.x);e.el.setAttribute("y2",e.t.y);e.el.classList.toggle("dim",!!sel&&e.s!==sel&&e.t!==sel)}
+ const ranked=nodes.filter(vis).sort((a,b)=>b.w-a.w);const show=new Set(ranked.slice(0,Math.max(8,Math.round(14*cam.k*cam.k+8))).map(n=>n.id));
+ for(const n of nodes){const v=vis(n);n.el.style.display=n.lab.style.display=v?"":"none";if(!v)continue;n.el.setAttribute("transform",`translate(${n.x},${n.y})`);
+  const hit=q&&label(n).toLowerCase().includes(q);n.el.classList.toggle("dim",!!sel&&n!==sel&&!edges.some(e=>(e.s===n&&e.t===sel)||(e.t===n&&e.s===sel))||(!!q&&!hit));
+  const showLab=show.has(n.id)||n===sel||hit||(sel&&edges.some(e=>(e.s===n&&e.t===sel)||(e.t===n&&e.s===sel)));n.lab.style.display=showLab?"":"none";if(showLab){n.lab.textContent=label(n);n.lab.setAttribute("x",n.x);n.lab.setAttribute("y",n.y+n.r+11);n.lab.setAttribute("font-size",11/Math.max(.8,Math.min(1.4,cam.k)))}}
+ raf=requestAnimationFrame(frame)}
+// pointer: drag a node (keeps velocity feel via continued relaxation) or pan/pinch the world
+let dragging=null;const pts=new Map();let pan=null,pinch=0;
+function startDrag(ev,n){ev.stopPropagation();dragging=n;n.fixed=true;n.moved=false;n.el.setPointerCapture(ev.pointerId);const w=toWorld(ev);n.ox=n.x-w.x;n.oy=n.y-w.y;
+ const move=e=>{const p=toWorld(e);if(Math.abs(p.x+n.ox-n.x)+Math.abs(p.y+n.oy-n.y)>1)n.moved=true;n.x=p.x+n.ox;n.y=p.y+n.oy;alpha=Math.max(alpha,.3)};
+ const up=()=>{n.fixed=false;dragging=null;n.el.removeEventListener("pointermove",move);n.el.removeEventListener("pointerup",up);if(!n.moved)select(n)};
+ n.el.addEventListener("pointermove",move);n.el.addEventListener("pointerup",up)}
+function toWorld(e){return{x:(e.clientX-innerWidth/2-cam.x)/cam.k,y:(e.clientY-innerHeight/2-cam.y)/cam.k}}
+const svg=$("#stage");
+svg.addEventListener("pointerdown",e=>{pts.set(e.pointerId,e);svg.setPointerCapture(e.pointerId);svg.classList.add("drag");pan={x:e.clientX,y:e.clientY,cx:cam.tx,cy:cam.ty};if(e.target===svg||e.target.closest("#world")&&!e.target.closest(".node"))select(null)});
+svg.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||dragging)return;pts.set(e.pointerId,e);
+ if(pts.size===2){const [a,b]=[...pts.values()],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)zoomAt((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2,d/pinch);pinch=d}
+ else if(pan){cam.tx=pan.cx+e.clientX-pan.x;cam.ty=pan.cy+e.clientY-pan.y}});
+const end=e=>{pts.delete(e.pointerId);pinch=0;if(!pts.size){svg.classList.remove("drag");pan=null}else{const r=[...pts.values()][0];pan={x:r.clientX,y:r.clientY,cx:cam.tx,cy:cam.ty}}};
+svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+function zoomAt(px,py,f){const k=Math.max(.35,Math.min(5,cam.tk*f)),r=k/cam.tk,ox=px-innerWidth/2,oy=py-innerHeight/2;cam.tx=ox-(ox-cam.tx)*r;cam.ty=oy-(oy-cam.ty)*r;cam.tk=k}
+svg.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,Math.exp(-e.deltaY*(e.ctrlKey?.01:.0018)))},{passive:false});
+// UI
+function select(n){state.sel=n;const s=$("#sheet");if(!n){s.classList.remove("open");return}
+ const rel=edges.filter(e=>e.s===n||e.t===n).map(e=>`<li>${e.layer==="candidate"?"candidate · ":""}${e.type.replace(/_/g," ")} · ${e.s===n?"→ ":"← "}${esc(label(e.s===n?e.t:e.s))}</li>`).join("");
+ s.innerHTML=`<h2>${esc(n.label.en||n.id)}</h2><div class="th">${esc(n.label.th||"no Thai label yet")}</div><dl><dt>Status</dt><dd>${KIND[n.kind][0]}${n.pending?" · open ontology question":""}</dd><dt>Type</dt><dd>${esc(n.type||"")}</dd>${n.category?`<dt>Category</dt><dd>${esc(n.category)}</dd>`:""}${n.items?`<dt>Items</dt><dd>${n.items} approved · ${esc((n.pages||[]).join(", "))}</dd>`:""}<dt>Id</dt><dd>${esc(n.id)}</dd></dl>${rel?`<ul>${rel}</ul>`:""}`;s.classList.add("open")}
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sc=$("#scopes");[["all","All"],...Object.entries(DATA.scopes)].forEach(([k,v])=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",k==="all");b.onclick=()=>{state.scope=k;sc.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));alpha=.6;fit()};sc.appendChild(b)});
+document.querySelectorAll("[data-layer]").forEach(b=>b.onclick=()=>{const l=b.dataset.layer;state.layers[l]=!state.layers[l];b.setAttribute("aria-pressed",state.layers[l]);alpha=.4});
+$("#lang").onclick=e=>{state.th=!state.th;e.currentTarget.setAttribute("aria-pressed",state.th)};
+$("#q").oninput=e=>state.q=e.target.value;
+$("#legend").innerHTML=Object.values(KIND).map(([t,c])=>`<span><i style="background:var(${c})"></i>${t}</span>`).join("")+`<span><i style="border:2px solid var(--pend);background:none"></i>Open ontology question</span><span>Dashed lines are candidates, not Core.</span>`;
+if(reduce){for(let i=0;i<400;i++)step();alpha=0}else{for(let i=0;i<120;i++)step()}
+fit();cam.x=cam.tx;cam.y=cam.ty;cam.k=cam.tk;frame();
+</script>
+</body>
+</html>

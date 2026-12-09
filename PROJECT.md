@@ -13,5 +13,6 @@ The canonical production address is https://geography-concept-space.cladant8.cha
 - 01_Textbooks holds the original OCR source PDFs. A working copy also remains in the OCR pipeline's expected sources directory.
 - 02_OCR contains the batch, review, source scans and local runtime. Run commands in its OCR README from 02_OCR. Historical utility scripts are kept under 08_Tools.
 - 03_Atlas_Core is the working Core package. From that directory, run python -X utf8 -m unittest test_core to read the Thai-language JSON correctly on Windows. 05_Renderer is the standalone renderer package. Treat their copies embedded in 04_Website as integration inputs and review changes before updating the integrated site.
+- 00_Master/ONTOLOGY_ENRICHMENT.md specifies the post-editorial ontology enrichment stage (taxonomy, grouping and relationship proposals for ontology review, run before ingestion); its tool is 08_Tools/extraction/enrich.py and the Development and Settlement pilot is in 03_Atlas_Core/enrichment/pilot-development-settlement.
 - 06_GeoLab contains the standalone lab and source archive. 07_Visual_Assets holds recovered previews.
 - 00_Master/Skills/apple-design holds the upstream project-local design skill. 09_Archives holds previous exports and packages.

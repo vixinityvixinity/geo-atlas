@@ -59,6 +59,7 @@ The pilot verified the [TGEO-003 request and claim](https://github.com/vixinityv
 - Preserve stable IDs (`G`, `R`, `C`, `V` prefixes). The gate fails on broken references.
 - Accept a new warning only by running `tgeo.py baseline` and committing the updated `workspace-baseline.json` with the reason in the PR.
 - Update `MANIFEST.json` and `CHANGELOG.md` with substantive changes.
+- Ontology enrichment proposals (`ENR-` ids, `CASE-` questions) are batched into one GitHub issue for the ontology reviewer and never edit Core; see [ONTOLOGY_ENRICHMENT.md](ONTOLOGY_ENRICHMENT.md).
 - One canonical Core, one canonical website. Copies in `05_Renderer/data` and `04_Website/src/data` are tracked by `08_Tools/verification/tgeo_tools/copies.json`.
 
 ## Running the gate locally

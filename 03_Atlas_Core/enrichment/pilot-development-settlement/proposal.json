@@ -1,0 +1,850 @@
+{
+ "counts": {
+  "approved_relationships": 17,
+  "concepts_in_scope": {
+   "development": 12,
+   "settlement": 43
+  },
+  "findings": {
+   "error": 0,
+   "info": 3,
+   "warning": 0
+  },
+  "open_cases": 10,
+  "proposals": {
+   "categories": 1,
+   "concepts": 4,
+   "memberships": 4,
+   "placements": 55,
+   "relationships": 3
+  },
+  "staged_with_items": 55
+ },
+ "findings": [
+  {
+   "message": "settlement: 29 staged concepts have no approved relationship",
+   "refs": [
+    "TGP-09b0032532",
+    "TGP-11e76aa4b6",
+    "TGP-12406d5286",
+    "TGP-12da9fee93",
+    "TGP-24dc953f58",
+    "TGP-2a23105a99",
+    "TGP-2cf5ba9e0f",
+    "TGP-41a23849da",
+    "TGP-49d3143d85",
+    "TGP-7594964b0f",
+    "TGP-8191b11a49",
+    "TGP-826a611c95",
+    "TGP-8446a8577f",
+    "TGP-874d8819c3",
+    "TGP-89cb60ac84",
+    "TGP-a9b3931f65",
+    "TGP-ac5d9baada",
+    "TGP-bdff6599e5",
+    "TGP-c0f28a2ba5",
+    "TGP-c25073f7ee",
+    "TGP-c9977861d8",
+    "TGP-cd2d1c3d59",
+    "TGP-d5f1825279",
+    "TGP-e440f6c30a",
+    "TGP-e6e13d7ba2",
+    "TGP-ed4b9240da",
+    "TGP-f17e69c90c",
+    "TGP-f628998512",
+    "TGP-fba9551549"
+   ],
+   "rule": "isolated",
+   "severity": "info"
+  },
+  {
+   "message": "development: 5 staged concepts have no approved relationship",
+   "refs": [
+    "TGP-2e35f5dd1a",
+    "TGP-c1f4381e84",
+    "TGP-cebfb80f23",
+    "TGP-dd9d35bf66",
+    "TGP-e1a16ae57e"
+   ],
+   "rule": "isolated",
+   "severity": "info"
+  },
+  {
+   "message": "bid-rent curve theory ends in 'theory' but is typed model",
+   "refs": [
+    "TGP-94d977ed7e"
+   ],
+   "rule": "type-head-mismatch",
+   "severity": "info"
+  }
+ ],
+ "input_sha256": "4f64b95cf5ae5f144d0cb3d9880ea28fb578ba798855d8eabb8c470f9ae9df2d",
+ "policy": {
+  "authority": "proposal only; nothing here is Core data",
+  "ids": "ENR- ids are provisional; permanent concept IDs are allocated by the controller",
+  "ingestion": "only editorially approved items reach ingestion; this stage adds no source claims"
+ },
+ "proposals": {
+  "categories": [
+   {
+    "anchor_concept": {
+     "label": {
+      "en": "Settlement geography",
+      "th": "ภูมิศาสตร์การตั้งถิ่นฐาน"
+     },
+     "status": "needs_permanent_id"
+    },
+    "category": {
+     "child_categories": [
+      "cat-urban"
+     ],
+     "id": "cat-settlement",
+     "label": {
+      "en": "Settlement geography",
+      "th": "ภูมิศาสตร์การตั้งถิ่นฐาน"
+     },
+     "parents": [
+      "cat-human"
+     ],
+     "rationale": "Rural settlement patterns and urban settlement concepts share one subject domain that Core has no category for; rural patterns are currently filed under Human geography itself."
+    },
+    "confidence": "medium",
+    "id": "ENR-5719e195fc",
+    "keep_in_category": [
+     "TGP-09b0032532",
+     "TGP-0a9eb91b2a",
+     "TGP-11e76aa4b6",
+     "TGP-12406d5286",
+     "TGP-12da9fee93",
+     "TGP-2161b50558",
+     "TGP-24dc953f58",
+     "TGP-2a23105a99",
+     "TGP-2cf5ba9e0f",
+     "TGP-2d7dd57995",
+     "TGP-41a23849da",
+     "TGP-4744b9f73f",
+     "TGP-49d3143d85",
+     "TGP-4d2f508c0a",
+     "TGP-7594964b0f",
+     "TGP-7cd7b54e30",
+     "TGP-826a611c95",
+     "TGP-8446a8577f",
+     "TGP-874d8819c3",
+     "TGP-89cb60ac84",
+     "TGP-94d977ed7e",
+     "TGP-ac5d9baada",
+     "TGP-ba0a0d9ddd",
+     "TGP-bdff6599e5",
+     "TGP-c9977861d8",
+     "TGP-caf251119d",
+     "TGP-ccd835ee42",
+     "TGP-cd2d1c3d59",
+     "TGP-d064abb1f2",
+     "TGP-d5f1825279",
+     "TGP-e440f6c30a",
+     "TGP-e589622d61",
+     "TGP-ed4b9240da",
+     "TGP-f17e69c90c",
+     "TGP-f628998512",
+     "TGP-f942595ae0",
+     "TGP-fabb6ec2d2",
+     "TGP-fba9551549"
+    ],
+    "op": "add_category",
+    "recategorize": [
+     {
+      "from": "cat-human",
+      "ref": "TGP-8191b11a49",
+      "to": "cat-settlement"
+     },
+     {
+      "from": "cat-human",
+      "ref": "TGP-a9b3931f65",
+      "to": "cat-settlement"
+     },
+     {
+      "from": "cat-human",
+      "ref": "TGP-c0f28a2ba5",
+      "to": "cat-settlement"
+     },
+     {
+      "from": "cat-human",
+      "ref": "TGP-c25073f7ee",
+      "to": "cat-settlement"
+     },
+     {
+      "from": "cat-human",
+      "ref": "TGP-e6e13d7ba2",
+      "to": "cat-settlement"
+     }
+    ],
+    "rule": "scope-category",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review"
+   }
+  ],
+  "concepts": [
+   {
+    "confidence": "low",
+    "head": "theory",
+    "id": "ENR-336c69068b",
+    "kind": "group",
+    "member_labels": [
+     "Dependency theory",
+     "Theory of satisfaction of basic needs",
+     "Classical theory",
+     "Modernization theory",
+     "Theory of imperialism"
+    ],
+    "members": [
+     "TGP-641966a7c8",
+     "TGP-95753ffb02",
+     "TGP-c1f4381e84",
+     "TGP-cebfb80f23",
+     "TGP-e1a16ae57e"
+    ],
+    "navigation_parent": "G000044",
+    "question": "Development geography: 5 sibling concepts end in 'theory' (Dependency theory; Theory of satisfaction of basic needs; Classical theory; Modernization theory; Theory of imperialism). Is there a recognised umbrella concept, and what is its established name? Answer 'none' to leave them as siblings.",
+    "relationships": [
+     {
+      "from": "TGP-641966a7c8",
+      "to": "ENR-336c69068b",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-95753ffb02",
+      "to": "ENR-336c69068b",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-c1f4381e84",
+      "to": "ENR-336c69068b",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-cebfb80f23",
+      "to": "ENR-336c69068b",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-e1a16ae57e",
+      "to": "ENR-336c69068b",
+      "type": "is_type_of"
+     }
+    ],
+    "rule": "shared-head-noun",
+    "scope": "development",
+    "status": "proposed_pending_ontology_review",
+    "working_label": {
+     "en": "Theory (grouping)",
+     "th": null
+    }
+   },
+   {
+    "confidence": "low",
+    "head": "village",
+    "id": "ENR-df7b457490",
+    "kind": "group",
+    "member_labels": [
+     "round village",
+     "grid village",
+     "irregular cluster village",
+     "walled village"
+    ],
+    "members": [
+     "TGP-8191b11a49",
+     "TGP-c0f28a2ba5",
+     "TGP-c25073f7ee",
+     "TGP-e6e13d7ba2"
+    ],
+    "navigation_parent": "G000038",
+    "question": "Settlement geography: 4 sibling concepts end in 'village' (round village; grid village; irregular cluster village; walled village). Is there a recognised umbrella concept, and what is its established name? Answer 'none' to leave them as siblings.",
+    "relationships": [
+     {
+      "from": "TGP-8191b11a49",
+      "to": "ENR-df7b457490",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-c0f28a2ba5",
+      "to": "ENR-df7b457490",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-c25073f7ee",
+      "to": "ENR-df7b457490",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-e6e13d7ba2",
+      "to": "ENR-df7b457490",
+      "type": "is_type_of"
+     }
+    ],
+    "rule": "shared-head-noun",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review",
+    "working_label": {
+     "en": "Village (grouping)",
+     "th": null
+    }
+   },
+   {
+    "confidence": "low",
+    "head": "model",
+    "id": "ENR-ccfdb56997",
+    "kind": "group",
+    "member_labels": [
+     "hierarchical settlement model",
+     "core and frame model"
+    ],
+    "members": [
+     "TGP-49d3143d85",
+     "TGP-f942595ae0"
+    ],
+    "navigation_parent": "G000042",
+    "question": "Settlement geography: 2 sibling concepts end in 'model' (hierarchical settlement model; core and frame model). Is there a recognised umbrella concept, and what is its established name? Answer 'none' to leave them as siblings.",
+    "relationships": [
+     {
+      "from": "TGP-49d3143d85",
+      "to": "ENR-ccfdb56997",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-f942595ae0",
+      "to": "ENR-ccfdb56997",
+      "type": "is_type_of"
+     }
+    ],
+    "rule": "shared-head-noun",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review",
+    "working_label": {
+     "en": "Model (grouping)",
+     "th": null
+    }
+   },
+   {
+    "confidence": "low",
+    "head": "theory",
+    "id": "ENR-c229548cde",
+    "kind": "group",
+    "member_labels": [
+     "bid-rent curve theory",
+     "Central place theory"
+    ],
+    "members": [
+     "TGP-94d977ed7e",
+     "TGP-bdff6599e5"
+    ],
+    "navigation_parent": "G000042",
+    "question": "Settlement geography: 2 sibling concepts end in 'theory' (bid-rent curve theory; Central place theory). Is there a recognised umbrella concept, and what is its established name? Answer 'none' to leave them as siblings.",
+    "relationships": [
+     {
+      "from": "TGP-94d977ed7e",
+      "to": "ENR-c229548cde",
+      "type": "is_type_of"
+     },
+     {
+      "from": "TGP-bdff6599e5",
+      "to": "ENR-c229548cde",
+      "type": "is_type_of"
+     }
+    ],
+    "rule": "shared-head-noun",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review",
+    "working_label": {
+     "en": "Theory (grouping)",
+     "th": null
+    }
+   }
+  ],
+  "memberships": [
+   {
+    "basis": "relationship HUM-03-p0040-xr01 (contributes_to) to pull factor",
+    "category": "cat-population",
+    "concept": "TGP-2161b50558",
+    "confidence": "low",
+    "id": "ENR-82a4d1dfee",
+    "role": "secondary",
+    "rule": "cross-category-relationship",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "basis": "relationship HUM-03-p0039-xr01 (contributes_to) to push factor",
+    "category": "cat-population",
+    "concept": "TGP-2d7dd57995",
+    "confidence": "low",
+    "id": "ENR-92b7a81ce4",
+    "role": "secondary",
+    "rule": "cross-category-relationship",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "basis": "relationship HUM-03-p0013-xr01 (contributes_to) to Industrial Revolution",
+    "category": "cat-economic",
+    "concept": "TGP-7cd7b54e30",
+    "confidence": "low",
+    "id": "ENR-dd67dcf69e",
+    "role": "secondary",
+    "rule": "cross-category-relationship",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "basis": "relationship HUM-03-p0034-xr01 (contributes_to) to Industrial Revolution",
+    "category": "cat-economic",
+    "concept": "TGP-caf251119d",
+    "confidence": "low",
+    "id": "ENR-e7ae03c2e4",
+    "role": "secondary",
+    "rule": "cross-category-relationship",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review"
+   }
+  ],
+  "placements": [
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-2e35f5dd1a",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-475c73c8fd",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-641966a7c8",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-727d475c77",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-95753ffb02",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-b31415d495",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-c1f4381e84",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-cebfb80f23",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-d592d1ea93",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-dd9d35bf66",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-e1a16ae57e",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-development",
+    "navigation_parent": "G000044",
+    "ref": "TGP-f5d1d76f94",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-09b0032532",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-0a9eb91b2a",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-11e76aa4b6",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-12406d5286",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-12da9fee93",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-2161b50558",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-24dc953f58",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-2a23105a99",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-2cf5ba9e0f",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-2d7dd57995",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-41a23849da",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-4744b9f73f",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-49d3143d85",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-4d2f508c0a",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-7594964b0f",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-7cd7b54e30",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-settlement",
+    "category_before": "cat-human",
+    "navigation_parent": null,
+    "pending_parent": "ENR-5719e195fc",
+    "ref": "TGP-8191b11a49",
+    "rule": "proposed-category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-826a611c95",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-8446a8577f",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-874d8819c3",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-89cb60ac84",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-94d977ed7e",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-settlement",
+    "category_before": "cat-human",
+    "navigation_parent": null,
+    "pending_parent": "ENR-5719e195fc",
+    "ref": "TGP-a9b3931f65",
+    "rule": "proposed-category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-ac5d9baada",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-ba0a0d9ddd",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-bdff6599e5",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-settlement",
+    "category_before": "cat-human",
+    "navigation_parent": null,
+    "pending_parent": "ENR-5719e195fc",
+    "ref": "TGP-c0f28a2ba5",
+    "rule": "proposed-category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-settlement",
+    "category_before": "cat-human",
+    "navigation_parent": null,
+    "pending_parent": "ENR-5719e195fc",
+    "ref": "TGP-c25073f7ee",
+    "rule": "proposed-category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-c9977861d8",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-caf251119d",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-ccd835ee42",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-cd2d1c3d59",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-d064abb1f2",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-d5f1825279",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-e440f6c30a",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-e589622d61",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-settlement",
+    "category_before": "cat-human",
+    "navigation_parent": null,
+    "pending_parent": "ENR-5719e195fc",
+    "ref": "TGP-e6e13d7ba2",
+    "rule": "proposed-category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-ed4b9240da",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-f17e69c90c",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-f628998512",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-f942595ae0",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-fabb6ec2d2",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   },
+   {
+    "category": "cat-urban",
+    "navigation_parent": "G000042",
+    "ref": "TGP-fba9551549",
+    "rule": "category-anchor",
+    "status": "proposed_pending_ontology_review"
+   }
+  ],
+  "relationships": [
+   {
+    "already_in_review": false,
+    "basis": "label-pattern",
+    "confidence": "low",
+    "from": "TGP-12da9fee93",
+    "id": "ENR-e03b549928",
+    "note": "'Urbanization in LEDC' is a variant of the concept 'Urbanization'; the reviewer chooses the specific type (is_type_of, part_of, contrasts_with) or rejects the link.",
+    "rule": "head-concept-link",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review",
+    "to": "TGP-7cd7b54e30",
+    "type": "associated_with"
+   },
+   {
+    "already_in_review": false,
+    "basis": "label-pattern",
+    "confidence": "low",
+    "from": "TGP-89cb60ac84",
+    "id": "ENR-f043d61e33",
+    "note": "'Re-urbanization' is a variant of the concept 'Urbanization'; the reviewer chooses the specific type (is_type_of, part_of, contrasts_with) or rejects the link.",
+    "rule": "head-concept-link",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review",
+    "to": "TGP-7cd7b54e30",
+    "type": "associated_with"
+   },
+   {
+    "already_in_review": true,
+    "basis": "label-pattern",
+    "confidence": "low",
+    "from": "TGP-09b0032532",
+    "id": "ENR-aba2994937",
+    "note": "Labels differ only in the MEDC/LEDC token; the editorial case already asks whether this is one concept.",
+    "rule": "variant-pair",
+    "scope": "settlement",
+    "status": "proposed_pending_ontology_review",
+    "to": "TGP-d5f1825279",
+    "type": "contrasts_with"
+   }
+  ]
+ },
+ "schema": 1,
+ "stage": "post-editorial-ontology-enrichment"
+}
