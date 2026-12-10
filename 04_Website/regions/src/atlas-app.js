@@ -140,6 +140,22 @@ const categories = new Map((original.categories || []).map(c => [c.id, c]));
 const categoryPath = id => { const out = []; let c = categories.get(id), k = 0; while (c && k++ < 6) { out.unshift(c.label); c = categories.get((c.parents || [])[0]); } return out.join(' › '); };
 const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { const v = stack.pop(); out.push(v); for (const c of kids[v]) stack.push(c); } return out; };
 
+// Contested classifications: a concept record may carry classification_note (see 03_Atlas_Core/README.md).
+const noteOf = n => n && n.concept && n.concept.classification_note;
+const alsoUnder = i => model.nodes.filter(n => n.parent !== i && noteOf(n) && noteOf(n).views.some(v => v.parent === model.nodes[i].id)).map(n => n.i);
+const inLang = t => (t && (t[lang] || t.en)) || '';
+function sourceLink(source, parent) { const a = element('a', source.title, parent); a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+function footnote(note, heading) {
+  element('sup', '†', heading);
+  const foot = element('aside', '', panelContent, 'footnote'); foot.setAttribute('role', 'note'); foot.lang = lang;
+  element('p', '† ' + inLang(note.summary), foot);
+  for (const v of note.views) {
+    const p = element('p', '', foot); p.append(inLang(v.position) + ' ');
+    if (v.source && /^https:\/\//.test(v.source.url)) sourceLink(v.source, p); else p.append(lang === 'th' ? '(ยังไม่ได้ค้นแหล่งอ้างอิง)' : '(no source retrieved)');
+  }
+  if (note.discussion && /^https:\/\//.test(note.discussion.url)) { const p = element('p', lang === 'th' ? 'อ่านเพิ่มเติม: ' : 'Discussion: ', foot); sourceLink(note.discussion, p); }
+}
+
 // ---------------------------------------------------------------- browse
 function setPanel(title) { panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; }
 function renderBrowse(open = false, headingFocus = false) {
@@ -154,10 +170,10 @@ function renderBrowse(open = false, headingFocus = false) {
     button('Up one level', () => { focusOn(f.parent); panelContent.querySelector('h2').focus(); }, actions);
   } else { element('p', 'Related ideas sit close together. Zoom for detail, tap a concept to read it.', panelContent, 'sub'); element('p', $('count').textContent, panelContent, 'sub'); }
   const list = element('div', '', panelContent, 'cluster-list');
-  const entries = f ? kids[focus] : model.nodes.filter(n => n.parent < 0).map(n => n.i);
+  const entries = f ? kids[focus].concat(alsoUnder(focus)) : model.nodes.filter(n => n.parent < 0).map(n => n.i);
   pageList(list, entries, i => {
-    const n = model.nodes[i], leaf = !kids[i].length;
-    listButton(list, en(n), leaf ? (other(n) || n.type) : (n.sub - 1) + ' ' + (n.sub === 2 ? 'concept' : 'concepts'),
+    const n = model.nodes[i], leaf = !kids[i].length, also = !!f && n.parent !== focus;
+    listButton(list, en(n), also ? 'Also classed here †' : leaf ? (other(n) || n.type) : (n.sub - 1) + ' ' + (n.sub === 2 ? 'concept' : 'concepts'),
       () => leaf ? locate(i) : focusOn(i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '', next: !leaf });
   });
   if (!f) renderSettings();
@@ -260,6 +276,8 @@ function detail(i) {
     if (c.enrichment) element('p', 'Provisional: this concept comes from the ontology enrichment (' + (c.enrichment.kind || 'node') + ', run ' + (c.enrichment.run || '') + '). It was accepted by a fresh Claude secondary review (not independent ChatGPT confirmation). Nothing here is in Atlas Core.', ov, 'eyebrow');
   } else if (n.status === 'record') element('p', 'An approved extracted record (' + n.type + ') shown as its own node only in this reference view. In the atlas it is attached knowledge on its concept.', ov, 'definition');
   else element('p', 'Generated for performance testing. Not Atlas data.', ov, 'definition');
+  const note = noteOf(n);
+  if (note) footnote(note, h);
   const recs = knowledgeBy.get(n.id) || [];
   if (recs.length) {
     const sec = inspectorSection('Textbook records · ' + recs.length);
@@ -283,6 +301,8 @@ function detail(i) {
   const hier = [];
   if (n.parent >= 0) hier.push({ i: n.parent, role: 'Parent topic' });
   for (const k of kids[i]) hier.push({ i: k, role: 'Subtopic' });
+  for (const k of alsoUnder(i)) hier.push({ i: k, role: 'Also classed here †' });
+  if (note) for (const v of note.views) { const p = model.index.get(v.parent); if (p !== undefined && p !== n.parent) hier.push({ i: p, role: 'Also classed under †' }); }
   if (hier.length) { const list = element('div', '', inspectorSection('Parent and subtopics · ' + hier.length), 'concept-list'); pageList(list, hier, e => listButton(list, en(model.nodes[e.i]), e.role, () => locate(e.i), { color: colorOf(model.nodes[e.i]), proposed: model.nodes[e.i].status === 'proposed' })); }
   const rel = model.edges.filter(e => e.a === i || e.b === i);
   if (rel.length) {

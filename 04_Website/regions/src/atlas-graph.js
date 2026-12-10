@@ -54,7 +54,7 @@
     const sorted = data.concepts.slice().sort((a, b) => a.id < b.id ? -1 : 1);
     for (const c of sorted) {
       const cl = clusterOfConcept.get(c.id), r = cl ? rootOf(cl) : null;
-      add({ id: c.id, label: c.label, type: c.type, status: 'core', cluster: cl || null,
+      add({ id: c.id, label: c.label, type: c.type, status: c.preview_status || 'core', cluster: cl || null,
             branch: r ? rootIndex.get(r.id) : 0, level: anchorLevel.has(c.id) ? anchorLevel.get(c.id) : 2, parent: -1, concept: c, seed: seeds.get(c.id) || null, score: importance(data, c, anchorSet, topSet, primaryCat) });
     }
     // Tree parents: navigation first, then cluster anchors, then branch anchor.

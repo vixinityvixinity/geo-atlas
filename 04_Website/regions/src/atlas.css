@@ -177,3 +177,7 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .layout-note { bottom: calc(var(--dock) + 1rem); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.footnote { border-top: 1px solid var(--border); margin: .7rem 0; padding-top: .55rem; color: var(--muted); font-size: .8rem; line-height: 1.45; }
+.footnote p { margin: .3rem 0; }
+.footnote a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+h2 sup { font-size: .55em; margin-left: .15em; color: var(--muted); }

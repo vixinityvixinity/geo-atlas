@@ -30,6 +30,10 @@ Changes from the recovered code: the relationship spring is the PR 34 strength r
 0.001 + 0.06 w^2, `opts.relation`), more pull rounds (200, step cap 12) so strength can show through the separation rules, catalogued
 nodes are held by a spring in growth mode, and the brand line is generic.
 
+## Optional record fields
+
+`preview_status: "proposed"` draws a record as provisional. `classification_note` (contested classification, see `03_Atlas_Core/README.md`) shows a footnote in the inspector and lists the concept under every parent it names; its map position stays under the primary parent.
+
 ## Results (2026-12-10, headless Chromium, this container)
 
 `layout-check.cjs` (all gates pass): min node spacing 33.6 at 72 concepts and 29.5 at 5,000, 0 pairs under 12 or 20 units,
