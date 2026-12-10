@@ -10,6 +10,8 @@ This repository is the shared channel between the ChatGPT project controller and
 | Claude | Engineering, automation, verification (`08_Tools/verification`), tests, implementation-heavy tasks |
 | User | Creative direction and final decisions; merges to `main` |
 
+From 2026-12-09, while ChatGPT's weekly allowance is low, the owner made Claude the acting lead for development, ontology review, architectural decisions and implementation ([handoff brief](HANDOFF-2026-12-09-Sam-to-Claude.md)). The limits stay: no merge, deployment, extraction, permanent ID allocation or new charges without the owner's authorization. Claude records its reviews of its own proposals as `provisional_self_review`, never as independent review; ChatGPT or the owner confirms them when available.
+
 ## Labels
 
 | Label | Meaning |
@@ -59,6 +61,8 @@ The pilot verified the [TGEO-003 request and claim](https://github.com/vixinityv
 - Preserve stable IDs (`G`, `R`, `C`, `V` prefixes). The gate fails on broken references.
 - Accept a new warning only by running `tgeo.py baseline` and committing the updated `workspace-baseline.json` with the reason in the PR.
 - Update `MANIFEST.json` and `CHANGELOG.md` with substantive changes.
+- Ontology enrichment proposals (`ENR-` ids, `CASE-` questions) are batched into one GitHub issue for the ontology reviewer and never edit Core; see [ONTOLOGY_ENRICHMENT.md](ONTOLOGY_ENRICHMENT.md).
+- Renderer work follows the owner's standing requirements in the handoff brief (one continuous world that grows with the data, progressive labels, organic cluster boundaries, no squeezing new nodes into the old area). Draft PR 34 owns renderer changes; other work must not overwrite it.
 - One canonical Core, one canonical website. Copies in `05_Renderer/data` and `04_Website/src/data` are tracked by `08_Tools/verification/tgeo_tools/copies.json`.
 
 ## Running the gate locally

@@ -200,7 +200,23 @@
       "required": ["node_types", "relationship_types", "origin", "asset_types"],
       "properties": {
         "node_types": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "node_type_definitions": {"type": "object", "additionalProperties": {"type": "string"}},
         "relationship_types": {"type": "object", "additionalProperties": {"type": "string"}},
+        "relationship_semantics": {"type": "object", "additionalProperties": {
+          "type": "object",
+          "required": ["definition", "symmetric", "domain", "range", "label_th", "inverse_label", "requires_evidence"],
+          "properties": {
+            "definition": {"type": "string"},
+            "symmetric": {"type": "boolean"},
+            "domain": {"type": "array", "items": {"type": "string"}},
+            "range": {"type": "array", "items": {"type": "string"}},
+            "label_th": {"type": "string"},
+            "inverse_label": {"type": "string"},
+            "inverse_label_th": {"type": "string"},
+            "requires_evidence": {"type": "boolean"},
+            "acyclic": {"type": "boolean"},
+            "renderer": {"type": "object"}
+          }}},
         "origin": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
         "asset_types": {"type": "array", "uniqueItems": true, "items": {"type": "string"}}
       }

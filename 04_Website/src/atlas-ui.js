@@ -8,6 +8,19 @@ const panelContent = $('panelContent');
 const sheet = {open:false,y:0,vy:0,target:0,frame:0,time:0,grab:null};
 const clamp = (value,min,max) => Math.max(min,Math.min(max,value));
 
+// Wording for a directed connection read from its target end; vocabulary semantics take precedence.
+const INVERSE_RELATION = {
+  includes:'included in', is_type_of:'has type', part_of:'has part', drives:'driven by',
+  contributes_to:'receives contribution from', modulates:'modulated by', composes:'composed of',
+  measures:'measured by', maps:'mapped by', exemplifies:'exemplified by', exemplified_by:'exemplifies',
+  occurs_in:'site of', depends_on:'required by', observed_using:'used to observe', studied_by:'studies'
+};
+function relationLabel(edge, id) {
+  const forward = edge.type.replaceAll('_',' ');
+  if (edge.from === id) return forward;
+  return original.vocabulary?.relationship_semantics?.[edge.type]?.inverse_label || INVERSE_RELATION[edge.type] || forward;
+}
+
 function element(tag, value, parent, className) {
   const item = document.createElement(tag);
   item.textContent = value;
@@ -203,7 +216,7 @@ function detail(id) {
     pageList(list,relations,edge => {
       const other = edge.from === id ? edge.to : edge.from;
       const status = edge.visibility === 'provisional' ? ' · Provisional' : '';
-      listButton(list,en(concepts.get(other)),edge.type.replaceAll('_',' ')+status,() => locate(other));
+      listButton(list,en(concepts.get(other)),relationLabel(edge,id)+status,() => locate(other));
     });
   }
   renderReferences(id);

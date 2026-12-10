@@ -21,6 +21,24 @@ All files are UTF-8 JSON, local/offline, with `data/manifest.json` serving as en
 
 Relationship visibility `verified` requires scientific_status `verified`. `provisional` is suitable for an explicitly marked exploration mode. Neither the original viewer demonstration nor the source pilot has undergone full scientific review. Default scientific display should exclude provisional edges. Subject navigation can still operate independently. The policy does not constitute scientific validation. Some legacy viewer edge phrases are retained verbatim alongside normalized types; normalization remains provisional.
 
+## Relationship vocabulary and semantics
+
+`vocabulary.json` lists each relationship type with a one-line description. A type may also declare `relationship_semantics`, a machine-checked contract that the Core checks (`08_Tools/verification`, `check_references`) enforce: `domain` and `range` (the node types allowed at the source and target; a symmetric type may run either way), `requires_evidence` (at least one evidence record), `acyclic` (no cycle among links of that type), `label_th`, `inverse_label` and `inverse_label_th` for rendering, and a `renderer` hint. Types without semantics, which is every type before 0.2.1, are checked by name only, so older data stays valid.
+
+Version 0.2.1 (adopted 2026-12-09 on the owner's instruction) adds three directed types, all with `requires_evidence`:
+
+| Type | Direction and meaning | Domain, range | Not to be used for |
+|---|---|---|---|
+| `explains` | A theory or model gives an account of why or how a phenomenon, process or classification arises. Inverse: explained by. | theory or model, to phenomenon, process, classification or concept | Causes: use `drives` or `contributes_to`. It asserts no mechanism. |
+| `builds_on` | A later theory or model develops from an earlier one (intellectual lineage). Inverse: basis for. Acyclic. | theory or model, to theory or model | Prerequisites: use `depends_on`. |
+| `counteracts` | A process or mechanism works against another process or its outcome through a stated mechanism. Inverse: counteracted by. | process or mechanism, to process or phenomenon | Contrast: use `contrasts_with`. A negative correlation alone is not enough. |
+
+Renderer behavior (the renderer itself is owned by PR 34 and needs no change to stay compatible): the three types draw as directed connections and list under Connections with their type name; the inspector may show `inverse_label` when the viewed concept is the target. They carry no prerequisite weight, so none of them raises a concept's foundation score, and they exert layout force only through an assessed `strength` (null or 0 means none), exactly as every other type.
+
+## Node type definitions
+
+Version 0.2.2 (adopted 2026-12-10 on the owner's instruction) adds `node_type_definitions` to `vocabulary.json`: one sentence for each of the 20 node types. The Core check `node-type-undefined` fails when a declared type has no definition, and `node-type-definition-unknown` and `node-type-definition-short` guard the rest. Eight types have no Core concept yet (entity, mechanism, classification, theory, event and others); their reading comes from the enrichment pilot, recorded in `03_Atlas_Core/enrichment/pilot-development-settlement/node-type-definitions.json`. The definitions describe how types are used, so a concept is typed by what it is: a kind of settlement or a group in a country classification is an `entity`, the scheme itself a `classification`.
+
 ## OCR ingestion contract
 
 The ingestion tool in `08_Tools/atlas_ingest.py` reads the native OCR checkpoints and Fact Audit exports. Page identity uses `source_id` and `pdf_page`, with printed pagination retained as metadata. Scan verification, source claims, scientific findings and ontology assignments have separate review inputs. See [INGESTION.md](INGESTION.md) for the worksheet, approval, snapshot and rollback contracts.
