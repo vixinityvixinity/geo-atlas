@@ -42,12 +42,13 @@ from validate import validate  # noqa: E402
 
 SCHEMA = 1
 RACIAL = re.compile(r"negroid|mongoloid|caucasoid|australoid|capoid|\brace(s)?\b", re.I)  # same guard as atlas_world/stage_dataset.py
-REVIEW_ONLY = {"self_review_only", "flagged", "relevance_unconfirmed", "needs_evidence_claim", "other_scope"}
+REVIEW_ONLY = {"self_review_only", "flagged", "relevance_unconfirmed", "needs_evidence_claim", "claim_unverified", "other_scope"}
 GATE_TEXT = {
     "self_review_only": "accepted only by Claude's provisional self-review; needs independent (ChatGPT or owner) review",
     "flagged": "the self-review left this for the independent reviewer",
     "relevance_unconfirmed": "layout strength rests on an unconfirmed relevance judgment",
     "needs_evidence_claim": "new concept needs an admitted evidence claim at its locator (approved inventory items are not admitted claims)",
+    "claim_unverified": "a draft claim with a scan transcript exists (claims-manifest.json) but has no independent scientific verdict, so it is not admitted",
     "other_scope": "belongs to another scope; enters with that scope's ingestion",
     "endpoint_not_admitted": "an endpoint is not admitted in this mode",
 }
@@ -77,7 +78,7 @@ def context(run, core_dir, website_dir):
     return ctx, ledger, strengths, dr
 
 
-def gates(ctx, ledger, strengths, dr):
+def gates(ctx, ledger, strengths, dr, drafted=()):
     independent = bool((ledger.get("reviewer") or {}).get("independent"))
     flagged = {c["ref"] for c in ledger.get("confirmations", []) if c["level"] == "flagged"}
     status = {c["id"]: c["review_status"] for c in ctx.cand["classes"]}
@@ -97,7 +98,7 @@ def gates(ctx, ledger, strengths, dr):
     for n in dr["nodes"]:
         nid, kind = n["id"], n["kind"]
         if kind == "staged":
-            g = ["needs_evidence_claim"] + (["self_review_only"] if not independent else [])  # type audit is part of the self-review
+            g = ["claim_unverified" if nid in drafted else "needs_evidence_claim"] + (["self_review_only"] if not independent else [])  # type audit is part of the self-review
             if placement.get(nid) == "accepted_provisional" and "self_review_only" not in g:
                 g.append("self_review_only")
         elif kind == "class":
@@ -266,7 +267,9 @@ def plan(args):
     core_dir, website = Path(args.core), Path(args.website_data)
     core = validate_load(core_dir)
     ctx, ledger, strengths, dr = context(run, core_dir, website)
-    gate_n, gate_e = gates(ctx, ledger, strengths, dr)
+    mpath = Path(args.out_dir or ROOT / "03_Atlas_Core/ingestion" / run.name) / "claims-manifest.json"
+    drafted = {c["provisional_ref"] for c in load(mpath)["claims"] if c.get("claim_sha256")} if mpath.exists() else set()
+    gate_n, gate_e = gates(ctx, ledger, strengths, dr, drafted)
     racial = [n["id"] for n in dr["nodes"] if RACIAL.search(n["label"]["en"] or "")]
     if racial:  # obsolete racial categories are index-only historical source records, never concepts
         raise SystemExit("refused: racial classification proposed as a concept: " + ", ".join(racial))
@@ -300,7 +303,6 @@ def plan(args):
     enrich.dump(out_dir / "id-reservations.json", res)
     enrich.dump(out_dir / "ingestion-plan.json", p)
     enrich.write(out_dir / "INGESTION_PLAN.md", plan_md(p, ctx))
-    enrich.write(out_dir / "INDEPENDENT_REVIEW_PACKET.md", packet_md(p, ctx, ledger))
     s = {m: {"nodes": len(r["nodes"]), "edges": len(r["edges"]), "core_after": r["core_after"]} for m, r in result.items()}
     print(json.dumps(s, sort_keys=True))
     return 0
@@ -394,32 +396,6 @@ def plan_md(p, ctx):
     return "\n".join(L) + "\n"
 
 
-def packet_md(p, ctx, ledger):
-    """One consolidated list of what the independent reviewer must decide before production ingestion."""
-    conf = {c["ref"]: c for c in ledger.get("confirmations", [])}
-    L = ["# Independent review packet", "",
-         f"Run `{p['run']}`. Everything below was accepted only by Claude's provisional self-review "
-         f"({(ledger.get('reviewer') or {}).get('date')}). Production ingestion admits none of it until an independent reviewer "
-         "(ChatGPT or the owner) confirms it. Answer by id: confirm, change (say how) or reject.", "",
-         "## 1. Flagged by the self-review", ""]
-    flagged = [x for x in p["nodes"] + p["edges"] if "flagged" in x["gates"]]
-    for x in flagged:
-        what = x["label"]["en"] if "label" in x else f"{ctx.label(x['from'])} {x['type']} {ctx.label(x['to'])}"
-        L.append(f"- **{x['id']}** {what}: {(conf.get(x['id']) or {}).get('rationale', 'evidence confidence flagged in the strength assessment')}")
-    L += ["", "## 2. New nodes (type, bilingual label, navigation parent)", ""]
-    for n in p["nodes"]:
-        if n["kind"] in ("staged", "class", "category_anchor"):
-            L.append(f"- **{n['id']}** {n['label']['en']} / {n['label'].get('th') or 'NO THAI LABEL'}: {n['type']}, {n['kind']}")
-    L += ["", "## 3. Edges and their relevance judgments (layout strength)", ""]
-    for e in p["edges"]:
-        if e["gates"] and "flagged" not in e["gates"]:
-            L.append(f"- **{e['id']}** {ctx.label(e['from'])} {e['type']} {ctx.label(e['to'])}: relevance {e['relevance']} -> {e['strength']}")
-    L += ["", "## 4. Not decidable by review alone", "",
-          "- Evidence claims: each new concept needs an admitted claim at its locator. The approved inventory items are not admitted claims.",
-          "- Thai labels missing on Core concepts the pilot touches: see contract checks in INGESTION_PLAN.md.", ""]
-    return "\n".join(L)
-
-
 # ---------------------------------------------------------------- website preview data
 
 def node_evidence(ctx, nid):
@@ -438,7 +414,9 @@ def preview(args):
     """Overlay the reviewed enrichment onto the Atlas World staged layer (04_Website/world/data/staged) for review."""
     run = Path(args.run)
     ctx, ledger, strengths, dr = context(run, Path(args.core), Path(args.website_data))
-    gate_n, gate_e = gates(ctx, ledger, strengths, dr)
+    mpath = ROOT / "03_Atlas_Core/ingestion" / run.name / "claims-manifest.json"
+    drafted = {c["provisional_ref"] for c in load(mpath)["claims"] if c.get("claim_sha256")} if mpath.exists() else set()
+    gate_n, gate_e = gates(ctx, ledger, strengths, dr, drafted)
     an, ae = admitted(gate_n, gate_e, dr, "preview")
     src = Path(args.staged)
     staged, queue, report = load(src / "staged.json"), load(src / "editorial_queue.json"), load(src / "stage_report.json")
@@ -647,7 +625,7 @@ def claims(args):
         if not entry["subject"]:
             flags.append("no_core_subject")
         pp = it.get("printed_page")
-        claim = {"id": entry["claim_id"], "source_id": it["source_id"], "pdf_page": it["pdf_page"], "locator": it["locator"],
+        claim = {"id": entry["claim_id"], "source_id": it["source_id"], "pdf_page": it["pdf_page"], "locator": (tr or {}).get("locator") if usable and (tr or {}).get("locator") else it["locator"],
                  "printed_page": int(pp) if isinstance(pp, str) and pp.isdigit() else pp, "quote": quote,
                  "statement": f"The textbook presents {label['en']} ({label.get('th') or 'no Thai label'}): {it.get('gloss_en') or ''}".strip(),
                  "subject": {"id": entry["subject"], "namespace": "core"} if entry["subject"] else None, "related": None}
@@ -675,6 +653,152 @@ def claims(args):
     print(json.dumps(summary, sort_keys=True))
     return 0
 
+# ---------------------------------------------------------------- consolidated independent review packet
+
+def packet(args):
+    """One packet for the independent reviewer: the 54 draft claims with scan transcripts and scan images, the flagged
+    ontology decisions, every new node and the relationship strength judgments, plus a decisions template.
+    Two outputs: --out (workspace or private project files: carries source quotes and scan images) and --public-out
+    (repository: ids, glosses, judgments and hashes only, no source text)."""
+    plan_ = load(args.plan)
+    run = ROOT / "03_Atlas_Core/enrichment" / plan_["run"]
+    ctx, ledger, strengths, dr = context(run, Path(args.core), Path(args.website_data))
+    manifest = {c["claim_id"]: c for c in load(args.claims_manifest)["claims"]}
+    claims = {c["id"]: c for c in load(Path(args.claims_dir) / "claims.json")}
+    notes = {t["claim_id"]: t for t in load(Path(args.claims_dir) / "transcripts.json")}
+    scans = Path(args.scans)
+    conf = {c["ref"]: c for c in ledger.get("confirmations", [])}
+    nodes = {n["id"]: n for n in plan_["nodes"]}
+    gloss = {}
+    for cid, m in manifest.items():
+        it = ctx.items.get(m["inventory_id"]) or {}
+        gloss[cid] = it.get("gloss_en") or it.get("gloss") or ""
+    review_nodes = [n for n in plan_["nodes"] if "self_review_only" in n["gates"]]
+    review_edges = plan_["edges"]
+    flagged = [x["id"] for x in plan_["nodes"] + plan_["edges"] if "flagged" in x["gates"]]
+    template = {"schema": SCHEMA, "run": plan_["run"], "instructions": "Fill every null. Claims: verdict approved | corrected | rejected (corrected needs a finding and scientific_sources with url and locator; "
+                "quote_matches_scan false sends the claim back). Cases, nodes and edges: decision confirm | change | reject (change or reject needs a rationale).",
+                "reviewer": {"name": None, "independent": None, "date": None},
+                "claims": [{"claim_id": c, "claim_sha256": manifest[c]["claim_sha256"], "quote_matches_scan": None, "verdict": None, "rationale": None,
+                            "finding": None, "scientific_sources": []} for c in sorted(manifest)],
+                "flagged_cases": [{"ref": r, "decision": None, "rationale": None} for r in sorted(flagged)],
+                "nodes": [{"ref": n["id"], "decision": None, "rationale": None} for n in review_nodes if n["id"] not in flagged],
+                "edges": [{"id": e["id"], "relevance_confirmed": None, "layout_strength": e["strength"], "strength_override": None, "decision": None, "rationale": None}
+                          for e in review_edges]}
+    counts = {"claims": len(template["claims"]), "flagged_cases": len(flagged), "nodes": len(template["nodes"]), "edges": len(template["edges"])}
+
+    def head(private):
+        L = [f"# Independent review packet: {plan_['run']}", "",
+             "Everything here was accepted or drafted by Claude acting as lead, as provisional self-review. Production ingestion admits none of it until an independent reviewer (ChatGPT or the owner) decides it. "
+             "Nothing was written to Core, no permanent ID was allocated (reserved numbers are shown for reference) and the snapshot was not activated.", "",
+             f"Decisions to give: {counts['claims']} claims, {counts['flagged_cases']} flagged cases, {counts['nodes']} further nodes, {counts['edges']} relationship strength judgments. "
+             "Answer in `review-decisions-template.json` (same ids); `ingest_plan.py check-review` verifies it is complete.", ""]
+        if not private:
+            L += ["**Public copy.** Source quotations and scan images are not in the repository. The full packet (`REVIEW_PACKET.md` with quotes, transcripts and scan images) is in the project files and on the workspace under `controller-runs/ingestion-claims-pilot/review-packet/`.", ""]
+        return L
+
+    def claims_section(private):
+        L = ["## 1. Draft evidence claims (54)", "",
+             "One textbook claim per new concept. Question for each: does the quotation match the scan, does the statement say what the textbook says, and what is the scientific verdict (approved, corrected or rejected)? "
+             "A claim whose item has an admitted Fact Audit correction cannot be approved as is.", ""]
+        for cid in sorted(manifest):
+            m, c = manifest[cid], claims.get(cid)
+            n = nodes.get(m["provisional_ref"], {})
+            L += [f"### {cid}", "",
+                  f"- Concept: {n.get('label', {}).get('en', m['provisional_ref'])} / {n.get('label', {}).get('th') or 'no Thai label'} ({m['provisional_ref']}, reserved {m['concept_reserved']}, type {n.get('type')})",
+                  f"- Subject (nearest Core concept): {m['subject']}; claim sha256 `{m['claim_sha256'][:16]}`",
+                  f"- Textbook gloss: {gloss[cid]}"]
+            if c:
+                L.append(f"- Source: {c['source_id']} PDF p.{c['pdf_page']}, printed p.{c.get('printed_page')}; locator {c['locator']}")
+            flags = [f for f in m["flags"]]
+            if flags:
+                L.append(f"- Flags: {', '.join(flags)}")
+            if m.get("editorial_decision") == "approve_source_record":
+                L.append("- Editorial status: source record only; Fact Audit admitted a correction, so the verdict must be `corrected` with a finding.")
+            note = (notes.get(cid) or {}).get("note")
+            if private and c:
+                page = f"{c['source_id'].replace('-V', '-')}-p{c['pdf_page']:04d}"
+                L.append(f"- Scan: `evidence/{page}.jpg`")
+                L.append(f"- Scan transcript (reader pass, provisional): {c['quote']}")
+                if note:
+                    L.append(f"- Reader note: {note}")
+            elif note and "unclear" in note.lower():
+                L.append("- Reader flagged an uncertain reading; see the full packet.")
+            L.append("")
+        return L
+
+    def ontology_section():
+        L = ["## 2. Flagged ontology decisions (8)", "", "The self-review left these open. For each: confirm, change or reject.", ""]
+        for r in sorted(flagged):
+            x = nodes.get(r) or next((e for e in plan_["edges"] if e["id"] == r), None)
+            if "label" in (x or {}):
+                what = f"{x['label']['en']} / {x['label'].get('th') or 'no Thai label'} ({x['kind']}, {x['type']})"
+            else:
+                what = f"{ctx.label(x['from'])} **{x['type']}** {ctx.label(x['to'])}, relevance {x.get('relevance')} -> strength {x.get('strength')}"
+            L += [f"### {r}", "", f"- {what}", f"- Self-review concern: {(conf.get(r) or {}).get('rationale', '')}",
+                  f"- Evidence items: {', '.join(i['item_id'] for i in (x.get('evidence') or []))}", ""]
+        L += ["## 3. New nodes (type, bilingual label, placement)", "", "| Id | Reserved | Kind | Type | English | Thai | Navigation parent |", "|---|---|---|---|---|---|---|"]
+        for n in review_nodes:
+            L.append(f"| {n['id']} | {n['permanent_id_reserved']} | {n['kind']} | {n['type']} | {n['label']['en']} | {n['label'].get('th') or ''} | {n.get('nav_parent') or ''} |")
+        return L + [""]
+
+    def strengths_section():
+        L = ["## 4. Relationship strength judgments (45)", "",
+             "Rubric 1 (`00_Master/STRENGTH_RUBRIC.md`): relevance sets the layout strength (definitional 0.80, explanatory 0.65, stated in context 0.50, cross-passage 0.35); low evidence confidence caps at 0.35; exam importance is unassessed for all. "
+             "Confirm each relevance judgment or override it.", "",
+             "| Edge | From | Type | To | Relevance (reason) | Confidence | Strength | Flag |", "|---|---|---|---|---|---|---|---|"]
+        for e in review_edges:
+            a = strengths[e["id"]]
+            L.append(f"| {e['id']} | {ctx.label(e['from'])} | {e['type']} | {ctx.label(e['to'])} | {a['relevance']['name']}: {a['relevance']['reason']} | "
+                     f"{a['evidence_confidence']['level']} | {a['layout_strength']} | {'FLAGGED' if e['id'] in flagged else ''} |")
+        return L + [""]
+
+    private_dir, public_dir = Path(args.out), Path(args.public_out)
+    for private, d in ((True, private_dir), (False, public_dir)):
+        d.mkdir(parents=True, exist_ok=True)
+        body = head(private) + claims_section(private) + ontology_section() + strengths_section()
+        enrich.write(d / ("REVIEW_PACKET.md" if private else "INDEPENDENT_REVIEW_PACKET.md"), "\n".join(body) + "\n")
+        enrich.dump(d / "review-decisions-template.json", template)
+    ev = private_dir / "evidence"
+    ev.mkdir(exist_ok=True)
+    pages = sorted({f"{c['source_id'].replace('-V', '-')}-p{c['pdf_page']:04d}" for c in claims.values()})
+    pages += [x for x in ("HUM-03-p0012", "HUM-03-p0062") if x not in pages]
+    missing = []
+    for pg in pages:
+        src = scans / f"{pg}.jpg"
+        if src.exists():
+            (ev / src.name).write_bytes(src.read_bytes())
+        else:
+            missing.append(pg)
+    print(json.dumps({**counts, "scan_pages": len(pages) - len(missing), "missing_scans": missing}, sort_keys=True))
+    return 1 if missing else 0
+
+
+def check_review(args):
+    """Deterministic completeness check of a filled review-decisions file against the template."""
+    t, d = load(args.template), load(args.decisions)
+    problems = []
+    if not (d.get("reviewer") or {}).get("name") or (d.get("reviewer") or {}).get("independent") is not True:
+        problems.append("reviewer name missing or not independent")
+    for key, idk, fields in (("claims", "claim_id", ("quote_matches_scan", "verdict")), ("flagged_cases", "ref", ("decision",)),
+                             ("nodes", "ref", ("decision",)), ("edges", "id", ("relevance_confirmed", "decision"))):
+        have = {r[idk]: r for r in d.get(key, [])}
+        for r in t[key]:
+            x = have.get(r[idk])
+            if not x:
+                problems.append(f"{key}: missing {r[idk]}")
+                continue
+            if any(x.get(f) is None for f in fields):
+                problems.append(f"{key}: {r[idk]} incomplete")
+            if key == "claims" and x.get("claim_sha256") != r["claim_sha256"]:
+                problems.append(f"claims: {r[idk]} hash differs from the template")
+            if key == "claims" and x.get("verdict") == "corrected" and not (x.get("finding") and x.get("scientific_sources")):
+                problems.append(f"claims: {r[idk]} corrected without finding and sources")
+            if key != "claims" and x.get("decision") in ("change", "reject") and not x.get("rationale"):
+                problems.append(f"{key}: {r[idk]} needs a rationale")
+    print("\n".join(problems) or "review complete")
+    return 1 if problems else 0
+
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -701,8 +825,20 @@ def main(argv=None):
     c.add_argument("--manifest", required=True, help="committable ids-and-hashes manifest")
     c.add_argument("--transcripts", help="workspace-only scan transcripts from a reader pass (claim_id, status, transcript, supports_gloss)")
     c.add_argument("--transcript-reviewer", default="Claude Sonnet reader pass 2026-12-10 (provisional self-review, not independent)")
+    k = sub.add_parser("packet")
+    k.add_argument("--plan", required=True)
+    k.add_argument("--claims-manifest", required=True)
+    k.add_argument("--claims-dir", required=True, help="workspace directory with claims.json and transcripts.json")
+    k.add_argument("--scans", required=True, help="directory of <page id>.jpg scan images")
+    k.add_argument("--out", required=True, help="private packet directory (quotes and scans)")
+    k.add_argument("--public-out", required=True, help="repository directory (no source text)")
+    k.add_argument("--core", default=str(ROOT / "03_Atlas_Core/data"))
+    k.add_argument("--website-data", default=str(ROOT / "04_Website/src/data"))
+    r = sub.add_parser("check-review")
+    r.add_argument("--template", required=True)
+    r.add_argument("--decisions", required=True)
     a = ap.parse_args(argv)
-    return {"plan": plan, "preview": preview, "backlog": backlog, "claims": claims}[a.cmd](a)
+    return {"plan": plan, "preview": preview, "backlog": backlog, "claims": claims, "packet": packet, "check-review": check_review}[a.cmd](a)
 
 
 if __name__ == "__main__":

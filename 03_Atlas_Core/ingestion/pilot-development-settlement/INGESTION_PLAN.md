@@ -17,8 +17,8 @@ Core before: 72 concepts, 37 relationships, 29 categories.
 
 | Gate | Nodes | Edges | Meaning |
 |---|---|---|---|
+| `claim_unverified` | 54 | 0 | a draft claim with a scan transcript exists (claims-manifest.json) but has no independent scientific verdict, so it is not admitted |
 | `flagged` | 1 | 7 | the self-review left this for the independent reviewer |
-| `needs_evidence_claim` | 54 | 0 | new concept needs an admitted evidence claim at its locator (approved inventory items are not admitted claims) |
 | `other_scope` | 7 | 0 | belongs to another scope; enters with that scope's ingestion |
 | `relevance_unconfirmed` | 0 | 45 | layout strength rests on an unconfirmed relevance judgment |
 | `self_review_only` | 58 | 28 | accepted only by Claude's provisional self-review; needs independent (ChatGPT or owner) review |
@@ -30,67 +30,67 @@ Core before: 72 concepts, 37 relationships, 29 categories.
 | ENR-95895c5261 | G000075 | class | classification | Development theories | ทฤษฎีการพัฒนา | self_review_only |
 | ENR-bcf0279404 | G000076 | class | classification | Settlement patterns | รูปแบบการตั้งถิ่นฐาน | self_review_only |
 | ENR-fb3f435728 | G000077 | class | classification | Village morphology | รูปแบบหมู่บ้าน | flagged, self_review_only |
-| TGP-09b0032532 | G000078 | staged | phenomenon | Residential pattern | แบบรูปที่อยู่อาศัย | needs_evidence_claim, self_review_only |
-| TGP-0a9eb91b2a | G000079 | staged | entity | resort town | เมืองพักตากอากาศ | needs_evidence_claim, self_review_only |
-| TGP-11e76aa4b6 | G000080 | staged | process | Urban growth | การเติบโตของเมือง | needs_evidence_claim, self_review_only |
-| TGP-12406d5286 | G000081 | staged | region | Recreational business district | ย่านธุรกิจเพื่อการพักผ่อนหย่อนใจ | needs_evidence_claim, self_review_only |
-| TGP-12da9fee93 | G000082 | staged | process | Urbanization in LEDC | การทำให้เป็นเมืองใน LEDC | needs_evidence_claim, self_review_only |
-| TGP-2161b50558 | G000083 | staged | process | Suburbanization | การเติบโตของเขตชานเมือง | needs_evidence_claim, self_review_only |
-| TGP-24dc953f58 | G000084 | staged | classification | settlement hierarchy | ลำดับชั้นการตั้งถิ่นฐาน | needs_evidence_claim, self_review_only |
-| TGP-2a23105a99 | G000085 | staged | concept | peak land value intersection | สี่แยกที่เข้าถึงได้สะดวกที่สุด | needs_evidence_claim, self_review_only |
-| TGP-2cf5ba9e0f | G000086 | staged | entity | Global city | เมืองในระดับโลก | needs_evidence_claim, self_review_only |
-| TGP-2d7dd57995 | G000087 | staged | process | central-city decline | การเสื่อมของย่านใจกลางเมือง | needs_evidence_claim, self_review_only |
-| TGP-2e35f5dd1a | G000088 | staged | technique | Measuring development | การวัดระดับการพัฒนา | needs_evidence_claim, self_review_only |
+| TGP-09b0032532 | G000078 | staged | phenomenon | Residential pattern | แบบรูปที่อยู่อาศัย | claim_unverified, self_review_only |
+| TGP-0a9eb91b2a | G000079 | staged | entity | resort town | เมืองพักตากอากาศ | claim_unverified, self_review_only |
+| TGP-11e76aa4b6 | G000080 | staged | process | Urban growth | การเติบโตของเมือง | claim_unverified, self_review_only |
+| TGP-12406d5286 | G000081 | staged | region | Recreational business district | ย่านธุรกิจเพื่อการพักผ่อนหย่อนใจ | claim_unverified, self_review_only |
+| TGP-12da9fee93 | G000082 | staged | process | Urbanization in LEDC | การทำให้เป็นเมืองใน LEDC | claim_unverified, self_review_only |
+| TGP-2161b50558 | G000083 | staged | process | Suburbanization | การเติบโตของเขตชานเมือง | claim_unverified, self_review_only |
+| TGP-24dc953f58 | G000084 | staged | classification | settlement hierarchy | ลำดับชั้นการตั้งถิ่นฐาน | claim_unverified, self_review_only |
+| TGP-2a23105a99 | G000085 | staged | concept | peak land value intersection | สี่แยกที่เข้าถึงได้สะดวกที่สุด | claim_unverified, self_review_only |
+| TGP-2cf5ba9e0f | G000086 | staged | entity | Global city | เมืองในระดับโลก | claim_unverified, self_review_only |
+| TGP-2d7dd57995 | G000087 | staged | process | central-city decline | การเสื่อมของย่านใจกลางเมือง | claim_unverified, self_review_only |
+| TGP-2e35f5dd1a | G000088 | staged | technique | Measuring development | การวัดระดับการพัฒนา | claim_unverified, self_review_only |
 | TGP-398e4b1569 | G000132 | context | concept | Industrial Revolution | การปฏิวัติอุตสาหกรรม | other_scope |
-| TGP-41a23849da | G000089 | staged | entity | slum | สลัม | needs_evidence_claim, self_review_only |
-| TGP-4744b9f73f | G000090 | staged | model | tent-shaped land value surface | พื้นผิวมูลค่าที่ดินรูปกระโจม | needs_evidence_claim, self_review_only |
-| TGP-475c73c8fd | G000091 | staged | classification | Development country groups | กลุ่มประเทศตามระดับการพัฒนา | needs_evidence_claim, self_review_only |
-| TGP-4d2f508c0a | G000092 | staged | classification | urban function | หน้าที่ของเมือง | needs_evidence_claim, self_review_only |
-| TGP-591e092525 | G000093 | staged | entity | linear village | หมู่บ้านแนวยาว | needs_evidence_claim, self_review_only |
-| TGP-641966a7c8 | G000094 | staged | theory | Dependency theory | ทฤษฎีพึ่งพิง | needs_evidence_claim, self_review_only |
-| TGP-727d475c77 | G000095 | staged | phenomenon | Spatial inequality | ความเหลื่อมล้ำเชิงพื้นที่ | needs_evidence_claim, self_review_only |
-| TGP-7594964b0f | G000096 | staged | variable | range of goods | พิสัยของสินค้า | needs_evidence_claim, self_review_only |
-| TGP-7cd7b54e30 | G000097 | staged | process | Urbanization | การกลายเป็นเมือง | needs_evidence_claim, self_review_only |
+| TGP-41a23849da | G000089 | staged | entity | slum | สลัม | claim_unverified, self_review_only |
+| TGP-4744b9f73f | G000090 | staged | model | tent-shaped land value surface | พื้นผิวมูลค่าที่ดินรูปกระโจม | claim_unverified, self_review_only |
+| TGP-475c73c8fd | G000091 | staged | classification | Development country groups | กลุ่มประเทศตามระดับการพัฒนา | claim_unverified, self_review_only |
+| TGP-4d2f508c0a | G000092 | staged | classification | urban function | หน้าที่ของเมือง | claim_unverified, self_review_only |
+| TGP-591e092525 | G000093 | staged | entity | linear village | หมู่บ้านแนวยาว | claim_unverified, self_review_only |
+| TGP-641966a7c8 | G000094 | staged | theory | Dependency theory | ทฤษฎีพึ่งพิง | claim_unverified, self_review_only |
+| TGP-727d475c77 | G000095 | staged | phenomenon | Spatial inequality | ความเหลื่อมล้ำเชิงพื้นที่ | claim_unverified, self_review_only |
+| TGP-7594964b0f | G000096 | staged | variable | range of goods | พิสัยของสินค้า | claim_unverified, self_review_only |
+| TGP-7cd7b54e30 | G000097 | staged | process | Urbanization | การกลายเป็นเมือง | claim_unverified, self_review_only |
 | TGP-7fc6de44f6 | G000133 | context | variable | pull factor | ปัจจัยดึง | other_scope |
 | TGP-80c7f9f4e4 | G000134 | context | concept | Imperialism | ลัทธิจักรวรรดินิยม | other_scope |
-| TGP-8191b11a49 | G000098 | staged | entity | round village | หมู่บ้านรูปวงกลม | needs_evidence_claim, self_review_only |
-| TGP-826a611c95 | G000099 | staged | phenomenon | Urban problems | ปัญหาเมือง | needs_evidence_claim, self_review_only |
+| TGP-8191b11a49 | G000098 | staged | entity | round village | หมู่บ้านรูปวงกลม | claim_unverified, self_review_only |
+| TGP-826a611c95 | G000099 | staged | phenomenon | Urban problems | ปัญหาเมือง | claim_unverified, self_review_only |
 | TGP-83081dfa00 | G000135 | context | process | population growth | การเพิ่มประชากร | other_scope |
-| TGP-8446a8577f | G000100 | staged | region | residential area | ย่านที่อยู่อาศัย | needs_evidence_claim, self_review_only |
-| TGP-874d8819c3 | G000101 | staged | entity | Megacity | เมกะซิตี | needs_evidence_claim, self_review_only |
-| TGP-89cb60ac84 | G000102 | staged | process | Re-urbanization | การกลับเข้าสู่เมือง | needs_evidence_claim, self_review_only |
+| TGP-8446a8577f | G000100 | staged | region | residential area | ย่านที่อยู่อาศัย | claim_unverified, self_review_only |
+| TGP-874d8819c3 | G000101 | staged | entity | Megacity | เมกะซิตี | claim_unverified, self_review_only |
+| TGP-89cb60ac84 | G000102 | staged | process | Re-urbanization | การกลับเข้าสู่เมือง | claim_unverified, self_review_only |
 | TGP-9095637906 | G000136 | context | variable | push factor | ปัจจัยผลัก | other_scope |
-| TGP-94d977ed7e | G000103 | staged | model | bid-rent curve theory | ทฤษฎีเส้นโค้งการประมูลค่าเช่า | needs_evidence_claim, self_review_only |
-| TGP-95753ffb02 | G000104 | staged | theory | Theory of satisfaction of basic needs | ทฤษฎีความพึงพอใจในความต้องการพื้นฐาน | needs_evidence_claim, self_review_only |
-| TGP-9694924b8e | G000105 | staged | entity | clustered settlement | การตั้งถิ่นฐานแบบรวมกลุ่ม | needs_evidence_claim, self_review_only |
-| TGP-a9b3931f65 | G000106 | staged | phenomenon | dispersed settlement | การตั้งถิ่นฐานแบบกระจาย | needs_evidence_claim, self_review_only |
-| TGP-ac5d9baada | G000107 | staged | model | Four-stage urban development in MEDC | ลำดับพัฒนาการเมืองใน MEDC | needs_evidence_claim, self_review_only |
+| TGP-94d977ed7e | G000103 | staged | model | bid-rent curve theory | ทฤษฎีเส้นโค้งการประมูลค่าเช่า | claim_unverified, self_review_only |
+| TGP-95753ffb02 | G000104 | staged | theory | Theory of satisfaction of basic needs | ทฤษฎีความพึงพอใจในความต้องการพื้นฐาน | claim_unverified, self_review_only |
+| TGP-9694924b8e | G000105 | staged | entity | clustered settlement | การตั้งถิ่นฐานแบบรวมกลุ่ม | claim_unverified, self_review_only |
+| TGP-a9b3931f65 | G000106 | staged | phenomenon | dispersed settlement | การตั้งถิ่นฐานแบบกระจาย | claim_unverified, self_review_only |
+| TGP-ac5d9baada | G000107 | staged | model | Four-stage urban development in MEDC | ลำดับพัฒนาการเมืองใน MEDC | claim_unverified, self_review_only |
 | TGP-b2350e6af5 | G000137 | context | mechanism | Industrial competition | การแข่งขันทางอุตสาหกรรม | other_scope |
-| TGP-b31415d495 | G000108 | staged | model | Core-periphery model | ตัวแบบการพัฒนาพื้นที่แกนและชายขอบ | needs_evidence_claim, self_review_only |
+| TGP-b31415d495 | G000108 | staged | model | Core-periphery model | ตัวแบบการพัฒนาพื้นที่แกนและชายขอบ | claim_unverified, self_review_only |
 | TGP-b768874445 | G000138 | context | mechanism | Modernization of agriculture | การทำให้การเกษตรเป็นสมัยใหม่ | other_scope |
-| TGP-ba0a0d9ddd | G000109 | staged | region | Central business district | ย่านศูนย์กลางธุรกิจ | needs_evidence_claim, self_review_only |
-| TGP-bdff6599e5 | G000110 | staged | theory | Central place theory | ทฤษฎีแหล่งกลาง | needs_evidence_claim, self_review_only |
-| TGP-c0f28a2ba5 | G000111 | staged | entity | grid village | หมู่บ้านผังตารางกริด | needs_evidence_claim, self_review_only |
-| TGP-c1f4381e84 | G000112 | staged | theory | Classical theory | กลุ่มทฤษฎีคลาสสิก | needs_evidence_claim, self_review_only |
-| TGP-c25073f7ee | G000113 | staged | entity | irregular cluster village | หมู่บ้านรวมกลุ่มไม่เป็นระเบียบ | needs_evidence_claim, self_review_only |
-| TGP-c9977861d8 | G000114 | staged | classification | order of goods and services | ระดับของสินค้าและบริการ | needs_evidence_claim, self_review_only |
-| TGP-caf251119d | G000115 | staged | phenomenon | residential segregation | การแยกเขตอยู่อาศัย | needs_evidence_claim, self_review_only |
-| TGP-ccd835ee42 | G000116 | staged | model | rank-size rule | กฎลำดับ-ขนาดของเมือง | needs_evidence_claim, self_review_only |
-| TGP-cd2d1c3d59 | G000117 | staged | variable | threshold population | ระดับทรงตัว | needs_evidence_claim, self_review_only |
-| TGP-cebfb80f23 | G000118 | staged | theory | Modernization theory | ทฤษฎีการทำให้ทันสมัย | needs_evidence_claim, self_review_only |
-| TGP-d064abb1f2 | G000119 | staged | entity | Primate city | เอกนคร | needs_evidence_claim, self_review_only |
-| TGP-d592d1ea93 | G000120 | staged | model | North-South model | ตัวแบบการพัฒนาเหนือ-ใต้ | needs_evidence_claim, self_review_only |
-| TGP-dd9d35bf66 | G000121 | staged | entity | Newly industrialized countries | ประเทศอุตสาหกรรมใหม่ | needs_evidence_claim, self_review_only |
-| TGP-e1a16ae57e | G000122 | staged | theory | Theory of imperialism | ทฤษฎีจักรวรรดินิยม | needs_evidence_claim, self_review_only |
-| TGP-e440f6c30a | G000123 | staged | process | Counterurbanization | การถ่วงความเป็นเมือง | needs_evidence_claim, self_review_only |
-| TGP-e589622d61 | G000124 | staged | variable | location rent | ค่าเช่าที่ดิน | needs_evidence_claim, self_review_only |
-| TGP-e6e13d7ba2 | G000125 | staged | entity | walled village | หมู่บ้านที่มีกำแพงล้อมรอบ | needs_evidence_claim, self_review_only |
-| TGP-ed4b9240da | G000126 | staged | model | Urbanization curve | เส้นโค้งการทำให้เป็นเมือง | needs_evidence_claim, self_review_only |
-| TGP-f17e69c90c | G000127 | staged | model | housing and family life cycle | ที่อยู่อาศัยกับวัฏจักรชีวิต | needs_evidence_claim, self_review_only |
-| TGP-f5d1d76f94 | G000128 | staged | concept | Sustainable development | การพัฒนาอย่างยั่งยืน | needs_evidence_claim, self_review_only |
-| TGP-f628998512 | G000129 | staged | region | sphere of influence | เขตอิทธิพล | needs_evidence_claim, self_review_only |
-| TGP-f942595ae0 | G000130 | staged | model | core and frame model | แบบจำลองแกนกลางและขอบ | needs_evidence_claim, self_review_only |
-| TGP-fabb6ec2d2 | G000131 | staged | entity | port town | เมืองท่า | needs_evidence_claim, self_review_only |
+| TGP-ba0a0d9ddd | G000109 | staged | region | Central business district | ย่านศูนย์กลางธุรกิจ | claim_unverified, self_review_only |
+| TGP-bdff6599e5 | G000110 | staged | theory | Central place theory | ทฤษฎีแหล่งกลาง | claim_unverified, self_review_only |
+| TGP-c0f28a2ba5 | G000111 | staged | entity | grid village | หมู่บ้านผังตารางกริด | claim_unverified, self_review_only |
+| TGP-c1f4381e84 | G000112 | staged | theory | Classical theory | กลุ่มทฤษฎีคลาสสิก | claim_unverified, self_review_only |
+| TGP-c25073f7ee | G000113 | staged | entity | irregular cluster village | หมู่บ้านรวมกลุ่มไม่เป็นระเบียบ | claim_unverified, self_review_only |
+| TGP-c9977861d8 | G000114 | staged | classification | order of goods and services | ระดับของสินค้าและบริการ | claim_unverified, self_review_only |
+| TGP-caf251119d | G000115 | staged | phenomenon | residential segregation | การแยกเขตอยู่อาศัย | claim_unverified, self_review_only |
+| TGP-ccd835ee42 | G000116 | staged | model | rank-size rule | กฎลำดับ-ขนาดของเมือง | claim_unverified, self_review_only |
+| TGP-cd2d1c3d59 | G000117 | staged | variable | threshold population | ระดับทรงตัว | claim_unverified, self_review_only |
+| TGP-cebfb80f23 | G000118 | staged | theory | Modernization theory | ทฤษฎีการทำให้ทันสมัย | claim_unverified, self_review_only |
+| TGP-d064abb1f2 | G000119 | staged | entity | Primate city | เอกนคร | claim_unverified, self_review_only |
+| TGP-d592d1ea93 | G000120 | staged | model | North-South model | ตัวแบบการพัฒนาเหนือ-ใต้ | claim_unverified, self_review_only |
+| TGP-dd9d35bf66 | G000121 | staged | entity | Newly industrialized countries | ประเทศอุตสาหกรรมใหม่ | claim_unverified, self_review_only |
+| TGP-e1a16ae57e | G000122 | staged | theory | Theory of imperialism | ทฤษฎีจักรวรรดินิยม | claim_unverified, self_review_only |
+| TGP-e440f6c30a | G000123 | staged | process | Counterurbanization | การถ่วงความเป็นเมือง | claim_unverified, self_review_only |
+| TGP-e589622d61 | G000124 | staged | variable | location rent | ค่าเช่าที่ดิน | claim_unverified, self_review_only |
+| TGP-e6e13d7ba2 | G000125 | staged | entity | walled village | หมู่บ้านที่มีกำแพงล้อมรอบ | claim_unverified, self_review_only |
+| TGP-ed4b9240da | G000126 | staged | model | Urbanization curve | เส้นโค้งการทำให้เป็นเมือง | claim_unverified, self_review_only |
+| TGP-f17e69c90c | G000127 | staged | model | housing and family life cycle | ที่อยู่อาศัยกับวัฏจักรชีวิต | claim_unverified, self_review_only |
+| TGP-f5d1d76f94 | G000128 | staged | concept | Sustainable development | การพัฒนาอย่างยั่งยืน | claim_unverified, self_review_only |
+| TGP-f628998512 | G000129 | staged | region | sphere of influence | เขตอิทธิพล | claim_unverified, self_review_only |
+| TGP-f942595ae0 | G000130 | staged | model | core and frame model | แบบจำลองแกนกลางและขอบ | claim_unverified, self_review_only |
+| TGP-fabb6ec2d2 | G000131 | staged | entity | port town | เมืองท่า | claim_unverified, self_review_only |
 | anchor:cat-settlement | G000074 | category_anchor | discipline | Settlement geography | ภูมิศาสตร์การตั้งถิ่นฐาน | self_review_only |
 
 ## Edges

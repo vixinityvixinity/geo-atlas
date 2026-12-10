@@ -22,6 +22,7 @@ class PilotPlan(unittest.TestCase):
         out = cls.tmp / "plan"
         out.mkdir()
         shutil.copy(PLAN / "id-reservations.json", out / "id-reservations.json")  # reservations are append-only
+        shutil.copy(PLAN / "claims-manifest.json", out / "claims-manifest.json")
         ingest_plan.main(["plan", "--run", str(RUN), "--out-dir", str(out), "--candidate-core", str(cls.tmp / "core")])
         ingest_plan.main(["preview", "--run", str(RUN), "--out", str(cls.tmp / "staged")])
         ingest_plan.main(["backlog", "--out", str(cls.tmp / "BACKLOG.md")])
@@ -33,13 +34,13 @@ class PilotPlan(unittest.TestCase):
         shutil.rmtree(cls.tmp)
 
     def test_committed_outputs_are_reproducible(self):
-        for f in ("ingestion-plan.json", "INGESTION_PLAN.md", "INDEPENDENT_REVIEW_PACKET.md", "id-reservations.json"):
+        for f in ("ingestion-plan.json", "INGESTION_PLAN.md", "id-reservations.json"):
             self.assertEqual((self.out / f).read_bytes(), (PLAN / f).read_bytes(), f)
         self.assertEqual((self.tmp / "BACKLOG.md").read_bytes(), (ROOT / "03_Atlas_Core/ingestion/BACKLOG.md").read_bytes())
 
     def test_self_review_admits_nothing_to_production(self):
         self.assertFalse(self.plan["reviewer"]["independent"])
-        self.assertEqual(self.plan["modes"]["independent"]["nodes"], [])
+        self.assertEqual(self.plan["modes"]["independent"]["nodes"], [])  # drafted claims have no independent verdict yet
         self.assertEqual(self.plan["modes"]["independent"]["edges"], [])
         self.assertEqual(self.plan["modes"]["independent"]["core_after"], self.plan["core_before"])
 
@@ -60,10 +61,10 @@ class PilotPlan(unittest.TestCase):
         self.assertTrue(all(int(i[1:]) > top for i in ids))
         self.assertEqual(res["status"], "reserved_not_allocated")
 
-    def test_every_new_concept_waits_for_an_evidence_claim(self):
+    def test_every_new_concept_waits_for_a_claim_verdict(self):
         for n in self.plan["nodes"]:
             if n["kind"] == "staged":
-                self.assertIn("needs_evidence_claim", n["gates"], n["id"])
+                self.assertTrue({"needs_evidence_claim", "claim_unverified"} & set(n["gates"]), n["id"])
         rows = [r for r in self.plan["inventory_rows"] if r["status"] == "new_concept"]
         self.assertEqual(len(rows), sum(1 for n in self.plan["nodes"] if n["kind"] == "staged"))
         self.assertTrue(all(r["evidence_claim_id"] is None for r in rows))
@@ -96,6 +97,15 @@ class PilotPlan(unittest.TestCase):
         core = {c["id"] for c in json.loads((ROOT / "03_Atlas_Core/data/concepts.json").read_text(encoding="utf-8"))}
         self.assertTrue(all(c["subject"] in core for c in m["claims"]))
 
+
+    def test_review_template_covers_every_decision_and_is_incomplete_until_filled(self):
+        t = json.loads((PLAN / "review-decisions-template.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(t["claims"]), 54)
+        self.assertEqual(len(t["edges"]), len(self.plan["edges"]))
+        self.assertEqual(len(t["flagged_cases"]), 8)
+        self.assertTrue(all(c["claim_sha256"] for c in t["claims"]))
+        self.assertEqual(ingest_plan.main(["check-review", "--template", str(PLAN / "review-decisions-template.json"),
+                                           "--decisions", str(PLAN / "review-decisions-template.json")]), 1)
 
 if __name__ == "__main__":
     unittest.main()

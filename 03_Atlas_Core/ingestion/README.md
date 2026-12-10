@@ -46,3 +46,7 @@ Permanent numbers are reserved in `id-reservations.json`, append-only and determ
 ## Rollout of the remaining reviewed batches
 
 `BACKLOG.md` lists the reviewed backlog (batches 0003-0021, as staged for Atlas World) by primary category, with cross-volume merges and nested-label pairs for the reviewer. Each further scope repeats the same steps without changing the pipeline: `enrich.py collect` (workspace, adds the scope to `SCOPES`), discovery, `enrich.py build`, review, `strength.py`, `enrich.py dry-run`, then this procedure. Batch 0022 is extracted but not editorially reviewed and stays out.
+
+## Consolidated review packet
+
+`ingest_plan.py packet` builds one packet for the independent reviewer: the private `REVIEW_PACKET.md` with the quote transcripts and cropped scan images (workspace only, never committed) and the public `INDEPENDENT_REVIEW_PACKET.md` with `review-decisions-template.json` (54 claims, 8 flagged ontology decisions, 45 relationship strengths). `ingest_plan.py check-review <file>` checks a returned decision file for completeness. The two partial quotations were finished from their continuation pages only (HUM-03 pdf p12 and p62).
