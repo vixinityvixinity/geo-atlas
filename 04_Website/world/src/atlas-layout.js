@@ -50,6 +50,8 @@
     const X = new Float32Array(n), Y = new Float32Array(n), VX = new Float32Array(n), VY = new Float32Array(n);
     const R = new Float32Array(n), PIN = new Float32Array(n), SX = new Float32Array(n), SY = new Float32Array(n);
     const spacing = opts.spacing || 30;
+    // Relationship springs (units: world units). restBase + restSpan*(1-w) is the length below which a link stops pulling; stiffness is k0 + k1*w^power.
+    const REL = Object.assign({ restBase: 20, restSpan: 130, k0: 0.001, k1: 0.06, power: 2 }, opts.relation);
     const branches = Math.max(1, 1 + nodes.reduce((m, x) => Math.max(m, x.branch), 0));
     const childCount = new Int32Array(n), subtree = new Int32Array(n).fill(1);
     const children = Array.from({ length: n }, () => []);
@@ -233,7 +235,7 @@
       for (let e = 0; e < edgeA.length; e++) {
         const a = edgeA[e], b = edgeB[e], w = edgeW[e];
         const dx = X[b] - X[a], dy = Y[b] - Y[a], d = Math.hypot(dx, dy) || 1;
-        const rest = 70 + 120 * (1 - w), s = (d - rest) * (0.003 + 0.016 * w);
+        const rest = REL.restBase + REL.restSpan * (1 - w), s = (d - rest) * (REL.k0 + REL.k1 * Math.pow(w, REL.power));
         if (d < rest) continue; // attraction only: spacing is handled by repulsion
         VX[a] += dx / d * s; VY[a] += dy / d * s; VX[b] -= dx / d * s; VY[b] -= dy / d * s;
       }

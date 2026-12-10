@@ -46,6 +46,7 @@ One continuous space. No containers, islands or circular groups.
 - Nodes are inserted outward by a spiral search on a spatial-hash occupancy grid, so every
   node lands in the nearest free spot to where its parent and its relationships want it.
 - Branches get wedge-weighted axes. Siblings fan around the parent, ordered by affinity.
+- Relationship springs respond to the strength of a link, not only to its existence: a link stops pulling inside a rest length of 20 + 130 x (1 - strength) units and its stiffness grows as 0.001 + 0.06 x strength squared (`opts.relation` overrides these). With every link at 0.35 versus every link at 0.8 on Core plus staged, linked pairs sit 107 versus 68 units apart (ratio 0.64; the previous constants gave 0.85) and `layout-check.cjs` fails above 0.8. Null strength is still a weak 0.15.
 - Relationship attraction and short-range repulsion relax the result with capped movement,
   then a positional separation pass guarantees minimum spacing.
 - Textbook co-occurrence (records on the same page) adds weak layout-only affinity. These

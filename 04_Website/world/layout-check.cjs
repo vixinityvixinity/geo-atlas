@@ -84,7 +84,14 @@ const again = run('again', coreOnly); let same = true; for (let i = 0; i < core7
 for (const r of out) delete r.result;
 console.table(out.map(r => ({ label: r.label, nodes: r.nodes, ms: r.layoutMs, R: r.worldRadius, nnMin: r.nearestMin, nnP05: r.nearestP05, nnMed: r.nearestMedian, '<12': r.pairsUnder12, '<20': r.pairsUnder20, coherence: r.branchCoherence, orphans: r.orphans, treeEdge: r.meanTreeEdge })));
 console.log('stability', stability, 'deterministic', same);
-if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ runs: out, stability, deterministic: same }, null, 1));
+if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ runs: out, stability, deterministic: same, strengthResponse: { weakMean, strongMean, pullRatio } }, null, 1));
+// Strength response: the layout must react to the strength of a relationship, not only to its existence.
+// Every relationship gets the same weak strength (0.35), then the same strong one (0.8); linked pairs must sit clearly closer in the second layout.
+const dose = w => { const g = Object.assign({}, withStaged, { edges: withStaged.edges.map(e => Object.assign({}, e, { w })) });
+  const r = run('dose', g), d = g.edges.map(e => Math.hypot(r.result.x[e.a] - r.result.x[e.b], r.result.y[e.a] - r.result.y[e.b]));
+  return d.reduce((x, y) => x + y, 0) / d.length; };
+const weakMean = dose(0.35), strongMean = dose(0.8), pullRatio = +(strongMean / weakMean).toFixed(2);
+console.log('strength response: all-0.35 ' + weakMean.toFixed(0) + ', all-0.8 ' + strongMean.toFixed(0) + ', ratio ' + pullRatio);
 // Thresholds: fail the check (exit 1) when layout quality regresses.
 const fails = [];
 for (const r of out) {
@@ -94,6 +101,7 @@ for (const r of out) {
   if (r.branchCoherence < 0.8) fails.push(r.label + ': coherence ' + r.branchCoherence);
 }
 if (!same) fails.push('layout not deterministic');
+if (pullRatio > 0.8) fails.push('strong relationships are not pulled closer than weak ones (ratio ' + pullRatio + ' > 0.8)');
 if (stability.seededMedianShift > 15) fails.push('seeded Core positions moved ' + stability.seededMedianShift);
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
 console.log('layout checks passed');
