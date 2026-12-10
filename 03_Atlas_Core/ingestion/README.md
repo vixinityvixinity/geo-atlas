@@ -22,6 +22,10 @@ python -B -X utf8 08_Tools/extraction/ingest_plan.py backlog --out 03_Atlas_Core
 python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_ingest_plan.py"
 ```
 
+## Evidence claims (owner decision 2026-12-10)
+
+Each new concept gets a textbook claim generated from its approved item (`ingest_plan.py claims --plan ... --editorial <workspace editorial-decisions-HUM-02> --out <workspace-only dir> --manifest .../claims-manifest.json`). The claim quotes source text, so `claims.json` and `verifications-draft.json` stay on the workspace; the committed manifest holds only ids, subjects and hashes. Following the C000072 precedent, a claim's subject is the nearest Core concept above the new concept. No scientific verdict is generated: the independent reviewer gives one per claim, and a claim whose item has an admitted Fact Audit correction needs a `corrected` verdict. An excerpt verification is drafted only where the editorial review recorded that the transcription matches the scan; every other quote needs a scan transcript check first (flag `quote_needs_scan_transcript`).
+
 ## Modes and gates
 
 `plan` evaluates two modes over the same projection. **independent** admits only records with no gate: this is what may enter production Core. **preview** also admits records whose only gates are review gates, so the reviewer sees the full projection; it is never an ingestion input. Both candidate Cores must pass `03_Atlas_Core/validate.py`.

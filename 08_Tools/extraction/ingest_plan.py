@@ -581,6 +581,86 @@ def backlog(args):
     return 0
 
 
+# ---------------------------------------------------------------- evidence claims for new concepts (owner decision 2026-12-10)
+
+def claims(args):
+    """Draft one textbook claim per new concept from its scan-checked approved item, in atlas_ingest's --claims shape, with
+    an excerpt-verification draft and no scientific verdict (the independent reviewer gives it). Claims quote source text,
+    so --out must be a workspace-only directory; --manifest (committable) records ids and hashes, never text."""
+    sys.path.insert(0, str(ROOT / "08_Tools"))
+    from atlas_ingest import digest, encode
+    plan_ = load(args.plan)
+    editorial = Path(args.editorial)
+    items = {i["id"]: i for i in load(editorial / "approved-inventory.json")}
+    decisions = {d["record_id"]: d for d in load(editorial / "item-decisions.json")}
+    run = ROOT / "03_Atlas_Core/enrichment" / plan_["run"]
+    ctx, _, _, dr = context(run, Path(args.core), Path(args.website_data))
+    parents = enrich.parents_after(ctx, False)
+    anchors = {c["id"]: c["anchor"] for c in load(Path(args.core) / "categories.json")}
+
+    def core_subject(ref, hops=0):  # nearest Core concept above the new one (the C000072 precedent: claim about a model, subject its discipline)
+        p = parents.get(ref)
+        if p is None or hops > 12:
+            return None
+        if p.startswith("G"):
+            return p
+        if p in anchors:
+            return anchors[p]
+        if p in ctx.proposed_categories:
+            return ctx.proposed_categories[p]["navigation_parent"]
+        return core_subject(p, hops + 1)
+
+    reviewer = next(iter({d["reviewer"] for d in decisions.values()}), None)
+    out_claims, verifications, manifest = [], [], []
+    for row in sorted((r for r in plan_["inventory_rows"] if r["status"] == "new_concept"), key=lambda r: r["inventory_id"]):
+        iid, ref = row["inventory_id"], row["provisional_ref"]
+        it, dec = items.get(iid), decisions.get(iid) or {}
+        flags = []
+        label = ctx.concepts[ref]["label"]
+        entry = {"claim_id": "ENRC-" + iid, "inventory_id": iid, "provisional_ref": ref, "concept_reserved": row["concept_id_reserved"],
+                 "subject": core_subject(ref), "editorial_decision": dec.get("decision"), "scan_sha256": (dec.get("scan") or {}).get("sha256")}
+        if it is None:  # bounded scan extraction (HUM-01 p.90): gloss only, no stored source text
+            flags.append("needs_transcript")
+            entry.update(flags=flags, quote_sha256=None, claim_sha256=None)
+            manifest.append(entry)
+            continue
+        if any(a.get("state") == "admitted_correction" for a in it.get("audit", [])) or dec.get("decision") == "approve_source_record":
+            flags.append("needs_correction_verdict")  # Fact Audit calls for a correction: an ordinary approval is refused
+        if "Matches the scan" not in (dec.get("reason") or ""):  # "gloss and citation match" checks meaning, not the transcription
+            flags.append("quote_needs_scan_transcript")
+        if not entry["subject"]:
+            flags.append("no_core_subject")
+        pp = it.get("printed_page")
+        claim = {"id": entry["claim_id"], "source_id": it["source_id"], "pdf_page": it["pdf_page"], "locator": it["locator"],
+                 "printed_page": int(pp) if isinstance(pp, str) and pp.isdigit() else pp, "quote": it["source_text"],
+                 "statement": f"The textbook presents {label['en']} ({label.get('th') or 'no Thai label'}): {it.get('gloss_en') or ''}".strip(),
+                 "subject": {"id": entry["subject"], "namespace": "core"} if entry["subject"] else None, "related": None}
+        h = digest(encode(claim))
+        out_claims.append(claim)
+        if "quote_needs_scan_transcript" not in flags:
+            verifications.append({"source_id": it["source_id"], "pdf_page": it["pdf_page"], "revision": None, "reviewer": reviewer,
+                                  "status": "verified", "transcript": it["source_text"], "claim_id": claim["id"], "claim_sha256": h,
+                                  "basis": "editorial scan check: " + (dec.get("reason") or "")[:120],
+                                  "fill_on_workspace": "revision from the atlas_ingest review queue"})
+        entry.update(flags=flags, quote_sha256=digest(it["source_text"].encode("utf-8")), claim_sha256=h)
+        manifest.append(entry)
+    if args.out:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        enrich.dump(out / "claims.json", out_claims)
+        enrich.dump(out / "verifications-draft.json", verifications)
+    summary = {"claims_drafted": len(out_claims), "new_concepts": len(manifest),
+               "flags": dict(sorted(Counter(f for m in manifest for f in m["flags"]).items())),
+               "ready_for_verdict": sum(1 for m in manifest if m["claim_sha256"] and not set(m["flags"]) - {"needs_correction_verdict"}),
+               "excerpt_verifications_drafted": len(verifications)}
+    enrich.dump(args.manifest, {"schema": SCHEMA, "run": plan_["run"], "stage": "evidence-claims",
+                                "decision": "owner 2026-12-10: generate claims from approved items; verdicts by the independent reviewer",
+                                "editorial_reviewer": reviewer, "summary": summary, "claims": manifest,
+                                "note": "Claim text stays on the workspace (claims.json). Subjects follow the C000072 precedent: the nearest Core concept above the new one."})
+    print(json.dumps(summary, sort_keys=True))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -597,8 +677,15 @@ def main(argv=None):
     b.add_argument("--staged", default=str(ROOT / "04_Website/world/data/staged/staged.json"))
     b.add_argument("--core", default=str(ROOT / "03_Atlas_Core/data"))
     b.add_argument("--out", required=True)
+    c = sub.add_parser("claims")
+    c.add_argument("--plan", required=True)
+    c.add_argument("--editorial", required=True, help="workspace editorial-decisions-HUM-02 directory")
+    c.add_argument("--core", default=str(ROOT / "03_Atlas_Core/data"))
+    c.add_argument("--website-data", default=str(ROOT / "04_Website/src/data"))
+    c.add_argument("--out", help="workspace-only directory for claims.json and verifications-draft.json")
+    c.add_argument("--manifest", required=True, help="committable ids-and-hashes manifest")
     a = ap.parse_args(argv)
-    return {"plan": plan, "preview": preview, "backlog": backlog}[a.cmd](a)
+    return {"plan": plan, "preview": preview, "backlog": backlog, "claims": claims}[a.cmd](a)
 
 
 if __name__ == "__main__":

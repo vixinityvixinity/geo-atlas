@@ -86,6 +86,16 @@ class PilotPlan(unittest.TestCase):
             if c.get("status") == "enrichment_provisional":
                 self.assertIn(c["parent"], ids, c["id"])
 
+    def test_claims_manifest_covers_new_concepts_without_source_text(self):
+        m = json.loads((PLAN / "claims-manifest.json").read_text(encoding="utf-8"))
+        rows = {r["inventory_id"] for r in self.plan["inventory_rows"] if r["status"] == "new_concept"}
+        self.assertEqual({c["inventory_id"] for c in m["claims"]}, rows)
+        text = json.dumps(m, ensure_ascii=False)
+        self.assertNotIn('"quote"', text)
+        self.assertNotIn('"transcript"', text)
+        core = {c["id"] for c in json.loads((ROOT / "03_Atlas_Core/data/concepts.json").read_text(encoding="utf-8"))}
+        self.assertTrue(all(c["subject"] in core for c in m["claims"]))
+
 
 if __name__ == "__main__":
     unittest.main()
