@@ -15,10 +15,11 @@ src = root / "src"
 ap = argparse.ArgumentParser(description="Build Atlas World. --staged/--out build a review preview (for example the ingestion pilot) without touching world/dist.")
 ap.add_argument("--staged", default=str(root / "data" / "staged"), help="staged layer directory (default world/data/staged)")
 ap.add_argument("--out", default=str(root / "dist"), help="output directory (default world/dist)")
+ap.add_argument("--core", default=str(site / "src" / "data"), help="Core data directory (default the site's Core copy); a candidate Core renders a populated Atlas for review")
 args = ap.parse_args()
 output = Path(args.out)
 output.mkdir(parents=True, exist_ok=True)
-data = site / "src" / "data"  # the site's Core copy (drift-checked against 03_Atlas_Core by tgeo.py copies)
+data = Path(args.core)  # default: the site's Core copy (drift-checked against 03_Atlas_Core by tgeo.py copies)
 manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
 packed = {key: json.loads((data / path).read_text(encoding="utf-8")) for key, path in manifest["files"].items()}
 packed["manifest"] = manifest

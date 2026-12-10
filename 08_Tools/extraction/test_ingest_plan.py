@@ -23,7 +23,9 @@ class PilotPlan(unittest.TestCase):
         out.mkdir()
         shutil.copy(PLAN / "id-reservations.json", out / "id-reservations.json")  # reservations are append-only
         shutil.copy(PLAN / "claims-manifest.json", out / "claims-manifest.json")
-        ingest_plan.main(["plan", "--run", str(RUN), "--out-dir", str(out), "--candidate-core", str(cls.tmp / "core")])
+        shutil.copy(PLAN / "secondary-review.json", out / "secondary-review.json")
+        ingest_plan.main(["plan", "--run", str(RUN), "--out-dir", str(out), "--candidate-core", str(cls.tmp / "core"),
+                          "--candidate-core-secondary", str(cls.tmp / "core-secondary")])
         ingest_plan.main(["preview", "--run", str(RUN), "--out", str(cls.tmp / "staged")])
         ingest_plan.main(["backlog", "--out", str(cls.tmp / "BACKLOG.md")])
         cls.plan = json.loads((out / "ingestion-plan.json").read_text(encoding="utf-8"))
@@ -34,7 +36,8 @@ class PilotPlan(unittest.TestCase):
         shutil.rmtree(cls.tmp)
 
     def test_committed_outputs_are_reproducible(self):
-        for f in ("ingestion-plan.json", "INGESTION_PLAN.md", "id-reservations.json"):
+        for f in ("ingestion-plan.json", "INGESTION_PLAN.md", "id-reservations.json", "id-mapping-secondary.json", "candidate-delta-secondary.json",
+                  "verdicts-secondary.json", "quarantine-secondary.json"):
             self.assertEqual((self.out / f).read_bytes(), (PLAN / f).read_bytes(), f)
         self.assertEqual((self.tmp / "BACKLOG.md").read_bytes(), (ROOT / "03_Atlas_Core/ingestion/BACKLOG.md").read_bytes())
 
@@ -106,6 +109,56 @@ class PilotPlan(unittest.TestCase):
         self.assertTrue(all(c["claim_sha256"] for c in t["claims"]))
         self.assertEqual(ingest_plan.main(["check-review", "--template", str(PLAN / "review-decisions-template.json"),
                                            "--decisions", str(PLAN / "review-decisions-template.json")]), 1)
+
+    # ---- Claude secondary review (not independent): admitted set, candidate, quarantine, mapping
+    def test_secondary_candidate_validates_and_is_a_subset_of_preview(self):
+        sec, pre = self.plan["modes"]["secondary"], self.plan["modes"]["preview"]
+        self.assertTrue(set(sec["nodes"]) < set(pre["nodes"]))
+        self.assertTrue(set(sec["edges"]) <= set(pre["edges"]))
+        sys.path.insert(0, str(ROOT / "03_Atlas_Core"))
+        from validate import validate, load
+        self.assertEqual(validate(load(self.tmp / "core-secondary")), sec["core_after"])
+        self.assertEqual(self.plan["modes"]["independent"]["nodes"], [])  # a secondary review never opens production
+
+    def test_secondary_quarantine_is_complete_and_disjoint(self):
+        q = json.loads((self.out / "quarantine-secondary.json").read_text(encoding="utf-8"))["records"]
+        qids = {r["id"] for r in q}
+        adm = set(self.plan["modes"]["secondary"]["nodes"]) | set(self.plan["modes"]["secondary"]["edges"])
+        self.assertFalse(qids & adm)
+        self.assertTrue(all(r["reasons"] for r in q))
+        sec = json.loads((self.out / "secondary-review.json").read_text(encoding="utf-8"))
+        for c in sec["claims"]:  # nothing uncertain, mismatched or rejected is admitted
+            if c.get("uncertain") or c["quote_matches_scan"] is not True or c["verdict"] not in ("approved", "corrected"):
+                ref = next(m["provisional_ref"] for m in json.loads((self.out / "claims-manifest.json").read_text(encoding="utf-8"))["claims"] if m["claim_id"] == c["claim_id"])
+                self.assertNotIn(ref, adm, c["claim_id"])
+        for key in ("nodes", "flagged_cases"):
+            for x in sec[key]:
+                if x.get("uncertain"):
+                    self.assertNotIn(x["ref"], adm)
+
+    def test_secondary_id_mapping_is_reversible_and_verdicts_match_admitted_claims(self):
+        m = json.loads((self.out / "id-mapping-secondary.json").read_text(encoding="utf-8"))
+        res = json.loads((self.out / "id-reservations.json").read_text(encoding="utf-8"))
+        self.assertEqual({x["provisional"]: x["permanent"] for x in m["concepts"]}, {k: res["concepts"][k] for k in self.plan["modes"]["secondary"]["nodes"]})
+        self.assertEqual(len({x["permanent"] for x in m["concepts"]}), len(m["concepts"]))
+        self.assertEqual(m["status"], "reserved_not_allocated")
+        v = json.loads((self.out / "verdicts-secondary.json").read_text(encoding="utf-8"))["verdicts"]
+        mani = json.loads((self.out / "claims-manifest.json").read_text(encoding="utf-8"))["claims"]
+        adm = set(self.plan["modes"]["secondary"]["nodes"])
+        self.assertEqual({x["claim_id"] for x in v}, {c["claim_id"] for c in mani if c["provisional_ref"] in adm})
+        for x in v:
+            self.assertFalse("independent" in x["reviewer"] and "not independent" not in x["reviewer"])
+            if x["status"] == "corrected":
+                self.assertTrue(x["finding"] and all(s.get("url") and s.get("locator") for s in x["scientific_sources"]))
+
+    def test_secondary_mode_overlay_labels_review_as_not_independent(self):
+        out = self.tmp / "staged-secondary"
+        ingest_plan.main(["preview", "--run", str(RUN), "--out", str(out), "--mode", "secondary"])
+        s = json.loads((out / "staged.json").read_text(encoding="utf-8"))
+        enr = [c for c in s["concepts"] if c.get("status") == "enrichment_provisional"]
+        self.assertEqual(len(enr), len(self.plan["modes"]["secondary"]["nodes"]))
+        self.assertTrue(all(c["enrichment"]["review"] == "claude_secondary" for c in enr))
+
 
 if __name__ == "__main__":
     unittest.main()

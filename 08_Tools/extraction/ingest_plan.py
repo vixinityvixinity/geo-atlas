@@ -122,8 +122,104 @@ def gates(ctx, ledger, strengths, dr, drafted=()):
     return nodes, edges
 
 
+def secondary_gates(ctx, gate_n, gate_e, dr, sec, claims):
+    """Gates under the Claude secondary review (not independent). A record clears only when every decision that covers it
+    is a confirm (or a change that is applied) with no uncertainty; otherwise it is quarantined with the reason. Returns
+    (nodes, edges, quarantine) where quarantine maps id -> reasons."""
+    applied = sec.get("applied", {})
+    dec = {}
+    for key, idk in (("flagged_cases", "ref"), ("nodes", "ref"), ("edges", "id")):
+        for x in sec.get(key, []):
+            dec.setdefault(x[idk], []).append(x)
+    cl = {c["claim_id"]: c for c in sec.get("claims", [])}
+    by_ref = {}
+    for m in claims:
+        by_ref.setdefault(m["provisional_ref"], []).append(m["claim_id"])
+    why = {}
+
+    def decided(ref, is_edge):
+        reasons = []
+        for x in dec.get(ref, []):
+            if x.get("uncertain"):
+                reasons.append("reviewer uncertain: " + (x.get("rationale") or ""))
+            elif x["decision"] == "confirm":
+                if is_edge and x.get("relevance_confirmed") is False and ref not in applied.get("edge_strength", {}):
+                    reasons.append("relevance not confirmed")
+            elif x["decision"] == "change":
+                if not (ref in applied.get("nodes", {}) or ref in applied.get("edge_strength", {})):
+                    reasons.append("change not applied: " + (x.get("rationale") or ""))
+            else:
+                reasons.append("rejected: " + (x.get("rationale") or ""))
+        if not dec.get(ref):
+            reasons.append("no secondary decision")
+        return reasons
+
+    nodes, edges = {}, {}
+    for n in dr["nodes"]:
+        nid = n["id"]
+        g = list(gate_n[nid])
+        if n["kind"] in ("context",) or "endpoint_not_admitted" in g:
+            nodes[nid] = g
+            continue
+        reasons = decided(nid, False)
+        if n["kind"] == "staged":
+            cids = by_ref.get(nid, [])
+            if not cids:
+                reasons.append("no evidence claim")
+            for cid in cids:
+                c = cl.get(cid)
+                if not c:
+                    reasons.append(f"claim {cid} has no secondary verdict")
+                elif c.get("uncertain"):
+                    reasons.append(f"claim {cid} uncertain: " + (c.get("rationale") or ""))
+                elif c["quote_matches_scan"] is not True:
+                    reasons.append(f"claim {cid} quotation does not match the scan")
+                elif c["verdict"] not in ("approved", "corrected"):
+                    reasons.append(f"claim {cid} verdict {c['verdict']}")
+                elif c["verdict"] == "corrected" and not (c.get("finding") and c.get("scientific_sources")):
+                    reasons.append(f"claim {cid} corrected without finding and sources")
+        if reasons:
+            why[nid] = reasons
+            nodes[nid] = ["secondary_quarantine"]
+        else:
+            nodes[nid] = ["secondary_review_only"]
+    for e in dr["edges"]:
+        reasons = decided(e["id"], True)
+        if reasons:
+            why[e["id"]] = reasons
+            edges[e["id"]] = ["secondary_quarantine"]
+        else:
+            edges[e["id"]] = ["secondary_review_only"]
+    return nodes, edges, why
+
+
+def apply_secondary(dr, sec):
+    """Copy of the dry-run projection with the applied secondary changes (labels, types, strengths, dropped evidence)."""
+    dr = json.loads(json.dumps(dr))
+    ap = sec.get("applied", {})
+    for n in dr["nodes"]:
+        a = ap.get("nodes", {}).get(n["id"])
+        if a:
+            if a.get("label_th"):
+                n["label"]["th"] = a["label_th"]
+            if a.get("label_en"):
+                n["label"]["en"] = a["label_en"]
+            if a.get("reparent"):
+                dr.setdefault("reparent", {})[n["id"]] = a["reparent"]
+                n["nav_parent"] = a["reparent"]
+            if a.get("type"):
+                n["type"] = a["type"]
+            n["aliases_add"] = a.get("aliases_add", [])
+    for e in dr["edges"]:
+        if e["id"] in ap.get("edge_strength", {}):
+            e["strength"] = ap["edge_strength"][e["id"]]
+        if e["id"] in ap.get("edge_drop_evidence", {}):
+            e["drop_items"] = ap["edge_drop_evidence"][e["id"]]
+    return dr
+
+
 def admitted(nodes, edges, dr, mode):
-    ok = (lambda g: not g) if mode == "independent" else (lambda g: set(g) <= REVIEW_ONLY)
+    ok = (lambda g: not g) if mode == "independent" else (lambda g: set(g) <= {"secondary_review_only"}) if mode == "secondary" else (lambda g: set(g) <= REVIEW_ONLY)
     an = {k for k, g in nodes.items() if ok(g)}
     ae = set()
     for e in dr["edges"]:
@@ -172,12 +268,13 @@ def node_items(ctx, nid):
     return []
 
 
-def candidate_core(ctx, core, dr, res, an, ae, gate_n, gate_e, strengths):
+def candidate_core(ctx, core, dr, res, an, ae, gate_n, gate_e, strengths, sec_claims=None):
     """Apply the admitted records to a copy of Core. Classes and the category anchor are navigation-level concepts."""
     d = json.loads(json.dumps(core))
     gid = lambda x: x if x.startswith("G") else res["concepts"].get(x)
     by = {n["id"]: n for n in dr["nodes"]}
     parents = enrich.parents_after(ctx, False)
+    parents.update(dr.get("reparent", {}))
     cat_anchor = {c["id"]: c["anchor"] for c in d["categories"]}
     for cid in ctx.proposed_categories:
         if "anchor:" + cid in an:
@@ -224,13 +321,19 @@ def candidate_core(ctx, core, dr, res, an, ae, gate_n, gate_e, strengths):
                 lab = (ctx.concepts.get(m) or {}).get("label", {}).get("en")
                 if lab and lab.lower() != n["label"]["en"].lower():
                     aliases.append(lab)
+        aliases += n.get("aliases_add", [])
         d["concepts"].append({
             "id": g, "label": n["label"], "type": n["type"], "aliases": sorted(set(aliases)),
             "origin": "source" if n["kind"] in ("staged", "context") else "context",
             "label_status": "editorial_normalization", "record_origin": "enrichment_ingestion_plan",
             "provisional_id": nid, "node_kind": n["kind"], "evidence": [{k: v for k, v in e.items() if k != "item_id"} for e in evidence_of(ctx, items)],
-            "review": {"transcription": "editorial_approved" if items else "not_applicable", "scientific": "pending",
-                       "ontology": "provisional_self_review" if "self_review_only" in gate_n[nid] else "independent"},
+            "review": ({"transcription": "editorial_approved" if items else "not_applicable",
+                        "scientific": "claude_secondary:" + "+".join(sorted({c["verdict"] for c in sec_claims.get(nid, [])})) if sec_claims and sec_claims.get(nid) else "pending",
+                        "ontology": "claude_secondary_review", "independent": False}
+                       if sec_claims is not None else
+                       {"transcription": "editorial_approved" if items else "not_applicable", "scientific": "pending",
+                        "ontology": "provisional_self_review" if "self_review_only" in gate_n[nid] else "independent"}),
+            **({"claims": [c["claim_id"] for c in sec_claims.get(nid, [])]} if sec_claims and sec_claims.get(nid) else {}),
             "ingestion_gates": gate_n[nid]})
         cat = category(nid)
         d["memberships"].append({"concept_id": g, "category_id": cat, "role": "primary"})
@@ -254,11 +357,12 @@ def candidate_core(ctx, core, dr, res, an, ae, gate_n, gate_e, strengths):
         r = rels[e["id"]]
         d["relationships"].append({
             "id": res["relationships"][e["id"]], "from": gid(e["from"]), "to": gid(e["to"]), "type": e["type"],
-            "evidence": [{k: v for k, v in x.items() if k != "item_id"} for x in evidence_of(ctx, (r.get("evidence") or {}).get("items", []))],
+            "evidence": [{k: v for k, v in x.items() if k != "item_id"} for x in evidence_of(ctx, [i for i in (r.get("evidence") or {}).get("items", []) if i not in e.get("drop_items", [])])],
             "origin": "source" if r.get("tier") == "textbook" else r.get("tier"), "tier": r.get("tier"),
             "qualifier": r.get("qualifier"), "scientific_status": "pending", "visibility": "provisional",
             "strength": e.get("strength"), "strength_rubric": 1 if e["id"] in strengths else None,
-            "provisional_id": e["id"], "ingestion_gates": gate_e[e["id"]]})
+            "provisional_id": e["id"], "ingestion_gates": gate_e[e["id"]],
+            **({"review": {"strength": "claude_secondary_review", "independent": False}} if sec_claims is not None else {})})
     return d
 
 
@@ -286,6 +390,10 @@ def plan(args):
         result[mode] = {"nodes": sorted(an), "edges": sorted(ae), "core_after": stats, "gates_nodes": gn, "gates_edges": ge}
         if args.candidate_core and mode == "preview":
             write_core(Path(args.candidate_core), cc, core_dir)
+    sec_out = None
+    sec_path = out_dir / "secondary-review.json"
+    if sec_path.exists() and mpath.exists():
+        sec_out = secondary_mode(ctx, core, dr, res, gate_n, gate_e, strengths, load(sec_path), load(mpath)["claims"], args.candidate_core_secondary, core_dir, result)
     excluded = exclusions(ctx)
     rows = inventory_rows(ctx, dr, res)
     p = {"schema": SCHEMA, "run": run.name, "stage": "ingestion-plan",
@@ -299,13 +407,85 @@ def plan(args):
                         evidence_confidence=(strengths.get(e["id"]) or {}).get("evidence_confidence", {}).get("level"))
                    for e in sorted(dr["edges"], key=lambda e: e["id"])],
          "excluded": excluded, "inventory_rows": rows, "contract_checks": dr["checks"]}
+    if sec_out:
+        for n in p["nodes"]:
+            n["secondary"] = "admitted" if n["id"] in set(result["secondary"]["nodes"]) else "quarantined"
+        for e in p["edges"]:
+            e["secondary"] = "admitted" if e["id"] in set(result["secondary"]["edges"]) else "quarantined"
+        p["secondary_quarantine"] = sec_out["quarantine"]
     out_dir.mkdir(parents=True, exist_ok=True)
+    if sec_out:
+        for name in ("id-mapping-secondary.json", "candidate-delta-secondary.json", "verdicts-secondary.json", "quarantine-secondary.json"):
+            enrich.dump(out_dir / name, sec_out[name])
     enrich.dump(out_dir / "id-reservations.json", res)
     enrich.dump(out_dir / "ingestion-plan.json", p)
     enrich.write(out_dir / "INGESTION_PLAN.md", plan_md(p, ctx))
     s = {m: {"nodes": len(r["nodes"]), "edges": len(r["edges"]), "core_after": r["core_after"]} for m, r in result.items()}
     print(json.dumps(s, sort_keys=True))
     return 0
+
+
+def secondary_admit(ctx, dr, gate_n, gate_e, sec, claims):
+    dr_s = apply_secondary(dr, sec)
+    sn, se, why = secondary_gates(ctx, gate_n, gate_e, dr, sec, claims)
+    parents = enrich.parents_after(ctx, False)
+    parents.update(dr_s.get("reparent", {}))
+    while True:  # a node whose navigation parent is a non-Core node that is not admitted cannot be placed: cascade
+        an, ae = admitted(sn, se, dr_s, "secondary")
+        bad = []
+        for n in sorted(an):
+            q = parents.get(n)
+            q = "anchor:" + q if q in ctx.proposed_categories else q
+            if q and not q.startswith("G") and q not in an and q in sn:
+                bad.append((n, q))
+        if not bad:
+            break
+        for n, q in bad:
+            sn[n] = ["secondary_quarantine"]
+            why.setdefault(n, []).append("parent not admitted: " + q)
+    for e in dr["edges"]:
+        if e["id"] not in ae and "endpoint_not_admitted" in se[e["id"]] and "secondary_quarantine" not in se[e["id"]]:
+            why.setdefault(e["id"], []).append("an endpoint is not admitted")
+    return dr_s, an, ae, sn, se, why
+
+
+def secondary_mode(ctx, core, dr, res, gate_n, gate_e, strengths, sec, claims, dest, core_dir, result):
+    """Mode `secondary`: what the Claude secondary review admits. Not independent confirmation; never an ingestion input
+    for production until the owner authorizes it. Returns the extra output files."""
+    dr_s, an, ae, sn, se, why = secondary_admit(ctx, dr, gate_n, gate_e, sec, claims)
+    cl = {c["claim_id"]: c for c in sec["claims"]}
+    sec_claims = {}
+    for m in claims:
+        if m["claim_id"] in cl:
+            sec_claims.setdefault(m["provisional_ref"], []).append(cl[m["claim_id"]])
+    cc = candidate_core(ctx, core, dr_s, res, an, ae, sn, se, strengths, sec_claims)
+    stats = validate(cc)
+    result["secondary"] = {"nodes": sorted(an), "edges": sorted(ae), "core_after": stats, "gates_nodes": sn, "gates_edges": se}
+    if dest:
+        write_core(Path(dest), cc, core_dir)
+    kind = {n["id"]: n["kind"] for n in dr["nodes"]}
+    before = {k: {x["id"] for x in core[k]} for k in ("concepts", "relationships")}
+    delta = {"schema": SCHEMA, "run": sec["run"], "reviewer": sec["reviewer"], "status": "candidate_not_ingested",
+             "concepts": [c for c in cc["concepts"] if c["id"] not in before["concepts"]],
+             "relationships": [r for r in cc["relationships"] if r["id"] not in before["relationships"]],
+             "categories": [c for c in cc["categories"] if c["id"] not in {x["id"] for x in core["categories"]}],
+             "navigation": [x for x in cc["navigation"] if x not in core["navigation"]],
+             "memberships": [x for x in cc["memberships"] if x not in core["memberships"]],
+             "spatial_memberships": [x for x in cc["spatial_memberships"] if x not in core["spatial_memberships"]]}
+    mapping = {"schema": SCHEMA, "run": sec["run"], "status": "reserved_not_allocated",
+               "note": "Reversible: remove the listed permanent IDs (and the navigation, membership and spatial rows that name them) to roll the candidate back; provisional IDs remain the stable handles in the enrichment run.",
+               "concepts": [{"provisional": n, "permanent": res["concepts"][n], "kind": kind[n]} for n in sorted(an, key=lambda x: res["concepts"][x])],
+               "relationships": [{"provisional": e, "permanent": res["relationships"][e]} for e in sorted(ae, key=lambda x: res["relationships"][x])]}
+    ver = [{"claim_id": c["claim_id"], "claim_sha256": c["claim_sha256"], "status": c["verdict"],
+            "reviewer": sec["reviewer"]["name"] + " (not independent)", "rationale": c["rationale"],
+            **({"finding": c["finding"], "scientific_sources": c["scientific_sources"]} if c["verdict"] == "corrected" else {})}
+           for c in sec["claims"] if c["quote_matches_scan"] is True and not c.get("uncertain") and c["verdict"] in ("approved", "corrected")
+           and any(m["claim_id"] == c["claim_id"] and m["provisional_ref"] in an for m in claims)]
+    quarantine = {"schema": SCHEMA, "run": sec["run"], "note": "Held out of the secondary candidate. Each needs a human or ChatGPT decision or a fix; none was weakened to pass.",
+                  "records": [{"id": k, "reasons": v} for k, v in sorted(why.items())]}
+    return {"quarantine": quarantine["records"], "id-mapping-secondary.json": mapping, "candidate-delta-secondary.json": delta,
+            "verdicts-secondary.json": {"schema": SCHEMA, "format": "atlas_ingest --verdicts (revision and OCR queue ids fill on the workspace)", "verdicts": ver},
+            "quarantine-secondary.json": quarantine}
 
 
 def validate_load(core_dir):
@@ -372,18 +552,23 @@ def plan_md(p, ctx):
         L.append(f"| {m} | {len(r['nodes'])} | {len(r['edges'])} | {r['core_after']['concepts']} | {r['core_after']['relationships']} | yes |")
     L += ["", f"Core before: {p['core_before']['concepts']} concepts, {p['core_before']['relationships']} relationships, "
           f"{p['core_before']['categories']} categories.", "",
-          "`independent` is what may enter production Core now. `preview` adds records that wait only on review; it feeds the website preview.", "",
+          "`independent` is what may enter production Core now. `preview` adds records that wait only on review; it feeds the website preview. "
+          "`secondary` (when `secondary-review.json` exists) is what the Claude secondary review admits: a fresh Claude reviewer, not independent ChatGPT confirmation, and not a production input until the owner authorizes it.", "",
           "## Gates", "", "| Gate | Nodes | Edges | Meaning |", "|---|---|---|---|"]
     gn = Counter(g for n in p["nodes"] for g in n["gates"])
     ge = Counter(g for e in p["edges"] for g in e["gates"])
     for g in sorted(set(gn) | set(ge)):
         L.append(f"| `{g}` | {gn.get(g, 0)} | {ge.get(g, 0)} | {GATE_TEXT[g]} |")
-    L += ["", "## Nodes", "", "| Provisional id | Reserved | Kind | Type | English | Thai | Gates |", "|---|---|---|---|---|---|---|"]
+    L += ["", "## Nodes", "", "| Provisional id | Reserved | Kind | Type | English | Thai | Gates | Secondary |", "|---|---|---|---|---|---|---|---|"]
     for n in p["nodes"]:
-        L.append(f"| {n['id']} | {n['permanent_id_reserved'] or ''} | {n['kind']} | {n['type']} | {n['label']['en']} | {n['label'].get('th') or ''} | {', '.join(n['gates']) or 'none'} |")
-    L += ["", "## Edges", "", "| Provisional id | Reserved | From | Type | To | Strength | Relevance | Gates |", "|---|---|---|---|---|---|---|---|"]
+        L.append(f"| {n['id']} | {n['permanent_id_reserved'] or ''} | {n['kind']} | {n['type']} | {n['label']['en']} | {n['label'].get('th') or ''} | {', '.join(n['gates']) or 'none'} | {n.get('secondary', '')} |")
+    L += ["", "## Edges", "", "| Provisional id | Reserved | From | Type | To | Strength | Relevance | Gates | Secondary |", "|---|---|---|---|---|---|---|---|---|"]
     for e in p["edges"]:
-        L.append(f"| {e['id']} | {e['permanent_id_reserved']} | {ctx.label(e['from'])} | {e['type']} | {ctx.label(e['to'])} | {e['strength']} | {e['relevance'] or ''} | {', '.join(e['gates']) or 'none'} |")
+        L.append(f"| {e['id']} | {e['permanent_id_reserved']} | {ctx.label(e['from'])} | {e['type']} | {ctx.label(e['to'])} | {e['strength']} | {e['relevance'] or ''} | {', '.join(e['gates']) or 'none'} | {e.get('secondary', '')} |")
+    if p.get("secondary_quarantine"):
+        L += ["", "## Quarantined by the secondary review", "", "Held out of the secondary candidate; each needs a decision or a fix. Nothing was weakened to pass.", ""]
+        for x in p["secondary_quarantine"]:
+            L.append(f"- {x['id']}: " + "; ".join(r.replace("\n", " ")[:160] for r in x["reasons"]))
     L += ["", "## Deduplicated and excluded records", "", "| Ref | Label | Disposition | Detail |", "|---|---|---|---|"]
     for x in p["excluded"]:
         L.append(f"| {x['ref']} | {x['label'].get('en')} | {x['disposition']} | {x['detail']} |")
@@ -417,10 +602,17 @@ def preview(args):
     mpath = ROOT / "03_Atlas_Core/ingestion" / run.name / "claims-manifest.json"
     drafted = {c["provisional_ref"] for c in load(mpath)["claims"] if c.get("claim_sha256")} if mpath.exists() else set()
     gate_n, gate_e = gates(ctx, ledger, strengths, dr, drafted)
-    an, ae = admitted(gate_n, gate_e, dr, "preview")
+    review = "self_review"
+    if args.mode == "secondary":
+        sec = load(ROOT / "03_Atlas_Core/ingestion" / run.name / "secondary-review.json")
+        dr, an, ae, gate_n, gate_e, _ = secondary_admit(ctx, dr, gate_n, gate_e, sec, load(mpath)["claims"])
+        review = "claude_secondary"
+    else:
+        an, ae = admitted(gate_n, gate_e, dr, "preview")
     src = Path(args.staged)
     staged, queue, report = load(src / "staged.json"), load(src / "editorial_queue.json"), load(src / "stage_report.json")
     parents = enrich.parents_after(ctx, False)
+    parents.update(dr.get("reparent", {}))
     anchor_id = lambda c: "ENR-" + c  # category anchors become preview nodes
     by = {n["id"]: n for n in dr["nodes"]}
     gone = set(ctx.merged) | set(ctx.index_only)
@@ -437,7 +629,7 @@ def preview(args):
         n = by.get(c["id"])
         if n and c["id"] in an and n["kind"] == "staged":
             c.update(label=n["label"], type=n["type"], status="enrichment_provisional", parent=preview_parent(c["id"]) or c.get("parent"),
-                     enrichment={"run": run.name, "kind": "staged", "gates": gate_n[c["id"]], "evidence": placement_evidence(ctx, c["id"])})
+                     enrichment={"run": run.name, "kind": "staged", "gates": gate_n[c["id"]], "review": review, "evidence": placement_evidence(ctx, c["id"])})
             if ctx.concepts[c["id"]].get("consolidated_from"):
                 c["aliases"] = sorted(set(c.get("aliases", [])) | {ctx.concepts[m]["label"]["en"] for m in ctx.merged if ctx.merged[m] == c["id"]})
         concepts.append(c)
@@ -449,7 +641,7 @@ def preview(args):
                              "parent": preview_parent(n["id"]) if n["kind"] != "category_anchor" else ctx.proposed_categories[n["id"][7:]]["navigation_parent"],
                              "status": "enrichment_provisional", "aliases": [], "knowledge_count": 0,
                              "origin": "ontology_enrichment", "rationale": (ctx.classes.get(n["id"]) or ctx.proposed_categories.get(n["id"][7:]) or {}).get("rationale", ""),
-                             "enrichment": {"run": run.name, "kind": n["kind"], "gates": gate_n[n["id"]], "evidence": node_evidence(ctx, n["id"])}})
+                             "enrichment": {"run": run.name, "kind": n["kind"], "gates": gate_n[n["id"]], "review": review, "evidence": node_evidence(ctx, n["id"])}})
             have.add(nid)
     remap = lambda x: ctx.merged.get(x, x)
     knowledge = []
@@ -468,6 +660,8 @@ def preview(args):
         if r["from"] in ctx.index_only or r["to"] in ctx.index_only or f == t:
             continue
         s = (strengths.get(r["id"]) or {}).get("layout_strength")
+        if review == "claude_secondary" and r["id"] in ae:
+            s = next((e["strength"] for e in dr["edges"] if e["id"] == r["id"]), s)
         rels.append(dict(r, **{"from": f, "to": t, "strength": s if s is not None else r.get("strength")}))
         seen.add(r["id"])
     for e in sorted(dr["edges"], key=lambda e: e["id"]):
@@ -479,7 +673,7 @@ def preview(args):
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     staged_out = dict(staged, concepts=sorted(concepts, key=lambda c: c["id"]), knowledge=knowledge, relationships=rels,
-                      policy=staged["policy"] + " Preview overlay: reviewed ontology enrichment (" + run.name + "), provisional pending independent review; not Core.")
+                      policy=staged["policy"] + " Preview overlay: reviewed ontology enrichment (" + run.name + "), " + ("accepted by Claude secondary review, not independent; not Core." if review == "claude_secondary" else "provisional pending independent review; not Core."))
     enrich.dump(out / "staged.json", staged_out)
     enrich.dump(out / "editorial_queue.json", queue)
     enrich.dump(out / "stage_report.json", dict(report, enrichment_preview={"run": run.name, "nodes": len(an), "edges": len(ae)}))
@@ -791,8 +985,10 @@ def check_review(args):
     """Deterministic completeness check of a filled review-decisions file against the template."""
     t, d = load(args.template), load(args.decisions)
     problems = []
-    if not (d.get("reviewer") or {}).get("name") or (d.get("reviewer") or {}).get("independent") is not True:
-        problems.append("reviewer name missing or not independent")
+    if not (d.get("reviewer") or {}).get("name"):
+        problems.append("reviewer name missing")
+    elif (d.get("reviewer") or {}).get("independent") is not True and not args.secondary:
+        problems.append("reviewer not independent (use --secondary to check a Claude secondary review for completeness only)")
     for key, idk, fields in (("claims", "claim_id", ("quote_matches_scan", "verdict")), ("flagged_cases", "ref", ("decision",)),
                              ("nodes", "ref", ("decision",)), ("edges", "id", ("relevance_confirmed", "decision"))):
         have = {r[idk]: r for r in d.get(key, [])}
@@ -823,8 +1019,10 @@ def main(argv=None):
         s.add_argument("--website-data", default=str(ROOT / "04_Website/src/data"))
     sub.choices["plan"].add_argument("--out-dir")
     sub.choices["plan"].add_argument("--candidate-core", help="also write the preview-mode candidate Core here (not an ingestion input)")
+    sub.choices["plan"].add_argument("--candidate-core-secondary", help="also write the secondary-review candidate Core here (not an ingestion input)")
     sub.choices["preview"].add_argument("--staged", default=str(ROOT / "04_Website/world/data/staged"))
     sub.choices["preview"].add_argument("--out", required=True)
+    sub.choices["preview"].add_argument("--mode", choices=("self_review", "secondary"), default="self_review", help="secondary overlays only what the Claude secondary review admitted")
     b = sub.add_parser("backlog")
     b.add_argument("--staged", default=str(ROOT / "04_Website/world/data/staged/staged.json"))
     b.add_argument("--core", default=str(ROOT / "03_Atlas_Core/data"))
@@ -850,6 +1048,7 @@ def main(argv=None):
     r = sub.add_parser("check-review")
     r.add_argument("--template", required=True)
     r.add_argument("--decisions", required=True)
+    r.add_argument("--secondary", action="store_true", help="accept a Claude secondary review (reviewer.independent false); completeness check only")
     a = ap.parse_args(argv)
     return {"plan": plan, "preview": preview, "backlog": backlog, "claims": claims, "packet": packet, "check-review": check_review}[a.cmd](a)
 

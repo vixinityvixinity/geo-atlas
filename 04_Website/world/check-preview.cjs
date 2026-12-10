@@ -63,7 +63,7 @@ async function run(browser, { name, mobile }) {
     const heading = page.getByText(/^Textbook records · \d+$/).first();
     let records = !c.knowledge_count;
     if (c.knowledge_count && await heading.count()) { await heading.click(); await page.waitForTimeout(150); records = /Textbook records · \d+/.test(t) && await page.evaluate(() => [...document.querySelectorAll('.record .src')].some(e => /\d/.test(e.textContent))); }
-    r.inspector.push({ id: c.id, status: t.includes('awaiting independent review'), records });
+    r.inspector.push({ id: c.id, status: t.includes('awaiting independent review') || t.includes('Claude secondary review, not independent'), records });
   }
   // 5. phone sheet and overflow, labels in the pilot neighbourhood
   r.overflowX = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
