@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
-const url = pathToFileURL(path.join(__dirname, 'dist', 'index.html')).href;
+const url = pathToFileURL(path.join(process.env.ATLAS_WORLD_DIST || path.join(__dirname, 'dist'), 'index.html')).href;  // ATLAS_WORLD_DIST: test a preview build
 
 const S = () => __atlas.world.state;                       // evaluated in the page
 const idle = page => page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia && s.moving.size === 0; }, null, { timeout: 8000 });

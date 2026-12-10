@@ -42,3 +42,8 @@ jobs:
           node 04_Website/check-atlas.cjs
           python -B -X utf8 04_Website/build_world.py
           node 04_Website/world/check-world.cjs
+      - name: Ingestion pilot preview (reviewed enrichment overlay on Atlas World)
+        run: |
+          python -B -X utf8 08_Tools/extraction/ingest_plan.py preview --run 03_Atlas_Core/enrichment/pilot-development-settlement --out "$RUNNER_TEMP/pilot-staged"
+          python -B -X utf8 04_Website/build_world.py --staged "$RUNNER_TEMP/pilot-staged" --out "$RUNNER_TEMP/pilot-preview"
+          ATLAS_WORLD_DIST="$RUNNER_TEMP/pilot-preview" ATLAS_PREVIEW_STAGED="$RUNNER_TEMP/pilot-staged" node 04_Website/world/check-preview.cjs

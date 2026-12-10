@@ -1,0 +1,44 @@
+# Ingestion preparation (stage 6)
+
+Reviewed ontology-enrichment runs become Core only through this procedure. It never writes `03_Atlas_Core/data`; the last step, the real ingestion with `08_Tools/atlas_ingest.py`, runs on the workspace only after the owner authorizes it.
+
+```
+enrichment run (03_Atlas_Core/enrichment/<run>: scope-input, candidates, review-decisions, strength-assessment)
+  -> ingest_plan.py plan     gates, reserved IDs, draft inventory rows, candidate Core validated (both modes)
+  -> ingest_plan.py preview  staged overlay for Atlas World -> build_world.py --staged --out -> check-preview.cjs
+  -> independent review of INDEPENDENT_REVIEW_PACKET.md (ChatGPT or the owner), recorded in review-decisions.json
+  -> evidence claims for new concepts (admitted claims at each new_concept locator)
+  -> owner authorization -> atlas_ingest.py on the workspace with the plan's rows -> snapshot -> website build
+```
+
+## Commands (repository root)
+
+```powershell
+python -B -X utf8 08_Tools/extraction/ingest_plan.py plan --run 03_Atlas_Core/enrichment/<run>
+python -B -X utf8 08_Tools/extraction/ingest_plan.py preview --run 03_Atlas_Core/enrichment/<run> --out <tmp>/staged
+python -B -X utf8 04_Website/build_world.py --staged <tmp>/staged --out <tmp>/preview
+$env:ATLAS_WORLD_DIST="<tmp>/preview"; $env:ATLAS_PREVIEW_STAGED="<tmp>/staged"; node 04_Website/world/check-preview.cjs
+python -B -X utf8 08_Tools/extraction/ingest_plan.py backlog --out 03_Atlas_Core/ingestion/BACKLOG.md
+python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_ingest_plan.py"
+```
+
+## Modes and gates
+
+`plan` evaluates two modes over the same projection. **independent** admits only records with no gate: this is what may enter production Core. **preview** also admits records whose only gates are review gates, so the reviewer sees the full projection; it is never an ingestion input. Both candidate Cores must pass `03_Atlas_Core/validate.py`.
+
+| Gate | Cleared by |
+|---|---|
+| `self_review_only` | an independent reviewer (ChatGPT or the owner) accepting the case in `review-decisions.json` with `reviewer.independent: true` |
+| `flagged` | the same, for cases the self-review explicitly left open |
+| `relevance_unconfirmed` | confirming the relevance judgment in `strength-judgments.json` (STRENGTH_RUBRIC.md) |
+| `needs_evidence_claim` | an admitted claim at the new concept's locator (03_Atlas_Core/INGESTION.md); an approved inventory item is not a claim |
+| `other_scope` | that concept's own scope run |
+| `endpoint_not_admitted` | its endpoints being admitted |
+
+## Identifiers
+
+Permanent numbers are reserved in `id-reservations.json`, append-only and deterministic (category anchors, then classes, then staged concepts, then context concepts, each by provisional id; relationships by provisional id). A reservation is not an allocation. If another branch allocates numbers first, delete nothing: re-run `plan` after rebasing, and new reservations start above the new Core maximum.
+
+## Rollout of the remaining reviewed batches
+
+`BACKLOG.md` lists the reviewed backlog (batches 0003-0021, as staged for Atlas World) by primary category, with cross-volume merges and nested-label pairs for the reviewer. Each further scope repeats the same steps without changing the pipeline: `enrich.py collect` (workspace, adds the scope to `SCOPES`), discovery, `enrich.py build`, review, `strength.py`, `enrich.py dry-run`, then this procedure. Batch 0022 is extracted but not editorially reviewed and stays out.

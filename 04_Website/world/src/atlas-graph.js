@@ -67,11 +67,15 @@
         add({ id: c.id, label: c.label, type: c.type, status: 'proposed', cluster: cl, branch: r ? rootIndex.get(r.id) : (pn ? pn.branch : 0),
               level: 3, parent: index.has(c.parent) ? index.get(c.parent) : -1, concept: c, category: c.category });
       }
+      // Staged parents may themselves be staged nodes added later in id order: resolve them once all exist.
+      for (const nd of nodes) if (nd.status === 'proposed' && nd.parent < 0 && index.has(nd.concept.parent)) { const p = index.get(nd.concept.parent), pn = nodes[p]; if (p !== nd.i) { nd.parent = p; if (nd.cluster == null) { nd.cluster = pn.cluster; nd.branch = pn.branch; } } }
+      for (const nd of nodes) { let p = nd.parent, hops = 0; while (p >= 0 && hops++ < 60) { if (p === nd.i) { nd.parent = -1; break; } p = nodes[p].parent; } }
       // Prefer a proposed concept's own taxonomic parent when the staged relationships name one.
       for (const r of stagedRels) {
         if (!hier.has(r.type) || !index.has(r.from) || !index.has(r.to)) continue;
         const child = nodes[index.get(r.from)], target = index.get(r.to);
         if (child.status !== 'proposed' || wanted.has(child.i)) continue;
+        if (child.concept && child.concept.status === 'enrichment_provisional' && index.has(child.concept.parent)) continue;  // reviewed navigation (class membership, placement) wins
         let p = target, ok = target !== child.i, hops = 0;
         while (p >= 0 && ok && hops++ < 60) { if (p === child.i) ok = false; p = nodes[p].parent; }
         if (ok) { wanted.set(child.i, target); child.parent = target; child.level = Math.min(4, nodes[target].level + 1); }
@@ -80,7 +84,7 @@
         const a = index.get(r.from), b = index.get(r.to);
         if (a === undefined || b === undefined) continue;
         if (hier.has(r.type) && wanted.get(a) === b) continue;
-        addEdge(a, b, null, 'provisional', r.type);
+        addEdge(a, b, typeof r.strength === 'number' ? r.strength : null, 'provisional', r.type);
       }
     }
     // Layout-only affinity: concepts whose records appear on the same textbook page sit nearer each other.
