@@ -57,6 +57,14 @@ Done on the PC (Claude fresh session). The PC has no git or pdftoppm: the branch
 - Tests: 105 run, OK (7 skipped).
 - Model calls: none besides this session's own reading of 6 page images. Tokens: roughly 0.2M (estimate; no counter).
 
+## Run log: fresh-session run 5 (2026-12-10, population secondary review)
+
+Population secondary review done (Claude fresh session, NOT independent ChatGPT): `ingestion/backlog-population/secondary-review.json`. Plan rerun with `--after-reservations <pilot> <political>`: secondary mode admits 3/6 nodes (population growth, push factor, pull factor) and 0/5 edges, candidate Core 75 concepts / 37 relationships; independent mode 0. Scans re-read from the repo evidence images: HUM-03 p14, p39, p40 (3 images); the other 3 claims (pyramid p16, density HUM-02 p47, Jewish dispersal HUM-01 p84) have no scan in the cloud container, so they are quarantined, not approved.
+- Edges (0 admitted): the two flagged push/pull -> Migration edges are quarantined. p39/p40 teach push and pull factors only for CBD decline and suburbanization (intra-urban relocation); the Migration link rests on the Lima table (p16), not scan-verified. ENR-3a6b81743f (Migration -> population growth) is quarantined: p192 says migration drives rapid URBAN growth; it does not raise total population, so retarget to an urban-population-growth / urbanization concept. The two good edges (push -> central-city decline, pull -> Suburbanization) wait for their other-scope endpoints.
+- Decisions: push-pull-scope = keep the general push/pull nodes, link them only to the CBD-decline / suburbanization concepts the textbook states, not to Migration. unlinked-population-concepts = leave pyramid, density and Jewish dispersal unlinked (no endpoint staged; do not invent one). zionism-dispersal still open (no owning scope).
+- Rule set: a Migration edge needs a page that states the migration context; CBD relocation is not demographic migration. An edge that changes total population needs a population-level mechanism, not a movement between places.
+- To finish population: on the PC re-read p16, HUM-02 p47, HUM-01 p84 against `controller-runs/ingestion-claims-population/transcripts.json` and update the three claim verdicts; then rerun plan. Model calls: none beyond this session's 3 page images. Tokens: roughly 0.3M (estimate).
+
 ## Budget rule for every run (owner, 2026-12-10)
 
 Target under about 3M tokens per run. A session cannot read its own token counter, so use proxies: one checkpoint step at most per run, read at most about 8 page images, and stop after about 40 tool calls, whichever comes first. Then update this file, comment on PR 37 and stop. Run 3 (political review plus delegated population pass) already reached about 2.1M, so keep runs smaller than that.
@@ -64,7 +72,7 @@ Target under about 3M tokens per run. A session cannot read its own token counte
 ## Next steps (fresh session)
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
-2. Population: reader pass, claims and plan DONE (run 4). Next: secondary review (`secondary-review.json`), deciding push-pull-scope and the two flagged factor -> Migration edges; open questions unlinked-population-concepts, zionism-dispersal remain.
+2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges). Open: PC re-read of p16, HUM-02 p47, HUM-01 p84; retarget the migration edge; Zionism owner.
 3. Then the same for the next smallest scope: other (1 relationship, 6 cases), economic, agriculture, culture, tourism.
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 

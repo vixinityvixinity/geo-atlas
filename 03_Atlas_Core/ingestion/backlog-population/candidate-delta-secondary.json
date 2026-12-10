@@ -1,0 +1,171 @@
+{
+ "categories": [],
+ "concepts": [
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-03-p0040-x001"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-03-p0040 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,19,20",
+     "method": "editorial_inventory",
+     "pdf_page": 40,
+     "printed_page": 218,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "id": "G000147",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "pull factor",
+    "th": "ปัจจัยดึง"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-7fc6de44f6",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "mechanism"
+  },
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-03-p0014-x004"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-03-p0014 14,15,16,17",
+     "method": "editorial_inventory",
+     "pdf_page": 14,
+     "printed_page": 192,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "id": "G000148",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "population growth",
+    "th": "การเพิ่มประชากร"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-83081dfa00",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "process"
+  },
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-03-p0039-x002"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-03-p0039 12,13,14,15,16,17,18,19,20",
+     "method": "editorial_inventory",
+     "pdf_page": 39,
+     "printed_page": 217,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "id": "G000149",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "push factor",
+    "th": "ปัจจัยผลัก"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-9095637906",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "mechanism"
+  }
+ ],
+ "memberships": [
+  {
+   "category_id": "cat-population",
+   "concept_id": "G000147",
+   "role": "primary"
+  },
+  {
+   "category_id": "cat-population",
+   "concept_id": "G000148",
+   "role": "primary"
+  },
+  {
+   "category_id": "cat-population",
+   "concept_id": "G000149",
+   "role": "primary"
+  }
+ ],
+ "navigation": [
+  {
+   "child": "G000147",
+   "origin": "enrichment",
+   "parent": "G000039"
+  },
+  {
+   "child": "G000148",
+   "origin": "enrichment",
+   "parent": "G000039"
+  },
+  {
+   "child": "G000149",
+   "origin": "enrichment",
+   "parent": "G000039"
+  }
+ ],
+ "relationships": [],
+ "reviewer": {
+  "independent": false,
+  "kind": "claude_secondary_review",
+  "name": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10",
+  "note": "A fresh Claude session; scans re-read for 3 of 6 claims (HUM-03 p14, p39, p40). Claude secondary review requested by the owner, not independent ChatGPT confirmation."
+ },
+ "run": "backlog-population",
+ "schema": 1,
+ "spatial_memberships": [
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000147",
+   "placement": "provisional"
+  },
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000148",
+   "placement": "provisional"
+  },
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000149",
+   "placement": "provisional"
+  }
+ ],
+ "status": "candidate_not_ingested"
+}

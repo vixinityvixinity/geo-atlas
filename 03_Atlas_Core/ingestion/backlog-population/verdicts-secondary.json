@@ -1,0 +1,27 @@
+{
+ "format": "atlas_ingest --verdicts (revision and OCR queue ids fill on the workspace)",
+ "schema": 1,
+ "verdicts": [
+  {
+   "claim_id": "ENRC-HUM-03-p0014-x004",
+   "claim_sha256": "602c942c0062ffa949c58fdd93fb1c9277450cc703c547e5885a535a64ed5f0c",
+   "rationale": "Read from the p.192 scan (section 2.4.2): rapid population growth in LEDCs is attributed mainly to sharply falling death rates, with rural-to-urban migration named as a further cause of rapid urban growth. Matches the gloss; standard demography.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0039-x002",
+   "claim_sha256": "8db1095161ad45606e82142fecf4e508cb1678d5e65fe5ddfeddc284061218e3",
+   "rationale": "Read from the p.217 scan: the passage lists the push factors out of the CBD (decay of the inner city, congestion, high rents and costs, uncoordinated investment). Textbook usage is CBD-decline specific; see the push-pull-scope decision.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0040-x001",
+   "claim_sha256": "a203ab22ff6401b9b9822a50083b0b835fc169c1454faf9a1543b8eb34ae3442",
+   "rationale": "Read from the p.218 scan: the pull factors toward the suburbs and out-of-town sites (car ownership and leisure shopping, cheaper and better-connected sites, planning policy, greenfield development). Matches the gloss; context is suburbanization.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  }
+ ]
+}

@@ -82,6 +82,7 @@
    "id": "ENR-0b86a9d733",
    "permanent_id_reserved": "R000085",
    "relevance": "explanatory",
+   "secondary": "quarantined",
    "status": "accepted_provisional",
    "strength": 0.35,
    "to": "G000047",
@@ -97,6 +98,7 @@
    "id": "ENR-3a6b81743f",
    "permanent_id_reserved": "R000086",
    "relevance": "explanatory",
+   "secondary": "quarantined",
    "status": "accepted_provisional",
    "strength": 0.65,
    "to": "TGP-83081dfa00",
@@ -113,6 +115,7 @@
    "id": "ENR-c68877f992",
    "permanent_id_reserved": "R000087",
    "relevance": "explanatory",
+   "secondary": "quarantined",
    "status": "accepted_provisional",
    "strength": 0.35,
    "to": "G000047",
@@ -127,6 +130,7 @@
    "id": "HUM-03-p0039-xr01",
    "permanent_id_reserved": "R000088",
    "relevance": "explanatory",
+   "secondary": "quarantined",
    "status": "approved_editorial",
    "strength": 0.65,
    "to": "TGP-2d7dd57995",
@@ -141,6 +145,7 @@
    "id": "HUM-03-p0040-xr01",
    "permanent_id_reserved": "R000089",
    "relevance": "explanatory",
+   "secondary": "quarantined",
    "status": "approved_editorial",
    "strength": 0.65,
    "to": "TGP-2161b50558",
@@ -401,6 +406,23 @@
     "TGP-9095637906",
     "TGP-a5618e5452"
    ]
+  },
+  "secondary": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 75,
+    "navigation_edges": 60,
+    "relationships": 37
+   },
+   "edges": [],
+   "nodes": [
+    "TGP-7fc6de44f6",
+    "TGP-83081dfa00",
+    "TGP-9095637906"
+   ]
   }
  },
  "nodes": [
@@ -430,6 +452,7 @@
    },
    "nav_parent": "G000039",
    "permanent_id_reserved": "G000145",
+   "secondary": "quarantined",
    "type": "model"
   },
   {
@@ -448,6 +471,7 @@
    },
    "nav_parent": null,
    "permanent_id_reserved": "G000151",
+   "secondary": "quarantined",
    "type": "process"
   },
   {
@@ -476,6 +500,7 @@
    },
    "nav_parent": "G000039",
    "permanent_id_reserved": "G000146",
+   "secondary": "quarantined",
    "type": "variable"
   },
   {
@@ -503,6 +528,7 @@
    },
    "nav_parent": null,
    "permanent_id_reserved": "G000152",
+   "secondary": "quarantined",
    "type": "process"
   },
   {
@@ -531,6 +557,7 @@
    },
    "nav_parent": "G000039",
    "permanent_id_reserved": "G000147",
+   "secondary": "admitted",
    "type": "mechanism"
   },
   {
@@ -559,6 +586,7 @@
    },
    "nav_parent": "G000039",
    "permanent_id_reserved": "G000148",
+   "secondary": "admitted",
    "type": "process"
   },
   {
@@ -587,6 +615,7 @@
    },
    "nav_parent": "G000039",
    "permanent_id_reserved": "G000149",
+   "secondary": "admitted",
    "type": "mechanism"
   },
   {
@@ -615,6 +644,7 @@
    },
    "nav_parent": "G000047",
    "permanent_id_reserved": "G000150",
+   "secondary": "quarantined",
    "type": "process"
   }
  ],
@@ -627,5 +657,58 @@
  },
  "run": "backlog-population",
  "schema": 1,
+ "secondary_quarantine": [
+  {
+   "id": "ENR-0b86a9d733",
+   "reasons": [
+    "reviewer uncertain: Quarantined. p.218 describes pull toward suburbs, intra-urban relocation; the Migration link rests on the Lima table (p.16), not scan-verified here, and Migration (G000047) is the demographic concept. Link to Suburbanization already exists (HUM-03-p0040-xr01)."
+   ]
+  },
+  {
+   "id": "ENR-3a6b81743f",
+   "reasons": [
+    "reviewer uncertain: Quarantined. The p.192 passage says rural-urban migration drives rapid URBAN population growth; migration moves people and does not raise total population, so the edge to a general 'population growth' node is imprecise. Retarget to an urban-population-growth / urbanization concept."
+   ]
+  },
+  {
+   "id": "ENR-c68877f992",
+   "reasons": [
+    "reviewer uncertain: Quarantined. p.217 push factors are about leaving the CBD; the Migration link is not stated there. Link to central-city decline exists (HUM-03-p0039-xr01)."
+   ]
+  },
+  {
+   "id": "HUM-03-p0039-xr01",
+   "reasons": [
+    "an endpoint is not admitted"
+   ]
+  },
+  {
+   "id": "HUM-03-p0040-xr01",
+   "reasons": [
+    "an endpoint is not admitted"
+   ]
+  },
+  {
+   "id": "TGP-20c21f89a9",
+   "reasons": [
+    "reviewer uncertain: Type model fits a population pyramid. Held by the claim: scan unavailable here.",
+    "claim ENRC-HUM-03-p0016-x003 uncertain: Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan."
+   ]
+  },
+  {
+   "id": "TGP-2718be3efb",
+   "reasons": [
+    "reviewer uncertain: Type variable fits population density. Held by the claim: scan unavailable here.",
+    "claim ENRC-HUM-02-p0047-x006 uncertain: Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan."
+   ]
+  },
+  {
+   "id": "TGP-a5618e5452",
+   "reasons": [
+    "reviewer uncertain: Held: scan unavailable here, partial transcript, and the Zionism / Jewish dispersal cluster has no owning scope (same hold as Zionism in political).",
+    "claim ENRC-HUM-01-p0084-x004 uncertain: Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan. Also partial transcript (locator starts and ends mid-sentence) and Zionism has no owning scope."
+   ]
+  }
+ ],
  "stage": "ingestion-plan"
 }
