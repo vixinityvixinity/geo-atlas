@@ -1,0 +1,681 @@
+{
+ "counts": {
+  "clean": 0,
+  "flagged": 21,
+  "reader_items": 23,
+  "reader_pages": 8,
+  "records": 21,
+  "unresolved_questions": 4
+ },
+ "inputs": {
+  "scope_input_sha256": "05762c2ec3ecc6e099cd9cb2489a85d468a5dc56302f825bfa990d6006a9a401"
+ },
+ "min_agreement": 0.95,
+ "note": "A clean record passed only the deterministic checks; it is still Claude secondary review, never independent. Source text is not stored here.",
+ "reader_queue": {
+  "HUM-02-p0003": [
+   "HUM-02-p0003-x002",
+   "HUM-02-p0003-x003",
+   "HUM-02-p0003-x005"
+  ],
+  "HUM-02-p0004": [
+   "HUM-02-p0004-x002"
+  ],
+  "HUM-02-p0040": [
+   "HUM-02-p0040-x002"
+  ],
+  "HUM-02-p0041": [
+   "HUM-02-p0041-x003",
+   "HUM-02-p0041-x004",
+   "HUM-02-p0041-x005",
+   "HUM-02-p0041-x006",
+   "HUM-02-p0041-x007"
+  ],
+  "HUM-02-p0042": [
+   "HUM-02-p0042-x001",
+   "HUM-02-p0042-x003",
+   "HUM-02-p0042-x004",
+   "HUM-02-p0042-x005"
+  ],
+  "HUM-02-p0043": [
+   "HUM-02-p0043-x001",
+   "HUM-02-p0043-x002",
+   "HUM-02-p0043-x003",
+   "HUM-02-p0043-x005"
+  ],
+  "HUM-02-p0044": [
+   "HUM-02-p0044-x001",
+   "HUM-02-p0044-x002",
+   "HUM-02-p0044-x003",
+   "HUM-02-p0044-x005"
+  ],
+  "HUM-03-p0014": [
+   "HUM-03-p0014-x005"
+  ]
+ },
+ "records": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-278522a9c3",
+   "items": [
+    "HUM-02-p0003-x002"
+   ],
+   "kind": "concept",
+   "label": "agricultural land division patterns"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-28a4574a50",
+   "items": [
+    "HUM-02-p0042-x001"
+   ],
+   "kind": "concept",
+   "label": "mixed farming"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-54f1f14fbd",
+   "items": [
+    "HUM-02-p0042-x003",
+    "HUM-02-p0042-x004",
+    "HUM-02-p0042-x005",
+    "HUM-02-p0043-x001",
+    "HUM-02-p0043-x002",
+    "HUM-02-p0043-x003",
+    "HUM-02-p0043-x005",
+    "HUM-02-p0044-x001",
+    "HUM-02-p0044-x002",
+    "HUM-02-p0044-x003",
+    "HUM-02-p0044-x005"
+   ],
+   "kind": "concept",
+   "label": "commercial livestock raising"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-77facd690a",
+   "items": [
+    "HUM-02-p0041-x003",
+    "HUM-02-p0041-x004"
+   ],
+   "kind": "concept",
+   "label": "livestock raising"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-87513d24a7",
+   "items": [
+    "HUM-02-p0041-x006"
+   ],
+   "kind": "concept",
+   "label": "semi-nomadic herding"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-89b53916c4",
+   "items": [
+    "HUM-02-p0041-x005"
+   ],
+   "kind": "concept",
+   "label": "primitive herding"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b768874445",
+   "items": [
+    "HUM-03-p0014-x005"
+   ],
+   "kind": "concept",
+   "label": "Modernization of agriculture"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-bbe4266f6b",
+   "items": [
+    "HUM-02-p0040-x002"
+   ],
+   "kind": "concept",
+   "label": "agriculture"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-dba7291eba",
+   "items": [
+    "HUM-02-p0041-x007"
+   ],
+   "kind": "concept",
+   "label": "subsistence livestock raising"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-deebcfff71",
+   "items": [
+    "HUM-02-p0004-x002"
+   ],
+   "kind": "concept",
+   "label": "grid field pattern"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f4617cac7f",
+   "items": [
+    "HUM-02-p0003-x003"
+   ],
+   "kind": "concept",
+   "label": "small irregular scattered plots"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-fd0e9dd1ef",
+   "items": [
+    "HUM-02-p0003-x005"
+   ],
+   "kind": "concept",
+   "label": "long lot farm"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-f6b2987de8",
+   "items": [
+    "HUM-02-p0041-x004",
+    "HUM-02-p0041-x007"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-38fe965370",
+   "items": [
+    "HUM-02-p0041-x004",
+    "HUM-02-p0042-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-69040e2641",
+   "items": [
+    "HUM-02-p0040-x002",
+    "HUM-02-p0041-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-ea304edfeb",
+   "items": [
+    "HUM-02-p0041-x005",
+    "HUM-02-p0041-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-476b3c0505",
+   "items": [
+    "HUM-02-p0041-x006",
+    "HUM-02-p0041-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0003-xr01",
+   "items": [
+    "HUM-02-p0003-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0003-xr02",
+   "items": [
+    "HUM-02-p0003-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0004-xr01",
+   "items": [
+    "HUM-02-p0004-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0045-xr01",
+   "items": [
+    "HUM-02-p0041-x004"
+   ],
+   "kind": "relationship"
+  }
+ ],
+ "review_queue": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-278522a9c3"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-28a4574a50"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-54f1f14fbd"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-77facd690a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-87513d24a7"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-89b53916c4"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b768874445"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-bbe4266f6b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-dba7291eba"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-deebcfff71"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f4617cac7f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-fd0e9dd1ef"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-f6b2987de8"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-38fe965370"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-69040e2641"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-ea304edfeb"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-476b3c0505"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0003-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0003-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0004-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0045-xr01"
+  }
+ ],
+ "run": "backlog-agriculture",
+ "schema": 1,
+ "tool": "backlog_audit.py",
+ "unresolved_questions": [
+  "herding-subsistence",
+  "mixed-farming-parent",
+  "primitive-herding-label",
+  "activity-node-type"
+ ]
+}

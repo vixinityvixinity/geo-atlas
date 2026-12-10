@@ -1,0 +1,2166 @@
+{
+ "counts": {
+  "clean": 0,
+  "flagged": 76,
+  "reader_items": 59,
+  "reader_pages": 19,
+  "records": 76,
+  "unresolved_questions": 10
+ },
+ "inputs": {
+  "scope_input_sha256": "13fd14f55972330a59c7940d4ea1a66b89c2e92b09d9b60d65d88db1b245382e"
+ },
+ "min_agreement": 0.95,
+ "note": "A clean record passed only the deterministic checks; it is still Claude secondary review, never independent. Source text is not stored here.",
+ "reader_queue": {
+  "HUM-01-p0082": [
+   "HUM-01-p0082-x001",
+   "HUM-01-p0082-x004",
+   "HUM-01-p0082-x005",
+   "HUM-01-p0082-x006"
+  ],
+  "HUM-01-p0083": [
+   "HUM-01-p0083-x001",
+   "HUM-01-p0083-x002",
+   "HUM-01-p0083-x003",
+   "HUM-01-p0083-x004",
+   "HUM-01-p0083-x005",
+   "HUM-01-p0083-x006",
+   "HUM-01-p0083-x007",
+   "HUM-01-p0083-x008",
+   "HUM-01-p0083-x009"
+  ],
+  "HUM-01-p0084": [
+   "HUM-01-p0084-x003"
+  ],
+  "HUM-01-p0085": [
+   "HUM-01-p0085-x003"
+  ],
+  "HUM-01-p0086": [
+   "HUM-01-p0086-x002",
+   "HUM-01-p0086-x003",
+   "HUM-01-p0086-x004",
+   "HUM-01-p0086-x005",
+   "HUM-01-p0086-x006",
+   "HUM-01-p0086-x007",
+   "HUM-01-p0086-x008"
+  ],
+  "HUM-01-p0087": [
+   "HUM-01-p0087-x003"
+  ],
+  "HUM-02-p0004": [
+   "HUM-02-p0004-x004"
+  ],
+  "HUM-02-p0006": [
+   "HUM-02-p0006-x003"
+  ],
+  "HUM-02-p0007": [
+   "HUM-02-p0007-x002",
+   "HUM-02-p0007-x003"
+  ],
+  "HUM-02-p0008": [
+   "HUM-02-p0008-x001",
+   "HUM-02-p0008-x002",
+   "HUM-02-p0008-x003",
+   "HUM-02-p0008-x004",
+   "HUM-02-p0008-x005",
+   "HUM-02-p0008-x006",
+   "HUM-02-p0008-x007"
+  ],
+  "HUM-02-p0009": [
+   "HUM-02-p0009-x001",
+   "HUM-02-p0009-x002",
+   "HUM-02-p0009-x003",
+   "HUM-02-p0009-x004",
+   "HUM-02-p0009-x005",
+   "HUM-02-p0009-x006",
+   "HUM-02-p0009-x007",
+   "HUM-02-p0009-x008"
+  ],
+  "HUM-02-p0010": [
+   "HUM-02-p0010-x001",
+   "HUM-02-p0010-x002",
+   "HUM-02-p0010-x005"
+  ],
+  "HUM-02-p0011": [
+   "HUM-02-p0011-x001",
+   "HUM-02-p0011-x002"
+  ],
+  "HUM-02-p0023": [
+   "HUM-02-p0023-x002",
+   "HUM-02-p0023-x004"
+  ],
+  "HUM-02-p0024": [
+   "HUM-02-p0024-x007"
+  ],
+  "HUM-02-p0025": [
+   "HUM-02-p0025-x002"
+  ],
+  "HUM-02-p0026": [
+   "HUM-02-p0026-x001",
+   "HUM-02-p0026-x002",
+   "HUM-02-p0026-x003",
+   "HUM-02-p0026-x004"
+  ],
+  "HUM-02-p0027": [
+   "HUM-02-p0027-x001",
+   "HUM-02-p0027-x002",
+   "HUM-02-p0027-x006"
+  ],
+  "HUM-02-p0028": [
+   "HUM-02-p0028-x002"
+  ]
+ },
+ "records": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-01da68b793",
+   "items": [
+    "HUM-01-p0082-x005"
+   ],
+   "kind": "concept",
+   "label": "Traditional or tribal religion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-04647d8d5e",
+   "items": [
+    "HUM-01-p0086-x008",
+    "HUM-01-p0087-x003"
+   ],
+   "kind": "concept",
+   "label": "Caste system"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-058882ec2e",
+   "items": [
+    "HUM-01-p0083-x009"
+   ],
+   "kind": "concept",
+   "label": "Jainism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-1603cf8af9",
+   "items": [
+    "HUM-01-p0087-x001"
+   ],
+   "kind": "concept",
+   "label": "Hinduism in Bali"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-182510dc14",
+   "items": [
+    "HUM-01-p0082-x004"
+   ],
+   "kind": "concept",
+   "label": "Classification of religions"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-216bdb1465",
+   "items": [
+    "HUM-02-p0009-x008"
+   ],
+   "kind": "concept",
+   "label": "Contagious diffusion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-34122d6786",
+   "items": [
+    "HUM-02-p0004-x004"
+   ],
+   "kind": "concept",
+   "label": "agricultural cultural landscape"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-3464c9870a",
+   "items": [
+    "HUM-01-p0083-x008"
+   ],
+   "kind": "concept",
+   "label": "Atheism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-36a097864a",
+   "items": [
+    "HUM-02-p0008-x001",
+    "HUM-02-p0008-x002",
+    "HUM-02-p0009-x004",
+    "HUM-02-p0010-x005"
+   ],
+   "kind": "concept",
+   "label": "Cultural diffusion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-38998a5c5c",
+   "items": [
+    "HUM-01-p0083-x006"
+   ],
+   "kind": "concept",
+   "label": "Monotheism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-3ba69a6676",
+   "items": [
+    "HUM-02-p0006-x003",
+    "HUM-02-p0007-x002",
+    "HUM-02-p0007-x003",
+    "HUM-02-p0008-x006",
+    "HUM-02-p0008-x007"
+   ],
+   "kind": "concept",
+   "label": "religious cultural landscape"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-3ec0d5c04e",
+   "items": [
+    "HUM-02-p0011-x001",
+    "HUM-02-p0011-x002"
+   ],
+   "kind": "concept",
+   "label": "Relocation diffusion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-413a432d56",
+   "items": [
+    "HUM-02-p0026-x004",
+    "HUM-02-p0027-x001"
+   ],
+   "kind": "concept",
+   "label": "Rice culture"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4ab0989366",
+   "items": [
+    "HUM-02-p0008-x005"
+   ],
+   "kind": "concept",
+   "label": "Cumulative innovation"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4d0094f567",
+   "items": [
+    "HUM-01-p0083-x005"
+   ],
+   "kind": "concept",
+   "label": "Theism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-56a409656d",
+   "items": [
+    "HUM-01-p0083-x007"
+   ],
+   "kind": "concept",
+   "label": "Polytheism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-68a4266341",
+   "items": [
+    "HUM-01-p0083-x004"
+   ],
+   "kind": "concept",
+   "label": "Naturalism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-68b5c03042",
+   "items": [
+    "HUM-02-p0009-x006",
+    "HUM-02-p0009-x007"
+   ],
+   "kind": "concept",
+   "label": "Hierarchical diffusion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-6b295d6199",
+   "items": [
+    "HUM-02-p0023-x002"
+   ],
+   "kind": "concept",
+   "label": "African culture area"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-6dcaba5723",
+   "items": [
+    "HUM-01-p0083-x003"
+   ],
+   "kind": "concept",
+   "label": "Religions classified by belief"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-75ac9d9205",
+   "items": [
+    "HUM-01-p0082-x001"
+   ],
+   "kind": "concept",
+   "label": "Secularism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-767132129a",
+   "items": [
+    "HUM-02-p0008-x003",
+    "HUM-02-p0009-x001",
+    "HUM-02-p0009-x003"
+   ],
+   "kind": "concept",
+   "label": "Innovation"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-80caa3b63f",
+   "items": [
+    "HUM-02-p0023-x004"
+   ],
+   "kind": "concept",
+   "label": "Language family"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-82cf9cd226",
+   "items": [
+    "HUM-01-p0083-x001"
+   ],
+   "kind": "concept",
+   "label": "Ethnic religion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-84f2273dae",
+   "items": [
+    "HUM-01-p0086-x005"
+   ],
+   "kind": "concept",
+   "label": "Shia Islam"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8a1d408f11",
+   "items": [
+    "HUM-01-p0083-x002"
+   ],
+   "kind": "concept",
+   "label": "Universal religion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8bcfc1e135",
+   "items": [
+    "HUM-02-p0008-x004"
+   ],
+   "kind": "concept",
+   "label": "Radical innovation"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-93f2fbc304",
+   "items": [
+    "HUM-01-p0086-x006"
+   ],
+   "kind": "concept",
+   "label": "Sunni Islam"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9631484fc6",
+   "items": [
+    "HUM-02-p0026-x001"
+   ],
+   "kind": "concept",
+   "label": "Southeast Asian culture area"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-99151ede3a",
+   "items": [
+    "HUM-01-p0082-x006"
+   ],
+   "kind": "concept",
+   "label": "Animism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9f83acc768",
+   "items": [
+    "HUM-01-p0086-x002"
+   ],
+   "kind": "concept",
+   "label": "Roman Catholicism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a975bb8c0a",
+   "items": [
+    "HUM-01-p0086-x007"
+   ],
+   "kind": "concept",
+   "label": "Hinduism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-aefd17539f",
+   "items": [
+    "HUM-01-p0085-x003"
+   ],
+   "kind": "concept",
+   "label": "Christianity"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b33888ae55",
+   "items": [
+    "HUM-02-p0024-x005",
+    "HUM-02-p0024-x007",
+    "HUM-02-p0025-x002",
+    "HUM-02-p0026-x002",
+    "HUM-02-p0026-x003",
+    "HUM-02-p0027-x006",
+    "HUM-02-p0028-x005"
+   ],
+   "kind": "concept",
+   "label": "Culture"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c5bd39426d",
+   "items": [
+    "HUM-01-p0086-x003"
+   ],
+   "kind": "concept",
+   "label": "Protestantism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-c81e511aef",
+   "items": [
+    "HUM-01-p0084-x001"
+   ],
+   "kind": "concept",
+   "label": "Sikhism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d019aa2691",
+   "items": [
+    "HUM-01-p0084-x003"
+   ],
+   "kind": "concept",
+   "label": "Judaism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d04faed9d4",
+   "items": [
+    "HUM-02-p0010-x001",
+    "HUM-02-p0010-x002"
+   ],
+   "kind": "concept",
+   "label": "Stimulus diffusion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-d8615f4ad1",
+   "items": [
+    "HUM-02-p0027-x002"
+   ],
+   "kind": "concept",
+   "label": "Austral European culture area"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-dbafbf305b",
+   "items": [
+    "HUM-02-p0009-x005"
+   ],
+   "kind": "concept",
+   "label": "Expansion diffusion"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-de164a990d",
+   "items": [
+    "HUM-01-p0086-x004"
+   ],
+   "kind": "concept",
+   "label": "Islam"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f2b3667897",
+   "items": [
+    "HUM-02-p0028-x002"
+   ],
+   "kind": "concept",
+   "label": "Insular Pacific oceanic culture area"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-1e90187572",
+   "items": [
+    "HUM-01-p0083-x007",
+    "HUM-01-p0086-x007"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-370545e3fd",
+   "items": [
+    "HUM-01-p0083-x006",
+    "HUM-01-p0084-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-3a33412aac",
+   "items": [
+    "HUM-02-p0009-x008",
+    "HUM-02-p0009-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-4ef2c4e0bf",
+   "items": [
+    "HUM-02-p0009-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-5073af68fa",
+   "items": [
+    "HUM-01-p0083-x006",
+    "HUM-01-p0086-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-5c2a313ba7",
+   "items": [
+    "HUM-01-p0085-x003",
+    "HUM-01-p0083-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-6b7b97e5c7",
+   "items": [
+    "HUM-01-p0086-x004",
+    "HUM-01-p0083-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-7448b84627",
+   "items": [
+    "HUM-01-p0086-x005",
+    "HUM-01-p0086-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-834603c6f2",
+   "items": [
+    "HUM-01-p0083-x006",
+    "HUM-01-p0085-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-9b5d59fe90",
+   "items": [
+    "HUM-02-p0011-x002",
+    "HUM-02-p0009-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-a943cc77fe",
+   "items": [
+    "HUM-02-p0028-x005",
+    "HUM-01-p0082-x006",
+    "HUM-02-p0028-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-b234d71a36",
+   "items": [
+    "HUM-02-p0026-x004",
+    "HUM-02-p0026-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-baa2dd4b1c",
+   "items": [
+    "HUM-01-p0083-x006",
+    "HUM-01-p0084-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-c0c9d763f5",
+   "items": [
+    "HUM-01-p0083-x001",
+    "HUM-01-p0086-x007"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-d6f6775102",
+   "items": [
+    "HUM-01-p0087-x001",
+    "HUM-01-p0086-x007"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-df9e8717c4",
+   "items": [
+    "HUM-01-p0083-x008",
+    "HUM-01-p0083-x009"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0082-xr02",
+   "items": [
+    "HUM-01-p0082-x005",
+    "HUM-01-p0082-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0083-xr01",
+   "items": [
+    "HUM-01-p0083-x001",
+    "HUM-01-p0083-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0083-xr02",
+   "items": [
+    "HUM-01-p0083-x005",
+    "HUM-01-p0083-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0083-xr03",
+   "items": [
+    "HUM-01-p0083-x005",
+    "HUM-01-p0083-x007"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0084-xr02",
+   "items": [
+    "HUM-01-p0084-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0086-xr02",
+   "items": [
+    "HUM-01-p0086-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0086-xr03",
+   "items": [
+    "HUM-01-p0086-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0086-xr05",
+   "items": [
+    "HUM-01-p0086-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0007-xr01",
+   "items": [
+    "HUM-02-p0007-x002",
+    "HUM-02-p0007-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0008-xr01",
+   "items": [
+    "HUM-02-p0008-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0008-xr02",
+   "items": [
+    "HUM-02-p0008-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr01",
+   "items": [
+    "HUM-02-p0009-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr02",
+   "items": [
+    "HUM-02-p0009-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr03",
+   "items": [
+    "HUM-02-p0009-x008"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr04",
+   "items": [
+    "HUM-02-p0009-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0010-xr01",
+   "items": [
+    "HUM-02-p0010-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0011-xr01",
+   "items": [
+    "HUM-02-p0011-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0011-xr02",
+   "items": [
+    "HUM-02-p0011-x001"
+   ],
+   "kind": "relationship"
+  }
+ ],
+ "review_queue": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-01da68b793"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-04647d8d5e"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-058882ec2e"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-1603cf8af9"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-182510dc14"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-216bdb1465"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-34122d6786"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-3464c9870a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-36a097864a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-38998a5c5c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-3ba69a6676"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-3ec0d5c04e"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-413a432d56"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4ab0989366"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4d0094f567"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-56a409656d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-68a4266341"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-68b5c03042"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-6b295d6199"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-6dcaba5723"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-75ac9d9205"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-767132129a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-80caa3b63f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-82cf9cd226"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-84f2273dae"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8a1d408f11"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8bcfc1e135"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-93f2fbc304"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9631484fc6"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-99151ede3a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9f83acc768"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a975bb8c0a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-aefd17539f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b33888ae55"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c5bd39426d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-c81e511aef"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d019aa2691"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d04faed9d4"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-d8615f4ad1"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-dbafbf305b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-de164a990d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f2b3667897"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-1e90187572"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-370545e3fd"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-3a33412aac"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-4ef2c4e0bf"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-5073af68fa"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-5c2a313ba7"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-6b7b97e5c7"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-7448b84627"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-834603c6f2"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-9b5d59fe90"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-a943cc77fe"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-b234d71a36"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-baa2dd4b1c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-c0c9d763f5"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-d6f6775102"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-df9e8717c4"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0082-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0083-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0083-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0083-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0084-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0086-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0086-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-01-p0086-xr05"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0007-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0008-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0008-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr04"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0010-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0011-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0011-xr02"
+  }
+ ],
+ "run": "backlog-culture",
+ "schema": 1,
+ "tool": "backlog_audit.py",
+ "unresolved_questions": [
+  "secularism-label",
+  "religion-node-type",
+  "sikhism-belief-group",
+  "shia-majority-claim",
+  "caste-system-home",
+  "language-family-evidence",
+  "east-asia-culture-area",
+  "diffusion-globalization",
+  "landscape-links",
+  "zionism-dispersal"
+ ]
+}
