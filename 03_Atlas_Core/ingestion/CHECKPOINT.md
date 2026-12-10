@@ -48,10 +48,19 @@ Political secondary review done (Claude fresh session, NOT independent ChatGPT):
 - Rule set: a quote fragment containing a number that the same page contradicts makes the claim uncertain, even if the gloss rests on a later sentence.
 - Population reader pass cannot run in the cloud container: the textbook PDFs and the editorial directory (needed by `ingest_plan.py claims`) are on the PC only; the repo evidence images cover only HUM-03 p14, p39, p40 of the 6 pages.
 
+## Run log: fresh-session run 4 (2026-12-10, population reader pass)
+
+Done on the PC (Claude fresh session). The PC has no git or pdftoppm: the branch was taken as a zip snapshot at 1809ecb, pages rendered with PyMuPDF at 110 dpi (same pdf page numbering), commit made through the GitHub API.
+- Reader pass: 6 claims from the 7 queued items (HUM-03-p0016-x004 is a relationship item, no claim). 5 transcribed, 1 partial (HUM-01-p0084-x004: locator starts and ends mid-sentence; the gloss rests on the complete middle sentences). All 6 support their gloss; no number contradicted by its page. Transcripts on the workspace only: `08_Tools/extraction/controller-runs/ingestion-claims-population/` (transcripts.json, claims.json, verifications-draft.json).
+- `claims --transcripts`: 6 drafted, 6 excerpt verifications drafted, flags transcript_partial 1, ready for a verdict 5. `plan --after-reservations <pilot> <political>`: reserved G000145-G000152, R000085-R000089 (no overlap). Independent admits 0; preview 8 nodes / 5 edges, candidate Core validates (80 concepts, 42 relationships). Gates: claim_unverified 6, self_review_only 6 nodes / 3 edges, other_scope 2, flagged 2 edges, relevance_unconfirmed 5.
+- Reader notes for the reviewer: push factor (p0039) and pull factor (p0040) are CBD-decline / suburbanization factors in the textbook, not general migration push-pull, which bears on push-pull-scope and on the flagged edges ENR-0b86a9d733 and ENR-c68877f992 (factor -> Migration). Population growth (p0014) is urban growth in LEDCs; population density (HUM-02 p47) is a fishing-location factor.
+- Tests: 105 run, OK (7 skipped).
+- Model calls: none besides this session's own reading of 6 page images. Tokens: roughly 0.2M (estimate; no counter).
+
 ## Next steps (fresh session)
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
-2. Population: reader pass on the 7 items (6 pages) with the procedure above, then `ingest_plan.py claims --transcripts` and `plan --after-reservations <pilot> <political>`.
+2. Population: reader pass, claims and plan DONE (run 4). Next: secondary review (`secondary-review.json`), deciding push-pull-scope and the two flagged factor -> Migration edges; open questions unlinked-population-concepts, zionism-dispersal remain.
 3. Then the same for the next smallest scope: other (1 relationship, 6 cases), economic, agriculture, culture, tourism.
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 
