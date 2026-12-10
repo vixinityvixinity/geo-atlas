@@ -74,6 +74,14 @@ PC re-read of the 3 quarantined population pages (Claude session via Remote Cont
 - Workspace files updated (not in repo): `controller-runs/ingestion-claims-population/` verifications-draft.json (reviewer field), transcripts.json (note), new reread-notes-2026-12-10.json.
 - Not done: `ingest_plan.py plan` was NOT rerun, so the repo population plan and secondary-review.json still show those 3 claims quarantined. The edge decisions (0/5) are unchanged by this re-read. `backlog_audit.py` on "other" was NOT run (needs the workspace editorial files, PC only). Model calls: none beyond the page reading. Tokens: roughly 0.2M (estimate).
 
+## Run log: fresh-session run 7 (2026-12-10, population verdicts applied, other audit)
+
+PC, Claude session via Remote Control (secondary review, NOT independent ChatGPT). Branch taken as a zip snapshot at 75425ef; commits through the GitHub API; Python 3.12 from `02_OCR/work/venv` (the system `py` 3.9 fails `enrich.dump`). No page images read.
+- Population verdicts: p16 pyramids and HUM-02 p47 density (fishing-location factor only) admitted as re-read in run 6. HUM-01 p84 Jewish dispersal: quote trimmed to the whole sentences between the mid-sentence boundaries (verbatim substring of the re-read transcript, status partial -> transcribed) in the workspace `transcripts.json`; `claims --transcripts` regenerated the claim (new sha fb28ef55...; the other 5 shas unchanged; flags now none, 6/6 ready) and it is admitted. Workspace backups: `controller-runs/ingestion-claims-population/_backup-2026-12-10-run7/`. Zionism type/owner stays open (not decided by this admission).
+- `plan --after-reservations <pilot> <political>`: secondary admits 6/6 new nodes and 0/5 edges (edge decisions unchanged); candidate Core 78 concepts / 37 relationships; independent 0; preview 80 / 42. Reservations unchanged (G000145-G000152, R000085-R000089). `check-review --secondary` not applicable (population has no review template).
+- Other scope: `backlog_audit.py` -> `ingestion/backlog-other-audit.json`: 17 records, 0 clean, 17 flagged (17 quote flags, 16 of them quote_needs_scan_transcript, 1 needs_correction_verdict TGP-c0f28a2ba5; 1 strength_consistency ENR-3ffaa95deb); reader queue 18 items on 12 pages (HUM-02 p1, p2, p9, p40, p45, p46, p47, p49, p50, p86; HUM-03 p63, p76). Open questions: village-forms-pilot, coastal-landforms, environment-evidence, environmental-determinism-link. No reader pass.
+- Tests: 105 run, OK (7 skipped). About 25 tool calls; tokens roughly 0.15M (estimate; no counter). Model calls: none beyond this session.
+
 ## Budget rule for every run (owner, 2026-12-10)
 
 Target under about 3M tokens per run. A session cannot read its own token counter, so use proxies: one checkpoint step at most per run, read at most about 8 page images, and stop after about 40 tool calls, whichever comes first. Then update this file, comment on PR 37 and stop. Run 3 (political review plus delegated population pass) already reached about 2.1M, so keep runs smaller than that.
@@ -81,8 +89,8 @@ Target under about 3M tokens per run. A session cannot read its own token counte
 ## Next steps (fresh session)
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
-2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges); PC re-read DONE (run 6). Open (one PC step): update secondary-review.json for pyramid, density (admit) and Jewish dispersal (admit after quote trim, or keep quarantined for Zionism owner), rerun plan with `--after-reservations <pilot> <political>`, commit; retarget the migration edge; Zionism owner.
-3. Then `backlog_audit.py` (PC) and the same for the next smallest scope: other (1 relationship, 6 cases), economic, agriculture, culture, tourism.
+2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges); PC re-read DONE (run 6); verdicts applied DONE (run 7: 6/6 nodes, 0/5 edges, candidate Core 78/37). Open: retarget the migration edge ENR-3a6b81743f; the two good CBD/suburbanization edges wait for their other-scope endpoints; Zionism owner.
+3. Other: `backlog_audit.py` DONE (run 7: 17 records, 0 clean). Next (PC, one step): reader pass on the 12 queued pages (over the 8-image budget: split into two runs, e.g. HUM-02 p1-p46 then the rest), then `claims --transcripts`, `plan --after-reservations <pilot> <political> <population>`, secondary review. Then economic, agriculture, culture, tourism.
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 
 Commands: `08_Tools/extraction/ingest_plan.py` (`plan`, `preview --mode secondary`, `claims`, `packet`, `check-review --secondary`, `backlog`), `backlog_audit.py`, `enrich.py collect --scopes`, `strength.py`. Tests: `python -m unittest discover -s 08_Tools/extraction`.
