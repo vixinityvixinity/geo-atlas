@@ -1,0 +1,1984 @@
+{
+ "contract_checks": [
+  {
+   "check": "bilingual labels on new nodes",
+   "detail": "all new nodes have English and Thai labels",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+   "detail": [
+    "G000027",
+    "G000028",
+    "G000038",
+    "G000039",
+    "G000041",
+    "G000042",
+    "G000044",
+    "G000045",
+    "G000048",
+    "G000054",
+    "G000057",
+    "G000062",
+    "G000067"
+   ],
+   "pass": false,
+   "severity": "finding"
+  },
+  {
+   "check": "edge types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edges obey the declared domain and range of their type",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edge endpoints exist in the projection",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "node types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "every new node reaches one of the renderer's branches",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "no label collides with a Core concept",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  }
+ ],
+ "core_before": {
+  "aliases": 47,
+  "assets": 6,
+  "categories": 29,
+  "claims": 26,
+  "concepts": 72,
+  "navigation_edges": 57,
+  "relationships": 37
+ },
+ "edges": [
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-4fc9217757",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-2eee0055df",
+   "permanent_id_reserved": "R000094",
+   "relevance": "explanatory",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-a444049485",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-db7b8a336e",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-3e20f7da1b",
+   "permanent_id_reserved": "R000095",
+   "relevance": "stated in context",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-4fc9217757",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-634c692b85",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-d247c7e249",
+   "permanent_id_reserved": "R000096",
+   "relevance": "definitional",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-51ca3b0fe8",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-0da9ab6adb",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0012-xr01",
+   "permanent_id_reserved": "R000097",
+   "relevance": "stated in context",
+   "status": "approved_editorial",
+   "strength": 0.5,
+   "to": "TGP-a444049485",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-c15fe3fbda",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0046-xr01",
+   "permanent_id_reserved": "R000098",
+   "relevance": "definitional",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-634c692b85",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-91bebd3d10",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0046-xr02",
+   "permanent_id_reserved": "R000099",
+   "relevance": "explanatory",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-c15fe3fbda",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-af1cbc18b9",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0053-xr01",
+   "permanent_id_reserved": "R000100",
+   "relevance": "cross-passage",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-398e4b1569",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-f868f0a135",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0055-xr01",
+   "permanent_id_reserved": "R000101",
+   "relevance": "definitional",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-51ca3b0fe8",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-87249569cd",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0056-xr01",
+   "permanent_id_reserved": "R000102",
+   "relevance": "cross-passage",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "G000042",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-af77cce3ad",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0064-xr01",
+   "permanent_id_reserved": "R000103",
+   "relevance": "explanatory",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-a444049485",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-980d9b7ce1",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0094-xr01",
+   "permanent_id_reserved": "R000104",
+   "relevance": "explanatory",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "G000044",
+   "type": "measures"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-398e4b1569",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0013-xr01",
+   "permanent_id_reserved": "R000105",
+   "relevance": "explanatory",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-7cd7b54e30",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-398e4b1569",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0034-xr01",
+   "permanent_id_reserved": "R000106",
+   "relevance": "explanatory",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-caf251119d",
+   "type": "contributes_to"
+  }
+ ],
+ "excluded": [
+  {
+   "detail": "Index-only heading.",
+   "disposition": "not_staged",
+   "label": {
+    "en": "retail channel diversity",
+    "th": "ความหลากหลายช่องทางจำหน่าย"
+   },
+   "ref": "TGP-594609b79c"
+  }
+ ],
+ "inventory_rows": [
+  {
+   "inventory_id": "HUM-02-p0011-x001",
+   "provisional_ref": "TGP-3ec0d5c04e",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0011-x002",
+   "provisional_ref": "TGP-3ec0d5c04e",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000179",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0011-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a444049485",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000179",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0011-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a444049485",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000179",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0011-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a444049485",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000179",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0011-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a444049485",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000168",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0012-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0da9ab6adb",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000179",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0012-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a444049485",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000179",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0012-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a444049485",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0023-x002",
+   "provisional_ref": "TGP-6b295d6199",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0023-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0023-x004",
+   "provisional_ref": "TGP-80caa3b63f",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000172",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0023-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0023-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0028-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0028-x002",
+   "provisional_ref": "TGP-f2b3667897",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000172",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0028-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0028-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0028-x005",
+   "provisional_ref": "TGP-b33888ae55",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000174",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0040-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-634c692b85",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x002",
+   "provisional_ref": "TGP-bbe4266f6b",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x003",
+   "provisional_ref": "TGP-0edb7a4dba",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000174",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0040-x008",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-634c692b85",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000172",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0041-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x003",
+   "provisional_ref": "TGP-77facd690a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x004",
+   "provisional_ref": "TGP-77facd690a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x005",
+   "provisional_ref": "TGP-89b53916c4",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x006",
+   "provisional_ref": "TGP-87513d24a7",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x007",
+   "provisional_ref": "TGP-dba7291eba",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000174",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0046-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-634c692b85",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000183",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0046-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c15fe3fbda",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000183",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0046-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c15fe3fbda",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x006",
+   "provisional_ref": "TGP-91bebd3d10",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000172",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0050-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0050-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000169",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0050-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-398e4b1569",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0050-x004",
+   "provisional_ref": "TGP-a23bf057a4",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0052-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000173",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0052-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6128376a71",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000173",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0052-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6128376a71",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000173",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0052-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6128376a71",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000173",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0053-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6128376a71",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000173",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0053-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6128376a71",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000180",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0053-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af1cbc18b9",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000180",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0053-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af1cbc18b9",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000180",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0054-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af1cbc18b9",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000180",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0054-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af1cbc18b9",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0054-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000180",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0054-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af1cbc18b9",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000180",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0055-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af1cbc18b9",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000180",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0055-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af1cbc18b9",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0055-x003",
+   "provisional_ref": "TGP-11e76aa4b6",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0055-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000185",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0055-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f868f0a135",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000185",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0056-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f868f0a135",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000176",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0056-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-87249569cd",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0056-x003",
+   "provisional_ref": "TGP-bdff6599e5",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0056-x004",
+   "provisional_ref": "TGP-bdff6599e5",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0056-x005",
+   "provisional_ref": "TGP-bdff6599e5",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0056-x006",
+   "provisional_ref": "TGP-bdff6599e5",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0057-x001",
+   "provisional_ref": "TGP-bdff6599e5",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0057-x002",
+   "provisional_ref": "TGP-bdff6599e5",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000172",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0057-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000171",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0063-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4fc9217757",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000184",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0063-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-db7b8a336e",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x006",
+   "provisional_ref": "TGP-bcf294fca2",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x007",
+   "provisional_ref": "TGP-bcf294fca2",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000181",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0064-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af77cce3ad",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000181",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0064-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af77cce3ad",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000181",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0064-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af77cce3ad",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000181",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0064-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-af77cce3ad",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0064-x006",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000171",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0064-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4fc9217757",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0065-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000177",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0065-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-943165f5cb",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000177",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0065-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-943165f5cb",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0065-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000177",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0066-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-943165f5cb",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000177",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0066-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-943165f5cb",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000177",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0066-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-943165f5cb",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000177",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0066-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-943165f5cb",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000177",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0066-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-943165f5cb",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0067-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0067-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0067-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000175",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0067-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-7a3fd67327",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0067-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000170",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0068-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3c05684752",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000170",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0068-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3c05684752",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000179",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0068-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a444049485",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0094-x001",
+   "provisional_ref": "TGP-2e35f5dd1a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0094-x002",
+   "provisional_ref": "TGP-475c73c8fd",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0094-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000178",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0094-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-980d9b7ce1",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0094-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0094-x006",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x001",
+   "provisional_ref": "TGP-e440f6c30a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x002",
+   "provisional_ref": "TGP-89cb60ac84",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x003",
+   "provisional_ref": "TGP-12da9fee93",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x004",
+   "provisional_ref": "TGP-83081dfa00",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x005",
+   "provisional_ref": "TGP-b768874445",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000182",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0014-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b2350e6af5",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x007",
+   "provisional_ref": "TGP-fba9551549",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x008",
+   "provisional_ref": "TGP-ed4b9240da",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  }
+ ],
+ "modes": {
+  "independent": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 72,
+    "navigation_edges": 57,
+    "relationships": 37
+   },
+   "edges": [],
+   "nodes": []
+  },
+  "preview": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 93,
+    "navigation_edges": 75,
+    "relationships": 50
+   },
+   "edges": [
+    "ENR-2eee0055df",
+    "ENR-3e20f7da1b",
+    "ENR-d247c7e249",
+    "HUM-02-p0012-xr01",
+    "HUM-02-p0046-xr01",
+    "HUM-02-p0046-xr02",
+    "HUM-02-p0053-xr01",
+    "HUM-02-p0055-xr01",
+    "HUM-02-p0056-xr01",
+    "HUM-02-p0064-xr01",
+    "HUM-02-p0094-xr01",
+    "HUM-03-p0013-xr01",
+    "HUM-03-p0034-xr01"
+   ],
+   "nodes": [
+    "TGP-0da9ab6adb",
+    "TGP-398e4b1569",
+    "TGP-3c05684752",
+    "TGP-4fc9217757",
+    "TGP-51ca3b0fe8",
+    "TGP-6128376a71",
+    "TGP-634c692b85",
+    "TGP-7a3fd67327",
+    "TGP-7cd7b54e30",
+    "TGP-87249569cd",
+    "TGP-91bebd3d10",
+    "TGP-943165f5cb",
+    "TGP-980d9b7ce1",
+    "TGP-a444049485",
+    "TGP-af1cbc18b9",
+    "TGP-af77cce3ad",
+    "TGP-b2350e6af5",
+    "TGP-c15fe3fbda",
+    "TGP-caf251119d",
+    "TGP-db7b8a336e",
+    "TGP-f868f0a135"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0012-x001",
+     "locator": "merged OCR lines HUM-02-p0012 2,3,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 84,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-0da9ab6adb",
+   "kind": "staged",
+   "label": {
+    "en": "Consumption",
+    "th": "การบริโภค"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000168",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0050-x003",
+     "locator": "merged OCR lines HUM-02-p0050 19,20,22,23,24,63,65,66,67,68,70,72,73,75,76,78,79",
+     "method": "editorial_inventory",
+     "pdf_page": 50,
+     "printed_page": 122,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-398e4b1569",
+   "kind": "staged",
+   "label": {
+    "en": "Industrial Revolution",
+    "th": "การปฏิวัติอุตสาหกรรม"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000169",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0068-x001",
+     "locator": "merged OCR lines HUM-02-p0068 4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 140,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0068-x002",
+     "locator": "merged OCR lines HUM-02-p0068 7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 140,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-3c05684752",
+   "kind": "staged",
+   "label": {
+    "en": "modern retail formats",
+    "th": "ประเภทค้าปลีกสมัยใหม่"
+   },
+   "nav_parent": "TGP-87249569cd",
+   "permanent_id_reserved": "G000170",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0063-x003",
+     "locator": "merged OCR lines HUM-02-p0063 83,84,85,86,87,88",
+     "method": "editorial_inventory",
+     "pdf_page": 63,
+     "printed_page": 135,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0064-x007",
+     "locator": "merged OCR lines HUM-02-p0063 92; HUM-02-p0064 2,3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 136,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-4fc9217757",
+   "kind": "staged",
+   "label": {
+    "en": "deregulation",
+    "th": "การผ่อนปรนกฎระเบียบ"
+   },
+   "nav_parent": "TGP-a444049485",
+   "permanent_id_reserved": "G000171",
+   "type": "mechanism"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0023-x005",
+     "locator": "merged OCR lines HUM-02-p0023 28,29,30,31",
+     "method": "editorial_inventory",
+     "pdf_page": 23,
+     "printed_page": 95,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0028-x003",
+     "locator": "merged OCR lines HUM-02-p0028 15,16,17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 28,
+     "printed_page": 100,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0041-x001",
+     "locator": "merged OCR lines HUM-02-p0041 2,3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 41,
+     "printed_page": 113,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0050-x001",
+     "locator": "merged OCR lines HUM-02-p0050 2,3,4,5,6,7,8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 50,
+     "printed_page": 122,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0057-x003",
+     "locator": "merged OCR lines HUM-02-p0057 21,22,23,24,25,26",
+     "method": "editorial_inventory",
+     "pdf_page": 57,
+     "printed_page": 129,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-51ca3b0fe8",
+   "kind": "staged",
+   "label": {
+    "en": "Economic activity",
+    "th": "กิจกรรมทางเศรษฐกิจ"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000172",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0052-x003",
+     "locator": "merged OCR lines HUM-02-p0052 117,118,119,120,121,122,123",
+     "method": "editorial_inventory",
+     "pdf_page": 52,
+     "printed_page": 124,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0052-x004",
+     "locator": "merged OCR lines HUM-02-p0052 123,124,125,126,127",
+     "method": "editorial_inventory",
+     "pdf_page": 52,
+     "printed_page": 124,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0052-x005",
+     "locator": "merged OCR lines HUM-02-p0052 127,128",
+     "method": "editorial_inventory",
+     "pdf_page": 52,
+     "printed_page": 124,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0053-x001",
+     "locator": "merged OCR lines HUM-02-p0053 7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,24,33,34,35,36,37,38,39,40",
+     "method": "editorial_inventory",
+     "pdf_page": 53,
+     "printed_page": 125,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0053-x002",
+     "locator": "merged OCR lines HUM-02-p0053 14,15,16,17,18,19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 53,
+     "printed_page": 125,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-6128376a71",
+   "kind": "staged",
+   "label": {
+    "en": "Weber industrial location theory",
+    "th": "ทฤษฎีที่ตั้งอุตสาหกรรมของเวเบอร์"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000173",
+   "type": "theory"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0040-x001",
+     "locator": "merged OCR lines HUM-02-p0040 5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 40,
+     "printed_page": 112,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0040-x008",
+     "locator": "merged OCR lines HUM-02-p0040 2,3,4,5,6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 40,
+     "printed_page": 112,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0046-x001",
+     "locator": "merged OCR lines HUM-02-p0046 2,3,4,5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 46,
+     "printed_page": 118,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-634c692b85",
+   "kind": "staged",
+   "label": {
+    "en": "Primary economic activity",
+    "th": "กิจกรรมทางเศรษฐกิจขั้นปฐมภูมิ"
+   },
+   "nav_parent": "TGP-51ca3b0fe8",
+   "permanent_id_reserved": "G000174",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0067-x004",
+     "locator": "merged OCR lines HUM-02-p0067 77,78,79,80",
+     "method": "editorial_inventory",
+     "pdf_page": 67,
+     "printed_page": 139,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-7a3fd67327",
+   "kind": "staged",
+   "label": {
+    "en": "electronic commerce",
+    "th": "การพาณิชย์อิเล็กทรอนิกส์"
+   },
+   "nav_parent": "TGP-87249569cd",
+   "permanent_id_reserved": "G000175",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-urban",
+   "cluster": "cluster-human",
+   "evidence": [],
+   "gates": [
+    "other_scope"
+   ],
+   "id": "TGP-7cd7b54e30",
+   "kind": "context",
+   "label": {
+    "en": "Urbanization",
+    "th": "การกลายเป็นเมือง"
+   },
+   "nav_parent": null,
+   "permanent_id_reserved": "G000186",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0056-x002",
+     "locator": "merged OCR lines HUM-02-p0056 9,11,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 56,
+     "printed_page": 128,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-87249569cd",
+   "kind": "staged",
+   "label": {
+    "en": "Retail geography",
+    "th": "ภูมิศาสตร์การค้าปลีก"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000176",
+   "type": "discipline"
+  },
+  {
+   "branch": "cluster-physical",
+   "category": "cat-ocean",
+   "cluster": "cluster-physical",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0046-x006",
+     "locator": "merged OCR lines HUM-02-p0046 48,49,50,51",
+     "method": "editorial_inventory",
+     "pdf_page": 46,
+     "printed_page": 118,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "other_scope"
+   ],
+   "id": "TGP-91bebd3d10",
+   "kind": "context",
+   "label": {
+    "en": "continental shelf",
+    "th": "ไหล่ทวีป"
+   },
+   "nav_parent": null,
+   "permanent_id_reserved": "G000187",
+   "type": "landform"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0065-x003",
+     "locator": "merged OCR lines HUM-02-p0065 17,18,19,20,21,22,23,24",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 137,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0065-x004",
+     "locator": "merged OCR lines HUM-02-p0065 25,26,27,28,29,30,31,32,33",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 137,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0066-x001",
+     "locator": "merged OCR lines HUM-02-p0066 3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 138,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0066-x002",
+     "locator": "merged OCR lines HUM-02-p0066 6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 138,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0066-x003",
+     "locator": "merged OCR lines HUM-02-p0066 9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 138,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0066-x004",
+     "locator": "merged OCR lines HUM-02-p0066 12,13,14,15",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 138,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0066-x005",
+     "locator": "merged OCR lines HUM-02-p0066 16,17,19,20,21,22,23,24,25,26,27,28,29",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 138,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-943165f5cb",
+   "kind": "staged",
+   "label": {
+    "en": "supply chain",
+    "th": "โซ่อุปทาน"
+   },
+   "nav_parent": "TGP-a444049485",
+   "permanent_id_reserved": "G000177",
+   "type": "system"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0094-x004",
+     "locator": "merged OCR lines HUM-02-p0094 20,21,22",
+     "method": "editorial_inventory",
+     "pdf_page": 94,
+     "printed_page": 166,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-980d9b7ce1",
+   "kind": "staged",
+   "label": {
+    "en": "Gross domestic product",
+    "th": "ผลิตภัณฑ์มวลรวมในประเทศ"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000178",
+   "type": "index"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0011-x004",
+     "locator": "merged OCR lines HUM-02-p0011 14,15,16,18,20",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 83,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0011-x005",
+     "locator": "merged OCR lines HUM-02-p0011 21,22,23",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 83,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0011-x006",
+     "locator": "merged OCR lines HUM-02-p0011 24,25,26,27",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 83,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0011-x007",
+     "locator": "merged OCR lines HUM-02-p0011 28,29,30,31,32,33",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 83,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0012-x002",
+     "locator": "merged OCR lines HUM-02-p0012 9,12,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 84,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0012-x003",
+     "locator": "merged OCR lines HUM-02-p0012 17,19,20,21,23,24,25,26,27,28,33,36,38,39",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 84,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0068-x004",
+     "locator": "merged OCR lines HUM-02-p0068 35,37,38,39,40",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 140,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-a444049485",
+   "kind": "staged",
+   "label": {
+    "en": "globalization",
+    "th": "โลกาภิวัตน์"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000179",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0053-x004",
+     "locator": "merged OCR lines HUM-02-p0053 63,64,65,66,67,68,69,70,71",
+     "method": "editorial_inventory",
+     "pdf_page": 53,
+     "printed_page": 125,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0053-x005",
+     "locator": "merged OCR lines HUM-02-p0053 71,72,73,74,75",
+     "method": "editorial_inventory",
+     "pdf_page": 53,
+     "printed_page": 125,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0054-x001",
+     "locator": "merged OCR lines HUM-02-p0054 3,4,5,7,8,9,10,11,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 54,
+     "printed_page": 126,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0054-x002",
+     "locator": "merged OCR lines HUM-02-p0054 11,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 54,
+     "printed_page": 126,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0054-x005",
+     "locator": "merged OCR lines HUM-02-p0054 122,123",
+     "method": "editorial_inventory",
+     "pdf_page": 54,
+     "printed_page": 126,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0055-x001",
+     "locator": "merged OCR lines HUM-02-p0055 2,3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 55,
+     "printed_page": 127,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0055-x002",
+     "locator": "merged OCR lines HUM-02-p0055 5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 55,
+     "printed_page": 127,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-af1cbc18b9",
+   "kind": "staged",
+   "label": {
+    "en": "Global industrial shift",
+    "th": "การเปลี่ยนแปลงอุตสาหกรรมโลก"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000180",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0064-x001",
+     "locator": "merged OCR lines HUM-02-p0064 5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 136,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0064-x002",
+     "locator": "merged OCR lines HUM-02-p0064 9,10",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 136,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0064-x004",
+     "locator": "merged OCR lines HUM-02-p0064 15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 136,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0064-x005",
+     "locator": "merged OCR lines HUM-02-p0064 17,18,19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 136,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-af77cce3ad",
+   "kind": "staged",
+   "label": {
+    "en": "transnational corporation",
+    "th": "บรรษัทข้ามชาติ"
+   },
+   "nav_parent": "TGP-a444049485",
+   "permanent_id_reserved": "G000181",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0014-x006",
+     "locator": "merged OCR lines HUM-03-p0014 23,26,27,28,29",
+     "method": "editorial_inventory",
+     "pdf_page": 14,
+     "printed_page": 192,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-b2350e6af5",
+   "kind": "staged",
+   "label": {
+    "en": "Industrial competition",
+    "th": "การแข่งขันทางอุตสาหกรรม"
+   },
+   "nav_parent": "G000041",
+   "permanent_id_reserved": "G000182",
+   "type": "mechanism"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0046-x002",
+     "locator": "merged OCR lines HUM-02-p0046 8,9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 46,
+     "printed_page": 118,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0046-x003",
+     "locator": "merged OCR lines HUM-02-p0046 12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 46,
+     "printed_page": 118,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c15fe3fbda",
+   "kind": "staged",
+   "label": {
+    "en": "Fishing",
+    "th": "การประมง"
+   },
+   "nav_parent": "TGP-634c692b85",
+   "permanent_id_reserved": "G000183",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-urban",
+   "cluster": "cluster-human",
+   "evidence": [],
+   "gates": [
+    "other_scope"
+   ],
+   "id": "TGP-caf251119d",
+   "kind": "context",
+   "label": {
+    "en": "residential segregation",
+    "th": "การแยกเขตอยู่อาศัย"
+   },
+   "nav_parent": null,
+   "permanent_id_reserved": "G000188",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0063-x004",
+     "locator": "merged OCR lines HUM-02-p0063 88,89,90,91",
+     "method": "editorial_inventory",
+     "pdf_page": 63,
+     "printed_page": 135,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-db7b8a336e",
+   "kind": "staged",
+   "label": {
+    "en": "ASEAN Economic Community",
+    "th": "ประชาคมเศรษฐกิจอาเซียน"
+   },
+   "nav_parent": "TGP-a444049485",
+   "permanent_id_reserved": "G000184",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0055-x005",
+     "locator": "merged OCR lines HUM-02-p0055 24,27,28,29,31,32,33,34,35,36,37",
+     "method": "editorial_inventory",
+     "pdf_page": 55,
+     "printed_page": 127,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0056-x001",
+     "locator": "merged OCR lines HUM-02-p0056 5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 56,
+     "printed_page": 128,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-f868f0a135",
+   "kind": "staged",
+   "label": {
+    "en": "Tertiary economic activities",
+    "th": "กิจกรรมทางเศรษฐกิจขั้นตติยภูมิ"
+   },
+   "nav_parent": "TGP-51ca3b0fe8",
+   "permanent_id_reserved": "G000185",
+   "type": "concept"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses. "
+ },
+ "run": "backlog-economic",
+ "schema": 1,
+ "stage": "ingestion-plan"
+}
