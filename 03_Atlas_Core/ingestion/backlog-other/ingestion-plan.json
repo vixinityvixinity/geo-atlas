@@ -83,6 +83,7 @@
    "id": "ENR-3ffaa95deb",
    "permanent_id_reserved": "R000090",
    "relevance": "cross-passage",
+   "secondary": "admitted",
    "status": "accepted_provisional",
    "strength": 0.35,
    "to": "G000045",
@@ -97,6 +98,7 @@
    "id": "HUM-02-p0009-xr04",
    "permanent_id_reserved": "R000091",
    "relevance": "explanatory",
+   "secondary": "quarantined",
    "status": "approved_editorial",
    "strength": 0.65,
    "to": "TGP-0edb7a4dba",
@@ -111,6 +113,7 @@
    "id": "HUM-02-p0045-xr03",
    "permanent_id_reserved": "R000092",
    "relevance": "cross-passage",
+   "secondary": "admitted",
    "status": "approved_editorial",
    "strength": 0.35,
    "to": "TGP-0edb7a4dba",
@@ -125,6 +128,7 @@
    "id": "HUM-02-p0046-xr02",
    "permanent_id_reserved": "R000093",
    "relevance": "explanatory",
+   "secondary": "quarantined",
    "status": "approved_editorial",
    "strength": 0.35,
    "to": "TGP-c15fe3fbda",
@@ -619,6 +623,28 @@
     "TGP-d98fed2ab4",
     "TGP-e6e13d7ba2"
    ]
+  },
+  "secondary": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 77,
+    "navigation_edges": 62,
+    "relationships": 39
+   },
+   "edges": [
+    "ENR-3ffaa95deb",
+    "HUM-02-p0045-xr03"
+   ],
+   "nodes": [
+    "TGP-0edb7a4dba",
+    "TGP-91bebd3d10",
+    "TGP-93b5003ab6",
+    "TGP-a23bf057a4",
+    "TGP-d98fed2ab4"
+   ]
   }
  },
  "nodes": [
@@ -672,6 +698,7 @@
    },
    "nav_parent": "G000038",
    "permanent_id_reserved": "G000153",
+   "secondary": "admitted",
    "type": "phenomenon"
   },
   {
@@ -700,6 +727,7 @@
    },
    "nav_parent": "G000001",
    "permanent_id_reserved": "G000154",
+   "secondary": "quarantined",
    "type": "landform"
   },
   {
@@ -728,6 +756,7 @@
    },
    "nav_parent": "G000001",
    "permanent_id_reserved": "G000155",
+   "secondary": "quarantined",
    "type": "landform"
   },
   {
@@ -763,6 +792,7 @@
    },
    "nav_parent": null,
    "permanent_id_reserved": "G000166",
+   "secondary": "quarantined",
    "type": "concept"
   },
   {
@@ -791,6 +821,7 @@
    },
    "nav_parent": "G000038",
    "permanent_id_reserved": "G000156",
+   "secondary": "quarantined",
    "type": "entity"
   },
   {
@@ -819,6 +850,7 @@
    },
    "nav_parent": "G000031",
    "permanent_id_reserved": "G000157",
+   "secondary": "admitted",
    "type": "landform"
   },
   {
@@ -847,6 +879,7 @@
    },
    "nav_parent": "G000001",
    "permanent_id_reserved": "G000158",
+   "secondary": "admitted",
    "type": "landform"
   },
   {
@@ -875,6 +908,7 @@
    },
    "nav_parent": "G000034",
    "permanent_id_reserved": "G000159",
+   "secondary": "admitted",
    "type": "material"
   },
   {
@@ -903,6 +937,7 @@
    },
    "nav_parent": "G000038",
    "permanent_id_reserved": "G000160",
+   "secondary": "quarantined",
    "type": "phenomenon"
   },
   {
@@ -931,6 +966,7 @@
    },
    "nav_parent": "G000038",
    "permanent_id_reserved": "G000161",
+   "secondary": "quarantined",
    "type": "entity"
   },
   {
@@ -966,6 +1002,7 @@
    },
    "nav_parent": null,
    "permanent_id_reserved": "G000167",
+   "secondary": "quarantined",
    "type": "classification"
   },
   {
@@ -994,6 +1031,7 @@
    },
    "nav_parent": "G000038",
    "permanent_id_reserved": "G000162",
+   "secondary": "quarantined",
    "type": "entity"
   },
   {
@@ -1022,6 +1060,7 @@
    },
    "nav_parent": "G000048",
    "permanent_id_reserved": "G000163",
+   "secondary": "quarantined",
    "type": "environment"
   },
   {
@@ -1050,6 +1089,7 @@
    },
    "nav_parent": "G000038",
    "permanent_id_reserved": "G000164",
+   "secondary": "admitted",
    "type": "theory"
   },
   {
@@ -1078,6 +1118,7 @@
    },
    "nav_parent": "G000038",
    "permanent_id_reserved": "G000165",
+   "secondary": "quarantined",
    "type": "entity"
   }
  ],
@@ -1090,5 +1131,71 @@
  },
  "run": "backlog-other",
  "schema": 1,
+ "secondary_quarantine": [
+  {
+   "id": "HUM-02-p0009-xr04",
+   "reasons": [
+    "an endpoint is not admitted"
+   ]
+  },
+  {
+   "id": "HUM-02-p0046-xr02",
+   "reasons": [
+    "an endpoint is not admitted"
+   ]
+  },
+  {
+   "id": "TGP-50415177ca",
+   "reasons": [
+    "reviewer uncertain: Quarantined. Sea stack is a real coastal landform but the Thai label โขดทะเล rests only on a matching exercise without answer key; confirm the Thai term against a reliable source, then place under coast/Geomorphology (coastal-landforms).",
+    "claim ENRC-HUM-03-p0076-x006 uncertain: Concept is real (sea stack, a coastal erosional landform); same exercise page, no answer key, Thai label not confirmable from the textbook."
+   ]
+  },
+  {
+   "id": "TGP-592b01aa95",
+   "reasons": [
+    "reviewer uncertain: Quarantined. Same as sea stack: concept fine, printed Thai term looks misprinted and the label โค้งทะเล is unconfirmed (coastal-landforms).",
+    "claim ENRC-HUM-03-p0076-x005 uncertain: Concept is real (sea arch, a coastal erosional landform) and the reader pass matched the exercise term, but the matching exercise has no answer key and prints ซุ้มหินทรายฝั่ง (likely a misprint of ชายฝั่ง). The Thai label cannot be confirmed from the textbook."
+   ]
+  },
+  {
+   "id": "TGP-8191b11a49",
+   "reasons": [
+    "reviewer uncertain: Quarantined here as a duplicate: the pilot already admits round village (G000098). Pilot is the single source (village-forms-pilot)."
+   ]
+  },
+  {
+   "id": "TGP-a9b3931f65",
+   "reasons": [
+    "reviewer uncertain: Quarantined here as a duplicate of the pilot node dispersed settlement (G000106). The pilot also changed its type to entity; this copy still says phenomenon, so keep the pilot version only."
+   ]
+  },
+  {
+   "id": "TGP-c0f28a2ba5",
+   "reasons": [
+    "reviewer uncertain: Quarantined here as a duplicate of pilot grid village (G000111), where the claim already carries the admitted correction (grid layouts are ancient, not modern)."
+   ]
+  },
+  {
+   "id": "TGP-c25073f7ee",
+   "reasons": [
+    "reviewer uncertain: Quarantined here as a duplicate of pilot irregular cluster village (G000113)."
+   ]
+  },
+  {
+   "id": "TGP-d8ca561fda",
+   "reasons": [
+    "reviewer uncertain: Quarantined. One passage on sustainable fishing is thin evidence for a general 'environment' concept and it has no link. Recommend index-only until more passages support it (environment-evidence).",
+    "claim ENRC-HUM-02-p0049-x001 uncertain: Reader pass: population growth bears on sustainable fishing and environmental impact. Supports the gloss only for that use; one passage is thin evidence for a general 'environment' concept (environment-evidence)."
+   ]
+  },
+  {
+   "id": "TGP-e6e13d7ba2",
+   "reasons": [
+    "reviewer uncertain: Quarantined here as a duplicate: walled village is already quarantined in the pilot (steppe-attack example unverified).",
+    "claim ENRC-HUM-02-p0002-x001 uncertain: Same as the pilot quarantine: the walled-village definition is sound but the specific Tigris-Euphrates steppe-attack example is not independently verified."
+   ]
+  }
+ ],
  "stage": "ingestion-plan"
 }

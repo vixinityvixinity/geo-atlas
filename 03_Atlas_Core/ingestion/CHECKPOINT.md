@@ -11,7 +11,7 @@ Production Core is unchanged. Nothing is merged, ingested or deployed; no perman
 | Pilot secondary review | Claude secondary review, NOT independent ChatGPT confirmation. 53/65 nodes and 33/45 edges admitted; candidate Core 125 concepts / 70 relationships validates | `ingest_plan.py plan` mode `secondary`; `id-mapping-secondary.json`, `candidate-delta-secondary.json`, `quarantine-secondary.json` |
 | Production mode | admits 0 | `INGESTION_PLAN.md` |
 | Backlog scopes (161 scoped concepts, 156 outside the pilot) | discovery done by Claude (textbook and inferred tiers, no web), build, strength and dry-run exit 0, all relationships `accepted_provisional` (self-review) | `03_Atlas_Core/enrichment/backlog-<scope>/` (tourism, culture, economic, agriculture, political, population, other) |
-| Backlog claims | political, population: claims and secondary review done; other: claims done (run 9), secondary review pending; economic, agriculture, culture, tourism: not started | `ingestion/backlog-<scope>/`; transcripts on the workspace only |
+| Backlog claims | political, population, other: claims and secondary review done; economic, agriculture, culture, tourism: not started | `ingestion/backlog-<scope>/`; transcripts on the workspace only |
 | Batch 0022 | extracted, not editorially reviewed, out of scope | |
 
 Backlog counts (relationships / classes / cases / flagged / unresolved): tourism 23/1/43/9/8, culture 16/4/33/8/11, economic 3/0/16/2/6, agriculture 5/0/12/2/5, political 1/0/7/0/5, population 3/0/8/2/4, other 1/0/6/1/5.
@@ -102,6 +102,17 @@ PC, Claude session via Remote Control (secondary review, NOT independent ChatGPT
 - Tests: 105 run, OK (7 skipped). About 25 tool calls. Model calls: none beyond this session's reading of 4 page images. Tokens: roughly 0.2M (estimate; no counter).
 - Next for other: secondary review (decisions in `ingestion/backlog-other/secondary-review.json`, correction verdict for TGP-c0f28a2ba5, open questions village-forms-pilot, coastal-landforms, environment-evidence, environmental-determinism-link), then `plan` for secondary mode.
 
+## Run log: fresh-session run 10 (2026-12-10, other secondary review)
+
+Cloud container, Claude fresh session (secondary review, NOT independent ChatGPT). No page images read; relies on the run 8-9 transcripts. `ingestion/backlog-other/secondary-review.json` written; `plan --after-reservations <pilot> <political> <population>` rerun: secondary admits 5/15 nodes (Land use, continental shelf, coast, Coal, Environmental determinism) and 2/4 edges (Land use studied_by Agricultural geography, Von Thunen associated_with Land use); candidate Core 77 concepts / 39 relationships validates; independent 0; preview 15/4. Reservations unchanged. Tests 105 OK (6 skipped).
+- Finding: the 5 village nodes (round, grid, irregular cluster, walled, dispersed settlement) carry TWO reservations, pilot (G000098, G000111, G000113, G000125, G000106) and other (G000156, G000161, G000162, G000165, G000160). Decision village-forms-pilot: the pilot is the single source; the copies in "other" are quarantined as duplicates and their other-scope reservations stay unused (ids are append-only, never allocate them). Grid village correction verdict: `corrected`, same finding as the pilot (grid layouts are ancient, not a modern 20th-century form). The "other" dispersed settlement is still typed phenomenon while the pilot changed it to entity: keep the pilot version only.
+- coastal-landforms: sea arch and sea stack quarantined. Concepts are real coastal erosional landforms, but the Thai labels rest on a matching exercise with no answer key (printed ซุ้มหินทรายฝั่ง, likely misprint) and are unconfirmed; needs a Thai term check, then placement under coast.
+- environment-evidence: Environment quarantined (one fishing passage, no link); recommend index-only until more passages support it.
+- environmental-determinism-link: admitted unlinked on purpose (no development-inequality endpoint staged); the definition must frame it as a historical, largely rejected theory.
+- Edges: Innovation modulates Land use and continental shelf contributes_to Fishing are confirmed but wait for their other-scope endpoints (Innovation G000166, Fishing G000167).
+- Rule set: a node already reserved by an earlier scope is quarantined in the later scope as a duplicate, not re-admitted.
+- About 12 tool calls, no model calls, tokens roughly 0.15M (estimate).
+
 ## Budget rule for every run (owner, 2026-12-10)
 
 Target under about 3M tokens per run. A session cannot read its own token counter, so use proxies: one checkpoint step at most per run, read at most about 8 page images, and stop after about 40 tool calls, whichever comes first. Then update this file, comment on PR 37 and stop. Run 3 (political review plus delegated population pass) already reached about 2.1M, so keep runs smaller than that.
@@ -110,7 +121,7 @@ Target under about 3M tokens per run. A session cannot read its own token counte
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
 2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges); PC re-read DONE (run 6); verdicts applied DONE (run 7: 6/6 nodes, 0/5 edges, candidate Core 78/37). Open: retarget the migration edge ENR-3a6b81743f; the two good CBD/suburbanization edges wait for their other-scope endpoints; Zionism owner.
-3. Other: `backlog_audit.py` DONE (run 7: 17 records, 0 clean). Reader pass DONE (runs 8-9: 12 pages, 18 items, 14 transcribed / 4 partial / 0 uncertain); claims and plan DONE (run 9: 13 claims, 12 ready, G000153-G000167 / R000090-R000093 reserved). Next (one step): secondary review of "other". Then economic, agriculture, culture, tourism (pass all four earlier reservation files to `plan`).
+3. Other: `backlog_audit.py` DONE (run 7: 17 records, 0 clean). Reader pass DONE (runs 8-9: 12 pages, 18 items, 14 transcribed / 4 partial / 0 uncertain); claims and plan DONE (run 9: 13 claims, 12 ready, G000153-G000167 / R000090-R000093 reserved). Secondary review DONE (run 10: 5/15 nodes, 2/4 edges). Next (one step): economic scope (reader pass or claims). Then agriculture, agriculture, culture, tourism (pass all four earlier reservation files to `plan`).
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 
 Commands: `08_Tools/extraction/ingest_plan.py` (`plan`, `preview --mode secondary`, `claims`, `packet`, `check-review --secondary`, `backlog`), `backlog_audit.py`, `enrich.py collect --scopes`, `strength.py`. Tests: `python -m unittest discover -s 08_Tools/extraction`.
