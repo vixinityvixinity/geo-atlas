@@ -1,0 +1,90 @@
+{
+ "run": 19,
+ "date": "2026-12-10",
+ "scope": "culture",
+ "method": "local quote_check first (run 15); Claude read scans only for unclear/unsupported",
+ "pages_read_by_claude": [
+  "HUM-01-p0082",
+  "HUM-02-p0004",
+  "HUM-02-p0008",
+  "HUM-02-p0010",
+  "HUM-02-p0011",
+  "HUM-02-p0026"
+ ],
+ "note": "Ids, statuses and notes only; transcripts stay on the workspace (controller-runs/ingestion-claims-culture/reader-run19.json).",
+ "items": [
+  {
+   "item_id": "HUM-01-p0082-x005",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Spans the page break: everything to 'วิญญาณ' matches the p82 scan; the rest is the stored OCR of p83 (clean, not scan-checked). That is why the checker scored it low.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-01-p0082-x006",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Tail of x005; starts mid-sentence and continues onto p83. Checker 'unsupported' is the page break, not a wrong quote. The animism definition itself sits on p83: confirm there before a claim relies on it.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0004-x004",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '523' = heading 5.2.3. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0008-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; stored garble = cumulative learning. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0008-x006",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan ('(0)' = (b)). SCIENCE FLAG: jali screens for secluding women (purdah) are usually described as Indo-Islamic (Mughal and Rajput) architecture, not a Hindu religious rule; fig. 2.32 (b) is a Jeddah building with projecting screened windows (roshan/mashrabiya). Review the religion attribution before use.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0010-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Checker 'unsupported' came from the dot diagrams (OCR read the dots as characters). Box text and diagram labels match scan.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0011-x001",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; garbled term = relocation diffusion. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0026-x004",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan ('ฑ่๐๑' = rice). Starts mid-sentence (Western influences ... ส่งผลให้) and the last sentence continues after the figure.",
+   "checked_by": "claude:scan-read-110dpi"
+  }
+ ],
+ "counts": {
+  "partial": 3,
+  "transcribed": 5,
+  "items": 8
+ },
+ "remaining_queue": {
+  "quotes": 0,
+  "pages": []
+ }
+}
