@@ -1,0 +1,305 @@
+{
+ "format": "atlas_ingest --verdicts (revision and OCR queue ids fill on the workspace)",
+ "schema": 1,
+ "verdicts": [
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x001",
+   "claim_sha256": "2aa48c7ef1ce8e822259a9e3af384bf168ff2cc0dcd28a6cc0aaf8351aadc621",
+   "finding": "Drop the ranking of ethnic religion as 'higher' than tribal religion; religions are not ranked. Keep: tied to one people, with doctrine or scripture and ritual.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Encyclopaedia Britannica, 'ethnic religion' and 'classification of religions'"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x002",
+   "claim_sha256": "fb570c20612668ddcefddb26d2f59383c667fc18a5fff1af1d35550e7ce4298b",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x004",
+   "claim_sha256": "b194abcfed82afbc1b439625cf048384d9b228efd6aa0b67c64528b4635bb042",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x005",
+   "claim_sha256": "180e65e2db40d1b2bcd2b02604d7a6975e2c7ffb4fdea7f3dd0763243eb63923",
+   "finding": "Theism is belief in a god or gods; not every theistic tradition holds that a god created the world.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Encyclopaedia Britannica, 'theism'"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x006",
+   "claim_sha256": "eec95f00c4f62d83377519ee9ed66285f84bec10c492a04ccf84f8db254f2305",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x007",
+   "claim_sha256": "6fe3442a90f53115cdee81ebc2bf39801680c2577c3310c58a32128aec862aa7",
+   "finding": "Do not call Hinduism simply polytheistic: it includes monistic and monotheistic strands alongside worship of many deities. Shinto is the clearer example.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Encyclopaedia Britannica, 'Hinduism'"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x008",
+   "claim_sha256": "8401acfd8e3ae7d8d626a135e0302cf1cbb36bec93f96cd2a26b0ee59f31c7c2",
+   "finding": "Admitted correction (Fact Audit HUM-01-p0083-c01): Sikhism is monotheistic and is not an example. Buddhism and Jainism are non-theistic (no creator god).",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Encyclopaedia Britannica, 'Sikhism', https://www.britannica.com/topic/Sikhism"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0083-x009",
+   "claim_sha256": "7dd0a7a1ce2340b6486379bbf63aad2393fbebf1164211725fa11d288c8c3e26",
+   "finding": "Jainism is an independent Indian tradition (Mahavira is counted the 24th teacher), not only a reform of Brahmanism. Most Jains do not live in Mumbai (Fact Audit HUM-01-p0083-c02).",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Encyclopaedia Britannica, 'Jainism'",
+    "Census of India 2011, Table C-1"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0084-x001",
+   "claim_sha256": "bd8b017d9d6a3dd65ca919568066a7e8e2c1c0075458bbae3d0b5ce6d24b26ac",
+   "finding": "Admitted qualification (Fact Audit HUM-01-p0084-c01): 1469 is the traditional birth year of Guru Nanak, used as the origin date; historical Punjab spans India and Pakistan.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Oxford Handbook of Sikh Studies"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0084-x003",
+   "claim_sha256": "ab6a9b393a9caf9ab5db9f4f9595d0cfa2710959b1722c22b3f792e36c1102a6",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0085-x003",
+   "claim_sha256": "1cfca97abdcc9719f132e0dce8920a63b8b1ebc397811580ff997d2802df3d92",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0086-x002",
+   "claim_sha256": "59edae564eaf40b717584d8315722550c2644ad785089b818059d3a16a744b85",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0086-x003",
+   "claim_sha256": "33a83c3923c80bb9231fe7713bfd441ffa062501ed96bd3ad876012a667f6209",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0086-x004",
+   "claim_sha256": "b79795bd0a048a86d45265439c93d401eb6d4e24672787212b376766095a5175",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0086-x005",
+   "claim_sha256": "4ff06417a71071341f599a17849200b89ba9b5cde28df30154b9f08b984b4ec3",
+   "finding": "Admitted correction (Fact Audit HUM-01-p0086-c01): most Muslims are Sunni (about 87-90%); Shia are about 10-13%.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Pew Research Center, The Global Religious Landscape (2012), https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-muslim/"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0086-x006",
+   "claim_sha256": "dc84a583f0b7031f01e30e4e87d3921c5f6f100659d9bde5de388d5184749fc8",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0086-x007",
+   "claim_sha256": "85b2fd2aec9a02016381b89aa62a60d6c2e6e1f94f5c78da7bf020b77be67973",
+   "finding": "Hinduism developed from Vedic traditions of the northwest of the subcontinent and local traditions, later centred on the Ganges plain. It is not simply polytheistic, and a cow statue is not a universal symbol.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Encyclopaedia Britannica, 'Hinduism'"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0087-x001",
+   "claim_sha256": "ee42afd0b2e5c514c63093477c0f8ce62a9bc05a3b240bccadff45c1d71faf6c",
+   "finding": "Admitted qualification (Fact Audit HUM-01-p0087-c01): Indonesia is Muslim-majority, not an Islamic state.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Pew Research Center, The Global Religious Landscape (2012), https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-muslim/"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0087-x003",
+   "claim_sha256": "e2a275a9fa5c5a5a5dde25400d9b86ee809cff02fcb245391bdf8d9fd2443616",
+   "finding": "Present the origin from parts of Brahma as the traditional religious account of the four varnas, not as fact; daily caste identity also rests on many jati groups.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "Encyclopaedia Britannica, 'caste'"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0004-x004",
+   "claim_sha256": "ef1e3edb1b8065597194f3c4b2f300423b6ea05a4ec208571f9d0cd1898da2f1",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0006-x003",
+   "claim_sha256": "41ae00b88cee80fb22542bd45876a90170eb868be4d15c1d3f546ba0657c8809",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0008-x001",
+   "claim_sha256": "d56bf04b0451ac4b4971d74d8866b5bab2063b5c4e2c317609b17f1e8ee318fe",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0008-x003",
+   "claim_sha256": "022116fb08d92eca83f3725d7b4a85075aeb8917258f09ad0e34cec5d85e68ef",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0008-x004",
+   "claim_sha256": "c0bc5f415ad5e6174182fffe5a70e311c89540b862632e1d9592f896336500a7",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0008-x005",
+   "claim_sha256": "87c215ee54dbabd7ce8baa2f32821230ec1411341648925a608a6f5b126547d2",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0009-x005",
+   "claim_sha256": "328587ec1d476245a2d9ddc89fa205edfe0bf43545aa0e2dc8405c4c552c16c1",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0009-x006",
+   "claim_sha256": "2b9f43385297e0a77556dce1e0eb768274b0744ca624ca1a26c11d8cfcb3d598",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0009-x008",
+   "claim_sha256": "7f1dd606200997b5f794afe6032e8cdeb172fec3422f1287187b1994f87d8e8b",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0010-x001",
+   "claim_sha256": "34dce5742e2662e08157ae30e0cac51ab79e8cf968c2e5073c385f10fc178bc0",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0011-x001",
+   "claim_sha256": "4ebfbaaf2c9b81cbbaa0e5debaad2f8f35a4743b0e88ebbf3dd84eebd51cd253",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0023-x002",
+   "claim_sha256": "92433ece7e7204d48815b348de2b6ac22d31d6e3f1c5b090bb629a882e47d46a",
+   "finding": "Admitted qualification (Fact Audit HUM-02-p0023-c02): drop the racial typology and dated ethnonyms; describe diverse African peoples south of the Sahara and in Madagascar.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "AAPA Statement on Race and Racism (2019)"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0026-x001",
+   "claim_sha256": "07b69fea5f4580dace7c0dde465610abd434614135385e4a20266d8f7b3a9927",
+   "finding": "Drop the racial label 'Mongoloid'. 'Indo-China' historically means the mainland, not all of Southeast Asia.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "AAPA Statement on Race and Racism (2019)",
+    "Encyclopaedia Britannica, 'Indochina'"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0026-x004",
+   "claim_sha256": "a88f87ea73d66ee834f566dda9a4fb935e3978c7795bf3361ceb3b821643278b",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0027-x002",
+   "claim_sha256": "d858c624694debeec00f4758cf64b7db5e0e1c7bf3cee8db93cdc87e4120e549",
+   "finding": "Admitted correction (Fact Audit HUM-02-p0027-c02): British settlement of Australia began in 1788 (18th century), not the 16th.",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    "National Museum of Australia"
+   ],
+   "status": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0028-x002",
+   "claim_sha256": "3ae2f6b3419ae71943f0ba2b0fa02d876d70377a51b38c95d60e6a8d1986bdd4",
+   "rationale": "Quote check from earlier runs (4 Claude scan reads, local OCR checker for the rest); supports the gloss.",
+   "reviewer": "Claude fresh-session secondary reviewer (culture scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  }
+ ]
+}
