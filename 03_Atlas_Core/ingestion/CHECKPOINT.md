@@ -40,9 +40,17 @@ Rules and decisions made this run (keep):
 - Transcript status: `transcribed` when the transcript is a complete passage that covers the gloss; `partial` when the locator starts mid-sentence or ends before the sentence does. Partial is a flag for the secondary reviewer, not a quarantine.
 - Scan source: render with `pdftoppm -f <pdf page> -l <pdf page> -r 110 -jpeg`; page id `HUM-0N-pNNNN` is volume N, pdf page NNNN. Editorial files are in `08_Tools/extraction/controller-runs/editorial-decisions-HUM-02` on the PC (the earlier `controller-runs/editorial-decisions-HUM-02` path was wrong); stage `approved-inventory.json` and `item-decisions.json` only.
 
+## Run log: fresh-session run 3 (2026-12-10, political secondary review)
+
+Political secondary review done (Claude fresh session, NOT independent ChatGPT): `ingestion/backlog-political/secondary-review.json`. Plan rerun with `--after-reservations <pilot>`: secondary mode admits 4/6 nodes and 2/2 edges, candidate Core 76 concepts / 39 relationships validates; independent mode still 0. Files: `id-mapping-secondary.json`, `candidate-delta-secondary.json`, `verdicts-secondary.json`, `quarantine-secondary.json`.
+- Corrected verdict: ENRC-HUM-02-p0089-x006 (new imperialism dated c.1873-1914, Britannica) from the admitted Fact Audit record HUM-02-p0089-c01; the quote's first sentence is scan-verified there, the Industrial Revolution sentences were not re-read from a scan.
+- Quarantined: Zionism (type held; no scope owns the Jewish dispersal cluster) and international organizations. The latter's only quote (HUM-02-p0063-x006) begins "this continent imports about 2 in 3 of world imports" while the same page's map gives Europe 38% of world imports: a numeric fragment the textbook contradicts, needs the scan re-read for context before admission.
+- Rule set: a quote fragment containing a number that the same page contradicts makes the claim uncertain, even if the gloss rests on a later sentence.
+- Population reader pass cannot run in the cloud container: the textbook PDFs and the editorial directory (needed by `ingest_plan.py claims`) are on the PC only; the repo evidence images cover only HUM-03 p14, p39, p40 of the 6 pages.
+
 ## Next steps (fresh session)
 
-1. Political: secondary review (bounded, one reviewer pass, recorded as Claude secondary review) for the 6 claims + 2 edges: `ingest_plan.py check-review --secondary`, `plan` with `secondary-review.json`. One item needs the correction verdict (Fact Audit) first.
+1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
 2. Population: reader pass on the 7 items (6 pages) with the procedure above, then `ingest_plan.py claims --transcripts` and `plan --after-reservations <pilot> <political>`.
 3. Then the same for the next smallest scope: other (1 relationship, 6 cases), economic, agriculture, culture, tourism.
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
