@@ -1,0 +1,621 @@
+{
+ "model": "scb10x/typhoon-ocr1.5-3b",
+ "transcripts": "transcripts.json",
+ "sample": 18,
+ "pages_ocr": 12,
+ "seconds": 235.8,
+ "thresholds": {
+  "supported": 0.85,
+  "unsupported": 0.6
+ },
+ "agreement": 0.938,
+ "by_kind": {
+  "positive": {
+   "cases": 18,
+   "agree": 15,
+   "verdicts": {
+    "supported": 15,
+    "unsupported": 2,
+    "unclear": 1
+   }
+  },
+  "wrong_page": {
+   "cases": 18,
+   "agree": 18,
+   "verdicts": {
+    "unsupported": 18
+   }
+  },
+  "number": {
+   "cases": 12,
+   "agree": 12,
+   "verdicts": {
+    "unclear": 10,
+    "unsupported": 2
+   }
+  }
+ },
+ "results": [
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0001-x001",
+   "agree": true,
+   "page": "HUM-02-p0001",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0001-x001",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "unsupported",
+   "similarity": 0.337,
+   "missing_numbers": [
+    "2",
+    "2.16"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0001-x001",
+   "agree": true,
+   "page": "HUM-02-p0001",
+   "verdict": "unclear",
+   "similarity": 0.948,
+   "missing_numbers": [
+    "9"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0001-x003",
+   "agree": true,
+   "page": "HUM-02-p0001",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0001-x003",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "unsupported",
+   "similarity": 0.297,
+   "missing_numbers": [
+    "3",
+    "2.17",
+    "2.18"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0001-x003",
+   "agree": true,
+   "page": "HUM-02-p0001",
+   "verdict": "unclear",
+   "similarity": 0.903,
+   "missing_numbers": [
+    "10"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0002-x001",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "supported",
+   "similarity": 0.95,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0002-x001",
+   "agree": true,
+   "page": "HUM-02-p0009",
+   "verdict": "unsupported",
+   "similarity": 0.235,
+   "missing_numbers": [
+    "4",
+    "2.14",
+    "2.19"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0002-x001",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "unclear",
+   "similarity": 0.943,
+   "missing_numbers": [
+    "11"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0002-x003",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0002-x003",
+   "agree": true,
+   "page": "HUM-02-p0009",
+   "verdict": "unsupported",
+   "similarity": 0.241,
+   "missing_numbers": [
+    "20",
+    "2.14",
+    "2.20"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0002-x003",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "unclear",
+   "similarity": 0.912,
+   "missing_numbers": [
+    "12"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0002-x005",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "supported",
+   "similarity": 0.895,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0002-x005",
+   "agree": true,
+   "page": "HUM-02-p0009",
+   "verdict": "unsupported",
+   "similarity": 0.297,
+   "missing_numbers": [
+    "2.21"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0002-x005",
+   "agree": true,
+   "page": "HUM-02-p0002",
+   "verdict": "unclear",
+   "similarity": 0.892,
+   "missing_numbers": [
+    "9.21"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0009-x002",
+   "agree": true,
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0009-x002",
+   "agree": true,
+   "page": "HUM-02-p0040",
+   "verdict": "unsupported",
+   "similarity": 0.319,
+   "missing_numbers": [],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0040-x003",
+   "agree": true,
+   "page": "HUM-02-p0040",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0040-x003",
+   "agree": true,
+   "page": "HUM-02-p0045",
+   "verdict": "unsupported",
+   "similarity": 0.254,
+   "missing_numbers": [
+    "1998"
+   ],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0040-x003",
+   "agree": true,
+   "page": "HUM-02-p0040",
+   "verdict": "unclear",
+   "similarity": 0.901,
+   "missing_numbers": [
+    "2005"
+   ],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0045-x001",
+   "agree": true,
+   "page": "HUM-02-p0045",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0045-x001",
+   "agree": true,
+   "page": "HUM-02-p0046",
+   "verdict": "unsupported",
+   "similarity": 0.286,
+   "missing_numbers": [
+    "2013",
+    "3.8"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0045-x001",
+   "agree": true,
+   "page": "HUM-02-p0045",
+   "verdict": "unclear",
+   "similarity": 0.946,
+   "missing_numbers": [
+    "2020"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0045-x002",
+   "agree": false,
+   "page": "HUM-02-p0045",
+   "verdict": "unsupported",
+   "similarity": 0.371,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0045-x002",
+   "agree": true,
+   "page": "HUM-02-p0046",
+   "verdict": "unsupported",
+   "similarity": 0.227,
+   "missing_numbers": [
+    "3.8",
+    "2004"
+   ],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0045-x002",
+   "agree": true,
+   "page": "HUM-02-p0045",
+   "verdict": "unsupported",
+   "similarity": 0.369,
+   "missing_numbers": [
+    "10.8"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0046-x006",
+   "agree": true,
+   "page": "HUM-02-p0046",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0046-x006",
+   "agree": true,
+   "page": "HUM-02-p0047",
+   "verdict": "unsupported",
+   "similarity": 0.355,
+   "missing_numbers": [],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0046-x006",
+   "agree": true,
+   "page": "HUM-02-p0046",
+   "verdict": "unclear",
+   "similarity": 0.882,
+   "missing_numbers": [
+    "8"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0047-x003",
+   "agree": true,
+   "page": "HUM-02-p0047",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0047-x003",
+   "agree": true,
+   "page": "HUM-02-p0049",
+   "verdict": "unsupported",
+   "similarity": 0.262,
+   "missing_numbers": [],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0049-x001",
+   "agree": true,
+   "page": "HUM-02-p0049",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0049-x001",
+   "agree": true,
+   "page": "HUM-02-p0050",
+   "verdict": "unsupported",
+   "similarity": 0.19,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0050-x004",
+   "agree": false,
+   "page": "HUM-02-p0050",
+   "verdict": "unsupported",
+   "similarity": 0.483,
+   "missing_numbers": [],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0050-x004",
+   "agree": true,
+   "page": "HUM-02-p0086",
+   "verdict": "unsupported",
+   "similarity": 0.176,
+   "missing_numbers": [
+    "3.14",
+    "2013"
+   ],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0050-x004",
+   "agree": true,
+   "page": "HUM-02-p0050",
+   "verdict": "unsupported",
+   "similarity": 0.475,
+   "missing_numbers": [
+    "10.14"
+   ],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-02-p0086-x002",
+   "agree": true,
+   "page": "HUM-02-p0086",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-02-p0086-x002",
+   "agree": true,
+   "page": "HUM-03-p0063",
+   "verdict": "unsupported",
+   "similarity": 0.2,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-02-p0086-x002",
+   "agree": true,
+   "page": "HUM-02-p0086",
+   "verdict": "unclear",
+   "similarity": 0.909,
+   "missing_numbers": [
+    "9.1"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-03-p0063-x002",
+   "agree": true,
+   "page": "HUM-03-p0063",
+   "verdict": "supported",
+   "similarity": 0.898,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-03-p0063-x002",
+   "agree": true,
+   "page": "HUM-03-p0076",
+   "verdict": "unsupported",
+   "similarity": 0.197,
+   "missing_numbers": [],
+   "ocr_pass": "halves",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-03-p0063-x004",
+   "agree": false,
+   "page": "HUM-03-p0063",
+   "verdict": "unclear",
+   "similarity": 0.631,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-03-p0063-x004",
+   "agree": true,
+   "page": "HUM-03-p0076",
+   "verdict": "unsupported",
+   "similarity": 0.27,
+   "missing_numbers": [
+    "2003",
+    "2010"
+   ],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "number",
+   "claim_id": "ENRC-HUM-03-p0063-x004",
+   "agree": true,
+   "page": "HUM-03-p0063",
+   "verdict": "unclear",
+   "similarity": 0.631,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-03-p0076-x005",
+   "agree": true,
+   "page": "HUM-03-p0076",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-03-p0076-x005",
+   "agree": true,
+   "page": "HUM-02-p0001",
+   "verdict": "unsupported",
+   "similarity": 0.32,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "positive",
+   "claim_id": "ENRC-HUM-03-p0076-x006",
+   "agree": true,
+   "page": "HUM-03-p0076",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  },
+  {
+   "kind": "wrong_page",
+   "claim_id": "ENRC-HUM-03-p0076-x006",
+   "agree": true,
+   "page": "HUM-02-p0001",
+   "verdict": "unsupported",
+   "similarity": 0.389,
+   "missing_numbers": [],
+   "ocr_pass": "full",
+   "model": "scb10x/typhoon-ocr1.5-3b"
+  }
+ ]
+}
