@@ -263,7 +263,7 @@ PC, Claude Sonnet session via Remote Control (secondary review, NOT independent 
 
 ## Remaining after all scopes (2026-12-10)
 
-All 8 scopes (pilot + 7 backlog) now have a Claude secondary review. Each candidate Core was built separately on production Core: **no combined candidate exists**, and cross-scope edges waiting for another scope's endpoint stay unadmitted until one is built.
+All 8 scopes (pilot + 7 backlog) now have a Claude secondary review. Each candidate Core was built separately on production Core: the combined candidate was built in run 26 (below).
 
 Admitted nodes / edges: pilot 53/65, 33/45; political 4/6, 2/2; population 6/6, 0/5; other 5/15, 2/4; economic 15/21, 8/13; agriculture 12/12, 7/9; tourism 61/61, 53/55; culture 39/45, 29/34.
 
@@ -272,6 +272,15 @@ Admitted nodes / edges: pilot 53/65, 33/45; political 4/6, 2/2; population 6/6, 
 3. **Quarantined records:** each scope's `quarantine-secondary.json` (retargets: migration -> urban growth, herding -> subsistence livestock; relabels: sport event, irreligion; open owner: Zionism / Jewish dispersal, Fishing).
 4. **Integration:** apply corrected verdict wording and relabels, build one combined candidate, check the `agriculture` alias, confirm batch 0022 stays out of scope.
 5. **Owner authorization** before any merge, permanent ID, write to production Core or `atlas_ingest.py` on the PC.
+
+## Run log: fresh-session run 26 (2026-12-10, combined candidate, Sonnet)
+
+PC, Claude Sonnet session via Remote Control. No page images, no GPU, no model calls besides this session.
+- `08_Tools/extraction/combine.py` (tests in `test_combine.py`) merges the 8 secondary-reviewed scopes: **268 concepts / 181 relationships** (196 / 144 new), `validate.py` PASS, tests 109 OK (7 skipped). Output in `ingestion/combined/` (candidate-delta, id-mapping, report, REVIEW_ITEMS.md). IDs stay reserved only.
+- 10 cross-scope links admitted once their endpoint was admitted. Fishing admitted once under G000167 (economic content). "primitive herding" relabelled "nomadic herding". Corrected findings attached to 36 concepts as `corrections`. Flagged passages removed as evidence from 5 records. No ID, label or alias collisions. The legacy alias `agriculture` (viewer-v01 -> G000045) coexists with the new concept G000196 "agriculture": decide at integration. R000092 is a textbook-tier link with no evidence row: check before ingestion.
+- Held: 17 concepts, 17 links (`REVIEW_ITEMS.md` is the list for the independent review packet).
+- Preview: `combine.py --preview <dir>` then `04_Website/build_world.py --staged <dir> --out <dist>`; built (196 nodes marked, no dangling links), not browser-tested.
+- Next: independent review (ChatGPT or owner), then owner authorization before any merge, permanent ID or Core write.
 
 ## Budget rule for every run (owner, 2026-12-10)
 
