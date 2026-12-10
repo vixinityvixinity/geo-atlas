@@ -82,6 +82,16 @@ PC, Claude session via Remote Control (secondary review, NOT independent ChatGPT
 - Other scope: `backlog_audit.py` -> `ingestion/backlog-other-audit.json`: 17 records, 0 clean, 17 flagged (17 quote flags, 16 of them quote_needs_scan_transcript, 1 needs_correction_verdict TGP-c0f28a2ba5; 1 strength_consistency ENR-3ffaa95deb); reader queue 18 items on 12 pages (HUM-02 p1, p2, p9, p40, p45, p46, p47, p49, p50, p86; HUM-03 p63, p76). Open questions: village-forms-pilot, coastal-landforms, environment-evidence, environmental-determinism-link. No reader pass.
 - Tests: 105 run, OK (7 skipped). About 25 tool calls; tokens roughly 0.15M (estimate; no counter). Model calls: none beyond this session.
 
+## Run log: fresh-session run 8 (2026-12-10, other reader pass, first half)
+
+PC, Claude session via Remote Control (secondary review, NOT independent ChatGPT). Branch read through the GitHub API at 4e646fb; PyMuPDF 110 dpi from `01_Textbooks/OCR source set` (pdf page = page id number). 8 page images read: HUM-02 p1, p2, p9, p40, p45, p46, p47, p49.
+- 12 queued items read: 9 transcribed, 3 partial (p0009-x002 and p0040-x003: locator starts mid-sentence, gloss rests on a complete sentence; p0045-x001: page opens mid-sentence, locator line 1 is the running header). Uncertain (number contradicting the quote): 0. All 12 scans support their gloss.
+- Flagged, not decided: HUM-02-p0002-x003 grid village (TGP-c0f28a2ba5) needs the correction verdict; the scan does read "20th century". Walled village (p0002-x001) is in the pilot quarantine; village forms stay pilot-sourced (village-forms-pilot).
+- Reader notes: p0049-x001 supports its gloss (population growth -> sustainable fishing) but whether it evidences the concept "environment" is the open question environment-evidence. p0009-x002 is a cultural-innovation passage listing land use as one effect. HUM-02 p46 page figures (capture "about +480%", aquaculture 178.5 Mt) disagree with Fig 3.9 (178 Mt is the total); they are not in any quote but must not be used as evidence.
+- Workspace only (no source text in the repo): `08_Tools/extraction/controller-runs/ingestion-claims-other/` transcripts.json (12; extra keys item_id, number_conflict are ignored by `claims`), verifications-draft.json (claim_sha256 null until `claims --transcripts`), reader-run8.json. claims.json NOT generated (waits for all 12 pages).
+- Remaining for run 9: HUM-02 p50, p86; HUM-03 p63, p76 (6 items: HUM-02-p0050-x004, HUM-02-p0086-x002, HUM-03-p0063-x002/x004, HUM-03-p0076-x005/x006). Append to the same transcripts.json, then `claims --transcripts`, `plan --after-reservations <pilot> <political> <population>`.
+- About 20 tool calls. Model calls: none beyond this session's reading of 8 page images. Tokens: roughly 0.25M (estimate; no counter).
+
 ## Budget rule for every run (owner, 2026-12-10)
 
 Target under about 3M tokens per run. A session cannot read its own token counter, so use proxies: one checkpoint step at most per run, read at most about 8 page images, and stop after about 40 tool calls, whichever comes first. Then update this file, comment on PR 37 and stop. Run 3 (political review plus delegated population pass) already reached about 2.1M, so keep runs smaller than that.
@@ -90,7 +100,7 @@ Target under about 3M tokens per run. A session cannot read its own token counte
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
 2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges); PC re-read DONE (run 6); verdicts applied DONE (run 7: 6/6 nodes, 0/5 edges, candidate Core 78/37). Open: retarget the migration edge ENR-3a6b81743f; the two good CBD/suburbanization edges wait for their other-scope endpoints; Zionism owner.
-3. Other: `backlog_audit.py` DONE (run 7: 17 records, 0 clean). Next (PC, one step): reader pass on the 12 queued pages (over the 8-image budget: split into two runs, e.g. HUM-02 p1-p46 then the rest), then `claims --transcripts`, `plan --after-reservations <pilot> <political> <population>`, secondary review. Then economic, agriculture, culture, tourism.
+3. Other: `backlog_audit.py` DONE (run 7: 17 records, 0 clean). Reader pass first half DONE (run 8: 8 pages, 12 items, 9 transcribed / 3 partial / 0 uncertain). Next (PC, one step): reader pass on HUM-02 p50, p86, HUM-03 p63, p76 (append to the workspace transcripts.json), then `claims --transcripts`, `plan --after-reservations <pilot> <political> <population>`, secondary review. Then economic, agriculture, culture, tourism.
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 
 Commands: `08_Tools/extraction/ingest_plan.py` (`plan`, `preview --mode secondary`, `claims`, `packet`, `check-review --secondary`, `backlog`), `backlog_audit.py`, `enrich.py collect --scopes`, `strength.py`. Tests: `python -m unittest discover -s 08_Tools/extraction`.
