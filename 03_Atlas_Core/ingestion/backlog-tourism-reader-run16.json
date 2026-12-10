@@ -1,0 +1,138 @@
+{
+ "run": 16,
+ "date": "2026-12-10",
+ "scope": "tourism",
+ "method": "local quote_check first (run 15); Claude read scans only for unclear/unsupported",
+ "pages_read_by_claude": [
+  "HUM-03-p0055",
+  "HUM-03-p0056",
+  "HUM-03-p0057",
+  "HUM-03-p0060",
+  "HUM-03-p0063",
+  "HUM-03-p0065",
+  "HUM-03-p0066",
+  "HUM-03-p0067"
+ ],
+ "note": "Ids, statuses and notes only; transcripts stay on the workspace (controller-runs/ingestion-claims-tourism/reader-run16.json).",
+ "items": [
+  {
+   "item_id": "HUM-03-p0055-x004",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Wording matches scan; stored OCR garbled line 2. Ends at the lead-in: the 4 elements (ก-ง) follow on the page and are not in the quote.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0056-x002",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Wording matches scan. The quote skips the leisure definition paragraph between intro and recreation (marked [...]).",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0057-x004",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Wording and figure labels match scan; checker's missing '7' was noise. 1 night minimum confirmed.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0060-x002",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan ('nail' in stored OCR = ดังนี้). Lead-in; the 3 elements are in fig. 6.3 (x003) and 1.4.1-1.4.3 on the same page.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0060-x003",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Figure labels match scan. Caption says 'Neil model' as printed (Leiper's first name is Neil).",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0063-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '21' = heading number 2.1. Complete sentence at page end.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0065-x001",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Not a wrong quote: the stored text spans the page break (first line is the foot of p0064, then the page number 243). The p0065 part matches the scan; the p0064 line was not read and the sentence starts mid-way. Checker numbers 243/0/1 are page number and noise.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0065-x004",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Every figure checked against a 220 dpi crop: all match. Source prints decimal commas in the World change row (7,0 5,4 5,0) and dots as thousands separators for Same region 2017-2018 (1.003 = 1,003 million). 2018 values are estimates (*).",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0066-x004",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '9' was noise. Ends mid-sentence (continues 'ไปยังเกาะต่าง ๆ').",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0067-x001",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan (box 'เกร็ดความรู้'); checker numbers were noise lines. Ends mid-sentence; the definition itself is complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0067-x003",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Figures match scan (2014, 21.6 million, about 3%, 79.4%). Ends mid-sentence (continues: largest ship MS Allure of the Seas). Dated 2014 forecast.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0067-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Advert labels match scan; the route line is small print, place names checked by reading only. A commercial example, weak evidence for any concept beyond 'cruise tourism example'.",
+   "checked_by": "claude:scan-read-110dpi"
+  }
+ ],
+ "counts": {
+  "partial": 5,
+  "transcribed": 7,
+  "items": 12
+ },
+ "remaining_queue": {
+  "quotes": 17,
+  "pages": [
+   "HUM-03-p0068",
+   "HUM-03-p0074",
+   "HUM-03-p0075",
+   "HUM-04-p0001",
+   "HUM-04-p0002",
+   "HUM-04-p0003",
+   "HUM-04-p0004",
+   "HUM-04-p0005",
+   "HUM-04-p0006",
+   "HUM-04-p0012",
+   "HUM-04-p0014",
+   "HUM-04-p0015",
+   "HUM-04-p0016"
+  ]
+ }
+}
