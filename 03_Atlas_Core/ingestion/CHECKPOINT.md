@@ -113,6 +113,18 @@ Cloud container, Claude fresh session (secondary review, NOT independent ChatGPT
 - Rule set: a node already reserved by an earlier scope is quarantined in the later scope as a duplicate, not re-admitted.
 - About 12 tool calls, no model calls, tokens roughly 0.15M (estimate).
 
+## Run log: fresh-session run 11 (2026-12-10, economic audit, reader pass part 1)
+
+PC, Claude session via Remote Control (secondary review, NOT independent ChatGPT). Branch taken as a zip snapshot at 4ba0cf1 (extracted to a short path: the full repo path hits the Windows 260-char limit); commit through the GitHub API; Python 3.12 from `02_OCR/work/venv`. Set `PYTHONUTF8=1` for the tests (without it two `test_ingest_plan` tests fail on cp1252 decoding in `validate.py`; not a code regression).
+- `backlog_audit.py` for economic -> `ingestion/backlog-economic-audit.json`: 31 records, 0 clean, 31 flagged; reader queue 57 items on 24 pages; open questions activity-node-type, weber-global-shift, industrial-competition-link, secondary-activities-concept, consumption-evidence.
+- Reader pass, 8 page images (PyMuPDF 110 dpi), chosen by item density: HUM-02 p11, p12, p46, p52, p53, p54, p64, p66. 31 of 57 items read: 16 transcribed, 14 partial (locator starts or ends mid-sentence; gloss rests on complete sentences), 1 uncertain. 30 support their gloss.
+- Uncertain: HUM-02-p0064-x007 (deregulation). The locator's first OCR line (the aviation-policy relaxation sentence, which carries the gloss) is not on the p64 scan; the page opens mid-sentence. It must be the bottom of p63 (already queued): re-read p63 and fix the locator page before any verdict.
+- Reader notes for the reviewer: p53-x004 (Global industrial shift, needs_correction_verdict): the textbook names Southern Europe and Latin America for post-1960 low-wage growth and lists Japan among 1970-80s expansion. p12-x001 is food/consumer culture as globalization (bears on consumption-evidence). p54-x005 evidences organisational change only indirectly. p66 supply-chain stage items are one run-on side note, so all stage quotes are partial; the diagram spans demand chain management over the whole chain while the text gives it to stage 3. p46 numbers outside the quotes (+480%, 178.5 Mt) still disagree (see run 8); not evidence. p12-x003 sixth photo caption is illegible in print.
+- Workspace only (no source text in the repo): `08_Tools/extraction/controller-runs/ingestion-claims-economic/` transcripts.json (31), reader-run11.json (counts, remaining pages). Page images in the session scratchpad only.
+- Not run (pages remain): `ingest_plan.py claims --transcripts` and `plan --after-reservations`. No claims-manifest or plan for economic yet; no reservations made.
+- Remaining reader queue: 26 items on 16 pages: HUM-02 p23, p28, p40, p41, p50, p55, p56, p57, p63, p65, p67, p68, p94; HUM-03 p13, p14, p34 (list per page in `reader-run11.json` and in the audit's `reader_queue`).
+- Tests: 105 run, OK (7 skipped). About 30 tool calls. Model calls: none beyond this session's reading of 8 page images. Tokens: roughly 0.35M (estimate; no counter).
+
 ## Budget rule for every run (owner, 2026-12-10)
 
 Target under about 3M tokens per run. A session cannot read its own token counter, so use proxies: one checkpoint step at most per run, read at most about 8 page images, and stop after about 40 tool calls, whichever comes first. Then update this file, comment on PR 37 and stop. Run 3 (political review plus delegated population pass) already reached about 2.1M, so keep runs smaller than that.
@@ -121,7 +133,8 @@ Target under about 3M tokens per run. A session cannot read its own token counte
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
 2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges); PC re-read DONE (run 6); verdicts applied DONE (run 7: 6/6 nodes, 0/5 edges, candidate Core 78/37). Open: retarget the migration edge ENR-3a6b81743f; the two good CBD/suburbanization edges wait for their other-scope endpoints; Zionism owner.
-3. Other: `backlog_audit.py` DONE (run 7: 17 records, 0 clean). Reader pass DONE (runs 8-9: 12 pages, 18 items, 14 transcribed / 4 partial / 0 uncertain); claims and plan DONE (run 9: 13 claims, 12 ready, G000153-G000167 / R000090-R000093 reserved). Secondary review DONE (run 10: 5/15 nodes, 2/4 edges). Next (one step): economic scope (reader pass or claims). Then agriculture, agriculture, culture, tourism (pass all four earlier reservation files to `plan`).
-4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
+3. Other: `backlog_audit.py` DONE (run 7: 17 records, 0 clean). Reader pass DONE (runs 8-9: 12 pages, 18 items, 14 transcribed / 4 partial / 0 uncertain); claims and plan DONE (run 9: 13 claims, 12 ready, G000153-G000167 / R000090-R000093 reserved). Secondary review DONE (run 10: 5/15 nodes, 2/4 edges). Next: economic scope.
+4. Economic: `backlog_audit.py` DONE (run 11: 31 records, 0 clean, 57 items / 24 pages queued). Reader pass part 1 DONE (run 11: 8 pages, 31 items, 16 transcribed / 14 partial / 1 uncertain). Next (two runs at 8 pages each): read the remaining 16 pages (26 items; start with HUM-02 p63 to resolve p64-x007), append to the same workspace transcripts.json, then `claims --transcripts` and `plan --after-reservations <pilot> <political> <population> <other>`. Then agriculture, culture, tourism (pass all earlier reservation files to `plan`).
+5. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 
 Commands: `08_Tools/extraction/ingest_plan.py` (`plan`, `preview --mode secondary`, `claims`, `packet`, `check-review --secondary`, `backlog`), `backlog_audit.py`, `enrich.py collect --scopes`, `strength.py`. Tests: `python -m unittest discover -s 08_Tools/extraction`.

@@ -1,0 +1,1066 @@
+{
+ "counts": {
+  "clean": 0,
+  "flagged": 31,
+  "reader_items": 57,
+  "reader_pages": 24,
+  "records": 31,
+  "unresolved_questions": 5
+ },
+ "inputs": {
+  "scope_input_sha256": "679acddde2960592b431a80b28303b387badbd211da1377e7d503ce7673c49a7"
+ },
+ "min_agreement": 0.95,
+ "note": "A clean record passed only the deterministic checks; it is still Claude secondary review, never independent. Source text is not stored here.",
+ "reader_queue": {
+  "HUM-02-p0011": [
+   "HUM-02-p0011-x004",
+   "HUM-02-p0011-x005",
+   "HUM-02-p0011-x006",
+   "HUM-02-p0011-x007"
+  ],
+  "HUM-02-p0012": [
+   "HUM-02-p0012-x001",
+   "HUM-02-p0012-x002",
+   "HUM-02-p0012-x003"
+  ],
+  "HUM-02-p0023": [
+   "HUM-02-p0023-x005"
+  ],
+  "HUM-02-p0028": [
+   "HUM-02-p0028-x003"
+  ],
+  "HUM-02-p0040": [
+   "HUM-02-p0040-x001",
+   "HUM-02-p0040-x008"
+  ],
+  "HUM-02-p0041": [
+   "HUM-02-p0041-x001"
+  ],
+  "HUM-02-p0046": [
+   "HUM-02-p0046-x001",
+   "HUM-02-p0046-x002",
+   "HUM-02-p0046-x003",
+   "HUM-02-p0046-x006"
+  ],
+  "HUM-02-p0050": [
+   "HUM-02-p0050-x001",
+   "HUM-02-p0050-x003"
+  ],
+  "HUM-02-p0052": [
+   "HUM-02-p0052-x003",
+   "HUM-02-p0052-x004",
+   "HUM-02-p0052-x005"
+  ],
+  "HUM-02-p0053": [
+   "HUM-02-p0053-x001",
+   "HUM-02-p0053-x002",
+   "HUM-02-p0053-x004",
+   "HUM-02-p0053-x005"
+  ],
+  "HUM-02-p0054": [
+   "HUM-02-p0054-x001",
+   "HUM-02-p0054-x002",
+   "HUM-02-p0054-x005"
+  ],
+  "HUM-02-p0055": [
+   "HUM-02-p0055-x001",
+   "HUM-02-p0055-x002",
+   "HUM-02-p0055-x005"
+  ],
+  "HUM-02-p0056": [
+   "HUM-02-p0056-x001",
+   "HUM-02-p0056-x002"
+  ],
+  "HUM-02-p0057": [
+   "HUM-02-p0057-x003"
+  ],
+  "HUM-02-p0063": [
+   "HUM-02-p0063-x003",
+   "HUM-02-p0063-x004"
+  ],
+  "HUM-02-p0064": [
+   "HUM-02-p0064-x001",
+   "HUM-02-p0064-x002",
+   "HUM-02-p0064-x004",
+   "HUM-02-p0064-x005",
+   "HUM-02-p0064-x007"
+  ],
+  "HUM-02-p0065": [
+   "HUM-02-p0065-x003",
+   "HUM-02-p0065-x004"
+  ],
+  "HUM-02-p0066": [
+   "HUM-02-p0066-x001",
+   "HUM-02-p0066-x002",
+   "HUM-02-p0066-x003",
+   "HUM-02-p0066-x004",
+   "HUM-02-p0066-x005"
+  ],
+  "HUM-02-p0067": [
+   "HUM-02-p0067-x004"
+  ],
+  "HUM-02-p0068": [
+   "HUM-02-p0068-x001",
+   "HUM-02-p0068-x002",
+   "HUM-02-p0068-x004"
+  ],
+  "HUM-02-p0094": [
+   "HUM-02-p0094-x001",
+   "HUM-02-p0094-x004"
+  ],
+  "HUM-03-p0013": [
+   "HUM-03-p0013-x004"
+  ],
+  "HUM-03-p0014": [
+   "HUM-03-p0014-x006"
+  ],
+  "HUM-03-p0034": [
+   "HUM-03-p0034-x004"
+  ]
+ },
+ "records": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0da9ab6adb",
+   "items": [
+    "HUM-02-p0012-x001"
+   ],
+   "kind": "concept",
+   "label": "Consumption"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-398e4b1569",
+   "items": [
+    "HUM-02-p0050-x003"
+   ],
+   "kind": "concept",
+   "label": "Industrial Revolution"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-3c05684752",
+   "items": [
+    "HUM-02-p0068-x001",
+    "HUM-02-p0068-x002"
+   ],
+   "kind": "concept",
+   "label": "modern retail formats"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4fc9217757",
+   "items": [
+    "HUM-02-p0063-x003",
+    "HUM-02-p0064-x007"
+   ],
+   "kind": "concept",
+   "label": "deregulation"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-51ca3b0fe8",
+   "items": [
+    "HUM-02-p0023-x005",
+    "HUM-02-p0028-x003",
+    "HUM-02-p0041-x001",
+    "HUM-02-p0050-x001",
+    "HUM-02-p0057-x003"
+   ],
+   "kind": "concept",
+   "label": "Economic activity"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6128376a71",
+   "items": [
+    "HUM-02-p0052-x003",
+    "HUM-02-p0052-x004",
+    "HUM-02-p0052-x005",
+    "HUM-02-p0053-x001",
+    "HUM-02-p0053-x002"
+   ],
+   "kind": "concept",
+   "label": "Weber industrial location theory"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-634c692b85",
+   "items": [
+    "HUM-02-p0040-x001",
+    "HUM-02-p0040-x008",
+    "HUM-02-p0046-x001"
+   ],
+   "kind": "concept",
+   "label": "Primary economic activity"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7a3fd67327",
+   "items": [
+    "HUM-02-p0067-x004"
+   ],
+   "kind": "concept",
+   "label": "electronic commerce"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-87249569cd",
+   "items": [
+    "HUM-02-p0056-x002"
+   ],
+   "kind": "concept",
+   "label": "Retail geography"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-943165f5cb",
+   "items": [
+    "HUM-02-p0065-x003",
+    "HUM-02-p0065-x004",
+    "HUM-02-p0066-x001",
+    "HUM-02-p0066-x002",
+    "HUM-02-p0066-x003",
+    "HUM-02-p0066-x004",
+    "HUM-02-p0066-x005"
+   ],
+   "kind": "concept",
+   "label": "supply chain"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-980d9b7ce1",
+   "items": [
+    "HUM-02-p0094-x004"
+   ],
+   "kind": "concept",
+   "label": "Gross domestic product"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a444049485",
+   "items": [
+    "HUM-02-p0011-x004",
+    "HUM-02-p0011-x005",
+    "HUM-02-p0011-x006",
+    "HUM-02-p0011-x007",
+    "HUM-02-p0012-x002",
+    "HUM-02-p0012-x003",
+    "HUM-02-p0068-x004"
+   ],
+   "kind": "concept",
+   "label": "globalization"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-af1cbc18b9",
+   "items": [
+    "HUM-02-p0053-x004",
+    "HUM-02-p0053-x005",
+    "HUM-02-p0054-x001",
+    "HUM-02-p0054-x002",
+    "HUM-02-p0054-x005",
+    "HUM-02-p0055-x001",
+    "HUM-02-p0055-x002"
+   ],
+   "kind": "concept",
+   "label": "Global industrial shift"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-af77cce3ad",
+   "items": [
+    "HUM-02-p0064-x001",
+    "HUM-02-p0064-x002",
+    "HUM-02-p0064-x004",
+    "HUM-02-p0064-x005"
+   ],
+   "kind": "concept",
+   "label": "transnational corporation"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b2350e6af5",
+   "items": [
+    "HUM-03-p0014-x006"
+   ],
+   "kind": "concept",
+   "label": "Industrial competition"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c15fe3fbda",
+   "items": [
+    "HUM-02-p0046-x002",
+    "HUM-02-p0046-x003"
+   ],
+   "kind": "concept",
+   "label": "Fishing"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-db7b8a336e",
+   "items": [
+    "HUM-02-p0063-x004"
+   ],
+   "kind": "concept",
+   "label": "ASEAN Economic Community"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f868f0a135",
+   "items": [
+    "HUM-02-p0055-x005",
+    "HUM-02-p0056-x001"
+   ],
+   "kind": "concept",
+   "label": "Tertiary economic activities"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-2eee0055df",
+   "items": [
+    "HUM-02-p0063-x003",
+    "HUM-02-p0068-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-3e20f7da1b",
+   "items": [
+    "HUM-02-p0063-x004",
+    "HUM-02-p0063-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-d247c7e249",
+   "items": [
+    "HUM-02-p0040-x008",
+    "HUM-02-p0050-x001",
+    "HUM-02-p0055-x005",
+    "HUM-02-p0057-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "HUM-02-p0012-xr01",
+   "items": [
+    "HUM-02-p0012-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0046-xr01",
+   "items": [
+    "HUM-02-p0046-x001",
+    "HUM-02-p0046-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0046-xr02",
+   "items": [
+    "HUM-02-p0046-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0053-xr01",
+   "items": [
+    "HUM-02-p0053-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0055-xr01",
+   "items": [
+    "HUM-02-p0055-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0056-xr01",
+   "items": [
+    "HUM-02-p0056-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0064-xr01",
+   "items": [
+    "HUM-02-p0064-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0094-xr01",
+   "items": [
+    "HUM-02-p0094-x004",
+    "HUM-02-p0094-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0013-xr01",
+   "items": [
+    "HUM-03-p0013-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0034-xr01",
+   "items": [
+    "HUM-03-p0034-x004"
+   ],
+   "kind": "relationship"
+  }
+ ],
+ "review_queue": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0da9ab6adb"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-398e4b1569"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-3c05684752"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "locator_unparsable",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4fc9217757"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-51ca3b0fe8"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6128376a71"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-634c692b85"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7a3fd67327"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-87249569cd"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-943165f5cb"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-980d9b7ce1"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a444049485"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-af1cbc18b9"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-af77cce3ad"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b2350e6af5"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c15fe3fbda"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-db7b8a336e"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f868f0a135"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-2eee0055df"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-3e20f7da1b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-d247c7e249"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "HUM-02-p0012-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0046-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0046-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0053-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0055-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0056-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0064-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0094-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0013-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0034-xr01"
+  }
+ ],
+ "run": "backlog-economic",
+ "schema": 1,
+ "tool": "backlog_audit.py",
+ "unresolved_questions": [
+  "activity-node-type",
+  "weber-global-shift",
+  "industrial-competition-link",
+  "secondary-activities-concept",
+  "consumption-evidence"
+ ]
+}
