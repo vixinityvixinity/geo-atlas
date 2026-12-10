@@ -494,10 +494,17 @@ def backlog(args):
     batches and against Core, and the scopes still waiting for enrichment."""
     staged = load(args.staged)
     core = load(Path(args.core) / "concepts.json")
-    done = set()
+    done, prepared = set(), {}
     for run in sorted((ROOT / "03_Atlas_Core/enrichment").iterdir()):
         if (run / "scope-input.json").exists():
-            done |= {c["ref"] for c in load(run / "scope-input.json")["concepts"] if c["scopes"]}
+            si = load(run / "scope-input.json")
+            refs = {c["ref"] for c in si["concepts"] if c["scopes"]}
+            if (run / "candidates.json").exists():  # discovery done: the run counts as enriched
+                done |= refs
+            else:  # collected and hinted deterministically; AI discovery not yet run
+                prepared[run.name] = {"concepts": len(refs), "items": len(si["items"]), "relationships": len(si["relationships"]),
+                                      "questions": sum(1 for c in si["concepts"] if c["scopes"] and c.get("question") and not c.get("decided_by")),
+                                      "not_staged": len(si["not_staged"])}
     def key(lab):
         lab = unicodedata.normalize("NFC", re.sub(r"\([^)]*\)", " ", lab)).casefold()
         lab = re.sub(r"[^\w\u0E00-\u0E7F]+", " ", lab).strip()
@@ -542,6 +549,12 @@ def backlog(args):
          "## Scopes waiting for enrichment (by primary category)", "", "| Category | Concepts | Approved records |", "|---|---|---|"]
     for cat, n in sorted(by_cat.items(), key=lambda x: (-x[1], x[0])):
         L.append(f"| {cat} | {n} | {sum(k_per[c['id']] for c in pending if c['category'] == cat)} |")
+    if prepared:
+        L += ["", "## Prepared scopes (collected and hinted; AI discovery not run)", "",
+              "`enrich.py collect --scopes <id>` and `hints` ran deterministically. The next step is one AI discovery pass per scope, after the pilot clears independent review.", "",
+              "| Run | Staged concepts | Context items | Approved relationships | Open ontology questions | Not staged |", "|---|---|---|---|---|---|"]
+        for name, v in sorted(prepared.items()):
+            L.append(f"| {name} | {v['concepts']} | {v['items']} | {v['relationships']} | {v['questions']} | {v['not_staged']} |")
     L += ["", "## Exact label or alias collisions", ""]
     for g in exact:
         L.append("- " + "; ".join(f"{i} {by_id[i]['label']['en']}" for i in g))

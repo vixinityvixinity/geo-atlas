@@ -12,7 +12,7 @@ Three separated steps, so that no relationship reaches review without passing de
                          depth before and after, and write the report, the review batch and the local preview.
   4. review    (ChatGPT or a person) answers each case; only accepted candidates go on to ingestion.
 
-  python enrich.py collect --editorial DIR --core DATA --proposals FILE --out scope-input.json
+  python enrich.py collect --editorial DIR --core DATA --proposals FILE --out scope-input.json [--scopes a,b]
   python enrich.py hints   --input scope-input.json --out hints.json
   python enrich.py build   --input scope-input.json --candidates candidates.json --core DATA --out-dir DIR [--decisions review-decisions.json]
 
@@ -36,7 +36,18 @@ SCOPES = {
                     "keyword_categories": [], "keywords": []},
     "settlement": {"label": "Settlement geography", "categories": ["cat-urban"],
                    "keyword_categories": ["cat-human"], "keywords": ["village", "settlement", "hamlet"]},
+    # Backlog scopes (batches 0003-0021). Selected with `collect --scopes`; the pilot default stays development + settlement.
+    "tourism": {"label": "Tourism geography", "categories": ["cat-tourism"], "keyword_categories": [], "keywords": []},
+    "culture": {"label": "Cultural geography", "categories": ["cat-culture"], "keyword_categories": [], "keywords": []},
+    "economic": {"label": "Economic geography", "categories": ["cat-economic"], "keyword_categories": [], "keywords": []},
+    "agriculture": {"label": "Agricultural geography", "categories": ["cat-agriculture"], "keyword_categories": [], "keywords": []},
+    "political": {"label": "Political geography", "categories": ["cat-political"], "keyword_categories": [], "keywords": []},
+    "population": {"label": "Population geography", "categories": ["cat-population"], "keyword_categories": [], "keywords": []},
+    "other": {"label": "Other branches (human, geomorphology, hydrology, ocean, integrated, geo)",
+              "categories": ["cat-human", "cat-geomorph", "cat-hydro", "cat-ocean", "cat-integrated", "cat-geo"],
+              "keyword_categories": [], "keywords": []},
 }
+DEFAULT_SCOPES = ("development", "settlement")
 
 TIERS = {
     "textbook": "stated in editorially approved textbook passages (item ids)",
@@ -121,8 +132,9 @@ def class_id(label_en):
 
 # ---------------------------------------------------------------- 1. collect
 
-def collect(editorial, core_dir, proposals_path):
+def collect(editorial, core_dir, proposals_path, scope_ids=DEFAULT_SCOPES):
     editorial, core_dir = Path(editorial), Path(core_dir)
+    chosen = {k: SCOPES[k] for k in scope_ids}
     cls = {c["ref"]: c for c in load(editorial / "classification-decisions.json")}
     items = load(editorial / "approved-inventory.json")
     rels = load(editorial / "approved-relationships.json")
@@ -151,7 +163,7 @@ def collect(editorial, core_dir, proposals_path):
 
     def scopes_of(ref, c):
         text = " ".join([c["label"]["en"] or ""] + [i["label"] for i in by_ref.get(ref, [])]).lower()
-        return [sid for sid, s in SCOPES.items() if c.get("category") in s["categories"]
+        return [sid for sid, s in chosen.items() if c.get("category") in s["categories"]
                 or (c.get("category") in s["keyword_categories"] and any(k in text for k in s["keywords"]))]
 
     concepts, not_staged = {}, []
@@ -199,7 +211,7 @@ def collect(editorial, core_dir, proposals_path):
             and (concepts.get(admitted.get(r["from"], r["from"])) or concepts.get(admitted.get(r["to"], r["to"])))]
     files = ["classification-decisions.json", "approved-inventory.json", "approved-relationships.json", "ontology-review.json"]
     return {
-        "schema": SCHEMA, "stage": STAGE, "scopes": SCOPES,
+        "schema": SCHEMA, "stage": STAGE, "scopes": chosen,
         "provenance": {"editorial_input_sha256": {f: sha256(editorial / f) for f in files},
                        "proposals_sha256": sha256(proposals_path), "admitted_to_core": admitted,
                        "note": "Editorial files are workspace-only. Items carry the reader's English gloss, never source text."},
@@ -1229,6 +1241,7 @@ def main(argv=None):
     c = sub.add_parser("collect")
     for k in ("--editorial", "--core", "--proposals", "--out"):
         c.add_argument(k, required=True)
+    c.add_argument("--scopes", default=",".join(DEFAULT_SCOPES), help="comma-separated scope ids; default: " + ",".join(DEFAULT_SCOPES))
     h = sub.add_parser("hints")
     h.add_argument("--input", required=True)
     h.add_argument("--out", required=True)
@@ -1242,7 +1255,7 @@ def main(argv=None):
     d.add_argument("--strengths", help="strength-assessment.json from strength.py; edges then carry assessed layout strengths")
     a = ap.parse_args(argv)
     if a.cmd == "collect":
-        dump(a.out, collect(a.editorial, a.core, a.proposals))
+        dump(a.out, collect(a.editorial, a.core, a.proposals, tuple(s for s in a.scopes.split(',') if s)))
     elif a.cmd == "hints":
         dump(a.out, hints(load(a.input)))
     elif a.cmd == "dry-run":

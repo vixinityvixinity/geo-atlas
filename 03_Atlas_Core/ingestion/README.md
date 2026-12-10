@@ -50,3 +50,7 @@ Permanent numbers are reserved in `id-reservations.json`, append-only and determ
 ## Consolidated review packet
 
 `ingest_plan.py packet` builds one packet for the independent reviewer: the private `REVIEW_PACKET.md` with the quote transcripts and cropped scan images (workspace only, never committed) and the public `INDEPENDENT_REVIEW_PACKET.md` with `review-decisions-template.json` (54 claims, 8 flagged ontology decisions, 45 relationship strengths). `ingest_plan.py check-review <file>` checks a returned decision file for completeness. The two partial quotations were finished from their continuation pages only (HUM-03 pdf p12 and p62).
+
+## Backlog scopes
+
+`enrich.py collect --scopes tourism|culture|economic|agriculture|political|population|other` plus `hints` ran for each remaining scope into `03_Atlas_Core/enrichment/backlog-<scope>/` (`scope-input.json`, `hints.json`; no source text, no model calls). `BACKLOG.md` lists them under prepared scopes. Next for each scope: one AI discovery pass, then `enrich.py build`, review, `strength.py`, `dry-run` and this procedure, started only after the pilot clears independent review.
