@@ -1,0 +1,206 @@
+{
+ "categories": [],
+ "classes": [],
+ "discovery": {
+  "date": "2026-12-10",
+  "inputs": [
+   "scope-input.json",
+   "hints.json",
+   "Core 03_Atlas_Core/data (concepts, categories, navigation, vocabulary)",
+   "ref/ONTOLOGY_ENRICHMENT.md",
+   "ref/STRENGTH_RUBRIC.md",
+   "ref/node-type-definitions.json",
+   "ref/candidates.json (pilot, structure and type reading only)"
+  ],
+  "method": "AI-assisted: Claude read the approved item glosses of every scope concept and the Core concepts they attach to, and wrote candidates by hand. Lexical hints were consulted but are never evidence. No web sources were fetched. "
+ },
+ "editorial_overlay": {
+  "alias_removals": [],
+  "consolidations": [],
+  "index_only": [],
+  "resolved_cases": [],
+  "scan_extractions": []
+ },
+ "placements": [],
+ "rejected": [
+  {
+   "from": "TGP-d98fed2ab4",
+   "reason": "The textbook gives environmental determinism as an early view of why countries are poor, but Development is a discipline anchor, not a measured phenomenon, so the link would be too vague; explains needs a phenomenon endpoint such as unequal development, which is not staged.",
+   "to": "G000044",
+   "type": "associated_with"
+  },
+  {
+   "from": "TGP-592b01aa95",
+   "reason": "The only items for sea arch and sea stack are Thai terms in a matching exercise on Figure 6.10; no approved passage states where they occur.",
+   "to": "TGP-93b5003ab6",
+   "type": "part_of"
+  },
+  {
+   "from": "TGP-50415177ca",
+   "reason": "Both are answers in the same matching exercise; no approved passage states an association between them.",
+   "to": "TGP-592b01aa95",
+   "type": "associated_with"
+  },
+  {
+   "from": "TGP-93b5003ab6",
+   "reason": "Both appear as fishing factors (indented shorelines, shallow shelf water), but in separate items and with no stated association; shared fishing context is not evidence.",
+   "to": "TGP-91bebd3d10",
+   "type": "associated_with"
+  }
+ ],
+ "relationships": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0040-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-0edb7a4dba",
+   "id": "ENR-3ffaa95deb",
+   "qualifier": "Agricultural land-use patterns as introduced in the agriculture chapter; land use is also studied in other branches of human geography.",
+   "rationale": "The agriculture introduction says geographers describe agricultural land patterns and explain land-use patterns, linking them to other economic activities and environmental issues; Agricultural geography is the Core discipline for that study.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "G000045",
+   "type": "studied_by"
+  }
+ ],
+ "schema": 2,
+ "stage": "post-editorial-ontology-enrichment",
+ "title": "Ontology enrichment discovery: Other branches backlog scope",
+ "type_audit": [
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "An observable pattern of how land is used (agricultural, tourist), mapped by class, with no mechanism of its own.",
+   "ref": "TGP-0edb7a4dba",
+   "review_rationale": "Changed from concept: land-use patterns are described and mapped in the passages; Core types Land-use change as a process, and this is the pattern itself."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "landform",
+   "rationale": "A coastal rock landform.",
+   "ref": "TGP-50415177ca"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "landform",
+   "rationale": "A coastal rock landform.",
+   "ref": "TGP-592b01aa95"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A village form; a kind of settlement, typed entity as in the pilot.",
+   "ref": "TGP-8191b11a49",
+   "review_rationale": "Conditional on the entity definition (a kind of settlement); same reading as the pilot's village forms."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "landform",
+   "rationale": "The submarine margin of a continent, a natural surface feature.",
+   "ref": "TGP-91bebd3d10"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "landform",
+   "rationale": "The land-sea margin, a natural surface feature or kind of one.",
+   "ref": "TGP-93b5003ab6",
+   "review_rationale": "Judgment call: a coast is a zone rather than a single feature, but region would mean a delimited area and no area is delimited here."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "material",
+   "rationale": "A fuel rock; matter that makes up the coalfields the figure maps.",
+   "ref": "TGP-a23bf057a4"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A village form; a kind of settlement, typed entity as in the pilot.",
+   "ref": "TGP-c0f28a2ba5",
+   "review_rationale": "Conditional on the entity definition (a kind of settlement); same reading as the pilot's village forms."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A settlement pattern, a spatial arrangement of houses on their own farmland.",
+   "ref": "TGP-a9b3931f65",
+   "review_rationale": "Same reading as the pilot's dispersed settlement."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A village form; a kind of settlement, typed entity as in the pilot.",
+   "ref": "TGP-c25073f7ee",
+   "review_rationale": "Conditional on the entity definition (a kind of settlement); same reading as the pilot's village forms."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "environment",
+   "rationale": "The surroundings whose limits the passage says fishing must respect (ecosystem and environmental impact).",
+   "ref": "TGP-d8ca561fda"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "theory",
+   "rationale": "An explanatory account of livelihoods and national wealth by physical environment, especially climate.",
+   "ref": "TGP-d98fed2ab4"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A village form; a kind of settlement, typed entity as in the pilot.",
+   "ref": "TGP-e6e13d7ba2",
+   "review_rationale": "Conditional on the entity definition (a kind of settlement); same reading as the pilot's village forms."
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "village-forms-pilot",
+   "question": "These four village forms and dispersed settlement are already structured in the Development and Settlement pilot (Village morphology class, forms of clustered settlement, dispersed settlement contrasts with clustered settlement), using the HUM-01 p.90 extraction that this scope input predates (clustered settlement is not staged here). They are left at their editorial parent here to avoid two competing proposals; confirm the pilot is the single source for their structure.",
+   "refs": [
+    "TGP-8191b11a49",
+    "TGP-c0f28a2ba5",
+    "TGP-c25073f7ee",
+    "TGP-e6e13d7ba2",
+    "TGP-a9b3931f65"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "coastal-landforms",
+   "question": "Sea arch and sea stack are coastal landforms in general knowledge, but their only approved items are Thai terms from a matching exercise, so no placement under coast is proposed. Fetch an authoritative source to support them as coastal erosional landforms, or leave them under Geomorphology?",
+   "refs": [
+    "TGP-592b01aa95",
+    "TGP-50415177ca",
+    "TGP-93b5003ab6"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "environment-evidence",
+   "question": "Environment has one approved item, on sustainable fishing and environmental impact, and no link. Keep it as a broad concept awaiting more passages, or make it index-only?",
+   "refs": [
+    "TGP-d8ca561fda"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "environmental-determinism-link",
+   "question": "Environmental determinism has no link here. If the textbook treats it as an account of unequal development, a phenomenon concept for that inequality is needed as the endpoint of explains. Stage one, or leave the theory unlinked?",
+   "refs": [
+    "TGP-d98fed2ab4"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "independent-confirmation",
+   "question": "Every accepted_provisional decision in this run is Claude's self-review. It needs independent or owner confirmation before ingestion.",
+   "refs": [],
+   "status": "pending"
+  }
+ ]
+}

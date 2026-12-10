@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "id": "CASE-9cc3c1d912",
+   "kind": "open_question",
+   "question": "Push and pull factors are described for central-city decline and suburbs (HUM-03 pp.39-40) and for migration to Lima (p.16). Should they stay general concepts linked to Migration, or be split by context?",
+   "ref": "TGP-9095637906,TGP-7fc6de44f6",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-b928adef9c",
+   "kind": "open_question",
+   "question": "Every accepted_provisional decision is Claude's self-review. It needs independent (ChatGPT) or owner confirmation before ingestion.",
+   "ref": "",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-ecb87d165d",
+   "kind": "open_question",
+   "question": "HUM-01-p0084-x004 says Zionism let dispersed Jews resettle in Palestine. Zionism is not in this scope's input and is typed concept, and no Core predicate says one process reverses another unless both are processes. Should Zionism be linked to Jewish dispersal (counteracts, or contributes_to the return phase), and in which scope?",
+   "ref": "TGP-a5618e5452",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-faff1f6141",
+   "kind": "open_question",
+   "question": "Population pyramid, population density and Jewish dispersal have no semantic link. The pyramid item (Lima against rural Peru) shows a migration-shaped age structure and the density item ties fishing grounds to populous areas, but an endpoint such as age-sex structure or commercial fishing grounds is not staged here. Should those endpoints be staged, or should the three stay unlinked?",
+   "ref": "TGP-20c21f89a9,TGP-2718be3efb,TGP-a5618e5452",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-9d06f62f91",
+   "kind": "placement",
+   "question": "Place Jewish dispersal under Migration in navigation (primary; not a semantic link)?",
+   "ref": "TGP-a5618e5452",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-0b93f089be",
+   "kind": "relationship",
+   "question": "Migration contributes_to population growth (textbook). Accept?",
+   "ref": "ENR-3a6b81743f",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-43cbe5ca3b",
+   "kind": "relationship",
+   "question": "pull factor contributes_to Migration (inferred). Accept?",
+   "ref": "ENR-0b86a9d733",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-bbd35c0e0f",
+   "kind": "relationship",
+   "question": "push factor contributes_to Migration (inferred). Accept?",
+   "ref": "ENR-c68877f992",
+   "status": "accepted_provisional"
+  }
+ ],
+ "schema": 3,
+ "stage": "post-editorial-ontology-enrichment"
+}

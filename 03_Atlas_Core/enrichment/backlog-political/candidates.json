@@ -1,0 +1,168 @@
+{
+ "categories": [],
+ "classes": [],
+ "discovery": {
+  "date": "2026-12-10",
+  "inputs": [
+   "scope-input.json",
+   "hints.json",
+   "Core 03_Atlas_Core/data (concepts, categories, vocabulary, navigation)",
+   "node-type-definitions.json"
+  ],
+  "method": "AI-assisted: Claude read the approved item glosses on every scope page and the Core concepts they attach to, and wrote candidates by hand. No web source was used, so every relationship is textbook or inferred tier. Lexical hints were consulted but are never evidence."
+ },
+ "editorial_overlay": {
+  "alias_removals": [],
+  "consolidations": [],
+  "index_only": [],
+  "resolved_cases": [],
+  "scan_extractions": []
+ },
+ "placements": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0089-x002",
+     "HUM-02-p0089-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-80c7f9f4e4",
+   "rationale": "The textbook gives colonization as the form in which Europeans seized territory under imperialism, so it sits under Imperialism in navigation; no semantic subtype claim is made.",
+   "ref": "TGP-c65712d516",
+   "review_status": "accepted_provisional",
+   "tier": "textbook"
+  }
+ ],
+ "rejected": [
+  {
+   "from": "TGP-80c7f9f4e4",
+   "reason": "Both sit on HUM-02 p.161, but the textbook states no lineage or dependence between imperialism and dependency theory; the pilot already rejected the lineage idea for dependency theory. Same page is not evidence.",
+   "to": "TGP-641966a7c8",
+   "type": "builds_on"
+  },
+  {
+   "from": "TGP-c65712d516",
+   "reason": "The Christianity gloss says it spread via missionary policy and colonialism, which concerns the spread of a religion, not Christianity itself; no concept for that spread is staged, so the endpoint would be imprecise.",
+   "to": "TGP-aefd17539f",
+   "type": "contributes_to"
+  },
+  {
+   "from": "TGP-c65712d516",
+   "reason": "The textbook calls colonization the form in which Europeans seized territory but does not say it is a subtype of imperialism; the predicate is held in unresolved question colonization-imperialism rather than guessed.",
+   "to": "TGP-80c7f9f4e4",
+   "type": "is_type_of"
+  }
+ ],
+ "relationships": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0089-x006",
+     "HUM-02-p0089-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-a2833653fe",
+   "id": "ENR-413d4e9c6a",
+   "qualifier": "One of the two periods of European imperial expansion in the textbook's periodisation (early imperialism, then new imperialism from the early 19th century); the periodisation is the textbook's own.",
+   "rationale": "New imperialism is the second of the two periods the textbook describes under imperialism, matching the approved link for early imperialism.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-80c7f9f4e4",
+   "type": "part_of"
+  }
+ ],
+ "schema": 2,
+ "stage": "post-editorial-ontology-enrichment",
+ "title": "Ontology enrichment discovery: Political geography",
+ "type_audit": [
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "A historical phase of imperial expansion with a start (15th-century exploration), an end and stated outcomes, so a process rather than a bare concept.",
+   "ref": "TGP-36f8f21e88",
+   "review_rationale": "Re-checked against the node-type definitions and the item gloss; the proposed type is the narrower true one."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A political movement with a stated aim; the vocabulary has no movement type and process would overstate the single gloss, so it stays concept.",
+   "ref": "TGP-710eca7e25"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "The textbook defines imperialism as an idea of expanding power for political and economic gain, a doctrine or policy; no narrower node type fits, so it stays concept.",
+   "ref": "TGP-80c7f9f4e4"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "A historical phase of imperial expansion beginning in the early 19th century, driven by industrial demand for raw materials and markets.",
+   "ref": "TGP-a2833653fe",
+   "review_rationale": "Re-checked against the node-type definitions and the item gloss; the proposed type is the narrower true one."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "Proposed as entity: a kind of group of states (the EU example); entity covers groups that are not places or regions.",
+   "ref": "TGP-bcf294fca2"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "The seizure of other peoples' territories over two periods; a change over time with stages and outcomes.",
+   "ref": "TGP-c65712d516",
+   "review_rationale": "Re-checked against the node-type definitions and the item gloss; the proposed type is the narrower true one."
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "colonization-imperialism",
+   "question": "How does Colonization relate to Imperialism? The textbook calls colonization the 'form' of European seizure, divided into two periods (early imperialism and new imperialism), while the early period is already approved as part of imperialism. Is colonization a subtype, the practice of imperialism, or the container of the two periods? No Core predicate for 'practice of' exists, so only a navigation placement is proposed.",
+   "refs": [
+    "TGP-c65712d516",
+    "TGP-80c7f9f4e4",
+    "TGP-36f8f21e88",
+    "TGP-a2833653fe"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "industrial-revolution-endpoint",
+   "question": "HUM-02-p0089-x007 states that the Industrial Revolution drove colonisation by demanding raw materials and markets, but the Industrial Revolution is not a staged concept. Should it be staged (event or process) so that a driver link to New imperialism or Colonization can be proposed?",
+   "refs": [
+    "TGP-a2833653fe",
+    "TGP-c65712d516"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "regional-groupings-international-organizations",
+   "question": "International organizations is evidenced by the EU example only. Are regional economic groupings (EU, ASEAN Economic Community) instances of it? The AEC concept describes freer movement, not an organization, so no link is proposed; the economic scope should decide.",
+   "refs": [
+    "TGP-bcf294fca2",
+    "TGP-db7b8a336e",
+    "TGP-4fc9217757"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "zionism-type",
+   "question": "Zionism is typed concept because it is a political movement and the vocabulary has no movement type. Should movements be process or phenomenon? A reviewer may also want a link to Jewish dispersal and return (population and culture scopes), which needs a predicate for 'reverses' and a process-typed Zionism.",
+   "refs": [
+    "TGP-710eca7e25"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "independent-confirmation",
+   "question": "Every accepted_provisional decision is Claude's self-review. It needs independent (ChatGPT) or owner confirmation before ingestion.",
+   "refs": [],
+   "status": "pending"
+  }
+ ]
+}

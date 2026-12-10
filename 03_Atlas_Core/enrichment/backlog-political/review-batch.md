@@ -1,0 +1,9 @@
+# Ontology review batch: open cases (Development and Settlement)
+
+Cases still open after the recorded review. Answer each by id with `accept`, `reject` or `change: <what>`. Blocked cases need a schema or editorial decision first.
+
+- **CASE-1fc6398b53** (open_question, pending): Zionism is typed concept because it is a political movement and the vocabulary has no movement type. Should movements be process or phenomenon? A reviewer may also want a link to Jewish dispersal and return (population and culture scopes), which needs a predicate for 'reverses' and a process-typed Zionism.
+- **CASE-3de4d93168** (open_question, pending): HUM-02-p0089-x007 states that the Industrial Revolution drove colonisation by demanding raw materials and markets, but the Industrial Revolution is not a staged concept. Should it be staged (event or process) so that a driver link to New imperialism or Colonization can be proposed?
+- **CASE-4f582d11a9** (open_question, pending): How does Colonization relate to Imperialism? The textbook calls colonization the 'form' of European seizure, divided into two periods (early imperialism and new imperialism), while the early period is already approved as part of imperialism. Is colonization a subtype, the practice of imperialism, or the container of the two periods? No Core predicate for 'practice of' exists, so only a navigation placement is proposed.
+- **CASE-b928adef9c** (open_question, pending): Every accepted_provisional decision is Claude's self-review. It needs independent (ChatGPT) or owner confirmation before ingestion.
+- **CASE-c9f900b6ab** (open_question, pending): International organizations is evidenced by the EU example only. Are regional economic groupings (EU, ASEAN Economic Community) instances of it? The AEC concept describes freer movement, not an organization, so no link is proposed; the economic scope should decide.

@@ -1,0 +1,86 @@
+{
+ "batch": {
+  "case_ids": [
+   "CASE-0821332fe9",
+   "CASE-1c8dcc8bfa",
+   "CASE-2747fbfe03",
+   "CASE-6d7dd14f06",
+   "CASE-7b16379bf2",
+   "CASE-f2003d3b95"
+  ],
+  "commit": "none (working files, not committed)",
+  "source": "discovery author run 2026-12-10, scope other"
+ },
+ "confirmations": [
+  {
+   "level": "flagged",
+   "rationale": "Maps the textbook's 'geographers explain land-use patterns' to the Core Agricultural geography discipline; the independent review should confirm the mapping and the qualifier. Evidence items: HUM-02-p0040-x003.",
+   "ref": "ENR-3ffaa95deb"
+  }
+ ],
+ "decisions": [
+  {
+   "case": "CASE-0821332fe9",
+   "decision": "accept",
+   "rationale": "The agriculture introduction says geographers explain land-use patterns; accepted as land use studied by Agricultural geography with an agricultural-patterns qualifier, but the mapping of the passage to that Core discipline is a judgment.",
+   "results": [
+    "ENR-3ffaa95deb"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-1c8dcc8bfa",
+   "decision": "hold",
+   "rationale": "The pilot already structures these village forms with later evidence; held here to avoid two competing proposals, and the integrator should confirm the pilot is the single source.",
+   "results": [
+    "unresolved:village-forms-pilot"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-2747fbfe03",
+   "decision": "hold",
+   "rationale": "A link needs a phenomenon endpoint that is not staged; held rather than forced onto the Development anchor.",
+   "results": [
+    "unresolved:environmental-determinism-link"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-6d7dd14f06",
+   "decision": "hold",
+   "rationale": "Provisional self-review only; independent or owner confirmation is still required before ingestion.",
+   "results": [
+    "unresolved:independent-confirmation"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-7b16379bf2",
+   "decision": "hold",
+   "rationale": "One item supports the concept and no link is justified; whether to keep or index it is an editorial call.",
+   "results": [
+    "unresolved:environment-evidence"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-f2003d3b95",
+   "decision": "hold",
+   "rationale": "The only items are exercise terms and no approved passage places the landforms on a coast; held until an authoritative source is fetched.",
+   "results": [
+    "unresolved:coastal-landforms"
+   ],
+   "verification": "conditional"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses. "
+ },
+ "schema": 1,
+ "stage": "post-editorial-ontology-enrichment"
+}

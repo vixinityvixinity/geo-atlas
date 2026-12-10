@@ -1,0 +1,112 @@
+{
+ "errors": [],
+ "inputs_sha256": {
+  "candidates": "5d6d0926a9b642f3322aa5a11ddd411068fb0a650da8aface68a3b070b499a9b",
+  "decisions": "c125f4ebb8f9ff5b2fb9a7cd1de1fe4f4f574c2e5196f359b8913853f01f859a",
+  "scope_input": "2303ac27f8e7f05f358e8afb144ec955c45e934aefda5c83c24905b7b71ba168"
+ },
+ "metrics": {
+  "classification_depth": {
+   "after_including_blocked": {
+    "attached_directly_to_discipline": 25,
+    "histogram": {
+     "2": 25,
+     "3": 21,
+     "4": 9,
+     "5": 2,
+     "6": 3
+    },
+    "max": 6,
+    "mean": 2.95
+   },
+   "after_pending": {
+    "attached_directly_to_discipline": 25,
+    "histogram": {
+     "2": 25,
+     "3": 21,
+     "4": 9,
+     "5": 2,
+     "6": 3
+    },
+    "max": 6,
+    "mean": 2.95
+   },
+   "before": {
+    "attached_directly_to_discipline": 60,
+    "histogram": {
+     "2": 60
+    },
+    "max": 2,
+    "mean": 2.0
+   },
+   "note": "Navigation steps from the root discipline (Human geography = 0). Classes count as levels."
+  },
+  "relationship_counts": {
+   "approved_before": 32,
+   "candidate_types": {
+    "associated_with": 3,
+    "contrasts_with": 1,
+    "contributes_to": 5,
+    "counteracts": 1,
+    "includes": 1,
+    "is_type_of": 10,
+    "overlaps": 2
+   },
+   "candidates_by_status_and_tier": {
+    "accepted_provisional": {
+     "inferred": 5,
+     "textbook": 18
+    }
+   }
+  },
+  "semantic_coverage": {
+   "after_including_blocked": {
+    "concepts": 48,
+    "of": 60,
+    "share": 0.8
+   },
+   "after_pending_semantic": {
+    "concepts": 48,
+    "of": 60,
+    "share": 0.8
+   },
+   "after_pending_semantic_and_classification": {
+    "concepts": 48,
+    "of": 60,
+    "share": 0.8
+   },
+   "before": {
+    "concepts": 38,
+    "of": 60,
+    "share": 0.633
+   },
+   "by_scope": {
+    "tourism": {
+     "linked_after": 48,
+     "linked_before": 38,
+     "staged": 60
+    }
+   },
+   "note": "A staged concept counts as covered when it has at least one typed relationship. Navigation placement does not count."
+  },
+  "staged_after_overlay": {
+   "consolidated_away": 0,
+   "index_only": 4,
+   "scoped": 60
+  },
+  "type_audit": {
+   "audited": 60,
+   "decisions": {
+    "accept": 60,
+    "change": 0,
+    "hold": 0,
+    "reject": 0
+   },
+   "final_changes": 48,
+   "proposed_changes": 48
+  }
+ },
+ "schema": 3,
+ "stage": "post-editorial-ontology-enrichment",
+ "warnings": []
+}

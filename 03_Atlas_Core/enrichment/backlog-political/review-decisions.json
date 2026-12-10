@@ -1,0 +1,96 @@
+{
+ "batch": {
+  "case_ids": [
+   "CASE-1fc6398b53",
+   "CASE-3de4d93168",
+   "CASE-4f582d11a9",
+   "CASE-7ff808cae2",
+   "CASE-91393b68ea",
+   "CASE-b928adef9c",
+   "CASE-c9f900b6ab"
+  ],
+  "commit": null,
+  "source": "review-batch.json of the build before this ledger; the type audit is decided row by row (decision and review_rationale) and raises no case once every row has a decision"
+ },
+ "confirmations": [
+  {
+   "level": "confirmed",
+   "rationale": "New imperialism is the second of the two periods the textbook describes under imperialism, matching the approved link for early imperialism. Evidence items: HUM-02-p0089-x006, HUM-02-p0089-x001.",
+   "ref": "ENR-413d4e9c6a"
+  }
+ ],
+ "decisions": [
+  {
+   "case": "CASE-1fc6398b53",
+   "decision": "hold",
+   "rationale": "Held: the approved passages do not settle this, so nothing is asserted in the graph until an independent reviewer or the owner decides.",
+   "results": [
+    "unresolved:zionism-type"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-3de4d93168",
+   "decision": "hold",
+   "rationale": "Held: the approved passages do not settle this, so nothing is asserted in the graph until an independent reviewer or the owner decides.",
+   "results": [
+    "unresolved:industrial-revolution-endpoint"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-4f582d11a9",
+   "decision": "hold",
+   "rationale": "Held: the approved passages do not settle this, so nothing is asserted in the graph until an independent reviewer or the owner decides.",
+   "results": [
+    "unresolved:colonization-imperialism"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-7ff808cae2",
+   "decision": "accept",
+   "rationale": "Navigation only: the textbook presents colonization as the form imperialism took, so it sits under Imperialism without a subtype claim; the predicate question stays open.",
+   "results": [
+    "placement:TGP-c65712d516"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-91393b68ea",
+   "decision": "accept",
+   "rationale": "Re-checked the cited item glosses: New imperialism is the second of the two periods the textbook describes under imperialism, matching the approved link for early imperialism.",
+   "results": [
+    "ENR-413d4e9c6a"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-b928adef9c",
+   "decision": "hold",
+   "rationale": "Held by design: every provisional acceptance in this batch awaits independent or owner confirmation before ingestion.",
+   "results": [
+    "unresolved:independent-confirmation"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-c9f900b6ab",
+   "decision": "hold",
+   "rationale": "Held: the approved passages do not settle this, so nothing is asserted in the graph until an independent reviewer or the owner decides.",
+   "results": [
+    "unresolved:regional-groupings-international-organizations"
+   ],
+   "verification": "verified"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses and the Core concepts; anything marked flagged is a judgment call for a second reviewer."
+ },
+ "schema": 1,
+ "stage": "post-editorial-ontology-enrichment"
+}

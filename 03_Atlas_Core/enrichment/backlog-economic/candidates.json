@@ -1,0 +1,383 @@
+{
+ "categories": [],
+ "classes": [],
+ "discovery": {
+  "date": "2026-12-10",
+  "inputs": [
+   "scope-input.json",
+   "hints.json",
+   "Core 03_Atlas_Core/data (concepts, categories, navigation, vocabulary)",
+   "ref/ONTOLOGY_ENRICHMENT.md",
+   "ref/STRENGTH_RUBRIC.md",
+   "ref/node-type-definitions.json"
+  ],
+  "method": "AI-assisted: Claude read the approved item glosses of every scope concept and the Core concepts they attach to, and wrote candidates by hand. Lexical hints were consulted but are never evidence. No web sources were fetched. "
+ },
+ "editorial_overlay": {
+  "alias_removals": [],
+  "consolidations": [],
+  "index_only": [],
+  "resolved_cases": [],
+  "scan_extractions": []
+ },
+ "placements": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0068-x001",
+     "HUM-02-p0056-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-87249569cd",
+   "rationale": "Retail formats are classified by location, sales area and strategy, the retail location and management subject that the retail geography passage defines; navigation only, no subtype claim.",
+   "ref": "TGP-3c05684752",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0067-x004",
+     "HUM-02-p0067-x002",
+     "HUM-02-p0056-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-87249569cd",
+   "rationale": "Online shopping is presented beside the diversity of store formats and channels through which consumers reach goods, which is retail geography's subject; navigation only.",
+   "ref": "TGP-7a3fd67327",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0063-x003",
+     "HUM-02-p0068-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-a444049485",
+   "rationale": "Deregulation is the textbook's policy route to freer movement of goods, labour and capital, discussed as part of economic globalization; navigation home, not a semantic assertion.",
+   "ref": "TGP-4fc9217757",
+   "review_status": "accepted_provisional",
+   "tier": "textbook"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0064-x005",
+     "HUM-02-p0064-x001",
+     "HUM-02-p0068-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-a444049485",
+   "rationale": "Transnational corporations are treated in the economic globalization passages as the firms that spread production and let the world economy move fast; navigation home only.",
+   "ref": "TGP-af77cce3ad",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0063-x004",
+     "HUM-02-p0068-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-a444049485",
+   "rationale": "The ASEAN Economic Community is the regional bloc example in the economic globalization passages (eased protection among ASEAN members); navigation home only.",
+   "ref": "TGP-db7b8a336e",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0066-x001",
+     "HUM-02-p0065-x005",
+     "HUM-02-p0068-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-a444049485",
+   "rationale": "The supply chain passages follow the supply-side changes of the globalization era and its fast-transport enabling conditions; navigation home only.",
+   "ref": "TGP-943165f5cb",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  }
+ ],
+ "rejected": [
+  {
+   "from": "TGP-af77cce3ad",
+   "reason": "Both involve relocating production to low-wage regions, but the textbook states the TNC role (p.64) and the post-1960s industrial shift (p.53-54) on different pages without linking them.",
+   "to": "TGP-af1cbc18b9",
+   "type": "contributes_to"
+  },
+  {
+   "from": "TGP-af77cce3ad",
+   "reason": "TNC coordination of production networks and the Starbucks and McDonald's supply chain case share a theme, but no approved passage states the association; associated_with needs a textbook statement.",
+   "to": "TGP-943165f5cb",
+   "type": "associated_with"
+  },
+  {
+   "from": "TGP-7a3fd67327",
+   "reason": "The six formats in the retail table are store formats by sales area and location; the textbook does not list online shopping among them.",
+   "to": "TGP-3c05684752",
+   "type": "is_type_of"
+  },
+  {
+   "from": "TGP-51ca3b0fe8",
+   "reason": "The occupational-structure passage relates sector shares to the level of development, which is a statement about a measure of development, not about Economic activity as a whole; too vague to assert.",
+   "to": "G000044",
+   "type": "associated_with"
+  },
+  {
+   "from": "TGP-398e4b1569",
+   "reason": "The editorial layer already holds an associated_with link between them; the textbook does not state a causal route from the Industrial Revolution to the later global shift.",
+   "to": "TGP-af1cbc18b9",
+   "type": "contributes_to"
+  }
+ ],
+ "relationships": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0063-x003",
+     "HUM-02-p0068-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-4fc9217757",
+   "id": "ENR-2eee0055df",
+   "qualifier": "Stated for members of trading blocs (WTO, EU, ASEAN) and for flows of capital, goods and labour; one enabler named by the textbook, not the whole of globalization.",
+   "rationale": "The deregulation passage says members relax regulations so goods, labour and capital move more easily; the globalization passage names eased protection in WTO, EU and ASEAN members, with fast transport, as what enables that mobility.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-a444049485",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0063-x004",
+     "HUM-02-p0063-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-db7b8a336e",
+   "id": "ENR-3e20f7da1b",
+   "qualifier": "Regional example of members easing rules among themselves; the community is the example, not the definition of deregulation.",
+   "rationale": "The ASEAN Economic Community passage is an example item directly after the deregulation policy: members open five areas to free movement (goods, services, investment, capital, skilled labour).",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-4fc9217757",
+   "type": "exemplifies"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0040-x008",
+     "HUM-02-p0050-x001",
+     "HUM-02-p0055-x005",
+     "HUM-02-p0057-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-634c692b85",
+   "id": "ENR-d247c7e249",
+   "qualifier": "Within the textbook's three-sector division of economic activity.",
+   "rationale": "The textbook treats primary, secondary and tertiary activities as the three kinds of economic activity (primary activities listed, secondary and tertiary each defined, workforce shares compared by sector); the editorial layer already approved tertiary activities as a type of economic activity by the same reading.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-51ca3b0fe8",
+   "type": "is_type_of"
+  }
+ ],
+ "schema": 2,
+ "stage": "post-editorial-ontology-enrichment",
+ "title": "Ontology enrichment discovery: Economic geography backlog scope",
+ "type_audit": [
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "Consumption appears only as an example (food consumption culture); it has no stages or outcomes for process, and no other type fits.",
+   "ref": "TGP-0da9ab6adb",
+   "review_rationale": "A recurring human activity; the vocabulary has no activity type (see unresolved activity-node-type)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "A change over time from household to factory production, with a stated start and mechanisms (machines, water and steam power).",
+   "ref": "TGP-398e4b1569"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "classification",
+   "rationale": "Retail types classified by customers, sales area, product count, location and strategy: a scheme dividing retail into named formats.",
+   "ref": "TGP-3c05684752"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "mechanism",
+   "rationale": "A stated causal route: members relax regulations so materials, labour and goods move more easily, with a stated effect (more low-cost airlines).",
+   "ref": "TGP-4fc9217757",
+   "review_rationale": "Judgment call: a policy is not a natural mechanism, but the source states the route and its effect."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "The general idea of economic activity, divided into primary, secondary and tertiary kinds; no narrower type applies.",
+   "ref": "TGP-51ca3b0fe8"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "theory",
+   "rationale": "Weber's least-cost explanation of industrial location, with assumptions.",
+   "ref": "TGP-6128376a71"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A kind of economic activity, not a scheme: the proposed classification type would mean it divides things into classes. Primary activity is itself a member of the three-sector division.",
+   "ref": "TGP-634c692b85",
+   "review_rationale": "Changed from classification: the scheme is the three-sector division; this is one kind of activity within it."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "Online shopping is a trading practice with no stages or mechanism stated; no narrower type applies.",
+   "ref": "TGP-7a3fd67327"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "discipline",
+   "rationale": "A branch of geography: it studies location and retail management with consumer behaviour, like Agricultural geography in Core.",
+   "ref": "TGP-87249569cd"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "system",
+   "rationale": "Activities from raw material to consumer treated as one linked unit with upstream, midstream and downstream stages; the stage items describe the system, they do not make the concept a model.",
+   "ref": "TGP-943165f5cb",
+   "review_rationale": "Changed from model: the textbook's diagram is a model of the thing; the concept is the chain of linked activities itself."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "index",
+   "rationale": "A computed aggregate: the value of final goods and services produced in a country in a period.",
+   "ref": "TGP-980d9b7ce1",
+   "review_rationale": "An index is a computed measure combining observations into one value; GDP is the textbook's indicator of economic output."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "An observed worldwide spread of culture, trade and capital; the passages describe it without one mechanism.",
+   "ref": "TGP-a444049485"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "A change over time in where industry locates, in two phases with stated drivers.",
+   "ref": "TGP-af1cbc18b9"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of firm (coordinates production in more than one country), which is an organisation, not a place or an idea.",
+   "ref": "TGP-af77cce3ad",
+   "review_rationale": "Conditional: entity is defined for kinds of place, settlement, group or object; a kind of organisation is the nearest fit."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "mechanism",
+   "rationale": "A stated causal route: cheap mass-produced imports undercut local handicrafts and push people to cities.",
+   "ref": "TGP-b2350e6af5"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "Fishing is an activity (catching fish and shellfish for use); its types are items, but the concept itself is not a scheme.",
+   "ref": "TGP-c15fe3fbda",
+   "review_rationale": "Changed from classification: the concept is the activity; its subsistence/commercial split is a classification inside it."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A named regional economic grouping of countries, which is a group, not an idea or process.",
+   "ref": "TGP-db7b8a336e",
+   "review_rationale": "Conditional: a named bloc is a group; entity is the nearest defined type."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A kind of economic activity (distribution, exchange and services); no narrower type applies.",
+   "ref": "TGP-f868f0a135"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "activity-node-type",
+   "question": "The vocabulary has no node type for a human economic activity or practice (primary, tertiary, fishing, consumption, online shopping). They are typed concept, which the definitions reserve for ideas that fit no narrower type. Add an activity or practice type, or keep concept?",
+   "refs": [
+    "TGP-51ca3b0fe8",
+    "TGP-634c692b85",
+    "TGP-f868f0a135",
+    "TGP-c15fe3fbda",
+    "TGP-0da9ab6adb",
+    "TGP-7a3fd67327"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "weber-global-shift",
+   "question": "The drivers of the global industrial shift (cheap labour, transport technology, agglomeration) match Weber's three location factors, but the textbook does not say Weber's theory explains the shift. Propose Weber industrial location theory explains Global industrial shift as an inferred link, or leave unlinked?",
+   "refs": [
+    "TGP-6128376a71",
+    "TGP-af1cbc18b9"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "industrial-competition-link",
+   "question": "Industrial competition's only stated link is a cause of LEDC urbanization, which sits in another scope (the Development and Settlement pilot holds that link). Confirm the concept stays separate from the index-only sibling Improved communications and that the link is carried once, in the pilot.",
+   "refs": [
+    "TGP-b2350e6af5"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "secondary-activities-concept",
+   "question": "The definition of secondary economic activities is mapped to Economic activity because no secondary-activity concept is staged, while primary and tertiary have concepts. Stage a concept for secondary economic activities so the three sectors are symmetrical?",
+   "refs": [
+    "TGP-51ca3b0fe8"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "consumption-evidence",
+   "question": "Consumption has one approved item, an example of food consumption culture, and is linked only as an example of globalization. Is it an enduring concept, or should it be index-only with the example kept as evidence?",
+   "refs": [
+    "TGP-0da9ab6adb"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "independent-confirmation",
+   "question": "Every accepted_provisional decision in this run is Claude's self-review. It needs independent or owner confirmation before ingestion.",
+   "refs": [],
+   "status": "pending"
+  }
+ ]
+}

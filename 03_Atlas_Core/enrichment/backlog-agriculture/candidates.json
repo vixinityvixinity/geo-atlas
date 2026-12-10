@@ -1,0 +1,307 @@
+{
+ "categories": [],
+ "classes": [],
+ "discovery": {
+  "date": "2026-12-10",
+  "inputs": [
+   "scope-input.json",
+   "hints.json",
+   "Core 03_Atlas_Core/data (concepts, categories, navigation, vocabulary)",
+   "ref/ONTOLOGY_ENRICHMENT.md",
+   "ref/STRENGTH_RUBRIC.md",
+   "ref/node-type-definitions.json"
+  ],
+  "method": "AI-assisted: Claude read the approved item glosses of every scope concept and the Core concepts they attach to, and wrote candidates by hand. Lexical hints were consulted but are never evidence. No web sources were fetched. "
+ },
+ "editorial_overlay": {
+  "alias_removals": [],
+  "consolidations": [],
+  "index_only": [],
+  "resolved_cases": [],
+  "scan_extractions": []
+ },
+ "placements": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0042-x001",
+     "HUM-02-p0041-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-77facd690a",
+   "rationale": "Mixed farming is livestock raised alongside crops in densely settled areas and sits in the livestock raising passages; its Thai label begins with livestock raising. Navigation only, no subtype claim, because the textbook divides livestock raising into only two types.",
+   "ref": "TGP-28a4574a50",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x005",
+     "HUM-02-p0040-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-bbe4266f6b",
+   "rationale": "Modernization of agriculture is the change in how land is managed to produce plants and animals (machines replacing farm labour), so its navigation home is the agriculture concept rather than the discipline anchor.",
+   "ref": "TGP-b768874445",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  }
+ ],
+ "rejected": [
+  {
+   "from": "TGP-89b53916c4",
+   "reason": "The two items are adjacent in the passage, but no approved item says primitive herding is a form of subsistence livestock raising, and the fit is not certain; raised as an open question instead.",
+   "to": "TGP-dba7291eba",
+   "type": "is_type_of"
+  },
+  {
+   "from": "TGP-87513d24a7",
+   "reason": "Subsistence livestock raising is glossed as having no fixed area, while semi-nomadic herders settle permanently and move herds seasonally, so the subtype claim would contradict the gloss.",
+   "to": "TGP-dba7291eba",
+   "type": "is_type_of"
+  },
+  {
+   "from": "TGP-87513d24a7",
+   "reason": "Both are herding practices placed side by side; the shared word 'herding' is a lexical hint, and the passages state no contrast between them.",
+   "to": "TGP-89b53916c4",
+   "type": "contrasts_with"
+  },
+  {
+   "from": "TGP-b768874445",
+   "reason": "Both mention investment and technology, but modernization of agriculture is stated in the urbanization passage as replacing farm labour, and commercial livestock growth in the livestock passage; no passage links them.",
+   "to": "TGP-54f1f14fbd",
+   "type": "contributes_to"
+  },
+  {
+   "from": "TGP-28a4574a50",
+   "reason": "The textbook divides livestock raising into subsistence and commercial and does not say where mixed farming falls, so no subtype claim is made.",
+   "to": "TGP-54f1f14fbd",
+   "type": "is_type_of"
+  }
+ ],
+ "relationships": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0041-x004",
+     "HUM-02-p0041-x007"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-dba7291eba",
+   "id": "ENR-f6b2987de8",
+   "rationale": "The livestock raising passage says livestock raising is divided into subsistence and commercial types, and describes subsistence livestock raising as the first of them.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0041-x004",
+     "HUM-02-p0042-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-54f1f14fbd",
+   "id": "ENR-38fe965370",
+   "rationale": "The livestock raising passage says livestock raising is divided into subsistence and commercial types, and defines commercial livestock raising as raising animals mainly for trade.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0040-x002",
+     "HUM-02-p0041-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-77facd690a",
+   "id": "ENR-69040e2641",
+   "rationale": "Agriculture is defined as managing land to produce plants and animals, and livestock raising is described as an old primary activity that produces meat, milk, eggs and wool, so it is the animal-producing kind of agriculture; the textbook does not use the words 'type of'.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-bbe4266f6b",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0041-x005",
+     "HUM-02-p0041-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-89b53916c4",
+   "id": "ENR-ea304edfeb",
+   "qualifier": "Placed under livestock raising generally; the textbook does not say which of subsistence or commercial raising it belongs to.",
+   "rationale": "Primitive herding is herding animals between natural pastures, which is a way of raising livestock for meat, milk and wool; stated in the livestock raising passage but not as a subtype.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-02-p0041-x006",
+     "HUM-02-p0041-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-87513d24a7",
+   "id": "ENR-476b3c0505",
+   "qualifier": "Placed under livestock raising generally; the textbook does not say which of subsistence or commercial raising it belongs to.",
+   "rationale": "Semi-nomadic herding keeps herds and moves them seasonally between slopes and plains, which is a way of raising livestock; stated in the livestock raising passage but not as a subtype.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  }
+ ],
+ "schema": 2,
+ "stage": "post-editorial-ontology-enrichment",
+ "title": "Ontology enrichment discovery: Agricultural geography backlog scope",
+ "type_audit": [
+  {
+   "decision": "accept",
+   "proposed_type": "classification",
+   "rationale": "The passage says land division for farming takes three forms, each of which is an approved subtype: a scheme of named land division patterns.",
+   "ref": "TGP-278522a9c3",
+   "review_rationale": "Same reading as Settlement patterns in the pilot: the heading names the scheme, the forms are the patterns."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A farming type combining crops and livestock; no narrower type applies.",
+   "ref": "TGP-28a4574a50"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A kind of agricultural activity; its temperate and tropical split is a classification inside it, so the concept is not itself a scheme.",
+   "ref": "TGP-54f1f14fbd",
+   "review_rationale": "Changed from classification."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "The activity of raising animals; its subsistence and commercial split is a classification inside it, so the concept is not itself a scheme.",
+   "ref": "TGP-77facd690a",
+   "review_rationale": "Changed from classification."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A herding practice with seasonal movement; no narrower type applies.",
+   "ref": "TGP-87513d24a7"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A herding practice in harsh areas; no narrower type applies.",
+   "ref": "TGP-89b53916c4"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "mechanism",
+   "rationale": "A stated causal route: investment and technology replace labour with machines, so some farm workers migrate to cities.",
+   "ref": "TGP-b768874445"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "The general idea of agriculture, defined as managing land to produce plants and animals; no narrower type applies.",
+   "ref": "TGP-bbe4266f6b"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A kind of agricultural activity relying on the physical environment; no narrower type applies.",
+   "ref": "TGP-dba7291eba"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A spatial pattern of land division, systematically surveyed into rectangular plots.",
+   "ref": "TGP-deebcfff71",
+   "review_rationale": "A pattern of land division in the landscape, typed like dispersed settlement in the pilot."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A spatial pattern of land division: small irregular scattered plots, a cultural landscape of Asia, Africa and South America.",
+   "ref": "TGP-f4617cac7f",
+   "review_rationale": "A pattern of land division in the landscape, typed like dispersed settlement in the pilot."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A spatial pattern of land division: long narrow plots giving each plot river or road frontage.",
+   "ref": "TGP-fd0e9dd1ef",
+   "review_rationale": "A pattern of land division in the landscape, typed like dispersed settlement in the pilot."
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "herding-subsistence",
+   "question": "Are primitive herding and semi-nomadic herding the textbook's forms of subsistence livestock raising? The passage lists them next to it and primitive herding fits its gloss, but semi-nomadic herders settle permanently, which does not fit 'no fixed area'. Confirm against the page before narrowing either link from livestock raising to subsistence livestock raising.",
+   "refs": [
+    "TGP-89b53916c4",
+    "TGP-87513d24a7",
+    "TGP-dba7291eba"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "mixed-farming-parent",
+   "question": "Mixed farming is placed under livestock raising in navigation only. Is it a type of livestock raising, a farming system within agriculture, or a third kind beside subsistence and commercial raising?",
+   "refs": [
+    "TGP-28a4574a50"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "primitive-herding-label",
+   "question": "'Primitive herding' is a dated term (the Thai label means nomadic herding, and a sibling economic passage says nomadic herding). Keep the textbook's label, or relabel to Nomadic herding with the textbook term as an alias?",
+   "refs": [
+    "TGP-89b53916c4"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "activity-node-type",
+   "question": "The vocabulary has no node type for an agricultural activity or practice. They are typed concept, which the definitions reserve for ideas that fit no narrower type. Add an activity or practice type, or keep concept?",
+   "refs": [
+    "TGP-bbe4266f6b",
+    "TGP-77facd690a",
+    "TGP-54f1f14fbd",
+    "TGP-dba7291eba",
+    "TGP-28a4574a50",
+    "TGP-89b53916c4",
+    "TGP-87513d24a7"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "independent-confirmation",
+   "question": "Every accepted_provisional decision in this run is Claude's self-review. It needs independent or owner confirmation before ingestion.",
+   "refs": [],
+   "status": "pending"
+  }
+ ]
+}

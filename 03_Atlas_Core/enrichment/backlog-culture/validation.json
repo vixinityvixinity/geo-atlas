@@ -1,0 +1,107 @@
+{
+ "errors": [],
+ "inputs_sha256": {
+  "candidates": "6a5d4cceda57fc3123f35332ed73f8b42d637dc2fe2f7c2c889b22eb4fe292f8",
+  "decisions": "599e6d49ee37e7c7f676ed745faf272419dda37abb4147e6705c037a97351850",
+  "scope_input": "91e0c983b3777729bf1a6fae7d46ed1f57dd5b47a85a525c125f0024dedf0188"
+ },
+ "metrics": {
+  "classification_depth": {
+   "after_including_blocked": {
+    "attached_directly_to_discipline": 10,
+    "histogram": {
+     "2": 10,
+     "3": 16,
+     "4": 9,
+     "5": 5
+    },
+    "max": 5,
+    "mean": 3.23
+   },
+   "after_pending": {
+    "attached_directly_to_discipline": 10,
+    "histogram": {
+     "2": 10,
+     "3": 16,
+     "4": 9,
+     "5": 5
+    },
+    "max": 5,
+    "mean": 3.23
+   },
+   "before": {
+    "attached_directly_to_discipline": 40,
+    "histogram": {
+     "2": 40
+    },
+    "max": 2,
+    "mean": 2.0
+   },
+   "note": "Navigation steps from the root discipline (Human geography = 0). Classes count as levels."
+  },
+  "relationship_counts": {
+   "approved_before": 18,
+   "candidate_types": {
+    "contrasts_with": 2,
+    "contributes_to": 1,
+    "exemplifies": 7,
+    "is_type_of": 4,
+    "occurs_in": 2
+   },
+   "candidates_by_status_and_tier": {
+    "accepted_provisional": {
+     "textbook": 16
+    }
+   }
+  },
+  "semantic_coverage": {
+   "after_including_blocked": {
+    "concepts": 37,
+    "of": 40,
+    "share": 0.925
+   },
+   "after_pending_semantic": {
+    "concepts": 33,
+    "of": 40,
+    "share": 0.825
+   },
+   "after_pending_semantic_and_classification": {
+    "concepts": 37,
+    "of": 40,
+    "share": 0.925
+   },
+   "before": {
+    "concepts": 24,
+    "of": 40,
+    "share": 0.6
+   },
+   "by_scope": {
+    "culture": {
+     "linked_after": 33,
+     "linked_before": 24,
+     "staged": 40
+    }
+   },
+   "note": "A staged concept counts as covered when it has at least one typed relationship. Navigation placement does not count."
+  },
+  "staged_after_overlay": {
+   "consolidated_away": 0,
+   "index_only": 2,
+   "scoped": 40
+  },
+  "type_audit": {
+   "audited": 40,
+   "decisions": {
+    "accept": 40,
+    "change": 0,
+    "hold": 0,
+    "reject": 0
+   },
+   "final_changes": 21,
+   "proposed_changes": 21
+  }
+ },
+ "schema": 3,
+ "stage": "post-editorial-ontology-enrichment",
+ "warnings": []
+}
