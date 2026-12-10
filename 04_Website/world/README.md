@@ -7,6 +7,7 @@ touched. Nothing here is merged to a deploy path until the owner approves it.
 ```
 python ../build_world.py   # -> dist/index.html (reads ../src/data Core copy, data/staged, ../src/geolab)
 node layout-check.cjs      # layout quality gates on real data and synthetic fixtures; exits 1 on regression
+node check-world.cjs       # interaction regression: mouse, real touch events (drag, flick, pinch, tap, cancel), reduced motion, determinism
 python -m unittest discover -s ../../08_Tools/atlas_world -p "test_*.py"
 ```
 
