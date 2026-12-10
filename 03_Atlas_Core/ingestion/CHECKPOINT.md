@@ -65,6 +65,15 @@ Population secondary review done (Claude fresh session, NOT independent ChatGPT)
 - Rule set: a Migration edge needs a page that states the migration context; CBD relocation is not demographic migration. An edge that changes total population needs a population-level mechanism, not a movement between places.
 - To finish population: on the PC re-read p16, HUM-02 p47, HUM-01 p84 against `controller-runs/ingestion-claims-population/transcripts.json` and update the three claim verdicts; then rerun plan. Model calls: none beyond this session's 3 page images. Tokens: roughly 0.3M (estimate).
 
+## Run log: fresh-session run 6 (2026-12-10, population PC re-read)
+
+PC re-read of the 3 quarantined population pages (Claude session via Remote Control, PyMuPDF 110 dpi, 3 page images, ~15 tool calls; secondary review, NOT independent). No page contradicts its claim.
+- HUM-03 p16 (pyramids, rural Peru / Lima): faithful; labels, brackets and migration arrows match; Lima 600,000 / 10% in 1940, about 35% today, no conflict.
+- HUM-02 p47 (population density): faithful; supports the gloss only as a fishing-location factor.
+- HUM-01 p84 (Jewish dispersal): partial; quote matches but starts and ends mid-sentence ("...centre of"); the full sentences between support the gloss. Recommend trimming the quote to whole sentences. Numbers (4,000 years; Israel about 40.5% of world's Jews) do not conflict.
+- Workspace files updated (not in repo): `controller-runs/ingestion-claims-population/` verifications-draft.json (reviewer field), transcripts.json (note), new reread-notes-2026-12-10.json.
+- Not done: `ingest_plan.py plan` was NOT rerun, so the repo population plan and secondary-review.json still show those 3 claims quarantined. The edge decisions (0/5) are unchanged by this re-read. `backlog_audit.py` on "other" was NOT run (needs the workspace editorial files, PC only). Model calls: none beyond the page reading. Tokens: roughly 0.2M (estimate).
+
 ## Budget rule for every run (owner, 2026-12-10)
 
 Target under about 3M tokens per run. A session cannot read its own token counter, so use proxies: one checkpoint step at most per run, read at most about 8 page images, and stop after about 40 tool calls, whichever comes first. Then update this file, comment on PR 37 and stop. Run 3 (political review plus delegated population pass) already reached about 2.1M, so keep runs smaller than that.
@@ -72,8 +81,8 @@ Target under about 3M tokens per run. A session cannot read its own token counte
 ## Next steps (fresh session)
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
-2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges). Open: PC re-read of p16, HUM-02 p47, HUM-01 p84; retarget the migration edge; Zionism owner.
-3. Then the same for the next smallest scope: other (1 relationship, 6 cases), economic, agriculture, culture, tourism.
+2. Population: reader pass, claims, plan, secondary review DONE (run 5, 3/6 nodes, 0/5 edges); PC re-read DONE (run 6). Open (one PC step): update secondary-review.json for pyramid, density (admit) and Jewish dispersal (admit after quote trim, or keep quarantined for Zionism owner), rerun plan with `--after-reservations <pilot> <political>`, commit; retarget the migration edge; Zionism owner.
+3. Then `backlog_audit.py` (PC) and the same for the next smallest scope: other (1 relationship, 6 cases), economic, agriculture, culture, tourism.
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 
 Commands: `08_Tools/extraction/ingest_plan.py` (`plan`, `preview --mode secondary`, `claims`, `packet`, `check-review --secondary`, `backlog`), `backlog_audit.py`, `enrich.py collect --scopes`, `strength.py`. Tests: `python -m unittest discover -s 08_Tools/extraction`.
