@@ -45,3 +45,4 @@ jobs:
           node 04_Website/world/check-world.cjs
           python -B -X utf8 04_Website/build_regions.py
           node 04_Website/regions/check-regions.cjs
+          node 04_Website/regions/check-touch.cjs
