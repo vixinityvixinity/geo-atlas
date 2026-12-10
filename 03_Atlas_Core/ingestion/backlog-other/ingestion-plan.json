@@ -1,0 +1,1094 @@
+{
+ "contract_checks": [
+  {
+   "check": "bilingual labels on new nodes",
+   "detail": "all new nodes have English and Thai labels",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+   "detail": [
+    "G000027",
+    "G000028",
+    "G000031",
+    "G000034",
+    "G000038",
+    "G000039",
+    "G000045",
+    "G000048",
+    "G000054",
+    "G000057",
+    "G000062",
+    "G000067"
+   ],
+   "pass": false,
+   "severity": "finding"
+  },
+  {
+   "check": "edge types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edges obey the declared domain and range of their type",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edge endpoints exist in the projection",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "node types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "every new node reaches one of the renderer's branches",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "no label collides with a Core concept",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  }
+ ],
+ "core_before": {
+  "aliases": 47,
+  "assets": 6,
+  "categories": 29,
+  "claims": 26,
+  "concepts": 72,
+  "navigation_edges": 57,
+  "relationships": 37
+ },
+ "edges": [
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-0edb7a4dba",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-3ffaa95deb",
+   "permanent_id_reserved": "R000090",
+   "relevance": "cross-passage",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "G000045",
+   "type": "studied_by"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-767132129a",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0009-xr04",
+   "permanent_id_reserved": "R000091",
+   "relevance": "explanatory",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-0edb7a4dba",
+   "type": "modulates"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "G000073",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0045-xr03",
+   "permanent_id_reserved": "R000092",
+   "relevance": "cross-passage",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-0edb7a4dba",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-91bebd3d10",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0046-xr02",
+   "permanent_id_reserved": "R000093",
+   "relevance": "explanatory",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-c15fe3fbda",
+   "type": "contributes_to"
+  }
+ ],
+ "excluded": [
+  {
+   "detail": "reuse_proposal",
+   "disposition": "not_staged",
+   "label": {
+    "en": "plain",
+    "th": "ที่ราบ"
+   },
+   "ref": "TGP-1bd3ece54f"
+  },
+  {
+   "detail": "Five links held until a defining source is reviewed.",
+   "disposition": "not_staged",
+   "label": {
+    "en": "clustered settlement",
+    "th": "การตั้งถิ่นฐานแบบรวมกลุ่ม"
+   },
+   "ref": "TGP-9694924b8e"
+  },
+  {
+   "detail": "reuse_proposal",
+   "disposition": "not_staged",
+   "label": {
+    "en": "river",
+    "th": "แม่น้ำ"
+   },
+   "ref": "TGP-bbc8718b85"
+  }
+ ],
+ "inventory_rows": [
+  {
+   "concept_id_reserved": "G000162",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0001-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c25073f7ee",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0001-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000156",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0001-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8191b11a49",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0001-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000165",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0002-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-e6e13d7ba2",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0002-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000161",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0002-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c0f28a2ba5",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0002-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000160",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0002-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a9b3931f65",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x001",
+   "provisional_ref": "TGP-767132129a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000153",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0edb7a4dba",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x003",
+   "provisional_ref": "TGP-767132129a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x004",
+   "provisional_ref": "TGP-36a097864a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x005",
+   "provisional_ref": "TGP-dbafbf305b",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x006",
+   "provisional_ref": "TGP-68b5c03042",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x007",
+   "provisional_ref": "TGP-68b5c03042",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x008",
+   "provisional_ref": "TGP-216bdb1465",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x001",
+   "provisional_ref": "TGP-634c692b85",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x002",
+   "provisional_ref": "TGP-bbe4266f6b",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000153",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0040-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0edb7a4dba",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x008",
+   "provisional_ref": "TGP-634c692b85",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x001",
+   "provisional_ref": "TGP-634c692b85",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x002",
+   "provisional_ref": "TGP-c15fe3fbda",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x003",
+   "provisional_ref": "TGP-c15fe3fbda",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000157",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0046-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-91bebd3d10",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0046-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0047-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0047-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000158",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0047-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-93b5003ab6",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0047-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0047-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0047-x006",
+   "provisional_ref": "TGP-2718be3efb",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0047-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000163",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0049-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d8ca561fda",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0049-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0050-x001",
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0050-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0050-x003",
+   "provisional_ref": "TGP-398e4b1569",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000159",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0050-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a23bf057a4",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0086-x001",
+   "provisional_ref": "G000044",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000164",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0086-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d98fed2ab4",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0086-x003",
+   "provisional_ref": "TGP-475c73c8fd",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0086-x004",
+   "provisional_ref": "TGP-475c73c8fd",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0086-x005",
+   "provisional_ref": "G000044",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0086-x006",
+   "provisional_ref": "G000044",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0063-x001",
+   "provisional_ref": "TGP-12406d5286",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000153",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0063-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0edb7a4dba",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-03-p0063-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000153",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0063-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0edb7a4dba",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-03-p0063-x005",
+   "provisional_ref": "TGP-98e6ff045d",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0076-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0076-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0076-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0076-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000155",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0076-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-592b01aa95",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000154",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0076-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-50415177ca",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0076-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0076-x008",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0076-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  }
+ ],
+ "modes": {
+  "independent": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 72,
+    "navigation_edges": 57,
+    "relationships": 37
+   },
+   "edges": [],
+   "nodes": []
+  },
+  "preview": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 87,
+    "navigation_edges": 70,
+    "relationships": 41
+   },
+   "edges": [
+    "ENR-3ffaa95deb",
+    "HUM-02-p0009-xr04",
+    "HUM-02-p0045-xr03",
+    "HUM-02-p0046-xr02"
+   ],
+   "nodes": [
+    "TGP-0edb7a4dba",
+    "TGP-50415177ca",
+    "TGP-592b01aa95",
+    "TGP-767132129a",
+    "TGP-8191b11a49",
+    "TGP-91bebd3d10",
+    "TGP-93b5003ab6",
+    "TGP-a23bf057a4",
+    "TGP-a9b3931f65",
+    "TGP-c0f28a2ba5",
+    "TGP-c15fe3fbda",
+    "TGP-c25073f7ee",
+    "TGP-d8ca561fda",
+    "TGP-d98fed2ab4",
+    "TGP-e6e13d7ba2"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0009-x002",
+     "locator": "merged OCR lines HUM-02-p0009 7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0040-x003",
+     "locator": "merged OCR lines HUM-02-p0040 13,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 40,
+     "printed_page": 112,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-03-p0063-x002",
+     "locator": "merged OCR lines HUM-03-p0063 2,3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 63,
+     "printed_page": 241,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0063-x004",
+     "locator": "merged OCR lines HUM-03-p0063 12,13,14,15,16,17,18,19",
+     "method": "editorial_inventory",
+     "pdf_page": 63,
+     "printed_page": 241,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-0edb7a4dba",
+   "kind": "staged",
+   "label": {
+    "en": "Land use",
+    "th": "การใช้ที่ดิน"
+   },
+   "nav_parent": "G000038",
+   "permanent_id_reserved": "G000153",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-physical",
+   "category": "cat-geomorph",
+   "cluster": "cluster-physical",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0076-x006",
+     "locator": "merged OCR lines HUM-03-p0076 31",
+     "method": "editorial_inventory",
+     "pdf_page": 76,
+     "printed_page": 254,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-50415177ca",
+   "kind": "staged",
+   "label": {
+    "en": "Sea stack",
+    "th": "โขดทะเล"
+   },
+   "nav_parent": "G000001",
+   "permanent_id_reserved": "G000154",
+   "type": "landform"
+  },
+  {
+   "branch": "cluster-physical",
+   "category": "cat-geomorph",
+   "cluster": "cluster-physical",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0076-x005",
+     "locator": "merged OCR lines HUM-03-p0076 30",
+     "method": "editorial_inventory",
+     "pdf_page": 76,
+     "printed_page": 254,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-592b01aa95",
+   "kind": "staged",
+   "label": {
+    "en": "Sea arch",
+    "th": "โค้งทะเล"
+   },
+   "nav_parent": "G000001",
+   "permanent_id_reserved": "G000155",
+   "type": "landform"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0009-x001",
+     "locator": "merged OCR lines HUM-02-p0009 3,4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0009-x003",
+     "locator": "merged OCR lines HUM-02-p0009 8,10,11,13",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "other_scope"
+   ],
+   "id": "TGP-767132129a",
+   "kind": "context",
+   "label": {
+    "en": "Innovation",
+    "th": "นวัตกรรม"
+   },
+   "nav_parent": null,
+   "permanent_id_reserved": "G000166",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0001-x003",
+     "locator": "merged OCR lines HUM-02-p0001 13,14,15",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 73,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-8191b11a49",
+   "kind": "staged",
+   "label": {
+    "en": "round village",
+    "th": "หมู่บ้านรูปวงกลม"
+   },
+   "nav_parent": "G000038",
+   "permanent_id_reserved": "G000156",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-physical",
+   "category": "cat-ocean",
+   "cluster": "cluster-physical",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0046-x006",
+     "locator": "merged OCR lines HUM-02-p0046 48,49,50,51",
+     "method": "editorial_inventory",
+     "pdf_page": 46,
+     "printed_page": 118,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-91bebd3d10",
+   "kind": "staged",
+   "label": {
+    "en": "continental shelf",
+    "th": "ไหล่ทวีป"
+   },
+   "nav_parent": "G000031",
+   "permanent_id_reserved": "G000157",
+   "type": "landform"
+  },
+  {
+   "branch": "cluster-physical",
+   "category": "cat-geomorph",
+   "cluster": "cluster-physical",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0047-x003",
+     "locator": "merged OCR lines HUM-02-p0047 8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 47,
+     "printed_page": 119,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-93b5003ab6",
+   "kind": "staged",
+   "label": {
+    "en": "coast",
+    "th": "ชายฝั่ง"
+   },
+   "nav_parent": "G000001",
+   "permanent_id_reserved": "G000158",
+   "type": "landform"
+  },
+  {
+   "branch": "cluster-physical",
+   "category": "cat-geo",
+   "cluster": "cluster-physical",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0050-x004",
+     "locator": "merged OCR lines HUM-02-p0050 14,15,16,17,18,25,26,28,29,31,32,79,80",
+     "method": "editorial_inventory",
+     "pdf_page": 50,
+     "printed_page": 122,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-a23bf057a4",
+   "kind": "staged",
+   "label": {
+    "en": "Coal",
+    "th": "ถ่านหิน"
+   },
+   "nav_parent": "G000034",
+   "permanent_id_reserved": "G000159",
+   "type": "material"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0002-x005",
+     "locator": "merged OCR lines HUM-02-p0002 12,13,14,15",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 74,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-a9b3931f65",
+   "kind": "staged",
+   "label": {
+    "en": "dispersed settlement",
+    "th": "การตั้งถิ่นฐานแบบกระจาย"
+   },
+   "nav_parent": "G000038",
+   "permanent_id_reserved": "G000160",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0002-x003",
+     "locator": "merged OCR lines HUM-02-p0002 7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 74,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c0f28a2ba5",
+   "kind": "staged",
+   "label": {
+    "en": "grid village",
+    "th": "หมู่บ้านผังตารางกริด"
+   },
+   "nav_parent": "G000038",
+   "permanent_id_reserved": "G000161",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-economic",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0046-x002",
+     "locator": "merged OCR lines HUM-02-p0046 8,9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 46,
+     "printed_page": 118,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0046-x003",
+     "locator": "merged OCR lines HUM-02-p0046 12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 46,
+     "printed_page": 118,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "other_scope"
+   ],
+   "id": "TGP-c15fe3fbda",
+   "kind": "context",
+   "label": {
+    "en": "Fishing",
+    "th": "การประมง"
+   },
+   "nav_parent": null,
+   "permanent_id_reserved": "G000167",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0001-x001",
+     "locator": "merged OCR lines HUM-02-p0001 2,5",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 73,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c25073f7ee",
+   "kind": "staged",
+   "label": {
+    "en": "irregular cluster village",
+    "th": "หมู่บ้านรวมกลุ่มไม่เป็นระเบียบ"
+   },
+   "nav_parent": "G000038",
+   "permanent_id_reserved": "G000162",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-integrated",
+   "category": "cat-integrated",
+   "cluster": "cluster-integrated",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0049-x001",
+     "locator": "merged OCR lines HUM-02-p0049 21,22,23,24,25,26,27",
+     "method": "editorial_inventory",
+     "pdf_page": 49,
+     "printed_page": 121,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d8ca561fda",
+   "kind": "staged",
+   "label": {
+    "en": "environment",
+    "th": "สิ่งแวดล้อม"
+   },
+   "nav_parent": "G000048",
+   "permanent_id_reserved": "G000163",
+   "type": "environment"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0086-x002",
+     "locator": "merged OCR lines HUM-02-p0086 9,10,12,13,14,15,17,18,19,20",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 158,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d98fed2ab4",
+   "kind": "staged",
+   "label": {
+    "en": "Environmental determinism",
+    "th": "แนวคิดสิ่งแวดล้อมเป็นตัวกำหนด"
+   },
+   "nav_parent": "G000038",
+   "permanent_id_reserved": "G000164",
+   "type": "theory"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0002-x001",
+     "locator": "merged OCR lines HUM-02-p0002 1,2,3",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 74,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-e6e13d7ba2",
+   "kind": "staged",
+   "label": {
+    "en": "walled village",
+    "th": "หมู่บ้านที่มีกำแพงล้อมรอบ"
+   },
+   "nav_parent": "G000038",
+   "permanent_id_reserved": "G000165",
+   "type": "entity"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses. "
+ },
+ "run": "backlog-other",
+ "schema": 1,
+ "stage": "ingestion-plan"
+}
