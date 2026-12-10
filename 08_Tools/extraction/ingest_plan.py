@@ -611,6 +611,10 @@ def claims(args):
         return core_subject(p, hops + 1)
 
     reviewer = next(iter({d["reviewer"] for d in decisions.values()}), None)
+    transcripts = {t["claim_id"]: t for t in load(args.transcripts)} if args.transcripts else {}
+    reader = args.transcript_reviewer
+    overlay = {i["id"]: dict(i, source_id=x["source_id"], pdf_page=x["pdf_page"], printed_page=x["printed_page"])
+               for x in (ctx.cand.get("editorial_overlay") or {}).get("scan_extractions", []) for i in x.get("items", [])}
     out_claims, verifications, manifest = [], [], []
     for row in sorted((r for r in plan_["inventory_rows"] if r["status"] == "new_concept"), key=lambda r: r["inventory_id"]):
         iid, ref = row["inventory_id"], row["provisional_ref"]
@@ -619,30 +623,41 @@ def claims(args):
         label = ctx.concepts[ref]["label"]
         entry = {"claim_id": "ENRC-" + iid, "inventory_id": iid, "provisional_ref": ref, "concept_reserved": row["concept_id_reserved"],
                  "subject": core_subject(ref), "editorial_decision": dec.get("decision"), "scan_sha256": (dec.get("scan") or {}).get("sha256")}
+        tr = transcripts.get(entry["claim_id"])
+        usable = bool(tr and tr.get("transcript") and tr.get("status") in ("transcribed", "partial") and tr.get("supports_gloss"))
         if it is None:  # bounded scan extraction (HUM-01 p.90): gloss only, no stored source text
-            flags.append("needs_transcript")
-            entry.update(flags=flags, quote_sha256=None, claim_sha256=None)
-            manifest.append(entry)
-            continue
+            if not usable:
+                flags.append("needs_transcript")
+                entry.update(flags=flags, quote_sha256=None, claim_sha256=None)
+                manifest.append(entry)
+                continue
+            o = overlay[iid]
+            it = {"source_id": o["source_id"], "pdf_page": o["pdf_page"], "printed_page": o["printed_page"], "locator": o.get("locator") or iid,
+                  "source_text": None, "gloss_en": o.get("gloss_en") or o.get("gloss"), "audit": []}
         if any(a.get("state") == "admitted_correction" for a in it.get("audit", [])) or dec.get("decision") == "approve_source_record":
             flags.append("needs_correction_verdict")  # Fact Audit calls for a correction: an ordinary approval is refused
-        if "Matches the scan" not in (dec.get("reason") or ""):  # "gloss and citation match" checks meaning, not the transcription
+        quote, checked_by, basis = it["source_text"], reviewer, "editorial scan check: " + (dec.get("reason") or "")[:120]
+        if usable:  # the reader pass transcribed the passage from the scan; the OCR text stays in provenance (its hash)
+            quote, checked_by, basis = tr["transcript"], reader, "scan transcript (" + tr["status"] + ")"
+            entry["ocr_quote_sha256"] = digest(it["source_text"].encode("utf-8")) if it["source_text"] else None
+            if tr["status"] == "partial":
+                flags.append("transcript_partial")
+        elif "Matches the scan" not in (dec.get("reason") or ""):  # "gloss and citation match" checks meaning, not the transcription
             flags.append("quote_needs_scan_transcript")
         if not entry["subject"]:
             flags.append("no_core_subject")
         pp = it.get("printed_page")
         claim = {"id": entry["claim_id"], "source_id": it["source_id"], "pdf_page": it["pdf_page"], "locator": it["locator"],
-                 "printed_page": int(pp) if isinstance(pp, str) and pp.isdigit() else pp, "quote": it["source_text"],
+                 "printed_page": int(pp) if isinstance(pp, str) and pp.isdigit() else pp, "quote": quote,
                  "statement": f"The textbook presents {label['en']} ({label.get('th') or 'no Thai label'}): {it.get('gloss_en') or ''}".strip(),
                  "subject": {"id": entry["subject"], "namespace": "core"} if entry["subject"] else None, "related": None}
         h = digest(encode(claim))
         out_claims.append(claim)
         if "quote_needs_scan_transcript" not in flags:
-            verifications.append({"source_id": it["source_id"], "pdf_page": it["pdf_page"], "revision": None, "reviewer": reviewer,
-                                  "status": "verified", "transcript": it["source_text"], "claim_id": claim["id"], "claim_sha256": h,
-                                  "basis": "editorial scan check: " + (dec.get("reason") or "")[:120],
+            verifications.append({"source_id": it["source_id"], "pdf_page": it["pdf_page"], "revision": None, "reviewer": checked_by,
+                                  "status": "verified", "transcript": quote, "claim_id": claim["id"], "claim_sha256": h, "basis": basis,
                                   "fill_on_workspace": "revision from the atlas_ingest review queue"})
-        entry.update(flags=flags, quote_sha256=digest(it["source_text"].encode("utf-8")), claim_sha256=h)
+        entry.update(flags=flags, quote_sha256=digest(quote.encode("utf-8")), claim_sha256=h, quote_checked_by=checked_by if "quote_needs_scan_transcript" not in flags else None)
         manifest.append(entry)
     if args.out:
         out = Path(args.out)
@@ -684,6 +699,8 @@ def main(argv=None):
     c.add_argument("--website-data", default=str(ROOT / "04_Website/src/data"))
     c.add_argument("--out", help="workspace-only directory for claims.json and verifications-draft.json")
     c.add_argument("--manifest", required=True, help="committable ids-and-hashes manifest")
+    c.add_argument("--transcripts", help="workspace-only scan transcripts from a reader pass (claim_id, status, transcript, supports_gloss)")
+    c.add_argument("--transcript-reviewer", default="Claude Sonnet reader pass 2026-12-10 (provisional self-review, not independent)")
     a = ap.parse_args(argv)
     return {"plan": plan, "preview": preview, "backlog": backlog, "claims": claims}[a.cmd](a)
 
