@@ -1,0 +1,1041 @@
+{
+ "contract_checks": [
+  {
+   "check": "bilingual labels on new nodes",
+   "detail": "all new nodes have English and Thai labels",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+   "detail": [
+    "G000027",
+    "G000028",
+    "G000038",
+    "G000039",
+    "G000045",
+    "G000048",
+    "G000054",
+    "G000057",
+    "G000062",
+    "G000067"
+   ],
+   "pass": false,
+   "severity": "finding"
+  },
+  {
+   "check": "edge types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edges obey the declared domain and range of their type",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edge endpoints exist in the projection",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "node types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "every new node reaches one of the renderer's branches",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "no label collides with a Core concept",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  }
+ ],
+ "core_before": {
+  "aliases": 47,
+  "assets": 6,
+  "categories": 29,
+  "claims": 26,
+  "concepts": 72,
+  "navigation_edges": 57,
+  "relationships": 37
+ },
+ "edges": [
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-54f1f14fbd",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-38fe965370",
+   "permanent_id_reserved": "R000107",
+   "relevance": "definitional",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-87513d24a7",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-476b3c0505",
+   "permanent_id_reserved": "R000108",
+   "relevance": "definitional",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-77facd690a",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-69040e2641",
+   "permanent_id_reserved": "R000109",
+   "relevance": "definitional",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-bbe4266f6b",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-89b53916c4",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-ea304edfeb",
+   "permanent_id_reserved": "R000110",
+   "relevance": "definitional",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-dba7291eba",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-f6b2987de8",
+   "permanent_id_reserved": "R000111",
+   "relevance": "definitional",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-77facd690a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-f4617cac7f",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0003-xr01",
+   "permanent_id_reserved": "R000112",
+   "relevance": "definitional",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-278522a9c3",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-fd0e9dd1ef",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0003-xr02",
+   "permanent_id_reserved": "R000113",
+   "relevance": "definitional",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-278522a9c3",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-deebcfff71",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0004-xr01",
+   "permanent_id_reserved": "R000114",
+   "relevance": "definitional",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-278522a9c3",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-54f1f14fbd",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0045-xr01",
+   "permanent_id_reserved": "R000115",
+   "relevance": "definitional",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-dba7291eba",
+   "type": "contrasts_with"
+  }
+ ],
+ "excluded": [
+  {
+   "detail": "Split by sense. All three passages are unqualified, so they are index-only; no new ID was allocated.",
+   "disposition": "not_staged",
+   "label": {
+    "en": "agricultural revolution",
+    "th": "การปฏิวัติการเกษตร"
+   },
+   "ref": "TGP-16c0603da9"
+  }
+ ],
+ "inventory_rows": [
+  {
+   "inventory_id": "HUM-02-p0003-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000189",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0003-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-278522a9c3",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000199",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0003-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f4617cac7f",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0003-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000200",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0003-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-fd0e9dd1ef",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0004-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000198",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0004-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-deebcfff71",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0004-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0004-x004",
+   "provisional_ref": "TGP-34122d6786",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x001",
+   "provisional_ref": "TGP-634c692b85",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000196",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0040-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-bbe4266f6b",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x003",
+   "provisional_ref": "TGP-0edb7a4dba",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x008",
+   "provisional_ref": "TGP-634c692b85",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0040-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x001",
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0041-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000192",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0041-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-77facd690a",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000192",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0041-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-77facd690a",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000194",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0041-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-89b53916c4",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000193",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0041-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-87513d24a7",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000197",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0041-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-dba7291eba",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000190",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0042-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-28a4574a50",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0042-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0042-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0042-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0042-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0043-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0043-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0043-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0043-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0043-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0043-x006",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0044-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0044-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0044-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0044-x004",
+   "provisional_ref": "G000073",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000191",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0044-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-54f1f14fbd",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x001",
+   "provisional_ref": "TGP-e440f6c30a",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x002",
+   "provisional_ref": "TGP-89cb60ac84",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x003",
+   "provisional_ref": "TGP-12da9fee93",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x004",
+   "provisional_ref": "TGP-83081dfa00",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000195",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0014-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b768874445",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x006",
+   "provisional_ref": "TGP-b2350e6af5",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x007",
+   "provisional_ref": "TGP-fba9551549",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x008",
+   "provisional_ref": "TGP-ed4b9240da",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0014-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  }
+ ],
+ "modes": {
+  "independent": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 72,
+    "navigation_edges": 57,
+    "relationships": 37
+   },
+   "edges": [],
+   "nodes": []
+  },
+  "preview": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 84,
+    "navigation_edges": 69,
+    "relationships": 46
+   },
+   "edges": [
+    "ENR-38fe965370",
+    "ENR-476b3c0505",
+    "ENR-69040e2641",
+    "ENR-ea304edfeb",
+    "ENR-f6b2987de8",
+    "HUM-02-p0003-xr01",
+    "HUM-02-p0003-xr02",
+    "HUM-02-p0004-xr01",
+    "HUM-02-p0045-xr01"
+   ],
+   "nodes": [
+    "TGP-278522a9c3",
+    "TGP-28a4574a50",
+    "TGP-54f1f14fbd",
+    "TGP-77facd690a",
+    "TGP-87513d24a7",
+    "TGP-89b53916c4",
+    "TGP-b768874445",
+    "TGP-bbe4266f6b",
+    "TGP-dba7291eba",
+    "TGP-deebcfff71",
+    "TGP-f4617cac7f",
+    "TGP-fd0e9dd1ef"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0003-x002",
+     "locator": "merged OCR lines HUM-02-p0003 15,16,18,20",
+     "method": "editorial_inventory",
+     "pdf_page": 3,
+     "printed_page": 75,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-278522a9c3",
+   "kind": "staged",
+   "label": {
+    "en": "agricultural land division patterns",
+    "th": "การแบ่งที่ดินเพาะปลูก"
+   },
+   "nav_parent": "G000045",
+   "permanent_id_reserved": "G000189",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0042-x001",
+     "locator": "merged OCR lines HUM-02-p0042 2,3,4,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 42,
+     "printed_page": 114,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-28a4574a50",
+   "kind": "staged",
+   "label": {
+    "en": "mixed farming",
+    "th": "การเลี้ยงสัตว์ในเขตเพาะปลูกแบบผสม"
+   },
+   "nav_parent": "TGP-77facd690a",
+   "permanent_id_reserved": "G000190",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0042-x003",
+     "locator": "merged OCR lines HUM-02-p0042 85,86,88,89,90,91,92,93",
+     "method": "editorial_inventory",
+     "pdf_page": 42,
+     "printed_page": 114,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0042-x004",
+     "locator": "merged OCR lines HUM-02-p0042 91,92,93",
+     "method": "editorial_inventory",
+     "pdf_page": 42,
+     "printed_page": 114,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0042-x005",
+     "locator": "merged OCR lines HUM-02-p0042 79,80,81,82,83",
+     "method": "editorial_inventory",
+     "pdf_page": 42,
+     "printed_page": 114,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0043-x001",
+     "locator": "merged OCR lines HUM-02-p0043 2,3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 43,
+     "printed_page": 115,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0043-x002",
+     "locator": "merged OCR lines HUM-02-p0043 7,8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 43,
+     "printed_page": 115,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0043-x003",
+     "locator": "merged OCR lines HUM-02-p0043 11,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 43,
+     "printed_page": 115,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0043-x005",
+     "locator": "merged OCR lines HUM-02-p0043 35,36,37,38,39,40",
+     "method": "editorial_inventory",
+     "pdf_page": 43,
+     "printed_page": 115,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0044-x001",
+     "locator": "merged OCR lines HUM-02-p0044 2,3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 44,
+     "printed_page": 116,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0044-x002",
+     "locator": "merged OCR lines HUM-02-p0044 5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,21,22,23,24",
+     "method": "editorial_inventory",
+     "pdf_page": 44,
+     "printed_page": 116,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0044-x003",
+     "locator": "merged OCR lines HUM-02-p0044 35,36,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,53,54,55",
+     "method": "editorial_inventory",
+     "pdf_page": 44,
+     "printed_page": 116,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0044-x005",
+     "locator": "merged OCR lines HUM-02-p0044 16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,35,36,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,53",
+     "method": "editorial_inventory",
+     "pdf_page": 44,
+     "printed_page": 116,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-54f1f14fbd",
+   "kind": "staged",
+   "label": {
+    "en": "commercial livestock raising",
+    "th": "การเลี้ยงสัตว์เพื่อการค้า"
+   },
+   "nav_parent": "TGP-77facd690a",
+   "permanent_id_reserved": "G000191",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0041-x003",
+     "locator": "merged OCR lines HUM-02-p0041 25,26,29,30,31,32",
+     "method": "editorial_inventory",
+     "pdf_page": 41,
+     "printed_page": 113,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0041-x004",
+     "locator": "merged OCR lines HUM-02-p0041 30,31,32,33,34,35,36,37",
+     "method": "editorial_inventory",
+     "pdf_page": 41,
+     "printed_page": 113,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-77facd690a",
+   "kind": "staged",
+   "label": {
+    "en": "livestock raising",
+    "th": "การเลี้ยงสัตว์"
+   },
+   "nav_parent": "TGP-bbe4266f6b",
+   "permanent_id_reserved": "G000192",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0041-x006",
+     "locator": "merged OCR lines HUM-02-p0041 41,42,43,44,45",
+     "method": "editorial_inventory",
+     "pdf_page": 41,
+     "printed_page": 113,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-87513d24a7",
+   "kind": "staged",
+   "label": {
+    "en": "semi-nomadic herding",
+    "th": "การเลี้ยงสัตว์แบบกึ่งเร่ร่อน"
+   },
+   "nav_parent": "TGP-77facd690a",
+   "permanent_id_reserved": "G000193",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0041-x005",
+     "locator": "merged OCR lines HUM-02-p0041 38,39,40",
+     "method": "editorial_inventory",
+     "pdf_page": 41,
+     "printed_page": 113,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-89b53916c4",
+   "kind": "staged",
+   "label": {
+    "en": "primitive herding",
+    "th": "การเลี้ยงสัตว์แบบเร่ร่อน"
+   },
+   "nav_parent": "TGP-77facd690a",
+   "permanent_id_reserved": "G000194",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0014-x005",
+     "locator": "merged OCR lines HUM-03-p0014 18,19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 14,
+     "printed_page": 192,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-b768874445",
+   "kind": "staged",
+   "label": {
+    "en": "Modernization of agriculture",
+    "th": "การทำให้การเกษตรเป็นสมัยใหม่"
+   },
+   "nav_parent": "TGP-bbe4266f6b",
+   "permanent_id_reserved": "G000195",
+   "type": "mechanism"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0040-x002",
+     "locator": "merged OCR lines HUM-02-p0040 10,11,12,13",
+     "method": "editorial_inventory",
+     "pdf_page": 40,
+     "printed_page": 112,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-bbe4266f6b",
+   "kind": "staged",
+   "label": {
+    "en": "agriculture",
+    "th": "การเกษตร"
+   },
+   "nav_parent": "G000045",
+   "permanent_id_reserved": "G000196",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0041-x007",
+     "locator": "merged OCR lines HUM-02-p0041 33,34,35,36,37",
+     "method": "editorial_inventory",
+     "pdf_page": 41,
+     "printed_page": 113,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-dba7291eba",
+   "kind": "staged",
+   "label": {
+    "en": "subsistence livestock raising",
+    "th": "การเลี้ยงสัตว์แบบยังชีพ"
+   },
+   "nav_parent": "TGP-77facd690a",
+   "permanent_id_reserved": "G000197",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0004-x002",
+     "locator": "merged OCR lines HUM-02-p0004 8,9,10",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 76,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-deebcfff71",
+   "kind": "staged",
+   "label": {
+    "en": "grid field pattern",
+    "th": "ที่นาเป็นตารางกริด"
+   },
+   "nav_parent": "TGP-278522a9c3",
+   "permanent_id_reserved": "G000198",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0003-x003",
+     "locator": "merged OCR lines HUM-02-p0003 18,20",
+     "method": "editorial_inventory",
+     "pdf_page": 3,
+     "printed_page": 75,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-f4617cac7f",
+   "kind": "staged",
+   "label": {
+    "en": "small irregular scattered plots",
+    "th": "ที่นาแปลงเล็กกระจายไม่เป็นระเบียบ"
+   },
+   "nav_parent": "TGP-278522a9c3",
+   "permanent_id_reserved": "G000199",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-agriculture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0003-x005",
+     "locator": "merged OCR lines HUM-02-p0003 41,42,43,45,48,49",
+     "method": "editorial_inventory",
+     "pdf_page": 3,
+     "printed_page": 75,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-fd0e9dd1ef",
+   "kind": "staged",
+   "label": {
+    "en": "long lot farm",
+    "th": "ที่นาแปลงยาวและแคบ"
+   },
+   "nav_parent": "TGP-278522a9c3",
+   "permanent_id_reserved": "G000200",
+   "type": "phenomenon"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses. "
+ },
+ "run": "backlog-agriculture",
+ "schema": 1,
+ "stage": "ingestion-plan"
+}
