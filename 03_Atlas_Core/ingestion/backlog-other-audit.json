@@ -1,0 +1,495 @@
+{
+ "counts": {
+  "clean": 0,
+  "flagged": 17,
+  "reader_items": 18,
+  "reader_pages": 12,
+  "records": 17,
+  "unresolved_questions": 4
+ },
+ "inputs": {
+  "scope_input_sha256": "448872c57814ccbb8e249e0dd4e49b8fe5a57b9ba6f438f88115117cc1aecb8d"
+ },
+ "min_agreement": 0.95,
+ "note": "A clean record passed only the deterministic checks; it is still Claude secondary review, never independent. Source text is not stored here.",
+ "reader_queue": {
+  "HUM-02-p0001": [
+   "HUM-02-p0001-x001",
+   "HUM-02-p0001-x003"
+  ],
+  "HUM-02-p0002": [
+   "HUM-02-p0002-x001",
+   "HUM-02-p0002-x003",
+   "HUM-02-p0002-x005"
+  ],
+  "HUM-02-p0009": [
+   "HUM-02-p0009-x002"
+  ],
+  "HUM-02-p0040": [
+   "HUM-02-p0040-x003"
+  ],
+  "HUM-02-p0045": [
+   "HUM-02-p0045-x001",
+   "HUM-02-p0045-x002"
+  ],
+  "HUM-02-p0046": [
+   "HUM-02-p0046-x006"
+  ],
+  "HUM-02-p0047": [
+   "HUM-02-p0047-x003"
+  ],
+  "HUM-02-p0049": [
+   "HUM-02-p0049-x001"
+  ],
+  "HUM-02-p0050": [
+   "HUM-02-p0050-x004"
+  ],
+  "HUM-02-p0086": [
+   "HUM-02-p0086-x002"
+  ],
+  "HUM-03-p0063": [
+   "HUM-03-p0063-x002",
+   "HUM-03-p0063-x004"
+  ],
+  "HUM-03-p0076": [
+   "HUM-03-p0076-x005",
+   "HUM-03-p0076-x006"
+  ]
+ },
+ "records": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0edb7a4dba",
+   "items": [
+    "HUM-02-p0009-x002",
+    "HUM-02-p0040-x003",
+    "HUM-03-p0063-x002",
+    "HUM-03-p0063-x004"
+   ],
+   "kind": "concept",
+   "label": "Land use"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-50415177ca",
+   "items": [
+    "HUM-03-p0076-x006"
+   ],
+   "kind": "concept",
+   "label": "Sea stack"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-592b01aa95",
+   "items": [
+    "HUM-03-p0076-x005"
+   ],
+   "kind": "concept",
+   "label": "Sea arch"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8191b11a49",
+   "items": [
+    "HUM-02-p0001-x003"
+   ],
+   "kind": "concept",
+   "label": "round village"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-91bebd3d10",
+   "items": [
+    "HUM-02-p0046-x006"
+   ],
+   "kind": "concept",
+   "label": "continental shelf"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-93b5003ab6",
+   "items": [
+    "HUM-02-p0047-x003"
+   ],
+   "kind": "concept",
+   "label": "coast"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a23bf057a4",
+   "items": [
+    "HUM-02-p0050-x004"
+   ],
+   "kind": "concept",
+   "label": "Coal"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a9b3931f65",
+   "items": [
+    "HUM-02-p0002-x005"
+   ],
+   "kind": "concept",
+   "label": "dispersed settlement"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-c0f28a2ba5",
+   "items": [
+    "HUM-02-p0002-x003"
+   ],
+   "kind": "concept",
+   "label": "grid village"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,suspect_characters,tesseract_omitted",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c25073f7ee",
+   "items": [
+    "HUM-02-p0001-x001"
+   ],
+   "kind": "concept",
+   "label": "irregular cluster village"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d8ca561fda",
+   "items": [
+    "HUM-02-p0049-x001"
+   ],
+   "kind": "concept",
+   "label": "environment"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d98fed2ab4",
+   "items": [
+    "HUM-02-p0086-x002"
+   ],
+   "kind": "concept",
+   "label": "Environmental determinism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-e6e13d7ba2",
+   "items": [
+    "HUM-02-p0002-x001"
+   ],
+   "kind": "concept",
+   "label": "walled village"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-3ffaa95deb",
+   "items": [
+    "HUM-02-p0040-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr04",
+   "items": [
+    "HUM-02-p0009-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0045-xr03",
+   "items": [
+    "HUM-02-p0045-x001",
+    "HUM-02-p0045-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0046-xr02",
+   "items": [
+    "HUM-02-p0046-x006"
+   ],
+   "kind": "relationship"
+  }
+ ],
+ "review_queue": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0edb7a4dba"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-50415177ca"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-592b01aa95"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8191b11a49"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-91bebd3d10"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-93b5003ab6"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a23bf057a4"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a9b3931f65"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-c0f28a2ba5"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,suspect_characters,tesseract_omitted",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c25073f7ee"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d8ca561fda"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d98fed2ab4"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-e6e13d7ba2"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-3ffaa95deb"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0009-xr04"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0045-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0046-xr02"
+  }
+ ],
+ "run": "backlog-other",
+ "schema": 1,
+ "tool": "backlog_audit.py",
+ "unresolved_questions": [
+  "village-forms-pilot",
+  "coastal-landforms",
+  "environment-evidence",
+  "environmental-determinism-link"
+ ]
+}
