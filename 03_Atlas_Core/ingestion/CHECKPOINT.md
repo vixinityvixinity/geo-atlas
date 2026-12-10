@@ -57,6 +57,10 @@ Done on the PC (Claude fresh session). The PC has no git or pdftoppm: the branch
 - Tests: 105 run, OK (7 skipped).
 - Model calls: none besides this session's own reading of 6 page images. Tokens: roughly 0.2M (estimate; no counter).
 
+## Budget rule for every run (owner, 2026-12-10)
+
+Target under about 3M tokens per run. A session cannot read its own token counter, so use proxies: one checkpoint step at most per run, read at most about 8 page images, and stop after about 40 tool calls, whichever comes first. Then update this file, comment on PR 37 and stop. Run 3 (political review plus delegated population pass) already reached about 2.1M, so keep runs smaller than that.
+
 ## Next steps (fresh session)
 
 1. Political: DONE (run 3). Open: Zionism type/owner and the international-organizations quote (re-read p.135 context).
