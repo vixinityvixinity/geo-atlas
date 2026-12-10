@@ -1,0 +1,97 @@
+{
+ "runs": [
+  {
+   "label": "Core concepts (production)",
+   "nodes": 72,
+   "edges": 37,
+   "layoutMs": 43.8,
+   "worldRadius": 580,
+   "nearestMin": 33.6,
+   "nearestP05": 33.7,
+   "nearestMedian": 50.2,
+   "pairsUnder12": 0,
+   "pairsUnder20": 0,
+   "density": 0.068,
+   "branchCoherence": 0.922,
+   "orphans": 0,
+   "meanTreeEdge": 88.2
+  },
+  {
+   "label": "Core + staged proposed (real)",
+   "nodes": 262,
+   "edges": 329,
+   "layoutMs": 121,
+   "worldRadius": 719,
+   "nearestMin": 33.3,
+   "nearestP05": 33.8,
+   "nearestMedian": 34,
+   "pairsUnder12": 0,
+   "pairsUnder20": 0,
+   "density": 0.162,
+   "branchCoherence": 0.979,
+   "orphans": 0,
+   "meanTreeEdge": 91.7
+  },
+  {
+   "label": "Extracted records (real reference fixture)",
+   "nodes": 666,
+   "edges": 37,
+   "layoutMs": 846.3,
+   "worldRadius": 868,
+   "nearestMin": 33.6,
+   "nearestP05": 33.9,
+   "nearestMedian": 35.3,
+   "pairsUnder12": 0,
+   "pairsUnder20": 0,
+   "density": 0.282,
+   "branchCoherence": 0.991,
+   "orphans": 0,
+   "meanTreeEdge": 202.8
+  },
+  {
+   "label": "1,900 synthetic",
+   "nodes": 1900,
+   "edges": 1133,
+   "layoutMs": 1406.5,
+   "worldRadius": 1874,
+   "nearestMin": 30.4,
+   "nearestP05": 32.8,
+   "nearestMedian": 34,
+   "pairsUnder12": 0,
+   "pairsUnder20": 0,
+   "density": 0.172,
+   "branchCoherence": 0.998,
+   "orphans": 0,
+   "meanTreeEdge": 169.4
+  },
+  {
+   "label": "5,000 synthetic",
+   "nodes": 5000,
+   "edges": 3896,
+   "layoutMs": 3049.4,
+   "worldRadius": 2694,
+   "nearestMin": 29.5,
+   "nearestP05": 33.3,
+   "nearestMedian": 34,
+   "pairsUnder12": 0,
+   "pairsUnder20": 0,
+   "density": 0.219,
+   "branchCoherence": 0.998,
+   "orphans": 0,
+   "meanTreeEdge": 154.9
+  }
+ ],
+ "stability": {
+  "coreNodes": 72,
+  "cataloguedMedianShift": 18.3,
+  "cataloguedMaxShift": 106.4,
+  "uncataloguedMedianShift": 42.6,
+  "uncataloguedMaxShift": 327.8
+ },
+ "deterministic": true,
+ "strengthResponse": {
+  "weakMean": 242.76763764234505,
+  "strongMean": 214.35399810488948,
+  "pullRatio": 0.88
+ }
+}

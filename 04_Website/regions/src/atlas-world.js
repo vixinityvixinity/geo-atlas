@@ -1,0 +1,577 @@
+/* Atlas world renderer (regions): one continuous Canvas 2D space. Recovered from the published preview.
+ *
+ * Positions and territories are computed once per dataset, in world units. Pan, zoom,
+ * resize and selection only move the camera. Every concept is drawn at every zoom; zoom
+ * decides which names are written. Names wrap, they are never cut short, and the rectangles
+ * that are painted are the rectangles that are hit tested. */
+(function (root) {
+  'use strict';
+  const TAU = Math.PI * 2;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const PAPER = { light: '#f5f4ee', dark: '#111b1b' }, INK = { light: '#202d24', dark: '#e4ece4' };
+  const SERIF = 'Georgia, "Iowan Old Style", "Noto Serif Thai", "Thonburi", serif';
+  const SANS = '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Noto Sans Thai", "Thonburi", sans-serif';
+  const rgb = h => [1, 3, 5].map(k => parseInt(h.slice(k, k + 2), 16));
+  const hex = c => '#' + c.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
+  const blend = (a, b, t) => { const p = rgb(a), q = rgb(b); return hex(p.map((v, k) => v + (q[k] - v) * t)); };
+
+  function create(canvas) {
+    const ctx = canvas.getContext('2d');
+    const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+    const S = {
+      model: null, N: 0, hx: null, hy: null, ox: null, oy: null, ovx: null, ovy: null,
+      W: 1, H: 1, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
+      dark: false, lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
+      moving: new Set(), tug: new Map(), pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
+      fitZ: 1, bounds: null, grid: new Map(), adj: null, sx: null, sy: null, buckets: [], rad: null,
+      regions: [], regionOf: new Map(), labels: new Map(), labelAt: 0, labelKey: '', labelRects: [], reserved: [], reservedAt: -1e9, place: '',
+      visible: [], frameMs: [], drawMs: [], frames: 0, listeners: {}, colors: [], inertia: null,
+    };
+    const CELL = 36;
+    const on = (n, f) => { S.listeners[n] = f; };
+    const emit = (n, a, b) => { if (S.listeners[n]) S.listeners[n](a, b); };
+    const reduced = () => reducedQuery.matches;
+
+    // ---------- model ----------
+    function setModel(model, hx, hy, colors, regions) {
+      S.model = model; S.N = model.nodes.length; S.hx = hx; S.hy = hy; S.colors = colors;
+      S.ox = new Float32Array(S.N); S.oy = new Float32Array(S.N); S.ovx = new Float32Array(S.N); S.ovy = new Float32Array(S.N);
+      S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
+      S.moving.clear(); S.tug.clear(); S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
+      S.adj = Array.from({ length: S.N }, () => []);
+      model.nodes.forEach((n, i) => { if (n.parent >= 0) { S.adj[i].push({ to: n.parent, kind: 'tree' }); S.adj[n.parent].push({ to: i, kind: 'tree' }); } });
+      model.edges.forEach((e, k) => { S.adj[e.a].push({ to: e.b, kind: 'rel', k }); S.adj[e.b].push({ to: e.a, kind: 'rel', k }); });
+      S.regions = (regions || []).map(r => Object.assign({}, r, { fine: trail(r.outer), soft: trail(r.inner), rough: trail(r.coarse), size: Math.sqrt(Math.max(1, areaOf(r.outer))) })).sort((a, b) => a.depth - b.depth);
+      S.regionOf = new Map(S.regions.map(r => [r.v, r]));
+      let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+      const grow = (x, y) => { a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); };
+      for (let i = 0; i < S.N; i++) grow(hx[i], hy[i]);
+      for (const r of S.regions) if (r.depth === 0) for (const l of r.outer) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
+      S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 };
+      paint(); regrid(); fit({ instant: true }); invalidate();
+    }
+    function trail(loops) {
+      const p = new Path2D();
+      for (const l of loops) {
+        const n = l.length / 2; if (n < 3) continue;
+        const mx = k => (l[2 * (k % n)] + l[2 * ((k + 1) % n)]) / 2, my = k => (l[2 * (k % n) + 1] + l[2 * ((k + 1) % n) + 1]) / 2;
+        p.moveTo(mx(0), my(0)); for (let k = 1; k <= n; k++) p.quadraticCurveTo(l[2 * (k % n)], l[2 * (k % n) + 1], mx(k), my(k)); p.closePath();
+      }
+      return p;
+    }
+    function areaOf(loops) { let t = 0; for (const l of loops) { let s = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) s += l[j] * l[i + 1] - l[i] * l[j + 1]; t = Math.max(t, Math.abs(s / 2)); } return t; }
+    function inLoops(loops, x, y) { let c = false; for (const l of loops) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) if ((l[i + 1] > y) !== (l[j + 1] > y) && x < (l[j] - l[i]) * (y - l[i + 1]) / (l[j + 1] - l[i + 1]) + l[i]) c = !c; return c; }
+    // Static paint: interdisciplinary concepts lean toward the branches they have assessed links with.
+    function paint() {
+      if (!S.model) return;
+      const map = new Map(); S.tint = [];
+      for (let i = 0; i < S.N; i++) {
+        const n = S.model.nodes[i]; let col = S.colors[n.branch] || '#888888';
+        if (n.status === 'synthetic') col = blend(col, S.dark ? '#7f9199' : '#8b979c', 0.55);
+        else if (n.mix) for (const [b, w] of n.mix) col = blend(col, S.colors[b], 0.34 * w);
+        S.tint[i] = col;
+        const key = col + '|' + (n.status === 'proposed' ? 1 : 0); let m = map.get(key);
+        if (!m) map.set(key, m = { col, hollow: n.status === 'proposed', ids: [] }); m.ids.push(i);
+      }
+      S.buckets = [...map.values()];
+      S.ink = S.colors.map(c => blend(c, S.dark ? INK.dark : INK.light, S.dark ? 0.35 : 0.58));
+    }
+    const px = i => S.hx[i] + S.ox[i], py = i => S.hy[i] + S.oy[i];
+    function regrid() {
+      S.grid.clear();
+      for (let i = 0; i < S.N; i++) {
+        const k = Math.floor(S.hx[i] / CELL) + ',' + Math.floor(S.hy[i] / CELL);
+        let c = S.grid.get(k); if (!c) S.grid.set(k, c = []); c.push(i);
+      }
+    }
+    // Screen radius. Anchors 5, other concepts 2.5 plus importance, eased down when the view is far out
+    // and never wider than the space the layout leaves around a concept.
+    function radius(n, z) {
+      const r = (n.depth === 0 ? 5.4 : 2.2 + n.imp * (3 + Math.min(2, z))) * clamp(0.46 + 0.56 * z, 0.5, 1.25);
+      return Math.max(0.7, Math.min(r, n.depth === 0 ? 8 : Math.max(0.8, 34 * z * 0.36)));
+    }
+
+    // ---------- camera ----------
+    const midY = () => (S.top + S.H - S.inset) / 2;
+    const toScreenX = x => (x - S.cam.x) * S.cam.z + S.W / 2;
+    const toScreenY = y => (y - S.cam.y) * S.cam.z + midY();
+    const toWorld = (x, y) => ({ x: (x - S.W / 2) / S.cam.z + S.cam.x, y: (y - midY()) / S.cam.z + S.cam.y });
+    function boundsOf(list) {
+      let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
+      for (const i of list) { a = Math.min(a, S.hx[i]); c = Math.max(c, S.hx[i]); b = Math.min(b, S.hy[i]); d = Math.max(d, S.hy[i]); }
+      return { minX: a - 50, maxX: c + 50, minY: b - 50, maxY: d + 50 };
+    }
+    function viewFor(b, pad = 8) {
+      const bw = Math.max(40, b.maxX - b.minX), bh = Math.max(40, b.maxY - b.minY);
+      const z = Math.min((S.W - pad * 2) / bw, (S.H - S.top - S.inset - pad * 2) / bh);
+      return { x: (b.minX + b.maxX) / 2, y: (b.minY + b.maxY) / 2, z };
+    }
+    const zMin = () => S.fitZ * 0.7, zMax = () => 3.4;
+    function fit(opts = {}) {
+      if (!S.bounds) return;
+      const v = viewFor(S.bounds);
+      S.fitZ = clamp(v.z, 0.02, 2);
+      flyTo({ x: v.x, y: v.y, z: S.fitZ }, opts);
+    }
+    function fitNodes(list, opts = {}) {
+      if (!list.length) return fit(opts);
+      const v = viewFor(boundsOf(list));
+      flyTo({ x: v.x, y: v.y, z: clamp(v.z, zMin(), 2.2) }, opts);
+    }
+    // Critically damped spring on x, y and log z. Starts from the live camera value and velocity.
+    function flyTo(t, { instant = false } = {}) {
+      S.inertia = null;
+      if (instant || reduced()) { S.cam.x = t.x; S.cam.y = t.y; S.cam.z = t.z; S.anim = null; invalidate(); emit('camera'); return; }
+      S.anim = { x: t.x, y: t.y, lz: Math.log(t.z) };
+      invalidate();
+    }
+    function stepSpring(v, vel, target, dt, omega) {
+      const e = v - target, b = vel + omega * e, d = Math.exp(-omega * dt);
+      return [target + (e + b * dt) * d, (vel - omega * b * dt) * d];
+    }
+    function zoomAt(f, sx = S.W / 2, sy = midY(), soft = true) {
+      const before = toWorld(sx, sy);
+      let z = S.cam.z * f;
+      if (soft) { // rubber band beyond the limits
+        const lo = zMin(), hi = zMax();
+        if (z < lo) z = lo * Math.pow(z / lo, 0.4); if (z > hi) z = hi * Math.pow(z / hi, 0.4);
+      }
+      S.cam.z = clamp(z, 0.012, 8);
+      const after = toWorld(sx, sy); S.cam.x += before.x - after.x; S.cam.y += before.y - after.y;
+      S.anim = null; invalidate(); emit('camera');
+    }
+    function settleLimits() {
+      const lo = zMin(), hi = zMax(), z = clamp(S.cam.z, lo, hi);
+      const b = S.bounds, vw = S.W / z, vh = (S.H - S.top - S.inset) / z;
+      const x = clamp(S.cam.x, b.minX + vw * 0.15, b.maxX - vw * 0.15), y = clamp(S.cam.y, b.minY + vh * 0.15, b.maxY - vh * 0.15);
+      const cx = (b.minX + b.maxX) / 2, cy = (b.minY + b.maxY) / 2;
+      const nx = (b.maxX - b.minX) < vw * 0.7 ? cx : x, ny = (b.maxY - b.minY) < vh * 0.7 ? cy : y;
+      if (Math.abs(nx - S.cam.x) > 0.5 || Math.abs(ny - S.cam.y) > 0.5 || Math.abs(z - S.cam.z) > 1e-3) flyTo({ x: nx, y: ny, z });
+    }
+
+    // ---------- sizing ----------
+    function resize() {
+      const r = canvas.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height), DPR = Math.min(window.devicePixelRatio || 1, 2);
+      if (W === S.W && H === S.H && DPR === S.DPR && canvas.width === Math.round(W * DPR)) return;
+      const atFit = S.W === 1 || Math.abs(S.cam.z / S.fitZ - 1) < 0.02;
+      S.W = W; S.H = H; S.DPR = DPR; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); S.reservedAt = -1e9;
+      if (S.model) { if (atFit) fit({ instant: true }); else S.fitZ = clamp(viewFor(S.bounds).z, 0.02, 2); }
+      invalidate();
+    }
+    function setInset(v) {
+      if (v === S.inset) return;
+      const before = toWorld(S.W / 2, midY());
+      S.inset = v; S.reservedAt = -1e9;
+      // Keep the world point that was at the centre under the new centre.
+      if (!S.anim) { const after = toWorld(S.W / 2, midY()); S.cam.y += before.y - after.y; }
+      invalidate();
+    }
+
+    // ---------- selection ----------
+    function select(i, { fly = false, zoom = 0, silent = false } = {}) {
+      S.sel = i; S.nbr = new Set(); S.nbrEdges = []; S.labelKey = '';
+      if (i >= 0) {
+        S.nbr.add(i);
+        for (const a of S.adj[i]) { S.nbr.add(a.to); S.nbrEdges.push({ a: i, b: a.to, kind: a.kind, k: a.k }); }
+        if (fly) flyTo({ x: px(i), y: py(i), z: Math.min(Math.max(S.cam.z, zoom || 1.35), zMax()) });
+      }
+      invalidate(); if (!silent) emit('select', i);
+    }
+
+    // ---------- hit testing ----------
+    function candidatesNear(sx, sy, reach) {
+      const w = toWorld(sx, sy), rw = reach / S.cam.z, out = [], seen = new Set();
+      const test = i => { if (seen.has(i)) return; seen.add(i); const d = Math.hypot(toScreenX(px(i)) - sx, toScreenY(py(i)) - sy); if (d <= reach) out.push({ i, d }); };
+      const x0 = Math.floor((w.x - rw) / CELL), x1 = Math.floor((w.x + rw) / CELL), y0 = Math.floor((w.y - rw) / CELL), y1 = Math.floor((w.y + rw) / CELL);
+      for (let gx = x0; gx <= x1; gx++) for (let gy = y0; gy <= y1; gy++) { const c = S.grid.get(gx + ',' + gy); if (c) for (const i of c) test(i); }
+      for (const i of S.moving) test(i);
+      return out.sort((a, b) => a.d - b.d);
+    }
+    // A dot under the pointer, then a painted name, then the nearest dot in reach.
+    function hitTest(sx, sy, reach) {
+      const near = candidatesNear(sx, sy, reach);
+      if (near.length && near[0].d <= Math.max(7, S.rad[near[0].i] + 3)) return { i: near[0].i, dot: near[0].d, many: near.length, label: false };
+      for (const l of S.labels.values()) { if (l.alpha < 0.4 || !l.on) continue; const r = rectOf(l); if (sx > r.x0 - 3 && sx < r.x1 + 3 && sy > r.y0 - 4 && sy < r.y1 + 4) return { i: l.i, dot: Infinity, many: 1, label: true }; }
+      return near.length ? { i: near[0].i, dot: near[0].d, many: near.length, label: false } : { i: -1, dot: Infinity, many: 0, label: false };
+    }
+
+    // ---------- frame ----------
+    function invalidate() { if (!S.raf) S.raf = requestAnimationFrame(frame); }
+    function physics(dt) {
+      const sdt = dt / 1000;
+      if (S.anim) {
+        [S.cam.x, S.vel.x] = stepSpring(S.cam.x, S.vel.x, S.anim.x, sdt, 12);
+        [S.cam.y, S.vel.y] = stepSpring(S.cam.y, S.vel.y, S.anim.y, sdt, 12);
+        let lz = Math.log(S.cam.z); [lz, S.vel.z] = stepSpring(lz, S.vel.z, S.anim.lz, sdt, 12); S.cam.z = Math.exp(lz);
+        if (Math.hypot(S.cam.x - S.anim.x, S.cam.y - S.anim.y) * S.cam.z < 0.3 && Math.abs(lz - S.anim.lz) < 0.001 && Math.abs(S.vel.x) * S.cam.z < 1) {
+          S.cam.x = S.anim.x; S.cam.y = S.anim.y; S.cam.z = Math.exp(S.anim.lz); S.anim = null; S.vel.x = S.vel.y = S.vel.z = 0;
+        }
+        emit('camera');
+      } else if (S.inertia) {
+        const f = Math.pow(0.9975, dt); S.inertia.x *= f; S.inertia.y *= f;
+        S.cam.x -= S.inertia.x * dt / 1000 / S.cam.z; S.cam.y -= S.inertia.y * dt / 1000 / S.cam.z;
+        if (Math.hypot(S.inertia.x, S.inertia.y) < 12) { S.inertia = null; settleLimits(); }
+        emit('camera');
+      }
+      // Elastic drag: the held concept follows the finger, its neighbours lean after it, all return to
+      // their world positions. Nothing else in the map moves.
+      const held = S.drag && S.drag.moved ? S.drag.n : -1;
+      for (const i of S.moving) {
+        if (i === held) continue;
+        if (reduced()) { S.ox[i] = S.oy[i] = S.ovx[i] = S.ovy[i] = 0; S.moving.delete(i); continue; }
+        const w = held >= 0 ? S.tug.get(i) || 0 : 0, tx = w ? S.ox[held] * w : 0, ty = w ? S.oy[held] * w : 0, k = 170, c = 17;
+        S.ovx[i] += (k * (tx - S.ox[i]) - c * S.ovx[i]) * sdt; S.ovy[i] += (k * (ty - S.oy[i]) - c * S.ovy[i]) * sdt;
+        S.ox[i] += S.ovx[i] * sdt; S.oy[i] += S.ovy[i] * sdt;
+        if (!w && Math.hypot(S.ox[i], S.oy[i]) < 0.15 && Math.hypot(S.ovx[i], S.ovy[i]) < 1.2) { S.ox[i] = S.oy[i] = S.ovx[i] = S.ovy[i] = 0; S.moving.delete(i); }
+      }
+    }
+    function frame(t) {
+      S.raf = 0;
+      const t0 = performance.now(), dt = S.last ? Math.min(40, t - S.last) : 16.7;
+      if (S.last && !S.bench) { S.frameMs.push(t - S.last); if (S.frameMs.length > 240) S.frameMs.shift(); }
+      S.last = t;
+      physics(dt);
+      const fading = draw(dt, t0);
+      S.frames++;
+      S.drawMs.push(performance.now() - t0); if (S.drawMs.length > 1200) S.drawMs.shift();
+      if (S.anim || S.inertia || S.moving.size || fading) invalidate(); else S.last = 0;
+    }
+
+    // ---------- text ----------
+    const segTh = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+    const textCache = new Map();
+    const nameOf = i => { const l = S.model.nodes[i].label || {}; return ((S.lang === 'th' && l.th) || l.en || l.th || S.model.nodes[i].id).trim(); };
+    // Wraps a full name to lines no wider than max. Thai breaks at word boundaries found by the
+    // browser's segmenter; nothing is ever shortened.
+    function wrapText(text, font, max) {
+      const key = font + '|' + max + '|' + text, hit = textCache.get(key); if (hit) return hit;
+      ctx.font = font;
+      const width = s => ctx.measureText(s).width, out = [];
+      const parts = [];
+      for (const word of text.split(/(?<=[\s/])|(?<=-)/)) {
+        if (/[฀-๿]/.test(word) && segTh && width(word) > max) for (const s of segTh.segment(word)) parts.push(s.segment); else parts.push(word);
+      }
+      let line = '';
+      for (const p of parts) { if (line && width((line + p).trimEnd()) > max) { out.push(line.trim()); line = p.trimStart(); } else line += p; }
+      if (line.trim()) out.push(line.trim());
+      const r = { lines: out, w: Math.max(...out.map(width)) };
+      if (textCache.size > 8000) textCache.clear(); textCache.set(key, r); return r;
+    }
+
+    // ---------- labels ----------
+    // A label is a block of lines fixed to its concept by a screen offset. Placement runs when the
+    // view has changed (at most every 90 ms while it moves); between runs labels ride their concepts.
+    const rectOf = l => { const x = toScreenX(px(l.i)) + l.dx, y = toScreenY(py(l.i)) + l.dy; return { x0: x, y0: y, x1: x + l.w, y1: y + l.h, i: l.i, kind: l.kind }; };
+    function reservedRects(now) {
+      if (now - S.reservedAt < 600) return S.reserved;
+      S.reservedAt = now; S.reserved = []; const c = canvas.getBoundingClientRect();
+      for (const q of ['.map-tools', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
+      return S.reserved;
+    }
+    function placeLabels(now) {
+      const { W, H, sx, sy, rad } = S, z = S.cam.z, nodes = S.model.nodes, phone = W < 600, bottom = H - S.inset, dim = S.sel >= 0;
+      const cell = 64, taken = new Map(), dots = new Map(), DC = 32;
+      const key = (a, b) => a * 4099 + b;
+      const eachCell = (g, x0, y0, x1, y1, f) => { for (let a = Math.floor(x0 / g); a <= Math.floor(x1 / g); a++) for (let b = Math.floor(y0 / g); b <= Math.floor(y1 / g); b++) if (f(key(a, b))) return true; return false; };
+      const occupy = (x0, y0, x1, y1) => { const r = { x0, y0, x1, y1 }; eachCell(cell, x0, y0, x1, y1, k => { let l = taken.get(k); if (!l) taken.set(k, l = []); l.push(r); }); };
+      const blocked = (x0, y0, x1, y1, gap) => eachCell(cell, x0 - gap, y0 - gap, x1 + gap, y1 + gap, k => { const l = taken.get(k); if (l) for (const r of l) if (x0 < r.x1 + gap && x1 > r.x0 - gap && y0 < r.y1 + 1 && y1 > r.y0 - 1) return true; return false; });
+      for (const i of S.visible) { const k = key(Math.floor(sx[i] / DC), Math.floor(sy[i] / DC)); let l = dots.get(k); if (!l) dots.set(k, l = []); l.push(i); }
+      const covered = (x0, y0, x1, y1, self, cap) => { let c = 0; eachCell(DC, x0 - 8, y0 - 8, x1 + 8, y1 + 8, k => { const l = dots.get(k); if (l) for (const j of l) { if (j === self) continue; const r = rad[j] + 1; if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) return true; } return false; }); return c; };
+      for (const r of reservedRects(now)) occupy(r.x0, r.y0, r.x1, r.y1);
+
+      const next = new Map();
+      // kind 0 branch name, 1 subject name, 2 concept name
+      const tryPlace = (i, kind, must) => {
+        if (next.has(i)) return true;
+        const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
+        const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14);
+        const font = kind < 2 ? (kind === 0 ? '600 ' : '400 ') + size + 'px ' + SERIF : (i === S.sel || n.imp > 0.34 ? '600 ' : '500 ') + size + 'px ' + SANS;
+        const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
+        let best = null, options = 0;
+        const region = kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
+        const seen = new Set(), here = onScreen(i);
+        for (const max of widths) {
+          const t = wrapText(name, font, max), sig = t.lines.length + '|' + t.w; if (seen.has(sig)) continue; seen.add(sig);
+          const w = t.w + 2, h = t.lines.length * lh;
+          const spots = [[gap, -h / 2, 0], [-w / 2, gap, 1], [-w / 2, -gap - h, 1], [-w - gap, -h / 2, 2], [gap * 0.7, gap * 0.6, 0], [gap * 0.7, -gap * 0.6 - h, 0], [-w - gap * 0.7, gap * 0.6, 2], [-w - gap * 0.7, -gap * 0.6 - h, 2]];
+          if (region) { // anywhere inside the part of its territory that is in view
+            const bx0 = Math.max(6, toScreenX(region.box[0])), bx1 = Math.min(W - 6, toScreenX(region.box[2])), by0 = Math.max(S.top, toScreenY(region.box[1])), by1 = Math.min(bottom - 4, toScreenY(region.box[3]));
+            for (const u of [0.2, 0.35, 0.5, 0.65, 0.8]) for (const v of [0.14, 0.26, 0.38, 0.5, 0.62, 0.74, 0.86]) spots.push([bx0 + (bx1 - bx0) * u - w / 2 - x, by0 + (by1 - by0) * v - h / 2 - y, 1]);
+          }
+          spots.forEach(([dx, dy, al], k) => {
+            const x0 = x + dx, y0 = y + dy, id = max + ':' + k;
+            if (x0 < 5 || x0 + w > W - 5 || y0 < 5 || y0 + h > bottom - 4) return;
+            if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : 5)) return;
+            if (region) { const q = toWorld(x0 + w / 2, y0 + h / 2); if ((k >= 8 || !here) && !inLoops(region.outer, q.x, q.y)) return; }
+            const cap = kind === 0 ? 400 : kind === 1 ? 30 : must ? 2 : 0, c = covered(x0, y0, x0 + w, y0 + h, i, cap); if (c > cap) return;
+            let cost = Math.min(60, c * (kind < 2 ? 4 : 8)) + (kind < 2 && x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + h + r ? 16 : 0) + Math.min(k, 8) * 0.7 + Math.hypot(dx + w / 2, dy + h / 2) * (kind < 2 ? 0.1 : 0.05) + (t.lines.length - 1) * (kind === 2 ? 1.6 : 0.8);
+            if (region) { // the whole name should sit in its own ground
+              const a = toWorld(x0, y0 + h / 2), b = toWorld(x0 + w, y0 + h / 2), c0 = toWorld(x0 + w / 2, y0), c1 = toWorld(x0 + w / 2, y0 + h);
+              for (const q of [a, b, c0, c1]) if (!inLoops(region.outer, q.x, q.y)) cost += kind === 1 ? 22 : 14;
+            }
+            if (old && old.on && old.spot === id) cost -= 9;
+            options++;
+            if (!best || cost < best.cost) best = { cost, dx, dy, w, h, lines: t.lines, al, spot: id };
+          });
+        }
+        if (!best) return false;
+        occupy(x + best.dx, y + best.dy, x + best.dx + best.w, y + best.dy + best.h);
+        next.set(i, { i, kind, font, size, lh, dx: best.dx, dy: best.dy, w: best.w, h: best.h, lines: best.lines, al: best.al, spot: best.spot });
+        return true;
+      };
+      if (dim) { tryPlace(S.sel, 2, true); const l = [...S.nbr].filter(i => i !== S.sel).sort((a, b) => nodes[b].imp - nodes[a].imp); if (z > 0.5) for (const i of l) if (onScreen(i)) tryPlace(i, 2, true); }
+      for (const r of S.regions) if (r.depth === 0 && inSight(r)) tryPlace(r.v, 0, true);
+      const subjects = S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
+      for (const r of subjects) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
+      // Concepts: hierarchy and importance first, then nearness to the middle of the view.
+      const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
+      for (const i of S.visible) {
+        if (next.has(i)) continue; const n = nodes[i];
+        const need = n.depth === 1 && n.status === 'core' ? 0.36 : n.status === 'core' ? 0.5 : 0.78 - 0.5 * n.imp;
+        if (z < need || (z < need + 0.04 && !S.labels.get(i)?.on)) continue;
+        const o = S.labels.get(i);
+        list.push([n.imp + 0.14 * (1 - Math.hypot(sx[i] - cx, sy[i] - cy) / far) + (o && o.on ? 0.1 : 0), i]);
+      }
+      list.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+      for (let k = 0; k < list.length && next.size < limit; k++) tryPlace(list[k][1], 2, false);
+
+      for (const [i, l] of S.labels) if (!next.has(i)) l.on = false;
+      for (const [i, l] of next) { const o = S.labels.get(i); l.on = true; l.alpha = o ? (o.spot === l.spot && o.kind === l.kind ? o.alpha : Math.min(o.alpha, 0.35)) : 0; S.labels.set(i, l); }
+      S.labelAt = now;
+    }
+    // A region is named while its anchor is in view, or while a good part of it is and it does not yet fill the screen.
+    const inSight = r => {
+      if (onScreen(r.v)) return true; if (r.size * S.cam.z > Math.min(S.W, S.H) * 2) return false;
+      const x0 = toScreenX(r.box[0]), x1 = toScreenX(r.box[2]), y0 = toScreenY(r.box[1]), y1 = toScreenY(r.box[3]), w = Math.min(S.W, x1) - Math.max(0, x0), h = Math.min(S.H - S.inset, y1) - Math.max(S.top, y0);
+      return w > 90 && h > 60;
+    };
+    const onScreen = i => S.sx[i] > -20 && S.sx[i] < S.W + 20 && S.sy[i] > -20 && S.sy[i] < S.H - S.inset + 20;
+
+    // ---------- drawing ----------
+    function draw(dt = 1000, now = performance.now()) {
+      const { W, H, DPR, cam, N } = S, model = S.model, dark = S.dark, paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (!model) return false;
+      const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2, hh = midY(), sx = S.sx, sy = S.sy, rad = S.rad, m = 24;
+      const visible = S.visible; visible.length = 0;
+      for (let i = 0; i < N; i++) {
+        const x = (S.hx[i] + S.ox[i] - cx) * z + hw, y = (S.hy[i] + S.oy[i] - cy) * z + hh; sx[i] = x; sy[i] = y;
+        if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
+      }
+      const dim = S.sel >= 0, tp0 = performance.now();
+      // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
+      // big enough on screen to read, and thins out when the view is deep inside it.
+      ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
+      const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z, span = Math.min(W, H);
+      for (const r of S.regions) {
+        const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
+        const px = r.size * z, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? smooth(30, 80, px) : smooth(54, 120, px); if (show < 0.02) continue;
+        const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = px < 150 ? r.rough : r.fine;
+        ctx.fillStyle = S.colors[r.branch]; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
+        if (r.depth === 0 || px > 120) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(r.soft, 'evenodd'); }
+        ctx.strokeStyle = S.colors[r.branch]; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
+      }
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
+      // Hierarchy lines, in the branch hue, quiet enough to sit under the territories' reading.
+      const off = (a, b) => (sx[a] < -m && sx[b] < -m) || (sx[a] > W + m && sx[b] > W + m) || (sy[a] < -m && sy[b] < -m) || (sy[a] > H + m && sy[b] > H + m);
+      const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1);
+      for (const deep of [false, true]) {
+        const paths = new Map();
+        for (let i = 0; i < N; i++) { const n = model.nodes[i], p = n.parent; if (p < 0 || (n.depth > 1) !== deep || off(i, p)) continue; let g = paths.get(n.branch); if (!g) paths.set(n.branch, g = []); g.push(i); }
+        for (const [b, ids] of paths) { ctx.beginPath(); ctx.strokeStyle = S.colors[b]; ctx.lineWidth = clamp(z, 0.5, 1.1); ctx.globalAlpha = treeA * (deep ? 0.8 : 1.2); for (const i of ids) { const p = model.nodes[i].parent; ctx.moveTo(sx[i], sy[i]); ctx.lineTo(sx[p], sy[p]); } ctx.stroke(); }
+      }
+      // Relationships: off until asked for. Strength sets width and opacity; unreviewed ones are dashed.
+      if (S.showLinks) {
+        const bins = [[], [], [], []];
+        for (const e of model.edges) if (!off(e.a, e.b)) bins[e.w == null ? 0 : e.w < 0.4 ? 1 : e.w < 0.7 ? 2 : 3].push(e);
+        ctx.strokeStyle = dark ? '#b9cfc2' : '#3f5f4e'; ctx.setLineDash([4, 4]);
+        const alphas = [0.16, 0.2, 0.28, 0.4], widths = [0.7, 0.8, 1.1, 1.5];
+        bins.forEach((l, b) => { if (!l.length) return; ctx.beginPath(); ctx.lineWidth = widths[b]; ctx.globalAlpha = alphas[b] * (dim ? 0.4 : 1) * clamp(0.5 + z * 0.5, 0.5, 1); for (const e of l) { ctx.moveTo(sx[e.a], sy[e.a]); ctx.lineTo(sx[e.b], sy[e.b]); } ctx.stroke(); });
+        ctx.setLineDash([]);
+      }
+      if (dim) {
+        for (const e of S.nbrEdges) {
+          const rel = e.kind === 'rel' ? model.edges[e.k] : null;
+          ctx.beginPath(); ctx.strokeStyle = rel ? ink : S.colors[model.nodes[S.sel].branch]; ctx.lineWidth = rel ? 1 + 1.2 * (rel.w || 0) : 1.5; ctx.globalAlpha = rel ? 0.5 + 0.35 * (rel.w || 0) : 0.8;
+          ctx.setLineDash(rel && rel.kind !== 'verified' ? [5, 4] : []); ctx.moveTo(sx[e.a], sy[e.a]); ctx.lineTo(sx[e.b], sy[e.b]); ctx.stroke();
+        }
+        ctx.setLineDash([]);
+      }
+      const tp1 = performance.now();
+      // Concepts. All of them, batched by colour; proposed ones hollow.
+      const dot = (x, y, r) => { if (r < 1) ctx.rect(x - r, y - r, 2 * r, 2 * r); else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); } };
+      for (const b of S.buckets) {
+        ctx.beginPath(); let any = false;
+        for (const i of b.ids) { const x = sx[i], y = sy[i]; if (x < -m || x > W + m || y < -m || y > H + m || (dim && S.nbr.has(i))) continue; any = true; dot(x, y, b.hollow ? Math.max(0.7, rad[i] - 0.4) : rad[i]); }
+        if (!any) continue;
+        ctx.globalAlpha = dim ? 0.38 : 1;
+        if (b.hollow && z > 0.42) { ctx.fillStyle = paper; ctx.fill(); ctx.strokeStyle = b.col; ctx.lineWidth = clamp(1.3 * z, 0.9, 1.6); ctx.stroke(); } else { ctx.fillStyle = b.col; if (b.hollow) ctx.globalAlpha *= 0.75; ctx.fill(); }
+      }
+      ctx.globalAlpha = 1;
+      if (dim) for (const i of S.nbr) {
+        const r = Math.max(2, rad[i] || radius(model.nodes[i], z)) + (i === S.sel ? 1.5 : 0.5); ctx.beginPath(); ctx.arc(sx[i], sy[i], r, 0, TAU);
+        if (model.nodes[i].status === 'proposed') { ctx.fillStyle = paper; ctx.fill(); ctx.strokeStyle = S.tint[i]; ctx.lineWidth = 1.6; ctx.stroke(); } else { ctx.fillStyle = S.tint[i]; ctx.fill(); }
+        if (i === S.sel) { ctx.beginPath(); ctx.arc(sx[i], sy[i], r + 3.5, 0, TAU); ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke(); }
+      }
+      const tp2 = performance.now();
+      // Names
+      const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|'), busy = S.anim || S.inertia || S.pointers.size || S.moving.size;
+      let pending = false;
+      if (stamp !== S.labelKey) { if (!busy || now - S.labelAt > 90 || dt >= 1000) { placeLabels(now); S.labelKey = stamp; locateView(); } else pending = true; }
+      const ease = dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = pending;
+      S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      const halo = dark ? 'rgba(17,27,27,.86)' : 'rgba(245,244,238,.86)';
+      for (const kind of [2, 1, 0]) for (const [i, l] of S.labels) {
+        if (l.kind !== kind) continue;
+        l.alpha += ((l.on ? 1 : 0) - l.alpha) * ease;
+        if (Math.abs((l.on ? 1 : 0) - l.alpha) > 0.02) fading = true; else l.alpha = l.on ? 1 : 0;
+        if (!l.on && l.alpha <= 0) { S.labels.delete(i); continue; }
+        const r = rectOf(l); if (r.x1 < 0 || r.x0 > W || r.y1 < 0 || r.y0 > H) continue;
+        if (l.on) S.labelRects.push(r);
+        ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
+        ctx.lineWidth = kind === 2 ? 3 : 3.4; ctx.strokeStyle = halo; ctx.fillStyle = kind < 2 ? S.ink[model.nodes[i].branch] : ink;
+        const tx = l.al === 0 ? r.x0 + 1 : l.al === 1 ? (r.x0 + r.x1) / 2 : r.x1 - 1;
+        l.lines.forEach((s, k) => ctx.strokeText(s, tx, r.y0 + (k + 0.5) * l.lh)); l.lines.forEach((s, k) => ctx.fillText(s, tx, r.y0 + (k + 0.5) * l.lh));
+      }
+      ctx.globalAlpha = 1;
+      const tp3 = performance.now(), pr = S.prof || (S.prof = { under: 0, nodes: 0, labels: 0 });
+      pr.under = pr.under * 0.9 + (tp1 - tp0) * 0.1; pr.nodes = pr.nodes * 0.9 + (tp2 - tp1) * 0.1; pr.labels = pr.labels * 0.9 + (tp3 - tp2) * 0.1;
+      return fading;
+    }
+    // Where am I: the regions around the middle of the view, once they fill it.
+    function locateView() {
+      const chain = [], span = Math.min(S.W, S.H - S.top - S.inset);
+      if (S.cam.z > S.fitZ * 1.3) for (const r of S.regions) { if (r.size * S.cam.z < span * 0.75) continue; const b = r.box; if (S.cam.x < b[0] || S.cam.x > b[2] || S.cam.y < b[1] || S.cam.y > b[3]) continue; if (r.depth < 2 && inLoops(r.outer, S.cam.x, S.cam.y)) chain[r.depth] = r.v; }
+      const key = chain.join('>'); if (key !== S.place) { S.place = key; emit('place', chain.filter(v => v !== undefined)); }
+    }
+
+    // ---------- pointer interaction ----------
+    function pos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+    const samples = (list, x, y, t) => { list.push({ x, y, t }); if (list.length > 8) list.shift(); };
+    function velocityOf(list, t) {
+      const last = list[list.length - 1], first = last && list.find(p => last.t - p.t <= 90);
+      if (!last || !first) return { x: 0, y: 0 }; const d = last.t - first.t;
+      return d >= 6 && t - last.t < 80 ? { x: (last.x - first.x) * 1000 / d, y: (last.y - first.y) * 1000 / d } : { x: 0, y: 0 };
+    }
+    function startTug(n) {
+      S.tug.clear(); S.moving.add(n);
+      for (const a of S.adj[n].slice(0, 40)) { S.tug.set(a.to, a.kind === 'tree' ? 0.22 : 0.06 + 0.2 * (S.model.edges[a.k].w || 0)); S.moving.add(a.to); }
+    }
+    canvas.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || S.pointers.size >= 2) return;
+      const p = pos(e); canvas.setPointerCapture(e.pointerId); S.pointers.set(e.pointerId, p);
+      S.anim = null; S.inertia = null; S.vel.x = S.vel.y = S.vel.z = 0; // grab: interrupt any motion
+      if (S.pointers.size === 2) {
+        const [a, b] = [...S.pointers.values()]; S.gesture = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        S.drag = null; return;
+      }
+      const touch = e.pointerType === 'touch', hit = hitTest(p.x, p.y, touch ? 22 : 12);
+      // A finger pans unless it starts on a dot that is drawn large enough to aim at.
+      const grab = hit.i >= 0 && !hit.label && (touch ? S.cam.z >= 0.75 && hit.dot <= 15 : true);
+      S.drag = { id: e.pointerId, hit: hit.i, n: grab ? hit.i : -1, many: hit.many, label: hit.label, start: p, last: p, moved: false, rx: 0, ry: 0, samples: [] };
+      if (grab) { S.drag.rx = S.ox[hit.i]; S.drag.ry = S.oy[hit.i]; }
+      samples(S.drag.samples, p.x, p.y, e.timeStamp);
+      invalidate();
+    });
+    canvas.addEventListener('pointermove', e => {
+      const p = pos(e);
+      if (!S.pointers.has(e.pointerId)) { // hover (mouse)
+        if (e.pointerType === 'mouse') { const h = hitTest(p.x, p.y, 10).i; if (h !== S.hover) { S.hover = h; canvas.style.cursor = h >= 0 ? 'pointer' : ''; emit('hover', h >= 0 && !(S.labels.get(h) && S.labels.get(h).on) ? h : -1, p); } }
+        return;
+      }
+      S.pointers.set(e.pointerId, p);
+      if (S.pointers.size === 2 && S.gesture) {
+        const [a, b] = [...S.pointers.values()], d = Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), x = (a.x + b.x) / 2, y = (a.y + b.y) / 2;
+        S.cam.x -= (x - S.gesture.x) / S.cam.z; S.cam.y -= (y - S.gesture.y) / S.cam.z; zoomAt(d / S.gesture.d, x, y); S.gesture = { d, x, y }; return;
+      }
+      const d = S.drag; if (!d || d.id !== e.pointerId) return;
+      const dx = p.x - d.last.x, dy = p.y - d.last.y;
+      if (!d.moved && Math.hypot(p.x - d.start.x, p.y - d.start.y) > 6) { d.moved = true; if (d.n >= 0) startTug(d.n); }
+      samples(d.samples, p.x, p.y, e.timeStamp);
+      if (d.moved) {
+        if (d.n >= 0) { // resistance grows with distance: the concept belongs where it is
+          d.rx += dx / S.cam.z; d.ry += dy / S.cam.z; const l = Math.hypot(d.rx, d.ry), k = 1 / (1 + l / 320); S.ox[d.n] = d.rx * k; S.oy[d.n] = d.ry * k; S.moving.add(d.n);
+        } else {
+          const b = S.bounds, over = (v, lo, hi) => v < lo ? lo - (lo - v) * 0.35 : v > hi ? hi + (v - hi) * 0.35 : v;
+          S.cam.x = over(S.cam.x - dx / S.cam.z, b.minX, b.maxX); S.cam.y = over(S.cam.y - dy / S.cam.z, b.minY, b.maxY);
+          emit('camera');
+        }
+        invalidate();
+      }
+      d.last = p;
+    });
+    function endPointer(e, cancel) {
+      S.pointers.delete(e.pointerId);
+      if (S.gesture) { if (S.pointers.size < 2) { S.gesture = null; const rem = [...S.pointers]; if (rem.length) S.drag = { id: rem[0][0], hit: -1, n: -1, start: rem[0][1], last: rem[0][1], moved: true, samples: [] }; else settleLimits(); } S.labelKey = ''; invalidate(); return; }
+      const d = S.drag; if (!d || d.id !== e.pointerId) return; S.drag = null; S.tug.clear(); S.labelKey = '';
+      if (d.n >= 0 && d.moved) {
+        if (!cancel && !reduced()) { const v = velocityOf(d.samples, e.timeStamp); S.ovx[d.n] = clamp(v.x / S.cam.z, -900, 900); S.ovy[d.n] = clamp(v.y / S.cam.z, -900, 900); }
+        S.moving.add(d.n);
+      } else if (d.moved && !cancel && !reduced()) {
+        const v = velocityOf(d.samples, e.timeStamp);
+        if (Math.hypot(v.x, v.y) > 80) S.inertia = { x: clamp(v.x, -4000, 4000), y: clamp(v.y, -4000, 4000) }; else settleLimits();
+      } else if (d.moved) settleLimits();
+      if (!cancel && !d.moved) {
+        const now = performance.now();
+        if (S.lastTap && now - S.lastTap.t < 320 && Math.hypot(S.lastTap.x - d.start.x, S.lastTap.y - d.start.y) < 24) { // double tap: zoom in at point
+          S.lastTap = null; const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.2) });
+        } else {
+          S.lastTap = { t: now, x: d.start.x, y: d.start.y };
+          // Several dots under one finger in a far view: move closer instead of guessing.
+          if (d.hit >= 0 && !d.label && d.many > 1 && S.cam.z < 0.75 && e.pointerType === 'touch') { const w = toWorld(d.start.x, d.start.y); flyTo({ x: w.x, y: w.y, z: Math.min(zMax(), S.cam.z * 2.4) }); }
+          else if (d.hit >= 0) select(d.hit);
+          else if (S.sel >= 0) select(-1);
+        }
+      }
+      invalidate();
+    }
+    canvas.addEventListener('pointerup', e => endPointer(e, false));
+    canvas.addEventListener('pointercancel', e => endPointer(e, true));
+    canvas.addEventListener('lostpointercapture', e => { if (S.pointers.has(e.pointerId)) endPointer(e, true); });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); const p = pos(e); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), p.x, p.y); clearTimeout(S.wheelT); S.wheelT = setTimeout(settleLimits, 140); }, { passive: false });
+    canvas.addEventListener('dblclick', e => e.preventDefault());
+
+    // ---------- metrics for tests ----------
+    function metrics() {
+      S.labelKey = ''; draw(1000);
+      const vis = S.visible, cell = 24, g = new Map();
+      for (const i of vis) { const k = Math.floor(S.sx[i] / cell) + ',' + Math.floor(S.sy[i] / cell); (g.get(k) || g.set(k, []).get(k)).push(i); }
+      let close12 = 0, indistinct = 0, overlapDots = 0;
+      for (const i of vis) {
+        const cx = Math.floor(S.sx[i] / cell), cy = Math.floor(S.sy[i] / cell); let near = Infinity;
+        for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const j of g.get((cx + dx) + ',' + (cy + dy)) || []) { if (j === i) continue; const d = Math.hypot(S.sx[i] - S.sx[j], S.sy[i] - S.sy[j]); if (d < near) near = d; if (j > i && d < 12) close12++; if (j > i && d < S.rad[i] + S.rad[j]) overlapDots++; }
+        if (near < 16) indistinct++;
+      }
+      const L = S.labelRects.slice(), hits = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0; let overlaps = 0, under = 0, covers = 0, cut = 0;
+      for (let a = 0; a < L.length; a++) { for (let b = a + 1; b < L.length; b++) if (hits(L[a], L[b])) overlaps++; if (S.reserved.some(r => hits(L[a], r))) under++; if (L[a].x0 < 0 || L[a].x1 > S.W) cut++; }
+      for (const r of L) if (r.kind === 2) for (const i of vis) if (i !== r.i && S.sx[i] > r.x0 && S.sx[i] < r.x1 && S.sy[i] > r.y0 && S.sy[i] < r.y1) { covers++; break; }
+      const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0, pct = (a, p) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * p))] : 0; }, f = v => +v.toFixed(2);
+      return { nodes: S.N, visibleNodes: vis.length, labels: L.length, branchNames: L.filter(r => r.kind === 0).length, subjectNames: L.filter(r => r.kind === 1).length, labelOverlaps: overlaps, labelsUnderControls: under, labelsOffEdge: cut, conceptLabelsCoveringDots: covers, closePairs12px: close12, overlappingDots: overlapDots, indistinctTapTargets: indistinct, regions: S.regions.length,
+        zoom: +S.cam.z.toFixed(3), W: S.W, H: S.H, drawMsAvg: f(avg(S.drawMs)), drawMsP95: f(pct(S.drawMs, 0.95)), frameMsAvg: f(avg(S.frameMs)), frameMsP95: f(pct(S.frameMs, 0.95)), profileMs: S.prof ? { territoriesAndLines: f(S.prof.under), concepts: f(S.prof.nodes), names: f(S.prof.labels) } : null };
+    }
+    // Scripted camera sweep: pan across the world and zoom in and out, measuring real frames.
+    function benchmark(seconds = 4) {
+      return new Promise(resolve => {
+        S.frameMs.length = 0; S.drawMs.length = 0; S.bench = true; const start = performance.now(), home = { x: S.cam.x, y: S.cam.y, z: S.cam.z };
+        const bounds = S.bounds, w = bounds.maxX - bounds.minX, h = bounds.maxY - bounds.minY;
+        let prev = 0;
+        (function tick(now) {
+          if (prev) S.frameMs.push(now - prev); prev = now;
+          const t = (now - start) / (seconds * 1000);
+          if (t >= 1) { const keep = { f: S.frameMs.slice(), d: S.drawMs.slice() }; S.bench = false; S.cam.x = home.x; S.cam.y = home.y; S.cam.z = home.z; invalidate(); setTimeout(() => { S.frameMs = keep.f; S.drawMs = keep.d; resolve(metrics()); }, 80); return; }
+          S.cam.z = home.z * Math.pow(6, 0.5 - 0.5 * Math.cos(t * TAU * 2)); S.cam.x = home.x + Math.sin(t * TAU * 1.5) * w * 0.2; S.cam.y = home.y + Math.cos(t * TAU) * h * 0.2;
+          S.anim = null; invalidate(); requestAnimationFrame(tick);
+        })(start);
+      });
+    }
+
+    return {
+      on, setModel, resize, fit, fitNodes, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, metrics, benchmark, invalidate,
+      setTheme: d => { S.dark = d; paint(); invalidate(); }, setColors: c => { S.colors = c; paint(); invalidate(); }, setLang: l => { S.lang = l; S.labels.clear(); S.labelKey = ''; invalidate(); }, setShowLinks: v => { S.showLinks = v; invalidate(); }, setTop: v => { S.top = v; },
+      get camera() { return S.cam; }, get selected() { return S.sel; }, get state() { return S; }, position: i => ({ x: toScreenX(px(i)), y: toScreenY(py(i)) }), worldPosition: i => ({ x: px(i), y: py(i) }),
+    };
+  }
+  root.AtlasWorld = { create };
+})(window);
