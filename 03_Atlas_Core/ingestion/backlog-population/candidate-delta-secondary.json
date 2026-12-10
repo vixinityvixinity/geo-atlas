@@ -4,6 +4,76 @@
   {
    "aliases": [],
    "claims": [
+    "ENRC-HUM-03-p0016-x003"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-03-p0016 37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68",
+     "method": "editorial_inventory",
+     "pdf_page": 16,
+     "printed_page": 194,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "id": "G000145",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "population pyramid",
+    "th": "พีระมิดประชากร"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-20c21f89a9",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "model"
+  },
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-02-p0047-x006"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-02-p0047 61,62,63",
+     "method": "editorial_inventory",
+     "pdf_page": 47,
+     "printed_page": 119,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "id": "G000146",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "population density",
+    "th": "ความหนาแน่นของประชากร"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-2718be3efb",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "variable"
+  },
+  {
+   "aliases": [],
+   "claims": [
     "ENRC-HUM-03-p0040-x001"
    ],
    "evidence": [
@@ -105,9 +175,54 @@
     "transcription": "editorial_approved"
    },
    "type": "mechanism"
+  },
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-01-p0084-x004"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-01-p0084 17,18,19,20",
+     "method": "editorial_inventory",
+     "pdf_page": 84,
+     "printed_page": 66,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "id": "G000150",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "Jewish dispersal",
+    "th": "การอพยพของชาวยิว"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-a5618e5452",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "process"
   }
  ],
  "memberships": [
+  {
+   "category_id": "cat-population",
+   "concept_id": "G000145",
+   "role": "primary"
+  },
+  {
+   "category_id": "cat-population",
+   "concept_id": "G000146",
+   "role": "primary"
+  },
   {
    "category_id": "cat-population",
    "concept_id": "G000147",
@@ -122,9 +237,24 @@
    "category_id": "cat-population",
    "concept_id": "G000149",
    "role": "primary"
+  },
+  {
+   "category_id": "cat-population",
+   "concept_id": "G000150",
+   "role": "primary"
   }
  ],
  "navigation": [
+  {
+   "child": "G000145",
+   "origin": "enrichment",
+   "parent": "G000039"
+  },
+  {
+   "child": "G000146",
+   "origin": "enrichment",
+   "parent": "G000039"
+  },
   {
    "child": "G000147",
    "origin": "enrichment",
@@ -139,6 +269,11 @@
    "child": "G000149",
    "origin": "enrichment",
    "parent": "G000039"
+  },
+  {
+   "child": "G000150",
+   "origin": "enrichment",
+   "parent": "G000047"
   }
  ],
  "relationships": [],
@@ -146,11 +281,21 @@
   "independent": false,
   "kind": "claude_secondary_review",
   "name": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10",
-  "note": "A fresh Claude session; scans re-read for 3 of 6 claims (HUM-03 p14, p39, p40). Claude secondary review requested by the owner, not independent ChatGPT confirmation."
+  "note": "A fresh Claude session; scans re-read for 3 of 6 claims (HUM-03 p14, p39, p40) in run 5 and the other 3 (HUM-03 p16, HUM-02 p47, HUM-01 p84) on the PC in run 6; run 7 applied those verdicts and trimmed the p84 quote to whole sentences. Claude secondary review requested by the owner, not independent ChatGPT confirmation."
  },
  "run": "backlog-population",
  "schema": 1,
  "spatial_memberships": [
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000145",
+   "placement": "provisional"
+  },
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000146",
+   "placement": "provisional"
+  },
   {
    "cluster_id": "cluster-human",
    "concept_id": "G000147",
@@ -164,6 +309,11 @@
   {
    "cluster_id": "cluster-human",
    "concept_id": "G000149",
+   "placement": "provisional"
+  },
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000150",
    "placement": "provisional"
   }
  ],

@@ -35,30 +35,30 @@
    "claim_id": "ENRC-HUM-03-p0016-x003",
    "claim_sha256": "7afcc7ff0e7d17918df6cef4fdd18e5b5c6b5ef05aa27b98165952fc6742f9e0",
    "finding": null,
-   "quote_matches_scan": false,
-   "rationale": "Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan.",
+   "quote_matches_scan": true,
+   "rationale": "PC re-read 2026-12-10 (PyMuPDF 110 dpi, PDF p16, printed 194): prompt, figure title, axis labels, six pyramid labels, brackets and both migration arrows match verbatim; gloss supported (Lima: high proportion of working males, large female 20-29 bars, low proportion of old people). Same-page numbers (Lima ~600,000 = 10% in 1940, ~35% today) do not conflict.",
    "scientific_sources": [],
-   "uncertain": true,
+   "uncertain": false,
    "verdict": "approved"
   },
   {
    "claim_id": "ENRC-HUM-02-p0047-x006",
    "claim_sha256": "58673817c35dca6cdb99bf4e6f45e8307a879f7809f6ed1ea9adc465f3424cb0",
    "finding": null,
-   "quote_matches_scan": false,
-   "rationale": "Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan.",
+   "quote_matches_scan": true,
+   "rationale": "PC re-read 2026-12-10 (PDF p47, printed 119): heading on socio-cultural factors for fishing and the population-density bullet match verbatim. Supports the gloss only as a factor in commercial fishing location, not as a general density definition.",
    "scientific_sources": [],
-   "uncertain": true,
+   "uncertain": false,
    "verdict": "approved"
   },
   {
    "claim_id": "ENRC-HUM-01-p0084-x004",
-   "claim_sha256": "2f4b39b6f01b22c82e095cc21d9f5fc5a419bf13e9d1d87c13114138556ef45f",
+   "claim_sha256": "fb28ef55bec26dbc7bea71e59928f90725825032d7cce586c313aceef79db2a4",
    "finding": null,
-   "quote_matches_scan": false,
-   "rationale": "Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan. Also partial transcript (locator starts and ends mid-sentence) and Zionism has no owning scope.",
+   "quote_matches_scan": true,
+   "rationale": "PC re-read 2026-12-10 (PDF p84, printed 66, section 4.2.1): the original locator started and ended mid-sentence; run 7 trimmed the quote to the whole sentences between those boundaries (verbatim substring of the re-read transcript) and regenerated the claim (new sha). The trimmed sentences state dispersal from Palestine since Roman times, settlement in northern Europe and the USA, and Zionist resettlement; they support the gloss. Same-page numbers (~4,000 years; Israel ~40.5% of world Jews) do not conflict.",
    "scientific_sources": [],
-   "uncertain": true,
+   "uncertain": false,
    "verdict": "approved"
   }
  ],
@@ -126,21 +126,21 @@
   },
   {
    "decision": "confirm",
-   "rationale": "Type model fits a population pyramid. Held by the claim: scan unavailable here.",
+   "rationale": "Type model fits a population pyramid; claim re-read and approved (p16, rural Peru / Lima pyramids). Stays unlinked (no endpoint staged).",
    "ref": "TGP-20c21f89a9",
-   "uncertain": true
+   "uncertain": false
   },
   {
    "decision": "confirm",
-   "rationale": "Type variable fits population density. Held by the claim: scan unavailable here.",
+   "rationale": "Type variable fits population density; claim re-read and approved, scoped to commercial fishing location (HUM-02 p47). Stays unlinked.",
    "ref": "TGP-2718be3efb",
-   "uncertain": true
+   "uncertain": false
   },
   {
    "decision": "confirm",
-   "rationale": "Held: scan unavailable here, partial transcript, and the Zionism / Jewish dispersal cluster has no owning scope (same hold as Zionism in political).",
+   "rationale": "Jewish dispersal (diaspora) fits under Population; claim approved after the quote trim (HUM-01 p84). Stays unlinked; the separate Zionism concept type/owner question remains open and is not decided here.",
    "ref": "TGP-a5618e5452",
-   "uncertain": true
+   "uncertain": false
   }
  ],
  "policy": "A record is admitted in mode `secondary` only when every decision covering it is `confirm` (or an applied `change`) and none is marked uncertain, every claim of a new concept matches the scan and has verdict approved or corrected, and its endpoints are admitted. Everything else is quarantined with the reason recorded; nothing is weakened to pass validation.",
@@ -148,7 +148,7 @@
   "independent": false,
   "kind": "claude_secondary_review",
   "name": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10",
-  "note": "A fresh Claude session; scans re-read for 3 of 6 claims (HUM-03 p14, p39, p40). Claude secondary review requested by the owner, not independent ChatGPT confirmation."
+  "note": "A fresh Claude session; scans re-read for 3 of 6 claims (HUM-03 p14, p39, p40) in run 5 and the other 3 (HUM-03 p16, HUM-02 p47, HUM-01 p84) on the PC in run 6; run 7 applied those verdicts and trimmed the p84 quote to whole sentences. Claude secondary review requested by the owner, not independent ChatGPT confirmation."
  },
  "run": "backlog-population",
  "schema": 1,

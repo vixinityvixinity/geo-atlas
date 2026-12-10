@@ -413,15 +413,18 @@
     "assets": 6,
     "categories": 29,
     "claims": 26,
-    "concepts": 75,
-    "navigation_edges": 60,
+    "concepts": 78,
+    "navigation_edges": 63,
     "relationships": 37
    },
    "edges": [],
    "nodes": [
+    "TGP-20c21f89a9",
+    "TGP-2718be3efb",
     "TGP-7fc6de44f6",
     "TGP-83081dfa00",
-    "TGP-9095637906"
+    "TGP-9095637906",
+    "TGP-a5618e5452"
    ]
   }
  },
@@ -452,7 +455,7 @@
    },
    "nav_parent": "G000039",
    "permanent_id_reserved": "G000145",
-   "secondary": "quarantined",
+   "secondary": "admitted",
    "type": "model"
   },
   {
@@ -500,7 +503,7 @@
    },
    "nav_parent": "G000039",
    "permanent_id_reserved": "G000146",
-   "secondary": "quarantined",
+   "secondary": "admitted",
    "type": "variable"
   },
   {
@@ -644,7 +647,7 @@
    },
    "nav_parent": "G000047",
    "permanent_id_reserved": "G000150",
-   "secondary": "quarantined",
+   "secondary": "admitted",
    "type": "process"
   }
  ],
@@ -686,27 +689,6 @@
    "id": "HUM-03-p0040-xr01",
    "reasons": [
     "an endpoint is not admitted"
-   ]
-  },
-  {
-   "id": "TGP-20c21f89a9",
-   "reasons": [
-    "reviewer uncertain: Type model fits a population pyramid. Held by the claim: scan unavailable here.",
-    "claim ENRC-HUM-03-p0016-x003 uncertain: Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan."
-   ]
-  },
-  {
-   "id": "TGP-2718be3efb",
-   "reasons": [
-    "reviewer uncertain: Type variable fits population density. Held by the claim: scan unavailable here.",
-    "claim ENRC-HUM-02-p0047-x006 uncertain: Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan."
-   ]
-  },
-  {
-   "id": "TGP-a5618e5452",
-   "reasons": [
-    "reviewer uncertain: Held: scan unavailable here, partial transcript, and the Zionism / Jewish dispersal cluster has no owning scope (same hold as Zionism in political).",
-    "claim ENRC-HUM-01-p0084-x004 uncertain: Not verified this run: the scan page is not in the cloud container (only HUM-03 p14, p39, p40 are), and the reader-pass transcript is on the PC workspace only. The reader pass reported it supports the gloss; quarantined until a reviewer re-reads the scan. Also partial transcript (locator starts and ends mid-sentence) and Zionism has no owning scope."
    ]
   }
  ],
