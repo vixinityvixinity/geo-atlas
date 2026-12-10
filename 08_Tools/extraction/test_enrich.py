@@ -274,7 +274,9 @@ class Pilot(unittest.TestCase):
 
     def test_integration_dry_run_is_reproducible_and_passes_blocking_checks(self):
         web = ROOT / "04_Website" / "src" / "data"
-        live, blocked = enrich.integration_dry_run(self.ctx, web), enrich.integration_dry_run(self.ctx, web, True)
+        assessed = json.loads((PILOT / "strength-assessment.json").read_text(encoding="utf8"))
+        strengths = {e["id"]: e["layout_strength"] for e in assessed["edges"]}
+        live, blocked = enrich.integration_dry_run(self.ctx, web, strengths=strengths), enrich.integration_dry_run(self.ctx, web, True, strengths)
         saved = json.loads((PILOT / "integration-dry-run.json").read_text(encoding="utf8"))
         self.assertEqual(saved, json.loads(json.dumps({"live": live, "if_blocked_clear": blocked})))
         self.assertEqual((PILOT / "INTEGRATION_DRY_RUN.md").read_text(encoding="utf8"), enrich.dry_run_md(live, blocked))

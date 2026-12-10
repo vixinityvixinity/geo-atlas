@@ -1,0 +1,155 @@
+{
+ "schema": 1,
+ "status": "proposed",
+ "note": "Drafted for owner adoption into 03_Atlas_Core/data/vocabulary.json (a Core change, so not made here). Types with no Core example are marked; their reading comes from the pilot's use and needs confirmation.",
+ "types": {
+  "discipline": {
+   "definition": "A field of study or a branch of geography.",
+   "core_examples": [
+    "Agricultural geography",
+    "Biogeography",
+    "Climatology"
+   ],
+   "unexemplified_in_core": false
+  },
+  "system": {
+   "definition": "A set of interacting components treated as one unit.",
+   "core_examples": [
+    "Aeolian geomorphology",
+    "Wind erosion and deposition"
+   ],
+   "unexemplified_in_core": false
+  },
+  "entity": {
+   "definition": "A kind of place, settlement, group or object that is not a landform, material or region (for example a kind of settlement or a group in a country classification).",
+   "core_examples": [],
+   "unexemplified_in_core": true
+  },
+  "process": {
+   "definition": "A change over time with stages or outcomes.",
+   "core_examples": [
+    "Aeolian deposition",
+    "Aeolian erosion",
+    "Climate change"
+   ],
+   "unexemplified_in_core": false
+  },
+  "mechanism": {
+   "definition": "A specific causal route by which one thing produces change in another, stated in the source.",
+   "core_examples": [],
+   "unexemplified_in_core": true
+  },
+  "landform": {
+   "definition": "A natural surface feature, or a kind of one, shaped by Earth processes.",
+   "core_examples": [
+    "Bajada",
+    "Blowout",
+    "Deflated area"
+   ],
+   "unexemplified_in_core": false
+  },
+  "deposit": {
+   "definition": "An accumulated body of sediment or other material.",
+   "core_examples": [
+    "Loess"
+   ],
+   "unexemplified_in_core": false
+  },
+  "material": {
+   "definition": "Matter that makes up things, such as sediment or rock.",
+   "core_examples": [
+    "Detrital sediment",
+    "Dissolved sediment",
+    "Sand"
+   ],
+   "unexemplified_in_core": false
+  },
+  "property": {
+   "definition": "A characteristic of a thing or system that can vary in degree.",
+   "core_examples": [
+    "Sediment cohesion",
+    "Vegetation cover"
+   ],
+   "unexemplified_in_core": false
+  },
+  "variable": {
+   "definition": "A measurable quantity used to describe or model a system.",
+   "core_examples": [
+    "Grain size",
+    "Wind speed"
+   ],
+   "unexemplified_in_core": false
+  },
+  "classification": {
+   "definition": "A scheme that divides things into named classes.",
+   "core_examples": [],
+   "unexemplified_in_core": true
+  },
+  "theory": {
+   "definition": "An explanatory account of why or how something happens or is arranged.",
+   "core_examples": [],
+   "unexemplified_in_core": true
+  },
+  "model": {
+   "definition": "A simplified representation of the structure or behaviour of a system.",
+   "core_examples": [
+    "Von Thünen's agricultural land-use model"
+   ],
+   "unexemplified_in_core": false
+  },
+  "index": {
+   "definition": "A computed measure that combines observations into one value.",
+   "core_examples": [
+    "NDVI"
+   ],
+   "unexemplified_in_core": false
+  },
+  "technique": {
+   "definition": "A method for observing, mapping, measuring or analysing.",
+   "core_examples": [
+    "Cartography",
+    "Fieldwork",
+    "GIS"
+   ],
+   "unexemplified_in_core": false
+  },
+  "region": {
+   "definition": "A delimited area of the Earth.",
+   "core_examples": [
+    "Mekong basin",
+    "Sahara",
+    "Southeast Asia"
+   ],
+   "unexemplified_in_core": false
+  },
+  "event": {
+   "definition": "A bounded occurrence in time.",
+   "core_examples": [],
+   "unexemplified_in_core": true
+  },
+  "phenomenon": {
+   "definition": "An observable occurrence described without a stated mechanism.",
+   "core_examples": [
+    "Monsoon",
+    "Wind"
+   ],
+   "unexemplified_in_core": false
+  },
+  "environment": {
+   "definition": "A setting defined by its physical conditions.",
+   "core_examples": [
+    "Desert"
+   ],
+   "unexemplified_in_core": false
+  },
+  "concept": {
+   "definition": "A general idea that fits no narrower type. Use only when no other type applies.",
+   "core_examples": [
+    "Core concepts",
+    "Disaster risk",
+    "Place"
+   ],
+   "unexemplified_in_core": false
+  }
+ }
+}

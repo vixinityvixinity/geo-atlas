@@ -956,7 +956,7 @@ def report_md(ctx, m, problems, warnings, ledger=None):
         lines.append(f"| {L(x['from'])} {x.get('type', '?')} {L(x['to'])} | {x['reason']} |")
     lines += ["", "## Unresolved", ""]
     for u in ctx.cand["unresolved"]:
-        lines.append(f"- {('**' + u['status'] + '** ') if u.get('status') else ''}{u['question']}")
+        lines.append(f"- {('**' + u['status'] + '** ') if u.get('status') else ''}{u['question']}" + (f" Resolution: {u['resolution']}" if u.get("resolution") else ""))
     live_ends = {e for x in approved_relationships(ctx) + [y for y in ctx.cand["relationships"] if y["review_status"] in LIVE] for e in (x["from"], x["to"])}
     still = [L(r) for r in ctx.scoped if r not in live_ends]
     lines += ["", f"Staged concepts without a live typed relationship ({len(still)}): " + ", ".join(sorted(still)) + ".", ""]
@@ -1036,7 +1036,7 @@ def view_model(ctx):
 
 # ---------------------------------------------------------------- 4. integration dry run (no IDs, no Core writes)
 
-def integration_dry_run(ctx, website_dir, include_blocked=False):
+def integration_dry_run(ctx, website_dir, include_blocked=False, strengths=None):
     """Project the reviewed candidates onto Core as the renderer would receive them, check the data contract, and list what
     ingestion still needs. Provisional ids stay provisional; nothing is written to Core or the website."""
     website_dir = Path(website_dir)
@@ -1099,8 +1099,8 @@ def integration_dry_run(ctx, website_dir, include_blocked=False):
                     break
                 p, hops = parents.get(p), hops + 1
     rels = [r for r in ctx.cand["relationships"] if r["review_status"] in ok]
-    edges = [{"id": r["id"], "from": r["from"], "to": r["to"], "type": r["type"], "status": r["review_status"], "strength": None} for r in rels]
-    edges += [{"id": r["id"], "from": r["from"], "to": r["to"], "type": r["type"], "status": "approved_editorial", "strength": None}
+    edges = [{"id": r["id"], "from": r["from"], "to": r["to"], "type": r["type"], "status": r["review_status"], "strength": (strengths or {}).get(r["id"])} for r in rels]
+    edges += [{"id": r["id"], "from": r["from"], "to": r["to"], "type": r["type"], "status": "approved_editorial", "strength": (strengths or {}).get(r["id"])}
               for r in approved_relationships(ctx)]
 
     def branch(ref):
@@ -1169,13 +1169,15 @@ def integration_dry_run(ctx, website_dir, include_blocked=False):
         "labels_over_32_chars": long_labels,
         "edges_without_strength": sum(1 for e in edges if e["strength"] is None),
         "within_benchmarked_range": 71 <= len(ctx.core) + len(nodes) <= 5000,
-        "notes": ["RENDERER.md: null strength supplies no layout force, so every enrichment edge draws but does not attract until strengths are assessed at ingestion.",
+        "notes": ["RENDERER.md: null strength supplies no layout force, so every enrichment edge draws but does not attract until strengths are assessed at ingestion."
+                  if strengths is None else "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
                   "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
                   "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
                   "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."],
     }
     return {"schema": SCHEMA, "stage": STAGE, "include_blocked": include_blocked, "checks": checks, "renderer": renderer, "ingestion_needs": needs,
-            "nodes": [nodes[k] for k in sorted(nodes)], "edges": sorted(edges, key=lambda e: e["id"])}
+            "nodes": [dict(nodes[k], nav_parent=parents.get(k[7:] if k.startswith("anchor:") else k)) for k in sorted(nodes)],
+            "edges": sorted(edges, key=lambda e: e["id"])}
 
 
 def dry_run_md(dr, blocked):
@@ -1200,7 +1202,7 @@ def dry_run_md(dr, blocked):
     lines += ["", "## What ingestion still needs", "",
               f"- Permanent IDs for {n['permanent_concept_ids']} nodes (allocation not authorized here).",
               f"- New categories: {', '.join(n['new_categories']) or 'none'}.",
-              f"- Assessed strengths for {n['relationship_strengths']} edges.",
+              (f"- Assessed strengths for {n['relationship_strengths']} edges." if r["edges_without_strength"] else f"- Write the {n['relationship_strengths']} assessed strengths (strength-assessment.json) into Core relationship strength; confirm the relevance judgments independently."),
               f"- {n['evidence_claims']}.",
               f"- Schema types still blocked: {', '.join(n['schema_types_blocked']) or 'none'}.",
               f"- Independent or owner confirmation of {n['independent_review']} provisional acceptances.", ""]
@@ -1237,6 +1239,7 @@ def main(argv=None):
     d = sub.add_parser("dry-run")
     for k in ("--input", "--candidates", "--decisions", "--core", "--website-data", "--out-dir"):
         d.add_argument(k, required=True)
+    d.add_argument("--strengths", help="strength-assessment.json from strength.py; edges then carry assessed layout strengths")
     a = ap.parse_args(argv)
     if a.cmd == "collect":
         dump(a.out, collect(a.editorial, a.core, a.proposals))
@@ -1247,7 +1250,8 @@ def main(argv=None):
         if problems:
             print("\n".join(problems))
             return 1
-        live, blocked = integration_dry_run(ctx, a.website_data), integration_dry_run(ctx, a.website_data, True)
+        strengths = {e["id"]: e["layout_strength"] for e in load(a.strengths)["edges"]} if a.strengths else None
+        live, blocked = integration_dry_run(ctx, a.website_data, strengths=strengths), integration_dry_run(ctx, a.website_data, True, strengths)
         dump(Path(a.out_dir) / "integration-dry-run.json", {"live": live, "if_blocked_clear": blocked})
         write(Path(a.out_dir) / "INTEGRATION_DRY_RUN.md", dry_run_md(live, blocked))
         print(json.dumps({c["check"]: c["pass"] for c in live["checks"]}))

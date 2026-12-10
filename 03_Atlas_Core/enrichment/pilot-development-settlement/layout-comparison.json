@@ -1,0 +1,284 @@
+{
+ "world": "PR 34 commit 753c06b (04_Website/world)",
+ "variants": [
+  {
+   "label": "base",
+   "nodes": 272,
+   "pilotNodes": 65,
+   "pilotEdges": 45,
+   "worldRadius": 305,
+   "nearestPairAll": 23.6,
+   "pairsUnder12All": 0,
+   "pairsUnder20All": 0,
+   "nearestPairWithPilotNode": 23.8,
+   "pilotPairsUnder12": 0,
+   "pilotPairsUnder20": 0,
+   "closestPilotPairs": [],
+   "pilotEdgeDistanceMean": 139.2,
+   "pilotEdgeDistanceMedian": 115.2,
+   "strengthDistanceRho": -0.145,
+   "familyClearance": [
+    {
+     "parent": "G000038",
+     "label": "Human geography",
+     "children": 17,
+     "radius": 88.5,
+     "innerMinSpacing": 23.8,
+     "foreignClearance": 23.6
+    },
+    {
+     "parent": "G000041",
+     "label": "Economic geography",
+     "children": 15,
+     "radius": 188,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 23.6
+    },
+    {
+     "parent": "G000043",
+     "label": "Political geography",
+     "children": 5,
+     "radius": 135.4,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 23.6
+    },
+    {
+     "parent": "G000039",
+     "label": "Population",
+     "children": 7,
+     "radius": 75.2,
+     "innerMinSpacing": 24.1,
+     "foreignClearance": 23.9
+    },
+    {
+     "parent": "G000045",
+     "label": "Agricultural geography",
+     "children": 8,
+     "radius": 167.2,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 24.1
+    },
+    {
+     "parent": "G000042",
+     "label": "Urban geography",
+     "children": 34,
+     "radius": 184.6,
+     "innerMinSpacing": 24,
+     "foreignClearance": 24.1
+    },
+    {
+     "parent": "G000044",
+     "label": "Development",
+     "children": 10,
+     "radius": 131.5,
+     "innerMinSpacing": 24.1,
+     "foreignClearance": 24.2
+    }
+   ],
+   "deterministic": true,
+   "coreShift": {
+    "median": 7.4,
+    "max": 20.9
+   }
+  },
+  {
+   "label": "unweighted",
+   "nodes": 272,
+   "pilotNodes": 65,
+   "pilotEdges": 45,
+   "worldRadius": 300,
+   "nearestPairAll": 23.8,
+   "pairsUnder12All": 0,
+   "pairsUnder20All": 0,
+   "nearestPairWithPilotNode": 23.8,
+   "pilotPairsUnder12": 0,
+   "pilotPairsUnder20": 0,
+   "closestPilotPairs": [],
+   "pilotEdgeDistanceMean": 141.3,
+   "pilotEdgeDistanceMedian": 133.5,
+   "strengthDistanceRho": 0.009,
+   "familyClearance": [
+    {
+     "parent": "G000042",
+     "label": "Urban geography",
+     "children": 34,
+     "radius": 172.7,
+     "innerMinSpacing": 24,
+     "foreignClearance": 23.8
+    },
+    {
+     "parent": "G000041",
+     "label": "Economic geography",
+     "children": 15,
+     "radius": 168.8,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 23.9
+    },
+    {
+     "parent": "G000038",
+     "label": "Human geography",
+     "children": 17,
+     "radius": 94.3,
+     "innerMinSpacing": 24.1,
+     "foreignClearance": 24
+    },
+    {
+     "parent": "G000043",
+     "label": "Political geography",
+     "children": 5,
+     "radius": 119.4,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 24
+    },
+    {
+     "parent": "G000044",
+     "label": "Development",
+     "children": 10,
+     "radius": 125.4,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 24.1
+    },
+    {
+     "parent": "G000039",
+     "label": "Population",
+     "children": 7,
+     "radius": 85.7,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 24.2
+    },
+    {
+     "parent": "G000045",
+     "label": "Agricultural geography",
+     "children": 8,
+     "radius": 146.4,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 24.2
+    }
+   ],
+   "deterministic": true,
+   "coreShift": {
+    "median": 8.9,
+    "max": 20.7
+   }
+  },
+  {
+   "label": "weighted",
+   "nodes": 272,
+   "pilotNodes": 65,
+   "pilotEdges": 45,
+   "worldRadius": 312,
+   "nearestPairAll": 23.9,
+   "pairsUnder12All": 0,
+   "pairsUnder20All": 0,
+   "nearestPairWithPilotNode": 23.9,
+   "pilotPairsUnder12": 0,
+   "pilotPairsUnder20": 0,
+   "closestPilotPairs": [],
+   "pilotEdgeDistanceMean": 124.2,
+   "pilotEdgeDistanceMedian": 132.5,
+   "strengthDistanceRho": 0.03,
+   "familyClearance": [
+    {
+     "parent": "G000039",
+     "label": "Population",
+     "children": 7,
+     "radius": 104,
+     "innerMinSpacing": 23.9,
+     "foreignClearance": 23.9
+    },
+    {
+     "parent": "G000044",
+     "label": "Development",
+     "children": 10,
+     "radius": 131.2,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 23.9
+    },
+    {
+     "parent": "G000038",
+     "label": "Human geography",
+     "children": 17,
+     "radius": 78.4,
+     "innerMinSpacing": 23.9,
+     "foreignClearance": 24
+    },
+    {
+     "parent": "G000043",
+     "label": "Political geography",
+     "children": 5,
+     "radius": 120,
+     "innerMinSpacing": 24.3,
+     "foreignClearance": 24
+    },
+    {
+     "parent": "G000045",
+     "label": "Agricultural geography",
+     "children": 8,
+     "radius": 170.4,
+     "innerMinSpacing": 24.2,
+     "foreignClearance": 24.1
+    },
+    {
+     "parent": "G000042",
+     "label": "Urban geography",
+     "children": 34,
+     "radius": 160.7,
+     "innerMinSpacing": 24.1,
+     "foreignClearance": 24.1
+    },
+    {
+     "parent": "G000041",
+     "label": "Economic geography",
+     "children": 15,
+     "radius": 211.6,
+     "innerMinSpacing": 24.3,
+     "foreignClearance": 24.1
+    }
+   ],
+   "deterministic": true,
+   "coreShift": {
+    "median": 8.2,
+    "max": 22.2
+   }
+  }
+ ],
+ "weightingMovesPilotNodes": {
+  "count": 65,
+  "median": 58.6,
+  "max": 247.8
+ },
+ "shuffleControl": {
+  "runs": 12,
+  "meanEdgeDistance": {
+   "mean": 121.792,
+   "sd": 6.35
+  },
+  "strengthDistanceRho": {
+   "mean": -0.139,
+   "sd": 0.16
+  },
+  "nearestPairMin": 23.5
+ },
+ "weightedDistanceByStrength": {
+  "0.35": {
+   "edges": 8,
+   "meanDistance": 95.4
+  },
+  "0.50": {
+   "edges": 3,
+   "meanDistance": 157.1
+  },
+  "0.65": {
+   "edges": 16,
+   "meanDistance": 139.6
+  },
+  "0.80": {
+   "edges": 18,
+   "meanDistance": 117.8
+  }
+ },
+ "thresholds": {
+  "dotOverlapUnits": 12,
+  "clearanceReportUnits": 20
+ }
+}

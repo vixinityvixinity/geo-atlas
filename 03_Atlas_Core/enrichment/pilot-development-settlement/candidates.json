@@ -989,8 +989,9 @@
    },
    "from": "TGP-12da9fee93",
    "id": "ENR-7d0a15e25b",
+   "qualifier": "Growth pattern: sudden leaps in LEDC urbanization versus the gradual four-stage MEDC sequence; not a claim that either is the other's opposite in kind.",
    "rationale": "LEDC urban population grows by sudden leaps, which the textbook contrasts explicitly with the gradual MEDC sequence.",
-   "review_status": "held",
+   "review_status": "accepted_provisional",
    "tier": "textbook",
    "to": "TGP-ac5d9baada",
    "type": "contrasts_with"
@@ -1865,12 +1866,14 @@
    "id": "linear-settlement",
    "question": "The textbook's linear village is now a staged concept under Village morphology and a form of clustered settlement. Keep general linear settlement as a separate pattern only if a source supports it; alias them only if they mean the same in context.",
    "refs": [],
-   "status": "held"
+   "resolution": "No separate concept (2026-12-10). No approved item or cited source treats general linear settlement as a concept; the textbook's linear village is staged as a form of clustered settlement. Reopen only if a source needs it.",
+   "status": "rejected"
   },
   {
    "id": "node-type-definitions",
    "question": "The Core vocabulary lists node types without definitions. This review types kinds of settlement and country groups as entity, by analogy with landform kinds. Add one-line definitions to the vocabulary so the reading is explicit.",
    "refs": [],
+   "resolution": "One-line definitions for all 20 node types are drafted in node-type-definitions.json with Core examples (proposal, not adopted). Adopting them changes the Core vocabulary, so this stays pending for the owner. Eight types have no Core example, including entity.",
    "status": "pending"
   },
   {
@@ -1879,7 +1882,8 @@
    "refs": [
     "TGP-12da9fee93"
    ],
-   "status": "held"
+   "resolution": "Keep separate (2026-12-10, provisional). HUM-03-p0014-x003 gives Urbanization in LEDC its own content: growth by sudden leaps from several main factors, unlike gradual MEDC development. MEDC urbanization is only stage a of a model, so consolidating would hide a stated difference. LEDC context stays in each link's qualifier.",
+   "status": "accepted_provisional"
   },
   {
    "id": "gdp-measures",
@@ -1887,6 +1891,7 @@
    "refs": [
     "TGP-980d9b7ce1"
    ],
+   "resolution": "Kept held (2026-12-10). The textbook supports a level of development (HUM-03-p0014-x008, x009; HUM-02-p0094), but a property endpoint is a new concept that needs a staged item and independent confirmation; GDP part_of Measuring development is not asserted.",
    "status": "held"
   },
   {
