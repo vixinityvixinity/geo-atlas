@@ -1,4 +1,5 @@
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -266,6 +267,17 @@ class CurrentContractTests(unittest.TestCase):
             (data_dir.parent / "geolab").mkdir()
             (data_dir.parent / "geolab" / "lab.html").write_text("x", encoding="utf-8")
             self.assertNotIn("asset-file-missing", core_checks.run_core_checks(m, d, base=data_dir).codes(ERROR))
+
+
+class InverseRelationWordingTests(unittest.TestCase):
+    def test_every_directed_type_reads_correctly_from_its_target(self):
+        root = Path(__file__).resolve().parents[3]
+        vocab = json.loads((root / "04_Website/src/data/vocabulary.json").read_text(encoding="utf-8"))
+        ui = (root / "04_Website/src/atlas-ui.js").read_text(encoding="utf-8-sig")
+        table = ui.split("const INVERSE_RELATION = {", 1)[1].split("};", 1)[0]
+        covered = set(re.findall(r"(\w+):'", table)) | set(vocab.get("relationship_semantics", {}))
+        symmetric = {"contrasts_with", "associated_with", "overlaps"}
+        self.assertEqual(set(vocab["relationship_types"]) - covered - symmetric, set())
 
 
 class RelationshipSemanticsTests(unittest.TestCase):
