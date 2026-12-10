@@ -89,10 +89,10 @@ python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_enrich.py
 | `integration-dry-run.json`, `INTEGRATION_DRY_RUN.md` | Projection onto Core and the renderer data: contract checks, renderer measures, and what ingestion still needs |
 | `strength-judgments.json`, `strength-assessment.json`, `STRENGTH_ASSESSMENT.md` | Relationship strength rubric 1 ([STRENGTH_RUBRIC.md](STRENGTH_RUBRIC.md)): hand-written relevance judgments, the four recorded dimensions per edge, and the layout strength the dry run uses |
 | `layout-comparison.json` | Layout of the reviewed graph with and without assessed strengths, run on PR 34's layout code (`layout_compare.cjs`) |
-| `node-type-definitions.json` | Proposed one-line definitions for the 20 Core node types, for owner adoption (not applied) |
+| `node-type-definitions.json` | Record of the one-line definitions for the 20 Core node types, adopted into the Core vocabulary (0.2.2) on 2026-12-10 |
 | `strength-judgments.json`, `strength-assessment.json`, `STRENGTH_ASSESSMENT.md` | Relationship strength rubric 1 ([STRENGTH_RUBRIC.md](STRENGTH_RUBRIC.md)): hand-written relevance judgments, the four recorded dimensions per edge, and the layout strength the dry run uses |
 | `layout-comparison.json` | Layout of the reviewed graph with and without assessed strengths, run on PR 34's layout code (`layout_compare.cjs`) |
-| `node-type-definitions.json` | Proposed one-line definitions for the 20 Core node types, for owner adoption (not applied) |
+| `node-type-definitions.json` | Record of the one-line definitions for the 20 Core node types, adopted into the Core vocabulary (0.2.2) on 2026-12-10 |
 | `preview.html` | Local graph preview, no network, not part of the website |
 | `CHANGE_PROPOSAL.md` | Short reader-facing summary of the run |
 

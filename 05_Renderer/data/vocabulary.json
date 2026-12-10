@@ -1,5 +1,5 @@
 {
-  "version": "0.2.1",
+  "version": "0.2.2",
   "node_types": [
     "discipline",
     "system",
@@ -22,6 +22,28 @@
     "environment",
     "concept"
   ],
+  "node_type_definitions": {
+    "discipline": "A field of study or a branch of geography.",
+    "system": "A set of interacting components treated as one unit.",
+    "entity": "A kind of place, settlement, group or object that is not a landform, material or region (for example a kind of settlement or a group in a country classification).",
+    "process": "A change over time with stages or outcomes.",
+    "mechanism": "A specific causal route by which one thing produces change in another, stated in the source.",
+    "landform": "A natural surface feature, or a kind of one, shaped by Earth processes.",
+    "deposit": "An accumulated body of sediment or other material.",
+    "material": "Matter that makes up things, such as sediment or rock.",
+    "property": "A characteristic of a thing or system that can vary in degree.",
+    "variable": "A measurable quantity used to describe or model a system.",
+    "classification": "A scheme that divides things into named classes.",
+    "theory": "An explanatory account of why or how something happens or is arranged.",
+    "model": "A simplified representation of the structure or behaviour of a system.",
+    "index": "A computed measure that combines observations into one value.",
+    "technique": "A method for observing, mapping, measuring or analysing.",
+    "region": "A delimited area of the Earth.",
+    "event": "A bounded occurrence in time.",
+    "phenomenon": "An observable occurrence described without a stated mechanism.",
+    "environment": "A setting defined by its physical conditions.",
+    "concept": "A general idea that fits no narrower type. Use only when no other type applies."
+  },
   "relationship_types": {
     "includes": "whole to member or subprocess",
     "is_type_of": "subtype to broader class",

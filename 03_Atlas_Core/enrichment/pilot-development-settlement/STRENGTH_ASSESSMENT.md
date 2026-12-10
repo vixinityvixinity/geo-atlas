@@ -20,6 +20,7 @@ Relevance is level 4 if judged definitional, else 3 if judged explanatory, else 
 - Strength values: {'0.35': 8, '0.50': 3, '0.65': 16, '0.80': 18}
 - Exam importance assessed: 0 of 45 (no syllabus or past-paper evidence is in the repository)
 - Consistency findings for the reviewer: 4
+- Relevance judgments awaiting independent review: 45 of 45
 
 ## Edges
 

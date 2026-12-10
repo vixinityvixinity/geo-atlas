@@ -340,6 +340,23 @@ class RelationshipSemanticsTests(unittest.TestCase):
             self.assertTrue(set(spec["domain"] + spec["range"]) <= set(vocab["node_types"]))
         self.assertTrue(vocab["relationship_semantics"]["builds_on"]["acyclic"])
 
+    def test_node_type_definitions_must_cover_exactly_the_node_types(self):
+        m, d = fixture()
+        d["vocabulary"]["node_type_definitions"] = {t: "A defined kind of thing used in this test." for t in d["vocabulary"]["node_types"]}
+        self.assertNotIn("node-type-undefined", codes(m, d))
+        del d["vocabulary"]["node_type_definitions"][d["vocabulary"]["node_types"][0]]
+        d["vocabulary"]["node_type_definitions"]["planet"] = "A body orbiting a star, which is not a node type."
+        d["vocabulary"]["node_type_definitions"][d["vocabulary"]["node_types"][1]] = "short"
+        found = codes(m, d)
+        for code in ("node-type-undefined", "node-type-definition-unknown", "node-type-definition-short"):
+            self.assertIn(code, found)
+
+    def test_core_vocabulary_defines_every_node_type(self):
+        root = Path(__file__).resolve().parents[3] / "03_Atlas_Core" / "data" / "vocabulary.json"
+        vocab = json.loads(root.read_text(encoding="utf-8"))
+        self.assertEqual(sorted(vocab["node_type_definitions"]), sorted(vocab["node_types"]))
+        self.assertTrue(all(len(t) >= 20 for t in vocab["node_type_definitions"].values()))
+
 
 if __name__ == "__main__":
     unittest.main()

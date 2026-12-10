@@ -200,6 +200,7 @@
       "required": ["node_types", "relationship_types", "origin", "asset_types"],
       "properties": {
         "node_types": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "node_type_definitions": {"type": "object", "additionalProperties": {"type": "string"}},
         "relationship_types": {"type": "object", "additionalProperties": {"type": "string"}},
         "relationship_semantics": {"type": "object", "additionalProperties": {
           "type": "object",

@@ -127,6 +127,10 @@ class Strengths(unittest.TestCase):
         saved = json.loads((PILOT / "strength-assessment.json").read_text(encoding="utf8"))
         self.assertTrue(saved["provisional"])
 
+    def test_every_judgment_stays_open_for_independent_review(self):
+        self.assertTrue(all(r["judgment_review"] == "pending_independent_review" for r in self.rows))
+        self.assertEqual(strength.summary(self.rows)["judgments_pending_independent_review"], len(self.rows))
+
     def test_no_edge_is_graded_by_exam_importance_in_the_pilot(self):
         self.assertTrue(all(r["exam_importance"]["level"] is None for r in self.rows))
 
@@ -136,13 +140,40 @@ class NodeTypeDefinitions(unittest.TestCase):
         vocab = json.loads((CORE / "vocabulary.json").read_text(encoding="utf8"))
         proposal = json.loads((PILOT / "node-type-definitions.json").read_text(encoding="utf8"))
         self.assertEqual(sorted(proposal["types"]), sorted(vocab["node_types"]))
-        self.assertEqual(proposal["status"], "proposed")  # the vocabulary is Core; adoption is the owner's
+        self.assertEqual(proposal["status"], "adopted")  # adopted on the owner's instruction; Core carries the same text
+        self.assertEqual({t: r["definition"] for t, r in proposal["types"].items()}, vocab["node_type_definitions"])
+        self.assertEqual(vocab["version"], "0.2.2")
         concepts = {c["label"]["en"]: c["type"] for c in json.loads((CORE / "concepts.json").read_text(encoding="utf8"))}
         for t, row in proposal["types"].items():
             self.assertGreaterEqual(len(row["definition"]), 20, t)
             self.assertEqual(row["unexemplified_in_core"], not row["core_examples"], t)
             for label in row["core_examples"]:
                 self.assertEqual(concepts[label], t)
+
+
+class CommittedLayoutComparison(unittest.TestCase):
+    """The committed comparison must show a layout that responds to strength and still keeps spacing, whatever else changes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cmp = json.loads((PILOT / "layout-comparison.json").read_text(encoding="utf8"))
+        cls.v = {x["label"]: x for x in cls.cmp["variants"]}
+
+    def test_stronger_links_sit_closer_by_a_clear_margin(self):
+        ratio = self.v["allStrong"]["pilotEdgeDistanceMean"] / self.v["allWeak"]["pilotEdgeDistanceMean"]
+        self.assertLess(ratio, 0.8)
+        self.assertLess(self.v["weighted"]["strengthDistanceRho"], -0.4)
+        self.assertLess(self.v["weighted"]["strengthDistanceRho"], self.v["uniform"]["strengthDistanceRho"])
+
+    def test_spacing_stability_and_cross_branch_links_hold(self):
+        for name, v in self.v.items():
+            self.assertTrue(v["deterministic"], name)
+            self.assertGreaterEqual(v["nearestPairAll"], 20, name)
+            self.assertEqual(v["pairsUnder20All"], 0, name)
+            self.assertLess(v["coreShift"]["median"], 15, name)
+            self.assertGreaterEqual(min(f["foreignClearance"] for f in v["familyClearance"]), 20, name)
+        self.assertLessEqual(self.v["weighted"]["crossBranchMeanDistance"], self.v["unweighted"]["crossBranchMeanDistance"] * 1.1)
+        self.assertGreaterEqual(self.cmp["shuffleControl"]["nearestPairMin"], 20)
 
 
 @unittest.skipUnless(shutil.which("node") and (ROOT / "04_Website" / "world" / "src" / "atlas-layout.js").exists(), "needs node and the Atlas World renderer (PR 34)")

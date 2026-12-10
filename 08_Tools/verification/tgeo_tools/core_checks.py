@@ -213,6 +213,15 @@ def check_references(manifest, data):
         if not ok:
             r.error("references", code, msg, where)
 
+    definitions = vocab.get("node_type_definitions")
+    if definitions is not None:  # optional for older data; when present it must cover exactly the declared node types
+        for t in sorted(node_types - set(definitions)):
+            need(False, "node-type-undefined", f"node type {t!r} has no definition", "vocabulary")
+        for t in sorted(set(definitions) - node_types):
+            need(False, "node-type-definition-unknown", f"definition for {t!r}, which is not a node type", "vocabulary")
+        for t, text in sorted(definitions.items()):
+            need(isinstance(text, str) and len(text.strip()) >= 20, "node-type-definition-short", f"definition of {t!r} is missing or under 20 characters", "vocabulary")
+
     for c in data.get("concepts", []):
         need(c.get("type") in node_types, "unknown-concept-type", f"type {c.get('type')!r} not in vocabulary", c.get("id"))
         need(c.get("origin") in origins, "unknown-origin", f"origin {c.get('origin')!r} not in vocabulary", c.get("id"))

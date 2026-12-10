@@ -156,6 +156,7 @@ def consistency(e, judgment):
 
 
 def assess(ctx, ledger, jd, exam=None):
+    reviewer = jd.get("reviewer") or {}
     edges = live_edges(ctx, ledger)
     problems = validate_judgments(edges, jd, exam)
     if problems:
@@ -175,6 +176,7 @@ def assess(ctx, ledger, jd, exam=None):
             "evidence_confidence": {"level": conf, "support": sup, "review": e["review"], "flagged_for_independent_review": e["flagged"],
                                     "tier": e["tier"], "items": len(set(e["items"])), "review_status": e["review_status"]},
             "exam_importance": ({"level": ex["level"], "evidence": ex["evidence"]} if ex else {"level": None, "basis": "unassessed"}),
+            "judgment_review": "pending_independent_review" if not reviewer.get("independent") else "independent",
             "layout_strength": strength, "layout_gate": "full" if conf != "low" else "capped",
             "consistency": consistency(e, j)})
     return rows, []
@@ -190,7 +192,8 @@ def summary(rows):
     return {"edges": len(rows), "by_relevance": count(lambda r: r["relevance"]["name"]), "by_confidence": count(lambda r: r["evidence_confidence"]["level"]),
             "by_type_class": count(lambda r: r["type_class"]), "capped": sum(1 for r in rows if r["layout_gate"] == "capped"),
             "strength_values": count(lambda r: f"{r['layout_strength']:.2f}"), "exam_assessed": sum(1 for r in rows if r["exam_importance"]["level"] is not None),
-            "consistency_findings": sum(len(r["consistency"]) for r in rows)}
+            "consistency_findings": sum(len(r["consistency"]) for r in rows),
+            "judgments_pending_independent_review": sum(1 for r in rows if r["judgment_review"] != "independent")}
 
 
 def report_md(ctx, rows, s, ledger):
@@ -207,7 +210,8 @@ def report_md(ctx, rows, s, ledger):
               f"A low-confidence edge is capped at {LOW_CAP:.2f}. Type and exam importance never change the number.", "",
               "## Result", "", f"- Edges: {s['edges']}; relevance {s['by_relevance']}", f"- Evidence confidence: {s['by_confidence']}; capped by low confidence: {s['capped']}",
               f"- Strength values: {s['strength_values']}", f"- Exam importance assessed: {s['exam_assessed']} of {s['edges']} (no syllabus or past-paper evidence is in the repository)",
-              f"- Consistency findings for the reviewer: {s['consistency_findings']}", "", "## Edges", "",
+              f"- Consistency findings for the reviewer: {s['consistency_findings']}",
+              f"- Relevance judgments awaiting independent review: {s['judgments_pending_independent_review']} of {s['edges']}", "", "## Edges", "",
               "| Id | Type | From | To | Relevance | Confidence | Strength | Notes |", "|---|---|---|---|---|---|---|---|"]
     for r in rows:
         notes = []

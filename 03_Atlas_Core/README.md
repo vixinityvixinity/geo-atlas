@@ -35,6 +35,10 @@ Version 0.2.1 (adopted 2026-12-09 on the owner's instruction) adds three directe
 
 Renderer behavior (the renderer itself is owned by PR 34 and needs no change to stay compatible): the three types draw as directed connections and list under Connections with their type name; the inspector may show `inverse_label` when the viewed concept is the target. They carry no prerequisite weight, so none of them raises a concept's foundation score, and they exert layout force only through an assessed `strength` (null or 0 means none), exactly as every other type.
 
+## Node type definitions
+
+Version 0.2.2 (adopted 2026-12-10 on the owner's instruction) adds `node_type_definitions` to `vocabulary.json`: one sentence for each of the 20 node types. The Core check `node-type-undefined` fails when a declared type has no definition, and `node-type-definition-unknown` and `node-type-definition-short` guard the rest. Eight types have no Core concept yet (entity, mechanism, classification, theory, event and others); their reading comes from the enrichment pilot, recorded in `03_Atlas_Core/enrichment/pilot-development-settlement/node-type-definitions.json`. The definitions describe how types are used, so a concept is typed by what it is: a kind of settlement or a group in a country classification is an `entity`, the scheme itself a `classification`.
+
 ## OCR ingestion contract
 
 The ingestion tool in `08_Tools/atlas_ingest.py` reads the native OCR checkpoints and Fact Audit exports. Page identity uses `source_id` and `pdf_page`, with printed pagination retained as metadata. Scan verification, source claims, scientific findings and ontology assignments have separate review inputs. See [INGESTION.md](INGESTION.md) for the worksheet, approval, snapshot and rollback contracts.

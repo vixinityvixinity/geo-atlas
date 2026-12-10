@@ -6,12 +6,16 @@
 // Variants (all use PR 34's own layout code, seeded from the Core-only layout as production would be):
 //   base        Core + staged proposals (PR 34 as it stands) + the pilot's new nodes, no pilot edges
 //   unweighted  base + the pilot's edges with no strength (the renderer gives null a weak default of 0.15)
+//   uniform     base + the pilot's edges, all with the same strength (the mean assessed value): isolates the gradation
+//   allWeak / allStrong  dose response: every pilot edge at 0.35, then at 0.80
 //   weighted    base + the pilot's edges with their assessed strength
+//   shuffled    control: the assessed values shuffled among the same edges (12 seeded runs)
 // Nothing is written to Core or the website.
 'use strict';
 const fs = require('fs'), path = require('path');
 const arg = n => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const world = arg('world'), coreDir = arg('core'), dryFile = arg('dry-run'), outFile = arg('out');
+const RELATION = arg('relation') ? JSON.parse(arg('relation')) : null;   // overrides the layout's relationship-spring constants (opts.relation)
 if (!world || !coreDir || !dryFile) { console.error('usage: --world DIR --core DIR --dry-run FILE [--out FILE]'); process.exit(2); }
 const G = require(path.resolve(world, 'src/atlas-graph.js')), Lay = require(path.resolve(world, 'src/atlas-layout.js'));
 const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -48,7 +52,7 @@ function buildGraph(weights, override) {
   if (weights !== 'none') for (const e of dry.edges) {
     const a = g.index.get(e.from), b = g.index.get(e.to);
     if (a === undefined || b === undefined || a === b) continue;
-    const w = weights === 'assessed' ? (override ? override.get(e.id) : e.strength) : null, key = Math.min(a, b) + '|' + Math.max(a, b);
+    const w = weights === 'assessed' ? (override ? override.get(e.id) : e.strength) : weights === 'uniform' ? MEAN_STRENGTH : weights === 'low' ? 0.35 : weights === 'high' ? 0.8 : null, key = Math.min(a, b) + '|' + Math.max(a, b);
     if (seen.has(key)) { seen.get(key).w = w; seen.get(key).pilot = true; continue; }
     const ed = { a, b, w, kind: 'provisional', type: e.type, pilot: true }; g.edges.push(ed); seen.set(key, ed); added++;
   }
@@ -56,10 +60,11 @@ function buildGraph(weights, override) {
   return g;
 }
 
+const MEAN_STRENGTH = +(J(dryFile).live.edges.reduce((s, e) => s + e.strength, 0) / J(dryFile).live.edges.length).toFixed(3);
 function layoutOf(g, seed) {
   const nodes = g.nodes.map(n => ({ id: n.id, parent: n.parent, branch: n.branch, level: n.level, seed: seed ? seed(n) : n.seed, pin: seed && seed(n) ? 0.12 : n.pin }));
   const edges = g.edges.concat(g.soft || []).map(e => ({ a: e.a, b: e.b, w: e.w }));
-  return Lay.layout(nodes, edges, seed ? { keepOrigin: true } : {});
+  return Lay.layout(nodes, edges, Object.assign(seed ? { keepOrigin: true } : {}, RELATION ? { relation: RELATION } : {}));
 }
 
 // Core-only layout supplies the seeds, exactly as layout-check.cjs does for the production stability test.
@@ -96,23 +101,26 @@ function measure(label, g, r) {
     families.push({ parent: g.nodes[p].id, label: g.nodes[p].label && (g.nodes[p].label.en || g.nodes[p].label), children: ks.length, radius: +radius.toFixed(1), innerMinSpacing: +innerMin.toFixed(1), foreignClearance: +clear.toFixed(1) });
   }
   families.sort((a, b) => a.foreignClearance - b.foreignClearance);
+  // Interdisciplinary links: edges between different top-level branches (Core and pilot), by distance.
+  const xb = g.edges.filter(e => typeof e.w === 'number' && g.nodes[e.a].branch !== g.nodes[e.b].branch).map(e => d(e.a, e.b));
   let maxR = 0; for (let i = 0; i < n; i++) maxR = Math.max(maxR, Math.hypot(X[i], Y[i]));
   return { label, nodes: n, pilotNodes: pilot.filter(Boolean).length, pilotEdges: dist.length, worldRadius: +maxR.toFixed(0),
     nearestPairAll: +nnMin.toFixed(1), pairsUnder12All: under12, pairsUnder20All: under20,
     nearestPairWithPilotNode: +pnnMin.toFixed(1), pilotPairsUnder12: pUnder12, pilotPairsUnder20: pUnder20, closestPilotPairs: worst.slice(0, 6),
     pilotEdgeDistanceMean: +mean(dist.map(x => x.d)).toFixed(1), pilotEdgeDistanceMedian: +med(dist.map(x => x.d)).toFixed(1),
+    crossBranchEdges: xb.length, crossBranchMeanDistance: xb.length ? +mean(xb).toFixed(1) : null,
     strengthDistanceRho: rho, familyClearance: families.slice(0, 8) };
 }
 
 // Pair of identical runs must be identical: the comparison itself has to be reproducible.
-const out = { world: path.basename(path.resolve(world, '..')), variants: [] };
-const runs = { base: 'none', unweighted: 'null', weighted: 'assessed' };
+const out = { world: path.basename(path.resolve(world, '..')), relation: RELATION, uniformStrength: MEAN_STRENGTH, variants: [] };
+const runs = { base: 'none', unweighted: 'null', uniform: 'uniform', allWeak: 'low', allStrong: 'high', weighted: 'assessed' };
 const results = {};
 for (const [name, mode] of Object.entries(runs)) {
-  const g = buildGraph(mode), r = layoutOf(g, seedOf);
+  const g = buildGraph(mode), t0 = process.hrtime.bigint(), r = layoutOf(g, seedOf), ms = Number(process.hrtime.bigint() - t0) / 1e6;
   const again = layoutOf(buildGraph(mode), seedOf);
   let same = true; for (let i = 0; i < r.x.length; i++) if (r.x[i] !== again.x[i] || r.y[i] !== again.y[i]) same = false;
-  const m = measure(name, g, r); m.deterministic = same; out.variants.push(m); results[name] = { g, r };
+  const m = measure(name, g, r); m.deterministic = same; m.layoutMs = +ms.toFixed(1); out.variants.push(m); results[name] = { g, r };
 }
 // Core stability: how far Core nodes moved from the Core-only layout, in a common frame.
 function shift(g, r) {
@@ -139,7 +147,8 @@ out.variants.forEach(v => { v.coreShift = shift(results[v.label].g, results[v.la
   }
   const avg = f => +(rows.reduce((s2, v) => s2 + f(v), 0) / rows.length).toFixed(3), sd = f => { const m = avg(f); return +Math.sqrt(rows.reduce((s2, v) => s2 + (f(v) - m) ** 2, 0) / rows.length).toFixed(3); };
   out.shuffleControl = { runs: rows.length, meanEdgeDistance: { mean: avg(v => v.pilotEdgeDistanceMean), sd: sd(v => v.pilotEdgeDistanceMean) },
-    strengthDistanceRho: { mean: avg(v => v.strengthDistanceRho), sd: sd(v => v.strengthDistanceRho) }, nearestPairMin: Math.min(...rows.map(v => v.nearestPairAll)) }; }
+    strengthDistanceRho: { mean: avg(v => v.strengthDistanceRho), sd: sd(v => v.strengthDistanceRho) }, nearestPairMin: Math.min(...rows.map(v => v.nearestPairAll)), crossBranchMeanDistance: avg(v => v.crossBranchMeanDistance) };
+  const wv = out.variants.find(v => v.label === 'weighted'); out.shuffleControl.rhoZ = +((wv.strengthDistanceRho - out.shuffleControl.strengthDistanceRho.mean) / (out.shuffleControl.strengthDistanceRho.sd || 1)).toFixed(2); }
 // Distance by relevance level in the weighted layout.
 { const lv = {}; const w = results.weighted; dry.edges.forEach(e => { const a = w.g.index.get(e.from), b = w.g.index.get(e.to); if (a === undefined || b === undefined) return;
     (lv[e.strength.toFixed(2)] = lv[e.strength.toFixed(2)] || []).push(Math.hypot(w.r.x[a] - w.r.x[b], w.r.y[a] - w.r.y[b])); });
