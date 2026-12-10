@@ -97,6 +97,25 @@ def apply_overlay(core, delta, p2g, overlay):
         if nodes[node]["label"]["en"] != t["label"] or nodes[node]["type"] != t["from"] or t["to"] not in types:
             raise ValueError(f"stale or invalid type override for {t['label']}")
         nodes[node] = dict(nodes[node], type=t["to"])
+    for n in overlay.get("classification_notes", []):
+        node = resolve(n["ref"])
+        if nodes[node]["label"]["en"] != n["label"]:
+            raise ValueError(f"label drift for classification note {n['label']}")
+        views = [dict(v, parent=resolve(v["parent"])) for v in n["views"]]
+        parents = [v["parent"] for v in views]
+        if len(set(parents)) < 2 or len(set(parents)) != len(parents):
+            raise ValueError(f"classification note {n['label']} needs two or more different views")
+        if primary.get(node) not in parents:
+            raise ValueError(f"classification note {n['label']}: the primary parent is not one of its views")
+        for text in [n["summary"]] + [v["position"] for v in views]:
+            if not (text.get("en") and text.get("th")):
+                raise ValueError(f"classification note {n['label']} needs English and Thai text")
+        for source in [v["source"] for v in views] + [n.get("discussion")]:
+            if source is not None and not (source.get("title") and source.get("url", "").startswith("https://")):
+                raise ValueError(f"classification note {n['label']} has an invalid source")
+        extra[node].update(p for p in parents if p != primary[node])
+        nodes[node] = dict(nodes[node], classification_note={
+            "status": "contested", "summary": n["summary"], "views": views, "discussion": n.get("discussion")})
     # Concepts with no navigation parent hang from their category anchor (what the renderer already does).
     anchors = {c["id"]: c["anchor"] for c in core["categories"] + delta["categories"]}
     for m in core["memberships"] + delta["memberships"]:
@@ -206,7 +225,12 @@ def audit_outputs(root=ROOT):
                "", "Over 10 originally: " + ", ".join(f"{n} {c}" for n, c in before["over_10"]) + ".",
                "Over 10 now: " + (", ".join(f"{n} {c}" for n, c in after["over_10"]) or "none") + ".",
                "", "Possible duplicate labels or aliases: " + ("; ".join(" / ".join(d) for d in after["possible_duplicates"]) or "none") + ".",
-               "", "## Revised primary tree", ""]
+               "", "## Contested classifications", ""]
+    for i in sorted((i for i in nodes if "classification_note" in nodes[i]), key=name):
+        views = nodes[i]["classification_note"]["views"]
+        report.append(f"- {name(i)}: " + " or ".join(name(v["parent"]) + ("" if v["source"] else " (no source retrieved)") for v in views)
+                      + f". Map position: {name(primary[i])}.")
+    report += ["", "## Revised primary tree", ""]
     for r in BRANCH_ROOTS:
         report += tree(r, 0)
     queue = ["# Taxonomy review queue", "", overlay["principle"], "", "## Open", "", "| Id | Question | Current default |", "|---|---|---|"]
@@ -258,12 +282,10 @@ def preview(renderer, out, root=ROOT):
         (empty / "staged.json").write_text('{"concepts":[],"relationships":[],"knowledge":[]}', encoding="utf-8")
         for name in ["editorial_queue.json", "stage_report.json"]:
             shutil.copy(site / "world" / "data" / "staged" / name, empty / name)
-        graph = site / "regions" / "src" / "atlas-graph.js"
-        text = graph.read_text(encoding="utf-8-sig")
-        old = "type: c.type, status: 'core', cluster"
-        if text.count(old) != 1:
-            raise SystemExit("renderer changed: cannot mark provisional concepts in the preview")
-        graph.write_text(text.replace(old, "type: c.type, status: c.preview_status || 'core', cluster"), encoding="utf-8")
+        src = site / "regions" / "src"
+        for name, hook in [("atlas-graph.js", "preview_status"), ("atlas-app.js", "classification_note")]:
+            if hook not in (src / name).read_text(encoding="utf-8-sig"):
+                raise SystemExit(f"renderer too old: {name} lacks the {hook} hook (needs the current PR 38 source)")
         subprocess.run([sys.executable, "-B", "-X", "utf8", str(site / "build_regions.py"), "--preview", str(empty), "--out", str(out / variant / "dist")], check=True)
 
 

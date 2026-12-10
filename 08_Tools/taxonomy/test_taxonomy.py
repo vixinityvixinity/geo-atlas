@@ -30,6 +30,26 @@ class TaxonomyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "type override"):
             self.apply(bad)
 
+    def test_contested_concept_keeps_every_membership_and_a_note(self):
+        nodes, primary, extra = self.apply(self.overlay)
+        noted = [i for i in nodes if "classification_note" in nodes[i]]
+        self.assertEqual(len(noted), len(self.overlay["classification_notes"]))
+        for i in noted:
+            parents = {v["parent"] for v in nodes[i]["classification_note"]["views"]}
+            self.assertGreaterEqual(len(parents), 2)
+            self.assertIn(primary[i], parents)
+            self.assertLessEqual(parents - {primary[i]}, extra[i])
+
+    def test_incomplete_note_is_rejected(self):
+        for message, break_note in [
+                ("two or more", lambda n: n["views"].pop()),
+                ("invalid source", lambda n: n["views"][0].update(source={"title": "x", "url": "ftp://x"})),
+                ("English and Thai", lambda n: n["summary"].update(th=""))]:
+            bad = copy.deepcopy(self.overlay)
+            break_note(bad["classification_notes"][0])
+            with self.assertRaisesRegex(ValueError, message):
+                self.apply(bad)
+
     def test_cycle_is_rejected(self):
         bad = copy.deepcopy(self.overlay)
         bad["moves"].append({"ref": "G000046", "label": "Tourism geography", "parent": "NAV-tou-types"})

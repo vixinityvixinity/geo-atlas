@@ -23,8 +23,25 @@ const views = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { vi
     await page.waitForTimeout(1800);
     const tourism = await run();
     if (shots) await page.screenshot({ path: path.join(shots, variant + '-' + vn + '-tourism.png') });
+    // Contested classifications: footnote with every view, and the concept listed under both parents.
+    let notes = 0;
+    if (variant === 'revised') {
+      const noted = await page.evaluate(() => window.__atlas.model.nodes.filter(n => n.concept && n.concept.classification_note).map(n => ({ i: n.i, label: n.label.en, parents: n.concept.classification_note.views.map(v => window.__atlas.model.index.get(v.parent)) })));
+      for (const c of noted) {
+        await page.evaluate(i => window.__atlas.locate(i), c.i);
+        const foot = await page.locator('.footnote p').count();
+        if (foot < c.parents.length + 1) fails.push(variant + ' ' + vn + ': footnote missing for ' + c.label);
+        if (shots && c.label === 'Jainism') { await page.waitForTimeout(1200); await page.locator('.footnote').scrollIntoViewIfNeeded(); await page.screenshot({ path: path.join(shots, vn + '-footnote.png') }); }
+        for (const p of c.parents) {
+          await page.evaluate(p => window.__atlas.focusOn(p), p);
+          if (!(await page.locator('.cluster-list').innerText()).includes(c.label)) fails.push(variant + ' ' + vn + ': ' + c.label + ' not listed under one of its parents');
+        }
+        notes++;
+      }
+      if (!notes) fails.push(variant + ' ' + vn + ': no classification notes found');
+    }
     const bench = await page.evaluate(() => window.__atlas.world.benchmark(2));
-    out[variant + ' ' + vn] = { readyMs, overview, tourism, drawMsP95: bench.drawMsP95, frameMsP95: bench.frameMsP95, errors: errors.length };
+    out[variant + ' ' + vn] = { readyMs, footnotes: notes, overview, tourism, drawMsP95: bench.drawMsP95, frameMsP95: bench.frameMsP95, errors: errors.length };
     if (errors.length) fails.push(variant + ' ' + vn + ': ' + errors[0]);
     if (overview.labelOverlaps || tourism.labelOverlaps) fails.push(variant + ' ' + vn + ': label overlaps');
     await ctx.close();

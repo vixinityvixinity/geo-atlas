@@ -6,6 +6,10 @@ Permanent rules for every extraction, editorial, ontology, ingestion and rendere
 
 Owner principle (2026-12-10): follow the knowledge, not the book. Use the textbook for classification only up to a point. Where its grouping conflicts with established academic knowledge, the textbook is wrong and the taxonomy follows the knowledge. Textbook claims and their relationships stay as source records with provenance; only the classification changes. Record the basis of such a move (a credible reference, or "Claude knowledge" where none was retrieved) and keep it provisional.
 
+## Contested classifications are kept, not forced
+
+Owner principle (2026-12-10): where scholarship is genuinely divided, keep both. Give the concept every defensible membership, choose one as the primary parent (its map position), and record a `classification_note` that names the disagreement, with a source for each view where one was retrieved. Say so when none was. The renderer shows the note as a footnote and lists the concept under each parent. This applies to real academic disagreement only: a textbook error is corrected (above), and ordinary overlap is a plain secondary membership. The field is defined in `03_Atlas_Core/README.md`; notes live in `classification_notes` in the taxonomy overlay.
+
 ## Structure
 
 1. Keep the six primary branches. Organize progressively: discipline, subdiscipline, thematic category, concept family, concept, specialization. Use only the levels the content needs.

@@ -16,7 +16,7 @@ Owner, 2026-12-10: classification follows established knowledge, not the textboo
 | Q01 | Ecotourism and NEAT go under nature-based tourism; green tourism under sustainability. "Combined tourism" is no longer a parent. | UN Tourism; Buckley 2000 |
 | Q02 | MICE leaves the nature and culture mix and sits directly under Types of tourism as business tourism. | Encyclopedia (MICE tourism) |
 | Q03 | Core-periphery and North-South are sibling models under Development. | Claude knowledge |
-| Q04 | Sikhism: universal (also monotheism). Jainism: ethnic, the least certain call. Atheism and naturalism are not religions. | Claude knowledge |
+| Q04 | Jainism and Sikhism are contested: each is both ethnic and universal, with a footnote. Sikhism is also monotheism. Atheism and naturalism are not religions. | Claude knowledge; sources in the footnotes |
 | Q05 | Environmental determinism stays in Integrated geography, also Cultural. | Claude knowledge |
 | Q06 | Land use goes to Integrated geography, also Economic. | Claude knowledge |
 | Q08 | Leiper's three areas are typed region. Tourism forms stay phenomenon, which the Core definitions allow. | Leiper model; Core vocabulary |
