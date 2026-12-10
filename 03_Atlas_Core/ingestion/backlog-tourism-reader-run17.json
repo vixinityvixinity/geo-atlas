@@ -1,0 +1,122 @@
+{
+ "run": 17,
+ "date": "2026-12-10",
+ "scope": "tourism",
+ "method": "local quote_check first (run 15); Claude read scans only for unclear/unsupported",
+ "pages_read_by_claude": [
+  "HUM-03-p0068",
+  "HUM-03-p0074",
+  "HUM-03-p0075",
+  "HUM-04-p0001",
+  "HUM-04-p0002",
+  "HUM-04-p0003",
+  "HUM-04-p0004",
+  "HUM-04-p0005"
+ ],
+ "note": "Ids, statuses and notes only; transcripts stay on the workspace (controller-runs/ingestion-claims-tourism/reader-run17.json).",
+ "items": [
+  {
+   "item_id": "HUM-03-p0068-x004",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Labels and shares match scan. Caption says 2019, but the body text on the same page gives these shares as UNWTO 2018 data (published 2019): cite as 2018 data.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0074-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Figure labels and caption match scan (3 forms, section 3.2).",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-03-p0075-x002",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan ('๐๐ล5181' = coastal; '4', '0', '00' were noise). Sentence continues on the page (participatory learning, pollution, 2004 tsunami example).",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0001-x004",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; 'กาล«15' = markets, '15' was noise. Item letter is ฉ (stored OCR 'a.').",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0001-x005",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; starts mid-sentence. It is the tail of x004 (overlapping quote).",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0001-x006",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan (800 tulip varieties, March-May). Photo credits dropped.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0002-x001",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '9' was noise. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0002-x003",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; stored OCR repeated a garbled line. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0003-x002",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '9.' = item letter ข. Ends at a sentence end.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0004-x001",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan ('ฐreอท chic' = green chic). All 5 elements present.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0005-x001",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '8' was noise. Lead-in only: the impacts (4.1.1 onward) follow and are not in the quote.",
+   "checked_by": "claude:scan-read-110dpi"
+  }
+ ],
+ "counts": {
+  "transcribed": 8,
+  "partial": 3,
+  "items": 11
+ },
+ "remaining_queue": {
+  "quotes": 6,
+  "pages": [
+   "HUM-04-p0006",
+   "HUM-04-p0012",
+   "HUM-04-p0014",
+   "HUM-04-p0015",
+   "HUM-04-p0016"
+  ]
+ }
+}
