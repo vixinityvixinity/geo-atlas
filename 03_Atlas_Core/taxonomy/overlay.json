@@ -1,0 +1,1006 @@
+{
+ "schema": 1,
+ "status": "provisional_claude_self_review",
+ "categories": [
+  {
+   "id": "NAV-tou-foundations",
+   "label": {
+    "en": "Tourism foundations",
+    "th": "พื้นฐานการท่องเที่ยว"
+   },
+   "parent": "G000046",
+   "basis": "organizational",
+   "note": "Definitions and the conditions for travel.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-visitors",
+   "label": {
+    "en": "Visitor and travel classifications",
+    "th": "การจำแนกผู้มาเยือนและการเดินทาง"
+   },
+   "parent": "G000046",
+   "basis": "textbook",
+   "note": "UN visitor and travel classes quoted by the textbook.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-system",
+   "label": {
+    "en": "Tourism system and supply",
+    "th": "ระบบและอุปทานการท่องเที่ยว"
+   },
+   "parent": "G000046",
+   "basis": "textbook",
+   "note": "Leiper's system with demand and supply elements.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-mobility",
+   "label": {
+    "en": "Tourism mobility",
+    "th": "การเคลื่อนย้ายเพื่อการท่องเที่ยว"
+   },
+   "parent": "G000046",
+   "basis": "textbook",
+   "note": "Flows and transport.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-types",
+   "label": {
+    "en": "Types of tourism",
+    "th": "ประเภทการท่องเที่ยว"
+   },
+   "parent": "G000046",
+   "basis": "textbook",
+   "note": "Textbook classes by resource source, plus setting and special interest.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-development",
+   "label": {
+    "en": "Tourism development",
+    "th": "การพัฒนาการท่องเที่ยว"
+   },
+   "parent": "G000046",
+   "basis": "organizational",
+   "note": "Growth and development approaches.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-sustainability",
+   "label": {
+    "en": "Tourism sustainability and impacts",
+    "th": "ความยั่งยืนและผลกระทบการท่องเที่ยว"
+   },
+   "parent": "G000046",
+   "basis": "organizational",
+   "note": "Impacts, responsibility and indicators.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-setting",
+   "label": {
+    "en": "Tourism by setting",
+    "th": "การท่องเที่ยวตามพื้นที่"
+   },
+   "parent": "NAV-tou-types",
+   "basis": "organizational",
+   "note": "Urban or rural setting; overlaps the resource-based types.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-tou-urbandev",
+   "label": {
+    "en": "Urban tourism development concepts",
+    "th": "แนวคิดการพัฒนาการท่องเที่ยวเมือง"
+   },
+   "parent": "NAV-tou-development",
+   "basis": "textbook",
+   "note": "City development concepts presented together in the textbook.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-urb-change",
+   "label": {
+    "en": "Urbanization and urban change",
+    "th": "การกลายเป็นเมืองและการเปลี่ยนแปลงเมือง"
+   },
+   "parent": "G000042",
+   "basis": "organizational",
+   "note": "Processes and stage models.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-urb-structure",
+   "label": {
+    "en": "Urban land use and internal structure",
+    "th": "การใช้ที่ดินและโครงสร้างภายในเมือง"
+   },
+   "parent": "G000042",
+   "basis": "organizational",
+   "note": "Zones, land value and residence.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-urb-systems",
+   "label": {
+    "en": "Urban hierarchy and systems",
+    "th": "ลำดับศักย์และระบบเมือง"
+   },
+   "parent": "G000042",
+   "basis": "organizational",
+   "note": "Size, rank and service areas.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-urb-issues",
+   "label": {
+    "en": "Urban functions and problems",
+    "th": "หน้าที่และปัญหาเมือง"
+   },
+   "parent": "G000042",
+   "basis": "organizational",
+   "note": "What towns do and what goes wrong.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-cul-religion",
+   "label": {
+    "en": "Geography of religion",
+    "th": "ภูมิศาสตร์ศาสนา"
+   },
+   "parent": "G000040",
+   "basis": "academic",
+   "note": "Established subfield; groups both textbook classifications.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-cul-change",
+   "label": {
+    "en": "Cultural diffusion and change",
+    "th": "การแพร่กระจายและการเปลี่ยนแปลงทางวัฒนธรรม"
+   },
+   "parent": "G000040",
+   "basis": "organizational",
+   "note": "Diffusion and innovation.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-eco-industry",
+   "label": {
+    "en": "Industry and industrial location",
+    "th": "อุตสาหกรรมและทำเลที่ตั้ง"
+   },
+   "parent": "G000041",
+   "basis": "organizational",
+   "note": "Industrial geography topics.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-geo-landforms",
+   "label": {
+    "en": "Landforms and landscapes",
+    "th": "ภูมิลักษณ์และภูมิประเทศ"
+   },
+   "parent": "G000001",
+   "basis": "organizational",
+   "note": "Landforms outside a process family.",
+   "status": "provisional"
+  },
+  {
+   "id": "NAV-geo-sediment",
+   "label": {
+    "en": "Sediments and their properties",
+    "th": "ตะกอนและสมบัติของตะกอน"
+   },
+   "parent": "G000001",
+   "basis": "organizational",
+   "note": "Materials and properties.",
+   "status": "provisional"
+  }
+ ],
+ "moves": [
+  {
+   "ref": "TGP-510980427e",
+   "label": "Tourism",
+   "parent": "NAV-tou-foundations",
+   "basis": "organizational",
+   "note": "Foundation idea."
+  },
+  {
+   "ref": "TGP-be40693ee0",
+   "label": "Recreation",
+   "parent": "NAV-tou-foundations",
+   "basis": "organizational",
+   "note": "Foundation idea."
+  },
+  {
+   "ref": "TGP-20e60efc46",
+   "label": "Tourism motivation",
+   "parent": "NAV-tou-foundations",
+   "basis": "organizational",
+   "note": "Foundation idea."
+  },
+  {
+   "ref": "TGP-c95ced311c",
+   "label": "Income as a tourism factor",
+   "parent": "NAV-tou-foundations",
+   "basis": "organizational",
+   "note": "Foundation idea."
+  },
+  {
+   "ref": "TGP-636558b852",
+   "label": "Tourist",
+   "parent": "NAV-tou-visitors",
+   "basis": "textbook",
+   "note": "Visitor or travel classification."
+  },
+  {
+   "ref": "TGP-80cc47a06f",
+   "label": "Excursionist",
+   "parent": "NAV-tou-visitors",
+   "basis": "textbook",
+   "note": "Visitor or travel classification."
+  },
+  {
+   "ref": "TGP-4e640a3957",
+   "label": "Scopes of tourism",
+   "parent": "NAV-tou-visitors",
+   "basis": "textbook",
+   "note": "Visitor or travel classification."
+  },
+  {
+   "ref": "TGP-7ae8509599",
+   "label": "Domestic and international travel",
+   "parent": "NAV-tou-visitors",
+   "basis": "textbook",
+   "note": "Visitor or travel classification."
+  },
+  {
+   "ref": "TGP-4841ecf54f",
+   "label": "Inbound and outbound travel",
+   "parent": "NAV-tou-visitors",
+   "basis": "textbook",
+   "note": "Visitor or travel classification."
+  },
+  {
+   "ref": "TGP-fbdac9490f",
+   "label": "Leiper tourism system model",
+   "parent": "NAV-tou-system",
+   "basis": "textbook",
+   "note": "Element of the tourism system."
+  },
+  {
+   "ref": "TGP-48f270f82c",
+   "label": "Tourism demand and supply",
+   "parent": "NAV-tou-system",
+   "basis": "textbook",
+   "note": "Element of the tourism system."
+  },
+  {
+   "ref": "TGP-1e25147c13",
+   "label": "Tourist attraction",
+   "parent": "NAV-tou-system",
+   "basis": "textbook",
+   "note": "Element of the tourism system."
+  },
+  {
+   "ref": "TGP-cd9c55e4bb",
+   "label": "Tourism facilities",
+   "parent": "NAV-tou-system",
+   "basis": "textbook",
+   "note": "Element of the tourism system."
+  },
+  {
+   "ref": "TGP-1eb088732b",
+   "label": "Tourism activities",
+   "parent": "NAV-tou-system",
+   "basis": "textbook",
+   "note": "Element of the tourism system."
+  },
+  {
+   "ref": "TGP-0353e03f62",
+   "label": "Mobility",
+   "parent": "NAV-tou-mobility",
+   "basis": "textbook",
+   "note": "Mobility and transport."
+  },
+  {
+   "ref": "TGP-842aa8d606",
+   "label": "Tourist travel modes",
+   "parent": "NAV-tou-mobility",
+   "basis": "textbook",
+   "note": "Mobility and transport."
+  },
+  {
+   "ref": "TGP-5d32ed3479",
+   "label": "nature-based tourism",
+   "parent": "NAV-tou-types",
+   "basis": "textbook",
+   "note": "Textbook class by resource source."
+  },
+  {
+   "ref": "TGP-b850ca60cd",
+   "label": "cultural tourism",
+   "parent": "NAV-tou-types",
+   "basis": "textbook",
+   "note": "Textbook class by resource source."
+  },
+  {
+   "ref": "TGP-fdba5832e8",
+   "label": "combined tourism",
+   "parent": "NAV-tou-types",
+   "basis": "textbook",
+   "note": "Textbook class by resource source."
+  },
+  {
+   "ref": "TGP-996f4ed1fe",
+   "label": "niche tourism",
+   "parent": "NAV-tou-types",
+   "basis": "organizational",
+   "note": "Special-interest family."
+  },
+  {
+   "ref": "TGP-795034c658",
+   "label": "adventure tourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "textbook",
+   "note": "Textbook: a form of nature-based tourism. The old parent came from an \"includes\" (composition) link read as taxonomy."
+  },
+  {
+   "ref": "TGP-523129cf8b",
+   "label": "coastal and marine tourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "textbook",
+   "note": "Textbook: a form of nature-based tourism. The old parent came from an \"includes\" (composition) link read as taxonomy."
+  },
+  {
+   "ref": "TGP-1f45f0887b",
+   "label": "wildlife tourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "textbook",
+   "note": "Textbook: a form of nature-based tourism. The old parent came from an \"includes\" (composition) link read as taxonomy."
+  },
+  {
+   "ref": "TGP-7b993736dd",
+   "label": "geotourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "textbook",
+   "note": "Textbook: a form of nature-based tourism. The old parent came from an \"includes\" (composition) link read as taxonomy."
+  },
+  {
+   "ref": "TGP-eac22fc11a",
+   "label": "agritourism",
+   "parent": "TGP-b850ca60cd",
+   "basis": "textbook",
+   "note": "Textbook: agritourism is a form of cultural tourism."
+  },
+  {
+   "ref": "TGP-a9947f9268",
+   "label": "festival tourism",
+   "parent": "TGP-b850ca60cd",
+   "basis": "organizational",
+   "note": "Culture is the attraction."
+  },
+  {
+   "ref": "TGP-b216bea2b0",
+   "label": "Creative tourism",
+   "parent": "TGP-b850ca60cd",
+   "basis": "organizational",
+   "note": "Culture is the attraction."
+  },
+  {
+   "ref": "TGP-84a84dc22b",
+   "label": "Creative space",
+   "parent": "TGP-b216bea2b0",
+   "basis": "textbook",
+   "note": "Textbook: contributes to creative tourism."
+  },
+  {
+   "ref": "TGP-6a84ebc734",
+   "label": "Creative spectacle",
+   "parent": "TGP-b216bea2b0",
+   "basis": "textbook",
+   "note": "Textbook: contributes to creative tourism."
+  },
+  {
+   "ref": "TGP-98bc7bbd02",
+   "label": "Creative experience",
+   "parent": "TGP-b216bea2b0",
+   "basis": "textbook",
+   "note": "Textbook: contributes to creative tourism."
+  },
+  {
+   "ref": "TGP-b1a99c114d",
+   "label": "ecotourism",
+   "parent": "TGP-fdba5832e8",
+   "basis": "textbook",
+   "note": "Textbook lists four combined types."
+  },
+  {
+   "ref": "TGP-8d9b0035df",
+   "label": "green tourism",
+   "parent": "TGP-fdba5832e8",
+   "basis": "textbook",
+   "note": "Textbook lists four combined types."
+  },
+  {
+   "ref": "TGP-d94bc4b78d",
+   "label": "NEAT tourism",
+   "parent": "TGP-fdba5832e8",
+   "basis": "textbook",
+   "note": "Textbook lists four combined types."
+  },
+  {
+   "ref": "TGP-a18537dc71",
+   "label": "MICE tourism",
+   "parent": "TGP-fdba5832e8",
+   "basis": "textbook",
+   "note": "Textbook lists four combined types."
+  },
+  {
+   "ref": "TGP-cfbe6327f0",
+   "label": "spa and wellness tourism",
+   "parent": "TGP-996f4ed1fe",
+   "basis": "textbook",
+   "note": "Textbook: a niche form."
+  },
+  {
+   "ref": "TGP-5f137b344d",
+   "label": "sport tourism",
+   "parent": "TGP-996f4ed1fe",
+   "basis": "organizational",
+   "note": "Special-interest travel."
+  },
+  {
+   "ref": "TGP-9057296c21",
+   "label": "winter sports",
+   "parent": "TGP-5f137b344d",
+   "basis": "textbook",
+   "note": "Sport form."
+  },
+  {
+   "ref": "TGP-b04176a880",
+   "label": "urban tourism",
+   "parent": "NAV-tou-setting",
+   "basis": "organizational",
+   "note": "Setting-based form."
+  },
+  {
+   "ref": "TGP-688eeafb91",
+   "label": "rural tourism",
+   "parent": "NAV-tou-setting",
+   "basis": "organizational",
+   "note": "Setting-based form."
+  },
+  {
+   "ref": "TGP-0c5c339dd8",
+   "label": "Growth of tourism",
+   "parent": "NAV-tou-development",
+   "basis": "organizational",
+   "note": "Growth and approach."
+  },
+  {
+   "ref": "TGP-f3e4ca445c",
+   "label": "Community-based tourism",
+   "parent": "NAV-tou-development",
+   "basis": "organizational",
+   "note": "Growth and approach."
+  },
+  {
+   "ref": "TGP-d75815230e",
+   "label": "Creative city",
+   "parent": "NAV-tou-urbandev",
+   "basis": "textbook",
+   "note": "Urban development concept."
+  },
+  {
+   "ref": "TGP-e216bd817f",
+   "label": "Fantasy city",
+   "parent": "NAV-tou-urbandev",
+   "basis": "textbook",
+   "note": "Urban development concept."
+  },
+  {
+   "ref": "TGP-769aa4d5c5",
+   "label": "Festival market",
+   "parent": "NAV-tou-urbandev",
+   "basis": "textbook",
+   "note": "Urban development concept."
+  },
+  {
+   "ref": "TGP-0f2283f557",
+   "label": "Sport event tourism concept",
+   "parent": "NAV-tou-urbandev",
+   "basis": "textbook",
+   "note": "Urban development concept."
+  },
+  {
+   "ref": "ENR-db0fd9a450",
+   "label": "Impacts of tourism",
+   "parent": "NAV-tou-sustainability",
+   "basis": "organizational",
+   "note": "Impacts and management."
+  },
+  {
+   "ref": "TGP-6987a37a52",
+   "label": "Responsible tourism",
+   "parent": "NAV-tou-sustainability",
+   "basis": "organizational",
+   "note": "Impacts and management."
+  },
+  {
+   "ref": "TGP-6ba30a6f4a",
+   "label": "WTO sustainable tourism indicators",
+   "parent": "NAV-tou-sustainability",
+   "basis": "organizational",
+   "note": "Impacts and management."
+  },
+  {
+   "ref": "anchor:cat-settlement",
+   "label": "Settlement geography",
+   "parent": "G000038",
+   "basis": "organizational",
+   "note": "Recorded 2026-12-09 decision: Settlement geography under Human geography."
+  },
+  {
+   "ref": "G000042",
+   "label": "Urban geography",
+   "parent": "anchor:cat-settlement",
+   "basis": "organizational",
+   "note": "Recorded 2026-12-09 decision: Urban geography is a child."
+  },
+  {
+   "ref": "TGP-7cd7b54e30",
+   "label": "Urbanization",
+   "parent": "NAV-urb-change",
+   "basis": "organizational",
+   "note": "Urban change."
+  },
+  {
+   "ref": "TGP-ac5d9baada",
+   "label": "Four-stage urban development in MEDC",
+   "parent": "NAV-urb-change",
+   "basis": "organizational",
+   "note": "Urban change."
+  },
+  {
+   "ref": "TGP-11e76aa4b6",
+   "label": "Urban growth",
+   "parent": "NAV-urb-change",
+   "basis": "organizational",
+   "note": "Urban change."
+  },
+  {
+   "ref": "TGP-2d7dd57995",
+   "label": "central-city decline",
+   "parent": "NAV-urb-change",
+   "basis": "organizational",
+   "note": "Urban change."
+  },
+  {
+   "ref": "TGP-ed4b9240da",
+   "label": "Urbanization curve",
+   "parent": "TGP-7cd7b54e30",
+   "basis": "organizational",
+   "note": "The curve describes urbanization."
+  },
+  {
+   "ref": "TGP-8446a8577f",
+   "label": "residential area",
+   "parent": "NAV-urb-structure",
+   "basis": "organizational",
+   "note": "Internal structure."
+  },
+  {
+   "ref": "TGP-ba0a0d9ddd",
+   "label": "Central business district",
+   "parent": "NAV-urb-structure",
+   "basis": "organizational",
+   "note": "Internal structure."
+  },
+  {
+   "ref": "TGP-94d977ed7e",
+   "label": "bid-rent curve theory",
+   "parent": "NAV-urb-structure",
+   "basis": "organizational",
+   "note": "Internal structure."
+  },
+  {
+   "ref": "TGP-24dc953f58",
+   "label": "settlement hierarchy",
+   "parent": "NAV-urb-systems",
+   "basis": "organizational",
+   "note": "Urban system."
+  },
+  {
+   "ref": "TGP-bdff6599e5",
+   "label": "Central place theory",
+   "parent": "NAV-urb-systems",
+   "basis": "organizational",
+   "note": "Urban system."
+  },
+  {
+   "ref": "TGP-ccd835ee42",
+   "label": "rank-size rule",
+   "parent": "NAV-urb-systems",
+   "basis": "organizational",
+   "note": "Urban system."
+  },
+  {
+   "ref": "TGP-d064abb1f2",
+   "label": "Primate city",
+   "parent": "NAV-urb-systems",
+   "basis": "organizational",
+   "note": "Urban system."
+  },
+  {
+   "ref": "TGP-874d8819c3",
+   "label": "Megacity",
+   "parent": "NAV-urb-systems",
+   "basis": "organizational",
+   "note": "Urban system."
+  },
+  {
+   "ref": "TGP-2cf5ba9e0f",
+   "label": "Global city",
+   "parent": "NAV-urb-systems",
+   "basis": "organizational",
+   "note": "Urban system."
+  },
+  {
+   "ref": "TGP-f628998512",
+   "label": "sphere of influence",
+   "parent": "NAV-urb-systems",
+   "basis": "organizational",
+   "note": "Urban system."
+  },
+  {
+   "ref": "TGP-7594964b0f",
+   "label": "range of goods",
+   "parent": "TGP-bdff6599e5",
+   "basis": "textbook",
+   "note": "Component of central place theory."
+  },
+  {
+   "ref": "TGP-c9977861d8",
+   "label": "order of goods and services",
+   "parent": "TGP-bdff6599e5",
+   "basis": "textbook",
+   "note": "Component of central place theory."
+  },
+  {
+   "ref": "TGP-4d2f508c0a",
+   "label": "urban function",
+   "parent": "NAV-urb-issues",
+   "basis": "organizational",
+   "note": "Function or problem."
+  },
+  {
+   "ref": "TGP-826a611c95",
+   "label": "Urban problems",
+   "parent": "NAV-urb-issues",
+   "basis": "organizational",
+   "note": "Function or problem."
+  },
+  {
+   "ref": "TGP-41a23849da",
+   "label": "slum",
+   "parent": "TGP-826a611c95",
+   "basis": "organizational",
+   "note": "An urban problem form."
+  },
+  {
+   "ref": "ENR-0506c5c5c7",
+   "label": "Follower-based groups of religions",
+   "parent": "NAV-cul-religion",
+   "basis": "organizational",
+   "note": "Religion classification or religion."
+  },
+  {
+   "ref": "ENR-2b4b418693",
+   "label": "Belief-based groups of religions",
+   "parent": "NAV-cul-religion",
+   "basis": "organizational",
+   "note": "Religion classification or religion."
+  },
+  {
+   "ref": "TGP-058882ec2e",
+   "label": "Jainism",
+   "parent": "NAV-cul-religion",
+   "basis": "organizational",
+   "note": "Religion classification or religion."
+  },
+  {
+   "ref": "TGP-c81e511aef",
+   "label": "Sikhism",
+   "parent": "NAV-cul-religion",
+   "basis": "organizational",
+   "note": "Religion classification or religion."
+  },
+  {
+   "ref": "TGP-36a097864a",
+   "label": "Cultural diffusion",
+   "parent": "NAV-cul-change",
+   "basis": "organizational",
+   "note": "Change process."
+  },
+  {
+   "ref": "TGP-767132129a",
+   "label": "Innovation",
+   "parent": "NAV-cul-change",
+   "basis": "organizational",
+   "note": "Change process."
+  },
+  {
+   "ref": "TGP-9095637906",
+   "label": "push factor",
+   "parent": "G000047",
+   "basis": "textbook",
+   "note": "Migration factor."
+  },
+  {
+   "ref": "TGP-7fc6de44f6",
+   "label": "pull factor",
+   "parent": "G000047",
+   "basis": "textbook",
+   "note": "Migration factor."
+  },
+  {
+   "ref": "TGP-398e4b1569",
+   "label": "Industrial Revolution",
+   "parent": "NAV-eco-industry",
+   "basis": "organizational",
+   "note": "Industry topic."
+  },
+  {
+   "ref": "TGP-6128376a71",
+   "label": "Weber industrial location theory",
+   "parent": "NAV-eco-industry",
+   "basis": "organizational",
+   "note": "Industry topic."
+  },
+  {
+   "ref": "TGP-af1cbc18b9",
+   "label": "Global industrial shift",
+   "parent": "NAV-eco-industry",
+   "basis": "organizational",
+   "note": "Industry topic."
+  },
+  {
+   "ref": "TGP-0edb7a4dba",
+   "label": "Land use",
+   "parent": "G000041",
+   "basis": "organizational",
+   "note": "General human land use; was directly under Human geography."
+  },
+  {
+   "ref": "TGP-d98fed2ab4",
+   "label": "Environmental determinism",
+   "parent": "G000048",
+   "basis": "academic",
+   "note": "Human and environment theory; was directly under Human geography."
+  },
+  {
+   "ref": "G000017",
+   "label": "Bajada",
+   "parent": "NAV-geo-landforms",
+   "basis": "organizational",
+   "note": "Landform or landscape."
+  },
+  {
+   "ref": "TGP-93b5003ab6",
+   "label": "coast",
+   "parent": "NAV-geo-landforms",
+   "basis": "organizational",
+   "note": "Landform or landscape."
+  },
+  {
+   "ref": "G000036",
+   "label": "Delta",
+   "parent": "NAV-geo-landforms",
+   "basis": "organizational",
+   "note": "Landform or landscape."
+  },
+  {
+   "ref": "G000021",
+   "label": "Desert",
+   "parent": "NAV-geo-landforms",
+   "basis": "organizational",
+   "note": "Landform or landscape."
+  },
+  {
+   "ref": "G000022",
+   "label": "Sand",
+   "parent": "NAV-geo-sediment",
+   "basis": "organizational",
+   "note": "Sediment or property."
+  },
+  {
+   "ref": "G000023",
+   "label": "Silt",
+   "parent": "NAV-geo-sediment",
+   "basis": "organizational",
+   "note": "Sediment or property."
+  },
+  {
+   "ref": "G000019",
+   "label": "Grain size",
+   "parent": "NAV-geo-sediment",
+   "basis": "organizational",
+   "note": "Sediment or property."
+  },
+  {
+   "ref": "G000018",
+   "label": "Sediment cohesion",
+   "parent": "NAV-geo-sediment",
+   "basis": "organizational",
+   "note": "Sediment or property."
+  },
+  {
+   "ref": "G000025",
+   "label": "Detrital sediment",
+   "parent": "NAV-geo-sediment",
+   "basis": "organizational",
+   "note": "Sediment or property."
+  },
+  {
+   "ref": "G000026",
+   "label": "Dissolved sediment",
+   "parent": "NAV-geo-sediment",
+   "basis": "organizational",
+   "note": "Sediment or property."
+  },
+  {
+   "ref": "G000015",
+   "label": "Dune",
+   "parent": "G000002",
+   "basis": "organizational",
+   "note": "Dunes are aeolian landforms; the general home stays as secondary."
+  }
+ ],
+ "secondary": [
+  {
+   "ref": "TGP-b1a99c114d",
+   "label": "ecotourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "academic",
+   "note": "https://www.untourism.int/sustainable-development/ecotourism-and-protected-areas (ecotourism is a nature-based form of tourism)"
+  },
+  {
+   "ref": "TGP-b1a99c114d",
+   "label": "ecotourism",
+   "parent": "NAV-tou-sustainability",
+   "basis": "academic",
+   "note": "https://leap.unep.org/en/knowledge/glossary/sustainable-tourism (ecotourism listed under sustainable tourism)"
+  },
+  {
+   "ref": "TGP-8d9b0035df",
+   "label": "green tourism",
+   "parent": "NAV-tou-sustainability",
+   "basis": "textbook",
+   "note": "Textbook ties these to sustainability."
+  },
+  {
+   "ref": "TGP-f3e4ca445c",
+   "label": "Community-based tourism",
+   "parent": "NAV-tou-sustainability",
+   "basis": "textbook",
+   "note": "Textbook ties these to sustainability."
+  },
+  {
+   "ref": "TGP-7b993736dd",
+   "label": "geotourism",
+   "parent": "TGP-996f4ed1fe",
+   "basis": "textbook",
+   "note": "Textbook: a niche form."
+  },
+  {
+   "ref": "TGP-eac22fc11a",
+   "label": "agritourism",
+   "parent": "TGP-996f4ed1fe",
+   "basis": "textbook",
+   "note": "Textbook: a niche form."
+  },
+  {
+   "ref": "TGP-eac22fc11a",
+   "label": "agritourism",
+   "parent": "NAV-tou-setting",
+   "basis": "organizational",
+   "note": "Rural setting."
+  },
+  {
+   "ref": "TGP-f3e4ca445c",
+   "label": "Community-based tourism",
+   "parent": "NAV-tou-setting",
+   "basis": "organizational",
+   "note": "Rural setting."
+  },
+  {
+   "ref": "TGP-b04176a880",
+   "label": "urban tourism",
+   "parent": "G000042",
+   "basis": "textbook",
+   "note": "Existing urban navigation kept."
+  },
+  {
+   "ref": "G000042",
+   "label": "Urban geography",
+   "parent": "G000038",
+   "basis": "organizational",
+   "note": "Existing parent kept."
+  },
+  {
+   "ref": "TGP-d98fed2ab4",
+   "label": "Environmental determinism",
+   "parent": "G000040",
+   "basis": "organizational",
+   "note": "Also taught in cultural geography."
+  },
+  {
+   "ref": "TGP-980d9b7ce1",
+   "label": "Gross domestic product",
+   "parent": "TGP-2e35f5dd1a",
+   "basis": "organizational",
+   "note": "GDP is a development indicator."
+  },
+  {
+   "ref": "G000015",
+   "label": "Dune",
+   "parent": "G000001",
+   "basis": "organizational",
+   "note": "Existing parent kept."
+  },
+  {
+   "ref": "TGP-0f2283f557",
+   "label": "Sport event tourism concept",
+   "parent": "TGP-5f137b344d",
+   "basis": "organizational",
+   "note": "Existing parent kept."
+  }
+ ],
+ "review_queue": [
+  {
+   "id": "Q01",
+   "question": "Ecotourism, green, NEAT and MICE keep the textbook class \"combined tourism\" as primary parent. UN Tourism treats ecotourism as nature-based. Should ecotourism move its primary home there?",
+   "current": "textbook primary, nature-based secondary"
+  },
+  {
+   "id": "Q02",
+   "question": "MICE tourism is usually classed as business tourism, not as a nature and culture mix. Keep the textbook grouping?",
+   "current": "textbook grouping kept"
+  },
+  {
+   "id": "Q03",
+   "question": "Core-periphery and North-South models sit under Dependency theory in the reviewed data. They are models it uses rather than kinds of it. Move to Development as sibling models?",
+   "current": "unchanged (existing editorial decision)"
+  },
+  {
+   "id": "Q04",
+   "question": "Jainism and Sikhism are not placed in the follower-based classes by the approved passages. Which class, if any?",
+   "current": "directly under Geography of religion"
+  },
+  {
+   "id": "Q05",
+   "question": "Environmental determinism: Integrated geography or Cultural geography as primary home?",
+   "current": "Integrated, Cultural secondary"
+  },
+  {
+   "id": "Q06",
+   "question": "Land use is generic. Economic geography, or a shared concept under Core concepts?",
+   "current": "Economic geography"
+  },
+  {
+   "id": "Q07",
+   "question": "Three headings join two ideas (demand and supply, domestic and international, inbound and outbound). Splitting needs new concepts with approved items.",
+   "current": "kept as one node each"
+  },
+  {
+   "id": "Q08",
+   "question": "Node types look doubtful for several concepts (tourism forms typed phenomenon; Leiper areas typed entity). Type review is separate from taxonomy.",
+   "current": "types unchanged"
+  }
+ ]
+}
