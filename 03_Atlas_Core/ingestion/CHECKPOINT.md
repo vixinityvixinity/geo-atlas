@@ -21,7 +21,16 @@ Backlog counts (relationships / classes / cases / flagged / unresolved): tourism
 Per-scope `candidates.json` `unresolved` lists and `review-decisions.json` flagged confirmations hold them. Recurring themes: no node type for human activities, practices and religions (typed `concept` or `phenomenon`, conditional); Zionism / Jewish dispersal owned by no scope; dated label "primitive herding"; pilot village forms reused by the "other" scope (treat the pilot as the single source); every acceptance is Claude self-review.
 Pilot quarantine: peak land value intersection (Thai term and quote), threshold population (Thai term), Pattaya recreational business district (quote starts mid-sentence), walled village and classical theory (claims uncertain), urbanization curve link (needs retarget to development country groups).
 
+## Run log: fresh-session trial 1 (2026-12-10, scope political)
+
+`08_Tools/extraction/backlog_audit.py` (new, tested, no model calls): quote check by locator against the reconstruction lines (line set, per-line flags, agreement >= 0.95, text sanity, editorial scan-check wording), placement and type rules, strength recomputed from `strength.py` levels, and a filter. Output `03_Atlas_Core/ingestion/backlog-political-audit.json` (ids, flags, hashes; no source text). Needs the workspace editorial files (`controller-runs/editorial-decisions-HUM-02`), read-only.
+
+Result for political (8 records: 6 staged concepts + 2 edges): placement 0 flags, type 0 flags, strength 0 flags. Quote: 0 clean. 6 items on 3 pages (HUM-01 p85, HUM-02 p63, p89) have only a "gloss and citation match" editorial check, so they need a scan transcript; 2 records only need a correction verdict (Fact Audit). Reader queue: `reader_queue` in the audit file. Model calls this run: 0. Tokens this session: roughly 0.25M (estimate; the harness gives no counter) vs about 2.3M for the pilot's agent work.
+Limit found: the scripts cannot confirm a transcription without the scan, so the reader pass for those 6 items stays. Placement and type rules only catch structure errors; they do not replace the owner/ChatGPT ontology review.
+
 ## Next steps (fresh session)
+
+0. Political: reader pass on the 6 queued items (3 pages), then `ingest_plan.py claims` and `plan` for the scope. Then repeat `backlog_audit.py` on the next smallest scope (population).
 
 1. Owner approves the token plan (see the thread report).
 2. Per backlog scope: `ingest_plan.py claims` (deterministic) from the PC editorial files, deterministic scan matching, then only the unmatched passages go to a bounded reader pass.

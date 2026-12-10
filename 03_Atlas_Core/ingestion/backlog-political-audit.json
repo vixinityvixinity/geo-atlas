@@ -1,0 +1,237 @@
+{
+ "counts": {
+  "clean": 0,
+  "flagged": 8,
+  "reader_items": 6,
+  "reader_pages": 3,
+  "records": 8,
+  "unresolved_questions": 4
+ },
+ "inputs": {
+  "scope_input_sha256": "9ec382062218a3f24c7f93396c3f55a6779a43d2e3789e033a7c70bdeeb9f5b3"
+ },
+ "min_agreement": 0.95,
+ "note": "A clean record passed only the deterministic checks; it is still Claude secondary review, never independent. Source text is not stored here.",
+ "reader_queue": {
+  "HUM-01-p0085": [
+   "HUM-01-p0085-x002"
+  ],
+  "HUM-02-p0063": [
+   "HUM-02-p0063-x006",
+   "HUM-02-p0063-x007"
+  ],
+  "HUM-02-p0089": [
+   "HUM-02-p0089-x001",
+   "HUM-02-p0089-x002",
+   "HUM-02-p0089-x003"
+  ]
+ },
+ "records": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-36f8f21e88",
+   "items": [
+    "HUM-02-p0089-x003"
+   ],
+   "kind": "concept",
+   "label": "Early imperialism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-710eca7e25",
+   "items": [
+    "HUM-01-p0085-x002"
+   ],
+   "kind": "concept",
+   "label": "Zionism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-80c7f9f4e4",
+   "items": [
+    "HUM-02-p0089-x001"
+   ],
+   "kind": "concept",
+   "label": "Imperialism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-a2833653fe",
+   "items": [
+    "HUM-02-p0089-x006"
+   ],
+   "kind": "concept",
+   "label": "New imperialism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "locator_lines_mismatch",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-bcf294fca2",
+   "items": [
+    "HUM-02-p0063-x006",
+    "HUM-02-p0063-x007"
+   ],
+   "kind": "concept",
+   "label": "international organizations"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c65712d516",
+   "items": [
+    "HUM-02-p0089-x002"
+   ],
+   "kind": "concept",
+   "label": "Colonization"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-413d4e9c6a",
+   "items": [
+    "HUM-02-p0089-x006",
+    "HUM-02-p0089-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0089-xr02",
+   "items": [
+    "HUM-02-p0089-x003",
+    "HUM-02-p0089-x001"
+   ],
+   "kind": "relationship"
+  }
+ ],
+ "review_queue": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-36f8f21e88"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-710eca7e25"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-80c7f9f4e4"
+  },
+  {
+   "flags": {
+    "quote": [
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-a2833653fe"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "locator_lines_mismatch",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-bcf294fca2"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c65712d516"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-413d4e9c6a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-02-p0089-xr02"
+  }
+ ],
+ "run": "backlog-political",
+ "schema": 1,
+ "tool": "backlog_audit.py",
+ "unresolved_questions": [
+  "colonization-imperialism",
+  "industrial-revolution-endpoint",
+  "regional-groupings-international-organizations",
+  "zionism-type"
+ ]
+}
