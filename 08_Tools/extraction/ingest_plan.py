@@ -231,11 +231,12 @@ def admitted(nodes, edges, dr, mode):
     return an, ae
 
 
-def reserve(path, core, node_ids, edge_ids):
-    """Append-only reservations of permanent numbers above the Core maximum."""
+def reserve(path, core, node_ids, edge_ids, floors=()):
+    """Append-only reservations of permanent numbers above the Core maximum and above other runs' reservation files (floors)."""
     res = load(path) if path and Path(path).exists() else {"schema": SCHEMA, "status": "reserved_not_allocated", "concepts": {}, "relationships": {}}
-    g = max(num("G", [c["id"] for c in core["concepts"]]), num("G", res["concepts"].values()))
-    r = max(num("R", [x["id"] for x in core["relationships"]]), num("R", res["relationships"].values()))
+    others = [load(f) for f in floors if Path(f).exists() and Path(f).resolve() != Path(path).resolve()]
+    g = max([num("G", [c["id"] for c in core["concepts"]]), num("G", res["concepts"].values())] + [num("G", o["concepts"].values()) for o in others])
+    r = max([num("R", [x["id"] for x in core["relationships"]]), num("R", res["relationships"].values())] + [num("R", o["relationships"].values()) for o in others])
     order = {"category_anchor": 0, "class": 1, "staged": 2, "context": 3}
     for kind, nid in sorted(node_ids, key=lambda x: (order.get(x[0], 9), x[1])):
         if nid not in res["concepts"]:
@@ -380,7 +381,7 @@ def plan(args):
     out_dir = Path(args.out_dir or ROOT / "03_Atlas_Core/ingestion" / run.name)
     res = reserve(out_dir / "id-reservations.json", core,
                   [(n["kind"], n["id"]) for n in dr["nodes"] if n["kind"] in ("staged", "class", "category_anchor", "context")],
-                  [e["id"] for e in dr["edges"]])
+                  [e["id"] for e in dr["edges"]], floors=getattr(args, "after_reservations", None) or ())
     result = {}
     for mode in ("independent", "preview"):
         gn, ge = {k: list(v) for k, v in gate_n.items()}, {k: list(v) for k, v in gate_e.items()}
@@ -1020,6 +1021,7 @@ def main(argv=None):
     sub.choices["plan"].add_argument("--out-dir")
     sub.choices["plan"].add_argument("--candidate-core", help="also write the preview-mode candidate Core here (not an ingestion input)")
     sub.choices["plan"].add_argument("--candidate-core-secondary", help="also write the secondary-review candidate Core here (not an ingestion input)")
+    sub.choices["plan"].add_argument("--after-reservations", nargs="*", default=[], help="other runs' id-reservations.json files: new numbers start above their maximum, so scopes never share a reserved ID")
     sub.choices["preview"].add_argument("--staged", default=str(ROOT / "04_Website/world/data/staged"))
     sub.choices["preview"].add_argument("--out", required=True)
     sub.choices["preview"].add_argument("--mode", choices=("self_review", "secondary"), default="self_review", help="secondary overlays only what the Claude secondary review admitted")

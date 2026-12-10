@@ -160,5 +160,15 @@ class PilotPlan(unittest.TestCase):
         self.assertTrue(all(c["enrichment"]["review"] == "claude_secondary" for c in enr))
 
 
+
+class ScopeReservations(unittest.TestCase):
+    def test_scopes_never_share_a_reserved_id(self):
+        base = ROOT / "03_Atlas_Core/ingestion"
+        a = json.loads((base / "pilot-development-settlement/id-reservations.json").read_text(encoding="utf-8"))
+        b = json.loads((base / "backlog-political/id-reservations.json").read_text(encoding="utf-8"))
+        self.assertFalse(set(a["concepts"].values()) & set(b["concepts"].values()))
+        self.assertFalse(set(a["relationships"].values()) & set(b["relationships"].values()))
+
+
 if __name__ == "__main__":
     unittest.main()

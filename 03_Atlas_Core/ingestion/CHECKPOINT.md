@@ -28,13 +28,23 @@ Pilot quarantine: peak land value intersection (Thai term and quote), threshold 
 Result for political (8 records: 6 staged concepts + 2 edges): placement 0 flags, type 0 flags, strength 0 flags. Quote: 0 clean. 6 items on 3 pages (HUM-01 p85, HUM-02 p63, p89) have only a "gloss and citation match" editorial check, so they need a scan transcript; 2 records only need a correction verdict (Fact Audit). Reader queue: `reader_queue` in the audit file. Model calls this run: 0. Tokens this session: roughly 0.25M (estimate; the harness gives no counter) vs about 2.3M for the pilot's agent work.
 Limit found: the scripts cannot confirm a transcription without the scan, so the reader pass for those 6 items stays. Placement and type rules only catch structure errors; they do not replace the owner/ChatGPT ontology review.
 
+## Run log: fresh-session trial 2 (2026-12-10, scopes political, population)
+
+Political: reader pass done on the 6 queued items (3 pages, rendered from the textbook PDFs at 110 dpi, pdf page = the number in the page id; PDFs staged from `01_Textbooks/OCR source set`). Transcripts on the workspace only: project files `ingestion-claims-political/` (claims.json, transcripts.json, verifications-draft.json); copy to `controller-runs/ingestion-claims-political/`. Read results: 3 transcribed, 3 partial (locator's first line starts mid-sentence; the gloss rests on the following sentence). OCR errors seen, none changing meaning: dropped tone mark (ถินฐาน), `[EU]` read as `[ธบ]`, `up 349%` is `up 34%`, `ประะกอบ`. All 14 map value triples on HUM-02 p63 agree with the OCR after that fix.
+`ingest_plan.py claims` then `plan` for political: 6 claims drafted, flags transcript_partial 3, needs_correction_verdict 1, ready for a verdict 3. Independent mode admits 0; preview 6 nodes / 2 edges, candidate Core validates (78 concepts, 39 relationships). Files: `ingestion/backlog-political/` (claims-manifest, ingestion-plan, id-reservations, INGESTION_PLAN).
+Population: `backlog_audit.py` run, output `ingestion/backlog-population-audit.json`: 11 records, 0 clean, placement/type/strength 0 flags; 7 items on 6 pages need a reader pass: HUM-01 p84, HUM-02 p47, HUM-03 p14, p16, p39, p40 (`reader_queue`). Open questions listed there: unlinked-population-concepts, zionism-dispersal, push-pull-scope. No reader pass or claims for population yet.
+Model calls: none besides this session's own page reading (3 page images). Tokens this session: roughly 0.35M (estimate; no counter).
+
+Rules and decisions made this run (keep):
+- Reserved IDs: scope runs reserve independently above Core, so they collided with the pilot (G000074...). Fixed with `ingest_plan.py plan --after-reservations <other id-reservations.json ...>`; political now holds G000139-G000144 and R000083-R000084 (still reserved only). Every later scope must pass all earlier scopes' reservation files, in this order: pilot, political, population, then the rest. A test checks pilot and political do not overlap.
+- Transcript status: `transcribed` when the transcript is a complete passage that covers the gloss; `partial` when the locator starts mid-sentence or ends before the sentence does. Partial is a flag for the secondary reviewer, not a quarantine.
+- Scan source: render with `pdftoppm -f <pdf page> -l <pdf page> -r 110 -jpeg`; page id `HUM-0N-pNNNN` is volume N, pdf page NNNN. Editorial files are in `08_Tools/extraction/controller-runs/editorial-decisions-HUM-02` on the PC (the earlier `controller-runs/editorial-decisions-HUM-02` path was wrong); stage `approved-inventory.json` and `item-decisions.json` only.
+
 ## Next steps (fresh session)
 
-0. Political: reader pass on the 6 queued items (3 pages), then `ingest_plan.py claims` and `plan` for the scope. Then repeat `backlog_audit.py` on the next smallest scope (population).
-
-1. Owner approves the token plan (see the thread report).
-2. Per backlog scope: `ingest_plan.py claims` (deterministic) from the PC editorial files, deterministic scan matching, then only the unmatched passages go to a bounded reader pass.
-3. `ingest_plan.py plan` per scope with a `secondary-review.json` from a bounded reviewer; build the candidate; run the preview checks.
+1. Political: secondary review (bounded, one reviewer pass, recorded as Claude secondary review) for the 6 claims + 2 edges: `ingest_plan.py check-review --secondary`, `plan` with `secondary-review.json`. One item needs the correction verdict (Fact Audit) first.
+2. Population: reader pass on the 7 items (6 pages) with the procedure above, then `ingest_plan.py claims --transcripts` and `plan --after-reservations <pilot> <political>`.
+3. Then the same for the next smallest scope: other (1 relationship, 6 cases), economic, agriculture, culture, tourism.
 4. Owner authorization before any write of IDs to Core or `atlas_ingest.py` on the PC.
 
-Commands: `08_Tools/extraction/ingest_plan.py` (`plan`, `preview --mode secondary`, `claims`, `packet`, `check-review --secondary`, `backlog`), `enrich.py collect --scopes`, `strength.py`. Tests: `python -m unittest discover -s 08_Tools/extraction`.
+Commands: `08_Tools/extraction/ingest_plan.py` (`plan`, `preview --mode secondary`, `claims`, `packet`, `check-review --secondary`, `backlog`), `backlog_audit.py`, `enrich.py collect --scopes`, `strength.py`. Tests: `python -m unittest discover -s 08_Tools/extraction`.
