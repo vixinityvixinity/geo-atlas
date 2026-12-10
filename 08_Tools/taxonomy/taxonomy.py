@@ -91,6 +91,12 @@ def apply_overlay(core, delta, p2g, overlay):
         extra[child].add(parent)
     for child in list(extra):
         extra[child].discard(primary.get(child))
+    types = set(core["vocabulary"]["node_types"])
+    for t in overlay.get("type_overrides", []):
+        node = resolve(t["ref"])
+        if nodes[node]["label"]["en"] != t["label"] or nodes[node]["type"] != t["from"] or t["to"] not in types:
+            raise ValueError(f"stale or invalid type override for {t['label']}")
+        nodes[node] = dict(nodes[node], type=t["to"])
     # Concepts with no navigation parent hang from their category anchor (what the renderer already does).
     anchors = {c["id"]: c["anchor"] for c in core["categories"] + delta["categories"]}
     for m in core["memberships"] + delta["memberships"]:
@@ -203,8 +209,10 @@ def audit_outputs(root=ROOT):
                "", "## Revised primary tree", ""]
     for r in BRANCH_ROOTS:
         report += tree(r, 0)
-    queue = ["# Taxonomy review queue", "", "Open questions only. Answer by id; each has a working default.", "", "| Id | Question | Current default |", "|---|---|---|"]
+    queue = ["# Taxonomy review queue", "", overlay["principle"], "", "## Open", "", "| Id | Question | Current default |", "|---|---|---|"]
     queue += [f"| {q['id']} | {q['question']} | {q['current']} |" for q in overlay["review_queue"]]
+    queue += ["", "## Decided (provisional Claude review)", "", "| Id | Decision | Basis |", "|---|---|---|"]
+    queue += [f"| {q['id']} | {q['decision']} | {q['basis']} |" for q in overlay["decided"]]
     return {
         "audit.json": json.dumps({"original": before, "revised": after}, ensure_ascii=False, indent=1) + "\n",
         "REPORT.md": "\n".join(report) + "\n",

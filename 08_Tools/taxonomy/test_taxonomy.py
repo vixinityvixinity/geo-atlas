@@ -24,6 +24,12 @@ class TaxonomyTest(unittest.TestCase):
         self.apply(self.overlay)
         self.assertEqual(before, (self.core, self.delta))
 
+    def test_stale_type_override_is_rejected(self):
+        bad = copy.deepcopy(self.overlay)
+        bad["type_overrides"][0]["from"] = "process"
+        with self.assertRaisesRegex(ValueError, "type override"):
+            self.apply(bad)
+
     def test_cycle_is_rejected(self):
         bad = copy.deepcopy(self.overlay)
         bad["moves"].append({"ref": "G000046", "label": "Tourism geography", "parent": "NAV-tou-types"})

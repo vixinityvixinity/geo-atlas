@@ -2,10 +2,14 @@
 
 Permanent rules for every extraction, editorial, ontology, ingestion and renderer session (owner brief, 2026-12-10).
 
+## Knowledge decides classification
+
+Owner principle (2026-12-10): follow the knowledge, not the book. Use the textbook for classification only up to a point. Where its grouping conflicts with established academic knowledge, the textbook is wrong and the taxonomy follows the knowledge. Textbook claims and their relationships stay as source records with provenance; only the classification changes. Record the basis of such a move (a credible reference, or "Claude knowledge" where none was retrieved) and keep it provisional.
+
 ## Structure
 
 1. Keep the six primary branches. Organize progressively: discipline, subdiscipline, thematic category, concept family, concept, specialization. Use only the levels the content needs.
-2. Attach every concept to its most specific academically appropriate parent. Use Wikipedia-style classification, not the textbook's table of contents.
+2. Attach every concept to its most specific academically appropriate parent. Use Wikipedia-style academic classification, not the textbook's table of contents or groupings.
 3. Aim for about 4 to 8 direct children. Audit any parent with more than 10. These are guidelines, never quotas.
 4. When many related concepts share a broad parent, add a meaningful intermediate family. Do not add single-child categories, redundant umbrellas or levels that only balance a count.
 5. A concept has one primary parent and may have any number of secondary memberships. Never duplicate a concept to place it twice. Never change a permanent ID.

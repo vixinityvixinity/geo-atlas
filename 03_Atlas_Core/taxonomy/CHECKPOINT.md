@@ -11,6 +11,6 @@ Branch `claude/taxonomy-overhaul`, stacked on PR 37. Nothing merged, ingested or
 
 Preview inputs: this branch plus `04_Website` from PR 38 (`claude/project-thread-mt3ny1`). Results: `layout-metrics.json`, `browser-check.json`.
 
-Limits: no physical phone test; navigation categories are drawn like other provisional nodes (a distinct style belongs to PR 38, with the one-line `preview_status` hook the preview builder patches in); no 5,000-concept run (this change adds 18 nodes and no renderer code); only the ecotourism memberships were checked against outside references, the rest rest on textbook items or editorial judgement.
+Limits: no physical phone test; navigation categories are drawn like other provisional nodes (a distinct style belongs to PR 38, with the one-line `preview_status` hook the preview builder patches in); no 5,000-concept run (this change adds 18 nodes and no renderer code); outside references were retrieved only for ecotourism, NEAT, MICE and agritourism; the other knowledge-based moves are Claude knowledge. The owner's principle (classification follows knowledge) is applied.
 
-Next: owner or independent answers to `REVIEW_QUEUE.md`; then move accepted families into the ingestion plan with controller-allocated IDs only if the owner authorizes it.
+Next: independent check of the decided items in `REVIEW_QUEUE.md` (Q07 and Q09 stay open for ingestion); then move accepted families into the ingestion plan with controller-allocated IDs only if the owner authorizes it.

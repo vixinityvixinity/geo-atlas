@@ -53,8 +53,8 @@
     "th": "ประเภทการท่องเที่ยว"
    },
    "parent": "G000046",
-   "basis": "textbook",
-   "note": "Textbook classes by resource source, plus setting and special interest.",
+   "basis": "organizational",
+   "note": "Forms of tourism by attraction, setting, purpose and interest.",
    "status": "provisional"
   },
   {
@@ -329,13 +329,6 @@
    "note": "Textbook class by resource source."
   },
   {
-   "ref": "TGP-fdba5832e8",
-   "label": "combined tourism",
-   "parent": "NAV-tou-types",
-   "basis": "textbook",
-   "note": "Textbook class by resource source."
-  },
-  {
    "ref": "TGP-996f4ed1fe",
    "label": "niche tourism",
    "parent": "NAV-tou-types",
@@ -371,13 +364,6 @@
    "note": "Textbook: a form of nature-based tourism. The old parent came from an \"includes\" (composition) link read as taxonomy."
   },
   {
-   "ref": "TGP-eac22fc11a",
-   "label": "agritourism",
-   "parent": "TGP-b850ca60cd",
-   "basis": "textbook",
-   "note": "Textbook: agritourism is a form of cultural tourism."
-  },
-  {
    "ref": "TGP-a9947f9268",
    "label": "festival tourism",
    "parent": "TGP-b850ca60cd",
@@ -411,34 +397,6 @@
    "parent": "TGP-b216bea2b0",
    "basis": "textbook",
    "note": "Textbook: contributes to creative tourism."
-  },
-  {
-   "ref": "TGP-b1a99c114d",
-   "label": "ecotourism",
-   "parent": "TGP-fdba5832e8",
-   "basis": "textbook",
-   "note": "Textbook lists four combined types."
-  },
-  {
-   "ref": "TGP-8d9b0035df",
-   "label": "green tourism",
-   "parent": "TGP-fdba5832e8",
-   "basis": "textbook",
-   "note": "Textbook lists four combined types."
-  },
-  {
-   "ref": "TGP-d94bc4b78d",
-   "label": "NEAT tourism",
-   "parent": "TGP-fdba5832e8",
-   "basis": "textbook",
-   "note": "Textbook lists four combined types."
-  },
-  {
-   "ref": "TGP-a18537dc71",
-   "label": "MICE tourism",
-   "parent": "TGP-fdba5832e8",
-   "basis": "textbook",
-   "note": "Textbook lists four combined types."
   },
   {
    "ref": "TGP-cfbe6327f0",
@@ -707,20 +665,6 @@
    "note": "Religion classification or religion."
   },
   {
-   "ref": "TGP-058882ec2e",
-   "label": "Jainism",
-   "parent": "NAV-cul-religion",
-   "basis": "organizational",
-   "note": "Religion classification or religion."
-  },
-  {
-   "ref": "TGP-c81e511aef",
-   "label": "Sikhism",
-   "parent": "NAV-cul-religion",
-   "basis": "organizational",
-   "note": "Religion classification or religion."
-  },
-  {
    "ref": "TGP-36a097864a",
    "label": "Cultural diffusion",
    "parent": "NAV-cul-change",
@@ -768,13 +712,6 @@
    "parent": "NAV-eco-industry",
    "basis": "organizational",
    "note": "Industry topic."
-  },
-  {
-   "ref": "TGP-0edb7a4dba",
-   "label": "Land use",
-   "parent": "G000041",
-   "basis": "organizational",
-   "note": "General human land use; was directly under Human geography."
   },
   {
    "ref": "TGP-d98fed2ab4",
@@ -859,29 +796,113 @@
    "parent": "G000002",
    "basis": "organizational",
    "note": "Dunes are aeolian landforms; the general home stays as secondary."
+  },
+  {
+   "ref": "TGP-b1a99c114d",
+   "label": "ecotourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "academic",
+   "note": "UN Tourism: ecotourism is a nature-based form of tourism. https://www.untourism.int/sustainable-development/ecotourism-and-protected-areas"
+  },
+  {
+   "ref": "TGP-d94bc4b78d",
+   "label": "NEAT tourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "academic",
+   "note": "Buckley (2000), NEAT trends: nature, eco and adventure tourism, Int. J. Tourism Research 2: 437-444 (citation seen via https://link.springer.com/referenceworkentry/10.1007/978-3-319-01384-8_133)"
+  },
+  {
+   "ref": "TGP-8d9b0035df",
+   "label": "green tourism",
+   "parent": "NAV-tou-sustainability",
+   "basis": "academic",
+   "note": "An environmentally responsible approach, so it belongs with sustainability. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-a18537dc71",
+   "label": "MICE tourism",
+   "parent": "NAV-tou-types",
+   "basis": "academic",
+   "note": "MICE is a segment of business tourism, not a mix of nature and culture. https://en.wikipedia.org/wiki/MICE_tourism (encyclopedia). No one-item \"Business tourism\" box: it becomes the parent when that concept exists."
+  },
+  {
+   "ref": "TGP-fdba5832e8",
+   "label": "combined tourism",
+   "parent": "NAV-tou-types",
+   "basis": "academic",
+   "note": "A textbook grouping term, kept as a concept but not used as a parent."
+  },
+  {
+   "ref": "TGP-eac22fc11a",
+   "label": "agritourism",
+   "parent": "TGP-688eeafb91",
+   "basis": "academic",
+   "note": "Agritourism is a subset of rural tourism. https://www.ebsco.com/research-starters/business-and-management/agritourism and related search results"
+  },
+  {
+   "ref": "TGP-b31415d495",
+   "label": "Core-periphery model",
+   "parent": "G000044",
+   "basis": "academic",
+   "note": "A spatial development model that dependency theory uses, not a kind of that theory. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-d592d1ea93",
+   "label": "North-South model",
+   "parent": "G000044",
+   "basis": "academic",
+   "note": "A model of the global development divide (Brandt line), not a kind of dependency theory. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-c81e511aef",
+   "label": "Sikhism",
+   "parent": "TGP-8a1d408f11",
+   "basis": "academic",
+   "note": "Open to all and spread beyond one people. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-058882ec2e",
+   "label": "Jainism",
+   "parent": "TGP-82cf9cd226",
+   "basis": "academic",
+   "note": "Largely confined to one cultural region and little proselytizing. Least certain placement. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-3464c9870a",
+   "label": "Atheism",
+   "parent": "NAV-cul-religion",
+   "basis": "academic",
+   "note": "A position on belief, not a religion. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-68a4266341",
+   "label": "Naturalism",
+   "parent": "NAV-cul-religion",
+   "basis": "academic",
+   "note": "A worldview, not a religion. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-0edb7a4dba",
+   "label": "Land use",
+   "parent": "G000048",
+   "basis": "academic",
+   "note": "A human-environment concept, beside Land-use change. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "TGP-28a4574a50",
+   "label": "mixed farming",
+   "parent": "TGP-bbe4266f6b",
+   "basis": "academic",
+   "note": "Combines crops and livestock, so it is not a kind of livestock raising. established academic classification (Claude knowledge; no source retrieved)"
   }
  ],
  "secondary": [
   {
    "ref": "TGP-b1a99c114d",
    "label": "ecotourism",
-   "parent": "TGP-5d32ed3479",
-   "basis": "academic",
-   "note": "https://www.untourism.int/sustainable-development/ecotourism-and-protected-areas (ecotourism is a nature-based form of tourism)"
-  },
-  {
-   "ref": "TGP-b1a99c114d",
-   "label": "ecotourism",
    "parent": "NAV-tou-sustainability",
    "basis": "academic",
    "note": "https://leap.unep.org/en/knowledge/glossary/sustainable-tourism (ecotourism listed under sustainable tourism)"
-  },
-  {
-   "ref": "TGP-8d9b0035df",
-   "label": "green tourism",
-   "parent": "NAV-tou-sustainability",
-   "basis": "textbook",
-   "note": "Textbook ties these to sustainability."
   },
   {
    "ref": "TGP-f3e4ca445c",
@@ -903,13 +924,6 @@
    "parent": "TGP-996f4ed1fe",
    "basis": "textbook",
    "note": "Textbook: a niche form."
-  },
-  {
-   "ref": "TGP-eac22fc11a",
-   "label": "agritourism",
-   "parent": "NAV-tou-setting",
-   "basis": "organizational",
-   "note": "Rural setting."
   },
   {
    "ref": "TGP-f3e4ca445c",
@@ -959,48 +973,114 @@
    "parent": "TGP-5f137b344d",
    "basis": "organizational",
    "note": "Existing parent kept."
+  },
+  {
+   "ref": "TGP-8d9b0035df",
+   "label": "green tourism",
+   "parent": "TGP-5d32ed3479",
+   "basis": "academic",
+   "note": "Practised in natural areas."
+  },
+  {
+   "ref": "TGP-eac22fc11a",
+   "label": "agritourism",
+   "parent": "TGP-b850ca60cd",
+   "basis": "academic",
+   "note": "Farm life is also a cultural attraction."
+  },
+  {
+   "ref": "TGP-c81e511aef",
+   "label": "Sikhism",
+   "parent": "TGP-38998a5c5c",
+   "basis": "academic",
+   "note": "Sikhism is monotheistic; the textbook lists it as an atheist example, which is wrong."
+  },
+  {
+   "ref": "TGP-0edb7a4dba",
+   "label": "Land use",
+   "parent": "G000041",
+   "basis": "academic",
+   "note": "Central to land rent and location studies."
+  },
+  {
+   "ref": "TGP-28a4574a50",
+   "label": "mixed farming",
+   "parent": "TGP-77facd690a",
+   "basis": "academic",
+   "note": "Includes a livestock component."
   }
  ],
  "review_queue": [
   {
+   "id": "Q07",
+   "question": "Three headings join two ideas (demand and supply, domestic and international, inbound and outbound). They should be split.",
+   "current": "Split at ingestion, once new concepts with approved items are authorized."
+  },
+  {
+   "id": "Q09",
+   "question": "The links \"Core-periphery model part_of Dependency theory\" and \"North-South model part_of Dependency theory\" overstate the tie.",
+   "current": "Relationships left as they are; retype in the next ontology review."
+  }
+ ],
+ "type_overrides": [
+  {
+   "ref": "TGP-059c709523",
+   "label": "Generating area",
+   "from": "entity",
+   "to": "region",
+   "note": "Leiper's model defines generating, transit and destination regions."
+  },
+  {
+   "ref": "TGP-8e74adf71f",
+   "label": "Destination area",
+   "from": "entity",
+   "to": "region",
+   "note": "Leiper's model defines generating, transit and destination regions."
+  },
+  {
+   "ref": "TGP-cd56d65d22",
+   "label": "Transit area",
+   "from": "entity",
+   "to": "region",
+   "note": "Leiper's model defines generating, transit and destination regions."
+  }
+ ],
+ "principle": "Owner, 2026-12-10: classification follows established knowledge, not the textbook.",
+ "decided": [
+  {
    "id": "Q01",
-   "question": "Ecotourism, green, NEAT and MICE keep the textbook class \"combined tourism\" as primary parent. UN Tourism treats ecotourism as nature-based. Should ecotourism move its primary home there?",
-   "current": "textbook primary, nature-based secondary"
+   "decision": "Ecotourism and NEAT go under nature-based tourism; green tourism under sustainability. \"Combined tourism\" is no longer a parent.",
+   "basis": "UN Tourism; Buckley 2000"
   },
   {
    "id": "Q02",
-   "question": "MICE tourism is usually classed as business tourism, not as a nature and culture mix. Keep the textbook grouping?",
-   "current": "textbook grouping kept"
+   "decision": "MICE leaves the nature and culture mix and sits directly under Types of tourism as business tourism.",
+   "basis": "Encyclopedia (MICE tourism)"
   },
   {
    "id": "Q03",
-   "question": "Core-periphery and North-South models sit under Dependency theory in the reviewed data. They are models it uses rather than kinds of it. Move to Development as sibling models?",
-   "current": "unchanged (existing editorial decision)"
+   "decision": "Core-periphery and North-South are sibling models under Development.",
+   "basis": "Claude knowledge"
   },
   {
    "id": "Q04",
-   "question": "Jainism and Sikhism are not placed in the follower-based classes by the approved passages. Which class, if any?",
-   "current": "directly under Geography of religion"
+   "decision": "Sikhism: universal (also monotheism). Jainism: ethnic, the least certain call. Atheism and naturalism are not religions.",
+   "basis": "Claude knowledge"
   },
   {
    "id": "Q05",
-   "question": "Environmental determinism: Integrated geography or Cultural geography as primary home?",
-   "current": "Integrated, Cultural secondary"
+   "decision": "Environmental determinism stays in Integrated geography, also Cultural.",
+   "basis": "Claude knowledge"
   },
   {
    "id": "Q06",
-   "question": "Land use is generic. Economic geography, or a shared concept under Core concepts?",
-   "current": "Economic geography"
-  },
-  {
-   "id": "Q07",
-   "question": "Three headings join two ideas (demand and supply, domestic and international, inbound and outbound). Splitting needs new concepts with approved items.",
-   "current": "kept as one node each"
+   "decision": "Land use goes to Integrated geography, also Economic.",
+   "basis": "Claude knowledge"
   },
   {
    "id": "Q08",
-   "question": "Node types look doubtful for several concepts (tourism forms typed phenomenon; Leiper areas typed entity). Type review is separate from taxonomy.",
-   "current": "types unchanged"
+   "decision": "Leiper's three areas are typed region. Tourism forms stay phenomenon, which the Core definitions allow.",
+   "basis": "Leiper model; Core vocabulary"
   }
  ]
 }
