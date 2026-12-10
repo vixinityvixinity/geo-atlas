@@ -185,6 +185,9 @@ class LayoutComparison(unittest.TestCase):
         fresh, saved = json.loads(out), json.loads((PILOT / "layout-comparison.json").read_text(encoding="utf8"))
         saved.pop("world")
         fresh.pop("world")
+        for doc in (saved, fresh):  # wall-clock timing is the only field that varies between runs
+            for v in doc["variants"]:
+                v.pop("layoutMs")
         self.assertEqual(fresh, saved)
         for v in fresh["variants"]:
             self.assertTrue(v["deterministic"], v["label"])
