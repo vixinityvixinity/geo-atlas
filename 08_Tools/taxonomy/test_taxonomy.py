@@ -78,6 +78,7 @@ class TaxonomyTest(unittest.TestCase):
         spec = F.rd(F.SPEC)
         ids = {c["id"] for c in self.core["concepts"]}
         aliases = {(a["namespace"], a["legacy_id"]): a["concept_id"] for a in self.core["id_aliases"]}
+        self.assertEqual(spec["folds"], [])  # nothing in Core meets the strict rule (owner review 2026-12-11)
         for g in spec["folds"]:
             self.assertIn(g["parent"], ids)
             for cid in g["children"]:

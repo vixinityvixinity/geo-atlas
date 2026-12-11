@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "taxonomyHeadingReview": {"date": "2026-12-11", "tools": ["08_Tools/taxonomy/fold_concepts.py", "08_Tools/taxonomy/split_headings.py"], "specs": ["03_Atlas_Core/taxonomy/fold-concepts.json", "03_Atlas_Core/taxonomy/split-headings.json"], "conceptsFolded": 10, "coreConcepts": 541, "idAliases": 57, "parentsOver10": 0, "status": "provisional Claude review, Thai labels unverified, not deployed"},
+  "taxonomyHeadingReview": {"date": "2026-12-11", "tools": ["08_Tools/taxonomy/fold_concepts.py", "08_Tools/taxonomy/split_headings.py"], "specs": ["03_Atlas_Core/taxonomy/fold-concepts.json", "03_Atlas_Core/taxonomy/split-headings.json"], "conceptsFolded": 0, "coreConcepts": 551, "parentsOver10": 0, "status": "provisional Claude review, Thai labels unverified, not deployed"},
   "taxonomySplitHeadings": {"date": "2026-12-11", "tool": "08_Tools/taxonomy/split_headings.py", "spec": "03_Atlas_Core/taxonomy/split-headings.json", "coreHeadingsAdded": 3, "overlayCategoriesAdded": 9, "parentsOver10": 4, "status": "provisional, Thai labels unverified, not deployed"},
   "night01TableRecheck": {"date": "2026-12-11", "records": 650, "review": "Claude Haiku and Sonnet, not independent", "record": "08_Tools/extraction/local-runs/night-01-staged/recheck/decisions.json"},
   "night01Settle": {"date": "2026-12-11", "record": "08_Tools/extraction/local-runs/night-01-staged/candidate/settlement-record.json", "result": "35 ingested (G000751-G000785), 23 held; Core 551 concepts, 505 claims", "deployed": false},

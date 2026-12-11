@@ -79,7 +79,7 @@ class PinnedInputsTest(unittest.TestCase):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 backup = fixtures / source.name
                 if rel in {"03_Atlas_Core/data/claims.json", "03_Atlas_Core/data/concepts.json", "03_Atlas_Core/data/manifest.json",
-                          "03_Atlas_Core/data/vocabulary.json", "03_Atlas_Core/data/id_aliases.json"}:
+                          "03_Atlas_Core/data/vocabulary.json"}:
                     source = backup
                 shutil.copyfile(source, target)
             self.assertEqual(cpi.main(["--root", str(baseline)]), 0)
