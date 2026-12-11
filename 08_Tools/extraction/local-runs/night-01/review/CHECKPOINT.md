@@ -170,7 +170,7 @@ Decisions by record ID in `../night-01-staged/recheck/decisions.json`; raw repli
 | Unresolved | - | 2 | - | 2 |
 
 - Pilot (12 records): 6 of 6 altered numbers caught, 5 of 6 known-good passed.
-- Open: PHYS-02-p0053-x001 (rotated mineral figure, unreadable to Sonnet). PHYS-02-p0056-x001 (reply line was
+- Resolved 2026-12-11 (read directly from the scans): PHYS-02-p0053-x001 fixed (rotated mineral figure, all 16 totals re-read), PHYS-02-p0056-x001 fixed (only Luxembourg spelling). Earlier note: (reply line was
   malformed; Claude read the scan: the values match, only "Luxembourg" is misspelled).
 - Spot check by the Claude session that ran this (not independent): table TECH-01-p0095 accepts, the 40 values of the
   HUM-02-p0075-x001 fix, and the PHYS-03-p0018 and TECH-01-p0035 fixes match the scans. TECH-01-p0034-x002: the fix

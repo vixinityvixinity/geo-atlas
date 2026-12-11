@@ -1619,11 +1619,13 @@
   "has_number": false
  },
  "PHYS-02-p0053-x001": {
-  "action": "unresolved",
-  "by": "sonnet",
-  "reason": "world totals list is too small and rotated to confirm each value against its row",
+  "action": "fix",
+  "by": "claude-scan-sonnet-5.5",
+  "evidence": "Figure 2.15 (rotated 90 degrees, page 89) 'World Totals' box read directly from the scan at 400 dpi. The staged text is mostly wrong (e.g. Commodities, Cobalt, Lithium, Molybdenum, Potassium, Tungsten do not appear).",
+  "gloss_en": "World mineral reserve totals (Figure 2.15, source newscientist.com 2013): Aluminium 32,350 million tonnes; Antimony 3.86 million tonnes; Chromium 779 million tonnes; Copper 937 million tonnes; Gold 89,700 tonnes; Hafnium 1,124 tonnes; Indium 6,000 tonnes; Lead 144 million tonnes; Nickel 143 million tonnes; Phosphorus 49,750 million tonnes; Platinum/Rhodium 79,840 tonnes; Silver 569,000 tonnes; Tantalum 153,000 tonnes; Tin 11.2 million tonnes; Uranium 3.3 million tonnes; Zinc 460 million tonnes",
   "page_id": "PHYS-02-p0053",
-  "has_number": true
+  "has_number": true,
+  "needs_numeric_recheck": false
  },
  "PHYS-02-p0053-x002": {
   "action": "accept",
@@ -1639,11 +1641,13 @@
   "source_record_only": true
  },
  "PHYS-02-p0056-x001": {
-  "action": "unresolved",
-  "by": "sonnet",
-  "reason": "no usable verdict line",
+  "action": "fix",
+  "by": "claude-scan-sonnet-5.5",
+  "evidence": "Figure 2.16 read directly from the scan (page 92): all 34 country values and order match; only 'Luxembourgourg' is misspelled.",
+  "gloss_en": "Recycled and composted waste share of total municipal waste in OECD countries (2013): Germany 65%, South Korea 59%, Slovenia 58%, Austria 58%, Belgium 55%, Switzerland 51%, Sweden 50%, Netherlands 50%, Luxembourg 48%, Iceland 45%, Denmark 44%, United Kingdom 43%, Australia 41%, Italy 41%, Ireland 40%, Norway 39%, France 38%, United States 35%, Finland 33%, Estonia 30%, Spain 30%, Poland 29%, Hungary 26%, Portugal 26%, Canada 24%, Czech Republic 24%, Israel 19%, Greece 19%, Japan 19%, Slovakia 11%, Mexico 5%, Chile 1%, Turkey 1%, New Zealand 0%",
   "page_id": "PHYS-02-p0056",
-  "has_number": true
+  "has_number": true,
+  "needs_numeric_recheck": false
  },
  "PHYS-02-p0056-x002": {
   "action": "accept",
