@@ -125,3 +125,35 @@ Output and reasoning tokens are extra. The compact payload has not itself been t
 ### Recommendation
 Do not review the backlog. Keep records staged as unverified, run the local judges as a gross-fault filter,
 and have Claude check a record only when it is about to enter Core (compact payload, numbers against the scan).
+
+## Phase 07 (2026-12-11): compact review of prose chunk 01 only (owner chose "checking it compactly")
+`compact_review.py build 01` (186 records, 32 pages, each OCR line once), one Sonnet 5.5 read,
+`compact_review.py apply 01`. Files in `../night-01-staged/prose/chunk-01/review/`: `01.compact.txt`,
+`01.compact.out.txt` (exceptions), `01.decisions.json` (by record ID), `01.reviewed.json` (141 kept).
+Staging only. Claude self-review, not independent.
+
+| Decision | Records |
+|---|---|
+| Accept unchanged | 78 |
+| Fix, citation widened only | 30 |
+| Fix, gloss or term changed | 24 |
+| Source record only (plus 3 fixes also marked) | 9 |
+| Reject | 45 |
+| Needs scan (open) | 0 (record 89 settled from the scan: Jainism was missing) |
+
+- All 45 rejects are not geography content (front matter, index, quiz key, headers, references). 4 of them were
+  also factually wrong (wrong princess, misnamed foundation) and 8 were model-invented definitions.
+- Reviewer's judgment: 6 of the 141 kept were wrong in meaning (about 4%: records 46, 74, 89, 94, 115, 184),
+  the same rate as the chunk 04 spot check. Chunk 01 is front-matter heavy, so its reject share may not carry over.
+- Numbers: Haiku 5.5 compared the 34 kept numeric records with 18 scan pages, all matched. Control: it caught
+  7 of 7 deliberately altered numbers and passed the 1 unaltered record. Prose wording was checked against OCR only.
+
+### Measured tokens (session logs)
+- Compact payload: about 48k input tokens; the decision output about 9k. This matches the low end of the
+  estimate (47-77k per chunk, 0.7-1.15M for 15).
+- **The whole agent session cost far more: about 3M Sonnet tokens, 95% cached re-reads, plus about 480k Haiku
+  tokens (mostly cached too).** The session starts at about 95k context and re-reads it on every step.
+  The estimate holds only for a true one-shot call, not for one agent session per chunk. This chunk also paid
+  for writing the script and the Haiku control.
+- Next chunk, if run: first drop index, quiz-key, header and front-matter records by rule; send only
+  `build NN` output, write decisions, apply, and check numbers with one Haiku call.

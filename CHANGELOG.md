@@ -1,5 +1,6 @@
 # Changelog
 
+- Reviewed staged prose chunk 01 of 15 (2026-12-11, `compact_review.py`): of 186 records 78 accepted, 54 fixed, 9 source record only, 45 rejected as non-content; 34 kept numeric records matched the scans. Claude self-review, staging only.
 - Added a local first-pass review of staged records (2026-12-11, `08_Tools/local_model/review_local.py`): checks plus two local models caught all 80 altered records but did not measurably lower the real error rate (6.8% against 6.7% unreviewed). No chunk reviewed. Staging only.
 - Spot-checked 60 unflagged night-01 records (2026-12-11, review chunk 04, `spot_check.py`): wrong in 4% of prose and 33% of table or figure records, about 11% weighted. Nothing is ready for ingest as is. Staging only.
 - Checked night-01 records against page scans (2026-12-11, review chunk 03): 17 dispositions, and `triage_flags.py` now lists contents and reference-list records in `review/excluded.json`. Table and figure numbers from the local run are unreliable. Staging only.
