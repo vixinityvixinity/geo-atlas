@@ -66,6 +66,26 @@ Population 2,496 unflagged, undecided, content records (1,940 prose, 556 table, 
   sample stays reproducible.
 - Token estimate: about 60k new tokens, about 900k including cached re-reads. Estimate, not measured.
 
+## Phase 05 (2026-12-11): staging split (owner approved), no review run
+`08_Tools/local_model/stage_candidates.py build` writes `../night-01-staged/` (rebuild is byte-identical).
+4,426 records (both runs) = 2,761 prose candidates + 650 re-check required + 1,015 dropped.
+- Dropped: 531 reference list, 255 contents, 128 bare term (concept or term citing under 50 characters),
+  70 audit hold, 13 reject or hold, 7 spot-check wrong, 11 superseded by the retry run.
+- Prose flags: 722 have a number (check against scan), 556 source record only, 1,731 possibly short citation.
+  The short-citation rule is weak: on the spot sample it caught 5 of 8 cut citations and also flagged
+  16 of 35 others. It only decides which records show their neighbouring lines.
+- Re-check queue: 650 records on 306 pages, 281 with numbers (169 pages). All stay excluded.
+  `recheck_tables.py --limit N` (local OCR) only reports numbers missing from a second reading; it cannot
+  detect swapped columns, so it never releases a record. 4 pages run as a test.
+- No relationships: the local runs produced none.
+
+### Proposed bounded review plan (not started)
+- One fresh Sonnet session per chunk in `night-01-staged/prose/` (15 chunks, about 200 records; chunk 15 has 15).
+  Read `review/NN.txt`, write `review/NN.out.txt` (`rollout.parse_review` format), stop.
+- Run chunk-01 first as a pilot; measure tokens and error rate before deciding on the other 14.
+- Guess, not measured: 150k to 300k tokens per chunk including cached re-reads and scan images,
+  so 2M to 4M for all.
+
 ## Reproduce
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\retry_split.py --run night-01
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\triage_flags.py --run night-01
