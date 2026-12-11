@@ -157,3 +157,23 @@ Staging only. Claude self-review, not independent.
   for writing the script and the Haiku control.
 - Next chunk, if run: first drop index, quiz-key, header and front-matter records by rule; send only
   `build NN` output, write decisions, apply, and check numbers with one Haiku call.
+
+## Phase 08 (2026-12-11): scan re-check of the 650 table, figure and short-line records (`table_review.py`)
+Owner approved, direct API, $0.6005 (Haiku $0.157 incl. pilot, Sonnet $0.444). No Opus. Staged records unchanged.
+Decisions by record ID in `../night-01-staged/recheck/decisions.json`; raw replies in `recheck/review/`.
+
+| Decision | Haiku | Sonnet | Script filter | Total |
+|---|---|---|---|---|
+| Accept | 457 | 27 | - | 484 |
+| Fix | - | 80 | - | 80 |
+| Reject | 47 | 2 | 35 | 84 |
+| Unresolved | - | 2 | - | 2 |
+
+- Pilot (12 records): 6 of 6 altered numbers caught, 5 of 6 known-good passed.
+- Open: PHYS-02-p0053-x001 (rotated mineral figure, unreadable to Sonnet). PHYS-02-p0056-x001 (reply line was
+  malformed; Claude read the scan: the values match, only "Luxembourg" is misspelled).
+- Spot check by the Claude session that ran this (not independent): table TECH-01-p0095 accepts, the 40 values of the
+  HUM-02-p0075-x001 fix, and the PHYS-03-p0018 and TECH-01-p0035 fixes match the scans. TECH-01-p0034-x002: the fix
+  is usable but drops the ovens that the body text does mention, and its evidence note says there are none.
+- Accepts are mostly single Haiku readings. An error rate among them has not been measured.
+- Before any ingest: apply these decisions, keep `source_record_only`, and check numbers again for records entering Core.
