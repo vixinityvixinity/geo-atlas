@@ -62,7 +62,7 @@ Relevance: 20 definitional, 19 explanatory, 4 stated in context, 2 cross-passage
 
 ### Layout against the unweighted, uniform and shuffled baselines
 
-Measured with PR 34's layout code (`layout_compare.cjs`) on Core plus the staged proposals plus the pilot (272 nodes, 45 pilot edges), seeded from the Core-only layout as production would be. `layout-comparison.json` has the numbers. PR 34's relationship springs were retuned on 2026-12-10 because the first measurement, on the original constants, showed the layout reacting to the existence of a link and not to its strength: with every pilot edge at 0.35 and then at 0.80 the mean linked distance went from 118 to 113 units (ratio 0.96).
+Measured with PR 34's layout code (`layout_compare.cjs`) on Core plus the staged proposals plus the pilot (444 nodes after the night-01 ingestion, 45 pilot edges; 272 before), seeded from the Core-only layout as production would be. `layout-comparison.json` has the numbers. PR 34's relationship springs were retuned on 2026-12-10 because the first measurement, on the original constants, showed the layout reacting to the existence of a link and not to its strength: with every pilot edge at 0.35 and then at 0.80 the mean linked distance went from 118 to 113 units (ratio 0.96).
 
 | Condition (identical layout settings) | Mean linked distance | Strength to distance correlation |
 |---|---|---|
