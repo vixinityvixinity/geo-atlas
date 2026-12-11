@@ -195,8 +195,11 @@ def new_ref(en):
     return "TGN-" + hashlib.sha1(norm_en(en).encode("utf-8")).hexdigest()[:10]
 
 
-def parse(text, ids, numbers):
-    """ids: record id per line number (1-based). numbers: concept number -> ref. Returns (decisions, problems)."""
+def parse(text, ids, numbers, lift=None):
+    """ids: record id per line number (1-based). numbers: concept number -> ref. Returns (decisions, problems).
+
+    lift maps a navigation family to the concept above it, for records filed on the family itself.
+    """
     rows = [x.strip() for x in text.splitlines() if x.strip()]
     if "E" not in rows:
         raise ValueError("reply is incomplete: no E line")
@@ -210,6 +213,10 @@ def parse(text, ids, numbers):
         n = int(parts[0])
         if re.fullmatch(r"m?\d+", parts[1]):  # "9|m8": Sonnet has left out the A
             parts[1:2] = ["A", parts[1]]
+        # Sonnet has written "n|N|type|English|Thai|p", with the parent last.
+        if (parts[1] == "N" and len(parts) >= 5 and not re.fullmatch(r"m?\d+", parts[2])
+                and re.fullmatch(r"m?\d+", parts[-1])):
+            parts[2:] = [parts[-1]] + parts[2:-1]
         if parts[1] == "S":
             raw[n] = ("S",)
         elif parts[1] == "A" and len(parts) >= 3:
@@ -232,6 +239,8 @@ def parse(text, ids, numbers):
             out[record] = {"action": "source_only"}
         elif row[0] == "A" and ref(row[1]) and not ref(row[1]).startswith("NAV-"):
             out[record] = {"action": "attach", "ref": ref(row[1])}
+        elif row[0] == "A" and (lift or {}).get(ref(row[1])):
+            out[record] = {"action": "attach", "ref": lift[ref(row[1])], "via_family": ref(row[1])}
         elif row[0] == "N":
             out[record] = {"action": "new", "ref": new_ref(row[3]), "parent": ref(row[1]), "type": row[2],
                            "en": row[3], "th": row[4]}
@@ -250,6 +259,18 @@ def earlier(number):
                 if d["action"] == "new":
                     found.setdefault(d["ref"], d)
     return found
+
+
+def lifted(concepts):
+    out = {}
+    for ref, row in concepts.items():
+        up, seen = row["parent"], set()
+        while row["family"] and up in concepts and concepts[up]["family"] and up not in seen:
+            seen.add(up)
+            up = concepts[up]["parent"]
+        if row["family"] and up in concepts and not concepts[up]["family"]:
+            out[ref] = up
+    return out
 
 
 def prompt(number, concepts, rows_by_id):
@@ -298,11 +319,14 @@ def classify(names):
             print(f"batch {number:02d}: already done, skipped")
             continue
         system, content, ids, numbers = prompt(number, concepts, rows_by_id)
-        reply = stem.with_suffix(".out.txt")
+        reply, saved = stem.with_suffix(".out.txt"), stem.with_suffix(".map.json")
+        if reply.exists() and saved.exists():  # numbers mean what they meant when the reply was written
+            numbers = {int(k): v for k, v in load(saved).items()}
         if not reply.exists():
+            dump(saved, numbers)
             api.call(client, api.SONNET, system, content, reply, f"candidate batch-{number:02d}", 32000,
                      output_config={"effort": "medium"})
-        decisions, problems = parse(reply.read_text(encoding="utf-8"), ids, numbers)
+        decisions, problems = parse(reply.read_text(encoding="utf-8"), ids, numbers, lifted(concepts))
         dump(stem.with_suffix(".decisions.json"), {"decisions": decisions, "problems": problems})
         print(f"batch {number:02d}: {dict(Counter(d['action'] for d in decisions.values()))}, "
               f"{len(ids) - len(decisions)} undecided")
@@ -356,7 +380,10 @@ def assemble():
 
     gates = ["api_classification_unreviewed", "needs_evidence_claim"]
     added = {}
+    types = set(load(CORE / "data" / "vocabulary.json")["node_types"])
     for ref, d in new.items():
+        if d["type"] not in types:
+            d["type"] = "technique" if d["type"] == "method" else "concept"
         added[ref] = {"provisional_id": ref, "label": {"en": d["en"], "th": d["th"] or None},
                       "type": d["type"], "parent": d["parent"]}
     for ref in evidence:

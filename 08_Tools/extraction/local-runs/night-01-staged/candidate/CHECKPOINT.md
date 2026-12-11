@@ -1,26 +1,25 @@
 # Night-01 prose candidate: checkpoint (2026-12-11)
 
-State: matching done; paid classification run for batch 08 only (1 of 16). The rest waits for the owner's go.
-Nothing is ingested, no permanent ID is reserved or allocated.
+State: all 16 batches classified (owner approved the 15 remaining ones). Candidate only: nothing is ingested,
+no permanent ID is reserved or allocated.
 
 - Input: 2,399 records reviewed `accept` or `fix` (all 15 prose chunks). The 42 `source_only` and the 650
   table and figure records are left out.
-- `match.json`: 121 records matched one known concept by label, none ambiguous, 2,278 unmatched.
-- Batch 08 (150 records): 44 new concepts, 106 attached. `candidate-delta.json` and `report.json` are partial:
-  2,128 records are still `undecided`.
-- Spend: 5 Sonnet 5.5 calls on batch 08 while tuning the prompt, $0.25. The last, current-prompt call cost
-  $0.057. Estimate for the other 15 batches: about $0.70.
-- Known slips in batch 08, for review: "Ore deposit" under "Reservoir rock"; "OPEC" under "Petroleum".
+- 121 records matched a known concept by label; Sonnet 5.5 classified the other 2,278.
+- `candidate-delta.json`: 542 new concept names from Sonnet, 696 candidate concepts with the proposals that
+  gained evidence, 101 further concepts that only gain evidence, 4 records source-only, none undecided.
+- Spend: 20 calls, $0.84 ($0.25 tuning batch 08, $0.59 for the other 15 batches).
+- Parser repairs on saved replies, no new call: a record filed on a navigation family goes to the concept
+  above it (`via_family`); a parent written last on an N line is moved into place.
+- Matching used the PC copy of Core, which lags main by `G000073` (Von Thünen's land-use model). Check for
+  a duplicate of it before ingestion.
 
-Resume (from `08_Tools/local_model`, with `ANTHROPIC_API_KEY` in the process, never printed):
+For review before ingestion:
 
-```
-python build_candidate.py classify all
-python build_candidate.py assemble
-```
+- `report.json` lists 14 parents with more than 10 children (Remote sensing 45, Geology 36, Meteorology 27).
+- Near-duplicates: Resources / Natural resource; Recyclable resource / Recyclable natural resource; Natural
+  resource management / Resource management.
+- Seen slips: "Ore deposit" under "Reservoir rock"; "OPEC" under "Petroleum".
+- Not run: taxonomy audit (`00_Master/TAXONOMY.md`), Core validation, evidence claims.
 
-The PC copy of Core lags main by concept G000073. Set `TGEO_CORE_DATA` to a copy of main's
-`03_Atlas_Core/data` before running.
-
-After the full run: check parents with more than 10 children, merge near-duplicate new concepts, and run the
-taxonomy audit (`00_Master/TAXONOMY.md`) before any ingestion.
+Rebuild without API calls (from `08_Tools/local_model`): `python build_candidate.py assemble`.

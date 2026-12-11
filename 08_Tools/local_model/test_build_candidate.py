@@ -34,6 +34,12 @@ class Replies(unittest.TestCase):
         self.assertEqual((out["b"]["action"], out["b"]["ref"]), ("attach", out["a"]["ref"]))
         self.assertEqual(problems, [])
 
+    def test_parent_written_last_and_family_attach(self):
+        out, problems = bc.parse("1|N|entity|Thematic map||7\n2|A|9\nE\n", ["a", "b"], {7: "G7", 9: "NAV-x"},
+                                 {"NAV-x": "G1"})
+        self.assertEqual((out["a"]["parent"], out["a"]["en"], out["b"]["ref"]), ("G7", "Thematic map", "G1"))
+        self.assertEqual(problems, [])
+
     def test_cut_off_reply_is_refused(self):
         with self.assertRaises(ValueError):
             bc.parse("1|S\n", ["a"], {})

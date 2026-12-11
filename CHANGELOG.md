@@ -70,5 +70,5 @@
 ## 2026-12-11: night-01 prose candidate, matching and test batch
 
 - `08_Tools/local_model/build_candidate.py` matches the 2,399 kept prose records to known concepts and classifies the rest in Sonnet batches.
-- 121 matched by label; test batch 08 classified; 15 batches wait for the owner's go. Nothing ingested, no IDs.
+- 121 matched by label; all 16 batches classified ($0.84): 696 candidate concepts. Nothing ingested, no IDs.
 

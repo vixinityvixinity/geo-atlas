@@ -1,0 +1,853 @@
+{
+ "decisions": {
+  "PHYS-01-p0036-x003": {
+   "action": "attach",
+   "ref": "TGN-f95042811d"
+  },
+  "PHYS-01-p0036-x005": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0036-x006": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0036-x007": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0036-x008": {
+   "action": "attach",
+   "ref": "TGP-ae9d1b5bfb"
+  },
+  "PHYS-01-p0038-x002": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0038-x003": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0038-x004": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0038-x005": {
+   "action": "attach",
+   "ref": "TGP-71560fe739"
+  },
+  "PHYS-01-p0038-x006": {
+   "action": "attach",
+   "ref": "TGP-71560fe739"
+  },
+  "PHYS-01-p0038-x008": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0038-x009": {
+   "action": "attach",
+   "ref": "TGP-984ed54e4d"
+  },
+  "PHYS-01-p0039-x013": {
+   "action": "new",
+   "ref": "TGN-f45699a52b",
+   "parent": "G000034",
+   "type": "process",
+   "en": "Volcanic eruption",
+   "th": ""
+  },
+  "PHYS-01-p0040-x001": {
+   "action": "attach",
+   "ref": "TGN-f45699a52b"
+  },
+  "PHYS-01-p0040-x002": {
+   "action": "new",
+   "ref": "TGN-1f408896ab",
+   "parent": "TGN-f45699a52b",
+   "type": "material",
+   "en": "Volcanic gas",
+   "th": ""
+  },
+  "PHYS-01-p0040-x003": {
+   "action": "new",
+   "ref": "TGN-3fc4b65fdb",
+   "parent": "TGN-f45699a52b",
+   "type": "process",
+   "en": "Fissure eruption",
+   "th": ""
+  },
+  "PHYS-01-p0040-x004": {
+   "action": "new",
+   "ref": "TGN-5970c7b639",
+   "parent": "TGN-f45699a52b",
+   "type": "process",
+   "en": "Central eruption",
+   "th": ""
+  },
+  "PHYS-01-p0040-x006": {
+   "action": "attach",
+   "ref": "TGN-f45699a52b"
+  },
+  "PHYS-01-p0041-x001": {
+   "action": "new",
+   "ref": "TGN-34cd58cfa8",
+   "parent": "G000034",
+   "type": "process",
+   "en": "Volcanism",
+   "th": ""
+  },
+  "PHYS-01-p0041-x002": {
+   "action": "new",
+   "ref": "TGN-fec6784aa4",
+   "parent": "TGN-34cd58cfa8",
+   "type": "entity",
+   "en": "Active volcano",
+   "th": ""
+  },
+  "PHYS-01-p0041-x003": {
+   "action": "new",
+   "ref": "TGN-79053ae3ef",
+   "parent": "TGN-34cd58cfa8",
+   "type": "region",
+   "en": "Circum-Pacific volcanic belt",
+   "th": ""
+  },
+  "PHYS-01-p0041-x004": {
+   "action": "attach",
+   "ref": "TGN-34cd58cfa8"
+  },
+  "PHYS-01-p0041-x005": {
+   "action": "attach",
+   "ref": "TGN-34cd58cfa8"
+  },
+  "PHYS-01-p0041-x006": {
+   "action": "attach",
+   "ref": "TGN-34cd58cfa8"
+  },
+  "PHYS-01-p0041-x007": {
+   "action": "attach",
+   "ref": "TGN-34cd58cfa8"
+  },
+  "PHYS-01-p0041-x009": {
+   "action": "attach",
+   "ref": "TGN-f45699a52b"
+  },
+  "PHYS-01-p0041-x010": {
+   "action": "attach",
+   "ref": "TGN-f45699a52b"
+  },
+  "PHYS-01-p0042-x001": {
+   "action": "attach",
+   "ref": "TGN-f45699a52b"
+  },
+  "PHYS-01-p0042-x002": {
+   "action": "new",
+   "ref": "TGN-deb19b6d10",
+   "parent": "TGN-f45699a52b",
+   "type": "material",
+   "en": "Pyroclastic debris",
+   "th": ""
+  },
+  "PHYS-01-p0042-x003": {
+   "action": "new",
+   "ref": "TGN-775a2ba215",
+   "parent": "G000034",
+   "type": "landform",
+   "en": "Geyser",
+   "th": ""
+  },
+  "PHYS-01-p0042-x004": {
+   "action": "new",
+   "ref": "TGN-a82670230c",
+   "parent": "TGN-34cd58cfa8",
+   "type": "landform",
+   "en": "Fumarole",
+   "th": ""
+  },
+  "PHYS-01-p0042-x005": {
+   "action": "new",
+   "ref": "TGN-ba9dd7dc0c",
+   "parent": "G000001",
+   "type": "process",
+   "en": "External geological process",
+   "th": ""
+  },
+  "PHYS-01-p0042-x006": {
+   "action": "attach",
+   "ref": "TGN-ba9dd7dc0c"
+  },
+  "PHYS-01-p0042-x007": {
+   "action": "new",
+   "ref": "TGN-7d9603ec72",
+   "parent": "TGN-ba9dd7dc0c",
+   "type": "process",
+   "en": "Weathering",
+   "th": ""
+  },
+  "PHYS-01-p0042-x008": {
+   "action": "attach",
+   "ref": "TGN-7d9603ec72"
+  },
+  "PHYS-01-p0042-x009": {
+   "action": "attach",
+   "ref": "TGN-7d9603ec72"
+  },
+  "PHYS-01-p0043-x001": {
+   "action": "new",
+   "ref": "TGN-68f13fb7ce",
+   "parent": "TGN-7d9603ec72",
+   "type": "process",
+   "en": "Chemical weathering",
+   "th": ""
+  },
+  "PHYS-01-p0043-x002": {
+   "action": "attach",
+   "ref": "TGN-7d9603ec72"
+  },
+  "PHYS-01-p0043-x003": {
+   "action": "new",
+   "ref": "TGN-efc1fcca62",
+   "parent": "TGN-68f13fb7ce",
+   "type": "process",
+   "en": "Oxidation",
+   "th": ""
+  },
+  "PHYS-01-p0043-x004": {
+   "action": "new",
+   "ref": "TGN-027cb3b2af",
+   "parent": "TGN-68f13fb7ce",
+   "type": "process",
+   "en": "Carbonation",
+   "th": ""
+  },
+  "PHYS-01-p0043-x005": {
+   "action": "new",
+   "ref": "TGN-efa18bf376",
+   "parent": "TGN-68f13fb7ce",
+   "type": "process",
+   "en": "Hydrolysis",
+   "th": ""
+  },
+  "PHYS-01-p0043-x006": {
+   "action": "new",
+   "ref": "TGN-27998e08b8",
+   "parent": "TGN-68f13fb7ce",
+   "type": "process",
+   "en": "Hydration",
+   "th": ""
+  },
+  "PHYS-01-p0043-x007": {
+   "action": "attach",
+   "ref": "TGN-68f13fb7ce"
+  },
+  "PHYS-01-p0043-x008": {
+   "action": "attach",
+   "ref": "G000035"
+  },
+  "PHYS-01-p0043-x009": {
+   "action": "new",
+   "ref": "TGN-f7c427b698",
+   "parent": "G000001",
+   "type": "theory",
+   "en": "Cycle of erosion",
+   "th": ""
+  },
+  "PHYS-01-p0043-x010": {
+   "action": "attach",
+   "ref": "TGN-f7c427b698"
+  },
+  "PHYS-01-p0043-x011": {
+   "action": "attach",
+   "ref": "TGN-f7c427b698"
+  },
+  "PHYS-01-p0043-x012": {
+   "action": "attach",
+   "ref": "TGN-f7c427b698"
+  },
+  "PHYS-01-p0044-x001": {
+   "action": "attach",
+   "ref": "TGN-f7c427b698"
+  },
+  "PHYS-01-p0044-x002": {
+   "action": "attach",
+   "ref": "TGN-f7c427b698"
+  },
+  "PHYS-01-p0044-x003": {
+   "action": "attach",
+   "ref": "TGN-f7c427b698"
+  },
+  "PHYS-01-p0044-x004": {
+   "action": "attach",
+   "ref": "TGN-f7c427b698"
+  },
+  "PHYS-01-p0044-x005": {
+   "action": "new",
+   "ref": "TGN-89b293c3a1",
+   "parent": "TGN-ba9dd7dc0c",
+   "type": "process",
+   "en": "Sediment transportation",
+   "th": ""
+  },
+  "PHYS-01-p0045-x001": {
+   "action": "attach",
+   "ref": "TGN-89b293c3a1"
+  },
+  "PHYS-01-p0045-x002": {
+   "action": "attach",
+   "ref": "TGN-89b293c3a1"
+  },
+  "PHYS-01-p0045-x003": {
+   "action": "new",
+   "ref": "TGN-4c658e8cda",
+   "parent": "TGN-ba9dd7dc0c",
+   "type": "process",
+   "en": "Sedimentation",
+   "th": ""
+  },
+  "PHYS-01-p0045-x004": {
+   "action": "attach",
+   "ref": "TGN-4c658e8cda"
+  },
+  "PHYS-01-p0045-x005": {
+   "action": "attach",
+   "ref": "TGN-4c658e8cda"
+  },
+  "PHYS-01-p0045-x006": {
+   "action": "new",
+   "ref": "TGN-0957b72c91",
+   "parent": "G000001",
+   "type": "process",
+   "en": "Extraterrestrial process",
+   "th": ""
+  },
+  "PHYS-01-p0045-x007": {
+   "action": "attach",
+   "ref": "G000001"
+  },
+  "PHYS-01-p0052-x004": {
+   "action": "attach",
+   "ref": "G000033"
+  },
+  "PHYS-01-p0052-x006": {
+   "action": "new",
+   "ref": "TGN-7dc9d1a0c6",
+   "parent": "G000030",
+   "type": "classification",
+   "en": "Stream pattern",
+   "th": ""
+  },
+  "PHYS-01-p0052-x007": {
+   "action": "attach",
+   "ref": "TGN-89b293c3a1"
+  },
+  "PHYS-02-p0001-x001": {
+   "action": "attach",
+   "ref": "TGN-89b293c3a1"
+  },
+  "PHYS-02-p0001-x002": {
+   "action": "attach",
+   "ref": "TGN-4c658e8cda"
+  },
+  "PHYS-02-p0001-x003": {
+   "action": "new",
+   "ref": "TGN-893e3dbe91",
+   "parent": "G000001",
+   "type": "landform",
+   "en": "Floodplain",
+   "th": ""
+  },
+  "PHYS-02-p0001-x005": {
+   "action": "new",
+   "ref": "TGN-3faeb32ae4",
+   "parent": "G000035",
+   "type": "process",
+   "en": "Stream erosion",
+   "th": ""
+  },
+  "PHYS-02-p0001-x006": {
+   "action": "new",
+   "ref": "TGN-847cf4788a",
+   "parent": "TGN-3faeb32ae4",
+   "type": "landform",
+   "en": "Pothole",
+   "th": ""
+  },
+  "PHYS-02-p0001-x007": {
+   "action": "new",
+   "ref": "TGN-5e88d7b871",
+   "parent": "TGN-3faeb32ae4",
+   "type": "process",
+   "en": "Hydraulic plucking",
+   "th": ""
+  },
+  "PHYS-02-p0001-x009": {
+   "action": "attach",
+   "ref": "TGN-3faeb32ae4"
+  },
+  "PHYS-02-p0003-x001": {
+   "action": "new",
+   "ref": "TGN-1542fd960a",
+   "parent": "TGN-3faeb32ae4",
+   "type": "process",
+   "en": "Stream piracy",
+   "th": ""
+  },
+  "PHYS-02-p0003-x002": {
+   "action": "attach",
+   "ref": "TGN-1542fd960a"
+  },
+  "PHYS-02-p0003-x003": {
+   "action": "attach",
+   "ref": "TGN-1542fd960a"
+  },
+  "PHYS-02-p0003-x005": {
+   "action": "new",
+   "ref": "TGN-73c6dd6950",
+   "parent": "G000001",
+   "type": "landform",
+   "en": "Alluvial landform",
+   "th": ""
+  },
+  "PHYS-02-p0003-x006": {
+   "action": "new",
+   "ref": "TGN-230cd6cf02",
+   "parent": "TGN-73c6dd6950",
+   "type": "landform",
+   "en": "Distributary",
+   "th": ""
+  },
+  "PHYS-02-p0003-x007": {
+   "action": "new",
+   "ref": "TGN-69860158f0",
+   "parent": "TGN-73c6dd6950",
+   "type": "landform",
+   "en": "Alluvial fan",
+   "th": ""
+  },
+  "PHYS-02-p0003-x008": {
+   "action": "attach",
+   "ref": "TGN-69860158f0"
+  },
+  "PHYS-02-p0003-x009": {
+   "action": "attach",
+   "ref": "TGN-69860158f0"
+  },
+  "PHYS-02-p0003-x010": {
+   "action": "attach",
+   "ref": "TGN-69860158f0"
+  },
+  "PHYS-02-p0003-x012": {
+   "action": "new",
+   "ref": "TGN-a8af3df70a",
+   "parent": "TGN-73c6dd6950",
+   "type": "landform",
+   "en": "Meander",
+   "th": ""
+  },
+  "PHYS-02-p0003-x013": {
+   "action": "attach",
+   "ref": "TGN-73c6dd6950"
+  },
+  "PHYS-02-p0004-x001": {
+   "action": "new",
+   "ref": "TGN-04dc64ebc5",
+   "parent": "TGN-73c6dd6950",
+   "type": "landform",
+   "en": "Barrier bar",
+   "th": ""
+  },
+  "PHYS-02-p0004-x002": {
+   "action": "new",
+   "ref": "TGN-3e21b94779",
+   "parent": "TGN-73c6dd6950",
+   "type": "landform",
+   "en": "Barrier island",
+   "th": ""
+  },
+  "PHYS-02-p0005-x001": {
+   "action": "attach",
+   "ref": "G000030"
+  },
+  "PHYS-02-p0005-x002": {
+   "action": "attach",
+   "ref": "G000030"
+  },
+  "PHYS-02-p0005-x003": {
+   "action": "new",
+   "ref": "TGN-3f33b0bce1",
+   "parent": "G000030",
+   "type": "concept",
+   "en": "Water table",
+   "th": ""
+  },
+  "PHYS-02-p0005-x004": {
+   "action": "new",
+   "ref": "TGN-d0313481b5",
+   "parent": "G000030",
+   "type": "classification",
+   "en": "Aquifer",
+   "th": ""
+  },
+  "PHYS-02-p0005-x005": {
+   "action": "new",
+   "ref": "TGN-47ab320ba7",
+   "parent": "G000001",
+   "type": "landform",
+   "en": "Groundwater landform",
+   "th": ""
+  },
+  "PHYS-02-p0005-x006": {
+   "action": "attach",
+   "ref": "TGN-47ab320ba7"
+  },
+  "PHYS-02-p0005-x007": {
+   "action": "new",
+   "ref": "TGN-40efa1d01a",
+   "parent": "TGN-47ab320ba7",
+   "type": "landform",
+   "en": "Sinkhole",
+   "th": ""
+  },
+  "PHYS-02-p0006-x001": {
+   "action": "attach",
+   "ref": "TGP-93b5003ab6"
+  },
+  "PHYS-02-p0006-x002": {
+   "action": "new",
+   "ref": "TGN-d7ce74466d",
+   "parent": "TGP-93b5003ab6",
+   "type": "phenomenon",
+   "en": "Wave",
+   "th": ""
+  },
+  "PHYS-02-p0006-x003": {
+   "action": "attach",
+   "ref": "TGN-d7ce74466d"
+  },
+  "PHYS-02-p0006-x004": {
+   "action": "attach",
+   "ref": "TGN-d7ce74466d"
+  },
+  "PHYS-02-p0006-x005": {
+   "action": "attach",
+   "ref": "TGN-d7ce74466d"
+  },
+  "PHYS-02-p0006-x006": {
+   "action": "new",
+   "ref": "TGN-5fe3f6d083",
+   "parent": "TGP-93b5003ab6",
+   "type": "landform",
+   "en": "Spit",
+   "th": ""
+  },
+  "PHYS-02-p0006-x007": {
+   "action": "new",
+   "ref": "TGN-8f527f3815",
+   "parent": "TGN-d7ce74466d",
+   "type": "phenomenon",
+   "en": "Rip current",
+   "th": ""
+  },
+  "PHYS-02-p0007-x002": {
+   "action": "new",
+   "ref": "TGN-374cb0e2c5",
+   "parent": "TGN-d7ce74466d",
+   "type": "phenomenon",
+   "en": "Breaking wave",
+   "th": ""
+  },
+  "PHYS-02-p0007-x003": {
+   "action": "new",
+   "ref": "TGN-38f309ba54",
+   "parent": "TGN-d7ce74466d",
+   "type": "phenomenon",
+   "en": "Constructive wave",
+   "th": ""
+  },
+  "PHYS-02-p0007-x004": {
+   "action": "new",
+   "ref": "TGN-74af846d3f",
+   "parent": "TGN-d7ce74466d",
+   "type": "phenomenon",
+   "en": "Destructive wave",
+   "th": ""
+  },
+  "PHYS-02-p0008-x002": {
+   "action": "attach",
+   "ref": "TGP-eb162190ac"
+  },
+  "PHYS-02-p0009-x002": {
+   "action": "attach",
+   "ref": "TGP-6d725f1c6e"
+  },
+  "PHYS-02-p0009-x003": {
+   "action": "attach",
+   "ref": "TGP-6d725f1c6e"
+  },
+  "PHYS-02-p0009-x004": {
+   "action": "attach",
+   "ref": "TGP-6d725f1c6e"
+  },
+  "PHYS-02-p0010-x001": {
+   "action": "new",
+   "ref": "TGN-41b63c560f",
+   "parent": "TGP-93b5003ab6",
+   "type": "landform",
+   "en": "Sea notch",
+   "th": ""
+  },
+  "PHYS-02-p0010-x002": {
+   "action": "attach",
+   "ref": "TGP-592b01aa95"
+  },
+  "PHYS-02-p0010-x003": {
+   "action": "attach",
+   "ref": "TGP-50415177ca"
+  },
+  "PHYS-02-p0011-x003": {
+   "action": "new",
+   "ref": "TGN-958b47bc27",
+   "parent": "TGP-93b5003ab6",
+   "type": "landform",
+   "en": "Marine depositional landform",
+   "th": ""
+  },
+  "PHYS-02-p0011-x004": {
+   "action": "new",
+   "ref": "TGN-8393ac8904",
+   "parent": "TGN-958b47bc27",
+   "type": "landform",
+   "en": "Sand beach",
+   "th": ""
+  },
+  "PHYS-02-p0011-x005": {
+   "action": "new",
+   "ref": "TGN-ef4a9ce4ea",
+   "parent": "TGN-958b47bc27",
+   "type": "landform",
+   "en": "Shingle beach",
+   "th": ""
+  },
+  "PHYS-02-p0011-x006": {
+   "action": "new",
+   "ref": "TGN-20d22b1c78",
+   "parent": "TGN-958b47bc27",
+   "type": "landform",
+   "en": "Sandbar",
+   "th": ""
+  },
+  "PHYS-02-p0011-x007": {
+   "action": "new",
+   "ref": "TGN-a034c25e0d",
+   "parent": "TGN-958b47bc27",
+   "type": "landform",
+   "en": "Tombolo",
+   "th": ""
+  },
+  "PHYS-02-p0011-x008": {
+   "action": "attach",
+   "ref": "TGP-93b5003ab6"
+  },
+  "PHYS-02-p0011-x011": {
+   "action": "attach",
+   "ref": "TGP-be7e332ad6"
+  },
+  "PHYS-02-p0011-x012": {
+   "action": "attach",
+   "ref": "TGP-be7e332ad6"
+  },
+  "PHYS-02-p0011-x013": {
+   "action": "attach",
+   "ref": "TGP-be7e332ad6"
+  },
+  "PHYS-02-p0012-x002": {
+   "action": "attach",
+   "ref": "TGP-93b5003ab6"
+  },
+  "PHYS-02-p0012-x003": {
+   "action": "attach",
+   "ref": "TGP-93b5003ab6"
+  },
+  "PHYS-02-p0012-x004": {
+   "action": "attach",
+   "ref": "TGP-e66d95f130"
+  },
+  "PHYS-02-p0012-x006": {
+   "action": "attach",
+   "ref": "TGP-3387deb3c9"
+  },
+  "PHYS-02-p0012-x007": {
+   "action": "attach",
+   "ref": "G000001"
+  },
+  "PHYS-02-p0013-x002": {
+   "action": "attach",
+   "ref": "G000002"
+  },
+  "PHYS-02-p0013-x003": {
+   "action": "attach",
+   "ref": "G000002"
+  },
+  "PHYS-02-p0013-x005": {
+   "action": "attach",
+   "ref": "G000020"
+  },
+  "PHYS-02-p0014-x001": {
+   "action": "attach",
+   "ref": "G000004"
+  },
+  "PHYS-02-p0014-x002": {
+   "action": "attach",
+   "ref": "G000004"
+  },
+  "PHYS-02-p0014-x004": {
+   "action": "attach",
+   "ref": "G000007"
+  },
+  "PHYS-02-p0014-x005": {
+   "action": "attach",
+   "ref": "G000008"
+  },
+  "PHYS-02-p0015-x001": {
+   "action": "attach",
+   "ref": "G000009"
+  },
+  "PHYS-02-p0015-x004": {
+   "action": "attach",
+   "ref": "G000010"
+  },
+  "PHYS-02-p0015-x005": {
+   "action": "attach",
+   "ref": "G000012"
+  },
+  "PHYS-02-p0015-x008": {
+   "action": "attach",
+   "ref": "G000016"
+  },
+  "PHYS-02-p0016-x006": {
+   "action": "new",
+   "ref": "TGN-ede6042206",
+   "parent": "G000001",
+   "type": "landform",
+   "en": "Glacier",
+   "th": ""
+  },
+  "PHYS-02-p0016-x007": {
+   "action": "attach",
+   "ref": "TGN-ede6042206"
+  },
+  "PHYS-02-p0016-x008": {
+   "action": "new",
+   "ref": "TGN-ba981dfa7f",
+   "parent": "TGN-ede6042206",
+   "type": "landform",
+   "en": "Ice sheet",
+   "th": ""
+  },
+  "PHYS-02-p0016-x009": {
+   "action": "new",
+   "ref": "TGN-4987efa216",
+   "parent": "TGN-ede6042206",
+   "type": "concept",
+   "en": "Snow line",
+   "th": ""
+  },
+  "PHYS-02-p0016-x011": {
+   "action": "attach",
+   "ref": "TGN-4987efa216"
+  },
+  "PHYS-02-p0016-x012": {
+   "action": "attach",
+   "ref": "TGN-4987efa216"
+  },
+  "PHYS-02-p0016-x013": {
+   "action": "new",
+   "ref": "TGN-4ee4ff320e",
+   "parent": "TGN-ede6042206",
+   "type": "material",
+   "en": "Firn",
+   "th": ""
+  },
+  "PHYS-02-p0016-x014": {
+   "action": "attach",
+   "ref": "TGN-4ee4ff320e"
+  },
+  "PHYS-02-p0017-x001": {
+   "action": "new",
+   "ref": "TGN-28f4a2e151",
+   "parent": "TGN-ede6042206",
+   "type": "concept",
+   "en": "Zone of accumulation",
+   "th": ""
+  },
+  "PHYS-02-p0017-x002": {
+   "action": "new",
+   "ref": "TGN-67172ae5e0",
+   "parent": "TGN-ede6042206",
+   "type": "concept",
+   "en": "Zone of ablation",
+   "th": ""
+  },
+  "PHYS-02-p0018-x001": {
+   "action": "new",
+   "ref": "TGN-0817a193f8",
+   "parent": "TGN-ede6042206",
+   "type": "process",
+   "en": "Glacial erosion",
+   "th": ""
+  },
+  "PHYS-02-p0018-x002": {
+   "action": "new",
+   "ref": "TGN-8651de6cac",
+   "parent": "TGN-0817a193f8",
+   "type": "process",
+   "en": "Plucking",
+   "th": ""
+  },
+  "PHYS-02-p0018-x003": {
+   "action": "new",
+   "ref": "TGN-5a5583fe80",
+   "parent": "TGN-0817a193f8",
+   "type": "process",
+   "en": "Glacial abrasion",
+   "th": ""
+  },
+  "PHYS-02-p0018-x004": {
+   "action": "new",
+   "ref": "TGN-55a6653dfb",
+   "parent": "TGN-0817a193f8",
+   "type": "material",
+   "en": "Rock flour",
+   "th": ""
+  },
+  "PHYS-02-p0018-x005": {
+   "action": "new",
+   "ref": "TGN-a597de4b8d",
+   "parent": "TGN-0817a193f8",
+   "type": "landform",
+   "en": "U-shaped valley",
+   "th": ""
+  },
+  "PHYS-02-p0018-x006": {
+   "action": "attach",
+   "ref": "TGN-5a5583fe80"
+  },
+  "PHYS-02-p0019-x002": {
+   "action": "new",
+   "ref": "TGN-a5b6a1f6d2",
+   "parent": "TGN-ede6042206",
+   "type": "process",
+   "en": "Glacial deposition",
+   "th": ""
+  },
+  "PHYS-02-p0019-x003": {
+   "action": "new",
+   "ref": "TGN-297c53eb5b",
+   "parent": "TGN-a5b6a1f6d2",
+   "type": "material",
+   "en": "Glacial drift",
+   "th": ""
+  }
+ },
+ "problems": []
+}
