@@ -1,5 +1,6 @@
 # Changelog
 
+- Scan-checked the night-01 claims against the page images (2026-12-11, owner approved, `scan_check.py`, $1.46): 679 of 682 checked; 521 quotes exact, 142 differ; 377 exact and supported. Model check only; no scientific verdicts, nothing ingested.
 - Drafted evidence claims for the 682 night-01 candidate concepts (2026-12-11, `candidate_claims.py`, no model calls): manifest in the repository, text on the workspace, none verified or admitted. Revised 5 Thai names of the new navigation families. `test_core.py` now expects the current Core (72 concepts, 9 coverage rows). Nothing ingested.
 - Cleaned the night-01 candidate taxonomy (2026-12-11, owner approved, `clean_candidate.py`): 696 concepts to 682 plus 15 navigation families, parents over 10 from 14 to 0, 6 duplicates merged, 8 non-concepts folded into parents. 3 Sonnet calls, $0.32. Model placements, not a scientific review; nothing ingested.
 - Reviewed staged prose chunks 03-15 through the API (2026-12-11, owner approved): with chunk 02, 2,575 records: 1,867 accepted, 400 fixed, 33 source record only, 225 rejected, 50 filtered; 553 numbers matched the scans and 4 did not (flagged `number_mismatch`, not corrected). Total API cost $1.53. Staging only, not independently checked.

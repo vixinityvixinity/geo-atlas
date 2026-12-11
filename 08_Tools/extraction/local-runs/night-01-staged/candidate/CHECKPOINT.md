@@ -30,6 +30,14 @@ All placements are model output with a spot check of the moves, not a scientific
   print error ("Iron catastrophe").
 - `test_core.py` expectations updated to the current Core (72 concepts, 9 coverage rows).
 
+## Scan check of the claims (2026-12-11, owner approved, `scan_check.py`, Sonnet 5.5, $1.46 of a $3 cap)
+
+- 679 of 682 checked against the rendered pages (3 reply lines unusable, left unchecked).
+- Quote: 521 exact, 16 minor slips, 142 differ. Support for the statement: 464 yes, 207 partly, 8 no.
+- 377 claims are exact and supported and have a drafted excerpt verification (workspace); 213 of them carry no
+  other flag. Reviewer notes are in `controller-runs/ingestion-claims-night01/scan-check/` (workspace only).
+- A model check of transcription and support, not independent and not a scientific verdict. Nothing is admitted.
+
 Open before ingestion:
 
 - Owner go-ahead, and how to treat the unverified claims. No Core write and no permanent ID until then.
