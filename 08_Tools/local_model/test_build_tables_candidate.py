@@ -66,7 +66,10 @@ class Corrections(unittest.TestCase):
         decisions = {"a": {"action": "new", "ref": "TGN-1", "parent": "TGN-1", "en": "Troposphere"},
                      "b": {"action": "new", "ref": "TGN-2", "parent": "G5", "en": "Fog bank"},
                      "c": {"action": "attach", "ref": "G1"}}
-        self.assertEqual(t.correct(decisions, {"Troposphere": "G334", "Fog bank": "G9"}), ["Troposphere"])
+        manual = {"self_parent": {"Troposphere": "G334", "Fog bank": "G9"}, "override": {"Migrant": "G47"}}
+        decisions["d"] = {"action": "new", "ref": "TGN-4", "parent": "G39", "en": "Migrant"}
+        self.assertEqual(t.correct(decisions, manual), ["Troposphere", "Migrant"])
+        self.assertEqual(decisions["d"]["parent"], "G47")
         self.assertEqual((decisions["a"]["parent"], decisions["b"]["parent"]), ("G334", "G5"))
 
 

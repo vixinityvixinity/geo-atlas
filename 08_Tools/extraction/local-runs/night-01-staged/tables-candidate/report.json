@@ -1,20 +1,20 @@
 {
- "records": 552,
+ "records": 558,
  "match": {
   "matched": 12,
   "ambiguous": 0,
-  "unmatched": 540,
+  "unmatched": 546,
   "known_concepts": 1074
  },
  "actions": {
-  "attach": 533,
+  "attach": 536,
   "new": 10,
-  "source_only": 9
+  "source_only": 12
  },
  "undecided": 0,
  "candidate_concepts": 36,
  "llm_new_concepts": 10,
- "evidence_only_concepts": 192,
+ "evidence_only_concepts": 194,
  "unplaced": [],
  "cycles": [],
  "reply_problems": [],
@@ -30,21 +30,20 @@
   "Climatology": 12,
   "Cultural geography": 12,
   "Development": 12,
-  "Population": 11,
   "Biogeography": 11,
   "Economic geography": 11,
   "GIS preliminary analysis tool": 11
  },
  "new_parent_fanout": {
-  "Population": {
-   "core_children": 3,
-   "added": 5,
-   "after": 8
-  },
   "Geomorphology": {
    "core_children": 14,
    "added": 4,
    "after": 18
+  },
+  "Migration": {
+   "core_children": 0,
+   "added": 3,
+   "after": 3
   },
   "Remote sensing": {
    "core_children": 18,
@@ -56,7 +55,7 @@
    "added": 3,
    "after": 11
   },
-  "Migration": {
+  "TGN-589c910b7f": {
    "core_children": 0,
    "added": 2,
    "after": 2
@@ -75,6 +74,11 @@
    "core_children": 4,
    "added": 2,
    "after": 6
+  },
+  "Population": {
+   "core_children": 3,
+   "added": 2,
+   "after": 5
   },
   "Fog": {
    "core_children": 3,
@@ -152,13 +156,13 @@
   "Meteorology",
   "Remote sensing"
  ],
- "evidence_records_on_core": 414,
+ "evidence_records_on_core": 417,
  "evidence_records_on_pending": 59,
- "concepts_with_evidence_on_core": 166,
+ "concepts_with_evidence_on_core": 168,
  "held": {
-  "total": 14,
-  "number_failed": 14,
+  "total": 8,
+  "number_failed": 8,
   "unresolved": 0
  },
- "spend_usd": 0.2353
+ "spend_usd": 0.2782
 }

@@ -2,7 +2,8 @@
 
   python build_tables_candidate.py inventory          # final records, numbered ones, held ones; no API
   python build_tables_candidate.py numbers [--cap USD]   # paid: Haiku checks every number against the scan
-  python build_tables_candidate.py match              # deterministic label match against current Core, no API
+  python build_tables_candidate.py recheck [--cap USD]   # paid: stricter second Haiku check of the held numbers
+  python build_tables_candidate.py match            # deterministic label match against current Core, no API
   python build_tables_candidate.py estimate           # batch sizes and a cost guess, no API
   python build_tables_candidate.py classify [N...]    # paid: one Sonnet call per batch (default all), resumable
   python build_tables_candidate.py assemble           # candidate-delta.json, report.json; no API
@@ -138,8 +139,11 @@ def held():
     path = OUT / "numbers-details.json"
     for k, v in (bc.load(path) if path.exists() else {}).items():
         state.setdefault(k, {}).update(v)
+    again = {k: v for k, v in released_state().items() if k in released()}
     for r in numbered(rows):
         v = state.get(r["id"], {"result": "unchecked"})
+        if r["id"] in again:  # the stricter second check replaces the first result
+            v = again[r["id"]]
         if v["result"] != "match":
             out[r["id"]] = f"number check {v['result']}" + (": " + v["detail"] if v.get("detail") else "")
     return out
@@ -151,9 +155,31 @@ def records():
     return sorted((r for r in rows if r["id"] not in stop), key=order)
 
 
+def released_state():
+    """{record id: {result[, detail]}} of the second, stricter number check (numbers-recheck.json plus details)."""
+    path = OUT / "numbers-recheck.json"
+    out = bc.load(path) if path.exists() else {}
+    more = OUT / "numbers-recheck-details.json"
+    for k, v in (bc.load(more) if more.exists() else {}).items():
+        out.setdefault(k, {}).update(v)
+    return out
+
+
+def released():
+    """Records the strict second check confirmed, except those manual.json keeps held: a reviewer looked at the scan
+    and the first check had named a concrete discrepancy that the second check did not explain away."""
+    path = OUT / "manual.json"
+    keep = (bc.load(path) if path.exists() else {}).get("keep_held", {})
+    return {k for k, v in released_state().items() if v["result"] == "match" and k not in keep}
+
+
 def late(r):
-    """Records settled by the later scan read (PR 50 follow-up). They come last so that earlier batches and their
-    saved replies keep their numbers."""
+    """Records that come last, so that earlier batches and their saved replies keep their numbers: those settled by
+    the later scan read (PR 50 follow-up) and those released by the second number check."""
+    return scan_read(r) or r["id"] in released()
+
+
+def scan_read(r):
     return str(r["recheck"].get("by") or "").startswith("claude-scan")
 
 
@@ -194,7 +220,7 @@ def number_batches(rows):
     out = []
     for group in (False, True):
         pages = {}
-        for r in sorted((r for r in numbered(rows) if late(r) == group), key=lambda r: (r["page_id"], r["id"])):
+        for r in sorted((r for r in numbered(rows) if scan_read(r) == group), key=lambda r: (r["page_id"], r["id"])):
             pages.setdefault(r["page_id"], []).append(r)
         items = sorted(pages.items())
         out += [items[i:i + PAGES_PER_CALL] for i in range(0, len(items), PAGES_PER_CALL)]
@@ -288,7 +314,94 @@ def run_numbers(cap):
 
 
 # ---- matching and classification (build_candidate machinery) -----------------------------------------
+RECHECK_SYSTEM = """You are the strict second checker of numbers in textbook records. Compare each record with its
+scanned Thai textbook page. The record was written by a small model from a table, figure, map or text and an
+earlier check doubted it.
+
+For each record list every number, year, percentage, quantity and unit it states, and for each find where it is on
+the page: the exact row and column of a table, the exact label of a figure or map, or the sentence of the text.
+Confirm that the value, its unit, its year and the item it is attached to are all on the scan. Thai years may be
+Buddhist Era (B.E. = C.E. + 543); an exact conversion is a match. A name that is a correct translation or
+transliteration of the printed name is a match. Judge only numbers, units, years and what they belong to, not the
+wording. Read the scan itself; never fill in a value you cannot read, and when any one value is unclear, wrong,
+attached to another row, column or panel, or missing, do not answer OK.
+
+Output exactly one line for every record, no other text:
+OK|n                          every value, unit, year and its row, column or item is on the scan
+X|n|what the scan shows       something differs, or belongs elsewhere, or is not on the page
+U|n|why                       the scan cannot be read well enough to decide
+E|numbers                     always the last line
+"""
+HIGH_DPI = 170
+
+
+def recheck_targets(rows):
+    state = numbers_state()
+    return [r for r in numbered(rows) if state.get(r["id"], {}).get("result") != "match"]
+
+
+def recheck_reply(batch):
+    key = "\n".join(f"{r['id']}\t{r['gloss_en']}" for _, r in number_index(batch))
+    return OUT / "numbers-recheck" / f"haiku-{hashlib.sha1(key.encode('utf-8')).hexdigest()[:10]}.out.txt"
+
+
+def recheck_content(batch):
+    import base64
+
+    import fitz
+
+    number = {r["id"]: n for n, r in number_index(batch)}
+    out = []
+    for page, rows in batch:
+        vol, n = qc.parse_page(page)
+        data = fitz.open(qc.PDF_DIR / qc.PDFS[vol])[n - 1].get_pixmap(dpi=HIGH_DPI).tobytes("png")
+        image = {"type": "image", "source": {"type": "base64", "media_type": "image/png",
+                                             "data": base64.standard_b64encode(data).decode("ascii")}}
+        text = "\n".join(f"*{number[r['id']]}|{' '.join(r['gloss_en'].replace('|', ' ').split())}" for r in rows)
+        out += [{"type": "text", "text": f"=== {page}"}, image, {"type": "text", "text": text}]
+    return out
+
+
+def run_recheck(cap):
+    import anthropic
+
+    rows, _, _ = all_final()
+    targets = recheck_targets(rows)
+    pages = {}
+    for r in sorted(targets, key=lambda r: (r["page_id"], r["id"])):
+        pages.setdefault(r["page_id"], []).append(r)
+    items = sorted(pages.items())
+    batches = [items[i:i + 4] for i in range(0, len(items), 4)]
+    client = anthropic.Anthropic(max_retries=0)
+    state = {}
+    for k, batch in enumerate(batches, 1):
+        target = recheck_reply(batch)
+        if not target.exists():
+            guard(api.HAIKU, cap)
+            api.call(client, api.HAIKU, RECHECK_SYSTEM, recheck_content(batch), target,
+                     f"{LABEL} recheck {k:02d}", 6000)
+        index = number_index(batch)
+        try:
+            found = parse_numbers(target.read_text(encoding="utf-8"), {n for n, _ in index})
+        except ValueError:
+            found = {n: {"result": "unchecked", "detail": "unusable reply"} for n, _ in index}
+        state.update({r["id"]: found[n] for n, r in index})
+    bc.dump(OUT / "numbers-recheck.json", {k: {"result": v["result"]} for k, v in state.items()})
+    bc.dump(OUT / "numbers-recheck-details.json", {k: v for k, v in state.items() if v.get("detail")})
+    print(dict(Counter(v["result"] for v in state.values())), f"${spent():.3f} spent in total")
+
+
+def batches_with_released():
+    """150-record batches as before; records released by the second number check are a batch of their own."""
+    ids = [x["id"] for x in bc.load(OUT / "match.json")["unresolved"]]
+    out = {i for i in released()}
+    main = [i for i in ids if i not in out]
+    rel = [i for i in ids if i in out]
+    return [main[i:i + bc.BATCH] for i in range(0, len(main), bc.BATCH)] + ([rel] if rel else [])
+
+
 def patch():
+    bc.batches = batches_with_released
     bc.OUT = OUT
     bc.known = known
     bc.records = records
@@ -326,14 +439,23 @@ def classify(names, cap):
 
 
 def correct(decisions, manual):
-    """A new concept whose parent is itself or missing takes its parent from manual.json {English name: ref}.
+    """manual.json {"self_parent": {English name: ref}, "override": {English name: ref}}. A new concept whose parent
+    is itself or missing takes the self_parent entry; an override entry always replaces the model's parent.
 
     Returns the names changed. Saved model replies are never edited; only the derived decisions files are.
     """
     changed = []
     for d in decisions.values():
-        if d["action"] == "new" and d.get("parent") in (None, d["ref"]) and d["en"] in manual:
-            d["parent"] = manual[d["en"]]
+        if d["action"] != "new":
+            continue
+        if d["en"] in manual.get("override", {}):  # a reviewed placement replaces the model's
+            parent = manual["override"][d["en"]]
+        elif d.get("parent") in (None, d["ref"]) and d["en"] in manual.get("self_parent", {}):
+            parent = manual["self_parent"][d["en"]]
+        else:
+            continue
+        if parent != d.get("parent"):
+            d["parent"] = parent
             changed.append(d["en"])
     return changed
 
@@ -426,8 +548,8 @@ def claims(out_dir):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("inventory", "numbers", "match", "estimate", "classify", "assemble",
-                                            "claims"))
+    parser.add_argument("command", choices=("inventory", "numbers", "recheck", "match", "estimate", "classify",
+                                            "assemble", "claims"))
     parser.add_argument("batches", nargs="*")
     parser.add_argument("--cap", type=float, default=CAP)
     parser.add_argument("--out")
@@ -436,6 +558,8 @@ def main(argv=None):
         inventory()
     elif args.command == "numbers":
         run_numbers(args.cap)
+    elif args.command == "recheck":
+        run_recheck(args.cap)
     elif args.command == "match":
         patch()
         bc.match()
