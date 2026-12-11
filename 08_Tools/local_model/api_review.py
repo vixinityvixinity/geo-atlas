@@ -60,6 +60,7 @@ E|review      always the last line
 
 Use each record number at most once. Never use the character | inside a gloss, term or reason.
 Keep reasons under twelve words. Write glosses in plain English.
+A gloss states the textbook's claim itself. Never write about the page, the OCR or your review inside a gloss.
 
 Example of a complete reply for a payload in which records 4, 9, 12 and 30 have faults and all others are
 faithful:
@@ -220,10 +221,40 @@ def clean(text):
     return "\n".join(x for x in text.splitlines() if not x.startswith("```")).strip() + "\n"
 
 
+def repair(text):
+    """Mend the two slips a paid reply has really had, without asking again. The saved reply is not changed.
+
+    A record listed twice keeps the stricter line; an impossible line range (l=27-4) is ignored, so the
+    original citation stays. Returns (text, {record number: note}).
+    """
+    strictness = {"R": 3, "N": 2, "S": 1, "F": 0}
+    rows, notes, other = {}, {}, []
+    for row in (x.strip() for x in text.splitlines() if x.strip()):
+        parts = row.split("|")
+        if parts[0] not in strictness or len(parts) < 3 or not parts[1].isdigit():
+            other.append(row)
+            continue
+        n = int(parts[1])
+        if parts[0] == "F":
+            for part in parts[2:]:
+                span = re.fullmatch(r"l=(\d+)(?:-(\d+))?", part)
+                if part.startswith("l=") and (not span or int(span[2] or span[1]) < int(span[1])):
+                    parts.remove(part)
+                    notes[n] = "ignored bad line range " + part
+        if n in rows:
+            notes[n] = "listed twice; the stricter line was used"
+            if strictness[parts[0]] <= strictness[rows[n][0]]:
+                continue
+        rows[n] = parts
+    kept = ["|".join(p) for p in rows.values() if len(p) > 2]
+    return "\n".join(kept + other) + "\n", notes
+
+
 def parse_numbers(text, wanted):
     rows = [x.strip() for x in text.splitlines() if x.strip()]
-    if not rows or rows[-1] != "E|numbers":
-        raise ValueError("number check is incomplete: no E|numbers last line")
+    # Haiku has closed with "E|<summary>"; a cut-off reply is already refused by its stop reason.
+    if not rows or not rows[-1].startswith("E|"):
+        raise ValueError("number check is incomplete: no E| last line")
     out = {}
     for row in rows[:-1]:
         code, number, *rest = row.split("|")
@@ -256,8 +287,12 @@ def run_chunk(client, name, effort):
     if not reply.exists():
         call(client, SONNET, REVIEW_SYSTEM, payload(items), reply, f"chunk-{name} review", 32000,
              output_config={"effort": effort})
-    found = cr.parse(reply.read_text(encoding="utf-8"), len(items))
+    text, notes = repair(reply.read_text(encoding="utf-8"))
+    found = cr.parse(text, len(items))
     decisions, reviewed = cr.apply(items, found)
+    for n, note in notes.items():
+        decisions[ids[n - 1]]["repaired"] = note
+        print(f"record {n}: {note}")
     for key, reason in filtered.items():
         decisions[key] = {"action": "filtered", "reason": reason}
 
