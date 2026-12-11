@@ -1,0 +1,4145 @@
+{
+ "schema": 1,
+ "run": "night-01-prose-resolve",
+ "date": "2026-12-11",
+ "review": "Claude Sonnet 5.5 resolve and strict review, not independent",
+ "tiers": "0 held, 1 quote differs, 2 minor, 3 partly supported, 4 concept not named, 5 other",
+ "summary": {
+  "targets": 510,
+  "results": {
+   "ingested": 272,
+   "reject": 107,
+   "source_only": 38,
+   "hold": 93
+  },
+  "ingested_by_tier": {
+   "0": 10,
+   "1": 85,
+   "2": 10,
+   "3": 85,
+   "4": 58,
+   "5": 24
+  },
+  "quotes_corrected_ingested": 132,
+  "ingested": 272,
+  "first": "G000479",
+  "last": "G000750",
+  "reparented": 53,
+  "usd": 2.77,
+  "core_after": {
+   "concepts": 516,
+   "aliases": 47,
+   "categories": 29,
+   "relationships": 37,
+   "navigation_edges": 501,
+   "claims": 470,
+   "assets": 6
+  }
+ },
+ "ids": [
+  {
+   "provisional": "TGN-155d59b667",
+   "permanent": "G000479",
+   "claim": "C000245",
+   "source_claim": "ENRC-HUM-02-p0071-x003"
+  },
+  {
+   "provisional": "TGN-466e423bf0",
+   "permanent": "G000480",
+   "claim": "C000246",
+   "source_claim": "ENRC-PHYS-01-p0028-x001"
+  },
+  {
+   "provisional": "TGN-558d9ebff7",
+   "permanent": "G000481",
+   "claim": "C000247",
+   "source_claim": "ENRC-PHYS-01-p0029-x002"
+  },
+  {
+   "provisional": "TGN-569920dcb9",
+   "permanent": "G000482",
+   "claim": "C000248",
+   "source_claim": "ENRC-TECH-02-p0021-x002"
+  },
+  {
+   "provisional": "TGN-85a1059360",
+   "permanent": "G000483",
+   "claim": "C000249",
+   "source_claim": "ENRC-HUM-01-p0007-x003"
+  },
+  {
+   "provisional": "TGN-bb7889dd3a",
+   "permanent": "G000484",
+   "claim": "C000250",
+   "source_claim": "ENRC-PHYS-03-p0059-x013"
+  },
+  {
+   "provisional": "TGN-052d56ee44",
+   "permanent": "G000485",
+   "claim": "C000251",
+   "source_claim": "ENRC-PHYS-03-p0110-x002"
+  },
+  {
+   "provisional": "TGN-16dd127c51",
+   "permanent": "G000486",
+   "claim": "C000252",
+   "source_claim": "ENRC-PHYS-03-p0060-x002"
+  },
+  {
+   "provisional": "TGN-34c2108ed0",
+   "permanent": "G000487",
+   "claim": "C000253",
+   "source_claim": "ENRC-PHYS-02-p0054-x007"
+  },
+  {
+   "provisional": "TGN-3c69f962c0",
+   "permanent": "G000488",
+   "claim": "C000254",
+   "source_claim": "ENRC-PHYS-03-p0017-x012"
+  },
+  {
+   "provisional": "TGN-3f9bfe2ae3",
+   "permanent": "G000489",
+   "claim": "C000255",
+   "source_claim": "ENRC-TECH-01-p0028-x007"
+  },
+  {
+   "provisional": "TGN-5a1be39048",
+   "permanent": "G000490",
+   "claim": "C000256",
+   "source_claim": "ENRC-PHYS-01-p0017-x004"
+  },
+  {
+   "provisional": "TGN-5c6f3a2e90",
+   "permanent": "G000491",
+   "claim": "C000257",
+   "source_claim": "ENRC-PHYS-01-p0018-x008"
+  },
+  {
+   "provisional": "TGN-606d57b736",
+   "permanent": "G000492",
+   "claim": "C000258",
+   "source_claim": "ENRC-TECH-02-p0025-x006"
+  },
+  {
+   "provisional": "TGN-6b3ec05fff",
+   "permanent": "G000493",
+   "claim": "C000259",
+   "source_claim": "ENRC-PHYS-02-p0094-x001"
+  },
+  {
+   "provisional": "TGN-75e3555c43",
+   "permanent": "G000494",
+   "claim": "C000260",
+   "source_claim": "ENRC-PHYS-02-p0028-x006"
+  },
+  {
+   "provisional": "TGN-79188a5b99",
+   "permanent": "G000495",
+   "claim": "C000261",
+   "source_claim": "ENRC-HUM-04-p0056-x006"
+  },
+  {
+   "provisional": "TGN-8179b66e1c",
+   "permanent": "G000496",
+   "claim": "C000262",
+   "source_claim": "ENRC-PHYS-03-p0059-x015"
+  },
+  {
+   "provisional": "TGN-82cea2d4d5",
+   "permanent": "G000497",
+   "claim": "C000263",
+   "source_claim": "ENRC-PHYS-02-p0028-x002"
+  },
+  {
+   "provisional": "TGN-b9ac435b73",
+   "permanent": "G000498",
+   "claim": "C000264",
+   "source_claim": "ENRC-PHYS-02-p0051-x004"
+  },
+  {
+   "provisional": "TGN-be4e95cfa8",
+   "permanent": "G000499",
+   "claim": "C000265",
+   "source_claim": "ENRC-PHYS-02-p0054-x003"
+  },
+  {
+   "provisional": "TGN-c748528501",
+   "permanent": "G000500",
+   "claim": "C000266",
+   "source_claim": "ENRC-HUM-04-p0044-x002"
+  },
+  {
+   "provisional": "TGN-e704de9c9a",
+   "permanent": "G000501",
+   "claim": "C000267",
+   "source_claim": "ENRC-PHYS-02-p0061-x002"
+  },
+  {
+   "provisional": "TGN-e90c4d5323",
+   "permanent": "G000502",
+   "claim": "C000268",
+   "source_claim": "ENRC-HUM-04-p0062-x002"
+  },
+  {
+   "provisional": "TGN-ede6042206",
+   "permanent": "G000503",
+   "claim": "C000269",
+   "source_claim": "ENRC-PHYS-02-p0016-x006"
+  },
+  {
+   "provisional": "TGN-fc176c4579",
+   "permanent": "G000504",
+   "claim": "C000270",
+   "source_claim": "ENRC-PHYS-02-p0085-x001"
+  },
+  {
+   "provisional": "TGN-ff0db99225",
+   "permanent": "G000505",
+   "claim": "C000271",
+   "source_claim": "ENRC-PHYS-03-p0009-x005"
+  },
+  {
+   "provisional": "TGP-37aaafe426",
+   "permanent": "G000506",
+   "claim": "C000272",
+   "source_claim": "ENRC-TECH-01-p0039-x003"
+  },
+  {
+   "provisional": "TGP-5ab1bd59a0",
+   "permanent": "G000507",
+   "claim": "C000273",
+   "source_claim": "ENRC-TECH-01-p0033-x006"
+  },
+  {
+   "provisional": "TGP-77dc4d1f20",
+   "permanent": "G000508",
+   "claim": "C000274",
+   "source_claim": "ENRC-TECH-01-p0014-x008"
+  },
+  {
+   "provisional": "TGP-787bcf5f62",
+   "permanent": "G000509",
+   "claim": "C000275",
+   "source_claim": "ENRC-HUM-04-p0047-x001"
+  },
+  {
+   "provisional": "TGP-9548e74d45",
+   "permanent": "G000510",
+   "claim": "C000276",
+   "source_claim": "ENRC-PHYS-03-p0090-x007"
+  },
+  {
+   "provisional": "TGN-0957b72c91",
+   "permanent": "G000511",
+   "claim": "C000277",
+   "source_claim": "ENRC-PHYS-01-p0045-x006"
+  },
+  {
+   "provisional": "TGN-0e63994b74",
+   "permanent": "G000512",
+   "claim": "C000278",
+   "source_claim": "ENRC-PHYS-02-p0038-x007"
+  },
+  {
+   "provisional": "TGN-0fd36f48e9",
+   "permanent": "G000513",
+   "claim": "C000279",
+   "source_claim": "ENRC-HUM-02-p0105-x004"
+  },
+  {
+   "provisional": "TGN-11ad41e722",
+   "permanent": "G000514",
+   "claim": "C000280",
+   "source_claim": "ENRC-PHYS-02-p0096-x007"
+  },
+  {
+   "provisional": "TGN-1931fe0922",
+   "permanent": "G000515",
+   "claim": "C000281",
+   "source_claim": "ENRC-PHYS-01-p0018-x002"
+  },
+  {
+   "provisional": "TGN-1bb2786a0c",
+   "permanent": "G000516",
+   "claim": "C000282",
+   "source_claim": "ENRC-PHYS-03-p0091-x014"
+  },
+  {
+   "provisional": "TGN-23a7df3e13",
+   "permanent": "G000517",
+   "claim": "C000283",
+   "source_claim": "ENRC-HUM-03-p0003-x004"
+  },
+  {
+   "provisional": "TGN-34bf5ddfb2",
+   "permanent": "G000518",
+   "claim": "C000284",
+   "source_claim": "ENRC-PHYS-01-p0018-x007"
+  },
+  {
+   "provisional": "TGN-39ecc0bae5",
+   "permanent": "G000519",
+   "claim": "C000285",
+   "source_claim": "ENRC-PHYS-03-p0091-x006"
+  },
+  {
+   "provisional": "TGN-3a9baa6fbf",
+   "permanent": "G000520",
+   "claim": "C000286",
+   "source_claim": "ENRC-PHYS-02-p0049-x008"
+  },
+  {
+   "provisional": "TGN-49b08eb449",
+   "permanent": "G000521",
+   "claim": "C000287",
+   "source_claim": "ENRC-TECH-01-p0026-x002"
+  },
+  {
+   "provisional": "TGN-4ee4ff320e",
+   "permanent": "G000522",
+   "claim": "C000288",
+   "source_claim": "ENRC-PHYS-02-p0016-x013"
+  },
+  {
+   "provisional": "TGN-51eff2f677",
+   "permanent": "G000523",
+   "claim": "C000289",
+   "source_claim": "ENRC-PHYS-03-p0091-x008"
+  },
+  {
+   "provisional": "TGN-58ee4f1d1e",
+   "permanent": "G000524",
+   "claim": "C000290",
+   "source_claim": "ENRC-TECH-01-p0083-x003"
+  },
+  {
+   "provisional": "TGN-5d3f344b5b",
+   "permanent": "G000525",
+   "claim": "C000291",
+   "source_claim": "ENRC-PHYS-03-p0091-x004"
+  },
+  {
+   "provisional": "TGN-625b921426",
+   "permanent": "G000526",
+   "claim": "C000292",
+   "source_claim": "ENRC-HUM-04-p0057-x004"
+  },
+  {
+   "provisional": "TGN-6b549c5eb8",
+   "permanent": "G000527",
+   "claim": "C000293",
+   "source_claim": "ENRC-PHYS-02-p0038-x008"
+  },
+  {
+   "provisional": "TGN-6f8f66510a",
+   "permanent": "G000528",
+   "claim": "C000294",
+   "source_claim": "ENRC-TECH-01-p0053-x006"
+  },
+  {
+   "provisional": "TGN-7c31186213",
+   "permanent": "G000529",
+   "claim": "C000295",
+   "source_claim": "ENRC-PHYS-02-p0078-x003"
+  },
+  {
+   "provisional": "TGN-7d45a458c6",
+   "permanent": "G000530",
+   "claim": "C000296",
+   "source_claim": "ENRC-PHYS-03-p0080-x010"
+  },
+  {
+   "provisional": "TGN-7de4a09bea",
+   "permanent": "G000531",
+   "claim": "C000297",
+   "source_claim": "ENRC-PHYS-02-p0038-x010"
+  },
+  {
+   "provisional": "TGN-8a5c458a1b",
+   "permanent": "G000532",
+   "claim": "C000298",
+   "source_claim": "ENRC-PHYS-01-p0029-x003"
+  },
+  {
+   "provisional": "TGN-8abbd4ef78",
+   "permanent": "G000533",
+   "claim": "C000299",
+   "source_claim": "ENRC-PHYS-03-p0073-x020"
+  },
+  {
+   "provisional": "TGN-8e9fd1362a",
+   "permanent": "G000534",
+   "claim": "C000300",
+   "source_claim": "ENRC-PHYS-02-p0077-x006"
+  },
+  {
+   "provisional": "TGN-992bbd3fab",
+   "permanent": "G000535",
+   "claim": "C000301",
+   "source_claim": "ENRC-TECH-01-p0098-x007"
+  },
+  {
+   "provisional": "TGN-9de375a9f3",
+   "permanent": "G000536",
+   "claim": "C000302",
+   "source_claim": "ENRC-PHYS-02-p0086-x002"
+  },
+  {
+   "provisional": "TGN-a082147476",
+   "permanent": "G000537",
+   "claim": "C000303",
+   "source_claim": "ENRC-PHYS-02-p0089-x007"
+  },
+  {
+   "provisional": "TGN-a53dadaece",
+   "permanent": "G000538",
+   "claim": "C000304",
+   "source_claim": "ENRC-PHYS-02-p0029-x005"
+  },
+  {
+   "provisional": "TGN-a793e5364c",
+   "permanent": "G000539",
+   "claim": "C000305",
+   "source_claim": "ENRC-HUM-02-p0014-x002"
+  },
+  {
+   "provisional": "TGN-ac2255b658",
+   "permanent": "G000540",
+   "claim": "C000306",
+   "source_claim": "ENRC-TECH-01-p0027-x001"
+  },
+  {
+   "provisional": "TGN-ba9dd7dc0c",
+   "permanent": "G000541",
+   "claim": "C000307",
+   "source_claim": "ENRC-PHYS-01-p0042-x005"
+  },
+  {
+   "provisional": "TGN-c62935093d",
+   "permanent": "G000542",
+   "claim": "C000308",
+   "source_claim": "ENRC-PHYS-03-p0091-x003"
+  },
+  {
+   "provisional": "TGN-cb022c914f",
+   "permanent": "G000543",
+   "claim": "C000309",
+   "source_claim": "ENRC-PHYS-02-p0033-x005"
+  },
+  {
+   "provisional": "TGN-cb4bd78a25",
+   "permanent": "G000544",
+   "claim": "C000310",
+   "source_claim": "ENRC-PHYS-02-p0027-x010"
+  },
+  {
+   "provisional": "TGN-cd32c596b8",
+   "permanent": "G000545",
+   "claim": "C000311",
+   "source_claim": "ENRC-PHYS-03-p0091-x011"
+  },
+  {
+   "provisional": "TGN-d08a079317",
+   "permanent": "G000546",
+   "claim": "C000312",
+   "source_claim": "ENRC-HUM-04-p0057-x003"
+  },
+  {
+   "provisional": "TGN-d83b8d17b5",
+   "permanent": "G000547",
+   "claim": "C000313",
+   "source_claim": "ENRC-TECH-01-p0042-x003"
+  },
+  {
+   "provisional": "TGN-da9418d0f6",
+   "permanent": "G000548",
+   "claim": "C000314",
+   "source_claim": "ENRC-TECH-01-p0024-x004"
+  },
+  {
+   "provisional": "TGN-dc0169d033",
+   "permanent": "G000549",
+   "claim": "C000315",
+   "source_claim": "ENRC-PHYS-03-p0051-x003"
+  },
+  {
+   "provisional": "TGN-e1084e8d67",
+   "permanent": "G000550",
+   "claim": "C000316",
+   "source_claim": "ENRC-PHYS-01-p0023-x006"
+  },
+  {
+   "provisional": "TGN-e370c8c8e3",
+   "permanent": "G000551",
+   "claim": "C000317",
+   "source_claim": "ENRC-PHYS-02-p0033-x004"
+  },
+  {
+   "provisional": "TGN-e4328e098e",
+   "permanent": "G000552",
+   "claim": "C000318",
+   "source_claim": "ENRC-PHYS-03-p0012-x001"
+  },
+  {
+   "provisional": "TGN-e4c391e260",
+   "permanent": "G000553",
+   "claim": "C000319",
+   "source_claim": "ENRC-PHYS-03-p0080-x005"
+  },
+  {
+   "provisional": "TGN-e9e22fd509",
+   "permanent": "G000554",
+   "claim": "C000320",
+   "source_claim": "ENRC-PHYS-03-p0057-x006"
+  },
+  {
+   "provisional": "TGN-efdcdfc7ef",
+   "permanent": "G000555",
+   "claim": "C000321",
+   "source_claim": "ENRC-PHYS-01-p0023-x007"
+  },
+  {
+   "provisional": "TGN-f245e9ef7e",
+   "permanent": "G000556",
+   "claim": "C000322",
+   "source_claim": "ENRC-PHYS-02-p0028-x001"
+  },
+  {
+   "provisional": "TGN-f45ac45fbf",
+   "permanent": "G000557",
+   "claim": "C000323",
+   "source_claim": "ENRC-PHYS-02-p0096-x009"
+  },
+  {
+   "provisional": "TGN-f7064cd754",
+   "permanent": "G000558",
+   "claim": "C000324",
+   "source_claim": "ENRC-PHYS-03-p0081-x003"
+  },
+  {
+   "provisional": "TGN-f7c0e7ba89",
+   "permanent": "G000559",
+   "claim": "C000325",
+   "source_claim": "ENRC-HUM-02-p0096-x006"
+  },
+  {
+   "provisional": "TGN-f95042811d",
+   "permanent": "G000560",
+   "claim": "C000326",
+   "source_claim": "ENRC-PHYS-01-p0023-x008"
+  },
+  {
+   "provisional": "TGN-fad0254d08",
+   "permanent": "G000561",
+   "claim": "C000327",
+   "source_claim": "ENRC-TECH-01-p0025-x005"
+  },
+  {
+   "provisional": "TGN-ff6a5ed990",
+   "permanent": "G000562",
+   "claim": "C000328",
+   "source_claim": "ENRC-PHYS-03-p0053-x004"
+  },
+  {
+   "provisional": "TGN-ffed2b6549",
+   "permanent": "G000563",
+   "claim": "C000329",
+   "source_claim": "ENRC-PHYS-02-p0034-x007"
+  },
+  {
+   "provisional": "TGP-0f0181bcd8",
+   "permanent": "G000564",
+   "claim": "C000330",
+   "source_claim": "ENRC-PHYS-03-p0056-x009"
+  },
+  {
+   "provisional": "TGP-2df5e9e450",
+   "permanent": "G000565",
+   "claim": "C000331",
+   "source_claim": "ENRC-PHYS-03-p0090-x011"
+  },
+  {
+   "provisional": "TGP-32898d01a4",
+   "permanent": "G000566",
+   "claim": "C000332",
+   "source_claim": "ENRC-PHYS-03-p0001-x004"
+  },
+  {
+   "provisional": "TGP-4f2475893c",
+   "permanent": "G000567",
+   "claim": "C000333",
+   "source_claim": "ENRC-PHYS-03-p0059-x008"
+  },
+  {
+   "provisional": "TGP-5804f16b0c",
+   "permanent": "G000568",
+   "claim": "C000334",
+   "source_claim": "ENRC-TECH-02-p0004-x008"
+  },
+  {
+   "provisional": "TGP-659d4c0504",
+   "permanent": "G000569",
+   "claim": "C000335",
+   "source_claim": "ENRC-TECH-02-p0020-x003"
+  },
+  {
+   "provisional": "TGP-7cf57a65be",
+   "permanent": "G000570",
+   "claim": "C000336",
+   "source_claim": "ENRC-TECH-01-p0104-x004"
+  },
+  {
+   "provisional": "TGP-ae9d1b5bfb",
+   "permanent": "G000571",
+   "claim": "C000337",
+   "source_claim": "ENRC-PHYS-03-p0102-x003"
+  },
+  {
+   "provisional": "TGP-cbd98745e4",
+   "permanent": "G000572",
+   "claim": "C000338",
+   "source_claim": "ENRC-PHYS-03-p0090-x008"
+  },
+  {
+   "provisional": "TGP-ebaf29cc4f",
+   "permanent": "G000573",
+   "claim": "C000339",
+   "source_claim": "ENRC-PHYS-03-p0059-x005"
+  },
+  {
+   "provisional": "TGP-fc19ff05d8",
+   "permanent": "G000574",
+   "claim": "C000340",
+   "source_claim": "ENRC-PHYS-03-p0056-x001"
+  },
+  {
+   "provisional": "TGN-06292d5ec4",
+   "permanent": "G000575",
+   "claim": "C000341",
+   "source_claim": "ENRC-HUM-03-p0026-x007"
+  },
+  {
+   "provisional": "TGN-0a25ba5991",
+   "permanent": "G000576",
+   "claim": "C000342",
+   "source_claim": "ENRC-TECH-02-p0023-x007"
+  },
+  {
+   "provisional": "TGN-0fbee1ed5b",
+   "permanent": "G000577",
+   "claim": "C000343",
+   "source_claim": "ENRC-PHYS-02-p0032-x003"
+  },
+  {
+   "provisional": "TGN-11a69be888",
+   "permanent": "G000578",
+   "claim": "C000344",
+   "source_claim": "ENRC-PHYS-03-p0069-x018"
+  },
+  {
+   "provisional": "TGN-179d4527e7",
+   "permanent": "G000579",
+   "claim": "C000345",
+   "source_claim": "ENRC-TECH-01-p0092-x003"
+  },
+  {
+   "provisional": "TGN-297c53eb5b",
+   "permanent": "G000580",
+   "claim": "C000346",
+   "source_claim": "ENRC-PHYS-02-p0019-x003"
+  },
+  {
+   "provisional": "TGN-3389fc727b",
+   "permanent": "G000581",
+   "claim": "C000347",
+   "source_claim": "ENRC-PHYS-03-p0102-x004"
+  },
+  {
+   "provisional": "TGN-3911c03641",
+   "permanent": "G000582",
+   "claim": "C000348",
+   "source_claim": "ENRC-HUM-04-p0028-x005"
+  },
+  {
+   "provisional": "TGN-3f33b0bce1",
+   "permanent": "G000583",
+   "claim": "C000349",
+   "source_claim": "ENRC-PHYS-02-p0005-x003"
+  },
+  {
+   "provisional": "TGN-4489737082",
+   "permanent": "G000584",
+   "claim": "C000350",
+   "source_claim": "ENRC-PHYS-01-p0034-x005"
+  },
+  {
+   "provisional": "TGN-45b76fa352",
+   "permanent": "G000585",
+   "claim": "C000351",
+   "source_claim": "ENRC-PHYS-02-p0096-x004"
+  },
+  {
+   "provisional": "TGN-474446ad24",
+   "permanent": "G000586",
+   "claim": "C000352",
+   "source_claim": "ENRC-PHYS-02-p0097-x008"
+  },
+  {
+   "provisional": "TGN-4a6e569447",
+   "permanent": "G000587",
+   "claim": "C000353",
+   "source_claim": "ENRC-PHYS-02-p0085-x005"
+  },
+  {
+   "provisional": "TGN-4c658e8cda",
+   "permanent": "G000588",
+   "claim": "C000354",
+   "source_claim": "ENRC-PHYS-01-p0045-x003"
+  },
+  {
+   "provisional": "TGN-55a6653dfb",
+   "permanent": "G000589",
+   "claim": "C000355",
+   "source_claim": "ENRC-PHYS-02-p0018-x004"
+  },
+  {
+   "provisional": "TGN-67e8a834c4",
+   "permanent": "G000590",
+   "claim": "C000356",
+   "source_claim": "ENRC-PHYS-02-p0091-x001"
+  },
+  {
+   "provisional": "TGN-6aeeca53ed",
+   "permanent": "G000591",
+   "claim": "C000357",
+   "source_claim": "ENRC-PHYS-03-p0002-x009"
+  },
+  {
+   "provisional": "TGN-7d9603ec72",
+   "permanent": "G000592",
+   "claim": "C000358",
+   "source_claim": "ENRC-PHYS-01-p0042-x007"
+  },
+  {
+   "provisional": "TGN-7dc9d1a0c6",
+   "permanent": "G000593",
+   "claim": "C000359",
+   "source_claim": "ENRC-PHYS-01-p0052-x006"
+  },
+  {
+   "provisional": "TGN-853c9c279e",
+   "permanent": "G000594",
+   "claim": "C000360",
+   "source_claim": "ENRC-PHYS-03-p0003-x001"
+  },
+  {
+   "provisional": "TGN-8651de6cac",
+   "permanent": "G000595",
+   "claim": "C000361",
+   "source_claim": "ENRC-PHYS-02-p0018-x002"
+  },
+  {
+   "provisional": "TGN-8a57ac5e8e",
+   "permanent": "G000596",
+   "claim": "C000362",
+   "source_claim": "ENRC-PHYS-01-p0024-x007"
+  },
+  {
+   "provisional": "TGN-91fc499c79",
+   "permanent": "G000597",
+   "claim": "C000363",
+   "source_claim": "ENRC-PHYS-02-p0059-x003"
+  },
+  {
+   "provisional": "TGN-958b47bc27",
+   "permanent": "G000598",
+   "claim": "C000364",
+   "source_claim": "ENRC-PHYS-02-p0011-x003"
+  },
+  {
+   "provisional": "TGN-9e0ae93ed0",
+   "permanent": "G000599",
+   "claim": "C000365",
+   "source_claim": "ENRC-HUM-04-p0035-x002"
+  },
+  {
+   "provisional": "TGN-a84b6e8b95",
+   "permanent": "G000600",
+   "claim": "C000366",
+   "source_claim": "ENRC-PHYS-03-p0076-x004"
+  },
+  {
+   "provisional": "TGN-af2d9bd740",
+   "permanent": "G000601",
+   "claim": "C000367",
+   "source_claim": "ENRC-TECH-01-p0088-x009"
+  },
+  {
+   "provisional": "TGN-b4bb94838f",
+   "permanent": "G000602",
+   "claim": "C000368",
+   "source_claim": "ENRC-PHYS-03-p0063-x003"
+  },
+  {
+   "provisional": "TGN-c23c7422ef",
+   "permanent": "G000603",
+   "claim": "C000369",
+   "source_claim": "ENRC-HUM-03-p0027-x005"
+  },
+  {
+   "provisional": "TGN-d70cc21096",
+   "permanent": "G000604",
+   "claim": "C000370",
+   "source_claim": "ENRC-PHYS-01-p0025-x006"
+  },
+  {
+   "provisional": "TGN-d7ce74466d",
+   "permanent": "G000605",
+   "claim": "C000371",
+   "source_claim": "ENRC-PHYS-02-p0006-x002"
+  },
+  {
+   "provisional": "TGN-dc425b4ffd",
+   "permanent": "G000606",
+   "claim": "C000372",
+   "source_claim": "ENRC-PHYS-02-p0088-x006"
+  },
+  {
+   "provisional": "TGN-ee1d962f9c",
+   "permanent": "G000607",
+   "claim": "C000373",
+   "source_claim": "ENRC-PHYS-01-p0034-x001"
+  },
+  {
+   "provisional": "TGN-f1ccc7f817",
+   "permanent": "G000608",
+   "claim": "C000374",
+   "source_claim": "ENRC-PHYS-03-p0009-x006"
+  },
+  {
+   "provisional": "TGN-f4ce322214",
+   "permanent": "G000609",
+   "claim": "C000375",
+   "source_claim": "ENRC-PHYS-03-p0018-x010"
+  },
+  {
+   "provisional": "TGN-fec6784aa4",
+   "permanent": "G000610",
+   "claim": "C000376",
+   "source_claim": "ENRC-PHYS-01-p0041-x002"
+  },
+  {
+   "provisional": "TGN-ff1e60ded9",
+   "permanent": "G000611",
+   "claim": "C000377",
+   "source_claim": "ENRC-PHYS-03-p0102-x005"
+  },
+  {
+   "provisional": "TGP-1f62a221cb",
+   "permanent": "G000612",
+   "claim": "C000378",
+   "source_claim": "ENRC-PHYS-03-p0069-x016"
+  },
+  {
+   "provisional": "TGP-26262fd6ac",
+   "permanent": "G000613",
+   "claim": "C000379",
+   "source_claim": "ENRC-HUM-03-p0028-x003"
+  },
+  {
+   "provisional": "TGP-67e3672429",
+   "permanent": "G000614",
+   "claim": "C000380",
+   "source_claim": "ENRC-TECH-01-p0093-x006"
+  },
+  {
+   "provisional": "TGP-6c65c5ff89",
+   "permanent": "G000615",
+   "claim": "C000381",
+   "source_claim": "ENRC-HUM-03-p0028-x005"
+  },
+  {
+   "provisional": "TGP-a3fc59db75",
+   "permanent": "G000616",
+   "claim": "C000382",
+   "source_claim": "ENRC-TECH-01-p0093-x001"
+  },
+  {
+   "provisional": "TGP-bbd9fe2a30",
+   "permanent": "G000617",
+   "claim": "C000383",
+   "source_claim": "ENRC-TECH-01-p0093-x008"
+  },
+  {
+   "provisional": "TGP-bcc9603b64",
+   "permanent": "G000618",
+   "claim": "C000384",
+   "source_claim": "ENRC-PHYS-02-p0010-x001"
+  },
+  {
+   "provisional": "TGP-be7e332ad6",
+   "permanent": "G000619",
+   "claim": "C000385",
+   "source_claim": "ENRC-PHYS-02-p0011-x010"
+  },
+  {
+   "provisional": "TGP-e66d95f130",
+   "permanent": "G000620",
+   "claim": "C000386",
+   "source_claim": "ENRC-PHYS-02-p0011-x009"
+  },
+  {
+   "provisional": "TGN-01127f554b",
+   "permanent": "G000621",
+   "claim": "C000387",
+   "source_claim": "ENRC-PHYS-01-p0032-x003"
+  },
+  {
+   "provisional": "TGN-018a3784c4",
+   "permanent": "G000622",
+   "claim": "C000388",
+   "source_claim": "ENRC-PHYS-03-p0076-x006"
+  },
+  {
+   "provisional": "TGN-0249b8c1a6",
+   "permanent": "G000623",
+   "claim": "C000389",
+   "source_claim": "ENRC-PHYS-03-p0003-x002"
+  },
+  {
+   "provisional": "TGN-334851b654",
+   "permanent": "G000624",
+   "claim": "C000390",
+   "source_claim": "ENRC-PHYS-01-p0034-x006"
+  },
+  {
+   "provisional": "TGN-374cb0e2c5",
+   "permanent": "G000625",
+   "claim": "C000391",
+   "source_claim": "ENRC-PHYS-02-p0007-x002"
+  },
+  {
+   "provisional": "TGN-3faeb32ae4",
+   "permanent": "G000626",
+   "claim": "C000392",
+   "source_claim": "ENRC-PHYS-02-p0001-x005"
+  },
+  {
+   "provisional": "TGN-414ec87ec9",
+   "permanent": "G000627",
+   "claim": "C000393",
+   "source_claim": "ENRC-PHYS-01-p0029-x009"
+  },
+  {
+   "provisional": "TGN-4ad75af70d",
+   "permanent": "G000628",
+   "claim": "C000394",
+   "source_claim": "ENRC-PHYS-01-p0034-x004"
+  },
+  {
+   "provisional": "TGN-4c52f6554a",
+   "permanent": "G000629",
+   "claim": "C000395",
+   "source_claim": "ENRC-HUM-03-p0045-x001"
+  },
+  {
+   "provisional": "TGN-500c79c23f",
+   "permanent": "G000630",
+   "claim": "C000396",
+   "source_claim": "ENRC-PHYS-02-p0085-x009"
+  },
+  {
+   "provisional": "TGN-5337015847",
+   "permanent": "G000631",
+   "claim": "C000397",
+   "source_claim": "ENRC-TECH-02-p0019-x005"
+  },
+  {
+   "provisional": "TGN-5f09614ac5",
+   "permanent": "G000632",
+   "claim": "C000398",
+   "source_claim": "ENRC-PHYS-01-p0034-x008"
+  },
+  {
+   "provisional": "TGN-74af846d3f",
+   "permanent": "G000633",
+   "claim": "C000399",
+   "source_claim": "ENRC-PHYS-02-p0007-x004"
+  },
+  {
+   "provisional": "TGN-866ed49b04",
+   "permanent": "G000634",
+   "claim": "C000400",
+   "source_claim": "ENRC-PHYS-03-p0077-x010"
+  },
+  {
+   "provisional": "TGN-87a53b4224",
+   "permanent": "G000635",
+   "claim": "C000401",
+   "source_claim": "ENRC-PHYS-01-p0034-x003"
+  },
+  {
+   "provisional": "TGN-888c4f6309",
+   "permanent": "G000636",
+   "claim": "C000402",
+   "source_claim": "ENRC-PHYS-03-p0077-x001"
+  },
+  {
+   "provisional": "TGN-896c96f9b1",
+   "permanent": "G000637",
+   "claim": "C000403",
+   "source_claim": "ENRC-PHYS-01-p0029-x011"
+  },
+  {
+   "provisional": "TGN-9d00a10ccf",
+   "permanent": "G000638",
+   "claim": "C000404",
+   "source_claim": "ENRC-PHYS-01-p0034-x007"
+  },
+  {
+   "provisional": "TGN-9e45400e7d",
+   "permanent": "G000639",
+   "claim": "C000405",
+   "source_claim": "ENRC-PHYS-02-p0059-x002"
+  },
+  {
+   "provisional": "TGN-a034c25e0d",
+   "permanent": "G000640",
+   "claim": "C000406",
+   "source_claim": "ENRC-PHYS-02-p0011-x007"
+  },
+  {
+   "provisional": "TGN-ab2b85df01",
+   "permanent": "G000641",
+   "claim": "C000407",
+   "source_claim": "ENRC-PHYS-01-p0029-x008"
+  },
+  {
+   "provisional": "TGN-b3637ec1a9",
+   "permanent": "G000642",
+   "claim": "C000408",
+   "source_claim": "ENRC-PHYS-01-p0032-x002"
+  },
+  {
+   "provisional": "TGN-c61784ae8e",
+   "permanent": "G000643",
+   "claim": "C000409",
+   "source_claim": "ENRC-PHYS-03-p0002-x012"
+  },
+  {
+   "provisional": "TGN-c85d83c5e2",
+   "permanent": "G000644",
+   "claim": "C000410",
+   "source_claim": "ENRC-PHYS-01-p0029-x006"
+  },
+  {
+   "provisional": "TGN-deb19b6d10",
+   "permanent": "G000645",
+   "claim": "C000411",
+   "source_claim": "ENRC-PHYS-01-p0042-x002"
+  },
+  {
+   "provisional": "TGN-e6bd3229e0",
+   "permanent": "G000646",
+   "claim": "C000412",
+   "source_claim": "ENRC-PHYS-01-p0034-x002"
+  },
+  {
+   "provisional": "TGN-ee73c64ca3",
+   "permanent": "G000647",
+   "claim": "C000413",
+   "source_claim": "ENRC-PHYS-01-p0025-x005"
+  },
+  {
+   "provisional": "TGN-f7dedef37f",
+   "permanent": "G000648",
+   "claim": "C000414",
+   "source_claim": "ENRC-PHYS-03-p0078-x005"
+  },
+  {
+   "provisional": "TGN-faadde15d0",
+   "permanent": "G000649",
+   "claim": "C000415",
+   "source_claim": "ENRC-PHYS-01-p0029-x013"
+  },
+  {
+   "provisional": "TGP-29bd729142",
+   "permanent": "G000650",
+   "claim": "C000416",
+   "source_claim": "ENRC-PHYS-02-p0092-x007"
+  },
+  {
+   "provisional": "TGP-6d725f1c6e",
+   "permanent": "G000651",
+   "claim": "C000417",
+   "source_claim": "ENRC-PHYS-02-p0009-x002"
+  },
+  {
+   "provisional": "TGP-c7ab80e554",
+   "permanent": "G000652",
+   "claim": "C000418",
+   "source_claim": "ENRC-PHYS-02-p0092-x013"
+  },
+  {
+   "provisional": "TGN-1542fd960a",
+   "permanent": "G000653",
+   "claim": "C000419",
+   "source_claim": "ENRC-PHYS-02-p0003-x001"
+  },
+  {
+   "provisional": "TGN-3e1b53c55c",
+   "permanent": "G000654",
+   "claim": "C000420",
+   "source_claim": "ENRC-PHYS-03-p0077-x011"
+  },
+  {
+   "provisional": "TGN-5e88d7b871",
+   "permanent": "G000655",
+   "claim": "C000421",
+   "source_claim": "ENRC-PHYS-02-p0001-x007"
+  },
+  {
+   "provisional": "TGN-98d40927ab",
+   "permanent": "G000656",
+   "claim": "C000422",
+   "source_claim": "ENRC-PHYS-03-p0077-x013"
+  },
+  {
+   "provisional": "TGP-e594c98fa6",
+   "permanent": "G000657",
+   "claim": "C000423",
+   "source_claim": "ENRC-PHYS-02-p0001-x008"
+  },
+  {
+   "provisional": "TGN-3ae19af723",
+   "permanent": "G000658",
+   "claim": "C000424",
+   "source_claim": "ENRC-HUM-03-p0047-x005"
+  },
+  {
+   "provisional": "TGP-9c32e3850f",
+   "permanent": "G000659",
+   "claim": "C000425",
+   "source_claim": "ENRC-PHYS-03-p0090-x001"
+  },
+  {
+   "provisional": "TGP-ab9a458dcb",
+   "permanent": "G000660",
+   "claim": "C000426",
+   "source_claim": "ENRC-HUM-03-p0046-x001"
+  },
+  {
+   "provisional": "TGN-1ccd9a587d",
+   "permanent": "G000661",
+   "claim": "C000427",
+   "source_claim": "ENRC-PHYS-03-p0007-x006"
+  },
+  {
+   "provisional": "TGN-2f935c77bb",
+   "permanent": "G000662",
+   "claim": "C000428",
+   "source_claim": "ENRC-PHYS-02-p0027-x001"
+  },
+  {
+   "provisional": "TGN-6f258a3b7d",
+   "permanent": "G000663",
+   "claim": "C000429",
+   "source_claim": "ENRC-PHYS-01-p0029-x001"
+  },
+  {
+   "provisional": "TGN-7bb4863877",
+   "permanent": "G000664",
+   "claim": "C000430",
+   "source_claim": "ENRC-PHYS-03-p0028-x003"
+  },
+  {
+   "provisional": "TGN-8dd0f0f254",
+   "permanent": "G000665",
+   "claim": "C000431",
+   "source_claim": "ENRC-PHYS-02-p0083-x001"
+  },
+  {
+   "provisional": "TGN-c16ee2a0b5",
+   "permanent": "G000666",
+   "claim": "C000432",
+   "source_claim": "ENRC-TECH-01-p0091-x011"
+  },
+  {
+   "provisional": "TGN-f310feafda",
+   "permanent": "G000667",
+   "claim": "C000433",
+   "source_claim": "ENRC-PHYS-03-p0089-x008"
+  },
+  {
+   "provisional": "TGP-1575ca37bb",
+   "permanent": "G000668",
+   "claim": "C000434",
+   "source_claim": "ENRC-PHYS-03-p0001-x003"
+  },
+  {
+   "provisional": "TGP-2b285ab2e1",
+   "permanent": "G000669",
+   "claim": "C000435",
+   "source_claim": "ENRC-PHYS-02-p0038-x001"
+  },
+  {
+   "provisional": "TGP-3e31db5fab",
+   "permanent": "G000670",
+   "claim": "C000436",
+   "source_claim": "ENRC-PHYS-02-p0037-x010"
+  },
+  {
+   "provisional": "TGP-404bea61b0",
+   "permanent": "G000671",
+   "claim": "C000437",
+   "source_claim": "ENRC-PHYS-02-p0038-x005"
+  },
+  {
+   "provisional": "TGP-4dc9b0e2ec",
+   "permanent": "G000672",
+   "claim": "C000438",
+   "source_claim": "ENRC-TECH-01-p0085-x001"
+  },
+  {
+   "provisional": "TGP-a3732f474c",
+   "permanent": "G000673",
+   "claim": "C000439",
+   "source_claim": "ENRC-PHYS-03-p0054-x003"
+  },
+  {
+   "provisional": "TGP-ea0e784b1b",
+   "permanent": "G000674",
+   "claim": "C000440",
+   "source_claim": "ENRC-HUM-04-p0048-x004"
+  },
+  {
+   "provisional": "TGN-0817a193f8",
+   "permanent": "G000675",
+   "claim": "C000441",
+   "source_claim": "ENRC-PHYS-02-p0018-x001"
+  },
+  {
+   "provisional": "TGN-0d93bfbc50",
+   "permanent": "G000676",
+   "claim": "C000442",
+   "source_claim": "ENRC-PHYS-02-p0096-x002"
+  },
+  {
+   "provisional": "TGN-24998e743a",
+   "permanent": "G000677",
+   "claim": "C000443",
+   "source_claim": "ENRC-PHYS-03-p0080-x003"
+  },
+  {
+   "provisional": "TGN-28f32e65f0",
+   "permanent": "G000678",
+   "claim": "C000444",
+   "source_claim": "ENRC-PHYS-03-p0051-x006"
+  },
+  {
+   "provisional": "TGN-28f4a2e151",
+   "permanent": "G000679",
+   "claim": "C000445",
+   "source_claim": "ENRC-PHYS-02-p0017-x001"
+  },
+  {
+   "provisional": "TGN-2a1f989636",
+   "permanent": "G000680",
+   "claim": "C000446",
+   "source_claim": "ENRC-PHYS-01-p0032-x010"
+  },
+  {
+   "provisional": "TGN-2e1882fefe",
+   "permanent": "G000681",
+   "claim": "C000447",
+   "source_claim": "ENRC-PHYS-01-p0031-x001"
+  },
+  {
+   "provisional": "TGN-40efa1d01a",
+   "permanent": "G000682",
+   "claim": "C000448",
+   "source_claim": "ENRC-PHYS-02-p0005-x007"
+  },
+  {
+   "provisional": "TGN-601c91bdc3",
+   "permanent": "G000683",
+   "claim": "C000449",
+   "source_claim": "ENRC-TECH-01-p0101-x009"
+  },
+  {
+   "provisional": "TGN-67172ae5e0",
+   "permanent": "G000684",
+   "claim": "C000450",
+   "source_claim": "ENRC-PHYS-02-p0017-x002"
+  },
+  {
+   "provisional": "TGN-6788bb8483",
+   "permanent": "G000685",
+   "claim": "C000451",
+   "source_claim": "ENRC-PHYS-02-p0096-x008"
+  },
+  {
+   "provisional": "TGN-7236276cf1",
+   "permanent": "G000686",
+   "claim": "C000452",
+   "source_claim": "ENRC-TECH-02-p0016-x008"
+  },
+  {
+   "provisional": "TGN-7da44ecdff",
+   "permanent": "G000687",
+   "claim": "C000453",
+   "source_claim": "ENRC-PHYS-03-p0068-x003"
+  },
+  {
+   "provisional": "TGN-855f2ea4c3",
+   "permanent": "G000688",
+   "claim": "C000454",
+   "source_claim": "ENRC-PHYS-03-p0029-x011"
+  },
+  {
+   "provisional": "TGN-893e3dbe91",
+   "permanent": "G000689",
+   "claim": "C000455",
+   "source_claim": "ENRC-PHYS-02-p0001-x003"
+  },
+  {
+   "provisional": "TGN-974a53c6ac",
+   "permanent": "G000690",
+   "claim": "C000456",
+   "source_claim": "ENRC-PHYS-02-p0051-x009"
+  },
+  {
+   "provisional": "TGN-a48b7bd3db",
+   "permanent": "G000691",
+   "claim": "C000457",
+   "source_claim": "ENRC-PHYS-02-p0087-x008"
+  },
+  {
+   "provisional": "TGN-ab10fb34b8",
+   "permanent": "G000692",
+   "claim": "C000458",
+   "source_claim": "ENRC-PHYS-03-p0019-x008"
+  },
+  {
+   "provisional": "TGN-ba0414e564",
+   "permanent": "G000693",
+   "claim": "C000459",
+   "source_claim": "ENRC-PHYS-02-p0085-x004"
+  },
+  {
+   "provisional": "TGN-bad45d0276",
+   "permanent": "G000694",
+   "claim": "C000460",
+   "source_claim": "ENRC-PHYS-03-p0018-x003"
+  },
+  {
+   "provisional": "TGN-d51a4208c9",
+   "permanent": "G000695",
+   "claim": "C000461",
+   "source_claim": "ENRC-PHYS-02-p0083-x003"
+  },
+  {
+   "provisional": "TGN-e53c2ea1fe",
+   "permanent": "G000696",
+   "claim": "C000462",
+   "source_claim": "ENRC-TECH-02-p0024-x003"
+  },
+  {
+   "provisional": "TGN-ec0522eeb2",
+   "permanent": "G000697",
+   "claim": "C000463",
+   "source_claim": "ENRC-PHYS-03-p0069-x015"
+  },
+  {
+   "provisional": "TGP-6d35141471",
+   "permanent": "G000698",
+   "claim": "C000464",
+   "source_claim": "ENRC-HUM-02-p0060-x005"
+  },
+  {
+   "provisional": "TGP-7063e9db13",
+   "permanent": "G000699",
+   "claim": "C000465",
+   "source_claim": "ENRC-TECH-01-p0085-x003"
+  },
+  {
+   "provisional": "TGP-7cf08c8176",
+   "permanent": "G000700",
+   "claim": "C000466",
+   "source_claim": "ENRC-PHYS-03-p0052-x003"
+  },
+  {
+   "provisional": "TGP-da4704f9ec",
+   "permanent": "G000701",
+   "claim": "C000467",
+   "source_claim": "ENRC-TECH-01-p0085-x004"
+  },
+  {
+   "provisional": "TGP-ed6b83fc41",
+   "permanent": "G000702",
+   "claim": "C000468",
+   "source_claim": "ENRC-TECH-01-p0090-x003"
+  },
+  {
+   "provisional": "TGN-044e370e96",
+   "permanent": "G000703",
+   "claim": "C000469",
+   "source_claim": "ENRC-TECH-02-p0025-x001"
+  },
+  {
+   "provisional": "TGN-12cc5313b5",
+   "permanent": "G000704",
+   "claim": "C000470",
+   "source_claim": "ENRC-TECH-02-p0017-x001"
+  },
+  {
+   "provisional": "TGN-14091a9f24",
+   "permanent": "G000705",
+   "claim": "C000471",
+   "source_claim": "ENRC-TECH-02-p0023-x001"
+  },
+  {
+   "provisional": "TGN-177fa2e77c",
+   "permanent": "G000706",
+   "claim": "C000472",
+   "source_claim": "ENRC-PHYS-03-p0091-x001"
+  },
+  {
+   "provisional": "TGN-196c7262a0",
+   "permanent": "G000707",
+   "claim": "C000473",
+   "source_claim": "ENRC-PHYS-03-p0002-x002"
+  },
+  {
+   "provisional": "TGN-1d3b7bda30",
+   "permanent": "G000708",
+   "claim": "C000474",
+   "source_claim": "ENRC-TECH-01-p0102-x002"
+  },
+  {
+   "provisional": "TGN-1f408896ab",
+   "permanent": "G000709",
+   "claim": "C000475",
+   "source_claim": "ENRC-PHYS-01-p0040-x002"
+  },
+  {
+   "provisional": "TGN-2b243d2480",
+   "permanent": "G000710",
+   "claim": "C000476",
+   "source_claim": "ENRC-TECH-01-p0092-x004"
+  },
+  {
+   "provisional": "TGN-4429f68570",
+   "permanent": "G000711",
+   "claim": "C000477",
+   "source_claim": "ENRC-TECH-01-p0062-x006"
+  },
+  {
+   "provisional": "TGN-67ad5a07a2",
+   "permanent": "G000712",
+   "claim": "C000478",
+   "source_claim": "ENRC-TECH-02-p0023-x005"
+  },
+  {
+   "provisional": "TGN-6c6a685c45",
+   "permanent": "G000713",
+   "claim": "C000479",
+   "source_claim": "ENRC-PHYS-03-p0065-x009"
+  },
+  {
+   "provisional": "TGN-6c96caaf29",
+   "permanent": "G000714",
+   "claim": "C000480",
+   "source_claim": "ENRC-TECH-02-p0024-x001"
+  },
+  {
+   "provisional": "TGN-73d6acb3bc",
+   "permanent": "G000715",
+   "claim": "C000481",
+   "source_claim": "ENRC-PHYS-01-p0032-x005"
+  },
+  {
+   "provisional": "TGN-834d2bc8b3",
+   "permanent": "G000716",
+   "claim": "C000482",
+   "source_claim": "ENRC-PHYS-03-p0049-x001"
+  },
+  {
+   "provisional": "TGN-8c31cb1058",
+   "permanent": "G000717",
+   "claim": "C000483",
+   "source_claim": "ENRC-TECH-01-p0091-x013"
+  },
+  {
+   "provisional": "TGN-a4a668a6f4",
+   "permanent": "G000718",
+   "claim": "C000484",
+   "source_claim": "ENRC-PHYS-01-p0032-x001"
+  },
+  {
+   "provisional": "TGN-c099a42a55",
+   "permanent": "G000719",
+   "claim": "C000485",
+   "source_claim": "ENRC-TECH-01-p0064-x003"
+  },
+  {
+   "provisional": "TGN-d0313481b5",
+   "permanent": "G000720",
+   "claim": "C000486",
+   "source_claim": "ENRC-PHYS-02-p0034-x008"
+  },
+  {
+   "provisional": "TGN-e27e680647",
+   "permanent": "G000721",
+   "claim": "C000487",
+   "source_claim": "ENRC-PHYS-03-p0002-x013"
+  },
+  {
+   "provisional": "TGN-ed9d3d832a",
+   "permanent": "G000722",
+   "claim": "C000488",
+   "source_claim": "ENRC-TECH-01-p0062-x001"
+  },
+  {
+   "provisional": "TGN-edec484e96",
+   "permanent": "G000723",
+   "claim": "C000489",
+   "source_claim": "ENRC-TECH-01-p0092-x002"
+  },
+  {
+   "provisional": "TGN-f35ce8f01a",
+   "permanent": "G000724",
+   "claim": "C000490",
+   "source_claim": "ENRC-PHYS-03-p0010-x004"
+  },
+  {
+   "provisional": "TGN-f45699a52b",
+   "permanent": "G000725",
+   "claim": "C000491",
+   "source_claim": "ENRC-PHYS-01-p0039-x013"
+  },
+  {
+   "provisional": "TGP-50415177ca",
+   "permanent": "G000726",
+   "claim": "C000492",
+   "source_claim": "ENRC-PHYS-02-p0010-x003"
+  },
+  {
+   "provisional": "TGP-592b01aa95",
+   "permanent": "G000727",
+   "claim": "C000493",
+   "source_claim": "ENRC-PHYS-02-p0010-x002"
+  },
+  {
+   "provisional": "TGP-63cdb66aee",
+   "permanent": "G000728",
+   "claim": "C000494",
+   "source_claim": "ENRC-TECH-01-p0090-x001"
+  },
+  {
+   "provisional": "TGP-75ca3bbe79",
+   "permanent": "G000729",
+   "claim": "C000495",
+   "source_claim": "ENRC-TECH-01-p0065-x001"
+  },
+  {
+   "provisional": "TGP-7bd44ad1ed",
+   "permanent": "G000730",
+   "claim": "C000496",
+   "source_claim": "ENRC-PHYS-02-p0060-x006"
+  },
+  {
+   "provisional": "TGP-822b36be64",
+   "permanent": "G000731",
+   "claim": "C000497",
+   "source_claim": "ENRC-TECH-02-p0004-x004"
+  },
+  {
+   "provisional": "TGN-0d617c81cd",
+   "permanent": "G000732",
+   "claim": "C000498",
+   "source_claim": "ENRC-PHYS-02-p0060-x002"
+  },
+  {
+   "provisional": "TGN-16fbd101f2",
+   "permanent": "G000733",
+   "claim": "C000499",
+   "source_claim": "ENRC-HUM-03-p0043-x001"
+  },
+  {
+   "provisional": "TGN-2153b87f9d",
+   "permanent": "G000734",
+   "claim": "C000500",
+   "source_claim": "ENRC-HUM-04-p0032-x003"
+  },
+  {
+   "provisional": "TGN-43d1fec9f9",
+   "permanent": "G000735",
+   "claim": "C000501",
+   "source_claim": "ENRC-PHYS-03-p0002-x005"
+  },
+  {
+   "provisional": "TGN-5819d7331e",
+   "permanent": "G000736",
+   "claim": "C000502",
+   "source_claim": "ENRC-TECH-02-p0018-x006"
+  },
+  {
+   "provisional": "TGN-5fe3f6d083",
+   "permanent": "G000737",
+   "claim": "C000503",
+   "source_claim": "ENRC-PHYS-02-p0006-x006"
+  },
+  {
+   "provisional": "TGN-71f4977891",
+   "permanent": "G000738",
+   "claim": "C000504",
+   "source_claim": "ENRC-PHYS-03-p0011-x002"
+  },
+  {
+   "provisional": "TGN-927f18bc45",
+   "permanent": "G000739",
+   "claim": "C000505",
+   "source_claim": "ENRC-PHYS-03-p0002-x008"
+  },
+  {
+   "provisional": "TGN-b3351186c9",
+   "permanent": "G000740",
+   "claim": "C000506",
+   "source_claim": "ENRC-PHYS-03-p0097-x010"
+  },
+  {
+   "provisional": "TGN-badcfa3c62",
+   "permanent": "G000741",
+   "claim": "C000507",
+   "source_claim": "ENRC-PHYS-03-p0011-x003"
+  },
+  {
+   "provisional": "TGN-c2902e5b37",
+   "permanent": "G000742",
+   "claim": "C000508",
+   "source_claim": "ENRC-PHYS-03-p0002-x007"
+  },
+  {
+   "provisional": "TGN-d27a8281ec",
+   "permanent": "G000743",
+   "claim": "C000509",
+   "source_claim": "ENRC-PHYS-03-p0002-x004"
+  },
+  {
+   "provisional": "TGN-de7e837124",
+   "permanent": "G000744",
+   "claim": "C000510",
+   "source_claim": "ENRC-PHYS-03-p0011-x006"
+  },
+  {
+   "provisional": "TGN-deab2b209c",
+   "permanent": "G000745",
+   "claim": "C000511",
+   "source_claim": "ENRC-PHYS-03-p0002-x003"
+  },
+  {
+   "provisional": "TGP-10d4c27dcf",
+   "permanent": "G000746",
+   "claim": "C000512",
+   "source_claim": "ENRC-PHYS-02-p0092-x004"
+  },
+  {
+   "provisional": "TGP-ca6f7bcfbd",
+   "permanent": "G000747",
+   "claim": "C000513",
+   "source_claim": "ENRC-PHYS-02-p0092-x005"
+  },
+  {
+   "provisional": "TGN-027cb3b2af",
+   "permanent": "G000748",
+   "claim": "C000514",
+   "source_claim": "ENRC-PHYS-01-p0043-x004"
+  },
+  {
+   "provisional": "TGN-efa18bf376",
+   "permanent": "G000749",
+   "claim": "C000515",
+   "source_claim": "ENRC-PHYS-01-p0043-x005"
+  },
+  {
+   "provisional": "TGN-efc1fcca62",
+   "permanent": "G000750",
+   "claim": "C000516",
+   "source_claim": "ENRC-PHYS-01-p0043-x003"
+  }
+ ],
+ "reparented": [
+  {
+   "child": "G000345",
+   "from": "G000050",
+   "to": "G000048"
+  },
+  {
+   "child": "G000348",
+   "from": "G000055",
+   "to": "G000508"
+  },
+  {
+   "child": "G000358",
+   "from": "G000055",
+   "to": "G000508"
+  },
+  {
+   "child": "G000359",
+   "from": "G000050",
+   "to": "G000048"
+  },
+  {
+   "child": "G000364",
+   "from": "G000034",
+   "to": "G000491"
+  },
+  {
+   "child": "G000380",
+   "from": "G000001",
+   "to": "G000503"
+  },
+  {
+   "child": "G000382",
+   "from": "G000050",
+   "to": "G000494"
+  },
+  {
+   "child": "G000384",
+   "from": "G000055",
+   "to": "G000508"
+  },
+  {
+   "child": "G000419",
+   "from": "G000028",
+   "to": "G000488"
+  },
+  {
+   "child": "G000421",
+   "from": "G000342",
+   "to": "G000570"
+  },
+  {
+   "child": "G000423",
+   "from": "G000034",
+   "to": "G000532"
+  },
+  {
+   "child": "G000436",
+   "from": "G000034",
+   "to": "G000532"
+  },
+  {
+   "child": "G000438",
+   "from": "G000028",
+   "to": "G000504"
+  },
+  {
+   "child": "G000442",
+   "from": "G000048",
+   "to": "G000486"
+  },
+  {
+   "child": "G000447",
+   "from": "G000342",
+   "to": "G000570"
+  },
+  {
+   "child": "G000449",
+   "from": "G000342",
+   "to": "G000570"
+  },
+  {
+   "child": "G000459",
+   "from": "G000380",
+   "to": "G000580"
+  },
+  {
+   "child": "G000460",
+   "from": "G000001",
+   "to": "G000605"
+  },
+  {
+   "child": "G000464",
+   "from": "G000380",
+   "to": "G000580"
+  },
+  {
+   "child": "G000465",
+   "from": "G000001",
+   "to": "G000598"
+  },
+  {
+   "child": "G000466",
+   "from": "G000042",
+   "to": "G000575"
+  },
+  {
+   "child": "G000469",
+   "from": "G000001",
+   "to": "G000598"
+  },
+  {
+   "child": "G000476",
+   "from": "G000035",
+   "to": "G000626"
+  },
+  {
+   "child": "G000344",
+   "from": "G000028",
+   "to": "G000665"
+  },
+  {
+   "child": "G000360",
+   "from": "G000028",
+   "to": "G000665"
+  },
+  {
+   "child": "G000398",
+   "from": "G000032",
+   "to": "G000673"
+  },
+  {
+   "child": "G000408",
+   "from": "G000042",
+   "to": "G000660"
+  },
+  {
+   "child": "G000417",
+   "from": "G000340",
+   "to": "G000683"
+  },
+  {
+   "child": "G000419",
+   "from": "G000488",
+   "to": "G000694"
+  },
+  {
+   "child": "G000427",
+   "from": "G000042",
+   "to": "G000660"
+  },
+  {
+   "child": "G000428",
+   "from": "G000032",
+   "to": "G000700"
+  },
+  {
+   "child": "G000438",
+   "from": "G000504",
+   "to": "G000693"
+  },
+  {
+   "child": "G000445",
+   "from": "G000032",
+   "to": "G000700"
+  },
+  {
+   "child": "G000458",
+   "from": "G000379",
+   "to": "G000704"
+  },
+  {
+   "child": "G000512",
+   "from": "G000033",
+   "to": "G000671"
+  },
+  {
+   "child": "G000520",
+   "from": "G000050",
+   "to": "G000662"
+  },
+  {
+   "child": "G000527",
+   "from": "G000033",
+   "to": "G000671"
+  },
+  {
+   "child": "G000531",
+   "from": "G000033",
+   "to": "G000671"
+  },
+  {
+   "child": "G000538",
+   "from": "G000050",
+   "to": "G000662"
+  },
+  {
+   "child": "G000543",
+   "from": "G000050",
+   "to": "G000662"
+  },
+  {
+   "child": "G000544",
+   "from": "G000050",
+   "to": "G000662"
+  },
+  {
+   "child": "G000551",
+   "from": "G000050",
+   "to": "G000662"
+  },
+  {
+   "child": "G000552",
+   "from": "G000029",
+   "to": "G000661"
+  },
+  {
+   "child": "G000556",
+   "from": "G000050",
+   "to": "G000662"
+  },
+  {
+   "child": "G000564",
+   "from": "G000032",
+   "to": "G000673"
+  },
+  {
+   "child": "G000566",
+   "from": "G000028",
+   "to": "G000668"
+  },
+  {
+   "child": "G000574",
+   "from": "G000032",
+   "to": "G000673"
+  },
+  {
+   "child": "G000578",
+   "from": "G000030",
+   "to": "G000697"
+  },
+  {
+   "child": "G000587",
+   "from": "G000504",
+   "to": "G000693"
+  },
+  {
+   "child": "G000589",
+   "from": "G000503",
+   "to": "G000675"
+  },
+  {
+   "child": "G000595",
+   "from": "G000503",
+   "to": "G000675"
+  },
+  {
+   "child": "G000612",
+   "from": "G000030",
+   "to": "G000697"
+  },
+  {
+   "child": "G000630",
+   "from": "G000504",
+   "to": "G000693"
+  }
+ ],
+ "outcomes": {
+  "ENRC-HUM-01-p0007-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-01-p0060-x003": {
+   "result": "reject",
+   "reason": "Passage never defines or names life expectancy; only mentions longer lives in passing."
+  },
+  "ENRC-HUM-01-p0060-x007": {
+   "result": "reject",
+   "reason": "Passage discusses median age change, not defining age structure."
+  },
+  "ENRC-HUM-01-p0077-x001": {
+   "result": "reject",
+   "reason": "Passage describes language, not language family; concept never defined."
+  },
+  "ENRC-HUM-01-p0088-x002": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-HUM-02-p0013-x001": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "name",
+   "reason": "Thai อัตลักษณ์ means identity generally. The statement defines identity generally, not cultural identity specifically. The name and statement mismatch."
+  },
+  "ENRC-HUM-02-p0014-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-02-p0015-x005": {
+   "result": "reject",
+   "reason": "Passage truncated mid-sentence; extent description incomplete and Pacific claim unsupported."
+  },
+  "ENRC-HUM-02-p0016-x006": {
+   "result": "reject",
+   "reason": "Passage only introduces four groups and lists indigenous tribes; does not define mixed-race groups."
+  },
+  "ENRC-HUM-02-p0060-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-02-p0060-x007": {
+   "result": "reject",
+   "reason": "Passage describes refrigeration's benefit but concept is not defined; generic technology example."
+  },
+  "ENRC-HUM-02-p0069-x003": {
+   "result": "source_only",
+   "reason": "Passage ranking of labour-receiving countries contradicts the figure; claims unreliable."
+  },
+  "ENRC-HUM-02-p0070-x001": {
+   "result": "reject",
+   "reason": "Passage covers product diversity, not a definition of consumption itself."
+  },
+  "ENRC-HUM-02-p0071-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-02-p0096-x001": {
+   "result": "source_only",
+   "reason": "Defines GNP as 'gross national products' without income-based nationals' framing; printed definition garbled and incomplete."
+  },
+  "ENRC-HUM-02-p0096-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-02-p0098-x001": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "The Multidimensional Poverty Index is developed by UNDP with OPHI, and the scale is 0 to 1. The statement omits OPHI, so the attribution is incomplete."
+  },
+  "ENRC-HUM-02-p0099-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "HDI is a composite of health, education and income, not merely a quality-of-life indicator replacing economic ones; statement omits this and is incomplete."
+  },
+  "ENRC-HUM-02-p0101-x001": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "GNH is a development philosophy/framework from Bhutan, not a true index; the statement is vague and garbled."
+  },
+  "ENRC-HUM-02-p0102-x003": {
+   "result": "reject",
+   "reason": "Passage only names MDGs and says they ended; it gives no definition or description."
+  },
+  "ENRC-HUM-02-p0105-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-03-p0003-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-03-p0026-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-03-p0026-x011": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "place",
+   "reason": "High technology industry is an industrial concept, not a kind or part of urban geography."
+  },
+  "ENRC-HUM-03-p0027-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-03-p0028-x001": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "scope",
+   "reason": "The statement only says land-use models exist to explain land uses; it lacks specific content. The concrete models are the actual concepts."
+  },
+  "ENRC-HUM-03-p0028-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-03-p0028-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-03-p0028-x006": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Multiple nuclei model says residential areas are separate from heavy industry, but not \"different centres apart\" generally; also Harris-Ullman published 1945, fine—statement garbled about centres apart."
+  },
+  "ENRC-HUM-03-p0029-x002": {
+   "result": "reject",
+   "reason": "Passage only names Mann's model; it gives no description of its content."
+  },
+  "ENRC-HUM-03-p0029-x003": {
+   "result": "source_only",
+   "reason": "Passage only names the model; its description is garbled and unsupported."
+  },
+  "ENRC-HUM-03-p0029-x004": {
+   "result": "reject",
+   "reason": "Only names the Mediterranean city model without describing its content."
+  },
+  "ENRC-HUM-03-p0029-x005": {
+   "result": "reject",
+   "reason": "Passage only mentions attempts to model cities; no specific named model described."
+  },
+  "ENRC-HUM-03-p0029-x006": {
+   "result": "reject",
+   "reason": "Passage mentions McGee's attempt but never describes the model's content."
+  },
+  "ENRC-HUM-03-p0043-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-03-p0045-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-03-p0046-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-03-p0046-x009": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Textbook says both are state-funded, but greenfield/brownfield projects are commonly private or public investments; also placed under land use control, questionable."
+  },
+  "ENRC-HUM-03-p0047-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-03-p0061-x001": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Butler's TALC model (1980) has 6 stages, but \"prototype model for studying destination evolution\" is overstated, and the stages unnamed; borderline. Held for overgeneralisation."
+  },
+  "ENRC-HUM-03-p0072-x001": {
+   "result": "reject",
+   "reason": "Passage only announces two groups of factors; external factors are not described."
+  },
+  "ENRC-HUM-03-p0080-x007": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-HUM-04-p0009-x001": {
+   "result": "reject",
+   "reason": "Passage only introduces sustainable tourism development; no management concept defined here."
+  },
+  "ENRC-HUM-04-p0010-x005": {
+   "result": "reject",
+   "reason": "Quote describes supporting local economy, not community participation; the concept is not defined there."
+  },
+  "ENRC-HUM-04-p0028-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-04-p0031-x001": {
+   "result": "source_only",
+   "reason": "Passage calls it tropical semi-subsistence, semi-commercial; contradicts a subsistence-subtype claim."
+  },
+  "ENRC-HUM-04-p0032-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-04-p0035-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-04-p0037-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "scope",
+   "reason": "Generic dictionary definition of vegetables; ancestor agriculture placement and vague definition, not a geographic concept."
+  },
+  "ENRC-HUM-04-p0037-x003": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "scope",
+   "reason": "Generic definition of fruit crop, not a geographic concept; vague."
+  },
+  "ENRC-HUM-04-p0041-x004": {
+   "result": "reject",
+   "reason": "Passage gives only a production trend, not a definition of capture fisheries."
+  },
+  "ENRC-HUM-04-p0044-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-04-p0044-x008": {
+   "result": "source_only",
+   "reason": "Attributes the crisis to drought alone and gives a loose billion-hungry claim."
+  },
+  "ENRC-HUM-04-p0047-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-04-p0048-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-04-p0049-x001": {
+   "result": "reject",
+   "reason": "Loose list item; passage only says pests damage crops, no concept defined."
+  },
+  "ENRC-HUM-04-p0054-x006": {
+   "result": "reject",
+   "reason": "Quote is truncated and lacks the Singapore 90% figure; it only names the trade example."
+  },
+  "ENRC-HUM-04-p0055-x002": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Obesity is excess body fat accumulation; BMI over 30 is an adult threshold, and fat is not only under the skin. Overgeneralised."
+  },
+  "ENRC-HUM-04-p0056-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-HUM-04-p0057-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-04-p0057-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-04-p0058-x008": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-HUM-04-p0062-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-HUM-04-p0064-x007": {
+   "result": "reject",
+   "reason": "Passage is about GM crop benefits; concept only loosely touched, not defined."
+  },
+  "ENRC-PHYS-01-p0017-x001": {
+   "result": "hold",
+   "reason": "no valid place"
+  },
+  "ENRC-PHYS-01-p0017-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0017-x010": {
+   "result": "source_only",
+   "reason": "Textbook's one-star versus two-star framing is outdated; modern theory is the solar nebula."
+  },
+  "ENRC-PHYS-01-p0018-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0018-x004": {
+   "result": "source_only",
+   "reason": "Iron catastrophe described as due to heat melting; passage's framing and timing is loose; draft unsupported."
+  },
+  "ENRC-PHYS-01-p0018-x005": {
+   "result": "reject",
+   "reason": "Passage names differentiation only in passing while defining the mantle; not a clear definition."
+  },
+  "ENRC-PHYS-01-p0018-x007": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0018-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0020-x002": {
+   "result": "reject",
+   "reason": "Passage is a table row; it does not define the eon."
+  },
+  "ENRC-PHYS-01-p0020-x006": {
+   "result": "reject",
+   "reason": "Quote covers Ordovician, not Cambrian; Cambrian not described in it."
+  },
+  "ENRC-PHYS-01-p0020-x007": {
+   "result": "reject",
+   "reason": "Quote covers Silurian row, not Ordovician."
+  },
+  "ENRC-PHYS-01-p0020-x008": {
+   "result": "reject",
+   "reason": "Quote covers Devonian row, not Silurian."
+  },
+  "ENRC-PHYS-01-p0020-x009": {
+   "result": "reject",
+   "reason": "Quote covers Carboniferous row, not Devonian."
+  },
+  "ENRC-PHYS-01-p0020-x010": {
+   "result": "reject",
+   "reason": "Quote covers Triassic row, not Carboniferous."
+  },
+  "ENRC-PHYS-01-p0020-x011": {
+   "result": "reject",
+   "reason": "Quote covers Triassic row, not Permian."
+  },
+  "ENRC-PHYS-01-p0020-x012": {
+   "result": "source_only",
+   "reason": "Mammal-like reptiles as Triassic marker is garbled; table entry is loose and misleading."
+  },
+  "ENRC-PHYS-01-p0020-x013": {
+   "result": "reject",
+   "reason": "Table row only lists the period name with events, no description."
+  },
+  "ENRC-PHYS-01-p0020-x014": {
+   "result": "reject",
+   "reason": "Table row only lists name, date and events, no description."
+  },
+  "ENRC-PHYS-01-p0020-x015": {
+   "result": "reject",
+   "reason": "Table row only names the period; no description."
+  },
+  "ENRC-PHYS-01-p0020-x016": {
+   "result": "source_only",
+   "reason": "Neogene start and Homo erectus association are wrong; Neogene began about 23 Ma."
+  },
+  "ENRC-PHYS-01-p0020-x018": {
+   "result": "reject",
+   "reason": "Table row only names epoch and lists fauna, not a description."
+  },
+  "ENRC-PHYS-01-p0020-x019": {
+   "result": "source_only",
+   "reason": "Table lists Homo sapiens as Holocene event; modern humans appeared in the Pleistocene."
+  },
+  "ENRC-PHYS-01-p0022-x004": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-PHYS-01-p0022-x005": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-PHYS-01-p0023-x001": {
+   "result": "source_only",
+   "reason": "Says mantle is mostly magnesium and iron; actually silicate rock, and asthenosphere depth framing is loose."
+  },
+  "ENRC-PHYS-01-p0023-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "type",
+   "reason": "The asthenosphere is a mechanical layer of the Earth's interior, not a landform; it is also a partially molten, ductile zone, not simply melted rock."
+  },
+  "ENRC-PHYS-01-p0023-x005": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-PHYS-01-p0023-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0023-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0023-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0024-x001": {
+   "result": "reject",
+   "reason": "Passage only mentions a two-way division without defining the concept."
+  },
+  "ENRC-PHYS-01-p0024-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0025-x003": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "place",
+   "reason": "The Mid-Atlantic Ridge is placed under endogenic hazards and processes, but it is a divergent boundary landform. The statement also loosely says it lies between the North American and Eurasian and African plates, ignoring the South American plate."
+  },
+  "ENRC-PHYS-01-p0025-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0025-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0028-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0029-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0029-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0029-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0029-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0029-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0029-x009": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0029-x011": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0029-x012": {
+   "result": "source_only",
+   "reason": "Describes andesite as green or grey-green, which is scientifically wrong."
+  },
+  "ENRC-PHYS-01-p0029-x013": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0031-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0032-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0032-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0032-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0032-x004": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Conglomerate matrix is sand/silt/clay and grains are rounded; statement ok, but \"particles larger than 2 mm\" fine... however \"mostly rounded\" generalised; keep strict on garbled matrix claim."
+  },
+  "ENRC-PHYS-01-p0032-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0032-x007": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Rock salt is softer than limestone; the statement omits nothing wrong, but colours from iron are plausible; the quote's claim of tint from iron impurities is overgeneralised."
+  },
+  "ENRC-PHYS-01-p0032-x008": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Chert is composed of microcrystalline quartz and is mostly a biochemical/chemical rock; radiolarian fossils are fine, but \"chemical\" classification and \"very small crystals\" oversimplify."
+  },
+  "ENRC-PHYS-01-p0032-x010": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0034-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0034-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0034-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0034-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0034-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0034-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0034-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0034-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0036-x002": {
+   "result": "reject",
+   "reason": "Passage only names youth/maturity/old age; does not define stages themselves."
+  },
+  "ENRC-PHYS-01-p0036-x004": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Statement is garbled: earthquakes arise from sudden release of stored strain energy when rock fails along faults, not merely internal forces exceeding strength."
+  },
+  "ENRC-PHYS-01-p0038-x005": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Richter scale measured amplitude on a specific seismograph with distance correction; statement incomplete, and magnitude is not defined by wave height alone."
+  },
+  "ENRC-PHYS-01-p0039-x013": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0040-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0040-x004": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "place",
+   "reason": "Placed under Volcanism > Volcanic eruption but ancestors list omits Volcanism correctly; parent chain is inconsistent with record 53 and the Krakatoa example is a detail."
+  },
+  "ENRC-PHYS-01-p0041-x001": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "name",
+   "reason": "Thai name \"ภูเขาไฟกำเนิด\" is not the standard term; standard is \"การเกิดภูเขาไฟ\" or \"ภูเขาไฟวิทยา/วัลคานิซึม\"."
+  },
+  "ENRC-PHYS-01-p0041-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0041-x003": {
+   "result": "reject",
+   "reason": "Passage only names the belt with an example; no description given."
+  },
+  "ENRC-PHYS-01-p0042-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0042-x003": {
+   "result": "reject",
+   "reason": "Geyser only named in passing; passage gives no definition beyond a listed example."
+  },
+  "ENRC-PHYS-01-p0042-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0042-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0043-x001": {
+   "result": "source_only",
+   "reason": "Says chemical weathering is triggered by external heat and chemical reactions, which is garbled."
+  },
+  "ENRC-PHYS-01-p0043-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0043-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0043-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-01-p0043-x006": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-PHYS-01-p0043-x009": {
+   "result": "source_only",
+   "reason": "Cycle of erosion presented as Davis's theory of landscape ending as peneplain; outdated."
+  },
+  "ENRC-PHYS-01-p0044-x005": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "duplicate",
+   "reason": "name already in Core or in this run"
+  },
+  "ENRC-PHYS-01-p0045-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0045-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-01-p0052-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0001-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0001-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0001-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0001-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0003-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0003-x007": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Statement says the fan forms where gradient changes and splits into distributaries; acceptable but the quote is only a title, so unsupported."
+  },
+  "ENRC-PHYS-02-p0003-x012": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "place",
+   "reason": "Meander is a fluvial channel pattern; its Thai name \"ทางน้ำโค้งตวัด\" is nonstandard (แม่น้ำคดเคี้ยว), and landform placement under alluvial is loose."
+  },
+  "ENRC-PHYS-02-p0004-x001": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Barrier bar is a wave/current-built offshore sand ridge; the described stream-channel sediment mound is a river bar, not a barrier bar."
+  },
+  "ENRC-PHYS-02-p0004-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Barrier islands are coastal sand islands formed by wave and longshore processes; the alluvial stream-bar description is wrong."
+  },
+  "ENRC-PHYS-02-p0005-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0005-x005": {
+   "result": "reject",
+   "reason": "Only a heading listing two causes; no definition of the concept."
+  },
+  "ENRC-PHYS-02-p0005-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0006-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0006-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0006-x007": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Rip current is not caused by strong backwash; it is a narrow seaward flow from water piled up by breaking waves."
+  },
+  "ENRC-PHYS-02-p0007-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0007-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0008-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "name",
+   "reason": "Wave refraction is bending of waves, not diffraction (เลี้ยวเบน means diffraction); Thai term inaccurate; should be การหักเหของคลื่น."
+  },
+  "ENRC-PHYS-02-p0009-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0010-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0010-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0010-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0011-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0011-x006": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "A sandbar is typically an offshore ridge built by waves or currents. Defining it only as sediment accumulated parallel to the coast is oversimplified."
+  },
+  "ENRC-PHYS-02-p0011-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0011-x009": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0011-x010": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0012-x005": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Wave-cut terrace is a bedrock platform cut by wave erosion, not a plain of unconsolidated sediment."
+  },
+  "ENRC-PHYS-02-p0012-x006": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "A peneplain is an erosional low-relief plain, not a coastal plain; the textbook's wording is garbled."
+  },
+  "ENRC-PHYS-02-p0012-x008": {
+   "result": "source_only",
+   "reason": "Claims uplift of beach deposits forms wave-built terrace; deposition seaward is the true cause."
+  },
+  "ENRC-PHYS-02-p0016-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0016-x008": {
+   "result": "reject",
+   "reason": "Passage equates snow-field with ice sheet; ice sheet is a distinct large ice mass, so concept mislabeled."
+  },
+  "ENRC-PHYS-02-p0016-x009": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "The snow line is the lowest altitude of permanent snow cover, not where accumulation occurs; the statement is garbled."
+  },
+  "ENRC-PHYS-02-p0016-x013": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0017-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0017-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0018-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0018-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0018-x003": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "name",
+   "reason": "Thai name การครูดถู given with striation; abrasion differs from striation (the resulting marks)."
+  },
+  "ENRC-PHYS-02-p0018-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0018-x005": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-PHYS-02-p0019-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0027-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0027-x010": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0028-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0028-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0028-x003": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Alternative energy is not defined by renewable and nonrenewable origin; the statement is truncated and incomplete."
+  },
+  "ENRC-PHYS-02-p0028-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0029-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0032-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0032-x004": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Common property regime means group-held shared property, not private property; the statement is garbled."
+  },
+  "ENRC-PHYS-02-p0032-x005": {
+   "result": "source_only",
+   "reason": "Passage calls open access most beneficial and conflates it with non-property regime; scientifically wrong."
+  },
+  "ENRC-PHYS-02-p0032-x006": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "The hybrid regime example is wrong: forest held by private owners is private property. Hybrid regimes involve overlapping or multiple management systems."
+  },
+  "ENRC-PHYS-02-p0033-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0033-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0034-x004": {
+   "result": "source_only",
+   "reason": "Defines surface water as flowing into oceans yet lists oceans as examples; contradictory."
+  },
+  "ENRC-PHYS-02-p0034-x007": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0034-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0034-x010": {
+   "result": "reject",
+   "reason": "Only names unconfined aquifers; passage gives no definition or description."
+  },
+  "ENRC-PHYS-02-p0034-x011": {
+   "result": "reject",
+   "reason": "Only names confined aquifers; passage gives no definition or description."
+  },
+  "ENRC-PHYS-02-p0034-x012": {
+   "result": "source_only",
+   "reason": "Aquitards are low-permeability layers that hold water but transmit it poorly, not 'no water'."
+  },
+  "ENRC-PHYS-02-p0035-x005": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "type",
+   "reason": "A drainage basin is an area or region, but it is typed as a landform. The definition also garbles the hydrological meaning, which is the area drained by a river system."
+  },
+  "ENRC-PHYS-02-p0036-x005": {
+   "result": "reject",
+   "reason": "Passage defines water quality problems, not water pollutants as a concept; mismatched record."
+  },
+  "ENRC-PHYS-02-p0036-x011": {
+   "result": "reject",
+   "reason": "Passage only mentions water balance in passing; it does not define it."
+  },
+  "ENRC-PHYS-02-p0037-x001": {
+   "result": "reject",
+   "reason": "Passage describes water quality management generally; wastewater treatment methods not defined in the quote."
+  },
+  "ENRC-PHYS-02-p0037-x010": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0038-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0038-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0038-x006": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Gelisols are defined by permafrost within 100 cm, not simply soil temperature below 0 °C; also an Order within taxonomy."
+  },
+  "ENRC-PHYS-02-p0038-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0038-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0038-x010": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0045-x001": {
+   "result": "reject",
+   "reason": "Only a list of three forest subtypes; no definition or description."
+  },
+  "ENRC-PHYS-02-p0045-x007": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-PHYS-02-p0045-x009": {
+   "result": "source_only",
+   "reason": "Describes taiga as cool dry tundra-border zone; text confuses boreal forest with tundra."
+  },
+  "ENRC-PHYS-02-p0046-x001": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "type",
+   "reason": "A terrestrial biome is a classification of ecosystems by climate and life, not an environment; placement under Biogeography is fine."
+  },
+  "ENRC-PHYS-02-p0047-x004": {
+   "result": "reject",
+   "reason": "Only a WWF statement about Borneo's remaining rainforest; tropical forest not defined."
+  },
+  "ENRC-PHYS-02-p0047-x010": {
+   "result": "reject",
+   "reason": "Passage only mentions deforestation rates; it never defines or describes the process."
+  },
+  "ENRC-PHYS-02-p0048-x012": {
+   "result": "reject",
+   "reason": "Passage only says they are tools for sustainable forest management; no real description."
+  },
+  "ENRC-PHYS-02-p0049-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0051-x001": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "duplicate",
+   "reason": "name already in Core or in this run"
+  },
+  "ENRC-PHYS-02-p0051-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0051-x005": {
+   "result": "source_only",
+   "reason": "Lists conductivity and magnetism as chemical properties; these are physical properties, so wrong."
+  },
+  "ENRC-PHYS-02-p0051-x006": {
+   "result": "reject",
+   "reason": "Only lists the nine mineral groups; passage cut off and none described."
+  },
+  "ENRC-PHYS-02-p0051-x009": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0052-x001": {
+   "result": "reject",
+   "reason": "Only names the two categories; no definition or description of either."
+  },
+  "ENRC-PHYS-02-p0054-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0054-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0054-x008": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "scope",
+   "reason": "Only states that a department set a policy; it does not define green mining."
+  },
+  "ENRC-PHYS-02-p0059-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0059-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0059-x005": {
+   "result": "reject",
+   "reason": "Passage only names lignite in a list; no description given."
+  },
+  "ENRC-PHYS-02-p0059-x006": {
+   "result": "reject",
+   "reason": "Passage only names subbituminous in a list; no description given."
+  },
+  "ENRC-PHYS-02-p0059-x007": {
+   "result": "reject",
+   "reason": "Quote does not mention bituminous; passage only names it in a list."
+  },
+  "ENRC-PHYS-02-p0059-x008": {
+   "result": "reject",
+   "reason": "Quote does not mention anthracite; passage only lists ranks without describing it."
+  },
+  "ENRC-PHYS-02-p0060-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0060-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0060-x007": {
+   "result": "reject",
+   "reason": "Passage only mentions natural gas processing and composition; does not define natural gas."
+  },
+  "ENRC-PHYS-02-p0061-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0061-x006": {
+   "result": "reject",
+   "reason": "Passage is about oil trading markets, not defining petroleum."
+  },
+  "ENRC-PHYS-02-p0062-x002": {
+   "result": "reject",
+   "reason": "Passage mentions fossil fuels only in passing; no definition of the concept."
+  },
+  "ENRC-PHYS-02-p0062-x005": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Nuclear energy is not in the same group as coal; the statement is wrong or garbled."
+  },
+  "ENRC-PHYS-02-p0066-x001": {
+   "result": "reject",
+   "reason": "Passage never names wind energy; the fragment is truncated and mentions only turbines."
+  },
+  "ENRC-PHYS-02-p0066-x002": {
+   "result": "source_only",
+   "reason": "Geothermal heat is not defined by a 25-30 km lower-crust depth; temperatures are overstated."
+  },
+  "ENRC-PHYS-02-p0066-x004": {
+   "result": "source_only",
+   "reason": "Equates biomass energy with biofuel; passage's term mismatch makes definition unreliable."
+  },
+  "ENRC-PHYS-02-p0068-x001": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Describes the importance of energy management rather than defining it; it is not a factual definition."
+  },
+  "ENRC-PHYS-02-p0077-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0077-x007": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Atmospheric water vapor comes also from evaporation and transpiration; \"water at surface\" is incomplete; also vapor is a gas, not just from surfaces."
+  },
+  "ENRC-PHYS-02-p0078-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0078-x005": {
+   "result": "reject",
+   "reason": "Passage gives atmosphere thickness by latitude, not a description of the troposphere itself."
+  },
+  "ENRC-PHYS-02-p0079-x003": {
+   "result": "source_only",
+   "reason": "Heterosphere temperatures stated as 1,100-1,650°C (2,000-3,000°F) are inconsistent and mismatched; the quoted range is unsupported."
+  },
+  "ENRC-PHYS-02-p0079-x005": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "number",
+   "reason": "number not in quote"
+  },
+  "ENRC-PHYS-02-p0079-x010": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "The solar constant is measured at the top of the atmosphere, about 1.97-1.98 cal/cm²/min; \"on the Earth's surface\" is wrong."
+  },
+  "ENRC-PHYS-02-p0082-x005": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Condensation releases latent heat, but the statement garbles it as required for rain; causal direction wrong."
+  },
+  "ENRC-PHYS-02-p0082-x007": {
+   "result": "source_only",
+   "reason": "Claims lapse rate is unrelated to moisture and cites non-standard 6.4°C; scientifically inaccurate."
+  },
+  "ENRC-PHYS-02-p0083-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0083-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0084-x004": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "place",
+   "reason": "Foehn wind is atmospheric/climatological, misplaced under Aeolian geomorphology."
+  },
+  "ENRC-PHYS-02-p0085-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0085-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0085-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0085-x008": {
+   "result": "reject",
+   "reason": "Passage only names the two high pressure belts; no description of the belt."
+  },
+  "ENRC-PHYS-02-p0085-x009": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0085-x010": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Polar high pressure is about 1,030 mb, but the claim of ice cover on both land and water in all seasons is overgeneralised."
+  },
+  "ENRC-PHYS-02-p0086-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0086-x009": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Earth rotates counterclockwise only as seen from above the North Pole; Coriolis is not caused by that rotation direction."
+  },
+  "ENRC-PHYS-02-p0087-x001": {
+   "result": "reject",
+   "reason": "Only a heading stating that surface winds relate to pressure belts; no description."
+  },
+  "ENRC-PHYS-02-p0087-x004": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Trade winds blow from subtropical highs to equatorial low; the stated 5 to 30 degrees range is textbook-specific, and southeast trade is truncated."
+  },
+  "ENRC-PHYS-02-p0087-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0088-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0089-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0091-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0091-x004": {
+   "result": "reject",
+   "reason": "Only says clouds are divided into 3 types; no classification content defined."
+  },
+  "ENRC-PHYS-02-p0092-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Cirrus clouds are not said to indicate clear weather; also high clouds are typically 5,000-13,000 m, so the range is oversimplified."
+  },
+  "ENRC-PHYS-02-p0092-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0092-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0092-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0092-x009": {
+   "result": "source_only",
+   "reason": "Describes nimbostratus as black, at 3,000 m, listed as middle cloud; imprecise."
+  },
+  "ENRC-PHYS-02-p0092-x010": {
+   "result": "source_only",
+   "reason": "Lists cumulonimbus as low cloud and heights are wrong; mixed with cloud-type descriptions."
+  },
+  "ENRC-PHYS-02-p0092-x011": {
+   "result": "source_only",
+   "reason": "Stratus described as thick white sheet at 700-2,000 m; stratus is uniform grey, lower base."
+  },
+  "ENRC-PHYS-02-p0092-x013": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0092-x014": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "place",
+   "reason": "Cumulonimbus is a vertically developed cloud, not a low cloud by altitude classification; its base is low but it spans levels."
+  },
+  "ENRC-PHYS-02-p0094-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0096-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0096-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0096-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0096-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-02-p0096-x009": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-02-p0097-x002": {
+   "result": "source_only",
+   "reason": "Passage says the eye has fastest winds yet calm winds inside; scientifically wrong."
+  },
+  "ENRC-PHYS-02-p0097-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0001-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0001-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x006": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Dry climates occur where potential evaporation exceeds precipitation; \"too little rain to sustain headwater streams\" is a garbled, inaccurate definition."
+  },
+  "ENRC-PHYS-03-p0002-x007": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x009": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x012": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0002-x013": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0003-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0003-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0003-x003": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Ice cap climate (EF) is defined by all months below 0°C; \"warmest month below freezing\" is fine, but \"ice covering land all year\" is overgeneralised."
+  },
+  "ENRC-PHYS-03-p0003-x006": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "The cold pole is the place of lowest recorded temperature, not the lowest mean annual temperature. The textbook's definition is inaccurate."
+  },
+  "ENRC-PHYS-03-p0007-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0008-x001": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Storm surge height varies widely, and the stated 2-5 m baseline is an overgeneralised figure; storm surge is also not inherently limited to tropical cyclones."
+  },
+  "ENRC-PHYS-03-p0009-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0009-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0010-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0011-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0011-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0011-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0012-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0012-x009": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Sand grain size range is misstated for dust storms; dust is much finer than sand and it is not a defining feature."
+  },
+  "ENRC-PHYS-03-p0017-x012": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0018-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0018-x004": {
+   "result": "reject",
+   "reason": "Passage only lists varved sediment among proxies; never defines or describes it."
+  },
+  "ENRC-PHYS-03-p0018-x005": {
+   "result": "reject",
+   "reason": "Passage only names stalagmite in a list of proxies; no description."
+  },
+  "ENRC-PHYS-03-p0018-x010": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0019-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0020-x003": {
+   "result": "reject",
+   "reason": "Passage only links temperature to sunspots; no definition of solar output variation."
+  },
+  "ENRC-PHYS-03-p0020-x007": {
+   "result": "reject",
+   "reason": "Passage covers greenhouse gases from human activity, not defining the greenhouse effect."
+  },
+  "ENRC-PHYS-03-p0028-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0028-x004": {
+   "result": "hold",
+   "reason": "corrected quote too far from the OCR quote"
+  },
+  "ENRC-PHYS-03-p0029-x004": {
+   "result": "reject",
+   "reason": "Quote only states an effect; the passage here does not define El Niño."
+  },
+  "ENRC-PHYS-03-p0029-x007": {
+   "result": "source_only",
+   "reason": "Says warm water accumulates west and east warms further; La Niña actually cools the east."
+  },
+  "ENRC-PHYS-03-p0029-x010": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "ENSO is an ocean-atmosphere coupling over the tropical Pacific; \"atmospheric variation in the Southern Hemisphere\" is imprecise and garbled."
+  },
+  "ENRC-PHYS-03-p0029-x011": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0030-x002": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "The Southern Oscillation Index is not measured as trade wind strength; trade winds merely correlate with it."
+  },
+  "ENRC-PHYS-03-p0044-x003": {
+   "result": "reject",
+   "reason": "Passage fragment lacks the grassland name and heading; misreads and isn't a definition."
+  },
+  "ENRC-PHYS-03-p0045-x002": {
+   "result": "source_only",
+   "reason": "Latitude 30-60 and -15 to 30°C temperature given imprecisely; not scientifically sound."
+  },
+  "ENRC-PHYS-03-p0045-x005": {
+   "result": "source_only",
+   "reason": "Describes evergreen shrubland (chaparral) with mislabelled name and dubious mahogany, temperatures."
+  },
+  "ENRC-PHYS-03-p0046-x002": {
+   "result": "source_only",
+   "reason": "Calls tropical grassland a temperate zone ('เขตอบอุ่น'), which is scientifically wrong."
+  },
+  "ENRC-PHYS-03-p0049-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0051-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0051-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0051-x007": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Simpson's index itself is the probability of same-species draws, so a high value means low diversity; claiming it measures diversity is garbled."
+  },
+  "ENRC-PHYS-03-p0052-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0053-x003": {
+   "result": "reject",
+   "reason": "Only refers to a figure; ecosystem not defined or described."
+  },
+  "ENRC-PHYS-03-p0053-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0054-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0055-x003": {
+   "result": "reject",
+   "reason": "Passage only mentions NPP's link to CO2; it never defines net primary production."
+  },
+  "ENRC-PHYS-03-p0056-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0056-x009": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0057-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0059-x001": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Precipitation includes all forms (rain, snow, hail), and droplets form via condensation nuclei; the statement defines it only as rain."
+  },
+  "ENRC-PHYS-03-p0059-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0059-x007": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Water moving laterally in soil is interflow/throughflow; text's \"returns to surface\" description is garbled, and sub-surface runoff is not clearly established as this."
+  },
+  "ENRC-PHYS-03-p0059-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0059-x011": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Transpiration is water loss as vapour mainly through stomata; the statement garbles uptake with release and says pores."
+  },
+  "ENRC-PHYS-03-p0059-x012": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Statement garbled: evapotranspiration is evaporation plus transpiration; saying it is a process converting liquid to vapor, with evaporation only, is imprecise."
+  },
+  "ENRC-PHYS-03-p0059-x013": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0059-x015": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0060-x001": {
+   "result": "reject",
+   "reason": "Passage lists causes of biodiversity loss; does not define environmental imbalance."
+  },
+  "ENRC-PHYS-03-p0060-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0060-x004": {
+   "result": "reject",
+   "reason": "Passage defines carrying capacity generally; this record's tourism concept is not defined here."
+  },
+  "ENRC-PHYS-03-p0061-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Statement omits the definition of pollutants in air; the quoted nitrogen formula NO2 is wrong, though the statement's claim is overgeneralised."
+  },
+  "ENRC-PHYS-03-p0063-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0065-x009": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0067-x002": {
+   "result": "reject",
+   "reason": "Only says sources are diverse and refers to a figure; no classification given."
+  },
+  "ENRC-PHYS-03-p0068-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0069-x015": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0069-x016": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0069-x018": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0073-x001": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Soil pollution is the contamination of soil by pollutants; defining it as the soil itself is garbled, and the type is wrong."
+  },
+  "ENRC-PHYS-03-p0073-x017": {
+   "result": "reject",
+   "reason": "Passage gives municipal waste statistics only; it never defines waste."
+  },
+  "ENRC-PHYS-03-p0073-x020": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0076-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0076-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0077-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0077-x003": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Incineration is burning at high temperature in a furnace; statement excludes open burning, an odd framing but acceptable; scope is fine, yet \"ancestors\" place fine. Name mismatch: Thai means \"high heat burning\"."
+  },
+  "ENRC-PHYS-03-p0077-x007": {
+   "result": "reject",
+   "reason": "Combines two distinct practices, reuse and recycling, into one name."
+  },
+  "ENRC-PHYS-03-p0077-x010": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0077-x011": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0077-x013": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0078-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0080-x001": {
+   "result": "reject",
+   "reason": "Passage only introduces agreements in general; no concept is defined."
+  },
+  "ENRC-PHYS-03-p0080-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0080-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0080-x008": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "type",
+   "reason": "A convention is a treaty/agreement instance, not a general concept; also the UNFCCC aims to stabilize GHG concentrations, not emissions."
+  },
+  "ENRC-PHYS-03-p0080-x010": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0081-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0081-x005": {
+   "result": "source_only",
+   "reason": "Presents ISO 14000 as a single standard; it is a family of standards."
+  },
+  "ENRC-PHYS-03-p0089-x001": {
+   "result": "reject",
+   "reason": "Passage names natural disaster, not defining natural hazard itself; hazard defined elsewhere."
+  },
+  "ENRC-PHYS-03-p0089-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0090-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0090-x003": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "place",
+   "reason": "Rotational energy is a form of kinetic energy, not a kind of energy and heat property as placed; the statement is vague."
+  },
+  "ENRC-PHYS-03-p0090-x006": {
+   "result": "source_only",
+   "reason": "Says heat is energy from sun, friction, combustion; conflates heat with thermal energy."
+  },
+  "ENRC-PHYS-03-p0090-x007": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0090-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0090-x011": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0091-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0091-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0091-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0091-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0091-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0091-x011": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0091-x014": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0091-x017": {
+   "result": "reject",
+   "reason": "Statement is a property of hazards, not a distinct concept; 'random occurrence' is only a passing remark."
+  },
+  "ENRC-PHYS-03-p0097-x010": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-PHYS-03-p0097-x011": {
+   "result": "reject",
+   "reason": "Passage mentions local storms only in passing contrast; concept 'storm' not defined here."
+  },
+  "ENRC-PHYS-03-p0099-x003": {
+   "result": "reject",
+   "reason": "Passage only mentions flash flood occurrence; definition is elsewhere, not in quote."
+  },
+  "ENRC-PHYS-03-p0099-x008": {
+   "result": "reject",
+   "reason": "Quote covers only onset speed; the drought definition is outside it."
+  },
+  "ENRC-PHYS-03-p0102-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0102-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0102-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-PHYS-03-p0105-x001": {
+   "result": "reject",
+   "reason": "Passage only names the scale; the printed MMI levels are not quoted or defined."
+  },
+  "ENRC-PHYS-03-p0110-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0014-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0020-x011": {
+   "result": "reject",
+   "reason": "Passage is only a heading and intro; it does not define topographic maps."
+  },
+  "ENRC-TECH-01-p0024-x003": {
+   "result": "reject",
+   "reason": "Section heading on direction; passage does not define a specific concept."
+  },
+  "ENRC-TECH-01-p0024-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0024-x005": {
+   "result": "source_only",
+   "reason": "Says needle always points to magnetic pole; declination and local variation make this imprecise."
+  },
+  "ENRC-TECH-01-p0025-x005": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0026-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0026-x003": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "The equator is a line (great circle) where the plane meets the surface; the statement conflates plane with line."
+  },
+  "ENRC-TECH-01-p0027-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0028-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0033-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0039-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0042-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0049-x004": {
+   "result": "reject",
+   "reason": "Passage defines aerial photograph, not camera-axis types; concept mismatch."
+  },
+  "ENRC-TECH-01-p0050-x006": {
+   "result": "reject",
+   "reason": "Passage describes continuous flight-strip photography and overlap; stereo pair not named or defined."
+  },
+  "ENRC-TECH-01-p0052-x001": {
+   "result": "reject",
+   "reason": "Passage mentions stereoscope generally, never pocket stereoscope; no definition."
+  },
+  "ENRC-TECH-01-p0053-x002": {
+   "result": "reject",
+   "reason": "Passage only lists a survey project; vertical aerial photograph is not defined."
+  },
+  "ENRC-TECH-01-p0053-x003": {
+   "result": "reject",
+   "reason": "Passage lists a survey project's photo scale; never defines photograph scale."
+  },
+  "ENRC-TECH-01-p0053-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0062-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0062-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0064-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0065-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0065-x003": {
+   "result": "hold",
+   "reason": "no valid place"
+  },
+  "ENRC-TECH-01-p0065-x004": {
+   "result": "reject",
+   "reason": "Quote only loosely refers to classifying; the system is not defined within it."
+  },
+  "ENRC-TECH-01-p0070-x001": {
+   "result": "reject",
+   "reason": "Generic heading; passage only says applications exist, defining no specific concept."
+  },
+  "ENRC-TECH-01-p0081-x008": {
+   "result": "reject",
+   "reason": "Passage only lists example platforms; never defines or names platform concept."
+  },
+  "ENRC-TECH-01-p0082-x009": {
+   "result": "source_only",
+   "reason": "Passage claims 'pigeons' as OCR garble and dates evolution from 1759; wording unreliable."
+  },
+  "ENRC-TECH-01-p0083-x002": {
+   "result": "reject",
+   "reason": "Generic heading stating only that there are two types; no concept described."
+  },
+  "ENRC-TECH-01-p0083-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0084-x002": {
+   "result": "reject",
+   "reason": "Passage describes LiDAR components but the quote omits the printed name's definition context; LiDAR defined on page, but quote lacks name."
+  },
+  "ENRC-TECH-01-p0085-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0085-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0085-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0087-x002": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "name",
+   "reason": "Merges two distinct concepts (gamma ray and X-ray) in one record, and the stated ranges are wrong."
+  },
+  "ENRC-TECH-01-p0087-x003": {
+   "result": "source_only",
+   "reason": "Printed UV range 0.03-0.4 µm and 'all absorbed below 0.3' are inaccurate; UV is 0.01-0.4 and part reaches surface."
+  },
+  "ENRC-TECH-01-p0087-x005": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "type",
+   "reason": "Visible light is electromagnetic radiation, a spectral range, not a phenomenon; the stated solar peak is about 0.5 µm."
+  },
+  "ENRC-TECH-01-p0087-x008": {
+   "result": "reject",
+   "reason": "Passage only lists sub-band ranges and uses; infrared itself is not defined."
+  },
+  "ENRC-TECH-01-p0087-x011": {
+   "result": "source_only",
+   "reason": "Printed band widths (X band 30 mm, L band 25 cm) are scientifically wrong."
+  },
+  "ENRC-TECH-01-p0087-x012": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Radio waves are longer than about 1 m in standard classification; radar and microwaves overlap, so the 30 cm threshold is questionable."
+  },
+  "ENRC-TECH-01-p0088-x009": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0088-x010": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Atmospheric refraction is bending of EM waves through layers of differing density, but the statement is generic; also textbook says \"magnetic\" energy; acceptable? Name/Thai generic refraction."
+  },
+  "ENRC-TECH-01-p0090-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0090-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0091-x010": {
+   "result": "reject",
+   "reason": "Quote only introduces the eight-type split and names one type; no classification content."
+  },
+  "ENRC-TECH-01-p0091-x011": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0091-x013": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0091-x017": {
+   "result": "reject",
+   "reason": "Passage only names military satellite types; no description of the concept beyond purpose."
+  },
+  "ENRC-TECH-01-p0092-x002": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0092-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0092-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0092-x005": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "The mass classes are inconsistent: small satellites are 100-500 kg, mini 100-500 kg, micro 10-100 kg; the stated values are wrong."
+  },
+  "ENRC-TECH-01-p0092-x007": {
+   "result": "reject",
+   "reason": "Heading only; says two types exist but defines nothing about satellite orbit."
+  },
+  "ENRC-TECH-01-p0092-x009": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Geostationary orbit requires equatorial circular orbit at ~35,786 km with Earth-period; mere apparent fixity also fits geosynchronous inclined orbits."
+  },
+  "ENRC-TECH-01-p0093-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0093-x002": {
+   "result": "reject",
+   "reason": "Passage describes sun-synchronous orbits; earth resource satellite is only mentioned, not defined."
+  },
+  "ENRC-TECH-01-p0093-x003": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "science",
+   "reason": "Polar orbits are not necessarily circular, and the stated altitude description is oversimplified; the orbit passes near the poles."
+  },
+  "ENRC-TECH-01-p0093-x006": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-01-p0093-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0094-x003": {
+   "result": "hold",
+   "quote_corrected": true,
+   "check": "science",
+   "reason": "Panchromatic sensors record a single broad band covering visible wavelengths, but are used for high-resolution imagery generally, not mainly mapping; overgeneralised."
+  },
+  "ENRC-TECH-01-p0094-x004": {
+   "result": "reject",
+   "reason": "Passage only mentions multispectrum sensors in passing; no definition or description."
+  },
+  "ENRC-TECH-01-p0095-x001": {
+   "result": "reject",
+   "reason": "Passage defines medium-resolution satellites, not spatial resolution itself."
+  },
+  "ENRC-TECH-01-p0098-x003": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "scope",
+   "reason": "Statement describes RADARSAT satellites as an example, not SAR itself as a technique."
+  },
+  "ENRC-TECH-01-p0098-x007": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0101-x009": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0102-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-01-p0104-x004": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0001-x004": {
+   "result": "reject",
+   "reason": "Passage is an image-interpretation table row, not a definition of forest resource."
+  },
+  "ENRC-TECH-02-p0004-x004": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0004-x008": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0008-x005": {
+   "result": "reject",
+   "reason": "Passage mentions environmental applications of satellite data, not defining environmental geography."
+  },
+  "ENRC-TECH-02-p0016-x008": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0016-x009": {
+   "result": "reject",
+   "reason": "Describes a GIS component generically; not a distinct geographic concept."
+  },
+  "ENRC-TECH-02-p0017-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0018-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0019-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0020-x003": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0021-x002": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0023-x001": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0023-x005": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0023-x007": {
+   "result": "ingested",
+   "quote_corrected": false
+  },
+  "ENRC-TECH-02-p0024-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0024-x003": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0024-x007": {
+   "result": "reject",
+   "reason": "Eliminate is only named in passing; no definition or description given."
+  },
+  "ENRC-TECH-02-p0025-x001": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0025-x006": {
+   "result": "ingested",
+   "quote_corrected": true
+  },
+  "ENRC-TECH-02-p0026-x004": {
+   "result": "hold",
+   "quote_corrected": false,
+   "check": "scope",
+   "reason": "GIS problem-solving steps are a pedagogical workflow (Esri Ask-Acquire-Examine-Analyze-Act), not an established geography concept."
+  },
+  "ENRC-TECH-02-p0026-x006": {
+   "result": "reject",
+   "reason": "Generic statement that GIS can present maps; not a distinct concept."
+  },
+  "ENRC-TECH-02-p0029-x002": {
+   "result": "reject",
+   "reason": "Passage only lists uses of GIS spatial analysis; no definition of spatial analysis."
+  },
+  "ENRC-TECH-02-p0029-x009": {
+   "result": "reject",
+   "reason": "Passage reads population figures off a map; does not describe distribution as a concept."
+  },
+  "ENRC-TECH-02-p0030-x004": {
+   "result": "reject",
+   "reason": "Passage is about factory location factors; labour factors not defined as concept."
+  }
+ },
+ "rollback": "remove the listed concept IDs, their claims and their rows; restore the reparented parents"
+}

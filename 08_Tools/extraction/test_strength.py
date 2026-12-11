@@ -180,7 +180,8 @@ class CommittedLayoutComparison(unittest.TestCase):
 class LayoutComparison(unittest.TestCase):
     def test_committed_comparison_matches_a_fresh_run_and_keeps_spacing(self):
         out = subprocess.run(["node", str(ROOT / "08_Tools" / "extraction" / "layout_compare.cjs"), "--world", str(ROOT / "04_Website" / "world"),
-                              "--core", str(ROOT / "04_Website" / "src" / "data"), "--dry-run", str(PILOT / "integration-dry-run.json")],
+                              # the pilot comparison predates later ingestion; layout-check.cjs watches the live Core
+                              "--core", str(ROOT / "08_Tools" / "extraction" / "fixtures" / "core-before-night01"), "--dry-run", str(PILOT / "integration-dry-run.json")],
                              capture_output=True, text=True, check=True).stdout
         fresh, saved = json.loads(out), json.loads((PILOT / "layout-comparison.json").read_text(encoding="utf8"))
         saved.pop("world")

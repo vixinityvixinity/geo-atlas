@@ -65,7 +65,9 @@ async function run(browser, { name, mobile }) {
     await page.mouse.move(cx, cy); await page.mouse.wheel(0, -400); await wait(page, 250); await idle(page);
     assert.ok((await cam(page)).z > z0, name + ': wheel does not zoom in');
     const c1 = await cam(page);
-    await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 120, cy + 40, { steps: 8 }); await page.mouse.up(); await idle(page);
+    const free = await emptySpot(page);                      // a drag that starts on a node moves the node, not the map
+    assert.ok(free, name + ': no free spot on the map to drag from');
+    await page.mouse.move(free.x, free.y); await page.mouse.down(); await page.mouse.move(free.x + 120, free.y + 40, { steps: 8 }); await page.mouse.up(); await idle(page);
     const c2 = await cam(page);
     assert.ok(c2.x < c1.x && c2.y < c1.y, name + ': drag does not pan with the pointer');
     const i = await centreOnNode(page, 'G000042'), p = await screenOf(page, i);

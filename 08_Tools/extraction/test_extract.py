@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import extract
 
@@ -44,6 +45,14 @@ class Pure(unittest.TestCase):
 
 @unittest.skipUnless(LOCAL, "needs the local OCR batch, audit snapshot and built pilot")
 class RealPilot(unittest.TestCase):
+    def setUp(self):  # the committed pilot predates later ingestion
+        folder = Path(__file__).resolve().parent / "fixtures" / "core-before-night01"
+        files = extract.load(folder / "manifest.json")["files"]
+        pinned = {k: extract.load(folder / v) for k, v in files.items()}
+        patcher = patch.object(extract, "core", lambda: copy.deepcopy(pinned))
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
     def copy(self, folder):
         out = Path(folder) / "pilot"
         shutil.copytree(PILOT, out, ignore=shutil.ignore_patterns("work"))
