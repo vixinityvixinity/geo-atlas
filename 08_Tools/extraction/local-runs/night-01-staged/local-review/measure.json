@@ -1,0 +1,196 @@
+{
+ "gold": {
+  "checks only | all prose gold": {
+   "records": 88,
+   "bad": 12,
+   "settled": 74,
+   "bad_settled": 7,
+   "settled_share": 0.84,
+   "error_on_settled": 0.095,
+   "error_95": [
+    0.047,
+    0.183
+   ]
+  },
+  "checks only | spot sample only": {
+   "records": 45,
+   "bad": 3,
+   "settled": 45,
+   "bad_settled": 3,
+   "settled_share": 1.0,
+   "error_on_settled": 0.067,
+   "error_95": [
+    0.023,
+    0.179
+   ]
+  },
+  "checks + gemma4-12b | all prose gold": {
+   "records": 88,
+   "bad": 12,
+   "settled": 68,
+   "bad_settled": 6,
+   "settled_share": 0.77,
+   "error_on_settled": 0.088,
+   "error_95": [
+    0.041,
+    0.179
+   ]
+  },
+  "checks + gemma4-12b | spot sample only": {
+   "records": 45,
+   "bad": 3,
+   "settled": 44,
+   "bad_settled": 3,
+   "settled_share": 0.98,
+   "error_on_settled": 0.068,
+   "error_95": [
+    0.023,
+    0.182
+   ]
+  },
+  "checks + qwen3-5-9b | all prose gold": {
+   "records": 88,
+   "bad": 12,
+   "settled": 69,
+   "bad_settled": 6,
+   "settled_share": 0.78,
+   "error_on_settled": 0.087,
+   "error_95": [
+    0.04,
+    0.177
+   ]
+  },
+  "checks + qwen3-5-9b | spot sample only": {
+   "records": 45,
+   "bad": 3,
+   "settled": 44,
+   "bad_settled": 3,
+   "settled_share": 0.98,
+   "error_on_settled": 0.068,
+   "error_95": [
+    0.023,
+    0.182
+   ]
+  },
+  "checks + both agree | all prose gold": {
+   "records": 88,
+   "bad": 12,
+   "settled": 66,
+   "bad_settled": 6,
+   "settled_share": 0.75,
+   "error_on_settled": 0.091,
+   "error_95": [
+    0.042,
+    0.184
+   ]
+  },
+  "checks + both agree | spot sample only": {
+   "records": 45,
+   "bad": 3,
+   "settled": 44,
+   "bad_settled": 3,
+   "settled_share": 0.98,
+   "error_on_settled": 0.068,
+   "error_95": [
+    0.023,
+    0.182
+   ]
+  },
+  "both agree, numbers to Claude | all prose gold": {
+   "records": 88,
+   "bad": 12,
+   "settled": 36,
+   "bad_settled": 2,
+   "settled_share": 0.41,
+   "error_on_settled": 0.056,
+   "error_95": [
+    0.015,
+    0.181
+   ]
+  },
+  "both agree, numbers to Claude | spot sample only": {
+   "records": 45,
+   "bad": 3,
+   "settled": 36,
+   "bad_settled": 2,
+   "settled_share": 0.8,
+   "error_on_settled": 0.056,
+   "error_95": [
+    0.015,
+    0.181
+   ]
+  }
+ },
+ "probes": {
+  "checks only | probe_swap": "caught 7/40",
+  "checks only | probe_number": "caught 31/40",
+  "checks + gemma4-12b | probe_swap": "caught 40/40",
+  "checks + gemma4-12b | probe_number": "caught 40/40",
+  "checks + qwen3-5-9b | probe_swap": "caught 40/40",
+  "checks + qwen3-5-9b | probe_number": "caught 40/40",
+  "checks + both agree | probe_swap": "caught 40/40",
+  "checks + both agree | probe_number": "caught 40/40",
+  "both agree, numbers to Claude | probe_swap": "caught 40/40",
+  "both agree, numbers to Claude | probe_number": "caught 40/40"
+ },
+ "projection": {
+  "checks only": {
+   "escalated_share": 0.0,
+   "records": 0,
+   "payload_chars": 0,
+   "input_tokens_low_high": [
+    0,
+    0
+   ]
+  },
+  "checks + gemma4-12b": {
+   "escalated_share": 0.02,
+   "records": 61,
+   "payload_chars": 30684,
+   "input_tokens_low_high": [
+    15342,
+    25570
+   ]
+  },
+  "checks + qwen3-5-9b": {
+   "escalated_share": 0.02,
+   "records": 61,
+   "payload_chars": 30684,
+   "input_tokens_low_high": [
+    15342,
+    25570
+   ]
+  },
+  "checks + both agree": {
+   "escalated_share": 0.02,
+   "records": 61,
+   "payload_chars": 30684,
+   "input_tokens_low_high": [
+    15342,
+    25570
+   ]
+  },
+  "both agree, numbers to Claude": {
+   "escalated_share": 0.2,
+   "records": 552,
+   "payload_chars": 276159,
+   "input_tokens_low_high": [
+    138079,
+    230132
+   ]
+  },
+  "no local filter, compact payload": {
+   "records": 2761,
+   "payload_chars": 1380797,
+   "input_tokens_low_high": [
+    690398,
+    1150664
+   ]
+  }
+ },
+ "staged_prose_det_flags": {
+  "number": 11,
+  "thai_term": 43
+ },
+ "records_whose_thai_term_is_in_core": 7
+}

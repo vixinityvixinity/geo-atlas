@@ -42,6 +42,12 @@ Reports: `benchmark-economic.json`, `benchmark-economic-v1-fullpage.json`, `benc
 
 The economic sample was used to add the halves pass, so its 98% is optimistic; the held-out 94% is the better estimate.
 
+## Noise filter and heat limit (2026-12-10)
+
+Stored merged-OCR quotes carry margin marks and stray digits ('9', '๑7', lone letters) that are not printed, which made genuine quotes `unclear`. `clean_quote` drops them before matching: lines made only of short tokens or mostly non-letters (digits do not count, so table rows stay), a line's last token of at most 2 characters, and lone letters. Digits inside a line are kept, so a changed number is still caught. On the tourism, culture and agriculture queues it raised supported from 143 to 171 of 215 with no new OCR; on the cached benchmark all 38 wrong-page quotes stay rejected and 26 of 27 changed numbers are caught (the miss drops no tokens: the bumped number appears elsewhere on the page).
+
+`cool_batch.py LOG IN OUT [IN OUT ...]` runs batches with a heat limit: every model call waits until the GPU is at or below 65 C (a page read heats it 10-15 C; without this a batch peaked at 80 C), and results are written after every quote so a stop loses nothing.
+
 ## Limits
 
 - It checks that the wording exists on the page. It does not decide whether the quote supports a gloss, whether a transcript is `partial`, or whether a number is contradicted elsewhere on the page; those stay with the Claude reader and secondary review.

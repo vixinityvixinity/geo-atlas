@@ -95,6 +95,35 @@ def numbers(s: str) -> list[str]:
     return re.findall(r"\d+(?:[.,]\d+)?", unicodedata.normalize("NFC", s).translate(THAI_DIGITS))
 
 
+_LETTER = re.compile(r"[ก-ฮะ-ฺA-Za-z]")
+_KEEP1 = set("ๆฯณ")  # one-character Thai words that are printed text
+
+
+def clean_quote(quote: str) -> tuple[str, int]:
+    """Drop OCR noise from a stored merged-OCR quote before matching (deterministic; the scan text is untouched).
+
+    Noise: (1) a line whose tokens are all at most 2 characters, or whose letters are under half its characters;
+    (2) a line's last token when it is at most 2 characters (margin marks such as '9', 'ซ', 'น');
+    (3) a lone Latin letter or a lone Thai consonant (not ๆ ฯ ณ) inside a line. Digits inside a line are kept, so a
+    changed number in real text is still caught. Returns the cleaned quote and the number of dropped tokens.
+    """
+    out, dropped = [], 0
+    for line in quote.splitlines():
+        toks = line.split()
+        if not toks:
+            continue
+        chars = re.sub(r"[0-9.,\-/()%:]", "", "".join(toks))  # digits do not count against a line: table rows stay
+        if all(len(t) <= 2 for t in toks) or len(_LETTER.findall(chars)) < len(chars) / 2:
+            dropped += len(toks)
+            continue
+        if len(toks) > 1 and len(toks[-1]) <= 2:
+            toks, dropped = toks[:-1], dropped + 1
+        kept = [t for t in toks if not (len(t) == 1 and t not in _KEEP1 and _LETTER.fullmatch(t))]
+        dropped += len(toks) - len(kept)
+        out.append(" ".join(kept))
+    return "\n".join(out), dropped
+
+
 def align(quote: str, page: str) -> float:
     """Best similarity of the quote to any window of the page text."""
     q, p = norm(quote), norm(page)
@@ -116,6 +145,7 @@ def align(quote: str, page: str) -> float:
 
 def check(page_ref: str, quote: str, model: str = MODEL) -> dict:
     vol, page = parse_page(page_ref)
+    quote, dropped = clean_quote(quote)
     text = ocr_page(vol, page, model)
     score = align(quote, text)
     passes = "full"
@@ -134,7 +164,7 @@ def check(page_ref: str, quote: str, model: str = MODEL) -> dict:
     else:
         verdict = "unclear"
     return {"page": f"{vol}-p{page:04d}", "verdict": verdict, "similarity": score,
-            "missing_numbers": missing, "ocr_pass": passes, "model": model}
+            "missing_numbers": missing, "ocr_pass": passes, "noise_tokens_dropped": dropped, "model": model}
 
 
 def main(argv=None) -> int:
