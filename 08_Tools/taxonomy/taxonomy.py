@@ -49,6 +49,10 @@ def original_tree(core, delta):
         elif e["parent"] != primary[e["child"]]:
             extra[e["child"]].add(e["parent"])
     concepts = {c["id"]: c for c in core["concepts"] + delta["concepts"]}
+    for h in core.get("headings", []):
+        concepts[h["id"]] = {"id": h["id"], "label": h["label"], "type": CATEGORY_TYPE}
+        primary[h["id"]] = h["parent"]
+        primary.update({m: h["id"] for m in h["members"]})
     return concepts, primary, extra
 
 
@@ -270,6 +274,7 @@ def preview(renderer, out, root=ROOT):
             concepts.append(c)
         data = dict(core)
         data["concepts"] = concepts
+        data["headings"] = []  # already folded into concepts and navigation
         data["navigation"] = [{"parent": p, "child": c, "origin": "taxonomy_preview"} for c, p in primary.items()]
         data["relationships"] = core["relationships"] + delta["relationships"]
         data["categories"] = core["categories"] + delta["categories"]

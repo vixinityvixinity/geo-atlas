@@ -36,6 +36,10 @@ A concept record may carry an optional `classification_note` when scholarship is
 
 There are two or more views with different parents, the primary navigation parent is one of them, and every other view parent is a secondary membership. `source` and `discussion` are `null` when no source was retrieved.
 
+## Headings
+
+`headings.json` holds editorial containers that regroup some direct children of one navigation parent: `{id: "NAV-...", label: {en, th}, parent, members[], origin, status, label_th_status}`. They are not concepts and carry no claims or relationships. `navigation.json` stays concept-to-concept; consumers that want the grouped tree apply headings on top (the regions renderer and the taxonomy audit do, the world renderer does not). `validate.py` requires two or more children and that each member is already a child of the heading's parent. Deleting the entries restores the ungrouped tree.
+
 ## Relationship vocabulary and semantics
 
 `vocabulary.json` lists each relationship type with a one-line description. A type may also declare `relationship_semantics`, a machine-checked contract that the Core checks (`08_Tools/verification`, `check_references`) enforce: `domain` and `range` (the node types allowed at the source and target; a symmetric type may run either way), `requires_evidence` (at least one evidence record), `acyclic` (no cycle among links of that type), `label_th`, `inverse_label` and `inverse_label_th` for rendering, and a `renderer` hint. Types without semantics, which is every type before 0.2.1, are checked by name only, so older data stays valid.
