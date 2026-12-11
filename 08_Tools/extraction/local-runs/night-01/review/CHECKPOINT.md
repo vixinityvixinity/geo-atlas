@@ -27,10 +27,23 @@ About 80k new tokens; about 1M including cached re-reads. Estimate, not measured
 - Not done: no local OCR or GPU work was needed; checks used the existing page transcripts, not the scans.
 - Token estimate: about 60k new tokens, about 600k including cached re-reads. Estimate, not measured.
 
+## Chunk 03 (2026-12-11): page-image checks, build problems, non-content filter
+- 9 `needs_scan` items checked against the scans: 6 gloss fixes, 1 source record only with a corrected number,
+  1 accept, 1 reject (see `decisions.json`, `by: claude chunk-03 (scan)`). Local OCR settled 1 alone.
+- It invented most values from the rotated mineral figure (PHYS-02-p0053) and mixed table columns on
+  TECH-01-p0095: 6 of that page's 14 records were wrong, one of them never flagged.
+  **Numbers from tables and figures are not reliable in this run.** Earlier "number found in page text"
+  acceptances compare against the same OCR text, not the scan.
+- 10 build problems: the audit claims stand. 1 local record held and 3 set to source record only because
+  they repeat an audit claim without a link. Nothing else to ingest from those claims.
+- `triage_flags.py` now writes `review/excluded.json`: contents and reference-list records, flagged or not
+  (663 in night-01, 132 in the retry run). 15 and 7 records on those pages are listed as unsure.
+- Token estimate: about 70k new tokens, about 900k including cached re-reads. Estimate, not measured.
+
 ## Next chunks (one fresh Sonnet session each)
-2. The 9 `needs_scan` items from page images, and the 10 build problems (audit claim with no item).
 3. Random spot check of about 60 script-handled and unflagged records, to measure the error rate before
-   anything is proposed for ingest.
+   anything is proposed for ingest. Check against the scan images, skip `excluded.json`, and sample
+   table and figure records as their own group.
 
 ## Reproduce
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\retry_split.py --run night-01

@@ -69,6 +69,36 @@ def find_term(term, lines):
     return ([best[1]], round(best[0], 2)) if best[0] >= 0.9 else ([], round(best[0], 2))
 
 
+REF_LINE = re.compile(r"\[(online|ออนไลน์)\]|available (from|at)|เข้าถึง(ได้)?จาก|retrieved (on|from|\d)", re.I)
+REF_ITEM = re.compile(REF_LINE.pattern + r"|https?://|www\.|\b(1[89]|20|24|25)\d\d[a-z]?\.\s|\((19|20)\d\d\)\.|"
+                      r"\bn\.d\.|\bpp?\.\s?\d|\bVol\.|University Press|สำนักพิมพ์|โรงพิมพ์|พิมพ์ครั้งที่", re.I)
+
+
+def page_kind(lines):
+    """'contents', 'references' or None, from the page transcript."""
+    text = [x["text"].strip() for x in lines]
+    if any(t.lstrip("# ").startswith("สารบัญ") for t in text[:4]):
+        return "contents"
+    heading = any(re.match(r"#*\s*(เอกสารและสิ่งอ้างอิง|บรรณานุกรม|เอกสารอ้างอิง)\s*$", t) for t in text)
+    return "references" if heading or sum(bool(REF_LINE.search(t)) for t in text) >= 4 else None
+
+
+def exclusions(run):
+    """Every contents or reference-list record, flagged or not. Mixed pages: what looks like text is only listed."""
+    out = ex.RUNS / run
+    kinds, excluded, check = {}, {}, []
+    for item in extract.load(out / "inventory.json"):
+        page = item["page_id"]
+        if page not in kinds:
+            kinds[page] = page_kind(extract.load(out / "transcripts" / f"{page}.json")["lines"])
+        if kinds[page] == "contents" or kinds[page] == "references" and REF_ITEM.search(item["source_text"]):
+            excluded[item["id"]] = kinds[page]
+        elif kinds[page]:
+            check.append(item["id"])
+    extract.write(out / "review" / "excluded.json", {"run": run, "excluded": excluded, "unsure_on_those_pages": check})
+    return len(excluded), len(check)
+
+
 def half_page_agreement(page_id, source):
     vol, number = qc.parse_page(page_id)
     halves = []
@@ -146,3 +176,4 @@ if __name__ == "__main__":
     ap.add_argument("--ocr", action="store_true")
     a = ap.parse_args()
     print(json.dumps(triage(a.run, a.ocr)[0], indent=1))
+    print("excluded as contents or references: %d, unsure on those pages: %d" % exclusions(a.run))

@@ -32,5 +32,14 @@ class Convert(unittest.TestCase):
         self.assertEqual(len(dropped), 3)
 
 
+class NonContent(unittest.TestCase):
+    def test_contents_and_reference_pages_are_recognised(self):
+        from triage_flags import page_kind
+        lines = lambda *t: [{"text": x} for x in t]
+        self.assertEqual(page_kind(lines("สารบัญ (ต่อ)", "1.1 บทนำ 3")), "contents")
+        self.assertEqual(page_kind(lines("เอกสารและสิ่งอ้างอิง", "A. 2013. B.")), "references")
+        self.assertIsNone(page_kind(lines("เอกสารและสิ่งอ้างอิง 178", "ที่มา: [Online] x")))
+
+
 if __name__ == "__main__":
     unittest.main()

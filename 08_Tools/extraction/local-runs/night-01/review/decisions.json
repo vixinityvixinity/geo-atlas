@@ -194,49 +194,56 @@
   "by": "claude chunk-01"
  },
  "PHYS-02-p0069-x002": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "fix_gloss",
+  "gloss_en": "From 2010 to 2040 developed countries' energy consumption rises by no more than 100 quadrillion Btu, while developing countries' consumption rises by more than 300 quadrillion Btu",
+  "note": "scan prints 100 x 1000^5 Btu (10^15); the figure's own non-OECD rise looks nearer 270",
+  "by": "claude chunk-03 (scan)"
  },
  "PHYS-03-p0067-x004": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "source_record_only",
+  "gloss_en": "The Ganges-Brahmaputra-Meghna basin in India releases up to 94 billion cubic meters of wastewater per year",
+  "note": "scan prints 94, not 9.4; the value looks implausibly large",
+  "by": "claude chunk-03 (scan)"
  },
  "TECH-01-p0095-x006": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "fix_gloss",
+  "gloss_en": "Start of operation (B.E.): Landsat 2515, 2518, 2521, 2525, 2527, 2542, 2556 (1972-2013); SPOT 2529, 2533, 2536, 2541, 2545 (1986-2002); IRS 2531, 2534, 2538, 2540, 2548 (1988-2005); Thaichote 2551 (2008)",
+  "note": "year ranges were wrong",
+  "by": "claude chunk-03 (scan)"
  },
  "TECH-01-p0095-x012": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "reject",
+  "note": "mixes table columns: 3D imaging belongs to SPOT, the thermal range to Landsat TM (printed 100.40-12.05)",
+  "by": "claude chunk-03 (scan)"
  },
  "PHYS-02-p0053-x001": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "fix_gloss",
+  "gloss_en": "World totals in the figure (million tonnes): aluminium 32,350; antimony 3.86; chromium 779; copper 937; lead 144; nickel 143; phosphorus 49,750; tin 11.2; uranium 3.3; zinc 460. In tonnes: gold 89,700; hafnium 1,124; indium 6,000; platinum/rhodium 79,840; silver 569,000; tantalum 153,000",
+  "note": "local OCR invented most values from the rotated figure; re-read from the scan",
+  "by": "claude chunk-03 (scan)"
  },
  "TECH-01-p0030-x008": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "fix_gloss",
+  "gloss_en": "Figure 1.22 shows how to draw a topographic cross-section from contour lines",
+  "note": "figure is the cross-section, not contour construction",
+  "by": "claude chunk-03 (scan)"
  },
  "TECH-01-p0083-x008": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "fix_gloss",
+  "gloss_en": "Figure 3.2 compares (a) passive remote sensing, using sunlight reflected or energy emitted by objects through the atmosphere, with (b) active remote sensing such as radar, where the sensor emits the energy",
+  "note": "gloss merged both panels",
+  "by": "claude chunk-03 (scan)"
  },
  "TECH-01-p0096-x011": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "fix_gloss",
+  "gloss_en": "IRS-1D pixel size: LISS-III bands 1-3 20 m, band 4 70.5 m, pan 5.8 m, WiFS 189 m",
+  "note": "added the satellite; values confirmed by local OCR",
+  "by": "claude chunk-03 (scan)"
  },
  "TECH-02-p0023-x004": {
-  "action": "needs_scan",
-  "note": "unit, decimal, table or figure must be read from the scan image",
-  "by": "claude chunk-01"
+  "action": "accept",
+  "note": "figure 4.10 and caption confirmed",
+  "by": "claude chunk-03 (scan)"
  },
  "HUM-04-p0017-x002": {
   "action": "reject",
@@ -558,5 +565,49 @@
   "action": "accept",
   "note": "number confirmed in page text (nearby line, formula or list number)",
   "by": "claude chunk-02"
+ },
+ "TECH-01-p0095-x007": {
+  "action": "fix_gloss",
+  "gloss_en": "Altitude: Landsat MSS 920 km and TM/ETM+/OLI/TIRS 705 km; SPOT 830 km; IRS 904 km; Thaichote 822 km",
+  "note": "columns were mixed",
+  "by": "claude chunk-03 (scan)"
+ },
+ "TECH-01-p0095-x010": {
+  "action": "fix_gloss",
+  "gloss_en": "Landsat MSS has 4 bands covering 0.50-1.10 um; SPOT 1-3 XS has 3 bands covering 0.50-0.89 um",
+  "note": "columns were mixed",
+  "by": "claude chunk-03 (scan)"
+ },
+ "TECH-01-p0095-x011": {
+  "action": "fix_gloss",
+  "gloss_en": "Landsat TM has 7 bands (visible, near, shortwave and thermal infrared)",
+  "note": "tilt of 27 degrees belongs to SPOT pan",
+  "by": "claude chunk-03 (scan)"
+ },
+ "TECH-01-p0095-x013": {
+  "action": "fix_gloss",
+  "gloss_en": "SPOT 4-5 XS bands include 0.50-0.59, 0.61-0.68, 0.78-0.89 and 1.58-1.75 um",
+  "note": "WiFS belongs to IRS",
+  "by": "claude chunk-03 (scan)"
+ },
+ "PHYS-03-p0080-x007": {
+  "action": "hold",
+  "note": "states quarantined audit claim PHYS-03-p0080-c04 without an audit link",
+  "by": "claude chunk-03 (scan)"
+ },
+ "PHYS-01-p0044-x006": {
+  "action": "source_record_only",
+  "note": "overlaps corrected audit claim PHYS-01-p0044-c01; the audit wording governs",
+  "by": "claude chunk-03 (scan)"
+ },
+ "PHYS-01-p0044-x008": {
+  "action": "source_record_only",
+  "note": "overlaps corrected audit claim PHYS-01-p0044-c01; the audit wording governs",
+  "by": "claude chunk-03 (scan)"
+ },
+ "PHYS-02-p0066-x010": {
+  "action": "source_record_only",
+  "note": "overlaps corrected audit claim PHYS-02-p0066-c02; the audit wording governs",
+  "by": "claude chunk-03 (scan)"
  }
 }
