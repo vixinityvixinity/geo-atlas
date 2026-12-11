@@ -40,11 +40,33 @@ About 80k new tokens; about 1M including cached re-reads. Estimate, not measured
   (663 in night-01, 132 in the retry run). 15 and 7 records on those pages are listed as unsure.
 - Token estimate: about 70k new tokens, about 900k including cached re-reads. Estimate, not measured.
 
-## Next chunks (one fresh Sonnet session each)
-3. Random spot check of about 60 script-handled and unflagged records, to measure the error rate before
-   anything is proposed for ingest. Check against the scan images, skip `excluded.json`, and sample
-   table and figure records as their own group.
+## Chunk 04 (2026-12-11): spot check of 60 unflagged records (`spot_check.py`, seed 20261211)
+Population 2,496 unflagged, undecided, content records (1,940 prose, 556 table, figure or short-line).
+
+| Group | Wrong | 95% interval | Wrong or imprecise |
+|---|---|---|---|
+| Prose (45 checked) | 2 (4%) | 1-15% | 11 (24%) |
+| Table, figure, short line (15) | 5 (33%) | 15-58% | 7 (47%) |
+| Weighted to the population | 11% | about 4-18% | 29% |
+
+- Wrong: 4 invented additions (3 are bare term or heading entries), 1 OCR misread (Cirque read as Church),
+  1 table with swapped units, 1 misnamed foundation in the preface.
+- Most common fault: 8 prose records cite too few lines to carry their own gloss (correct on the page).
+- Limits: one Claude reviewer, not independent. Prose was checked against the OCR text, not the scans,
+  so OCR errors in prose may be undercounted. Small groups give wide intervals.
+
+### Recommendation
+- Nothing is ready for ingest as it stands.
+- Prose records: usable as candidates for normal editorial review, after widening cited lines to whole
+  sentences (script) and re-checking any number against the scan.
+- Table, figure and short-line records: re-check each against the scan, or leave out.
+- Leave out bare term entries (108 in the population; their definitions are the model's own),
+  everything in `excluded.json`, and `reject` and `hold` decisions.
+- A build must also apply `spot-verdicts.json`. The verdicts are kept out of `decisions.json` so the
+  sample stays reproducible.
+- Token estimate: about 60k new tokens, about 900k including cached re-reads. Estimate, not measured.
 
 ## Reproduce
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\retry_split.py --run night-01
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\triage_flags.py --run night-01
+    02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\spot_check.py report
