@@ -67,3 +67,5 @@ Earlier list, before ingestion:
 Rebuild without API calls (from `08_Tools/local_model`): `python clean_candidate.py check`.
 
 Resolution pass (2026-12-11, `resolve_held.py`, $2.77): all 37 batches run. 272 ingested, 38 source only, 107 rejected, 93 held; see `resolution-record.json`.
+
+Second pass on the 93 held (2026-12-11, `settle_held.py`, $0.51): 35 ingested, 18 source only, 15 rejected, 2 duplicates, 23 held; see `settlement-record.json`.
