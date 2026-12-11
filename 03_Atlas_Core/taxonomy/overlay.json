@@ -199,6 +199,150 @@
    "basis": "organizational",
    "note": "Materials and properties.",
    "status": "provisional"
+  },
+  {
+   "id": "NAV-dev-indicators",
+   "label": {
+    "en": "Development indicators and country groups",
+    "th": "ตัวชี้วัดการพัฒนาและการจัดกลุ่มประเทศ"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-dev-theories",
+   "label": {
+    "en": "Development theories and models",
+    "th": "ทฤษฎีและแบบจำลองการพัฒนา"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "Development geography",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-dev-poverty",
+   "label": {
+    "en": "Poverty and inequality",
+    "th": "ความยากจนและความเหลื่อมล้ำ"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "Development geography",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-dev-sustainability",
+   "label": {
+    "en": "Sustainable development policy and goals",
+    "th": "นโยบายและเป้าหมายการพัฒนาที่ยั่งยืน"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-systems",
+   "label": {
+    "en": "Agricultural systems",
+    "th": "ระบบการเกษตร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-crops",
+   "label": {
+    "en": "Crops and agricultural biotechnology",
+    "th": "พืชและเทคโนโลยีชีวภาพทางการเกษตร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "Agronomy",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-food-security",
+   "label": {
+    "en": "Food security",
+    "th": "ความมั่นคงทางอาหาร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "FAO: availability and insecurity",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-land-use",
+   "label": {
+    "en": "Agricultural land use and location",
+    "th": "การใช้ที่ดินและทำเลที่ตั้งทางการเกษตร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "Location theory and land division",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-int-land",
+   "label": {
+    "en": "Human use of land",
+    "th": "การใช้ที่ดินของมนุษย์"
+   },
+   "parent": "G000048",
+   "basis": "split",
+   "note": "Land use and its change",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-int-thought",
+   "label": {
+    "en": "History of geographic thought",
+    "th": "ประวัติความคิดทางภูมิศาสตร์"
+   },
+   "parent": "G000048",
+   "basis": "split",
+   "note": "Classical geography and environmental determinism are intellectual history",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-int-global-change",
+   "label": {
+    "en": "Global change and risk",
+    "th": "การเปลี่ยนแปลงระดับโลกและความเสี่ยง"
+   },
+   "parent": "G000048",
+   "basis": "split",
+   "note": "Climate change and disaster risk",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-int-resources",
+   "label": {
+    "en": "Resources and sustainability",
+    "th": "ทรัพยากรและความยั่งยืน"
+   },
+   "parent": "G000048",
+   "basis": "split",
+   "note": "Resource use and sustainability",
+   "status": "provisional",
+   "label_th_status": "unverified"
   }
  ],
  "moves": [
@@ -716,9 +860,9 @@
   {
    "ref": "TGP-d98fed2ab4",
    "label": "Environmental determinism",
-   "parent": "G000048",
-   "basis": "academic",
-   "note": "Human and environment theory; was directly under Human geography."
+   "parent": "NAV-int-thought",
+   "basis": "split",
+   "note": "Classical geography and environmental determinism are intellectual history"
   },
   {
    "ref": "G000017",
@@ -842,16 +986,16 @@
   {
    "ref": "TGP-b31415d495",
    "label": "Core-periphery model",
-   "parent": "G000044",
-   "basis": "academic",
-   "note": "A spatial development model that dependency theory uses, not a kind of that theory. established academic classification (Claude knowledge; no source retrieved)"
+   "parent": "NAV-dev-theories",
+   "basis": "split",
+   "note": "Development geography"
   },
   {
    "ref": "TGP-d592d1ea93",
    "label": "North-South model",
-   "parent": "G000044",
-   "basis": "academic",
-   "note": "A model of the global development divide (Brandt line), not a kind of dependency theory. established academic classification (Claude knowledge; no source retrieved)"
+   "parent": "NAV-dev-theories",
+   "basis": "split",
+   "note": "Development geography"
   },
   {
    "ref": "TGP-c81e511aef",
@@ -884,9 +1028,9 @@
   {
    "ref": "TGP-0edb7a4dba",
    "label": "Land use",
-   "parent": "G000048",
-   "basis": "academic",
-   "note": "A human-environment concept, beside Land-use change. established academic classification (Claude knowledge; no source retrieved)"
+   "parent": "NAV-int-land",
+   "basis": "split",
+   "note": "Land use and its change"
   },
   {
    "ref": "TGP-28a4574a50",
@@ -894,6 +1038,202 @@
    "parent": "TGP-bbe4266f6b",
    "basis": "academic",
    "note": "Combines crops and livestock, so it is not a kind of livestock raising. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "G000088",
+   "label": "Measuring development",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000760",
+   "label": "Human Development Index",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000387",
+   "label": "Adult literacy rate",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000357",
+   "label": "Youth literacy rate",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000091",
+   "label": "Development country groups",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000075",
+   "label": "Development theories",
+   "parent": "NAV-dev-theories",
+   "basis": "split",
+   "note": "Development geography"
+  },
+  {
+   "ref": "G000316",
+   "label": "Poverty",
+   "parent": "NAV-dev-poverty",
+   "basis": "split",
+   "note": "Development geography"
+  },
+  {
+   "ref": "G000095",
+   "label": "Spatial inequality",
+   "parent": "NAV-dev-poverty",
+   "basis": "split",
+   "note": "Development geography"
+  },
+  {
+   "ref": "G000128",
+   "label": "Sustainable development",
+   "parent": "NAV-dev-sustainability",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs"
+  },
+  {
+   "ref": "G000352",
+   "label": "Sustainable Development Goals",
+   "parent": "NAV-dev-sustainability",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs"
+  },
+  {
+   "ref": "G000369",
+   "label": "Agenda 21",
+   "parent": "NAV-dev-sustainability",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs"
+  },
+  {
+   "ref": "G000363",
+   "label": "Commercial agriculture",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000734",
+   "label": "Commercial dairying",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000368",
+   "label": "Subsistence agriculture",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000375",
+   "label": "Mediterranean agriculture",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000372",
+   "label": "Field crop",
+   "parent": "NAV-agr-crops",
+   "basis": "split",
+   "note": "Agronomy"
+  },
+  {
+   "ref": "G000346",
+   "label": "Energy crop",
+   "parent": "NAV-agr-crops",
+   "basis": "split",
+   "note": "Agronomy"
+  },
+  {
+   "ref": "G000502",
+   "label": "Genetically modified organism",
+   "parent": "NAV-agr-crops",
+   "basis": "split",
+   "note": "Agronomy"
+  },
+  {
+   "ref": "G000500",
+   "label": "Food availability",
+   "parent": "NAV-agr-food-security",
+   "basis": "split",
+   "note": "FAO: availability and insecurity"
+  },
+  {
+   "ref": "G000509",
+   "label": "Food insecurity",
+   "parent": "NAV-agr-food-security",
+   "basis": "split",
+   "note": "FAO: availability and insecurity"
+  },
+  {
+   "ref": "G000073",
+   "label": "Von Thünen's agricultural land-use model",
+   "parent": "NAV-agr-land-use",
+   "basis": "split",
+   "note": "Location theory and land division"
+  },
+  {
+   "ref": "G000189",
+   "label": "agricultural land division patterns",
+   "parent": "NAV-agr-land-use",
+   "basis": "split",
+   "note": "Location theory and land division"
+  },
+  {
+   "ref": "G000051",
+   "label": "Land-use change",
+   "parent": "NAV-int-land",
+   "basis": "split",
+   "note": "Land use and its change"
+  },
+  {
+   "ref": "G000483",
+   "label": "Classical Period geography",
+   "parent": "NAV-int-thought",
+   "basis": "split",
+   "note": "Classical geography and environmental determinism are intellectual history"
+  },
+  {
+   "ref": "G000052",
+   "label": "Climate change",
+   "parent": "NAV-int-global-change",
+   "basis": "split",
+   "note": "Climate change and disaster risk"
+  },
+  {
+   "ref": "G000049",
+   "label": "Disaster risk",
+   "parent": "NAV-int-global-change",
+   "basis": "split",
+   "note": "Climate change and disaster risk"
+  },
+  {
+   "ref": "G000050",
+   "label": "Resources",
+   "parent": "NAV-int-resources",
+   "basis": "split",
+   "note": "Resource use and sustainability"
+  },
+  {
+   "ref": "G000053",
+   "label": "Sustainability",
+   "parent": "NAV-int-resources",
+   "basis": "split",
+   "note": "Resource use and sustainability"
   }
  ],
  "secondary": [

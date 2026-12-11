@@ -27,6 +27,7 @@ class CoreTests(unittest.TestCase):
         for e in self.d['navigation']:
             if e['child'] not in under:count[e['parent']]=count.get(e['parent'],0)+1
         for h in self.d['headings']:count[h['parent']]=count.get(h['parent'],0)+1
+        for h in self.d['headings']:self.assertLessEqual(len(h['members'])+sum(x['parent']==h['id'] for x in self.d['headings']),10,h['label']['en'])
         self.assertLessEqual(count['G000048'],10);self.assertLessEqual(count['G000034'],10)
         self.d['headings'][0]['members']=['G000001'];self.assertRaises(ValueError,validate,self.d)
     def test_coverage(self):self.assertEqual(len(self.d['sources']),9);self.assertEqual(len(self.d['coverage']),9)
