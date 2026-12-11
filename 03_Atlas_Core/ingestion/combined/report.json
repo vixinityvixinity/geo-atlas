@@ -1,0 +1,452 @@
+{
+ "counts": {
+  "added_concepts": 196,
+  "added_relationships": 144,
+  "concepts": 268,
+  "core_concepts": 72,
+  "core_relationships": 37,
+  "corrected_concepts": 36,
+  "cross_scope_links": 10,
+  "held_concepts": 17,
+  "held_links": 17,
+  "relationships": 181
+ },
+ "cross_scope_links": [
+  "ENR-15a1a3ad04",
+  "ENR-6ba457e375",
+  "ENR-cdd1983651",
+  "HUM-02-p0009-xr04",
+  "HUM-02-p0046-xr01",
+  "HUM-02-p0046-xr02",
+  "HUM-03-p0013-xr01",
+  "HUM-03-p0034-xr01",
+  "HUM-03-p0039-xr01",
+  "HUM-03-p0040-xr01"
+ ],
+ "held": [
+  {
+   "id": "TGP-01da68b793",
+   "kind": "concept",
+   "label": "Traditional or tribal religion",
+   "reasons": [
+    "reviewer uncertain: Held with animism: its only claim runs onto the unchecked p83 text.",
+    "claim ENRC-HUM-01-p0082-x005 uncertain: Held: the passage continues onto p83 and that continuation is not scan-checked (animism definition)."
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "TGP-0da9ab6adb",
+   "kind": "concept",
+   "label": "Consumption",
+   "reasons": [
+    "reviewer uncertain: Quarantined (consumption-evidence). Consumption is a real economic-geography concept, but its only evidence is one passage on global food and consumer culture, which evidences globalization of culture, not consumption itself. Index-only until a passage defines consumption; keep the item as globalization evidence."
+   ],
+   "scopes": [
+    "backlog-economic"
+   ]
+  },
+  {
+   "id": "TGP-12406d5286",
+   "kind": "concept",
+   "label": "Recreational business district",
+   "reasons": [
+    "claim ENRC-HUM-03-p0063-x001 quotation does not match the scan"
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "TGP-2a23105a99",
+   "kind": "concept",
+   "label": "peak land value intersection",
+   "reasons": [
+    "reviewer uncertain: Two problems. (1) Type 'concept' is the fallback type; the node is a specific location (a point within the CBD core), which the entity definition ('kind of place') covers, so use entity. (2) English 'peak land value intersection' and Thai 'สี่แยกที่เข้าถึงได้สะดวกที่สุด' (most accessible intersection) are not the same thing; the scan (p.215) gives the Thai as the gloss of the English, and Fig 5.10 labels the CBD peak 'peak land value intersection'. The item has an admitted Fact Audit correction. The Thai label must be reconciled with the English (e.g. land-value wording, with the textbook phrase as an alias) before production. Marked uncertain because the exact Thai wording is unresolved.",
+    "claim ENRC-HUM-03-p0037-x004 quotation does not match the scan"
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "TGP-50415177ca",
+   "kind": "concept",
+   "label": "Sea stack",
+   "reasons": [
+    "reviewer uncertain: Quarantined. Sea stack is a real coastal landform but the Thai label โขดทะเล rests only on a matching exercise without answer key; confirm the Thai term against a reliable source, then place under coast/Geomorphology (coastal-landforms).",
+    "claim ENRC-HUM-03-p0076-x006 uncertain: Concept is real (sea stack, a coastal erosional landform); same exercise page, no answer key, Thai label not confirmable from the textbook."
+   ],
+   "scopes": [
+    "backlog-other"
+   ]
+  },
+  {
+   "id": "TGP-592b01aa95",
+   "kind": "concept",
+   "label": "Sea arch",
+   "reasons": [
+    "reviewer uncertain: Quarantined. Same as sea stack: concept fine, printed Thai term looks misprinted and the label โค้งทะเล is unconfirmed (coastal-landforms).",
+    "claim ENRC-HUM-03-p0076-x005 uncertain: Concept is real (sea arch, a coastal erosional landform) and the reader pass matched the exercise term, but the matching exercise has no answer key and prints ซุ้มหินทรายฝั่ง (likely a misprint of ชายฝั่ง). The Thai label cannot be confirmed from the textbook."
+   ],
+   "scopes": [
+    "backlog-other"
+   ]
+  },
+  {
+   "id": "TGP-710eca7e25",
+   "kind": "concept",
+   "label": "Zionism",
+   "reasons": [
+    "reviewer uncertain: Zionism is a political movement, not a bare 'concept'; the editorial case on its type is held and no scope owns the Zionism / Jewish dispersal cluster. Quarantined until the owner or ChatGPT decides the type and the owning scope."
+   ],
+   "scopes": [
+    "backlog-political"
+   ]
+  },
+  {
+   "id": "TGP-75ac9d9205",
+   "kind": "concept",
+   "label": "Secularism",
+   "reasons": [
+    "reviewer uncertain: secularism-label: admit only after relabelling to 'Irreligion'."
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "TGP-80caa3b63f",
+   "kind": "concept",
+   "label": "Language family",
+   "reasons": [
+    "reviewer uncertain: language-family-evidence: the only item is about lingua francas. Remap to a Lingua franca concept or find language-family evidence."
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "TGP-99151ede3a",
+   "kind": "concept",
+   "label": "Animism",
+   "reasons": [
+    "reviewer uncertain: Animism held: definition not scan-checked.",
+    "claim ENRC-HUM-01-p0082-x006 uncertain: Held: the animism definition continues onto p83 and is not scan-checked."
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "TGP-b2350e6af5",
+   "kind": "concept",
+   "label": "Industrial competition",
+   "reasons": [
+    "reviewer uncertain: Quarantined (industrial-competition-link). The passage is one cause in a list of LEDC urbanization causes (cheap mass-produced imports displace local handicrafts). As a standalone node the label is misleading (economics uses it for rivalry among firms). Treat like its sibling Improved communications: index-only, carried as evidence of the pilot's LEDC urbanization causes."
+   ],
+   "scopes": [
+    "backlog-economic"
+   ]
+  },
+  {
+   "id": "TGP-b33888ae55",
+   "kind": "concept",
+   "label": "Culture",
+   "reasons": [
+    "reviewer uncertain: The only claim is about colonial influence in Africa and does not evidence the general concept Culture."
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "TGP-bcf294fca2",
+   "kind": "concept",
+   "label": "international organizations",
+   "reasons": [
+    "reviewer uncertain: Entity fits and Thai is the textbook's term, but its only quote carries an unverified numeric fragment (see claim ENRC-HUM-02-p0063-x006) and the regional-groupings / international-organizations placement case is held. Quarantined.",
+    "claim ENRC-HUM-02-p0063-x006 uncertain: The quotation opens mid-sentence with a figure ('this continent imports about 2 in 3 of world imports') that the textbook's own map on the same page contradicts (Europe is 38% of world imports, $6.85 trillion). The gloss (EU membership gives bargaining power and free movement of labour) rests on the following sentence, but the printed fragment carries an unverified numeric statement, so the quote is not clean."
+   ],
+   "scopes": [
+    "backlog-political"
+   ]
+  },
+  {
+   "id": "TGP-c1f4381e84",
+   "kind": "concept",
+   "label": "Classical theory",
+   "reasons": [
+    "claim ENRC-HUM-02-p0087-x001 uncertain: Quote text matches the scan but ends on 'ในที่สุด', which on the page leads the omitted next clause, so the ending is borderline; also Smith and Millar are linked to the four-stage theory while Ferguson's link is weaker and 'economists' is loose."
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "TGP-cd2d1c3d59",
+   "kind": "concept",
+   "label": "threshold population",
+   "reasons": [
+    "reviewer uncertain: Variable and placement fit; the Thai label 'ระดับทรงตัว' is exactly the textbook's term on p.200, but I could not verify it as a standard geography term (usual renderings of threshold population differ), so it is flagged uncertain for a Thai-term check."
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "TGP-d8ca561fda",
+   "kind": "concept",
+   "label": "environment",
+   "reasons": [
+    "reviewer uncertain: Quarantined. One passage on sustainable fishing is thin evidence for a general 'environment' concept and it has no link. Recommend index-only until more passages support it (environment-evidence).",
+    "claim ENRC-HUM-02-p0049-x001 uncertain: Reader pass: population growth bears on sustainable fishing and environmental impact. Supports the gloss only for that use; one passage is thin evidence for a general 'environment' concept (environment-evidence)."
+   ],
+   "scopes": [
+    "backlog-other"
+   ]
+  },
+  {
+   "id": "TGP-e6e13d7ba2",
+   "kind": "concept",
+   "label": "walled village",
+   "reasons": [
+    "claim ENRC-HUM-02-p0002-x001 uncertain: Quote matches item 4) on the scan and the walled-village definition is sound, but I could not independently verify the specific Tigris-Euphrates steppe-attack example, so it is quarantined.",
+    "reviewer uncertain: Quarantined here as a duplicate: walled village is already quarantined in the pilot (steppe-attack example unverified).",
+    "claim ENRC-HUM-02-p0002-x001 uncertain: Same as the pilot quarantine: the walled-village definition is sound but the specific Tigris-Euphrates steppe-attack example is not independently verified."
+   ],
+   "scopes": [
+    "pilot-development-settlement",
+    "backlog-other"
+   ]
+  },
+  {
+   "id": "ENR-0b86a9d733",
+   "kind": "link",
+   "link": "pull factor contributes_to G000047",
+   "reasons": [
+    "reviewer uncertain: Quarantined. p.218 describes pull toward suburbs, intra-urban relocation; the Migration link rests on the Lima table (p.16), not scan-verified here, and Migration (G000047) is the demographic concept. Link to Suburbanization already exists (HUM-03-p0040-xr01)."
+   ],
+   "scopes": [
+    "backlog-population"
+   ]
+  },
+  {
+   "id": "ENR-149fa6265f",
+   "kind": "link",
+   "link": "walled village is_type_of clustered settlement",
+   "reasons": [
+    "an endpoint is not admitted"
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "ENR-1e90187572",
+   "kind": "link",
+   "link": "Hinduism exemplifies Polytheism",
+   "reasons": [
+    "reviewer uncertain: Hinduism is not simply polytheistic, so it is a poor exemplar."
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "ENR-2ea023ea91",
+   "kind": "link",
+   "link": "Industrial competition contributes_to Urbanization in LEDC",
+   "reasons": [
+    "an endpoint is not admitted"
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "ENR-3a6b81743f",
+   "kind": "link",
+   "link": "G000047 contributes_to population growth",
+   "reasons": [
+    "reviewer uncertain: Quarantined. The p.192 passage says rural-urban migration drives rapid URBAN population growth; migration moves people and does not raise total population, so the edge to a general 'population growth' node is imprecise. Retarget to an urban-population-growth / urbanization concept."
+   ],
+   "scopes": [
+    "backlog-population"
+   ]
+  },
+  {
+   "id": "ENR-436cff6e86",
+   "kind": "link",
+   "link": "peak land value intersection part_of Central business district",
+   "reasons": [
+    "an endpoint is not admitted"
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "ENR-476b3c0505",
+   "kind": "link",
+   "link": "semi-nomadic herding is_type_of livestock raising",
+   "reasons": [
+    "reviewer uncertain: herding-subsistence: the textbook lists seminomadic herding as a type of SUBSISTENCE livestock raising. Retarget to subsistence livestock raising (TGP-dba7291eba) before admitting."
+   ],
+   "scopes": [
+    "backlog-agriculture"
+   ]
+  },
+  {
+   "id": "ENR-55e08fa092",
+   "kind": "link",
+   "link": "Urbanization curve associated_with G000044",
+   "reasons": [
+    "change not applied: The textbook does relate the curve to economic development (p.192), but the endpoint Development (G000044) is a discipline-type node, so an association to it adds almost no information, and the claim 'explained in phases of development' is really about the country groups. Replace with an association to Development country groups (the curve is read by LLEDC/LEDC/NICs/MEDC phases, items p0014-x009 and p0015-x001), keeping the cross-branch link from Urban geography to Development. Cross-passage 0.35 relevance for the existing target; 'explanatory' overstated.",
+    "change not applied: Relevance 'explanatory' is overstated for a discipline-level endpoint (the self-review itself calls Development 'broad context'); retarget to Development country groups as in the flagged case. Cross-passage 0.35 for the current target."
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "ENR-6866fdfe20",
+   "kind": "link",
+   "link": "threshold population part_of Central place theory",
+   "reasons": [
+    "an endpoint is not admitted"
+   ],
+   "scopes": [
+    "pilot-development-settlement"
+   ]
+  },
+  {
+   "id": "ENR-89a886767f",
+   "kind": "link",
+   "link": "Sport event tourism concept is_type_of sport tourism",
+   "reasons": [
+    "reviewer uncertain: Type error: the staged node is an event-led urban development strategy, not a form of sport tourism. Relabel or split before linking."
+   ],
+   "scopes": [
+    "backlog-tourism"
+   ]
+  },
+  {
+   "id": "ENR-a73a465617",
+   "kind": "link",
+   "link": "G000052 contributes_to ecotourism",
+   "reasons": [
+    "reviewer uncertain: Only support is HUM-04-p0002-x005, which carries an admitted false figure (2 C per decade, Fact Audit HUM-04-p0002-c01) and speaks of interest in ecotourism, not a causal contribution to it."
+   ],
+   "scopes": [
+    "backlog-tourism"
+   ]
+  },
+  {
+   "id": "ENR-a943cc77fe",
+   "kind": "link",
+   "link": "Animism occurs_in Insular Pacific oceanic culture area",
+   "reasons": [
+    "reviewer uncertain: The Pacific passage calls animism worship of gods (Fact Audit HUM-02-p0028-c01) and the Animism concept is held."
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "ENR-c68877f992",
+   "kind": "link",
+   "link": "push factor contributes_to G000047",
+   "reasons": [
+    "reviewer uncertain: Quarantined. p.217 push factors are about leaving the CBD; the Migration link is not stated there. Link to central-city decline exists (HUM-03-p0039-xr01)."
+   ],
+   "scopes": [
+    "backlog-population"
+   ]
+  },
+  {
+   "id": "ENR-ea304edfeb",
+   "kind": "link",
+   "link": "primitive herding is_type_of livestock raising",
+   "reasons": [
+    "reviewer uncertain: herding-subsistence: the textbook lists nomadic herding as a type of SUBSISTENCE livestock raising. Retarget to subsistence livestock raising (TGP-dba7291eba) before admitting."
+   ],
+   "scopes": [
+    "backlog-agriculture"
+   ]
+  },
+  {
+   "id": "HUM-01-p0082-xr02",
+   "kind": "link",
+   "link": "Animism associated_with Traditional or tribal religion",
+   "reasons": [
+    "an endpoint is not admitted"
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "HUM-02-p0007-xr01",
+   "kind": "link",
+   "link": "religious cultural landscape associated_with Culture",
+   "reasons": [
+    "an endpoint is not admitted"
+   ],
+   "scopes": [
+    "backlog-culture"
+   ]
+  },
+  {
+   "id": "HUM-02-p0012-xr01",
+   "kind": "link",
+   "link": "Consumption exemplifies globalization",
+   "reasons": [
+    "reviewer uncertain: Endpoint Consumption is quarantined; keep the passage as evidence of cultural globalization."
+   ],
+   "scopes": [
+    "backlog-economic"
+   ]
+  }
+ ],
+ "label_collisions": {},
+ "legacy_agriculture_alias": [
+  {
+   "concept_id": "G000045",
+   "legacy_id": "agriculture",
+   "namespace": "viewer-v01"
+  }
+ ],
+ "stripped_evidence": [
+  {
+   "item": "HUM-02-p0044-x002",
+   "record": "G000191"
+  },
+  {
+   "item": "HUM-04-p0002-x005",
+   "record": "G000243"
+  },
+  {
+   "item": "HUM-03-p0068-x004",
+   "record": "G000247"
+  },
+  {
+   "item": "HUM-01-p0082-x005",
+   "record": "G000262"
+  },
+  {
+   "item": "HUM-02-p0008-x006",
+   "record": "G000275"
+  }
+ ],
+ "validation": {
+  "aliases": 47,
+  "assets": 6,
+  "categories": 30,
+  "claims": 26,
+  "concepts": 268,
+  "navigation_edges": 256,
+  "relationships": 181
+ }
+}

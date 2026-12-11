@@ -1,0 +1,1259 @@
+{
+ "concepts": [
+  {
+   "admitted_from": [
+    "TGP-77ccafc421"
+   ],
+   "category": null,
+   "items": [
+    "HUM-02-p0044-x004",
+    "HUM-02-p0045-x001",
+    "HUM-02-p0045-x003",
+    "HUM-02-p0045-x005",
+    "HUM-03-p0033-x001"
+   ],
+   "kind": "core",
+   "label": {
+    "en": "Von Thünen's agricultural land-use model",
+    "th": "แบบจำลองการใช้ที่ดินเพื่อการเกษตรของฟอนเทอเนิน"
+   },
+   "ref": "G000073",
+   "scopes": [],
+   "type": "model"
+  },
+  {
+   "category": "cat-human",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0009-x002",
+    "HUM-02-p0040-x003",
+    "HUM-03-p0063-x002",
+    "HUM-03-p0063-x004"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Land use",
+    "th": "การใช้ที่ดิน"
+   },
+   "parent_core_concept": "G000038",
+   "question": null,
+   "ref": "TGP-0edb7a4dba",
+   "result": "reuse_proposal",
+   "scopes": [],
+   "type": "concept",
+   "type_basis": "proposal"
+  },
+  {
+   "category": "cat-urban",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x003"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Urbanization in LEDC",
+    "th": "การทำให้เป็นเมืองใน LEDC"
+   },
+   "parent_core_concept": "G000042",
+   "question": null,
+   "ref": "TGP-12da9fee93",
+   "result": "gap_proposed",
+   "scopes": [],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0003-x002"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "agricultural land division patterns",
+    "th": "การแบ่งที่ดินเพาะปลูก"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-278522a9c3",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": "https://github.com/vixinityvixinity/geo-atlas/pull/31#issuecomment-7477559313",
+   "items": [
+    "HUM-02-p0042-x001"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "mixed farming",
+    "th": "การเลี้ยงสัตว์ในเขตเพาะปลูกแบบผสม"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-28a4574a50",
+   "result": "ontology_decided",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-culture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0004-x004"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "agricultural cultural landscape",
+    "th": "ภูมิทัศน์วัฒนธรรมพื้นที่เพาะปลูก"
+   },
+   "parent_core_concept": "G000040",
+   "question": null,
+   "ref": "TGP-34122d6786",
+   "result": "gap_proposed",
+   "scopes": [],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-economic",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0023-x005",
+    "HUM-02-p0028-x003",
+    "HUM-02-p0041-x001",
+    "HUM-02-p0050-x001",
+    "HUM-02-p0057-x003"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Economic activity",
+    "th": "กิจกรรมทางเศรษฐกิจ"
+   },
+   "parent_core_concept": "G000041",
+   "question": null,
+   "ref": "TGP-51ca3b0fe8",
+   "result": "reuse_proposal",
+   "scopes": [],
+   "type": "concept",
+   "type_basis": "proposal"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0042-x003",
+    "HUM-02-p0042-x004",
+    "HUM-02-p0042-x005",
+    "HUM-02-p0043-x001",
+    "HUM-02-p0043-x002",
+    "HUM-02-p0043-x003",
+    "HUM-02-p0043-x005",
+    "HUM-02-p0044-x001",
+    "HUM-02-p0044-x002",
+    "HUM-02-p0044-x003",
+    "HUM-02-p0044-x005"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "commercial livestock raising",
+    "th": "การเลี้ยงสัตว์เพื่อการค้า"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-54f1f14fbd",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "classification",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-economic",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0040-x001",
+    "HUM-02-p0040-x008",
+    "HUM-02-p0046-x001"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Primary economic activity",
+    "th": "กิจกรรมทางเศรษฐกิจขั้นปฐมภูมิ"
+   },
+   "parent_core_concept": "G000041",
+   "question": null,
+   "ref": "TGP-634c692b85",
+   "result": "reuse_proposal",
+   "scopes": [],
+   "type": "classification",
+   "type_basis": "proposal"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0041-x003",
+    "HUM-02-p0041-x004"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "livestock raising",
+    "th": "การเลี้ยงสัตว์"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-77facd690a",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "classification",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-population",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x004"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "population growth",
+    "th": "การเพิ่มประชากร"
+   },
+   "parent_core_concept": "G000039",
+   "question": null,
+   "ref": "TGP-83081dfa00",
+   "result": "reuse_proposal",
+   "scopes": [],
+   "type": "process",
+   "type_basis": "proposal"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0041-x006"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "semi-nomadic herding",
+    "th": "การเลี้ยงสัตว์แบบกึ่งเร่ร่อน"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-87513d24a7",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": "https://github.com/vixinityvixinity/geo-atlas/pull/31#issuecomment-7477559313",
+   "items": [
+    "HUM-02-p0041-x005"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "primitive herding",
+    "th": "การเลี้ยงสัตว์แบบเร่ร่อน"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-89b53916c4",
+   "result": "ontology_decided",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-urban",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x002"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Re-urbanization",
+    "th": "การกลับเข้าสู่เมือง"
+   },
+   "parent_core_concept": "G000042",
+   "question": null,
+   "ref": "TGP-89cb60ac84",
+   "result": "reuse_proposal",
+   "scopes": [],
+   "type": "process",
+   "type_basis": "proposal"
+  },
+  {
+   "category": "cat-economic",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x006"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Industrial competition",
+    "th": "การแข่งขันทางอุตสาหกรรม"
+   },
+   "parent_core_concept": "G000041",
+   "question": "Industrial competition: same case as Improved communications (TGP-fba9551549).",
+   "ref": "TGP-b2350e6af5",
+   "result": "ontology_review",
+   "scopes": [],
+   "type": "mechanism",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x005"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Modernization of agriculture",
+    "th": "การทำให้การเกษตรเป็นสมัยใหม่"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-b768874445",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "mechanism",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0040-x002"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "agriculture",
+    "th": "การเกษตร"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-bbe4266f6b",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0041-x007"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "subsistence livestock raising",
+    "th": "การเลี้ยงสัตว์แบบยังชีพ"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-dba7291eba",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0004-x002"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "grid field pattern",
+    "th": "ที่นาเป็นตารางกริด"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-deebcfff71",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-urban",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x001"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Counterurbanization",
+    "th": "การถ่วงความเป็นเมือง"
+   },
+   "parent_core_concept": "G000042",
+   "question": null,
+   "ref": "TGP-e440f6c30a",
+   "result": "gap_proposed",
+   "scopes": [],
+   "type": "process",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-urban",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x008",
+    "HUM-03-p0015-x001"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Urbanization curve",
+    "th": "เส้นโค้งการทำให้เป็นเมือง"
+   },
+   "parent_core_concept": "G000042",
+   "question": null,
+   "ref": "TGP-ed4b9240da",
+   "result": "gap_proposed",
+   "scopes": [],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0003-x003"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "small irregular scattered plots",
+    "th": "ที่นาแปลงเล็กกระจายไม่เป็นระเบียบ"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-f4617cac7f",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-urban",
+   "decided_by": null,
+   "items": [
+    "HUM-03-p0014-x007"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "Improved communications",
+    "th": "การติดต่อสื่อสารที่ดีขึ้น"
+   },
+   "parent_core_concept": "G000042",
+   "question": "Improved communications: in HUM-03 p0014 it is one listed cause of urbanization in LEDCs. Recommend an index-only heading under Urbanization.",
+   "ref": "TGP-fba9551549",
+   "result": "ontology_review",
+   "scopes": [],
+   "type": "mechanism",
+   "type_basis": "item-type"
+  },
+  {
+   "category": "cat-agriculture",
+   "decided_by": null,
+   "items": [
+    "HUM-02-p0003-x005"
+   ],
+   "kind": "staged",
+   "label": {
+    "en": "long lot farm",
+    "th": "ที่นาแปลงยาวและแคบ"
+   },
+   "parent_core_concept": "G000045",
+   "question": null,
+   "ref": "TGP-fd0e9dd1ef",
+   "result": "gap_proposed",
+   "scopes": [
+    "agriculture"
+   ],
+   "type": "concept",
+   "type_basis": "item-type"
+  }
+ ],
+ "items": [
+  {
+   "gloss_en": "Examples: Himalayan foothills in Nepal and scattered villages on the Tonami plain, Japan.",
+   "id": "HUM-02-p0003-x001",
+   "item_type": "illustration",
+   "kind": "figure",
+   "label": "Fig 2.21 dispersed settlement examples",
+   "locator": "merged OCR lines HUM-02-p0003 11,12,13,14",
+   "page_id": "HUM-02-p0003",
+   "pdf_page": 3,
+   "printed_page": "75",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Land division for farming results from culture and takes 3 forms.",
+   "id": "HUM-02-p0003-x002",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "agricultural land division patterns",
+   "locator": "merged OCR lines HUM-02-p0003 15,16,18,20",
+   "page_id": "HUM-02-p0003",
+   "pdf_page": 3,
+   "printed_page": "75",
+   "ref": "TGP-278522a9c3",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Cultural landscape common in Asia, Africa and South America.",
+   "id": "HUM-02-p0003-x003",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "small irregular scattered plots",
+   "locator": "merged OCR lines HUM-02-p0003 18,20",
+   "page_id": "HUM-02-p0003",
+   "pdf_page": 3,
+   "printed_page": "75",
+   "ref": "TGP-f4617cac7f",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Plan map with buildings, farmer holdings, gardens, vineyards, orchards; example fields in Kaeng Khro, Chaiyaphum.",
+   "id": "HUM-02-p0003-x004",
+   "item_type": "illustration",
+   "kind": "figure",
+   "label": "Fig 2.22 small scattered plots",
+   "locator": "merged OCR lines HUM-02-p0003 22,23,28,30,31,33,34,35,37,38,39,40",
+   "page_id": "HUM-02-p0003",
+   "pdf_page": 3,
+   "printed_page": "75",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Long plots give every plot river or road frontage for transport; found in western Europe and French colonial areas such as St Lawrence in Quebec and Mississippi in Louisiana.",
+   "id": "HUM-02-p0003-x005",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "long lot farm",
+   "locator": "merged OCR lines HUM-02-p0003 41,42,43,45,48,49",
+   "page_id": "HUM-02-p0003",
+   "pdf_page": 3,
+   "printed_page": "75",
+   "ref": "TGP-fd0e9dd1ef",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Plan and photo of long narrow plots in the lower St Lawrence valley, Quebec, Canada.",
+   "id": "HUM-02-p0004-x001",
+   "item_type": "illustration",
+   "kind": "figure",
+   "label": "Fig 2.23 long lot farms",
+   "locator": "merged OCR lines HUM-02-p0004 1,4,5,6",
+   "page_id": "HUM-02-p0004",
+   "pdf_page": 4,
+   "printed_page": "76",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Systematically surveyed land division in developed regions with commercial farming and large plots.",
+   "id": "HUM-02-p0004-x002",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "grid or rectangular field pattern",
+   "locator": "merged OCR lines HUM-02-p0004 8,9,10",
+   "page_id": "HUM-02-p0004",
+   "pdf_page": 4,
+   "printed_page": "76",
+   "ref": "TGP-deebcfff71",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Examples: central USA, California, and San Luis Rio Colorado, Mexico in 2014.",
+   "id": "HUM-02-p0004-x003",
+   "item_type": "illustration",
+   "kind": "figure",
+   "label": "Fig 2.24 rectangular fields",
+   "locator": "merged OCR lines HUM-02-p0004 14,15,16,17",
+   "page_id": "HUM-02-p0004",
+   "pdf_page": 4,
+   "printed_page": "76",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Crops differ from preparation to harvest; crop type, terrain, activities, technology, economy and culture make farmland landscapes differ.",
+   "id": "HUM-02-p0004-x004",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "agricultural area cultural landscape",
+   "locator": "merged OCR lines HUM-02-p0004 18,19,21,23",
+   "page_id": "HUM-02-p0004",
+   "pdf_page": 4,
+   "printed_page": "76",
+   "ref": "TGP-34122d6786",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "FAO 2013 is cited for about 51% of South Asian labour being in agriculture, so primary activity matters for livelihoods.",
+   "id": "HUM-02-p0040-x001",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Agricultural labour share",
+   "locator": "merged OCR lines HUM-02-p0040 5,6,7,8",
+   "page_id": "HUM-02-p0040",
+   "pdf_page": 40,
+   "printed_page": "112",
+   "ref": "TGP-634c692b85",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Defined (Sane Yansan 2554) as managing land to produce plants and animals to meet human needs.",
+   "id": "HUM-02-p0040-x002",
+   "item_type": "definition",
+   "kind": "terminology",
+   "label": "agriculture",
+   "locator": "merged OCR lines HUM-02-p0040 10,11,12,13",
+   "page_id": "HUM-02-p0040",
+   "pdf_page": 40,
+   "printed_page": "112",
+   "ref": "TGP-bbe4266f6b",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Geographers describe agricultural land patterns, explain land-use patterns, and link them to other economic activities and environmental issues.",
+   "id": "HUM-02-p0040-x003",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "Geographers' interest in agriculture",
+   "locator": "merged OCR lines HUM-02-p0040 13,14,15,16",
+   "page_id": "HUM-02-p0040",
+   "pdf_page": 40,
+   "printed_page": "112",
+   "ref": "TGP-0edb7a4dba",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Prehistoric subsistence (gathering, hunting) changed to commercial farming of economic crops through the Agricultural Revolution.",
+   "id": "HUM-02-p0040-x004",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "agricultural revolution",
+   "locator": "merged OCR lines HUM-02-p0040 17,18,19,20",
+   "page_id": "HUM-02-p0040",
+   "pdf_page": 40,
+   "printed_page": "112",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Source dates the latest revolution to after WWI (about 1928) in North America, Europe and Soviet Russia; its core is lower unit production cost.",
+   "id": "HUM-02-p0040-x005",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Latest revolution dated after WWI",
+   "locator": "merged OCR lines HUM-02-p0040 20,21,22",
+   "page_id": "HUM-02-p0040",
+   "pdf_page": 40,
+   "printed_page": "112",
+   "ref": null,
+   "review_status": "has_reviewed_correction",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Source says the prominent primary activities are cultivation, livestock raising and fishing, and most of the world's people are involved.",
+   "id": "HUM-02-p0040-x008",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "primary economic activities",
+   "locator": "merged OCR lines HUM-02-p0040 2,3,4,5,6,7,8,9",
+   "page_id": "HUM-02-p0040",
+   "pdf_page": 40,
+   "printed_page": "112",
+   "ref": "TGP-634c692b85",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Advanced technology, efficiency and profit with machines and chemicals, large capital-intensive corporations, and specialised large monoculture farms.",
+   "id": "HUM-02-p0040-x009",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "four features of agricultural revolution",
+   "locator": "merged OCR lines HUM-02-p0040 22,23,24,25,26,27,28,29",
+   "page_id": "HUM-02-p0040",
+   "pdf_page": 40,
+   "printed_page": "112",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Agriculture generates much national income, especially in Africa, South and Southeast Asia, and South America.",
+   "id": "HUM-02-p0041-x001",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Agricultural value added in GNP",
+   "locator": "merged OCR lines HUM-02-p0041 2,3,4",
+   "page_id": "HUM-02-p0041",
+   "pdf_page": 41,
+   "printed_page": "113",
+   "ref": "TGP-51ca3b0fe8",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "World map of agricultural value added as percent of national product, 2016-2017, in four classes from 0-5.5 to 22-90.",
+   "id": "HUM-02-p0041-x002",
+   "item_type": "map",
+   "kind": "figure",
+   "label": "Fig 3.4 map",
+   "locator": "merged OCR lines HUM-02-p0041 5,6,7,8,9,10,11,12,13,14,15,17,18,19,20,21,23",
+   "page_id": "HUM-02-p0041",
+   "pdf_page": 41,
+   "printed_page": "113",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Old primary activity found on every continent, giving meat, milk, eggs, wool and labour.",
+   "id": "HUM-02-p0041-x003",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "livestock raising",
+   "locator": "merged OCR lines HUM-02-p0041 25,26,29,30,31,32",
+   "page_id": "HUM-02-p0041",
+   "pdf_page": 41,
+   "printed_page": "113",
+   "ref": "TGP-77facd690a",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Divided into subsistence and commercial livestock raising.",
+   "id": "HUM-02-p0041-x004",
+   "item_type": "classification",
+   "kind": "classification",
+   "label": "Livestock types",
+   "locator": "merged OCR lines HUM-02-p0041 30,31,32,33,34,35,36,37",
+   "page_id": "HUM-02-p0041",
+   "pdf_page": 41,
+   "printed_page": "113",
+   "ref": "TGP-77facd690a",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Herding in harsh areas on natural grassland, moving herds between pastures: camels in desert, sheep in temperate zones, reindeer in tundra.",
+   "id": "HUM-02-p0041-x005",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "primitive herding",
+   "locator": "merged OCR lines HUM-02-p0041 38,39,40",
+   "page_id": "HUM-02-p0041",
+   "pdf_page": 41,
+   "printed_page": "113",
+   "ref": "TGP-89b53916c4",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Herders settle permanently but move animals seasonally; in the Alps herds go to upper slopes in summer and the foothill plains in winter.",
+   "id": "HUM-02-p0041-x006",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "semi-nomadic herding",
+   "locator": "merged OCR lines HUM-02-p0041 41,42,43,44,45",
+   "page_id": "HUM-02-p0041",
+   "pdf_page": 41,
+   "printed_page": "113",
+   "ref": "TGP-87513d24a7",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Source says it is common in developing countries, relies mainly on the physical environment, with no technology, plan or fixed area.",
+   "id": "HUM-02-p0041-x007",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "subsistence livestock raising",
+   "locator": "merged OCR lines HUM-02-p0041 33,34,35,36,37",
+   "page_id": "HUM-02-p0041",
+   "pdf_page": 41,
+   "printed_page": "113",
+   "ref": "TGP-dba7291eba",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Livestock raised with crop growing in densely settled areas, feeding animals on crops such as maize and grass grown there.",
+   "id": "HUM-02-p0042-x001",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "mixed farming",
+   "locator": "merged OCR lines HUM-02-p0042 2,3,4,6,7,8",
+   "page_id": "HUM-02-p0042",
+   "pdf_page": 42,
+   "printed_page": "114",
+   "ref": "TGP-28a4574a50",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Map of savanna, prairie and steppe areas, with examples such as the Llanos, Pampa, Great Plains and Kyrgyz Steppe.",
+   "id": "HUM-02-p0042-x002",
+   "item_type": "map",
+   "kind": "figure",
+   "label": "Fig 3.5a world grasslands",
+   "locator": "merged OCR lines HUM-02-p0042 12,13,15,16,17,18,19,20,21,22,23,24,25,26,27,29,30,31,32,33,35,37,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,55,56,57,58,59,60,62,63,65,66,68,69,70,71,72,73,75,76,78,79,80,81,82,83",
+   "page_id": "HUM-02-p0042",
+   "pdf_page": 42,
+   "printed_page": "114",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Raising animals mainly for trade in meat, milk, hides or wool, on large areas, with trained labour and selling of mature animals.",
+   "id": "HUM-02-p0042-x003",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "commercial livestock raising",
+   "locator": "merged OCR lines HUM-02-p0042 85,86,88,89,90,91,92,93",
+   "page_id": "HUM-02-p0042",
+   "pdf_page": 42,
+   "printed_page": "114",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Commercial livestock raising is often associated with the world's major grassland areas.",
+   "id": "HUM-02-p0042-x004",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Link with grasslands",
+   "locator": "merged OCR lines HUM-02-p0042 91,92,93",
+   "page_id": "HUM-02-p0042",
+   "pdf_page": 42,
+   "printed_page": "114",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Photos: prairie near Calgary, steppe in Altai Krai, and savanna in Madagascar.",
+   "id": "HUM-02-p0042-x005",
+   "item_type": "illustration",
+   "kind": "figure",
+   "label": "Fig 3.5 grassland photos",
+   "locator": "merged OCR lines HUM-02-p0042 79,80,81,82,83",
+   "page_id": "HUM-02-p0042",
+   "pdf_page": 42,
+   "printed_page": "114",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Temperate type is on prairie and steppe with cattle, dairy cows and sheep; tropical type is on savanna with lower output and quality.",
+   "id": "HUM-02-p0043-x001",
+   "item_type": "classification",
+   "kind": "classification",
+   "label": "Temperate and tropical commercial herding",
+   "locator": "merged OCR lines HUM-02-p0043 2,3,4,5,6",
+   "page_id": "HUM-02-p0043",
+   "pdf_page": 43,
+   "printed_page": "115",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Source says pork rose from 220 to 290 Mt (32%) and poultry from 140 to 180 Mt (29%).",
+   "id": "HUM-02-p0043-x002",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Meat production trend 2000-2010",
+   "locator": "merged OCR lines HUM-02-p0043 7,8,9,10,11",
+   "page_id": "HUM-02-p0043",
+   "pdf_page": 43,
+   "printed_page": "115",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "has_reviewed_correction",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Asia is called the major pork raiser and exporter, over half of world output; the Americas lead poultry and beef and buffalo, nearly half of world output.",
+   "id": "HUM-02-p0043-x003",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Regional meat production 2010",
+   "locator": "merged OCR lines HUM-02-p0043 11,12,13,14",
+   "page_id": "HUM-02-p0043",
+   "pdf_page": 43,
+   "printed_page": "115",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "has_reviewed_correction",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "(a) Stacked area chart of beef, poultry, sheep and goat, and pig meat 2000-2010 in million tonnes; (b) bars by continent for 2010.",
+   "id": "HUM-02-p0043-x004",
+   "item_type": "illustration",
+   "kind": "figure",
+   "label": "Fig 3.6 meat production",
+   "locator": "merged OCR lines HUM-02-p0043 15,16,17,18,19,20,21,22,23,25,26,27,28,29,30,31,32,33,34",
+   "page_id": "HUM-02-p0043",
+   "pdf_page": 43,
+   "printed_page": "115",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Moisture, natural vegetation, temperature, relief and altitude matter; US beef areas relate to the Corn Belt growing feed crops.",
+   "id": "HUM-02-p0043-x005",
+   "item_type": "causal",
+   "kind": "example",
+   "label": "Physical factors",
+   "locator": "merged OCR lines HUM-02-p0043 35,36,37,38,39,40",
+   "page_id": "HUM-02-p0043",
+   "pdf_page": 43,
+   "printed_page": "115",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Population density, settlement pattern, markets, labour, capital, transport, international trade and cultural development affect commercial livestock raising.",
+   "id": "HUM-02-p0043-x006",
+   "item_type": "causal",
+   "kind": "example",
+   "label": "Social and cultural factors",
+   "locator": "merged OCR lines HUM-02-p0043 40,41,42",
+   "page_id": "HUM-02-p0043",
+   "pdf_page": 43,
+   "printed_page": "115",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Commercial livestock growth is said to come mainly from advancing knowledge and technology, with investment in higher output and quality.",
+   "id": "HUM-02-p0044-x001",
+   "item_type": "causal",
+   "kind": "example",
+   "label": "Technology as a cause",
+   "locator": "merged OCR lines HUM-02-p0044 2,3,4,5",
+   "page_id": "HUM-02-p0044",
+   "pdf_page": 44,
+   "printed_page": "116",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Europe and the Americas, mostly developed, invest most in machinery and equipment; Africa and Oceania, called underdeveloped or developing, invest little.",
+   "id": "HUM-02-p0044-x002",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Regional livestock investment",
+   "locator": "merged OCR lines HUM-02-p0044 5,6,7,8,9,10,12,13,14,15,16,17,18,19,20,21,22,23,24",
+   "page_id": "HUM-02-p0044",
+   "pdf_page": 44,
+   "printed_page": "116",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "has_reviewed_correction",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Physical, social and cultural factors, technology and transport push livestock raising toward more intensive commercial production worldwide.",
+   "id": "HUM-02-p0044-x003",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "Intensification",
+   "locator": "merged OCR lines HUM-02-p0044 35,36,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,53,54,55",
+   "page_id": "HUM-02-p0044",
+   "pdf_page": 44,
+   "printed_page": "116",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Von Thunen (1783-1850), German landowner and economist, presented in 1826 an ideal agricultural land-use model.",
+   "id": "HUM-02-p0044-x004",
+   "item_type": "model",
+   "kind": "concept",
+   "label": "von Thunen model origin",
+   "locator": "merged OCR lines HUM-02-p0044 57,58,59,61,63,64,67,68,69,70",
+   "page_id": "HUM-02-p0044",
+   "pdf_page": 44,
+   "printed_page": "116",
+   "ref": "G000073",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Stacked bars of livestock investment components by continent, 2550 BE (2007), in percent, from land development to structures for livestock.",
+   "id": "HUM-02-p0044-x005",
+   "item_type": "illustration",
+   "kind": "figure",
+   "label": "Fig 3.7 livestock investment",
+   "locator": "merged OCR lines HUM-02-p0044 16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,35,36,37,38,39,40,41,42,43,44,46,47,48,49,50,51,52,53",
+   "page_id": "HUM-02-p0044",
+   "pdf_page": 44,
+   "printed_page": "116",
+   "ref": "TGP-54f1f14fbd",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V02"
+  },
+  {
+   "gloss_en": "Population leaves the city for suburbs or countryside, making urban-rural boundaries hard to draw; also called disurbanization",
+   "id": "HUM-03-p0014-x001",
+   "item_type": "process",
+   "kind": "concept",
+   "label": "Counterurbanization",
+   "locator": "merged OCR lines HUM-03-p0014 3,4,5,6,7",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-e440f6c30a",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "Government urban renewal policies cause people to move back into the city",
+   "id": "HUM-03-p0014-x002",
+   "item_type": "process",
+   "kind": "concept",
+   "label": "Re-urbanization",
+   "locator": "merged OCR lines HUM-03-p0014 9,10",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-89cb60ac84",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "LEDC urban population grows by sudden leaps, unlike gradual MEDC development, from several main factors",
+   "id": "HUM-03-p0014-x003",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "Urbanization in LEDC",
+   "locator": "merged OCR lines HUM-03-p0014 11,12,13",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-12da9fee93",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "Mainly from rapidly falling death rates in cities due to medicine and health, plus rural-urban migration",
+   "id": "HUM-03-p0014-x004",
+   "item_type": "mechanism",
+   "kind": "concept",
+   "label": "Rapid population growth",
+   "locator": "merged OCR lines HUM-03-p0014 14,15,16,17",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-83081dfa00",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "Investment and technology replace labour with machines, so some farm workers migrate to cities",
+   "id": "HUM-03-p0014-x005",
+   "item_type": "mechanism",
+   "kind": "concept",
+   "label": "Modernization of agriculture",
+   "locator": "merged OCR lines HUM-03-p0014 18,19,20,21",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-b768874445",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "Cheap mass-produced MEDC imports undercut local handicrafts, forcing people to seek opportunity in cities",
+   "id": "HUM-03-p0014-x006",
+   "item_type": "mechanism",
+   "kind": "concept",
+   "label": "Industrial competition",
+   "locator": "merged OCR lines HUM-03-p0014 23,26,27,28,29",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-b2350e6af5",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "Media, especially television, inform LEDC people about urban life and attract rural people to cities",
+   "id": "HUM-03-p0014-x007",
+   "item_type": "mechanism",
+   "kind": "concept",
+   "label": "Improved communications",
+   "locator": "merged OCR lines HUM-03-p0014 30,31,32,33",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-fba9551549",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "S-shaped curve relating level of urbanization (y) to economic development level (x)",
+   "id": "HUM-03-p0014-x008",
+   "item_type": "concept",
+   "kind": "concept",
+   "label": "Urbanization curve",
+   "locator": "merged OCR lines HUM-03-p0014 34,35,36,37",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": "TGP-ed4b9240da",
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  },
+  {
+   "gloss_en": "LLEDC/LEDC at levels 1-2 mostly rural farming; NICs levels 3-4; MEDC levels 4-5 nearly all urban; rural percent inversely related to urban",
+   "id": "HUM-03-p0014-x009",
+   "item_type": "fact",
+   "kind": "example",
+   "label": "Development levels and urbanization",
+   "locator": "merged OCR lines HUM-03-p0014 37,38,39,40,41,42,43,44,45",
+   "page_id": "HUM-03-p0014",
+   "pdf_page": 14,
+   "printed_page": "192",
+   "ref": null,
+   "review_status": "pending_editorial",
+   "source_id": "HUM-V03"
+  }
+ ],
+ "not_staged": [
+  {
+   "disposition": "Split by sense. All three passages are unqualified, so they are index-only; no new ID was allocated.",
+   "label": {
+    "en": "agricultural revolution",
+    "th": "การปฏิวัติการเกษตร"
+   },
+   "ref": "TGP-16c0603da9",
+   "result": "ontology_decided"
+  }
+ ],
+ "provenance": {
+  "admitted_to_core": {
+   "TGP-77ccafc421": "G000073"
+  },
+  "editorial_input_sha256": {
+   "approved-inventory.json": "737943a3b59873d7399408e3c16fe9b7c055973696e7ac609e782cb867b04538",
+   "approved-relationships.json": "b5ac4a0e83df30d175de069c011ede1f4f333ff8e402ba47fc5fab069e888205",
+   "classification-decisions.json": "48680732a8dec0cf4ddaa97b0236e16825c4c0920e9c0028d237e55868b62147",
+   "ontology-review.json": "b40b26e51c38ab139b07d0d1e69cca9e601e7a4bc4e883195c4557660c305d40"
+  },
+  "note": "Editorial files are workspace-only. Items carry the reader's English gloss, never source text.",
+  "proposals_sha256": "a60389116ac962c3748823b4fa81d0a0fb6411f9e62950271c1aab56d130e616"
+ },
+ "relationships": [
+  {
+   "basis": "source",
+   "evidence_item_ids": [
+    "HUM-02-p0003-x003"
+   ],
+   "from": "TGP-f4617cac7f",
+   "id": "HUM-02-p0003-xr01",
+   "to": "TGP-278522a9c3",
+   "type": "is_type_of"
+  },
+  {
+   "basis": "source",
+   "evidence_item_ids": [
+    "HUM-02-p0003-x005"
+   ],
+   "from": "TGP-fd0e9dd1ef",
+   "id": "HUM-02-p0003-xr02",
+   "to": "TGP-278522a9c3",
+   "type": "is_type_of"
+  },
+  {
+   "basis": "source",
+   "evidence_item_ids": [
+    "HUM-02-p0004-x002"
+   ],
+   "from": "TGP-deebcfff71",
+   "id": "HUM-02-p0004-xr01",
+   "to": "TGP-278522a9c3",
+   "type": "is_type_of"
+  },
+  {
+   "basis": "source",
+   "evidence_item_ids": [
+    "HUM-02-p0041-x004"
+   ],
+   "from": "TGP-54f1f14fbd",
+   "id": "HUM-02-p0045-xr01",
+   "to": "TGP-dba7291eba",
+   "type": "contrasts_with"
+  }
+ ],
+ "schema": 3,
+ "scopes": {
+  "agriculture": {
+   "categories": [
+    "cat-agriculture"
+   ],
+   "keyword_categories": [],
+   "keywords": [],
+   "label": "Agricultural geography"
+  }
+ },
+ "stage": "post-editorial-ontology-enrichment"
+}

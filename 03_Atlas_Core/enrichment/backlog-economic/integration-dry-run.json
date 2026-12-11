@@ -1,0 +1,998 @@
+{
+ "if_blocked_clear": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000041",
+     "G000042",
+     "G000044",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-4fc9217757",
+    "id": "ENR-2eee0055df",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-a444049485",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-db7b8a336e",
+    "id": "ENR-3e20f7da1b",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-4fc9217757",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-634c692b85",
+    "id": "ENR-d247c7e249",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-51ca3b0fe8",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-0da9ab6adb",
+    "id": "HUM-02-p0012-xr01",
+    "status": "approved_editorial",
+    "strength": 0.5,
+    "to": "TGP-a444049485",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-c15fe3fbda",
+    "id": "HUM-02-p0046-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-634c692b85",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-91bebd3d10",
+    "id": "HUM-02-p0046-xr02",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-c15fe3fbda",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-af1cbc18b9",
+    "id": "HUM-02-p0053-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-398e4b1569",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-f868f0a135",
+    "id": "HUM-02-p0055-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-51ca3b0fe8",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-87249569cd",
+    "id": "HUM-02-p0056-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "G000042",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-af77cce3ad",
+    "id": "HUM-02-p0064-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-a444049485",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-980d9b7ce1",
+    "id": "HUM-02-p0094-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "G000044",
+    "type": "measures"
+   },
+   {
+    "from": "TGP-398e4b1569",
+    "id": "HUM-03-p0013-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-7cd7b54e30",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-398e4b1569",
+    "id": "HUM-03-p0034-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-caf251119d",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": true,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 3,
+   "new_categories": [],
+   "permanent_concept_ids": 18,
+   "relationship_strengths": 13,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-0da9ab6adb",
+    "kind": "staged",
+    "label": {
+     "en": "Consumption",
+     "th": "การบริโภค"
+    },
+    "nav_parent": "G000041",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-398e4b1569",
+    "kind": "staged",
+    "label": {
+     "en": "Industrial Revolution",
+     "th": "การปฏิวัติอุตสาหกรรม"
+    },
+    "nav_parent": "G000041",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-3c05684752",
+    "kind": "staged",
+    "label": {
+     "en": "modern retail formats",
+     "th": "ประเภทค้าปลีกสมัยใหม่"
+    },
+    "nav_parent": "TGP-87249569cd",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-4fc9217757",
+    "kind": "staged",
+    "label": {
+     "en": "deregulation",
+     "th": "การผ่อนปรนกฎระเบียบ"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-51ca3b0fe8",
+    "kind": "staged",
+    "label": {
+     "en": "Economic activity",
+     "th": "กิจกรรมทางเศรษฐกิจ"
+    },
+    "nav_parent": "G000041",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-6128376a71",
+    "kind": "staged",
+    "label": {
+     "en": "Weber industrial location theory",
+     "th": "ทฤษฎีที่ตั้งอุตสาหกรรมของเวเบอร์"
+    },
+    "nav_parent": "G000041",
+    "type": "theory"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-634c692b85",
+    "kind": "staged",
+    "label": {
+     "en": "Primary economic activity",
+     "th": "กิจกรรมทางเศรษฐกิจขั้นปฐมภูมิ"
+    },
+    "nav_parent": "TGP-51ca3b0fe8",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-7a3fd67327",
+    "kind": "staged",
+    "label": {
+     "en": "electronic commerce",
+     "th": "การพาณิชย์อิเล็กทรอนิกส์"
+    },
+    "nav_parent": "TGP-87249569cd",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-7cd7b54e30",
+    "kind": "context",
+    "label": {
+     "en": "Urbanization",
+     "th": "การกลายเป็นเมือง"
+    },
+    "nav_parent": null,
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-87249569cd",
+    "kind": "staged",
+    "label": {
+     "en": "Retail geography",
+     "th": "ภูมิศาสตร์การค้าปลีก"
+    },
+    "nav_parent": "G000041",
+    "type": "discipline"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-ocean",
+    "cluster": "cluster-physical",
+    "id": "TGP-91bebd3d10",
+    "kind": "context",
+    "label": {
+     "en": "continental shelf",
+     "th": "ไหล่ทวีป"
+    },
+    "nav_parent": null,
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-943165f5cb",
+    "kind": "staged",
+    "label": {
+     "en": "supply chain",
+     "th": "โซ่อุปทาน"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "system"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-980d9b7ce1",
+    "kind": "staged",
+    "label": {
+     "en": "Gross domestic product",
+     "th": "ผลิตภัณฑ์มวลรวมในประเทศ"
+    },
+    "nav_parent": "G000041",
+    "type": "index"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-a444049485",
+    "kind": "staged",
+    "label": {
+     "en": "globalization",
+     "th": "โลกาภิวัตน์"
+    },
+    "nav_parent": "G000041",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-af1cbc18b9",
+    "kind": "staged",
+    "label": {
+     "en": "Global industrial shift",
+     "th": "การเปลี่ยนแปลงอุตสาหกรรมโลก"
+    },
+    "nav_parent": "G000041",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-af77cce3ad",
+    "kind": "staged",
+    "label": {
+     "en": "transnational corporation",
+     "th": "บรรษัทข้ามชาติ"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-b2350e6af5",
+    "kind": "staged",
+    "label": {
+     "en": "Industrial competition",
+     "th": "การแข่งขันทางอุตสาหกรรม"
+    },
+    "nav_parent": "G000041",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-c15fe3fbda",
+    "kind": "staged",
+    "label": {
+     "en": "Fishing",
+     "th": "การประมง"
+    },
+    "nav_parent": "TGP-634c692b85",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-caf251119d",
+    "kind": "context",
+    "label": {
+     "en": "residential segregation",
+     "th": "การแยกเขตอยู่อาศัย"
+    },
+    "nav_parent": null,
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-db7b8a336e",
+    "kind": "staged",
+    "label": {
+     "en": "ASEAN Economic Community",
+     "th": "ประชาคมเศรษฐกิจอาเซียน"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-f868f0a135",
+    "kind": "staged",
+    "label": {
+     "en": "Tertiary economic activities",
+     "th": "กิจกรรมทางเศรษฐกิจขั้นตติยภูมิ"
+    },
+    "nav_parent": "TGP-51ca3b0fe8",
+    "type": "concept"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 1,
+   "cross_cluster_edges": 3,
+   "edges": 13,
+   "edges_by_type": {
+    "associated_with": 2,
+    "contributes_to": 5,
+    "exemplifies": 2,
+    "is_type_of": 3,
+    "measures": 1
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 3,
+   "navigation_only": [
+    "TGP-3c05684752",
+    "TGP-6128376a71",
+    "TGP-7a3fd67327",
+    "TGP-943165f5cb",
+    "TGP-b2350e6af5"
+   ],
+   "new_nodes": 21,
+   "new_nodes_by_branch": {
+    "cluster-human": 20,
+    "cluster-physical": 1
+   },
+   "new_nodes_by_kind": {
+    "context": 3,
+    "staged": 18
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 93,
+   "staged_nodes_with_navigation_only": 5,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ },
+ "live": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000041",
+     "G000042",
+     "G000044",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-4fc9217757",
+    "id": "ENR-2eee0055df",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-a444049485",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-db7b8a336e",
+    "id": "ENR-3e20f7da1b",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-4fc9217757",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-634c692b85",
+    "id": "ENR-d247c7e249",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-51ca3b0fe8",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-0da9ab6adb",
+    "id": "HUM-02-p0012-xr01",
+    "status": "approved_editorial",
+    "strength": 0.5,
+    "to": "TGP-a444049485",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-c15fe3fbda",
+    "id": "HUM-02-p0046-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-634c692b85",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-91bebd3d10",
+    "id": "HUM-02-p0046-xr02",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-c15fe3fbda",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-af1cbc18b9",
+    "id": "HUM-02-p0053-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-398e4b1569",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-f868f0a135",
+    "id": "HUM-02-p0055-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-51ca3b0fe8",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-87249569cd",
+    "id": "HUM-02-p0056-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "G000042",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-af77cce3ad",
+    "id": "HUM-02-p0064-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-a444049485",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-980d9b7ce1",
+    "id": "HUM-02-p0094-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "G000044",
+    "type": "measures"
+   },
+   {
+    "from": "TGP-398e4b1569",
+    "id": "HUM-03-p0013-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-7cd7b54e30",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-398e4b1569",
+    "id": "HUM-03-p0034-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-caf251119d",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": false,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 3,
+   "new_categories": [],
+   "permanent_concept_ids": 18,
+   "relationship_strengths": 13,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-0da9ab6adb",
+    "kind": "staged",
+    "label": {
+     "en": "Consumption",
+     "th": "การบริโภค"
+    },
+    "nav_parent": "G000041",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-398e4b1569",
+    "kind": "staged",
+    "label": {
+     "en": "Industrial Revolution",
+     "th": "การปฏิวัติอุตสาหกรรม"
+    },
+    "nav_parent": "G000041",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-3c05684752",
+    "kind": "staged",
+    "label": {
+     "en": "modern retail formats",
+     "th": "ประเภทค้าปลีกสมัยใหม่"
+    },
+    "nav_parent": "TGP-87249569cd",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-4fc9217757",
+    "kind": "staged",
+    "label": {
+     "en": "deregulation",
+     "th": "การผ่อนปรนกฎระเบียบ"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-51ca3b0fe8",
+    "kind": "staged",
+    "label": {
+     "en": "Economic activity",
+     "th": "กิจกรรมทางเศรษฐกิจ"
+    },
+    "nav_parent": "G000041",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-6128376a71",
+    "kind": "staged",
+    "label": {
+     "en": "Weber industrial location theory",
+     "th": "ทฤษฎีที่ตั้งอุตสาหกรรมของเวเบอร์"
+    },
+    "nav_parent": "G000041",
+    "type": "theory"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-634c692b85",
+    "kind": "staged",
+    "label": {
+     "en": "Primary economic activity",
+     "th": "กิจกรรมทางเศรษฐกิจขั้นปฐมภูมิ"
+    },
+    "nav_parent": "TGP-51ca3b0fe8",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-7a3fd67327",
+    "kind": "staged",
+    "label": {
+     "en": "electronic commerce",
+     "th": "การพาณิชย์อิเล็กทรอนิกส์"
+    },
+    "nav_parent": "TGP-87249569cd",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-7cd7b54e30",
+    "kind": "context",
+    "label": {
+     "en": "Urbanization",
+     "th": "การกลายเป็นเมือง"
+    },
+    "nav_parent": null,
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-87249569cd",
+    "kind": "staged",
+    "label": {
+     "en": "Retail geography",
+     "th": "ภูมิศาสตร์การค้าปลีก"
+    },
+    "nav_parent": "G000041",
+    "type": "discipline"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-ocean",
+    "cluster": "cluster-physical",
+    "id": "TGP-91bebd3d10",
+    "kind": "context",
+    "label": {
+     "en": "continental shelf",
+     "th": "ไหล่ทวีป"
+    },
+    "nav_parent": null,
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-943165f5cb",
+    "kind": "staged",
+    "label": {
+     "en": "supply chain",
+     "th": "โซ่อุปทาน"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "system"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-980d9b7ce1",
+    "kind": "staged",
+    "label": {
+     "en": "Gross domestic product",
+     "th": "ผลิตภัณฑ์มวลรวมในประเทศ"
+    },
+    "nav_parent": "G000041",
+    "type": "index"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-a444049485",
+    "kind": "staged",
+    "label": {
+     "en": "globalization",
+     "th": "โลกาภิวัตน์"
+    },
+    "nav_parent": "G000041",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-af1cbc18b9",
+    "kind": "staged",
+    "label": {
+     "en": "Global industrial shift",
+     "th": "การเปลี่ยนแปลงอุตสาหกรรมโลก"
+    },
+    "nav_parent": "G000041",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-af77cce3ad",
+    "kind": "staged",
+    "label": {
+     "en": "transnational corporation",
+     "th": "บรรษัทข้ามชาติ"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-b2350e6af5",
+    "kind": "staged",
+    "label": {
+     "en": "Industrial competition",
+     "th": "การแข่งขันทางอุตสาหกรรม"
+    },
+    "nav_parent": "G000041",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-c15fe3fbda",
+    "kind": "staged",
+    "label": {
+     "en": "Fishing",
+     "th": "การประมง"
+    },
+    "nav_parent": "TGP-634c692b85",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-caf251119d",
+    "kind": "context",
+    "label": {
+     "en": "residential segregation",
+     "th": "การแยกเขตอยู่อาศัย"
+    },
+    "nav_parent": null,
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-db7b8a336e",
+    "kind": "staged",
+    "label": {
+     "en": "ASEAN Economic Community",
+     "th": "ประชาคมเศรษฐกิจอาเซียน"
+    },
+    "nav_parent": "TGP-a444049485",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-f868f0a135",
+    "kind": "staged",
+    "label": {
+     "en": "Tertiary economic activities",
+     "th": "กิจกรรมทางเศรษฐกิจขั้นตติยภูมิ"
+    },
+    "nav_parent": "TGP-51ca3b0fe8",
+    "type": "concept"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 1,
+   "cross_cluster_edges": 3,
+   "edges": 13,
+   "edges_by_type": {
+    "associated_with": 2,
+    "contributes_to": 5,
+    "exemplifies": 2,
+    "is_type_of": 3,
+    "measures": 1
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 3,
+   "navigation_only": [
+    "TGP-3c05684752",
+    "TGP-6128376a71",
+    "TGP-7a3fd67327",
+    "TGP-943165f5cb",
+    "TGP-b2350e6af5"
+   ],
+   "new_nodes": 21,
+   "new_nodes_by_branch": {
+    "cluster-human": 20,
+    "cluster-physical": 1
+   },
+   "new_nodes_by_kind": {
+    "context": 3,
+    "staged": 18
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 93,
+   "staged_nodes_with_navigation_only": 5,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ }
+}

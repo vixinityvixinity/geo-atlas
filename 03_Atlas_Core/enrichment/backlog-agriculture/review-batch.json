@@ -1,0 +1,90 @@
+{
+ "cases": [
+  {
+   "id": "CASE-65e27011c1",
+   "kind": "open_question",
+   "question": "Mixed farming is placed under livestock raising in navigation only. Is it a type of livestock raising, a farming system within agriculture, or a third kind beside subsistence and commercial raising?",
+   "ref": "TGP-28a4574a50",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-6d7dd14f06",
+   "kind": "open_question",
+   "question": "Every accepted_provisional decision in this run is Claude's self-review. It needs independent or owner confirmation before ingestion.",
+   "ref": "",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-8a7d897920",
+   "kind": "open_question",
+   "question": "Are primitive herding and semi-nomadic herding the textbook's forms of subsistence livestock raising? The passage lists them next to it and primitive herding fits its gloss, but semi-nomadic herders settle permanently, which does not fit 'no fixed area'. Confirm against the page before narrowing either link from livestock raising to subsistence livestock raising.",
+   "ref": "TGP-89b53916c4,TGP-87513d24a7,TGP-dba7291eba",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-ce55752915",
+   "kind": "open_question",
+   "question": "'Primitive herding' is a dated term (the Thai label means nomadic herding, and a sibling economic passage says nomadic herding). Keep the textbook's label, or relabel to Nomadic herding with the textbook term as an alias?",
+   "ref": "TGP-89b53916c4",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-d93e287c6b",
+   "kind": "open_question",
+   "question": "The vocabulary has no node type for an agricultural activity or practice. They are typed concept, which the definitions reserve for ideas that fit no narrower type. Add an activity or practice type, or keep concept?",
+   "ref": "TGP-bbe4266f6b,TGP-77facd690a,TGP-54f1f14fbd,TGP-dba7291eba,TGP-28a4574a50,TGP-89b53916c4,TGP-87513d24a7",
+   "status": "pending"
+  },
+  {
+   "id": "CASE-50d097f575",
+   "kind": "placement",
+   "question": "Place Modernization of agriculture under agriculture in navigation (primary; not a semantic link)?",
+   "ref": "TGP-b768874445",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-8f36c1bea0",
+   "kind": "placement",
+   "question": "Place mixed farming under livestock raising in navigation (primary; not a semantic link)?",
+   "ref": "TGP-28a4574a50",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-124164adbf",
+   "kind": "relationship",
+   "question": "semi-nomadic herding is_type_of livestock raising (inferred). Accept?",
+   "ref": "ENR-476b3c0505",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-5e4d825991",
+   "kind": "relationship",
+   "question": "subsistence livestock raising is_type_of livestock raising (textbook). Accept?",
+   "ref": "ENR-f6b2987de8",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-b4edc6aeaf",
+   "kind": "relationship",
+   "question": "commercial livestock raising is_type_of livestock raising (textbook). Accept?",
+   "ref": "ENR-38fe965370",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-bf043d809c",
+   "kind": "relationship",
+   "question": "livestock raising is_type_of agriculture (inferred). Accept?",
+   "ref": "ENR-69040e2641",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "CASE-c9ca1ddc6a",
+   "kind": "relationship",
+   "question": "primitive herding is_type_of livestock raising (inferred). Accept?",
+   "ref": "ENR-ea304edfeb",
+   "status": "accepted_provisional"
+  }
+ ],
+ "schema": 3,
+ "stage": "post-editorial-ontology-enrichment"
+}

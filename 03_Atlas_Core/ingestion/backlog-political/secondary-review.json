@@ -1,0 +1,138 @@
+{
+ "applied": {},
+ "claims": [
+  {
+   "claim_id": "ENRC-HUM-01-p0085-x002",
+   "claim_sha256": "d90cfe4e5cf6e8f48050bd4537a6ea1a0c06cf3601a502b0e9ec5ba26e7b461a",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Transcript from the 110 dpi scan of p.67 matches the claim; Zionism as the movement to re-establish a Jewish homeland in Palestine and the 1948 founding of Israel are standard. The node's type is a separate, held question.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0063-x006",
+   "claim_sha256": "ca0339eed69b1bf4ccd4b5cca47d226ccd10680cccbba9d5253666a8f2eb8438",
+   "finding": null,
+   "quote_matches_scan": false,
+   "rationale": "The quotation opens mid-sentence with a figure ('this continent imports about 2 in 3 of world imports') that the textbook's own map on the same page contradicts (Europe is 38% of world imports, $6.85 trillion). The gloss (EU membership gives bargaining power and free movement of labour) rests on the following sentence, but the printed fragment carries an unverified numeric statement, so the quote is not clean.",
+   "scientific_sources": [],
+   "uncertain": true,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x001",
+   "claim_sha256": "a2fc856d9cdba0480579dba4335b8f398ed97ee40d89a2e447b780104e91e007",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Transcript matches; imperialism as European great-power expansion for raw materials and markets is the textbook definition (p.161) and is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x002",
+   "claim_sha256": "7778284b11815ef87f1e24eca88328ccd91f167c706d6d9c70f336855a70bb3a",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Partial flag reviewed: the transcript is the clause the gloss rests on (colonization in two periods) and it is complete; the claim is sound.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x003",
+   "claim_sha256": "6b18366aa64ec24bfd25670d192d649bad4f117e2f7ca5ac4d4a0c78dda45731",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Partial flag reviewed: the transcript is the full printed passage; early imperialism from the 15th-century voyages, Spain (silver and gold) and Portugal (India and spice trade) is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x006",
+   "claim_sha256": "d4bec37ff245d606ff040105daea0363abfa6ab0c77c2ddabac55ff4e70ae6a2",
+   "finding": "'New Imperialism' is conventionally dated from about 1870s (Britannica: c.1873) to 1914, the era of the Scramble for Africa and involving also Germany, Belgium, Italy, the US and Japan. The early 19th century is not the usual start, and the early/new split overlaps (early imperialism is said to run to the 19th century).",
+   "quote_matches_scan": true,
+   "rationale": "The first sentence (the dating of new imperialism) matches the Fact Audit scan check of the same text (HUM-02-p0089-c01, scan_status visually_verified); the following Industrial Revolution sentences were not re-read from a scan this run, but the gloss rests on the first sentence. Corrected per the admitted Fact Audit verdict.",
+   "scientific_sources": [
+    {
+     "locator": "Entry: period c.1873-1914",
+     "title": "New Imperialism (Britannica)",
+     "url": "https://www.britannica.com/topic/New-Imperialism"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  }
+ ],
+ "edges": [
+  {
+   "decision": "confirm",
+   "id": "ENR-413d4e9c6a",
+   "rationale": "The textbook splits colonization into early and new imperialism (p.161): new imperialism is one of its two periods, so part_of is definitional.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-02-p0089-xr02",
+   "rationale": "Same statement: early imperialism is the first of the two periods.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  }
+ ],
+ "flagged_cases": [],
+ "nodes": [
+  {
+   "decision": "confirm",
+   "rationale": "Process (a historical period of expansion) fits; Thai matches the p.161 heading; part_of Imperialism is a period-of relation the textbook states.",
+   "ref": "TGP-36f8f21e88",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Zionism is a political movement, not a bare 'concept'; the editorial case on its type is held and no scope owns the Zionism / Jewish dispersal cluster. Quarantined until the owner or ChatGPT decides the type and the owning scope.",
+   "ref": "TGP-710eca7e25",
+   "uncertain": true
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Type concept fits: the textbook defines it as a แนวคิด (idea) of the great powers. Thai matches p.161.",
+   "ref": "TGP-80c7f9f4e4",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Process fits; Thai matches p.161. Dated by the textbook from the early 19th century; the corrected claim carries the conventional c.1873-1914 dating.",
+   "ref": "TGP-a2833653fe",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits and Thai is the textbook's term, but its only quote carries an unverified numeric fragment (see claim ENRC-HUM-02-p0063-x006) and the regional-groupings / international-organizations placement case is held. Quarantined.",
+   "ref": "TGP-bcf294fca2",
+   "uncertain": true
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Process fits; Thai matches p.161; navigation placement under Imperialism is accepted editorially. The predicate between colonization and imperialism stays open and is not asserted.",
+   "ref": "TGP-c65712d516",
+   "uncertain": false
+  }
+ ],
+ "policy": "A record is admitted in mode `secondary` only when every decision covering it is `confirm` (or an applied `change`) and none is marked uncertain, every claim of a new concept matches the scan and has verdict approved or corrected, and its endpoints are admitted. Everything else is quarantined with the reason recorded; nothing is weakened to pass validation.",
+ "reviewer": {
+  "independent": false,
+  "kind": "claude_secondary_review",
+  "name": "Claude Sonnet fresh-session secondary reviewer (political scope), 2026-12-10",
+  "note": "A fresh Claude session working from the claims manifest, reader-pass transcripts, editorial decisions and the Fact Audit record. Claude secondary review requested by the owner, not independent ChatGPT confirmation."
+ },
+ "run": "backlog-political",
+ "schema": 1,
+ "stage": "claude-secondary-review"
+}

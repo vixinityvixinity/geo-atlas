@@ -1,0 +1,100 @@
+{
+ "errors": [],
+ "inputs_sha256": {
+  "candidates": "121540f48c80db4fca67cf19da8dbdfb4baeca7d1c6bf4ae04ba64f00c2e5558",
+  "decisions": "e63ed182eb6beb376fd2181fd2857400a51e497b4a7432c81fb796eca9578c38",
+  "scope_input": "d471e3183e9890c95ad8a6cc25b5326864b02208f810ae3d7903c989c22cc0bb"
+ },
+ "metrics": {
+  "classification_depth": {
+   "after_including_blocked": {
+    "attached_directly_to_discipline": 5,
+    "histogram": {
+     "2": 5,
+     "3": 1
+    },
+    "max": 3,
+    "mean": 2.17
+   },
+   "after_pending": {
+    "attached_directly_to_discipline": 5,
+    "histogram": {
+     "2": 5,
+     "3": 1
+    },
+    "max": 3,
+    "mean": 2.17
+   },
+   "before": {
+    "attached_directly_to_discipline": 6,
+    "histogram": {
+     "2": 6
+    },
+    "max": 2,
+    "mean": 2.0
+   },
+   "note": "Navigation steps from the root discipline (Human geography = 0). Classes count as levels."
+  },
+  "relationship_counts": {
+   "approved_before": 2,
+   "candidate_types": {
+    "contributes_to": 3
+   },
+   "candidates_by_status_and_tier": {
+    "accepted_provisional": {
+     "inferred": 2,
+     "textbook": 1
+    }
+   }
+  },
+  "semantic_coverage": {
+   "after_including_blocked": {
+    "concepts": 3,
+    "of": 6,
+    "share": 0.5
+   },
+   "after_pending_semantic": {
+    "concepts": 3,
+    "of": 6,
+    "share": 0.5
+   },
+   "after_pending_semantic_and_classification": {
+    "concepts": 3,
+    "of": 6,
+    "share": 0.5
+   },
+   "before": {
+    "concepts": 2,
+    "of": 6,
+    "share": 0.333
+   },
+   "by_scope": {
+    "population": {
+     "linked_after": 3,
+     "linked_before": 2,
+     "staged": 6
+    }
+   },
+   "note": "A staged concept counts as covered when it has at least one typed relationship. Navigation placement does not count."
+  },
+  "staged_after_overlay": {
+   "consolidated_away": 0,
+   "index_only": 0,
+   "scoped": 6
+  },
+  "type_audit": {
+   "audited": 6,
+   "decisions": {
+    "accept": 6,
+    "change": 0,
+    "hold": 0,
+    "reject": 0
+   },
+   "final_changes": 2,
+   "proposed_changes": 2
+  }
+ },
+ "schema": 3,
+ "stage": "post-editorial-ontology-enrichment",
+ "warnings": []
+}

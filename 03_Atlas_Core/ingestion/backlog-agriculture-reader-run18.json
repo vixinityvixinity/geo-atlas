@@ -1,0 +1,79 @@
+{
+ "run": 18,
+ "date": "2026-12-10",
+ "scope": "agriculture",
+ "method": "local quote_check first (run 15); Claude read scans only for unclear/unsupported",
+ "pages_read_by_claude": [
+  "HUM-02-p0003",
+  "HUM-02-p0042",
+  "HUM-02-p0044"
+ ],
+ "note": "Ids, statuses and notes only; transcripts stay on the workspace (controller-runs/ingestion-claims-agriculture/reader-run18.json).",
+ "items": [
+  {
+   "item_id": "HUM-02-p0003-x002",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '5.22' = heading 5.2.2. Covers the lead-in and form ก. (forms ข., ค. follow).",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0003-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '0' was noise. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0042-x003",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '0' was noise. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0042-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Caption matches scan; stored '(0)' = (d). Map legend (Savanna/Prairie/Steppe lists) not transcribed.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0044-x002",
+   "status": "partial",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Wording matches scan; stored OCR interleaved the chart legend with the right column, rebuilt here in reading order. Starts mid-sentence. SCIENCE FLAG for review: the text calls Oceania a less-developed/developing group, but Oceania includes Australia and New Zealand; and in fig. 3.7 Asia's machinery share looks about as large as the Americas'. Treat the regional ranking as the textbook's reading of FAO 2007 data.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0044-x003",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; stored OCR mixed in the fig. 3.7 caption, rebuilt in reading order. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-02-p0044-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Legend, regions and caption match scan; stored text also carried right-column body text (see x002, x003). Read by eye: Europe has the largest machinery share, Oceania and Africa are dominated by livestock fixed assets and land development.",
+   "checked_by": "claude:scan-read-110dpi"
+  }
+ ],
+ "counts": {
+  "transcribed": 6,
+  "partial": 1,
+  "items": 7
+ },
+ "remaining_queue": {
+  "quotes": 0,
+  "pages": []
+ }
+}

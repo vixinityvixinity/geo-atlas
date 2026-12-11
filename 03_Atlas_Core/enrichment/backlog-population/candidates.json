@@ -1,0 +1,190 @@
+{
+ "categories": [],
+ "classes": [],
+ "discovery": {
+  "date": "2026-12-10",
+  "inputs": [
+   "scope-input.json",
+   "hints.json",
+   "Core 03_Atlas_Core/data (concepts, categories, vocabulary, navigation)",
+   "node-type-definitions.json"
+  ],
+  "method": "AI-assisted: Claude read the approved item glosses on every scope page and the Core concepts they attach to, and wrote candidates by hand. No web source was used, so every relationship is textbook or inferred tier. Lexical hints were consulted but are never evidence."
+ },
+ "editorial_overlay": {
+  "alias_removals": [],
+  "consolidations": [],
+  "index_only": [],
+  "resolved_cases": [],
+  "scan_extractions": []
+ },
+ "placements": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-01-p0084-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "G000047",
+   "rationale": "The passage describes Jews leaving Palestine, settling in Europe and the USA and later resettling, a population movement, so it sits under Migration in navigation; no subtype claim is made.",
+   "ref": "TGP-a5618e5452",
+   "review_status": "accepted_provisional",
+   "tier": "textbook"
+  }
+ ],
+ "rejected": [
+  {
+   "from": "TGP-9095637906",
+   "reason": "Shared word 'factor' only. Push and pull factors are complementary halves of one relocation story on two adjacent pages, not a contrast the textbook states; both already link to their own outcomes.",
+   "to": "TGP-7fc6de44f6",
+   "type": "contrasts_with"
+  },
+  {
+   "from": "TGP-83081dfa00",
+   "reason": "Already proposed in the Development and Settlement pilot (ENR-cdd1983651); repeating it here would create a cross-run duplicate.",
+   "to": "TGP-12da9fee93",
+   "type": "contributes_to"
+  },
+  {
+   "from": "TGP-2718be3efb",
+   "reason": "No passage associates population density with population growth; the density item only places fishing grounds near densely populated areas.",
+   "to": "TGP-83081dfa00",
+   "type": "associated_with"
+  }
+ ],
+ "relationships": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0040-x001",
+     "HUM-03-p0016-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-7fc6de44f6",
+   "id": "ENR-0b86a9d733",
+   "qualifier": "Context-specific: pull factors drawing relocation to suburbs and rural migrants to Lima; two passages, not a general law of migration.",
+   "rationale": "Pull factors drawing people to the suburbs and the better services and schools that draw migrants to Lima are both attractions that move people, stated in two separate passages.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "G000047",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0014-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "G000047",
+   "id": "ENR-3a6b81743f",
+   "qualifier": "In LEDC cities, rural-urban migration adds to urban population growth alongside falling death rates (HUM-03 p.14); not a claim that migration always raises population growth.",
+   "rationale": "The textbook gives rural-urban migration, with falling death rates, as a main source of rapid urban population growth in LEDCs.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-83081dfa00",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0039-x002",
+     "HUM-03-p0016-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-9095637906",
+   "id": "ENR-c68877f992",
+   "qualifier": "Context-specific: push factors that drive relocation out of a central city (CBD decline) and rural-to-urban movement to Lima; two passages, not a general law of migration.",
+   "rationale": "Push factors from the decayed central city and the push factors in the table of migration to Lima are both causes of people moving, though the passages do not state the general link together.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "G000047",
+   "type": "contributes_to"
+  }
+ ],
+ "schema": 2,
+ "stage": "post-editorial-ontology-enrichment",
+ "title": "Ontology enrichment discovery: Population geography",
+ "type_audit": [
+  {
+   "decision": "accept",
+   "proposed_type": "model",
+   "rationale": "A simplified diagram of the age and sex structure of a population; model fits a representation of structure.",
+   "ref": "TGP-20c21f89a9"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "variable",
+   "rationale": "People per unit area is a measurable quantity.",
+   "ref": "TGP-2718be3efb"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "mechanism",
+   "rationale": "A variable is a measurable quantity; pull factors are the stated attractions (access, lower costs, cheaper land) that draw people and firms out, which fits mechanism (a causal route stated in the source).",
+   "ref": "TGP-7fc6de44f6",
+   "review_rationale": "Re-checked against the node-type definitions and the item gloss; accepted. Conditional on the definition of mechanism, which has few Core examples."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "Growth of a population over time, with stated causes.",
+   "ref": "TGP-83081dfa00"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "mechanism",
+   "rationale": "A variable is a measurable quantity; push factors are the stated conditions (decay, congestion, high rents) that cause people and firms to leave, which fits mechanism (a causal route stated in the source).",
+   "ref": "TGP-9095637906",
+   "review_rationale": "Re-checked against the node-type definitions and the item gloss; accepted. Conditional on the definition of mechanism, which has few Core examples."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "Movement of Jews out of and back to Palestine over centuries, a process with stages.",
+   "ref": "TGP-a5618e5452"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "unlinked-population-concepts",
+   "question": "Population pyramid, population density and Jewish dispersal have no semantic link. The pyramid item (Lima against rural Peru) shows a migration-shaped age structure and the density item ties fishing grounds to populous areas, but an endpoint such as age-sex structure or commercial fishing grounds is not staged here. Should those endpoints be staged, or should the three stay unlinked?",
+   "refs": [
+    "TGP-20c21f89a9",
+    "TGP-2718be3efb",
+    "TGP-a5618e5452"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "zionism-dispersal",
+   "question": "HUM-01-p0084-x004 says Zionism let dispersed Jews resettle in Palestine. Zionism is not in this scope's input and is typed concept, and no Core predicate says one process reverses another unless both are processes. Should Zionism be linked to Jewish dispersal (counteracts, or contributes_to the return phase), and in which scope?",
+   "refs": [
+    "TGP-a5618e5452"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "push-pull-scope",
+   "question": "Push and pull factors are described for central-city decline and suburbs (HUM-03 pp.39-40) and for migration to Lima (p.16). Should they stay general concepts linked to Migration, or be split by context?",
+   "refs": [
+    "TGP-9095637906",
+    "TGP-7fc6de44f6"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "independent-confirmation",
+   "question": "Every accepted_provisional decision is Claude's self-review. It needs independent (ChatGPT) or owner confirmation before ingestion.",
+   "refs": [],
+   "status": "pending"
+  }
+ ]
+}

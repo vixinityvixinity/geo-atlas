@@ -1,0 +1,116 @@
+{
+ "batch": {
+  "case_ids": [
+   "CASE-0b93f089be",
+   "CASE-43cbe5ca3b",
+   "CASE-9cc3c1d912",
+   "CASE-9d06f62f91",
+   "CASE-b928adef9c",
+   "CASE-bbd35c0e0f",
+   "CASE-ecb87d165d",
+   "CASE-faff1f6141"
+  ],
+  "commit": null,
+  "source": "review-batch.json of the build before this ledger; the type audit is decided row by row (decision and review_rationale) and raises no case once every row has a decision"
+ },
+ "confirmations": [
+  {
+   "level": "flagged",
+   "rationale": "Inferred from two passages in different contexts (suburban relocation and migration to Lima); the independent review should decide whether a general link to Migration is warranted, since the Lima table is only glossed as better services and schools. Evidence items: HUM-03-p0040-x001, HUM-03-p0016-x004.",
+   "ref": "ENR-0b86a9d733"
+  },
+  {
+   "level": "confirmed",
+   "rationale": "The textbook gives rural-urban migration, with falling death rates, as a main source of rapid urban population growth in LEDCs. Evidence items: HUM-03-p0014-x004.",
+   "ref": "ENR-3a6b81743f"
+  },
+  {
+   "level": "flagged",
+   "rationale": "Inferred from two passages in different contexts (central-city relocation and migration to Lima); the independent review should decide whether a general link to Migration is warranted or the push factor stays context-bound. Evidence items: HUM-03-p0039-x002, HUM-03-p0016-x004.",
+   "ref": "ENR-c68877f992"
+  }
+ ],
+ "decisions": [
+  {
+   "case": "CASE-0b93f089be",
+   "decision": "accept",
+   "rationale": "Re-checked the cited item glosses: The textbook gives rural-urban migration, with falling death rates, as a main source of rapid urban population growth in LEDCs.",
+   "results": [
+    "ENR-3a6b81743f"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-43cbe5ca3b",
+   "decision": "accept",
+   "rationale": "Re-checked the cited item glosses: Pull factors drawing people to the suburbs and the better services and schools that draw migrants to Lima are both attractions that move people, stated in two separate passages.",
+   "results": [
+    "ENR-0b86a9d733"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-9cc3c1d912",
+   "decision": "hold",
+   "rationale": "Held: the approved passages do not settle this, so nothing is asserted in the graph until an independent reviewer or the owner decides.",
+   "results": [
+    "unresolved:push-pull-scope"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-9d06f62f91",
+   "decision": "accept",
+   "rationale": "Navigation only: the passage describes leaving and resettling, which is a population movement, so Migration is a narrower true home than Population; no subtype claim.",
+   "results": [
+    "placement:TGP-a5618e5452"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-b928adef9c",
+   "decision": "hold",
+   "rationale": "Held by design: every provisional acceptance in this batch awaits independent or owner confirmation before ingestion.",
+   "results": [
+    "unresolved:independent-confirmation"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-bbd35c0e0f",
+   "decision": "accept",
+   "rationale": "Re-checked the cited item glosses: Push factors from the decayed central city and the push factors in the table of migration to Lima are both causes of people moving, though the passages do not state the general link together.",
+   "results": [
+    "ENR-c68877f992"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-ecb87d165d",
+   "decision": "hold",
+   "rationale": "Held: the approved passages do not settle this, so nothing is asserted in the graph until an independent reviewer or the owner decides.",
+   "results": [
+    "unresolved:zionism-dispersal"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-faff1f6141",
+   "decision": "hold",
+   "rationale": "Held: the approved passages do not settle this, so nothing is asserted in the graph until an independent reviewer or the owner decides.",
+   "results": [
+    "unresolved:unlinked-population-concepts"
+   ],
+   "verification": "verified"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses and the Core concepts; anything marked flagged is a judgment call for a second reviewer."
+ },
+ "schema": 1,
+ "stage": "post-editorial-ontology-enrichment"
+}

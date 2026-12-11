@@ -1,0 +1,515 @@
+{
+ "tool": "08_Tools/local_model/quote_check.py (with clean_quote noise filter)",
+ "model": "scb10x/typhoon-ocr1.5-3b",
+ "date": "2026-12-10",
+ "run": 15,
+ "scope": "culture",
+ "note": "ids, verdicts and scores only; no source text. Only supported may skip the Claude reader; supported checks wording on the page, not gloss support or completeness.",
+ "counts": {
+  "supported": 51,
+  "unclear": 6,
+  "unsupported": 2
+ },
+ "claude_pages": [
+  "HUM-01-p0082",
+  "HUM-02-p0004",
+  "HUM-02-p0008",
+  "HUM-02-p0010",
+  "HUM-02-p0011",
+  "HUM-02-p0026"
+ ],
+ "results": [
+  {
+   "id": "HUM-01-p0082-x001",
+   "page": "HUM-01-p0082",
+   "verdict": "supported",
+   "similarity": 0.95,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 3
+  },
+  {
+   "id": "HUM-01-p0082-x004",
+   "page": "HUM-01-p0082",
+   "verdict": "supported",
+   "similarity": 0.877,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0082-x005",
+   "page": "HUM-01-p0082",
+   "verdict": "unclear",
+   "similarity": 0.614,
+   "missing_numbers": [
+    "2"
+   ],
+   "noise_tokens_dropped": 19
+  },
+  {
+   "id": "HUM-01-p0082-x006",
+   "page": "HUM-01-p0082",
+   "verdict": "unsupported",
+   "similarity": 0.504,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 13
+  },
+  {
+   "id": "HUM-01-p0083-x001",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0083-x002",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 0.907,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 4
+  },
+  {
+   "id": "HUM-01-p0083-x003",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0083-x004",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 0.896,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0083-x005",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0083-x006",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0083-x007",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 0.871,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0083-x008",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0083-x009",
+   "page": "HUM-01-p0083",
+   "verdict": "supported",
+   "similarity": 0.893,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0084-x003",
+   "page": "HUM-01-p0084",
+   "verdict": "supported",
+   "similarity": 0.892,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0085-x003",
+   "page": "HUM-01-p0085",
+   "verdict": "supported",
+   "similarity": 0.946,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0086-x002",
+   "page": "HUM-01-p0086",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0086-x003",
+   "page": "HUM-01-p0086",
+   "verdict": "supported",
+   "similarity": 0.91,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0086-x004",
+   "page": "HUM-01-p0086",
+   "verdict": "supported",
+   "similarity": 0.906,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0086-x005",
+   "page": "HUM-01-p0086",
+   "verdict": "supported",
+   "similarity": 0.895,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0086-x006",
+   "page": "HUM-01-p0086",
+   "verdict": "supported",
+   "similarity": 0.904,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0086-x007",
+   "page": "HUM-01-p0086",
+   "verdict": "supported",
+   "similarity": 0.887,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0086-x008",
+   "page": "HUM-01-p0086",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-01-p0087-x003",
+   "page": "HUM-01-p0087",
+   "verdict": "supported",
+   "similarity": 0.883,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0004-x004",
+   "page": "HUM-02-p0004",
+   "verdict": "unclear",
+   "similarity": 1.0,
+   "missing_numbers": [
+    "523"
+   ],
+   "noise_tokens_dropped": 1
+  },
+  {
+   "id": "HUM-02-p0006-x003",
+   "page": "HUM-02-p0006",
+   "verdict": "supported",
+   "similarity": 0.893,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0007-x002",
+   "page": "HUM-02-p0007",
+   "verdict": "supported",
+   "similarity": 0.86,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0007-x003",
+   "page": "HUM-02-p0007",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0008-x001",
+   "page": "HUM-02-p0008",
+   "verdict": "supported",
+   "similarity": 0.883,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0008-x002",
+   "page": "HUM-02-p0008",
+   "verdict": "supported",
+   "similarity": 0.883,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0008-x003",
+   "page": "HUM-02-p0008",
+   "verdict": "supported",
+   "similarity": 0.904,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0008-x004",
+   "page": "HUM-02-p0008",
+   "verdict": "supported",
+   "similarity": 0.894,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0008-x005",
+   "page": "HUM-02-p0008",
+   "verdict": "unclear",
+   "similarity": 0.804,
+   "missing_numbers": [
+    "5",
+    "17",
+    "0",
+    "5"
+   ],
+   "noise_tokens_dropped": 4
+  },
+  {
+   "id": "HUM-02-p0008-x006",
+   "page": "HUM-02-p0008",
+   "verdict": "unclear",
+   "similarity": 0.948,
+   "missing_numbers": [
+    "0"
+   ],
+   "noise_tokens_dropped": 3
+  },
+  {
+   "id": "HUM-02-p0008-x007",
+   "page": "HUM-02-p0008",
+   "verdict": "supported",
+   "similarity": 0.912,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0009-x001",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.945,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0009-x002",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.905,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0009-x003",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.874,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0009-x004",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.901,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0009-x005",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.88,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 12
+  },
+  {
+   "id": "HUM-02-p0009-x006",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.905,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0009-x007",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.905,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0009-x008",
+   "page": "HUM-02-p0009",
+   "verdict": "supported",
+   "similarity": 0.922,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0010-x001",
+   "page": "HUM-02-p0010",
+   "verdict": "supported",
+   "similarity": 0.907,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0010-x002",
+   "page": "HUM-02-p0010",
+   "verdict": "supported",
+   "similarity": 0.907,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0010-x005",
+   "page": "HUM-02-p0010",
+   "verdict": "unsupported",
+   "similarity": 0.472,
+   "missing_numbers": [
+    "0",
+    "0"
+   ],
+   "noise_tokens_dropped": 245
+  },
+  {
+   "id": "HUM-02-p0011-x001",
+   "page": "HUM-02-p0011",
+   "verdict": "unclear",
+   "similarity": 0.935,
+   "missing_numbers": [
+    "3",
+    "05",
+    "03"
+   ],
+   "noise_tokens_dropped": 5
+  },
+  {
+   "id": "HUM-02-p0011-x002",
+   "page": "HUM-02-p0011",
+   "verdict": "supported",
+   "similarity": 0.91,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 5
+  },
+  {
+   "id": "HUM-02-p0023-x002",
+   "page": "HUM-02-p0023",
+   "verdict": "supported",
+   "similarity": 0.895,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0023-x004",
+   "page": "HUM-02-p0023",
+   "verdict": "supported",
+   "similarity": 0.881,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0024-x007",
+   "page": "HUM-02-p0024",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0025-x002",
+   "page": "HUM-02-p0025",
+   "verdict": "supported",
+   "similarity": 0.911,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 1
+  },
+  {
+   "id": "HUM-02-p0026-x001",
+   "page": "HUM-02-p0026",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0026-x002",
+   "page": "HUM-02-p0026",
+   "verdict": "supported",
+   "similarity": 0.905,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0026-x003",
+   "page": "HUM-02-p0026",
+   "verdict": "supported",
+   "similarity": 0.906,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 3
+  },
+  {
+   "id": "HUM-02-p0026-x004",
+   "page": "HUM-02-p0026",
+   "verdict": "unclear",
+   "similarity": 0.89,
+   "missing_numbers": [
+    "01"
+   ],
+   "noise_tokens_dropped": 0
+  },
+  {
+   "id": "HUM-02-p0027-x001",
+   "page": "HUM-02-p0027",
+   "verdict": "supported",
+   "similarity": 0.947,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0027-x002",
+   "page": "HUM-02-p0027",
+   "verdict": "supported",
+   "similarity": 0.902,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0027-x006",
+   "page": "HUM-02-p0027",
+   "verdict": "supported",
+   "similarity": 0.903,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0028-x002",
+   "page": "HUM-02-p0028",
+   "verdict": "supported",
+   "similarity": 0.9,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 1
+  }
+ ]
+}

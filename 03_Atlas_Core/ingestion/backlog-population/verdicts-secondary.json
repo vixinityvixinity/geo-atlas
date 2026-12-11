@@ -1,0 +1,48 @@
+{
+ "format": "atlas_ingest --verdicts (revision and OCR queue ids fill on the workspace)",
+ "schema": 1,
+ "verdicts": [
+  {
+   "claim_id": "ENRC-HUM-03-p0014-x004",
+   "claim_sha256": "602c942c0062ffa949c58fdd93fb1c9277450cc703c547e5885a535a64ed5f0c",
+   "rationale": "Read from the p.192 scan (section 2.4.2): rapid population growth in LEDCs is attributed mainly to sharply falling death rates, with rural-to-urban migration named as a further cause of rapid urban growth. Matches the gloss; standard demography.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0039-x002",
+   "claim_sha256": "8db1095161ad45606e82142fecf4e508cb1678d5e65fe5ddfeddc284061218e3",
+   "rationale": "Read from the p.217 scan: the passage lists the push factors out of the CBD (decay of the inner city, congestion, high rents and costs, uncoordinated investment). Textbook usage is CBD-decline specific; see the push-pull-scope decision.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0040-x001",
+   "claim_sha256": "a203ab22ff6401b9b9822a50083b0b835fc169c1454faf9a1543b8eb34ae3442",
+   "rationale": "Read from the p.218 scan: the pull factors toward the suburbs and out-of-town sites (car ownership and leisure shopping, cheaper and better-connected sites, planning policy, greenfield development). Matches the gloss; context is suburbanization.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0016-x003",
+   "claim_sha256": "7afcc7ff0e7d17918df6cef4fdd18e5b5c6b5ef05aa27b98165952fc6742f9e0",
+   "rationale": "PC re-read 2026-12-10 (PyMuPDF 110 dpi, PDF p16, printed 194): prompt, figure title, axis labels, six pyramid labels, brackets and both migration arrows match verbatim; gloss supported (Lima: high proportion of working males, large female 20-29 bars, low proportion of old people). Same-page numbers (Lima ~600,000 = 10% in 1940, ~35% today) do not conflict.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0047-x006",
+   "claim_sha256": "58673817c35dca6cdb99bf4e6f45e8307a879f7809f6ed1ea9adc465f3424cb0",
+   "rationale": "PC re-read 2026-12-10 (PDF p47, printed 119): heading on socio-cultural factors for fishing and the population-density bullet match verbatim. Supports the gloss only as a factor in commercial fishing location, not as a general density definition.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0084-x004",
+   "claim_sha256": "fb28ef55bec26dbc7bea71e59928f90725825032d7cce586c313aceef79db2a4",
+   "rationale": "PC re-read 2026-12-10 (PDF p84, printed 66, section 4.2.1): the original locator started and ended mid-sentence; run 7 trimmed the quote to the whole sentences between those boundaries (verbatim substring of the re-read transcript) and regenerated the claim (new sha). The trimmed sentences state dispersal from Palestine since Roman times, settlement in northern Europe and the USA, and Zionist resettlement; they support the gloss. Same-page numbers (~4,000 years; Israel ~40.5% of world Jews) do not conflict.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  }
+ ]
+}

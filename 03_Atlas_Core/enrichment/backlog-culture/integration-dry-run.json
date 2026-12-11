@@ -1,0 +1,1964 @@
+{
+ "if_blocked_clear": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000040",
+     "G000045",
+     "G000047",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-a975bb8c0a",
+    "id": "ENR-1e90187572",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-56a409656d",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-d019aa2691",
+    "id": "ENR-370545e3fd",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-216bdb1465",
+    "id": "ENR-3a33412aac",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-68b5c03042",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "G000047",
+    "id": "ENR-4ef2c4e0bf",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-36a097864a",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-de164a990d",
+    "id": "ENR-5073af68fa",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-aefd17539f",
+    "id": "ENR-5c2a313ba7",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-8a1d408f11",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-de164a990d",
+    "id": "ENR-6b7b97e5c7",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-8a1d408f11",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-84f2273dae",
+    "id": "ENR-7448b84627",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-de164a990d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-aefd17539f",
+    "id": "ENR-834603c6f2",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-3ec0d5c04e",
+    "id": "ENR-9b5d59fe90",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "TGP-99151ede3a",
+    "id": "ENR-a943cc77fe",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-f2b3667897",
+    "type": "occurs_in"
+   },
+   {
+    "from": "TGP-413a432d56",
+    "id": "ENR-b234d71a36",
+    "status": "accepted_provisional",
+    "strength": 0.5,
+    "to": "TGP-9631484fc6",
+    "type": "occurs_in"
+   },
+   {
+    "from": "TGP-c81e511aef",
+    "id": "ENR-baa2dd4b1c",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-a975bb8c0a",
+    "id": "ENR-c0c9d763f5",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-82cf9cd226",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-1603cf8af9",
+    "id": "ENR-d6f6775102",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-a975bb8c0a",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-058882ec2e",
+    "id": "ENR-df9e8717c4",
+    "status": "accepted_provisional",
+    "strength": 0.5,
+    "to": "TGP-3464c9870a",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-99151ede3a",
+    "id": "HUM-01-p0082-xr02",
+    "status": "approved_editorial",
+    "strength": 0.5,
+    "to": "TGP-01da68b793",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-82cf9cd226",
+    "id": "HUM-01-p0083-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-8a1d408f11",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "TGP-38998a5c5c",
+    "id": "HUM-01-p0083-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-4d0094f567",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-56a409656d",
+    "id": "HUM-01-p0083-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-4d0094f567",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-d019aa2691",
+    "id": "HUM-01-p0084-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-82cf9cd226",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-9f83acc768",
+    "id": "HUM-01-p0086-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-aefd17539f",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c5bd39426d",
+    "id": "HUM-01-p0086-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-aefd17539f",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-93f2fbc304",
+    "id": "HUM-01-p0086-xr05",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-de164a990d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-3ba69a6676",
+    "id": "HUM-02-p0007-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-b33888ae55",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-8bcfc1e135",
+    "id": "HUM-02-p0008-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-767132129a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-4ab0989366",
+    "id": "HUM-02-p0008-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-767132129a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-dbafbf305b",
+    "id": "HUM-02-p0009-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-36a097864a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-68b5c03042",
+    "id": "HUM-02-p0009-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-216bdb1465",
+    "id": "HUM-02-p0009-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-767132129a",
+    "id": "HUM-02-p0009-xr04",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-0edb7a4dba",
+    "type": "modulates"
+   },
+   {
+    "from": "TGP-d04faed9d4",
+    "id": "HUM-02-p0010-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-3ec0d5c04e",
+    "id": "HUM-02-p0011-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-36a097864a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "G000047",
+    "id": "HUM-02-p0011-xr02",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-3ec0d5c04e",
+    "type": "drives"
+   }
+  ],
+  "include_blocked": true,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 20,
+   "new_categories": [],
+   "permanent_concept_ids": 44,
+   "relationship_strengths": 34,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-0506c5c5c7",
+    "kind": "class",
+    "label": {
+     "en": "Follower-based groups of religions",
+     "th": "กลุ่มศาสนาตามผู้นับถือ"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-2b4b418693",
+    "kind": "class",
+    "label": {
+     "en": "Belief-based groups of religions",
+     "th": "กลุ่มศาสนาตามความเชื่อ"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-a29ca457a4",
+    "kind": "class",
+    "label": {
+     "en": "Cultural landscapes",
+     "th": "ภูมิทัศน์วัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-a75273f68a",
+    "kind": "class",
+    "label": {
+     "en": "Culture areas",
+     "th": "เขตวัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-01da68b793",
+    "kind": "staged",
+    "label": {
+     "en": "Traditional or tribal religion",
+     "th": "ศาสนาชนเผ่า"
+    },
+    "nav_parent": "ENR-0506c5c5c7",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-04647d8d5e",
+    "kind": "staged",
+    "label": {
+     "en": "Caste system",
+     "th": "ระบบวรรณะ"
+    },
+    "nav_parent": "G000040",
+    "type": "system"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-058882ec2e",
+    "kind": "staged",
+    "label": {
+     "en": "Jainism",
+     "th": "ศาสนาเชน"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-0edb7a4dba",
+    "kind": "context",
+    "label": {
+     "en": "Land use",
+     "th": "การใช้ที่ดิน"
+    },
+    "nav_parent": null,
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-1603cf8af9",
+    "kind": "staged",
+    "label": {
+     "en": "Hinduism in Bali",
+     "th": "ศาสนาฮินดูในบาหลี"
+    },
+    "nav_parent": "TGP-a975bb8c0a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-216bdb1465",
+    "kind": "staged",
+    "label": {
+     "en": "Contagious diffusion",
+     "th": "การแพร่กระจายแบบติดต่อ"
+    },
+    "nav_parent": "TGP-dbafbf305b",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-34122d6786",
+    "kind": "staged",
+    "label": {
+     "en": "agricultural cultural landscape",
+     "th": "ภูมิทัศน์วัฒนธรรมพื้นที่เพาะปลูก"
+    },
+    "nav_parent": "ENR-a29ca457a4",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-3464c9870a",
+    "kind": "staged",
+    "label": {
+     "en": "Atheism",
+     "th": "อเทวนิยม"
+    },
+    "nav_parent": "ENR-2b4b418693",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-36a097864a",
+    "kind": "staged",
+    "label": {
+     "en": "Cultural diffusion",
+     "th": "การแพร่กระจายวัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-38998a5c5c",
+    "kind": "staged",
+    "label": {
+     "en": "Monotheism",
+     "th": "เอกเทวนิยม"
+    },
+    "nav_parent": "TGP-4d0094f567",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-3ba69a6676",
+    "kind": "staged",
+    "label": {
+     "en": "religious cultural landscape",
+     "th": "ภูมิทัศน์วัฒนธรรมด้านศาสนา"
+    },
+    "nav_parent": "ENR-a29ca457a4",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-3ec0d5c04e",
+    "kind": "staged",
+    "label": {
+     "en": "Relocation diffusion",
+     "th": "การแพร่กระจายโดยการย้ายที่ใหม่"
+    },
+    "nav_parent": "TGP-36a097864a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-413a432d56",
+    "kind": "staged",
+    "label": {
+     "en": "Rice culture",
+     "th": "วัฒนธรรมข้าว"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-4ab0989366",
+    "kind": "staged",
+    "label": {
+     "en": "Cumulative innovation",
+     "th": "นวัตกรรมที่เปลี่ยนแปลงอย่างช้า ๆ"
+    },
+    "nav_parent": "TGP-767132129a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-4d0094f567",
+    "kind": "staged",
+    "label": {
+     "en": "Theism",
+     "th": "เทวนิยม"
+    },
+    "nav_parent": "ENR-2b4b418693",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-56a409656d",
+    "kind": "staged",
+    "label": {
+     "en": "Polytheism",
+     "th": "พหุเทวนิยม"
+    },
+    "nav_parent": "TGP-4d0094f567",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-68a4266341",
+    "kind": "staged",
+    "label": {
+     "en": "Naturalism",
+     "th": "ธรรมชาตินิยม"
+    },
+    "nav_parent": "ENR-2b4b418693",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-68b5c03042",
+    "kind": "staged",
+    "label": {
+     "en": "Hierarchical diffusion",
+     "th": "การแพร่กระจายแบบลำดับชั้น"
+    },
+    "nav_parent": "TGP-dbafbf305b",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-6b295d6199",
+    "kind": "staged",
+    "label": {
+     "en": "African culture area",
+     "th": "เขตวัฒนธรรมแอฟริกัน"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-75ac9d9205",
+    "kind": "staged",
+    "label": {
+     "en": "Secularism",
+     "th": "การไม่นับถือศาสนา"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-767132129a",
+    "kind": "staged",
+    "label": {
+     "en": "Innovation",
+     "th": "นวัตกรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-80caa3b63f",
+    "kind": "staged",
+    "label": {
+     "en": "Language family",
+     "th": "ตระกูลภาษา"
+    },
+    "nav_parent": "G000040",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-82cf9cd226",
+    "kind": "staged",
+    "label": {
+     "en": "Ethnic religion",
+     "th": "ศาสนาชาติพันธุ์"
+    },
+    "nav_parent": "ENR-0506c5c5c7",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-84f2273dae",
+    "kind": "staged",
+    "label": {
+     "en": "Shia Islam",
+     "th": "นิกายชีอะฮ์"
+    },
+    "nav_parent": "TGP-de164a990d",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-8a1d408f11",
+    "kind": "staged",
+    "label": {
+     "en": "Universal religion",
+     "th": "ศาสนาสากล"
+    },
+    "nav_parent": "ENR-0506c5c5c7",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-8bcfc1e135",
+    "kind": "staged",
+    "label": {
+     "en": "Radical innovation",
+     "th": "นวัตกรรมใหม่อย่างสิ้นเชิง"
+    },
+    "nav_parent": "TGP-767132129a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-93f2fbc304",
+    "kind": "staged",
+    "label": {
+     "en": "Sunni Islam",
+     "th": "นิกายซุนนี"
+    },
+    "nav_parent": "TGP-de164a990d",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-9631484fc6",
+    "kind": "staged",
+    "label": {
+     "en": "Southeast Asian culture area",
+     "th": "เขตวัฒนธรรมเอเชียตะวันออกเฉียงใต้"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-99151ede3a",
+    "kind": "staged",
+    "label": {
+     "en": "Animism",
+     "th": "วิญญาณนิยม"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-9f83acc768",
+    "kind": "staged",
+    "label": {
+     "en": "Roman Catholicism",
+     "th": "นิกายโรมันคาทอลิก"
+    },
+    "nav_parent": "TGP-aefd17539f",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-a975bb8c0a",
+    "kind": "staged",
+    "label": {
+     "en": "Hinduism",
+     "th": "ศาสนาฮินดู"
+    },
+    "nav_parent": "TGP-82cf9cd226",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-aefd17539f",
+    "kind": "staged",
+    "label": {
+     "en": "Christianity",
+     "th": "ศาสนาคริสต์"
+    },
+    "nav_parent": "TGP-8a1d408f11",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-b33888ae55",
+    "kind": "staged",
+    "label": {
+     "en": "Culture",
+     "th": "วัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-c5bd39426d",
+    "kind": "staged",
+    "label": {
+     "en": "Protestantism",
+     "th": "นิกายโปรเตสแตนต์"
+    },
+    "nav_parent": "TGP-aefd17539f",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-c81e511aef",
+    "kind": "staged",
+    "label": {
+     "en": "Sikhism",
+     "th": "ศาสนาสิข"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-d019aa2691",
+    "kind": "staged",
+    "label": {
+     "en": "Judaism",
+     "th": "ศาสนายูดาห์"
+    },
+    "nav_parent": "TGP-82cf9cd226",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-d04faed9d4",
+    "kind": "staged",
+    "label": {
+     "en": "Stimulus diffusion",
+     "th": "การแพร่กระจายแบบกระตุ้น"
+    },
+    "nav_parent": "TGP-dbafbf305b",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-d8615f4ad1",
+    "kind": "staged",
+    "label": {
+     "en": "Austral European culture area",
+     "th": "เขตวัฒนธรรมยุโรปออสเตรเลีย"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-dbafbf305b",
+    "kind": "staged",
+    "label": {
+     "en": "Expansion diffusion",
+     "th": "การแพร่กระจายโดยการขยายตัว"
+    },
+    "nav_parent": "TGP-36a097864a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-de164a990d",
+    "kind": "staged",
+    "label": {
+     "en": "Islam",
+     "th": "ศาสนาอิสลาม"
+    },
+    "nav_parent": "TGP-8a1d408f11",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-f2b3667897",
+    "kind": "staged",
+    "label": {
+     "en": "Insular Pacific oceanic culture area",
+     "th": "เขตวัฒนธรรมชาวเกาะในมหาสมุทรแปซิฟิก"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 2,
+   "edges": 34,
+   "edges_by_type": {
+    "associated_with": 2,
+    "contrasts_with": 3,
+    "contributes_to": 1,
+    "drives": 1,
+    "exemplifies": 7,
+    "is_type_of": 17,
+    "modulates": 1,
+    "occurs_in": 2
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [
+    "ENR-0506c5c5c7",
+    "TGP-f2b3667897"
+   ],
+   "max_degree": 5,
+   "navigation_only": [
+    "TGP-04647d8d5e",
+    "TGP-34122d6786",
+    "TGP-68a4266341",
+    "TGP-6b295d6199",
+    "TGP-75ac9d9205",
+    "TGP-80caa3b63f",
+    "TGP-d8615f4ad1"
+   ],
+   "new_nodes": 45,
+   "new_nodes_by_branch": {
+    "cluster-human": 45
+   },
+   "new_nodes_by_kind": {
+    "class": 4,
+    "context": 1,
+    "staged": 40
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 117,
+   "staged_nodes_with_navigation_only": 7,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ },
+ "live": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000040",
+     "G000045",
+     "G000047",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-a975bb8c0a",
+    "id": "ENR-1e90187572",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-56a409656d",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-d019aa2691",
+    "id": "ENR-370545e3fd",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-216bdb1465",
+    "id": "ENR-3a33412aac",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-68b5c03042",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "G000047",
+    "id": "ENR-4ef2c4e0bf",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-36a097864a",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-de164a990d",
+    "id": "ENR-5073af68fa",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-aefd17539f",
+    "id": "ENR-5c2a313ba7",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-8a1d408f11",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-de164a990d",
+    "id": "ENR-6b7b97e5c7",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-8a1d408f11",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-84f2273dae",
+    "id": "ENR-7448b84627",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-de164a990d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-aefd17539f",
+    "id": "ENR-834603c6f2",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-3ec0d5c04e",
+    "id": "ENR-9b5d59fe90",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "TGP-99151ede3a",
+    "id": "ENR-a943cc77fe",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-f2b3667897",
+    "type": "occurs_in"
+   },
+   {
+    "from": "TGP-413a432d56",
+    "id": "ENR-b234d71a36",
+    "status": "accepted_provisional",
+    "strength": 0.5,
+    "to": "TGP-9631484fc6",
+    "type": "occurs_in"
+   },
+   {
+    "from": "TGP-c81e511aef",
+    "id": "ENR-baa2dd4b1c",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-38998a5c5c",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-a975bb8c0a",
+    "id": "ENR-c0c9d763f5",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-82cf9cd226",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-1603cf8af9",
+    "id": "ENR-d6f6775102",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-a975bb8c0a",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-058882ec2e",
+    "id": "ENR-df9e8717c4",
+    "status": "accepted_provisional",
+    "strength": 0.5,
+    "to": "TGP-3464c9870a",
+    "type": "exemplifies"
+   },
+   {
+    "from": "TGP-99151ede3a",
+    "id": "HUM-01-p0082-xr02",
+    "status": "approved_editorial",
+    "strength": 0.5,
+    "to": "TGP-01da68b793",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-82cf9cd226",
+    "id": "HUM-01-p0083-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-8a1d408f11",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "TGP-38998a5c5c",
+    "id": "HUM-01-p0083-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-4d0094f567",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-56a409656d",
+    "id": "HUM-01-p0083-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-4d0094f567",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-d019aa2691",
+    "id": "HUM-01-p0084-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-82cf9cd226",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-9f83acc768",
+    "id": "HUM-01-p0086-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-aefd17539f",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c5bd39426d",
+    "id": "HUM-01-p0086-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-aefd17539f",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-93f2fbc304",
+    "id": "HUM-01-p0086-xr05",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-de164a990d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-3ba69a6676",
+    "id": "HUM-02-p0007-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-b33888ae55",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-8bcfc1e135",
+    "id": "HUM-02-p0008-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-767132129a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-4ab0989366",
+    "id": "HUM-02-p0008-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-767132129a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-dbafbf305b",
+    "id": "HUM-02-p0009-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-36a097864a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-68b5c03042",
+    "id": "HUM-02-p0009-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-216bdb1465",
+    "id": "HUM-02-p0009-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-767132129a",
+    "id": "HUM-02-p0009-xr04",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-0edb7a4dba",
+    "type": "modulates"
+   },
+   {
+    "from": "TGP-d04faed9d4",
+    "id": "HUM-02-p0010-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dbafbf305b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-3ec0d5c04e",
+    "id": "HUM-02-p0011-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-36a097864a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "G000047",
+    "id": "HUM-02-p0011-xr02",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-3ec0d5c04e",
+    "type": "drives"
+   }
+  ],
+  "include_blocked": false,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 20,
+   "new_categories": [],
+   "permanent_concept_ids": 44,
+   "relationship_strengths": 34,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-0506c5c5c7",
+    "kind": "class",
+    "label": {
+     "en": "Follower-based groups of religions",
+     "th": "กลุ่มศาสนาตามผู้นับถือ"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-2b4b418693",
+    "kind": "class",
+    "label": {
+     "en": "Belief-based groups of religions",
+     "th": "กลุ่มศาสนาตามความเชื่อ"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-a29ca457a4",
+    "kind": "class",
+    "label": {
+     "en": "Cultural landscapes",
+     "th": "ภูมิทัศน์วัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-a75273f68a",
+    "kind": "class",
+    "label": {
+     "en": "Culture areas",
+     "th": "เขตวัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-01da68b793",
+    "kind": "staged",
+    "label": {
+     "en": "Traditional or tribal religion",
+     "th": "ศาสนาชนเผ่า"
+    },
+    "nav_parent": "ENR-0506c5c5c7",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-04647d8d5e",
+    "kind": "staged",
+    "label": {
+     "en": "Caste system",
+     "th": "ระบบวรรณะ"
+    },
+    "nav_parent": "G000040",
+    "type": "system"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-058882ec2e",
+    "kind": "staged",
+    "label": {
+     "en": "Jainism",
+     "th": "ศาสนาเชน"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-0edb7a4dba",
+    "kind": "context",
+    "label": {
+     "en": "Land use",
+     "th": "การใช้ที่ดิน"
+    },
+    "nav_parent": null,
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-1603cf8af9",
+    "kind": "staged",
+    "label": {
+     "en": "Hinduism in Bali",
+     "th": "ศาสนาฮินดูในบาหลี"
+    },
+    "nav_parent": "TGP-a975bb8c0a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-216bdb1465",
+    "kind": "staged",
+    "label": {
+     "en": "Contagious diffusion",
+     "th": "การแพร่กระจายแบบติดต่อ"
+    },
+    "nav_parent": "TGP-dbafbf305b",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-34122d6786",
+    "kind": "staged",
+    "label": {
+     "en": "agricultural cultural landscape",
+     "th": "ภูมิทัศน์วัฒนธรรมพื้นที่เพาะปลูก"
+    },
+    "nav_parent": "ENR-a29ca457a4",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-3464c9870a",
+    "kind": "staged",
+    "label": {
+     "en": "Atheism",
+     "th": "อเทวนิยม"
+    },
+    "nav_parent": "ENR-2b4b418693",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-36a097864a",
+    "kind": "staged",
+    "label": {
+     "en": "Cultural diffusion",
+     "th": "การแพร่กระจายวัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-38998a5c5c",
+    "kind": "staged",
+    "label": {
+     "en": "Monotheism",
+     "th": "เอกเทวนิยม"
+    },
+    "nav_parent": "TGP-4d0094f567",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-3ba69a6676",
+    "kind": "staged",
+    "label": {
+     "en": "religious cultural landscape",
+     "th": "ภูมิทัศน์วัฒนธรรมด้านศาสนา"
+    },
+    "nav_parent": "ENR-a29ca457a4",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-3ec0d5c04e",
+    "kind": "staged",
+    "label": {
+     "en": "Relocation diffusion",
+     "th": "การแพร่กระจายโดยการย้ายที่ใหม่"
+    },
+    "nav_parent": "TGP-36a097864a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-413a432d56",
+    "kind": "staged",
+    "label": {
+     "en": "Rice culture",
+     "th": "วัฒนธรรมข้าว"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-4ab0989366",
+    "kind": "staged",
+    "label": {
+     "en": "Cumulative innovation",
+     "th": "นวัตกรรมที่เปลี่ยนแปลงอย่างช้า ๆ"
+    },
+    "nav_parent": "TGP-767132129a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-4d0094f567",
+    "kind": "staged",
+    "label": {
+     "en": "Theism",
+     "th": "เทวนิยม"
+    },
+    "nav_parent": "ENR-2b4b418693",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-56a409656d",
+    "kind": "staged",
+    "label": {
+     "en": "Polytheism",
+     "th": "พหุเทวนิยม"
+    },
+    "nav_parent": "TGP-4d0094f567",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-68a4266341",
+    "kind": "staged",
+    "label": {
+     "en": "Naturalism",
+     "th": "ธรรมชาตินิยม"
+    },
+    "nav_parent": "ENR-2b4b418693",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-68b5c03042",
+    "kind": "staged",
+    "label": {
+     "en": "Hierarchical diffusion",
+     "th": "การแพร่กระจายแบบลำดับชั้น"
+    },
+    "nav_parent": "TGP-dbafbf305b",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-6b295d6199",
+    "kind": "staged",
+    "label": {
+     "en": "African culture area",
+     "th": "เขตวัฒนธรรมแอฟริกัน"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-75ac9d9205",
+    "kind": "staged",
+    "label": {
+     "en": "Secularism",
+     "th": "การไม่นับถือศาสนา"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-767132129a",
+    "kind": "staged",
+    "label": {
+     "en": "Innovation",
+     "th": "นวัตกรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-80caa3b63f",
+    "kind": "staged",
+    "label": {
+     "en": "Language family",
+     "th": "ตระกูลภาษา"
+    },
+    "nav_parent": "G000040",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-82cf9cd226",
+    "kind": "staged",
+    "label": {
+     "en": "Ethnic religion",
+     "th": "ศาสนาชาติพันธุ์"
+    },
+    "nav_parent": "ENR-0506c5c5c7",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-84f2273dae",
+    "kind": "staged",
+    "label": {
+     "en": "Shia Islam",
+     "th": "นิกายชีอะฮ์"
+    },
+    "nav_parent": "TGP-de164a990d",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-8a1d408f11",
+    "kind": "staged",
+    "label": {
+     "en": "Universal religion",
+     "th": "ศาสนาสากล"
+    },
+    "nav_parent": "ENR-0506c5c5c7",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-8bcfc1e135",
+    "kind": "staged",
+    "label": {
+     "en": "Radical innovation",
+     "th": "นวัตกรรมใหม่อย่างสิ้นเชิง"
+    },
+    "nav_parent": "TGP-767132129a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-93f2fbc304",
+    "kind": "staged",
+    "label": {
+     "en": "Sunni Islam",
+     "th": "นิกายซุนนี"
+    },
+    "nav_parent": "TGP-de164a990d",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-9631484fc6",
+    "kind": "staged",
+    "label": {
+     "en": "Southeast Asian culture area",
+     "th": "เขตวัฒนธรรมเอเชียตะวันออกเฉียงใต้"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-99151ede3a",
+    "kind": "staged",
+    "label": {
+     "en": "Animism",
+     "th": "วิญญาณนิยม"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-9f83acc768",
+    "kind": "staged",
+    "label": {
+     "en": "Roman Catholicism",
+     "th": "นิกายโรมันคาทอลิก"
+    },
+    "nav_parent": "TGP-aefd17539f",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-a975bb8c0a",
+    "kind": "staged",
+    "label": {
+     "en": "Hinduism",
+     "th": "ศาสนาฮินดู"
+    },
+    "nav_parent": "TGP-82cf9cd226",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-aefd17539f",
+    "kind": "staged",
+    "label": {
+     "en": "Christianity",
+     "th": "ศาสนาคริสต์"
+    },
+    "nav_parent": "TGP-8a1d408f11",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-b33888ae55",
+    "kind": "staged",
+    "label": {
+     "en": "Culture",
+     "th": "วัฒนธรรม"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-c5bd39426d",
+    "kind": "staged",
+    "label": {
+     "en": "Protestantism",
+     "th": "นิกายโปรเตสแตนต์"
+    },
+    "nav_parent": "TGP-aefd17539f",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-c81e511aef",
+    "kind": "staged",
+    "label": {
+     "en": "Sikhism",
+     "th": "ศาสนาสิข"
+    },
+    "nav_parent": "G000040",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-d019aa2691",
+    "kind": "staged",
+    "label": {
+     "en": "Judaism",
+     "th": "ศาสนายูดาห์"
+    },
+    "nav_parent": "TGP-82cf9cd226",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-d04faed9d4",
+    "kind": "staged",
+    "label": {
+     "en": "Stimulus diffusion",
+     "th": "การแพร่กระจายแบบกระตุ้น"
+    },
+    "nav_parent": "TGP-dbafbf305b",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-d8615f4ad1",
+    "kind": "staged",
+    "label": {
+     "en": "Austral European culture area",
+     "th": "เขตวัฒนธรรมยุโรปออสเตรเลีย"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-dbafbf305b",
+    "kind": "staged",
+    "label": {
+     "en": "Expansion diffusion",
+     "th": "การแพร่กระจายโดยการขยายตัว"
+    },
+    "nav_parent": "TGP-36a097864a",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-de164a990d",
+    "kind": "staged",
+    "label": {
+     "en": "Islam",
+     "th": "ศาสนาอิสลาม"
+    },
+    "nav_parent": "TGP-8a1d408f11",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-f2b3667897",
+    "kind": "staged",
+    "label": {
+     "en": "Insular Pacific oceanic culture area",
+     "th": "เขตวัฒนธรรมชาวเกาะในมหาสมุทรแปซิฟิก"
+    },
+    "nav_parent": "ENR-a75273f68a",
+    "type": "region"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 2,
+   "edges": 34,
+   "edges_by_type": {
+    "associated_with": 2,
+    "contrasts_with": 3,
+    "contributes_to": 1,
+    "drives": 1,
+    "exemplifies": 7,
+    "is_type_of": 17,
+    "modulates": 1,
+    "occurs_in": 2
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [
+    "ENR-0506c5c5c7",
+    "TGP-f2b3667897"
+   ],
+   "max_degree": 5,
+   "navigation_only": [
+    "TGP-04647d8d5e",
+    "TGP-34122d6786",
+    "TGP-68a4266341",
+    "TGP-6b295d6199",
+    "TGP-75ac9d9205",
+    "TGP-80caa3b63f",
+    "TGP-d8615f4ad1"
+   ],
+   "new_nodes": 45,
+   "new_nodes_by_branch": {
+    "cluster-human": 45
+   },
+   "new_nodes_by_kind": {
+    "class": 4,
+    "context": 1,
+    "staged": 40
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 117,
+   "staged_nodes_with_navigation_only": 7,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ }
+}

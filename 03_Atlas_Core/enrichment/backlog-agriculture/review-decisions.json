@@ -1,0 +1,166 @@
+{
+ "batch": {
+  "case_ids": [
+   "CASE-124164adbf",
+   "CASE-50d097f575",
+   "CASE-5e4d825991",
+   "CASE-65e27011c1",
+   "CASE-6d7dd14f06",
+   "CASE-8a7d897920",
+   "CASE-8f36c1bea0",
+   "CASE-b4edc6aeaf",
+   "CASE-bf043d809c",
+   "CASE-c9ca1ddc6a",
+   "CASE-ce55752915",
+   "CASE-d93e287c6b"
+  ],
+  "commit": "none (working files, not committed)",
+  "source": "discovery author run 2026-12-10, scope agriculture"
+ },
+ "confirmations": [
+  {
+   "level": "confirmed",
+   "rationale": "The passage states the subsistence and commercial division of livestock raising. Evidence items: HUM-02-p0041-x004, HUM-02-p0042-x003.",
+   "ref": "ENR-38fe965370"
+  },
+  {
+   "level": "flagged",
+   "rationale": "Rests on reading herding as livestock raising and leaves open whether it is subsistence raising; the independent review should check the page. Evidence items: HUM-02-p0041-x006, HUM-02-p0041-x003.",
+   "ref": "ENR-476b3c0505"
+  },
+  {
+   "level": "confirmed",
+   "rationale": "Agriculture is defined as producing plants and animals; livestock raising is its animal-producing kind. Evidence items: HUM-02-p0040-x002, HUM-02-p0041-x003.",
+   "ref": "ENR-69040e2641"
+  },
+  {
+   "level": "flagged",
+   "rationale": "Rests on reading herding as livestock raising and leaves open whether it is subsistence raising; the independent review should check the page. Evidence items: HUM-02-p0041-x005, HUM-02-p0041-x003.",
+   "ref": "ENR-ea304edfeb"
+  },
+  {
+   "level": "confirmed",
+   "rationale": "The passage states the subsistence and commercial division of livestock raising. Evidence items: HUM-02-p0041-x004, HUM-02-p0041-x007.",
+   "ref": "ENR-f6b2987de8"
+  }
+ ],
+ "decisions": [
+  {
+   "case": "CASE-124164adbf",
+   "decision": "accept",
+   "rationale": "Seasonal herding of animals is a way of raising livestock; kept at the general level because the textbook does not say whether it is subsistence raising.",
+   "results": [
+    "ENR-476b3c0505"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-50d097f575",
+   "decision": "accept",
+   "rationale": "Modernization of agriculture is a change in agricultural production (machines replacing farm labour); navigation under agriculture only.",
+   "results": [
+    "placement:TGP-b768874445"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-5e4d825991",
+   "decision": "accept",
+   "rationale": "The passage divides livestock raising into subsistence and commercial and describes subsistence raising; accepted as a subtype.",
+   "results": [
+    "ENR-f6b2987de8"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-65e27011c1",
+   "decision": "hold",
+   "rationale": "The textbook does not say where mixed farming falls; held rather than asserted as a subtype.",
+   "results": [
+    "unresolved:mixed-farming-parent"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-6d7dd14f06",
+   "decision": "hold",
+   "rationale": "Provisional self-review only; independent or owner confirmation is still required before ingestion.",
+   "results": [
+    "unresolved:independent-confirmation"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-8a7d897920",
+   "decision": "hold",
+   "rationale": "Primitive herding plausibly belongs under subsistence livestock raising but semi-nomadic herding conflicts with its gloss; needs the page, so the narrower links are held.",
+   "results": [
+    "unresolved:herding-subsistence"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-8f36c1bea0",
+   "decision": "accept",
+   "rationale": "Navigation only: mixed farming sits in the livestock raising passages and its Thai label begins with livestock raising, but its subtype status is unsettled.",
+   "results": [
+    "placement:TGP-28a4574a50"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-b4edc6aeaf",
+   "decision": "accept",
+   "rationale": "The passage divides livestock raising into subsistence and commercial and defines commercial raising; accepted as a subtype, consistent with the approved contrast between the two.",
+   "results": [
+    "ENR-38fe965370"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-bf043d809c",
+   "decision": "accept",
+   "rationale": "Agriculture is defined as producing plants and animals, so livestock raising is its animal-producing kind; inferred from two passages, not stated as a subtype.",
+   "results": [
+    "ENR-69040e2641"
+   ],
+   "verification": "verified"
+  },
+  {
+   "case": "CASE-c9ca1ddc6a",
+   "decision": "accept",
+   "rationale": "Herding animals between pastures is a way of raising livestock; kept at the general level because the textbook does not say whether it is subsistence raising.",
+   "results": [
+    "ENR-ea304edfeb"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-ce55752915",
+   "decision": "hold",
+   "rationale": "A labelling decision for the editor; the textbook's own term is kept in the graph meanwhile.",
+   "results": [
+    "unresolved:primitive-herding-label"
+   ],
+   "verification": "conditional"
+  },
+  {
+   "case": "CASE-d93e287c6b",
+   "decision": "hold",
+   "rationale": "A vocabulary decision for the owner: whether to add an activity or practice node type. Concept is used meanwhile, as the definitions allow.",
+   "results": [
+    "unresolved:activity-node-type"
+   ],
+   "verification": "conditional"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses. "
+ },
+ "schema": 1,
+ "stage": "post-editorial-ontology-enrichment"
+}

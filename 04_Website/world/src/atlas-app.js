@@ -119,7 +119,7 @@ async function load(key, { keepFocus = false } = {}) {
   try { const u = new URL(location.href); u.searchParams.set('data', key); history.replaceState(null, '', u); } catch {}
   window.dispatchEvent(new CustomEvent('atlas-loaded', { detail: key }));
 }
-const statusLabel = n => n.status === 'core' ? 'Core concept' : n.status === 'proposed' ? 'Proposed · pending editorial' : n.status === 'record' ? 'Extracted record' : 'Synthetic';
+const statusLabel = n => n.status === 'core' ? 'Core concept' : n.status === 'proposed' && n.concept && n.concept.status === 'enrichment_provisional' ? (n.concept.enrichment && n.concept.enrichment.review === 'claude_secondary' ? 'Proposed · Claude secondary review, not independent' : 'Proposed · enrichment, awaiting independent review') : n.status === 'proposed' ? 'Proposed · pending editorial' : n.status === 'record' ? 'Extracted record' : 'Synthetic';
 const colorOf = n => (dark ? BRANCH_DARK : BRANCH_LIGHT)[n.branch % 6];
 const en = n => (n.label && n.label.en) || n.id;
 const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { const v = stack.pop(); out.push(v); for (const c of kids[v]) stack.push(c); } return out; };
@@ -240,9 +240,19 @@ function detail(i) {
   } else if (n.status === 'proposed') {
     element('p', c.rationale || 'Proposed from the textbook extraction.', ov, 'definition');
     const parent = n.parent >= 0 ? model.nodes[n.parent] : null;
-    element('p', 'Proposed under ' + (parent ? en(parent) : 'its branch') + '. It is not in Atlas Core: the editorial review has not admitted it, and its identifier is provisional.', ov, 'eyebrow');
+    element('p', 'Proposed under ' + (parent ? en(parent) : 'its branch') + '. ' + (c.status === 'enrichment_provisional'
+      ? (c.enrichment && c.enrichment.review === 'claude_secondary' ? 'Ontology enrichment preview: placement, type, links and evidence claims were accepted by a Claude secondary review (a fresh reviewer, not independent ChatGPT confirmation). It is not in Atlas Core, and its identifier is provisional.' : 'Ontology enrichment preview: placement, type and links were accepted provisionally and await independent review. It is not in Atlas Core, and its identifier is provisional.')
+      : 'It is not in Atlas Core: the editorial review has not admitted it, and its identifier is provisional.'), ov, 'eyebrow');
   } else if (n.status === 'record') element('p', 'An approved extracted record (' + n.type + ') shown as its own node only in this reference view. In the atlas it is attached knowledge on its concept.', ov, 'definition');
   else element('p', 'Generated for performance testing. Not Atlas data.', ov, 'definition');
+  const ev = c && c.enrichment && c.enrichment.evidence;
+  if (ev && (ev.items.length || ev.citations.length)) {  // ontology-enrichment evidence: approved textbook items and external citations
+    const sec = inspectorSection('Enrichment evidence · ' + (ev.items.length + ev.citations.length));
+    element('p', 'Evidence for the provisional ' + (c.enrichment.kind || 'placement') + ' (tier: ' + (ev.tier || 'textbook') + '). ' + (c.enrichment.review === 'claude_secondary' ? 'Accepted by Claude secondary review; not independent.' : 'Awaiting independent review.'), sec, 'eyebrow');
+    const byId = new Map(original.staged.knowledge.map(k => [k.id, k]));
+    for (const id of ev.items) { const k = byId.get(id), r = element('div', '', sec, 'record'); element('b', k ? (KIND_LABEL[k.kind] || k.kind) + ' · ' + k.label : id, r); element('p', k ? sourceLine(k) : id, r, 'src'); }
+    for (const x of ev.citations) { const r = element('div', '', sec, 'record'); const a = element('a', x.title, r); a.href = x.url; a.target = '_blank'; a.rel = 'noopener'; element('p', '“' + x.quote + '” · ' + x.source_class + ' · ' + x.locator + ' · accessed ' + x.accessed, r, 'src'); }
+  }
   const recs = knowledgeBy.get(n.id) || [];
   if (recs.length) {
     const sec = inspectorSection('Textbook records · ' + recs.length);

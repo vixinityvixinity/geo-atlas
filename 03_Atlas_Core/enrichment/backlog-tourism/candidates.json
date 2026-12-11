@@ -1,0 +1,1184 @@
+{
+ "categories": [],
+ "classes": [
+  {
+   "aliases": [],
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0004-x005"
+    ],
+    "unreviewed_locators": []
+   },
+   "id": "ENR-db0fd9a450",
+   "label": {
+    "en": "Impacts of tourism",
+    "th": "ผลกระทบของการท่องเที่ยว"
+   },
+   "member_type": "is_type_of",
+   "members": [
+    {
+     "evidence": {
+      "citations": [],
+      "items": [
+       "HUM-04-p0005-x001"
+      ],
+      "unreviewed_locators": []
+     },
+     "ref": "TGP-4e73d0acf9",
+     "review_status": "accepted_provisional",
+     "tier": "textbook"
+    },
+    {
+     "evidence": {
+      "citations": [],
+      "items": [
+       "HUM-04-p0006-x005",
+       "HUM-04-p0004-x005"
+      ],
+      "unreviewed_locators": []
+     },
+     "ref": "TGP-d545f2dec6",
+     "review_status": "accepted_provisional",
+     "tier": "textbook"
+    }
+   ],
+   "node_type": "classification",
+   "parent": "G000046",
+   "question": "Add 'Impacts of tourism' under Tourism geography, with environmental impact and social and cultural impact as members?",
+   "rationale": "The impacts passage says tourism has positive and negative environmental, social, cultural and economic impacts, and the two impact concepts are staged separately. The grouping is the textbook's own. Economic impact is not staged, so the class has two members for now.",
+   "review_status": "accepted_provisional",
+   "scope": "tourism",
+   "th_status": "needs_review",
+   "tier": "textbook"
+  }
+ ],
+ "discovery": {
+  "date": "2026-12-10",
+  "inputs": [
+   "scope-input.json",
+   "hints.json (lexical, never evidence)",
+   "Core 03_Atlas_Core/data (read-only)"
+  ],
+  "method": "AI-assisted: Claude read the approved item glosses on every scope page and the Core concepts they attach to, and wrote candidates by hand. No web sources were used; every candidate is textbook or inferred tier. Lexical hints were consulted but are never evidence."
+ },
+ "editorial_overlay": {
+  "alias_removals": [],
+  "consolidations": [],
+  "index_only": [
+   {
+    "case": "CASE-b71e9293ce",
+    "rationale": "One photo example of a tourist attraction (Fig 6.2), not an enduring concept. Kept as an index heading; the photo and the London example stay as evidence for Tourist attraction.",
+    "ref": "TGP-37643ba1f7",
+    "retained_claims": [
+     "HUM-03-p0059-x001"
+    ]
+   },
+   {
+    "case": "CASE-26dee3bfbe",
+    "rationale": "A sorting scheme over three existing forms of tourism, like Creative tourism approaches. Kept as an index heading; its three forms link directly to Tourism and its statements stay as evidence.",
+    "ref": "TGP-d49a16cb33",
+    "retained_claims": [
+     "HUM-03-p0074-x006",
+     "HUM-03-p0074-x005"
+    ]
+   },
+   {
+    "case": "CASE-1a9b1deae5",
+    "rationale": "Names the subject of one figure (Fig 6.1), not an enduring concept. Kept as an index heading; the Venn statement stays as evidence for the Tourism and Recreation overlap.",
+    "ref": "TGP-ef6d9fdf55",
+    "retained_claims": [
+     "HUM-03-p0057-x004"
+    ]
+   },
+   {
+    "case": "CASE-988f7f903b",
+    "rationale": "A sorting heading over the three creative tourism approaches, which are already approved as contributing to Creative tourism. Kept as an index heading; its statement stays as evidence.",
+    "ref": "TGP-f467addd38",
+    "retained_claims": [
+     "HUM-04-p0016-x005"
+    ]
+   }
+  ],
+  "resolved_cases": [],
+  "scan_extractions": []
+ },
+ "placements": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0078-x002",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-510980427e",
+   "rationale": "Sport tourism is defined as travel for exercise or watching sports; navigation under Tourism: the concept is a named form of tourism by its own definition, but the passages do not call it a type of tourism, so no semantic link is asserted.",
+   "ref": "TGP-5f137b344d",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0077-x006",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-510980427e",
+   "rationale": "Rural tourism is defined as tourism outside cities; navigation under Tourism: the concept is a named form of tourism by its own definition, but the passages do not call it a type of tourism, so no semantic link is asserted.",
+   "ref": "TGP-688eeafb91",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0001-x004",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-510980427e",
+   "rationale": "Festival tourism is travel to a locality's major festivals; navigation under Tourism: the concept is a named form of tourism by its own definition, but the passages do not call it a type of tourism, so no semantic link is asserted.",
+   "ref": "TGP-a9947f9268",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0077-x002",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-510980427e",
+   "rationale": "Urban tourism is tourism in cities; navigation under Tourism: the concept is a named form of tourism by its own definition, but the passages do not call it a type of tourism, so no semantic link is asserted.",
+   "ref": "TGP-b04176a880",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0077-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "G000042",
+   "rationale": "Cities are hubs, hold cultural sites and are gateways to other attractions, so urban tourism also belongs under Urban geography; navigation only, the primary home stays under Tourism.",
+   "ref": "TGP-b04176a880",
+   "review_status": "accepted_provisional",
+   "secondary": true,
+   "tier": "textbook"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0014-x003",
+     "HUM-04-p0015-x002",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-510980427e",
+   "rationale": "Creative tourism is defined as tourism that lets visitors develop creative potential; navigation under Tourism: the concept is a named form of tourism by its own definition, but the passages do not call it a type of tourism, so no semantic link is asserted.",
+   "ref": "TGP-b216bea2b0",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0013-x004",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "parent": "TGP-510980427e",
+   "rationale": "Community-based tourism is defined as tourism arising from conservation and rural tourism with locals as managers; navigation under Tourism: the concept is a named form of tourism by its own definition, but the passages do not call it a type of tourism, so no semantic link is asserted.",
+   "ref": "TGP-f3e4ca445c",
+   "review_status": "accepted_provisional",
+   "tier": "inferred"
+  }
+ ],
+ "rejected": [
+  {
+   "from": "TGP-769aa4d5c5",
+   "reason": "Shared word only. Festival market is a city-area development model with rides, food and crafts; festival tourism is travel to a locality's major festivals. No passage relates them.",
+   "to": "TGP-a9947f9268",
+   "type": "associated_with"
+  },
+  {
+   "from": "TGP-6a84ebc734",
+   "reason": "Creative spectacle lists local festivals among its events, but no passage links it to festival tourism; the shared theme is not evidence.",
+   "to": "TGP-a9947f9268",
+   "type": "associated_with"
+  },
+  {
+   "from": "TGP-6987a37a52",
+   "reason": "The textbook says responsible tourism is a policy, not a type of tourism, so it is not placed under Tourism either.",
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "from": "TGP-fbdac9490f",
+   "reason": "The model passage names three elements and an outbound and return flow in its figure, but no passage says the model explains tourist flow as discussed under mobility.",
+   "to": "TGP-98e6ff045d",
+   "type": "explains"
+  },
+  {
+   "from": "TGP-0353e03f62",
+   "reason": "Robinson (2012) says mobility drives development in tourism among other fields; mapping that to Growth of tourism would remap it to an endpoint the passage does not state.",
+   "to": "TGP-0c5c339dd8",
+   "type": "drives"
+  },
+  {
+   "from": "TGP-636558b852",
+   "reason": "Tourists are called tourism demand, but the endpoint joins demand and supply; a link waits for the editorial split of that concept.",
+   "to": "TGP-48f270f82c",
+   "type": "part_of"
+  },
+  {
+   "from": "TGP-1e25147c13",
+   "reason": "Attractions are called supply, but the endpoint joins demand and supply; a link waits for the editorial split of that concept.",
+   "to": "TGP-48f270f82c",
+   "type": "part_of"
+  },
+  {
+   "from": "G000052",
+   "reason": "The passage is about warming and natural hazards harming cold-area tourism such as skiing and damaged sites; a general link to all tourism overstates it, so only winter sports is linked.",
+   "to": "TGP-510980427e",
+   "type": "contributes_to"
+  }
+ ],
+ "relationships": [
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0074-x006",
+     "HUM-03-p0074-x005",
+     "HUM-03-p0077-x001",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-b850ca60cd",
+   "id": "ENR-11e6bf2027",
+   "qualifier": "Matches the culture-based form of the textbook's classification by resource source; the match of 'man-made or culture-based' to cultural tourism is by definition, not by label.",
+   "rationale": "The classification by resource source (Fig 6.9) names man-made or culture-based tourism as one of three forms; cultural tourism is defined by tangible and intangible cultural heritage created by societies.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0004-x002",
+     "HUM-04-p0002-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-d94bc4b78d",
+   "id": "ENR-525c4b84d3",
+   "rationale": "NEAT tourism is defined as a hybrid of nature-based, ecotourism and adventure tourism; approved links already cover the nature-based and adventure parts and this adds the ecotourism part.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-b1a99c114d",
+   "type": "includes"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0006-x001",
+     "HUM-03-p0065-x001",
+     "HUM-04-p0005-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-c4696a0f6f",
+   "id": "ENR-5750ec26d3",
+   "qualifier": "Emissions, air pollution and airport noise from flights; one source among several of tourism's environmental impact.",
+   "rationale": "The textbook gives air travel as the fastest growing emission source and says many flights affect the air and destination communities through pollution and airport noise.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-4e73d0acf9",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0057-x001",
+     "HUM-03-p0056-x002",
+     "HUM-03-p0057-x004"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-510980427e",
+   "id": "ENR-5ac1c774b7",
+   "qualifier": "In Hall's (2005) Venn model of tourism, leisure and recreation, the overlap is voluntary free-time travel; neither concept contains the other.",
+   "rationale": "Fig 6.1 (after Hall 2005) places tourism and recreation as partly overlapping inside leisure, and the tourism definition says the overlap is chosen free-time travel.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-be40693ee0",
+   "type": "overlaps"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0074-x003",
+     "HUM-03-p0074-x002",
+     "HUM-03-p0075-x009"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-7b993736dd",
+   "id": "ENR-75de57e6fc",
+   "rationale": "The niche tourism passage lists geotourism among its niche types. Geotourism is separately approved as a type of nature-based tourism, so it has two broader concepts.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-996f4ed1fe",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0074-x003",
+     "HUM-03-p0074-x002",
+     "HUM-03-p0079-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-eac22fc11a",
+   "id": "ENR-7b7154e2c8",
+   "rationale": "The niche tourism passage lists agritourism (farm tourism) among its niche types. Agritourism is separately approved as a type of cultural tourism, so it has two broader concepts.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-996f4ed1fe",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0006-x002",
+     "HUM-03-p0078-x005"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "G000052",
+   "id": "ENR-8402034f4c",
+   "qualifier": "Warming reduces snow for skiing in cold areas; not a claim about every winter sport or every region.",
+   "rationale": "The impacts passage says warming hurts cold-area tourism such as skiing for lack of snow, and winter sports are skiing-type sports in cold, snowy terrain; the two passages sit in different volumes.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-9057296c21",
+   "type": "counteracts"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0078-x010",
+     "HUM-04-p0013-x001",
+     "HUM-03-p0078-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-0f2283f557",
+   "id": "ENR-89a886767f",
+   "qualifier": "The HUM-04 concept stresses event-led urban facilities; the HUM-03 type is event watching. Treated as the same idea per the editorial recommendation.",
+   "rationale": "The sport tourism types include sport events such as watching the Olympics, and the urban development passage describes sport events such as the Olympics and World Cup; the editorial case recommends treating this concept as a type of sport tourism.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-5f137b344d",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0057-x002",
+     "HUM-03-p0058-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-636558b852",
+   "id": "ENR-8c18a26469",
+   "qualifier": "Distinguished by length of stay in the textbook's WTO-style definitions (overnight or over 24 hours versus none); both are kinds of visitor.",
+   "rationale": "The tourist definition requires at least one night (or over 24 hours) while the excursionist definition excludes an overnight stay; the two definitions are set against each other by length of stay but the passages do not state the contrast together.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-80cc47a06f",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0060-x005",
+     "HUM-03-p0058-x005"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-8e74adf71f",
+   "id": "ENR-95135fb480",
+   "rationale": "The destination area is defined as the area that is the goal of travel to tourist attractions, so the destination area and attractions are linked in the textbook's own definition.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-1e25147c13",
+   "type": "associated_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0002-x005",
+     "HUM-04-p0006-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "G000052",
+   "id": "ENR-a73a465617",
+   "qualifier": "A stated driver of interest in ecotourism, through measures to reduce warming and heat release; not a claim that climate change causes ecotourism.",
+   "rationale": "The textbook lists climate change (global warming and the measures to reduce it) as one driver of interest in ecotourism.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-b1a99c114d",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0004-x005",
+     "HUM-04-p0006-x005",
+     "HUM-03-p0055-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-510980427e",
+   "id": "ENR-aea2eed88d",
+   "qualifier": "Tourism has both positive and negative social and cultural impacts; the textbook's example is negative (loss of privacy and authenticity).",
+   "rationale": "The impacts passage says tourism has environmental, social, cultural and economic impacts, and gives loss of privacy and authenticity as a social and cultural example; this mirrors the approved link to environmental impact.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-d545f2dec6",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0057-x003",
+     "HUM-03-p0057-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-828f4d8289",
+   "id": "ENR-bb52753b51",
+   "rationale": "The tourist definition says a tourist may be domestic or international, and the domestic tourist is defined as a resident travelling within the own country; this mirrors the approved international tourist link.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-636558b852",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0063-x005",
+     "HUM-03-p0064-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-98e6ff045d",
+   "id": "ENR-bcb05fe22b",
+   "rationale": "The tourist flow passage defines it as the mobility or flow of tourism, and mobility is defined as the state of people or things that move; tourist flow is the tourism-specific form.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-0353e03f62",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0060-x007",
+     "HUM-03-p0060-x008",
+     "HUM-03-p0056-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-c95ced311c",
+   "id": "ENR-cae0de4294",
+   "qualifier": "Income as a basic enabling factor (World Travel Monitor 2011: high-income travellers make international trips up to twice as often); not the only factor.",
+   "rationale": "Income is described as a basic socioeconomic factor enabling travel, with high-income people making international trips more often, and tourism is defined as travel; the passages do not state the link to the Tourism concept itself.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-510980427e",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-04-p0005-x003",
+     "HUM-04-p0005-x002",
+     "HUM-03-p0067-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-27611fe8ee",
+   "id": "ENR-cb75e52eee",
+   "qualifier": "Rests on one anchoring case study of coral damage; not a claim about every cruise.",
+   "rationale": "A case study in the environmental impact passage says one day of anchoring from cruise ships destroyed about half a football field of coral, with recovery estimated at fifty years.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-4e73d0acf9",
+   "type": "contributes_to"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0074-x003",
+     "HUM-03-p0074-x002",
+     "HUM-04-p0001-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-cfbe6327f0",
+   "id": "ENR-d23ee371d0",
+   "qualifier": "Listed by the textbook as a niche type; it may also be treated as a form of wellness tourism, so this is not its only home.",
+   "rationale": "The niche tourism passage lists health or spa tourism among its niche types; the spa and wellness passage defines it as tourism focused on restoring body and mind.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-996f4ed1fe",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0074-x006",
+     "HUM-03-p0074-x005",
+     "HUM-04-p0001-x008",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-fdba5832e8",
+   "id": "ENR-d6c8868c71",
+   "qualifier": "Matches the hybrid form of the classification by resource source; the two names are treated as one form.",
+   "rationale": "The classification by resource source (Fig 6.9) shows hybrid or multi-purpose tourism in the overlap of the nature-based and culture-based circles; combined or multi-purpose tourism is defined as grouping both.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0077-x006",
+     "HUM-03-p0079-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-688eeafb91",
+   "id": "ENR-e57e418b23",
+   "qualifier": "Rural tourism now includes farm-based livelihoods that agritourism covers; the textbook files agritourism under cultural tourism, so this is an overlap, not a subtype.",
+   "rationale": "Rural tourism is said to include local activities and livelihoods such as farming, and agritourism is tourism in farm areas, crops and livestock; the passages do not relate the two concepts directly.",
+   "review_status": "accepted_provisional",
+   "tier": "inferred",
+   "to": "TGP-eac22fc11a",
+   "type": "overlaps"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0075-x007",
+     "HUM-04-p0002-x001"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-1f45f0887b",
+   "id": "ENR-e5d72c797e",
+   "qualifier": "Stated as a link in the wildlife passage; not a claim that wildlife tourism is always ecotourism.",
+   "rationale": "The wildlife tourism passage says it is linked to conservation and ecotourism; ecotourism is defined by conservation and non-disturbance of nature.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-b1a99c114d",
+   "type": "associated_with"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0074-x006",
+     "HUM-03-p0074-x005",
+     "HUM-03-p0075-x001",
+     "HUM-03-p0055-x003"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-5d32ed3479",
+   "id": "ENR-e73baa8218",
+   "qualifier": "One of three forms in the textbook's classification by resource source (nature-based, culture-based, hybrid); the forms overlap.",
+   "rationale": "The tourism-by-resource-source classification (Fig 6.9) names nature-based tourism as one of three forms of tourism; the heading itself is index-only, so the link goes to Tourism.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0078-x004",
+     "HUM-03-p0078-x005",
+     "HUM-03-p0078-x002"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-9057296c21",
+   "id": "ENR-e88c1fa7e0",
+   "qualifier": "One of five sport tourism types listed by the textbook.",
+   "rationale": "The sport tourism passage says it is divided into five types and lists winter sports with the other four; this is the narrower predicate for the approved association.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-5f137b344d",
+   "type": "is_type_of"
+  },
+  {
+   "evidence": {
+    "citations": [],
+    "items": [
+     "HUM-03-p0068-x001",
+     "HUM-03-p0068-x005",
+     "HUM-03-p0064-x006"
+    ],
+    "unreviewed_locators": []
+   },
+   "from": "TGP-c4696a0f6f",
+   "id": "ENR-f0b82b3b03",
+   "qualifier": "Reinforcing in both directions per the textbook; a causal direction is not asserted.",
+   "rationale": "Air transport is said to promote international travel and raise arrivals, and the growth passage says air transport expands as travel grows, so the two reinforce each other.",
+   "review_status": "accepted_provisional",
+   "tier": "textbook",
+   "to": "TGP-0c5c339dd8",
+   "type": "associated_with"
+  }
+ ],
+ "schema": 2,
+ "schema_extension": {
+  "note": "No new relationship types proposed for this scope; explains, builds_on and counteracts are adopted in the Core vocabulary.",
+  "review_status": "adopted",
+  "types": {}
+ },
+ "stage": "post-editorial-ontology-enrichment",
+ "title": "Ontology enrichment discovery: Tourism geography",
+ "type_audit": [
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "Mobility is defined as the state of people or things that move, an observable occurrence with no stated mechanism.",
+   "ref": "TGP-0353e03f62",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Mobility is defined as the state of people or things that move, an observable occurrence with no stated mechanism."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of place in the tourism system (the starting area of travel).",
+   "ref": "TGP-059c709523",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of place in the tourism system (the starting area of travel)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "process",
+   "rationale": "Growth of tourism is a change over time with outcomes (fast growth, spread to LEDCs).",
+   "ref": "TGP-0c5c339dd8",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Growth of tourism is a change over time with outcomes (fast growth, spread to LEDCs)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "Read as a form of sport tourism per the editorial case; the model type does not fit a kind of event-led tourism.",
+   "ref": "TGP-0f2283f557",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Read as a form of sport tourism per the editorial case; the model type does not fit a kind of event-led tourism."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of place or object that draws tourists (places, atmosphere, local culture).",
+   "ref": "TGP-1e25147c13",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of place or object that draws tourists (places, atmosphere, local culture)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A heading on activities that attract tourists; no narrower type fits.",
+   "ref": "TGP-1eb088732b"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-1f45f0887b",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "Motivation is a general idea (a factor with five stated types); the item type 'classification' labels the list, not the concept.",
+   "ref": "TGP-20e60efc46",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Motivation is a general idea (a factor with five stated types); the item type 'classification' labels the list, not the concept."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of travel (cruise travel) as an observed activity.",
+   "ref": "TGP-27611fe8ee",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of travel (cruise travel) as an observed activity."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "Two paired definitions held for splitting; no narrower type fits.",
+   "ref": "TGP-4841ecf54f"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "Two economic ideas held for splitting; no narrower type fits.",
+   "ref": "TGP-48f270f82c"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "classification",
+   "rationale": "Divides tourism into internal, national and international scopes; a scheme.",
+   "ref": "TGP-4e640a3957"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "An observed effect of tourism on the environment, described without a single mechanism.",
+   "ref": "TGP-4e73d0acf9",
+   "review_rationale": "Checked against the node-type definition and the item glosses: An observed effect of tourism on the environment, described without a single mechanism."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "Tourism is travel and temporary stay outside the usual environment, an observable activity; the item type 'classification' only reflects its list of four components.",
+   "ref": "TGP-510980427e",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Tourism is travel and temporary stay outside the usual environment, an observable activity; the item type 'classification' only reflects its list of f"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-523129cf8b",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-5d32ed3479",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-5f137b344d",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of person or group (the visitor who stays at least one night), like a group in a country classification.",
+   "ref": "TGP-636558b852",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of person or group (the visitor who stays at least one night), like a group in a country classification."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-688eeafb91",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "The textbook says it is a policy, not a type of tourism; no narrower type fits.",
+   "ref": "TGP-6987a37a52"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "One of three creative tourism approaches (events, shows, festivals); no narrower type fits.",
+   "ref": "TGP-6a84ebc734"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A named framework of 11 indicators, not a scheme that divides things into classes; no narrower type fits.",
+   "ref": "TGP-6ba30a6f4a",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A named framework of 11 indicators, not a scheme that divides things into classes; no narrower type fits."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of travel (river and sea travel) as an observed activity.",
+   "ref": "TGP-70f06f9e9c",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of travel (river and sea travel) as an observed activity."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of urban area developed for shopping, food and entertainment.",
+   "ref": "TGP-769aa4d5c5",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of urban area developed for shopping, food and entertainment."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-795034c658",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "classification",
+   "rationale": "UN Statistics Division scheme splitting travel into domestic and international.",
+   "ref": "TGP-7ae8509599"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-7b993736dd",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of visitor (no overnight stay), a group of people like a tourist.",
+   "ref": "TGP-80cc47a06f",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of visitor (no overnight stay), a group of people like a tourist."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of tourist, defined by residence and travel within the own country.",
+   "ref": "TGP-828f4d8289",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of tourist, defined by residence and travel within the own country."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "classification",
+   "rationale": "Divides travel by route into land, water and air; a scheme.",
+   "ref": "TGP-842aa8d606"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "One of three creative tourism approaches (decorated places); no narrower type fits.",
+   "ref": "TGP-84a84dc22b"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type. The item type 'classification' reflects the brand-component list.",
+   "ref": "TGP-8d9b0035df",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of place in the tourism system (the goal of travel).",
+   "ref": "TGP-8e74adf71f",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of place in the tourism system (the goal of travel)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-9057296c21",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "One of three creative tourism approaches (joint activities of tourists and hosts); no narrower type fits.",
+   "ref": "TGP-98bc7bbd02"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "Tourist flow is the observed mobility of tourists and travel trends.",
+   "ref": "TGP-98e6ff045d",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Tourist flow is the observed mobility of tourists and travel trends."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-996f4ed1fe",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-a18537dc71",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-a9947f9268",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of travel (rail travel) as an observed activity.",
+   "ref": "TGP-afe8e28616",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of travel (rail travel) as an observed activity."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-b04176a880",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type. The item type 'classification' reflects its list of components.",
+   "ref": "TGP-b1a99c114d",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-b216bea2b0",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-b850ca60cd",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "Recreation is an observable voluntary free-time activity with no stated mechanism.",
+   "ref": "TGP-be40693ee0",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Recreation is an observable voluntary free-time activity with no stated mechanism."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of travel (air transport) as an observed activity.",
+   "ref": "TGP-c4696a0f6f",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of travel (air transport) as an observed activity."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "variable",
+   "rationale": "Income is a measurable quantity that enables travel (high-income travellers make more trips).",
+   "ref": "TGP-c95ced311c",
+   "review_rationale": "Checked against the node-type definition and the item glosses: Income is a measurable quantity that enables travel (high-income travellers make more trips)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of place in the tourism system (the connecting area).",
+   "ref": "TGP-cd56d65d22",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of place in the tourism system (the connecting area)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "concept",
+   "rationale": "A heading for utilities and services that support travel; no narrower type fits.",
+   "ref": "TGP-cd9c55e4bb"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of travel (road travel) as an observed activity.",
+   "ref": "TGP-ce63b8206c",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of travel (road travel) as an observed activity."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-cfbe6327f0",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "An observed effect of tourism on society and culture, described without a single mechanism.",
+   "ref": "TGP-d545f2dec6",
+   "review_rationale": "Checked against the node-type definition and the item glosses: An observed effect of tourism on society and culture, described without a single mechanism."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of city developed with technology, creative art and local identity.",
+   "ref": "TGP-d75815230e",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of city developed with technology, creative art and local identity."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-d94bc4b78d",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of city (a run-down downtown rebuilt as a themed leisure centre).",
+   "ref": "TGP-e216bd817f",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of city (a run-down downtown rebuilt as a themed leisure centre)."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "entity",
+   "rationale": "A kind of tourist (a visitor to another country), a group of people.",
+   "ref": "TGP-e5d1c87a46",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A kind of tourist (a visitor to another country), a group of people."
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type.",
+   "ref": "TGP-eac22fc11a",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type. It is a management approach as well, but the passage treats it as tourism arising from conservation and rural tourism.",
+   "ref": "TGP-f3e4ca445c",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "model",
+   "rationale": "Leiper's model of the tourism system; a simplified representation of a system.",
+   "ref": "TGP-fbdac9490f"
+  },
+  {
+   "decision": "accept",
+   "proposed_type": "phenomenon",
+   "rationale": "A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas that fit no narrower type. The item type 'classification' reflects its list of four combined types.",
+   "ref": "TGP-fdba5832e8",
+   "review_rationale": "Checked against the node-type definition and the item glosses: A form of tourism is an observed human activity pattern, so it takes the type of Tourism itself (phenomenon) rather than concept, which is for ideas t"
+  }
+ ],
+ "unresolved": [
+  {
+   "id": "demand-supply-split",
+   "question": "The editorial cases recommend splitting Tourism demand and supply, Domestic and international travel, and Inbound and outbound travel into their separate ideas. Splitting needs new staged concepts with approved items (demand, supply, domestic, international, inbound, outbound), which discovery cannot create. Until then no link is made through them (for example Tourist as demand, Tourist attraction as supply). Approve the split or a bounded extraction?",
+   "refs": [
+    "TGP-48f270f82c",
+    "TGP-7ae8509599",
+    "TGP-4841ecf54f"
+   ],
+   "status": "held"
+  },
+  {
+   "id": "urban-tourism-development-heading",
+   "question": "Creative city, Fantasy city, Festival market and the sport event concept appear together in the urban tourism development passage. The heading Urban tourism development (TGP-9889b0abc1) has no approved item, so it cannot be a class or an endpoint yet. Approve its heading as an item so the four can be grouped?",
+   "refs": [
+    "TGP-d75815230e",
+    "TGP-e216bd817f",
+    "TGP-769aa4d5c5",
+    "TGP-0f2283f557"
+   ],
+   "status": "held"
+  },
+  {
+   "id": "leisure-endpoint",
+   "question": "Fig 6.1 puts tourism and recreation inside leisure, but Leisure (TGP-d075dd9851) has no approved item, so only the Tourism and Recreation overlap is proposed. Approve a Leisure item so Tourism and Recreation can link to it?",
+   "refs": [
+    "TGP-510980427e",
+    "TGP-be40693ee0"
+   ],
+   "status": "held"
+  },
+  {
+   "id": "air-travel-climate-change",
+   "question": "The air travel quote (WWF) says jets are the fastest growing emission source, and climate change is a separate Core concept, but the approved gloss does not state the link between the two. Does the page state that air travel emissions contribute to climate change? If so, add Air travel contributes_to Climate change.",
+   "refs": [
+    "TGP-c4696a0f6f",
+    "G000052"
+   ],
+   "status": "held"
+  },
+  {
+   "id": "sport-event-label",
+   "question": "The editorial case recommends relabelling the sport event concept 'Sport event tourism' as a type of Sport tourism. The link is proposed (inferred) but the relabel changes a staged label and is left to the editorial step. The HUM-04 passage stresses event-led urban facilities, the HUM-03 type is event watching: one concept or two?",
+   "refs": [
+    "TGP-0f2283f557"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "agritourism-primary-parent",
+   "question": "Agritourism is approved as a type of cultural tourism, listed by the textbook as a niche type, and overlaps rural tourism. Is cultural tourism the right primary parent, or should a rural or niche parent come first? The approved link is not reopened here.",
+   "refs": [
+    "TGP-eac22fc11a",
+    "TGP-b850ca60cd",
+    "TGP-996f4ed1fe",
+    "TGP-688eeafb91"
+   ],
+   "status": "pending"
+  },
+  {
+   "id": "tourism-forms-as-phenomenon",
+   "question": "This review types Tourism and its forms (ecotourism, urban tourism, travel modes and so on) as phenomenon, following the rule that a kind of thing takes the type of the thing, and keeps concept for policies and approaches (responsible tourism) and component headings. The node-type definitions do not name human activities. Is phenomenon the right reading for tourism forms?",
+   "refs": [
+    "TGP-510980427e"
+   ],
+   "resolution": "Applied provisionally (2026-12-10): phenomenon fits 'an observable occurrence described without a stated mechanism'; concept is for ideas that fit no narrower type. Confirm in the independent review.",
+   "status": "accepted_provisional"
+  },
+  {
+   "id": "independent-confirmation",
+   "question": "Every accepted_provisional decision is Claude's self-review. It needs independent or owner confirmation before ingestion.",
+   "refs": [],
+   "status": "pending"
+  }
+ ]
+}

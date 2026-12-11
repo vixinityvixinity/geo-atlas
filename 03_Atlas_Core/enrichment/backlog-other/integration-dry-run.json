@@ -1,0 +1,708 @@
+{
+ "if_blocked_clear": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000031",
+     "G000034",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-0edb7a4dba",
+    "id": "ENR-3ffaa95deb",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "G000045",
+    "type": "studied_by"
+   },
+   {
+    "from": "TGP-767132129a",
+    "id": "HUM-02-p0009-xr04",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-0edb7a4dba",
+    "type": "modulates"
+   },
+   {
+    "from": "G000073",
+    "id": "HUM-02-p0045-xr03",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-0edb7a4dba",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-91bebd3d10",
+    "id": "HUM-02-p0046-xr02",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-c15fe3fbda",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": true,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 1,
+   "new_categories": [],
+   "permanent_concept_ids": 13,
+   "relationship_strengths": 4,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-0edb7a4dba",
+    "kind": "staged",
+    "label": {
+     "en": "Land use",
+     "th": "การใช้ที่ดิน"
+    },
+    "nav_parent": "G000038",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geomorph",
+    "cluster": "cluster-physical",
+    "id": "TGP-50415177ca",
+    "kind": "staged",
+    "label": {
+     "en": "Sea stack",
+     "th": "โขดทะเล"
+    },
+    "nav_parent": "G000001",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geomorph",
+    "cluster": "cluster-physical",
+    "id": "TGP-592b01aa95",
+    "kind": "staged",
+    "label": {
+     "en": "Sea arch",
+     "th": "โค้งทะเล"
+    },
+    "nav_parent": "G000001",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-767132129a",
+    "kind": "context",
+    "label": {
+     "en": "Innovation",
+     "th": "นวัตกรรม"
+    },
+    "nav_parent": null,
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-8191b11a49",
+    "kind": "staged",
+    "label": {
+     "en": "round village",
+     "th": "หมู่บ้านรูปวงกลม"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-ocean",
+    "cluster": "cluster-physical",
+    "id": "TGP-91bebd3d10",
+    "kind": "staged",
+    "label": {
+     "en": "continental shelf",
+     "th": "ไหล่ทวีป"
+    },
+    "nav_parent": "G000031",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geomorph",
+    "cluster": "cluster-physical",
+    "id": "TGP-93b5003ab6",
+    "kind": "staged",
+    "label": {
+     "en": "coast",
+     "th": "ชายฝั่ง"
+    },
+    "nav_parent": "G000001",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geo",
+    "cluster": "cluster-physical",
+    "id": "TGP-a23bf057a4",
+    "kind": "staged",
+    "label": {
+     "en": "Coal",
+     "th": "ถ่านหิน"
+    },
+    "nav_parent": "G000034",
+    "type": "material"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-a9b3931f65",
+    "kind": "staged",
+    "label": {
+     "en": "dispersed settlement",
+     "th": "การตั้งถิ่นฐานแบบกระจาย"
+    },
+    "nav_parent": "G000038",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-c0f28a2ba5",
+    "kind": "staged",
+    "label": {
+     "en": "grid village",
+     "th": "หมู่บ้านผังตารางกริด"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-c15fe3fbda",
+    "kind": "context",
+    "label": {
+     "en": "Fishing",
+     "th": "การประมง"
+    },
+    "nav_parent": null,
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-c25073f7ee",
+    "kind": "staged",
+    "label": {
+     "en": "irregular cluster village",
+     "th": "หมู่บ้านรวมกลุ่มไม่เป็นระเบียบ"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-integrated",
+    "category": "cat-integrated",
+    "cluster": "cluster-integrated",
+    "id": "TGP-d8ca561fda",
+    "kind": "staged",
+    "label": {
+     "en": "environment",
+     "th": "สิ่งแวดล้อม"
+    },
+    "nav_parent": "G000048",
+    "type": "environment"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-d98fed2ab4",
+    "kind": "staged",
+    "label": {
+     "en": "Environmental determinism",
+     "th": "แนวคิดสิ่งแวดล้อมเป็นตัวกำหนด"
+    },
+    "nav_parent": "G000038",
+    "type": "theory"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-e6e13d7ba2",
+    "kind": "staged",
+    "label": {
+     "en": "walled village",
+     "th": "หมู่บ้านที่มีกำแพงล้อมรอบ"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 1,
+   "cross_cluster_edges": 3,
+   "edges": 4,
+   "edges_by_type": {
+    "associated_with": 1,
+    "contributes_to": 1,
+    "modulates": 1,
+    "studied_by": 1
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 3,
+   "navigation_only": [
+    "TGP-50415177ca",
+    "TGP-592b01aa95",
+    "TGP-8191b11a49",
+    "TGP-93b5003ab6",
+    "TGP-a23bf057a4",
+    "TGP-a9b3931f65",
+    "TGP-c0f28a2ba5",
+    "TGP-c25073f7ee",
+    "TGP-d8ca561fda",
+    "TGP-d98fed2ab4",
+    "TGP-e6e13d7ba2"
+   ],
+   "new_nodes": 15,
+   "new_nodes_by_branch": {
+    "cluster-human": 9,
+    "cluster-integrated": 1,
+    "cluster-physical": 5
+   },
+   "new_nodes_by_kind": {
+    "context": 2,
+    "staged": 13
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 87,
+   "staged_nodes_with_navigation_only": 11,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ },
+ "live": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000031",
+     "G000034",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-0edb7a4dba",
+    "id": "ENR-3ffaa95deb",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "G000045",
+    "type": "studied_by"
+   },
+   {
+    "from": "TGP-767132129a",
+    "id": "HUM-02-p0009-xr04",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-0edb7a4dba",
+    "type": "modulates"
+   },
+   {
+    "from": "G000073",
+    "id": "HUM-02-p0045-xr03",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-0edb7a4dba",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-91bebd3d10",
+    "id": "HUM-02-p0046-xr02",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-c15fe3fbda",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": false,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 1,
+   "new_categories": [],
+   "permanent_concept_ids": 13,
+   "relationship_strengths": 4,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-0edb7a4dba",
+    "kind": "staged",
+    "label": {
+     "en": "Land use",
+     "th": "การใช้ที่ดิน"
+    },
+    "nav_parent": "G000038",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geomorph",
+    "cluster": "cluster-physical",
+    "id": "TGP-50415177ca",
+    "kind": "staged",
+    "label": {
+     "en": "Sea stack",
+     "th": "โขดทะเล"
+    },
+    "nav_parent": "G000001",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geomorph",
+    "cluster": "cluster-physical",
+    "id": "TGP-592b01aa95",
+    "kind": "staged",
+    "label": {
+     "en": "Sea arch",
+     "th": "โค้งทะเล"
+    },
+    "nav_parent": "G000001",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-culture",
+    "cluster": "cluster-human",
+    "id": "TGP-767132129a",
+    "kind": "context",
+    "label": {
+     "en": "Innovation",
+     "th": "นวัตกรรม"
+    },
+    "nav_parent": null,
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-8191b11a49",
+    "kind": "staged",
+    "label": {
+     "en": "round village",
+     "th": "หมู่บ้านรูปวงกลม"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-ocean",
+    "cluster": "cluster-physical",
+    "id": "TGP-91bebd3d10",
+    "kind": "staged",
+    "label": {
+     "en": "continental shelf",
+     "th": "ไหล่ทวีป"
+    },
+    "nav_parent": "G000031",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geomorph",
+    "cluster": "cluster-physical",
+    "id": "TGP-93b5003ab6",
+    "kind": "staged",
+    "label": {
+     "en": "coast",
+     "th": "ชายฝั่ง"
+    },
+    "nav_parent": "G000001",
+    "type": "landform"
+   },
+   {
+    "branch": "cluster-physical",
+    "category": "cat-geo",
+    "cluster": "cluster-physical",
+    "id": "TGP-a23bf057a4",
+    "kind": "staged",
+    "label": {
+     "en": "Coal",
+     "th": "ถ่านหิน"
+    },
+    "nav_parent": "G000034",
+    "type": "material"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-a9b3931f65",
+    "kind": "staged",
+    "label": {
+     "en": "dispersed settlement",
+     "th": "การตั้งถิ่นฐานแบบกระจาย"
+    },
+    "nav_parent": "G000038",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-c0f28a2ba5",
+    "kind": "staged",
+    "label": {
+     "en": "grid village",
+     "th": "หมู่บ้านผังตารางกริด"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-economic",
+    "cluster": "cluster-human",
+    "id": "TGP-c15fe3fbda",
+    "kind": "context",
+    "label": {
+     "en": "Fishing",
+     "th": "การประมง"
+    },
+    "nav_parent": null,
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-c25073f7ee",
+    "kind": "staged",
+    "label": {
+     "en": "irregular cluster village",
+     "th": "หมู่บ้านรวมกลุ่มไม่เป็นระเบียบ"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-integrated",
+    "category": "cat-integrated",
+    "cluster": "cluster-integrated",
+    "id": "TGP-d8ca561fda",
+    "kind": "staged",
+    "label": {
+     "en": "environment",
+     "th": "สิ่งแวดล้อม"
+    },
+    "nav_parent": "G000048",
+    "type": "environment"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-d98fed2ab4",
+    "kind": "staged",
+    "label": {
+     "en": "Environmental determinism",
+     "th": "แนวคิดสิ่งแวดล้อมเป็นตัวกำหนด"
+    },
+    "nav_parent": "G000038",
+    "type": "theory"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-human",
+    "cluster": "cluster-human",
+    "id": "TGP-e6e13d7ba2",
+    "kind": "staged",
+    "label": {
+     "en": "walled village",
+     "th": "หมู่บ้านที่มีกำแพงล้อมรอบ"
+    },
+    "nav_parent": "G000038",
+    "type": "entity"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 1,
+   "cross_cluster_edges": 3,
+   "edges": 4,
+   "edges_by_type": {
+    "associated_with": 1,
+    "contributes_to": 1,
+    "modulates": 1,
+    "studied_by": 1
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 3,
+   "navigation_only": [
+    "TGP-50415177ca",
+    "TGP-592b01aa95",
+    "TGP-8191b11a49",
+    "TGP-93b5003ab6",
+    "TGP-a23bf057a4",
+    "TGP-a9b3931f65",
+    "TGP-c0f28a2ba5",
+    "TGP-c25073f7ee",
+    "TGP-d8ca561fda",
+    "TGP-d98fed2ab4",
+    "TGP-e6e13d7ba2"
+   ],
+   "new_nodes": 15,
+   "new_nodes_by_branch": {
+    "cluster-human": 9,
+    "cluster-integrated": 1,
+    "cluster-physical": 5
+   },
+   "new_nodes_by_kind": {
+    "context": 2,
+    "staged": 13
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 87,
+   "staged_nodes_with_navigation_only": 11,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ }
+}

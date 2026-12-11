@@ -6,4 +6,6 @@ Multi-agent coordination (ChatGPT controller, Claude engineering) runs through G
 
 For authorized role-addressed `TGEO-MSG` comments, use the [sender procedure](08_Tools/verification/ROUTING.md#sender-procedure). Pass the exact `compose-message` output to the approved GitHub connector. Never manually type a footer, sign the body, add a blank line or substitute another posting identity.
 
+Follow the taxonomy and branching rules in [TAXONOMY.md](00_Master/TAXONOMY.md) in every extraction, editorial, ontology, ingestion and renderer session.
+
 Before ingesting reviewed extraction output, run the post-editorial ontology enrichment stage described in [ONTOLOGY_ENRICHMENT.md](00_Master/ONTOLOGY_ENRICHMENT.md) (`08_Tools/extraction/enrich.py`). It only proposes; permanent IDs and Core changes stay with ingestion after ontology review.

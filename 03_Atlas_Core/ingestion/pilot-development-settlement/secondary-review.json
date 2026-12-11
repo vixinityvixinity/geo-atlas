@@ -1,0 +1,1414 @@
+{
+ "applied": {
+  "edge_drop_evidence": {
+   "ENR-cd2b93ab1f": [
+    "HUM-02-p0090-x002"
+   ]
+  },
+  "edge_strength": {
+   "ENR-474d2b1a1f": 0.65,
+   "ENR-a90302123c": 0.65,
+   "ENR-f22b43e7f6": 0.65,
+   "HUM-02-p0092-xr01": 0.65,
+   "HUM-03-p0038-xr01": 0.5
+  },
+  "nodes": {
+   "ENR-fb3f435728": {
+    "label_en": "Village forms",
+    "reparent": "TGP-9694924b8e"
+   },
+   "TGP-2cf5ba9e0f": {
+    "aliases_add": [
+     "World city"
+    ],
+    "label_th": "เมืองระดับโลก"
+   },
+   "TGP-7cd7b54e30": {
+    "label_th": "การทำให้เป็นเมือง",
+    "reparent": "G000042"
+   },
+   "TGP-89cb60ac84": {
+    "label_th": "การย้ายกลับสู่เมือง"
+   },
+   "TGP-a9b3931f65": {
+    "type": "entity"
+   },
+   "TGP-f17e69c90c": {
+    "label_th": "ที่อยู่อาศัยกับวัฏจักรชีวิตครอบครัว"
+   }
+  }
+ },
+ "claims": [
+  {
+   "claim_id": "ENRC-HUM-01-p0090-x001",
+   "claim_sha256": "d67dde848c036cb4b7c9e891cccc3e0ddeba0d0c29f2a6a9f576d609d65d2651",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the printed paragraph and the adjacent sub-heading; the two-way rural settlement split with five clustered village forms is standard human-geography content.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0090-x002",
+   "claim_sha256": "a15e8444ce7c3da1ef77d1a1b8e4a93c5636feebcf9dd2d5e183bddc0c7bdaa2",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; clustered versus dispersed is the standard two-way division of rural settlement.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0090-x004",
+   "claim_sha256": "1c44eab14b69414e2d19be3234325575a7731314a63d5c7c1f5e5b43d8700341",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the item 1) text on the scan; the linear (ribbon) village description is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0001-x001",
+   "claim_sha256": "38f91fc2a6f76683ad2d44cd64a7e57a1a629af9893e5d3052ab3253fe81bb82",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches item 2) on the scan; description of an irregular clustered village is sound.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0001-x003",
+   "claim_sha256": "a5817db09d5a972f1822026d12805758b189b06401fc68822079a9d307080b82",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches item 3) on the scan; round village with an open central space and East African communal cattle enclosure follows the textbook source figure.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0002-x001",
+   "claim_sha256": "b6790374d460ec867f0bb96f2fb6196841f5101b880fc72ca604c93bb9eaaed5",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches item 4) on the scan and the walled-village definition is sound, but I could not independently verify the specific Tigris-Euphrates steppe-attack example, so it is quarantined.",
+   "scientific_sources": [],
+   "uncertain": true,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0002-x003",
+   "claim_sha256": "9c8e2c9f108df6e99e6102a6a625eb5e49c84cf071f774452a14b13e1b439971",
+   "finding": "The textbook presents the grid (checkerboard) village as a modern 20th-century form. Grid-plan settlements are ancient: Mohenjo-daro and Harappa by about 2600 BC, a Giza workers' village about 2570-2500 BC, Greek (Hippodamian) and Roman planned towns, and Spanish colonial towns under the 1573 Laws of the Indies, which is the likely type for the Mexican example in Fig 2.20. The geometric description (streets crossing in a grid, houses along them) is fine; the dating as a modern 20th-century form should be corrected to a recurrent planned form from antiquity onward.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan, but the claim that the grid village is a modern 20th-century form is historically wrong; the finding gives the correction.",
+   "scientific_sources": [
+    {
+     "locator": "Sections on earliest examples, Ancient Greece, Ancient Rome, Spanish colonies and the Americas",
+     "url": "https://en.wikipedia.org/wiki/Grid_plan"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0055-x003",
+   "claim_sha256": "ad48dc801aedb338fcf9457bbc74fc6a31170c1a1b42339634a022912410e200",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches item 5) on the scan; industrial-era new town types (mining, heavy industry, energy, transport nodes) and fast industrial city growth are sound as stated.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0056-x003",
+   "claim_sha256": "66eee301418d015023582fffdb338c027aa09c8b4988d5de3b19bbe4d7476970",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan including the run-in heading; Christaller 1933 and the central place definition are correct, with the textbook's 'land use model' label being a loose but harmless framing.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0086-x003",
+   "claim_sha256": "aaba3da5b30eeb9937bd577527a29cdd6447caa495f96f9e27f3f74088ad07a7",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan and stops at a sentence boundary; late-1940s/1950s development terminology and Western aid programmes are accurately reported.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0087-x001",
+   "claim_sha256": "f25898397da216cded54d691d6c381ba5f422b5952ad91af8a44fa974bf6b932",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote text matches the scan but ends on 'ในที่สุด', which on the page leads the omitted next clause, so the ending is borderline; also Smith and Millar are linked to the four-stage theory while Ferguson's link is weaker and 'economists' is loose.",
+   "scientific_sources": [
+    {
+     "locator": "Proposers of the four-stage theory; Smith, Ferguson, Millar section",
+     "url": "https://en.wikipedia.org/wiki/Stadial_theory"
+    }
+   ],
+   "uncertain": true,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0087-x003",
+   "claim_sha256": "e3934c4b8427e4cd380bf3f2d881fcc4ba4fd713ee0218d5dcfeae89c881e1e7",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan (I zoomed on the 'ดีการที่' passage and it reads as transcribed); it accurately states modernization theory and its stated failure in many countries.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0088-x002",
+   "claim_sha256": "6505bb98dd05ffb4233074d418fa5d2306d86c37b311f1f4cbceda0d04fa5292",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; it is a fair statement of the Marxist-derived theory of imperialism as a theory, not as established fact.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x008",
+   "claim_sha256": "95b2b5f0cf340894abe8d95c5cd024ef4659092d3ccfd81fc6ea35a8c46a4f9e",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; it correctly states dependency theory's core thesis of externally determined development through unequal exchange.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x010",
+   "claim_sha256": "d1141575d87d0d762280aa915ebdbac9756d7612d316c8ccbdac7b2d641cdc88",
+   "finding": "The textbook divides the world into Northern-hemisphere developed and Southern-hemisphere developing countries. The Global North/South division is not literally geographic: many Global South countries lie in the Northern Hemisphere (India, China, Thailand and most of Africa north of the equator), and Australia and New Zealand, in the Southern Hemisphere, are classed as Global North. The textbook's own Fig 4.3 shows Australia and New Zealand in the North group. The model should be stated as a development-based (economic) North-South division, loosely approximated by the Brandt Line, not by hemisphere.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan, but literal hemisphere wording oversimplifies the North-South model and conflicts with the textbook's own map.",
+   "scientific_sources": [
+    {
+     "locator": "Geography and the Global North/South divide; Brandt Line; Australia and New Zealand sections",
+     "url": "https://en.wikipedia.org/wiki/Brandt_Line"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0090-x003",
+   "claim_sha256": "4904558d118e847dd2b29b40009e6e8f461fdc952fdb0fd571405d3467a45192",
+   "finding": "The textbook attributes the core-periphery model to dependency theory but its final clause says the core helps develop the periphery at the same time. Dependency theory holds the opposite: resources flow from periphery to core, enriching the core at the periphery's expense, and rejects the view that core investment and integration lift poor countries. The 'helps develop the periphery' idea belongs to spread-effects and regional development models, not dependency theory. The core-periphery roles (core as economic centre, periphery as source of raw materials and labour and market for core goods) are fine.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan, but the last clause contradicts the dependency-theory attribution, so the claim needs correction.",
+   "scientific_sources": [
+    {
+     "locator": "Overview and Core and periphery sections (resource flow from periphery to core; rejection of modernization theory)",
+     "url": "https://en.wikipedia.org/wiki/Dependency_theory"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0091-x003",
+   "claim_sha256": "8484c971c0b183b9e88cc2aa1f4e01681f631e92ba5518dd37b171d37ab17f6e",
+   "finding": "The textbook states flatly that spatial inequality between core and periphery countries ultimately increases. That is the dependency school's prediction, not an empirical law. Global between-country inequality rose over the 19th and 20th centuries but has declined since about 1990, mainly through rapid growth in Asia, especially China. The claim should be framed as what core-periphery/dependency theory predicts and be noted as empirically contested.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan (it correctly begins at the end of the previous printed line), but the unconditional rising-inequality claim is overstated.",
+   "scientific_sources": [
+    {
+     "locator": "Abstract (Milanovic 2024): global inequality declining in the current era, reduced gaps between nations",
+     "url": "https://stonecenter.gc.cuny.edu/publications/the-three-eras-of-global-inequality-1820-2020-with-the-focus-on-the-past-thirty-years/"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0092-x002",
+   "claim_sha256": "10eb89d76ceb4a1e77f4fbd64740a6d64d1d77ff96d3a76ca498d2cb3a5b6f05",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; it is an accurate statement of the basic-needs approach and its stress on participation rights.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0092-x004",
+   "claim_sha256": "9b55e396dab237e8c48246d874c4ed08c22b3b19016832cf51ca1f48f2286e67",
+   "finding": "The textbook says basic needs theory is the source of sustainable development. That oversimplifies the lineage. The Brundtland definition of sustainable development has needs (especially the essential needs of the world's poor) as one element, but also limits on the environment's capacity to meet present and future needs. Earlier roots include the 1972 Stockholm Conference and the 1980 World Conservation Strategy. Basic needs is one input, not the single source.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan, but treating basic needs theory as the single origin of sustainable development is an oversimplification.",
+   "scientific_sources": [
+    {
+     "locator": "Definition of sustainable development and its origins (World Conservation Strategy 1980, Stockholm 1972)",
+     "url": "https://en.wikipedia.org/wiki/Brundtland_Commission"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0094-x001",
+   "claim_sha256": "aefa233c7e227791e321f79f89360b04cc012803051a2c5c0fd9263e5db3da2b",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan (the heading is correctly excluded); economic and social indicators for measuring development is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0011-x006",
+   "claim_sha256": "9dbe98ac60179dc56b8e109bb90e67959fd49312ba56f03de18b7c542f7d3a25",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan across the page break (p.189 to p.190) and ends at 'รายงานว่า' before the list; the 10-million threshold for a megacity matches the UN usage.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0013-x003",
+   "claim_sha256": "8d8b426b1cd750553c47def6569fa7e69904a60aee4386da86bf5d0669d71bf7",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan including the printed duplicated syllable 'ดับ'; the four-stage MEDC urban development sequence attributed to Pacione is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0013-x004",
+   "claim_sha256": "1a5322b34bcd1e2ef8f163b364cc0d4432d1345b2f21a4bf4f404f84bf0e7c15",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches stage ก. on the scan; it describes the industrial-era first stage of MEDC urban development, so it fits as a stage description rather than a general definition of urbanization.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0013-x005",
+   "claim_sha256": "591789e27894d4042c38457a6915217442bbb8a0ecad5577e808f55ca69882fe",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches stage ข. on the scan; crowding of inner cities plus mass transit driving suburban growth is sound, though the textbook loosely pairs suburbanization with exurbanization.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0014-x001",
+   "claim_sha256": "bcce0e40e21f3e1899da356e4f8be8196bec7facee3b11bdd499a0b5a9abe17e",
+   "finding": "The textbook defines counterurbanization as people leaving the city for suburbs or the countryside. Counterurbanization is the movement of population from urban areas to rural areas (net population deconcentration beyond the city); moving to the suburbs is suburbanization, and Mitchell's ex-urbanization is a distinct intermediate case. Including suburbs in the definition blurs these processes. The term 'disurbanization' is used by some authors as a synonym.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan (I zoomed to confirm the first term reads 'การถ่วงความเป็นเมือง'), but the definition conflates counterurbanization with suburbanization.",
+   "scientific_sources": [
+    {
+     "locator": "Lead definition and the relation-to-suburbanization discussion (Mitchell, ex-urbanization)",
+     "url": "https://en.wikipedia.org/wiki/Counterurbanization"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0014-x002",
+   "claim_sha256": "b0b3ce6d217342528c2cee7c6fb84cf6f8f9c367e9c764c73193be412dd26691",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches stage ง. on the scan; renewal policy as a driver of people returning to inner cities is a recognised stage-model explanation, though not the only one.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0014-x003",
+   "claim_sha256": "75fe8e46c96222ef5ae136e88e7a3398baefff452d953a0f76be108ab9b933b3",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; rapid LEDC urban growth versus slower MEDC growth is well established.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0014-x008",
+   "claim_sha256": "5916d65f275b9623a11968a4fdbc13c7928b5b6f69161defc8b1fdfa8a57f4c6",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan and ends before the sentence continues; the S-shaped relation between urbanization level and economic development is the standard urbanization curve.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0015-x002",
+   "claim_sha256": "05e9a2af71be95d81e5af68f35171e8e484a1b5db0693d78ccf0429e3a99d04b",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the knowledge-box text on the scan; defining NICs as some LEDCs shifting toward industrial economies is sound.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0017-x002",
+   "claim_sha256": "5176817f18758152e1bbdeddf07d590e3c98874f228574558ffa042b95203f5d",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; resort town site features described accurately.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0017-x003",
+   "claim_sha256": "e4f562333acbe9db5c3d568111b17ca9ca7ceb2a0dc172f17ed148b4ed3a418d",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; deep-water bay or river-mouth sites with flat land and industrial proximity are standard port-town site factors.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0017-x004",
+   "claim_sha256": "264538cd54e0c14c011779fb7427e9bad6b042a8c07f7ec5b05fee03ab4719fe",
+   "finding": "The quoted passage only says that ranked cities fall into continuous or discontinuous size patterns. It does not state the rank-size rule. Zipf's rank-size rule, given in the following paragraph of the textbook, says the rank-n city has a population of about 1/n of the largest city. The claim should cite that statement, not the continuous/discontinuous framing, for this concept.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan, but it is a lead-in sentence and does not define the rule the concept names.",
+   "scientific_sources": [
+    {
+     "locator": "Rank-size statement of the rule (rank-n city equals largest city divided by n)",
+     "url": "https://en.wikipedia.org/wiki/Zipf%27s_law"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0017-x007",
+   "claim_sha256": "af89914b241ae7cfdf0741c0244d27adb88419212f7fa9df5ba0ecb97450b219",
+   "finding": "The passage says cities are scattered over space with no pattern (อย่างไม่มีแบบแผน). The distribution of settlements follows regular patterns that the same section goes on to explain: central place theory predicts regularly spaced centres in a size hierarchy with many small and few large, and rank-size and primate distributions describe city size regularities. The overview sentence is also a signpost for the section, not a definition of urban function. The claim should drop 'no pattern' and be restated as cities differing in function and size.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan, but the 'no pattern' wording is scientifically wrong and the sentence is only a section overview.",
+   "scientific_sources": [
+    {
+     "locator": "Overview: regularly spaced settlements and hierarchy of centres",
+     "url": "https://en.wikipedia.org/wiki/Central_place_theory"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0019-x002",
+   "claim_sha256": "ab6650d162624e9d20b497f304133cf6d16f17ffbc1a86c25bc0bddc04fe8459",
+   "finding": "The textbook says the second city is tens of times smaller than the first in many countries, yet defines a primate city as at least twice the second city. Jefferson (1939) set the threshold at a city at least twice as large as the next largest and more than twice as significant. Ratios of tens of times apply only to extreme cases such as Bangkok (about 40x the second city in 2000); many primate cities are only about 2 to 3 times the second (Moscow, Tokyo, Istanbul). The 'tens of times' wording should be corrected to 'at least twice, and in extreme cases tens of times'.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan, but the two size criteria it gives contradict each other and the 'tens of times' range overstates the typical case.",
+   "scientific_sources": [
+    {
+     "locator": "Definition (Jefferson 1939) and the list of country/region size ratios",
+     "url": "https://en.wikipedia.org/wiki/Primate_city"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0019-x006",
+   "claim_sha256": "dc9e14ab5f5e465f5d33cd7aba3a6ff21e798c04a2d790246e73ba36c015a37e",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; the settlement hierarchy relation (higher rank gives more people and services, fewer places) is standard and the transcript is accurate.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0022-x002",
+   "claim_sha256": "9bc3e195e74e67d96b13afacff7b855560ebb3883255ab01dfff2fa99d555bcb",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches item 1) on the scan; the threshold definition as the minimum sales or customers needed to survive is the standard central place concept.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0022-x003",
+   "claim_sha256": "0f5d58cae3264806675ad57345580752df66f6bd0eeffd87c9a99ad5ae7e3846",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches item 2) on the scan; range as the farthest distance or time customers will travel is the standard definition.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0022-x004",
+   "claim_sha256": "bbb5018a22067ba38f1230905aa0e249f3ff45cea0ca9a6998a8aef03395f447",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan paragraph; sphere of influence (trade or service area) widening with settlement rank is sound.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0022-x006",
+   "claim_sha256": "3eb336d8ffaf1de464974e098c00ccbf4718fa09e8435074ea3cbfe303a14018",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan paragraph; low-order convenience goods in small towns and high-order specialty goods in large cities is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0031-x002",
+   "claim_sha256": "e14d23421a773cfc18ed84f2ddf7bd636b2d25a6a90722ab5f42b5f05f4724cd",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan (spacing around 'นัยหนึ่ง คือ' is trivial); central accessibility driving high land cost and bidding with location rent as profit per unit of land is standard bid-rent reasoning.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0031-x003",
+   "claim_sha256": "c2a16a9a2ad693702791405cc3eadcd151b6fac13578de4ed022da2748e73203",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; the ordering retail and offices, then transport and industry, then residential, then agriculture follows the textbook's Fig 5.10(a) and the standard bid-rent model.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0032-x003",
+   "claim_sha256": "0ed34e6212c42a7c0da8e3af28d2ef14b9c6862718941b5b94dd3749a4cdee84",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; a CBD peak with secondary peaks at suburban road intersections after central-city decline and post-war suburbanization is a recognised land value surface.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0033-x002",
+   "claim_sha256": "0a03d7eaee0b0e2ea9c089e6fdccb43d2c4ba2d03b0a6a8e56c4d4e37df8577f",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; the three periods and the density-distance relation reflect the Nagle and Cooke figure it cites.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0033-x004",
+   "claim_sha256": "b893d294e31c45104abe1842d92aab21e87c0485f392150a41ef166d37645e7c",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; it is a section introduction (population drives growth, stasis or abandonment; questions geographers ask) and states nothing scientifically wrong, though it defines no term.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0034-x004",
+   "claim_sha256": "ddfcb38e5ab05918aa5ba82f6f3ab596e014e1d36fa999d971bc9d9f1d29c651",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan paragraph; groups living apart, pre-industrial elites at the centre, and industrial-era elite out-migration from polluted cores is consistent with standard urban social geography.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0035-x003",
+   "claim_sha256": "0a46463f705797f733100cb15adc768490ccc22f74032ae000f8119e7573f7a8",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan paragraph; the housing type, location and life-cycle link is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0037-x001",
+   "claim_sha256": "2ea4263237541b522aaef155454a536055c2f3e4d0e8c567748a7ef00fe66958",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; the CBD with highest accessibility and highest land value is the standard description.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0037-x003",
+   "claim_sha256": "7286a5fa59e417e021b3fd7a9727eec77f82b209eae8cc33f95feb7c84f8155f",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan (the two non-adjacent OCR line groups are contiguous in print); the core and frame division of the MEDC business district is standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0037-x004",
+   "claim_sha256": "c87d0e41492d7df5fcbc8606e15c2ed56666b3a1fee193a527f7f95970d62b9f",
+   "finding": "The Thai term 'สี่แยกที่เข้าถึงได้สะดวกที่สุด' means 'most accessible intersection' and does not translate 'peak land value intersection'. PLVI is the location in a settlement with the greatest land value and commerce, usually in the CBD where transport links are densest; heavy pedestrian traffic and tall buildings are signs of it, not its definition, and accessibility is a driver of that value. The Thai label should read as 'the intersection with the highest land value' (for example สี่แยกที่มูลค่าที่ดินสูงสุด). The textbook wording also equates busiest with highest land value without saying why.",
+   "quote_matches_scan": false,
+   "rationale": "The draft quote does not match the scan: the bracketed abbreviation is garbled where the scan prints PLVI, and the quote stops mid-phrase at 'ใช้ประโยชน์' before 'จากพื้นที่ในแนวตั้ง'.",
+   "scientific_sources": [
+    {
+     "locator": "Definition: peak land value intersection as the region of greatest land value and commerce",
+     "url": "https://en.wikipedia.org/wiki/PLVI"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0038-x004",
+   "claim_sha256": "5c6e6e18f7d647855723d905f6bbec6081024e2179cedf449e5b57bb3e179332",
+   "finding": "The textbook describes a global (world) city by a polycentric CBD, large size, and capital or port status. A global city is defined by its role as a major node in the global economic network, with headquarters, international finance and advanced producer services (Sassen 1991 popularised the term). London, New York and Tokyo are the standard examples, but polycentric CBD structure is not part of the definition. The claim describes CBD form for very large cities, not the global city concept, and should be restated that way.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches item 3 of the knowledge box on the scan, but it characterises CBD structure and not what makes a city global.",
+   "scientific_sources": [
+    {
+     "locator": "Definition and criteria sections (global economic node; finance and advanced producer services; London, New York, Tokyo as examples)",
+     "url": "https://en.wikipedia.org/wiki/Global_city"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0039-x001",
+   "claim_sha256": "8e46fe05eb662321556deabae44359eb5ceb37755e923b615a3b61e76ef3191d",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan across the p.216 to p.217 page break (first clause is the last printed line of the previous page); the factory-closure, retail-flight, tax-loss and decline sequence is the textbook's account of Anglo-American central-city decline.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0040-x004",
+   "claim_sha256": "2894b781a267c5749d5d85203c6ed9844ceb47cc69d2f5502c65e6d7de4dc746",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan; the listed urban problems are standard.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0041-x003",
+   "claim_sha256": "5eba29cd101b1b7d951024009026bc34e02e505b8a1f92e1c7d23b503b2b67c7",
+   "finding": "The textbook defines slums mainly as squatter settlements and explains persistence by residents' low education and knowledge. The UN-Habitat definition has no squatting requirement: a slum household has one or more of five deprivations (lack of improved water, improved sanitation, sufficient living area, durable housing, or security of tenure). Many slum dwellers rent or have secure tenure but lack services. Attributing persistent poverty to residents' low education alone also ignores structural causes such as exclusion from formal land and housing markets. The description of density, disorder, poor services and eviction risk is broadly right; the definition and causal claim should be corrected.",
+   "quote_matches_scan": true,
+   "rationale": "Quote matches the scan paragraph, but the squatter-based definition and education-based cause oversimplify the standard UN-Habitat definition.",
+   "scientific_sources": [
+    {
+     "locator": "SDG indicator 11.1.1 metadata, definition of slum household (five deprivations)",
+     "url": "https://unstats.un.org/sdgs/metadata/files/Metadata-11-01-01.pdf"
+    }
+   ],
+   "uncertain": false,
+   "verdict": "corrected"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0063-x001",
+   "claim_sha256": "8a9bed1df7ff5921734c1c62703ddf79ef7cd9e4e187f99a11ee53cbba2ac1cf",
+   "finding": null,
+   "quote_matches_scan": false,
+   "rationale": "The draft quote starts with 'บางบริเวณ', which is the tail of the previous printed sentence (ending 'ในบางบริเวณ' on p.240), so it merges a stray fragment into the claim and alters the sense; the Pattaya recreational business district statement itself is sound.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  }
+ ],
+ "edges": [
+  {
+   "decision": "confirm",
+   "id": "ENR-119ca8a066",
+   "rationale": "Counterurbanization is stage c on p.192; a model is defined by its stages.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-149fa6265f",
+   "rationale": "p.72 and p.74 list the walled village as one of the five forms of cluster settlement.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-15a1a3ad04",
+   "rationale": "p.192 lists modernization of agriculture as a main cause of LEDC urbanization and explains the mechanism.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-192f89ca1e",
+   "rationale": "p.72 introduces the two forms side by side; dispersed is defined against clustered. Defining contrast is acceptable as definitional.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-2ea023ea91",
+   "rationale": "p.192 lists industrial competition as a main cause with an explanatory mechanism.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-3c708377e2",
+   "rationale": "Causal wording is in one passage (p.197): primate city concentration in LEDCs leads to slums. Explanatory 0.65 appropriate; qualifier must stay.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-436cff6e86",
+   "rationale": "p.215 defines the peak land value intersection as the point within the CBD core. Note the node itself needs the type/Thai fix.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "id": "ENR-474d2b1a1f",
+   "rationale": "Definitional overstated. The textbook introduces order of goods and services in section 3.3.2 (hierarchical settlement model), not as a building concept of central place theory in 3.3.3; the only link is HUM-02 p.56 relating range to order of goods plus an encyclopedia sentence. Threshold and range are the two named building concepts; order of goods is better judged explanatory (0.65).",
+   "relevance_confirmed": false,
+   "strength_override": 0.65,
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "id": "ENR-55e08fa092",
+   "rationale": "Relevance 'explanatory' is overstated for a discipline-level endpoint (the self-review itself calls Development 'broad context'); retarget to Development country groups as in the flagged case. Cross-passage 0.35 for the current target.",
+   "relevance_confirmed": false,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-597ba4c161",
+   "rationale": "p.74 item 5 lists the grid village as the fifth form of cluster settlement (Fig 2.14(e)).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-5a3e9f0146",
+   "rationale": "p.200 states the settlement hierarchy is explained by Christaller's central place theory.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-6866fdfe20",
+   "rationale": "Threshold is a building concept of CPT (HUM-02 p.56 item and encyclopedia citation).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-6ba457e375",
+   "rationale": "Theory of imperialism (p.160) gives the account of imperialism defined on p.161; the two items are on adjacent pages, hence explanatory not in-context. Acceptable.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-7d0a15e25b",
+   "rationale": "Explicit contrast on p.192; explanatory 0.65 appropriate once the cap lifts.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-9788e7c161",
+   "rationale": "Textbook ties the irregular cluster village to Fig 2.14(b) directly; definitional (form of cluster settlement) holds.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-99b69633e2",
+   "rationale": "Range is a building concept of CPT (HUM-02 p.56 item x004 and encyclopedia citation).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-9c63e9411a",
+   "rationale": "Suburbanization is stage b on p.191.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "id": "ENR-a90302123c",
+   "rationale": "Relevance is explanatory, not cross-passage: the p.200 passage on sphere of influence is itself framed by settlement rank (higher rank, wider service area). Raise to 0.65 once the low-confidence cap lifts.",
+   "relevance_confirmed": false,
+   "strength_override": 0.65,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-c6f0a2659c",
+   "rationale": "p.73 item 3 lists the round village as a form of cluster settlement (Fig 2.14(c)).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-c8102fb0d3",
+   "rationale": "Urbanization is stage a on p.191.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-cd2b93ab1f",
+   "rationale": "Modernization (internal causes) versus dependency (external domination) is set out on pp.159 and 161. Drop HUM-02-p0090-x002 from the evidence: that item carries an admitted Fact Audit correction (the Hirschman attribution).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-cdd1983651",
+   "rationale": "p.192 lists rapid population growth as the first main cause of LEDC urbanization.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-d3e774933d",
+   "rationale": "Linear village is the first of the five forms on p.72; definitional.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-d7b3e4e9c8",
+   "rationale": "Cross-passage is the honest level: pages 214 and 219 describe squatter settlements and slums separately and the textbook does not state the connection. 0.35 retained.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-e9401a233c",
+   "rationale": "Re-urbanization is stage d on p.192.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "id": "ENR-f22b43e7f6",
+   "rationale": "Definitional is overstated for a link with no approved textbook item: the approved passages describe each process without stating the contrast and the textbook treats them as successive stages (a then c). The reverse relation is real (Berry 1980; Wikipedia), so keep the edge, but as an explanatory link at 0.65, not 0.80. The external-only basis also argues against the highest strength tier.",
+   "relevance_confirmed": false,
+   "strength_override": 0.65,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-fa43663985",
+   "rationale": "p.211 states the land value model derives from von Thunen's 1826 model; builds_on records lineage, which matches. Explanatory 0.65 reasonable.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-feb63d7f73",
+   "rationale": "p.192 places NICs among the development groups (LLEDC, LEDC, NICs, MEDC); membership in a classification is definitional. The node merges HUM-02 and HUM-03 schemes, which is a mild inference.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-02-p0084-xr01",
+   "rationale": "Both endpoints have approved items on p.86, so the in-context level holds (0.50 before the low-confidence cap); 0.35 stands because the basis is inferred from one item. Note it largely duplicates the Development parent placement.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-02-p0089-xr01",
+   "rationale": "p.161 states dependency theory has two models, the North-South model and the core-periphery model.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-02-p0090-xr01",
+   "rationale": "Same statement on p.161; the core-periphery item opens 'under dependency theory'.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-02-p0091-xr01",
+   "rationale": "Core-periphery model is the textbook's account of growing spatial inequality (p.163); explanatory fits (the type 'explains' would be more precise than associated_with).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "id": "HUM-02-p0092-xr01",
+   "rationale": "The scan of p.164 says basic-needs theory is the origin (เป็นที่มา) of the sustainable development concept, which is an account of where one endpoint comes from, i.e. explanatory, not merely 'one strand listed under'. Raise from 0.50 to 0.65.",
+   "relevance_confirmed": false,
+   "strength_override": 0.65,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0013-xr01",
+   "rationale": "p.191 attributes the rise of urbanization to industrialization in the Industrial Revolution.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0014-xr02",
+   "rationale": "Rural-urban migration is stated as a cause on p.192 (in the LEDC account); the edge targets generic Urbanization, so a qualifier 'LEDC account' should remain.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0018-xr01",
+   "rationale": "Port town is one of four function classes (p.196); one example among several, in-context level appropriate.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0018-xr02",
+   "rationale": "Resort is one of four function classes; in-context level appropriate.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0019-xr01",
+   "rationale": "p.197 contrasts primate city with Zipf's rank-size rule on the same page; explanatory (could be argued definitional, but 0.65 is conservative).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0031-xr01",
+   "rationale": "p.209 defines the bid-rent model by location rent.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0032-xr01",
+   "rationale": "p.210 says post-war suburban growth and central-city decline produced the tent-like land value pattern.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0034-xr01",
+   "rationale": "p.212 ties visible segregation to the Industrial Revolution city (wealthy leaving polluted industrial cities); causal link modest but stated.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0037-xr01",
+   "rationale": "Core and frame is the textbook's model of the CBD structure (p.215-216).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "id": "HUM-03-p0038-xr01",
+   "rationale": "p.216 says CBD decline occurs 'ควบคู่ไปกับ' (alongside) suburban growth: co-occurrence, not that one's explanation uses the other. The mechanisms are separate (push factors for decline, pull factors for suburbs). Stated in context (0.50) fits better than explanatory 0.65.",
+   "relevance_confirmed": false,
+   "strength_override": 0.5,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0039-xr01",
+   "rationale": "Push factors are the stated cause of CBD decline (p.217).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0040-xr01",
+   "rationale": "Pull factors are the stated reasons for suburban growth (p.218).",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  }
+ ],
+ "flagged_cases": [
+  {
+   "decision": "confirm",
+   "rationale": "The concern is overstated: the scan of p.197 (HUM-03-p0019-x004) itself states, in one passage, that in LEDCs the concentration of economy, government and education in the primate city causes inadequate utilities, congestion and slum formation. The second item only defines the slum node. Keep the 'in LEDCs' qualifier; the link is a consequence, hence contributes_to, and the low-confidence cap can lift on this independent confirmation.",
+   "ref": "ENR-3c708377e2",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "The textbook does relate the curve to economic development (p.192), but the endpoint Development (G000044) is a discipline-type node, so an association to it adds almost no information, and the claim 'explained in phases of development' is really about the country groups. Replace with an association to Development country groups (the curve is read by LLEDC/LEDC/NICs/MEDC phases, items p0014-x009 and p0015-x001), keeping the cross-branch link from Urban geography to Development. Cross-passage 0.35 relevance for the existing target; 'explanatory' overstated.",
+   "ref": "ENR-55e08fa092",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "p.192 (2.4.2) states the contrast explicitly: LEDC urban population grows by sudden leaps unlike the gradual MEDC development, the MEDC sequence being the four-stage model of 2.4.1. Keeping LEDC urbanization as a separate node is justified by its own causes and pattern. The process-to-model pairing is unusual but acceptable for contrasts_with; keep the growth-pattern qualifier.",
+   "ref": "ENR-7d0a15e25b",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "The match is not an inference: p.73 (HUM-02) states the irregular cluster village is shown 'ดังภาพที่ 2.14 (b)', which the scan of p.72 labels 'CLUSTER VILLAGE'. Same concept; textbook says cluster settlement has five forms. Confidence can be raised.",
+   "ref": "ENR-9788e7c161",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "Not cross-passage: the sphere-of-influence passage on p.200 itself ties the service area to hierarchy rank (settlements of different rank have different service areas, larger rank wider), and the settlement hierarchy is the ranked scheme of p.197. The explanation of one endpoint uses the other, so relevance is explanatory (0.65 once the cap lifts). Do not replace with a central place theory link: no passage states that sphere of influence belongs to that theory (it sits in section 3.3.2, before CPT in 3.3.3).",
+   "ref": "ENR-a90302123c",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "p.72 states cluster settlement has five forms and describes the linear village as the first (Fig 2.14(a), Fig 2.15), so the edge is textbook-supported. The Thai label is a faithful short form of the textbook's description and is acceptable, though coined; keep the th_status note.",
+   "ref": "ENR-d3e774933d",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Weak but honest. p.214 says the poorest LEDC residents live in unplanned squatter settlements/shanty towns and p.219 treats slums and shanty towns together, but the textbook does not state that residential pattern includes slums. Keep as an associative, cross-passage 0.35 link with the 'in LEDCs only' qualifier; it adds little beyond placement but is not wrong.",
+   "ref": "ENR-d7b3e4e9c8",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "See node ENR-fb3f435728: Thai label รูปแบบหมู่บ้านถูกต้อง; English should be 'Village forms' and the class should be reparented under clustered settlement.",
+   "ref": "ENR-fb3f435728",
+   "uncertain": false
+  }
+ ],
+ "nodes": [
+  {
+   "decision": "confirm",
+   "rationale": "Classification fits (textbook section 2.2 classifies theories by era); Thai ทฤษฎีการพัฒนา standard; parent Development correct.",
+   "ref": "ENR-95895c5261",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Classification fits; Thai รูปแบบการตั้งถิ่นฐาน is the textbook's heading 5.2.1; parent category anchor correct. Scope is rural settlement in the textbook, covered by alias.",
+   "ref": "ENR-bcf0279404",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Phenomenon (spatial density pattern) fits; Thai แบบรูปที่อยู่อาศัย acceptable; consolidation of MEDC/LEDC headings is reasonable; parent residential area sensible.",
+   "ref": "TGP-09b0032532",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits 'kind of settlement'; Thai เมืองพักตากอากาศ matches textbook p.195 ('resort town'). Parent urban function sensible.",
+   "ref": "TGP-0a9eb91b2a",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Process fits. Evidence is thin (one HUM-02 item on new industrial town types) and the concept overlaps Urbanization, but the textbook item speaks of urban/industrial city growth and no Core duplicate exists. Placement under Urban geography acceptable.",
+   "ref": "TGP-11e76aa4b6",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Region fits (a delimited area of a city); RBD is a recognised urban geography term; Thai matches textbook p.241 'ย่านธุรกิจเพื่อการพักผ่อนหย่อนใจ (RBD)'. Parent Urban geography acceptable (could also sit with Tourism geography).",
+   "ref": "TGP-12406d5286",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Keeping LEDC urbanization separate is defensible: p.192 gives it distinct content (sudden leaps, four named causes) and the cause edges attach to it. Note Thai uses 'การทำให้เป็นเมือง' (textbook heading wording) while Urbanization uses 'การกลายเป็นเมือง'; harmonise at ingestion (both are attested in the textbook). Placement under Urbanization is fine once Urbanization is itself moved out from under the MEDC model.",
+   "ref": "TGP-12da9fee93",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Process fits; Thai matches textbook p.191 (การเติบโตของเขตชานเมือง). Parent is the MEDC four-stage model, which is acceptable as a stage-of placement (includes edge), though the process is generic and appears elsewhere.",
+   "ref": "TGP-2161b50558",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Classification fits (ranked scheme of settlements); Thai matches textbook p.197.",
+   "ref": "TGP-24dc953f58",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "Two problems. (1) Type 'concept' is the fallback type; the node is a specific location (a point within the CBD core), which the entity definition ('kind of place') covers, so use entity. (2) English 'peak land value intersection' and Thai 'สี่แยกที่เข้าถึงได้สะดวกที่สุด' (most accessible intersection) are not the same thing; the scan (p.215) gives the Thai as the gloss of the English, and Fig 5.10 labels the CBD peak 'peak land value intersection'. The item has an admitted Fact Audit correction. The Thai label must be reconciled with the English (e.g. land-value wording, with the textbook phrase as an alias) before production. Marked uncertain because the exact Thai wording is unresolved.",
+   "ref": "TGP-2a23105a99",
+   "uncertain": true
+  },
+  {
+   "decision": "change",
+   "rationale": "Thai label 'เมืองในระดับโลก' does not match the textbook, which reads 'เมืองระดับโลก (world city)' on p.216 (the extra 'ใน' is an error). Use 'เมืองระดับโลก' and record 'World city' (the textbook's English) as an alias of Global city. Note the item only describes polycentric CBDs of such cities, so the node is a thin reuse proposal, but type entity and parent Urban geography are fine.",
+   "ref": "TGP-2cf5ba9e0f",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Process fits; Thai matches textbook heading p.216 (การเสื่อมของย่านใจกลางเมือง). Parent Urban geography acceptable.",
+   "ref": "TGP-2d7dd57995",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Technique (method of measuring/analysing development) is defensible; Thai การวัดระดับการพัฒนา is standard; parent Development fine.",
+   "ref": "TGP-2e35f5dd1a",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity (kind of settlement/housing area) fits; สลัม is the standard Thai term and matches the textbook. Parent Urban geography acceptable.",
+   "ref": "TGP-41a23849da",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model fits (Fig 5.10(b) land value surface); placement under bid-rent curve theory matches the shared figure. English and Thai labels are coined from the text ('ลักษณะคล้ายกระโจม') rather than a named textbook term, but are faithful.",
+   "ref": "TGP-4744b9f73f",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Classification of countries by development level fits; Thai is standard; parent Development fine. Note it merges HUM-02's developed/developing terms and HUM-03's LLEDC/LEDC/NIC/MEDC grouping into one node.",
+   "ref": "TGP-475c73c8fd",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Classification of settlements by function fits; Thai หน้าที่ของเมือง matches textbook p.195.",
+   "ref": "TGP-4d2f508c0a",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits; textbook p.72 describes it (หมู่บ้านที่มีบ้านเรือนเรียงรายต่อเนื่องเป็นแนวยาว) and the label is a faithful short form of that phrase, consistent with the sibling labels. It is not an attested standard term; keep the th_status 'coined' note. Parent (village forms) follows the change to ENR-fb3f435728.",
+   "ref": "TGP-591e092525",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Theory fits; Thai ทฤษฎีพึ่งพิง matches p.161 heading; parent Development theories correct (section 2.2.4).",
+   "ref": "TGP-641966a7c8",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Phenomenon fits; Thai ความเหลื่อมล้ำเชิงพื้นที่ is standard. Parent Development fine (core-periphery secondary).",
+   "ref": "TGP-727d475c77",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Variable fits; Thai พิสัยของสินค้า matches textbook p.200; parent central place theory supported by HUM-02 p.56.",
+   "ref": "TGP-7594964b0f",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "Placement: Urbanization is a generic process (used for LEDC urbanization, the urbanization curve, migration and Industrial Revolution links), but its parent is the MEDC four-stage model, so Urbanization in LEDC ends up nested under an MEDC model it is meant to contrast with. Reparent to Urban geography (G000042); the includes edge from the four-stage model keeps the stage relation. Type process and English label fine. Thai 'การกลายเป็นเมือง' is attested on p.192 but the stage-a definition on p.191 uses 'การทำให้เป็นเมือง', and sibling nodes use the latter; harmonise.",
+   "ref": "TGP-7cd7b54e30",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits; Thai หมู่บ้านรูปวงกลม matches textbook p.73.",
+   "ref": "TGP-8191b11a49",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Phenomenon fits; Thai acceptable; parent Urban geography fine.",
+   "ref": "TGP-826a611c95",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Region (urban residential district) acceptable; Thai ย่านที่อยู่อาศัย fine. The supporting item is a section-introduction gloss rather than a definition, but placement is sensible.",
+   "ref": "TGP-8446a8577f",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity (kind of city) fits; item p.189/190 defines megacity as over 10 million. Thai transliteration เมกะซิตี is common usage.",
+   "ref": "TGP-874d8819c3",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "Thai label 'การกลับเข้าสู่เมือง' is not the textbook's term; p.192 reads 'การย้ายกลับสู่เมือง (re-urbanization)'. Use the textbook wording. Type process, parent four-stage model and English label are fine.",
+   "ref": "TGP-89cb60ac84",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model fits (textbook calls it both land value model and theory); Thai matches p.209-210; builds_on a Core model needs theory/model domain, satisfied.",
+   "ref": "TGP-94d977ed7e",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Theory fits; Thai matches p.164 heading 2.2.5; parent Development theories correct.",
+   "ref": "TGP-95753ffb02",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity (kind of settlement) fits; Thai matches p.72. Parent Settlement patterns correct.",
+   "ref": "TGP-9694924b8e",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "Type phenomenon is inconsistent with its sibling clustered settlement (entity) and with the entity definition ('a kind of ... settlement'). Dispersed settlement is a kind of settlement/settlement pattern, not an observable occurrence, so use entity. Thai and placement are fine.",
+   "ref": "TGP-a9b3931f65",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model (sequence model, Pacione 2009) fits; Thai wording faithful to p.191; parent Urban geography fine.",
+   "ref": "TGP-ac5d9baada",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model fits; Thai matches p.161; parent Dependency theory follows the textbook's statement that the two models are the theory's models.",
+   "ref": "TGP-b31415d495",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Region fits; ย่านศูนย์กลางธุรกิจ is the standard Thai term for CBD; no Core duplicate.",
+   "ref": "TGP-ba0a0d9ddd",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Theory fits; Thai ทฤษฎีแหล่งกลาง matches p.200; parent Urban geography fine.",
+   "ref": "TGP-bdff6599e5",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits; Thai matches the description on p.74. The claim itself carries an admitted correction (grid layouts are not specifically modern), which does not affect the node.",
+   "ref": "TGP-c0f28a2ba5",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Theory (group of theories) fits; Thai matches p.159 heading 2.2.1; placement previously decided in PR 31.",
+   "ref": "TGP-c1f4381e84",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits; textbook p.73 states directly that the irregular cluster village is Fig 2.14(b); Thai is a faithful short form of the p.73 description and the Fig 2.16 caption.",
+   "ref": "TGP-c25073f7ee",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Classification of goods by order fits; Thai matches p.200. Parent central place theory is looser than for threshold/range (the textbook introduces it under the hierarchical settlement model), see edge ENR-474d2b1a1f.",
+   "ref": "TGP-c9977861d8",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Phenomenon fits; Thai adequate (textbook uses การแยกเขตกัน / การแบ่งแยกพื้นที่ที่อยู่อาศัย). No racial classification is introduced; the node is generic social-group segregation.",
+   "ref": "TGP-caf251119d",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model/rule fits; Thai matches p.195.",
+   "ref": "TGP-ccd835ee42",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Variable and placement fit; the Thai label 'ระดับทรงตัว' is exactly the textbook's term on p.200, but I could not verify it as a standard geography term (usual renderings of threshold population differ), so it is flagged uncertain for a Thai-term check.",
+   "ref": "TGP-cd2d1c3d59",
+   "uncertain": true
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Theory fits; Thai matches p.159 heading 2.2.2.",
+   "ref": "TGP-cebfb80f23",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits; เอกนคร is the textbook's term (p.197).",
+   "ref": "TGP-d064abb1f2",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model fits; Thai matches p.161; parent Dependency theory supported.",
+   "ref": "TGP-d592d1ea93",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity (group in a country classification) matches the node-type definition exactly; Thai ประเทศอุตสาหกรรมใหม่ standard; parent Development country groups consistent with p.192.",
+   "ref": "TGP-dd9d35bf66",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Theory fits; Thai ทฤษฎีจักรวรรดินิยม consistent with p.160 and the p.161 term ลัทธิจักรวรรดินิยม; parent Development theories correct (section 2.2.3).",
+   "ref": "TGP-e1a16ae57e",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Process fits; Thai 'การถ่วงความเป็นเมือง' is the textbook's own term on p.192 (verified on the scan at higher zoom). Not verified as a general standard term, but source-attested.",
+   "ref": "TGP-e440f6c30a",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Variable fits; Thai ค่าเช่าที่ดิน is the textbook's rendering of location rent (p.209). Parent Urban geography acceptable (secondary link to bid-rent).",
+   "ref": "TGP-e589622d61",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits; Thai matches p.74.",
+   "ref": "TGP-e6e13d7ba2",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model fits (S-curve); the Thai is a literal rendering of the English term the textbook leaves untranslated, and uses 'การทำให้เป็นเมือง' unlike the Urbanization node, so harmonise. Placement under Urban geography fine.",
+   "ref": "TGP-ed4b9240da",
+   "uncertain": false
+  },
+  {
+   "decision": "change",
+   "rationale": "Thai label 'ที่อยู่อาศัยกับวัฏจักรชีวิต' drops 'ครอบครัว'; the textbook heading (p.213) is 'เขตที่อยู่อาศัยกับวัฏจักรชีวิตครอบครัว (family life cycle)', and the English label includes 'family'. Use 'ที่อยู่อาศัยกับวัฏจักรชีวิตครอบครัว'. Type model, parent residential area fine.",
+   "ref": "TGP-f17e69c90c",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Concept fits (general idea, defined by the UN commission); not a duplicate of Core Sustainability given the alias removal; Thai standard.",
+   "ref": "TGP-f5d1d76f94",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Region (service area) fits; Thai เขตอิทธิพล matches p.200 (sphere of influence). Parent Urban geography fine; a CPT parent is not supported by a passage.",
+   "ref": "TGP-f628998512",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Model fits; parent CBD correct (p.215-216). Thai is a coined rendering of 'core and frame concept', faithful.",
+   "ref": "TGP-f942595ae0",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Entity fits; Thai เมืองท่า matches p.195.",
+   "ref": "TGP-fabb6ec2d2",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Discipline fits a branch of geography; ภูมิศาสตร์การตั้งถิ่นฐาน standard; parent Human geography correct; not a duplicate of Core.",
+   "ref": "anchor:cat-settlement",
+   "uncertain": false
+  }
+ ],
+ "policy": "A record is admitted in mode `secondary` only when every decision covering it is `confirm` (or an applied `change`) and none is marked uncertain, every claim of a new concept matches the scan and has verdict approved or corrected, and its endpoints are admitted. Everything else is quarantined with the reason recorded; nothing is weakened to pass validation.",
+ "reviewer": {
+  "independent": false,
+  "kind": "claude_secondary_review",
+  "name": "Claude Sonnet fresh-session secondary reviewers (claims; ontology and strengths), 2026-12-10",
+  "note": "Two fresh Sonnet sessions without the implementation context, working only from the review packet, scans and authoritative references. This is Claude-based secondary review requested by the owner, not independent ChatGPT confirmation."
+ },
+ "run": "pilot-development-settlement",
+ "schema": 1,
+ "stage": "claude-secondary-review"
+}

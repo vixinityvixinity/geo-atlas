@@ -1,0 +1,3174 @@
+{
+ "contract_checks": [
+  {
+   "check": "bilingual labels on new nodes",
+   "detail": "all new nodes have English and Thai labels",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+   "detail": [
+    "G000027",
+    "G000028",
+    "G000038",
+    "G000039",
+    "G000040",
+    "G000045",
+    "G000047",
+    "G000048",
+    "G000054",
+    "G000057",
+    "G000062",
+    "G000067"
+   ],
+   "pass": false,
+   "severity": "finding"
+  },
+  {
+   "check": "edge types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edges obey the declared domain and range of their type",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edge endpoints exist in the projection",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "node types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "every new node reaches one of the renderer's branches",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "no label collides with a Core concept",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  }
+ ],
+ "core_before": {
+  "aliases": 47,
+  "assets": 6,
+  "categories": 29,
+  "claims": 26,
+  "concepts": 72,
+  "navigation_edges": 57,
+  "relationships": 37
+ },
+ "edges": [
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-a975bb8c0a",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-1e90187572",
+   "permanent_id_reserved": "R000171",
+   "relevance": "cross-passage",
+   "secondary": "quarantined",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-56a409656d",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-d019aa2691",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-370545e3fd",
+   "permanent_id_reserved": "R000172",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-38998a5c5c",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-216bdb1465",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-3a33412aac",
+   "permanent_id_reserved": "R000173",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-68b5c03042",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "G000047",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-4ef2c4e0bf",
+   "permanent_id_reserved": "R000174",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-36a097864a",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-de164a990d",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-5073af68fa",
+   "permanent_id_reserved": "R000175",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-38998a5c5c",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-aefd17539f",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-5c2a313ba7",
+   "permanent_id_reserved": "R000176",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-8a1d408f11",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-de164a990d",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-6b7b97e5c7",
+   "permanent_id_reserved": "R000177",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-8a1d408f11",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-84f2273dae",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-7448b84627",
+   "permanent_id_reserved": "R000178",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-de164a990d",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-aefd17539f",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-834603c6f2",
+   "permanent_id_reserved": "R000179",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-38998a5c5c",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-3ec0d5c04e",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-9b5d59fe90",
+   "permanent_id_reserved": "R000180",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-dbafbf305b",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-99151ede3a",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-a943cc77fe",
+   "permanent_id_reserved": "R000181",
+   "relevance": "cross-passage",
+   "secondary": "quarantined",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-f2b3667897",
+   "type": "occurs_in"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-413a432d56",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-b234d71a36",
+   "permanent_id_reserved": "R000182",
+   "relevance": "stated in context",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.5,
+   "to": "TGP-9631484fc6",
+   "type": "occurs_in"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-c81e511aef",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-baa2dd4b1c",
+   "permanent_id_reserved": "R000183",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-38998a5c5c",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-a975bb8c0a",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-c0c9d763f5",
+   "permanent_id_reserved": "R000184",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-82cf9cd226",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-1603cf8af9",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-d6f6775102",
+   "permanent_id_reserved": "R000185",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-a975bb8c0a",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-058882ec2e",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-df9e8717c4",
+   "permanent_id_reserved": "R000186",
+   "relevance": "stated in context",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.5,
+   "to": "TGP-3464c9870a",
+   "type": "exemplifies"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-99151ede3a",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0082-xr02",
+   "permanent_id_reserved": "R000187",
+   "relevance": "stated in context",
+   "secondary": "quarantined",
+   "status": "approved_editorial",
+   "strength": 0.5,
+   "to": "TGP-01da68b793",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-82cf9cd226",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0083-xr01",
+   "permanent_id_reserved": "R000188",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-8a1d408f11",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-38998a5c5c",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0083-xr02",
+   "permanent_id_reserved": "R000189",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-4d0094f567",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-56a409656d",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0083-xr03",
+   "permanent_id_reserved": "R000190",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-4d0094f567",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-d019aa2691",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0084-xr02",
+   "permanent_id_reserved": "R000191",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-82cf9cd226",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-9f83acc768",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0086-xr02",
+   "permanent_id_reserved": "R000192",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-aefd17539f",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-c5bd39426d",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0086-xr03",
+   "permanent_id_reserved": "R000193",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-aefd17539f",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-93f2fbc304",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-01-p0086-xr05",
+   "permanent_id_reserved": "R000194",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-de164a990d",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-3ba69a6676",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0007-xr01",
+   "permanent_id_reserved": "R000195",
+   "relevance": "cross-passage",
+   "secondary": "quarantined",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-b33888ae55",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-8bcfc1e135",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0008-xr01",
+   "permanent_id_reserved": "R000196",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-767132129a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-4ab0989366",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0008-xr02",
+   "permanent_id_reserved": "R000197",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-767132129a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-dbafbf305b",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0009-xr01",
+   "permanent_id_reserved": "R000198",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-36a097864a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-68b5c03042",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0009-xr02",
+   "permanent_id_reserved": "R000199",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-dbafbf305b",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-216bdb1465",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0009-xr03",
+   "permanent_id_reserved": "R000200",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-dbafbf305b",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-767132129a",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0009-xr04",
+   "permanent_id_reserved": "R000201",
+   "relevance": "explanatory",
+   "secondary": "quarantined",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-0edb7a4dba",
+   "type": "modulates"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-d04faed9d4",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0010-xr01",
+   "permanent_id_reserved": "R000202",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-dbafbf305b",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-3ec0d5c04e",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0011-xr01",
+   "permanent_id_reserved": "R000203",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-36a097864a",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "G000047",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0011-xr02",
+   "permanent_id_reserved": "R000204",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-3ec0d5c04e",
+   "type": "drives"
+  }
+ ],
+ "excluded": [
+  {
+   "detail": "A sorting scheme, not an enduring concept: a religion type is not a type of its own classification. Kept as an index heading; the followers-based grouping becomes a class whose members are the three types, and the statement stays as evidence.",
+   "disposition": "index_only",
+   "label": {
+    "en": "Classification of religions",
+    "th": "การแบ่งกลุ่มศาสนา"
+   },
+   "ref": "TGP-182510dc14"
+  },
+  {
+   "detail": "A sorting scheme, not an enduring concept: Theism, Naturalism and Atheism are not types of their own classification. Kept as an index heading; the belief-based grouping becomes a class whose members are the three groups, and the statement stays as evidence.",
+   "disposition": "index_only",
+   "label": {
+    "en": "Religions classified by belief",
+    "th": "การแบ่งศาสนาตามความเชื่อ"
+   },
+   "ref": "TGP-6dcaba5723"
+  },
+  {
+   "detail": "Historical source-only records; relationship p0028-xr01 withdrawn.",
+   "disposition": "not_staged",
+   "label": {
+    "en": "Polynesian",
+    "th": "โพลีนีเซีย"
+   },
+   "ref": "TGP-5f46c96118"
+  },
+  {
+   "detail": "gap_proposed",
+   "disposition": "not_staged",
+   "label": {
+    "en": "Sino-Korea-Japanese culture area",
+    "th": "เขตวัฒนธรรมจีน-เกาหลี-ญี่ปุ่น"
+   },
+   "ref": "TGP-f82e48e09c"
+  }
+ ],
+ "inventory_rows": [
+  {
+   "concept_id_reserved": "G000284",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0082-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-75ac9d9205",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-01-p0082-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-01-p0082-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-01-p0082-x004",
+   "provisional_ref": "TGP-182510dc14",
+   "reason": "index-only heading",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000266",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0082-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-01da68b793",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000293",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0082-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-99151ede3a",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000287",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-82cf9cd226",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000289",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8a1d408f11",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-01-p0083-x003",
+   "provisional_ref": "TGP-6dcaba5723",
+   "reason": "index-only heading",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000281",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-68a4266341",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000279",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4d0094f567",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000274",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-38998a5c5c",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000280",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-56a409656d",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000272",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x008",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3464c9870a",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000268",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0083-x009",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-058882ec2e",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-01-p0083-x010",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-01-p0083-x011",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000299",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0084-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c81e511aef",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-01-p0084-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000300",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0084-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d019aa2691",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-01-p0084-x004",
+   "provisional_ref": "TGP-a5618e5452",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-01-p0084-x006",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-01-p0084-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-01-p0085-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-01-p0085-x002",
+   "provisional_ref": "TGP-710eca7e25",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000296",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0085-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-aefd17539f",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000294",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0086-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-9f83acc768",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000298",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0086-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c5bd39426d",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000304",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0086-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-de164a990d",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000288",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0086-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-84f2273dae",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000291",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0086-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-93f2fbc304",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000295",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0086-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a975bb8c0a",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000267",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0086-x008",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-04647d8d5e",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000269",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0087-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-1603cf8af9",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-01-p0087-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000267",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0087-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-04647d8d5e",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0004-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0004-x002",
+   "provisional_ref": "TGP-deebcfff71",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0004-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000271",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0004-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-34122d6786",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0006-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000275",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0006-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3ba69a6676",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0006-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000275",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0007-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3ba69a6676",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000275",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0007-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3ba69a6676",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000273",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0008-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-36a097864a",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000273",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0008-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-36a097864a",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000285",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0008-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-767132129a",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000290",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0008-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8bcfc1e135",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000278",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0008-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4ab0989366",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000275",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0008-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3ba69a6676",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000275",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0008-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3ba69a6676",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000285",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-767132129a",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0009-x002",
+   "provisional_ref": "TGP-0edb7a4dba",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000285",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-767132129a",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000273",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-36a097864a",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000303",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-dbafbf305b",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000282",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-68b5c03042",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000282",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-68b5c03042",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000270",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0009-x008",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-216bdb1465",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000301",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0010-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d04faed9d4",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000301",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0010-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d04faed9d4",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000273",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0010-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-36a097864a",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0010-x008",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000276",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0011-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3ec0d5c04e",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000276",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0011-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-3ec0d5c04e",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0011-x004",
+   "provisional_ref": "TGP-a444049485",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0011-x005",
+   "provisional_ref": "TGP-a444049485",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0011-x006",
+   "provisional_ref": "TGP-a444049485",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0011-x007",
+   "provisional_ref": "TGP-a444049485",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000283",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0023-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6b295d6199",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0023-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000286",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0023-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-80caa3b63f",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0023-x005",
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0023-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0024-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000297",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0024-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b33888ae55",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000297",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0024-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b33888ae55",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0024-x008",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0025-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000297",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0025-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b33888ae55",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0025-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000292",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0026-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-9631484fc6",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000297",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0026-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b33888ae55",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000297",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0026-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b33888ae55",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000277",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0026-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-413a432d56",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0026-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000277",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0027-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-413a432d56",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000302",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0027-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d8615f4ad1",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0027-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0027-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0027-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000297",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0027-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b33888ae55",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-02-p0027-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0027-x008",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0028-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000305",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0028-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f2b3667897",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0028-x003",
+   "provisional_ref": "TGP-51ca3b0fe8",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0028-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000297",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0028-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b33888ae55",
+   "status": "duplicate"
+  }
+ ],
+ "modes": {
+  "independent": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 72,
+    "navigation_edges": 57,
+    "relationships": 37
+   },
+   "edges": [],
+   "nodes": []
+  },
+  "preview": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 117,
+    "navigation_edges": 101,
+    "relationships": 71
+   },
+   "edges": [
+    "ENR-1e90187572",
+    "ENR-370545e3fd",
+    "ENR-3a33412aac",
+    "ENR-4ef2c4e0bf",
+    "ENR-5073af68fa",
+    "ENR-5c2a313ba7",
+    "ENR-6b7b97e5c7",
+    "ENR-7448b84627",
+    "ENR-834603c6f2",
+    "ENR-9b5d59fe90",
+    "ENR-a943cc77fe",
+    "ENR-b234d71a36",
+    "ENR-baa2dd4b1c",
+    "ENR-c0c9d763f5",
+    "ENR-d6f6775102",
+    "ENR-df9e8717c4",
+    "HUM-01-p0082-xr02",
+    "HUM-01-p0083-xr01",
+    "HUM-01-p0083-xr02",
+    "HUM-01-p0083-xr03",
+    "HUM-01-p0084-xr02",
+    "HUM-01-p0086-xr02",
+    "HUM-01-p0086-xr03",
+    "HUM-01-p0086-xr05",
+    "HUM-02-p0007-xr01",
+    "HUM-02-p0008-xr01",
+    "HUM-02-p0008-xr02",
+    "HUM-02-p0009-xr01",
+    "HUM-02-p0009-xr02",
+    "HUM-02-p0009-xr03",
+    "HUM-02-p0009-xr04",
+    "HUM-02-p0010-xr01",
+    "HUM-02-p0011-xr01",
+    "HUM-02-p0011-xr02"
+   ],
+   "nodes": [
+    "ENR-0506c5c5c7",
+    "ENR-2b4b418693",
+    "ENR-a29ca457a4",
+    "ENR-a75273f68a",
+    "TGP-01da68b793",
+    "TGP-04647d8d5e",
+    "TGP-058882ec2e",
+    "TGP-0edb7a4dba",
+    "TGP-1603cf8af9",
+    "TGP-216bdb1465",
+    "TGP-34122d6786",
+    "TGP-3464c9870a",
+    "TGP-36a097864a",
+    "TGP-38998a5c5c",
+    "TGP-3ba69a6676",
+    "TGP-3ec0d5c04e",
+    "TGP-413a432d56",
+    "TGP-4ab0989366",
+    "TGP-4d0094f567",
+    "TGP-56a409656d",
+    "TGP-68a4266341",
+    "TGP-68b5c03042",
+    "TGP-6b295d6199",
+    "TGP-75ac9d9205",
+    "TGP-767132129a",
+    "TGP-80caa3b63f",
+    "TGP-82cf9cd226",
+    "TGP-84f2273dae",
+    "TGP-8a1d408f11",
+    "TGP-8bcfc1e135",
+    "TGP-93f2fbc304",
+    "TGP-9631484fc6",
+    "TGP-99151ede3a",
+    "TGP-9f83acc768",
+    "TGP-a975bb8c0a",
+    "TGP-aefd17539f",
+    "TGP-b33888ae55",
+    "TGP-c5bd39426d",
+    "TGP-c81e511aef",
+    "TGP-d019aa2691",
+    "TGP-d04faed9d4",
+    "TGP-d8615f4ad1",
+    "TGP-dbafbf305b",
+    "TGP-de164a990d",
+    "TGP-f2b3667897"
+   ]
+  },
+  "secondary": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 111,
+    "navigation_edges": 96,
+    "relationships": 66
+   },
+   "edges": [
+    "ENR-370545e3fd",
+    "ENR-3a33412aac",
+    "ENR-4ef2c4e0bf",
+    "ENR-5073af68fa",
+    "ENR-5c2a313ba7",
+    "ENR-6b7b97e5c7",
+    "ENR-7448b84627",
+    "ENR-834603c6f2",
+    "ENR-9b5d59fe90",
+    "ENR-b234d71a36",
+    "ENR-baa2dd4b1c",
+    "ENR-c0c9d763f5",
+    "ENR-d6f6775102",
+    "ENR-df9e8717c4",
+    "HUM-01-p0083-xr01",
+    "HUM-01-p0083-xr02",
+    "HUM-01-p0083-xr03",
+    "HUM-01-p0084-xr02",
+    "HUM-01-p0086-xr02",
+    "HUM-01-p0086-xr03",
+    "HUM-01-p0086-xr05",
+    "HUM-02-p0008-xr01",
+    "HUM-02-p0008-xr02",
+    "HUM-02-p0009-xr01",
+    "HUM-02-p0009-xr02",
+    "HUM-02-p0009-xr03",
+    "HUM-02-p0010-xr01",
+    "HUM-02-p0011-xr01",
+    "HUM-02-p0011-xr02"
+   ],
+   "nodes": [
+    "ENR-0506c5c5c7",
+    "ENR-2b4b418693",
+    "ENR-a29ca457a4",
+    "ENR-a75273f68a",
+    "TGP-04647d8d5e",
+    "TGP-058882ec2e",
+    "TGP-1603cf8af9",
+    "TGP-216bdb1465",
+    "TGP-34122d6786",
+    "TGP-3464c9870a",
+    "TGP-36a097864a",
+    "TGP-38998a5c5c",
+    "TGP-3ba69a6676",
+    "TGP-3ec0d5c04e",
+    "TGP-413a432d56",
+    "TGP-4ab0989366",
+    "TGP-4d0094f567",
+    "TGP-56a409656d",
+    "TGP-68a4266341",
+    "TGP-68b5c03042",
+    "TGP-6b295d6199",
+    "TGP-767132129a",
+    "TGP-82cf9cd226",
+    "TGP-84f2273dae",
+    "TGP-8a1d408f11",
+    "TGP-8bcfc1e135",
+    "TGP-93f2fbc304",
+    "TGP-9631484fc6",
+    "TGP-9f83acc768",
+    "TGP-a975bb8c0a",
+    "TGP-aefd17539f",
+    "TGP-c5bd39426d",
+    "TGP-c81e511aef",
+    "TGP-d019aa2691",
+    "TGP-d04faed9d4",
+    "TGP-d8615f4ad1",
+    "TGP-dbafbf305b",
+    "TGP-de164a990d",
+    "TGP-f2b3667897"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "branch": "cluster-human",
+   "category": null,
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0082-x004",
+     "locator": "merged OCR lines HUM-01-p0082 47,48,49,50",
+     "method": "editorial_inventory",
+     "pdf_page": 82,
+     "printed_page": 64,
+     "source_id": "HUM-V01"
+    },
+    {
+     "item_id": "HUM-01-p0082-x005",
+     "locator": "merged OCR lines HUM-01-p0082 50,51,52,53,54,55,56; HUM-01-p0083 3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 82,
+     "printed_page": 64,
+     "source_id": "HUM-V01"
+    },
+    {
+     "item_id": "HUM-01-p0083-x001",
+     "locator": "merged OCR lines HUM-01-p0083 5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    },
+    {
+     "item_id": "HUM-01-p0083-x002",
+     "locator": "merged OCR lines HUM-01-p0083 9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "flagged",
+    "self_review_only"
+   ],
+   "id": "ENR-0506c5c5c7",
+   "kind": "class",
+   "label": {
+    "en": "Follower-based groups of religions",
+    "th": "กลุ่มศาสนาตามผู้นับถือ"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000262",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": null,
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x003",
+     "locator": "merged OCR lines HUM-01-p0083 13",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    },
+    {
+     "item_id": "HUM-01-p0083-x004",
+     "locator": "merged OCR lines HUM-01-p0083 14",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    },
+    {
+     "item_id": "HUM-01-p0083-x005",
+     "locator": "merged OCR lines HUM-01-p0083 15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    },
+    {
+     "item_id": "HUM-01-p0083-x008",
+     "locator": "merged OCR lines HUM-01-p0083 22,24,25",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "flagged",
+    "self_review_only"
+   ],
+   "id": "ENR-2b4b418693",
+   "kind": "class",
+   "label": {
+    "en": "Belief-based groups of religions",
+    "th": "กลุ่มศาสนาตามความเชื่อ"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000263",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": null,
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0004-x004",
+     "locator": "merged OCR lines HUM-02-p0004 18,19,21,23",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 76,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0006-x003",
+     "locator": "merged OCR lines HUM-02-p0006 19,20,22",
+     "method": "editorial_inventory",
+     "pdf_page": 6,
+     "printed_page": 78,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "flagged",
+    "self_review_only"
+   ],
+   "id": "ENR-a29ca457a4",
+   "kind": "class",
+   "label": {
+    "en": "Cultural landscapes",
+    "th": "ภูมิทัศน์วัฒนธรรม"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000264",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": null,
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0023-x002",
+     "locator": "merged OCR lines HUM-02-p0023 15,16,17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 23,
+     "printed_page": 95,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0026-x001",
+     "locator": "merged OCR lines HUM-02-p0026 2,3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 26,
+     "printed_page": 98,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0027-x002",
+     "locator": "merged OCR lines HUM-02-p0027 9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 27,
+     "printed_page": 99,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0028-x002",
+     "locator": "merged OCR lines HUM-02-p0028 12,13,14,15",
+     "method": "editorial_inventory",
+     "pdf_page": 28,
+     "printed_page": 100,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "self_review_only"
+   ],
+   "id": "ENR-a75273f68a",
+   "kind": "class",
+   "label": {
+    "en": "Culture areas",
+    "th": "เขตวัฒนธรรม"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000265",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0082-x005",
+     "locator": "merged OCR lines HUM-01-p0082 50,51,52,53,54,55,56; HUM-01-p0083 3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 82,
+     "printed_page": 64,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-01da68b793",
+   "kind": "staged",
+   "label": {
+    "en": "Traditional or tribal religion",
+    "th": "ศาสนาชนเผ่า"
+   },
+   "nav_parent": "ENR-0506c5c5c7",
+   "permanent_id_reserved": "G000266",
+   "secondary": "quarantined",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0086-x008",
+     "locator": "merged OCR lines HUM-01-p0086 32,33,34",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 68,
+     "source_id": "HUM-V01"
+    },
+    {
+     "item_id": "HUM-01-p0087-x003",
+     "locator": "merged OCR lines HUM-01-p0087 19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 87,
+     "printed_page": 69,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-04647d8d5e",
+   "kind": "staged",
+   "label": {
+    "en": "Caste system",
+    "th": "ระบบวรรณะ"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000267",
+   "secondary": "admitted",
+   "type": "system"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x009",
+     "locator": "merged OCR lines HUM-01-p0083 28,29,30,31,32,33,34,35,36",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-058882ec2e",
+   "kind": "staged",
+   "label": {
+    "en": "Jainism",
+    "th": "ศาสนาเชน"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000268",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-human",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0009-x002",
+     "locator": "merged OCR lines HUM-02-p0009 7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "other_scope"
+   ],
+   "id": "TGP-0edb7a4dba",
+   "kind": "context",
+   "label": {
+    "en": "Land use",
+    "th": "การใช้ที่ดิน"
+   },
+   "nav_parent": null,
+   "permanent_id_reserved": "G000306",
+   "secondary": "quarantined",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0087-x001",
+     "locator": "merged OCR lines HUM-01-p0087 4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 87,
+     "printed_page": 69,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-1603cf8af9",
+   "kind": "staged",
+   "label": {
+    "en": "Hinduism in Bali",
+    "th": "ศาสนาฮินดูในบาหลี"
+   },
+   "nav_parent": "TGP-a975bb8c0a",
+   "permanent_id_reserved": "G000269",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0009-x008",
+     "locator": "merged OCR lines HUM-02-p0009 28,29,30",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-216bdb1465",
+   "kind": "staged",
+   "label": {
+    "en": "Contagious diffusion",
+    "th": "การแพร่กระจายแบบติดต่อ"
+   },
+   "nav_parent": "TGP-dbafbf305b",
+   "permanent_id_reserved": "G000270",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0004-x004",
+     "locator": "merged OCR lines HUM-02-p0004 18,19,21,23",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 76,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-34122d6786",
+   "kind": "staged",
+   "label": {
+    "en": "agricultural cultural landscape",
+    "th": "ภูมิทัศน์วัฒนธรรมพื้นที่เพาะปลูก"
+   },
+   "nav_parent": "ENR-a29ca457a4",
+   "permanent_id_reserved": "G000271",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x008",
+     "locator": "merged OCR lines HUM-01-p0083 22,24,25",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-3464c9870a",
+   "kind": "staged",
+   "label": {
+    "en": "Atheism",
+    "th": "อเทวนิยม"
+   },
+   "nav_parent": "ENR-2b4b418693",
+   "permanent_id_reserved": "G000272",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0008-x001",
+     "locator": "merged OCR lines HUM-02-p0008 12,13,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 8,
+     "printed_page": 80,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0008-x002",
+     "locator": "merged OCR lines HUM-02-p0008 14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 8,
+     "printed_page": 80,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0009-x004",
+     "locator": "merged OCR lines HUM-02-p0009 14,15,16,17",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0010-x005",
+     "locator": "merged OCR lines HUM-02-p0010 24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,44,45,46,47,48,49,50,51,52,53,54,55",
+     "method": "editorial_inventory",
+     "pdf_page": 10,
+     "printed_page": 82,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-36a097864a",
+   "kind": "staged",
+   "label": {
+    "en": "Cultural diffusion",
+    "th": "การแพร่กระจายวัฒนธรรม"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000273",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x006",
+     "locator": "merged OCR lines HUM-01-p0083 17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-38998a5c5c",
+   "kind": "staged",
+   "label": {
+    "en": "Monotheism",
+    "th": "เอกเทวนิยม"
+   },
+   "nav_parent": "TGP-4d0094f567",
+   "permanent_id_reserved": "G000274",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0006-x003",
+     "locator": "merged OCR lines HUM-02-p0006 19,20,22",
+     "method": "editorial_inventory",
+     "pdf_page": 6,
+     "printed_page": 78,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0007-x002",
+     "locator": "merged OCR lines HUM-02-p0007 2,4",
+     "method": "editorial_inventory",
+     "pdf_page": 7,
+     "printed_page": 79,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0007-x003",
+     "locator": "merged OCR lines HUM-02-p0007 10,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 7,
+     "printed_page": 79,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0008-x006",
+     "locator": "merged OCR lines HUM-02-p0008 2,3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 8,
+     "printed_page": 80,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0008-x007",
+     "locator": "merged OCR lines HUM-02-p0008 9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 8,
+     "printed_page": 80,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-3ba69a6676",
+   "kind": "staged",
+   "label": {
+    "en": "religious cultural landscape",
+    "th": "ภูมิทัศน์วัฒนธรรมด้านศาสนา"
+   },
+   "nav_parent": "ENR-a29ca457a4",
+   "permanent_id_reserved": "G000275",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0011-x001",
+     "locator": "merged OCR lines HUM-02-p0011 2,3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 83,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0011-x002",
+     "locator": "merged OCR lines HUM-02-p0011 3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 83,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-3ec0d5c04e",
+   "kind": "staged",
+   "label": {
+    "en": "Relocation diffusion",
+    "th": "การแพร่กระจายโดยการย้ายที่ใหม่"
+   },
+   "nav_parent": "TGP-36a097864a",
+   "permanent_id_reserved": "G000276",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0026-x004",
+     "locator": "merged OCR lines HUM-02-p0026 15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 26,
+     "printed_page": 98,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0027-x001",
+     "locator": "merged OCR lines HUM-02-p0027 4,5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 27,
+     "printed_page": 99,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-413a432d56",
+   "kind": "staged",
+   "label": {
+    "en": "Rice culture",
+    "th": "วัฒนธรรมข้าว"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000277",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0008-x005",
+     "locator": "merged OCR lines HUM-02-p0008 30,31,32,33",
+     "method": "editorial_inventory",
+     "pdf_page": 8,
+     "printed_page": 80,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-4ab0989366",
+   "kind": "staged",
+   "label": {
+    "en": "Cumulative innovation",
+    "th": "นวัตกรรมที่เปลี่ยนแปลงอย่างช้า ๆ"
+   },
+   "nav_parent": "TGP-767132129a",
+   "permanent_id_reserved": "G000278",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x005",
+     "locator": "merged OCR lines HUM-01-p0083 15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-4d0094f567",
+   "kind": "staged",
+   "label": {
+    "en": "Theism",
+    "th": "เทวนิยม"
+   },
+   "nav_parent": "ENR-2b4b418693",
+   "permanent_id_reserved": "G000279",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x007",
+     "locator": "merged OCR lines HUM-01-p0083 20",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-56a409656d",
+   "kind": "staged",
+   "label": {
+    "en": "Polytheism",
+    "th": "พหุเทวนิยม"
+   },
+   "nav_parent": "TGP-4d0094f567",
+   "permanent_id_reserved": "G000280",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x004",
+     "locator": "merged OCR lines HUM-01-p0083 14",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-68a4266341",
+   "kind": "staged",
+   "label": {
+    "en": "Naturalism",
+    "th": "ธรรมชาตินิยม"
+   },
+   "nav_parent": "ENR-2b4b418693",
+   "permanent_id_reserved": "G000281",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0009-x006",
+     "locator": "merged OCR lines HUM-02-p0009 22,23,24,25,26,27",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0009-x007",
+     "locator": "merged OCR lines HUM-02-p0009 24,25,26,27",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-68b5c03042",
+   "kind": "staged",
+   "label": {
+    "en": "Hierarchical diffusion",
+    "th": "การแพร่กระจายแบบลำดับชั้น"
+   },
+   "nav_parent": "TGP-dbafbf305b",
+   "permanent_id_reserved": "G000282",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0023-x002",
+     "locator": "merged OCR lines HUM-02-p0023 15,16,17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 23,
+     "printed_page": 95,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-6b295d6199",
+   "kind": "staged",
+   "label": {
+    "en": "African culture area",
+    "th": "เขตวัฒนธรรมแอฟริกัน"
+   },
+   "nav_parent": "ENR-a75273f68a",
+   "permanent_id_reserved": "G000283",
+   "secondary": "admitted",
+   "type": "region"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0082-x001",
+     "locator": "merged OCR lines HUM-01-p0082 1,2,3,4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 82,
+     "printed_page": 64,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-75ac9d9205",
+   "kind": "staged",
+   "label": {
+    "en": "Secularism",
+    "th": "การไม่นับถือศาสนา"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000284",
+   "secondary": "quarantined",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0008-x003",
+     "locator": "merged OCR lines HUM-02-p0008 17,20,21,22",
+     "method": "editorial_inventory",
+     "pdf_page": 8,
+     "printed_page": 80,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0009-x001",
+     "locator": "merged OCR lines HUM-02-p0009 3,4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0009-x003",
+     "locator": "merged OCR lines HUM-02-p0009 8,10,11,13",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-767132129a",
+   "kind": "staged",
+   "label": {
+    "en": "Innovation",
+    "th": "นวัตกรรม"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000285",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0023-x004",
+     "locator": "merged OCR lines HUM-02-p0023 18,19,20,22",
+     "method": "editorial_inventory",
+     "pdf_page": 23,
+     "printed_page": 95,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-80caa3b63f",
+   "kind": "staged",
+   "label": {
+    "en": "Language family",
+    "th": "ตระกูลภาษา"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000286",
+   "secondary": "quarantined",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x001",
+     "locator": "merged OCR lines HUM-01-p0083 5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-82cf9cd226",
+   "kind": "staged",
+   "label": {
+    "en": "Ethnic religion",
+    "th": "ศาสนาชาติพันธุ์"
+   },
+   "nav_parent": "ENR-0506c5c5c7",
+   "permanent_id_reserved": "G000287",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0086-x005",
+     "locator": "merged OCR lines HUM-01-p0086 19,21",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 68,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-84f2273dae",
+   "kind": "staged",
+   "label": {
+    "en": "Shia Islam",
+    "th": "นิกายชีอะฮ์"
+   },
+   "nav_parent": "TGP-de164a990d",
+   "permanent_id_reserved": "G000288",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0083-x002",
+     "locator": "merged OCR lines HUM-01-p0083 9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 83,
+     "printed_page": 65,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-8a1d408f11",
+   "kind": "staged",
+   "label": {
+    "en": "Universal religion",
+    "th": "ศาสนาสากล"
+   },
+   "nav_parent": "ENR-0506c5c5c7",
+   "permanent_id_reserved": "G000289",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0008-x004",
+     "locator": "merged OCR lines HUM-02-p0008 25,26,27,28",
+     "method": "editorial_inventory",
+     "pdf_page": 8,
+     "printed_page": 80,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-8bcfc1e135",
+   "kind": "staged",
+   "label": {
+    "en": "Radical innovation",
+    "th": "นวัตกรรมใหม่อย่างสิ้นเชิง"
+   },
+   "nav_parent": "TGP-767132129a",
+   "permanent_id_reserved": "G000290",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0086-x006",
+     "locator": "merged OCR lines HUM-01-p0086 22,23",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 68,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-93f2fbc304",
+   "kind": "staged",
+   "label": {
+    "en": "Sunni Islam",
+    "th": "นิกายซุนนี"
+   },
+   "nav_parent": "TGP-de164a990d",
+   "permanent_id_reserved": "G000291",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0026-x001",
+     "locator": "merged OCR lines HUM-02-p0026 2,3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 26,
+     "printed_page": 98,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-9631484fc6",
+   "kind": "staged",
+   "label": {
+    "en": "Southeast Asian culture area",
+    "th": "เขตวัฒนธรรมเอเชียตะวันออกเฉียงใต้"
+   },
+   "nav_parent": "ENR-a75273f68a",
+   "permanent_id_reserved": "G000292",
+   "secondary": "admitted",
+   "type": "region"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0082-x006",
+     "locator": "merged OCR lines HUM-01-p0082 53,54,55,56; HUM-01-p0083 3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 82,
+     "printed_page": 64,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-99151ede3a",
+   "kind": "staged",
+   "label": {
+    "en": "Animism",
+    "th": "วิญญาณนิยม"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000293",
+   "secondary": "quarantined",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0086-x002",
+     "locator": "merged OCR lines HUM-01-p0086 6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 68,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-9f83acc768",
+   "kind": "staged",
+   "label": {
+    "en": "Roman Catholicism",
+    "th": "นิกายโรมันคาทอลิก"
+   },
+   "nav_parent": "TGP-aefd17539f",
+   "permanent_id_reserved": "G000294",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0086-x007",
+     "locator": "merged OCR lines HUM-01-p0086 24,25,26,27,28,29,30,31,32,34,35,36,37",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 68,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-a975bb8c0a",
+   "kind": "staged",
+   "label": {
+    "en": "Hinduism",
+    "th": "ศาสนาฮินดู"
+   },
+   "nav_parent": "TGP-82cf9cd226",
+   "permanent_id_reserved": "G000295",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0085-x003",
+     "locator": "merged OCR lines HUM-01-p0085 21,22,23,24,25",
+     "method": "editorial_inventory",
+     "pdf_page": 85,
+     "printed_page": 67,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-aefd17539f",
+   "kind": "staged",
+   "label": {
+    "en": "Christianity",
+    "th": "ศาสนาคริสต์"
+   },
+   "nav_parent": "TGP-8a1d408f11",
+   "permanent_id_reserved": "G000296",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0024-x005",
+     "locator": "merged OCR lines HUM-02-p0024 9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 24,
+     "printed_page": 96,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0024-x007",
+     "locator": "merged OCR lines HUM-02-p0024 16,17,18,19",
+     "method": "editorial_inventory",
+     "pdf_page": 24,
+     "printed_page": 96,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0025-x002",
+     "locator": "merged OCR lines HUM-02-p0025 7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 25,
+     "printed_page": 97,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0026-x002",
+     "locator": "merged OCR lines HUM-02-p0026 6,8,9,10",
+     "method": "editorial_inventory",
+     "pdf_page": 26,
+     "printed_page": 98,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0026-x003",
+     "locator": "merged OCR lines HUM-02-p0026 11,12,13,14,15",
+     "method": "editorial_inventory",
+     "pdf_page": 26,
+     "printed_page": 98,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0027-x006",
+     "locator": "merged OCR lines HUM-02-p0027 19,20,21,25",
+     "method": "editorial_inventory",
+     "pdf_page": 27,
+     "printed_page": 99,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0028-x005",
+     "locator": "merged OCR lines HUM-02-p0028 19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 28,
+     "printed_page": 100,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-b33888ae55",
+   "kind": "staged",
+   "label": {
+    "en": "Culture",
+    "th": "วัฒนธรรม"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000297",
+   "secondary": "quarantined",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0086-x003",
+     "locator": "merged OCR lines HUM-01-p0086 9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 68,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c5bd39426d",
+   "kind": "staged",
+   "label": {
+    "en": "Protestantism",
+    "th": "นิกายโปรเตสแตนต์"
+   },
+   "nav_parent": "TGP-aefd17539f",
+   "permanent_id_reserved": "G000298",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0084-x001",
+     "locator": "merged OCR lines HUM-01-p0084 5,6,7,8,9,10",
+     "method": "editorial_inventory",
+     "pdf_page": 84,
+     "printed_page": 66,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c81e511aef",
+   "kind": "staged",
+   "label": {
+    "en": "Sikhism",
+    "th": "ศาสนาสิข"
+   },
+   "nav_parent": "G000040",
+   "permanent_id_reserved": "G000299",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0084-x003",
+     "locator": "merged OCR lines HUM-01-p0084 12,14,15,16,17",
+     "method": "editorial_inventory",
+     "pdf_page": 84,
+     "printed_page": 66,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d019aa2691",
+   "kind": "staged",
+   "label": {
+    "en": "Judaism",
+    "th": "ศาสนายูดาห์"
+   },
+   "nav_parent": "TGP-82cf9cd226",
+   "permanent_id_reserved": "G000300",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0010-x001",
+     "locator": "merged OCR lines HUM-02-p0010 18,19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 10,
+     "printed_page": 82,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0010-x002",
+     "locator": "merged OCR lines HUM-02-p0010 19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 10,
+     "printed_page": 82,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d04faed9d4",
+   "kind": "staged",
+   "label": {
+    "en": "Stimulus diffusion",
+    "th": "การแพร่กระจายแบบกระตุ้น"
+   },
+   "nav_parent": "TGP-dbafbf305b",
+   "permanent_id_reserved": "G000301",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0027-x002",
+     "locator": "merged OCR lines HUM-02-p0027 9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 27,
+     "printed_page": 99,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d8615f4ad1",
+   "kind": "staged",
+   "label": {
+    "en": "Austral European culture area",
+    "th": "เขตวัฒนธรรมยุโรปออสเตรเลีย"
+   },
+   "nav_parent": "ENR-a75273f68a",
+   "permanent_id_reserved": "G000302",
+   "secondary": "admitted",
+   "type": "region"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0009-x005",
+     "locator": "merged OCR lines HUM-02-p0009 18,19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 9,
+     "printed_page": 81,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-dbafbf305b",
+   "kind": "staged",
+   "label": {
+    "en": "Expansion diffusion",
+    "th": "การแพร่กระจายโดยการขยายตัว"
+   },
+   "nav_parent": "TGP-36a097864a",
+   "permanent_id_reserved": "G000303",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0086-x004",
+     "locator": "merged OCR lines HUM-01-p0086 13,14,15,16,17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 86,
+     "printed_page": 68,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-de164a990d",
+   "kind": "staged",
+   "label": {
+    "en": "Islam",
+    "th": "ศาสนาอิสลาม"
+   },
+   "nav_parent": "TGP-8a1d408f11",
+   "permanent_id_reserved": "G000304",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-culture",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0028-x002",
+     "locator": "merged OCR lines HUM-02-p0028 12,13,14,15",
+     "method": "editorial_inventory",
+     "pdf_page": 28,
+     "printed_page": 100,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-f2b3667897",
+   "kind": "staged",
+   "label": {
+    "en": "Insular Pacific oceanic culture area",
+    "th": "เขตวัฒนธรรมชาวเกาะในมหาสมุทรแปซิฟิก"
+   },
+   "nav_parent": "ENR-a75273f68a",
+   "permanent_id_reserved": "G000305",
+   "secondary": "admitted",
+   "type": "region"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses and the Core concepts; anything marked flagged is a judgment call for a second reviewer."
+ },
+ "run": "backlog-culture",
+ "schema": 1,
+ "secondary_quarantine": [
+  {
+   "id": "ENR-1e90187572",
+   "reasons": [
+    "reviewer uncertain: Hinduism is not simply polytheistic, so it is a poor exemplar."
+   ]
+  },
+  {
+   "id": "ENR-a943cc77fe",
+   "reasons": [
+    "reviewer uncertain: The Pacific passage calls animism worship of gods (Fact Audit HUM-02-p0028-c01) and the Animism concept is held."
+   ]
+  },
+  {
+   "id": "HUM-01-p0082-xr02",
+   "reasons": [
+    "an endpoint is not admitted"
+   ]
+  },
+  {
+   "id": "HUM-02-p0007-xr01",
+   "reasons": [
+    "an endpoint is not admitted"
+   ]
+  },
+  {
+   "id": "HUM-02-p0009-xr04",
+   "reasons": [
+    "an endpoint is not admitted"
+   ]
+  },
+  {
+   "id": "TGP-01da68b793",
+   "reasons": [
+    "reviewer uncertain: Held with animism: its only claim runs onto the unchecked p83 text.",
+    "claim ENRC-HUM-01-p0082-x005 uncertain: Held: the passage continues onto p83 and that continuation is not scan-checked (animism definition)."
+   ]
+  },
+  {
+   "id": "TGP-75ac9d9205",
+   "reasons": [
+    "reviewer uncertain: secularism-label: admit only after relabelling to 'Irreligion'."
+   ]
+  },
+  {
+   "id": "TGP-80caa3b63f",
+   "reasons": [
+    "reviewer uncertain: language-family-evidence: the only item is about lingua francas. Remap to a Lingua franca concept or find language-family evidence."
+   ]
+  },
+  {
+   "id": "TGP-99151ede3a",
+   "reasons": [
+    "reviewer uncertain: Animism held: definition not scan-checked.",
+    "claim ENRC-HUM-01-p0082-x006 uncertain: Held: the animism definition continues onto p83 and is not scan-checked."
+   ]
+  },
+  {
+   "id": "TGP-b33888ae55",
+   "reasons": [
+    "reviewer uncertain: The only claim is about colonial influence in Africa and does not evidence the general concept Culture."
+   ]
+  }
+ ],
+ "stage": "ingestion-plan"
+}

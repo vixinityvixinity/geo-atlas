@@ -1,0 +1,296 @@
+{
+ "categories": [],
+ "concepts": [
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-02-p0089-x003"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-02-p0089 6,7,8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "id": "G000139",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "Early imperialism",
+    "th": "จักรวรรดินิยมยุคแรก"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-36f8f21e88",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "process"
+  },
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-02-p0089-x001"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-02-p0089 3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "id": "G000141",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "Imperialism",
+    "th": "ลัทธิจักรวรรดินิยม"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-80c7f9f4e4",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "concept"
+  },
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-02-p0089-x006"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-02-p0089 15,16,17,18,19",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "id": "G000142",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "New imperialism",
+    "th": "จักรวรรดินิยมยุคใหม่"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-a2833653fe",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:corrected",
+    "transcription": "editorial_approved"
+   },
+   "type": "process"
+  },
+  {
+   "aliases": [],
+   "claims": [
+    "ENRC-HUM-02-p0089-x002"
+   ],
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-02-p0089 5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "id": "G000144",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "label": {
+    "en": "Colonization",
+    "th": "การล่าอาณานิคม"
+   },
+   "label_status": "editorial_normalization",
+   "node_kind": "staged",
+   "origin": "source",
+   "provisional_id": "TGP-c65712d516",
+   "record_origin": "enrichment_ingestion_plan",
+   "review": {
+    "independent": false,
+    "ontology": "claude_secondary_review",
+    "scientific": "claude_secondary:approved",
+    "transcription": "editorial_approved"
+   },
+   "type": "process"
+  }
+ ],
+ "memberships": [
+  {
+   "category_id": "cat-political",
+   "concept_id": "G000139",
+   "role": "primary"
+  },
+  {
+   "category_id": "cat-political",
+   "concept_id": "G000141",
+   "role": "primary"
+  },
+  {
+   "category_id": "cat-political",
+   "concept_id": "G000142",
+   "role": "primary"
+  },
+  {
+   "category_id": "cat-political",
+   "concept_id": "G000144",
+   "role": "primary"
+  }
+ ],
+ "navigation": [
+  {
+   "child": "G000139",
+   "origin": "enrichment",
+   "parent": "G000141"
+  },
+  {
+   "child": "G000141",
+   "origin": "enrichment",
+   "parent": "G000043"
+  },
+  {
+   "child": "G000142",
+   "origin": "enrichment",
+   "parent": "G000141"
+  },
+  {
+   "child": "G000144",
+   "origin": "enrichment",
+   "parent": "G000141"
+  }
+ ],
+ "relationships": [
+  {
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-02-p0089 3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    },
+    {
+     "locator": "merged OCR lines HUM-02-p0089 15,16,17,18,19",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "from": "G000142",
+   "id": "R000083",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "origin": "source",
+   "provisional_id": "ENR-413d4e9c6a",
+   "qualifier": "One of the two periods of European imperial expansion in the textbook's periodisation (early imperialism, then new imperialism from the early 19th century); the periodisation is the textbook's own.",
+   "review": {
+    "independent": false,
+    "strength": "claude_secondary_review"
+   },
+   "scientific_status": "pending",
+   "strength": 0.8,
+   "strength_rubric": 1,
+   "tier": "textbook",
+   "to": "G000141",
+   "type": "part_of",
+   "visibility": "provisional"
+  },
+  {
+   "evidence": [
+    {
+     "locator": "merged OCR lines HUM-02-p0089 3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    },
+    {
+     "locator": "merged OCR lines HUM-02-p0089 6,7,8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "from": "G000139",
+   "id": "R000084",
+   "ingestion_gates": [
+    "secondary_review_only"
+   ],
+   "origin": "source",
+   "provisional_id": "HUM-02-p0089-xr02",
+   "qualifier": null,
+   "review": {
+    "independent": false,
+    "strength": "claude_secondary_review"
+   },
+   "scientific_status": "pending",
+   "strength": 0.8,
+   "strength_rubric": 1,
+   "tier": "textbook",
+   "to": "G000141",
+   "type": "part_of",
+   "visibility": "provisional"
+  }
+ ],
+ "reviewer": {
+  "independent": false,
+  "kind": "claude_secondary_review",
+  "name": "Claude Sonnet fresh-session secondary reviewer (political scope), 2026-12-10",
+  "note": "A fresh Claude session working from the claims manifest, reader-pass transcripts, editorial decisions and the Fact Audit record. Claude secondary review requested by the owner, not independent ChatGPT confirmation."
+ },
+ "run": "backlog-political",
+ "schema": 1,
+ "spatial_memberships": [
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000139",
+   "placement": "provisional"
+  },
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000141",
+   "placement": "provisional"
+  },
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000142",
+   "placement": "provisional"
+  },
+  {
+   "cluster_id": "cluster-human",
+   "concept_id": "G000144",
+   "placement": "provisional"
+  }
+ ],
+ "status": "candidate_not_ingested"
+}

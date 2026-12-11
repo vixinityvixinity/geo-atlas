@@ -1,0 +1,386 @@
+{
+ "counts": {
+  "clean": 0,
+  "flagged": 11,
+  "reader_items": 7,
+  "reader_pages": 6,
+  "records": 11,
+  "unresolved_questions": 3
+ },
+ "inputs": {
+  "scope_input_sha256": "a4b5765e23173817c351332468b1860cbf25043a5da7e5dbd4e6732c19a48b10"
+ },
+ "min_agreement": 0.95,
+ "note": "A clean record passed only the deterministic checks; it is still Claude secondary review, never independent. Source text is not stored here.",
+ "reader_queue": {
+  "HUM-01-p0084": [
+   "HUM-01-p0084-x004"
+  ],
+  "HUM-02-p0047": [
+   "HUM-02-p0047-x006"
+  ],
+  "HUM-03-p0014": [
+   "HUM-03-p0014-x004"
+  ],
+  "HUM-03-p0016": [
+   "HUM-03-p0016-x003",
+   "HUM-03-p0016-x004"
+  ],
+  "HUM-03-p0039": [
+   "HUM-03-p0039-x002"
+  ],
+  "HUM-03-p0040": [
+   "HUM-03-p0040-x001"
+  ]
+ },
+ "records": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-20c21f89a9",
+   "items": [
+    "HUM-03-p0016-x003"
+   ],
+   "kind": "concept",
+   "label": "population pyramid"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-2718be3efb",
+   "items": [
+    "HUM-02-p0047-x006"
+   ],
+   "kind": "concept",
+   "label": "population density"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7fc6de44f6",
+   "items": [
+    "HUM-03-p0040-x001"
+   ],
+   "kind": "concept",
+   "label": "pull factor"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-83081dfa00",
+   "items": [
+    "HUM-03-p0014-x004"
+   ],
+   "kind": "concept",
+   "label": "population growth"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9095637906",
+   "items": [
+    "HUM-03-p0039-x002"
+   ],
+   "kind": "concept",
+   "label": "push factor"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a5618e5452",
+   "items": [
+    "HUM-01-p0084-x004"
+   ],
+   "kind": "concept",
+   "label": "Jewish dispersal"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-0b86a9d733",
+   "items": [
+    "HUM-03-p0040-x001",
+    "HUM-03-p0016-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-3a6b81743f",
+   "items": [
+    "HUM-03-p0014-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-c68877f992",
+   "items": [
+    "HUM-03-p0039-x002",
+    "HUM-03-p0016-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0039-xr01",
+   "items": [
+    "HUM-03-p0039-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0040-xr01",
+   "items": [
+    "HUM-03-p0040-x001"
+   ],
+   "kind": "relationship"
+  }
+ ],
+ "review_queue": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-20c21f89a9"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-2718be3efb"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7fc6de44f6"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-83081dfa00"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9095637906"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a5618e5452"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-0b86a9d733"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-3a6b81743f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-c68877f992"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0039-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0040-xr01"
+  }
+ ],
+ "run": "backlog-population",
+ "schema": 1,
+ "tool": "backlog_audit.py",
+ "unresolved_questions": [
+  "unlinked-population-concepts",
+  "zionism-dispersal",
+  "push-pull-scope"
+ ]
+}

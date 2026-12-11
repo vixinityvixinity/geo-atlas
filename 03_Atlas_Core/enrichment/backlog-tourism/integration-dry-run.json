@@ -1,0 +1,2736 @@
+{
+ "if_blocked_clear": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000046",
+     "G000048",
+     "G000052",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067",
+     "G000068"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-b850ca60cd",
+    "id": "ENR-11e6bf2027",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-d94bc4b78d",
+    "id": "ENR-525c4b84d3",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-b1a99c114d",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-c4696a0f6f",
+    "id": "ENR-5750ec26d3",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-4e73d0acf9",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "ENR-5ac1c774b7",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-be40693ee0",
+    "type": "overlaps"
+   },
+   {
+    "from": "TGP-7b993736dd",
+    "id": "ENR-75de57e6fc",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-996f4ed1fe",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-eac22fc11a",
+    "id": "ENR-7b7154e2c8",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-996f4ed1fe",
+    "type": "is_type_of"
+   },
+   {
+    "from": "G000052",
+    "id": "ENR-8402034f4c",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-9057296c21",
+    "type": "counteracts"
+   },
+   {
+    "from": "TGP-0f2283f557",
+    "id": "ENR-89a886767f",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-5f137b344d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-636558b852",
+    "id": "ENR-8c18a26469",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-80cc47a06f",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "TGP-8e74adf71f",
+    "id": "ENR-95135fb480",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-1e25147c13",
+    "type": "associated_with"
+   },
+   {
+    "from": "G000052",
+    "id": "ENR-a73a465617",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-b1a99c114d",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "ENR-aea2eed88d",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-d545f2dec6",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-828f4d8289",
+    "id": "ENR-bb52753b51",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-636558b852",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-98e6ff045d",
+    "id": "ENR-bcb05fe22b",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-0353e03f62",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c95ced311c",
+    "id": "ENR-cae0de4294",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-510980427e",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-27611fe8ee",
+    "id": "ENR-cb75e52eee",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-4e73d0acf9",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-cfbe6327f0",
+    "id": "ENR-d23ee371d0",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-996f4ed1fe",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "ENR-d6c8868c71",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-688eeafb91",
+    "id": "ENR-e57e418b23",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-eac22fc11a",
+    "type": "overlaps"
+   },
+   {
+    "from": "TGP-1f45f0887b",
+    "id": "ENR-e5d72c797e",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-b1a99c114d",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-5d32ed3479",
+    "id": "ENR-e73baa8218",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-9057296c21",
+    "id": "ENR-e88c1fa7e0",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-5f137b344d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c4696a0f6f",
+    "id": "ENR-f0b82b3b03",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-0c5c339dd8",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "HUM-03-p0055-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "G000068",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-e5d1c87a46",
+    "id": "HUM-03-p0058-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-636558b852",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-20e60efc46",
+    "id": "HUM-03-p0059-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-510980427e",
+    "type": "drives"
+   },
+   {
+    "from": "TGP-059c709523",
+    "id": "HUM-03-p0060-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-fbdac9490f",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-8e74adf71f",
+    "id": "HUM-03-p0060-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-fbdac9490f",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-cd56d65d22",
+    "id": "HUM-03-p0060-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-fbdac9490f",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-98e6ff045d",
+    "id": "HUM-03-p0063-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-636558b852",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-ce63b8206c",
+    "id": "HUM-03-p0065-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-afe8e28616",
+    "id": "HUM-03-p0066-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-70f06f9e9c",
+    "id": "HUM-03-p0066-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-27611fe8ee",
+    "id": "HUM-03-p0067-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-70f06f9e9c",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c4696a0f6f",
+    "id": "HUM-03-p0068-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-996f4ed1fe",
+    "id": "HUM-03-p0074-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-523129cf8b",
+    "id": "HUM-03-p0075-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-795034c658",
+    "id": "HUM-03-p0075-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-1f45f0887b",
+    "id": "HUM-03-p0075-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-7b993736dd",
+    "id": "HUM-03-p0075-xr04",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-9057296c21",
+    "id": "HUM-03-p0078-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5f137b344d",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-eac22fc11a",
+    "id": "HUM-03-p0079-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b850ca60cd",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b1a99c114d",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-8d9b0035df",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-d94bc4b78d",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr04",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-a18537dc71",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-b1a99c114d",
+    "id": "HUM-04-p0002-xr02",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-8d9b0035df",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-d94bc4b78d",
+    "id": "HUM-04-p0004-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-d94bc4b78d",
+    "id": "HUM-04-p0004-xr04",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-795034c658",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "HUM-04-p0005-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-4e73d0acf9",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-f3e4ca445c",
+    "id": "HUM-04-p0013-xr04",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-688eeafb91",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-b216bea2b0",
+    "id": "HUM-04-p0014-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-d75815230e",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-84a84dc22b",
+    "id": "HUM-04-p0016-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b216bea2b0",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-6a84ebc734",
+    "id": "HUM-04-p0016-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b216bea2b0",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-98bc7bbd02",
+    "id": "HUM-04-p0016-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b216bea2b0",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": true,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 24,
+   "new_categories": [],
+   "permanent_concept_ids": 61,
+   "relationship_strengths": 55,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-db0fd9a450",
+    "kind": "class",
+    "label": {
+     "en": "Impacts of tourism",
+     "th": "ผลกระทบของการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-0353e03f62",
+    "kind": "staged",
+    "label": {
+     "en": "Mobility",
+     "th": "การเคลื่อนที่"
+    },
+    "nav_parent": "G000046",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-059c709523",
+    "kind": "staged",
+    "label": {
+     "en": "Generating area",
+     "th": "พื้นที่ต้นกำเนิด"
+    },
+    "nav_parent": "TGP-fbdac9490f",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-0c5c339dd8",
+    "kind": "staged",
+    "label": {
+     "en": "Growth of tourism",
+     "th": "การเติบโตของการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-0f2283f557",
+    "kind": "staged",
+    "label": {
+     "en": "Sport event tourism concept",
+     "th": "แนวคิดงานกีฬา"
+    },
+    "nav_parent": "TGP-5f137b344d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-1e25147c13",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist attraction",
+     "th": "แหล่งท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-1eb088732b",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism activities",
+     "th": "กิจกรรมการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-1f45f0887b",
+    "kind": "staged",
+    "label": {
+     "en": "wildlife tourism",
+     "th": "การท่องเที่ยวชมสัตว์ป่า"
+    },
+    "nav_parent": "TGP-5d32ed3479",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-20e60efc46",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism motivation",
+     "th": "แรงจูงใจในการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-27611fe8ee",
+    "kind": "staged",
+    "label": {
+     "en": "Cruise travel",
+     "th": "การล่องเรือสำราญ"
+    },
+    "nav_parent": "TGP-70f06f9e9c",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-4841ecf54f",
+    "kind": "staged",
+    "label": {
+     "en": "Inbound and outbound travel",
+     "th": "การเดินทางขาเข้าและขาออก"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-48f270f82c",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism demand and supply",
+     "th": "อุปสงค์และอุปทานการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-4e640a3957",
+    "kind": "staged",
+    "label": {
+     "en": "Scopes of tourism",
+     "th": "ระดับขอบเขตการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-4e73d0acf9",
+    "kind": "staged",
+    "label": {
+     "en": "environmental impact of tourism",
+     "th": "ผลกระทบของการท่องเที่ยวต่อสิ่งแวดล้อม"
+    },
+    "nav_parent": "ENR-db0fd9a450",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-510980427e",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism",
+     "th": "การท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-523129cf8b",
+    "kind": "staged",
+    "label": {
+     "en": "coastal and marine tourism",
+     "th": "การท่องเที่ยวตามชายฝั่งทะเลและทางน้ำ"
+    },
+    "nav_parent": "TGP-5d32ed3479",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-5d32ed3479",
+    "kind": "staged",
+    "label": {
+     "en": "nature-based tourism",
+     "th": "การท่องเที่ยวเชิงธรรมชาติ"
+    },
+    "nav_parent": "TGP-d94bc4b78d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-5f137b344d",
+    "kind": "staged",
+    "label": {
+     "en": "sport tourism",
+     "th": "การท่องเที่ยวเชิงกีฬา"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-636558b852",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist",
+     "th": "นักท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-688eeafb91",
+    "kind": "staged",
+    "label": {
+     "en": "rural tourism",
+     "th": "การท่องเที่ยวในเขตชนบท"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-6987a37a52",
+    "kind": "staged",
+    "label": {
+     "en": "Responsible tourism",
+     "th": "การท่องเที่ยวอย่างมีจิตสำนึก"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-6a84ebc734",
+    "kind": "staged",
+    "label": {
+     "en": "Creative spectacle",
+     "th": "การสร้างสิ่งพิเศษแปลกตา"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-6ba30a6f4a",
+    "kind": "staged",
+    "label": {
+     "en": "WTO sustainable tourism indicators",
+     "th": "ตัวบ่งชี้การจัดการการท่องเที่ยวอย่างยั่งยืนของ WTO"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-70f06f9e9c",
+    "kind": "staged",
+    "label": {
+     "en": "Water transport travel",
+     "th": "การขนส่งทางน้ำ"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-769aa4d5c5",
+    "kind": "staged",
+    "label": {
+     "en": "Festival market",
+     "th": "ตลาดเทศกาล"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-795034c658",
+    "kind": "staged",
+    "label": {
+     "en": "adventure tourism",
+     "th": "การท่องเที่ยวแบบผจญภัย"
+    },
+    "nav_parent": "TGP-d94bc4b78d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-7ae8509599",
+    "kind": "staged",
+    "label": {
+     "en": "Domestic and international travel",
+     "th": "การเดินทางภายในประเทศและระหว่างประเทศ"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-7b993736dd",
+    "kind": "staged",
+    "label": {
+     "en": "geotourism",
+     "th": "การท่องเที่ยวเชิงธรณีวิทยา"
+    },
+    "nav_parent": "TGP-5d32ed3479",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-80cc47a06f",
+    "kind": "staged",
+    "label": {
+     "en": "Excursionist",
+     "th": "นักทัศนาจร"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-828f4d8289",
+    "kind": "staged",
+    "label": {
+     "en": "Domestic tourist",
+     "th": "นักท่องเที่ยวภายในประเทศ"
+    },
+    "nav_parent": "TGP-636558b852",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-842aa8d606",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist travel modes",
+     "th": "ประเภทการเดินทางท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-84a84dc22b",
+    "kind": "staged",
+    "label": {
+     "en": "Creative space",
+     "th": "พื้นที่สร้างสรรค์"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-8d9b0035df",
+    "kind": "staged",
+    "label": {
+     "en": "green tourism",
+     "th": "การท่องเที่ยวสีเขียว"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-8e74adf71f",
+    "kind": "staged",
+    "label": {
+     "en": "Destination area",
+     "th": "พื้นที่จุดหมายปลายทาง"
+    },
+    "nav_parent": "TGP-fbdac9490f",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-9057296c21",
+    "kind": "staged",
+    "label": {
+     "en": "winter sports",
+     "th": "กีฬาฤดูหนาว"
+    },
+    "nav_parent": "TGP-5f137b344d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-98bc7bbd02",
+    "kind": "staged",
+    "label": {
+     "en": "Creative experience",
+     "th": "ประสบการณ์สร้างสรรค์"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-98e6ff045d",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist flow",
+     "th": "การเลื่อนไหลของนักท่องเที่ยว"
+    },
+    "nav_parent": "TGP-0353e03f62",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-996f4ed1fe",
+    "kind": "staged",
+    "label": {
+     "en": "niche tourism",
+     "th": "การท่องเที่ยวเฉพาะกลุ่ม"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-a18537dc71",
+    "kind": "staged",
+    "label": {
+     "en": "MICE tourism",
+     "th": "การท่องเที่ยวแบบไมซ์"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-a9947f9268",
+    "kind": "staged",
+    "label": {
+     "en": "festival tourism",
+     "th": "การท่องเที่ยวตามเทศกาล"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-afe8e28616",
+    "kind": "staged",
+    "label": {
+     "en": "Rail travel",
+     "th": "การเดินทางด้วยรถไฟ"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b04176a880",
+    "kind": "staged",
+    "label": {
+     "en": "urban tourism",
+     "th": "การท่องเที่ยวในเขตเมือง"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b1a99c114d",
+    "kind": "staged",
+    "label": {
+     "en": "ecotourism",
+     "th": "การท่องเที่ยวเชิงนิเวศ"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b216bea2b0",
+    "kind": "staged",
+    "label": {
+     "en": "Creative tourism",
+     "th": "การท่องเที่ยวสร้างสรรค์"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b850ca60cd",
+    "kind": "staged",
+    "label": {
+     "en": "cultural tourism",
+     "th": "การท่องเที่ยวเชิงวัฒนธรรม"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-be40693ee0",
+    "kind": "staged",
+    "label": {
+     "en": "Recreation",
+     "th": "นันทนาการ"
+    },
+    "nav_parent": "G000046",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-c4696a0f6f",
+    "kind": "staged",
+    "label": {
+     "en": "Air travel",
+     "th": "การขนส่งทางอากาศ"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-c95ced311c",
+    "kind": "staged",
+    "label": {
+     "en": "Income as a tourism factor",
+     "th": "รายได้"
+    },
+    "nav_parent": "G000046",
+    "type": "variable"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-cd56d65d22",
+    "kind": "staged",
+    "label": {
+     "en": "Transit area",
+     "th": "พื้นที่เชื่อมต่อ"
+    },
+    "nav_parent": "TGP-fbdac9490f",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-cd9c55e4bb",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism facilities",
+     "th": "สิ่งอำนวยความสะดวกด้านการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-ce63b8206c",
+    "kind": "staged",
+    "label": {
+     "en": "Road travel",
+     "th": "การเดินทางทางถนน"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-cfbe6327f0",
+    "kind": "staged",
+    "label": {
+     "en": "spa and wellness tourism",
+     "th": "การท่องเที่ยวเพื่อการบำรุงสุขภาพหรือสปา"
+    },
+    "nav_parent": "TGP-996f4ed1fe",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-d545f2dec6",
+    "kind": "staged",
+    "label": {
+     "en": "social and cultural impact of tourism",
+     "th": "ผลกระทบด้านสังคมและวัฒนธรรม"
+    },
+    "nav_parent": "ENR-db0fd9a450",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-d75815230e",
+    "kind": "staged",
+    "label": {
+     "en": "Creative city",
+     "th": "เมืองสร้างสรรค์"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-d94bc4b78d",
+    "kind": "staged",
+    "label": {
+     "en": "NEAT tourism",
+     "th": "การท่องเที่ยวแบบ NEAT"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-e216bd817f",
+    "kind": "staged",
+    "label": {
+     "en": "Fantasy city",
+     "th": "เมืองแฟนตาซี"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-e5d1c87a46",
+    "kind": "staged",
+    "label": {
+     "en": "International tourist",
+     "th": "นักท่องเที่ยวระหว่างประเทศ"
+    },
+    "nav_parent": "TGP-636558b852",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-eac22fc11a",
+    "kind": "staged",
+    "label": {
+     "en": "agritourism",
+     "th": "การท่องเที่ยวเชิงเกษตร"
+    },
+    "nav_parent": "TGP-b850ca60cd",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-f3e4ca445c",
+    "kind": "staged",
+    "label": {
+     "en": "Community-based tourism",
+     "th": "การท่องเที่ยวโดยชุมชน"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-fbdac9490f",
+    "kind": "staged",
+    "label": {
+     "en": "Leiper tourism system model",
+     "th": "แบบจำลองของ Leiper"
+    },
+    "nav_parent": "G000046",
+    "type": "model"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-fdba5832e8",
+    "kind": "staged",
+    "label": {
+     "en": "combined tourism",
+     "th": "การท่องเที่ยวอิงผสมผสาน"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 3,
+   "cross_cluster_edges": 3,
+   "edges": 55,
+   "edges_by_type": {
+    "associated_with": 9,
+    "contrasts_with": 1,
+    "contributes_to": 9,
+    "counteracts": 1,
+    "drives": 1,
+    "includes": 7,
+    "is_type_of": 22,
+    "overlaps": 2,
+    "part_of": 3
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [
+    "TGP-6ba30a6f4a",
+    "TGP-7ae8509599",
+    "TGP-d545f2dec6"
+   ],
+   "max_degree": 10,
+   "navigation_only": [
+    "TGP-1eb088732b",
+    "TGP-4841ecf54f",
+    "TGP-48f270f82c",
+    "TGP-4e640a3957",
+    "TGP-6987a37a52",
+    "TGP-6ba30a6f4a",
+    "TGP-769aa4d5c5",
+    "TGP-7ae8509599",
+    "TGP-a9947f9268",
+    "TGP-b04176a880",
+    "TGP-cd9c55e4bb",
+    "TGP-e216bd817f"
+   ],
+   "new_nodes": 61,
+   "new_nodes_by_branch": {
+    "cluster-human": 61
+   },
+   "new_nodes_by_kind": {
+    "class": 1,
+    "staged": 60
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 133,
+   "staged_nodes_with_navigation_only": 12,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ },
+ "live": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000046",
+     "G000048",
+     "G000052",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067",
+     "G000068"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-b850ca60cd",
+    "id": "ENR-11e6bf2027",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-d94bc4b78d",
+    "id": "ENR-525c4b84d3",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-b1a99c114d",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-c4696a0f6f",
+    "id": "ENR-5750ec26d3",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-4e73d0acf9",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "ENR-5ac1c774b7",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-be40693ee0",
+    "type": "overlaps"
+   },
+   {
+    "from": "TGP-7b993736dd",
+    "id": "ENR-75de57e6fc",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-996f4ed1fe",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-eac22fc11a",
+    "id": "ENR-7b7154e2c8",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-996f4ed1fe",
+    "type": "is_type_of"
+   },
+   {
+    "from": "G000052",
+    "id": "ENR-8402034f4c",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-9057296c21",
+    "type": "counteracts"
+   },
+   {
+    "from": "TGP-0f2283f557",
+    "id": "ENR-89a886767f",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-5f137b344d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-636558b852",
+    "id": "ENR-8c18a26469",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-80cc47a06f",
+    "type": "contrasts_with"
+   },
+   {
+    "from": "TGP-8e74adf71f",
+    "id": "ENR-95135fb480",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-1e25147c13",
+    "type": "associated_with"
+   },
+   {
+    "from": "G000052",
+    "id": "ENR-a73a465617",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-b1a99c114d",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "ENR-aea2eed88d",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-d545f2dec6",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-828f4d8289",
+    "id": "ENR-bb52753b51",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-636558b852",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-98e6ff045d",
+    "id": "ENR-bcb05fe22b",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-0353e03f62",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c95ced311c",
+    "id": "ENR-cae0de4294",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-510980427e",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-27611fe8ee",
+    "id": "ENR-cb75e52eee",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-4e73d0acf9",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-cfbe6327f0",
+    "id": "ENR-d23ee371d0",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-996f4ed1fe",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "ENR-d6c8868c71",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-688eeafb91",
+    "id": "ENR-e57e418b23",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-eac22fc11a",
+    "type": "overlaps"
+   },
+   {
+    "from": "TGP-1f45f0887b",
+    "id": "ENR-e5d72c797e",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-b1a99c114d",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-5d32ed3479",
+    "id": "ENR-e73baa8218",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-9057296c21",
+    "id": "ENR-e88c1fa7e0",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-5f137b344d",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c4696a0f6f",
+    "id": "ENR-f0b82b3b03",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-0c5c339dd8",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "HUM-03-p0055-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "G000068",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-e5d1c87a46",
+    "id": "HUM-03-p0058-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-636558b852",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-20e60efc46",
+    "id": "HUM-03-p0059-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-510980427e",
+    "type": "drives"
+   },
+   {
+    "from": "TGP-059c709523",
+    "id": "HUM-03-p0060-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-fbdac9490f",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-8e74adf71f",
+    "id": "HUM-03-p0060-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-fbdac9490f",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-cd56d65d22",
+    "id": "HUM-03-p0060-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-fbdac9490f",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-98e6ff045d",
+    "id": "HUM-03-p0063-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-636558b852",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-ce63b8206c",
+    "id": "HUM-03-p0065-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-afe8e28616",
+    "id": "HUM-03-p0066-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-70f06f9e9c",
+    "id": "HUM-03-p0066-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-27611fe8ee",
+    "id": "HUM-03-p0067-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-70f06f9e9c",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-c4696a0f6f",
+    "id": "HUM-03-p0068-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-842aa8d606",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-996f4ed1fe",
+    "id": "HUM-03-p0074-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-510980427e",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-523129cf8b",
+    "id": "HUM-03-p0075-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-795034c658",
+    "id": "HUM-03-p0075-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-1f45f0887b",
+    "id": "HUM-03-p0075-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-7b993736dd",
+    "id": "HUM-03-p0075-xr04",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-9057296c21",
+    "id": "HUM-03-p0078-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5f137b344d",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-eac22fc11a",
+    "id": "HUM-03-p0079-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b850ca60cd",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b1a99c114d",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-8d9b0035df",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-d94bc4b78d",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-fdba5832e8",
+    "id": "HUM-04-p0001-xr04",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-a18537dc71",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-b1a99c114d",
+    "id": "HUM-04-p0002-xr02",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-8d9b0035df",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-d94bc4b78d",
+    "id": "HUM-04-p0004-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-5d32ed3479",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-d94bc4b78d",
+    "id": "HUM-04-p0004-xr04",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-795034c658",
+    "type": "includes"
+   },
+   {
+    "from": "TGP-510980427e",
+    "id": "HUM-04-p0005-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-4e73d0acf9",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-f3e4ca445c",
+    "id": "HUM-04-p0013-xr04",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-688eeafb91",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-b216bea2b0",
+    "id": "HUM-04-p0014-xr01",
+    "status": "approved_editorial",
+    "strength": 0.35,
+    "to": "TGP-d75815230e",
+    "type": "associated_with"
+   },
+   {
+    "from": "TGP-84a84dc22b",
+    "id": "HUM-04-p0016-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b216bea2b0",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-6a84ebc734",
+    "id": "HUM-04-p0016-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b216bea2b0",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-98bc7bbd02",
+    "id": "HUM-04-p0016-xr03",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-b216bea2b0",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": false,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 24,
+   "new_categories": [],
+   "permanent_concept_ids": 61,
+   "relationship_strengths": 55,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": null,
+    "id": "ENR-db0fd9a450",
+    "kind": "class",
+    "label": {
+     "en": "Impacts of tourism",
+     "th": "ผลกระทบของการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-0353e03f62",
+    "kind": "staged",
+    "label": {
+     "en": "Mobility",
+     "th": "การเคลื่อนที่"
+    },
+    "nav_parent": "G000046",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-059c709523",
+    "kind": "staged",
+    "label": {
+     "en": "Generating area",
+     "th": "พื้นที่ต้นกำเนิด"
+    },
+    "nav_parent": "TGP-fbdac9490f",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-0c5c339dd8",
+    "kind": "staged",
+    "label": {
+     "en": "Growth of tourism",
+     "th": "การเติบโตของการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-0f2283f557",
+    "kind": "staged",
+    "label": {
+     "en": "Sport event tourism concept",
+     "th": "แนวคิดงานกีฬา"
+    },
+    "nav_parent": "TGP-5f137b344d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-1e25147c13",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist attraction",
+     "th": "แหล่งท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-1eb088732b",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism activities",
+     "th": "กิจกรรมการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-1f45f0887b",
+    "kind": "staged",
+    "label": {
+     "en": "wildlife tourism",
+     "th": "การท่องเที่ยวชมสัตว์ป่า"
+    },
+    "nav_parent": "TGP-5d32ed3479",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-20e60efc46",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism motivation",
+     "th": "แรงจูงใจในการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-27611fe8ee",
+    "kind": "staged",
+    "label": {
+     "en": "Cruise travel",
+     "th": "การล่องเรือสำราญ"
+    },
+    "nav_parent": "TGP-70f06f9e9c",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-4841ecf54f",
+    "kind": "staged",
+    "label": {
+     "en": "Inbound and outbound travel",
+     "th": "การเดินทางขาเข้าและขาออก"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-48f270f82c",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism demand and supply",
+     "th": "อุปสงค์และอุปทานการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-4e640a3957",
+    "kind": "staged",
+    "label": {
+     "en": "Scopes of tourism",
+     "th": "ระดับขอบเขตการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-4e73d0acf9",
+    "kind": "staged",
+    "label": {
+     "en": "environmental impact of tourism",
+     "th": "ผลกระทบของการท่องเที่ยวต่อสิ่งแวดล้อม"
+    },
+    "nav_parent": "ENR-db0fd9a450",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-510980427e",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism",
+     "th": "การท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-523129cf8b",
+    "kind": "staged",
+    "label": {
+     "en": "coastal and marine tourism",
+     "th": "การท่องเที่ยวตามชายฝั่งทะเลและทางน้ำ"
+    },
+    "nav_parent": "TGP-5d32ed3479",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-5d32ed3479",
+    "kind": "staged",
+    "label": {
+     "en": "nature-based tourism",
+     "th": "การท่องเที่ยวเชิงธรรมชาติ"
+    },
+    "nav_parent": "TGP-d94bc4b78d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-5f137b344d",
+    "kind": "staged",
+    "label": {
+     "en": "sport tourism",
+     "th": "การท่องเที่ยวเชิงกีฬา"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-636558b852",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist",
+     "th": "นักท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-688eeafb91",
+    "kind": "staged",
+    "label": {
+     "en": "rural tourism",
+     "th": "การท่องเที่ยวในเขตชนบท"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-6987a37a52",
+    "kind": "staged",
+    "label": {
+     "en": "Responsible tourism",
+     "th": "การท่องเที่ยวอย่างมีจิตสำนึก"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-6a84ebc734",
+    "kind": "staged",
+    "label": {
+     "en": "Creative spectacle",
+     "th": "การสร้างสิ่งพิเศษแปลกตา"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-6ba30a6f4a",
+    "kind": "staged",
+    "label": {
+     "en": "WTO sustainable tourism indicators",
+     "th": "ตัวบ่งชี้การจัดการการท่องเที่ยวอย่างยั่งยืนของ WTO"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-70f06f9e9c",
+    "kind": "staged",
+    "label": {
+     "en": "Water transport travel",
+     "th": "การขนส่งทางน้ำ"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-769aa4d5c5",
+    "kind": "staged",
+    "label": {
+     "en": "Festival market",
+     "th": "ตลาดเทศกาล"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-795034c658",
+    "kind": "staged",
+    "label": {
+     "en": "adventure tourism",
+     "th": "การท่องเที่ยวแบบผจญภัย"
+    },
+    "nav_parent": "TGP-d94bc4b78d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-7ae8509599",
+    "kind": "staged",
+    "label": {
+     "en": "Domestic and international travel",
+     "th": "การเดินทางภายในประเทศและระหว่างประเทศ"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-7b993736dd",
+    "kind": "staged",
+    "label": {
+     "en": "geotourism",
+     "th": "การท่องเที่ยวเชิงธรณีวิทยา"
+    },
+    "nav_parent": "TGP-5d32ed3479",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-80cc47a06f",
+    "kind": "staged",
+    "label": {
+     "en": "Excursionist",
+     "th": "นักทัศนาจร"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-828f4d8289",
+    "kind": "staged",
+    "label": {
+     "en": "Domestic tourist",
+     "th": "นักท่องเที่ยวภายในประเทศ"
+    },
+    "nav_parent": "TGP-636558b852",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-842aa8d606",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist travel modes",
+     "th": "ประเภทการเดินทางท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-84a84dc22b",
+    "kind": "staged",
+    "label": {
+     "en": "Creative space",
+     "th": "พื้นที่สร้างสรรค์"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-8d9b0035df",
+    "kind": "staged",
+    "label": {
+     "en": "green tourism",
+     "th": "การท่องเที่ยวสีเขียว"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-8e74adf71f",
+    "kind": "staged",
+    "label": {
+     "en": "Destination area",
+     "th": "พื้นที่จุดหมายปลายทาง"
+    },
+    "nav_parent": "TGP-fbdac9490f",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-9057296c21",
+    "kind": "staged",
+    "label": {
+     "en": "winter sports",
+     "th": "กีฬาฤดูหนาว"
+    },
+    "nav_parent": "TGP-5f137b344d",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-98bc7bbd02",
+    "kind": "staged",
+    "label": {
+     "en": "Creative experience",
+     "th": "ประสบการณ์สร้างสรรค์"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-98e6ff045d",
+    "kind": "staged",
+    "label": {
+     "en": "Tourist flow",
+     "th": "การเลื่อนไหลของนักท่องเที่ยว"
+    },
+    "nav_parent": "TGP-0353e03f62",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-996f4ed1fe",
+    "kind": "staged",
+    "label": {
+     "en": "niche tourism",
+     "th": "การท่องเที่ยวเฉพาะกลุ่ม"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-a18537dc71",
+    "kind": "staged",
+    "label": {
+     "en": "MICE tourism",
+     "th": "การท่องเที่ยวแบบไมซ์"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-a9947f9268",
+    "kind": "staged",
+    "label": {
+     "en": "festival tourism",
+     "th": "การท่องเที่ยวตามเทศกาล"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-afe8e28616",
+    "kind": "staged",
+    "label": {
+     "en": "Rail travel",
+     "th": "การเดินทางด้วยรถไฟ"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b04176a880",
+    "kind": "staged",
+    "label": {
+     "en": "urban tourism",
+     "th": "การท่องเที่ยวในเขตเมือง"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b1a99c114d",
+    "kind": "staged",
+    "label": {
+     "en": "ecotourism",
+     "th": "การท่องเที่ยวเชิงนิเวศ"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b216bea2b0",
+    "kind": "staged",
+    "label": {
+     "en": "Creative tourism",
+     "th": "การท่องเที่ยวสร้างสรรค์"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-b850ca60cd",
+    "kind": "staged",
+    "label": {
+     "en": "cultural tourism",
+     "th": "การท่องเที่ยวเชิงวัฒนธรรม"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-be40693ee0",
+    "kind": "staged",
+    "label": {
+     "en": "Recreation",
+     "th": "นันทนาการ"
+    },
+    "nav_parent": "G000046",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-c4696a0f6f",
+    "kind": "staged",
+    "label": {
+     "en": "Air travel",
+     "th": "การขนส่งทางอากาศ"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-c95ced311c",
+    "kind": "staged",
+    "label": {
+     "en": "Income as a tourism factor",
+     "th": "รายได้"
+    },
+    "nav_parent": "G000046",
+    "type": "variable"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-cd56d65d22",
+    "kind": "staged",
+    "label": {
+     "en": "Transit area",
+     "th": "พื้นที่เชื่อมต่อ"
+    },
+    "nav_parent": "TGP-fbdac9490f",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-cd9c55e4bb",
+    "kind": "staged",
+    "label": {
+     "en": "Tourism facilities",
+     "th": "สิ่งอำนวยความสะดวกด้านการท่องเที่ยว"
+    },
+    "nav_parent": "G000046",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-ce63b8206c",
+    "kind": "staged",
+    "label": {
+     "en": "Road travel",
+     "th": "การเดินทางทางถนน"
+    },
+    "nav_parent": "TGP-842aa8d606",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-cfbe6327f0",
+    "kind": "staged",
+    "label": {
+     "en": "spa and wellness tourism",
+     "th": "การท่องเที่ยวเพื่อการบำรุงสุขภาพหรือสปา"
+    },
+    "nav_parent": "TGP-996f4ed1fe",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-d545f2dec6",
+    "kind": "staged",
+    "label": {
+     "en": "social and cultural impact of tourism",
+     "th": "ผลกระทบด้านสังคมและวัฒนธรรม"
+    },
+    "nav_parent": "ENR-db0fd9a450",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-d75815230e",
+    "kind": "staged",
+    "label": {
+     "en": "Creative city",
+     "th": "เมืองสร้างสรรค์"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-d94bc4b78d",
+    "kind": "staged",
+    "label": {
+     "en": "NEAT tourism",
+     "th": "การท่องเที่ยวแบบ NEAT"
+    },
+    "nav_parent": "TGP-fdba5832e8",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-e216bd817f",
+    "kind": "staged",
+    "label": {
+     "en": "Fantasy city",
+     "th": "เมืองแฟนตาซี"
+    },
+    "nav_parent": "G000046",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-e5d1c87a46",
+    "kind": "staged",
+    "label": {
+     "en": "International tourist",
+     "th": "นักท่องเที่ยวระหว่างประเทศ"
+    },
+    "nav_parent": "TGP-636558b852",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-eac22fc11a",
+    "kind": "staged",
+    "label": {
+     "en": "agritourism",
+     "th": "การท่องเที่ยวเชิงเกษตร"
+    },
+    "nav_parent": "TGP-b850ca60cd",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-f3e4ca445c",
+    "kind": "staged",
+    "label": {
+     "en": "Community-based tourism",
+     "th": "การท่องเที่ยวโดยชุมชน"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-fbdac9490f",
+    "kind": "staged",
+    "label": {
+     "en": "Leiper tourism system model",
+     "th": "แบบจำลองของ Leiper"
+    },
+    "nav_parent": "G000046",
+    "type": "model"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-tourism",
+    "cluster": "cluster-human",
+    "id": "TGP-fdba5832e8",
+    "kind": "staged",
+    "label": {
+     "en": "combined tourism",
+     "th": "การท่องเที่ยวอิงผสมผสาน"
+    },
+    "nav_parent": "TGP-510980427e",
+    "type": "phenomenon"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 3,
+   "cross_cluster_edges": 3,
+   "edges": 55,
+   "edges_by_type": {
+    "associated_with": 9,
+    "contrasts_with": 1,
+    "contributes_to": 9,
+    "counteracts": 1,
+    "drives": 1,
+    "includes": 7,
+    "is_type_of": 22,
+    "overlaps": 2,
+    "part_of": 3
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [
+    "TGP-6ba30a6f4a",
+    "TGP-7ae8509599",
+    "TGP-d545f2dec6"
+   ],
+   "max_degree": 10,
+   "navigation_only": [
+    "TGP-1eb088732b",
+    "TGP-4841ecf54f",
+    "TGP-48f270f82c",
+    "TGP-4e640a3957",
+    "TGP-6987a37a52",
+    "TGP-6ba30a6f4a",
+    "TGP-769aa4d5c5",
+    "TGP-7ae8509599",
+    "TGP-a9947f9268",
+    "TGP-b04176a880",
+    "TGP-cd9c55e4bb",
+    "TGP-e216bd817f"
+   ],
+   "new_nodes": 61,
+   "new_nodes_by_branch": {
+    "cluster-human": 61
+   },
+   "new_nodes_by_kind": {
+    "class": 1,
+    "staged": 60
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 133,
+   "staged_nodes_with_navigation_only": 12,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ }
+}

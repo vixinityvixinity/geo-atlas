@@ -1,0 +1,227 @@
+{
+ "edges": [
+  {
+   "consistency": [],
+   "evidence_confidence": {
+    "flagged_for_independent_review": true,
+    "items": 2,
+    "level": "low",
+    "review": "provisional",
+    "review_status": "accepted_provisional",
+    "support": "moderate",
+    "tier": "inferred"
+   },
+   "exam_importance": {
+    "basis": "unassessed",
+    "level": null
+   },
+   "from": "TGP-7fc6de44f6",
+   "id": "ENR-0b86a9d733",
+   "judgment_review": "pending_independent_review",
+   "layout_gate": "capped",
+   "layout_strength": 0.35,
+   "relevance": {
+    "definitional": false,
+    "explanatory": true,
+    "level": 3,
+    "name": "explanatory",
+    "reason": "Pull factors are used to explain why people move, but the chain is assembled from two passages.",
+    "same_page": false,
+    "score": 0.65
+   },
+   "to": "G000047",
+   "type": "contributes_to",
+   "type_class": "causal"
+  },
+  {
+   "consistency": [],
+   "evidence_confidence": {
+    "flagged_for_independent_review": false,
+    "items": 1,
+    "level": "medium",
+    "review": "provisional",
+    "review_status": "accepted_provisional",
+    "support": "moderate",
+    "tier": "textbook"
+   },
+   "exam_importance": {
+    "basis": "unassessed",
+    "level": null
+   },
+   "from": "G000047",
+   "id": "ENR-3a6b81743f",
+   "judgment_review": "pending_independent_review",
+   "layout_gate": "full",
+   "layout_strength": 0.65,
+   "relevance": {
+    "definitional": false,
+    "explanatory": true,
+    "level": 3,
+    "name": "explanatory",
+    "reason": "Rural-urban migration is used in the account of rapid LEDC urban population growth, beside falling death rates.",
+    "same_page": false,
+    "score": 0.65
+   },
+   "to": "TGP-83081dfa00",
+   "type": "contributes_to",
+   "type_class": "causal"
+  },
+  {
+   "consistency": [],
+   "evidence_confidence": {
+    "flagged_for_independent_review": true,
+    "items": 2,
+    "level": "low",
+    "review": "provisional",
+    "review_status": "accepted_provisional",
+    "support": "moderate",
+    "tier": "inferred"
+   },
+   "exam_importance": {
+    "basis": "unassessed",
+    "level": null
+   },
+   "from": "TGP-9095637906",
+   "id": "ENR-c68877f992",
+   "judgment_review": "pending_independent_review",
+   "layout_gate": "capped",
+   "layout_strength": 0.35,
+   "relevance": {
+    "definitional": false,
+    "explanatory": true,
+    "level": 3,
+    "name": "explanatory",
+    "reason": "Push factors are used to explain why people move, but the chain is assembled from two passages.",
+    "same_page": false,
+    "score": 0.65
+   },
+   "to": "G000047",
+   "type": "contributes_to",
+   "type_class": "causal"
+  },
+  {
+   "consistency": [],
+   "evidence_confidence": {
+    "flagged_for_independent_review": false,
+    "items": 1,
+    "level": "high",
+    "review": "independent",
+    "review_status": "approved_editorial",
+    "support": "strong",
+    "tier": "textbook"
+   },
+   "exam_importance": {
+    "basis": "unassessed",
+    "level": null
+   },
+   "from": "TGP-9095637906",
+   "id": "HUM-03-p0039-xr01",
+   "judgment_review": "pending_independent_review",
+   "layout_gate": "full",
+   "layout_strength": 0.65,
+   "relevance": {
+    "definitional": false,
+    "explanatory": true,
+    "level": 3,
+    "name": "explanatory",
+    "reason": "Push factors are the stated causes of the decline of the central business district.",
+    "same_page": true,
+    "score": 0.65
+   },
+   "to": "TGP-2d7dd57995",
+   "type": "contributes_to",
+   "type_class": "causal"
+  },
+  {
+   "consistency": [],
+   "evidence_confidence": {
+    "flagged_for_independent_review": false,
+    "items": 1,
+    "level": "high",
+    "review": "independent",
+    "review_status": "approved_editorial",
+    "support": "strong",
+    "tier": "textbook"
+   },
+   "exam_importance": {
+    "basis": "unassessed",
+    "level": null
+   },
+   "from": "TGP-7fc6de44f6",
+   "id": "HUM-03-p0040-xr01",
+   "judgment_review": "pending_independent_review",
+   "layout_gate": "full",
+   "layout_strength": 0.65,
+   "relevance": {
+    "definitional": false,
+    "explanatory": true,
+    "level": 3,
+    "name": "explanatory",
+    "reason": "Pull factors are the stated causes of rapid suburban growth.",
+    "same_page": false,
+    "score": 0.65
+   },
+   "to": "TGP-2161b50558",
+   "type": "contributes_to",
+   "type_class": "causal"
+  }
+ ],
+ "inputs_sha256": {
+  "candidates": "8d78e5ac63f9271194690a3c25d0a0651f15ad113c9245d3d0c35ec6bdc10063",
+  "decisions": "ee2e743a9044ff57768a5c5f47a00ae17d3640e541405121ecae89023b0f0634",
+  "exam": null,
+  "judgments": "d740ac4cb0b8e073b4405e4d334037c1590b4078bdcdd5a74ff9fa522c59e313"
+ },
+ "levels": {
+  "1": {
+   "name": "cross-passage",
+   "score": 0.35
+  },
+  "2": {
+   "name": "stated in context",
+   "score": 0.5
+  },
+  "3": {
+   "name": "explanatory",
+   "score": 0.65
+  },
+  "4": {
+   "name": "definitional",
+   "score": 0.8
+  }
+ },
+ "low_confidence_cap": 0.35,
+ "provisional": true,
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude",
+  "note": "Judgments answer two yes/no questions per edge from the approved passages and the review ledger. definitional: without the other endpoint the concept is not the same thing (a constituent, subtype or defining contrast). explanatory: the textbook's explanation of one endpoint uses the other. The relationship type, the evidence and the exam were deliberately not consulted for the answer."
+ },
+ "rubric": 1,
+ "schema": 1,
+ "stage": "relationship-strength-assessment",
+ "summary": {
+  "by_confidence": {
+   "high": 2,
+   "low": 2,
+   "medium": 1
+  },
+  "by_relevance": {
+   "explanatory": 5
+  },
+  "by_type_class": {
+   "causal": 5
+  },
+  "capped": 2,
+  "consistency_findings": 0,
+  "edges": 5,
+  "exam_assessed": 0,
+  "judgments_pending_independent_review": 5,
+  "strength_values": {
+   "0.35": 2,
+   "0.65": 3
+  }
+ }
+}

@@ -1,0 +1,514 @@
+{
+ "if_blocked_clear": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000047",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-7fc6de44f6",
+    "id": "ENR-0b86a9d733",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "G000047",
+    "type": "contributes_to"
+   },
+   {
+    "from": "G000047",
+    "id": "ENR-3a6b81743f",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-83081dfa00",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-9095637906",
+    "id": "ENR-c68877f992",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "G000047",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-9095637906",
+    "id": "HUM-03-p0039-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-2d7dd57995",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-7fc6de44f6",
+    "id": "HUM-03-p0040-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-2161b50558",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": true,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 3,
+   "new_categories": [],
+   "permanent_concept_ids": 6,
+   "relationship_strengths": 5,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-20c21f89a9",
+    "kind": "staged",
+    "label": {
+     "en": "population pyramid",
+     "th": "พีระมิดประชากร"
+    },
+    "nav_parent": "G000039",
+    "type": "model"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-2161b50558",
+    "kind": "context",
+    "label": {
+     "en": "Suburbanization",
+     "th": "การเติบโตของเขตชานเมือง"
+    },
+    "nav_parent": null,
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-2718be3efb",
+    "kind": "staged",
+    "label": {
+     "en": "population density",
+     "th": "ความหนาแน่นของประชากร"
+    },
+    "nav_parent": "G000039",
+    "type": "variable"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-2d7dd57995",
+    "kind": "context",
+    "label": {
+     "en": "central-city decline",
+     "th": "การเสื่อมของย่านใจกลางเมือง"
+    },
+    "nav_parent": null,
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-7fc6de44f6",
+    "kind": "staged",
+    "label": {
+     "en": "pull factor",
+     "th": "ปัจจัยดึง"
+    },
+    "nav_parent": "G000039",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-83081dfa00",
+    "kind": "staged",
+    "label": {
+     "en": "population growth",
+     "th": "การเพิ่มประชากร"
+    },
+    "nav_parent": "G000039",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-9095637906",
+    "kind": "staged",
+    "label": {
+     "en": "push factor",
+     "th": "ปัจจัยผลัก"
+    },
+    "nav_parent": "G000039",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-a5618e5452",
+    "kind": "staged",
+    "label": {
+     "en": "Jewish dispersal",
+     "th": "การอพยพของชาวยิว"
+    },
+    "nav_parent": "G000047",
+    "type": "process"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 3,
+   "edges": 5,
+   "edges_by_type": {
+    "contributes_to": 5
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 3,
+   "navigation_only": [
+    "TGP-20c21f89a9",
+    "TGP-2718be3efb",
+    "TGP-a5618e5452"
+   ],
+   "new_nodes": 8,
+   "new_nodes_by_branch": {
+    "cluster-human": 8
+   },
+   "new_nodes_by_kind": {
+    "context": 2,
+    "staged": 6
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 80,
+   "staged_nodes_with_navigation_only": 3,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ },
+ "live": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000047",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-7fc6de44f6",
+    "id": "ENR-0b86a9d733",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "G000047",
+    "type": "contributes_to"
+   },
+   {
+    "from": "G000047",
+    "id": "ENR-3a6b81743f",
+    "status": "accepted_provisional",
+    "strength": 0.65,
+    "to": "TGP-83081dfa00",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-9095637906",
+    "id": "ENR-c68877f992",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "G000047",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-9095637906",
+    "id": "HUM-03-p0039-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-2d7dd57995",
+    "type": "contributes_to"
+   },
+   {
+    "from": "TGP-7fc6de44f6",
+    "id": "HUM-03-p0040-xr01",
+    "status": "approved_editorial",
+    "strength": 0.65,
+    "to": "TGP-2161b50558",
+    "type": "contributes_to"
+   }
+  ],
+  "include_blocked": false,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 3,
+   "new_categories": [],
+   "permanent_concept_ids": 6,
+   "relationship_strengths": 5,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-20c21f89a9",
+    "kind": "staged",
+    "label": {
+     "en": "population pyramid",
+     "th": "พีระมิดประชากร"
+    },
+    "nav_parent": "G000039",
+    "type": "model"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-2161b50558",
+    "kind": "context",
+    "label": {
+     "en": "Suburbanization",
+     "th": "การเติบโตของเขตชานเมือง"
+    },
+    "nav_parent": null,
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-2718be3efb",
+    "kind": "staged",
+    "label": {
+     "en": "population density",
+     "th": "ความหนาแน่นของประชากร"
+    },
+    "nav_parent": "G000039",
+    "type": "variable"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-urban",
+    "cluster": "cluster-human",
+    "id": "TGP-2d7dd57995",
+    "kind": "context",
+    "label": {
+     "en": "central-city decline",
+     "th": "การเสื่อมของย่านใจกลางเมือง"
+    },
+    "nav_parent": null,
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-7fc6de44f6",
+    "kind": "staged",
+    "label": {
+     "en": "pull factor",
+     "th": "ปัจจัยดึง"
+    },
+    "nav_parent": "G000039",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-83081dfa00",
+    "kind": "staged",
+    "label": {
+     "en": "population growth",
+     "th": "การเพิ่มประชากร"
+    },
+    "nav_parent": "G000039",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-9095637906",
+    "kind": "staged",
+    "label": {
+     "en": "push factor",
+     "th": "ปัจจัยผลัก"
+    },
+    "nav_parent": "G000039",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-population",
+    "cluster": "cluster-human",
+    "id": "TGP-a5618e5452",
+    "kind": "staged",
+    "label": {
+     "en": "Jewish dispersal",
+     "th": "การอพยพของชาวยิว"
+    },
+    "nav_parent": "G000047",
+    "type": "process"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 3,
+   "edges": 5,
+   "edges_by_type": {
+    "contributes_to": 5
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 3,
+   "navigation_only": [
+    "TGP-20c21f89a9",
+    "TGP-2718be3efb",
+    "TGP-a5618e5452"
+   ],
+   "new_nodes": 8,
+   "new_nodes_by_branch": {
+    "cluster-human": 8
+   },
+   "new_nodes_by_kind": {
+    "context": 2,
+    "staged": 6
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 80,
+   "staged_nodes_with_navigation_only": 3,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ }
+}

@@ -1,0 +1,3651 @@
+{
+ "counts": {
+  "clean": 0,
+  "flagged": 119,
+  "reader_items": 133,
+  "reader_pages": 29,
+  "records": 119,
+  "unresolved_questions": 7
+ },
+ "inputs": {
+  "scope_input_sha256": "71b2c0b5f320a738d3b2d09f898a624498b8e19dd38369d893f697f24a8b76cb"
+ },
+ "min_agreement": 0.95,
+ "note": "A clean record passed only the deterministic checks; it is still Claude secondary review, never independent. Source text is not stored here.",
+ "reader_queue": {
+  "HUM-03-p0055": [
+   "HUM-03-p0055-x002",
+   "HUM-03-p0055-x003",
+   "HUM-03-p0055-x004",
+   "HUM-03-p0055-x005"
+  ],
+  "HUM-03-p0056": [
+   "HUM-03-p0056-x002",
+   "HUM-03-p0056-x003",
+   "HUM-03-p0056-x004",
+   "HUM-03-p0056-x005",
+   "HUM-03-p0056-x006"
+  ],
+  "HUM-03-p0057": [
+   "HUM-03-p0057-x001",
+   "HUM-03-p0057-x002",
+   "HUM-03-p0057-x003",
+   "HUM-03-p0057-x004"
+  ],
+  "HUM-03-p0058": [
+   "HUM-03-p0058-x001",
+   "HUM-03-p0058-x002",
+   "HUM-03-p0058-x004",
+   "HUM-03-p0058-x005",
+   "HUM-03-p0058-x006"
+  ],
+  "HUM-03-p0059": [
+   "HUM-03-p0059-x001",
+   "HUM-03-p0059-x002",
+   "HUM-03-p0059-x003",
+   "HUM-03-p0059-x004",
+   "HUM-03-p0059-x005"
+  ],
+  "HUM-03-p0060": [
+   "HUM-03-p0060-x001",
+   "HUM-03-p0060-x002",
+   "HUM-03-p0060-x003",
+   "HUM-03-p0060-x004",
+   "HUM-03-p0060-x005",
+   "HUM-03-p0060-x006",
+   "HUM-03-p0060-x007",
+   "HUM-03-p0060-x008",
+   "HUM-03-p0060-x009"
+  ],
+  "HUM-03-p0063": [
+   "HUM-03-p0063-x005"
+  ],
+  "HUM-03-p0064": [
+   "HUM-03-p0064-x001",
+   "HUM-03-p0064-x002",
+   "HUM-03-p0064-x003",
+   "HUM-03-p0064-x006"
+  ],
+  "HUM-03-p0065": [
+   "HUM-03-p0065-x001",
+   "HUM-03-p0065-x002",
+   "HUM-03-p0065-x003",
+   "HUM-03-p0065-x004",
+   "HUM-03-p0065-x005",
+   "HUM-03-p0065-x006",
+   "HUM-03-p0065-x007"
+  ],
+  "HUM-03-p0066": [
+   "HUM-03-p0066-x001",
+   "HUM-03-p0066-x002",
+   "HUM-03-p0066-x004",
+   "HUM-03-p0066-x005"
+  ],
+  "HUM-03-p0067": [
+   "HUM-03-p0067-x001",
+   "HUM-03-p0067-x002",
+   "HUM-03-p0067-x003",
+   "HUM-03-p0067-x004",
+   "HUM-03-p0067-x005"
+  ],
+  "HUM-03-p0068": [
+   "HUM-03-p0068-x001",
+   "HUM-03-p0068-x002",
+   "HUM-03-p0068-x003",
+   "HUM-03-p0068-x004",
+   "HUM-03-p0068-x005",
+   "HUM-03-p0068-x006"
+  ],
+  "HUM-03-p0074": [
+   "HUM-03-p0074-x002",
+   "HUM-03-p0074-x003",
+   "HUM-03-p0074-x005",
+   "HUM-03-p0074-x006"
+  ],
+  "HUM-03-p0075": [
+   "HUM-03-p0075-x001",
+   "HUM-03-p0075-x002",
+   "HUM-03-p0075-x005",
+   "HUM-03-p0075-x007",
+   "HUM-03-p0075-x009"
+  ],
+  "HUM-03-p0077": [
+   "HUM-03-p0077-x001",
+   "HUM-03-p0077-x002",
+   "HUM-03-p0077-x006"
+  ],
+  "HUM-03-p0078": [
+   "HUM-03-p0078-x002",
+   "HUM-03-p0078-x004",
+   "HUM-03-p0078-x005",
+   "HUM-03-p0078-x010"
+  ],
+  "HUM-03-p0079": [
+   "HUM-03-p0079-x002"
+  ],
+  "HUM-04-p0001": [
+   "HUM-04-p0001-x001",
+   "HUM-04-p0001-x002",
+   "HUM-04-p0001-x003",
+   "HUM-04-p0001-x004",
+   "HUM-04-p0001-x005",
+   "HUM-04-p0001-x006",
+   "HUM-04-p0001-x008",
+   "HUM-04-p0001-x009"
+  ],
+  "HUM-04-p0002": [
+   "HUM-04-p0002-x001",
+   "HUM-04-p0002-x002",
+   "HUM-04-p0002-x003",
+   "HUM-04-p0002-x004",
+   "HUM-04-p0002-x005",
+   "HUM-04-p0002-x006",
+   "HUM-04-p0002-x007"
+  ],
+  "HUM-04-p0003": [
+   "HUM-04-p0003-x001",
+   "HUM-04-p0003-x002",
+   "HUM-04-p0003-x003",
+   "HUM-04-p0003-x004"
+  ],
+  "HUM-04-p0004": [
+   "HUM-04-p0004-x001",
+   "HUM-04-p0004-x002",
+   "HUM-04-p0004-x003",
+   "HUM-04-p0004-x004",
+   "HUM-04-p0004-x005"
+  ],
+  "HUM-04-p0005": [
+   "HUM-04-p0005-x001",
+   "HUM-04-p0005-x002",
+   "HUM-04-p0005-x003",
+   "HUM-04-p0005-x004"
+  ],
+  "HUM-04-p0006": [
+   "HUM-04-p0006-x001",
+   "HUM-04-p0006-x002",
+   "HUM-04-p0006-x004",
+   "HUM-04-p0006-x005"
+  ],
+  "HUM-04-p0011": [
+   "HUM-04-p0011-x002",
+   "HUM-04-p0011-x014"
+  ],
+  "HUM-04-p0012": [
+   "HUM-04-p0012-x001",
+   "HUM-04-p0012-x004",
+   "HUM-04-p0012-x005",
+   "HUM-04-p0012-x007",
+   "HUM-04-p0012-x008"
+  ],
+  "HUM-04-p0013": [
+   "HUM-04-p0013-x001",
+   "HUM-04-p0013-x002",
+   "HUM-04-p0013-x003",
+   "HUM-04-p0013-x004",
+   "HUM-04-p0013-x005",
+   "HUM-04-p0013-x006"
+  ],
+  "HUM-04-p0014": [
+   "HUM-04-p0014-x001",
+   "HUM-04-p0014-x002",
+   "HUM-04-p0014-x003"
+  ],
+  "HUM-04-p0015": [
+   "HUM-04-p0015-x001",
+   "HUM-04-p0015-x002",
+   "HUM-04-p0015-x003",
+   "HUM-04-p0015-x005",
+   "HUM-04-p0015-x006"
+  ],
+  "HUM-04-p0016": [
+   "HUM-04-p0016-x001",
+   "HUM-04-p0016-x002",
+   "HUM-04-p0016-x003",
+   "HUM-04-p0016-x005"
+  ]
+ },
+ "records": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0353e03f62",
+   "items": [
+    "HUM-03-p0064-x001",
+    "HUM-03-p0064-x002"
+   ],
+   "kind": "concept",
+   "label": "Mobility"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-059c709523",
+   "items": [
+    "HUM-03-p0060-x004",
+    "HUM-03-p0065-x003"
+   ],
+   "kind": "concept",
+   "label": "Generating area"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0c5c339dd8",
+   "items": [
+    "HUM-03-p0068-x005",
+    "HUM-03-p0068-x006"
+   ],
+   "kind": "concept",
+   "label": "Growth of tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0f2283f557",
+   "items": [
+    "HUM-04-p0013-x001"
+   ],
+   "kind": "concept",
+   "label": "Sport event tourism concept"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-1e25147c13",
+   "items": [
+    "HUM-03-p0058-x005",
+    "HUM-03-p0058-x006"
+   ],
+   "kind": "concept",
+   "label": "Tourist attraction"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-1eb088732b",
+   "items": [
+    "HUM-03-p0060-x009"
+   ],
+   "kind": "concept",
+   "label": "Tourism activities"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-1f45f0887b",
+   "items": [
+    "HUM-03-p0075-x007"
+   ],
+   "kind": "concept",
+   "label": "wildlife tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-20e60efc46",
+   "items": [
+    "HUM-03-p0059-x003",
+    "HUM-03-p0059-x004",
+    "HUM-03-p0059-x005"
+   ],
+   "kind": "concept",
+   "label": "Tourism motivation"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-27611fe8ee",
+   "items": [
+    "HUM-03-p0067-x001",
+    "HUM-03-p0067-x002",
+    "HUM-03-p0067-x003",
+    "HUM-03-p0067-x004",
+    "HUM-03-p0067-x005"
+   ],
+   "kind": "concept",
+   "label": "Cruise travel"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-37643ba1f7",
+   "items": [
+    "HUM-03-p0059-x001"
+   ],
+   "kind": "concept",
+   "label": "London landmarks"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4841ecf54f",
+   "items": [
+    "HUM-03-p0056-x005"
+   ],
+   "kind": "concept",
+   "label": "Inbound and outbound travel"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-48f270f82c",
+   "items": [
+    "HUM-03-p0058-x004"
+   ],
+   "kind": "concept",
+   "label": "Tourism demand and supply"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4e640a3957",
+   "items": [
+    "HUM-03-p0056-x006"
+   ],
+   "kind": "concept",
+   "label": "Scopes of tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4e73d0acf9",
+   "items": [
+    "HUM-04-p0005-x001",
+    "HUM-04-p0005-x002",
+    "HUM-04-p0005-x004",
+    "HUM-04-p0006-x004"
+   ],
+   "kind": "concept",
+   "label": "environmental impact of tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-510980427e",
+   "items": [
+    "HUM-03-p0055-x002",
+    "HUM-03-p0055-x003",
+    "HUM-03-p0055-x004",
+    "HUM-03-p0055-x005",
+    "HUM-03-p0056-x003",
+    "HUM-03-p0057-x001"
+   ],
+   "kind": "concept",
+   "label": "Tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-523129cf8b",
+   "items": [
+    "HUM-03-p0075-x002"
+   ],
+   "kind": "concept",
+   "label": "coastal and marine tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-5d32ed3479",
+   "items": [
+    "HUM-03-p0075-x001"
+   ],
+   "kind": "concept",
+   "label": "nature-based tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-5f137b344d",
+   "items": [
+    "HUM-03-p0078-x002"
+   ],
+   "kind": "concept",
+   "label": "sport tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-636558b852",
+   "items": [
+    "HUM-03-p0057-x002",
+    "HUM-03-p0059-x002"
+   ],
+   "kind": "concept",
+   "label": "Tourist"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-688eeafb91",
+   "items": [
+    "HUM-03-p0077-x006"
+   ],
+   "kind": "concept",
+   "label": "rural tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6987a37a52",
+   "items": [
+    "HUM-04-p0011-x014",
+    "HUM-04-p0012-x001",
+    "HUM-04-p0012-x004",
+    "HUM-04-p0012-x005"
+   ],
+   "kind": "concept",
+   "label": "Responsible tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6a84ebc734",
+   "items": [
+    "HUM-04-p0016-x002"
+   ],
+   "kind": "concept",
+   "label": "Creative spectacle"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6ba30a6f4a",
+   "items": [
+    "HUM-04-p0011-x002"
+   ],
+   "kind": "concept",
+   "label": "WTO sustainable tourism indicators"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-70f06f9e9c",
+   "items": [
+    "HUM-03-p0066-x004",
+    "HUM-03-p0066-x005"
+   ],
+   "kind": "concept",
+   "label": "Water transport travel"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-769aa4d5c5",
+   "items": [
+    "HUM-04-p0013-x002"
+   ],
+   "kind": "concept",
+   "label": "Festival market"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-795034c658",
+   "items": [
+    "HUM-03-p0075-x005"
+   ],
+   "kind": "concept",
+   "label": "adventure tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7ae8509599",
+   "items": [
+    "HUM-03-p0056-x004"
+   ],
+   "kind": "concept",
+   "label": "Domestic and international travel"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7b993736dd",
+   "items": [
+    "HUM-03-p0075-x009"
+   ],
+   "kind": "concept",
+   "label": "geotourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-80cc47a06f",
+   "items": [
+    "HUM-03-p0058-x002"
+   ],
+   "kind": "concept",
+   "label": "Excursionist"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-828f4d8289",
+   "items": [
+    "HUM-03-p0057-x003"
+   ],
+   "kind": "concept",
+   "label": "Domestic tourist"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-842aa8d606",
+   "items": [
+    "HUM-03-p0065-x005"
+   ],
+   "kind": "concept",
+   "label": "Tourist travel modes"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-84a84dc22b",
+   "items": [
+    "HUM-04-p0016-x001"
+   ],
+   "kind": "concept",
+   "label": "Creative space"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8d9b0035df",
+   "items": [
+    "HUM-04-p0003-x002",
+    "HUM-04-p0003-x003",
+    "HUM-04-p0003-x004",
+    "HUM-04-p0004-x001"
+   ],
+   "kind": "concept",
+   "label": "green tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "locator_unparsable",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8e74adf71f",
+   "items": [
+    "HUM-03-p0060-x005",
+    "HUM-03-p0065-x001"
+   ],
+   "kind": "concept",
+   "label": "Destination area"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9057296c21",
+   "items": [
+    "HUM-03-p0078-x005"
+   ],
+   "kind": "concept",
+   "label": "winter sports"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-98bc7bbd02",
+   "items": [
+    "HUM-04-p0016-x003"
+   ],
+   "kind": "concept",
+   "label": "Creative experience"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-98e6ff045d",
+   "items": [
+    "HUM-03-p0063-x005",
+    "HUM-03-p0064-x003"
+   ],
+   "kind": "concept",
+   "label": "Tourist flow"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-996f4ed1fe",
+   "items": [
+    "HUM-03-p0074-x002"
+   ],
+   "kind": "concept",
+   "label": "niche tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a18537dc71",
+   "items": [
+    "HUM-04-p0004-x003",
+    "HUM-04-p0004-x004"
+   ],
+   "kind": "concept",
+   "label": "MICE tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a9947f9268",
+   "items": [
+    "HUM-04-p0001-x004",
+    "HUM-04-p0001-x005",
+    "HUM-04-p0001-x006"
+   ],
+   "kind": "concept",
+   "label": "festival tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-afe8e28616",
+   "items": [
+    "HUM-03-p0066-x001",
+    "HUM-03-p0066-x002"
+   ],
+   "kind": "concept",
+   "label": "Rail travel"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b04176a880",
+   "items": [
+    "HUM-03-p0077-x002"
+   ],
+   "kind": "concept",
+   "label": "urban tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b1a99c114d",
+   "items": [
+    "HUM-04-p0002-x001",
+    "HUM-04-p0002-x002",
+    "HUM-04-p0002-x003",
+    "HUM-04-p0002-x004",
+    "HUM-04-p0002-x005",
+    "HUM-04-p0002-x006",
+    "HUM-04-p0002-x007",
+    "HUM-04-p0003-x001"
+   ],
+   "kind": "concept",
+   "label": "ecotourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b216bea2b0",
+   "items": [
+    "HUM-04-p0014-x003",
+    "HUM-04-p0015-x001",
+    "HUM-04-p0015-x002",
+    "HUM-04-p0015-x003",
+    "HUM-04-p0015-x005",
+    "HUM-04-p0015-x006"
+   ],
+   "kind": "concept",
+   "label": "Creative tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b850ca60cd",
+   "items": [
+    "HUM-03-p0077-x001"
+   ],
+   "kind": "concept",
+   "label": "cultural tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-be40693ee0",
+   "items": [
+    "HUM-03-p0056-x002"
+   ],
+   "kind": "concept",
+   "label": "Recreation"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript",
+     "reader_concern"
+    ]
+   },
+   "id": "TGP-c4696a0f6f",
+   "items": [
+    "HUM-03-p0068-x001",
+    "HUM-03-p0068-x002",
+    "HUM-03-p0068-x003",
+    "HUM-03-p0068-x004",
+    "HUM-04-p0006-x001"
+   ],
+   "kind": "concept",
+   "label": "Air travel"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c95ced311c",
+   "items": [
+    "HUM-03-p0060-x007",
+    "HUM-03-p0060-x008"
+   ],
+   "kind": "concept",
+   "label": "Income as a tourism factor"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-cd56d65d22",
+   "items": [
+    "HUM-03-p0060-x006"
+   ],
+   "kind": "concept",
+   "label": "Transit area"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-cd9c55e4bb",
+   "items": [
+    "HUM-03-p0060-x001"
+   ],
+   "kind": "concept",
+   "label": "Tourism facilities"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-ce63b8206c",
+   "items": [
+    "HUM-03-p0065-x006",
+    "HUM-03-p0065-x007"
+   ],
+   "kind": "concept",
+   "label": "Road travel"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-cfbe6327f0",
+   "items": [
+    "HUM-04-p0001-x001",
+    "HUM-04-p0001-x002",
+    "HUM-04-p0001-x003"
+   ],
+   "kind": "concept",
+   "label": "spa and wellness tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-d49a16cb33",
+   "items": [
+    "HUM-03-p0074-x006"
+   ],
+   "kind": "concept",
+   "label": "tourism by resource source"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d545f2dec6",
+   "items": [
+    "HUM-04-p0006-x005"
+   ],
+   "kind": "concept",
+   "label": "social and cultural impact of tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:latin_repaired",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d75815230e",
+   "items": [
+    "HUM-04-p0013-x003"
+   ],
+   "kind": "concept",
+   "label": "Creative city"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d94bc4b78d",
+   "items": [
+    "HUM-04-p0004-x002"
+   ],
+   "kind": "concept",
+   "label": "NEAT tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-e216bd817f",
+   "items": [
+    "HUM-04-p0012-x007",
+    "HUM-04-p0012-x008"
+   ],
+   "kind": "concept",
+   "label": "Fantasy city"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:math_or_unit_symbols,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-e5d1c87a46",
+   "items": [
+    "HUM-03-p0058-x001",
+    "HUM-03-p0064-x006",
+    "HUM-03-p0065-x002",
+    "HUM-03-p0065-x004"
+   ],
+   "kind": "concept",
+   "label": "International tourist"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-eac22fc11a",
+   "items": [
+    "HUM-03-p0079-x002"
+   ],
+   "kind": "concept",
+   "label": "agritourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-ef6d9fdf55",
+   "items": [
+    "HUM-03-p0057-x004"
+   ],
+   "kind": "concept",
+   "label": "Tourism, leisure and recreation relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f3e4ca445c",
+   "items": [
+    "HUM-04-p0013-x004",
+    "HUM-04-p0013-x005",
+    "HUM-04-p0013-x006",
+    "HUM-04-p0014-x001",
+    "HUM-04-p0014-x002"
+   ],
+   "kind": "concept",
+   "label": "Community-based tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-f467addd38",
+   "items": [
+    "HUM-04-p0016-x005"
+   ],
+   "kind": "concept",
+   "label": "Creative tourism approaches"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-fbdac9490f",
+   "items": [
+    "HUM-03-p0060-x002",
+    "HUM-03-p0060-x003"
+   ],
+   "kind": "concept",
+   "label": "Leiper tourism system model"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-fdba5832e8",
+   "items": [
+    "HUM-04-p0001-x008",
+    "HUM-04-p0001-x009"
+   ],
+   "kind": "concept",
+   "label": "combined tourism"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-11e6bf2027",
+   "items": [
+    "HUM-03-p0074-x006",
+    "HUM-03-p0074-x005",
+    "HUM-03-p0077-x001",
+    "HUM-03-p0055-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-525c4b84d3",
+   "items": [
+    "HUM-04-p0004-x002",
+    "HUM-04-p0002-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "locator_unparsable",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-5750ec26d3",
+   "items": [
+    "HUM-04-p0006-x001",
+    "HUM-03-p0065-x001",
+    "HUM-04-p0005-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-5ac1c774b7",
+   "items": [
+    "HUM-03-p0057-x001",
+    "HUM-03-p0056-x002",
+    "HUM-03-p0057-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-75de57e6fc",
+   "items": [
+    "HUM-03-p0074-x003",
+    "HUM-03-p0074-x002",
+    "HUM-03-p0075-x009"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-7b7154e2c8",
+   "items": [
+    "HUM-03-p0074-x003",
+    "HUM-03-p0074-x002",
+    "HUM-03-p0079-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-8402034f4c",
+   "items": [
+    "HUM-04-p0006-x002",
+    "HUM-03-p0078-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-89a886767f",
+   "items": [
+    "HUM-03-p0078-x010",
+    "HUM-04-p0013-x001",
+    "HUM-03-p0078-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-8c18a26469",
+   "items": [
+    "HUM-03-p0057-x002",
+    "HUM-03-p0058-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:paddle_omitted",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-95135fb480",
+   "items": [
+    "HUM-03-p0060-x005",
+    "HUM-03-p0058-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:math_or_unit_symbols,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-a73a465617",
+   "items": [
+    "HUM-04-p0002-x005",
+    "HUM-04-p0006-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-aea2eed88d",
+   "items": [
+    "HUM-04-p0004-x005",
+    "HUM-04-p0006-x005",
+    "HUM-03-p0055-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-bb52753b51",
+   "items": [
+    "HUM-03-p0057-x003",
+    "HUM-03-p0057-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-bcb05fe22b",
+   "items": [
+    "HUM-03-p0063-x005",
+    "HUM-03-p0064-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-cae0de4294",
+   "items": [
+    "HUM-03-p0060-x007",
+    "HUM-03-p0060-x008",
+    "HUM-03-p0056-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-cb75e52eee",
+   "items": [
+    "HUM-04-p0005-x003",
+    "HUM-04-p0005-x002",
+    "HUM-03-p0067-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-d23ee371d0",
+   "items": [
+    "HUM-03-p0074-x003",
+    "HUM-03-p0074-x002",
+    "HUM-04-p0001-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-d6c8868c71",
+   "items": [
+    "HUM-03-p0074-x006",
+    "HUM-03-p0074-x005",
+    "HUM-04-p0001-x008",
+    "HUM-03-p0055-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-e57e418b23",
+   "items": [
+    "HUM-03-p0077-x006",
+    "HUM-03-p0079-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-e5d72c797e",
+   "items": [
+    "HUM-03-p0075-x007",
+    "HUM-04-p0002-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-e73baa8218",
+   "items": [
+    "HUM-03-p0074-x006",
+    "HUM-03-p0074-x005",
+    "HUM-03-p0075-x001",
+    "HUM-03-p0055-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-e88c1fa7e0",
+   "items": [
+    "HUM-03-p0078-x004",
+    "HUM-03-p0078-x005",
+    "HUM-03-p0078-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-f0b82b3b03",
+   "items": [
+    "HUM-03-p0068-x001",
+    "HUM-03-p0068-x005",
+    "HUM-03-p0064-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0055-xr01",
+   "items": [
+    "HUM-03-p0055-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0058-xr01",
+   "items": [
+    "HUM-03-p0058-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0059-xr01",
+   "items": [
+    "HUM-03-p0059-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0060-xr01",
+   "items": [
+    "HUM-03-p0060-x002",
+    "HUM-03-p0060-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0060-xr02",
+   "items": [
+    "HUM-03-p0060-x002",
+    "HUM-03-p0060-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0060-xr03",
+   "items": [
+    "HUM-03-p0060-x002",
+    "HUM-03-p0060-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0063-xr01",
+   "items": [
+    "HUM-03-p0063-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0065-xr01",
+   "items": [
+    "HUM-03-p0065-x005",
+    "HUM-03-p0065-x006"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0066-xr01",
+   "items": [
+    "HUM-03-p0066-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0066-xr02",
+   "items": [
+    "HUM-03-p0066-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0067-xr01",
+   "items": [
+    "HUM-03-p0066-x004",
+    "HUM-03-p0067-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0068-xr01",
+   "items": [
+    "HUM-03-p0068-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0074-xr02",
+   "items": [
+    "HUM-03-p0074-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr01",
+   "items": [
+    "HUM-03-p0075-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr02",
+   "items": [
+    "HUM-03-p0075-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr03",
+   "items": [
+    "HUM-03-p0075-x007"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr04",
+   "items": [
+    "HUM-03-p0075-x009"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "HUM-03-p0078-xr01",
+   "items": [
+    "HUM-03-p0078-x004",
+    "HUM-03-p0078-x005"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0079-xr01",
+   "items": [
+    "HUM-03-p0079-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr01",
+   "items": [
+    "HUM-04-p0001-x008",
+    "HUM-04-p0001-x009"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr02",
+   "items": [
+    "HUM-04-p0001-x008",
+    "HUM-04-p0001-x009"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr03",
+   "items": [
+    "HUM-04-p0001-x008",
+    "HUM-04-p0001-x009"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr04",
+   "items": [
+    "HUM-04-p0001-x008",
+    "HUM-04-p0001-x009"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0002-xr02",
+   "items": [
+    "HUM-04-p0002-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0004-xr03",
+   "items": [
+    "HUM-04-p0004-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0004-xr04",
+   "items": [
+    "HUM-04-p0004-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0005-xr01",
+   "items": [
+    "HUM-04-p0005-x001",
+    "HUM-04-p0005-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0013-xr04",
+   "items": [
+    "HUM-04-p0013-x004"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0014-xr01",
+   "items": [
+    "HUM-04-p0014-x003"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0016-xr01",
+   "items": [
+    "HUM-04-p0016-x001"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0016-xr02",
+   "items": [
+    "HUM-04-p0016-x002"
+   ],
+   "kind": "relationship"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0016-xr03",
+   "items": [
+    "HUM-04-p0016-x003"
+   ],
+   "kind": "relationship"
+  }
+ ],
+ "review_queue": [
+  {
+   "flags": {
+    "quote": [
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0353e03f62"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-059c709523"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0c5c339dd8"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-0f2283f557"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-1e25147c13"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-1eb088732b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-1f45f0887b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-20e60efc46"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-27611fe8ee"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-37643ba1f7"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4841ecf54f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-48f270f82c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4e640a3957"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-4e73d0acf9"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-510980427e"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-523129cf8b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-5d32ed3479"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-5f137b344d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-636558b852"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-688eeafb91"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6987a37a52"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6a84ebc734"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-6ba30a6f4a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-70f06f9e9c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-769aa4d5c5"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-795034c658"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7ae8509599"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-7b993736dd"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "needs_correction_verdict"
+    ]
+   },
+   "id": "TGP-80cc47a06f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-828f4d8289"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-842aa8d606"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-84a84dc22b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8d9b0035df"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "locator_unparsable",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-8e74adf71f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-9057296c21"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-98bc7bbd02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-98e6ff045d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-996f4ed1fe"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a18537dc71"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-a9947f9268"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-afe8e28616"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b04176a880"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:math_or_unit_symbols,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b1a99c114d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b216bea2b0"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-b850ca60cd"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-be40693ee0"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript",
+     "reader_concern"
+    ]
+   },
+   "id": "TGP-c4696a0f6f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-c95ced311c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-cd56d65d22"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-cd9c55e4bb"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-ce63b8206c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-cfbe6327f0"
+  },
+  {
+   "flags": {
+    "quote": [
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-d49a16cb33"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d545f2dec6"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:latin_repaired",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d75815230e"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-d94bc4b78d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-e216bd817f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:math_or_unit_symbols,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-e5d1c87a46"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-eac22fc11a"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-ef6d9fdf55"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "line_flag:paddle_omitted,suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-f3e4ca445c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "type": [
+     "type_not_audited"
+    ]
+   },
+   "id": "TGP-f467addd38"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:tesseract_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-fbdac9490f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "TGP-fdba5832e8"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-11e6bf2027"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-525c4b84d3"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "locator_unparsable",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-5750ec26d3"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:suspect_characters",
+     "line_flag:tesseract_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-5ac1c774b7"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-75de57e6fc"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-7b7154e2c8"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-8402034f4c"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-89a886767f"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,tesseract_omitted",
+     "line_flag:suspect_characters,tesseract_omitted",
+     "low_agreement",
+     "needs_correction_verdict"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-8c18a26469"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:paddle_omitted",
+     "ocr_damage_pattern",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-95135fb480"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:math_or_unit_symbols,numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-a73a465617"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-aea2eed88d"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "needs_correction_verdict",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-bb52753b51"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-bcb05fe22b"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-cae0de4294"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-cb75e52eee"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-d23ee371d0"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-d6c8868c71"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-e57e418b23"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:latin_repaired",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-e5d72c797e"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-e73baa8218"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "ENR-e88c1fa7e0"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:paddle_omitted",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "ENR-f0b82b3b03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0055-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0058-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0059-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_single_engine,paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0060-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0060-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0060-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0063-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0065-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:disagreement,numbers_differ,suspect_characters",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0066-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0066-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:low_confidence,math_or_unit_symbols,numbers_single_engine,paddle_omitted",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0067-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0068-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0074-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0075-xr04"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ],
+    "strength": [
+     "strength_consistency"
+    ]
+   },
+   "id": "HUM-03-p0078-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement",
+     "line_flag:disagreement,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-03-p0079-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted,suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0001-xr04"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0002-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0004-xr03"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0004-xr04"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:numbers_differ",
+     "line_flag:paddle_omitted",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0005-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,numbers_differ",
+     "line_flag:numbers_differ",
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0013-xr04"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,math_or_unit_symbols,numbers_differ",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0014-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,suspect_characters",
+     "line_flag:numbers_differ",
+     "line_flag:numbers_single_engine,paddle_omitted",
+     "line_flag:suspect_characters",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0016-xr01"
+  },
+  {
+   "flags": {
+    "quote": [
+     "low_agreement",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0016-xr02"
+  },
+  {
+   "flags": {
+    "quote": [
+     "line_flag:disagreement,low_confidence,numbers_differ",
+     "line_flag:latin_repaired",
+     "quote_needs_scan_transcript"
+    ]
+   },
+   "id": "HUM-04-p0016-xr03"
+  }
+ ],
+ "run": "backlog-tourism",
+ "schema": 1,
+ "tool": "backlog_audit.py",
+ "unresolved_questions": [
+  "demand-supply-split",
+  "urban-tourism-development-heading",
+  "leisure-endpoint",
+  "air-travel-climate-change",
+  "sport-event-label",
+  "agritourism-primary-parent",
+  "tourism-forms-as-phenomenon"
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "tool": "08_Tools/local_model/quote_check.py (with clean_quote noise filter)",
+ "model": "scb10x/typhoon-ocr1.5-3b",
+ "date": "2026-12-10",
+ "run": 15,
+ "scope": "agriculture",
+ "note": "ids, verdicts and scores only; no source text. Only supported may skip the Claude reader; supported checks wording on the page, not gloss support or completeness.",
+ "counts": {
+  "unclear": 7,
+  "supported": 16
+ },
+ "claude_pages": [
+  "HUM-02-p0003",
+  "HUM-02-p0042",
+  "HUM-02-p0044"
+ ],
+ "results": [
+  {
+   "id": "HUM-02-p0003-x002",
+   "page": "HUM-02-p0003",
+   "verdict": "unclear",
+   "similarity": 0.907,
+   "missing_numbers": [
+    "5.22"
+   ],
+   "noise_tokens_dropped": 0
+  },
+  {
+   "id": "HUM-02-p0003-x003",
+   "page": "HUM-02-p0003",
+   "verdict": "supported",
+   "similarity": 0.908,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0003-x005",
+   "page": "HUM-02-p0003",
+   "verdict": "unclear",
+   "similarity": 0.881,
+   "missing_numbers": [
+    "0"
+   ],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0004-x002",
+   "page": "HUM-02-p0004",
+   "verdict": "supported",
+   "similarity": 0.897,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0040-x002",
+   "page": "HUM-02-p0040",
+   "verdict": "supported",
+   "similarity": 0.909,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0041-x003",
+   "page": "HUM-02-p0041",
+   "verdict": "supported",
+   "similarity": 0.891,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0041-x004",
+   "page": "HUM-02-p0041",
+   "verdict": "supported",
+   "similarity": 0.902,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0041-x005",
+   "page": "HUM-02-p0041",
+   "verdict": "supported",
+   "similarity": 0.908,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0041-x006",
+   "page": "HUM-02-p0041",
+   "verdict": "supported",
+   "similarity": 0.905,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0041-x007",
+   "page": "HUM-02-p0041",
+   "verdict": "supported",
+   "similarity": 0.908,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0042-x001",
+   "page": "HUM-02-p0042",
+   "verdict": "supported",
+   "similarity": 1.0,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0042-x003",
+   "page": "HUM-02-p0042",
+   "verdict": "unclear",
+   "similarity": 0.896,
+   "missing_numbers": [
+    "0"
+   ],
+   "noise_tokens_dropped": 20
+  },
+  {
+   "id": "HUM-02-p0042-x004",
+   "page": "HUM-02-p0042",
+   "verdict": "supported",
+   "similarity": 0.888,
+   "missing_numbers": [],
+   "noise_tokens_dropped": 12
+  },
+  {
+   "id": "HUM-02-p0042-x005",
+   "page": "HUM-02-p0042",
+   "verdict": "unclear",
+   "similarity": 0.89,
+   "missing_numbers": [
+    "0"
+   ],
+   "noise_tokens_dropped": 0
+  },
+  {
+   "id": "HUM-02-p0043-x001",
+   "page": "HUM-02-p0043",
+   "verdict": "supported",
+   "similarity": 0.948,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0043-x002",
+   "page": "HUM-02-p0043",
+   "verdict": "supported",
+   "similarity": 0.899,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0043-x003",
+   "page": "HUM-02-p0043",
+   "verdict": "supported",
+   "similarity": 0.889,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0043-x005",
+   "page": "HUM-02-p0043",
+   "verdict": "supported",
+   "similarity": 0.895,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0044-x001",
+   "page": "HUM-02-p0044",
+   "verdict": "supported",
+   "similarity": 0.95,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  },
+  {
+   "id": "HUM-02-p0044-x002",
+   "page": "HUM-02-p0044",
+   "verdict": "unclear",
+   "similarity": 0.734,
+   "missing_numbers": [
+    "17",
+    "1",
+    "17",
+    "4",
+    "6",
+    "5"
+   ],
+   "noise_tokens_dropped": 40
+  },
+  {
+   "id": "HUM-02-p0044-x003",
+   "page": "HUM-02-p0044",
+   "verdict": "unclear",
+   "similarity": 0.691,
+   "missing_numbers": [
+    "1"
+   ],
+   "noise_tokens_dropped": 15
+  },
+  {
+   "id": "HUM-02-p0044-x005",
+   "page": "HUM-02-p0044",
+   "verdict": "unclear",
+   "similarity": 0.61,
+   "missing_numbers": [
+    "4",
+    "6",
+    "5",
+    "1"
+   ],
+   "noise_tokens_dropped": 30
+  },
+  {
+   "id": "HUM-03-p0014-x005",
+   "page": "HUM-03-p0014",
+   "verdict": "supported",
+   "similarity": 0.904,
+   "missing_numbers": [],
+   "noise_tokens_dropped": null
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "run": 18,
+ "date": "2026-12-10",
+ "scope": "tourism",
+ "method": "local quote_check first (run 15); Claude read scans only for unclear/unsupported",
+ "pages_read_by_claude": [
+  "HUM-04-p0006",
+  "HUM-04-p0012",
+  "HUM-04-p0014",
+  "HUM-04-p0015",
+  "HUM-04-p0016"
+ ],
+ "note": "Ids, statuses and notes only; transcripts stay on the workspace (controller-runs/ingestion-claims-tourism/reader-run18.json).",
+ "items": [
+  {
+   "item_id": "HUM-04-p0006-x004",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; '4' was noise. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0012-x004",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; stored '\"7' = RT (responsible tourism). Key claim: RT is a policy/management approach, not a tourism type.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0014-x002",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Checker said unsupported (0.35) only because the labels are white text on coloured hexagons; all 7 labels plus side notes match the scan.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0015-x003",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan; numbers were noise. Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0015-x005",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan (boxed case study, Nan silverware). 'ปราณีต' as printed. Case example, not a general claim.",
+   "checked_by": "claude:scan-read-110dpi"
+  },
+  {
+   "item_id": "HUM-04-p0016-x003",
+   "status": "transcribed",
+   "supports_gloss_scan_match": true,
+   "number_conflict": false,
+   "note": "Matches scan. One of 3 approaches (Richards and Wilson, 2006). Complete.",
+   "checked_by": "claude:scan-read-110dpi"
+  }
+ ],
+ "counts": {
+  "transcribed": 6,
+  "items": 6
+ },
+ "remaining_queue": {
+  "quotes": 0,
+  "pages": []
+ }
+}

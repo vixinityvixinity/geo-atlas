@@ -1,0 +1,511 @@
+{
+ "contract_checks": [
+  {
+   "check": "bilingual labels on new nodes",
+   "detail": "all new nodes have English and Thai labels",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+   "detail": [
+    "G000027",
+    "G000028",
+    "G000038",
+    "G000039",
+    "G000043",
+    "G000045",
+    "G000048",
+    "G000054",
+    "G000057",
+    "G000062",
+    "G000067"
+   ],
+   "pass": false,
+   "severity": "finding"
+  },
+  {
+   "check": "edge types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edges obey the declared domain and range of their type",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edge endpoints exist in the projection",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "node types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "every new node reaches one of the renderer's branches",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "no label collides with a Core concept",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  }
+ ],
+ "core_before": {
+  "aliases": 47,
+  "assets": 6,
+  "categories": 29,
+  "claims": 26,
+  "concepts": 72,
+  "navigation_edges": 57,
+  "relationships": 37
+ },
+ "edges": [
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-a2833653fe",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-413d4e9c6a",
+   "permanent_id_reserved": "R000083",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-80c7f9f4e4",
+   "type": "part_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-36f8f21e88",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-02-p0089-xr02",
+   "permanent_id_reserved": "R000084",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-80c7f9f4e4",
+   "type": "part_of"
+  }
+ ],
+ "excluded": [],
+ "inventory_rows": [
+  {
+   "inventory_id": "HUM-01-p0085-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000140",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-01-p0085-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-710eca7e25",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-01-p0085-x003",
+   "provisional_ref": "TGP-aefd17539f",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x003",
+   "provisional_ref": "TGP-4fc9217757",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0063-x004",
+   "provisional_ref": "TGP-db7b8a336e",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000143",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0063-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-bcf294fca2",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000143",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0063-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-bcf294fca2",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000141",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0089-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-80c7f9f4e4",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000144",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0089-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c65712d516",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000139",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0089-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-36f8f21e88",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0089-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0089-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000142",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-02-p0089-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a2833653fe",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-02-p0089-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0089-x008",
+   "provisional_ref": "TGP-641966a7c8",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0089-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0089-x010",
+   "provisional_ref": "TGP-d592d1ea93",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-02-p0089-x011",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  }
+ ],
+ "modes": {
+  "independent": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 72,
+    "navigation_edges": 57,
+    "relationships": 37
+   },
+   "edges": [],
+   "nodes": []
+  },
+  "preview": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 78,
+    "navigation_edges": 63,
+    "relationships": 39
+   },
+   "edges": [
+    "ENR-413d4e9c6a",
+    "HUM-02-p0089-xr02"
+   ],
+   "nodes": [
+    "TGP-36f8f21e88",
+    "TGP-710eca7e25",
+    "TGP-80c7f9f4e4",
+    "TGP-a2833653fe",
+    "TGP-bcf294fca2",
+    "TGP-c65712d516"
+   ]
+  },
+  "secondary": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 76,
+    "navigation_edges": 61,
+    "relationships": 39
+   },
+   "edges": [
+    "ENR-413d4e9c6a",
+    "HUM-02-p0089-xr02"
+   ],
+   "nodes": [
+    "TGP-36f8f21e88",
+    "TGP-80c7f9f4e4",
+    "TGP-a2833653fe",
+    "TGP-c65712d516"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "branch": "cluster-human",
+   "category": "cat-political",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0089-x003",
+     "locator": "merged OCR lines HUM-02-p0089 6,7,8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-36f8f21e88",
+   "kind": "staged",
+   "label": {
+    "en": "Early imperialism",
+    "th": "จักรวรรดินิยมยุคแรก"
+   },
+   "nav_parent": "TGP-80c7f9f4e4",
+   "permanent_id_reserved": "G000139",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-political",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-01-p0085-x002",
+     "locator": "merged OCR lines HUM-01-p0085 16,17,18,19,20",
+     "method": "editorial_inventory",
+     "pdf_page": 85,
+     "printed_page": 67,
+     "source_id": "HUM-V01"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-710eca7e25",
+   "kind": "staged",
+   "label": {
+    "en": "Zionism",
+    "th": "ไซออนิสต์"
+   },
+   "nav_parent": "G000043",
+   "permanent_id_reserved": "G000140",
+   "secondary": "quarantined",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-political",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0089-x001",
+     "locator": "merged OCR lines HUM-02-p0089 3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-80c7f9f4e4",
+   "kind": "staged",
+   "label": {
+    "en": "Imperialism",
+    "th": "ลัทธิจักรวรรดินิยม"
+   },
+   "nav_parent": "G000043",
+   "permanent_id_reserved": "G000141",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-political",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0089-x006",
+     "locator": "merged OCR lines HUM-02-p0089 15,16,17,18,19",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-a2833653fe",
+   "kind": "staged",
+   "label": {
+    "en": "New imperialism",
+    "th": "จักรวรรดินิยมยุคใหม่"
+   },
+   "nav_parent": "TGP-80c7f9f4e4",
+   "permanent_id_reserved": "G000142",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-political",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0063-x006",
+     "locator": "merged OCR lines HUM-02-p0063 6,7,8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 63,
+     "printed_page": 135,
+     "source_id": "HUM-V02"
+    },
+    {
+     "item_id": "HUM-02-p0063-x007",
+     "locator": "merged OCR lines HUM-02-p0063 12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,80,82",
+     "method": "editorial_inventory",
+     "pdf_page": 63,
+     "printed_page": 135,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-bcf294fca2",
+   "kind": "staged",
+   "label": {
+    "en": "international organizations",
+    "th": "องค์การระหว่างประเทศ"
+   },
+   "nav_parent": "G000043",
+   "permanent_id_reserved": "G000143",
+   "secondary": "quarantined",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-political",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-02-p0089-x002",
+     "locator": "merged OCR lines HUM-02-p0089 5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 89,
+     "printed_page": 161,
+     "source_id": "HUM-V02"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c65712d516",
+   "kind": "staged",
+   "label": {
+    "en": "Colonization",
+    "th": "การล่าอาณานิคม"
+   },
+   "nav_parent": "TGP-80c7f9f4e4",
+   "permanent_id_reserved": "G000144",
+   "secondary": "admitted",
+   "type": "process"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses and the Core concepts; anything marked flagged is a judgment call for a second reviewer."
+ },
+ "run": "backlog-political",
+ "schema": 1,
+ "secondary_quarantine": [
+  {
+   "id": "TGP-710eca7e25",
+   "reasons": [
+    "reviewer uncertain: Zionism is a political movement, not a bare 'concept'; the editorial case on its type is held and no scope owns the Zionism / Jewish dispersal cluster. Quarantined until the owner or ChatGPT decides the type and the owning scope."
+   ]
+  },
+  {
+   "id": "TGP-bcf294fca2",
+   "reasons": [
+    "reviewer uncertain: Entity fits and Thai is the textbook's term, but its only quote carries an unverified numeric fragment (see claim ENRC-HUM-02-p0063-x006) and the regional-groupings / international-organizations placement case is held. Quarantined.",
+    "claim ENRC-HUM-02-p0063-x006 uncertain: The quotation opens mid-sentence with a figure ('this continent imports about 2 in 3 of world imports') that the textbook's own map on the same page contradicts (Europe is 38% of world imports, $6.85 trillion). The gloss (EU membership gives bargaining power and free movement of labour) rests on the following sentence, but the printed fragment carries an unverified numeric statement, so the quote is not clean."
+   ]
+  }
+ ],
+ "stage": "ingestion-plan"
+}

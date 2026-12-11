@@ -1,0 +1,412 @@
+{
+ "if_blocked_clear": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000043",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-a2833653fe",
+    "id": "ENR-413d4e9c6a",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-80c7f9f4e4",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-36f8f21e88",
+    "id": "HUM-02-p0089-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-80c7f9f4e4",
+    "type": "part_of"
+   }
+  ],
+  "include_blocked": true,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 1,
+   "new_categories": [],
+   "permanent_concept_ids": 6,
+   "relationship_strengths": 2,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-36f8f21e88",
+    "kind": "staged",
+    "label": {
+     "en": "Early imperialism",
+     "th": "จักรวรรดินิยมยุคแรก"
+    },
+    "nav_parent": "TGP-80c7f9f4e4",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-710eca7e25",
+    "kind": "staged",
+    "label": {
+     "en": "Zionism",
+     "th": "ไซออนิสต์"
+    },
+    "nav_parent": "G000043",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-80c7f9f4e4",
+    "kind": "staged",
+    "label": {
+     "en": "Imperialism",
+     "th": "ลัทธิจักรวรรดินิยม"
+    },
+    "nav_parent": "G000043",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-a2833653fe",
+    "kind": "staged",
+    "label": {
+     "en": "New imperialism",
+     "th": "จักรวรรดินิยมยุคใหม่"
+    },
+    "nav_parent": "TGP-80c7f9f4e4",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-bcf294fca2",
+    "kind": "staged",
+    "label": {
+     "en": "international organizations",
+     "th": "องค์การระหว่างประเทศ"
+    },
+    "nav_parent": "G000043",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-c65712d516",
+    "kind": "staged",
+    "label": {
+     "en": "Colonization",
+     "th": "การล่าอาณานิคม"
+    },
+    "nav_parent": "TGP-80c7f9f4e4",
+    "type": "process"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 0,
+   "edges": 2,
+   "edges_by_type": {
+    "part_of": 2
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 2,
+   "navigation_only": [
+    "TGP-710eca7e25",
+    "TGP-bcf294fca2",
+    "TGP-c65712d516"
+   ],
+   "new_nodes": 6,
+   "new_nodes_by_branch": {
+    "cluster-human": 6
+   },
+   "new_nodes_by_kind": {
+    "staged": 6
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 78,
+   "staged_nodes_with_navigation_only": 3,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ },
+ "live": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000043",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-a2833653fe",
+    "id": "ENR-413d4e9c6a",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-80c7f9f4e4",
+    "type": "part_of"
+   },
+   {
+    "from": "TGP-36f8f21e88",
+    "id": "HUM-02-p0089-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-80c7f9f4e4",
+    "type": "part_of"
+   }
+  ],
+  "include_blocked": false,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 1,
+   "new_categories": [],
+   "permanent_concept_ids": 6,
+   "relationship_strengths": 2,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-36f8f21e88",
+    "kind": "staged",
+    "label": {
+     "en": "Early imperialism",
+     "th": "จักรวรรดินิยมยุคแรก"
+    },
+    "nav_parent": "TGP-80c7f9f4e4",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-710eca7e25",
+    "kind": "staged",
+    "label": {
+     "en": "Zionism",
+     "th": "ไซออนิสต์"
+    },
+    "nav_parent": "G000043",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-80c7f9f4e4",
+    "kind": "staged",
+    "label": {
+     "en": "Imperialism",
+     "th": "ลัทธิจักรวรรดินิยม"
+    },
+    "nav_parent": "G000043",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-a2833653fe",
+    "kind": "staged",
+    "label": {
+     "en": "New imperialism",
+     "th": "จักรวรรดินิยมยุคใหม่"
+    },
+    "nav_parent": "TGP-80c7f9f4e4",
+    "type": "process"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-bcf294fca2",
+    "kind": "staged",
+    "label": {
+     "en": "international organizations",
+     "th": "องค์การระหว่างประเทศ"
+    },
+    "nav_parent": "G000043",
+    "type": "entity"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-political",
+    "cluster": "cluster-human",
+    "id": "TGP-c65712d516",
+    "kind": "staged",
+    "label": {
+     "en": "Colonization",
+     "th": "การล่าอาณานิคม"
+    },
+    "nav_parent": "TGP-80c7f9f4e4",
+    "type": "process"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 0,
+   "edges": 2,
+   "edges_by_type": {
+    "part_of": 2
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [],
+   "max_degree": 2,
+   "navigation_only": [
+    "TGP-710eca7e25",
+    "TGP-bcf294fca2",
+    "TGP-c65712d516"
+   ],
+   "new_nodes": 6,
+   "new_nodes_by_branch": {
+    "cluster-human": 6
+   },
+   "new_nodes_by_kind": {
+    "staged": 6
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 78,
+   "staged_nodes_with_navigation_only": 3,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ }
+}

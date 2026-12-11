@@ -1,0 +1,156 @@
+{
+ "applied": {},
+ "claims": [
+  {
+   "claim_id": "ENRC-HUM-03-p0014-x004",
+   "claim_sha256": "602c942c0062ffa949c58fdd93fb1c9277450cc703c547e5885a535a64ed5f0c",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Read from the p.192 scan (section 2.4.2): rapid population growth in LEDCs is attributed mainly to sharply falling death rates, with rural-to-urban migration named as a further cause of rapid urban growth. Matches the gloss; standard demography.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0039-x002",
+   "claim_sha256": "8db1095161ad45606e82142fecf4e508cb1678d5e65fe5ddfeddc284061218e3",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Read from the p.217 scan: the passage lists the push factors out of the CBD (decay of the inner city, congestion, high rents and costs, uncoordinated investment). Textbook usage is CBD-decline specific; see the push-pull-scope decision.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0040-x001",
+   "claim_sha256": "a203ab22ff6401b9b9822a50083b0b835fc169c1454faf9a1543b8eb34ae3442",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "Read from the p.218 scan: the pull factors toward the suburbs and out-of-town sites (car ownership and leisure shopping, cheaper and better-connected sites, planning policy, greenfield development). Matches the gloss; context is suburbanization.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-03-p0016-x003",
+   "claim_sha256": "7afcc7ff0e7d17918df6cef4fdd18e5b5c6b5ef05aa27b98165952fc6742f9e0",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "PC re-read 2026-12-10 (PyMuPDF 110 dpi, PDF p16, printed 194): prompt, figure title, axis labels, six pyramid labels, brackets and both migration arrows match verbatim; gloss supported (Lima: high proportion of working males, large female 20-29 bars, low proportion of old people). Same-page numbers (Lima ~600,000 = 10% in 1940, ~35% today) do not conflict.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0047-x006",
+   "claim_sha256": "58673817c35dca6cdb99bf4e6f45e8307a879f7809f6ed1ea9adc465f3424cb0",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "PC re-read 2026-12-10 (PDF p47, printed 119): heading on socio-cultural factors for fishing and the population-density bullet match verbatim. Supports the gloss only as a factor in commercial fishing location, not as a general density definition.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-01-p0084-x004",
+   "claim_sha256": "fb28ef55bec26dbc7bea71e59928f90725825032d7cce586c313aceef79db2a4",
+   "finding": null,
+   "quote_matches_scan": true,
+   "rationale": "PC re-read 2026-12-10 (PDF p84, printed 66, section 4.2.1): the original locator started and ended mid-sentence; run 7 trimmed the quote to the whole sentences between those boundaries (verbatim substring of the re-read transcript) and regenerated the claim (new sha). The trimmed sentences state dispersal from Palestine since Roman times, settlement in northern Europe and the USA, and Zionist resettlement; they support the gloss. Same-page numbers (~4,000 years; Israel ~40.5% of world Jews) do not conflict.",
+   "scientific_sources": [],
+   "uncertain": false,
+   "verdict": "approved"
+  }
+ ],
+ "edges": [
+  {
+   "decision": "confirm",
+   "id": "ENR-0b86a9d733",
+   "rationale": "Quarantined. p.218 describes pull toward suburbs, intra-urban relocation; the Migration link rests on the Lima table (p.16), not scan-verified here, and Migration (G000047) is the demographic concept. Link to Suburbanization already exists (HUM-03-p0040-xr01).",
+   "relevance_confirmed": false,
+   "strength_override": null,
+   "uncertain": true
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-3a6b81743f",
+   "rationale": "Quarantined. The p.192 passage says rural-urban migration drives rapid URBAN population growth; migration moves people and does not raise total population, so the edge to a general 'population growth' node is imprecise. Retarget to an urban-population-growth / urbanization concept.",
+   "relevance_confirmed": false,
+   "strength_override": null,
+   "uncertain": true
+  },
+  {
+   "decision": "confirm",
+   "id": "ENR-c68877f992",
+   "rationale": "Quarantined. p.217 push factors are about leaving the CBD; the Migration link is not stated there. Link to central-city decline exists (HUM-03-p0039-xr01).",
+   "relevance_confirmed": false,
+   "strength_override": null,
+   "uncertain": true
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0039-xr01",
+   "rationale": "p.217 states the push factors out of the CBD together with the decline of the CBD; contributes_to is explanatory. Admits only with its other-scope endpoint.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "id": "HUM-03-p0040-xr01",
+   "rationale": "p.218 states the pull factors toward the suburbs and out-of-town sites; contributes_to Suburbanization is explanatory. Admits only with its other-scope endpoint.",
+   "relevance_confirmed": true,
+   "strength_override": null,
+   "uncertain": false
+  }
+ ],
+ "flagged_cases": [],
+ "nodes": [
+  {
+   "decision": "confirm",
+   "rationale": "Process fits; Thai matches the p.192 term. Placement under Population is right. The textbook passage concerns rapid (natural plus migration-driven) growth; the node stays general.",
+   "ref": "TGP-83081dfa00",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Mechanism fits a factor that produces movement. Taught on p.217 as a CBD-decline factor; the node stays general under Population and is linked only to the CBD concept the page states, not to Migration.",
+   "ref": "TGP-9095637906",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Mechanism fits. Taught on p.218 as a pull toward suburbs and out-of-town sites; linked only to Suburbanization.",
+   "ref": "TGP-7fc6de44f6",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Type model fits a population pyramid; claim re-read and approved (p16, rural Peru / Lima pyramids). Stays unlinked (no endpoint staged).",
+   "ref": "TGP-20c21f89a9",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Type variable fits population density; claim re-read and approved, scoped to commercial fishing location (HUM-02 p47). Stays unlinked.",
+   "ref": "TGP-2718be3efb",
+   "uncertain": false
+  },
+  {
+   "decision": "confirm",
+   "rationale": "Jewish dispersal (diaspora) fits under Population; claim approved after the quote trim (HUM-01 p84). Stays unlinked; the separate Zionism concept type/owner question remains open and is not decided here.",
+   "ref": "TGP-a5618e5452",
+   "uncertain": false
+  }
+ ],
+ "policy": "A record is admitted in mode `secondary` only when every decision covering it is `confirm` (or an applied `change`) and none is marked uncertain, every claim of a new concept matches the scan and has verdict approved or corrected, and its endpoints are admitted. Everything else is quarantined with the reason recorded; nothing is weakened to pass validation.",
+ "reviewer": {
+  "independent": false,
+  "kind": "claude_secondary_review",
+  "name": "Claude Sonnet fresh-session secondary reviewer (population scope), 2026-12-10",
+  "note": "A fresh Claude session; scans re-read for 3 of 6 claims (HUM-03 p14, p39, p40) in run 5 and the other 3 (HUM-03 p16, HUM-02 p47, HUM-01 p84) on the PC in run 6; run 7 applied those verdicts and trimmed the p84 quote to whole sentences. Claude secondary review requested by the owner, not independent ChatGPT confirmation."
+ },
+ "run": "backlog-population",
+ "schema": 1,
+ "stage": "claude-secondary-review"
+}

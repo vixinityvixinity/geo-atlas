@@ -1,0 +1,4838 @@
+{
+ "contract_checks": [
+  {
+   "check": "bilingual labels on new nodes",
+   "detail": "all new nodes have English and Thai labels",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+   "detail": [
+    "G000027",
+    "G000028",
+    "G000038",
+    "G000039",
+    "G000045",
+    "G000046",
+    "G000048",
+    "G000052",
+    "G000054",
+    "G000057",
+    "G000062",
+    "G000067",
+    "G000068"
+   ],
+   "pass": false,
+   "severity": "finding"
+  },
+  {
+   "check": "edge types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edges obey the declared domain and range of their type",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "edge endpoints exist in the projection",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "node types in Core vocabulary",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "every new node reaches one of the renderer's branches",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  },
+  {
+   "check": "no label collides with a Core concept",
+   "detail": "ok",
+   "pass": true,
+   "severity": "blocking"
+  }
+ ],
+ "core_before": {
+  "aliases": 47,
+  "assets": 6,
+  "categories": 29,
+  "claims": 26,
+  "concepts": 72,
+  "navigation_edges": 57,
+  "relationships": 37
+ },
+ "edges": [
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-b850ca60cd",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-11e6bf2027",
+   "permanent_id_reserved": "R000116",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-d94bc4b78d",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-525c4b84d3",
+   "permanent_id_reserved": "R000117",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-b1a99c114d",
+   "type": "includes"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-c4696a0f6f",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-5750ec26d3",
+   "permanent_id_reserved": "R000118",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.65,
+   "to": "TGP-4e73d0acf9",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-510980427e",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-5ac1c774b7",
+   "permanent_id_reserved": "R000119",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.65,
+   "to": "TGP-be40693ee0",
+   "type": "overlaps"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-7b993736dd",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-75de57e6fc",
+   "permanent_id_reserved": "R000120",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-996f4ed1fe",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-eac22fc11a",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-7b7154e2c8",
+   "permanent_id_reserved": "R000121",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-996f4ed1fe",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "G000052",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-8402034f4c",
+   "permanent_id_reserved": "R000122",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-9057296c21",
+   "type": "counteracts"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-0f2283f557",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-89a886767f",
+   "permanent_id_reserved": "R000123",
+   "relevance": "definitional",
+   "secondary": "quarantined",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-5f137b344d",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-636558b852",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-8c18a26469",
+   "permanent_id_reserved": "R000124",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-80cc47a06f",
+   "type": "contrasts_with"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-8e74adf71f",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-95135fb480",
+   "permanent_id_reserved": "R000125",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-1e25147c13",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "G000052",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-a73a465617",
+   "permanent_id_reserved": "R000126",
+   "relevance": "explanatory",
+   "secondary": "quarantined",
+   "status": "accepted_provisional",
+   "strength": 0.65,
+   "to": "TGP-b1a99c114d",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-510980427e",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-aea2eed88d",
+   "permanent_id_reserved": "R000127",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.65,
+   "to": "TGP-d545f2dec6",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-828f4d8289",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-bb52753b51",
+   "permanent_id_reserved": "R000128",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-636558b852",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-98e6ff045d",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-bcb05fe22b",
+   "permanent_id_reserved": "R000129",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-0353e03f62",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-c95ced311c",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-cae0de4294",
+   "permanent_id_reserved": "R000130",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-510980427e",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-27611fe8ee",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-cb75e52eee",
+   "permanent_id_reserved": "R000131",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-4e73d0acf9",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-cfbe6327f0",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-d23ee371d0",
+   "permanent_id_reserved": "R000132",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-996f4ed1fe",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-fdba5832e8",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-d6c8868c71",
+   "permanent_id_reserved": "R000133",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-688eeafb91",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-e57e418b23",
+   "permanent_id_reserved": "R000134",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-eac22fc11a",
+   "type": "overlaps"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-1f45f0887b",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-e5d72c797e",
+   "permanent_id_reserved": "R000135",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.65,
+   "to": "TGP-b1a99c114d",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-5d32ed3479",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-e73baa8218",
+   "permanent_id_reserved": "R000136",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "medium",
+   "from": "TGP-9057296c21",
+   "gates": [
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-e88c1fa7e0",
+   "permanent_id_reserved": "R000137",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.8,
+   "to": "TGP-5f137b344d",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "low",
+   "from": "TGP-c4696a0f6f",
+   "gates": [
+    "flagged",
+    "relevance_unconfirmed",
+    "self_review_only"
+   ],
+   "id": "ENR-f0b82b3b03",
+   "permanent_id_reserved": "R000138",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "accepted_provisional",
+   "strength": 0.35,
+   "to": "TGP-0c5c339dd8",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-510980427e",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0055-xr01",
+   "permanent_id_reserved": "R000139",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "G000068",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-e5d1c87a46",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0058-xr01",
+   "permanent_id_reserved": "R000140",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-636558b852",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-20e60efc46",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0059-xr01",
+   "permanent_id_reserved": "R000141",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-510980427e",
+   "type": "drives"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-059c709523",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0060-xr01",
+   "permanent_id_reserved": "R000142",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-fbdac9490f",
+   "type": "part_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-8e74adf71f",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0060-xr02",
+   "permanent_id_reserved": "R000143",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-fbdac9490f",
+   "type": "part_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-cd56d65d22",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0060-xr03",
+   "permanent_id_reserved": "R000144",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-fbdac9490f",
+   "type": "part_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-98e6ff045d",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0063-xr01",
+   "permanent_id_reserved": "R000145",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-636558b852",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-ce63b8206c",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0065-xr01",
+   "permanent_id_reserved": "R000146",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-842aa8d606",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-afe8e28616",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0066-xr01",
+   "permanent_id_reserved": "R000147",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-842aa8d606",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-70f06f9e9c",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0066-xr02",
+   "permanent_id_reserved": "R000148",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-842aa8d606",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-27611fe8ee",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0067-xr01",
+   "permanent_id_reserved": "R000149",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-70f06f9e9c",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-c4696a0f6f",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0068-xr01",
+   "permanent_id_reserved": "R000150",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-842aa8d606",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-996f4ed1fe",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0074-xr02",
+   "permanent_id_reserved": "R000151",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-510980427e",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-523129cf8b",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0075-xr01",
+   "permanent_id_reserved": "R000152",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-5d32ed3479",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-795034c658",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0075-xr02",
+   "permanent_id_reserved": "R000153",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-5d32ed3479",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-1f45f0887b",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0075-xr03",
+   "permanent_id_reserved": "R000154",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-5d32ed3479",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-7b993736dd",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0075-xr04",
+   "permanent_id_reserved": "R000155",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-5d32ed3479",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-9057296c21",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0078-xr01",
+   "permanent_id_reserved": "R000156",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-5f137b344d",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-eac22fc11a",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-03-p0079-xr01",
+   "permanent_id_reserved": "R000157",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-b850ca60cd",
+   "type": "is_type_of"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-fdba5832e8",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0001-xr01",
+   "permanent_id_reserved": "R000158",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-b1a99c114d",
+   "type": "includes"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-fdba5832e8",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0001-xr02",
+   "permanent_id_reserved": "R000159",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-8d9b0035df",
+   "type": "includes"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-fdba5832e8",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0001-xr03",
+   "permanent_id_reserved": "R000160",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-d94bc4b78d",
+   "type": "includes"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-fdba5832e8",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0001-xr04",
+   "permanent_id_reserved": "R000161",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-a18537dc71",
+   "type": "includes"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-b1a99c114d",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0002-xr02",
+   "permanent_id_reserved": "R000162",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-8d9b0035df",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-d94bc4b78d",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0004-xr03",
+   "permanent_id_reserved": "R000163",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-5d32ed3479",
+   "type": "includes"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-d94bc4b78d",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0004-xr04",
+   "permanent_id_reserved": "R000164",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-795034c658",
+   "type": "includes"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-510980427e",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0005-xr01",
+   "permanent_id_reserved": "R000165",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-4e73d0acf9",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-f3e4ca445c",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0013-xr04",
+   "permanent_id_reserved": "R000166",
+   "relevance": "explanatory",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.65,
+   "to": "TGP-688eeafb91",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-b216bea2b0",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0014-xr01",
+   "permanent_id_reserved": "R000167",
+   "relevance": "cross-passage",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.35,
+   "to": "TGP-d75815230e",
+   "type": "associated_with"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-84a84dc22b",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0016-xr01",
+   "permanent_id_reserved": "R000168",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-b216bea2b0",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-6a84ebc734",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0016-xr02",
+   "permanent_id_reserved": "R000169",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-b216bea2b0",
+   "type": "contributes_to"
+  },
+  {
+   "evidence_confidence": "high",
+   "from": "TGP-98bc7bbd02",
+   "gates": [
+    "relevance_unconfirmed"
+   ],
+   "id": "HUM-04-p0016-xr03",
+   "permanent_id_reserved": "R000170",
+   "relevance": "definitional",
+   "secondary": "admitted",
+   "status": "approved_editorial",
+   "strength": 0.8,
+   "to": "TGP-b216bea2b0",
+   "type": "contributes_to"
+  }
+ ],
+ "excluded": [
+  {
+   "detail": "One photo example of a tourist attraction (Fig 6.2), not an enduring concept. Kept as an index heading; the photo and the London example stay as evidence for Tourist attraction.",
+   "disposition": "index_only",
+   "label": {
+    "en": "London landmarks",
+    "th": "แลนด์มาร์กลอนดอน"
+   },
+   "ref": "TGP-37643ba1f7"
+  },
+  {
+   "detail": "A sorting scheme over three existing forms of tourism, like Creative tourism approaches. Kept as an index heading; its three forms link directly to Tourism and its statements stay as evidence.",
+   "disposition": "index_only",
+   "label": {
+    "en": "tourism by resource source",
+    "th": "การท่องเที่ยวตามแหล่งที่มาของทรัพยากร"
+   },
+   "ref": "TGP-d49a16cb33"
+  },
+  {
+   "detail": "Names the subject of one figure (Fig 6.1), not an enduring concept. Kept as an index heading; the Venn statement stays as evidence for the Tourism and Recreation overlap.",
+   "disposition": "index_only",
+   "label": {
+    "en": "Tourism, leisure and recreation relationship",
+    "th": "ความสัมพันธ์ระหว่างการท่องเที่ยว เวลาว่าง และนันทนาการ"
+   },
+   "ref": "TGP-ef6d9fdf55"
+  },
+  {
+   "detail": "A sorting heading over the three creative tourism approaches, which are already approved as contributing to Creative tourism. Kept as an index heading; its statement stays as evidence.",
+   "disposition": "index_only",
+   "label": {
+    "en": "Creative tourism approaches",
+    "th": "แนวทางพัฒนาการท่องเที่ยวสร้างสรรค์"
+   },
+   "ref": "TGP-f467addd38"
+  },
+  {
+   "detail": "ontology_review",
+   "disposition": "not_staged",
+   "label": {
+    "en": "Urban tourism development",
+    "th": "การพัฒนาการท่องเที่ยวเขตเมือง"
+   },
+   "ref": "TGP-9889b0abc1"
+  },
+  {
+   "detail": "gap_proposed",
+   "disposition": "not_staged",
+   "label": {
+    "en": "Leisure",
+    "th": "เวลาว่าง"
+   },
+   "ref": "TGP-d075dd9851"
+  }
+ ],
+ "inventory_rows": [
+  {
+   "concept_id_reserved": "G000215",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0055-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-510980427e",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000215",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0055-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-510980427e",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000215",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0055-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-510980427e",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000215",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0055-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-510980427e",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000246",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0056-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-be40693ee0",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000215",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0056-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-510980427e",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000227",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0056-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-7ae8509599",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000211",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0056-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4841ecf54f",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000213",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0056-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4e640a3957",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000215",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0057-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-510980427e",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000219",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0057-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-636558b852",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000230",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0057-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-828f4d8289",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0057-x004",
+   "provisional_ref": "TGP-ef6d9fdf55",
+   "reason": "index-only heading",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000257",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0058-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-e5d1c87a46",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000229",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0058-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-80cc47a06f",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000212",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0058-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-48f270f82c",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000206",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0058-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-1e25147c13",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000206",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0058-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-1e25147c13",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-03-p0059-x001",
+   "provisional_ref": "TGP-37643ba1f7",
+   "reason": "index-only heading",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000219",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0059-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-636558b852",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000209",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0059-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-20e60efc46",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000209",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0059-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-20e60efc46",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000209",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0059-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-20e60efc46",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000250",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-cd9c55e4bb",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000260",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-fbdac9490f",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000260",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-fbdac9490f",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000203",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-059c709523",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000234",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8e74adf71f",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000249",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-cd56d65d22",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000248",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c95ced311c",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000248",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x008",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c95ced311c",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000207",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0060-x009",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-1eb088732b",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0063-x001",
+   "provisional_ref": "TGP-12406d5286",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0063-x002",
+   "provisional_ref": "TGP-0edb7a4dba",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0063-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0063-x004",
+   "provisional_ref": "TGP-0edb7a4dba",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000237",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0063-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-98e6ff045d",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000202",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0064-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0353e03f62",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000202",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0064-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0353e03f62",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000237",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0064-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-98e6ff045d",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-03-p0064-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0064-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000257",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0064-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-e5d1c87a46",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000234",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0065-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8e74adf71f",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000257",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0065-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-e5d1c87a46",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000203",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0065-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-059c709523",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000257",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0065-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-e5d1c87a46",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000231",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0065-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-842aa8d606",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000251",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0065-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-ce63b8206c",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000251",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0065-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-ce63b8206c",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000241",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0066-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-afe8e28616",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000241",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0066-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-afe8e28616",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-03-p0066-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000224",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0066-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-70f06f9e9c",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000224",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0066-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-70f06f9e9c",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000210",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0067-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-27611fe8ee",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000210",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0067-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-27611fe8ee",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000210",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0067-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-27611fe8ee",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000210",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0067-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-27611fe8ee",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000210",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0067-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-27611fe8ee",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000247",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0068-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c4696a0f6f",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000247",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0068-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c4696a0f6f",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000247",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0068-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c4696a0f6f",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000247",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0068-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c4696a0f6f",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000204",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0068-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0c5c339dd8",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000204",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0068-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0c5c339dd8",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000238",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0074-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-996f4ed1fe",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0074-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0074-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0074-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0074-x006",
+   "provisional_ref": "TGP-d49a16cb33",
+   "reason": "index-only heading",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000217",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0075-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-5d32ed3479",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000216",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0075-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-523129cf8b",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0075-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0075-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000226",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0075-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-795034c658",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0075-x006",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000208",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0075-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-1f45f0887b",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0075-x008",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000228",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0075-x009",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-7b993736dd",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0075-x010",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000245",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0077-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b850ca60cd",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000242",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0077-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b04176a880",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0077-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0077-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0077-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000220",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0077-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-688eeafb91",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0077-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000218",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0078-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-5f137b344d",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000235",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0078-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-9057296c21",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x006",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x008",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0078-x010",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0079-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000258",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-03-p0079-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-eac22fc11a",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-03-p0079-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-03-p0079-x004",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000252",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-cfbe6327f0",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000252",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-cfbe6327f0",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000252",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-cfbe6327f0",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000240",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a9947f9268",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000240",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a9947f9268",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000240",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a9947f9268",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-04-p0001-x007",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000261",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x008",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-fdba5832e8",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000261",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0001-x009",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-fdba5832e8",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0002-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0002-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0002-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0002-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0002-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0002-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0002-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000243",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0003-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b1a99c114d",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000233",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0003-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8d9b0035df",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000233",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0003-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8d9b0035df",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000233",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0003-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8d9b0035df",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000233",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0004-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-8d9b0035df",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000255",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0004-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d94bc4b78d",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000239",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0004-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a18537dc71",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000239",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0004-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-a18537dc71",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-04-p0004-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000214",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0005-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4e73d0acf9",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000214",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0005-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4e73d0acf9",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-04-p0005-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000214",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0005-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4e73d0acf9",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000247",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0006-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-c4696a0f6f",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-04-p0006-x002",
+   "provisional_ref": "G000052",
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000214",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0006-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-4e73d0acf9",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000253",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0006-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d545f2dec6",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x001",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000223",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0011-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6ba30a6f4a",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x005",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x008",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x009",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x010",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x011",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x012",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x013",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000221",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0011-x014",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6987a37a52",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x015",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0011-x016",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000221",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0012-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6987a37a52",
+   "status": "duplicate"
+  },
+  {
+   "inventory_id": "HUM-04-p0012-x002",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "inventory_id": "HUM-04-p0012-x003",
+   "provisional_ref": null,
+   "reason": "outside this run's admitted nodes",
+   "status": "index_only"
+  },
+  {
+   "concept_id_reserved": "G000221",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0012-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6987a37a52",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000221",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0012-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6987a37a52",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000256",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0012-x007",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-e216bd817f",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000256",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0012-x008",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-e216bd817f",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000205",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0013-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-0f2283f557",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000225",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0013-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-769aa4d5c5",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000254",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0013-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-d75815230e",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000259",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0013-x004",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f3e4ca445c",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000259",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0013-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f3e4ca445c",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000259",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0013-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f3e4ca445c",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000259",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0014-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f3e4ca445c",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000259",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0014-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-f3e4ca445c",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000244",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0014-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b216bea2b0",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000244",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0015-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b216bea2b0",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000244",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0015-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b216bea2b0",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000244",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0015-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b216bea2b0",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000244",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0015-x005",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b216bea2b0",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000244",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0015-x006",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-b216bea2b0",
+   "status": "duplicate"
+  },
+  {
+   "concept_id_reserved": "G000232",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0016-x001",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-84a84dc22b",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000222",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0016-x002",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-6a84ebc734",
+   "status": "new_concept"
+  },
+  {
+   "concept_id_reserved": "G000236",
+   "evidence_claim_id": null,
+   "inventory_id": "HUM-04-p0016-x003",
+   "inventory_sha256": null,
+   "provisional_ref": "TGP-98bc7bbd02",
+   "status": "new_concept"
+  },
+  {
+   "inventory_id": "HUM-04-p0016-x005",
+   "provisional_ref": "TGP-f467addd38",
+   "reason": "index-only heading",
+   "status": "index_only"
+  }
+ ],
+ "modes": {
+  "independent": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 72,
+    "navigation_edges": 57,
+    "relationships": 37
+   },
+   "edges": [],
+   "nodes": []
+  },
+  "preview": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 133,
+    "navigation_edges": 119,
+    "relationships": 92
+   },
+   "edges": [
+    "ENR-11e6bf2027",
+    "ENR-525c4b84d3",
+    "ENR-5750ec26d3",
+    "ENR-5ac1c774b7",
+    "ENR-75de57e6fc",
+    "ENR-7b7154e2c8",
+    "ENR-8402034f4c",
+    "ENR-89a886767f",
+    "ENR-8c18a26469",
+    "ENR-95135fb480",
+    "ENR-a73a465617",
+    "ENR-aea2eed88d",
+    "ENR-bb52753b51",
+    "ENR-bcb05fe22b",
+    "ENR-cae0de4294",
+    "ENR-cb75e52eee",
+    "ENR-d23ee371d0",
+    "ENR-d6c8868c71",
+    "ENR-e57e418b23",
+    "ENR-e5d72c797e",
+    "ENR-e73baa8218",
+    "ENR-e88c1fa7e0",
+    "ENR-f0b82b3b03",
+    "HUM-03-p0055-xr01",
+    "HUM-03-p0058-xr01",
+    "HUM-03-p0059-xr01",
+    "HUM-03-p0060-xr01",
+    "HUM-03-p0060-xr02",
+    "HUM-03-p0060-xr03",
+    "HUM-03-p0063-xr01",
+    "HUM-03-p0065-xr01",
+    "HUM-03-p0066-xr01",
+    "HUM-03-p0066-xr02",
+    "HUM-03-p0067-xr01",
+    "HUM-03-p0068-xr01",
+    "HUM-03-p0074-xr02",
+    "HUM-03-p0075-xr01",
+    "HUM-03-p0075-xr02",
+    "HUM-03-p0075-xr03",
+    "HUM-03-p0075-xr04",
+    "HUM-03-p0078-xr01",
+    "HUM-03-p0079-xr01",
+    "HUM-04-p0001-xr01",
+    "HUM-04-p0001-xr02",
+    "HUM-04-p0001-xr03",
+    "HUM-04-p0001-xr04",
+    "HUM-04-p0002-xr02",
+    "HUM-04-p0004-xr03",
+    "HUM-04-p0004-xr04",
+    "HUM-04-p0005-xr01",
+    "HUM-04-p0013-xr04",
+    "HUM-04-p0014-xr01",
+    "HUM-04-p0016-xr01",
+    "HUM-04-p0016-xr02",
+    "HUM-04-p0016-xr03"
+   ],
+   "nodes": [
+    "ENR-db0fd9a450",
+    "TGP-0353e03f62",
+    "TGP-059c709523",
+    "TGP-0c5c339dd8",
+    "TGP-0f2283f557",
+    "TGP-1e25147c13",
+    "TGP-1eb088732b",
+    "TGP-1f45f0887b",
+    "TGP-20e60efc46",
+    "TGP-27611fe8ee",
+    "TGP-4841ecf54f",
+    "TGP-48f270f82c",
+    "TGP-4e640a3957",
+    "TGP-4e73d0acf9",
+    "TGP-510980427e",
+    "TGP-523129cf8b",
+    "TGP-5d32ed3479",
+    "TGP-5f137b344d",
+    "TGP-636558b852",
+    "TGP-688eeafb91",
+    "TGP-6987a37a52",
+    "TGP-6a84ebc734",
+    "TGP-6ba30a6f4a",
+    "TGP-70f06f9e9c",
+    "TGP-769aa4d5c5",
+    "TGP-795034c658",
+    "TGP-7ae8509599",
+    "TGP-7b993736dd",
+    "TGP-80cc47a06f",
+    "TGP-828f4d8289",
+    "TGP-842aa8d606",
+    "TGP-84a84dc22b",
+    "TGP-8d9b0035df",
+    "TGP-8e74adf71f",
+    "TGP-9057296c21",
+    "TGP-98bc7bbd02",
+    "TGP-98e6ff045d",
+    "TGP-996f4ed1fe",
+    "TGP-a18537dc71",
+    "TGP-a9947f9268",
+    "TGP-afe8e28616",
+    "TGP-b04176a880",
+    "TGP-b1a99c114d",
+    "TGP-b216bea2b0",
+    "TGP-b850ca60cd",
+    "TGP-be40693ee0",
+    "TGP-c4696a0f6f",
+    "TGP-c95ced311c",
+    "TGP-cd56d65d22",
+    "TGP-cd9c55e4bb",
+    "TGP-ce63b8206c",
+    "TGP-cfbe6327f0",
+    "TGP-d545f2dec6",
+    "TGP-d75815230e",
+    "TGP-d94bc4b78d",
+    "TGP-e216bd817f",
+    "TGP-e5d1c87a46",
+    "TGP-eac22fc11a",
+    "TGP-f3e4ca445c",
+    "TGP-fbdac9490f",
+    "TGP-fdba5832e8"
+   ]
+  },
+  "secondary": {
+   "core_after": {
+    "aliases": 47,
+    "assets": 6,
+    "categories": 29,
+    "claims": 26,
+    "concepts": 133,
+    "navigation_edges": 119,
+    "relationships": 90
+   },
+   "edges": [
+    "ENR-11e6bf2027",
+    "ENR-525c4b84d3",
+    "ENR-5750ec26d3",
+    "ENR-5ac1c774b7",
+    "ENR-75de57e6fc",
+    "ENR-7b7154e2c8",
+    "ENR-8402034f4c",
+    "ENR-8c18a26469",
+    "ENR-95135fb480",
+    "ENR-aea2eed88d",
+    "ENR-bb52753b51",
+    "ENR-bcb05fe22b",
+    "ENR-cae0de4294",
+    "ENR-cb75e52eee",
+    "ENR-d23ee371d0",
+    "ENR-d6c8868c71",
+    "ENR-e57e418b23",
+    "ENR-e5d72c797e",
+    "ENR-e73baa8218",
+    "ENR-e88c1fa7e0",
+    "ENR-f0b82b3b03",
+    "HUM-03-p0055-xr01",
+    "HUM-03-p0058-xr01",
+    "HUM-03-p0059-xr01",
+    "HUM-03-p0060-xr01",
+    "HUM-03-p0060-xr02",
+    "HUM-03-p0060-xr03",
+    "HUM-03-p0063-xr01",
+    "HUM-03-p0065-xr01",
+    "HUM-03-p0066-xr01",
+    "HUM-03-p0066-xr02",
+    "HUM-03-p0067-xr01",
+    "HUM-03-p0068-xr01",
+    "HUM-03-p0074-xr02",
+    "HUM-03-p0075-xr01",
+    "HUM-03-p0075-xr02",
+    "HUM-03-p0075-xr03",
+    "HUM-03-p0075-xr04",
+    "HUM-03-p0078-xr01",
+    "HUM-03-p0079-xr01",
+    "HUM-04-p0001-xr01",
+    "HUM-04-p0001-xr02",
+    "HUM-04-p0001-xr03",
+    "HUM-04-p0001-xr04",
+    "HUM-04-p0002-xr02",
+    "HUM-04-p0004-xr03",
+    "HUM-04-p0004-xr04",
+    "HUM-04-p0005-xr01",
+    "HUM-04-p0013-xr04",
+    "HUM-04-p0014-xr01",
+    "HUM-04-p0016-xr01",
+    "HUM-04-p0016-xr02",
+    "HUM-04-p0016-xr03"
+   ],
+   "nodes": [
+    "ENR-db0fd9a450",
+    "TGP-0353e03f62",
+    "TGP-059c709523",
+    "TGP-0c5c339dd8",
+    "TGP-0f2283f557",
+    "TGP-1e25147c13",
+    "TGP-1eb088732b",
+    "TGP-1f45f0887b",
+    "TGP-20e60efc46",
+    "TGP-27611fe8ee",
+    "TGP-4841ecf54f",
+    "TGP-48f270f82c",
+    "TGP-4e640a3957",
+    "TGP-4e73d0acf9",
+    "TGP-510980427e",
+    "TGP-523129cf8b",
+    "TGP-5d32ed3479",
+    "TGP-5f137b344d",
+    "TGP-636558b852",
+    "TGP-688eeafb91",
+    "TGP-6987a37a52",
+    "TGP-6a84ebc734",
+    "TGP-6ba30a6f4a",
+    "TGP-70f06f9e9c",
+    "TGP-769aa4d5c5",
+    "TGP-795034c658",
+    "TGP-7ae8509599",
+    "TGP-7b993736dd",
+    "TGP-80cc47a06f",
+    "TGP-828f4d8289",
+    "TGP-842aa8d606",
+    "TGP-84a84dc22b",
+    "TGP-8d9b0035df",
+    "TGP-8e74adf71f",
+    "TGP-9057296c21",
+    "TGP-98bc7bbd02",
+    "TGP-98e6ff045d",
+    "TGP-996f4ed1fe",
+    "TGP-a18537dc71",
+    "TGP-a9947f9268",
+    "TGP-afe8e28616",
+    "TGP-b04176a880",
+    "TGP-b1a99c114d",
+    "TGP-b216bea2b0",
+    "TGP-b850ca60cd",
+    "TGP-be40693ee0",
+    "TGP-c4696a0f6f",
+    "TGP-c95ced311c",
+    "TGP-cd56d65d22",
+    "TGP-cd9c55e4bb",
+    "TGP-ce63b8206c",
+    "TGP-cfbe6327f0",
+    "TGP-d545f2dec6",
+    "TGP-d75815230e",
+    "TGP-d94bc4b78d",
+    "TGP-e216bd817f",
+    "TGP-e5d1c87a46",
+    "TGP-eac22fc11a",
+    "TGP-f3e4ca445c",
+    "TGP-fbdac9490f",
+    "TGP-fdba5832e8"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "branch": "cluster-human",
+   "category": null,
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0004-x005",
+     "locator": "merged OCR lines HUM-04-p0004 30,32,33,34,35,36,37,38",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 262,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "self_review_only"
+   ],
+   "id": "ENR-db0fd9a450",
+   "kind": "class",
+   "label": {
+    "en": "Impacts of tourism",
+    "th": "ผลกระทบของการท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000201",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0064-x001",
+     "locator": "merged OCR lines HUM-03-p0064 2,3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 242,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0064-x002",
+     "locator": "merged OCR lines HUM-03-p0064 2,3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 242,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-0353e03f62",
+   "kind": "staged",
+   "label": {
+    "en": "Mobility",
+    "th": "การเคลื่อนที่"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000202",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0060-x004",
+     "locator": "merged OCR lines HUM-03-p0060 32,33",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0065-x003",
+     "locator": "merged OCR lines HUM-03-p0065 8,9,10,11,12,13",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 243,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-059c709523",
+   "kind": "staged",
+   "label": {
+    "en": "Generating area",
+    "th": "พื้นที่ต้นกำเนิด"
+   },
+   "nav_parent": "TGP-fbdac9490f",
+   "permanent_id_reserved": "G000203",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0068-x005",
+     "locator": "merged OCR lines HUM-03-p0068 31,32,33,34,35,36,37",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 246,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0068-x006",
+     "locator": "merged OCR lines HUM-03-p0068 36,37,38,39",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 246,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-0c5c339dd8",
+   "kind": "staged",
+   "label": {
+    "en": "Growth of tourism",
+    "th": "การเติบโตของการท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000204",
+   "secondary": "admitted",
+   "type": "process"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0013-x001",
+     "locator": "merged OCR lines HUM-04-p0013 2,3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 13,
+     "printed_page": 271,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-0f2283f557",
+   "kind": "staged",
+   "label": {
+    "en": "Sport event tourism concept",
+    "th": "แนวคิดงานกีฬา"
+   },
+   "nav_parent": "TGP-5f137b344d",
+   "permanent_id_reserved": "G000205",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0058-x005",
+     "locator": "merged OCR lines HUM-03-p0058 29,30,31,32,33,34",
+     "method": "editorial_inventory",
+     "pdf_page": 58,
+     "printed_page": 236,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0058-x006",
+     "locator": "merged OCR lines HUM-03-p0058 34,35,36,37",
+     "method": "editorial_inventory",
+     "pdf_page": 58,
+     "printed_page": 236,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-1e25147c13",
+   "kind": "staged",
+   "label": {
+    "en": "Tourist attraction",
+    "th": "แหล่งท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000206",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0060-x009",
+     "locator": "merged OCR lines HUM-03-p0060 13,14,15,16,17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-1eb088732b",
+   "kind": "staged",
+   "label": {
+    "en": "Tourism activities",
+    "th": "กิจกรรมการท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000207",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0075-x007",
+     "locator": "merged OCR lines HUM-03-p0075 22,23,24",
+     "method": "editorial_inventory",
+     "pdf_page": 75,
+     "printed_page": 253,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-1f45f0887b",
+   "kind": "staged",
+   "label": {
+    "en": "wildlife tourism",
+    "th": "การท่องเที่ยวชมสัตว์ป่า"
+   },
+   "nav_parent": "TGP-5d32ed3479",
+   "permanent_id_reserved": "G000208",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0059-x003",
+     "locator": "merged OCR lines HUM-03-p0059 11,12,13,14,15,16,17,18,19,20,21,22,23,24",
+     "method": "editorial_inventory",
+     "pdf_page": 59,
+     "printed_page": 237,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0059-x004",
+     "locator": "merged OCR lines HUM-03-p0059 12,13",
+     "method": "editorial_inventory",
+     "pdf_page": 59,
+     "printed_page": 237,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0059-x005",
+     "locator": "merged OCR lines HUM-03-p0059 14,15,16,17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 59,
+     "printed_page": 237,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-20e60efc46",
+   "kind": "staged",
+   "label": {
+    "en": "Tourism motivation",
+    "th": "แรงจูงใจในการท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000209",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0067-x001",
+     "locator": "merged OCR lines HUM-03-p0067 5,6,7,8,9,11",
+     "method": "editorial_inventory",
+     "pdf_page": 67,
+     "printed_page": 245,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0067-x002",
+     "locator": "merged OCR lines HUM-03-p0067 11,12,13,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 67,
+     "printed_page": 245,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0067-x003",
+     "locator": "merged OCR lines HUM-03-p0067 18,19,20,21,22",
+     "method": "editorial_inventory",
+     "pdf_page": 67,
+     "printed_page": 245,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0067-x004",
+     "locator": "merged OCR lines HUM-03-p0067 22,23,24,25",
+     "method": "editorial_inventory",
+     "pdf_page": 67,
+     "printed_page": 245,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0067-x005",
+     "locator": "merged OCR lines HUM-03-p0067 26,30,31,32,33,34,38,39,41,42",
+     "method": "editorial_inventory",
+     "pdf_page": 67,
+     "printed_page": 245,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-27611fe8ee",
+   "kind": "staged",
+   "label": {
+    "en": "Cruise travel",
+    "th": "การล่องเรือสำราญ"
+   },
+   "nav_parent": "TGP-70f06f9e9c",
+   "permanent_id_reserved": "G000210",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0056-x005",
+     "locator": "merged OCR lines HUM-03-p0056 11,12,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 56,
+     "printed_page": 234,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-4841ecf54f",
+   "kind": "staged",
+   "label": {
+    "en": "Inbound and outbound travel",
+    "th": "การเดินทางขาเข้าและขาออก"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000211",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0058-x004",
+     "locator": "merged OCR lines HUM-03-p0058 20,21,22,23",
+     "method": "editorial_inventory",
+     "pdf_page": 58,
+     "printed_page": 236,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-48f270f82c",
+   "kind": "staged",
+   "label": {
+    "en": "Tourism demand and supply",
+    "th": "อุปสงค์และอุปทานการท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000212",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0056-x006",
+     "locator": "merged OCR lines HUM-03-p0056 17,18,19,20,21,22,23,24,25,27",
+     "method": "editorial_inventory",
+     "pdf_page": 56,
+     "printed_page": 234,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-4e640a3957",
+   "kind": "staged",
+   "label": {
+    "en": "Scopes of tourism",
+    "th": "ระดับขอบเขตการท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000213",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0005-x001",
+     "locator": "merged OCR lines HUM-04-p0005 8,9,10",
+     "method": "editorial_inventory",
+     "pdf_page": 5,
+     "printed_page": 263,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0005-x002",
+     "locator": "merged OCR lines HUM-04-p0005 11,12,13,14,15,16,17",
+     "method": "editorial_inventory",
+     "pdf_page": 5,
+     "printed_page": 263,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0005-x004",
+     "locator": "merged OCR lines HUM-04-p0005 3,4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 5,
+     "printed_page": 263,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0006-x004",
+     "locator": "merged OCR lines HUM-04-p0006 24,25,26,27,28",
+     "method": "editorial_inventory",
+     "pdf_page": 6,
+     "printed_page": 264,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-4e73d0acf9",
+   "kind": "staged",
+   "label": {
+    "en": "environmental impact of tourism",
+    "th": "ผลกระทบของการท่องเที่ยวต่อสิ่งแวดล้อม"
+   },
+   "nav_parent": "ENR-db0fd9a450",
+   "permanent_id_reserved": "G000214",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0055-x002",
+     "locator": "merged OCR lines HUM-03-p0055 5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 55,
+     "printed_page": null,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0055-x003",
+     "locator": "merged OCR lines HUM-03-p0055 14,15,16,17,18,19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 55,
+     "printed_page": null,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0055-x004",
+     "locator": "merged OCR lines HUM-03-p0055 23,24,25",
+     "method": "editorial_inventory",
+     "pdf_page": 55,
+     "printed_page": null,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0055-x005",
+     "locator": "merged OCR lines HUM-03-p0055 25,26,27,28,29",
+     "method": "editorial_inventory",
+     "pdf_page": 55,
+     "printed_page": null,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0056-x003",
+     "locator": "merged OCR lines HUM-03-p0056 35,36",
+     "method": "editorial_inventory",
+     "pdf_page": 56,
+     "printed_page": 234,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0057-x001",
+     "locator": "merged OCR lines HUM-03-p0057 3,4,5,6,7,9",
+     "method": "editorial_inventory",
+     "pdf_page": 57,
+     "printed_page": 235,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-510980427e",
+   "kind": "staged",
+   "label": {
+    "en": "Tourism",
+    "th": "การท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000215",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0075-x002",
+     "locator": "merged OCR lines HUM-03-p0075 6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 75,
+     "printed_page": 253,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-523129cf8b",
+   "kind": "staged",
+   "label": {
+    "en": "coastal and marine tourism",
+    "th": "การท่องเที่ยวตามชายฝั่งทะเลและทางน้ำ"
+   },
+   "nav_parent": "TGP-5d32ed3479",
+   "permanent_id_reserved": "G000216",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0075-x001",
+     "locator": "merged OCR lines HUM-03-p0075 3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 75,
+     "printed_page": 253,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-5d32ed3479",
+   "kind": "staged",
+   "label": {
+    "en": "nature-based tourism",
+    "th": "การท่องเที่ยวเชิงธรรมชาติ"
+   },
+   "nav_parent": "TGP-d94bc4b78d",
+   "permanent_id_reserved": "G000217",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0078-x002",
+     "locator": "merged OCR lines HUM-03-p0078 5,6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 78,
+     "printed_page": 256,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-5f137b344d",
+   "kind": "staged",
+   "label": {
+    "en": "sport tourism",
+    "th": "การท่องเที่ยวเชิงกีฬา"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000218",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0057-x002",
+     "locator": "merged OCR lines HUM-03-p0057 50,51,52,53",
+     "method": "editorial_inventory",
+     "pdf_page": 57,
+     "printed_page": 235,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0059-x002",
+     "locator": "merged OCR lines HUM-03-p0059 6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 59,
+     "printed_page": 237,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-636558b852",
+   "kind": "staged",
+   "label": {
+    "en": "Tourist",
+    "th": "นักท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000219",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0077-x006",
+     "locator": "merged OCR lines HUM-03-p0077 32,33,34,35",
+     "method": "editorial_inventory",
+     "pdf_page": 77,
+     "printed_page": 255,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-688eeafb91",
+   "kind": "staged",
+   "label": {
+    "en": "rural tourism",
+    "th": "การท่องเที่ยวในเขตชนบท"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000220",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0011-x014",
+     "locator": "merged OCR lines HUM-04-p0011 45,46,47,48",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 269,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0012-x001",
+     "locator": "merged OCR lines HUM-04-p0012 2,3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 270,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0012-x004",
+     "locator": "merged OCR lines HUM-04-p0012 27,28,29,30,31",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 270,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0012-x005",
+     "locator": "merged OCR lines HUM-04-p0012 32,33,34",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 270,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-6987a37a52",
+   "kind": "staged",
+   "label": {
+    "en": "Responsible tourism",
+    "th": "การท่องเที่ยวอย่างมีจิตสำนึก"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000221",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0016-x002",
+     "locator": "merged OCR lines HUM-04-p0016 8,9,10",
+     "method": "editorial_inventory",
+     "pdf_page": 16,
+     "printed_page": 274,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-6a84ebc734",
+   "kind": "staged",
+   "label": {
+    "en": "Creative spectacle",
+    "th": "การสร้างสิ่งพิเศษแปลกตา"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000222",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0011-x002",
+     "locator": "merged OCR lines HUM-04-p0011 21,22",
+     "method": "editorial_inventory",
+     "pdf_page": 11,
+     "printed_page": 269,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-6ba30a6f4a",
+   "kind": "staged",
+   "label": {
+    "en": "WTO sustainable tourism indicators",
+    "th": "ตัวบ่งชี้การจัดการการท่องเที่ยวอย่างยั่งยืนของ WTO"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000223",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0066-x004",
+     "locator": "merged OCR lines HUM-03-p0066 17,18,19,20",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 244,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0066-x005",
+     "locator": "merged OCR lines HUM-03-p0066 20,21,22,23,24",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 244,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-70f06f9e9c",
+   "kind": "staged",
+   "label": {
+    "en": "Water transport travel",
+    "th": "การขนส่งทางน้ำ"
+   },
+   "nav_parent": "TGP-842aa8d606",
+   "permanent_id_reserved": "G000224",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0013-x002",
+     "locator": "merged OCR lines HUM-04-p0013 7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 13,
+     "printed_page": 271,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-769aa4d5c5",
+   "kind": "staged",
+   "label": {
+    "en": "Festival market",
+    "th": "ตลาดเทศกาล"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000225",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0075-x005",
+     "locator": "merged OCR lines HUM-03-p0075 16,17,18",
+     "method": "editorial_inventory",
+     "pdf_page": 75,
+     "printed_page": 253,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-795034c658",
+   "kind": "staged",
+   "label": {
+    "en": "adventure tourism",
+    "th": "การท่องเที่ยวแบบผจญภัย"
+   },
+   "nav_parent": "TGP-d94bc4b78d",
+   "permanent_id_reserved": "G000226",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0056-x004",
+     "locator": "merged OCR lines HUM-03-p0056 2,3,4,5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 56,
+     "printed_page": 234,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-7ae8509599",
+   "kind": "staged",
+   "label": {
+    "en": "Domestic and international travel",
+    "th": "การเดินทางภายในประเทศและระหว่างประเทศ"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000227",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0075-x009",
+     "locator": "merged OCR lines HUM-03-p0075 29,30,31,32",
+     "method": "editorial_inventory",
+     "pdf_page": 75,
+     "printed_page": 253,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-7b993736dd",
+   "kind": "staged",
+   "label": {
+    "en": "geotourism",
+    "th": "การท่องเที่ยวเชิงธรณีวิทยา"
+   },
+   "nav_parent": "TGP-5d32ed3479",
+   "permanent_id_reserved": "G000228",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0058-x002",
+     "locator": "merged OCR lines HUM-03-p0058 9,10",
+     "method": "editorial_inventory",
+     "pdf_page": 58,
+     "printed_page": 236,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-80cc47a06f",
+   "kind": "staged",
+   "label": {
+    "en": "Excursionist",
+    "th": "นักทัศนาจร"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000229",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0057-x003",
+     "locator": "merged OCR lines HUM-03-p0057 55,56,57,58",
+     "method": "editorial_inventory",
+     "pdf_page": 57,
+     "printed_page": 235,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-828f4d8289",
+   "kind": "staged",
+   "label": {
+    "en": "Domestic tourist",
+    "th": "นักท่องเที่ยวภายในประเทศ"
+   },
+   "nav_parent": "TGP-636558b852",
+   "permanent_id_reserved": "G000230",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0065-x005",
+     "locator": "merged OCR lines HUM-03-p0065 34,35,36",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 243,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-842aa8d606",
+   "kind": "staged",
+   "label": {
+    "en": "Tourist travel modes",
+    "th": "ประเภทการเดินทางท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000231",
+   "secondary": "admitted",
+   "type": "classification"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0016-x001",
+     "locator": "merged OCR lines HUM-04-p0016 4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 16,
+     "printed_page": 274,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-84a84dc22b",
+   "kind": "staged",
+   "label": {
+    "en": "Creative space",
+    "th": "พื้นที่สร้างสรรค์"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000232",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0003-x002",
+     "locator": "merged OCR lines HUM-04-p0003 17,18,19,20,21,22,25",
+     "method": "editorial_inventory",
+     "pdf_page": 3,
+     "printed_page": 261,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0003-x003",
+     "locator": "merged OCR lines HUM-04-p0003 27,29,30,33,34",
+     "method": "editorial_inventory",
+     "pdf_page": 3,
+     "printed_page": 261,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0003-x004",
+     "locator": "merged OCR lines HUM-04-p0003 35,36,37,38",
+     "method": "editorial_inventory",
+     "pdf_page": 3,
+     "printed_page": 261,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0004-x001",
+     "locator": "merged OCR lines HUM-04-p0004 2,3,4,5,6,7,8,9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 262,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-8d9b0035df",
+   "kind": "staged",
+   "label": {
+    "en": "green tourism",
+    "th": "การท่องเที่ยวสีเขียว"
+   },
+   "nav_parent": "TGP-fdba5832e8",
+   "permanent_id_reserved": "G000233",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0060-x005",
+     "locator": "merged OCR lines HUM-03-p0060 34,35",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0065-x001",
+     "locator": "merged OCR lines HUM-03-p0064 122; HUM-03-p0065 1,2,3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 243,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-8e74adf71f",
+   "kind": "staged",
+   "label": {
+    "en": "Destination area",
+    "th": "พื้นที่จุดหมายปลายทาง"
+   },
+   "nav_parent": "TGP-fbdac9490f",
+   "permanent_id_reserved": "G000234",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0078-x005",
+     "locator": "merged OCR lines HUM-03-p0078 15,16,17,18,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 78,
+     "printed_page": 256,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-9057296c21",
+   "kind": "staged",
+   "label": {
+    "en": "winter sports",
+    "th": "กีฬาฤดูหนาว"
+   },
+   "nav_parent": "TGP-5f137b344d",
+   "permanent_id_reserved": "G000235",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0016-x003",
+     "locator": "merged OCR lines HUM-04-p0016 12,13,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 16,
+     "printed_page": 274,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-98bc7bbd02",
+   "kind": "staged",
+   "label": {
+    "en": "Creative experience",
+    "th": "ประสบการณ์สร้างสรรค์"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000236",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0063-x005",
+     "locator": "merged OCR lines HUM-03-p0063 25,26,27,28,29",
+     "method": "editorial_inventory",
+     "pdf_page": 63,
+     "printed_page": 241,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0064-x003",
+     "locator": "merged OCR lines HUM-03-p0064 6,7,8,9,10,11,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 242,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-98e6ff045d",
+   "kind": "staged",
+   "label": {
+    "en": "Tourist flow",
+    "th": "การเลื่อนไหลของนักท่องเที่ยว"
+   },
+   "nav_parent": "TGP-0353e03f62",
+   "permanent_id_reserved": "G000237",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0074-x002",
+     "locator": "merged OCR lines HUM-03-p0074 2,3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 74,
+     "printed_page": 252,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-996f4ed1fe",
+   "kind": "staged",
+   "label": {
+    "en": "niche tourism",
+    "th": "การท่องเที่ยวเฉพาะกลุ่ม"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000238",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0004-x003",
+     "locator": "merged OCR lines HUM-04-p0004 18,19,20,21,22,23",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 262,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0004-x004",
+     "locator": "merged OCR lines HUM-04-p0004 25,26,27,28,29",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 262,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-a18537dc71",
+   "kind": "staged",
+   "label": {
+    "en": "MICE tourism",
+    "th": "การท่องเที่ยวแบบไมซ์"
+   },
+   "nav_parent": "TGP-fdba5832e8",
+   "permanent_id_reserved": "G000239",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0001-x004",
+     "locator": "merged OCR lines HUM-04-p0001 10,11,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0001-x005",
+     "locator": "merged OCR lines HUM-04-p0001 12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0001-x006",
+     "locator": "merged OCR lines HUM-04-p0001 15,18,19,20,21,22,23,26,27,28",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-a9947f9268",
+   "kind": "staged",
+   "label": {
+    "en": "festival tourism",
+    "th": "การท่องเที่ยวตามเทศกาล"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000240",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0066-x001",
+     "locator": "merged OCR lines HUM-03-p0066 2,3,4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 244,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0066-x002",
+     "locator": "merged OCR lines HUM-03-p0066 8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 66,
+     "printed_page": 244,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-afe8e28616",
+   "kind": "staged",
+   "label": {
+    "en": "Rail travel",
+    "th": "การเดินทางด้วยรถไฟ"
+   },
+   "nav_parent": "TGP-842aa8d606",
+   "permanent_id_reserved": "G000241",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0077-x002",
+     "locator": "merged OCR lines HUM-03-p0077 9,10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 77,
+     "printed_page": 255,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-b04176a880",
+   "kind": "staged",
+   "label": {
+    "en": "urban tourism",
+    "th": "การท่องเที่ยวในเขตเมือง"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000242",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0002-x001",
+     "locator": "merged OCR lines HUM-04-p0002 2,3,4,5,6,7,9,10,12,13",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 260,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0002-x002",
+     "locator": "merged OCR lines HUM-04-p0002 14,15,16,17",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 260,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0002-x003",
+     "locator": "merged OCR lines HUM-04-p0002 18,19,20,22,25,26,27,28",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 260,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0002-x004",
+     "locator": "merged OCR lines HUM-04-p0002 31,32,33,34,35,36,37,38",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 260,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0002-x005",
+     "locator": "merged OCR lines HUM-04-p0002 40,41,42,43",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 260,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0002-x006",
+     "locator": "merged OCR lines HUM-04-p0002 44,45,46,47",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 260,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0002-x007",
+     "locator": "merged OCR lines HUM-04-p0002 48,49,50",
+     "method": "editorial_inventory",
+     "pdf_page": 2,
+     "printed_page": 260,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0003-x001",
+     "locator": "merged OCR lines HUM-04-p0003 4,5,6,7,8,9,10,11,12,13,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 3,
+     "printed_page": 261,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-b1a99c114d",
+   "kind": "staged",
+   "label": {
+    "en": "ecotourism",
+    "th": "การท่องเที่ยวเชิงนิเวศ"
+   },
+   "nav_parent": "TGP-fdba5832e8",
+   "permanent_id_reserved": "G000243",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0014-x003",
+     "locator": "merged OCR lines HUM-04-p0014 38,39,40,42,44",
+     "method": "editorial_inventory",
+     "pdf_page": 14,
+     "printed_page": 272,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0015-x001",
+     "locator": "merged OCR lines HUM-04-p0015 2,3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 15,
+     "printed_page": 273,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0015-x002",
+     "locator": "merged OCR lines HUM-04-p0015 4,5,6,7",
+     "method": "editorial_inventory",
+     "pdf_page": 15,
+     "printed_page": 273,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0015-x003",
+     "locator": "merged OCR lines HUM-04-p0015 8,9,10,11",
+     "method": "editorial_inventory",
+     "pdf_page": 15,
+     "printed_page": 273,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0015-x005",
+     "locator": "merged OCR lines HUM-04-p0015 20,21,22,23,24,25,26,27,28,29,30,31,32,33",
+     "method": "editorial_inventory",
+     "pdf_page": 15,
+     "printed_page": 273,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0015-x006",
+     "locator": "merged OCR lines HUM-04-p0015 19,20,21,22",
+     "method": "editorial_inventory",
+     "pdf_page": 15,
+     "printed_page": 273,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-b216bea2b0",
+   "kind": "staged",
+   "label": {
+    "en": "Creative tourism",
+    "th": "การท่องเที่ยวสร้างสรรค์"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000244",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0077-x001",
+     "locator": "merged OCR lines HUM-03-p0077 2,3,4,5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 77,
+     "printed_page": 255,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-b850ca60cd",
+   "kind": "staged",
+   "label": {
+    "en": "cultural tourism",
+    "th": "การท่องเที่ยวเชิงวัฒนธรรม"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000245",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0056-x002",
+     "locator": "merged OCR lines HUM-03-p0056 28,29,33,34",
+     "method": "editorial_inventory",
+     "pdf_page": 56,
+     "printed_page": 234,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-be40693ee0",
+   "kind": "staged",
+   "label": {
+    "en": "Recreation",
+    "th": "นันทนาการ"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000246",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0068-x001",
+     "locator": "merged OCR lines HUM-03-p0068 2,3,4",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 246,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0068-x002",
+     "locator": "merged OCR lines HUM-03-p0068 4,5,6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 246,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0068-x003",
+     "locator": "merged OCR lines HUM-03-p0068 10,11,12,13,14,15,16",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 246,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0068-x004",
+     "locator": "merged OCR lines HUM-03-p0068 17,18,19,20,22,23,24,25,26,27,28,29",
+     "method": "editorial_inventory",
+     "pdf_page": 68,
+     "printed_page": 246,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-04-p0006-x001",
+     "locator": "merged OCR lines HUM-04-p0006 2,3,4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 6,
+     "printed_page": 264,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c4696a0f6f",
+   "kind": "staged",
+   "label": {
+    "en": "Air travel",
+    "th": "การขนส่งทางอากาศ"
+   },
+   "nav_parent": "TGP-842aa8d606",
+   "permanent_id_reserved": "G000247",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0060-x007",
+     "locator": "merged OCR lines HUM-03-p0060 6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0060-x008",
+     "locator": "merged OCR lines HUM-03-p0060 10,11,12",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-c95ced311c",
+   "kind": "staged",
+   "label": {
+    "en": "Income as a tourism factor",
+    "th": "รายได้"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000248",
+   "secondary": "admitted",
+   "type": "variable"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0060-x006",
+     "locator": "merged OCR lines HUM-03-p0060 36,37,38",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-cd56d65d22",
+   "kind": "staged",
+   "label": {
+    "en": "Transit area",
+    "th": "พื้นที่เชื่อมต่อ"
+   },
+   "nav_parent": "TGP-fbdac9490f",
+   "permanent_id_reserved": "G000249",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0060-x001",
+     "locator": "merged OCR lines HUM-03-p0060 2,3,4,5",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-cd9c55e4bb",
+   "kind": "staged",
+   "label": {
+    "en": "Tourism facilities",
+    "th": "สิ่งอำนวยความสะดวกด้านการท่องเที่ยว"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000250",
+   "secondary": "admitted",
+   "type": "concept"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0065-x006",
+     "locator": "merged OCR lines HUM-03-p0065 37,38,39,40,41,42,43,44",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 243,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0065-x007",
+     "locator": "merged OCR lines HUM-03-p0065 44,45,46,47",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 243,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-ce63b8206c",
+   "kind": "staged",
+   "label": {
+    "en": "Road travel",
+    "th": "การเดินทางทางถนน"
+   },
+   "nav_parent": "TGP-842aa8d606",
+   "permanent_id_reserved": "G000251",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0001-x001",
+     "locator": "merged OCR lines HUM-04-p0001 2,3,4,5,6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0001-x002",
+     "locator": "merged OCR lines HUM-04-p0001 4,5,6",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0001-x003",
+     "locator": "merged OCR lines HUM-04-p0001 6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-cfbe6327f0",
+   "kind": "staged",
+   "label": {
+    "en": "spa and wellness tourism",
+    "th": "การท่องเที่ยวเพื่อการบำรุงสุขภาพหรือสปา"
+   },
+   "nav_parent": "TGP-996f4ed1fe",
+   "permanent_id_reserved": "G000252",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0006-x005",
+     "locator": "merged OCR lines HUM-04-p0006 29,30,31,32,33,35",
+     "method": "editorial_inventory",
+     "pdf_page": 6,
+     "printed_page": 264,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d545f2dec6",
+   "kind": "staged",
+   "label": {
+    "en": "social and cultural impact of tourism",
+    "th": "ผลกระทบด้านสังคมและวัฒนธรรม"
+   },
+   "nav_parent": "ENR-db0fd9a450",
+   "permanent_id_reserved": "G000253",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0013-x003",
+     "locator": "merged OCR lines HUM-04-p0013 10,11,12,13,14,15,16,17",
+     "method": "editorial_inventory",
+     "pdf_page": 13,
+     "printed_page": 271,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d75815230e",
+   "kind": "staged",
+   "label": {
+    "en": "Creative city",
+    "th": "เมืองสร้างสรรค์"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000254",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0004-x002",
+     "locator": "merged OCR lines HUM-04-p0004 13,14,15,16,17",
+     "method": "editorial_inventory",
+     "pdf_page": 4,
+     "printed_page": 262,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-d94bc4b78d",
+   "kind": "staged",
+   "label": {
+    "en": "NEAT tourism",
+    "th": "การท่องเที่ยวแบบ NEAT"
+   },
+   "nav_parent": "TGP-fdba5832e8",
+   "permanent_id_reserved": "G000255",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0012-x007",
+     "locator": "merged OCR lines HUM-04-p0012 38,39,40,41",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 270,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0012-x008",
+     "locator": "merged OCR lines HUM-04-p0012 41",
+     "method": "editorial_inventory",
+     "pdf_page": 12,
+     "printed_page": 270,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-e216bd817f",
+   "kind": "staged",
+   "label": {
+    "en": "Fantasy city",
+    "th": "เมืองแฟนตาซี"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000256",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0058-x001",
+     "locator": "merged OCR lines HUM-03-p0058 2,3,4,5,6,7,8",
+     "method": "editorial_inventory",
+     "pdf_page": 58,
+     "printed_page": 236,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0064-x006",
+     "locator": "merged OCR lines HUM-03-p0064 116,117,118,119,120,121,122",
+     "method": "editorial_inventory",
+     "pdf_page": 64,
+     "printed_page": 242,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0065-x002",
+     "locator": "merged OCR lines HUM-03-p0065 6,7,8,9",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 243,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0065-x004",
+     "locator": "merged OCR lines HUM-03-p0065 15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33",
+     "method": "editorial_inventory",
+     "pdf_page": 65,
+     "printed_page": 243,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-e5d1c87a46",
+   "kind": "staged",
+   "label": {
+    "en": "International tourist",
+    "th": "นักท่องเที่ยวระหว่างประเทศ"
+   },
+   "nav_parent": "TGP-636558b852",
+   "permanent_id_reserved": "G000257",
+   "secondary": "admitted",
+   "type": "entity"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0079-x002",
+     "locator": "merged OCR lines HUM-03-p0079 11,12,13,14",
+     "method": "editorial_inventory",
+     "pdf_page": 79,
+     "printed_page": 257,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-eac22fc11a",
+   "kind": "staged",
+   "label": {
+    "en": "agritourism",
+    "th": "การท่องเที่ยวเชิงเกษตร"
+   },
+   "nav_parent": "TGP-b850ca60cd",
+   "permanent_id_reserved": "G000258",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0013-x004",
+     "locator": "merged OCR lines HUM-04-p0013 18,19,20,21",
+     "method": "editorial_inventory",
+     "pdf_page": 13,
+     "printed_page": 271,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0013-x005",
+     "locator": "merged OCR lines HUM-04-p0013 21,22,23,24,25,26,27",
+     "method": "editorial_inventory",
+     "pdf_page": 13,
+     "printed_page": 271,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0013-x006",
+     "locator": "merged OCR lines HUM-04-p0013 28,29,30,31,32,33,35",
+     "method": "editorial_inventory",
+     "pdf_page": 13,
+     "printed_page": 271,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0014-x001",
+     "locator": "merged OCR lines HUM-04-p0014 2,3,4,5,6,7,8,9,10,11,13,14,15,16,17,18,19",
+     "method": "editorial_inventory",
+     "pdf_page": 14,
+     "printed_page": 272,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0014-x002",
+     "locator": "merged OCR lines HUM-04-p0014 20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37",
+     "method": "editorial_inventory",
+     "pdf_page": 14,
+     "printed_page": 272,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-f3e4ca445c",
+   "kind": "staged",
+   "label": {
+    "en": "Community-based tourism",
+    "th": "การท่องเที่ยวโดยชุมชน"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000259",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-03-p0060-x002",
+     "locator": "merged OCR lines HUM-03-p0060 19,20,21,31",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    },
+    {
+     "item_id": "HUM-03-p0060-x003",
+     "locator": "merged OCR lines HUM-03-p0060 22,23,24,25,26,27,28,29,30,31",
+     "method": "editorial_inventory",
+     "pdf_page": 60,
+     "printed_page": 238,
+     "source_id": "HUM-V03"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-fbdac9490f",
+   "kind": "staged",
+   "label": {
+    "en": "Leiper tourism system model",
+    "th": "แบบจำลองของ Leiper"
+   },
+   "nav_parent": "G000046",
+   "permanent_id_reserved": "G000260",
+   "secondary": "admitted",
+   "type": "model"
+  },
+  {
+   "branch": "cluster-human",
+   "category": "cat-tourism",
+   "cluster": "cluster-human",
+   "evidence": [
+    {
+     "item_id": "HUM-04-p0001-x008",
+     "locator": "merged OCR lines HUM-04-p0001 29,30,31,32,33,34,35",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    },
+    {
+     "item_id": "HUM-04-p0001-x009",
+     "locator": "merged OCR lines HUM-04-p0001 33,34,35",
+     "method": "editorial_inventory",
+     "pdf_page": 1,
+     "printed_page": 259,
+     "source_id": "HUM-V04"
+    }
+   ],
+   "gates": [
+    "claim_unverified",
+    "self_review_only"
+   ],
+   "id": "TGP-fdba5832e8",
+   "kind": "staged",
+   "label": {
+    "en": "combined tourism",
+    "th": "การท่องเที่ยวอิงผสมผสาน"
+   },
+   "nav_parent": "TGP-510980427e",
+   "permanent_id_reserved": "G000261",
+   "secondary": "admitted",
+   "type": "phenomenon"
+  }
+ ],
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude discovery author, provisional self-review, 2026-12-10",
+  "note": "Claude proposed these candidates, so this review is not independent. Each case was re-checked against the approved item glosses; the judgment calls are marked flagged in the confirmations or conditional in the decisions."
+ },
+ "run": "backlog-tourism",
+ "schema": 1,
+ "secondary_quarantine": [
+  {
+   "id": "ENR-89a886767f",
+   "reasons": [
+    "reviewer uncertain: Type error: the staged node is an event-led urban development strategy, not a form of sport tourism. Relabel or split before linking."
+   ]
+  },
+  {
+   "id": "ENR-a73a465617",
+   "reasons": [
+    "reviewer uncertain: Only support is HUM-04-p0002-x005, which carries an admitted false figure (2 C per decade, Fact Audit HUM-04-p0002-c01) and speaks of interest in ecotourism, not a causal contribution to it."
+   ]
+  }
+ ],
+ "stage": "ingestion-plan"
+}

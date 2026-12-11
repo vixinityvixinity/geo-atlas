@@ -30,6 +30,8 @@ Stage 4 of the knowledge chain. It turns editorially approved extraction output 
 
 ## Ontology principles
 
+Hierarchy and branching rules are in [TAXONOMY.md](TAXONOMY.md).
+
 Durable decisions, partly from the 2026-12-09 handoff brief ([HANDOFF-2026-12-09-Sam-to-Claude.md](HANDOFF-2026-12-09-Sam-to-Claude.md)):
 
 - Navigation (categories, placements, primary parents), semantic relationships and layout are independent. Category membership or class membership is not a semantic assertion, and navigation never counts toward semantic coverage.
@@ -74,6 +76,8 @@ python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_enrich.py
 ```
 
 `collect` is the only step that needs the workspace-only editorial files; it records their SHA-256 and copies ids, labels, glosses and locators, not source text. `build` exits 1 on any error and is byte-stable. The tests rebuild the committed pilot and fail if any committed output differs, so CI catches a hand-edited report.
+
+Stage 6 preparation (gates, reserved IDs, candidate Core, website preview) is `08_Tools/extraction/ingest_plan.py`; see `03_Atlas_Core/ingestion/README.md`.
 
 ## Outputs per run (`03_Atlas_Core/enrichment/<run>/`)
 

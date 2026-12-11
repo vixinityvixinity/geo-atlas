@@ -1,0 +1,126 @@
+{
+ "edges": [
+  {
+   "consistency": [],
+   "evidence_confidence": {
+    "flagged_for_independent_review": false,
+    "items": 2,
+    "level": "medium",
+    "review": "provisional",
+    "review_status": "accepted_provisional",
+    "support": "strong",
+    "tier": "textbook"
+   },
+   "exam_importance": {
+    "basis": "unassessed",
+    "level": null
+   },
+   "from": "TGP-a2833653fe",
+   "id": "ENR-413d4e9c6a",
+   "judgment_review": "pending_independent_review",
+   "layout_gate": "full",
+   "layout_strength": 0.8,
+   "relevance": {
+    "definitional": true,
+    "explanatory": false,
+    "level": 4,
+    "name": "definitional",
+    "reason": "New imperialism is the second of the two periods that make up imperialism in the textbook.",
+    "same_page": true,
+    "score": 0.8
+   },
+   "to": "TGP-80c7f9f4e4",
+   "type": "part_of",
+   "type_class": "structural"
+  },
+  {
+   "consistency": [],
+   "evidence_confidence": {
+    "flagged_for_independent_review": false,
+    "items": 2,
+    "level": "high",
+    "review": "independent",
+    "review_status": "approved_editorial",
+    "support": "strong",
+    "tier": "textbook"
+   },
+   "exam_importance": {
+    "basis": "unassessed",
+    "level": null
+   },
+   "from": "TGP-36f8f21e88",
+   "id": "HUM-02-p0089-xr02",
+   "judgment_review": "pending_independent_review",
+   "layout_gate": "full",
+   "layout_strength": 0.8,
+   "relevance": {
+    "definitional": true,
+    "explanatory": false,
+    "level": 4,
+    "name": "definitional",
+    "reason": "Early imperialism is one of the two periods the textbook uses to divide imperialism.",
+    "same_page": true,
+    "score": 0.8
+   },
+   "to": "TGP-80c7f9f4e4",
+   "type": "part_of",
+   "type_class": "structural"
+  }
+ ],
+ "inputs_sha256": {
+  "candidates": "54967226fb8ef9fce6d56a8987c2c017e37a14faed49b298b46f8084a1654954",
+  "decisions": "c1fb09f0d527b30ba94a3a3dd612b894b2e4f726b7277fa250aa7cca94ee05d5",
+  "exam": null,
+  "judgments": "8d289bdc0ac9cdda9f4dfaceea13e5349d633acd63fb4bed831bcb61fe27331a"
+ },
+ "levels": {
+  "1": {
+   "name": "cross-passage",
+   "score": 0.35
+  },
+  "2": {
+   "name": "stated in context",
+   "score": 0.5
+  },
+  "3": {
+   "name": "explanatory",
+   "score": 0.65
+  },
+  "4": {
+   "name": "definitional",
+   "score": 0.8
+  }
+ },
+ "low_confidence_cap": 0.35,
+ "provisional": true,
+ "reviewer": {
+  "date": "2026-12-10",
+  "independent": false,
+  "kind": "provisional_self_review",
+  "name": "Claude",
+  "note": "Judgments answer two yes/no questions per edge from the approved passages and the review ledger. definitional: without the other endpoint the concept is not the same thing (a constituent, subtype or defining contrast). explanatory: the textbook's explanation of one endpoint uses the other. The relationship type, the evidence and the exam were deliberately not consulted for the answer."
+ },
+ "rubric": 1,
+ "schema": 1,
+ "stage": "relationship-strength-assessment",
+ "summary": {
+  "by_confidence": {
+   "high": 1,
+   "medium": 1
+  },
+  "by_relevance": {
+   "definitional": 2
+  },
+  "by_type_class": {
+   "structural": 2
+  },
+  "capped": 0,
+  "consistency_findings": 0,
+  "edges": 2,
+  "exam_assessed": 0,
+  "judgments_pending_independent_review": 2,
+  "strength_values": {
+   "0.80": 2
+  }
+ }
+}

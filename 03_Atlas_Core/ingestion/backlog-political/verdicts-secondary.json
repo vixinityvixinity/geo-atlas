@@ -1,0 +1,42 @@
+{
+ "format": "atlas_ingest --verdicts (revision and OCR queue ids fill on the workspace)",
+ "schema": 1,
+ "verdicts": [
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x001",
+   "claim_sha256": "a2fc856d9cdba0480579dba4335b8f398ed97ee40d89a2e447b780104e91e007",
+   "rationale": "Transcript matches; imperialism as European great-power expansion for raw materials and markets is the textbook definition (p.161) and is standard.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (political scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x002",
+   "claim_sha256": "7778284b11815ef87f1e24eca88328ccd91f167c706d6d9c70f336855a70bb3a",
+   "rationale": "Partial flag reviewed: the transcript is the clause the gloss rests on (colonization in two periods) and it is complete; the claim is sound.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (political scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x003",
+   "claim_sha256": "6b18366aa64ec24bfd25670d192d649bad4f117e2f7ca5ac4d4a0c78dda45731",
+   "rationale": "Partial flag reviewed: the transcript is the full printed passage; early imperialism from the 15th-century voyages, Spain (silver and gold) and Portugal (India and spice trade) is standard.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (political scope), 2026-12-10 (not independent)",
+   "status": "approved"
+  },
+  {
+   "claim_id": "ENRC-HUM-02-p0089-x006",
+   "claim_sha256": "d4bec37ff245d606ff040105daea0363abfa6ab0c77c2ddabac55ff4e70ae6a2",
+   "finding": "'New Imperialism' is conventionally dated from about 1870s (Britannica: c.1873) to 1914, the era of the Scramble for Africa and involving also Germany, Belgium, Italy, the US and Japan. The early 19th century is not the usual start, and the early/new split overlaps (early imperialism is said to run to the 19th century).",
+   "rationale": "The first sentence (the dating of new imperialism) matches the Fact Audit scan check of the same text (HUM-02-p0089-c01, scan_status visually_verified); the following Industrial Revolution sentences were not re-read from a scan this run, but the gloss rests on the first sentence. Corrected per the admitted Fact Audit verdict.",
+   "reviewer": "Claude Sonnet fresh-session secondary reviewer (political scope), 2026-12-10 (not independent)",
+   "scientific_sources": [
+    {
+     "locator": "Entry: period c.1873-1914",
+     "title": "New Imperialism (Britannica)",
+     "url": "https://www.britannica.com/topic/New-Imperialism"
+    }
+   ],
+   "status": "corrected"
+  }
+ ]
+}

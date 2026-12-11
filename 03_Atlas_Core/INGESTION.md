@@ -44,6 +44,10 @@ A `new_concept` decision for a concept, term or classification requires an unuse
 
 Between editorial review and these ingestion inputs sits the enrichment stage ([ONTOLOGY_ENRICHMENT.md](../00_Master/ONTOLOGY_ENRICHMENT.md)). AI-assisted discovery proposes intermediate classes, navigation placements, cross-passage relationships and node-type corrections; a deterministic validator admits only candidates with a provenance tier, evidence (approved items, or full citations for the external tier), a rationale and a review status, and batches them as `CASE-` questions for ontology review, with provisional `ENR-` ids. Its output is never an ingestion input by itself: only proposals the reviewer accepts are copied into the `--inventory-decisions` and relationship inputs above, where controller-allocated permanent IDs and every existing check apply. Held, withdrawn and unapproved items stay out.
 
+## Ingestion preparation
+
+Reviewed enrichment runs are turned into gated ingestion plans, reserved identifiers, a validated candidate Core and a website preview by `08_Tools/extraction/ingest_plan.py`; see [ingestion/README.md](ingestion/README.md). Only records with no gate reach the rows passed to this tool.
+
 ## Versions and local publication
 
 Add `--snapshot-dir 08_Tools/atlas-snapshots` to a persistent run to create a local version. The tool validates the Core graph and writes a content-addressed directory in the Core manifest and dataset file layout. It stages all files beside the destination and renames the complete directory into place. Repeating the same export returns the same version.

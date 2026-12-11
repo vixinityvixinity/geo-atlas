@@ -1,0 +1,682 @@
+{
+ "if_blocked_clear": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-54f1f14fbd",
+    "id": "ENR-38fe965370",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-87513d24a7",
+    "id": "ENR-476b3c0505",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-77facd690a",
+    "id": "ENR-69040e2641",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-bbe4266f6b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-89b53916c4",
+    "id": "ENR-ea304edfeb",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-dba7291eba",
+    "id": "ENR-f6b2987de8",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-f4617cac7f",
+    "id": "HUM-02-p0003-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-278522a9c3",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-fd0e9dd1ef",
+    "id": "HUM-02-p0003-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-278522a9c3",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-deebcfff71",
+    "id": "HUM-02-p0004-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-278522a9c3",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-54f1f14fbd",
+    "id": "HUM-02-p0045-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dba7291eba",
+    "type": "contrasts_with"
+   }
+  ],
+  "include_blocked": true,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 5,
+   "new_categories": [],
+   "permanent_concept_ids": 12,
+   "relationship_strengths": 9,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-278522a9c3",
+    "kind": "staged",
+    "label": {
+     "en": "agricultural land division patterns",
+     "th": "การแบ่งที่ดินเพาะปลูก"
+    },
+    "nav_parent": "G000045",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-28a4574a50",
+    "kind": "staged",
+    "label": {
+     "en": "mixed farming",
+     "th": "การเลี้ยงสัตว์ในเขตเพาะปลูกแบบผสม"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-54f1f14fbd",
+    "kind": "staged",
+    "label": {
+     "en": "commercial livestock raising",
+     "th": "การเลี้ยงสัตว์เพื่อการค้า"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-77facd690a",
+    "kind": "staged",
+    "label": {
+     "en": "livestock raising",
+     "th": "การเลี้ยงสัตว์"
+    },
+    "nav_parent": "TGP-bbe4266f6b",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-87513d24a7",
+    "kind": "staged",
+    "label": {
+     "en": "semi-nomadic herding",
+     "th": "การเลี้ยงสัตว์แบบกึ่งเร่ร่อน"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-89b53916c4",
+    "kind": "staged",
+    "label": {
+     "en": "primitive herding",
+     "th": "การเลี้ยงสัตว์แบบเร่ร่อน"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-b768874445",
+    "kind": "staged",
+    "label": {
+     "en": "Modernization of agriculture",
+     "th": "การทำให้การเกษตรเป็นสมัยใหม่"
+    },
+    "nav_parent": "TGP-bbe4266f6b",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-bbe4266f6b",
+    "kind": "staged",
+    "label": {
+     "en": "agriculture",
+     "th": "การเกษตร"
+    },
+    "nav_parent": "G000045",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-dba7291eba",
+    "kind": "staged",
+    "label": {
+     "en": "subsistence livestock raising",
+     "th": "การเลี้ยงสัตว์แบบยังชีพ"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-deebcfff71",
+    "kind": "staged",
+    "label": {
+     "en": "grid field pattern",
+     "th": "ที่นาเป็นตารางกริด"
+    },
+    "nav_parent": "TGP-278522a9c3",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-f4617cac7f",
+    "kind": "staged",
+    "label": {
+     "en": "small irregular scattered plots",
+     "th": "ที่นาแปลงเล็กกระจายไม่เป็นระเบียบ"
+    },
+    "nav_parent": "TGP-278522a9c3",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-fd0e9dd1ef",
+    "kind": "staged",
+    "label": {
+     "en": "long lot farm",
+     "th": "ที่นาแปลงยาวและแคบ"
+    },
+    "nav_parent": "TGP-278522a9c3",
+    "type": "phenomenon"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 0,
+   "edges": 9,
+   "edges_by_type": {
+    "contrasts_with": 1,
+    "is_type_of": 8
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [
+    "TGP-278522a9c3"
+   ],
+   "max_degree": 5,
+   "navigation_only": [
+    "TGP-28a4574a50",
+    "TGP-b768874445"
+   ],
+   "new_nodes": 12,
+   "new_nodes_by_branch": {
+    "cluster-human": 12
+   },
+   "new_nodes_by_kind": {
+    "staged": 12
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 84,
+   "staged_nodes_with_navigation_only": 2,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ },
+ "live": {
+  "checks": [
+   {
+    "check": "bilingual labels on new nodes",
+    "detail": "all new nodes have English and Thai labels",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "Thai labels on Core concepts the projection touches (pre-existing Core gap)",
+    "detail": [
+     "G000027",
+     "G000028",
+     "G000038",
+     "G000039",
+     "G000045",
+     "G000048",
+     "G000054",
+     "G000057",
+     "G000062",
+     "G000067"
+    ],
+    "pass": false,
+    "severity": "finding"
+   },
+   {
+    "check": "edge types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edges obey the declared domain and range of their type",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "edge endpoints exist in the projection",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "node types in Core vocabulary",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "every new node reaches one of the renderer's branches",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   },
+   {
+    "check": "no label collides with a Core concept",
+    "detail": "ok",
+    "pass": true,
+    "severity": "blocking"
+   }
+  ],
+  "edges": [
+   {
+    "from": "TGP-54f1f14fbd",
+    "id": "ENR-38fe965370",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-87513d24a7",
+    "id": "ENR-476b3c0505",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-77facd690a",
+    "id": "ENR-69040e2641",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-bbe4266f6b",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-89b53916c4",
+    "id": "ENR-ea304edfeb",
+    "status": "accepted_provisional",
+    "strength": 0.35,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-dba7291eba",
+    "id": "ENR-f6b2987de8",
+    "status": "accepted_provisional",
+    "strength": 0.8,
+    "to": "TGP-77facd690a",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-f4617cac7f",
+    "id": "HUM-02-p0003-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-278522a9c3",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-fd0e9dd1ef",
+    "id": "HUM-02-p0003-xr02",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-278522a9c3",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-deebcfff71",
+    "id": "HUM-02-p0004-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-278522a9c3",
+    "type": "is_type_of"
+   },
+   {
+    "from": "TGP-54f1f14fbd",
+    "id": "HUM-02-p0045-xr01",
+    "status": "approved_editorial",
+    "strength": 0.8,
+    "to": "TGP-dba7291eba",
+    "type": "contrasts_with"
+   }
+  ],
+  "include_blocked": false,
+  "ingestion_needs": {
+   "evidence_claims": "each new_concept row needs an admitted evidence claim at its locator; enrichment evidence items are approved inventory items, not admitted claims",
+   "independent_review": 5,
+   "new_categories": [],
+   "permanent_concept_ids": 12,
+   "relationship_strengths": 9,
+   "schema_types_blocked": []
+  },
+  "nodes": [
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-278522a9c3",
+    "kind": "staged",
+    "label": {
+     "en": "agricultural land division patterns",
+     "th": "การแบ่งที่ดินเพาะปลูก"
+    },
+    "nav_parent": "G000045",
+    "type": "classification"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-28a4574a50",
+    "kind": "staged",
+    "label": {
+     "en": "mixed farming",
+     "th": "การเลี้ยงสัตว์ในเขตเพาะปลูกแบบผสม"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-54f1f14fbd",
+    "kind": "staged",
+    "label": {
+     "en": "commercial livestock raising",
+     "th": "การเลี้ยงสัตว์เพื่อการค้า"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-77facd690a",
+    "kind": "staged",
+    "label": {
+     "en": "livestock raising",
+     "th": "การเลี้ยงสัตว์"
+    },
+    "nav_parent": "TGP-bbe4266f6b",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-87513d24a7",
+    "kind": "staged",
+    "label": {
+     "en": "semi-nomadic herding",
+     "th": "การเลี้ยงสัตว์แบบกึ่งเร่ร่อน"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-89b53916c4",
+    "kind": "staged",
+    "label": {
+     "en": "primitive herding",
+     "th": "การเลี้ยงสัตว์แบบเร่ร่อน"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-b768874445",
+    "kind": "staged",
+    "label": {
+     "en": "Modernization of agriculture",
+     "th": "การทำให้การเกษตรเป็นสมัยใหม่"
+    },
+    "nav_parent": "TGP-bbe4266f6b",
+    "type": "mechanism"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-bbe4266f6b",
+    "kind": "staged",
+    "label": {
+     "en": "agriculture",
+     "th": "การเกษตร"
+    },
+    "nav_parent": "G000045",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-dba7291eba",
+    "kind": "staged",
+    "label": {
+     "en": "subsistence livestock raising",
+     "th": "การเลี้ยงสัตว์แบบยังชีพ"
+    },
+    "nav_parent": "TGP-77facd690a",
+    "type": "concept"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-deebcfff71",
+    "kind": "staged",
+    "label": {
+     "en": "grid field pattern",
+     "th": "ที่นาเป็นตารางกริด"
+    },
+    "nav_parent": "TGP-278522a9c3",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-f4617cac7f",
+    "kind": "staged",
+    "label": {
+     "en": "small irregular scattered plots",
+     "th": "ที่นาแปลงเล็กกระจายไม่เป็นระเบียบ"
+    },
+    "nav_parent": "TGP-278522a9c3",
+    "type": "phenomenon"
+   },
+   {
+    "branch": "cluster-human",
+    "category": "cat-agriculture",
+    "cluster": "cluster-human",
+    "id": "TGP-fd0e9dd1ef",
+    "kind": "staged",
+    "label": {
+     "en": "long lot farm",
+     "th": "ที่นาแปลงยาวและแคบ"
+    },
+    "nav_parent": "TGP-278522a9c3",
+    "type": "phenomenon"
+   }
+  ],
+  "renderer": {
+   "cross_branch_edges": 0,
+   "cross_cluster_edges": 0,
+   "edges": 9,
+   "edges_by_type": {
+    "contrasts_with": 1,
+    "is_type_of": 8
+   },
+   "edges_without_strength": 0,
+   "labels_over_32_chars": [
+    "TGP-278522a9c3"
+   ],
+   "max_degree": 5,
+   "navigation_only": [
+    "TGP-28a4574a50",
+    "TGP-b768874445"
+   ],
+   "new_nodes": 12,
+   "new_nodes_by_branch": {
+    "cluster-human": 12
+   },
+   "new_nodes_by_kind": {
+    "staged": 12
+   },
+   "notes": [
+    "Strengths come from strength-assessment.json (rubric 1, relevance gated by evidence confidence); they are layout hints, not scientific evidence.",
+    "New nodes need layout seeds; ingestion appends a seed near the strongest ties, which with null strengths falls back to the category anchor.",
+    "Classes and the Settlement geography anchor are new navigation levels; the renderer reads navigation.json for browsing, not for layout attraction.",
+    "check-atlas.cjs pins the concept count to concepts.json and expects six branch landmarks; the projection keeps six branches."
+   ],
+   "projected_node_count": 84,
+   "staged_nodes_with_navigation_only": 2,
+   "within_benchmarked_range": true
+  },
+  "schema": 3,
+  "stage": "post-editorial-ontology-enrichment"
+ }
+}

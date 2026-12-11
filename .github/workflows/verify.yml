@@ -28,6 +28,8 @@ jobs:
       # portable fixtures and committed pilot files; classes named LocalOCR*/RealPilot skip without workspace OCR
       - name: Knowledge extraction tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_*.py" -v
+      - name: Taxonomy audit tests
+        run: python -B -X utf8 -m unittest discover -s 08_Tools/taxonomy -p "test_*.py" -v
       - name: Atlas world staging tests and layout gates
         run: |
           python -B -X utf8 -m unittest discover -s 08_Tools/atlas_world -p "test_*.py" -v
@@ -46,3 +48,13 @@ jobs:
           python -B -X utf8 04_Website/build_regions.py
           node 04_Website/regions/check-regions.cjs
           node 04_Website/regions/check-touch.cjs
+      - name: Ingestion pilot preview (reviewed enrichment overlay on Atlas World)
+        run: |
+          python -B -X utf8 08_Tools/extraction/ingest_plan.py preview --run 03_Atlas_Core/enrichment/pilot-development-settlement --out "$RUNNER_TEMP/pilot-staged"
+          python -B -X utf8 04_Website/build_world.py --staged "$RUNNER_TEMP/pilot-staged" --out "$RUNNER_TEMP/pilot-preview"
+          ATLAS_WORLD_DIST="$RUNNER_TEMP/pilot-preview" ATLAS_PREVIEW_STAGED="$RUNNER_TEMP/pilot-staged" node 04_Website/world/check-preview.cjs
+      - name: Ingestion pilot, Claude secondary review overlay and candidate Core
+        run: |
+          python -B -X utf8 08_Tools/extraction/ingest_plan.py preview --run 03_Atlas_Core/enrichment/pilot-development-settlement --mode secondary --out "$RUNNER_TEMP/sec-staged"
+          python -B -X utf8 04_Website/build_world.py --staged "$RUNNER_TEMP/sec-staged" --out "$RUNNER_TEMP/sec-preview"
+          ATLAS_WORLD_DIST="$RUNNER_TEMP/sec-preview" ATLAS_PREVIEW_STAGED="$RUNNER_TEMP/sec-staged" node 04_Website/world/check-preview.cjs
