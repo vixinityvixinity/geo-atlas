@@ -1,4 +1,4 @@
-# night-01 flag review checkpoint (2026-12-11, chunk 01)
+﻿# night-01 flag review checkpoint (2026-12-11, chunk 01)
 
 Staging only. Nothing merged, no permanent IDs, nothing ingested into Core, nothing marked verified.
 `inventory.json` is unchanged: dispositions are in `triage.json`, Claude's decisions in `decisions.json`.
@@ -90,3 +90,38 @@ Population 2,496 unflagged, undecided, content records (1,940 prose, 556 table, 
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\retry_split.py --run night-01
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\triage_flags.py --run night-01
     02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\spot_check.py report
+
+## Phase 06 (2026-12-11): local first-pass review, built and measured (`review_local.py`)
+Checks (unexplained numbers, Thai term on page) plus `qwen3.5:9b` and `gemma4:12b` judging each record with
+3 neighbouring lines. 208 records per model (128 reviewed records + 80 altered ones), GPU peak 69 C apart from
+one call abandoned at 77 C and rerun. Results: `../night-01-staged/local-review/measure.json`. No chunk reviewed.
+
+| Prose gold | Settled | Bad among settled (95%) |
+|---|---|---|
+| No review (spot sample, 3 bad of 45) | all | 6.7% |
+| Checks + both models (spot sample) | 44 of 45 | 3 of 44, 6.8% (2-18%) |
+| Checks + both models (all 88, 12 bad) | 66 | 6 of 66, 9.1% (4-18%) |
+| Both models, every numeric record to Claude (spot) | 36 of 45 | 2 of 36, 5.6% (2-18%) |
+
+- Altered records (swapped gloss, changed number): both models caught 80 of 80; checks alone 38 of 80.
+- **The local pipeline catches gross faults, not the subtle ones this run really has.** It does not measurably
+  lower the error rate. "Settled" means "no gross fault", never "verified". Missed: invented clauses or words,
+  a misnamed foundation, a stereoscope called a camera.
+- Quote-in-OCR matching adds nothing here (citations are copied from the same OCR). Core vocabulary matches
+  the Thai term of only 7 of 2,761 records.
+- Gold is small (12 bad), one Claude reviewer, and mostly the same text the judges saw.
+
+### Projected Claude input for all 15 chunks (estimates from payload size, not measured tokens)
+Earlier plan (agent session per chunk, scans): 2-4M, a guess. One-shot compact payload, no tools:
+
+| Option | Records sent | Input tokens |
+|---|---|---|
+| Everything, compact | 2,761 | 0.7-1.15M |
+| Only numeric and locally flagged | about 550 | 140k-230k |
+| Only locally flagged | about 60 | 15k-26k (misses nearly all real errors) |
+
+Output and reasoning tokens are extra. The compact payload has not itself been tried with Claude.
+
+### Recommendation
+Do not review the backlog. Keep records staged as unverified, run the local judges as a gross-fault filter,
+and have Claude check a record only when it is about to enter Core (compact payload, numbers against the scan).

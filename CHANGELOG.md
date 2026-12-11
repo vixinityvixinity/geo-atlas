@@ -1,5 +1,6 @@
 # Changelog
 
+- Added a local first-pass review of staged records (2026-12-11, `08_Tools/local_model/review_local.py`): checks plus two local models caught all 80 altered records but did not measurably lower the real error rate (6.8% against 6.7% unreviewed). No chunk reviewed. Staging only.
 - Spot-checked 60 unflagged night-01 records (2026-12-11, review chunk 04, `spot_check.py`): wrong in 4% of prose and 33% of table or figure records, about 11% weighted. Nothing is ready for ingest as is. Staging only.
 - Checked night-01 records against page scans (2026-12-11, review chunk 03): 17 dispositions, and `triage_flags.py` now lists contents and reference-list records in `review/excluded.json`. Table and figure numbers from the local run are unreliable. Staging only.
 - Cleared the open flags of local extraction run night-01 (2026-12-11, review chunk 02): 72 dispositions in `review/decisions.json` (37 accept, 32 reject as bibliography or contents, 2 source record only, 1 gloss fix) and a `triage_flags.py` rule that reopens gloss years not matching the cited B.E. year. Staging only.
