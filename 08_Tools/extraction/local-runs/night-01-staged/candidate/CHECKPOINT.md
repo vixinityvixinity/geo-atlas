@@ -16,9 +16,23 @@ reserved or allocated.
 
 All placements are model output with a spot check of the moves, not a scientific review.
 
+## Evidence claims and Thai names (2026-12-11, later run)
+
+- `candidate_claims.py` drafted 682 claims, one per new concept (no model calls). Text is workspace only
+  (`08_Tools/extraction/controller-runs/ingestion-claims-night01/claims.json`); `claims-manifest.json` has ids,
+  subjects, flags and hashes. No claim is admitted: all 682 quotes are unverified OCR
+  (`quote_needs_scan_transcript`), none has a scientific verdict, 123 need a correction verdict, 226 rest on a
+  record that does not name the concept by that label, 1 has a number mismatch. The local quote checker uses the
+  same OCR engine that produced these quotes, so it would not be an independent check.
+- Family Thai names: 5 of 15 changed in `cleanup/manual.json`. Claude judgment plus a short web check (FAO
+  AGROVOC for the era form); not confirmed against Royal Institute dictionaries.
+- Concept Thai names come from the textbook records and were not reviewed. At least one looks like an OCR or
+  print error ("Iron catastrophe").
+- `test_core.py` expectations updated to the current Core (72 concepts, 9 coverage rows).
+
 Open before ingestion:
 
-- Owner or reviewer go-ahead; evidence claims for each concept; Thai names of the new families unreviewed.
+- Owner go-ahead, and how to treat the unverified claims. No Core write and no permanent ID until then.
 - Geologic eras were added as navigation families because no record names them as concepts; they are real
   concepts and may deserve to be concepts.
 - The audit in `taxonomy.py` covers Core plus the PR 37 candidate. This candidate is checked by
