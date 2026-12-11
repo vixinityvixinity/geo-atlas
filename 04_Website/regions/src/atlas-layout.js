@@ -23,7 +23,7 @@
   const BASE = 34, GAP_TOPIC = 44, GAP_SUBJECT = 64, GAP_BRANCH = 104, SEED = 0.74, SPREAD = { x: 0.6, y: 1.35 }, CELL = 48;
   const CLEAR = [{ hw: 92, hh: 40 }, { hw: 64, hh: 30 }, { hw: 46, hh: 30 }];
   const ASPECT = 0.62; // preferred world width / height: phone first, still usable on desktop
-  const RELATION = { rest0: 20, rest1: 130, k0: 0.001, k1: 0.06, rounds: 200, cap: 50, budget: 14 }; // strength rubric, PR 34. cap: pull per link; budget: summed pull per concept per round, so well-linked concepts cannot crowd out separation
+  const RELATION = { rest0: 20, rest1: 130, k0: 0.001, k1: 0.06, rounds: 200, cap: 50, budget: 28 }; // strength rubric, PR 34. cap: pull per link; budget: summed pull per concept per round at strength 1, scaled by the square of the concept's strongest assessed relationship, so well-linked concepts cannot crowd out separation
   function hash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
   const unit = s => (hash(s) % 100003) / 100003;
   const wrap = a => { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; };
@@ -240,6 +240,10 @@
     const n = T.n, hx = Float64Array.from(X), hy = Float64Array.from(Y), dx = new Float64Array(n), dy = new Float64Array(n), px = new Float64Array(n), py = new Float64Array(n);
     const R = GAP_BRANCH, C = R, key = (a, b) => (a + 30000) * 60000 + (b + 30000);
     const rel = edges.filter(e => !e.soft && typeof e.w === 'number' && e.w > 0);
+    // The pull budget follows each concept's strongest relationship, the way stiffness does (k ~ w^2). With one fixed
+    // budget every long link saturated at the same pull, so strong and weak stopped differing as the world grew
+    // (dose ratio 0.78 at 434 concepts, 0.91 at 5,000; now 0.75 and 0.78). Budget 28 keeps 5,000-node spacing (32+ crowds it).
+    const wmax = new Float64Array(n); for (const e of rel) { wmax[e.a] = Math.max(wmax[e.a], e.w); wmax[e.b] = Math.max(wmax[e.b], e.w); }
     const total = rounds + 60;
     for (let it = 0; it < total; it++) {
       dx.fill(0); dy.fill(0);
@@ -251,7 +255,7 @@
           const ma = m / (1 + Math.log2(T.sub[e.a])), mb = m / (1 + Math.log2(T.sub[e.b])); // a subject's anchor stays with its subject
           px[e.a] += ex * ma; py[e.a] += ey * ma; px[e.b] -= ex * mb; py[e.b] -= ey * mb;
         }
-        if (budget) for (let i = 0; i < n; i++) { const m = Math.hypot(px[i], py[i]); if (m > budget) { px[i] *= budget / m; py[i] *= budget / m; } }
+        if (budget) for (let i = 0; i < n; i++) { const b = budget * wmax[i] * wmax[i], m = Math.hypot(px[i], py[i]); if (m > b) { px[i] *= b / m; py[i] *= b / m; } }
         for (let i = 0; i < n; i++) { dx[i] += px[i]; dy[i] += py[i]; }
         for (const [a, list] of aff) for (const s of list) if (s.to > a && nodes[a].parent === nodes[s.to].parent) {
           const ex = X[s.to] - X[a], ey = Y[s.to] - Y[a], l = Math.hypot(ex, ey) || 1, m = Math.max(0, Math.min(2.5, (l - BASE * 1.4) * 0.03 * s.w)) / l;
