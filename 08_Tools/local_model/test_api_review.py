@@ -44,6 +44,13 @@ class FilterTests(unittest.TestCase):
         self.assertIsNone(ar.noncontent(record(1, "g"), {1: "บทที่ 3", 2: "ภูมิอากาศ"}))
 
 
+class RepairTests(unittest.TestCase):
+    def test_duplicate_and_backwards_range(self):
+        text, notes = ar.repair("F|2|g=a|l=3-4\nR|2|quiz\nF|1|g=b|l=27-4\nE|review")
+        self.assertEqual(text.splitlines(), ["R|2|quiz", "F|1|g=b", "E|review"])
+        self.assertEqual(sorted(notes), [1, 2])
+
+
 class RunTests(unittest.TestCase):
     def run_chunk(self, client, folder):
         items = [record(1, "Rain is common."), record(2, "There are 5 zones."), record(3, "Bad.")]
