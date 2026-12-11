@@ -1,0 +1,37 @@
+# night-01 flag review checkpoint (2026-12-11, chunk 01)
+
+Staging only. Nothing merged, no permanent IDs, nothing ingested into Core, nothing marked verified.
+`inventory.json` is unchanged: dispositions are in `triage.json`, Claude's decisions in `decisions.json`.
+
+## Counts (1,256 flagged)
+- 1,155 handled by script. Includes audit links by rule (642 source record only, 70 hold, 64 audit supports;
+  overlaps with other reasons), 122 unsupported Thai terms marked to drop, 189 Thai terms found elsewhere on the page.
+- 45 decided by Claude: 14 gloss fixes, 8 accept, 14 reject, 9 need the scan image.
+- 56 open: gloss numbers, all single digits.
+
+## Re-read pages (`../night-01-retry/`, local model, pages split in halves)
+20 pages (failed HUM-04-p0031 and thin pages), 172 items, 42 flagged: 34 handled by script, 8 open.
+HUM-04-p0067 still has 0 items, TECH-02-p0012 has 1. Original night-01 records for these pages are still there,
+so a later build must take the retry version for these 20 pages, not both.
+
+## Token estimate for this chunk
+About 80k new tokens; about 1M including cached re-reads. Estimate, not measured.
+
+## Chunk 02 (2026-12-11): open numbers cleared, 0 open in both runs
+- 72 closed (56 + 8 retry + 8 reopened by a new year rule in `triage_flags.py`): 37 accept, 32 reject
+  (bibliography or table of contents), 2 source record only (forest claims that look wrong:
+  PHYS-02-p0045-x002, PHYS-02-p0046-x007), 1 gloss fix (TECH-01-p0053-x002 mixed up two photo flights).
+- The 8 reopened were gloss years that did not match the cited B.E. year. 7 were wrong or bibliography.
+- Not done: bibliography and table-of-contents records that were never flagged are still in the inventory.
+  A build must exclude those pages by rule before any ingest.
+- Not done: no local OCR or GPU work was needed; checks used the existing page transcripts, not the scans.
+- Token estimate: about 60k new tokens, about 600k including cached re-reads. Estimate, not measured.
+
+## Next chunks (one fresh Sonnet session each)
+2. The 9 `needs_scan` items from page images, and the 10 build problems (audit claim with no item).
+3. Random spot check of about 60 script-handled and unflagged records, to measure the error rate before
+   anything is proposed for ingest.
+
+## Reproduce
+    02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\retry_split.py --run night-01
+    02_OCR\work\venv\Scripts\python.exe 08_Tools\local_model\triage_flags.py --run night-01

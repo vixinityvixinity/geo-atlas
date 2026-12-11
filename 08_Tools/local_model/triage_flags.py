@@ -34,6 +34,9 @@ def number_status(n, cited, page, source):
     have = [float(plain(x)) for x in cited]
     if value + 543 in have or value - 543 in have:
         return "buddhist_era"
+    # a C.E. year next to a cited B.E. year that does not convert to it is a likely conversion error
+    if re.fullmatch(r"(19|20)\d\d", n) and any(2400 <= x <= 2700 for x in have):
+        return None
     if any(w in source for w in SCALE_WORDS) and any(
             x and any(abs(value / x - 10 ** k) < 1e-9 or abs(x / value - 10 ** k) < 1e-9 for k in range(2, 7))
             for x in have if value):
