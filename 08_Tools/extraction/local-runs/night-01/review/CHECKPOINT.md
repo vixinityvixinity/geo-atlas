@@ -1,4 +1,4 @@
-﻿# night-01 flag review checkpoint (2026-12-11, chunk 01)
+# night-01 flag review checkpoint (2026-12-11, chunk 01)
 
 Staging only. Nothing merged, no permanent IDs, nothing ingested into Core, nothing marked verified.
 `inventory.json` is unchanged: dispositions are in `triage.json`, Claude's decisions in `decisions.json`.
@@ -151,7 +151,7 @@ Staging only. Claude self-review, not independent.
 ### Measured tokens (session logs)
 - Compact payload: about 48k input tokens; the decision output about 9k. This matches the low end of the
   estimate (47-77k per chunk, 0.7-1.15M for 15).
-- **The whole agent session cost far more: about 3M Sonnet tokens, 95% cached re-reads, plus about 480k Haiku
+- **The whole agent session cost far more: about 4.7M Sonnet tokens, 95% cached re-reads, plus about 480k Haiku
   tokens (mostly cached too).** The session starts at about 95k context and re-reads it on every step.
   The estimate holds only for a true one-shot call, not for one agent session per chunk. This chunk also paid
   for writing the script and the Haiku control.
