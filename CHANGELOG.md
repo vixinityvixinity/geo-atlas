@@ -66,3 +66,9 @@
 - Added resumable Tesseract and Paddle ingestion, separate scan and scientific review inputs, and validated local Core snapshots.
 - Added claim-specific scan verification and staged proposed Core mappings for the supported factual-audit claims.
 - Linked Fact Audit inputs and page coverage, added reviewed ontology placement and separate corrected findings, and added validated local version selection and rollback.
+
+## 2026-12-11: night-01 prose candidate, matching and test batch
+
+- `08_Tools/local_model/build_candidate.py` matches the 2,399 kept prose records to known concepts and classifies the rest in Sonnet batches.
+- 121 matched by label; test batch 08 classified; 15 batches wait for the owner's go. Nothing ingested, no IDs.
+
