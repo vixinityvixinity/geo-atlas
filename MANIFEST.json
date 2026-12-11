@@ -41,7 +41,24 @@
       "build": "04_Website/build_world.py",
       "stagedData": "04_Website/world/data/staged",
       "staging": "08_Tools/atlas_world/stage_dataset.py",
-      "tests": ["08_Tools/atlas_world/test_stage.py", "04_Website/world/layout-check.cjs", "04_Website/world/check-world.cjs", "04_Website/check-atlas.cjs"]
+      "tests": [
+        "08_Tools/atlas_world/test_stage.py",
+        "04_Website/world/layout-check.cjs",
+        "04_Website/world/check-world.cjs",
+        "04_Website/check-atlas.cjs"
+      ]
+    },
+    "regionsRenderer": {
+      "status": "draft, not deployed; recovered 2026-12-10 from the published preview artifact",
+      "readme": "04_Website/regions/README.md",
+      "build": "04_Website/build_regions.py",
+      "source": "04_Website/regions/src",
+      "tests": [
+        "04_Website/regions/layout-check.cjs",
+        "04_Website/regions/check-regions.cjs"
+      ],
+      "comparison": "04_Website/regions/comparison.json",
+      "layoutResult": "04_Website/regions/layout-result.json"
     }
   },
   "entries": {

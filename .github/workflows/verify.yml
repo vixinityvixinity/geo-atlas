@@ -32,6 +32,7 @@ jobs:
         run: |
           python -B -X utf8 -m unittest discover -s 08_Tools/atlas_world -p "test_*.py" -v
           node 04_Website/world/layout-check.cjs
+          node 04_Website/regions/layout-check.cjs
       - name: References browser regression
         run: |
           npm install --no-save --no-package-lock playwright@1.62.1
@@ -42,3 +43,6 @@ jobs:
           node 04_Website/check-atlas.cjs
           python -B -X utf8 04_Website/build_world.py
           node 04_Website/world/check-world.cjs
+          python -B -X utf8 04_Website/build_regions.py
+          node 04_Website/regions/check-regions.cjs
+          node 04_Website/regions/check-touch.cjs
