@@ -192,7 +192,7 @@ def build(core, cand, entries, claims, results, first_free):
         entry, label = admitted[ref]
         claim, c, new = claims[entry["claim_id"]], cand.concepts[ref], ids[ref]
         evidence = [{"source_id": claim["source_id"], "pdf_page": claim["pdf_page"], "locator": claim["locator"],
-                     "printed_page": claim["printed_page"], "method": "model_scan_check"}]
+                     "printed_page": None, "method": "model_scan_check"}]  # the run's page numbers are unreliable
         chain = cand.ancestors(ref)
         parent = next(ids.get(r, r) for r in chain if r in ids or r in in_core)
         anchor = next(r for r in chain if r in in_core)

@@ -65,3 +65,5 @@ Earlier list, before ingestion:
   `parents_skipped_unevidenced_proposal`.
 
 Rebuild without API calls (from `08_Tools/local_model`): `python clean_candidate.py check`.
+
+Resolution pass (2026-12-11, `resolve_held.py`, $1.79): see `resolution-record.json`. 24 of 37 batches run; the last 13 (187 claims: rest of partly supported, concept not named, other) resume with `resolve --cap 2.75` then `gate` and `ingest` (about $0.9, needs the owner's go).
