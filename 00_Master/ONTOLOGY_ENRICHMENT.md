@@ -30,6 +30,8 @@ Stage 4 of the knowledge chain. It turns editorially approved extraction output 
 
 ## Ontology principles
 
+Hierarchy and branching rules are in [TAXONOMY.md](TAXONOMY.md).
+
 Durable decisions, partly from the 2026-12-09 handoff brief ([HANDOFF-2026-12-09-Sam-to-Claude.md](HANDOFF-2026-12-09-Sam-to-Claude.md)):
 
 - Navigation (categories, placements, primary parents), semantic relationships and layout are independent. Category membership or class membership is not a semantic assertion, and navigation never counts toward semantic coverage.

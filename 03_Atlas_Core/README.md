@@ -21,6 +21,21 @@ All files are UTF-8 JSON, local/offline, with `data/manifest.json` serving as en
 
 Relationship visibility `verified` requires scientific_status `verified`. `provisional` is suitable for an explicitly marked exploration mode. Neither the original viewer demonstration nor the source pilot has undergone full scientific review. Default scientific display should exclude provisional edges. Subject navigation can still operate independently. The policy does not constitute scientific validation. Some legacy viewer edge phrases are retained verbatim alongside normalized types; normalization remains provisional.
 
+## Classification notes (contested classifications)
+
+A concept record may carry an optional `classification_note` when scholarship is divided about where it belongs (rule in [TAXONOMY.md](../00_Master/TAXONOMY.md)). No production record has one yet; the taxonomy proposal adds them to its preview, and ingestion must copy them when those families are admitted.
+
+```json
+"classification_note": {
+  "status": "contested",
+  "summary": {"en": "...", "th": "..."},
+  "views": [{"parent": "<concept id>", "position": {"en": "...", "th": "..."}, "source": {"title": "...", "url": "https://..."}}],
+  "discussion": null
+}
+```
+
+There are two or more views with different parents, the primary navigation parent is one of them, and every other view parent is a secondary membership. `source` and `discussion` are `null` when no source was retrieved.
+
 ## Relationship vocabulary and semantics
 
 `vocabulary.json` lists each relationship type with a one-line description. A type may also declare `relationship_semantics`, a machine-checked contract that the Core checks (`08_Tools/verification`, `check_references`) enforce: `domain` and `range` (the node types allowed at the source and target; a symmetric type may run either way), `requires_evidence` (at least one evidence record), `acyclic` (no cycle among links of that type), `label_th`, `inverse_label` and `inverse_label_th` for rendering, and a `renderer` hint. Types without semantics, which is every type before 0.2.1, are checked by name only, so older data stays valid.

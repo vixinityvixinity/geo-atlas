@@ -28,6 +28,8 @@ jobs:
       # portable fixtures and committed pilot files; classes named LocalOCR*/RealPilot skip without workspace OCR
       - name: Knowledge extraction tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_*.py" -v
+      - name: Taxonomy audit tests
+        run: python -B -X utf8 -m unittest discover -s 08_Tools/taxonomy -p "test_*.py" -v
       - name: Atlas world staging tests and layout gates
         run: |
           python -B -X utf8 -m unittest discover -s 08_Tools/atlas_world -p "test_*.py" -v
