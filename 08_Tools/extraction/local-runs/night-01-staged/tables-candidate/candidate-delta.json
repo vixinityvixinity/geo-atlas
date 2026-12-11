@@ -1,0 +1,4947 @@
+{
+ "schema": 1,
+ "run": "night-01-tables",
+ "status": "candidate_not_ingested",
+ "id_authority": "provisional only; no permanent ID reserved or allocated",
+ "concepts": [
+  {
+   "provisional_id": "TGN-2f4776837a",
+   "label": {
+    "en": "Immigration",
+    "th": "การย้ายถิ่นเข้า"
+   },
+   "type": "process",
+   "parent": "G000047",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0059-x008",
+     "source_id": "HUM-V01",
+     "pdf_page": 59,
+     "printed_page": "59",
+     "locator": "merged OCR lines HUM-01-p0059 14"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-425cd15313",
+   "label": {
+    "en": "Upslope fog",
+    "th": null
+   },
+   "type": "process",
+   "parent": "G000386",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0090-x003",
+     "source_id": "PHY-V02",
+     "pdf_page": 90,
+     "printed_page": "90",
+     "locator": "merged OCR lines PHYS-02-p0090 3,6"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-54486e7120",
+   "label": {
+    "en": "Immigrant",
+    "th": null
+   },
+   "type": "concept",
+   "parent": "G000039",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0059-x005",
+     "source_id": "HUM-V01",
+     "pdf_page": 59,
+     "printed_page": "59",
+     "locator": "merged OCR lines HUM-01-p0059 11"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-55015ae89a",
+   "label": {
+    "en": "Volcanic earthquake",
+    "th": null
+   },
+   "type": "classification",
+   "parent": "G000571",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-03-p0102-x006",
+     "source_id": "PHY-V03",
+     "pdf_page": 102,
+     "printed_page": "102",
+     "locator": "merged OCR lines PHYS-03-p0102 8,11"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-589c910b7f",
+   "label": {
+    "en": "Migrant",
+    "th": null
+   },
+   "type": "concept",
+   "parent": "G000039",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0059-x003",
+     "source_id": "HUM-V01",
+     "pdf_page": 59,
+     "printed_page": "59",
+     "locator": "merged OCR lines HUM-01-p0059 9"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-67ea58c106",
+   "label": {
+    "en": "Aged society",
+    "th": null
+   },
+   "type": "concept",
+   "parent": "TGP-a480481da4",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0061-x004",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 11,12,13"
+    },
+    {
+     "record": "HUM-01-p0061-x006",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 19,20,21,22"
+    },
+    {
+     "record": "HUM-01-p0061-x007",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 24,25,26,27"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-c393e04de4",
+   "label": {
+    "en": "Emigrant",
+    "th": null
+   },
+   "type": "concept",
+   "parent": "G000039",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0059-x004",
+     "source_id": "HUM-V01",
+     "pdf_page": 59,
+     "printed_page": "59",
+     "locator": "merged OCR lines HUM-01-p0059 10"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-d7bb13fedd",
+   "label": {
+    "en": "Andisols",
+    "th": null
+   },
+   "type": "classification",
+   "parent": "TGP-928f2625c8",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0038-x009",
+     "source_id": "PHY-V02",
+     "pdf_page": 38,
+     "printed_page": "38",
+     "locator": "merged OCR lines PHYS-02-p0038 62"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-e7819f4c13",
+   "label": {
+    "en": "Emigration",
+    "th": "การย้ายถิ่นออก"
+   },
+   "type": "process",
+   "parent": "G000047",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0059-x007",
+     "source_id": "HUM-V01",
+     "pdf_page": 59,
+     "printed_page": "59",
+     "locator": "merged OCR lines HUM-01-p0059 13"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGN-e8deacc688",
+   "label": {
+    "en": "Troposphere",
+    "th": "โทรโพสเฟียร์"
+   },
+   "type": "system",
+   "parent": "G000334",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0078-x004",
+     "source_id": "PHY-V02",
+     "pdf_page": 78,
+     "printed_page": "78",
+     "locator": "merged OCR lines PHYS-02-p0078 10,11"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-05ebf7dca1",
+   "label": {
+    "en": "No. 5 energy-saving label",
+    "th": "ฉลากประหยัดไฟเบอร์ 5"
+   },
+   "type": "index",
+   "parent": "G000048",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-03-p0083-x001",
+     "source_id": "PHY-V03",
+     "pdf_page": 83,
+     "printed_page": "195",
+     "locator": "merged OCR lines PHYS-03-p0083 3"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-0d86c93231",
+   "label": {
+    "en": "water pollutant",
+    "th": "มลสารในน้ำ"
+   },
+   "type": "entity",
+   "parent": "G000030",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-03-p0068-x001",
+     "source_id": "PHY-V03",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines PHYS-03-p0068 3,4"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-182e724063",
+   "label": {
+    "en": "External factors of tourism growth",
+    "th": "ปัจจัยภายนอกที่มีผลต่อการท่องเที่ยว"
+   },
+   "type": "concept",
+   "parent": "G000046",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-04-p0008-x002",
+     "source_id": "HUM-V04",
+     "pdf_page": 8,
+     "printed_page": "8",
+     "locator": "merged OCR lines HUM-04-p0008 14,15,16,17,18,19,20"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-1a290a112e",
+   "label": {
+    "en": "Soil texture triangle",
+    "th": "สามเหลี่ยมเนื้อดิน"
+   },
+   "type": "model",
+   "parent": "G000033",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0038-x004",
+     "source_id": "PHY-V02",
+     "pdf_page": 38,
+     "printed_page": "38",
+     "locator": "merged OCR lines PHYS-02-p0038 12,52"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-215381d826",
+   "label": {
+    "en": "metal mineral resource demand",
+    "th": "ความต้องการทรัพยากรแร่โลหะ"
+   },
+   "type": "variable",
+   "parent": "G000041",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0057-x005",
+     "source_id": "PHY-V02",
+     "pdf_page": 57,
+     "printed_page": "57",
+     "locator": "merged OCR lines PHYS-02-p0057 8,9"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-504b1c7184",
+   "label": {
+    "en": "life expectancy",
+    "th": "อายุคาดเฉลี่ย"
+   },
+   "type": "variable",
+   "parent": "G000039",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0061-x001",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 3,4"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-555988f500",
+   "label": {
+    "en": "oceanic ridge",
+    "th": "สันเขากลางสมุทร"
+   },
+   "type": "landform",
+   "parent": "G000031",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-01-p0026-x007",
+     "source_id": "PHY-V01",
+     "pdf_page": 26,
+     "printed_page": "26",
+     "locator": "merged OCR lines PHYS-01-p0026 20,21,22"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-57f3710c66",
+   "label": {
+    "en": "Metal mineral recycling",
+    "th": "การรีไซเคิลทรัพยากรแร่โลหะ"
+   },
+   "type": "process",
+   "parent": "G000041",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0057-x004",
+     "source_id": "PHY-V02",
+     "pdf_page": 57,
+     "printed_page": "57",
+     "locator": "merged OCR lines PHYS-02-p0057 7"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-59d47dc43b",
+   "label": {
+    "en": "Headland",
+    "th": "หัวแหลมผาชัน"
+   },
+   "type": "landform",
+   "parent": "G000001",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0010-x005",
+     "source_id": "PHY-V02",
+     "pdf_page": 10,
+     "printed_page": "10",
+     "locator": "merged OCR lines PHYS-02-p0010 13,14"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-6ff9df4c39",
+   "label": {
+    "en": "Natural gas",
+    "th": "ก๊าซธรรมชาติ"
+   },
+   "type": "material",
+   "parent": "G000034",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0063-x005",
+     "source_id": "PHY-V02",
+     "pdf_page": 63,
+     "printed_page": "63",
+     "locator": "merged OCR lines PHYS-02-p0063 50,52,53,54,55,56,57,58,59,60"
+    },
+    {
+     "record": "PHYS-02-p0063-x006",
+     "source_id": "PHY-V02",
+     "pdf_page": 63,
+     "printed_page": "63",
+     "locator": "merged OCR lines PHYS-02-p0063 69,70,71,72,73,75,76"
+    },
+    {
+     "record": "PHYS-02-p0064-x001",
+     "source_id": "PHY-V02",
+     "pdf_page": 64,
+     "printed_page": "64",
+     "locator": "merged OCR lines PHYS-02-p0064 2,3"
+    },
+    {
+     "record": "PHYS-02-p0064-x002",
+     "source_id": "PHY-V02",
+     "pdf_page": 64,
+     "printed_page": "64",
+     "locator": "merged OCR lines PHYS-02-p0064 4,5,6"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-80caa3b63f",
+   "label": {
+    "en": "Language family",
+    "th": "ตระกูลภาษา"
+   },
+   "type": "classification",
+   "parent": "G000040",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0077-x007",
+     "source_id": "HUM-V01",
+     "pdf_page": 77,
+     "printed_page": "77",
+     "locator": "merged OCR lines HUM-01-p0077 16,17,18,19,20,21,22,23,24,25,26,27"
+    },
+    {
+     "record": "HUM-01-p0078-x002",
+     "source_id": "HUM-V01",
+     "pdf_page": 78,
+     "printed_page": "78",
+     "locator": "merged OCR lines HUM-01-p0078 5"
+    },
+    {
+     "record": "HUM-01-p0079-x009",
+     "source_id": "HUM-V01",
+     "pdf_page": 79,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0079 8"
+    },
+    {
+     "record": "HUM-01-p0080-x011",
+     "source_id": "HUM-V01",
+     "pdf_page": 80,
+     "printed_page": "196",
+     "locator": "merged OCR lines HUM-01-p0080 18,19,20,21"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-820e9306b8",
+   "label": {
+    "en": "Wave-cut terrace",
+    "th": "ตะพักคลื่นเซาะ"
+   },
+   "type": "landform",
+   "parent": "G000001",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0010-x004",
+     "source_id": "PHY-V02",
+     "pdf_page": 10,
+     "printed_page": "10",
+     "locator": "merged OCR lines PHYS-02-p0010 9,10,11"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-8a4d7ae169",
+   "label": {
+    "en": "plateau",
+    "th": "ที่ราบสูง"
+   },
+   "type": "landform",
+   "parent": "G000001",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-01-p0021-x004",
+     "source_id": "PHY-V01",
+     "pdf_page": 21,
+     "printed_page": "21",
+     "locator": "merged OCR lines PHYS-01-p0021 10,11"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-8e8a5b756d",
+   "label": {
+    "en": "Spatial resolution",
+    "th": "ความละเอียดเชิงพื้นที่"
+   },
+   "type": "property",
+   "parent": "G000057",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "TECH-01-p0096-x010",
+     "source_id": "TEC-V01",
+     "pdf_page": 96,
+     "printed_page": "96",
+     "locator": "merged OCR lines TECH-01-p0096 13"
+    },
+    {
+     "record": "TECH-01-p0100-x007",
+     "source_id": "TEC-V01",
+     "pdf_page": 100,
+     "printed_page": "100",
+     "locator": "merged OCR lines TECH-01-p0100 16"
+    },
+    {
+     "record": "TECH-01-p0101-x001",
+     "source_id": "TEC-V01",
+     "pdf_page": 101,
+     "printed_page": "101",
+     "locator": "merged OCR lines TECH-01-p0101 1,2,3"
+    },
+    {
+     "record": "TECH-01-p0101-x004",
+     "source_id": "TEC-V01",
+     "pdf_page": 101,
+     "printed_page": "101",
+     "locator": "merged OCR lines TECH-01-p0101 9"
+    },
+    {
+     "record": "TECH-01-p0101-x005",
+     "source_id": "TEC-V01",
+     "pdf_page": 101,
+     "printed_page": "101",
+     "locator": "merged OCR lines TECH-01-p0101 10"
+    },
+    {
+     "record": "TECH-01-p0101-x006",
+     "source_id": "TEC-V01",
+     "pdf_page": 101,
+     "printed_page": "101",
+     "locator": "merged OCR lines TECH-01-p0101 11"
+    },
+    {
+     "record": "TECH-01-p0101-x007",
+     "source_id": "TEC-V01",
+     "pdf_page": 101,
+     "printed_page": "101",
+     "locator": "merged OCR lines TECH-01-p0101 12"
+    },
+    {
+     "record": "TECH-01-p0101-x008",
+     "source_id": "TEC-V01",
+     "pdf_page": 101,
+     "printed_page": "101",
+     "locator": "merged OCR lines TECH-01-p0101 13,14"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-91efdf6acb",
+   "label": {
+    "en": "Cloud classification by altitude",
+    "th": "การจำแนกเมฆตามระดับความสูง"
+   },
+   "type": "classification",
+   "parent": "G000029",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0091-x005",
+     "source_id": "PHY-V02",
+     "pdf_page": 91,
+     "printed_page": "91",
+     "locator": "merged OCR lines PHYS-02-p0091 10"
+    },
+    {
+     "record": "PHYS-02-p0092-x001",
+     "source_id": "PHY-V02",
+     "pdf_page": 92,
+     "printed_page": "92",
+     "locator": "merged OCR lines PHYS-02-p0092 1,2"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-a0a7aeb986",
+   "label": {
+    "en": "forest resource",
+    "th": "ทรัพยากรป่าไม้"
+   },
+   "type": "entity",
+   "parent": "G000032",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0047-x005",
+     "source_id": "PHY-V02",
+     "pdf_page": 47,
+     "printed_page": "47",
+     "locator": "merged OCR lines PHYS-02-p0047 8,9"
+    },
+    {
+     "record": "PHYS-02-p0047-x006",
+     "source_id": "PHY-V02",
+     "pdf_page": 47,
+     "printed_page": "47",
+     "locator": "merged OCR lines PHYS-02-p0047 10,11"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-a2a3f7ee66",
+   "label": {
+    "en": "carbon emissions",
+    "th": "การปลดปล่อยคาร์บอน"
+   },
+   "type": "variable",
+   "parent": "G000028",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-03-p0019-x002",
+     "source_id": "PHY-V03",
+     "pdf_page": 19,
+     "printed_page": "19",
+     "locator": "merged OCR lines PHYS-03-p0019 4,5,6,7,8,9"
+    },
+    {
+     "record": "PHYS-03-p0021-x006",
+     "source_id": "PHY-V03",
+     "pdf_page": 21,
+     "printed_page": "155",
+     "locator": "merged OCR lines PHYS-03-p0021 12"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-a480481da4",
+   "label": {
+    "en": "age structure",
+    "th": "โครงสร้างอายุ"
+   },
+   "type": "property",
+   "parent": "G000039",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-01-p0061-x002",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 5,6,7"
+    },
+    {
+     "record": "HUM-01-p0061-x005",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 14,15"
+    },
+    {
+     "record": "HUM-01-p0061-x008",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 36,37"
+    },
+    {
+     "record": "HUM-01-p0061-x009",
+     "source_id": "HUM-V01",
+     "pdf_page": 61,
+     "printed_page": "61",
+     "locator": "merged OCR lines HUM-01-p0061 40,41"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-ba3c034561",
+   "label": {
+    "en": "natural environment",
+    "th": "สิ่งแวดล้อมตามธรรมชาติ"
+   },
+   "type": "environment",
+   "parent": "G000048",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-01-p0017-x009",
+     "source_id": "PHY-V01",
+     "pdf_page": 17,
+     "printed_page": "196",
+     "locator": "merged OCR lines PHYS-01-p0017 12,13"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-bde0e3b5f6",
+   "label": {
+    "en": "water pollution source type",
+    "th": "แหล่งกำเนิดมลพิษทางน้ำ"
+   },
+   "type": "classification",
+   "parent": "G000030",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-03-p0067-x005",
+     "source_id": "PHY-V03",
+     "pdf_page": 67,
+     "printed_page": "201",
+     "locator": "merged OCR lines PHYS-03-p0067 10"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-c56fc477b3",
+   "label": {
+    "en": "Land use and land cover classification",
+    "th": "การจำแนกการใช้ที่ดินและสิ่งปกคลุมดิน"
+   },
+   "type": "classification",
+   "parent": "G000057",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "TECH-01-p0066-x001",
+     "source_id": "TEC-V01",
+     "pdf_page": 66,
+     "printed_page": "66",
+     "locator": "merged OCR lines TECH-01-p0066 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+    },
+    {
+     "record": "TECH-01-p0068-x001",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 2,3,4"
+    },
+    {
+     "record": "TECH-01-p0068-x002",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 5,6"
+    },
+    {
+     "record": "TECH-01-p0068-x003",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 6"
+    },
+    {
+     "record": "TECH-01-p0068-x004",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 8,9,10"
+    },
+    {
+     "record": "TECH-01-p0068-x005",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 11,12"
+    },
+    {
+     "record": "TECH-01-p0068-x006",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 12"
+    },
+    {
+     "record": "TECH-01-p0068-x007",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 14,15"
+    },
+    {
+     "record": "TECH-01-p0068-x008",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 15,16,17"
+    },
+    {
+     "record": "TECH-01-p0068-x009",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 16,17"
+    },
+    {
+     "record": "TECH-01-p0068-x010",
+     "source_id": "TEC-V01",
+     "pdf_page": 68,
+     "printed_page": "68",
+     "locator": "merged OCR lines TECH-01-p0068 19,20,21,22,23,24"
+    },
+    {
+     "record": "TECH-01-p0069-x001",
+     "source_id": "TEC-V01",
+     "pdf_page": 69,
+     "printed_page": "69",
+     "locator": "merged OCR lines TECH-01-p0069 3,4,5,6"
+    },
+    {
+     "record": "TECH-01-p0072-x001",
+     "source_id": "TEC-V01",
+     "pdf_page": 72,
+     "printed_page": "72",
+     "locator": "merged OCR lines TECH-01-p0072 2"
+    },
+    {
+     "record": "TECH-01-p0072-x002",
+     "source_id": "TEC-V01",
+     "pdf_page": 72,
+     "printed_page": "72",
+     "locator": "merged OCR lines TECH-01-p0072 4"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-caca34eb66",
+   "label": {
+    "en": "Crop pests and diseases",
+    "th": "ศัตรูพืชและโรคพืช"
+   },
+   "type": "phenomenon",
+   "parent": "G000045",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "HUM-04-p0049-x004",
+     "source_id": "HUM-V04",
+     "pdf_page": 49,
+     "printed_page": "49",
+     "locator": "merged OCR lines HUM-04-p0049 8"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-d24b12c87e",
+   "label": {
+    "en": "Satellite orbit",
+    "th": "วงโคจรของดาวเทียม"
+   },
+   "type": "classification",
+   "parent": "G000057",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "TECH-01-p0092-x010",
+     "source_id": "TEC-V01",
+     "pdf_page": 92,
+     "printed_page": "92",
+     "locator": "merged OCR lines TECH-01-p0092 26,27,28"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-e6a17088ab",
+   "label": {
+    "en": "Taiga",
+    "th": "ป่าสนไทกา"
+   },
+   "type": "environment",
+   "parent": "G000032",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-03-p0048-x001",
+     "source_id": "PHY-V03",
+     "pdf_page": 48,
+     "printed_page": "48",
+     "locator": "merged OCR lines PHYS-03-p0048 2,3"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-eb162190ac",
+   "label": {
+    "en": "Wave refraction",
+    "th": "การเลี้ยวเบนของคลื่น"
+   },
+   "type": "process",
+   "parent": "G000001",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-02-p0008-x001",
+     "source_id": "PHY-V02",
+     "pdf_page": 8,
+     "printed_page": "8",
+     "locator": "merged OCR lines PHYS-02-p0008 3"
+    }
+   ]
+  },
+  {
+   "provisional_id": "TGP-ef3cfeec6c",
+   "label": {
+    "en": "biome",
+    "th": "ชีวนิเวศ"
+   },
+   "type": "environment",
+   "parent": "G000032",
+   "ingestion_gates": [
+    "api_classification_unreviewed",
+    "needs_evidence_claim"
+   ],
+   "evidence": [
+    {
+     "record": "PHYS-03-p0043-x003",
+     "source_id": "PHY-V03",
+     "pdf_page": 43,
+     "printed_page": "207",
+     "locator": "merged OCR lines PHYS-03-p0043 12"
+    }
+   ]
+  }
+ ],
+ "memberships": [
+  {
+   "concept": "TGN-2f4776837a",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-425cd15313",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-54486e7120",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-55015ae89a",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-589c910b7f",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-67ea58c106",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-c393e04de4",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-d7bb13fedd",
+   "category_id": "cat-soil",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-e7819f4c13",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-e8deacc688",
+   "category_id": "cat-integrated",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-05ebf7dca1",
+   "category_id": "cat-integrated",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-0d86c93231",
+   "category_id": "cat-hydro",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-182e724063",
+   "category_id": "cat-tourism",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-1a290a112e",
+   "category_id": "cat-soil",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-215381d826",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-504b1c7184",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-555988f500",
+   "category_id": "cat-ocean",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-57f3710c66",
+   "category_id": "cat-economic",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-59d47dc43b",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-6ff9df4c39",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-80caa3b63f",
+   "category_id": "cat-culture",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-820e9306b8",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-8a4d7ae169",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-8e8a5b756d",
+   "category_id": "cat-rs",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-91efdf6acb",
+   "category_id": "cat-meteo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-a0a7aeb986",
+   "category_id": "cat-bio",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-a2a3f7ee66",
+   "category_id": "cat-climate",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-a480481da4",
+   "category_id": "cat-population",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-ba3c034561",
+   "category_id": "cat-integrated",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-bde0e3b5f6",
+   "category_id": "cat-hydro",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-c56fc477b3",
+   "category_id": "cat-rs",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-caca34eb66",
+   "category_id": "cat-agriculture",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-d24b12c87e",
+   "category_id": "cat-rs",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-e6a17088ab",
+   "category_id": "cat-bio",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-eb162190ac",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGP-ef3cfeec6c",
+   "category_id": "cat-bio",
+   "role": "primary"
+  }
+ ],
+ "source_only": [
+  "HUM-01-p0061-x003",
+  "PHYS-01-p0007-x007",
+  "PHYS-01-p0007-x008",
+  "PHYS-02-p0020-x002",
+  "PHYS-02-p0020-x004",
+  "PHYS-03-p0032-x001",
+  "TECH-01-p0042-x002",
+  "TECH-01-p0042-x005",
+  "TECH-01-p0090-x005"
+ ],
+ "undecided": [],
+ "held_records": {
+  "PHYS-01-p0026-x006": "number check unreadable",
+  "PHYS-02-p0013-x006": "number check mismatch",
+  "PHYS-02-p0013-x007": "number check mismatch",
+  "PHYS-02-p0047-x001": "number check mismatch",
+  "PHYS-02-p0053-x001": "number check unreadable",
+  "PHYS-02-p0085-x011": "number check unchecked",
+  "PHYS-03-p0014-x002": "number check mismatch",
+  "PHYS-03-p0052-x002": "number check mismatch",
+  "TECH-01-p0065-x006": "number check mismatch",
+  "TECH-01-p0103-x002": "number check mismatch",
+  "TECH-02-p0005-x003": "number check mismatch",
+  "TECH-02-p0006-x002": "number check mismatch",
+  "TECH-02-p0006-x007": "number check mismatch",
+  "TECH-02-p0007-x002": "number check mismatch"
+ },
+ "evidence_additions_core": {
+  "G000001": [
+   {
+    "record": "PHYS-01-p0035-x002",
+    "source_id": "PHY-V01",
+    "pdf_page": 35,
+    "printed_page": "35",
+    "locator": "merged OCR lines PHYS-01-p0035 4,5"
+   }
+  ],
+  "G000003": [
+   {
+    "record": "PHYS-02-p0086-x011",
+    "source_id": "PHY-V02",
+    "pdf_page": 86,
+    "printed_page": "86",
+    "locator": "merged OCR lines PHYS-02-p0086 22,23"
+   },
+   {
+    "record": "PHYS-02-p0087-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 87,
+    "printed_page": "195",
+    "locator": "merged OCR lines PHYS-02-p0087 13"
+   }
+  ],
+  "G000004": [
+   {
+    "record": "PHYS-02-p0001-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 1,
+    "printed_page": "1",
+    "locator": "merged OCR lines PHYS-02-p0001 9,10"
+   }
+  ],
+  "G000008": [
+   {
+    "record": "PHYS-02-p0014-x006",
+    "source_id": "PHY-V02",
+    "pdf_page": 14,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0014 24,25,26"
+   }
+  ],
+  "G000009": [
+   {
+    "record": "PHYS-03-p0013-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 13,
+    "printed_page": "147",
+    "locator": "merged OCR lines PHYS-03-p0013 16,17"
+   },
+   {
+    "record": "PHYS-03-p0014-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 14,
+    "printed_page": "148",
+    "locator": "merged OCR lines PHYS-03-p0014 2"
+   }
+  ],
+  "G000010": [
+   {
+    "record": "PHYS-01-p0044-x008",
+    "source_id": "PHY-V01",
+    "pdf_page": 44,
+    "printed_page": "44",
+    "locator": "merged OCR lines PHYS-01-p0044 57,61"
+   }
+  ],
+  "G000015": [
+   {
+    "record": "PHYS-02-p0016-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 16,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0016 2,3"
+   }
+  ],
+  "G000016": [
+   {
+    "record": "PHYS-02-p0016-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 16,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0016 5,6"
+   },
+   {
+    "record": "PHYS-02-p0016-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 16,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0016 5,7"
+   },
+   {
+    "record": "PHYS-03-p0013-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 13,
+    "printed_page": "147",
+    "locator": "merged OCR lines PHYS-03-p0013 5,6,7,8"
+   },
+   {
+    "record": "PHYS-03-p0013-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 13,
+    "printed_page": "147",
+    "locator": "merged OCR lines PHYS-03-p0013 9,10,11,12"
+   },
+   {
+    "record": "PHYS-03-p0013-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 13,
+    "printed_page": "147",
+    "locator": "merged OCR lines PHYS-03-p0013 13,14"
+   }
+  ],
+  "G000017": [
+   {
+    "record": "PHYS-02-p0016-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 16,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0016 2"
+   },
+   {
+    "record": "PHYS-02-p0016-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 16,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0016 2,4"
+   }
+  ],
+  "G000021": [
+   {
+    "record": "PHYS-03-p0013-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 13,
+    "printed_page": "147",
+    "locator": "merged OCR lines PHYS-03-p0013 3,4"
+   }
+  ],
+  "G000030": [
+   {
+    "record": "PHYS-03-p0069-x012",
+    "source_id": "PHY-V03",
+    "pdf_page": 69,
+    "printed_page": "69",
+    "locator": "merged OCR lines PHYS-03-p0069 16"
+   },
+   {
+    "record": "PHYS-03-p0069-x013",
+    "source_id": "PHY-V03",
+    "pdf_page": 69,
+    "printed_page": "69",
+    "locator": "merged OCR lines PHYS-03-p0069 17"
+   },
+   {
+    "record": "PHYS-03-p0069-x014",
+    "source_id": "PHY-V03",
+    "pdf_page": 69,
+    "printed_page": "69",
+    "locator": "merged OCR lines PHYS-03-p0069 18"
+   }
+  ],
+  "G000032": [
+   {
+    "record": "PHYS-02-p0045-x011",
+    "source_id": "PHY-V02",
+    "pdf_page": 45,
+    "printed_page": "45",
+    "locator": "merged OCR lines PHYS-02-p0045 22"
+   },
+   {
+    "record": "PHYS-03-p0052-x007",
+    "source_id": "PHY-V03",
+    "pdf_page": 52,
+    "printed_page": "52",
+    "locator": "merged OCR lines PHYS-03-p0052 30,58"
+   }
+  ],
+  "G000034": [
+   {
+    "record": "PHYS-01-p0020-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines PHYS-01-p0020 1,2"
+   },
+   {
+    "record": "PHYS-01-p0020-x005",
+    "source_id": "PHY-V01",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines PHYS-01-p0020 4"
+   }
+  ],
+  "G000035": [
+   {
+    "record": "PHYS-01-p0043-x013",
+    "source_id": "PHY-V01",
+    "pdf_page": 43,
+    "printed_page": "43",
+    "locator": "merged OCR lines PHYS-01-p0043 27"
+   }
+  ],
+  "G000040": [
+   {
+    "record": "HUM-01-p0011-x003",
+    "source_id": "HUM-V01",
+    "pdf_page": 11,
+    "printed_page": "85-106",
+    "locator": "merged OCR lines HUM-01-p0011 3,4,5,6"
+   },
+   {
+    "record": "HUM-01-p0081-x001",
+    "source_id": "HUM-V01",
+    "pdf_page": 81,
+    "printed_page": "81",
+    "locator": "merged OCR lines HUM-01-p0081 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+   },
+   {
+    "record": "HUM-01-p0081-x003",
+    "source_id": "HUM-V01",
+    "pdf_page": 81,
+    "printed_page": "81",
+    "locator": "merged OCR lines HUM-01-p0081 20,21"
+   },
+   {
+    "record": "HUM-01-p0088-x012",
+    "source_id": "HUM-V01",
+    "pdf_page": 88,
+    "printed_page": "88",
+    "locator": "merged OCR lines HUM-01-p0088 30"
+   }
+  ],
+  "G000041": [
+   {
+    "record": "HUM-02-p0037-x001",
+    "source_id": "HUM-V02",
+    "pdf_page": 37,
+    "printed_page": "37",
+    "locator": "merged OCR lines HUM-02-p0037 2,3,4,5"
+   }
+  ],
+  "G000042": [
+   {
+    "record": "HUM-03-p0003-x001",
+    "source_id": "HUM-V03",
+    "pdf_page": 3,
+    "printed_page": "197",
+    "locator": "merged OCR lines HUM-03-p0003 2,3,4"
+   },
+   {
+    "record": "HUM-03-p0030-x007",
+    "source_id": "HUM-V03",
+    "pdf_page": 30,
+    "printed_page": "209",
+    "locator": "merged OCR lines HUM-03-p0030 18,19,20,21,22,23,24,25,26,27,28,29,30"
+   }
+  ],
+  "G000045": [
+   {
+    "record": "HUM-02-p0038-x003",
+    "source_id": "HUM-V02",
+    "pdf_page": 38,
+    "printed_page": "38",
+    "locator": "merged OCR lines HUM-02-p0038 9,10,11"
+   },
+   {
+    "record": "HUM-02-p0038-x005",
+    "source_id": "HUM-V02",
+    "pdf_page": 38,
+    "printed_page": "38",
+    "locator": "merged OCR lines HUM-02-p0038 20"
+   },
+   {
+    "record": "HUM-04-p0020-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines HUM-04-p0020 2,3"
+   },
+   {
+    "record": "HUM-04-p0054-x003",
+    "source_id": "HUM-V04",
+    "pdf_page": 54,
+    "printed_page": "54",
+    "locator": "merged OCR lines HUM-04-p0054 7,8"
+   },
+   {
+    "record": "HUM-04-p0054-x004",
+    "source_id": "HUM-V04",
+    "pdf_page": 54,
+    "printed_page": "54",
+    "locator": "merged OCR lines HUM-04-p0054 7,8"
+   },
+   {
+    "record": "PHYS-02-p0049-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 49,
+    "printed_page": "85",
+    "locator": "merged OCR lines PHYS-02-p0049 14"
+   }
+  ],
+  "G000047": [
+   {
+    "record": "HUM-01-p0059-x006",
+    "source_id": "HUM-V01",
+    "pdf_page": 59,
+    "printed_page": "59",
+    "locator": "merged OCR lines HUM-01-p0059 12"
+   },
+   {
+    "record": "HUM-02-p0069-x007",
+    "source_id": "HUM-V02",
+    "pdf_page": 69,
+    "printed_page": "195",
+    "locator": "merged OCR lines HUM-02-p0069 12,13"
+   }
+  ],
+  "G000050": [
+   {
+    "record": "PHYS-02-p0053-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 53,
+    "printed_page": "89",
+    "locator": "merged OCR lines PHYS-02-p0053 18"
+   },
+   {
+    "record": "PHYS-02-p0062-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 62,
+    "printed_page": "62",
+    "locator": "merged OCR lines PHYS-02-p0062 5,13,14"
+   },
+   {
+    "record": "PHYS-02-p0063-x007",
+    "source_id": "PHY-V02",
+    "pdf_page": 63,
+    "printed_page": "63",
+    "locator": "merged OCR lines PHYS-02-p0063 78,79,80"
+   },
+   {
+    "record": "PHYS-02-p0069-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 69,
+    "printed_page": "69",
+    "locator": "merged OCR lines PHYS-02-p0069 9,10"
+   }
+  ],
+  "G000051": [
+   {
+    "record": "TECH-02-p0006-x001",
+    "source_id": "TEC-V02",
+    "pdf_page": 6,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-02-p0006 2,3"
+   }
+  ],
+  "G000052": [
+   {
+    "record": "HUM-04-p0045-x012",
+    "source_id": "HUM-V04",
+    "pdf_page": 45,
+    "printed_page": "45",
+    "locator": "merged OCR lines HUM-04-p0045 23,24,25,26"
+   },
+   {
+    "record": "HUM-04-p0046-x002",
+    "source_id": "HUM-V04",
+    "pdf_page": 46,
+    "printed_page": "196",
+    "locator": "merged OCR lines HUM-04-p0046 5"
+   },
+   {
+    "record": "PHYS-03-p0017-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 17,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-03-p0017 13,14,15,16,17,18"
+   },
+   {
+    "record": "PHYS-03-p0018-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 18,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-03-p0018 2,3"
+   },
+   {
+    "record": "PHYS-03-p0018-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 18,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-03-p0018 5,6"
+   },
+   {
+    "record": "PHYS-03-p0020-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 20,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-03-p0020 18,19"
+   },
+   {
+    "record": "PHYS-03-p0021-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 21,
+    "printed_page": "155",
+    "locator": "merged OCR lines PHYS-03-p0021 5"
+   },
+   {
+    "record": "PHYS-03-p0021-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 21,
+    "printed_page": "155",
+    "locator": "merged OCR lines PHYS-03-p0021 7"
+   },
+   {
+    "record": "PHYS-03-p0021-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 21,
+    "printed_page": "155",
+    "locator": "merged OCR lines PHYS-03-p0021 9"
+   },
+   {
+    "record": "PHYS-03-p0022-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 22,
+    "printed_page": "22",
+    "locator": "merged OCR lines PHYS-03-p0022 69,70,71"
+   },
+   {
+    "record": "PHYS-03-p0024-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 24,
+    "printed_page": "158",
+    "locator": "merged OCR lines PHYS-03-p0024 4,5,6,7,8,9,10"
+   },
+   {
+    "record": "PHYS-03-p0024-x007",
+    "source_id": "PHY-V03",
+    "pdf_page": 24,
+    "printed_page": "158",
+    "locator": "merged OCR lines PHYS-03-p0024 20,21,22,23,24,25,26,27,28,29,30"
+   },
+   {
+    "record": "PHYS-03-p0026-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-03-p0026 2,3"
+   },
+   {
+    "record": "PHYS-03-p0026-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-03-p0026 8,9,10"
+   },
+   {
+    "record": "PHYS-03-p0026-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-03-p0026 8,9,10"
+   },
+   {
+    "record": "PHYS-03-p0026-x008",
+    "source_id": "PHY-V03",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-03-p0026 16,17,18"
+   },
+   {
+    "record": "PHYS-03-p0027-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 27,
+    "printed_page": "27",
+    "locator": "merged OCR lines PHYS-03-p0027 16,17,18,19"
+   },
+   {
+    "record": "PHYS-03-p0028-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 28,
+    "printed_page": "28",
+    "locator": "merged OCR lines PHYS-03-p0028 3,4,5,6"
+   }
+  ],
+  "G000055": [
+   {
+    "record": "TECH-01-p0014-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 14,
+    "printed_page": "14",
+    "locator": "merged OCR lines TECH-01-p0014 11"
+   },
+   {
+    "record": "TECH-01-p0014-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 14,
+    "printed_page": "14",
+    "locator": "merged OCR lines TECH-01-p0014 12"
+   },
+   {
+    "record": "TECH-01-p0015-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 10,11,12,13"
+   },
+   {
+    "record": "TECH-01-p0015-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 13,14,15,16"
+   },
+   {
+    "record": "TECH-01-p0015-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 20,21,22"
+   },
+   {
+    "record": "TECH-01-p0015-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 25,26,27,28"
+   },
+   {
+    "record": "TECH-01-p0015-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 29,30,31,32"
+   },
+   {
+    "record": "TECH-01-p0015-x008",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 35,36,37"
+   },
+   {
+    "record": "TECH-01-p0015-x009",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 38,39,40"
+   },
+   {
+    "record": "TECH-01-p0015-x011",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 86,87,88,89"
+   },
+   {
+    "record": "TECH-01-p0015-x012",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 101,102"
+   },
+   {
+    "record": "TECH-01-p0015-x013",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 105,106,107"
+   },
+   {
+    "record": "TECH-01-p0016-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 16,
+    "printed_page": "16",
+    "locator": "merged OCR lines TECH-01-p0016 3,4,5,6,7,8,9,10,11,12"
+   },
+   {
+    "record": "TECH-01-p0016-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 16,
+    "printed_page": "16",
+    "locator": "merged OCR lines TECH-01-p0016 13"
+   },
+   {
+    "record": "TECH-01-p0017-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 17,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-01-p0017 1,2,3,4,5,6"
+   },
+   {
+    "record": "TECH-01-p0017-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 17,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-01-p0017 7"
+   },
+   {
+    "record": "TECH-01-p0018-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 18,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-01-p0018 10"
+   },
+   {
+    "record": "TECH-01-p0018-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 18,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-01-p0018 15"
+   },
+   {
+    "record": "TECH-01-p0020-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines TECH-01-p0020 4,5"
+   },
+   {
+    "record": "TECH-01-p0020-x009",
+    "source_id": "TEC-V01",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines TECH-01-p0020 13,14"
+   },
+   {
+    "record": "TECH-01-p0029-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines TECH-01-p0029 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17"
+   },
+   {
+    "record": "TECH-01-p0029-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines TECH-01-p0029 18,19,20"
+   },
+   {
+    "record": "TECH-01-p0029-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines TECH-01-p0029 21,22,23,24,25,26,27,28,29,30,31,32"
+   },
+   {
+    "record": "TECH-01-p0029-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines TECH-01-p0029 33,34,35,36,37"
+   },
+   {
+    "record": "TECH-01-p0029-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines TECH-01-p0029 38,39,40"
+   }
+  ],
+  "G000057": [
+   {
+    "record": "PHYS-03-p0031-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 31,
+    "printed_page": "165",
+    "locator": "merged OCR lines PHYS-03-p0031 5"
+   },
+   {
+    "record": "PHYS-03-p0031-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 31,
+    "printed_page": "165",
+    "locator": "merged OCR lines PHYS-03-p0031 6"
+   },
+   {
+    "record": "PHYS-03-p0031-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 31,
+    "printed_page": "165",
+    "locator": "merged OCR lines PHYS-03-p0031 7"
+   },
+   {
+    "record": "TECH-01-p0049-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 49,
+    "printed_page": "49",
+    "locator": "merged OCR lines TECH-01-p0049 22"
+   },
+   {
+    "record": "TECH-01-p0050-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 50,
+    "printed_page": "50",
+    "locator": "merged OCR lines TECH-01-p0050 4,5,6,7,8,9,10,11"
+   },
+   {
+    "record": "TECH-01-p0050-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 50,
+    "printed_page": "50",
+    "locator": "merged OCR lines TECH-01-p0050 13"
+   },
+   {
+    "record": "TECH-01-p0051-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 51,
+    "printed_page": "39",
+    "locator": "merged OCR lines TECH-01-p0051 1,2"
+   },
+   {
+    "record": "TECH-01-p0051-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 51,
+    "printed_page": "39",
+    "locator": "merged OCR lines TECH-01-p0051 4,5,6"
+   },
+   {
+    "record": "TECH-01-p0052-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 52,
+    "printed_page": "52",
+    "locator": "merged OCR lines TECH-01-p0052 5"
+   },
+   {
+    "record": "TECH-01-p0061-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 61,
+    "printed_page": "61",
+    "locator": "merged OCR lines TECH-01-p0061 2"
+   },
+   {
+    "record": "TECH-01-p0061-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 61,
+    "printed_page": "61",
+    "locator": "merged OCR lines TECH-01-p0061 4"
+   },
+   {
+    "record": "TECH-01-p0061-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 61,
+    "printed_page": "61",
+    "locator": "merged OCR lines TECH-01-p0061 6"
+   },
+   {
+    "record": "TECH-01-p0064-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines TECH-01-p0064 15,16"
+   },
+   {
+    "record": "TECH-01-p0070-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 70,
+    "printed_page": "70",
+    "locator": "merged OCR lines TECH-01-p0070 7"
+   },
+   {
+    "record": "TECH-01-p0082-x008",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 29,30"
+   },
+   {
+    "record": "TECH-01-p0083-x010",
+    "source_id": "TEC-V01",
+    "pdf_page": 83,
+    "printed_page": "83",
+    "locator": "merged OCR lines TECH-01-p0083 30"
+   },
+   {
+    "record": "TECH-01-p0084-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 84,
+    "printed_page": "84",
+    "locator": "merged OCR lines TECH-01-p0084 13,14"
+   },
+   {
+    "record": "TECH-01-p0094-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 94,
+    "printed_page": "94",
+    "locator": "merged OCR lines TECH-01-p0094 10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
+   },
+   {
+    "record": "TECH-01-p0095-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines TECH-01-p0095 7,8"
+   },
+   {
+    "record": "TECH-01-p0095-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines TECH-01-p0095 8"
+   },
+   {
+    "record": "TECH-01-p0095-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines TECH-01-p0095 11"
+   },
+   {
+    "record": "TECH-01-p0095-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines TECH-01-p0095 14,15"
+   },
+   {
+    "record": "TECH-01-p0095-x010",
+    "source_id": "TEC-V01",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines TECH-01-p0095 21,22"
+   },
+   {
+    "record": "TECH-01-p0095-x011",
+    "source_id": "TEC-V01",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines TECH-01-p0095 26,27"
+   },
+   {
+    "record": "TECH-01-p0095-x013",
+    "source_id": "TEC-V01",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines TECH-01-p0095 31,32"
+   },
+   {
+    "record": "TECH-01-p0096-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines TECH-01-p0096 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16"
+   },
+   {
+    "record": "TECH-01-p0096-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines TECH-01-p0096 3,4,5,6,7,8,9"
+   },
+   {
+    "record": "TECH-01-p0096-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines TECH-01-p0096 6,7,8"
+   },
+   {
+    "record": "TECH-01-p0096-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines TECH-01-p0096 8,9"
+   },
+   {
+    "record": "TECH-01-p0096-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines TECH-01-p0096 9,10"
+   },
+   {
+    "record": "TECH-01-p0096-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines TECH-01-p0096 10"
+   },
+   {
+    "record": "TECH-01-p0096-x008",
+    "source_id": "TEC-V01",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines TECH-01-p0096 10,11"
+   },
+   {
+    "record": "TECH-01-p0097-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 97,
+    "printed_page": "97",
+    "locator": "merged OCR lines TECH-01-p0097 7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24"
+   },
+   {
+    "record": "TECH-01-p0100-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 100,
+    "printed_page": "100",
+    "locator": "merged OCR lines TECH-01-p0100 7"
+   },
+   {
+    "record": "TECH-02-p0005-x004",
+    "source_id": "TEC-V02",
+    "pdf_page": 5,
+    "printed_page": "97",
+    "locator": "merged OCR lines TECH-02-p0005 8"
+   }
+  ],
+  "G000308": [
+   {
+    "record": "PHYS-02-p0093-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 93,
+    "printed_page": "93",
+    "locator": "merged OCR lines PHYS-02-p0093 4,5"
+   },
+   {
+    "record": "PHYS-02-p0093-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 93,
+    "printed_page": "93",
+    "locator": "merged OCR lines PHYS-02-p0093 7,8,9,10,11"
+   },
+   {
+    "record": "PHYS-02-p0093-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 93,
+    "printed_page": "93",
+    "locator": "merged OCR lines PHYS-02-p0093 12,13,14,15,16"
+   },
+   {
+    "record": "PHYS-02-p0093-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 93,
+    "printed_page": "93",
+    "locator": "merged OCR lines PHYS-02-p0093 18,19"
+   },
+   {
+    "record": "PHYS-02-p0093-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 93,
+    "printed_page": "93",
+    "locator": "merged OCR lines PHYS-02-p0093 21,22"
+   },
+   {
+    "record": "PHYS-02-p0093-x006",
+    "source_id": "PHY-V02",
+    "pdf_page": 93,
+    "printed_page": "93",
+    "locator": "merged OCR lines PHYS-02-p0093 25,26"
+   },
+   {
+    "record": "PHYS-02-p0093-x007",
+    "source_id": "PHY-V02",
+    "pdf_page": 93,
+    "printed_page": "93",
+    "locator": "merged OCR lines PHYS-02-p0093 28,29"
+   },
+   {
+    "record": "PHYS-03-p0032-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 32,
+    "printed_page": "32",
+    "locator": "merged OCR lines PHYS-03-p0032 4"
+   }
+  ],
+  "G000312": [
+   {
+    "record": "PHYS-03-p0092-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 92,
+    "printed_page": "92",
+    "locator": "merged OCR lines PHYS-03-p0092 8,9"
+   },
+   {
+    "record": "PHYS-03-p0092-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 92,
+    "printed_page": "92",
+    "locator": "merged OCR lines PHYS-03-p0092 12,13"
+   }
+  ],
+  "G000316": [
+   {
+    "record": "HUM-02-p0097-x010",
+    "source_id": "HUM-V02",
+    "pdf_page": 97,
+    "printed_page": "97",
+    "locator": "merged OCR lines HUM-02-p0097 23"
+   }
+  ],
+  "G000317": [
+   {
+    "record": "PHYS-03-p0082-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 82,
+    "printed_page": "216",
+    "locator": "merged OCR lines PHYS-03-p0082 15"
+   }
+  ],
+  "G000321": [
+   {
+    "record": "PHYS-01-p0035-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 35,
+    "printed_page": "35",
+    "locator": "merged OCR lines PHYS-01-p0035 2,3"
+   }
+  ],
+  "G000322": [
+   {
+    "record": "PHYS-02-p0079-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 79,
+    "printed_page": "79",
+    "locator": "merged OCR lines PHYS-02-p0079 9,10"
+   }
+  ],
+  "G000324": [
+   {
+    "record": "PHYS-01-p0037-x003",
+    "source_id": "PHY-V01",
+    "pdf_page": 37,
+    "printed_page": "37",
+    "locator": "merged OCR lines PHYS-01-p0037 12,13,14,15"
+   },
+   {
+    "record": "PHYS-01-p0037-x004",
+    "source_id": "PHY-V01",
+    "pdf_page": 37,
+    "printed_page": "37",
+    "locator": "merged OCR lines PHYS-01-p0037 17,18"
+   },
+   {
+    "record": "PHYS-03-p0106-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 106,
+    "printed_page": "106",
+    "locator": "merged OCR lines PHYS-03-p0106 8,9,10,11,12,13,14"
+   },
+   {
+    "record": "PHYS-03-p0106-x010",
+    "source_id": "PHY-V03",
+    "pdf_page": 106,
+    "printed_page": "106",
+    "locator": "merged OCR lines PHYS-03-p0106 22,23,24,25,26,27,28,29,30,31,32"
+   },
+   {
+    "record": "PHYS-03-p0107-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 107,
+    "printed_page": "107",
+    "locator": "merged OCR lines PHYS-03-p0107 3"
+   },
+   {
+    "record": "PHYS-03-p0108-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 108,
+    "printed_page": "108",
+    "locator": "merged OCR lines PHYS-03-p0108 5"
+   }
+  ],
+  "G000326": [
+   {
+    "record": "PHYS-03-p0014-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 14,
+    "printed_page": "148",
+    "locator": "merged OCR lines PHYS-03-p0014 12"
+   },
+   {
+    "record": "PHYS-03-p0027-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 27,
+    "printed_page": "27",
+    "locator": "merged OCR lines PHYS-03-p0027 12,13,14"
+   },
+   {
+    "record": "PHYS-03-p0100-x011",
+    "source_id": "PHY-V03",
+    "pdf_page": 100,
+    "printed_page": "100",
+    "locator": "merged OCR lines PHYS-03-p0100 47,48,49"
+   },
+   {
+    "record": "PHYS-03-p0100-x013",
+    "source_id": "PHY-V03",
+    "pdf_page": 100,
+    "printed_page": "100",
+    "locator": "merged OCR lines PHYS-03-p0100 54,55,56,57,58,59,60,61,62,63,64,65,66,67"
+   }
+  ],
+  "G000327": [
+   {
+    "record": "PHYS-03-p0092-x009",
+    "source_id": "PHY-V03",
+    "pdf_page": 92,
+    "printed_page": "92",
+    "locator": "merged OCR lines PHYS-03-p0092 18,19"
+   },
+   {
+    "record": "PHYS-03-p0092-x010",
+    "source_id": "PHY-V03",
+    "pdf_page": 92,
+    "printed_page": "92",
+    "locator": "merged OCR lines PHYS-03-p0092 18"
+   }
+  ],
+  "G000329": [
+   {
+    "record": "PHYS-02-p0034-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines PHYS-02-p0034 2,3"
+   },
+   {
+    "record": "PHYS-02-p0034-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines PHYS-02-p0034 6,7,8,9,10,11,12,13,14,15"
+   }
+  ],
+  "G000330": [
+   {
+    "record": "TECH-01-p0034-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines TECH-01-p0034 2,3,4,5"
+   },
+   {
+    "record": "TECH-01-p0035-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 35,
+    "printed_page": "35",
+    "locator": "merged OCR lines TECH-01-p0035 28,29,30,31,32,33,34,35,36,37,38,39,40"
+   },
+   {
+    "record": "TECH-01-p0037-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 37,
+    "printed_page": "37",
+    "locator": "merged OCR lines TECH-01-p0037 2,4"
+   },
+   {
+    "record": "TECH-01-p0038-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 38,
+    "printed_page": "38",
+    "locator": "merged OCR lines TECH-01-p0038 2"
+   }
+  ],
+  "G000332": [
+   {
+    "record": "PHYS-03-p0108-x007",
+    "source_id": "PHY-V03",
+    "pdf_page": 108,
+    "printed_page": "108",
+    "locator": "merged OCR lines PHYS-03-p0108 18,19"
+   },
+   {
+    "record": "PHYS-03-p0109-x009",
+    "source_id": "PHY-V03",
+    "pdf_page": 109,
+    "printed_page": "109",
+    "locator": "merged OCR lines PHYS-03-p0109 30,31,32,33,34,35,36"
+   },
+   {
+    "record": "TECH-02-p0009-x001",
+    "source_id": "TEC-V02",
+    "pdf_page": 9,
+    "printed_page": "9",
+    "locator": "merged OCR lines TECH-02-p0009 2,3,4"
+   }
+  ],
+  "G000339": [
+   {
+    "record": "PHYS-02-p0034-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines PHYS-02-p0034 4,5"
+   }
+  ],
+  "G000340": [
+   {
+    "record": "TECH-02-p0003-x001",
+    "source_id": "TEC-V02",
+    "pdf_page": 3,
+    "printed_page": "3",
+    "locator": "merged OCR lines TECH-02-p0003 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18"
+   },
+   {
+    "record": "TECH-02-p0003-x002",
+    "source_id": "TEC-V02",
+    "pdf_page": 3,
+    "printed_page": "3",
+    "locator": "merged OCR lines TECH-02-p0003 18,19"
+   }
+  ],
+  "G000341": [
+   {
+    "record": "TECH-02-p0020-x009",
+    "source_id": "TEC-V02",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines TECH-02-p0020 27,28,29,30,31,32"
+   }
+  ],
+  "G000342": [
+   {
+    "record": "TECH-02-p0001-x003",
+    "source_id": "TEC-V02",
+    "pdf_page": 1,
+    "printed_page": "93",
+    "locator": "merged OCR lines TECH-02-p0001 9,10"
+   },
+   {
+    "record": "TECH-02-p0002-x002",
+    "source_id": "TEC-V02",
+    "pdf_page": 2,
+    "printed_page": "2",
+    "locator": "merged OCR lines TECH-02-p0002 3"
+   }
+  ],
+  "G000346": [
+   {
+    "record": "HUM-04-p0047-x003",
+    "source_id": "HUM-V04",
+    "pdf_page": 47,
+    "printed_page": "305",
+    "locator": "merged OCR lines HUM-04-p0047 7,8,9"
+   },
+   {
+    "record": "HUM-04-p0047-x004",
+    "source_id": "HUM-V04",
+    "pdf_page": 47,
+    "printed_page": "305",
+    "locator": "merged OCR lines HUM-04-p0047 11"
+   },
+   {
+    "record": "HUM-04-p0047-x005",
+    "source_id": "HUM-V04",
+    "pdf_page": 47,
+    "printed_page": "305",
+    "locator": "merged OCR lines HUM-04-p0047 13"
+   }
+  ],
+  "G000347": [
+   {
+    "record": "TECH-01-p0034-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines TECH-01-p0034 7,8,9"
+   },
+   {
+    "record": "TECH-01-p0034-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines TECH-01-p0034 14"
+   }
+  ],
+  "G000348": [
+   {
+    "record": "TECH-01-p0021-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 21,
+    "printed_page": "21",
+    "locator": "merged OCR lines TECH-01-p0021 12"
+   }
+  ],
+  "G000352": [
+   {
+    "record": "HUM-02-p0102-x007",
+    "source_id": "HUM-V02",
+    "pdf_page": 102,
+    "printed_page": "102",
+    "locator": "merged OCR lines HUM-02-p0102 17"
+   },
+   {
+    "record": "HUM-04-p0066-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 66,
+    "printed_page": "324",
+    "locator": "merged OCR lines HUM-04-p0066 2"
+   },
+   {
+    "record": "PHYS-03-p0079-x007",
+    "source_id": "PHY-V03",
+    "pdf_page": 79,
+    "printed_page": "79",
+    "locator": "merged OCR lines PHYS-03-p0079 26"
+   }
+  ],
+  "G000354": [
+   {
+    "record": "PHYS-03-p0032-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 32,
+    "printed_page": "32",
+    "locator": "merged OCR lines PHYS-03-p0032 5"
+   },
+   {
+    "record": "PHYS-03-p0061-x011",
+    "source_id": "PHY-V03",
+    "pdf_page": 61,
+    "printed_page": "61",
+    "locator": "merged OCR lines PHYS-03-p0061 20"
+   }
+  ],
+  "G000357": [
+   {
+    "record": "HUM-02-p0105-x001",
+    "source_id": "HUM-V02",
+    "pdf_page": 105,
+    "printed_page": "105",
+    "locator": "merged OCR lines HUM-02-p0105 4,5"
+   }
+  ],
+  "G000363": [
+   {
+    "record": "HUM-04-p0032-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 32,
+    "printed_page": "32",
+    "locator": "merged OCR lines HUM-04-p0032 2"
+   }
+  ],
+  "G000364": [
+   {
+    "record": "PHYS-01-p0022-x006",
+    "source_id": "PHY-V01",
+    "pdf_page": 22,
+    "printed_page": "22",
+    "locator": "merged OCR lines PHYS-01-p0022 12"
+   },
+   {
+    "record": "PHYS-01-p0022-x007",
+    "source_id": "PHY-V01",
+    "pdf_page": 22,
+    "printed_page": "22",
+    "locator": "merged OCR lines PHYS-01-p0022 14"
+   }
+  ],
+  "G000367": [
+   {
+    "record": "TECH-01-p0083-x009",
+    "source_id": "TEC-V01",
+    "pdf_page": 83,
+    "printed_page": "83",
+    "locator": "merged OCR lines TECH-01-p0083 28,29"
+   }
+  ],
+  "G000368": [
+   {
+    "record": "HUM-04-p0031-x009",
+    "source_id": "HUM-V04",
+    "pdf_page": 31,
+    "printed_page": "31",
+    "locator": "merged OCR lines HUM-04-p0031 17"
+   }
+  ],
+  "G000371": [
+   {
+    "record": "TECH-02-p0022-x002",
+    "source_id": "TEC-V02",
+    "pdf_page": 22,
+    "printed_page": "22",
+    "locator": "merged OCR lines TECH-02-p0022 3"
+   }
+  ],
+  "G000372": [
+   {
+    "record": "HUM-04-p0036-x005",
+    "source_id": "HUM-V04",
+    "pdf_page": 36,
+    "printed_page": "196",
+    "locator": "merged OCR lines HUM-04-p0036 13,14,15,16,17,18,19,20"
+   },
+   {
+    "record": "HUM-04-p0037-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 37,
+    "printed_page": "295",
+    "locator": "merged OCR lines HUM-04-p0037 3,4"
+   }
+  ],
+  "G000374": [
+   {
+    "record": "TECH-02-p0021-x011",
+    "source_id": "TEC-V02",
+    "pdf_page": 21,
+    "printed_page": "21",
+    "locator": "merged OCR lines TECH-02-p0021 28"
+   }
+  ],
+  "G000375": [
+   {
+    "record": "HUM-04-p0034-x006",
+    "source_id": "HUM-V04",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines HUM-04-p0034 12,13"
+   },
+   {
+    "record": "HUM-04-p0035-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 35,
+    "printed_page": "293",
+    "locator": "merged OCR lines HUM-04-p0035 3"
+   }
+  ],
+  "G000376": [
+   {
+    "record": "PHYS-03-p0081-x008",
+    "source_id": "PHY-V03",
+    "pdf_page": 81,
+    "printed_page": "195",
+    "locator": "merged OCR lines PHYS-03-p0081 25,26"
+   }
+  ],
+  "G000386": [
+   {
+    "record": "PHYS-02-p0089-x008",
+    "source_id": "PHY-V02",
+    "pdf_page": 89,
+    "printed_page": "89",
+    "locator": "merged OCR lines PHYS-02-p0089 19,20"
+   },
+   {
+    "record": "PHYS-02-p0090-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 90,
+    "printed_page": "90",
+    "locator": "merged OCR lines PHYS-02-p0090 3,4"
+   }
+  ],
+  "G000393": [
+   {
+    "record": "HUM-02-p0016-x009",
+    "source_id": "HUM-V02",
+    "pdf_page": 16,
+    "printed_page": "196",
+    "locator": "merged OCR lines HUM-02-p0016 18"
+   },
+   {
+    "record": "HUM-02-p0016-x010",
+    "source_id": "HUM-V02",
+    "pdf_page": 16,
+    "printed_page": "196",
+    "locator": "merged OCR lines HUM-02-p0016 22"
+   }
+  ],
+  "G000398": [
+   {
+    "record": "PHYS-03-p0055-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 55,
+    "printed_page": "55",
+    "locator": "merged OCR lines PHYS-03-p0055 6,7"
+   },
+   {
+    "record": "PHYS-03-p0055-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 55,
+    "printed_page": "55",
+    "locator": "merged OCR lines PHYS-03-p0055 8,9"
+   }
+  ],
+  "G000403": [
+   {
+    "record": "TECH-02-p0022-x004",
+    "source_id": "TEC-V02",
+    "pdf_page": 22,
+    "printed_page": "22",
+    "locator": "merged OCR lines TECH-02-p0022 7"
+   }
+  ],
+  "G000407": [
+   {
+    "record": "PHYS-01-p0021-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 21,
+    "printed_page": "21",
+    "locator": "merged OCR lines PHYS-01-p0021 3,4"
+   },
+   {
+    "record": "PHYS-02-p0080-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 80,
+    "printed_page": "80",
+    "locator": "merged OCR lines PHYS-02-p0080 5,7,8,9,10,11,12,13,14,15,16,17"
+   },
+   {
+    "record": "PHYS-02-p0081-x009",
+    "source_id": "PHY-V02",
+    "pdf_page": 81,
+    "printed_page": "81",
+    "locator": "merged OCR lines PHYS-02-p0081 25"
+   },
+   {
+    "record": "PHYS-03-p0019-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 19,
+    "printed_page": "19",
+    "locator": "merged OCR lines PHYS-03-p0019 2"
+   }
+  ],
+  "G000416": [
+   {
+    "record": "PHYS-03-p0076-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 76,
+    "printed_page": "76",
+    "locator": "merged OCR lines PHYS-03-p0076 3,4,5,6,7,8,9,10,11,12,13,14,15,16,17"
+   }
+  ],
+  "G000417": [
+   {
+    "record": "TECH-01-p0103-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 103,
+    "printed_page": "91",
+    "locator": "merged OCR lines TECH-01-p0103 2"
+   }
+  ],
+  "G000421": [
+   {
+    "record": "TECH-01-p0064-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines TECH-01-p0064 2,3"
+   },
+   {
+    "record": "TECH-01-p0064-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines TECH-01-p0064 5,6,7,8"
+   }
+  ],
+  "G000428": [
+   {
+    "record": "PHYS-03-p0054-x009",
+    "source_id": "PHY-V03",
+    "pdf_page": 54,
+    "printed_page": "54",
+    "locator": "merged OCR lines PHYS-03-p0054 13,14"
+   }
+  ],
+  "G000433": [
+   {
+    "record": "PHYS-03-p0103-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 103,
+    "printed_page": "237",
+    "locator": "merged OCR lines PHYS-03-p0103 10,11,12,13,14,15,16,17"
+   }
+  ],
+  "G000437": [
+   {
+    "record": "PHYS-02-p0088-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 88,
+    "printed_page": "88",
+    "locator": "merged OCR lines PHYS-02-p0088 15"
+   }
+  ],
+  "G000441": [
+   {
+    "record": "TECH-02-p0022-x006",
+    "source_id": "TEC-V02",
+    "pdf_page": 22,
+    "printed_page": "22",
+    "locator": "merged OCR lines TECH-02-p0022 11"
+   }
+  ],
+  "G000445": [
+   {
+    "record": "PHYS-03-p0054-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 54,
+    "printed_page": "54",
+    "locator": "merged OCR lines PHYS-03-p0054 3"
+   },
+   {
+    "record": "PHYS-03-p0054-x010",
+    "source_id": "PHY-V03",
+    "pdf_page": 54,
+    "printed_page": "54",
+    "locator": "merged OCR lines PHYS-03-p0054 15,16"
+   }
+  ],
+  "G000446": [
+   {
+    "record": "TECH-02-p0022-x008",
+    "source_id": "TEC-V02",
+    "pdf_page": 22,
+    "printed_page": "22",
+    "locator": "merged OCR lines TECH-02-p0022 15"
+   }
+  ],
+  "G000449": [
+   {
+    "record": "TECH-01-p0060-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 60,
+    "printed_page": "60",
+    "locator": "merged OCR lines TECH-01-p0060 4"
+   }
+  ],
+  "G000451": [
+   {
+    "record": "TECH-01-p0086-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 86,
+    "printed_page": "86",
+    "locator": "merged OCR lines TECH-01-p0086 7"
+   }
+  ],
+  "G000454": [
+   {
+    "record": "PHYS-02-p0097-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 97,
+    "printed_page": "97",
+    "locator": "merged OCR lines PHYS-02-p0097 10,11"
+   },
+   {
+    "record": "PHYS-02-p0097-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 97,
+    "printed_page": "97",
+    "locator": "merged OCR lines PHYS-02-p0097 12,13"
+   },
+   {
+    "record": "PHYS-02-p0098-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines PHYS-02-p0098 3,4,5"
+   },
+   {
+    "record": "PHYS-02-p0098-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines PHYS-02-p0098 4"
+   },
+   {
+    "record": "PHYS-02-p0098-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines PHYS-02-p0098 5"
+   },
+   {
+    "record": "PHYS-02-p0098-x010",
+    "source_id": "PHY-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines PHYS-02-p0098 14"
+   },
+   {
+    "record": "PHYS-03-p0008-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 8,
+    "printed_page": "8",
+    "locator": "merged OCR lines PHYS-03-p0008 7,8,9,10"
+   },
+   {
+    "record": "PHYS-03-p0009-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 9,
+    "printed_page": "143",
+    "locator": "merged OCR lines PHYS-03-p0009 9,10,11,12,13,14,15"
+   },
+   {
+    "record": "PHYS-03-p0095-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 95,
+    "printed_page": "229",
+    "locator": "merged OCR lines PHYS-03-p0095 3,4"
+   },
+   {
+    "record": "PHYS-03-p0096-x008",
+    "source_id": "PHY-V03",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines PHYS-03-p0096 23"
+   }
+  ],
+  "G000456": [
+   {
+    "record": "HUM-03-p0047-x001",
+    "source_id": "HUM-V03",
+    "pdf_page": 47,
+    "printed_page": "225",
+    "locator": "merged OCR lines HUM-03-p0047 3,4,5,6"
+   }
+  ],
+  "G000459": [
+   {
+    "record": "PHYS-02-p0020-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines PHYS-02-p0020 5"
+   }
+  ],
+  "G000476": [
+   {
+    "record": "PHYS-02-p0002-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 2,
+    "printed_page": "2",
+    "locator": "merged OCR lines PHYS-02-p0002 2"
+   }
+  ],
+  "G000477": [
+   {
+    "record": "TECH-02-p0027-x001",
+    "source_id": "TEC-V02",
+    "pdf_page": 27,
+    "printed_page": "119",
+    "locator": "merged OCR lines TECH-02-p0027 3"
+   }
+  ],
+  "G000480": [
+   {
+    "record": "PHYS-01-p0028-x007",
+    "source_id": "PHY-V01",
+    "pdf_page": 28,
+    "printed_page": "28",
+    "locator": "merged OCR lines PHYS-01-p0028 11"
+   }
+  ],
+  "G000481": [
+   {
+    "record": "PHYS-02-p0052-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 52,
+    "printed_page": "52",
+    "locator": "merged OCR lines PHYS-02-p0052 7,8,9,10,11,12,13,14"
+   }
+  ],
+  "G000489": [
+   {
+    "record": "TECH-01-p0015-x010",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 41,42"
+   },
+   {
+    "record": "TECH-01-p0029-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines TECH-01-p0029 63,64"
+   },
+   {
+    "record": "TECH-01-p0029-x009",
+    "source_id": "TEC-V01",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines TECH-01-p0029 71,72"
+   },
+   {
+    "record": "TECH-01-p0030-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 30,
+    "printed_page": "30",
+    "locator": "merged OCR lines TECH-01-p0030 7,8,9,10,11,12,13"
+   },
+   {
+    "record": "TECH-01-p0030-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 30,
+    "printed_page": "30",
+    "locator": "merged OCR lines TECH-01-p0030 16,17,18,19,20"
+   },
+   {
+    "record": "TECH-01-p0030-x008",
+    "source_id": "TEC-V01",
+    "pdf_page": 30,
+    "printed_page": "30",
+    "locator": "merged OCR lines TECH-01-p0030 34,35,36,37,38,39,40,41,42,43,44"
+   },
+   {
+    "record": "TECH-01-p0030-x009",
+    "source_id": "TEC-V01",
+    "pdf_page": 30,
+    "printed_page": "30",
+    "locator": "merged OCR lines TECH-01-p0030 45,46"
+   },
+   {
+    "record": "TECH-01-p0031-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 31,
+    "printed_page": "31",
+    "locator": "merged OCR lines TECH-01-p0031 1"
+   },
+   {
+    "record": "TECH-01-p0032-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 32,
+    "printed_page": "32",
+    "locator": "merged OCR lines TECH-01-p0032 2"
+   },
+   {
+    "record": "TECH-01-p0032-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 32,
+    "printed_page": "32",
+    "locator": "merged OCR lines TECH-01-p0032 4"
+   }
+  ],
+  "G000491": [
+   {
+    "record": "PHYS-01-p0018-x009",
+    "source_id": "PHY-V01",
+    "pdf_page": 18,
+    "printed_page": "18",
+    "locator": "merged OCR lines PHYS-01-p0018 21"
+   },
+   {
+    "record": "PHYS-01-p0019-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 19,
+    "printed_page": "195",
+    "locator": "merged OCR lines PHYS-01-p0019 1,2,3"
+   }
+  ],
+  "G000493": [
+   {
+    "record": "PHYS-02-p0094-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 94,
+    "printed_page": "94",
+    "locator": "merged OCR lines PHYS-02-p0094 4"
+   },
+   {
+    "record": "PHYS-02-p0094-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 94,
+    "printed_page": "94",
+    "locator": "merged OCR lines PHYS-02-p0094 8,9,10,11,12,13,14,15"
+   },
+   {
+    "record": "PHYS-03-p0094-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 94,
+    "printed_page": "94",
+    "locator": "merged OCR lines PHYS-03-p0094 3,4"
+   }
+  ],
+  "G000495": [
+   {
+    "record": "HUM-04-p0058-x002",
+    "source_id": "HUM-V04",
+    "pdf_page": 58,
+    "printed_page": "58",
+    "locator": "merged OCR lines HUM-04-p0058 6,7,8,9,10"
+   },
+   {
+    "record": "HUM-04-p0058-x003",
+    "source_id": "HUM-V04",
+    "pdf_page": 58,
+    "printed_page": "58",
+    "locator": "merged OCR lines HUM-04-p0058 12,13,14,15,16"
+   },
+   {
+    "record": "HUM-04-p0058-x004",
+    "source_id": "HUM-V04",
+    "pdf_page": 58,
+    "printed_page": "58",
+    "locator": "merged OCR lines HUM-04-p0058 22,23,24,25,26"
+   },
+   {
+    "record": "HUM-04-p0058-x005",
+    "source_id": "HUM-V04",
+    "pdf_page": 58,
+    "printed_page": "58",
+    "locator": "merged OCR lines HUM-04-p0058 30"
+   }
+  ],
+  "G000497": [
+   {
+    "record": "PHYS-02-p0065-x006",
+    "source_id": "PHY-V02",
+    "pdf_page": 65,
+    "printed_page": "65",
+    "locator": "merged OCR lines PHYS-02-p0065 19"
+   },
+   {
+    "record": "PHYS-02-p0066-x009",
+    "source_id": "PHY-V02",
+    "pdf_page": 66,
+    "printed_page": "66",
+    "locator": "merged OCR lines PHYS-02-p0066 23,24,25"
+   },
+   {
+    "record": "PHYS-02-p0067-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 67,
+    "printed_page": "103",
+    "locator": "merged OCR lines PHYS-02-p0067 3,4,5,6,7,8,9,10"
+   },
+   {
+    "record": "PHYS-02-p0067-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 67,
+    "printed_page": "103",
+    "locator": "merged OCR lines PHYS-02-p0067 11,12"
+   }
+  ],
+  "G000499": [
+   {
+    "record": "PHYS-02-p0069-x006",
+    "source_id": "PHY-V02",
+    "pdf_page": 69,
+    "printed_page": "69",
+    "locator": "merged OCR lines PHYS-02-p0069 11,12,13,14,15,16,17,18,19"
+   }
+  ],
+  "G000501": [
+   {
+    "record": "PHYS-02-p0061-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 61,
+    "printed_page": "61",
+    "locator": "merged OCR lines PHYS-02-p0061 7,8,9,10,11,12,13,14,15,16,17"
+   }
+  ],
+  "G000502": [
+   {
+    "record": "HUM-04-p0062-x004",
+    "source_id": "HUM-V04",
+    "pdf_page": 62,
+    "printed_page": "62",
+    "locator": "merged OCR lines HUM-04-p0062 11,12,13,14,15,16,17,18,19,20,21,22"
+   },
+   {
+    "record": "HUM-04-p0063-x005",
+    "source_id": "HUM-V04",
+    "pdf_page": 63,
+    "printed_page": "63",
+    "locator": "merged OCR lines HUM-04-p0063 12"
+   },
+   {
+    "record": "HUM-04-p0064-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines HUM-04-p0064 2,3"
+   }
+  ],
+  "G000503": [
+   {
+    "record": "PHYS-02-p0017-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 17,
+    "printed_page": "53",
+    "locator": "merged OCR lines PHYS-02-p0017 8,9"
+   },
+   {
+    "record": "PHYS-02-p0017-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 17,
+    "printed_page": "53",
+    "locator": "merged OCR lines PHYS-02-p0017 13"
+   }
+  ],
+  "G000505": [
+   {
+    "record": "PHYS-03-p0009-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 9,
+    "printed_page": "143",
+    "locator": "merged OCR lines PHYS-03-p0009 24,25,26"
+   },
+   {
+    "record": "TECH-02-p0008-x006",
+    "source_id": "TEC-V02",
+    "pdf_page": 8,
+    "printed_page": "8",
+    "locator": "merged OCR lines TECH-02-p0008 12,13"
+   }
+  ],
+  "G000506": [
+   {
+    "record": "TECH-01-p0039-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 39,
+    "printed_page": "39",
+    "locator": "merged OCR lines TECH-01-p0039 12,13"
+   },
+   {
+    "record": "TECH-01-p0040-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 40,
+    "printed_page": "40",
+    "locator": "merged OCR lines TECH-01-p0040 2"
+   },
+   {
+    "record": "TECH-01-p0040-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 40,
+    "printed_page": "40",
+    "locator": "merged OCR lines TECH-01-p0040 2,3"
+   },
+   {
+    "record": "TECH-01-p0040-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 40,
+    "printed_page": "40",
+    "locator": "merged OCR lines TECH-01-p0040 7"
+   },
+   {
+    "record": "TECH-01-p0042-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 42,
+    "printed_page": "42",
+    "locator": "merged OCR lines TECH-01-p0042 2"
+   }
+  ],
+  "G000507": [
+   {
+    "record": "TECH-01-p0037-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 37,
+    "printed_page": "37",
+    "locator": "merged OCR lines TECH-01-p0037 2,3,4"
+   }
+  ],
+  "G000508": [
+   {
+    "record": "TECH-01-p0013-x010",
+    "source_id": "TEC-V01",
+    "pdf_page": 13,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-01-p0013 27"
+   },
+   {
+    "record": "TECH-01-p0015-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines TECH-01-p0015 1,2,3,4,5"
+   },
+   {
+    "record": "TECH-01-p0021-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 21,
+    "printed_page": "21",
+    "locator": "merged OCR lines TECH-01-p0021 6,7,8"
+   },
+   {
+    "record": "TECH-02-p0018-x008",
+    "source_id": "TEC-V02",
+    "pdf_page": 18,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-02-p0018 19,20"
+   }
+  ],
+  "G000509": [
+   {
+    "record": "HUM-04-p0043-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 43,
+    "printed_page": "43",
+    "locator": "merged OCR lines HUM-04-p0043 2,3"
+   },
+   {
+    "record": "HUM-04-p0044-x005",
+    "source_id": "HUM-V04",
+    "pdf_page": 44,
+    "printed_page": "44",
+    "locator": "merged OCR lines HUM-04-p0044 14,15"
+   },
+   {
+    "record": "HUM-04-p0048-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 48,
+    "printed_page": "48",
+    "locator": "merged OCR lines HUM-04-p0048 2,3"
+   },
+   {
+    "record": "HUM-04-p0048-x003",
+    "source_id": "HUM-V04",
+    "pdf_page": 48,
+    "printed_page": "48",
+    "locator": "merged OCR lines HUM-04-p0048 7,8"
+   },
+   {
+    "record": "HUM-04-p0053-x004",
+    "source_id": "HUM-V04",
+    "pdf_page": 53,
+    "printed_page": "53",
+    "locator": "merged OCR lines HUM-04-p0053 9"
+   }
+  ],
+  "G000513": [
+   {
+    "record": "HUM-02-p0072-x008",
+    "source_id": "HUM-V02",
+    "pdf_page": 72,
+    "printed_page": "72",
+    "locator": "merged OCR lines HUM-02-p0072 38,39"
+   }
+  ],
+  "G000524": [
+   {
+    "record": "TECH-01-p0083-x008",
+    "source_id": "TEC-V01",
+    "pdf_page": 83,
+    "printed_page": "83",
+    "locator": "merged OCR lines TECH-01-p0083 21,22,23,24,25,26,27"
+   }
+  ],
+  "G000533": [
+   {
+    "record": "PHYS-03-p0075-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 75,
+    "printed_page": "209",
+    "locator": "merged OCR lines PHYS-03-p0075 3"
+   },
+   {
+    "record": "PHYS-03-p0075-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 75,
+    "printed_page": "209",
+    "locator": "merged OCR lines PHYS-03-p0075 5"
+   }
+  ],
+  "G000535": [
+   {
+    "record": "TECH-01-p0099-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 99,
+    "printed_page": "99",
+    "locator": "merged OCR lines TECH-01-p0099 15,16,17,18"
+   },
+   {
+    "record": "TECH-01-p0099-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 99,
+    "printed_page": "99",
+    "locator": "merged OCR lines TECH-01-p0099 19,20,21"
+   },
+   {
+    "record": "TECH-01-p0099-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 99,
+    "printed_page": "99",
+    "locator": "merged OCR lines TECH-01-p0099 30,32,33,34,35,36,37,38,39"
+   }
+  ],
+  "G000536": [
+   {
+    "record": "PHYS-02-p0086-x010",
+    "source_id": "PHY-V02",
+    "pdf_page": 86,
+    "printed_page": "86",
+    "locator": "merged OCR lines PHYS-02-p0086 20,21"
+   }
+  ],
+  "G000537": [
+   {
+    "record": "PHYS-03-p0065-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 65,
+    "printed_page": "199",
+    "locator": "merged OCR lines PHYS-03-p0065 3"
+   }
+  ],
+  "G000539": [
+   {
+    "record": "HUM-02-p0015-x001",
+    "source_id": "HUM-V02",
+    "pdf_page": 15,
+    "printed_page": "15",
+    "locator": "merged OCR lines HUM-02-p0015 3"
+   }
+  ],
+  "G000540": [
+   {
+    "record": "TECH-01-p0027-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 27,
+    "printed_page": "27",
+    "locator": "merged OCR lines TECH-01-p0027 9,10,13,14,15,16,17"
+   },
+   {
+    "record": "TECH-01-p0027-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 27,
+    "printed_page": "27",
+    "locator": "merged OCR lines TECH-01-p0027 9,10,13"
+   },
+   {
+    "record": "TECH-01-p0027-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 27,
+    "printed_page": "27",
+    "locator": "merged OCR lines TECH-01-p0027 9,16"
+   },
+   {
+    "record": "TECH-01-p0028-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 28,
+    "printed_page": "28",
+    "locator": "merged OCR lines TECH-01-p0028 5,6"
+   }
+  ],
+  "G000547": [
+   {
+    "record": "TECH-01-p0042-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 42,
+    "printed_page": "42",
+    "locator": "merged OCR lines TECH-01-p0042 11,12"
+   },
+   {
+    "record": "TECH-01-p0043-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 43,
+    "printed_page": "43",
+    "locator": "merged OCR lines TECH-01-p0043 4,5,6,7"
+   },
+   {
+    "record": "TECH-01-p0043-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 43,
+    "printed_page": "43",
+    "locator": "merged OCR lines TECH-01-p0043 8"
+   }
+  ],
+  "G000548": [
+   {
+    "record": "TECH-01-p0024-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 24,
+    "printed_page": "24",
+    "locator": "merged OCR lines TECH-01-p0024 18,19,20,21,22,23,24"
+   }
+  ],
+  "G000552": [
+   {
+    "record": "PHYS-03-p0025-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 25,
+    "printed_page": "25",
+    "locator": "merged OCR lines PHYS-03-p0025 6,7"
+   }
+  ],
+  "G000555": [
+   {
+    "record": "PHYS-01-p0025-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 25,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-01-p0025 2,3"
+   }
+  ],
+  "G000560": [
+   {
+    "record": "PHYS-01-p0026-x011",
+    "source_id": "PHY-V01",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-01-p0026 38"
+   },
+   {
+    "record": "PHYS-01-p0027-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 27,
+    "printed_page": "27",
+    "locator": "merged OCR lines PHYS-01-p0027 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
+   },
+   {
+    "record": "PHYS-03-p0101-x009",
+    "source_id": "PHY-V03",
+    "pdf_page": 101,
+    "printed_page": "101",
+    "locator": "merged OCR lines PHYS-03-p0101 22"
+   }
+  ],
+  "G000564": [
+   {
+    "record": "PHYS-03-p0056-x015",
+    "source_id": "PHY-V03",
+    "pdf_page": 56,
+    "printed_page": "56",
+    "locator": "merged OCR lines PHYS-03-p0056 20"
+   },
+   {
+    "record": "PHYS-03-p0057-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 57,
+    "printed_page": "191",
+    "locator": "merged OCR lines PHYS-03-p0057 2,3"
+   }
+  ],
+  "G000566": [
+   {
+    "record": "PHYS-03-p0004-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 2,3,4"
+   },
+   {
+    "record": "PHYS-03-p0004-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 6,7,8"
+   },
+   {
+    "record": "PHYS-03-p0004-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 12,13,14"
+   },
+   {
+    "record": "PHYS-03-p0004-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 15,16"
+   },
+   {
+    "record": "PHYS-03-p0004-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 17,18"
+   },
+   {
+    "record": "PHYS-03-p0004-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 19,20"
+   },
+   {
+    "record": "PHYS-03-p0004-x007",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 21,22"
+   },
+   {
+    "record": "PHYS-03-p0004-x008",
+    "source_id": "PHY-V03",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-03-p0004 23,24"
+   },
+   {
+    "record": "PHYS-03-p0039-x015",
+    "source_id": "PHY-V03",
+    "pdf_page": 39,
+    "printed_page": "173",
+    "locator": "merged OCR lines PHYS-03-p0039 36"
+   },
+   {
+    "record": "PHYS-03-p0039-x016",
+    "source_id": "PHY-V03",
+    "pdf_page": 39,
+    "printed_page": "173",
+    "locator": "merged OCR lines PHYS-03-p0039 38"
+   },
+   {
+    "record": "PHYS-03-p0100-x012",
+    "source_id": "PHY-V03",
+    "pdf_page": 100,
+    "printed_page": "100",
+    "locator": "merged OCR lines PHYS-03-p0100 50,51,52,53"
+   }
+  ],
+  "G000574": [
+   {
+    "record": "PHYS-03-p0056-x008",
+    "source_id": "PHY-V03",
+    "pdf_page": 56,
+    "printed_page": "56",
+    "locator": "merged OCR lines PHYS-03-p0056 10,11"
+   }
+  ],
+  "G000576": [
+   {
+    "record": "TECH-02-p0023-x008",
+    "source_id": "TEC-V02",
+    "pdf_page": 23,
+    "printed_page": "23",
+    "locator": "merged OCR lines TECH-02-p0023 20"
+   }
+  ],
+  "G000580": [
+   {
+    "record": "PHYS-02-p0020-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 20,
+    "printed_page": "20",
+    "locator": "merged OCR lines PHYS-02-p0020 2,3"
+   }
+  ],
+  "G000582": [
+   {
+    "record": "HUM-04-p0029-x003",
+    "source_id": "HUM-V04",
+    "pdf_page": 29,
+    "printed_page": "29",
+    "locator": "merged OCR lines HUM-04-p0029 8"
+   }
+  ],
+  "G000586": [
+   {
+    "record": "PHYS-02-p0097-x009",
+    "source_id": "PHY-V02",
+    "pdf_page": 97,
+    "printed_page": "97",
+    "locator": "merged OCR lines PHYS-02-p0097 23,24"
+   },
+   {
+    "record": "PHYS-03-p0098-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines PHYS-03-p0098 2,3"
+   }
+  ],
+  "G000590": [
+   {
+    "record": "PHYS-02-p0090-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 90,
+    "printed_page": "90",
+    "locator": "merged OCR lines PHYS-02-p0090 16,17"
+   }
+  ],
+  "G000597": [
+   {
+    "record": "PHYS-02-p0060-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 60,
+    "printed_page": "60",
+    "locator": "merged OCR lines PHYS-02-p0060 1,2,3,4,5,6,7,8"
+   }
+  ],
+  "G000598": [
+   {
+    "record": "PHYS-02-p0007-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 7,
+    "printed_page": "43",
+    "locator": "merged OCR lines PHYS-02-p0007 9"
+   }
+  ],
+  "G000599": [
+   {
+    "record": "HUM-04-p0036-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 36,
+    "printed_page": "196",
+    "locator": "merged OCR lines HUM-04-p0036 2,3"
+   }
+  ],
+  "G000600": [
+   {
+    "record": "PHYS-02-p0055-x008",
+    "source_id": "PHY-V02",
+    "pdf_page": 55,
+    "printed_page": "91",
+    "locator": "merged OCR lines PHYS-02-p0055 25,26,27,28,29"
+   },
+   {
+    "record": "PHYS-02-p0056-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 56,
+    "printed_page": "56",
+    "locator": "merged OCR lines PHYS-02-p0056 41"
+   },
+   {
+    "record": "PHYS-03-p0074-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 74,
+    "printed_page": "208",
+    "locator": "merged OCR lines PHYS-03-p0074 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38"
+   },
+   {
+    "record": "PHYS-02-p0056-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 56,
+    "printed_page": "56",
+    "locator": "merged OCR lines PHYS-02-p0056 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38"
+   }
+  ],
+  "G000602": [
+   {
+    "record": "PHYS-03-p0063-x010",
+    "source_id": "PHY-V03",
+    "pdf_page": 63,
+    "printed_page": "197",
+    "locator": "merged OCR lines PHYS-03-p0063 21,22,23,24"
+   },
+   {
+    "record": "PHYS-03-p0064-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines PHYS-03-p0064 3,4"
+   },
+   {
+    "record": "PHYS-03-p0064-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines PHYS-03-p0064 12"
+   },
+   {
+    "record": "PHYS-03-p0064-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines PHYS-03-p0064 5,7"
+   },
+   {
+    "record": "PHYS-03-p0064-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines PHYS-03-p0064 8,10"
+   },
+   {
+    "record": "PHYS-03-p0064-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 64,
+    "printed_page": "64",
+    "locator": "merged OCR lines PHYS-03-p0064 14"
+   }
+  ],
+  "G000605": [
+   {
+    "record": "PHYS-02-p0007-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 7,
+    "printed_page": "43",
+    "locator": "merged OCR lines PHYS-02-p0007 19"
+   },
+   {
+    "record": "PHYS-02-p0007-x006",
+    "source_id": "PHY-V02",
+    "pdf_page": 7,
+    "printed_page": "43",
+    "locator": "merged OCR lines PHYS-02-p0007 21"
+   },
+   {
+    "record": "PHYS-02-p0009-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 9,
+    "printed_page": "45",
+    "locator": "merged OCR lines PHYS-02-p0009 2,3"
+   }
+  ],
+  "G000606": [
+   {
+    "record": "PHYS-02-p0090-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 90,
+    "printed_page": "90",
+    "locator": "merged OCR lines PHYS-02-p0090 3,5"
+   },
+   {
+    "record": "PHYS-02-p0088-x007",
+    "source_id": "PHY-V02",
+    "pdf_page": 88,
+    "printed_page": "88",
+    "locator": "merged OCR lines PHYS-02-p0088 20"
+   }
+  ],
+  "G000619": [
+   {
+    "record": "PHYS-02-p0012-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 12,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0012 2,3"
+   },
+   {
+    "record": "PHYS-02-p0012-x009",
+    "source_id": "PHY-V02",
+    "pdf_page": 12,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-02-p0012 19,20,21,22,23"
+   }
+  ],
+  "G000626": [
+   {
+    "record": "PHYS-02-p0003-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 3,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-02-p0003 10"
+   },
+   {
+    "record": "PHYS-02-p0004-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-02-p0004 6,7"
+   }
+  ],
+  "G000629": [
+   {
+    "record": "HUM-03-p0045-x002",
+    "source_id": "HUM-V03",
+    "pdf_page": 45,
+    "printed_page": "195",
+    "locator": "merged OCR lines HUM-03-p0045 19"
+   }
+  ],
+  "G000647": [
+   {
+    "record": "PHYS-01-p0026-x008",
+    "source_id": "PHY-V01",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-01-p0026 25,26,27,28"
+   },
+   {
+    "record": "PHYS-01-p0026-x009",
+    "source_id": "PHY-V01",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-01-p0026 30,31,32"
+   },
+   {
+    "record": "PHYS-01-p0026-x010",
+    "source_id": "PHY-V01",
+    "pdf_page": 26,
+    "printed_page": "26",
+    "locator": "merged OCR lines PHYS-01-p0026 35,36,37"
+   }
+  ],
+  "G000653": [
+   {
+    "record": "PHYS-02-p0002-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 2,
+    "printed_page": "2",
+    "locator": "merged OCR lines PHYS-02-p0002 4"
+   },
+   {
+    "record": "PHYS-02-p0002-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 2,
+    "printed_page": "2",
+    "locator": "merged OCR lines PHYS-02-p0002 4,5,6"
+   }
+  ],
+  "G000661": [
+   {
+    "record": "PHYS-03-p0015-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 15,
+    "printed_page": "39",
+    "locator": "merged OCR lines PHYS-03-p0015 7,8"
+   }
+  ],
+  "G000665": [
+   {
+    "record": "PHYS-02-p0084-x005",
+    "source_id": "PHY-V02",
+    "pdf_page": 84,
+    "printed_page": "120",
+    "locator": "merged OCR lines PHYS-02-p0084 16"
+   }
+  ],
+  "G000668": [
+   {
+    "record": "PHYS-03-p0001-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 1,
+    "printed_page": "135",
+    "locator": "merged OCR lines PHYS-03-p0001 1,19"
+   }
+  ],
+  "G000672": [
+   {
+    "record": "TECH-01-p0082-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 3,4,5,6"
+   },
+   {
+    "record": "TECH-01-p0082-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 7,8,9,10"
+   },
+   {
+    "record": "TECH-01-p0082-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 11,12,13,14"
+   },
+   {
+    "record": "TECH-01-p0082-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 15,16,17,18"
+   },
+   {
+    "record": "TECH-01-p0082-x005",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 19,20,21,22"
+   },
+   {
+    "record": "TECH-01-p0082-x006",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 23,24,25,26"
+   },
+   {
+    "record": "TECH-01-p0082-x007",
+    "source_id": "TEC-V01",
+    "pdf_page": 82,
+    "printed_page": "82",
+    "locator": "merged OCR lines TECH-01-p0082 27,28"
+   }
+  ],
+  "G000673": [
+   {
+    "record": "PHYS-03-p0052-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 52,
+    "printed_page": "52",
+    "locator": "merged OCR lines PHYS-03-p0052 20,21"
+   }
+  ],
+  "G000674": [
+   {
+    "record": "PHYS-01-p0052-x002",
+    "source_id": "PHY-V01",
+    "pdf_page": 52,
+    "printed_page": "52",
+    "locator": "merged OCR lines PHYS-01-p0052 9"
+   }
+  ],
+  "G000675": [
+   {
+    "record": "PHYS-02-p0018-x007",
+    "source_id": "PHY-V02",
+    "pdf_page": 18,
+    "printed_page": "18",
+    "locator": "merged OCR lines PHYS-02-p0018 15"
+   }
+  ],
+  "G000676": [
+   {
+    "record": "PHYS-02-p0096-x006",
+    "source_id": "PHY-V02",
+    "pdf_page": 96,
+    "printed_page": "290",
+    "locator": "merged OCR lines PHYS-02-p0096 13,14"
+   }
+  ],
+  "G000681": [
+   {
+    "record": "PHYS-01-p0031-x003",
+    "source_id": "PHY-V01",
+    "pdf_page": 31,
+    "printed_page": "31",
+    "locator": "merged OCR lines PHYS-01-p0031 6,7,8,9,10,11,12,13,14,15,16,17"
+   },
+   {
+    "record": "PHYS-01-p0031-x004",
+    "source_id": "PHY-V01",
+    "pdf_page": 31,
+    "printed_page": "31",
+    "locator": "merged OCR lines PHYS-01-p0031 19"
+   }
+  ],
+  "G000682": [
+   {
+    "record": "PHYS-02-p0005-x009",
+    "source_id": "PHY-V02",
+    "pdf_page": 5,
+    "printed_page": "5",
+    "locator": "merged OCR lines PHYS-02-p0005 21"
+   }
+  ],
+  "G000683": [
+   {
+    "record": "TECH-01-p0102-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 102,
+    "printed_page": "102",
+    "locator": "merged OCR lines TECH-01-p0102 2,3"
+   }
+  ],
+  "G000692": [
+   {
+    "record": "PHYS-03-p0020-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 20,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-03-p0020 2,3,4"
+   },
+   {
+    "record": "PHYS-03-p0020-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 20,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-03-p0020 6,7,8"
+   }
+  ],
+  "G000699": [
+   {
+    "record": "TECH-01-p0086-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 86,
+    "printed_page": "86",
+    "locator": "merged OCR lines TECH-01-p0086 2"
+   },
+   {
+    "record": "TECH-01-p0086-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 86,
+    "printed_page": "86",
+    "locator": "merged OCR lines TECH-01-p0086 6"
+   },
+   {
+    "record": "TECH-01-p0087-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 87,
+    "printed_page": "87",
+    "locator": "merged OCR lines TECH-01-p0087 2,3"
+   }
+  ],
+  "G000702": [
+   {
+    "record": "TECH-01-p0090-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 90,
+    "printed_page": "90",
+    "locator": "merged OCR lines TECH-01-p0090 8"
+   }
+  ],
+  "G000704": [
+   {
+    "record": "TECH-02-p0017-x002",
+    "source_id": "TEC-V02",
+    "pdf_page": 17,
+    "printed_page": "17",
+    "locator": "merged OCR lines TECH-02-p0017 4"
+   },
+   {
+    "record": "TECH-02-p0018-x003",
+    "source_id": "TEC-V02",
+    "pdf_page": 18,
+    "printed_page": "196",
+    "locator": "merged OCR lines TECH-02-p0018 8,9"
+   }
+  ],
+  "G000705": [
+   {
+    "record": "TECH-02-p0023-x002",
+    "source_id": "TEC-V02",
+    "pdf_page": 23,
+    "printed_page": "23",
+    "locator": "merged OCR lines TECH-02-p0023 6"
+   }
+  ],
+  "G000708": [
+   {
+    "record": "TECH-01-p0102-x004",
+    "source_id": "TEC-V01",
+    "pdf_page": 102,
+    "printed_page": "102",
+    "locator": "merged OCR lines TECH-01-p0102 13"
+   }
+  ],
+  "G000712": [
+   {
+    "record": "TECH-02-p0023-x006",
+    "source_id": "TEC-V02",
+    "pdf_page": 23,
+    "printed_page": "23",
+    "locator": "merged OCR lines TECH-02-p0023 15"
+   }
+  ],
+  "G000713": [
+   {
+    "record": "PHYS-03-p0032-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 32,
+    "printed_page": "32",
+    "locator": "merged OCR lines PHYS-03-p0032 5"
+   }
+  ],
+  "G000722": [
+   {
+    "record": "TECH-01-p0062-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 62,
+    "printed_page": "62",
+    "locator": "merged OCR lines TECH-01-p0062 4,5"
+   }
+  ],
+  "G000724": [
+   {
+    "record": "PHYS-03-p0010-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 10,
+    "printed_page": "144",
+    "locator": "merged OCR lines PHYS-03-p0010 6"
+   }
+  ],
+  "G000725": [
+   {
+    "record": "PHYS-01-p0040-x007",
+    "source_id": "PHY-V01",
+    "pdf_page": 40,
+    "printed_page": "40",
+    "locator": "merged OCR lines PHYS-01-p0040 11,12,13,14"
+   },
+   {
+    "record": "PHYS-01-p0040-x008",
+    "source_id": "PHY-V01",
+    "pdf_page": 40,
+    "printed_page": "40",
+    "locator": "merged OCR lines PHYS-01-p0040 15,16"
+   },
+   {
+    "record": "PHYS-01-p0041-x011",
+    "source_id": "PHY-V01",
+    "pdf_page": 41,
+    "printed_page": "41",
+    "locator": "merged OCR lines PHYS-01-p0041 31"
+   }
+  ],
+  "G000730": [
+   {
+    "record": "PHYS-02-p0063-x001",
+    "source_id": "PHY-V02",
+    "pdf_page": 63,
+    "printed_page": "63",
+    "locator": "merged OCR lines PHYS-02-p0063 2,3,4,5,6,7,8,9,10"
+   },
+   {
+    "record": "PHYS-02-p0063-x002",
+    "source_id": "PHY-V02",
+    "pdf_page": 63,
+    "printed_page": "63",
+    "locator": "merged OCR lines PHYS-02-p0063 11,12,13,14,15,16,17,18,19,20"
+   }
+  ],
+  "G000733": [
+   {
+    "record": "HUM-03-p0044-x007",
+    "source_id": "HUM-V03",
+    "pdf_page": 44,
+    "printed_page": "44",
+    "locator": "merged OCR lines HUM-03-p0044 23"
+   },
+   {
+    "record": "TECH-02-p0009-x004",
+    "source_id": "TEC-V02",
+    "pdf_page": 9,
+    "printed_page": "9",
+    "locator": "merged OCR lines TECH-02-p0009 9,10"
+   }
+  ],
+  "G000734": [
+   {
+    "record": "HUM-04-p0033-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 33,
+    "printed_page": "33",
+    "locator": "merged OCR lines HUM-04-p0033 3"
+   }
+  ],
+  "G000735": [
+   {
+    "record": "PHYS-03-p0046-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 46,
+    "printed_page": "46",
+    "locator": "merged OCR lines PHYS-03-p0046 7"
+   },
+   {
+    "record": "PHYS-03-p0046-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 46,
+    "printed_page": "46",
+    "locator": "merged OCR lines PHYS-03-p0046 10,11,12"
+   },
+   {
+    "record": "PHYS-03-p0046-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 46,
+    "printed_page": "46",
+    "locator": "merged OCR lines PHYS-03-p0046 13"
+   }
+  ],
+  "G000736": [
+   {
+    "record": "TECH-01-p0099-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 99,
+    "printed_page": "99",
+    "locator": "merged OCR lines TECH-01-p0099 1,2,3,4"
+   },
+   {
+    "record": "TECH-01-p0099-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 99,
+    "printed_page": "99",
+    "locator": "merged OCR lines TECH-01-p0099 5,6,7,8,9,10"
+   }
+  ],
+  "G000739": [
+   {
+    "record": "PHYS-03-p0039-x017",
+    "source_id": "PHY-V03",
+    "pdf_page": 39,
+    "printed_page": "173",
+    "locator": "merged OCR lines PHYS-03-p0039 40"
+   }
+  ],
+  "G000744": [
+   {
+    "record": "PHYS-02-p0097-x010",
+    "source_id": "PHY-V02",
+    "pdf_page": 97,
+    "printed_page": "97",
+    "locator": "merged OCR lines PHYS-02-p0097 26,27"
+   }
+  ],
+  "G000745": [
+   {
+    "record": "PHYS-03-p0044-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 44,
+    "printed_page": "196",
+    "locator": "merged OCR lines PHYS-03-p0044 2,3"
+   }
+  ],
+  "G000751": [
+   {
+    "record": "PHYS-02-p0086-x012",
+    "source_id": "PHY-V02",
+    "pdf_page": 86,
+    "printed_page": "86",
+    "locator": "merged OCR lines PHYS-02-p0086 24,25"
+   }
+  ],
+  "G000752": [
+   {
+    "record": "PHYS-03-p0029-x005",
+    "source_id": "PHY-V03",
+    "pdf_page": 29,
+    "printed_page": "195",
+    "locator": "merged OCR lines PHYS-03-p0029 7,8"
+   },
+   {
+    "record": "PHYS-03-p0029-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 29,
+    "printed_page": "195",
+    "locator": "merged OCR lines PHYS-03-p0029 9,10"
+   },
+   {
+    "record": "PHYS-03-p0031-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 31,
+    "printed_page": "165",
+    "locator": "merged OCR lines PHYS-03-p0031 4"
+   }
+  ],
+  "G000755": [
+   {
+    "record": "PHYS-03-p0045-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 45,
+    "printed_page": "179",
+    "locator": "merged OCR lines PHYS-03-p0045 2,3"
+   },
+   {
+    "record": "PHYS-03-p0045-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 45,
+    "printed_page": "179",
+    "locator": "merged OCR lines PHYS-03-p0045 8,9"
+   },
+   {
+    "record": "PHYS-03-p0050-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 50,
+    "printed_page": "50",
+    "locator": "merged OCR lines PHYS-03-p0050 8,9,10,11,12,13,14"
+   }
+  ],
+  "G000758": [
+   {
+    "record": "PHYS-03-p0048-x003",
+    "source_id": "PHY-V03",
+    "pdf_page": 48,
+    "printed_page": "48",
+    "locator": "merged OCR lines PHYS-03-p0048 8,9"
+   }
+  ],
+  "G000760": [
+   {
+    "record": "HUM-02-p0100-x002",
+    "source_id": "HUM-V02",
+    "pdf_page": 100,
+    "printed_page": "100",
+    "locator": "merged OCR lines HUM-02-p0100 2,3"
+   }
+  ],
+  "G000762": [
+   {
+    "record": "PHYS-03-p0007-x010",
+    "source_id": "PHY-V03",
+    "pdf_page": 7,
+    "printed_page": "141",
+    "locator": "merged OCR lines PHYS-03-p0007 30,31,32,33"
+   },
+   {
+    "record": "PHYS-03-p0008-x004",
+    "source_id": "PHY-V03",
+    "pdf_page": 8,
+    "printed_page": "8",
+    "locator": "merged OCR lines PHYS-03-p0008 5,6"
+   }
+  ],
+  "G000765": [
+   {
+    "record": "PHYS-03-p0052-x008",
+    "source_id": "PHY-V03",
+    "pdf_page": 52,
+    "printed_page": "52",
+    "locator": "merged OCR lines PHYS-03-p0052 50,51"
+   }
+  ],
+  "G000768": [
+   {
+    "record": "PHYS-01-p0039-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 39,
+    "printed_page": "39",
+    "locator": "merged OCR lines PHYS-01-p0039 2,3,4,5,6,7,8,9,10,11,12,13,14"
+   },
+   {
+    "record": "PHYS-03-p0104-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 104,
+    "printed_page": "104",
+    "locator": "merged OCR lines PHYS-03-p0104 1,2"
+   }
+  ],
+  "G000769": [
+   {
+    "record": "HUM-03-p0029-x001",
+    "source_id": "HUM-V03",
+    "pdf_page": 29,
+    "printed_page": "207",
+    "locator": "merged OCR lines HUM-03-p0029 3,4,5"
+   }
+  ],
+  "G000770": [
+   {
+    "record": "PHYS-01-p0037-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 37,
+    "printed_page": "37",
+    "locator": "merged OCR lines PHYS-01-p0037 3,4,5,6,7,8"
+   },
+   {
+    "record": "PHYS-01-p0037-x002",
+    "source_id": "PHY-V01",
+    "pdf_page": 37,
+    "printed_page": "37",
+    "locator": "merged OCR lines PHYS-01-p0037 9,10,11"
+   },
+   {
+    "record": "PHYS-01-p0038-x001",
+    "source_id": "PHY-V01",
+    "pdf_page": 38,
+    "printed_page": "38",
+    "locator": "merged OCR lines PHYS-01-p0038 2,3,4,5"
+   },
+   {
+    "record": "PHYS-03-p0103-x001",
+    "source_id": "PHY-V03",
+    "pdf_page": 103,
+    "printed_page": "237",
+    "locator": "merged OCR lines PHYS-03-p0103 3,4"
+   }
+  ],
+  "G000772": [
+   {
+    "record": "PHYS-03-p0032-x002",
+    "source_id": "PHY-V03",
+    "pdf_page": 32,
+    "printed_page": "32",
+    "locator": "merged OCR lines PHYS-03-p0032 4"
+   }
+  ]
+ },
+ "evidence_additions_pending_candidate": {
+  "ENR-a29ca457a4": [
+   {
+    "record": "HUM-01-p0089-x003",
+    "source_id": "HUM-V01",
+    "pdf_page": 89,
+    "printed_page": "89",
+    "locator": "merged OCR lines HUM-01-p0089 44,45"
+   }
+  ],
+  "ENR-a75273f68a": [
+   {
+    "record": "HUM-02-p0014-x001",
+    "source_id": "HUM-V02",
+    "pdf_page": 14,
+    "printed_page": "196",
+    "locator": "merged OCR lines HUM-02-p0014 2,3"
+   }
+  ],
+  "TGN-4693552b1d": [
+   {
+    "record": "PHYS-03-p0028-x006",
+    "source_id": "PHY-V03",
+    "pdf_page": 28,
+    "printed_page": "28",
+    "locator": "merged OCR lines PHYS-03-p0028 13,14"
+   }
+  ],
+  "TGN-4f31b4124a": [
+   {
+    "record": "HUM-04-p0055-x008",
+    "source_id": "HUM-V04",
+    "pdf_page": 55,
+    "printed_page": "55",
+    "locator": "merged OCR lines HUM-04-p0055 22"
+   }
+  ],
+  "TGN-874b1b2598": [
+   {
+    "record": "HUM-02-p0098-x005",
+    "source_id": "HUM-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines HUM-02-p0098 7,10"
+   },
+   {
+    "record": "HUM-02-p0098-x006",
+    "source_id": "HUM-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines HUM-02-p0098 13,16"
+   },
+   {
+    "record": "HUM-02-p0098-x007",
+    "source_id": "HUM-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines HUM-02-p0098 17,18"
+   },
+   {
+    "record": "HUM-02-p0098-x008",
+    "source_id": "HUM-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines HUM-02-p0098 20,22"
+   },
+   {
+    "record": "HUM-02-p0098-x009",
+    "source_id": "HUM-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines HUM-02-p0098 25,27"
+   },
+   {
+    "record": "HUM-02-p0098-x010",
+    "source_id": "HUM-V02",
+    "pdf_page": 98,
+    "printed_page": "98",
+    "locator": "merged OCR lines HUM-02-p0098 33,42"
+   }
+  ],
+  "TGN-89c036f422": [
+   {
+    "record": "HUM-02-p0071-x007",
+    "source_id": "HUM-V02",
+    "pdf_page": 71,
+    "printed_page": "71",
+    "locator": "merged OCR lines HUM-02-p0071 20,21"
+   },
+   {
+    "record": "HUM-02-p0072-x001",
+    "source_id": "HUM-V02",
+    "pdf_page": 72,
+    "printed_page": "72",
+    "locator": "merged OCR lines HUM-02-p0072 1,2"
+   },
+   {
+    "record": "HUM-02-p0073-x009",
+    "source_id": "HUM-V02",
+    "pdf_page": 73,
+    "printed_page": "145",
+    "locator": "merged OCR lines HUM-02-p0073 30,31"
+   },
+   {
+    "record": "HUM-02-p0073-x010",
+    "source_id": "HUM-V02",
+    "pdf_page": 73,
+    "printed_page": "145",
+    "locator": "merged OCR lines HUM-02-p0073 31,32"
+   },
+   {
+    "record": "HUM-02-p0073-x011",
+    "source_id": "HUM-V02",
+    "pdf_page": 73,
+    "printed_page": "145",
+    "locator": "merged OCR lines HUM-02-p0073 32,33"
+   },
+   {
+    "record": "HUM-02-p0073-x012",
+    "source_id": "HUM-V02",
+    "pdf_page": 73,
+    "printed_page": "145",
+    "locator": "merged OCR lines HUM-02-p0073 33,34"
+   },
+   {
+    "record": "HUM-02-p0073-x015",
+    "source_id": "HUM-V02",
+    "pdf_page": 73,
+    "printed_page": "145",
+    "locator": "merged OCR lines HUM-02-p0073 39"
+   },
+   {
+    "record": "HUM-02-p0075-x001",
+    "source_id": "HUM-V02",
+    "pdf_page": 75,
+    "printed_page": "75",
+    "locator": "merged OCR lines HUM-02-p0075 2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23"
+   },
+   {
+    "record": "HUM-02-p0075-x002",
+    "source_id": "HUM-V02",
+    "pdf_page": 75,
+    "printed_page": "75",
+    "locator": "merged OCR lines HUM-02-p0075 24,25"
+   },
+   {
+    "record": "HUM-02-p0075-x003",
+    "source_id": "HUM-V02",
+    "pdf_page": 75,
+    "printed_page": "75",
+    "locator": "merged OCR lines HUM-02-p0075 29,30"
+   },
+   {
+    "record": "HUM-04-p0059-x004",
+    "source_id": "HUM-V04",
+    "pdf_page": 59,
+    "printed_page": "59",
+    "locator": "merged OCR lines HUM-04-p0059 10,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30"
+   },
+   {
+    "record": "HUM-04-p0059-x006",
+    "source_id": "HUM-V04",
+    "pdf_page": 59,
+    "printed_page": "59",
+    "locator": "merged OCR lines HUM-04-p0059 32,33"
+   },
+   {
+    "record": "HUM-04-p0060-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 60,
+    "printed_page": "318",
+    "locator": "merged OCR lines HUM-04-p0060 4"
+   },
+   {
+    "record": "HUM-04-p0060-x002",
+    "source_id": "HUM-V04",
+    "pdf_page": 60,
+    "printed_page": "318",
+    "locator": "merged OCR lines HUM-04-p0060 6"
+   },
+   {
+    "record": "HUM-04-p0061-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 61,
+    "printed_page": "319",
+    "locator": "merged OCR lines HUM-04-p0061 3"
+   },
+   {
+    "record": "HUM-04-p0062-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 62,
+    "printed_page": "62",
+    "locator": "merged OCR lines HUM-04-p0062 5"
+   }
+  ],
+  "TGN-a8af3df70a": [
+   {
+    "record": "PHYS-02-p0004-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 4,
+    "printed_page": "4",
+    "locator": "merged OCR lines PHYS-02-p0004 10,11"
+   }
+  ],
+  "TGN-ed3263aeb1": [
+   {
+    "record": "HUM-03-p0047-x002",
+    "source_id": "HUM-V03",
+    "pdf_page": 47,
+    "printed_page": "225",
+    "locator": "merged OCR lines HUM-03-p0047 7,8"
+   }
+  ],
+  "TGP-0c5c339dd8": [
+   {
+    "record": "HUM-03-p0069-x006",
+    "source_id": "HUM-V03",
+    "pdf_page": 69,
+    "printed_page": "247",
+    "locator": "merged OCR lines HUM-03-p0069 13,14"
+   }
+  ],
+  "TGP-28a4574a50": [
+   {
+    "record": "HUM-04-p0034-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 34,
+    "printed_page": "34",
+    "locator": "merged OCR lines HUM-04-p0034 2"
+   }
+  ],
+  "TGP-2cf5ba9e0f": [
+   {
+    "record": "HUM-02-p0095-x005",
+    "source_id": "HUM-V02",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines HUM-02-p0095 24"
+   }
+  ],
+  "TGP-2e35f5dd1a": [
+   {
+    "record": "HUM-02-p0096-x003",
+    "source_id": "HUM-V02",
+    "pdf_page": 96,
+    "printed_page": "96",
+    "locator": "merged OCR lines HUM-02-p0096 7,8"
+   },
+   {
+    "record": "HUM-02-p0100-x003",
+    "source_id": "HUM-V02",
+    "pdf_page": 100,
+    "printed_page": "100",
+    "locator": "merged OCR lines HUM-02-p0100 8"
+   },
+   {
+    "record": "HUM-02-p0101-x005",
+    "source_id": "HUM-V02",
+    "pdf_page": 101,
+    "printed_page": "101",
+    "locator": "merged OCR lines HUM-02-p0101 7,9,11,12,13,14,15,16,17,18,19,20,21"
+   },
+   {
+    "record": "HUM-02-p0101-x006",
+    "source_id": "HUM-V02",
+    "pdf_page": 101,
+    "printed_page": "101",
+    "locator": "merged OCR lines HUM-02-p0101 22"
+   },
+   {
+    "record": "HUM-02-p0101-x008",
+    "source_id": "HUM-V02",
+    "pdf_page": 101,
+    "printed_page": "101",
+    "locator": "merged OCR lines HUM-02-p0101 26,27,28,29,30"
+   }
+  ],
+  "TGP-3ba69a6676": [
+   {
+    "record": "TECH-01-p0074-x001",
+    "source_id": "TEC-V01",
+    "pdf_page": 74,
+    "printed_page": "74",
+    "locator": "merged OCR lines TECH-01-p0074 2"
+   },
+   {
+    "record": "TECH-01-p0074-x002",
+    "source_id": "TEC-V01",
+    "pdf_page": 74,
+    "printed_page": "74",
+    "locator": "merged OCR lines TECH-01-p0074 4,5"
+   }
+  ],
+  "TGP-4841ecf54f": [
+   {
+    "record": "HUM-03-p0070-x008",
+    "source_id": "HUM-V03",
+    "pdf_page": 70,
+    "printed_page": "70",
+    "locator": "merged OCR lines HUM-03-p0070 15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76"
+   }
+  ],
+  "TGP-510980427e": [
+   {
+    "record": "HUM-03-p0069-x001",
+    "source_id": "HUM-V03",
+    "pdf_page": 69,
+    "printed_page": "247",
+    "locator": "merged OCR lines HUM-03-p0069 3,4"
+   },
+   {
+    "record": "HUM-03-p0071-x001",
+    "source_id": "HUM-V03",
+    "pdf_page": 71,
+    "printed_page": "71",
+    "locator": "merged OCR lines HUM-03-p0071 1,8,10,11,12,13,14,15,16,17,18,19,20,21,22"
+   }
+  ],
+  "TGP-591e092525": [
+   {
+    "record": "HUM-01-p0090-x007",
+    "source_id": "HUM-V01",
+    "pdf_page": 90,
+    "printed_page": "90",
+    "locator": "merged OCR lines HUM-01-p0090 18"
+   }
+  ],
+  "TGP-89b53916c4": [
+   {
+    "record": "HUM-04-p0030-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 30,
+    "printed_page": "30",
+    "locator": "merged OCR lines HUM-04-p0030 2,3"
+   },
+   {
+    "record": "HUM-04-p0030-x006",
+    "source_id": "HUM-V04",
+    "pdf_page": 30,
+    "printed_page": "30",
+    "locator": "merged OCR lines HUM-04-p0030 16,17"
+   }
+  ],
+  "TGP-9694924b8e": [
+   {
+    "record": "TECH-01-p0073-x003",
+    "source_id": "TEC-V01",
+    "pdf_page": 73,
+    "printed_page": "73",
+    "locator": "merged OCR lines TECH-01-p0073 7,8"
+   }
+  ],
+  "TGP-980d9b7ce1": [
+   {
+    "record": "HUM-02-p0095-x002",
+    "source_id": "HUM-V02",
+    "pdf_page": 95,
+    "printed_page": "95",
+    "locator": "merged OCR lines HUM-02-p0095 6,7,8,9,10,11,12,13,14,15,16,17,18,19"
+   }
+  ],
+  "TGP-a23bf057a4": [
+   {
+    "record": "PHYS-02-p0063-x003",
+    "source_id": "PHY-V02",
+    "pdf_page": 63,
+    "printed_page": "63",
+    "locator": "merged OCR lines PHYS-02-p0063 24,26,27,28,29,30,31,32,33,34"
+   },
+   {
+    "record": "PHYS-02-p0063-x004",
+    "source_id": "PHY-V02",
+    "pdf_page": 63,
+    "printed_page": "63",
+    "locator": "merged OCR lines PHYS-02-p0063 46,47"
+   }
+  ],
+  "TGP-a444049485": [
+   {
+    "record": "HUM-02-p0059-x007",
+    "source_id": "HUM-V02",
+    "pdf_page": 59,
+    "printed_page": "131",
+    "locator": "merged OCR lines HUM-02-p0059 14"
+   },
+   {
+    "record": "HUM-02-p0060-x008",
+    "source_id": "HUM-V02",
+    "pdf_page": 60,
+    "printed_page": "60",
+    "locator": "merged OCR lines HUM-02-p0060 22,23"
+   },
+   {
+    "record": "HUM-02-p0070-x010",
+    "source_id": "HUM-V02",
+    "pdf_page": 70,
+    "printed_page": "70",
+    "locator": "merged OCR lines HUM-02-p0070 29,30"
+   }
+  ],
+  "TGP-aefd17539f": [
+   {
+    "record": "HUM-01-p0059-x001",
+    "source_id": "HUM-V01",
+    "pdf_page": 59,
+    "printed_page": "59",
+    "locator": "merged OCR lines HUM-01-p0059 3"
+   },
+   {
+    "record": "HUM-01-p0059-x002",
+    "source_id": "HUM-V01",
+    "pdf_page": 59,
+    "printed_page": "59",
+    "locator": "merged OCR lines HUM-01-p0059 5"
+   }
+  ],
+  "TGP-bbe4266f6b": [
+   {
+    "record": "HUM-04-p0027-x006",
+    "source_id": "HUM-V04",
+    "pdf_page": 27,
+    "printed_page": "195",
+    "locator": "merged OCR lines HUM-04-p0027 20"
+   },
+   {
+    "record": "HUM-04-p0028-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 28,
+    "printed_page": "286",
+    "locator": "merged OCR lines HUM-04-p0028 2,3"
+   }
+  ],
+  "TGP-bdff6599e5": [
+   {
+    "record": "HUM-03-p0023-x009",
+    "source_id": "HUM-V03",
+    "pdf_page": 23,
+    "printed_page": "195",
+    "locator": "merged OCR lines HUM-03-p0023 19"
+   }
+  ],
+  "TGP-c15fe3fbda": [
+   {
+    "record": "HUM-04-p0042-x001",
+    "source_id": "HUM-V04",
+    "pdf_page": 42,
+    "printed_page": "42",
+    "locator": "merged OCR lines HUM-04-p0042 9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45"
+   },
+   {
+    "record": "HUM-04-p0042-x002",
+    "source_id": "HUM-V04",
+    "pdf_page": 42,
+    "printed_page": "42",
+    "locator": "merged OCR lines HUM-04-p0042 1,2,3"
+   }
+  ],
+  "TGP-f2b3667897": [
+   {
+    "record": "HUM-02-p0029-x001",
+    "source_id": "HUM-V02",
+    "pdf_page": 29,
+    "printed_page": "30",
+    "locator": "merged OCR lines HUM-02-p0029 2,3"
+   }
+  ]
+ }
+}

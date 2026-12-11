@@ -1,0 +1,630 @@
+{
+ "decisions": {
+  "HUM-01-p0011-x003": {
+   "action": "attach",
+   "ref": "G000040",
+   "via_family": "NAV-cul-change"
+  },
+  "HUM-01-p0059-x001": {
+   "action": "attach",
+   "ref": "TGP-aefd17539f"
+  },
+  "HUM-01-p0059-x002": {
+   "action": "attach",
+   "ref": "TGP-aefd17539f"
+  },
+  "HUM-01-p0059-x003": {
+   "action": "new",
+   "ref": "TGN-589c910b7f",
+   "parent": "G000039",
+   "type": "concept",
+   "en": "Migrant",
+   "th": ""
+  },
+  "HUM-01-p0059-x004": {
+   "action": "new",
+   "ref": "TGN-c393e04de4",
+   "parent": "G000039",
+   "type": "concept",
+   "en": "Emigrant",
+   "th": ""
+  },
+  "HUM-01-p0059-x005": {
+   "action": "new",
+   "ref": "TGN-54486e7120",
+   "parent": "G000039",
+   "type": "concept",
+   "en": "Immigrant",
+   "th": ""
+  },
+  "HUM-01-p0059-x007": {
+   "action": "new",
+   "ref": "TGN-e7819f4c13",
+   "parent": "G000047",
+   "type": "process",
+   "en": "Emigration",
+   "th": "การย้ายถิ่นออก"
+  },
+  "HUM-01-p0059-x008": {
+   "action": "new",
+   "ref": "TGN-2f4776837a",
+   "parent": "G000047",
+   "type": "process",
+   "en": "Immigration",
+   "th": "การย้ายถิ่นเข้า"
+  },
+  "HUM-01-p0061-x001": {
+   "action": "attach",
+   "ref": "TGP-504b1c7184"
+  },
+  "HUM-01-p0061-x002": {
+   "action": "attach",
+   "ref": "TGP-a480481da4"
+  },
+  "HUM-01-p0061-x003": {
+   "action": "source_only"
+  },
+  "HUM-01-p0061-x004": {
+   "action": "new",
+   "ref": "TGN-67ea58c106",
+   "parent": "TGP-a480481da4",
+   "type": "concept",
+   "en": "Aged society",
+   "th": ""
+  },
+  "HUM-01-p0061-x005": {
+   "action": "attach",
+   "ref": "TGP-a480481da4"
+  },
+  "HUM-01-p0061-x006": {
+   "action": "attach",
+   "ref": "TGN-67ea58c106"
+  },
+  "HUM-01-p0061-x007": {
+   "action": "attach",
+   "ref": "TGN-67ea58c106"
+  },
+  "HUM-01-p0061-x008": {
+   "action": "attach",
+   "ref": "TGP-a480481da4"
+  },
+  "HUM-01-p0061-x009": {
+   "action": "attach",
+   "ref": "TGP-a480481da4"
+  },
+  "HUM-01-p0077-x007": {
+   "action": "attach",
+   "ref": "TGP-80caa3b63f"
+  },
+  "HUM-01-p0078-x002": {
+   "action": "attach",
+   "ref": "TGP-80caa3b63f"
+  },
+  "HUM-01-p0079-x009": {
+   "action": "attach",
+   "ref": "TGP-80caa3b63f"
+  },
+  "HUM-01-p0080-x011": {
+   "action": "attach",
+   "ref": "TGP-80caa3b63f"
+  },
+  "HUM-01-p0081-x001": {
+   "action": "attach",
+   "ref": "G000040",
+   "via_family": "NAV-cul-religion"
+  },
+  "HUM-01-p0081-x003": {
+   "action": "attach",
+   "ref": "G000040",
+   "via_family": "NAV-cul-religion"
+  },
+  "HUM-01-p0088-x012": {
+   "action": "attach",
+   "ref": "G000040",
+   "via_family": "NAV-cul-religion"
+  },
+  "HUM-01-p0089-x003": {
+   "action": "attach",
+   "ref": "ENR-a29ca457a4"
+  },
+  "HUM-01-p0090-x007": {
+   "action": "attach",
+   "ref": "TGP-591e092525"
+  },
+  "HUM-02-p0014-x001": {
+   "action": "attach",
+   "ref": "ENR-a75273f68a"
+  },
+  "HUM-02-p0015-x001": {
+   "action": "attach",
+   "ref": "G000539"
+  },
+  "HUM-02-p0016-x009": {
+   "action": "attach",
+   "ref": "G000393"
+  },
+  "HUM-02-p0016-x010": {
+   "action": "attach",
+   "ref": "G000393"
+  },
+  "HUM-02-p0029-x001": {
+   "action": "attach",
+   "ref": "TGP-f2b3667897"
+  },
+  "HUM-02-p0038-x003": {
+   "action": "attach",
+   "ref": "G000045"
+  },
+  "HUM-02-p0038-x005": {
+   "action": "attach",
+   "ref": "G000045"
+  },
+  "HUM-02-p0059-x007": {
+   "action": "attach",
+   "ref": "TGP-a444049485"
+  },
+  "HUM-02-p0060-x008": {
+   "action": "attach",
+   "ref": "TGP-a444049485"
+  },
+  "HUM-02-p0069-x007": {
+   "action": "attach",
+   "ref": "G000047"
+  },
+  "HUM-02-p0070-x010": {
+   "action": "attach",
+   "ref": "TGP-a444049485"
+  },
+  "HUM-02-p0071-x007": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0072-x001": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0072-x008": {
+   "action": "attach",
+   "ref": "G000513"
+  },
+  "HUM-02-p0073-x009": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0073-x010": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0073-x011": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0073-x012": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0073-x015": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0075-x001": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0075-x002": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0075-x003": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-02-p0095-x002": {
+   "action": "attach",
+   "ref": "TGP-980d9b7ce1"
+  },
+  "HUM-02-p0095-x005": {
+   "action": "attach",
+   "ref": "TGP-2cf5ba9e0f"
+  },
+  "HUM-02-p0096-x003": {
+   "action": "attach",
+   "ref": "TGP-2e35f5dd1a"
+  },
+  "HUM-02-p0097-x010": {
+   "action": "attach",
+   "ref": "G000316"
+  },
+  "HUM-02-p0098-x005": {
+   "action": "attach",
+   "ref": "TGN-874b1b2598"
+  },
+  "HUM-02-p0098-x006": {
+   "action": "attach",
+   "ref": "TGN-874b1b2598"
+  },
+  "HUM-02-p0098-x007": {
+   "action": "attach",
+   "ref": "TGN-874b1b2598"
+  },
+  "HUM-02-p0098-x008": {
+   "action": "attach",
+   "ref": "TGN-874b1b2598"
+  },
+  "HUM-02-p0098-x009": {
+   "action": "attach",
+   "ref": "TGN-874b1b2598"
+  },
+  "HUM-02-p0098-x010": {
+   "action": "attach",
+   "ref": "TGN-874b1b2598"
+  },
+  "HUM-02-p0100-x002": {
+   "action": "attach",
+   "ref": "G000760"
+  },
+  "HUM-02-p0100-x003": {
+   "action": "attach",
+   "ref": "TGP-2e35f5dd1a"
+  },
+  "HUM-02-p0101-x005": {
+   "action": "attach",
+   "ref": "TGP-2e35f5dd1a"
+  },
+  "HUM-02-p0101-x006": {
+   "action": "attach",
+   "ref": "TGP-2e35f5dd1a"
+  },
+  "HUM-02-p0101-x008": {
+   "action": "attach",
+   "ref": "TGP-2e35f5dd1a"
+  },
+  "HUM-02-p0102-x007": {
+   "action": "attach",
+   "ref": "G000352"
+  },
+  "HUM-02-p0105-x001": {
+   "action": "attach",
+   "ref": "G000357"
+  },
+  "HUM-03-p0023-x009": {
+   "action": "attach",
+   "ref": "TGP-bdff6599e5"
+  },
+  "HUM-03-p0029-x001": {
+   "action": "attach",
+   "ref": "G000769"
+  },
+  "HUM-03-p0030-x007": {
+   "action": "attach",
+   "ref": "G000042"
+  },
+  "HUM-03-p0044-x007": {
+   "action": "attach",
+   "ref": "G000733"
+  },
+  "HUM-03-p0045-x002": {
+   "action": "attach",
+   "ref": "G000629"
+  },
+  "HUM-03-p0047-x001": {
+   "action": "attach",
+   "ref": "G000456"
+  },
+  "HUM-03-p0047-x002": {
+   "action": "attach",
+   "ref": "TGN-ed3263aeb1"
+  },
+  "HUM-03-p0069-x001": {
+   "action": "attach",
+   "ref": "TGP-510980427e"
+  },
+  "HUM-03-p0069-x006": {
+   "action": "attach",
+   "ref": "TGP-0c5c339dd8"
+  },
+  "HUM-03-p0070-x008": {
+   "action": "attach",
+   "ref": "TGP-4841ecf54f"
+  },
+  "HUM-03-p0071-x001": {
+   "action": "attach",
+   "ref": "TGP-510980427e"
+  },
+  "HUM-04-p0008-x002": {
+   "action": "attach",
+   "ref": "TGP-182e724063"
+  },
+  "HUM-04-p0020-x001": {
+   "action": "attach",
+   "ref": "G000045"
+  },
+  "HUM-04-p0027-x006": {
+   "action": "attach",
+   "ref": "TGP-bbe4266f6b"
+  },
+  "HUM-04-p0028-x001": {
+   "action": "attach",
+   "ref": "TGP-bbe4266f6b"
+  },
+  "HUM-04-p0029-x003": {
+   "action": "attach",
+   "ref": "G000582"
+  },
+  "HUM-04-p0030-x001": {
+   "action": "attach",
+   "ref": "TGP-89b53916c4"
+  },
+  "HUM-04-p0030-x006": {
+   "action": "attach",
+   "ref": "TGP-89b53916c4"
+  },
+  "HUM-04-p0031-x009": {
+   "action": "attach",
+   "ref": "G000368"
+  },
+  "HUM-04-p0032-x001": {
+   "action": "attach",
+   "ref": "G000363"
+  },
+  "HUM-04-p0033-x001": {
+   "action": "attach",
+   "ref": "G000734"
+  },
+  "HUM-04-p0034-x001": {
+   "action": "attach",
+   "ref": "TGP-28a4574a50"
+  },
+  "HUM-04-p0034-x006": {
+   "action": "attach",
+   "ref": "G000375"
+  },
+  "HUM-04-p0035-x001": {
+   "action": "attach",
+   "ref": "G000375"
+  },
+  "HUM-04-p0036-x001": {
+   "action": "attach",
+   "ref": "G000599"
+  },
+  "HUM-04-p0036-x005": {
+   "action": "attach",
+   "ref": "G000372"
+  },
+  "HUM-04-p0037-x001": {
+   "action": "attach",
+   "ref": "G000372"
+  },
+  "HUM-04-p0042-x001": {
+   "action": "attach",
+   "ref": "TGP-c15fe3fbda"
+  },
+  "HUM-04-p0042-x002": {
+   "action": "attach",
+   "ref": "TGP-c15fe3fbda"
+  },
+  "HUM-04-p0043-x001": {
+   "action": "attach",
+   "ref": "G000509"
+  },
+  "HUM-04-p0044-x005": {
+   "action": "attach",
+   "ref": "G000509"
+  },
+  "HUM-04-p0045-x012": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "HUM-04-p0046-x002": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "HUM-04-p0047-x003": {
+   "action": "attach",
+   "ref": "G000346"
+  },
+  "HUM-04-p0047-x004": {
+   "action": "attach",
+   "ref": "G000346"
+  },
+  "HUM-04-p0047-x005": {
+   "action": "attach",
+   "ref": "G000346"
+  },
+  "HUM-04-p0048-x001": {
+   "action": "attach",
+   "ref": "G000509"
+  },
+  "HUM-04-p0048-x003": {
+   "action": "attach",
+   "ref": "G000509"
+  },
+  "HUM-04-p0049-x004": {
+   "action": "attach",
+   "ref": "TGP-caca34eb66"
+  },
+  "HUM-04-p0053-x004": {
+   "action": "attach",
+   "ref": "G000509"
+  },
+  "HUM-04-p0054-x003": {
+   "action": "attach",
+   "ref": "G000045"
+  },
+  "HUM-04-p0054-x004": {
+   "action": "attach",
+   "ref": "G000045"
+  },
+  "HUM-04-p0055-x008": {
+   "action": "attach",
+   "ref": "TGN-4f31b4124a"
+  },
+  "HUM-04-p0058-x002": {
+   "action": "attach",
+   "ref": "G000495"
+  },
+  "HUM-04-p0058-x003": {
+   "action": "attach",
+   "ref": "G000495"
+  },
+  "HUM-04-p0058-x004": {
+   "action": "attach",
+   "ref": "G000495"
+  },
+  "HUM-04-p0058-x005": {
+   "action": "attach",
+   "ref": "G000495"
+  },
+  "HUM-04-p0059-x004": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-04-p0059-x006": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-04-p0060-x001": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-04-p0060-x002": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-04-p0061-x001": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-04-p0062-x001": {
+   "action": "attach",
+   "ref": "TGN-89c036f422"
+  },
+  "HUM-04-p0062-x004": {
+   "action": "attach",
+   "ref": "G000502"
+  },
+  "HUM-04-p0063-x005": {
+   "action": "attach",
+   "ref": "G000502"
+  },
+  "HUM-04-p0064-x001": {
+   "action": "attach",
+   "ref": "G000502"
+  },
+  "HUM-04-p0066-x001": {
+   "action": "attach",
+   "ref": "G000352"
+  },
+  "PHYS-01-p0007-x007": {
+   "action": "source_only"
+  },
+  "PHYS-01-p0007-x008": {
+   "action": "source_only"
+  },
+  "PHYS-01-p0017-x009": {
+   "action": "attach",
+   "ref": "TGP-ba3c034561"
+  },
+  "PHYS-01-p0018-x009": {
+   "action": "attach",
+   "ref": "G000491"
+  },
+  "PHYS-01-p0019-x001": {
+   "action": "attach",
+   "ref": "G000491"
+  },
+  "PHYS-01-p0020-x001": {
+   "action": "attach",
+   "ref": "G000034"
+  },
+  "PHYS-01-p0020-x005": {
+   "action": "attach",
+   "ref": "G000034"
+  },
+  "PHYS-01-p0021-x001": {
+   "action": "attach",
+   "ref": "G000407"
+  },
+  "PHYS-01-p0021-x004": {
+   "action": "attach",
+   "ref": "TGP-8a4d7ae169"
+  },
+  "PHYS-01-p0022-x006": {
+   "action": "attach",
+   "ref": "G000364"
+  },
+  "PHYS-01-p0022-x007": {
+   "action": "attach",
+   "ref": "G000364"
+  },
+  "PHYS-01-p0025-x001": {
+   "action": "attach",
+   "ref": "G000555"
+  },
+  "PHYS-01-p0026-x008": {
+   "action": "attach",
+   "ref": "G000647"
+  },
+  "PHYS-01-p0026-x009": {
+   "action": "attach",
+   "ref": "G000647"
+  },
+  "PHYS-01-p0026-x010": {
+   "action": "attach",
+   "ref": "G000647"
+  },
+  "PHYS-01-p0026-x011": {
+   "action": "attach",
+   "ref": "G000560"
+  },
+  "PHYS-01-p0027-x001": {
+   "action": "attach",
+   "ref": "G000560"
+  },
+  "PHYS-01-p0028-x007": {
+   "action": "attach",
+   "ref": "G000480"
+  },
+  "PHYS-01-p0031-x003": {
+   "action": "attach",
+   "ref": "G000681"
+  },
+  "PHYS-01-p0031-x004": {
+   "action": "attach",
+   "ref": "G000681"
+  },
+  "PHYS-01-p0035-x001": {
+   "action": "attach",
+   "ref": "G000321"
+  },
+  "PHYS-01-p0035-x002": {
+   "action": "attach",
+   "ref": "G000001"
+  },
+  "PHYS-01-p0037-x001": {
+   "action": "attach",
+   "ref": "G000770"
+  },
+  "PHYS-01-p0037-x002": {
+   "action": "attach",
+   "ref": "G000770"
+  },
+  "PHYS-01-p0037-x003": {
+   "action": "attach",
+   "ref": "G000324"
+  },
+  "PHYS-01-p0037-x004": {
+   "action": "attach",
+   "ref": "G000324"
+  },
+  "PHYS-01-p0038-x001": {
+   "action": "attach",
+   "ref": "G000770"
+  },
+  "PHYS-01-p0039-x001": {
+   "action": "attach",
+   "ref": "G000768"
+  }
+ },
+ "problems": []
+}
