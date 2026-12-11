@@ -27,7 +27,7 @@ was never kept, so rebuild it with this flag from the committed pilot outputs, n
 | `atlas-app.js`, `atlas-shell.html`, `atlas.css` | Browse, search, inspector, bottom sheet, settings. |
 
 Changes from the recovered code: the relationship spring is the PR 34 strength rubric (rest 20 + 130 (1 - w), stiffness
-0.001 + 0.06 w^2, `opts.relation`), more pull rounds (200; each link's pull capped at 50 and each concept's summed pull at 14 per round, so heavily linked concepts cannot crowd out separation) so strength can show through the separation rules, catalogued
+0.001 + 0.06 w^2, `opts.relation`), more pull rounds (200; each link's pull capped at 50 and each concept's summed pull at 28 w^2 per round, w its strongest assessed relationship, so heavily linked concepts cannot crowd out separation) so strength can show through the separation rules, catalogued
 nodes are held by a spring in growth mode, and the brand line is generic.
 
 ## Optional record fields
@@ -40,6 +40,8 @@ nodes are held by a spring in growth mode, and the brand line is generic.
 branch coherence 0.92 to 0.998, 0 orphans, deterministic, Core positions move a median 1.8 units (max 21.9) when the staged layer is added,
 and every link at 0.8 sits 0.71 times as far apart as at 0.35 (PR 34 gate: at most 0.8).
 Update 2026-12-11 (444-node Core): the ratio rose to 0.83 with the cap of 12 per link; with the per-concept pull budget it is 0.78, nearest pair at 5,000 is 17.4 (was 16.4), layout time unchanged, browser ready at 5,000 about 9 s before and after. Layout time 49 ms (72) to about 3.3 s (5,000, in a Worker in the browser).
+
+Update 2026-12-11 (growth): with a flat budget of 14 the ratio drifted with size (0.78 at 434 concepts, 0.81 at 1,000, 0.86 at 2,000, 0.91 at 5,000, 0.94 at 10,000) because every long link saturated at the same pull. The budget now scales with the strongest relationship's w^2 (28 w^2): 0.75, 0.72, 0.75, 0.78, and 0.82 at 10,000, with 5,000-node spacing unchanged (nearest 17.9; budget 32+ drops it below 14). `layout-check.cjs` grows the Core + staged graph with the real Core's link pattern (57% same subject, 21% same branch, 22% across, 1.6 links per concept) and gates the ratio at 1,000, 2,000 and 5,000. Beyond about 8,000 concepts the ratio passes 0.8 again; going further needs relationship-aware placement in the packing stage, not more pull.
 
 `check-regions.cjs` compares both renderers on the same data (desktop 1440x900 and 390x844 phone, 0 page errors, 0 label overlaps,
 0 labels under controls). At 5,000 concepts the regions renderer's frame p95 is 33 ms desktop and 33 ms phone (display refresh) against 683 and 600 ms

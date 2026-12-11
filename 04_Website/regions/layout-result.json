@@ -4,94 +4,112 @@
    "label": "Core concepts (production)",
    "nodes": 244,
    "edges": 37,
-   "layoutMs": 173.3,
+   "layoutMs": 154.6,
    "worldRadius": 745,
-   "nearestMin": 33.5,
+   "nearestMin": 33.6,
    "nearestP05": 33.9,
-   "nearestMedian": 34,
+   "nearestMedian": 34.1,
    "pairsUnder12": 0,
    "pairsUnder20": 0,
    "density": 0.14,
    "branchCoherence": 0.983,
    "orphans": 0,
-   "meanTreeEdge": 75.2
+   "meanTreeEdge": 74.9
   },
   {
    "label": "Core + staged proposed (real)",
    "nodes": 434,
    "edges": 329,
-   "layoutMs": 308.4,
-   "worldRadius": 1031,
-   "nearestMin": 32.5,
-   "nearestP05": 33.4,
+   "layoutMs": 222.7,
+   "worldRadius": 1034,
+   "nearestMin": 33.4,
+   "nearestP05": 33.9,
    "nearestMedian": 34,
    "pairsUnder12": 0,
    "pairsUnder20": 0,
-   "density": 0.13,
-   "branchCoherence": 0.987,
+   "density": 0.129,
+   "branchCoherence": 0.99,
    "orphans": 0,
-   "meanTreeEdge": 91.6
+   "meanTreeEdge": 91.4
   },
   {
    "label": "Extracted records (real reference fixture)",
    "nodes": 838,
    "edges": 37,
-   "layoutMs": 1425.3,
+   "layoutMs": 1035,
    "worldRadius": 1220,
-   "nearestMin": 33.6,
-   "nearestP05": 33.9,
-   "nearestMedian": 35,
+   "nearestMin": 33.7,
+   "nearestP05": 34,
+   "nearestMedian": 35.1,
    "pairsUnder12": 0,
    "pairsUnder20": 0,
    "density": 0.179,
-   "branchCoherence": 0.991,
+   "branchCoherence": 0.995,
    "orphans": 0,
-   "meanTreeEdge": 186.6
+   "meanTreeEdge": 186.7
   },
   {
    "label": "1,900 synthetic",
    "nodes": 1900,
    "edges": 980,
-   "layoutMs": 2528.7,
-   "worldRadius": 1786,
-   "nearestMin": 16.9,
-   "nearestP05": 26.2,
-   "nearestMedian": 35.6,
+   "layoutMs": 2258.1,
+   "worldRadius": 1792,
+   "nearestMin": 19,
+   "nearestP05": 26.7,
+   "nearestMedian": 35.5,
    "pairsUnder12": 0,
-   "pairsUnder20": 3,
-   "density": 0.19,
-   "branchCoherence": 0.987,
+   "pairsUnder20": 2,
+   "density": 0.188,
+   "branchCoherence": 0.984,
    "orphans": 0,
-   "meanTreeEdge": 227
+   "meanTreeEdge": 233.1
   },
   {
    "label": "5,000 synthetic",
    "nodes": 5000,
    "edges": 3764,
-   "layoutMs": 4355.8,
-   "worldRadius": 3190,
-   "nearestMin": 17.4,
+   "layoutMs": 3454.2,
+   "worldRadius": 3157,
+   "nearestMin": 17.9,
    "nearestP05": 26.6,
-   "nearestMedian": 34,
+   "nearestMedian": 34.2,
    "pairsUnder12": 0,
-   "pairsUnder20": 4,
-   "density": 0.156,
-   "branchCoherence": 0.997,
+   "pairsUnder20": 7,
+   "density": 0.16,
+   "branchCoherence": 0.995,
    "orphans": 0,
-   "meanTreeEdge": 242
+   "meanTreeEdge": 282
   }
  ],
  "stability": {
   "coreNodes": 244,
-  "cataloguedMedianShift": 0.2,
-  "cataloguedMaxShift": 18.9,
-  "uncataloguedMedianShift": 303.1,
-  "uncataloguedMaxShift": 492.3
+  "cataloguedMedianShift": 0.1,
+  "cataloguedMaxShift": 18.7,
+  "uncataloguedMedianShift": 311.3,
+  "uncataloguedMaxShift": 491.8
  },
  "deterministic": true,
  "strengthResponse": {
-  "weakMean": 288.6166684197097,
-  "strongMean": 225.91439116455228,
-  "pullRatio": 0.78
- }
+  "weakMean": 301.07936256658155,
+  "strongMean": 225.8768145918345,
+  "pullRatio": 0.75
+ },
+ "strengthBySize": [
+  [
+   434,
+   0.75
+  ],
+  [
+   1000,
+   0.722
+  ],
+  [
+   2000,
+   0.747
+  ],
+  [
+   5000,
+   0.778
+  ]
+ ]
 }
