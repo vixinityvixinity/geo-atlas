@@ -1,7 +1,7 @@
 {
  "schema": "split-headings-1",
  "status": "provisional_claude_review",
- "note": "Splits the four headings PR 51 left above the audit limit of 10 children. Basis: standard subdivisions of each field; the textbook only informs. Thai labels are unverified. Keep-whole decisions: none, every heading had natural subdivisions.",
+ "note": "Splits the four headings PR 51 left above the audit limit of 10 children. Basis: standard subdivisions of each field; the textbook only informs. Thai labels are unverified. Keep-whole decisions: none, every heading had natural subdivisions. Review pass 2 (2026-12-11, owner rule: split only when a heading has many real subtopics; parts of one model are folded, not split): see fold-concepts.json and the reparent/dissolve lists.",
  "core_headings": [
   {
    "parent": "NAV-N-a00a7b001d",
@@ -274,6 +274,134 @@
     "G000050": "Resources",
     "G000053": "Sustainability"
    }
+  },
+  {
+   "id": "NAV-clim-circulation",
+   "parent": "G000028",
+   "label": {
+    "en": "Atmospheric circulation",
+    "th": "การหมุนเวียนของบรรยากาศ"
+   },
+   "members": [
+    "G000504",
+    "G000751",
+    "G000389",
+    "G000761",
+    "G000691",
+    "G000037"
+   ],
+   "basis": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic",
+   "labels": {
+    "G000504": "Atmospheric pressure",
+    "G000751": "Coriolis force",
+    "G000389": "Polar easterlies",
+    "G000761": "Trade wind",
+    "G000691": "Westerlies",
+    "G000037": "Monsoon"
+   }
+  }
+ ],
+ "reparent": [
+  {
+   "ref": "G000539",
+   "label": "European culture area",
+   "parent": "G000265",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000393",
+   "label": "Latin American culture area",
+   "parent": "G000265",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000783",
+   "label": "Buddhist sects",
+   "parent": "NAV-cul-religion",
+   "note": "Divisions of a religion belong to the geography of religion"
+  },
+  {
+   "ref": "G000685",
+   "label": "Frontal rainfall",
+   "parent": "NAV-64d6053a0e",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000676",
+   "label": "Orographic rainfall",
+   "parent": "NAV-64d6053a0e",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000124",
+   "label": "location rent",
+   "parent": "NAV-urb-structure",
+   "note": "Land rent drives urban land use"
+  },
+  {
+   "ref": "G000769",
+   "label": "Urban land-use model",
+   "parent": "NAV-urb-structure",
+   "note": "Models of internal urban structure"
+  },
+  {
+   "ref": "G000733",
+   "label": "Urban sprawl",
+   "parent": "NAV-urb-change",
+   "note": "A form of urban growth"
+  },
+  {
+   "ref": "G000052",
+   "label": "Climate change",
+   "parent": "G000028",
+   "note": "Climate change is a climatology topic; the bundle with disaster risk was unrelated"
+  },
+  {
+   "ref": "G000049",
+   "label": "Disaster risk",
+   "parent": "G000048",
+   "note": "Direct child of Integrated geography"
+  },
+  {
+   "ref": "G000050",
+   "label": "Resources",
+   "parent": "G000048",
+   "note": "Resources and sustainability were two unrelated big topics"
+  },
+  {
+   "ref": "G000053",
+   "label": "Sustainability",
+   "parent": "G000048",
+   "note": "Resources and sustainability were two unrelated big topics"
+  },
+  {
+   "ref": "G000153",
+   "label": "Land use",
+   "parent": "G000048",
+   "note": "Direct child of Integrated geography"
+  },
+  {
+   "ref": "G000051",
+   "label": "Land-use change",
+   "parent": "G000153",
+   "note": "A process of land use"
+  }
+ ],
+ "dissolve": [
+  "NAV-int-global-change",
+  "NAV-int-resources",
+  "NAV-int-land"
+ ],
+ "keep_whole": [
+  {
+   "heading": "Physical geography",
+   "children": 9,
+   "reason": "After moving the two rainfall types to meteorology, the 9 children are real subfields (biogeography, climatology, geology, geomorphology, hydrology, meteorology, oceanography, soil geography, energy and heat). Not split."
+  },
+  {
+   "heading": "Environmental management instruments",
+   "children": 9,
+   "reason": "Nine different instruments; not parts of one rule set."
   }
  ]
 }

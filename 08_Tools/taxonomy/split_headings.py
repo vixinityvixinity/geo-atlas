@@ -2,6 +2,7 @@
 
 core_headings -> Core headings.json (+ 04_Website/src/data copy); the parent heading gives up its members.
 overlay_categories -> taxonomy/overlay.json categories + primary moves.
+reparent -> overlay primary moves for single concepts; dissolve -> remove overlay categories whose members were reparented.
 Usage: split_headings.py [--check]
 """
 import hashlib, json, sys
@@ -46,6 +47,16 @@ def apply():
                 old["parent"], old["basis"], old["note"] = g["id"], "split", g["basis"]
             else:
                 ov["moves"].append({"ref": m, "label": g.get("labels", {}).get(m, ""), "parent": g["id"], "basis": "split", "note": g["basis"]})
+    for r in spec.get("reparent", []):  # a concept moves to a nearer parent (overlay primary move)
+        old = next((x for x in ov["moves"] if p2g.get(x["ref"], x["ref"]) == r["ref"]), None)
+        if old:
+            old["parent"], old["basis"], old["note"] = r["parent"], "reparent", r["note"]
+        else:
+            ov["moves"].append({"ref": r["ref"], "label": r["label"], "parent": r["parent"], "basis": "reparent", "note": r["note"]})
+    for cid in spec.get("dissolve", []):  # a heading that only bundled unrelated concepts is removed; its members must have moved on
+        if any(x["parent"] == cid for x in ov["moves"]):
+            raise SystemExit(f"cannot dissolve {cid}: moves still point at it")
+        ov["categories"] = [c for c in ov["categories"] if c["id"] != cid]
     return heads, ov
 
 

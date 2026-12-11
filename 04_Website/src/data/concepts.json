@@ -1860,7 +1860,22 @@
       "th": "ภัย"
     },
     "type": "concept",
-    "aliases": [],
+    "aliases": [
+      "Hazard magnitude",
+      "ขนาดของพลังงาน",
+      "Duration",
+      "ช่วงเวลา",
+      "Areal extent",
+      "การครอบคลุมพื้นที่",
+      "Speed of onset",
+      "ความฉับพลันของเหตุการณ์",
+      "Spatial dispersion",
+      "การกระจัดกระจายเชิงพื้นที่",
+      "Regularity of hazard occurrence",
+      "ความสม่ำเสมอของการเกิดภัย",
+      "Return period",
+      "ช่วงเวลาของการเกิดซ้ำ"
+    ],
     "origin": "source",
     "label_status": "editorial_normalization",
     "inventory_id": "PHYS-03-p0089-x003",
@@ -1871,10 +1886,66 @@
         "locator": "merged OCR lines PHYS-03-p0089 16,17",
         "printed_page": null,
         "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 90,
+        "locator": "merged OCR lines PHYS-03-p0090 34,35",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 91,
+        "locator": "merged OCR lines PHYS-03-p0091 11,12",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 91,
+        "locator": "merged OCR lines PHYS-03-p0091 14,15",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 91,
+        "locator": "merged OCR lines PHYS-03-p0091 21,22",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 91,
+        "locator": "merged OCR lines PHYS-03-p0091 17,18",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 91,
+        "locator": "merged OCR lines PHYS-03-p0091 28,29,30,31",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 91,
+        "locator": "merged OCR lines PHYS-03-p0091 8,9",
+        "printed_page": null,
+        "method": "model_scan_check"
       }
     ],
     "claims": [
-      "C000084"
+      "C000084",
+      "C000331",
+      "C000291",
+      "C000285",
+      "C000311",
+      "C000289",
+      "C000282",
+      "C000308"
     ],
     "review": {
       "transcription": "model_scan_checked",
@@ -1883,7 +1954,8 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-6ad86b52e7",
-    "label_th_status": "claude_proposed_unverified"
+    "label_th_status": "claude_proposed_unverified",
+    "summary": "Danger from nature or humans with potential to cause injury, death, property loss, and economic, social and environmental damage. Hazards are described by seven characteristics: magnitude (the size of the energy or event, for example wind intensity on the Beaufort scale), duration (how long the hazard lasts, from hours to centuries), areal extent (the area covered, from small to continental), speed of onset (time from start until peak intensity), spatial dispersion (distribution of hazard locations across the area considered), regularity (whether it recurs in a consistent pattern, such as the June to November Atlantic hurricane season) and return period (the average interval between events of a given magnitude)."
   },
   {
     "id": "G000319",
@@ -3330,7 +3402,14 @@
       "th": "วัฏจักรมิลานโควิช"
     },
     "type": "theory",
-    "aliases": [],
+    "aliases": [
+      "Eccentricity",
+      "ความรีของวงโคจร",
+      "Axial tilt",
+      "ความเอียงของแกนโลก",
+      "Precession",
+      "การส่ายของแกนโลก"
+    ],
     "origin": "source",
     "label_status": "editorial_normalization",
     "inventory_id": "PHYS-03-p0018-x007",
@@ -3341,10 +3420,34 @@
         "locator": "merged OCR lines PHYS-03-p0018 10,11,12,13",
         "printed_page": null,
         "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 18,
+        "locator": "merged OCR lines PHYS-03-p0018 14,15",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 18,
+        "locator": "merged OCR lines PHYS-03-p0018 15,16",
+        "printed_page": null,
+        "method": "model_scan_check"
+      },
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 18,
+        "locator": "merged OCR lines PHYS-03-p0018 16,17",
+        "printed_page": null,
+        "method": "model_scan_check"
       }
     ],
     "claims": [
-      "C000131"
+      "C000131",
+      "C000210",
+      "C000173",
+      "C000375"
     ],
     "review": {
       "transcription": "model_scan_checked",
@@ -3353,7 +3456,8 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-449195cb85",
-    "label_th_status": "claude_proposed_unverified"
+    "label_th_status": "claude_proposed_unverified",
+    "summary": "Milankovitch studied three orbital variables that change Earth's orbit around the Sun: eccentricity (the change in the shape of the orbit), axial tilt (the variation of the angle of Earth's axis relative to its orbital plane) and precession (the wobble of Earth's axis, which affects the distribution of radiation over Earth's surface)."
   },
   {
     "id": "G000366",
@@ -4637,38 +4741,6 @@
     "label_th_status": "claude_proposed_unverified"
   },
   {
-    "id": "G000407",
-    "label": {
-      "en": "Axial tilt",
-      "th": "ความเอียงของแกนโลก"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0018-x009",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 18,
-        "locator": "merged OCR lines PHYS-03-p0018 15,16",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000173"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-29e15f8cc1",
-    "label_th_status": "claude_proposed_unverified"
-  },
-  {
     "id": "G000408",
     "label": {
       "en": "Urban rehabilitation",
@@ -5796,38 +5868,6 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-ef003ef693",
-    "label_th_status": "claude_proposed_unverified"
-  },
-  {
-    "id": "G000444",
-    "label": {
-      "en": "Eccentricity",
-      "th": "ความรีของวงโคจร"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0018-x008",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 18,
-        "locator": "merged OCR lines PHYS-03-p0018 14,15",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000210"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-f373d829ed",
     "label_th_status": "claude_proposed_unverified"
   },
   {
@@ -8040,37 +8080,6 @@
     "provisional_id": "TGN-1931fe0922"
   },
   {
-    "id": "G000516",
-    "label": {
-      "en": "Regularity of hazard occurrence",
-      "th": "ความสม่ำเสมอของการเกิดภัย"
-    },
-    "type": "property",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0091-x014",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 91,
-        "locator": "merged OCR lines PHYS-03-p0091 28,29,30,31",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000282"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-1bb2786a0c"
-  },
-  {
     "id": "G000517",
     "label": {
       "en": "Urban area",
@@ -8131,37 +8140,6 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-34bf5ddfb2"
-  },
-  {
-    "id": "G000519",
-    "label": {
-      "en": "Areal extent",
-      "th": "การครอบคลุมพื้นที่"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0091-x006",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 91,
-        "locator": "merged OCR lines PHYS-03-p0091 14,15",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000285"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-39ecc0bae5"
   },
   {
     "id": "G000520",
@@ -8257,37 +8235,6 @@
     "provisional_id": "TGN-4ee4ff320e"
   },
   {
-    "id": "G000523",
-    "label": {
-      "en": "Spatial dispersion",
-      "th": "การกระจัดกระจายเชิงพื้นที่"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0091-x008",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 91,
-        "locator": "merged OCR lines PHYS-03-p0091 17,18",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000289"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-51eff2f677"
-  },
-  {
     "id": "G000524",
     "label": {
       "en": "Passive remote sensing",
@@ -8317,37 +8264,6 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-58ee4f1d1e"
-  },
-  {
-    "id": "G000525",
-    "label": {
-      "en": "Duration",
-      "th": "ช่วงเวลา"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0091-x004",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 91,
-        "locator": "merged OCR lines PHYS-03-p0091 11,12",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000291"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-5d3f344b5b"
   },
   {
     "id": "G000526",
@@ -8846,37 +8762,6 @@
     "provisional_id": "TGN-ba9dd7dc0c"
   },
   {
-    "id": "G000542",
-    "label": {
-      "en": "Return period",
-      "th": "ช่วงเวลาของการเกิดซ้ำ"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0091-x003",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 91,
-        "locator": "merged OCR lines PHYS-03-p0091 8,9",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000308"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-c62935093d"
-  },
-  {
     "id": "G000543",
     "label": {
       "en": "Mutable resource",
@@ -8937,37 +8822,6 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-cb4bd78a25"
-  },
-  {
-    "id": "G000545",
-    "label": {
-      "en": "Speed of onset",
-      "th": "ความฉับพลันของเหตุการณ์"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0091-x011",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 91,
-        "locator": "merged OCR lines PHYS-03-p0091 21,22",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000311"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-cd32c596b8"
   },
   {
     "id": "G000546",
@@ -9557,37 +9411,6 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGP-0f0181bcd8"
-  },
-  {
-    "id": "G000565",
-    "label": {
-      "en": "Hazard magnitude",
-      "th": "ขนาดของพลังงาน"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0090-x011",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 90,
-        "locator": "merged OCR lines PHYS-03-p0090 34,35",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000331"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGP-2df5e9e450"
   },
   {
     "id": "G000566",
@@ -10921,37 +10744,6 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-f1ccc7f817"
-  },
-  {
-    "id": "G000609",
-    "label": {
-      "en": "Precession",
-      "th": "การส่ายของแกนโลก"
-    },
-    "type": "variable",
-    "aliases": [],
-    "origin": "source",
-    "label_status": "editorial_normalization",
-    "inventory_id": "PHYS-03-p0018-x010",
-    "evidence": [
-      {
-        "source_id": "PHY-V03",
-        "pdf_page": 18,
-        "locator": "merged OCR lines PHYS-03-p0018 16,17",
-        "printed_page": null,
-        "method": "model_scan_check"
-      }
-    ],
-    "claims": [
-      "C000375"
-    ],
-    "review": {
-      "transcription": "model_scan_checked",
-      "scientific": "claude_reviewed",
-      "independent": false
-    },
-    "record_origin": "night01_ingestion",
-    "provisional_id": "TGN-f4ce322214"
   },
   {
     "id": "G000610",

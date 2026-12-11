@@ -73,6 +73,24 @@ class TaxonomyTest(unittest.TestCase):
     def test_split_spec_is_applied(self):
         self.assertEqual(__import__("split_headings").apply()[1], self.overlay)
 
+    def test_folds_are_applied_and_keep_their_ids_as_aliases(self):
+        import fold_concepts as F
+        spec = F.rd(F.SPEC)
+        ids = {c["id"] for c in self.core["concepts"]}
+        aliases = {(a["namespace"], a["legacy_id"]): a["concept_id"] for a in self.core["id_aliases"]}
+        for g in spec["folds"]:
+            self.assertIn(g["parent"], ids)
+            for cid in g["children"]:
+                self.assertNotIn(cid, ids)
+                self.assertEqual(aliases[(F.NS, cid)], g["parent"])
+        files = {n: self.core[n] for n in ("concepts", "id_aliases", "navigation", "memberships", "spatial_memberships", "relationships")}
+        self.assertEqual(F.fold(files, spec), files)  # idempotent
+
+    def test_no_parent_over_ten_children(self):
+        import collections
+        _, primary, _ = self.apply(self.overlay)
+        self.assertLessEqual(max(collections.Counter(primary.values()).values()), 10)
+
     def test_committed_outputs_are_current(self):
         for name, text in T.audit_outputs().items():
             self.assertEqual((T.TAX / name).read_text(encoding="utf-8"), text, name)

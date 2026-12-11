@@ -1,0 +1,25 @@
+{
+ "schema": "fold-concepts-1",
+ "status": "provisional_claude_review",
+ "rule": "Owner rule 2026-12-11: children that are only parts of one model or rule set and are not complete on their own are folded into the parent concept's content, not kept as child concepts. Folded IDs stay as id_aliases (namespace folded-concept), never deleted. Their claims move to the parent's claim list; claim records are unchanged.",
+ "folds": [
+  {
+   "parent": "G000365",
+   "children": ["G000444", "G000407", "G000609"],
+   "summary": "Milankovitch studied three orbital variables that change Earth's orbit around the Sun: eccentricity (the change in the shape of the orbit), axial tilt (the variation of the angle of Earth's axis relative to its orbital plane) and precession (the wobble of Earth's axis, which affects the distribution of radiation over Earth's surface).",
+   "basis": "Three variables of one theory; none is explained independently of it in the textbook passage."
+  },
+  {
+   "parent": "G000318",
+   "children": ["G000565", "G000525", "G000519", "G000545", "G000523", "G000516", "G000542"],
+   "summary": "Danger from nature or humans with potential to cause injury, death, property loss, and economic, social and environmental damage. Hazards are described by seven characteristics: magnitude (the size of the energy or event, for example wind intensity on the Beaufort scale), duration (how long the hazard lasts, from hours to centuries), areal extent (the area covered, from small to continental), speed of onset (time from start until peak intensity), spatial dispersion (distribution of hazard locations across the area considered), regularity (whether it recurs in a consistent pattern, such as the June to November Atlantic hurricane season) and return period (the average interval between events of a given magnitude).",
+   "basis": "Seven descriptive dimensions of the one concept Hazard (textbook pp. 90-91); each is a characteristic of a hazard, not a topic of its own."
+  }
+ ],
+ "deferred": [
+  {"parent": "Leiper tourism system model", "children": ["Generating area", "Transit area", "Destination area"], "why": "Parts of one model, but still in the unmerged candidate delta (not Core). Fold at ingestion."},
+  {"parent": "Central place theory", "children": ["order of goods and services", "range of goods"], "why": "Parts of the theory; in the candidate delta. Fold at ingestion."},
+  {"parent": "bid-rent curve theory", "children": ["tent-shaped land value surface"], "why": "Part of the theory; in the candidate delta. Fold at ingestion."}
+ ],
+ "kept_as_concepts": "Reviewed and kept because each has its own academic standing: Four-stage urban development stages (suburbanization, counterurbanization, re-urbanization), Köppen climate groups, pressure belts, environmental label types 1-4, Elements of image interpretation, Level of measurement scales, Concentric zone and Sector models, Poverty line and absolute/relative poverty."
+}

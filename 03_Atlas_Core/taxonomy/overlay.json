@@ -297,18 +297,6 @@
    "label_th_status": "unverified"
   },
   {
-   "id": "NAV-int-land",
-   "label": {
-    "en": "Human use of land",
-    "th": "การใช้ที่ดินของมนุษย์"
-   },
-   "parent": "G000048",
-   "basis": "split",
-   "note": "Land use and its change",
-   "status": "provisional",
-   "label_th_status": "unverified"
-  },
-  {
    "id": "NAV-int-thought",
    "label": {
     "en": "History of geographic thought",
@@ -321,26 +309,14 @@
    "label_th_status": "unverified"
   },
   {
-   "id": "NAV-int-global-change",
+   "id": "NAV-clim-circulation",
    "label": {
-    "en": "Global change and risk",
-    "th": "การเปลี่ยนแปลงระดับโลกและความเสี่ยง"
+    "en": "Atmospheric circulation",
+    "th": "การหมุนเวียนของบรรยากาศ"
    },
-   "parent": "G000048",
+   "parent": "G000028",
    "basis": "split",
-   "note": "Climate change and disaster risk",
-   "status": "provisional",
-   "label_th_status": "unverified"
-  },
-  {
-   "id": "NAV-int-resources",
-   "label": {
-    "en": "Resources and sustainability",
-    "th": "ทรัพยากรและความยั่งยืน"
-   },
-   "parent": "G000048",
-   "basis": "split",
-   "note": "Resource use and sustainability",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic",
    "status": "provisional",
    "label_th_status": "unverified"
   }
@@ -1028,9 +1004,9 @@
   {
    "ref": "TGP-0edb7a4dba",
    "label": "Land use",
-   "parent": "NAV-int-land",
-   "basis": "split",
-   "note": "Land use and its change"
+   "parent": "G000048",
+   "basis": "reparent",
+   "note": "Direct child of Integrated geography"
   },
   {
    "ref": "TGP-28a4574a50",
@@ -1196,9 +1172,9 @@
   {
    "ref": "G000051",
    "label": "Land-use change",
-   "parent": "NAV-int-land",
-   "basis": "split",
-   "note": "Land use and its change"
+   "parent": "G000153",
+   "basis": "reparent",
+   "note": "A process of land use"
   },
   {
    "ref": "G000483",
@@ -1210,30 +1186,128 @@
   {
    "ref": "G000052",
    "label": "Climate change",
-   "parent": "NAV-int-global-change",
-   "basis": "split",
-   "note": "Climate change and disaster risk"
+   "parent": "G000028",
+   "basis": "reparent",
+   "note": "Climate change is a climatology topic; the bundle with disaster risk was unrelated"
   },
   {
    "ref": "G000049",
    "label": "Disaster risk",
-   "parent": "NAV-int-global-change",
-   "basis": "split",
-   "note": "Climate change and disaster risk"
+   "parent": "G000048",
+   "basis": "reparent",
+   "note": "Direct child of Integrated geography"
   },
   {
    "ref": "G000050",
    "label": "Resources",
-   "parent": "NAV-int-resources",
-   "basis": "split",
-   "note": "Resource use and sustainability"
+   "parent": "G000048",
+   "basis": "reparent",
+   "note": "Resources and sustainability were two unrelated big topics"
   },
   {
    "ref": "G000053",
    "label": "Sustainability",
-   "parent": "NAV-int-resources",
+   "parent": "G000048",
+   "basis": "reparent",
+   "note": "Resources and sustainability were two unrelated big topics"
+  },
+  {
+   "ref": "G000504",
+   "label": "Atmospheric pressure",
+   "parent": "NAV-clim-circulation",
    "basis": "split",
-   "note": "Resource use and sustainability"
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000751",
+   "label": "Coriolis force",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000389",
+   "label": "Polar easterlies",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000761",
+   "label": "Trade wind",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000691",
+   "label": "Westerlies",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000037",
+   "label": "Monsoon",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000539",
+   "label": "European culture area",
+   "parent": "G000265",
+   "basis": "reparent",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000393",
+   "label": "Latin American culture area",
+   "parent": "G000265",
+   "basis": "reparent",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000783",
+   "label": "Buddhist sects",
+   "parent": "NAV-cul-religion",
+   "basis": "reparent",
+   "note": "Divisions of a religion belong to the geography of religion"
+  },
+  {
+   "ref": "G000685",
+   "label": "Frontal rainfall",
+   "parent": "NAV-64d6053a0e",
+   "basis": "reparent",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000676",
+   "label": "Orographic rainfall",
+   "parent": "NAV-64d6053a0e",
+   "basis": "reparent",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000124",
+   "label": "location rent",
+   "parent": "NAV-urb-structure",
+   "basis": "reparent",
+   "note": "Land rent drives urban land use"
+  },
+  {
+   "ref": "G000769",
+   "label": "Urban land-use model",
+   "parent": "NAV-urb-structure",
+   "basis": "reparent",
+   "note": "Models of internal urban structure"
+  },
+  {
+   "ref": "G000733",
+   "label": "Urban sprawl",
+   "parent": "NAV-urb-change",
+   "basis": "reparent",
+   "note": "A form of urban growth"
   }
  ],
  "secondary": [
