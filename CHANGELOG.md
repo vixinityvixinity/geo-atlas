@@ -1,5 +1,6 @@
 # Changelog
 
+- Reviewed staged prose chunks 03-15 through the API (2026-12-11, owner approved): with chunk 02, 2,575 records: 1,867 accepted, 400 fixed, 33 source record only, 225 rejected, 50 filtered; 553 numbers matched the scans and 4 did not (flagged `number_mismatch`, not corrected). Total API cost $1.53. Staging only, not independently checked.
 - Reviewed staged prose chunk 02 of 15 through the API (2026-12-11, `api_review.py`, owner-run test): 123 accepted, 48 fixed, 24 rejected, 3 filtered; 58 numbers matched the scans. Actual cost $0.135. The script now mends a duplicated record line or a backwards line range without a second call. Staging only, not independently checked.
 - Added `08_Tools/local_model/api_review.py` (2026-12-11, owner approved): reviews a staged prose chunk with one direct Sonnet call and a Haiku number check against scans, after a script filter for non-content. Dry run estimates about $3.41 for chunks 02-15. No API call has been made yet. Staging only.
 - Reviewed staged prose chunk 01 of 15 (2026-12-11, `compact_review.py`): of 186 records 78 accepted, 54 fixed, 9 source record only, 45 rejected as non-content; 34 kept numeric records matched the scans. Claude self-review, staging only.

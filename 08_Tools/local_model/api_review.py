@@ -252,8 +252,9 @@ def repair(text):
 
 def parse_numbers(text, wanted):
     rows = [x.strip() for x in text.splitlines() if x.strip()]
-    if not rows or rows[-1] != "E|numbers":
-        raise ValueError("number check is incomplete: no E|numbers last line")
+    # Haiku has closed with "E|<summary>"; a cut-off reply is already refused by its stop reason.
+    if not rows or not rows[-1].startswith("E|"):
+        raise ValueError("number check is incomplete: no E| last line")
     out = {}
     for row in rows[:-1]:
         code, number, *rest = row.split("|")

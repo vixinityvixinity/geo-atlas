@@ -1,0 +1,733 @@
+{
+ "TECH-01-p0099-x006": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-01-p0100-x001": {
+  "action": "fix",
+  "fields": {
+   "g": "Satellite image data has multiple spectral bands recorded simultaneously, in visible and non-visible wavelengths, which allows different surface objects to be distinguished."
+  }
+ },
+ "TECH-01-p0100-x002": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-01-p0100-x004": {
+  "action": "fix",
+  "fields": {
+   "l": "10-12",
+   "g": "Natural resource satellites mostly use sun-synchronous north-south orbits and return to the same area at a fixed local time, e.g. Landsat every 16 days and SPOT every 26 days."
+  },
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-01-p0100-x005": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-01-p0100-x006": {
+  "action": "accept"
+ },
+ "TECH-01-p0101-x002": {
+  "action": "fix",
+  "fields": {
+   "g": "IKONOS multispectral data has 4 meter spatial resolution, suitable for studying urban areas and village-level roads and for updating 1:50,000 maps."
+  },
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-01-p0101-x003": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-01-p0101-x009": {
+  "action": "accept"
+ },
+ "TECH-01-p0101-x010": {
+  "action": "fix",
+  "fields": {
+   "g": "Mixing additive primary colors blue, green and red gives color composites; each pair of additive primaries gives a subtractive primary: yellow, magenta or cyan."
+  }
+ },
+ "TECH-01-p0102-x002": {
+  "action": "accept"
+ },
+ "TECH-01-p0102-x003": {
+  "action": "fix",
+  "fields": {
+   "g": "True color images show agricultural areas as green and water bodies as dark blue or black.",
+   "l": "11-12"
+  }
+ },
+ "TECH-01-p0102-x005": {
+  "action": "accept"
+ },
+ "TECH-01-p0102-x006": {
+  "action": "fix",
+  "fields": {
+   "g": "Red is assigned to infrared, green to short-wave infrared and blue to visible red, so vegetation such as agriculture or forest appears in red tones.",
+   "l": "16-18"
+  }
+ },
+ "TECH-01-p0102-x007": {
+  "action": "accept"
+ },
+ "TECH-01-p0103-x003": {
+  "action": "accept"
+ },
+ "TECH-01-p0103-x004": {
+  "action": "accept"
+ },
+ "TECH-01-p0104-x001": {
+  "action": "fix",
+  "fields": {
+   "l": "4-6",
+   "g": "Satellite image data is interpreted and processed by two methods: visual image interpretation and digital image processing."
+  }
+ },
+ "TECH-01-p0104-x002": {
+  "action": "accept"
+ },
+ "TECH-01-p0104-x003": {
+  "action": "accept"
+ },
+ "TECH-01-p0104-x004": {
+  "action": "accept"
+ },
+ "TECH-01-p0104-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0001-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0001-x002": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0001-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0001-x005": {
+  "action": "fix",
+  "fields": {
+   "g": "Shifting cultivation appears speckled in tone with coarse texture, uncertain shape and scattered dots."
+  }
+ },
+ "TECH-02-p0001-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0001-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0001-x008": {
+  "action": "fix",
+  "fields": {
+   "g": "Urban areas appear pale blue-speckled red with coarse texture, uncertain shape and clustered dots."
+  }
+ },
+ "TECH-02-p0001-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0001-x010": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0002-x010": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0004-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x008": {
+  "action": "fix",
+  "fields": {
+   "g": "Accuracy assessment checks the errors and reliability of classification results."
+  }
+ },
+ "TECH-02-p0004-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0004-x010": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0005-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0005-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0005-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0005-x006": {
+  "action": "reject",
+  "reason": "pointer to figure"
+ },
+ "TECH-02-p0006-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0006-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0006-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0006-x006": {
+  "action": "reject",
+  "reason": "Phuket and Khon Kaen not on cited lines"
+ },
+ "TECH-02-p0007-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0007-x003": {
+  "action": "reject",
+  "reason": "figure caption only"
+ },
+ "TECH-02-p0007-x004": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0008-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0008-x002": {
+  "action": "reject",
+  "reason": "pointer to figure"
+ },
+ "TECH-02-p0008-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0008-x004": {
+  "action": "fix",
+  "fields": {
+   "l": "8-9"
+  }
+ },
+ "TECH-02-p0008-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0009-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0015-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0015-x002": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0015-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0015-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0015-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0015-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0015-x007": {
+  "action": "fix",
+  "fields": {
+   "l": "30",
+   "g": "CPU is the device that processes data."
+  }
+ },
+ "TECH-02-p0016-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x010": {
+  "action": "accept"
+ },
+ "TECH-02-p0016-x011": {
+  "action": "accept"
+ },
+ "TECH-02-p0017-x001": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0017-x003": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0017-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0017-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0017-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0017-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0017-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0018-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0018-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0018-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0018-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0018-x006": {
+  "action": "fix",
+  "fields": {
+   "l": "15",
+   "g": "Raster data has a simple structure and large size requiring much storage."
+  }
+ },
+ "TECH-02-p0018-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0018-x009": {
+  "action": "reject",
+  "reason": "map scale claim sits in a note, fine but unclear|"
+ },
+ "TECH-02-p0019-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0019-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0019-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0019-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0019-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0019-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0019-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0019-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0020-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0020-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0020-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0020-x004": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0020-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0020-x006": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0020-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0020-x008": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0020-x010": {
+  "action": "accept"
+ },
+ "TECH-02-p0021-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0021-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0021-x003": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0021-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0021-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0021-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0021-x007": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0021-x008": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0021-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0021-x010": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0022-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0022-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0022-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0022-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0023-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0023-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0023-x004": {
+  "action": "reject",
+  "reason": "pointer to figure"
+ },
+ "TECH-02-p0023-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0023-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0024-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0024-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0024-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0024-x004": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0024-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0024-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0024-x007": {
+  "action": "fix",
+  "fields": {
+   "g": "Eliminate is named as another GIS analysis tool."
+  }
+ },
+ "TECH-02-p0024-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0024-x009": {
+  "action": "reject",
+  "reason": "claim says all tools, page says area data analyzable by all"
+ },
+ "TECH-02-p0024-x010": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x005": {
+  "action": "fix",
+  "fields": {
+   "g": "One layer cannot store points, lines and areas together; identical point data such as schools should be one layer and hospitals a separate layer.",
+   "l": "8-11"
+  }
+ },
+ "TECH-02-p0025-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0025-x010": {
+  "action": "fix",
+  "fields": {
+   "g": "Shelters must be near roads for easy access."
+  }
+ },
+ "TECH-02-p0025-x011": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0026-x001": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0026-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0026-x003": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0026-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0026-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0026-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0026-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0026-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0026-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0026-x010": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x004": {
+  "action": "fix",
+  "fields": {
+   "l": "5-7"
+  }
+ },
+ "TECH-02-p0027-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x008": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0027-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x010": {
+  "action": "accept"
+ },
+ "TECH-02-p0027-x011": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x003": {
+  "action": "fix",
+  "fields": {
+   "g": "Houses along a road form a clustered settlement pattern along the road."
+  }
+ },
+ "TECH-02-p0028-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0028-x009": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x001": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x002": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x003": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x004": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x005": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x006": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x007": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x008": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x009": {
+  "action": "accept",
+  "number_check": {
+   "result": "match"
+  }
+ },
+ "TECH-02-p0029-x010": {
+  "action": "accept"
+ },
+ "TECH-02-p0029-x011": {
+  "action": "accept"
+ }
+}
