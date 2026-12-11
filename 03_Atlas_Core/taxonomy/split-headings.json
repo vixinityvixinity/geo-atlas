@@ -1,0 +1,407 @@
+{
+ "schema": "split-headings-1",
+ "status": "provisional_claude_review",
+ "note": "Splits the four headings PR 51 left above the audit limit of 10 children. Basis: standard subdivisions of each field; the textbook only informs. Thai labels are unverified. Keep-whole decisions: none, every heading had natural subdivisions. Review pass 2 (2026-12-11, owner rule: split only when a heading has many real subtopics; parts of one model are folded, not split): see fold-concepts.json and the reparent/dissolve lists.",
+ "core_headings": [
+  {
+   "parent": "NAV-N-a00a7b001d",
+   "home": "G000034",
+   "label": {
+    "en": "Plate tectonics and plate boundaries",
+    "th": "การแปรสัณฐานของแผ่นเปลือกโลกและรอยต่อแผ่นเปลือกโลก"
+   },
+   "members": [
+    "G000560",
+    "G000435",
+    "G000410",
+    "G000757"
+   ],
+   "basis": "Plate tectonics"
+  },
+  {
+   "parent": "NAV-N-a00a7b001d",
+   "home": "G000034",
+   "label": {
+    "en": "Volcanism and volcanic products",
+    "th": "ภูเขาไฟและผลผลิตจากภูเขาไฟ"
+   },
+   "members": [
+    "G000759",
+    "G000725",
+    "G000462",
+    "G000610",
+    "G000426",
+    "G000709",
+    "G000645"
+   ],
+   "basis": "Volcanology"
+  },
+  {
+   "parent": "NAV-N-a00a7b001d",
+   "home": "G000034",
+   "label": {
+    "en": "Earthquakes and their measurement",
+    "th": "แผ่นดินไหวและการวัดขนาด"
+   },
+   "members": [
+    "G000770",
+    "G000571",
+    "G000433",
+    "G000432",
+    "G000706",
+    "G000768"
+   ],
+   "basis": "Seismology"
+  }
+ ],
+ "overlay_categories": [
+  {
+   "id": "NAV-dev-indicators",
+   "parent": "G000044",
+   "label": {
+    "en": "Development indicators and country groups",
+    "th": "ตัวชี้วัดการพัฒนาและการจัดกลุ่มประเทศ"
+   },
+   "members": [
+    "G000088",
+    "G000760",
+    "G000387",
+    "G000357",
+    "G000091"
+   ],
+   "basis": "UNDP practice: indicators and the groupings built on them",
+   "labels": {
+    "G000088": "Measuring development",
+    "G000760": "Human Development Index",
+    "G000387": "Adult literacy rate",
+    "G000357": "Youth literacy rate",
+    "G000091": "Development country groups"
+   }
+  },
+  {
+   "id": "NAV-dev-theories",
+   "parent": "G000044",
+   "label": {
+    "en": "Development theories and models",
+    "th": "ทฤษฎีและแบบจำลองการพัฒนา"
+   },
+   "members": [
+    "G000075",
+    "G000108",
+    "G000120"
+   ],
+   "basis": "Development geography",
+   "labels": {
+    "G000075": "Development theories",
+    "G000108": "Core-periphery model",
+    "G000120": "North-South model"
+   }
+  },
+  {
+   "id": "NAV-dev-poverty",
+   "parent": "G000044",
+   "label": {
+    "en": "Poverty and inequality",
+    "th": "ความยากจนและความเหลื่อมล้ำ"
+   },
+   "members": [
+    "G000316",
+    "G000095"
+   ],
+   "basis": "Development geography",
+   "labels": {
+    "G000316": "Poverty",
+    "G000095": "Spatial inequality"
+   }
+  },
+  {
+   "id": "NAV-dev-sustainability",
+   "parent": "G000044",
+   "label": {
+    "en": "Sustainable development policy and goals",
+    "th": "นโยบายและเป้าหมายการพัฒนาที่ยั่งยืน"
+   },
+   "members": [
+    "G000128",
+    "G000352",
+    "G000369"
+   ],
+   "basis": "UN: Agenda 21 to the SDGs",
+   "labels": {
+    "G000128": "Sustainable development",
+    "G000352": "Sustainable Development Goals",
+    "G000369": "Agenda 21"
+   }
+  },
+  {
+   "id": "NAV-agr-systems",
+   "parent": "G000045",
+   "label": {
+    "en": "Agricultural systems",
+    "th": "ระบบการเกษตร"
+   },
+   "members": [
+    "G000363",
+    "G000734",
+    "G000368",
+    "G000375"
+   ],
+   "basis": "Standard agricultural-systems typology",
+   "labels": {
+    "G000363": "Commercial agriculture",
+    "G000734": "Commercial dairying",
+    "G000368": "Subsistence agriculture",
+    "G000375": "Mediterranean agriculture"
+   }
+  },
+  {
+   "id": "NAV-agr-crops",
+   "parent": "G000045",
+   "label": {
+    "en": "Crops and agricultural biotechnology",
+    "th": "พืชและเทคโนโลยีชีวภาพทางการเกษตร"
+   },
+   "members": [
+    "G000372",
+    "G000346",
+    "G000502"
+   ],
+   "basis": "Agronomy",
+   "labels": {
+    "G000372": "Field crop",
+    "G000346": "Energy crop",
+    "G000502": "Genetically modified organism"
+   }
+  },
+  {
+   "id": "NAV-agr-food-security",
+   "parent": "G000045",
+   "label": {
+    "en": "Food security",
+    "th": "ความมั่นคงทางอาหาร"
+   },
+   "members": [
+    "G000500",
+    "G000509"
+   ],
+   "basis": "FAO: availability and insecurity",
+   "labels": {
+    "G000500": "Food availability",
+    "G000509": "Food insecurity"
+   }
+  },
+  {
+   "id": "NAV-agr-land-use",
+   "parent": "G000045",
+   "label": {
+    "en": "Agricultural land use and location",
+    "th": "การใช้ที่ดินและทำเลที่ตั้งทางการเกษตร"
+   },
+   "members": [
+    "G000073",
+    "G000189"
+   ],
+   "basis": "Location theory and land division",
+   "labels": {
+    "G000073": "Von Thünen's agricultural land-use model",
+    "G000189": "agricultural land division patterns"
+   }
+  },
+  {
+   "id": "NAV-int-land",
+   "parent": "G000048",
+   "label": {
+    "en": "Human use of land",
+    "th": "การใช้ที่ดินของมนุษย์"
+   },
+   "members": [
+    "G000153",
+    "G000051"
+   ],
+   "basis": "Land use and its change",
+   "labels": {
+    "G000153": "Land use",
+    "G000051": "Land-use change"
+   }
+  },
+  {
+   "id": "NAV-int-thought",
+   "parent": "G000048",
+   "label": {
+    "en": "History of geographic thought",
+    "th": "ประวัติความคิดทางภูมิศาสตร์"
+   },
+   "members": [
+    "G000483",
+    "G000164"
+   ],
+   "basis": "Classical geography and environmental determinism are intellectual history",
+   "labels": {
+    "G000483": "Classical Period geography",
+    "G000164": "Environmental determinism"
+   }
+  },
+  {
+   "id": "NAV-int-global-change",
+   "parent": "G000048",
+   "label": {
+    "en": "Global change and risk",
+    "th": "การเปลี่ยนแปลงระดับโลกและความเสี่ยง"
+   },
+   "members": [
+    "G000052",
+    "G000049"
+   ],
+   "basis": "Climate change and disaster risk",
+   "labels": {
+    "G000052": "Climate change",
+    "G000049": "Disaster risk"
+   }
+  },
+  {
+   "id": "NAV-int-resources",
+   "parent": "G000048",
+   "label": {
+    "en": "Resources and sustainability",
+    "th": "ทรัพยากรและความยั่งยืน"
+   },
+   "members": [
+    "G000050",
+    "G000053"
+   ],
+   "basis": "Resource use and sustainability",
+   "labels": {
+    "G000050": "Resources",
+    "G000053": "Sustainability"
+   }
+  },
+  {
+   "id": "NAV-clim-circulation",
+   "parent": "G000028",
+   "label": {
+    "en": "Atmospheric circulation",
+    "th": "การหมุนเวียนของบรรยากาศ"
+   },
+   "members": [
+    "G000504",
+    "G000751",
+    "G000389",
+    "G000761",
+    "G000691",
+    "G000037"
+   ],
+   "basis": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic",
+   "labels": {
+    "G000504": "Atmospheric pressure",
+    "G000751": "Coriolis force",
+    "G000389": "Polar easterlies",
+    "G000761": "Trade wind",
+    "G000691": "Westerlies",
+    "G000037": "Monsoon"
+   }
+  }
+ ],
+ "reparent": [
+  {
+   "ref": "G000539",
+   "label": "European culture area",
+   "parent": "G000265",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000393",
+   "label": "Latin American culture area",
+   "parent": "G000265",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000783",
+   "label": "Buddhist sects",
+   "parent": "NAV-cul-religion",
+   "note": "Divisions of a religion belong to the geography of religion"
+  },
+  {
+   "ref": "G000685",
+   "label": "Frontal rainfall",
+   "parent": "NAV-64d6053a0e",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000676",
+   "label": "Orographic rainfall",
+   "parent": "NAV-64d6053a0e",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000124",
+   "label": "location rent",
+   "parent": "NAV-urb-structure",
+   "note": "Land rent drives urban land use"
+  },
+  {
+   "ref": "G000769",
+   "label": "Urban land-use model",
+   "parent": "NAV-urb-structure",
+   "note": "Models of internal urban structure"
+  },
+  {
+   "ref": "G000733",
+   "label": "Urban sprawl",
+   "parent": "NAV-urb-change",
+   "note": "A form of urban growth"
+  },
+  {
+   "ref": "G000052",
+   "label": "Climate change",
+   "parent": "G000028",
+   "note": "Climate change is a climatology topic; the bundle with disaster risk was unrelated"
+  },
+  {
+   "ref": "G000049",
+   "label": "Disaster risk",
+   "parent": "G000048",
+   "note": "Direct child of Integrated geography"
+  },
+  {
+   "ref": "G000050",
+   "label": "Resources",
+   "parent": "G000048",
+   "note": "Resources and sustainability were two unrelated big topics"
+  },
+  {
+   "ref": "G000053",
+   "label": "Sustainability",
+   "parent": "G000048",
+   "note": "Resources and sustainability were two unrelated big topics"
+  },
+  {
+   "ref": "G000153",
+   "label": "Land use",
+   "parent": "G000048",
+   "note": "Direct child of Integrated geography"
+  },
+  {
+   "ref": "G000051",
+   "label": "Land-use change",
+   "parent": "G000153",
+   "note": "A process of land use"
+  }
+ ],
+ "dissolve": [
+  "NAV-int-global-change",
+  "NAV-int-resources",
+  "NAV-int-land"
+ ],
+ "keep_whole": [
+  {
+   "heading": "Physical geography",
+   "children": 9,
+   "reason": "After moving the two rainfall types to meteorology, the 9 children are real subfields (biogeography, climatology, geology, geomorphology, hydrology, meteorology, oceanography, soil geography, energy and heat). Not split."
+  },
+  {
+   "heading": "Environmental management instruments",
+   "children": 9,
+   "reason": "Nine different instruments; not parts of one rule set."
+  }
+ ]
+}

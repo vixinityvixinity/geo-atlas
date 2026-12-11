@@ -1,0 +1,33 @@
+{
+ "schema": "fold-concepts-1",
+ "status": "provisional_claude_review",
+ "rule": "Owner rule 2026-12-11, strict reading: fold a child into its parent concept only if it means nothing outside the parent, like the individual laws of a law set. Folded IDs stay as id_aliases (namespace folded-concept). Restored after owner review: eccentricity, axial tilt and precession (standalone astronomy; tilt drives seasons) and the 7 hazard characteristics (magnitude, duration, areal extent, return period etc. are used across hazard science, hydrology and seismology). No Core concept currently qualifies.",
+ "folds": [],
+ "deferred": [
+  {
+   "parent": "Central place theory",
+   "children": [
+    "order of goods and services",
+    "range of goods"
+   ],
+   "why": "Candidate delta, not Core. Closest to the strict reading (meaningful mainly inside the theory); re-check at ingestion."
+  },
+  {
+   "parent": "bid-rent curve theory",
+   "children": [
+    "tent-shaped land value surface"
+   ],
+   "why": "Candidate delta; a shape of the curve. Re-check at ingestion."
+  },
+  {
+   "parent": "Leiper tourism system model",
+   "children": [
+    "Generating area",
+    "Transit area",
+    "Destination area"
+   ],
+   "why": "Candidate delta. Destination area is used well beyond the model, so likely keep."
+  }
+ ],
+ "kept_as_concepts": "Reviewed and kept because each has its own academic standing: Four-stage urban development stages (suburbanization, counterurbanization, re-urbanization), Köppen climate groups, pressure belts, environmental label types 1-4, Elements of image interpretation, Level of measurement scales, Concentric zone and Sector models, Poverty line and absolute/relative poverty. Also kept: eccentricity, axial tilt, precession, the 7 hazard characteristics."
+}

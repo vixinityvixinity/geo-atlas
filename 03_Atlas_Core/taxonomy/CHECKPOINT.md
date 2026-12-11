@@ -14,3 +14,17 @@ Preview inputs: this branch plus `04_Website` from PR 38 (`claude/project-thread
 Limits: no physical phone test; navigation categories are drawn like other provisional nodes (a distinct style belongs to PR 38); no 5,000-concept run (this change adds 18 nodes and no renderer code); outside references were retrieved only for ecotourism, NEAT, MICE and agritourism; the other knowledge-based moves are Claude knowledge. The owner's principle (classification follows knowledge) is applied.
 
 Next: independent check of the decided items in `REVIEW_QUEUE.md` (Q07 and Q09 stay open for ingestion); then move accepted families into the ingestion plan with controller-allocated IDs only if the owner authorizes it.
+
+## Split oversized headings (2026-12-11, PR stacked on PR 51)
+
+`08_Tools/taxonomy/split_headings.py` applies `split-headings.json` (idempotent, `--check`). Endogenic hazards: 3 Core sub-headings in `headings.json`. Development, Agricultural, Integrated geography: 9 overlay categories (the three parents still contain uningested candidate concepts, so Core alone shows them under 10). Every heading had natural subdivisions, so no keep-whole exception was written. Still 11 children: Climatology, Cultural geography, Physical geography, Urban geography (outside this task). Claude review, Thai labels unverified. Gates: Core tests, taxonomy tests, verification gate, regions checks pass.
+
+## Heading review by subtopic (2026-12-11, one phase, owner rule)
+
+Owner rule: a heading with many real subtopics stays whole; only the individual laws of a law set (like Ravenstein's laws) are folded into the parent concept (IDs kept as aliases). Owner narrowed this after the first pass wrongly folded eccentricity, axial tilt, precession and the hazard characteristics, which are standalone concepts; all were restored. Tools: `fold_concepts.py` (`fold-concepts.json`, idempotent, `--check`) and the new `reparent`/`dissolve` lists in `split-headings.json`.
+
+- Climatology 11: the three planetary winds, Coriolis force, pressure and monsoon are one subtopic, now heading Atmospheric circulation (7 children left).
+- Physical geography 11: Frontal and Orographic rainfall moved to Clouds and precipitation; the 9 left are real subfields. Keep whole. Cultural geography 11: two culture areas and Buddhist sects moved to their siblings (8). Urban geography 11: location rent, Urban land-use model, Urban sprawl moved into the urban structure and change headings (8).
+- PR 52 splits: kept Plate tectonics, Volcanism, Earthquakes, development indicators/theories/sustainability, agricultural systems and crops. Dissolved Global change and risk, Resources and sustainability, Human use of land (unrelated bundles; Climate change now under Climatology). Thin but kept: Poverty and inequality, Food security, Agricultural land use and location, History of geographic thought (2 members each). Food availability and Food insecurity are two halves of one idea: fold into a Food security concept at the next ingestion (no Core concept exists, no ID allocated).
+- Folds: none. No Core concept is a law of a law set (only rank-size rule is rule-named, and it is a standalone model). `fold_concepts.py` stays ready with an empty spec; deferred candidate-delta cases are listed in `fold-concepts.json` for re-check at ingestion.
+- Verification: run_tests OK, gate PASS, test_core, taxonomy tests, atlas_world, extraction, atlas ingest tests OK, world layout check passes. Not run locally: playwright browser checks (CI).

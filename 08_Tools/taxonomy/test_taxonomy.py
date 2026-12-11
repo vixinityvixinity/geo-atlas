@@ -62,6 +62,36 @@ class TaxonomyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fewer than two"):
             self.apply(bad)
 
+    def test_split_headings_stay_within_limit(self):
+        import collections
+        _, primary, _ = self.apply(self.overlay)
+        kids = collections.Counter(primary.values())
+        for name in ("Endogenic hazards and processes", "Development", "Agricultural geography", "Integrated geography"):
+            node = next(i for i, c in self.apply(self.overlay)[0].items() if c["label"]["en"] == name)
+            self.assertLessEqual(kids[node], 10, name)
+
+    def test_split_spec_is_applied(self):
+        self.assertEqual(__import__("split_headings").apply()[1], self.overlay)
+
+    def test_folds_are_applied_and_keep_their_ids_as_aliases(self):
+        import fold_concepts as F
+        spec = F.rd(F.SPEC)
+        ids = {c["id"] for c in self.core["concepts"]}
+        aliases = {(a["namespace"], a["legacy_id"]): a["concept_id"] for a in self.core["id_aliases"]}
+        self.assertEqual(spec["folds"], [])  # nothing in Core meets the strict rule (owner review 2026-12-11)
+        for g in spec["folds"]:
+            self.assertIn(g["parent"], ids)
+            for cid in g["children"]:
+                self.assertNotIn(cid, ids)
+                self.assertEqual(aliases[(F.NS, cid)], g["parent"])
+        files = {n: self.core[n] for n in ("concepts", "id_aliases", "navigation", "memberships", "spatial_memberships", "relationships")}
+        self.assertEqual(F.fold(files, spec), files)  # idempotent
+
+    def test_no_parent_over_ten_children(self):
+        import collections
+        _, primary, _ = self.apply(self.overlay)
+        self.assertLessEqual(max(collections.Counter(primary.values()).values()), 10)
+
     def test_committed_outputs_are_current(self):
         for name, text in T.audit_outputs().items():
             self.assertEqual((T.TAX / name).read_text(encoding="utf-8"), text, name)

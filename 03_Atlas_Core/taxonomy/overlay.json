@@ -199,6 +199,126 @@
    "basis": "organizational",
    "note": "Materials and properties.",
    "status": "provisional"
+  },
+  {
+   "id": "NAV-dev-indicators",
+   "label": {
+    "en": "Development indicators and country groups",
+    "th": "ตัวชี้วัดการพัฒนาและการจัดกลุ่มประเทศ"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-dev-theories",
+   "label": {
+    "en": "Development theories and models",
+    "th": "ทฤษฎีและแบบจำลองการพัฒนา"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "Development geography",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-dev-poverty",
+   "label": {
+    "en": "Poverty and inequality",
+    "th": "ความยากจนและความเหลื่อมล้ำ"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "Development geography",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-dev-sustainability",
+   "label": {
+    "en": "Sustainable development policy and goals",
+    "th": "นโยบายและเป้าหมายการพัฒนาที่ยั่งยืน"
+   },
+   "parent": "G000044",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-systems",
+   "label": {
+    "en": "Agricultural systems",
+    "th": "ระบบการเกษตร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-crops",
+   "label": {
+    "en": "Crops and agricultural biotechnology",
+    "th": "พืชและเทคโนโลยีชีวภาพทางการเกษตร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "Agronomy",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-food-security",
+   "label": {
+    "en": "Food security",
+    "th": "ความมั่นคงทางอาหาร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "FAO: availability and insecurity",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-agr-land-use",
+   "label": {
+    "en": "Agricultural land use and location",
+    "th": "การใช้ที่ดินและทำเลที่ตั้งทางการเกษตร"
+   },
+   "parent": "G000045",
+   "basis": "split",
+   "note": "Location theory and land division",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-int-thought",
+   "label": {
+    "en": "History of geographic thought",
+    "th": "ประวัติความคิดทางภูมิศาสตร์"
+   },
+   "parent": "G000048",
+   "basis": "split",
+   "note": "Classical geography and environmental determinism are intellectual history",
+   "status": "provisional",
+   "label_th_status": "unverified"
+  },
+  {
+   "id": "NAV-clim-circulation",
+   "label": {
+    "en": "Atmospheric circulation",
+    "th": "การหมุนเวียนของบรรยากาศ"
+   },
+   "parent": "G000028",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic",
+   "status": "provisional",
+   "label_th_status": "unverified"
   }
  ],
  "moves": [
@@ -716,9 +836,9 @@
   {
    "ref": "TGP-d98fed2ab4",
    "label": "Environmental determinism",
-   "parent": "G000048",
-   "basis": "academic",
-   "note": "Human and environment theory; was directly under Human geography."
+   "parent": "NAV-int-thought",
+   "basis": "split",
+   "note": "Classical geography and environmental determinism are intellectual history"
   },
   {
    "ref": "G000017",
@@ -842,16 +962,16 @@
   {
    "ref": "TGP-b31415d495",
    "label": "Core-periphery model",
-   "parent": "G000044",
-   "basis": "academic",
-   "note": "A spatial development model that dependency theory uses, not a kind of that theory. established academic classification (Claude knowledge; no source retrieved)"
+   "parent": "NAV-dev-theories",
+   "basis": "split",
+   "note": "Development geography"
   },
   {
    "ref": "TGP-d592d1ea93",
    "label": "North-South model",
-   "parent": "G000044",
-   "basis": "academic",
-   "note": "A model of the global development divide (Brandt line), not a kind of dependency theory. established academic classification (Claude knowledge; no source retrieved)"
+   "parent": "NAV-dev-theories",
+   "basis": "split",
+   "note": "Development geography"
   },
   {
    "ref": "TGP-c81e511aef",
@@ -885,8 +1005,8 @@
    "ref": "TGP-0edb7a4dba",
    "label": "Land use",
    "parent": "G000048",
-   "basis": "academic",
-   "note": "A human-environment concept, beside Land-use change. established academic classification (Claude knowledge; no source retrieved)"
+   "basis": "reparent",
+   "note": "Direct child of Integrated geography"
   },
   {
    "ref": "TGP-28a4574a50",
@@ -894,6 +1014,300 @@
    "parent": "TGP-bbe4266f6b",
    "basis": "academic",
    "note": "Combines crops and livestock, so it is not a kind of livestock raising. established academic classification (Claude knowledge; no source retrieved)"
+  },
+  {
+   "ref": "G000088",
+   "label": "Measuring development",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000760",
+   "label": "Human Development Index",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000387",
+   "label": "Adult literacy rate",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000357",
+   "label": "Youth literacy rate",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000091",
+   "label": "Development country groups",
+   "parent": "NAV-dev-indicators",
+   "basis": "split",
+   "note": "UNDP practice: indicators and the groupings built on them"
+  },
+  {
+   "ref": "G000075",
+   "label": "Development theories",
+   "parent": "NAV-dev-theories",
+   "basis": "split",
+   "note": "Development geography"
+  },
+  {
+   "ref": "G000316",
+   "label": "Poverty",
+   "parent": "NAV-dev-poverty",
+   "basis": "split",
+   "note": "Development geography"
+  },
+  {
+   "ref": "G000095",
+   "label": "Spatial inequality",
+   "parent": "NAV-dev-poverty",
+   "basis": "split",
+   "note": "Development geography"
+  },
+  {
+   "ref": "G000128",
+   "label": "Sustainable development",
+   "parent": "NAV-dev-sustainability",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs"
+  },
+  {
+   "ref": "G000352",
+   "label": "Sustainable Development Goals",
+   "parent": "NAV-dev-sustainability",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs"
+  },
+  {
+   "ref": "G000369",
+   "label": "Agenda 21",
+   "parent": "NAV-dev-sustainability",
+   "basis": "split",
+   "note": "UN: Agenda 21 to the SDGs"
+  },
+  {
+   "ref": "G000363",
+   "label": "Commercial agriculture",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000734",
+   "label": "Commercial dairying",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000368",
+   "label": "Subsistence agriculture",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000375",
+   "label": "Mediterranean agriculture",
+   "parent": "NAV-agr-systems",
+   "basis": "split",
+   "note": "Standard agricultural-systems typology"
+  },
+  {
+   "ref": "G000372",
+   "label": "Field crop",
+   "parent": "NAV-agr-crops",
+   "basis": "split",
+   "note": "Agronomy"
+  },
+  {
+   "ref": "G000346",
+   "label": "Energy crop",
+   "parent": "NAV-agr-crops",
+   "basis": "split",
+   "note": "Agronomy"
+  },
+  {
+   "ref": "G000502",
+   "label": "Genetically modified organism",
+   "parent": "NAV-agr-crops",
+   "basis": "split",
+   "note": "Agronomy"
+  },
+  {
+   "ref": "G000500",
+   "label": "Food availability",
+   "parent": "NAV-agr-food-security",
+   "basis": "split",
+   "note": "FAO: availability and insecurity"
+  },
+  {
+   "ref": "G000509",
+   "label": "Food insecurity",
+   "parent": "NAV-agr-food-security",
+   "basis": "split",
+   "note": "FAO: availability and insecurity"
+  },
+  {
+   "ref": "G000073",
+   "label": "Von Thünen's agricultural land-use model",
+   "parent": "NAV-agr-land-use",
+   "basis": "split",
+   "note": "Location theory and land division"
+  },
+  {
+   "ref": "G000189",
+   "label": "agricultural land division patterns",
+   "parent": "NAV-agr-land-use",
+   "basis": "split",
+   "note": "Location theory and land division"
+  },
+  {
+   "ref": "G000051",
+   "label": "Land-use change",
+   "parent": "G000153",
+   "basis": "reparent",
+   "note": "A process of land use"
+  },
+  {
+   "ref": "G000483",
+   "label": "Classical Period geography",
+   "parent": "NAV-int-thought",
+   "basis": "split",
+   "note": "Classical geography and environmental determinism are intellectual history"
+  },
+  {
+   "ref": "G000052",
+   "label": "Climate change",
+   "parent": "G000028",
+   "basis": "reparent",
+   "note": "Climate change is a climatology topic; the bundle with disaster risk was unrelated"
+  },
+  {
+   "ref": "G000049",
+   "label": "Disaster risk",
+   "parent": "G000048",
+   "basis": "reparent",
+   "note": "Direct child of Integrated geography"
+  },
+  {
+   "ref": "G000050",
+   "label": "Resources",
+   "parent": "G000048",
+   "basis": "reparent",
+   "note": "Resources and sustainability were two unrelated big topics"
+  },
+  {
+   "ref": "G000053",
+   "label": "Sustainability",
+   "parent": "G000048",
+   "basis": "reparent",
+   "note": "Resources and sustainability were two unrelated big topics"
+  },
+  {
+   "ref": "G000504",
+   "label": "Atmospheric pressure",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000751",
+   "label": "Coriolis force",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000389",
+   "label": "Polar easterlies",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000761",
+   "label": "Trade wind",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000691",
+   "label": "Westerlies",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000037",
+   "label": "Monsoon",
+   "parent": "NAV-clim-circulation",
+   "basis": "split",
+   "note": "Atmospheric circulation (pressure, Coriolis force, planetary winds, monsoon) is one climatology subtopic"
+  },
+  {
+   "ref": "G000539",
+   "label": "European culture area",
+   "parent": "G000265",
+   "basis": "reparent",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000393",
+   "label": "Latin American culture area",
+   "parent": "G000265",
+   "basis": "reparent",
+   "note": "One of the culture areas"
+  },
+  {
+   "ref": "G000783",
+   "label": "Buddhist sects",
+   "parent": "NAV-cul-religion",
+   "basis": "reparent",
+   "note": "Divisions of a religion belong to the geography of religion"
+  },
+  {
+   "ref": "G000685",
+   "label": "Frontal rainfall",
+   "parent": "NAV-64d6053a0e",
+   "basis": "reparent",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000676",
+   "label": "Orographic rainfall",
+   "parent": "NAV-64d6053a0e",
+   "basis": "reparent",
+   "note": "A type of precipitation: meteorology"
+  },
+  {
+   "ref": "G000124",
+   "label": "location rent",
+   "parent": "NAV-urb-structure",
+   "basis": "reparent",
+   "note": "Land rent drives urban land use"
+  },
+  {
+   "ref": "G000769",
+   "label": "Urban land-use model",
+   "parent": "NAV-urb-structure",
+   "basis": "reparent",
+   "note": "Models of internal urban structure"
+  },
+  {
+   "ref": "G000733",
+   "label": "Urban sprawl",
+   "parent": "NAV-urb-change",
+   "basis": "reparent",
+   "note": "A form of urban growth"
   }
  ],
  "secondary": [
