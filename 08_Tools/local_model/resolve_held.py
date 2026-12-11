@@ -303,6 +303,10 @@ def ingest(folder):
     files = ing.load(data / "manifest.json")["files"]
     core = {k: ing.load(data / v) for k, v in files.items()}
     cand, entries, claims, results, outcome = final(folder)
+    record = bc.OUT / "resolution-record.json"
+    before = bc.load(record) if record.exists() else {"ids": [], "reparented": [], "outcomes": {}}
+    settled = {c: r for c, r in before["outcomes"].items() if r["result"] != "unchecked"}  # earlier verdicts stand
+    entries = [e for e in entries if e["claim_id"] not in settled]
     new, mapping, held = ing.build(core, cand, entries, claims, results, ing.first_free(core))
     if not mapping:
         print("nothing to add", validate(new))
@@ -317,6 +321,7 @@ def ingest(folder):
         ing.save(data / files[key], new[key])
     got = {m["source_claim"] for m in mapping}
     tiers = {t["claim_id"]: t["tier"] for t in targets(paths(folder))}
+    outcome.update(settled)
     for cid, row in outcome.items():
         if row["result"] == "revised":
             gate_result = results[cid]
@@ -325,6 +330,8 @@ def ingest(folder):
                                                       if e["claim_id"] == cid), gate_result).items() if k != "th"})
             if row["result"] == "ok":
                 row["result"] = "unchecked"
+    mapping, moves = before["ids"] + mapping, before["reparented"] + moves
+    got = {m["source_claim"] for m in mapping}
     summary = {"targets": len(outcome), "results": dict(Counter(r["result"] for r in outcome.values())),
                "ingested_by_tier": dict(sorted(Counter(tiers[c] for c in got).items())),
                "quotes_corrected_ingested": sum(outcome[c].get("quote_corrected", False) for c in got),
