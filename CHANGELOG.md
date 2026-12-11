@@ -1,5 +1,6 @@
 # Changelog
 
+- Ingested 172 night-01 concepts into Core (2026-12-11, owner authorized): G000307-G000478 with C000073 onward, after a Claude review of the 213 unflagged claims ($0.16, not independent). Core: 244 concepts, 198 claims. Website data and local builds rebuilt; not deployed. Record: `night-01-staged/candidate/ingestion-record.json`.
 - Scan-checked the night-01 claims against the page images (2026-12-11, owner approved, `scan_check.py`, $1.46): 679 of 682 checked; 521 quotes exact, 142 differ; 377 exact and supported. Model check only; no scientific verdicts, nothing ingested.
 - Drafted evidence claims for the 682 night-01 candidate concepts (2026-12-11, `candidate_claims.py`, no model calls): manifest in the repository, text on the workspace, none verified or admitted. Revised 5 Thai names of the new navigation families. `test_core.py` now expects the current Core (72 concepts, 9 coverage rows). Nothing ingested.
 - Cleaned the night-01 candidate taxonomy (2026-12-11, owner approved, `clean_candidate.py`): 696 concepts to 682 plus 15 navigation families, parents over 10 from 14 to 0, 6 duplicates merged, 8 non-concepts folded into parents. 3 Sonnet calls, $0.32. Model placements, not a scientific review; nothing ingested.

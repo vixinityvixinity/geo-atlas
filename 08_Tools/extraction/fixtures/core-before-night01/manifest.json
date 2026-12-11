@@ -1,0 +1,30 @@
+{
+  "schema_version": "0.2.0",
+  "dataset_id": "tgeo-core",
+  "files": {
+    "concepts": "concepts.json",
+    "id_aliases": "id_aliases.json",
+    "categories": "categories.json",
+    "memberships": "memberships.json",
+    "navigation": "navigation.json",
+    "relationships": "relationships.json",
+    "sources": "sources.json",
+    "coverage": "coverage.json",
+    "claims": "claims.json",
+    "assets": "assets.json",
+    "layout": "layout.json",
+    "clusters": "clusters.json",
+    "spatial_memberships": "spatial_memberships.json",
+    "vocabulary": "vocabulary.json",
+    "scientific_findings": "scientific_findings.json",
+    "finding_sources": "finding_sources.json"
+  },
+  "coverage_note": "Pilot sample only; legacy viewer data is demonstration context, not extracted textbook coverage.",
+  "default_relationship_visibility": [
+    "verified"
+  ],
+  "explore_mode_relationship_visibility": [
+    "verified",
+    "provisional"
+  ]
+}

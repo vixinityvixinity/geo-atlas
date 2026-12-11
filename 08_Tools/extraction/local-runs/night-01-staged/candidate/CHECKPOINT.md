@@ -38,7 +38,23 @@ All placements are model output with a spot check of the moves, not a scientific
   other flag. Reviewer notes are in `controller-runs/ingestion-claims-night01/scan-check/` (workspace only).
 - A model check of transcription and support, not independent and not a scientific verdict. Nothing is admitted.
 
-Open before ingestion:
+## Ingestion (2026-12-11, owner authorized, `ingest_night01.py`)
+
+- Claude Sonnet reviewed the 213 claims with no flag ($0.16): 173 passed, 40 held (21 science, 8 scope, 5 type,
+  4 name, 3 place). 172 ingested (one duplicate name): G000307-G000478 with one claim each (C000073 onward).
+  Numbers start above every reservation of other runs. `ingestion-record.json` maps ids, lists holds, and says how
+  to roll back. Review is not independent and each record says so. 52 Thai names were proposed by the review
+  (`label_th_status: claude_proposed_unverified`). Quotes stay on the workspace.
+- A concept whose parent was not ingested hangs under its nearest ancestor in Core, so the 15 families are not in
+  Core. Two parents now have more than 10 children (Integrated geography 19, Geology 12).
+- Core, website data and both local builds updated. Not deployed, not merged.
+- The pilot snapshot tests now read `08_Tools/extraction/fixtures/core-before-night01`; taxonomy audit regenerated.
+
+Open after ingestion:
+
+- 510 candidate concepts remain: 40 held by the review, 469 not clean at the scan check, 1 duplicate.
+
+Earlier list, before ingestion:
 
 - Owner go-ahead, and how to treat the unverified claims. No Core write and no permanent ID until then.
 - Geologic eras were added as navigation families because no record names them as concepts; they are real
