@@ -1,0 +1,62 @@
+"""Apply 03_Atlas_Core/taxonomy/split-headings.json. Idempotent; standard library only.
+
+core_headings -> Core headings.json (+ 04_Website/src/data copy); the parent heading gives up its members.
+overlay_categories -> taxonomy/overlay.json categories + primary moves.
+Usage: split_headings.py [--check]
+"""
+import hashlib, json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+CORE = ROOT / "03_Atlas_Core" / "data" / "headings.json"
+COPY = ROOT / "04_Website" / "src" / "data" / "headings.json"
+OVERLAY = ROOT / "03_Atlas_Core" / "taxonomy" / "overlay.json"
+SPEC = ROOT / "03_Atlas_Core" / "taxonomy" / "split-headings.json"
+
+
+def rd(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def wr(p, o, indent=2):
+    p.write_text(json.dumps(o, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8", newline="\n")
+
+
+def apply():
+    spec, heads, ov = rd(SPEC), rd(CORE), rd(OVERLAY)
+    by = {h["id"]: h for h in heads}
+    for g in spec["core_headings"]:
+        hid = "NAV-N-" + hashlib.sha1(f"split|{g['parent']}|{g['label']['en']}".encode()).hexdigest()[:10]
+        if hid not in by:
+            h = {"id": hid, "label": g["label"], "parent": g["parent"], "members": list(g["members"]),
+                 "origin": "split_headings", "status": "provisional", "label_th_status": "unverified"}
+            heads.append(h); by[hid] = h
+        par = by[g["parent"]]
+        par["members"] = [m for m in par["members"] if m not in g["members"]]
+    p2g = {m["provisional"]: m["permanent"] for m in rd(ROOT / "03_Atlas_Core" / "ingestion" / "combined" / "id-mapping.json")["concepts"]}
+    cats = {c["id"] for c in ov["categories"]}
+    moved = {m["ref"] for m in ov["moves"]}
+    for g in spec["overlay_categories"]:
+        if g["id"] not in cats:
+            ov["categories"].append({"id": g["id"], "label": g["label"], "parent": g["parent"], "basis": "split",
+                                     "note": g["basis"], "status": "provisional", "label_th_status": "unverified"})
+        for m in g["members"]:
+            old = next((x for x in ov["moves"] if p2g.get(x["ref"], x["ref"]) == m), None)
+            if old:
+                old["parent"], old["basis"], old["note"] = g["id"], "split", g["basis"]
+            else:
+                ov["moves"].append({"ref": m, "label": g.get("labels", {}).get(m, ""), "parent": g["id"], "basis": "split", "note": g["basis"]})
+    return heads, ov
+
+
+def main():
+    heads, ov = apply()
+    if "--check" in sys.argv:
+        if rd(CORE) != heads or rd(OVERLAY) != ov:
+            raise SystemExit("stale: run split_headings.py")
+        print("ok"); return
+    wr(CORE, heads); wr(COPY, heads); wr(OVERLAY, ov, 1); print("written")
+
+
+if __name__ == "__main__":
+    main()

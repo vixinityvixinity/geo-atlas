@@ -62,6 +62,17 @@ class TaxonomyTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "fewer than two"):
             self.apply(bad)
 
+    def test_split_headings_stay_within_limit(self):
+        import collections
+        _, primary, _ = self.apply(self.overlay)
+        kids = collections.Counter(primary.values())
+        for name in ("Endogenic hazards and processes", "Development", "Agricultural geography", "Integrated geography"):
+            node = next(i for i, c in self.apply(self.overlay)[0].items() if c["label"]["en"] == name)
+            self.assertLessEqual(kids[node], 10, name)
+
+    def test_split_spec_is_applied(self):
+        self.assertEqual(__import__("split_headings").apply()[1], self.overlay)
+
     def test_committed_outputs_are_current(self):
         for name, text in T.audit_outputs().items():
             self.assertEqual((T.TAX / name).read_text(encoding="utf-8"), text, name)
