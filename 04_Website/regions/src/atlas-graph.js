@@ -35,7 +35,24 @@
     return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
   }
 
+  // Headings (editorial containers) become tree nodes between a parent and its members; Core concepts are untouched.
+  function withHeadings(data) {
+    const heads = data.headings || [];
+    if (!heads.length) return data;
+    const byId = new Map(heads.map(h => [h.id, h])), under = new Map();
+    for (const h of heads) for (const m of h.members) under.set(m, h.id);
+    const home = id => { while (byId.has(id)) id = byId.get(id).parent; return id; };
+    const cluster = new Map(data.spatial_memberships.map(m => [m.concept_id, m.cluster_id]));
+    return Object.assign({}, data, {
+      concepts: data.concepts.concat(heads.map(h => ({ id: h.id, label: h.label, type: 'navigation category', evidence: [] }))),
+      navigation: data.navigation.filter(e => !(under.has(e.child) && e.parent === home(under.get(e.child))))
+        .concat([...under].map(([child, parent]) => ({ parent, child })), heads.map(h => ({ parent: h.parent, child: h.id }))),
+      spatial_memberships: data.spatial_memberships.concat(heads.map(h => ({ concept_id: h.id, cluster_id: cluster.get(home(h.id)), placement: 'primary' })))
+    });
+  }
+
   function fromCore(data, staged) {
+    data = withHeadings(data);
     const clusters = new Map(data.clusters.map(c => [c.id, c]));
     const roots = data.clusters.filter(c => !c.parent_cluster);
     const rootOf = id => { let c = clusters.get(id), n = 0; while (c && c.parent_cluster && n++ < 20) c = clusters.get(c.parent_cluster); return c; };
