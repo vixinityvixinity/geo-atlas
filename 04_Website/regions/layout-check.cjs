@@ -91,7 +91,31 @@ const dose = w => { const g = Object.assign({}, withStaged, { edges: withStaged.
   return d.reduce((x, y) => x + y, 0) / d.length; };
 const weakMean = dose(0.35), strongMean = dose(0.8), pullRatio = +(strongMean / weakMean).toFixed(2);
 console.log('strength response: all-0.35 ' + weakMean.toFixed(0) + ', all-0.8 ' + strongMean.toFixed(0) + ', ratio ' + pullRatio);
-if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ runs: out, stability, deterministic: same, strengthResponse: { weakMean, strongMean, pullRatio } }, null, 1));
+// Strength response under growth: the Core is expected to reach thousands of concepts, and the ratio drifted with size
+// before (0.78 at 434, 0.91 at 5,000). Grow the real Core + staged graph with the link pattern the real Core has
+// (57% same subject, 21% same branch, 22% across branches; about 1.6 links per concept, mild hub preference) and repeat the dose test.
+function growLinked(base, target, seed, meanDeg = 1.6) {
+  const g = G.grow(base, target, seed), rnd = G.mulberry(seed * 7 + 1);
+  g.edges = g.edges.filter(e => e.kind !== 'provisional');
+  const n = g.nodes.length, T = Lay.structure(g.nodes.map(x => ({ id: x.id, parent: x.parent }))), deg = new Array(n).fill(0);
+  for (const e of g.edges) { deg[e.a]++; deg[e.b]++; }
+  const group = key => { const M = new Map(); for (let i = 0; i < n; i++) { const k = key(i); if (k >= 0) (M.get(k) || M.set(k, []).get(k)).push(i); } return M; };
+  const bySubject = group(i => T.anc1[i]), byBranch = group(i => T.top[i]), all = [...Array(n).keys()];
+  const pick = L => { let b = L[(rnd() * L.length) | 0]; for (let t = 0; t < 2; t++) { const c = L[(rnd() * L.length) | 0]; if (deg[c] > deg[b]) b = c; } return b; };
+  for (let k = Math.round(meanDeg * n / 2) - g.edges.length; k > 0; k--) {
+    const a = (rnd() * n) | 0, u = rnd(), b = pick(u < 0.55 && T.anc1[a] >= 0 ? bySubject.get(T.anc1[a]) : u < 0.78 ? byBranch.get(T.top[a]) : all);
+    if (a === b || (T.depth[a] === 0 && T.depth[b] === 0)) continue;
+    g.edges.push({ a, b, w: 0.2 + 0.7 * rnd(), kind: 'synthetic' }); deg[a]++; deg[b]++;
+  }
+  return G.finish(g);
+}
+const doseOn = (g0, w) => { const g = Object.assign({}, g0, { edges: g0.edges.map(e => Object.assign({}, e, { w })) });
+  const r = run('dose', g), d = g.edges.map(e => Math.hypot(r.result.x[e.a] - r.result.x[e.b], r.result.y[e.a] - r.result.y[e.b]));
+  return d.reduce((x, y) => x + y, 0) / d.length; };
+const scaling = [[withStaged.nodes.length, pullRatio]];
+for (const size of [1000, 2000, 5000]) { const g = growLinked(withStaged, size, 13); scaling.push([size, +(doseOn(g, 0.8) / doseOn(g, 0.35)).toFixed(3)]); }
+console.log('strength response by size: ' + scaling.map(([s, r]) => s + ' ' + r).join(', '));
+if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ runs: out, stability, deterministic: same, strengthResponse: { weakMean, strongMean, pullRatio }, strengthBySize: scaling }, null, 1));
 // Thresholds: fail the check (exit 1) when layout quality regresses.
 const fails = [];
 for (const r of out) {
@@ -102,6 +126,7 @@ for (const r of out) {
 }
 if (!same) fails.push('layout not deterministic');
 if (pullRatio > 0.8) fails.push('strong relationships are not pulled closer than weak ones (ratio ' + pullRatio + ' > 0.8)');
+for (const [size, r] of scaling.slice(1)) if (r > 0.8) fails.push('strength response fades with growth: ratio ' + r + ' at ' + size + ' concepts > 0.8');
 if (stability.cataloguedMedianShift > 15) fails.push('catalogued Core positions moved ' + stability.cataloguedMedianShift);
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
 console.log('layout checks passed');
