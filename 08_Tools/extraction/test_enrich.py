@@ -8,7 +8,7 @@ import unittest
 import enrich
 
 ROOT = Path(__file__).resolve().parents[2]
-CORE = ROOT / "03_Atlas_Core" / "data"
+CORE = Path(__file__).resolve().parent / "fixtures" / "core-before-night01"  # the pilot snapshots predate later ingestion
 PILOT = ROOT / "03_Atlas_Core" / "enrichment" / "pilot-development-settlement"
 PERSONAL = re.compile("|".join(["[A-Za-z]:\\\\+Us" + "ers\\\\", "/Us" + "ers/", "App" + "Data", "@gm" + "ail\\."]))
 CITE = {"url": "https://example.org/a", "title": "Ref", "source_class": "academic", "locator": "p. 1", "quote": "A contrasts with B.",
@@ -273,7 +273,7 @@ class Pilot(unittest.TestCase):
         self.assertLess(depth["after_pending"]["attached_directly_to_discipline"], depth["before"]["attached_directly_to_discipline"])
 
     def test_integration_dry_run_is_reproducible_and_passes_blocking_checks(self):
-        web = ROOT / "04_Website" / "src" / "data"
+        web = CORE
         assessed = json.loads((PILOT / "strength-assessment.json").read_text(encoding="utf8"))
         strengths = {e["id"]: e["layout_strength"] for e in assessed["edges"]}
         live, blocked = enrich.integration_dry_run(self.ctx, web, strengths=strengths), enrich.integration_dry_run(self.ctx, web, True, strengths)

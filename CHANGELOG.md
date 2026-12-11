@@ -1,5 +1,10 @@
 # Changelog
 
+- Regions layout: per-concept pull budget (2026-12-11). `atlas-layout.js` now caps each concept's summed relationship pull at 14 per round (per-link cap 12 to 50), which fixes the strength-response gate on the 444-node Core (0.83 to 0.78, gate 0.8) and keeps 5,000-node spacing (nearest pair 17.4, gate 14). No gate threshold changed; world renderer untouched; layout time and 5,000-concept browser startup unchanged within noise. Not deployed.
+- Ingested 172 night-01 concepts into Core (2026-12-11, owner authorized): G000307-G000478 with C000073 onward, after a Claude review of the 213 unflagged claims ($0.16, not independent). Core: 244 concepts, 198 claims. Website data and local builds rebuilt; not deployed. Record: `night-01-staged/candidate/ingestion-record.json`.
+- Scan-checked the night-01 claims against the page images (2026-12-11, owner approved, `scan_check.py`, $1.46): 679 of 682 checked; 521 quotes exact, 142 differ; 377 exact and supported. Model check only; no scientific verdicts, nothing ingested.
+- Drafted evidence claims for the 682 night-01 candidate concepts (2026-12-11, `candidate_claims.py`, no model calls): manifest in the repository, text on the workspace, none verified or admitted. Revised 5 Thai names of the new navigation families. `test_core.py` now expects the current Core (72 concepts, 9 coverage rows). Nothing ingested.
+- Cleaned the night-01 candidate taxonomy (2026-12-11, owner approved, `clean_candidate.py`): 696 concepts to 682 plus 15 navigation families, parents over 10 from 14 to 0, 6 duplicates merged, 8 non-concepts folded into parents. 3 Sonnet calls, $0.32. Model placements, not a scientific review; nothing ingested.
 - Reviewed staged prose chunks 03-15 through the API (2026-12-11, owner approved): with chunk 02, 2,575 records: 1,867 accepted, 400 fixed, 33 source record only, 225 rejected, 50 filtered; 553 numbers matched the scans and 4 did not (flagged `number_mismatch`, not corrected). Total API cost $1.53. Staging only, not independently checked.
 - Reviewed staged prose chunk 02 of 15 through the API (2026-12-11, `api_review.py`, owner-run test): 123 accepted, 48 fixed, 24 rejected, 3 filtered; 58 numbers matched the scans. Actual cost $0.135. The script now mends a duplicated record line or a backwards line range without a second call. Staging only, not independently checked.
 - Added `08_Tools/local_model/api_review.py` (2026-12-11, owner approved): reviews a staged prose chunk with one direct Sonnet call and a Haiku number check against scans, after a script filter for non-content. Dry run estimates about $3.41 for chunks 02-15. No API call has been made yet. Staging only.
@@ -66,3 +71,9 @@
 - Added resumable Tesseract and Paddle ingestion, separate scan and scientific review inputs, and validated local Core snapshots.
 - Added claim-specific scan verification and staged proposed Core mappings for the supported factual-audit claims.
 - Linked Fact Audit inputs and page coverage, added reviewed ontology placement and separate corrected findings, and added validated local version selection and rollback.
+
+## 2026-12-11: night-01 prose candidate, matching and test batch
+
+- `08_Tools/local_model/build_candidate.py` matches the 2,399 kept prose records to known concepts and classifies the rest in Sonnet batches.
+- 121 matched by label; all 16 batches classified ($0.84): 696 candidate concepts. Nothing ingested, no IDs.
+

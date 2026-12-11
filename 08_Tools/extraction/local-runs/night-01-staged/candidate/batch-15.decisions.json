@@ -1,0 +1,769 @@
+{
+ "decisions": {
+  "TECH-01-p0101-x003": {
+   "action": "attach",
+   "ref": "G000057"
+  },
+  "TECH-01-p0101-x009": {
+   "action": "new",
+   "ref": "TGN-601c91bdc3",
+   "parent": "G000054",
+   "type": "technique",
+   "en": "Color composite image",
+   "th": "ภาพสีผสม"
+  },
+  "TECH-01-p0101-x010": {
+   "action": "attach",
+   "ref": "TGN-601c91bdc3"
+  },
+  "TECH-01-p0102-x002": {
+   "action": "new",
+   "ref": "TGN-1d3b7bda30",
+   "parent": "TGN-601c91bdc3",
+   "type": "classification",
+   "en": "True color composite",
+   "th": "ภาพสีผสมจริง"
+  },
+  "TECH-01-p0102-x003": {
+   "action": "attach",
+   "ref": "TGN-1d3b7bda30"
+  },
+  "TECH-01-p0102-x005": {
+   "action": "new",
+   "ref": "TGN-73a4b5ddf5",
+   "parent": "TGN-601c91bdc3",
+   "type": "classification",
+   "en": "False color composite",
+   "th": "ภาพสีผสมเท็จ"
+  },
+  "TECH-01-p0102-x006": {
+   "action": "attach",
+   "ref": "TGN-73a4b5ddf5"
+  },
+  "TECH-01-p0102-x007": {
+   "action": "attach",
+   "ref": "TGN-73a4b5ddf5"
+  },
+  "TECH-01-p0103-x003": {
+   "action": "new",
+   "ref": "TGN-3f29efdbb7",
+   "parent": "TGP-61ae5242d0",
+   "type": "technique",
+   "en": "Linear contrast stretch",
+   "th": "การเน้นความเปรียบต่างเชิงเส้นตรง"
+  },
+  "TECH-01-p0103-x004": {
+   "action": "new",
+   "ref": "TGN-2dea461564",
+   "parent": "TGP-61ae5242d0",
+   "type": "technique",
+   "en": "Histogram equalization",
+   "th": "ฮิสโตแกรมแบบเสมอภาค"
+  },
+  "TECH-01-p0104-x001": {
+   "action": "attach",
+   "ref": "G000057"
+  },
+  "TECH-01-p0104-x004": {
+   "action": "attach",
+   "ref": "TGP-7cf57a65be"
+  },
+  "TECH-01-p0104-x005": {
+   "action": "attach",
+   "ref": "TGP-fcd480a31c"
+  },
+  "TECH-02-p0001-x001": {
+   "action": "attach",
+   "ref": "TGP-fcd480a31c"
+  },
+  "TECH-02-p0001-x002": {
+   "action": "attach",
+   "ref": "TGN-73a4b5ddf5"
+  },
+  "TECH-02-p0001-x005": {
+   "action": "attach",
+   "ref": "TGN-3911c03641"
+  },
+  "TECH-02-p0001-x006": {
+   "action": "attach",
+   "ref": "TGP-fcd480a31c"
+  },
+  "TECH-02-p0001-x007": {
+   "action": "attach",
+   "ref": "TGN-7574f74aa3"
+  },
+  "TECH-02-p0001-x008": {
+   "action": "attach",
+   "ref": "TGN-23a7df3e13"
+  },
+  "TECH-02-p0001-x009": {
+   "action": "attach",
+   "ref": "TGP-fcd480a31c"
+  },
+  "TECH-02-p0001-x010": {
+   "action": "attach",
+   "ref": "TGP-fcd480a31c"
+  },
+  "TECH-02-p0002-x001": {
+   "action": "attach",
+   "ref": "G000060"
+  },
+  "TECH-02-p0002-x003": {
+   "action": "attach",
+   "ref": "TGP-fcd480a31c"
+  },
+  "TECH-02-p0002-x004": {
+   "action": "attach",
+   "ref": "G000060"
+  },
+  "TECH-02-p0002-x005": {
+   "action": "attach",
+   "ref": "G000060"
+  },
+  "TECH-02-p0002-x007": {
+   "action": "attach",
+   "ref": "TGP-e68c4c6416"
+  },
+  "TECH-02-p0002-x008": {
+   "action": "attach",
+   "ref": "TGP-e68c4c6416"
+  },
+  "TECH-02-p0002-x009": {
+   "action": "attach",
+   "ref": "TGP-e68c4c6416"
+  },
+  "TECH-02-p0002-x010": {
+   "action": "attach",
+   "ref": "TGP-e68c4c6416"
+  },
+  "TECH-02-p0004-x001": {
+   "action": "attach",
+   "ref": "TGP-61ae5242d0"
+  },
+  "TECH-02-p0004-x005": {
+   "action": "attach",
+   "ref": "TGP-e68c4c6416"
+  },
+  "TECH-02-p0004-x006": {
+   "action": "attach",
+   "ref": "TGP-fc04509e50"
+  },
+  "TECH-02-p0004-x009": {
+   "action": "attach",
+   "ref": "G000057"
+  },
+  "TECH-02-p0004-x010": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "TECH-02-p0005-x001": {
+   "action": "attach",
+   "ref": "G000045"
+  },
+  "TECH-02-p0005-x002": {
+   "action": "attach",
+   "ref": "G000045"
+  },
+  "TECH-02-p0005-x005": {
+   "action": "attach",
+   "ref": "G000051"
+  },
+  "TECH-02-p0006-x003": {
+   "action": "attach",
+   "ref": "G000001"
+  },
+  "TECH-02-p0006-x004": {
+   "action": "attach",
+   "ref": "G000034"
+  },
+  "TECH-02-p0006-x005": {
+   "action": "attach",
+   "ref": "G000057"
+  },
+  "TECH-02-p0007-x001": {
+   "action": "attach",
+   "ref": "G000030"
+  },
+  "TECH-02-p0007-x004": {
+   "action": "attach",
+   "ref": "G000031"
+  },
+  "TECH-02-p0008-x001": {
+   "action": "attach",
+   "ref": "G000055"
+  },
+  "TECH-02-p0008-x003": {
+   "action": "attach",
+   "ref": "G000049"
+  },
+  "TECH-02-p0008-x004": {
+   "action": "attach",
+   "ref": "TGP-f10480b2a6"
+  },
+  "TECH-02-p0008-x005": {
+   "action": "attach",
+   "ref": "TGP-acf3b3ad30"
+  },
+  "TECH-02-p0009-x003": {
+   "action": "attach",
+   "ref": "G000057"
+  },
+  "TECH-02-p0015-x001": {
+   "action": "attach",
+   "ref": "G000056"
+  },
+  "TECH-02-p0015-x002": {
+   "action": "new",
+   "ref": "TGN-65a877f166",
+   "parent": "G000054",
+   "type": "technique",
+   "en": "3S technology",
+   "th": "เทคโนโลยีภูมิสารสนเทศ"
+  },
+  "TECH-02-p0015-x003": {
+   "action": "attach",
+   "ref": "G000056"
+  },
+  "TECH-02-p0015-x004": {
+   "action": "new",
+   "ref": "TGN-11f4a19ad7",
+   "parent": "G000056",
+   "type": "concept",
+   "en": "GIS component",
+   "th": "องค์ประกอบของ GIS"
+  },
+  "TECH-02-p0015-x005": {
+   "action": "new",
+   "ref": "TGN-75dea2c2f1",
+   "parent": "TGN-11f4a19ad7",
+   "type": "concept",
+   "en": "GIS hardware",
+   "th": "ฮาร์ดแวร์"
+  },
+  "TECH-02-p0015-x006": {
+   "action": "attach",
+   "ref": "TGN-75dea2c2f1"
+  },
+  "TECH-02-p0015-x007": {
+   "action": "attach",
+   "ref": "TGN-75dea2c2f1"
+  },
+  "TECH-02-p0016-x001": {
+   "action": "attach",
+   "ref": "TGN-75dea2c2f1"
+  },
+  "TECH-02-p0016-x002": {
+   "action": "attach",
+   "ref": "TGN-75dea2c2f1"
+  },
+  "TECH-02-p0016-x003": {
+   "action": "attach",
+   "ref": "TGN-75dea2c2f1"
+  },
+  "TECH-02-p0016-x004": {
+   "action": "attach",
+   "ref": "TGN-75dea2c2f1"
+  },
+  "TECH-02-p0016-x005": {
+   "action": "attach",
+   "ref": "TGN-75dea2c2f1"
+  },
+  "TECH-02-p0016-x006": {
+   "action": "new",
+   "ref": "TGN-415e64a043",
+   "parent": "TGN-11f4a19ad7",
+   "type": "concept",
+   "en": "GIS software",
+   "th": "ซอฟต์แวร์"
+  },
+  "TECH-02-p0016-x007": {
+   "action": "new",
+   "ref": "TGN-9256727026",
+   "parent": "TGN-11f4a19ad7",
+   "type": "concept",
+   "en": "GIS data",
+   "th": "ข้อมูล"
+  },
+  "TECH-02-p0016-x008": {
+   "action": "new",
+   "ref": "TGN-7236276cf1",
+   "parent": "TGN-11f4a19ad7",
+   "type": "concept",
+   "en": "GIS people",
+   "th": "บุคลากร"
+  },
+  "TECH-02-p0016-x009": {
+   "action": "new",
+   "ref": "TGN-b7f9b1bfa8",
+   "parent": "TGN-11f4a19ad7",
+   "type": "concept",
+   "en": "GIS method",
+   "th": "วิธีการ"
+  },
+  "TECH-02-p0016-x010": {
+   "action": "attach",
+   "ref": "TGN-11f4a19ad7"
+  },
+  "TECH-02-p0016-x011": {
+   "action": "new",
+   "ref": "TGN-31f3a4c3ea",
+   "parent": "TGN-9256727026",
+   "type": "concept",
+   "en": "Spatial and attribute data",
+   "th": "ข้อมูลเชิงพื้นที่และข้อมูลอรรถาธิบาย"
+  },
+  "TECH-02-p0017-x001": {
+   "action": "new",
+   "ref": "TGN-12cc5313b5",
+   "parent": "TGN-31f3a4c3ea",
+   "type": "concept",
+   "en": "Spatial data",
+   "th": "ข้อมูลเชิงพื้นที่"
+  },
+  "TECH-02-p0017-x003": {
+   "action": "new",
+   "ref": "TGN-15547d8e02",
+   "parent": "TGN-12cc5313b5",
+   "type": "concept",
+   "en": "Vector data",
+   "th": "ข้อมูลเวกเตอร์"
+  },
+  "TECH-02-p0017-x004": {
+   "action": "new",
+   "ref": "TGN-86794a6e66",
+   "parent": "TGN-15547d8e02",
+   "type": "concept",
+   "en": "Point feature",
+   "th": "จุด"
+  },
+  "TECH-02-p0017-x005": {
+   "action": "new",
+   "ref": "TGN-d7d026a77b",
+   "parent": "TGN-15547d8e02",
+   "type": "concept",
+   "en": "Line feature",
+   "th": "เส้น"
+  },
+  "TECH-02-p0017-x006": {
+   "action": "new",
+   "ref": "TGN-7a9bac2122",
+   "parent": "TGN-15547d8e02",
+   "type": "concept",
+   "en": "Polygon feature",
+   "th": "พื้นที่"
+  },
+  "TECH-02-p0017-x007": {
+   "action": "new",
+   "ref": "TGN-5819d7331e",
+   "parent": "TGN-12cc5313b5",
+   "type": "concept",
+   "en": "Raster data",
+   "th": "ข้อมูลแรสเตอร์"
+  },
+  "TECH-02-p0017-x008": {
+   "action": "attach",
+   "ref": "TGN-5819d7331e"
+  },
+  "TECH-02-p0018-x001": {
+   "action": "attach",
+   "ref": "TGN-12cc5313b5"
+  },
+  "TECH-02-p0018-x002": {
+   "action": "attach",
+   "ref": "TGN-12cc5313b5"
+  },
+  "TECH-02-p0018-x004": {
+   "action": "attach",
+   "ref": "TGN-15547d8e02"
+  },
+  "TECH-02-p0018-x005": {
+   "action": "attach",
+   "ref": "TGN-15547d8e02"
+  },
+  "TECH-02-p0018-x006": {
+   "action": "attach",
+   "ref": "TGN-5819d7331e"
+  },
+  "TECH-02-p0018-x007": {
+   "action": "attach",
+   "ref": "TGN-5819d7331e"
+  },
+  "TECH-02-p0019-x001": {
+   "action": "new",
+   "ref": "TGN-8129c2d381",
+   "parent": "TGN-31f3a4c3ea",
+   "type": "concept",
+   "en": "Attribute data",
+   "th": "ข้อมูลอรรถาธิบาย"
+  },
+  "TECH-02-p0019-x002": {
+   "action": "attach",
+   "ref": "TGN-8129c2d381"
+  },
+  "TECH-02-p0019-x003": {
+   "action": "new",
+   "ref": "TGN-8e1464dda2",
+   "parent": "TGN-8129c2d381",
+   "type": "classification",
+   "en": "Qualitative and quantitative data",
+   "th": "ข้อมูลเชิงคุณภาพและเชิงปริมาณ"
+  },
+  "TECH-02-p0019-x004": {
+   "action": "new",
+   "ref": "TGN-11dc236612",
+   "parent": "TGN-8e1464dda2",
+   "type": "concept",
+   "en": "Qualitative data",
+   "th": "ข้อมูลเชิงคุณภาพ"
+  },
+  "TECH-02-p0019-x005": {
+   "action": "new",
+   "ref": "TGN-5337015847",
+   "parent": "TGN-8e1464dda2",
+   "type": "concept",
+   "en": "Quantitative data",
+   "th": "ข้อมูลเชิงปริมาณ"
+  },
+  "TECH-02-p0019-x006": {
+   "action": "attach",
+   "ref": "TGN-8e1464dda2"
+  },
+  "TECH-02-p0020-x002": {
+   "action": "attach",
+   "ref": "TGP-d1e13c1d17"
+  },
+  "TECH-02-p0020-x004": {
+   "action": "attach",
+   "ref": "TGP-659d4c0504"
+  },
+  "TECH-02-p0020-x006": {
+   "action": "attach",
+   "ref": "TGP-58cda90ce4"
+  },
+  "TECH-02-p0020-x008": {
+   "action": "attach",
+   "ref": "TGP-f3a452a515"
+  },
+  "TECH-02-p0020-x010": {
+   "action": "attach",
+   "ref": "TGP-eb772bb146"
+  },
+  "TECH-02-p0021-x001": {
+   "action": "attach",
+   "ref": "TGN-8e1464dda2"
+  },
+  "TECH-02-p0021-x002": {
+   "action": "new",
+   "ref": "TGN-569920dcb9",
+   "parent": "G000056",
+   "type": "concept",
+   "en": "GIS coordinate system",
+   "th": "ระบบพิกัด"
+  },
+  "TECH-02-p0021-x003": {
+   "action": "attach",
+   "ref": "TGN-7331802990"
+  },
+  "TECH-02-p0021-x004": {
+   "action": "attach",
+   "ref": "TGN-569920dcb9"
+  },
+  "TECH-02-p0021-x005": {
+   "action": "attach",
+   "ref": "TGN-569920dcb9"
+  },
+  "TECH-02-p0021-x006": {
+   "action": "attach",
+   "ref": "TGN-569920dcb9"
+  },
+  "TECH-02-p0021-x007": {
+   "action": "attach",
+   "ref": "TGN-7331802990"
+  },
+  "TECH-02-p0021-x008": {
+   "action": "attach",
+   "ref": "TGN-7331802990"
+  },
+  "TECH-02-p0021-x009": {
+   "action": "new",
+   "ref": "TGN-a67c3221fa",
+   "parent": "G000056",
+   "type": "technique",
+   "en": "GIS preliminary analysis tool",
+   "th": "เครื่องมือ GIS เบื้องต้น"
+  },
+  "TECH-02-p0021-x010": {
+   "action": "new",
+   "ref": "TGN-7cd9148ec5",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Query",
+   "th": "การเรียกค้นข้อมูล"
+  },
+  "TECH-02-p0022-x001": {
+   "action": "new",
+   "ref": "TGN-60bd267cae",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Reclassify",
+   "th": "การจัดกลุ่มข้อมูลใหม่"
+  },
+  "TECH-02-p0022-x003": {
+   "action": "new",
+   "ref": "TGN-00fd7a2735",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Dissolve",
+   "th": "การยุบรวมข้อมูล"
+  },
+  "TECH-02-p0022-x005": {
+   "action": "new",
+   "ref": "TGN-e3a93fa811",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Clip",
+   "th": "การตัดข้อมูล"
+  },
+  "TECH-02-p0022-x007": {
+   "action": "new",
+   "ref": "TGN-f9423825bb",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Erase",
+   "th": "การลบข้อมูล"
+  },
+  "TECH-02-p0023-x001": {
+   "action": "new",
+   "ref": "TGN-14091a9f24",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Merge",
+   "th": "การผสานข้อมูล"
+  },
+  "TECH-02-p0023-x003": {
+   "action": "new",
+   "ref": "TGN-db43bff34c",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Append",
+   "th": "การผนวกข้อมูล"
+  },
+  "TECH-02-p0023-x005": {
+   "action": "new",
+   "ref": "TGN-67ad5a07a2",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Union",
+   "th": "การรวมข้อมูล"
+  },
+  "TECH-02-p0023-x007": {
+   "action": "new",
+   "ref": "TGN-0a25ba5991",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Update",
+   "th": "การปรับแก้ข้อมูล"
+  },
+  "TECH-02-p0024-x001": {
+   "action": "new",
+   "ref": "TGN-6c96caaf29",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Intersect",
+   "th": "การหาพื้นที่ซ้อนทับ"
+  },
+  "TECH-02-p0024-x002": {
+   "action": "attach",
+   "ref": "TGN-6c96caaf29"
+  },
+  "TECH-02-p0024-x003": {
+   "action": "new",
+   "ref": "TGN-e53c2ea1fe",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Buffer",
+   "th": "การสร้างแนวกันชน"
+  },
+  "TECH-02-p0024-x004": {
+   "action": "attach",
+   "ref": "TGN-e53c2ea1fe"
+  },
+  "TECH-02-p0024-x005": {
+   "action": "attach",
+   "ref": "TGN-e3a93fa811"
+  },
+  "TECH-02-p0024-x006": {
+   "action": "attach",
+   "ref": "TGN-e3a93fa811"
+  },
+  "TECH-02-p0024-x007": {
+   "action": "new",
+   "ref": "TGN-828845d391",
+   "parent": "TGN-a67c3221fa",
+   "type": "technique",
+   "en": "Eliminate",
+   "th": "การขจัดข้อมูล"
+  },
+  "TECH-02-p0024-x008": {
+   "action": "attach",
+   "ref": "TGN-a67c3221fa"
+  },
+  "TECH-02-p0024-x010": {
+   "action": "attach",
+   "ref": "TGN-a67c3221fa"
+  },
+  "TECH-02-p0025-x001": {
+   "action": "new",
+   "ref": "TGN-044e370e96",
+   "parent": "TGN-9256727026",
+   "type": "concept",
+   "en": "GIS data layer",
+   "th": "ชั้นข้อมูล"
+  },
+  "TECH-02-p0025-x002": {
+   "action": "attach",
+   "ref": "TGN-044e370e96"
+  },
+  "TECH-02-p0025-x003": {
+   "action": "attach",
+   "ref": "TGN-044e370e96"
+  },
+  "TECH-02-p0025-x004": {
+   "action": "attach",
+   "ref": "TGN-044e370e96"
+  },
+  "TECH-02-p0025-x005": {
+   "action": "attach",
+   "ref": "TGN-044e370e96"
+  },
+  "TECH-02-p0025-x006": {
+   "action": "new",
+   "ref": "TGN-606d57b736",
+   "parent": "G000056",
+   "type": "technique",
+   "en": "Overlay analysis",
+   "th": "การวิเคราะห์ซ้อนทับ"
+  },
+  "TECH-02-p0025-x007": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0025-x008": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0025-x009": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0025-x010": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0025-x011": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0026-x001": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0026-x002": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0026-x003": {
+   "action": "attach",
+   "ref": "TGN-606d57b736"
+  },
+  "TECH-02-p0026-x004": {
+   "action": "new",
+   "ref": "TGN-db99b4825a",
+   "parent": "G000056",
+   "type": "method",
+   "en": "GIS problem solving steps",
+   "th": "ขั้นตอนการแก้ปัญหาด้วย GIS"
+  },
+  "TECH-02-p0026-x005": {
+   "action": "attach",
+   "ref": "TGN-db99b4825a"
+  },
+  "TECH-02-p0026-x006": {
+   "action": "new",
+   "ref": "TGN-b3f0b1b513",
+   "parent": "G000056",
+   "type": "technique",
+   "en": "GIS map presentation",
+   "th": "การนำเสนอข้อมูลเป็นแผนที่"
+  },
+  "TECH-02-p0026-x007": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0026-x008": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0026-x009": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0026-x010": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x002": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x003": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x004": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x005": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x006": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x007": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x008": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x009": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x010": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0027-x011": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  },
+  "TECH-02-p0028-x001": {
+   "action": "attach",
+   "ref": "G000056"
+  },
+  "TECH-02-p0028-x002": {
+   "action": "attach",
+   "ref": "G000056"
+  },
+  "TECH-02-p0028-x004": {
+   "action": "attach",
+   "ref": "TGN-b3f0b1b513"
+  }
+ },
+ "problems": []
+}

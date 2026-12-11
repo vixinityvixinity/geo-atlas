@@ -1,0 +1,1279 @@
+{
+ "schema": 1,
+ "run": "night-01-prose",
+ "date": "2026-12-11",
+ "authorization": "owner, project thread, 2026-12-11: Claude review is enough to ingest for now",
+ "summary": {
+  "reviewed": 213,
+  "results": {
+   "ok": 173,
+   "hold": 40
+  },
+  "held_by_check": {
+   "scope": 8,
+   "science": 21,
+   "type": 5,
+   "place": 3,
+   "name": 4
+  },
+  "ingested": 172,
+  "first": "G000307",
+  "last": "G000478",
+  "thai_names_proposed_by_review": 52,
+  "core_after": {
+   "concepts": 244,
+   "aliases": 47,
+   "categories": 29,
+   "relationships": 37,
+   "navigation_edges": 229,
+   "claims": 198,
+   "assets": 6
+  },
+  "parents_over_10": {
+   "Integrated geography": 19,
+   "Geology": 12
+  }
+ },
+ "ids": [
+  {
+   "provisional": "TGN-65a877f166",
+   "permanent": "G000307",
+   "claim": "C000073",
+   "source_claim": "ENRC-TECH-02-p0015-x002"
+  },
+  {
+   "provisional": "TGN-000e793db7",
+   "permanent": "G000308",
+   "claim": "C000074",
+   "source_claim": "ENRC-PHYS-02-p0091-x003"
+  },
+  {
+   "provisional": "TGN-0345a9ff89",
+   "permanent": "G000309",
+   "claim": "C000075",
+   "source_claim": "ENRC-PHYS-02-p0048-x010"
+  },
+  {
+   "provisional": "TGN-0376e59889",
+   "permanent": "G000310",
+   "claim": "C000076",
+   "source_claim": "ENRC-PHYS-01-p0017-x002"
+  },
+  {
+   "provisional": "TGN-11f4a19ad7",
+   "permanent": "G000311",
+   "claim": "C000077",
+   "source_claim": "ENRC-TECH-02-p0015-x004"
+  },
+  {
+   "provisional": "TGN-13c6cb1c4d",
+   "permanent": "G000312",
+   "claim": "C000078",
+   "source_claim": "ENRC-PHYS-03-p0089-x006"
+  },
+  {
+   "provisional": "TGN-2265c60667",
+   "permanent": "G000313",
+   "claim": "C000079",
+   "source_claim": "ENRC-PHYS-03-p0051-x001"
+  },
+  {
+   "provisional": "TGN-35e3800c7e",
+   "permanent": "G000314",
+   "claim": "C000080",
+   "source_claim": "ENRC-HUM-01-p0077-x003"
+  },
+  {
+   "provisional": "TGN-597ad3af25",
+   "permanent": "G000315",
+   "claim": "C000081",
+   "source_claim": "ENRC-PHYS-02-p0050-x005"
+  },
+  {
+   "provisional": "TGN-5ac8834cd9",
+   "permanent": "G000316",
+   "claim": "C000082",
+   "source_claim": "ENRC-HUM-02-p0096-x004"
+  },
+  {
+   "provisional": "TGN-63bf6c6ad3",
+   "permanent": "G000317",
+   "claim": "C000083",
+   "source_claim": "ENRC-PHYS-03-p0081-x007"
+  },
+  {
+   "provisional": "TGN-6ad86b52e7",
+   "permanent": "G000318",
+   "claim": "C000084",
+   "source_claim": "ENRC-PHYS-03-p0089-x003"
+  },
+  {
+   "provisional": "TGN-7033e90fcd",
+   "permanent": "G000319",
+   "claim": "C000085",
+   "source_claim": "ENRC-PHYS-02-p0081-x003"
+  },
+  {
+   "provisional": "TGN-73c6dd6950",
+   "permanent": "G000320",
+   "claim": "C000086",
+   "source_claim": "ENRC-PHYS-02-p0003-x005"
+  },
+  {
+   "provisional": "TGN-7593c0ee8e",
+   "permanent": "G000321",
+   "claim": "C000087",
+   "source_claim": "ENRC-PHYS-01-p0034-x009"
+  },
+  {
+   "provisional": "TGN-826182ff13",
+   "permanent": "G000322",
+   "claim": "C000088",
+   "source_claim": "ENRC-PHYS-02-p0077-x004"
+  },
+  {
+   "provisional": "TGN-8bcff2ab7a",
+   "permanent": "G000323",
+   "claim": "C000089",
+   "source_claim": "ENRC-PHYS-01-p0017-x006"
+  },
+  {
+   "provisional": "TGN-8ffd9b3543",
+   "permanent": "G000324",
+   "claim": "C000090",
+   "source_claim": "ENRC-PHYS-03-p0106-x001"
+  },
+  {
+   "provisional": "TGN-a67c3221fa",
+   "permanent": "G000325",
+   "claim": "C000091",
+   "source_claim": "ENRC-TECH-02-p0021-x009"
+  },
+  {
+   "provisional": "TGN-ab16912a7a",
+   "permanent": "G000326",
+   "claim": "C000092",
+   "source_claim": "ENRC-HUM-04-p0046-x003"
+  },
+  {
+   "provisional": "TGN-ac58bf0f87",
+   "permanent": "G000327",
+   "claim": "C000093",
+   "source_claim": "ENRC-PHYS-03-p0089-x005"
+  },
+  {
+   "provisional": "TGN-b13b65d490",
+   "permanent": "G000328",
+   "claim": "C000094",
+   "source_claim": "ENRC-TECH-01-p0020-x008"
+  },
+  {
+   "provisional": "TGN-c0957a7778",
+   "permanent": "G000329",
+   "claim": "C000095",
+   "source_claim": "ENRC-PHYS-01-p0017-x003"
+  },
+  {
+   "provisional": "TGN-c8b543be30",
+   "permanent": "G000330",
+   "claim": "C000096",
+   "source_claim": "ENRC-TECH-01-p0033-x001"
+  },
+  {
+   "provisional": "TGN-d0e65870af",
+   "permanent": "G000331",
+   "claim": "C000097",
+   "source_claim": "ENRC-PHYS-03-p0060-x003"
+  },
+  {
+   "provisional": "TGN-d33193ba32",
+   "permanent": "G000332",
+   "claim": "C000098",
+   "source_claim": "ENRC-PHYS-03-p0095-x009"
+  },
+  {
+   "provisional": "TGN-f98669cc9b",
+   "permanent": "G000333",
+   "claim": "C000099",
+   "source_claim": "ENRC-PHYS-02-p0077-x003"
+  },
+  {
+   "provisional": "TGN-ffa2fbc77b",
+   "permanent": "G000334",
+   "claim": "C000100",
+   "source_claim": "ENRC-PHYS-01-p0017-x005"
+  },
+  {
+   "provisional": "TGP-09d2ecc771",
+   "permanent": "G000335",
+   "claim": "C000101",
+   "source_claim": "ENRC-PHYS-02-p0094-x004"
+  },
+  {
+   "provisional": "TGP-40e423a41d",
+   "permanent": "G000336",
+   "claim": "C000102",
+   "source_claim": "ENRC-PHYS-03-p0083-x002"
+  },
+  {
+   "provisional": "TGP-41f95c8a8e",
+   "permanent": "G000337",
+   "claim": "C000103",
+   "source_claim": "ENRC-HUM-02-p0104-x004"
+  },
+  {
+   "provisional": "TGP-5e26290c75",
+   "permanent": "G000338",
+   "claim": "C000104",
+   "source_claim": "ENRC-PHYS-03-p0083-x003"
+  },
+  {
+   "provisional": "TGP-e10758f3d9",
+   "permanent": "G000339",
+   "claim": "C000105",
+   "source_claim": "ENRC-PHYS-02-p0033-x008"
+  },
+  {
+   "provisional": "TGP-e68c4c6416",
+   "permanent": "G000340",
+   "claim": "C000106",
+   "source_claim": "ENRC-TECH-01-p0104-x003"
+  },
+  {
+   "provisional": "TGP-eb772bb146",
+   "permanent": "G000341",
+   "claim": "C000107",
+   "source_claim": "ENRC-TECH-02-p0019-x007"
+  },
+  {
+   "provisional": "TGP-fcd480a31c",
+   "permanent": "G000342",
+   "claim": "C000108",
+   "source_claim": "ENRC-TECH-01-p0085-x007"
+  },
+  {
+   "provisional": "TGN-0184ec0c3d",
+   "permanent": "G000343",
+   "claim": "C000109",
+   "source_claim": "ENRC-PHYS-02-p0048-x001"
+  },
+  {
+   "provisional": "TGN-0334a0b121",
+   "permanent": "G000344",
+   "claim": "C000110",
+   "source_claim": "ENRC-PHYS-02-p0083-x002"
+  },
+  {
+   "provisional": "TGN-0812a4abeb",
+   "permanent": "G000345",
+   "claim": "C000111",
+   "source_claim": "ENRC-PHYS-02-p0051-x003"
+  },
+  {
+   "provisional": "TGN-0a7a1d1aec",
+   "permanent": "G000346",
+   "claim": "C000112",
+   "source_claim": "ENRC-HUM-04-p0046-x008"
+  },
+  {
+   "provisional": "TGN-0d2b8f8823",
+   "permanent": "G000347",
+   "claim": "C000113",
+   "source_claim": "ENRC-TECH-01-p0033-x002"
+  },
+  {
+   "provisional": "TGN-0d6a25e661",
+   "permanent": "G000348",
+   "claim": "C000114",
+   "source_claim": "ENRC-TECH-01-p0021-x003"
+  },
+  {
+   "provisional": "TGN-0feb7bd87c",
+   "permanent": "G000349",
+   "claim": "C000115",
+   "source_claim": "ENRC-PHYS-03-p0082-x004"
+  },
+  {
+   "provisional": "TGN-101456bdd9",
+   "permanent": "G000350",
+   "claim": "C000116",
+   "source_claim": "ENRC-PHYS-03-p0052-x005"
+  },
+  {
+   "provisional": "TGN-133d79e765",
+   "permanent": "G000351",
+   "claim": "C000117",
+   "source_claim": "ENRC-HUM-02-p0097-x006"
+  },
+  {
+   "provisional": "TGN-134f26b316",
+   "permanent": "G000352",
+   "claim": "C000118",
+   "source_claim": "ENRC-HUM-02-p0102-x004"
+  },
+  {
+   "provisional": "TGN-14491965a3",
+   "permanent": "G000353",
+   "claim": "C000119",
+   "source_claim": "ENRC-PHYS-01-p0018-x003"
+  },
+  {
+   "provisional": "TGN-1625b672e7",
+   "permanent": "G000354",
+   "claim": "C000120",
+   "source_claim": "ENRC-PHYS-02-p0078-x002"
+  },
+  {
+   "provisional": "TGN-230cd6cf02",
+   "permanent": "G000355",
+   "claim": "C000121",
+   "source_claim": "ENRC-PHYS-02-p0003-x006"
+  },
+  {
+   "provisional": "TGN-24a81b19a4",
+   "permanent": "G000356",
+   "claim": "C000122",
+   "source_claim": "ENRC-HUM-02-p0076-x004"
+  },
+  {
+   "provisional": "TGN-2a4f159efb",
+   "permanent": "G000357",
+   "claim": "C000123",
+   "source_claim": "ENRC-HUM-02-p0104-x002"
+  },
+  {
+   "provisional": "TGN-2ce1483ea7",
+   "permanent": "G000358",
+   "claim": "C000124",
+   "source_claim": "ENRC-TECH-01-p0021-x005"
+  },
+  {
+   "provisional": "TGN-2ee7617369",
+   "permanent": "G000359",
+   "claim": "C000125",
+   "source_claim": "ENRC-PHYS-02-p0051-x008"
+  },
+  {
+   "provisional": "TGN-2f5ab28873",
+   "permanent": "G000360",
+   "claim": "C000126",
+   "source_claim": "ENRC-PHYS-02-p0083-x004"
+  },
+  {
+   "provisional": "TGN-369c81979e",
+   "permanent": "G000361",
+   "claim": "C000127",
+   "source_claim": "ENRC-PHYS-03-p0082-x003"
+  },
+  {
+   "provisional": "TGN-415e64a043",
+   "permanent": "G000362",
+   "claim": "C000128",
+   "source_claim": "ENRC-TECH-02-p0016-x006"
+  },
+  {
+   "provisional": "TGN-4235306f70",
+   "permanent": "G000363",
+   "claim": "C000129",
+   "source_claim": "ENRC-HUM-04-p0031-x010"
+  },
+  {
+   "provisional": "TGN-42e376e0a3",
+   "permanent": "G000364",
+   "claim": "C000130",
+   "source_claim": "ENRC-PHYS-01-p0022-x003"
+  },
+  {
+   "provisional": "TGN-449195cb85",
+   "permanent": "G000365",
+   "claim": "C000131",
+   "source_claim": "ENRC-PHYS-03-p0018-x007"
+  },
+  {
+   "provisional": "TGN-4ad7372b7d",
+   "permanent": "G000366",
+   "claim": "C000132",
+   "source_claim": "ENRC-PHYS-03-p0082-x002"
+  },
+  {
+   "provisional": "TGN-4f1ea7bc1e",
+   "permanent": "G000367",
+   "claim": "C000133",
+   "source_claim": "ENRC-TECH-01-p0083-x005"
+  },
+  {
+   "provisional": "TGN-51423dc2d0",
+   "permanent": "G000368",
+   "claim": "C000134",
+   "source_claim": "ENRC-HUM-04-p0028-x002"
+  },
+  {
+   "provisional": "TGN-5a0aa44a19",
+   "permanent": "G000369",
+   "claim": "C000135",
+   "source_claim": "ENRC-HUM-02-p0102-x002"
+  },
+  {
+   "provisional": "TGN-5e7a3cf444",
+   "permanent": "G000370",
+   "claim": "C000136",
+   "source_claim": "ENRC-PHYS-03-p0080-x012"
+  },
+  {
+   "provisional": "TGN-60bd267cae",
+   "permanent": "G000371",
+   "claim": "C000137",
+   "source_claim": "ENRC-TECH-02-p0022-x001"
+  },
+  {
+   "provisional": "TGN-7574f74aa3",
+   "permanent": "G000372",
+   "claim": "C000138",
+   "source_claim": "ENRC-HUM-04-p0036-x003"
+  },
+  {
+   "provisional": "TGN-75dea2c2f1",
+   "permanent": "G000373",
+   "claim": "C000139",
+   "source_claim": "ENRC-TECH-02-p0015-x005"
+  },
+  {
+   "provisional": "TGN-7cd9148ec5",
+   "permanent": "G000374",
+   "claim": "C000140",
+   "source_claim": "ENRC-TECH-02-p0021-x010"
+  },
+  {
+   "provisional": "TGN-7f39e49160",
+   "permanent": "G000375",
+   "claim": "C000141",
+   "source_claim": "ENRC-HUM-04-p0034-x002"
+  },
+  {
+   "provisional": "TGN-8bfde2182f",
+   "permanent": "G000376",
+   "claim": "C000142",
+   "source_claim": "ENRC-PHYS-03-p0082-x001"
+  },
+  {
+   "provisional": "TGN-8d34d28580",
+   "permanent": "G000377",
+   "claim": "C000143",
+   "source_claim": "ENRC-TECH-01-p0025-x007"
+  },
+  {
+   "provisional": "TGN-917511cd37",
+   "permanent": "G000378",
+   "claim": "C000144",
+   "source_claim": "ENRC-PHYS-03-p0096-x001"
+  },
+  {
+   "provisional": "TGN-9256727026",
+   "permanent": "G000379",
+   "claim": "C000145",
+   "source_claim": "ENRC-TECH-02-p0016-x007"
+  },
+  {
+   "provisional": "TGN-a5b6a1f6d2",
+   "permanent": "G000380",
+   "claim": "C000146",
+   "source_claim": "ENRC-PHYS-02-p0019-x002"
+  },
+  {
+   "provisional": "TGN-a7c6712175",
+   "permanent": "G000381",
+   "claim": "C000147",
+   "source_claim": "ENRC-TECH-01-p0024-x006"
+  },
+  {
+   "provisional": "TGN-c5a7ebefad",
+   "permanent": "G000382",
+   "claim": "C000148",
+   "source_claim": "ENRC-PHYS-02-p0028-x007"
+  },
+  {
+   "provisional": "TGN-cb7a82c317",
+   "permanent": "G000383",
+   "claim": "C000149",
+   "source_claim": "ENRC-PHYS-03-p0053-x001"
+  },
+  {
+   "provisional": "TGN-cda80315b1",
+   "permanent": "G000384",
+   "claim": "C000150",
+   "source_claim": "ENRC-TECH-01-p0021-x007"
+  },
+  {
+   "provisional": "TGN-cf68600eb7",
+   "permanent": "G000385",
+   "claim": "C000151",
+   "source_claim": "ENRC-PHYS-03-p0051-x002"
+  },
+  {
+   "provisional": "TGN-dfebbda7af",
+   "permanent": "G000386",
+   "claim": "C000152",
+   "source_claim": "ENRC-PHYS-02-p0088-x003"
+  },
+  {
+   "provisional": "TGN-e3422ab6fa",
+   "permanent": "G000387",
+   "claim": "C000153",
+   "source_claim": "ENRC-HUM-02-p0104-x003"
+  },
+  {
+   "provisional": "TGN-ebcf714f0d",
+   "permanent": "G000388",
+   "claim": "C000154",
+   "source_claim": "ENRC-PHYS-03-p0051-x004"
+  },
+  {
+   "provisional": "TGN-f5277069ad",
+   "permanent": "G000389",
+   "claim": "C000155",
+   "source_claim": "ENRC-PHYS-02-p0088-x002"
+  },
+  {
+   "provisional": "TGN-fc18569abe",
+   "permanent": "G000390",
+   "claim": "C000156",
+   "source_claim": "ENRC-HUM-02-p0097-x004"
+  },
+  {
+   "provisional": "TGN-fcc5d4ada7",
+   "permanent": "G000391",
+   "claim": "C000157",
+   "source_claim": "ENRC-TECH-01-p0052-x004"
+  },
+  {
+   "provisional": "TGP-17fcce71bb",
+   "permanent": "G000392",
+   "claim": "C000158",
+   "source_claim": "ENRC-PHYS-03-p0090-x010"
+  },
+  {
+   "provisional": "TGP-185c4ab128",
+   "permanent": "G000393",
+   "claim": "C000159",
+   "source_claim": "ENRC-HUM-02-p0016-x001"
+  },
+  {
+   "provisional": "TGP-1e7054c68c",
+   "permanent": "G000394",
+   "claim": "C000160",
+   "source_claim": "ENRC-TECH-02-p0004-x002"
+  },
+  {
+   "provisional": "TGP-38c1f9683d",
+   "permanent": "G000395",
+   "claim": "C000161",
+   "source_claim": "ENRC-PHYS-02-p0082-x002"
+  },
+  {
+   "provisional": "TGP-58cda90ce4",
+   "permanent": "G000396",
+   "claim": "C000162",
+   "source_claim": "ENRC-TECH-02-p0020-x005"
+  },
+  {
+   "provisional": "TGP-61ae5242d0",
+   "permanent": "G000397",
+   "claim": "C000163",
+   "source_claim": "ENRC-TECH-02-p0004-x007"
+  },
+  {
+   "provisional": "TGP-97e96a8137",
+   "permanent": "G000398",
+   "claim": "C000164",
+   "source_claim": "ENRC-PHYS-03-p0054-x005"
+  },
+  {
+   "provisional": "TGP-b451b3af07",
+   "permanent": "G000399",
+   "claim": "C000165",
+   "source_claim": "ENRC-HUM-03-p0073-x010"
+  },
+  {
+   "provisional": "TGP-bedcdcc088",
+   "permanent": "G000400",
+   "claim": "C000166",
+   "source_claim": "ENRC-PHYS-03-p0059-x010"
+  },
+  {
+   "provisional": "TGP-d1e13c1d17",
+   "permanent": "G000401",
+   "claim": "C000167",
+   "source_claim": "ENRC-TECH-02-p0019-x008"
+  },
+  {
+   "provisional": "TGP-f3a452a515",
+   "permanent": "G000402",
+   "claim": "C000168",
+   "source_claim": "ENRC-TECH-02-p0020-x007"
+  },
+  {
+   "provisional": "TGN-00fd7a2735",
+   "permanent": "G000403",
+   "claim": "C000169",
+   "source_claim": "ENRC-TECH-02-p0022-x003"
+  },
+  {
+   "provisional": "TGN-1739255434",
+   "permanent": "G000404",
+   "claim": "C000170",
+   "source_claim": "ENRC-PHYS-02-p0036-x013"
+  },
+  {
+   "provisional": "TGN-1a447075cb",
+   "permanent": "G000405",
+   "claim": "C000171",
+   "source_claim": "ENRC-PHYS-03-p0015-x001"
+  },
+  {
+   "provisional": "TGN-22bfcee7e1",
+   "permanent": "G000406",
+   "claim": "C000172",
+   "source_claim": "ENRC-PHYS-03-p0069-x017"
+  },
+  {
+   "provisional": "TGN-29e15f8cc1",
+   "permanent": "G000407",
+   "claim": "C000173",
+   "source_claim": "ENRC-PHYS-03-p0018-x009"
+  },
+  {
+   "provisional": "TGN-2c81908eff",
+   "permanent": "G000408",
+   "claim": "C000174",
+   "source_claim": "ENRC-HUM-03-p0048-x001"
+  },
+  {
+   "provisional": "TGN-2dea461564",
+   "permanent": "G000409",
+   "claim": "C000175",
+   "source_claim": "ENRC-TECH-01-p0103-x004"
+  },
+  {
+   "provisional": "TGN-35a6f18dab",
+   "permanent": "G000410",
+   "claim": "C000176",
+   "source_claim": "ENRC-PHYS-01-p0025-x007"
+  },
+  {
+   "provisional": "TGN-3d774464f2",
+   "permanent": "G000411",
+   "claim": "C000177",
+   "source_claim": "ENRC-PHYS-02-p0089-x002"
+  },
+  {
+   "provisional": "TGN-3f29efdbb7",
+   "permanent": "G000412",
+   "claim": "C000178",
+   "source_claim": "ENRC-TECH-01-p0103-x003"
+  },
+  {
+   "provisional": "TGN-484a534a4a",
+   "permanent": "G000413",
+   "claim": "C000179",
+   "source_claim": "ENRC-PHYS-02-p0037-x004"
+  },
+  {
+   "provisional": "TGN-4926788231",
+   "permanent": "G000414",
+   "claim": "C000180",
+   "source_claim": "ENRC-PHYS-02-p0037-x002"
+  },
+  {
+   "provisional": "TGN-4b801c8342",
+   "permanent": "G000415",
+   "claim": "C000181",
+   "source_claim": "ENRC-HUM-03-p0026-x001"
+  },
+  {
+   "provisional": "TGN-63e8c8feb3",
+   "permanent": "G000416",
+   "claim": "C000182",
+   "source_claim": "ENRC-PHYS-03-p0076-x001"
+  },
+  {
+   "provisional": "TGN-73a4b5ddf5",
+   "permanent": "G000417",
+   "claim": "C000183",
+   "source_claim": "ENRC-TECH-01-p0102-x005"
+  },
+  {
+   "provisional": "TGN-7535bfd64f",
+   "permanent": "G000418",
+   "claim": "C000184",
+   "source_claim": "ENRC-PHYS-02-p0096-x003"
+  },
+  {
+   "provisional": "TGN-76800e0f16",
+   "permanent": "G000419",
+   "claim": "C000185",
+   "source_claim": "ENRC-PHYS-03-p0018-x006"
+  },
+  {
+   "provisional": "TGN-8129c2d381",
+   "permanent": "G000420",
+   "claim": "C000186",
+   "source_claim": "ENRC-TECH-02-p0019-x001"
+  },
+  {
+   "provisional": "TGN-8ab5cbe29f",
+   "permanent": "G000421",
+   "claim": "C000187",
+   "source_claim": "ENRC-TECH-01-p0063-x002"
+  },
+  {
+   "provisional": "TGN-95d542a984",
+   "permanent": "G000422",
+   "claim": "C000188",
+   "source_claim": "ENRC-TECH-01-p0088-x008"
+  },
+  {
+   "provisional": "TGN-a092f5e429",
+   "permanent": "G000423",
+   "claim": "C000189",
+   "source_claim": "ENRC-PHYS-01-p0029-x010"
+  },
+  {
+   "provisional": "TGN-a2106e9d0c",
+   "permanent": "G000424",
+   "claim": "C000190",
+   "source_claim": "ENRC-HUM-03-p0027-x007"
+  },
+  {
+   "provisional": "TGN-a69f9b95d9",
+   "permanent": "G000425",
+   "claim": "C000191",
+   "source_claim": "ENRC-HUM-03-p0027-x006"
+  },
+  {
+   "provisional": "TGN-a82670230c",
+   "permanent": "G000426",
+   "claim": "C000192",
+   "source_claim": "ENRC-PHYS-01-p0042-x004"
+  },
+  {
+   "provisional": "TGN-ae1a54415f",
+   "permanent": "G000427",
+   "claim": "C000193",
+   "source_claim": "ENRC-HUM-03-p0046-x005"
+  },
+  {
+   "provisional": "TGN-b145abbd55",
+   "permanent": "G000428",
+   "claim": "C000194",
+   "source_claim": "ENRC-PHYS-03-p0053-x006"
+  },
+  {
+   "provisional": "TGN-b8d7b796a6",
+   "permanent": "G000429",
+   "claim": "C000195",
+   "source_claim": "ENRC-PHYS-02-p0037-x003"
+  },
+  {
+   "provisional": "TGN-be3b99843b",
+   "permanent": "G000430",
+   "claim": "C000196",
+   "source_claim": "ENRC-PHYS-02-p0032-x002"
+  },
+  {
+   "provisional": "TGN-be44467c2a",
+   "permanent": "G000431",
+   "claim": "C000197",
+   "source_claim": "ENRC-PHYS-02-p0096-x005"
+  },
+  {
+   "provisional": "TGN-c676d3a363",
+   "permanent": "G000432",
+   "claim": "C000198",
+   "source_claim": "ENRC-PHYS-03-p0102-x007"
+  },
+  {
+   "provisional": "TGN-c8b4d5e60e",
+   "permanent": "G000433",
+   "claim": "C000199",
+   "source_claim": "ENRC-PHYS-03-p0103-x002"
+  },
+  {
+   "provisional": "TGN-c9d0610946",
+   "permanent": "G000434",
+   "claim": "C000200",
+   "source_claim": "ENRC-PHYS-02-p0059-x001"
+  },
+  {
+   "provisional": "TGN-ca2ee05542",
+   "permanent": "G000435",
+   "claim": "C000201",
+   "source_claim": "ENRC-PHYS-01-p0025-x002"
+  },
+  {
+   "provisional": "TGN-cf2ebee51b",
+   "permanent": "G000436",
+   "claim": "C000202",
+   "source_claim": "ENRC-PHYS-01-p0029-x005"
+  },
+  {
+   "provisional": "TGN-d4ef57b9fa",
+   "permanent": "G000437",
+   "claim": "C000203",
+   "source_claim": "ENRC-PHYS-02-p0088-x004"
+  },
+  {
+   "provisional": "TGN-d8771ce949",
+   "permanent": "G000438",
+   "claim": "C000204",
+   "source_claim": "ENRC-PHYS-02-p0085-x006"
+  },
+  {
+   "provisional": "TGN-db43bff34c",
+   "permanent": "G000439",
+   "claim": "C000205",
+   "source_claim": "ENRC-TECH-02-p0023-x003"
+  },
+  {
+   "provisional": "TGN-df5ab547f7",
+   "permanent": "G000440",
+   "claim": "C000206",
+   "source_claim": "ENRC-PHYS-03-p0065-x003"
+  },
+  {
+   "provisional": "TGN-e3a93fa811",
+   "permanent": "G000441",
+   "claim": "C000207",
+   "source_claim": "ENRC-TECH-02-p0022-x005"
+  },
+  {
+   "provisional": "TGN-e96039cbe5",
+   "permanent": "G000442",
+   "claim": "C000208",
+   "source_claim": "ENRC-PHYS-03-p0065-x011"
+  },
+  {
+   "provisional": "TGN-ef003ef693",
+   "permanent": "G000443",
+   "claim": "C000209",
+   "source_claim": "ENRC-PHYS-02-p0097-x007"
+  },
+  {
+   "provisional": "TGN-f373d829ed",
+   "permanent": "G000444",
+   "claim": "C000210",
+   "source_claim": "ENRC-PHYS-03-p0018-x008"
+  },
+  {
+   "provisional": "TGN-f4599cedec",
+   "permanent": "G000445",
+   "claim": "C000211",
+   "source_claim": "ENRC-PHYS-03-p0054-x001"
+  },
+  {
+   "provisional": "TGN-f9423825bb",
+   "permanent": "G000446",
+   "claim": "C000212",
+   "source_claim": "ENRC-TECH-02-p0022-x007"
+  },
+  {
+   "provisional": "TGP-2d2cc24865",
+   "permanent": "G000447",
+   "claim": "C000213",
+   "source_claim": "ENRC-TECH-01-p0060-x004"
+  },
+  {
+   "provisional": "TGP-380130daad",
+   "permanent": "G000448",
+   "claim": "C000214",
+   "source_claim": "ENRC-TECH-01-p0085-x012"
+  },
+  {
+   "provisional": "TGP-543bc577b0",
+   "permanent": "G000449",
+   "claim": "C000215",
+   "source_claim": "ENRC-TECH-01-p0060-x001"
+  },
+  {
+   "provisional": "TGP-963a337d7e",
+   "permanent": "G000450",
+   "claim": "C000216",
+   "source_claim": "ENRC-PHYS-02-p0092-x006"
+  },
+  {
+   "provisional": "TGP-9e7218f91c",
+   "permanent": "G000451",
+   "claim": "C000217",
+   "source_claim": "ENRC-TECH-01-p0085-x011"
+  },
+  {
+   "provisional": "TGP-ad3a2fe9e2",
+   "permanent": "G000452",
+   "claim": "C000218",
+   "source_claim": "ENRC-TECH-01-p0093-x009"
+  },
+  {
+   "provisional": "TGP-c94ad537fc",
+   "permanent": "G000453",
+   "claim": "C000219",
+   "source_claim": "ENRC-TECH-01-p0088-x007"
+  },
+  {
+   "provisional": "TGP-ec00de0e89",
+   "permanent": "G000454",
+   "claim": "C000220",
+   "source_claim": "ENRC-PHYS-02-p0097-x006"
+  },
+  {
+   "provisional": "TGP-fc04509e50",
+   "permanent": "G000455",
+   "claim": "C000221",
+   "source_claim": "ENRC-TECH-02-p0004-x003"
+  },
+  {
+   "provisional": "TGN-00177a9344",
+   "permanent": "G000456",
+   "claim": "C000222",
+   "source_claim": "ENRC-HUM-03-p0046-x007"
+  },
+  {
+   "provisional": "TGN-11dc236612",
+   "permanent": "G000457",
+   "claim": "C000223",
+   "source_claim": "ENRC-TECH-02-p0019-x004"
+  },
+  {
+   "provisional": "TGN-15547d8e02",
+   "permanent": "G000458",
+   "claim": "C000224",
+   "source_claim": "ENRC-TECH-02-p0017-x003"
+  },
+  {
+   "provisional": "TGN-29d32eb5f4",
+   "permanent": "G000459",
+   "claim": "C000225",
+   "source_claim": "ENRC-PHYS-02-p0019-x005"
+  },
+  {
+   "provisional": "TGN-38f309ba54",
+   "permanent": "G000460",
+   "claim": "C000226",
+   "source_claim": "ENRC-PHYS-02-p0007-x003"
+  },
+  {
+   "provisional": "TGN-3f8ca86abb",
+   "permanent": "G000461",
+   "claim": "C000227",
+   "source_claim": "ENRC-HUM-03-p0046-x006"
+  },
+  {
+   "provisional": "TGN-3fc4b65fdb",
+   "permanent": "G000462",
+   "claim": "C000228",
+   "source_claim": "ENRC-PHYS-01-p0040-x003"
+  },
+  {
+   "provisional": "TGN-606c05dcdd",
+   "permanent": "G000463",
+   "claim": "C000229",
+   "source_claim": "ENRC-PHYS-02-p0089-x005"
+  },
+  {
+   "provisional": "TGN-7cc33fa1bf",
+   "permanent": "G000464",
+   "claim": "C000230",
+   "source_claim": "ENRC-PHYS-02-p0019-x006"
+  },
+  {
+   "provisional": "TGN-8393ac8904",
+   "permanent": "G000465",
+   "claim": "C000231",
+   "source_claim": "ENRC-PHYS-02-p0011-x004"
+  },
+  {
+   "provisional": "TGN-b2737c9724",
+   "permanent": "G000466",
+   "claim": "C000232",
+   "source_claim": "ENRC-HUM-03-p0026-x010"
+  },
+  {
+   "provisional": "TGN-d2e58c89ed",
+   "permanent": "G000467",
+   "claim": "C000233",
+   "source_claim": "ENRC-HUM-03-p0045-x004"
+  },
+  {
+   "provisional": "TGN-e901f57834",
+   "permanent": "G000468",
+   "claim": "C000234",
+   "source_claim": "ENRC-PHYS-03-p0077-x005"
+  },
+  {
+   "provisional": "TGN-ef4a9ce4ea",
+   "permanent": "G000469",
+   "claim": "C000235",
+   "source_claim": "ENRC-PHYS-02-p0011-x005"
+  },
+  {
+   "provisional": "TGP-68a7915ca5",
+   "permanent": "G000470",
+   "claim": "C000236",
+   "source_claim": "ENRC-PHYS-02-p0092-x003"
+  },
+  {
+   "provisional": "TGP-7ca6479f80",
+   "permanent": "G000471",
+   "claim": "C000237",
+   "source_claim": "ENRC-PHYS-02-p0092-x012"
+  },
+  {
+   "provisional": "TGP-f35bdef1bb",
+   "permanent": "G000472",
+   "claim": "C000238",
+   "source_claim": "ENRC-PHYS-02-p0092-x008"
+  },
+  {
+   "provisional": "TGN-0cb21b30a2",
+   "permanent": "G000473",
+   "claim": "C000239",
+   "source_claim": "ENRC-PHYS-02-p0019-x007"
+  },
+  {
+   "provisional": "TGN-0f9eea576e",
+   "permanent": "G000474",
+   "claim": "C000240",
+   "source_claim": "ENRC-PHYS-02-p0019-x009"
+  },
+  {
+   "provisional": "TGN-7a9bac2122",
+   "permanent": "G000475",
+   "claim": "C000241",
+   "source_claim": "ENRC-TECH-02-p0017-x006"
+  },
+  {
+   "provisional": "TGN-847cf4788a",
+   "permanent": "G000476",
+   "claim": "C000242",
+   "source_claim": "ENRC-PHYS-02-p0001-x006"
+  },
+  {
+   "provisional": "TGN-86794a6e66",
+   "permanent": "G000477",
+   "claim": "C000243",
+   "source_claim": "ENRC-TECH-02-p0017-x004"
+  },
+  {
+   "provisional": "TGN-d7d026a77b",
+   "permanent": "G000478",
+   "claim": "C000244",
+   "source_claim": "ENRC-TECH-02-p0017-x005"
+  }
+ ],
+ "held": {
+  "TGN-07782fc276": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "Generic tool for assessing sustainable forest management; the statement is vague and the ancestor is not specific to forests."
+  },
+  "TGN-0fd36f48e9": {
+   "result": "hold",
+   "check": "science",
+   "reason": "ILO definition is garbled: child labour is work depriving children of childhood, not simply any work by under-18s."
+  },
+  "TGN-155d59b667": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Anti-globalization movement defined only as opposing capitalism; oversimplified and overgeneralised, since it has varied aims."
+  },
+  "TGN-20d22b1c78": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Sandbar is a ridge of sand, not necessarily parallel to the coast; the statement is oversimplified, and bars are formed by wave and current action."
+  },
+  "TGN-3474957bea": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Cold pole defined as lowest annual mean temperature of hemisphere is imprecise; cold poles are coldest locations, and the textbook definition is garbled."
+  },
+  "TGN-380317e908": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Sun's surface is about 6,000°C (11,000°F) but the statement calls it a hot gas overall; radiation speed is light speed, so it is oversimplified."
+  },
+  "TGN-3911c03641": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Overgeneralised: shifting cultivation is described as found only in low latitudes with hot humid climates, and is not strictly defined."
+  },
+  "TGN-3f9bfe2ae3": {
+   "result": "hold",
+   "check": "type",
+   "reason": "Contour line is a cartographic representation or feature, not a general concept; the statement also describes it loosely as \"imaginary\"."
+  },
+  "TGN-3fb3d4e467": {
+   "result": "hold",
+   "check": "science",
+   "reason": "A stalagmite is a cave deposit, not a proxy itself; the speleothem record is the proxy."
+  },
+  "TGN-454f335743": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Andesite color description \"green or greyish green\" is wrong; andesite is typically grey; the statement is overgeneralised and includes location examples."
+  },
+  "TGN-49cb6fd0fa": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Temperature range -15 to 30°C and latitude 30-60° are loose; temperate deciduous forest is not described at the stated precision."
+  },
+  "TGN-5a1be39048": {
+   "result": "hold",
+   "check": "place",
+   "reason": "Cryosphere is a separate Earth sphere alongside hydrosphere, and the statement is vague; it is not clearly placed."
+  },
+  "TGN-68f13fb7ce": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Chemical weathering statement is garbled: it is driven by chemical reactions with water and acids, not \"stimulated by chemical reactions and heat from outside\"."
+  },
+  "TGN-74af846d3f": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Destructive waves are steep, high-energy waves with strong backwash; statement conflates cause and effect, and \"high relative to length\" is incomplete garble."
+  },
+  "TGN-7c31186213": {
+   "result": "hold",
+   "check": "type",
+   "reason": "Homosphere is an atmospheric layer/region, not a phenomenon; type is wrong."
+  },
+  "TGN-7e5733c97e": {
+   "result": "hold",
+   "check": "name",
+   "reason": "Combines two distinct practices (reuse and recycle) into one concept; not a single concept name."
+  },
+  "TGN-828845d391": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "Eliminate is only named in passing; no definition is given, so the statement is empty."
+  },
+  "TGN-849270c185": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Open access is not \"most beneficial\"; unowned open-access resources suffer overuse. Also \"non-property regime\" is conflated with open access."
+  },
+  "TGN-8a47f4c779": {
+   "result": "hold",
+   "check": "name",
+   "reason": "Name \"Direction on maps\" with Thai \"ทิศเหนือ\" (north) mismatch; statement garbled and vague."
+  },
+  "TGN-8b9b5a2c4a": {
+   "result": "hold",
+   "check": "name",
+   "reason": "Biofuel is not the same as biomass energy; Thai term พลังงานชีวมวล means biomass, and the placement under renewable energy is blurred."
+  },
+  "TGN-90a829304b": {
+   "result": "hold",
+   "check": "type",
+   "reason": "A pressure belt is not a phenomenon in the same sense; also polar high is not a continuous belt. Type and statement questionable."
+  },
+  "TGN-911791caf3": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "Generic heading for a classification, not a concept itself; statement only says it has two types."
+  },
+  "TGN-94f585d838": {
+   "result": "hold",
+   "check": "science",
+   "reason": "The one-star hypothesis (nebular/solar nebula-type) is stated loosely; the textbook framing is outdated and the dualism is not current science."
+  },
+  "TGN-a9a8a8301d": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "Vague placeholder heading about applications generally; no specific concept content stated."
+  },
+  "TGN-af2d9bd740": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Textbook gist is scattering by atmospheric particles; the Thai name is generic, and scattering includes Rayleigh, Mie and non-selective types, so the statement is underspecified."
+  },
+  "TGN-b1604f3ea5": {
+   "result": "hold",
+   "check": "science",
+   "reason": "ISO 14000 is a family of standards (ISO 14001 is certifiable); calling it a single standard is imprecise."
+  },
+  "TGN-b3f0b1b513": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "Generic statement that GIS presents maps; not a distinct concept or technique."
+  },
+  "TGN-b7f9b1bfa8": {
+   "result": "hold",
+   "check": "place",
+   "reason": "GIS method is a component, but the statement is vague, and \"method\" is not a distinct geographic concept."
+  },
+  "TGN-be4e95cfa8": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "Textbook heading \"environmental problems\" is just one of three categories of mining impacts; the statement is a partial list of examples."
+  },
+  "TGN-bec5ba2eba": {
+   "result": "hold",
+   "check": "type",
+   "reason": "A drainage basin is a landform/area, but the statement garbles it as the water used; the Thai term is also non-standard (standard: ลุ่มน้ำ)."
+  },
+  "TGN-c8b301649c": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Hybrid regime example \"private-owned forests\" is a poor example; the definition is garbled and not an established concept."
+  },
+  "TGN-d9d3c246e8": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Oceans are not surface water flowing into oceans; the textbook definition is internally contradictory."
+  },
+  "TGN-ed6a838d0b": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Varved sediment is lake or glacial-lake sediment with annual layers; \"glacier sediment layers\" is imprecise, and the statement is thin."
+  },
+  "TGN-f65007b239": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Acid reaction, conductivity and magnetism are mostly physical or diagnostic properties; the chemical-property statement is overgeneralised and garbled."
+  },
+  "TGN-ff1e60ded9": {
+   "result": "hold",
+   "check": "name",
+   "reason": "no Thai name"
+  },
+  "TGP-1dd34c02a3": {
+   "result": "hold",
+   "check": "place",
+   "reason": "Land cover is not part of physical geography per se; it is a remote sensing/land-use concept, so the ancestor placement is questionable."
+  },
+  "TGP-5f7784958b": {
+   "result": "hold",
+   "check": "type",
+   "reason": "Thermal energy is a form of energy, not a variable; the statement also conflates heat with thermal energy."
+  },
+  "TGP-a0a7aeb986": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "The statement describes forest's appearance on imagery (colour, texture), not forest resource as a concept; it is an image-interpretation example."
+  },
+  "TGP-a6b62078f0": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Wave-built terrace is formed by deposition seaward of a wave-cut platform, not by uplift of beach sediments; statement is garbled."
+  },
+  "TGP-caca34eb66": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "Pests and diseases are a loose list item from a textbook, not a defined geographic concept; the statement is only a harvest/storage detail."
+  },
+  "TGP-e20e84d872": {
+   "result": "hold",
+   "check": "science",
+   "reason": "Stratus is a uniform grey layer, not typically thick white; stratus bases are usually below about 2,000 m, with 700 m as the lower bound dubious."
+  }
+ },
+ "rollback": "remove the listed concept IDs, their claims and the membership, navigation and spatial rows"
+}

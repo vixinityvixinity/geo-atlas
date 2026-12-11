@@ -1,0 +1,757 @@
+{
+ "decisions": {
+  "PHYS-02-p0019-x004": {
+   "action": "attach",
+   "ref": "TGN-297c53eb5b"
+  },
+  "PHYS-02-p0019-x005": {
+   "action": "new",
+   "ref": "TGN-29d32eb5f4",
+   "parent": "TGN-297c53eb5b",
+   "type": "material",
+   "en": "Till",
+   "th": "ตะกอนธารน้ำแข็ง"
+  },
+  "PHYS-02-p0019-x006": {
+   "action": "new",
+   "ref": "TGN-7cc33fa1bf",
+   "parent": "TGN-297c53eb5b",
+   "type": "material",
+   "en": "Outwash",
+   "th": "ตะกอนน้ำแข็งชะละลาย"
+  },
+  "PHYS-02-p0019-x007": {
+   "action": "new",
+   "ref": "TGN-0cb21b30a2",
+   "parent": "TGN-7cc33fa1bf",
+   "type": "landform",
+   "en": "Outwash plain",
+   "th": "ทุ่งราบตะกอนน้ำแข็งชะละลาย"
+  },
+  "PHYS-02-p0019-x008": {
+   "action": "attach",
+   "ref": "TGN-29d32eb5f4"
+  },
+  "PHYS-02-p0019-x009": {
+   "action": "new",
+   "ref": "TGN-0f9eea576e",
+   "parent": "TGN-29d32eb5f4",
+   "type": "material",
+   "en": "Erratic",
+   "th": "หินพลัดถิ่น"
+  },
+  "PHYS-02-p0027-x001": {
+   "action": "new",
+   "ref": "TGN-2f935c77bb",
+   "parent": "G000050",
+   "type": "concept",
+   "en": "Natural resource",
+   "th": "ทรัพยากรธรรมชาติ"
+  },
+  "PHYS-02-p0027-x002": {
+   "action": "attach",
+   "ref": "TGN-2f935c77bb"
+  },
+  "PHYS-02-p0027-x003": {
+   "action": "new",
+   "ref": "TGN-7fffe247a4",
+   "parent": "TGN-2f935c77bb",
+   "type": "classification",
+   "en": "Renewable and nonrenewable resources",
+   "th": ""
+  },
+  "PHYS-02-p0027-x004": {
+   "action": "new",
+   "ref": "TGN-cb4bd78a25",
+   "parent": "TGN-7fffe247a4",
+   "type": "concept",
+   "en": "Renewable resource",
+   "th": "ทรัพยากรธรรมชาติทดแทนได้"
+  },
+  "PHYS-02-p0027-x005": {
+   "action": "new",
+   "ref": "TGN-3a9baa6fbf",
+   "parent": "TGN-7fffe247a4",
+   "type": "concept",
+   "en": "Nonrenewable resource",
+   "th": "ทรัพยากรธรรมชาติทดแทนไม่ได้"
+  },
+  "PHYS-02-p0027-x006": {
+   "action": "attach",
+   "ref": "TGN-2f935c77bb"
+  },
+  "PHYS-02-p0027-x008": {
+   "action": "attach",
+   "ref": "TGN-2f935c77bb"
+  },
+  "PHYS-02-p0027-x009": {
+   "action": "attach",
+   "ref": "TGN-7fffe247a4"
+  },
+  "PHYS-02-p0027-x010": {
+   "action": "attach",
+   "ref": "TGN-cb4bd78a25"
+  },
+  "PHYS-02-p0027-x011": {
+   "action": "attach",
+   "ref": "TGN-3a9baa6fbf"
+  },
+  "PHYS-02-p0028-x001": {
+   "action": "new",
+   "ref": "TGN-f245e9ef7e",
+   "parent": "TGN-2f935c77bb",
+   "type": "concept",
+   "en": "Recyclable resource",
+   "th": ""
+  },
+  "PHYS-02-p0028-x002": {
+   "action": "new",
+   "ref": "TGN-a00e3aec57",
+   "parent": "G000050",
+   "type": "concept",
+   "en": "Renewable energy resource",
+   "th": "พลังงานทดแทน"
+  },
+  "PHYS-02-p0028-x003": {
+   "action": "new",
+   "ref": "TGN-6f7851ad6e",
+   "parent": "G000050",
+   "type": "concept",
+   "en": "Alternative energy resource",
+   "th": "พลังงานทางเลือก"
+  },
+  "PHYS-02-p0028-x005": {
+   "action": "attach",
+   "ref": "TGN-6f7851ad6e"
+  },
+  "PHYS-02-p0028-x006": {
+   "action": "new",
+   "ref": "TGN-75e3555c43",
+   "parent": "G000050",
+   "type": "concept",
+   "en": "Resource management",
+   "th": "การจัดการทรัพยากร"
+  },
+  "PHYS-02-p0028-x007": {
+   "action": "new",
+   "ref": "TGN-c5a7ebefad",
+   "parent": "TGN-75e3555c43",
+   "type": "concept",
+   "en": "Natural resource management",
+   "th": "การจัดการทรัพยากรธรรมชาติ"
+  },
+  "PHYS-02-p0029-x001": {
+   "action": "attach",
+   "ref": "TGN-2f935c77bb"
+  },
+  "PHYS-02-p0029-x002": {
+   "action": "attach",
+   "ref": "TGN-cb4bd78a25"
+  },
+  "PHYS-02-p0029-x003": {
+   "action": "attach",
+   "ref": "TGN-3a9baa6fbf"
+  },
+  "PHYS-02-p0029-x004": {
+   "action": "attach",
+   "ref": "TGN-2f935c77bb"
+  },
+  "PHYS-02-p0029-x005": {
+   "action": "new",
+   "ref": "TGN-a53dadaece",
+   "parent": "TGN-2f935c77bb",
+   "type": "concept",
+   "en": "Natural resource crisis",
+   "th": "วิกฤติการณ์ด้านทรัพยากร"
+  },
+  "PHYS-02-p0029-x006": {
+   "action": "attach",
+   "ref": "TGN-a53dadaece"
+  },
+  "PHYS-02-p0029-x007": {
+   "action": "attach",
+   "ref": "TGN-a53dadaece"
+  },
+  "PHYS-02-p0029-x008": {
+   "action": "attach",
+   "ref": "TGN-a53dadaece"
+  },
+  "PHYS-02-p0029-x009": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0029-x010": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0029-x011": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0029-x012": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0030-x001": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0030-x002": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0030-x003": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0030-x004": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0030-x005": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0030-x006": {
+   "action": "attach",
+   "ref": "TGN-cb4bd78a25"
+  },
+  "PHYS-02-p0030-x007": {
+   "action": "attach",
+   "ref": "TGN-3a9baa6fbf"
+  },
+  "PHYS-02-p0030-x008": {
+   "action": "attach",
+   "ref": "TGN-3a9baa6fbf"
+  },
+  "PHYS-02-p0030-x009": {
+   "action": "attach",
+   "ref": "TGN-a00e3aec57"
+  },
+  "PHYS-02-p0030-x010": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x001": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x002": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x003": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x004": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x005": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x006": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x007": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x008": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x009": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x010": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x011": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0031-x012": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0032-x001": {
+   "action": "attach",
+   "ref": "TGN-c5a7ebefad"
+  },
+  "PHYS-02-p0032-x002": {
+   "action": "new",
+   "ref": "TGN-be3b99843b",
+   "parent": "TGN-c5a7ebefad",
+   "type": "concept",
+   "en": "State property regime",
+   "th": "ทรัพยากรที่เป็นทรัพย์สินของรัฐ"
+  },
+  "PHYS-02-p0032-x003": {
+   "action": "new",
+   "ref": "TGN-0fbee1ed5b",
+   "parent": "TGN-c5a7ebefad",
+   "type": "concept",
+   "en": "Private property regime",
+   "th": "ทรัพยากรส่วนตัว"
+  },
+  "PHYS-02-p0032-x004": {
+   "action": "new",
+   "ref": "TGN-efe88359e0",
+   "parent": "TGN-c5a7ebefad",
+   "type": "concept",
+   "en": "Common property regime",
+   "th": "ทรัพยากรทั่วไป"
+  },
+  "PHYS-02-p0032-x005": {
+   "action": "new",
+   "ref": "TGN-849270c185",
+   "parent": "TGN-c5a7ebefad",
+   "type": "concept",
+   "en": "Open access regime",
+   "th": "ทรัพยากรสาธารณะ"
+  },
+  "PHYS-02-p0032-x006": {
+   "action": "new",
+   "ref": "TGN-c8b301649c",
+   "parent": "TGN-c5a7ebefad",
+   "type": "concept",
+   "en": "Hybrid property regime",
+   "th": "ทรัพยากรไฮบริด"
+  },
+  "PHYS-02-p0033-x004": {
+   "action": "new",
+   "ref": "TGN-e370c8c8e3",
+   "parent": "TGN-2f935c77bb",
+   "type": "concept",
+   "en": "Immutable resource",
+   "th": ""
+  },
+  "PHYS-02-p0033-x005": {
+   "action": "new",
+   "ref": "TGN-cb022c914f",
+   "parent": "TGN-2f935c77bb",
+   "type": "concept",
+   "en": "Mutable resource",
+   "th": ""
+  },
+  "PHYS-02-p0033-x006": {
+   "action": "attach",
+   "ref": "TGN-cb022c914f"
+  },
+  "PHYS-02-p0033-x007": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0033-x009": {
+   "action": "new",
+   "ref": "TGN-23f61bc116",
+   "parent": "TGN-c0957a7778",
+   "type": "concept",
+   "en": "Surface water and groundwater",
+   "th": ""
+  },
+  "PHYS-02-p0034-x004": {
+   "action": "new",
+   "ref": "TGN-d9d3c246e8",
+   "parent": "TGN-c0957a7778",
+   "type": "concept",
+   "en": "Surface water",
+   "th": "น้ำผิวดิน"
+  },
+  "PHYS-02-p0034-x005": {
+   "action": "attach",
+   "ref": "TGN-d9d3c246e8"
+  },
+  "PHYS-02-p0034-x006": {
+   "action": "attach",
+   "ref": "TGN-d0313481b5"
+  },
+  "PHYS-02-p0034-x007": {
+   "action": "new",
+   "ref": "TGN-ffed2b6549",
+   "parent": "TGN-23f61bc116",
+   "type": "concept",
+   "en": "Groundwater",
+   "th": "น้ำบาดาล"
+  },
+  "PHYS-02-p0034-x008": {
+   "action": "attach",
+   "ref": "TGN-d0313481b5"
+  },
+  "PHYS-02-p0034-x009": {
+   "action": "attach",
+   "ref": "TGN-d0313481b5"
+  },
+  "PHYS-02-p0034-x010": {
+   "action": "new",
+   "ref": "TGN-0a2f58b99e",
+   "parent": "TGN-d0313481b5",
+   "type": "concept",
+   "en": "Unconfined aquifer",
+   "th": "ชั้นน้ำไม่มีแรงดัน"
+  },
+  "PHYS-02-p0034-x011": {
+   "action": "new",
+   "ref": "TGN-c71de605d5",
+   "parent": "TGN-d0313481b5",
+   "type": "concept",
+   "en": "Confined aquifer",
+   "th": "ชั้นน้ำมีแรงดัน"
+  },
+  "PHYS-02-p0034-x012": {
+   "action": "new",
+   "ref": "TGN-c805298e38",
+   "parent": "TGN-d0313481b5",
+   "type": "concept",
+   "en": "Aquitard",
+   "th": "ชั้นหินต้านน้ำ"
+  },
+  "PHYS-02-p0035-x001": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0035-x002": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0035-x003": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0035-x004": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0035-x005": {
+   "action": "new",
+   "ref": "TGN-bec5ba2eba",
+   "parent": "G000030",
+   "type": "landform",
+   "en": "Drainage basin",
+   "th": "พื้นที่รับน้ำ"
+  },
+  "PHYS-02-p0035-x006": {
+   "action": "attach",
+   "ref": "TGN-c71de605d5"
+  },
+  "PHYS-02-p0035-x007": {
+   "action": "attach",
+   "ref": "TGN-0a2f58b99e"
+  },
+  "PHYS-02-p0035-x008": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0035-x009": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0035-x010": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0036-x001": {
+   "action": "attach",
+   "ref": "TGN-bec5ba2eba"
+  },
+  "PHYS-02-p0036-x002": {
+   "action": "attach",
+   "ref": "TGN-bec5ba2eba"
+  },
+  "PHYS-02-p0036-x003": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0036-x004": {
+   "action": "attach",
+   "ref": "TGN-c0957a7778"
+  },
+  "PHYS-02-p0036-x005": {
+   "action": "attach",
+   "ref": "TGP-0d86c93231"
+  },
+  "PHYS-02-p0036-x006": {
+   "action": "attach",
+   "ref": "TGP-0d86c93231"
+  },
+  "PHYS-02-p0036-x007": {
+   "action": "attach",
+   "ref": "TGP-0d86c93231"
+  },
+  "PHYS-02-p0036-x008": {
+   "action": "attach",
+   "ref": "TGN-bec5ba2eba"
+  },
+  "PHYS-02-p0036-x009": {
+   "action": "attach",
+   "ref": "TGP-4f2475893c"
+  },
+  "PHYS-02-p0036-x010": {
+   "action": "attach",
+   "ref": "TGP-0d86c93231"
+  },
+  "PHYS-02-p0036-x011": {
+   "action": "attach",
+   "ref": "TGP-2f15c225e1"
+  },
+  "PHYS-02-p0036-x012": {
+   "action": "attach",
+   "ref": "TGP-2f15c225e1"
+  },
+  "PHYS-02-p0036-x013": {
+   "action": "new",
+   "ref": "TGN-1739255434",
+   "parent": "G000030",
+   "type": "variable",
+   "en": "Discharge",
+   "th": "อัตราการไหล"
+  },
+  "PHYS-02-p0036-x014": {
+   "action": "attach",
+   "ref": "TGN-1739255434"
+  },
+  "PHYS-02-p0037-x001": {
+   "action": "attach",
+   "ref": "TGP-62bae3957b"
+  },
+  "PHYS-02-p0037-x002": {
+   "action": "new",
+   "ref": "TGN-4926788231",
+   "parent": "TGP-62bae3957b",
+   "type": "technique",
+   "en": "Physical water treatment",
+   "th": "ทางกายภาพ"
+  },
+  "PHYS-02-p0037-x003": {
+   "action": "new",
+   "ref": "TGN-b8d7b796a6",
+   "parent": "TGP-62bae3957b",
+   "type": "technique",
+   "en": "Biological water treatment",
+   "th": "ทางชีวภาพ"
+  },
+  "PHYS-02-p0037-x004": {
+   "action": "new",
+   "ref": "TGN-484a534a4a",
+   "parent": "TGP-62bae3957b",
+   "type": "technique",
+   "en": "Chemical water treatment",
+   "th": "ทางเคมี"
+  },
+  "PHYS-02-p0037-x005": {
+   "action": "attach",
+   "ref": "G000030"
+  },
+  "PHYS-02-p0037-x006": {
+   "action": "attach",
+   "ref": "G000030"
+  },
+  "PHYS-02-p0037-x007": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "PHYS-02-p0037-x008": {
+   "action": "attach",
+   "ref": "TGP-62bae3957b"
+  },
+  "PHYS-02-p0037-x009": {
+   "action": "attach",
+   "ref": "G000030"
+  },
+  "PHYS-02-p0037-x010": {
+   "action": "attach",
+   "ref": "TGP-3e31db5fab"
+  },
+  "PHYS-02-p0037-x011": {
+   "action": "attach",
+   "ref": "TGP-3e31db5fab"
+  },
+  "PHYS-02-p0038-x001": {
+   "action": "attach",
+   "ref": "TGP-2b285ab2e1"
+  },
+  "PHYS-02-p0038-x002": {
+   "action": "attach",
+   "ref": "TGP-3e31db5fab"
+  },
+  "PHYS-02-p0038-x003": {
+   "action": "attach",
+   "ref": "G000019"
+  },
+  "PHYS-02-p0038-x005": {
+   "action": "attach",
+   "ref": "TGP-404bea61b0"
+  },
+  "PHYS-02-p0038-x006": {
+   "action": "new",
+   "ref": "TGN-f9d4c9d151",
+   "parent": "TGP-a9fb9c5556",
+   "type": "classification",
+   "en": "Gelisols",
+   "th": ""
+  },
+  "PHYS-02-p0038-x007": {
+   "action": "new",
+   "ref": "TGN-0e63994b74",
+   "parent": "TGP-a9fb9c5556",
+   "type": "classification",
+   "en": "Histosols",
+   "th": ""
+  },
+  "PHYS-02-p0038-x008": {
+   "action": "new",
+   "ref": "TGN-6b549c5eb8",
+   "parent": "TGP-a9fb9c5556",
+   "type": "classification",
+   "en": "Spodosols",
+   "th": ""
+  },
+  "PHYS-02-p0038-x010": {
+   "action": "new",
+   "ref": "TGN-7de4a09bea",
+   "parent": "TGP-a9fb9c5556",
+   "type": "classification",
+   "en": "Oxisols",
+   "th": ""
+  },
+  "PHYS-02-p0045-x001": {
+   "action": "attach",
+   "ref": "TGP-995443c3bd"
+  },
+  "PHYS-02-p0045-x002": {
+   "action": "attach",
+   "ref": "TGP-995443c3bd"
+  },
+  "PHYS-02-p0045-x003": {
+   "action": "attach",
+   "ref": "TGP-995443c3bd"
+  },
+  "PHYS-02-p0045-x004": {
+   "action": "attach",
+   "ref": "TGP-995443c3bd"
+  },
+  "PHYS-02-p0045-x006": {
+   "action": "attach",
+   "ref": "TGP-e6a17088ab"
+  },
+  "PHYS-02-p0045-x007": {
+   "action": "new",
+   "ref": "TGN-17def0f9b1",
+   "parent": "TGP-725728a52c",
+   "type": "classification",
+   "en": "Tundra",
+   "th": ""
+  },
+  "PHYS-02-p0045-x008": {
+   "action": "attach",
+   "ref": "TGN-17def0f9b1"
+  },
+  "PHYS-02-p0045-x009": {
+   "action": "attach",
+   "ref": "TGP-e6a17088ab"
+  },
+  "PHYS-02-p0045-x010": {
+   "action": "attach",
+   "ref": "TGP-e6a17088ab"
+  },
+  "PHYS-02-p0046-x002": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "PHYS-02-p0046-x003": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "PHYS-02-p0046-x004": {
+   "action": "attach",
+   "ref": "TGP-995443c3bd"
+  },
+  "PHYS-02-p0046-x005": {
+   "action": "attach",
+   "ref": "TGP-7d2ae9423d"
+  },
+  "PHYS-02-p0046-x006": {
+   "action": "attach",
+   "ref": "TGP-4a26a97471"
+  },
+  "PHYS-02-p0046-x007": {
+   "action": "attach",
+   "ref": "TGP-e6a17088ab"
+  },
+  "PHYS-02-p0047-x004": {
+   "action": "attach",
+   "ref": "TGP-7d2ae9423d"
+  },
+  "PHYS-02-p0047-x007": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "PHYS-02-p0047-x008": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "PHYS-02-p0047-x009": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "PHYS-02-p0047-x010": {
+   "action": "attach",
+   "ref": "TGP-4a26a97471"
+  },
+  "PHYS-02-p0047-x011": {
+   "action": "attach",
+   "ref": "TGP-a0a7aeb986"
+  },
+  "PHYS-02-p0047-x012": {
+   "action": "attach",
+   "ref": "TGP-4a26a97471"
+  },
+  "PHYS-02-p0048-x001": {
+   "action": "new",
+   "ref": "TGN-0184ec0c3d",
+   "parent": "TGP-a0a7aeb986",
+   "type": "concept",
+   "en": "Sustainable forest management",
+   "th": "การจัดการป่าไม้แบบยั่งยืน"
+  },
+  "PHYS-02-p0048-x002": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  },
+  "PHYS-02-p0048-x003": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  },
+  "PHYS-02-p0048-x004": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  },
+  "PHYS-02-p0048-x005": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  },
+  "PHYS-02-p0048-x006": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  },
+  "PHYS-02-p0048-x007": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  },
+  "PHYS-02-p0048-x008": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  },
+  "PHYS-02-p0048-x009": {
+   "action": "attach",
+   "ref": "TGN-0184ec0c3d"
+  }
+ },
+ "problems": []
+}

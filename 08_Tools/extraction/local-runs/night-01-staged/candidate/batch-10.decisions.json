@@ -1,0 +1,785 @@
+{
+ "decisions": {
+  "PHYS-03-p0017-x011": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0017-x012": {
+   "action": "new",
+   "ref": "TGN-3c69f962c0",
+   "parent": "G000028",
+   "type": "discipline",
+   "en": "Paleoclimatology",
+   "th": ""
+  },
+  "PHYS-03-p0018-x003": {
+   "action": "new",
+   "ref": "TGN-bad45d0276",
+   "parent": "TGN-3c69f962c0",
+   "type": "concept",
+   "en": "Climate proxy",
+   "th": ""
+  },
+  "PHYS-03-p0018-x004": {
+   "action": "new",
+   "ref": "TGN-ed6a838d0b",
+   "parent": "TGN-bad45d0276",
+   "type": "material",
+   "en": "Varved sediment",
+   "th": ""
+  },
+  "PHYS-03-p0018-x005": {
+   "action": "new",
+   "ref": "TGN-3fb3d4e467",
+   "parent": "TGN-bad45d0276",
+   "type": "material",
+   "en": "Stalagmite",
+   "th": ""
+  },
+  "PHYS-03-p0018-x006": {
+   "action": "new",
+   "ref": "TGN-76800e0f16",
+   "parent": "TGN-bad45d0276",
+   "type": "material",
+   "en": "Ice core",
+   "th": ""
+  },
+  "PHYS-03-p0018-x007": {
+   "action": "new",
+   "ref": "TGN-449195cb85",
+   "parent": "G000052",
+   "type": "theory",
+   "en": "Milankovitch cycles",
+   "th": ""
+  },
+  "PHYS-03-p0018-x008": {
+   "action": "new",
+   "ref": "TGN-f373d829ed",
+   "parent": "TGN-449195cb85",
+   "type": "variable",
+   "en": "Eccentricity",
+   "th": ""
+  },
+  "PHYS-03-p0018-x009": {
+   "action": "new",
+   "ref": "TGN-29e15f8cc1",
+   "parent": "TGN-449195cb85",
+   "type": "variable",
+   "en": "Axial tilt",
+   "th": ""
+  },
+  "PHYS-03-p0018-x010": {
+   "action": "new",
+   "ref": "TGN-f4ce322214",
+   "parent": "TGN-449195cb85",
+   "type": "variable",
+   "en": "Precession",
+   "th": ""
+  },
+  "PHYS-03-p0019-x003": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0019-x004": {
+   "action": "attach",
+   "ref": "G000051"
+  },
+  "PHYS-03-p0019-x005": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0019-x006": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0019-x007": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0019-x008": {
+   "action": "new",
+   "ref": "TGN-ab10fb34b8",
+   "parent": "G000052",
+   "type": "process",
+   "en": "Volcanic eruption cooling",
+   "th": ""
+  },
+  "PHYS-03-p0019-x009": {
+   "action": "attach",
+   "ref": "TGN-ab10fb34b8"
+  },
+  "PHYS-03-p0020-x003": {
+   "action": "new",
+   "ref": "TGN-5b116b058b",
+   "parent": "G000052",
+   "type": "concept",
+   "en": "Variation in solar output",
+   "th": ""
+  },
+  "PHYS-03-p0020-x004": {
+   "action": "attach",
+   "ref": "TGN-5b116b058b"
+  },
+  "PHYS-03-p0020-x005": {
+   "action": "attach",
+   "ref": "TGN-5b116b058b"
+  },
+  "PHYS-03-p0020-x007": {
+   "action": "new",
+   "ref": "TGN-ab4ab3059a",
+   "parent": "G000052",
+   "type": "phenomenon",
+   "en": "Greenhouse effect",
+   "th": ""
+  },
+  "PHYS-03-p0020-x008": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0021-x002": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0021-x007": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0021-x008": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0021-x009": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0021-x011": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0021-x012": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0022-x001": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0022-x002": {
+   "action": "attach",
+   "ref": "TGN-ab4ab3059a"
+  },
+  "PHYS-03-p0022-x003": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0022-x004": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0023-x001": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0023-x002": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0024-x001": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0024-x006": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x001": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x003": {
+   "action": "attach",
+   "ref": "TGN-e4328e098e"
+  },
+  "PHYS-03-p0025-x004": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x006": {
+   "action": "attach",
+   "ref": "TGN-e4328e098e"
+  },
+  "PHYS-03-p0025-x008": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x009": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x010": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x011": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x012": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0025-x013": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0026-x002": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0026-x003": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0026-x004": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0026-x007": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0027-x001": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0027-x002": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0027-x005": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0028-x001": {
+   "action": "attach",
+   "ref": "G000052"
+  },
+  "PHYS-03-p0028-x003": {
+   "action": "new",
+   "ref": "TGN-7bb4863877",
+   "parent": "G000031",
+   "type": "phenomenon",
+   "en": "Ocean conveyor belt",
+   "th": ""
+  },
+  "PHYS-03-p0028-x004": {
+   "action": "new",
+   "ref": "TGN-4693552b1d",
+   "parent": "TGN-7bb4863877",
+   "type": "process",
+   "en": "Thermohaline circulation",
+   "th": ""
+  },
+  "PHYS-03-p0028-x005": {
+   "action": "attach",
+   "ref": "TGN-4693552b1d"
+  },
+  "PHYS-03-p0029-x002": {
+   "action": "new",
+   "ref": "TGN-ec14267fb4",
+   "parent": "G000031",
+   "type": "phenomenon",
+   "en": "El Niño",
+   "th": ""
+  },
+  "PHYS-03-p0029-x004": {
+   "action": "attach",
+   "ref": "TGN-ec14267fb4"
+  },
+  "PHYS-03-p0029-x007": {
+   "action": "new",
+   "ref": "TGN-37d4886d6d",
+   "parent": "G000031",
+   "type": "phenomenon",
+   "en": "La Niña",
+   "th": ""
+  },
+  "PHYS-03-p0029-x008": {
+   "action": "attach",
+   "ref": "TGN-37d4886d6d"
+  },
+  "PHYS-03-p0029-x009": {
+   "action": "attach",
+   "ref": "TGN-37d4886d6d"
+  },
+  "PHYS-03-p0029-x010": {
+   "action": "new",
+   "ref": "TGN-7dfc9550d0",
+   "parent": "G000028",
+   "type": "phenomenon",
+   "en": "ENSO",
+   "th": ""
+  },
+  "PHYS-03-p0029-x011": {
+   "action": "new",
+   "ref": "TGN-855f2ea4c3",
+   "parent": "TGN-7dfc9550d0",
+   "type": "concept",
+   "en": "Southern Oscillation",
+   "th": ""
+  },
+  "PHYS-03-p0030-x001": {
+   "action": "attach",
+   "ref": "TGN-855f2ea4c3"
+  },
+  "PHYS-03-p0030-x002": {
+   "action": "new",
+   "ref": "TGN-cc432a11cf",
+   "parent": "TGN-7dfc9550d0",
+   "type": "index",
+   "en": "Southern Oscillation Index",
+   "th": ""
+  },
+  "PHYS-03-p0030-x003": {
+   "action": "attach",
+   "ref": "TGN-cc432a11cf"
+  },
+  "PHYS-03-p0030-x006": {
+   "action": "attach",
+   "ref": "TGN-7dfc9550d0"
+  },
+  "PHYS-03-p0043-x001": {
+   "action": "attach",
+   "ref": "TGP-725728a52c"
+  },
+  "PHYS-03-p0043-x002": {
+   "action": "attach",
+   "ref": "TGP-7d2ae9423d"
+  },
+  "PHYS-03-p0043-x004": {
+   "action": "attach",
+   "ref": "TGP-7d2ae9423d"
+  },
+  "PHYS-03-p0043-x005": {
+   "action": "attach",
+   "ref": "TGP-7d2ae9423d"
+  },
+  "PHYS-03-p0044-x003": {
+   "action": "new",
+   "ref": "TGN-0f5556d6bf",
+   "parent": "TGP-725728a52c",
+   "type": "environment",
+   "en": "Temperate grassland",
+   "th": ""
+  },
+  "PHYS-03-p0044-x004": {
+   "action": "attach",
+   "ref": "TGN-0f5556d6bf"
+  },
+  "PHYS-03-p0044-x005": {
+   "action": "attach",
+   "ref": "TGN-0f5556d6bf"
+  },
+  "PHYS-03-p0045-x002": {
+   "action": "new",
+   "ref": "TGN-49cb6fd0fa",
+   "parent": "TGP-725728a52c",
+   "type": "environment",
+   "en": "Temperate deciduous forest",
+   "th": ""
+  },
+  "PHYS-03-p0045-x003": {
+   "action": "attach",
+   "ref": "TGN-49cb6fd0fa"
+  },
+  "PHYS-03-p0045-x005": {
+   "action": "new",
+   "ref": "TGN-3c8c8f83d5",
+   "parent": "TGP-725728a52c",
+   "type": "environment",
+   "en": "Dwarf forest",
+   "th": ""
+  },
+  "PHYS-03-p0045-x006": {
+   "action": "attach",
+   "ref": "TGN-3c8c8f83d5"
+  },
+  "PHYS-03-p0046-x002": {
+   "action": "new",
+   "ref": "TGN-071b3e4b83",
+   "parent": "TGP-725728a52c",
+   "type": "environment",
+   "en": "Tropical grassland",
+   "th": ""
+  },
+  "PHYS-03-p0046-x003": {
+   "action": "attach",
+   "ref": "TGN-071b3e4b83"
+  },
+  "PHYS-03-p0046-x006": {
+   "action": "attach",
+   "ref": "G000021"
+  },
+  "PHYS-03-p0046-x007": {
+   "action": "attach",
+   "ref": "G000021"
+  },
+  "PHYS-03-p0046-x008": {
+   "action": "attach",
+   "ref": "G000021"
+  },
+  "PHYS-03-p0048-x002": {
+   "action": "attach",
+   "ref": "TGN-0249b8c1a6"
+  },
+  "PHYS-03-p0049-x001": {
+   "action": "new",
+   "ref": "TGN-834d2bc8b3",
+   "parent": "G000021",
+   "type": "landform",
+   "en": "Oasis",
+   "th": ""
+  },
+  "PHYS-03-p0049-x002": {
+   "action": "attach",
+   "ref": "TGN-834d2bc8b3"
+  },
+  "PHYS-03-p0049-x003": {
+   "action": "attach",
+   "ref": "TGN-834d2bc8b3"
+  },
+  "PHYS-03-p0051-x001": {
+   "action": "new",
+   "ref": "TGN-2265c60667",
+   "parent": "G000032",
+   "type": "concept",
+   "en": "Biodiversity",
+   "th": ""
+  },
+  "PHYS-03-p0051-x002": {
+   "action": "new",
+   "ref": "TGN-cf68600eb7",
+   "parent": "TGN-2265c60667",
+   "type": "concept",
+   "en": "Species diversity",
+   "th": ""
+  },
+  "PHYS-03-p0051-x003": {
+   "action": "new",
+   "ref": "TGN-dc0169d033",
+   "parent": "TGN-2265c60667",
+   "type": "concept",
+   "en": "Genetic diversity",
+   "th": ""
+  },
+  "PHYS-03-p0051-x004": {
+   "action": "new",
+   "ref": "TGN-ebcf714f0d",
+   "parent": "TGN-2265c60667",
+   "type": "concept",
+   "en": "Ecosystem diversity",
+   "th": ""
+  },
+  "PHYS-03-p0051-x005": {
+   "action": "attach",
+   "ref": "TGN-cf68600eb7"
+  },
+  "PHYS-03-p0051-x006": {
+   "action": "new",
+   "ref": "TGN-28f32e65f0",
+   "parent": "TGN-2265c60667",
+   "type": "index",
+   "en": "Diversity index",
+   "th": ""
+  },
+  "PHYS-03-p0051-x007": {
+   "action": "new",
+   "ref": "TGN-f3dab5884b",
+   "parent": "TGN-28f32e65f0",
+   "type": "index",
+   "en": "Simpson's Index",
+   "th": ""
+  },
+  "PHYS-03-p0052-x001": {
+   "action": "attach",
+   "ref": "TGN-cf68600eb7"
+  },
+  "PHYS-03-p0052-x003": {
+   "action": "attach",
+   "ref": "TGP-7cf08c8176"
+  },
+  "PHYS-03-p0052-x005": {
+   "action": "new",
+   "ref": "TGN-101456bdd9",
+   "parent": "TGP-6ffc67ba5c",
+   "type": "concept",
+   "en": "Producer",
+   "th": ""
+  },
+  "PHYS-03-p0053-x001": {
+   "action": "new",
+   "ref": "TGN-cb7a82c317",
+   "parent": "TGP-6ffc67ba5c",
+   "type": "concept",
+   "en": "Consumer",
+   "th": ""
+  },
+  "PHYS-03-p0053-x002": {
+   "action": "attach",
+   "ref": "TGN-cb7a82c317"
+  },
+  "PHYS-03-p0053-x003": {
+   "action": "attach",
+   "ref": "TGP-6ffc67ba5c"
+  },
+  "PHYS-03-p0053-x004": {
+   "action": "new",
+   "ref": "TGN-ff6a5ed990",
+   "parent": "TGP-6ffc67ba5c",
+   "type": "concept",
+   "en": "Decomposer",
+   "th": ""
+  },
+  "PHYS-03-p0053-x005": {
+   "action": "new",
+   "ref": "TGN-79da0ca80a",
+   "parent": "TGP-7cf08c8176",
+   "type": "process",
+   "en": "Food chain and food web",
+   "th": ""
+  },
+  "PHYS-03-p0053-x006": {
+   "action": "new",
+   "ref": "TGN-b145abbd55",
+   "parent": "TGN-79da0ca80a",
+   "type": "concept",
+   "en": "Food chain",
+   "th": ""
+  },
+  "PHYS-03-p0053-x007": {
+   "action": "attach",
+   "ref": "TGN-79da0ca80a"
+  },
+  "PHYS-03-p0053-x008": {
+   "action": "attach",
+   "ref": "TGN-b145abbd55"
+  },
+  "PHYS-03-p0053-x009": {
+   "action": "attach",
+   "ref": "TGN-b145abbd55"
+  },
+  "PHYS-03-p0054-x001": {
+   "action": "new",
+   "ref": "TGN-f4599cedec",
+   "parent": "TGN-79da0ca80a",
+   "type": "concept",
+   "en": "Food web",
+   "th": ""
+  },
+  "PHYS-03-p0054-x006": {
+   "action": "attach",
+   "ref": "TGP-97e96a8137"
+  },
+  "PHYS-03-p0054-x007": {
+   "action": "attach",
+   "ref": "TGP-97e96a8137"
+  },
+  "PHYS-03-p0054-x008": {
+   "action": "attach",
+   "ref": "TGP-97e96a8137"
+  },
+  "PHYS-03-p0055-x001": {
+   "action": "attach",
+   "ref": "TGP-97e96a8137"
+  },
+  "PHYS-03-p0055-x002": {
+   "action": "attach",
+   "ref": "TGP-97e96a8137"
+  },
+  "PHYS-03-p0055-x003": {
+   "action": "new",
+   "ref": "TGN-25a477aac7",
+   "parent": "TGP-97e96a8137",
+   "type": "variable",
+   "en": "Net primary production",
+   "th": ""
+  },
+  "PHYS-03-p0056-x002": {
+   "action": "new",
+   "ref": "TGN-85728da641",
+   "parent": "TGP-a3732f474c",
+   "type": "process",
+   "en": "Nitrogen cycle",
+   "th": ""
+  },
+  "PHYS-03-p0056-x003": {
+   "action": "attach",
+   "ref": "TGP-fc19ff05d8"
+  },
+  "PHYS-03-p0056-x004": {
+   "action": "attach",
+   "ref": "TGP-fc19ff05d8"
+  },
+  "PHYS-03-p0056-x005": {
+   "action": "attach",
+   "ref": "TGP-fc19ff05d8"
+  },
+  "PHYS-03-p0056-x006": {
+   "action": "attach",
+   "ref": "TGP-fc19ff05d8"
+  },
+  "PHYS-03-p0056-x007": {
+   "action": "attach",
+   "ref": "TGP-fc19ff05d8"
+  },
+  "PHYS-03-p0056-x010": {
+   "action": "attach",
+   "ref": "TGP-0f0181bcd8"
+  },
+  "PHYS-03-p0056-x012": {
+   "action": "attach",
+   "ref": "TGP-0f0181bcd8"
+  },
+  "PHYS-03-p0056-x013": {
+   "action": "attach",
+   "ref": "TGP-0f0181bcd8"
+  },
+  "PHYS-03-p0056-x014": {
+   "action": "attach",
+   "ref": "TGP-0f0181bcd8"
+  },
+  "PHYS-03-p0057-x003": {
+   "action": "attach",
+   "ref": "G000029"
+  },
+  "PHYS-03-p0057-x004": {
+   "action": "attach",
+   "ref": "TGP-8fd7621732"
+  },
+  "PHYS-03-p0057-x005": {
+   "action": "attach",
+   "ref": "TGP-8fd7621732"
+  },
+  "PHYS-03-p0057-x006": {
+   "action": "new",
+   "ref": "TGN-e9e22fd509",
+   "parent": "G000030",
+   "type": "process",
+   "en": "Interception",
+   "th": ""
+  },
+  "PHYS-03-p0057-x008": {
+   "action": "attach",
+   "ref": "TGP-ebaf29cc4f"
+  },
+  "PHYS-03-p0057-x009": {
+   "action": "attach",
+   "ref": "TGN-ffed2b6549"
+  },
+  "PHYS-03-p0059-x002": {
+   "action": "attach",
+   "ref": "TGP-8fd7621732"
+  },
+  "PHYS-03-p0059-x003": {
+   "action": "attach",
+   "ref": "TGP-8fd7621732"
+  },
+  "PHYS-03-p0059-x004": {
+   "action": "attach",
+   "ref": "TGP-8fd7621732"
+  },
+  "PHYS-03-p0059-x005": {
+   "action": "attach",
+   "ref": "TGP-ebaf29cc4f"
+  },
+  "PHYS-03-p0059-x006": {
+   "action": "attach",
+   "ref": "TGP-ebaf29cc4f"
+  },
+  "PHYS-03-p0059-x007": {
+   "action": "new",
+   "ref": "TGN-ec233442a9",
+   "parent": "G000030",
+   "type": "process",
+   "en": "Sub-surface runoff",
+   "th": ""
+  },
+  "PHYS-03-p0059-x008": {
+   "action": "attach",
+   "ref": "TGP-4f2475893c"
+  },
+  "PHYS-03-p0059-x009": {
+   "action": "attach",
+   "ref": "TGP-4f2475893c"
+  },
+  "PHYS-03-p0059-x011": {
+   "action": "attach",
+   "ref": "TGP-15cc70f900"
+  },
+  "PHYS-03-p0059-x013": {
+   "action": "new",
+   "ref": "TGN-bb7889dd3a",
+   "parent": "G000048",
+   "type": "concept",
+   "en": "Environmental problem",
+   "th": ""
+  },
+  "PHYS-03-p0059-x014": {
+   "action": "attach",
+   "ref": "TGN-bb7889dd3a"
+  },
+  "PHYS-03-p0059-x015": {
+   "action": "new",
+   "ref": "TGN-8179b66e1c",
+   "parent": "TGN-bb7889dd3a",
+   "type": "concept",
+   "en": "Resource degradation",
+   "th": ""
+  },
+  "PHYS-03-p0060-x001": {
+   "action": "attach",
+   "ref": "TGP-b3bc3a6671"
+  },
+  "PHYS-03-p0060-x002": {
+   "action": "new",
+   "ref": "TGN-16dd127c51",
+   "parent": "TGN-bb7889dd3a",
+   "type": "concept",
+   "en": "Environmental pollution",
+   "th": ""
+  },
+  "PHYS-03-p0060-x003": {
+   "action": "new",
+   "ref": "TGN-d0e65870af",
+   "parent": "G000048",
+   "type": "process",
+   "en": "Environmental self-recovery",
+   "th": ""
+  },
+  "PHYS-03-p0060-x005": {
+   "action": "new",
+   "ref": "TGN-dd63202040",
+   "parent": "TGN-16dd127c51",
+   "type": "phenomenon",
+   "en": "Air pollution",
+   "th": ""
+  },
+  "PHYS-03-p0060-x006": {
+   "action": "attach",
+   "ref": "TGN-16dd127c51"
+  },
+  "PHYS-03-p0060-x007": {
+   "action": "attach",
+   "ref": "TGP-47ed8ce661"
+  },
+  "PHYS-03-p0060-x009": {
+   "action": "attach",
+   "ref": "TGN-bb7889dd3a"
+  },
+  "PHYS-03-p0060-x010": {
+   "action": "attach",
+   "ref": "TGN-bb7889dd3a"
+  }
+ },
+ "problems": []
+}

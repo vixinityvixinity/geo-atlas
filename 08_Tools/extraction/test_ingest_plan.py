@@ -13,6 +13,8 @@ import ingest_plan  # noqa: E402
 
 RUN = ROOT / "03_Atlas_Core/enrichment/pilot-development-settlement"
 PLAN = ROOT / "03_Atlas_Core/ingestion/pilot-development-settlement"
+CORE = HERE / "fixtures/core-before-night01"  # the committed plan predates later ingestion
+PIN = ["--core", str(CORE), "--website-data", str(CORE)]
 
 
 class PilotPlan(unittest.TestCase):
@@ -25,9 +27,9 @@ class PilotPlan(unittest.TestCase):
         shutil.copy(PLAN / "claims-manifest.json", out / "claims-manifest.json")
         shutil.copy(PLAN / "secondary-review.json", out / "secondary-review.json")
         ingest_plan.main(["plan", "--run", str(RUN), "--out-dir", str(out), "--candidate-core", str(cls.tmp / "core"),
-                          "--candidate-core-secondary", str(cls.tmp / "core-secondary")])
-        ingest_plan.main(["preview", "--run", str(RUN), "--out", str(cls.tmp / "staged")])
-        ingest_plan.main(["backlog", "--out", str(cls.tmp / "BACKLOG.md")])
+                          "--candidate-core-secondary", str(cls.tmp / "core-secondary")] + PIN)
+        ingest_plan.main(["preview", "--run", str(RUN), "--out", str(cls.tmp / "staged")] + PIN)
+        ingest_plan.main(["backlog", "--out", str(cls.tmp / "BACKLOG.md"), "--core", str(CORE)])
         cls.plan = json.loads((out / "ingestion-plan.json").read_text(encoding="utf-8"))
         cls.out = out
 
@@ -57,12 +59,14 @@ class PilotPlan(unittest.TestCase):
 
     def test_reserved_ids_are_unique_and_above_core(self):
         res = json.loads((self.out / "id-reservations.json").read_text(encoding="utf-8"))
-        core = json.loads((ROOT / "03_Atlas_Core/data/concepts.json").read_text(encoding="utf-8"))
+        core = json.loads((CORE / "concepts.json").read_text(encoding="utf-8"))
         top = max(int(c["id"][1:]) for c in core)
         ids = list(res["concepts"].values())
         self.assertEqual(len(ids), len(set(ids)))
         self.assertTrue(all(int(i[1:]) > top for i in ids))
         self.assertEqual(res["status"], "reserved_not_allocated")
+        live = json.loads((ROOT / "03_Atlas_Core/data/concepts.json").read_text(encoding="utf-8"))
+        self.assertFalse(set(ids) & {c["id"] for c in live} - {c["id"] for c in json.loads((CORE / "concepts.json").read_text(encoding="utf-8"))})
 
     def test_every_new_concept_waits_for_a_claim_verdict(self):
         for n in self.plan["nodes"]:
@@ -84,7 +88,7 @@ class PilotPlan(unittest.TestCase):
 
     def test_preview_parents_exist(self):
         staged = json.loads((self.tmp / "staged" / "staged.json").read_text(encoding="utf-8"))
-        core = {c["id"] for c in json.loads((ROOT / "03_Atlas_Core/data/concepts.json").read_text(encoding="utf-8"))}
+        core = {c["id"] for c in json.loads((CORE / "concepts.json").read_text(encoding="utf-8"))}
         ids = {c["id"] for c in staged["concepts"]} | core
         for c in staged["concepts"]:
             if c.get("status") == "enrichment_provisional":
@@ -97,7 +101,7 @@ class PilotPlan(unittest.TestCase):
         text = json.dumps(m, ensure_ascii=False)
         self.assertNotIn('"quote"', text)
         self.assertNotIn('"transcript"', text)
-        core = {c["id"] for c in json.loads((ROOT / "03_Atlas_Core/data/concepts.json").read_text(encoding="utf-8"))}
+        core = {c["id"] for c in json.loads((CORE / "concepts.json").read_text(encoding="utf-8"))}
         self.assertTrue(all(c["subject"] in core for c in m["claims"]))
 
 
@@ -153,7 +157,7 @@ class PilotPlan(unittest.TestCase):
 
     def test_secondary_mode_overlay_labels_review_as_not_independent(self):
         out = self.tmp / "staged-secondary"
-        ingest_plan.main(["preview", "--run", str(RUN), "--out", str(out), "--mode", "secondary"])
+        ingest_plan.main(["preview", "--run", str(RUN), "--out", str(out), "--mode", "secondary"] + PIN)
         s = json.loads((out / "staged.json").read_text(encoding="utf-8"))
         enr = [c for c in s["concepts"] if c.get("status") == "enrichment_provisional"]
         self.assertEqual(len(enr), len(self.plan["modes"]["secondary"]["nodes"]))
