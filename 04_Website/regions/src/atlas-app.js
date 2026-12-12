@@ -46,7 +46,15 @@ const coreConcepts = new Map(original.concepts.map(c => [c.id, c]));
 const knowledgeBy = new Map();
 for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.concept, []); knowledgeBy.get(k.concept).push(k); }
 const assetsBy = new Map();
-for (const a of original.assets || []) for (const id of a.nodes) { if (!assetsBy.has(id)) assetsBy.set(id, []); assetsBy.get(id).push(a); }
+const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}');
+for (const asset of original.assets || []) {
+  const file = packagedLabs[asset.id];
+  const a = file ? { ...asset, file, status: 'integrated' } : asset;
+  for (const id of a.nodes) {
+    if (!assetsBy.has(id)) assetsBy.set(id, []);
+    assetsBy.get(id).push(a);
+  }
+}
 const aliases = new Map(), legacyIds = new Map();
 for (const a of original.id_aliases || []) if (a.namespace === 'viewer-v01') { aliases.set(a.legacy_id, a.concept_id); legacyIds.set(a.concept_id, a.legacy_id); }
 const sources = new Map((original.sources || []).map(s => [s.id, s]));
