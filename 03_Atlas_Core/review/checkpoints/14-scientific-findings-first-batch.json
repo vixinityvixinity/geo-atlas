@@ -1,0 +1,838 @@
+{
+  "references": {
+    "pavement": {
+      "url": "https://pubs.usgs.gov/publication/70015238",
+      "title": "McFadden, Wells and Dohrenwend, late Quaternary processes on an eastern Mojave piedmont",
+      "locator": "Pavement evolution and dust"
+    },
+    "deflation": {
+      "url": "https://pubs.usgs.gov/gip/deserts/eolian/",
+      "title": "USGS, Eolian Processes",
+      "locator": "Deflation and lag surfaces"
+    },
+    "tull": {
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co39077",
+      "title": "Science Museum Group, Jethro Tull's seed drill",
+      "locator": "Design circa 1701"
+    },
+    "milk2015": {
+      "url": "https://www.fao.org/4/ca2929en/ca2929en.pdf#page=17",
+      "title": "FAO, Climate Change and the Global Dairy Cattle Sector",
+      "locator": "Figures 1–2, 2015 milk output and shares"
+    },
+    "nhb": {
+      "url": "https://nhb.gov.in/statistics/Publication/handbook2014_0.pdf#page=48",
+      "title": "India National Horticulture Board, Handbook 2014",
+      "locator": "Tables 7.1 and 7.2"
+    },
+    "gleam": {
+      "url": "https://greatermekong.org/g/sites/default/files/TA9916%20KP11%20FINAL_%28no%20SAFSP%20logo%29%20%281%29.pdf#page=25",
+      "title": "Greater Mekong Subregion, COVID-19 food security response and recovery",
+      "locator": "Map of regional livestock protein production based on FAO GLEAM"
+    },
+    "meat2017": {
+      "url": "https://www.fao.org/markets-and-trade/publications/meat-archive/2/en",
+      "title": "FAO Markets and Trade, Meat Archive",
+      "locator": "2017 global meat output"
+    },
+    "isaaa2014": {
+      "url": "https://www.isaaa.org/resources/publications/briefs/49/pptslides/pdf/b49-slides-english.pdf#page=9",
+      "title": "ISAAA Brief 49, Global Status of Commercialized Biotech/GM Crops 2014",
+      "locator": "Country acreages"
+    },
+    "baobab": {
+      "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:558628-1/general-information",
+      "title": "Kew, Plants of the World Online, Adansonia digitata",
+      "locator": "Common name"
+    },
+    "cbdSign": {
+      "url": "https://www.cbd.int/doc/handbook/cbd-hb-all-en.pdf#page=421",
+      "title": "CBD Secretariat, Convention Handbook",
+      "locator": "Table of treaty status"
+    },
+    "cbdRatify": {
+      "url": "https://treaties-prod.un.org/Pages/showActionDetails.aspx?clang=_en&objid=0800000280029bcc",
+      "title": "UN Treaty Collection, Thailand ratification",
+      "locator": "Action registered October 31, 2003"
+    },
+    "cbdForce": {
+      "url": "https://www.cbd.int/countries?country=th",
+      "title": "CBD, Thailand country profile",
+      "locator": "Party since January 29, 2004"
+    },
+    "ecuForest": {
+      "url": "https://data.worldbank.org/country/Ecuador",
+      "title": "World Bank, Ecuador data",
+      "locator": "Forest area, 2024"
+    },
+    "magnetic": {
+      "url": "https://www.ncei.noaa.gov/products/magnetic-declination",
+      "title": "NOAA NCEI, Magnetic Declination",
+      "locator": "Compass direction and declination"
+    },
+    "wmm2025": {
+      "url": "https://library.oarcloud.noaa.gov/noaa_documents.lib/NESDIS/NCEI/WWM_Report_2025.pdf#page=20",
+      "title": "NOAA and BGS, World Magnetic Model 2025–2030",
+      "locator": "WMM2025 full-field dip poles at epoch 2025.0"
+    },
+    "afro": {
+      "url": "https://unstats.un.org/unsd/geoinfo/ungegn/docs/_data_icacourses/_pdf/selfstudy/s09/S09_merge_total.pdf#page=32",
+      "title": "UNGEGN training module, Language families",
+      "locator": "Afro-Asiatic classification"
+    },
+    "amharic": {
+      "url": "https://asjp.clld.org/languages/AMHARIC_2",
+      "title": "Max Planck Institute, ASJP Database, Amharic",
+      "locator": "Afro-Asiatic, Semitic, Ethiopic classification"
+    },
+    "chien": {
+      "url": "https://www.pewresearch.org/religion/2023/08/30/non-religion/",
+      "title": "Pew Research Center, Measuring Religion in China",
+      "locator": "CGSS 2018 formal affiliation and practice"
+    },
+    "sikh": {
+      "url": "https://www.wearesikhs.org/origins",
+      "title": "Sikh Coalition, Origins",
+      "locator": "Guru Nanak, 1469 and Talwandi"
+    },
+    "kotel": {
+      "url": "https://thekotel.org/en/wailing-wall-western-wall/",
+      "title": "Western Wall Heritage Foundation, Western Wall",
+      "locator": "Temple Mount retaining wall"
+    },
+    "shinto": {
+      "url": "https://www.metmuseum.org/exhibitions/listings/2019/kyoto-capital-artistic-imagination/exhibition-guide",
+      "title": "Metropolitan Museum of Art, Kyoto Exhibition Guide",
+      "locator": "Shinto and Buddhism"
+    },
+    "teachings": {
+      "url": "https://afe.easia.columbia.edu/cosmos/ort/teachings.htm",
+      "title": "Columbia University, Asia for Educators, The Three Teachings",
+      "locator": "Confucianism, Daoism and Buddhism"
+    },
+    "nma1606": {
+      "url": "https://www.nma.gov.au/defining-moments/resources/janszoon-maps-northern-australian-coast",
+      "title": "National Museum of Australia, Janszoon Maps Northern Coast",
+      "locator": "Recorded contact in 1606"
+    },
+    "nma1788": {
+      "url": "https://www.nma.gov.au/defining-moments/resources/convict-cargo",
+      "title": "National Museum of Australia, Convict Cargo",
+      "locator": "Port Jackson, 1788"
+    },
+    "wb2015": {
+      "url": "https://documents1.worldbank.org/curated/en/849211468195576784/pdf/106044-NEWS-PUBLIC-ICPQuarterlyUpdateQ32015.pdf#page=1",
+      "title": "World Bank ICP Quarterly Update, 2015",
+      "locator": "Adoption of $1.90 at 2011 PPP"
+    },
+    "wb2025": {
+      "url": "https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines",
+      "title": "World Bank, June 2025 Update to Global Poverty Lines",
+      "locator": "2021 PPP and $3.00"
+    },
+    "hdi2017": {
+      "url": "https://hdr.undp.org/system/files/documents/2018humandevelopmentstatisticalupdate.pdf#page=32",
+      "title": "UNDP, Human Development Indices and Indicators: 2018 Statistical Update",
+      "locator": "2017 HDI values"
+    },
+    "hdi2018": {
+      "url": "https://hdr.undp.org/system/files/documents/hdr2019.pdf#page=318",
+      "title": "UNDP, Human Development Report 2019",
+      "locator": "2018 HDI values"
+    },
+    "happy2019": {
+      "url": "https://www.worldhappiness.report/ed/2019/changing-world-happiness/",
+      "title": "World Happiness Report 2019, Changing World Happiness",
+      "locator": "Figure 2.7, Cantril ladder, 2016–2018"
+    },
+    "unm49": {
+      "url": "https://unstats.un.org/unsd/methodology/m49/",
+      "title": "UN Statistics Division, M49",
+      "locator": "Country regions"
+    },
+    "sofi2026": {
+      "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/2.1.1-prevalence-of-undernourishment/sdg-2-indicators-of-hunger-and-severity-of-food-insecurity/",
+      "title": "FAO, SDG 2 Indicators of Hunger and Food Insecurity",
+      "locator": "SOFI 2026, estimates for 2025"
+    },
+    "ghi2019": {
+      "url": "https://www.globalhungerindex.org/pdf/en/2019.pdf#page=11",
+      "title": "Global Hunger Index 2019",
+      "locator": "Box 1.1, method and four indicators"
+    },
+    "starbucks": {
+      "url": "https://www.sec.gov/Archives/edgar/data/829224/000089102004000134/v96189e10vq.htm",
+      "title": "Starbucks, SEC Form 10-Q",
+      "locator": "Total store counts"
+    },
+    "child2024": {
+      "url": "https://www.ilo.org/sites/default/files/2025-06/2024%20Global%20Estimates%20of%20Child%20Labour%20Report.pdf#page=9",
+      "title": "ILO and UNICEF, Child Labour: Global Estimates 2024",
+      "locator": "Global estimates"
+    },
+    "child2011": {
+      "url": "https://www.dol.gov/sites/dolgov/files/ILAB/child_labor_reports/tda2011/tda2011.pdf",
+      "title": "US Department of Labor, 2011 Findings on the Worst Forms of Child Labor",
+      "locator": "Government efforts and historic global estimates"
+    },
+    "gni": {
+      "url": "https://wits.worldbank.org/CountryProfile/Metadata/en/Indicator/Development",
+      "title": "World Bank WITS, Development Indicators Metadata",
+      "locator": "GNI and primary income"
+    },
+    "singfood": {
+      "url": "https://www.sfa.gov.sg/news-publications/newsroom/singapore-food-statistics-2025",
+      "title": "Singapore Food Agency, Singapore Food Statistics 2025",
+      "locator": "Import share and source countries"
+    },
+    "float": {
+      "url": "https://pubs.usgs.gov/wsp/wsp2175/wsp2175.pdf#page=276",
+      "title": "USGS, Measurement and Computation of Streamflow, Water Supply Paper 2175",
+      "locator": "Surface-float coefficient"
+    },
+    "explorer": {
+      "url": "https://www.esri.com/arcgis-blog/products/arcgis-online/announcements/whats-new-in-arcgis-online-december-2013",
+      "title": "Esri, What's New in ArcGIS Online, December 2013",
+      "locator": "Explorer Online retirement"
+    },
+    "arcMapRet": {
+      "url": "https://www.esri.com/arcgis-blog/products/arcgis-pro/announcements/a-farewell-to-arcmap",
+      "title": "Esri, A Farewell to ArcMap",
+      "locator": "Retirement March 1, 2026"
+    },
+    "gpx": {
+      "url": "https://doc.esri.com/en/arcgis-pro/latest/tool-reference/conversion/gpx-to-features.html",
+      "title": "ArcGIS Pro, GPX To Features",
+      "locator": "Track polyline option"
+    },
+    "pointLine": {
+      "url": "https://desktop.arcgis.com/en/arcmap/10.3/tools/data-management-toolbox/points-to-line.htm",
+      "title": "ArcMap, Points To Line",
+      "locator": "Line field and sort field"
+    },
+    "gps31": {
+      "url": "https://www.gps.gov/sites/default/files/2025-08/2025%20Public%20ICWG%20Post%20Presentation_Approved_20250625.pdf#page=13",
+      "title": "GPS Public Interface Control Working Group, June 2025",
+      "locator": "38 in orbit and 31 set healthy"
+    },
+    "gpsOperator": {
+      "url": "https://www.ussf-cfc.spaceforce.mil/About-Us/Fact-Sheets/Display/Article/2381726/global-positioning-system",
+      "title": "US Space Force Combat Forces Command, Global Positioning System",
+      "locator": "Schriever and Mission Delta 31"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "deflation",
+        "pavement"
+      ],
+      "explanation": "Deflation can leave a coarse lag, while dust accretion and pedogenesis are documented alternatives. The textbook figure was not inspected.",
+      "scope": "mixed",
+      "group_key": "0a74bf10af834782c3c962e3c1bd188c86ca2e781358e0887216ac0d80be6968",
+      "statement_hashes": [
+        "e9b0abd1960154ce26d9664aa6a7f7114fbd4be85538863f07193a1294a7b50e"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "tull"
+      ],
+      "explanation": "The museum record gives Jethro Tull and places the design around 1701.",
+      "group_key": "9d013ac4f317e72154b751043a8e3bf0923b003632f55aecb1d15e8419244215",
+      "statement_hashes": [
+        "dd12ba50ef27da2b39a33f89a307b2bd2e5d2c79033adafe9e840beac0c2d77e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "milk2015"
+      ],
+      "explanation": "The FAO chart labels million tonnes and reports about 147 and 102 for the two regions in 2015. Its share series agrees with the reported percentages.",
+      "group_key": "ce388a6a6cc3823a82f7dc97c31a54dca8de0f8ff2c4f577e2d656158df739ba",
+      "statement_hashes": [
+        "77fa5077e6359c411a4cd1560063f498c29e0e6654b5fd0df02e0647746ba364"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "nhb"
+      ],
+      "explanation": "Both source tables use 2012–13. Table 7.2 gives the world row as 1,159,179 thousand tonnes and 19.7 t/ha. The book caption remains uninspected.",
+      "scope": "mixed",
+      "group_key": "a5a01e1a1bfb1ce1e248b42b5bb7724973e3356e0e051bc24ead1c9985f6ff4d",
+      "statement_hashes": [
+        "bc7f137b1fe8258aaa3ed85b765196ba935f851bf78c7e8f5c0a792bb71ad13f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gleam"
+      ],
+      "explanation": "The reproduced GLEAM figure reports the stated regional values in million tonnes of protein, a different quantity from total product mass.",
+      "group_key": "ed32fea1b135f0aa3491c883c31bcc3195eb7b75294fe6e4a0d2701cdf639425",
+      "statement_hashes": [
+        "cf81107221359065b5cb5e0175732dbe6672636dd27cd418564c5da88ffde034"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "meat2017"
+      ],
+      "explanation": "FAO estimates 330 million tonnes for 2017. The independent check confirms the replacement date and does not establish what the textbook graph shows.",
+      "scope": "mixed",
+      "group_key": "38e1d39f34c968b6bebed120275dcc87699bfb5c3991d5270917cc7dffb10e6a",
+      "statement_hashes": [
+        "84f3bc0de8009671cba1fd385d7877168e60ec5e20f6f09c108bcf494932cb78"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "isaaa2014"
+      ],
+      "explanation": "The ISAAA 2014 graphic confirms the leading three acreages and lists Pakistan at 2.9 million hectares. The textbook figure was not inspected.",
+      "scope": "mixed",
+      "group_key": "83cdbef021951789e253f5985922fcc8f417cdd2cea418903b2b4153946a8590",
+      "statement_hashes": [
+        "60281526274bee05a2f57731b5433bf73442f7370f5e16eab77e4550abf3d412"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "baobab"
+      ],
+      "explanation": "Kew uses baobab for Adansonia digitata.",
+      "group_key": "2140130c7b3b9ce52d8022d8704dae2b3f74fc481f03f826ea2f578eec23ec1a",
+      "statement_hashes": [
+        "d50077dac140bd468e508f97300d4ba37f0629938a971ecd91485cb493495148"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "cbdSign",
+        "cbdRatify",
+        "cbdForce"
+      ],
+      "explanation": "The treaty status records agree on the 1992 signature, 2003 ratification and party status effective in January 2004.",
+      "group_key": "ae9319261e849dfb2fedf8252f8fe5d0ec7964751b1d7cb9055efbeb611487ae",
+      "statement_hashes": [
+        "135ac24d5d9957bf438c7098335802d3ebc4a0b62952a2342b33e1d67a333fe4"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "ecuForest"
+      ],
+      "explanation": "The later data independently place Ecuador near 50% in 2024. Reassigning the textbook's printed bands to individual countries requires the original page.",
+      "scope": "mixed",
+      "group_key": "0716e03306dd79b500a4ad4f4a48bf11b9458ced12a8db10210c340d40a41d89",
+      "statement_hashes": [
+        "80e1692512d3829c1b5b2a780f59f310cf0be884b580339bc03bd0fbf2e56a95"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "mapGuide"
+      ],
+      "explanation": "The grouping 720,000 is correct and the ratio would be 1:100,000 if the map distance is 7.2 cm. The original numerator and typography were not inspected.",
+      "scope": "mixed",
+      "group_key": "69f66e4d2540f1613bfb3c221ffa777bfb42a8ffdc94a05cf8ad6a70180b31a9",
+      "statement_hashes": [
+        "022874fc52675e3b7e9466a50cb6a5d643f676d6f7310dc4c5dfd1d53cf08957"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "magnetic"
+      ],
+      "explanation": "Local horizontal magnetic field direction, rather than the bearing to a single point, governs compass alignment.",
+      "group_key": "b9aefd8d5698ebcdd14bab7f774e6f39b43bcecd2b72f5662040b4c78023c971",
+      "statement_hashes": [
+        "3ac899dbe00baed7702498f332e329429ea96c17991af612cfaaea338d8c6d63"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wmm2025"
+      ],
+      "explanation": "The report verifies both positions for the specified epoch and WMM field definition. Other models and epochs can give slightly different coordinates.",
+      "group_key": "d1b113856fb1c275fe68c4e5ecfd2faee675b9217c6cdf7377ec8e004ff4a9a4",
+      "statement_hashes": [
+        "5872abb41b0bdeb277e07bd1f6dc52cadb763ed7b2ae8dc3da0d1619a2555377"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mgrs"
+      ],
+      "explanation": "NGA gives the standard 6° span and exceptions; 177°W is the central meridian of Zone 1. The textbook text remains uninspected.",
+      "scope": "mixed",
+      "group_key": "714d8cc22817554fc6a3bbbd35735b342ab2d7c6b620a661d8ad41512da60029",
+      "statement_hashes": [
+        "957110f5ec4c42b640692bb8184545784a65375151e72d6ebd7d78dcd9905863"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mgrs"
+      ],
+      "explanation": "NGA identifies UTM's 80°S–84°N span and the role of UPS outside it.",
+      "group_key": "f666424c07bb4c6f69704133ffa96b2eab059bd7b20925a8490b9b29b3ea0d63",
+      "statement_hashes": [
+        "93beb8e14d3465b3136de638a527916b3ea229725c58edcc47a703d10064ff89"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "afro"
+      ],
+      "explanation": "Afro-Asiatic is the current family name. Hamito-Semitic is a historical synonym.",
+      "group_key": "51ff825670af484fabe37bf09c3a71301dcf4c149fc90cbc66ea1209f8f690a8",
+      "statement_hashes": [
+        "fc07e0f02f5265586d6dfd1a6d9dce23fa50d502fd9492b74767b618cafbbb61"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "amharic",
+        "afro"
+      ],
+      "explanation": "Amharic is an Ethiopic Semitic language in the Afro-Asiatic family. A unified Hamitic branch is obsolete.",
+      "group_key": "36e516ad4265c1f32b7e580b6e9719b2b8619812317d20d46cbc025140cd7231",
+      "statement_hashes": [
+        "51fe5eb7c811c9fbdc4962936d443386fbdd066bba522336c249478a4c9154b3"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "chien"
+      ],
+      "explanation": "Pew reports about 90% without formal zongjiao affiliation and notes that beliefs and practices may still be present. The separate textbook survey was not inspected.",
+      "scope": "mixed",
+      "group_key": "6e198e18a7e6097ed58861bf70a952c98176d961b70704ea027d6666624ea756",
+      "statement_hashes": [
+        "1aa10bf3a7394a8cf039f5a9d6f6e5450133d46fd25a8f4474727c96f6a5d279"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sikh"
+      ],
+      "explanation": "1469 is given as Guru Nanak's birth year in Talwandi, now Pakistan. It is not the date of an established teaching community.",
+      "group_key": "2697cd3158ee25f2762745b1d7c56cb5c9ffc5f44e8436f5ca669d84bf490dd0",
+      "statement_hashes": [
+        "ba127c109db6d8ed824a2cde179f305a7a9e31bb78188aecefd1da197968b437"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "kotel"
+      ],
+      "explanation": "The Temple Mount retaining wall and temple building are different structures, and the Second Temple was destroyed in the Roman siege of 70 CE.",
+      "group_key": "ab4f755e642e403df3614e4bf53e0938bc42f12ac7a17011bff9e28779cafdb8",
+      "statement_hashes": [
+        "f117c96395efe995c450b85b043be4d5b601f893d04cc629a126a6ee4cf3914c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "shinto"
+      ],
+      "explanation": "The distinction between an indigenous Japanese tradition and centuries of interchange with Buddhism is historically sound.",
+      "group_key": "f6ff37512b10aef391369f68233c71efb073c6c17cf92a07de17d5a88be74aeb",
+      "statement_hashes": [
+        "6ec7bd0a72fa34383875587feb9b437d01ecdfda0cb76f58bc2734b18b15718b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "teachings"
+      ],
+      "explanation": "The three teachings arose separately and subsequently interacted. Influence does not establish Buddhist origin for the other two.",
+      "group_key": "063f7fbd82c238e5a8cff8a0a63cb693f10f5bc7a7cb61644bd490c439b42317",
+      "statement_hashes": [
+        "94bc45204535d8d9b55f3b9d60468d25a50c28671eb0c53354cf3d5a576a5d4c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "nma1606",
+        "nma1788"
+      ],
+      "explanation": "The museum documents the Dutch voyage in 1606 and establishment of the British settlement in 1788.",
+      "group_key": "9fdc3e577d07374ec859e79c2b0622c29409daa433c209b7319dae68fb900840",
+      "statement_hashes": [
+        "af1a9bee7d09b95f527a1704ac99f4f5420ebceeabf322e177d44b6924b5e063"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wb2015",
+        "wb2025"
+      ],
+      "explanation": "The World Bank's announcement dates the $1.90 update to 2015 and its $3.00 update to June 2025 using a different PPP base.",
+      "group_key": "c9a45da963fd353544f1fabeb7ab2730e52386b8b41d18ad3f3ffd8d8d54bc8d",
+      "statement_hashes": [
+        "cfda037fe705593ea92c5e417c207c96367d142cda964615f38d88aafd6add87"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "hdi2017",
+        "hdi2018"
+      ],
+      "explanation": "The two UNDP tables distinguish the 2017 observation in the 2018 edition from the 2018 observation in the 2019 edition.",
+      "group_key": "e5d0c215bb7b2ead65ad74da74f66c77fd00c51275f3fdd33323fd4c23a8df35",
+      "statement_hashes": [
+        "34cbf74e6e253adcd70ebcde421d1ee6588be355e124ae5f5decc5e784a597e1"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "happy2019",
+        "unm49"
+      ],
+      "explanation": "The report's last three are the stated countries, and M49 classifies Afghanistan in Southern Asia.",
+      "group_key": "888efbc1dcf4770aa29ce155fd2a7b0c4227bd2c8a604cd7a9aac7006493fc1b",
+      "statement_hashes": [
+        "09feeb405389d6d16c53f4c0ddf4e95d5f7aaa37aa263f968b032e76677df6e2"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "happy2019"
+      ],
+      "explanation": "The ranking uses survey responses to the 0–10 Cantril ladder, distinct from a composite Gross National Happiness index.",
+      "group_key": "b6d0591499779069a23f64709131de3b047e169b1247a0b299ab5eb55557a38f",
+      "statement_hashes": [
+        "06e35032cfe734666ddf1d67adbaff0252299ed8cfd0e36b7e82c631d4b55e69"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sofi2026"
+      ],
+      "explanation": "FAO gives the 2025 point estimate as 645 million. This is chronic undernourishment, with an uncertainty interval and separate food-insecurity measures.",
+      "group_key": "a6834a70b32dd0b88b6bd28b6883066e59675e1baf120fea69c670c2edd43e18",
+      "statement_hashes": [
+        "87a3126f72c48105936f2e3bc0ad832dba181a77db5f8753cce161f5a6aebc87"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wfpMap"
+      ],
+      "explanation": "The WFP map's legend uses prevalence bands for 2016–2018 and displays 821 million as its historical estimate.",
+      "group_key": "88c45929e5911eab9afa938e9781e0ef58c653bfb56159df2e0c9183fb788711",
+      "statement_hashes": [
+        "865450bbf709f7d98078a440ad7fd80cea8efadd7a82915500c40cb25cda3999"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ghi2019"
+      ],
+      "explanation": "The 2019 report specifies undernourishment, wasting, stunting and under-five mortality as its four indicators.",
+      "group_key": "d30b65cfef1532bc2171888222712a40d0ebd27802476bcb38069f5962b4d642",
+      "statement_hashes": [
+        "a564477b97dee486a21f355bb3c3e2490222a1583b37ace357417cdf7c1d2b0e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "starbucks"
+      ],
+      "explanation": "The SEC filing verifies the reported early-2000s counts. Openings per day require separate period and gross/net definitions.",
+      "group_key": "92ccc42a942326e59633875f9f8bcc4d8f91eb6521f35073e5e861186a41538e",
+      "statement_hashes": [
+        "8610da23cf7f3c33637621ed5fe07d464efe3f34276f0b6c475ac91078501add"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "child2011",
+        "child2024"
+      ],
+      "explanation": "The DOL assessment period and ILO/UNICEF 2024 estimates are distinct. The textbook graphic itself was not inspected.",
+      "scope": "mixed",
+      "group_key": "1f5bc0dfe0c71181d484fb8e301263ffc6f075a88447e53c1668a204729bc0c6",
+      "statement_hashes": [
+        "991b89bd6e1508bcb8aef9f5ba3ad31c36c277045435b0759490a9d48d9a86d9"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gni"
+      ],
+      "explanation": "National accounts use economic residence. GNI adds net primary income from abroad to GDP.",
+      "group_key": "626abceb9a45e90033e905cdd656fa749b8ed8e1912260e9c637054cbd12f464",
+      "statement_hashes": [
+        "b6b5556de9c3d4320c8bd79f5d6d975bd0b179fcea7028b019b765ff3309c632"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "singfood"
+      ],
+      "explanation": "The newer SFA release explicitly says Singapore actually sourced food from more than 180 countries and regions in 2025.",
+      "corrected_statement": "Singapore imported more than 90% of its food and sourced it from over 180 countries and regions in 2025, according to SFA. Use a contemporaneous source if retaining the earlier 170-country figure.",
+      "group_key": "52954b3b75bcbeea9dd8d8e167c4f30b6070da8e041f03b983def69ec3f9759b",
+      "statement_hashes": [
+        "235d5a857ae64cd7057f5470a10f969f45979eb869b09d48a6d3fe1bcd613dcf"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "float"
+      ],
+      "explanation": "USGS recommends 0.85 as a common empirical factor for a vertical, not a universal discharge conversion.",
+      "group_key": "013c1cadbae0238b09a8ffb95798d6202dab6f2e92b286bbc12625ba8c043b0f",
+      "statement_hashes": [
+        "e3ac30af032e306d6b04aa77685b8c01a6d1e7ee68ad39431b3dfc60bc38bcfd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcRaster",
+        "modis"
+      ],
+      "explanation": "A single-band raster has one value per pixel location. In a multiband raster there can be a separate value for each band at that location.",
+      "group_key": "ccc01b50d73e25a8348cf9898f886423ec9274e8d34dda6b51d2b104eb6ad26b",
+      "statement_hashes": [
+        "41ccd7c00167a6fe21e914e3a67eb1f306491a78699a5a2effab667d5f1e53a3"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "Features associated with one geometry type can have multiple attributes. The textbook example remains uninspected.",
+      "scope": "mixed",
+      "group_key": "ec906f87f893e85c3e5b4cf40ccc15b40c89abe18dc96726946cf22d5b650eb6",
+      "statement_hashes": [
+        "87b178ab59e4e00b00ab4572ffc7e5e7733b70515585feac1a97d019db950d4e"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "explorer"
+      ],
+      "explanation": "Esri moved Explorer Online to retired support and directed old items to Map Viewer.",
+      "group_key": "8cfb61b517f3b6f80babcfc3ef8d1a259e6af0f9644c34b1af4bdb91c80ff1b0",
+      "statement_hashes": [
+        "b4a7d23959770f0e5c0a0df1a976365a75b0052625ccaca12f0fa542dcae5a84"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcMapRet",
+        "gpx"
+      ],
+      "explanation": "Esri retired ArcMap in March 2026, and current Pro docs include a track-polyline output option.",
+      "group_key": "4607885ff9f43d98764f4be91435694071caaff450cb62820f96e2a2a154450f",
+      "statement_hashes": [
+        "551735b580289925de1965e75e70882a0b4630cda48cea6c43f0fc978c80b281"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "pointLine",
+        "gpx"
+      ],
+      "explanation": "Group and sort fields determine which points form a line and in what order they are connected.",
+      "group_key": "cd338a6d6369b77e3947719b8ee89dc5080c460df36998185fff4c29d2cea5eb",
+      "statement_hashes": [
+        "81ee0844393630aa5e7e412b51df70bb3af6b30a33a549ff2893243ed50a49af"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gps",
+        "gps31"
+      ],
+      "explanation": "The baseline is 24 slots. The dated 2025 briefing independently confirms 31 healthy satellites of 38 in orbit at that time.",
+      "group_key": "4f9616ca9ab6d140916b32a8f6c6ab5f1f5135d0fe57d46e4e6ed219edac324e",
+      "statement_hashes": [
+        "a9aa40094702cc6acb5eabc593f682817047b98dfc001ad26e7e823925ead444"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gpsOperator"
+      ],
+      "explanation": "US Space Force identifies the 2d Navigational Warfare Squadron and the Schriever control location.",
+      "group_key": "de9410329100f31c24941ebde4eabae0865dd2f8587c79423ce651df876ddcf8",
+      "statement_hashes": [
+        "b3b3a111923d01db8a904723f6c1465f8358d2897a3921e6d85c937a192a5b47"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

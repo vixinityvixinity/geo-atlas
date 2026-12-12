@@ -1,0 +1,945 @@
+{
+  "references": {
+    "fluvial": {
+      "url": "https://opentextbc.ca/physicalgeology2ed/chapter/13-3-stream-erosion-and-deposition/",
+      "title": "Earle, Physical Geology, 2nd ed.",
+      "locator": "Stream erosion and deposition"
+    },
+    "bajada": {
+      "url": "https://home.nps.gov/orpi/learn/nature/natural-features.htm",
+      "title": "National Park Service, Organ Pipe Cactus Natural Features",
+      "locator": "Alluvial fans and bajadas"
+    },
+    "coastE": {
+      "url": "https://home.nps.gov/articles/coastal-processes-erosion.htm",
+      "title": "National Park Service, Coastal Processes—Erosion",
+      "locator": "Breaking waves, wave refraction and coastal erosional forms"
+    },
+    "coastD": {
+      "url": "https://www.nps.gov/articles/coastal-processes-sediment-transport-and-deposition.htm",
+      "title": "National Park Service, Coastal Processes—Sediment Transport and Deposition",
+      "locator": "Longshore transport, beaches and landforms"
+    },
+    "beachWaves": {
+      "url": "https://www.hoddereducation.com/media/Documents/Geography/Samples/MRN-OCR-A-Level-Geography-2nd-edition-sample-pages.pdf#page=8",
+      "title": "Hodder Education, OCR A-Level Geography",
+      "locator": "Constructive and destructive waves"
+    },
+    "weatherChem": {
+      "url": "https://opentextbc.ca/physicalgeology2ed/chapter/5-2-chemical-weathering/",
+      "title": "Earle, Physical Geology, 2nd ed.",
+      "locator": "Chemical weathering"
+    },
+    "relativeSea": {
+      "url": "https://www.nps.gov/articles/coastal-processes-changes-in-sea-level.htm",
+      "title": "National Park Service, Coastal Processes—Changes in Sea Level",
+      "locator": "Relative sea-level change"
+    },
+    "davis": {
+      "url": "https://courses.ess.washington.edu/ess-306/links/Goudie_Encyclopedia_of_Geomorphology.pdf#page=245",
+      "title": "Goudie (ed.), Encyclopedia of Geomorphology",
+      "locator": "Davis's model of landscape evolution"
+    },
+    "erratic": {
+      "url": "https://www.nps.gov/articles/erratics.htm",
+      "title": "National Park Service, Glacial Erratics",
+      "locator": "Transport from a different region"
+    },
+    "glossGlac": {
+      "url": "https://pubs.usgs.gov/of/2004/1216/text.html",
+      "title": "USGS, Glossary of Glacier Terminology",
+      "locator": "Glacier, firn, drift, outwash, ablation and accumulation"
+    },
+    "glacier": {
+      "url": "https://www.usgs.gov/faqs/what-a-glacier",
+      "title": "USGS, What is a glacier?",
+      "locator": "Formation on land and flow"
+    },
+    "striations": {
+      "url": "https://www.nps.gov/articles/glacialstriations.htm",
+      "title": "National Park Service, Glacial Striations",
+      "locator": "Marks carved by debris in moving ice"
+    },
+    "craters": {
+      "url": "https://science.nasa.gov/earth/earth-observatory/fresh-craters-on-the-moon-and-earth-39769/",
+      "title": "NASA Earth Observatory, Fresh Craters on the Moon and Earth",
+      "locator": "Preservation and destruction of impacts"
+    },
+    "niagara": {
+      "url": "https://earthds.info/pdfs/EDS_12-spread.pdf#page=9",
+      "title": "Earth Dynamics Systems, Chapter 12",
+      "locator": "Figure 12.17, retreat of Niagara Falls"
+    },
+    "hydpluck": {
+      "url": "https://www.sciencedirect.com/science/article/pii/S0169555X15001294",
+      "title": "Lamb et al., New insights into mechanics of fluvial bedrock erosion",
+      "locator": "Plucking, sliding and toppling"
+    },
+    "sinkhole": {
+      "url": "https://www.usgs.gov/faqs/what-are-sinkholes",
+      "title": "USGS, What is a sinkhole?",
+      "locator": "Groundwater dissolution of soluble rock"
+    },
+    "pothole": {
+      "url": "https://www.nps.gov/places/geological-trail-station-2.htm",
+      "title": "National Park Service, Geological Trail Station 2",
+      "locator": "Stream-bed potholes"
+    },
+    "bankveg": {
+      "url": "https://efotg.sc.egov.usda.gov/references/public/CO/TN-102.3_Yochum_106p_2017_sm.pdf#page=72",
+      "title": "USDA NRCS, Guidance for Stream Restoration",
+      "locator": "Streambank stabilization"
+    },
+    "longshore": {
+      "url": "https://repository.library.noaa.gov/view/noaa/34924/noaa_34924_DS1.pdf#page=134",
+      "title": "NOAA repository, Longshore Currents",
+      "locator": "Oblique wave breaking"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "fluvial"
+      ],
+      "explanation": "Streams carry dissolved and particulate loads downstream, with flow and slope affecting transport.",
+      "group_key": "6dc34f3556063f16fd9ea8588e2bf878d56d9fce8ab06f5801dbc96443ec4ea8",
+      "statement_hashes": [
+        "a5ddc6137616a1b5c790875c1063298c27f20fd123c2821500fe5ccfca0cb590"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "bajada"
+      ],
+      "explanation": "Bajadas are coalesced alluvial fans. Whether the book places this one under aeolian deposition requires checking the original page.",
+      "scope": "scan_dependent",
+      "group_key": "3324f28a53a72880df342527920ca8af245ecd39c92e6c0ece8453ab8111dd30",
+      "statement_hashes": [
+        "e37409838a283cdf34322ee9008604b576dfa9098c721272da5930e652a25627"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "bajada",
+        "eolian"
+      ],
+      "explanation": "Fans can merge into bajadas, while dunes are wind deposits. The figure and antecedent of the formation phrase are needed to tell whether the record combines these mechanisms.",
+      "scope": "mixed",
+      "group_key": "79796b8875513324daa82291ea93af94ac565e9e39058e881a03f1bb475ce84d",
+      "statement_hashes": [
+        "807bc95c521b44b2e5802cef891209e3478e9a967b57e1ad5ed26db7867405a1"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "coastE"
+      ],
+      "explanation": "Flattening particle orbits accompanies shallow-water effects but does not by itself cause breaking. Shoaling increases steepness until a crest becomes unstable.",
+      "corrected_statement": "Waves commonly break as they enter shallow water, slow and steepen relative to their wavelength or depth until the crest becomes unstable.",
+      "group_key": "f539c7387c0eed3a4099584e0f305b871a5c13a9d6c37b4efe65ca3b751bbcae",
+      "statement_hashes": [
+        "e2a1c2155d62bc3c0b20ddb433f496d6473cc1f90b707383d72ef4d88f2210c4"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "weatherChem"
+      ],
+      "explanation": "Dissolved carbon dioxide forms carbonic acid, which reacts with minerals in carbonation and dissolution.",
+      "group_key": "d901ea12e5333a7826d2f7758d0e4f24cd2171e257934297cc67e3fa4697e0f7",
+      "statement_hashes": [
+        "e7ac86bacd49fb3f73faa4106ad25f0979f5c6ab3f59abe7e76e591f15897b0c"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastE"
+      ],
+      "explanation": "Refraction often concentrates wave energy at headlands, making mechanical erosion important on exposed rocky coasts.",
+      "group_key": "5fe3f9aa7a12f94d5a470d05559c65b3bfae76d0f1265b46f7575482b710ef5f",
+      "statement_hashes": [
+        "b5ac16b30b9db8b674927064f2cb724431651025e97311dd6eb2b095828420dc"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "beachWaves",
+        "coastD"
+      ],
+      "explanation": "The usual teaching model associates less steep waves and relatively strong swash with accretion, although actual transport depends on the beach and wave climate.",
+      "group_key": "18414075e16cebcd02b260173eb1eb9840b1a5ff4d144e372b1a28e4d991eb02",
+      "statement_hashes": [
+        "6da2ff73995cf5a15f43b0aeb519d26a1c3b97722d97913c3b136ba17e44bebf"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "Deserts can be mapped under different criteria. The missing map is needed to verify its locations and classification.",
+      "scope": "scan_dependent",
+      "group_key": "4c58ac84247569de5369a13c62bb5401967cf09ba9c8c4149ae11d467e0fee90",
+      "statement_hashes": [
+        "a95c3f40cadaec10d76efa1bfc67443a0dcbf85145e38a9f67e9bc061bf05880"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "beachWaves",
+        "coastD"
+      ],
+      "explanation": "Steeper, energetic waves are often associated with beach erosion. Net change also depends on water levels and sediment transport conditions.",
+      "group_key": "bbd7b7581815e374d3c4622b41b7a78899ce7ded38252ef93b5b6b08f841fa69",
+      "statement_hashes": [
+        "27eb22b70eec9ff7891f7beeeb13678834dd70e70cd25a138f6869c5cb849ed7"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "eolian"
+      ],
+      "explanation": "Suspension is a transport mode and detrital describes origin. The claim concerns how a particular passage groups those categories, which needs scan inspection.",
+      "scope": "scan_dependent",
+      "group_key": "397b6202d1fb21767b76c8502c242480259df01631a1e48fcdb342a78fb85646",
+      "statement_hashes": [
+        "55624cc9e78651a9e0bebfba22cc055f49d6e0f9e20f44e569aa752b4d542c99"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "eolian",
+        "fluvial"
+      ],
+      "explanation": "Dissolved load is distinct from solid windblown particles. What the paragraph contrasts requires the page.",
+      "scope": "scan_dependent",
+      "group_key": "643ebf955fc9b83bc1d2c9708ce25a8b35de34d1ee32eafa8e19fd6bfe2f8bc4",
+      "statement_hashes": [
+        "db5e32326e6017854525b56096d3b217df67fd593819f0fdcbddb28ab5be4681"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "fluvial"
+      ],
+      "explanation": "A distributary is a branch that diverges from and carries flow away from a main channel. Changes in slope or transport capacity can contribute at deltas and fans.",
+      "group_key": "0fe89dd8ab7a7820bd486feeaae91675a7608f1da0c7c324b0dc366829ae7909",
+      "statement_hashes": [
+        "4b124fef3f8c615c6d88d0d07166d142ead6e7ef750d2615c04b42dd216556e0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "relativeSea"
+      ],
+      "explanation": "Exposure depends on a relative fall in water level; land uplift can produce emergence without a global fall.",
+      "corrected_statement": "An emergent shoreline forms where relative sea level falls and formerly submerged coastal surfaces are exposed, for example through land uplift or falling sea level.",
+      "group_key": "128a49fa64a2685b13f58576ace38ffa2bb52795b097cee3da3616ddc4e4c0d1",
+      "statement_hashes": [
+        "4aa338a4c1a090fd5827affb9ac3f5c44bdd0e99564ec2bbd62f27e66c16f82b"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "davis"
+      ],
+      "explanation": "Cycles of denudation are conceptual models. The contents and model attribution of this diagram require the scan.",
+      "scope": "scan_dependent",
+      "group_key": "90391bed1384ec4a766cde1776fbfa42a3cc01fdeeba4013d39c0cc46a5d304e",
+      "statement_hashes": [
+        "b9ec8cf5a3d2f618a6f6fadba9c91a9444e495b919f79fc152f51a4a6954f928"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "erratic"
+      ],
+      "explanation": "Size and occurrence in till are insufficient. Transport from a distinct source is the essential feature.",
+      "corrected_statement": "A glacial erratic is a rock transported and deposited by ice away from its original source. Its composition commonly differs from local bedrock.",
+      "group_key": "21ff157acd26cac72595d9edbbe91f487e2ad691247c859fd32ad5871c32a6d8",
+      "statement_hashes": [
+        "bd06222ed5b4570308e26a88c29d122ae14c0cec6d031c0a0ed4d403261f039a"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "waterCycle",
+        "fluvial"
+      ],
+      "explanation": "Solar energy drives much of the atmosphere and water cycle, which power many exogenic processes. Gravity also moves water, ice and debris downslope.",
+      "group_key": "e963f4da65e6338ce371e9792a3affcc86a6110ba14db017a95df2cd7a4beb80",
+      "statement_hashes": [
+        "915ec7229a04bd98a62869d2a947ff1b649415077c275d22780dc6559b3a7e2f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "craters"
+      ],
+      "explanation": "Earth has many confirmed impact structures, but erosion, burial, tectonics and atmospheric shielding make the preserved record much sparser than the Moon's.",
+      "corrected_statement": "Impacts have shaped both Earth and the Moon. The Moon preserves many old impact craters, while Earth's atmosphere, erosion, sedimentation and tectonics reduce the surviving record.",
+      "group_key": "5bb43e739f8a1278b3f7ac6bfd0953f200c95347e0f70fb7d0a6f1b605929bc0",
+      "statement_hashes": [
+        "c0b6afcf84bee8d43d06af68ccd7166ebb299aa1df7f31a31aa4895f30aa9766"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "Firn is old granular snow transformed and compacted toward glacier ice. Névé can be used for similar snow, with terminology varying.",
+      "group_key": "b7c9e254b3a563acc5ec5f64650867f9c88a9a01f766b585822f59227514aef0",
+      "statement_hashes": [
+        "9a2f83a0b4fe24feb84e4198cb10cca65d5378600be7b17f638ef6b0a509858b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "fluvial"
+      ],
+      "explanation": "Overbank deposition is an important floodplain-building mechanism. Lateral channel migration and point-bar accretion also contribute.",
+      "group_key": "71c5d862bc847fe0099ca3471c3d636ba9dc5751c3109ddedad6626f6cb15872",
+      "statement_hashes": [
+        "9ec5fb569179336168da795406b0daea29f8ebbfac8d08eb27644d38e31b3cef"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "davis"
+      ],
+      "explanation": "Davis's structure–process–stage framework can be checked independently, but the number and labels displayed require the figure.",
+      "scope": "scan_dependent",
+      "group_key": "7f8fc4aefb832e41b10bfe2184828c151a6774fdbac83e90a2b7d688035b3954",
+      "statement_hashes": [
+        "d23c285541996b60e5c1bd8c891e4d19f211c3b4f8ef3520a2ad768e809a83bb"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "Glacial deposition is not tied to reaching a gentler slope. Debris can be deposited beneath, within or at the margin of ice, or from meltwater.",
+      "corrected_statement": "Glaciers deposit sediment as ice releases debris directly or meltwater loses transport capacity. Deposits include till, moraines and outwash.",
+      "group_key": "a44943794fa2c3791297af16810ff70074a03547ae4607d07851009740595b7b",
+      "statement_hashes": [
+        "c457387f1072510b4525ad7ebf9a05e726f0dc2cd8b3ffd43f075986e56c17f6"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "Glacial drift broadly includes sediments associated with glaciers, including directly ice-deposited till and meltwater deposits.",
+      "group_key": "7e1a6cdc0b0836bf0f660a2486aae56a9e0d7217a52e84ff5645d41678c53cd8",
+      "statement_hashes": [
+        "2924cba9ef32ba3f9c4f5863a924dcce16a1092c96e5a123713929d63f023ee1"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "A lateral moraine can occur along a glacier flank, but the specific line and its location cannot be identified without the figure.",
+      "scope": "scan_dependent",
+      "group_key": "bb4ded436e58dc945c912cb2a9ccb6a22f895bc832205b33b526f5f57329e61c",
+      "statement_hashes": [
+        "9dccd98422ff6122717542c2ad35476ef78e96800a99a5917d729af58bd0dca6"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "striations"
+      ],
+      "explanation": "Sediment entrained in sliding ice scrapes grooves or scratches into the bedrock. Glacial abrasion can also generate rock flour.",
+      "group_key": "97b62083d926402b48f6822ba5e4444b9d89f46d9b018f6ddfc463a5cddad68b",
+      "statement_hashes": [
+        "9f6181ef9ca3c7a13523a29b3b23fee8645eacb1e9fa04956dddb58c7547cf8f"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "glacier"
+      ],
+      "explanation": "Glaciers flow under their own weight, but need not be mountain-valley glaciers or flow onto plains.",
+      "corrected_statement": "A glacier is a persistent body of land-based ice formed from accumulated snow that compacts and recrystallizes. It flows under its own weight.",
+      "group_key": "de01080c2ad4601d522afe7fded6957ac3e2900a1bfed08a6eaa14fa69f96df6",
+      "statement_hashes": [
+        "90b91b18c9a68adc6ee40ddb43c79f26acdda2db5d125233de97e4412ab5ba83"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "The mass-balance zones are valid, but whether the diagram depicts them correctly requires the image.",
+      "scope": "scan_dependent",
+      "group_key": "328933794f991d240303108e98b5fc7d2d6853cfff29be78c0c53827634d0771",
+      "statement_hashes": [
+        "5be3ae6642e0394fb6aa21f05d2f22add0e636aec747c1101ccb54de4dff10a5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "niagara"
+      ],
+      "explanation": "Niagara Falls is a documented example of upstream retreat. Headward erosion also occurs in other stream settings.",
+      "group_key": "8232e9f3f2ceaeb551c0570ca56a23076ebe0b04c21bc64ae05eebfe254d74e3",
+      "statement_hashes": [
+        "532cbd7978b315123a5ba848a8acfefc6f3ca6fa3be5b286128230f842c6f96b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "weatherChem"
+      ],
+      "explanation": "Mineral hydration incorporates water into the structure and can participate in chemical weathering.",
+      "group_key": "ab74b835e142279d33d5ab50c009b254515bbacf750618056c31997aa4663c47",
+      "statement_hashes": [
+        "9e68a8ef79570941bc1b04379b85c2aae9d3e9b8d7e8af38467d1b40cb16aaee"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "hydpluck"
+      ],
+      "explanation": "Turbulent pressure fluctuations can contribute, but bedrock plucking involves extraction of blocks along fractures by hydraulic forces, with several possible mechanics.",
+      "corrected_statement": "Fluvial plucking removes fractured or joint-bounded rock blocks from a riverbed when hydraulic forces overcome their resistance to lifting, sliding or toppling.",
+      "group_key": "b5e674378f67a204af4e659348a1659eb086980bf84959e0c0206d949af03f0a",
+      "statement_hashes": [
+        "681a0b3a29ec475ff60eae2d7d84a38cbd40af4b212cf3ff904e16bbd6252ff8"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "weatherChem"
+      ],
+      "explanation": "Water reacts with and alters minerals such as feldspars through hydrolysis.",
+      "group_key": "5c274d83a3d3d6f968ec2953716d749d28f38b05d99e36e3ac5069a1b97e86b5",
+      "statement_hashes": [
+        "324c90daa694b52302b9b65858a3fdcfdb5fdf5d3919b3ba18210d8f63a7558b"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastD",
+        "beach"
+      ],
+      "explanation": "Sediment deposition is favored where transport capacity drops. Sandy beaches are dominated by sand-size sediment.",
+      "group_key": "9c4925ecdecc315c837522147be7d17c6075323c9b1f399ee88ff009295d3bc9",
+      "statement_hashes": [
+        "b6f27178bfcf38b26a64f66a89a0fb8c3a716a0843aabbf3741b48e6e9f0585a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "An oasis is a water-supported area in an otherwise arid landscape, often supporting vegetation and settlement.",
+      "group_key": "b7016f43433a77bcff1121a33f2f977b74adb2ab1cecb0ba0bce1bb0f5dafdc5",
+      "statement_hashes": [
+        "06867e1c2058d137ebded24958aee1de1ecff6d6b23fc749c1647cb7399158d9"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "Glacial meltwater transports and deposits outwash, often stratified sand and gravel.",
+      "group_key": "390d201cf5e25c8fa9be0803d8667a91db60f73ca772eb9d7861b5e114e7de48",
+      "statement_hashes": [
+        "82f16ae4cd55dbbd55bf96749ab8572cd00808878b3fe766ac736dfe7c1f2ff4"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "A broad deposit laid down by glacier meltwater is an outwash plain.",
+      "group_key": "f977cf6e5cd7dcdd03050e3d276764ad44bddce25ba34a5764d3bfe276168eab",
+      "statement_hashes": [
+        "10749ad582d767bc720faf2cfb44a8103a4bd9415899fa534265dedeb1f6ea77"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "weatherChem"
+      ],
+      "explanation": "Reaction with oxygen is a common weathering oxidation mechanism. Electron loss is the broader chemical definition.",
+      "group_key": "80274628cf723b658758737054f1ccd96b3fc219ccba6226dcd7320616b6f726",
+      "statement_hashes": [
+        "4e3b87dc972f4d505377f44f81006f1e0006eb34d6a76e5f22299efd6d091141"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "plateau"
+      ],
+      "explanation": "The landform is established independently. Whether the book names it in the specified figure requires the page.",
+      "scope": "scan_dependent",
+      "group_key": "b6d5e8a9bfb4b8fc35b7f3831528015be79bf950828e2d173c563d1115e858dc",
+      "statement_hashes": [
+        "5d4c177875b6e2d7f578c0e62e2f10185d7d55e6d83a7d6be68f13adf509b524"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "glacial"
+      ],
+      "explanation": "Refreezing can contribute to block removal, but abrasion, stresses and preexisting joints can loosen material; ice entrainment is integral to plucking.",
+      "corrected_statement": "Glacial plucking extracts blocks from jointed bedrock and entrains them in moving ice. Water pressure changes, freezing and mechanical stresses can contribute.",
+      "group_key": "2f2187ac93f26cdab6027488c77e57e61d60d6d811fe5b7e2572e53fecce1e9c",
+      "statement_hashes": [
+        "4d695c098fda0a04dff6035d4340b309c840b75f7fe810f2e8413b306abc4517"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "pothole"
+      ],
+      "explanation": "A geomorphic pothole is commonly round or cylindrical. Stream-bed examples can form as sediment grinds into the rock.",
+      "group_key": "b55a79a7216e13d9a17a7f7f5f3ae8bb399e898bd2e2c96393eb1968e67be9ae",
+      "statement_hashes": [
+        "47e963be44d14ccc3647d6defb1d340735e72cae616b7e31fe68e2c5667eb54c"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glossGlac",
+        "glacial"
+      ],
+      "explanation": "Glacial abrasion can produce fine sediment that remains suspended and makes meltwater cloudy or milky.",
+      "group_key": "911fed65aa41d017a07971a87fb0defe703b5208f7e8017dbea68f9a6775c7a6",
+      "statement_hashes": [
+        "942a7566d632839673e56a577e5a228132168886e3333aa0297aa1ca29418895"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastE"
+      ],
+      "explanation": "Coastal erosion can penetrate a headland or promontory to form an arch.",
+      "group_key": "a705b4e392647ce0c9ea2274a40e48d257b8bd6a6863b43e22110d3e243b688b",
+      "statement_hashes": [
+        "ccc78bb3e13cfe1bd33fd056a61cf88b40d4f582c5a122421adf5ce5366a7207"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "coastE"
+      ],
+      "explanation": "A wave-cut notch typically develops at the foot of a coastal rock face near the zone of wave attack. A growing crack is not required.",
+      "corrected_statement": "A sea notch is an indentation cut into a coastal rock face by processes concentrated near the waterline, including wave action, abrasion or chemical and biological erosion.",
+      "group_key": "ad9bf01c6e490a065b52edb2a7141b3c461b67d3812b6b310a9c77029dbb24b2",
+      "statement_hashes": [
+        "f613b9ade0b864c9473387eae38c3251f9ba65ddeda91de39e8d4bbc154641f7"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastE"
+      ],
+      "explanation": "Arch collapse can isolate a column of rock as a sea stack. Stacks can also form by other erosional paths.",
+      "group_key": "e3db56e1c831996b873715dc14d6b488aace6b50898a860171fb16baa313d648",
+      "statement_hashes": [
+        "5d12094a06693fab9d92018449bc42b5d5c0f11e5b9ac6f99d18b52b62b5339c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "sed"
+      ],
+      "explanation": "Decreased transport capacity helps deposit clasts, but chemical sedimentation also occurs through precipitation and glacial till can be released directly from ice.",
+      "corrected_statement": "Sedimentation is the deposition and accumulation of material, including particles released by water, wind or ice and solids precipitated from solution.",
+      "group_key": "2e8b99bfc04440789da7a79040fd2c9e77f4d876894b43c0c9ad0a93f044b029",
+      "statement_hashes": [
+        "0bda3b0a6b10de03d0f9760e53484c2b9f8963a9f6e3ed6ffa80b80631631f13"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "beach"
+      ],
+      "explanation": "A shingle beach is dominated by rounded gravel or pebbles.",
+      "group_key": "08b4a4093c915a428250fd68709d35d6887b70abbef9cb41bc88ae3bf586d097",
+      "statement_hashes": [
+        "c1a1998f2c3185f5b86d7f8340e72e14e2260bab904a827f342bd314fc8da07d"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sinkhole"
+      ],
+      "explanation": "Groundwater dissolution of soluble rock such as limestone, gypsum or salt is a common sinkhole mechanism.",
+      "group_key": "601dd29c1abf2d9cf29f9b7a46076c7329bcc7f4c6c60a5d952102bc8fdeb24e",
+      "statement_hashes": [
+        "4c39856a67a87c9237b0cd64d859f8f47111cb15803a2ecd83f921b0cef73887"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastD"
+      ],
+      "explanation": "Longshore sediment transport and deposition can build a spit at a shoreline bend or inlet.",
+      "group_key": "d3ea150cc2546cbda3cb7269dc7d883a10adf5c6570dd18ef6dc5751e073a839",
+      "statement_hashes": [
+        "04bfa213108fec0bd6ace460b7d58a5d3016a679de33aebe3b1e0b782ed5423d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "fluvial"
+      ],
+      "explanation": "Transport competence rises with flow strength for many sediment sizes. Cohesive clay can require higher erosion thresholds than fine sand.",
+      "group_key": "c62512b74b6bdce8245477e23d932f90c24e8c4be6f3f940ec7a3072ff300f61",
+      "statement_hashes": [
+        "8664eeec909f16d47fcd51e90beda4710b8d4ebd38d9f9d3f5b09d04fa9ae983"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "bankveg"
+      ],
+      "explanation": "Current can erode bank toes and trigger collapse. Vegetation can reduce erosion but does not prevent every failure.",
+      "corrected_statement": "Stream currents can erode and destabilize banks. Riparian vegetation can help stabilize some banks, alongside measures suited to flow, soils and channel geometry.",
+      "group_key": "d8bacf3a26a169b267e4e93142c16605566d05b1b48226e72690008fdfd2c514",
+      "statement_hashes": [
+        "b302dbb8238c522f9b5863db4c7dcc4f8f81a19312871c82e1d4b8d6218dec89"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "relativeSea"
+      ],
+      "explanation": "Relative sea-level rise or subsidence can drown coastal terrain and produce a submergent shoreline.",
+      "group_key": "751d1132747d45ed1dcb77ff3eded22a66e6c41c887b9804b5461441f3c6bd12",
+      "statement_hashes": [
+        "77f708f85b5aea2ebe74d1caa32314916a9d29f6baa5ca1370d694a0186cf799"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "relativeSea"
+      ],
+      "explanation": "The scientific distinction is established. The specific illustration and date require independent identification or scan inspection.",
+      "scope": "scan_dependent",
+      "group_key": "b78ad79096f28ba2db7012bd57bcd67fb1ef88c9afd8469a63108d2fdb0c9f06",
+      "statement_hashes": [
+        "d236bfe2634ba1c304d6742edc889079920a8fc6808b6695e562d7485aa39864"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "Till is sediment deposited directly by glacier ice, including by melt-out. Other direct ice-deposition mechanisms also occur.",
+      "group_key": "847a9ce90c0393dd806d9934cd0ea940fb638f98a163cbb903e0e04225fae250",
+      "statement_hashes": [
+        "e0dfcbb4a8831b83014ae5cdbae81483618fc9c63b5939b3ed016ecbb88076f3"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastD"
+      ],
+      "explanation": "A depositional ridge connecting an island with the mainland or another island is a tombolo. It may include gravel as well as sand.",
+      "group_key": "dc1b495027b5760ccccfb55283b9890c739526922217b0fd211f225edebc6ce7",
+      "statement_hashes": [
+        "c5aca43fe344e092f976bb18b5e62a500300e681d155c0aa9d30020fdf1b6362"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glacial"
+      ],
+      "explanation": "Glacial erosion widens and deepens preexisting valleys, producing a characteristic U-shaped cross-section.",
+      "group_key": "2834b9ceb2b6a73250243dac839d9e68a0f16a8fc5c68bb9dcdbc45cd0e7f62a",
+      "statement_hashes": [
+        "155468c741463fa3a9b3b766bc0494412eb9f9894fb2eb588dfc4f6edc94817c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastE"
+      ],
+      "explanation": "Wind transfers energy to water and generates surface waves; amplitude, wavelength, crests and troughs describe the waves.",
+      "group_key": "d397a44f970d88b29a6a36a965b6b44425907e625c58c193514dcad2f16da5ad",
+      "statement_hashes": [
+        "300f989858aad6b364a486716deede268269fbddd8e2f28ec34ed81b2c74b38b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "longshore"
+      ],
+      "explanation": "An alongshore current is usually driven by oblique wave breaking; swash and backwash also transport beach sediment. The diagram's treatment requires inspection.",
+      "scope": "mixed",
+      "group_key": "855c1da25cbe36824d71bb3a5e46977cda67b21bb30801d1003ffbafbb976ed1",
+      "statement_hashes": [
+        "66f77959d521b82c83b45b86b077ce3c3d55d38d37239c5ccf4e2488f7359ba3"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "coastE"
+      ],
+      "explanation": "Differences in propagation speed over varying depths bend wave fronts, focusing energy around headlands and spreading it in bays in common geometries.",
+      "group_key": "3c3d2ef4f4578edc7a6813c09d5a8886d9afa75723a95be0af89f6c0cd981a6e",
+      "statement_hashes": [
+        "0fde66423fa11f9ff523f111f5cd67579a22802ced68ceb1d29c99f161e33791"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "weatherChem"
+      ],
+      "explanation": "Weathering transforms material in place through physical, chemical or biological processes.",
+      "group_key": "139dcc476b00ff20e35c3ed89ed93df0c3746474a9a6605b920be7029323ccb1",
+      "statement_hashes": [
+        "21e19d834acfbb06ea5285dc4207aeb4395f6d07a8806c2314b00d76ba0e4ccf"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "The defining balance is total ablation greater than accumulation. Ablation includes more than melting.",
+      "corrected_statement": "The ablation zone is the part of a glacier where annual ice and snow losses exceed gains, typically at lower elevation. Losses can include melt, sublimation and calving.",
+      "group_key": "f858a086a9d577747451191ec8f858924b3d906a46a296d609475da244035049",
+      "statement_hashes": [
+        "532d3025077edeb6cfc45a62899be58b3d14ac4e4282c9ec4b826316f0f0fbdd"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "A net gain includes redistributed snow and other inputs and is compared against total ablation rather than melting alone.",
+      "corrected_statement": "The accumulation zone is where yearly snow and ice gains exceed losses. It usually occupies the upper part of a glacier.",
+      "group_key": "ebaeedd78663194be00b36acee16eb6a5418018a4d50984ceaad0d7da9c3cfb2",
+      "statement_hashes": [
+        "77203e548c4aef008e4ee3ae50b9a4ff2c1914dfd11a1c1b89b574f7a6f6befc"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

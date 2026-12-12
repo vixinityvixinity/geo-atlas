@@ -1,0 +1,665 @@
+{
+  "references": {
+    "asiadust": {
+      "url": "https://science.nasa.gov/earth/earth-observatory/dust-storm-in-southwest-asia-77450/",
+      "title": "NASA Earth Observatory, Dust Storm in Southwest Asia",
+      "locator": "MODIS observation, March 2012"
+    },
+    "cod": {
+      "url": "https://www.epa.gov/sites/default/files/2015-08/documents/method_410-3_1978.pdf#page=2",
+      "title": "EPA Method 410.3, Chemical Oxygen Demand",
+      "locator": "Section 2, Summary of Method"
+    },
+    "gmo": {
+      "url": "https://www.fda.gov/food/agricultural-biotechnology/science-and-history-gmos-and-other-food-modification-processes",
+      "title": "FDA, Science and History of GMOs and Other Food Modification Processes",
+      "locator": "Genetic engineering and genome editing"
+    },
+    "industrial": {
+      "url": "https://www.law.cornell.edu/wex/industrial_zoning",
+      "title": "Cornell Legal Information Institute, Industrial zoning",
+      "locator": "Manufacturing and warehousing examples"
+    },
+    "undrr": {
+      "url": "https://www.undrr.org/publication/sendai-framework-disaster-risk-reduction-2015-2030",
+      "title": "UNDRR, Sendai Framework 2015–2030",
+      "locator": "Four priorities"
+    },
+    "wwt": {
+      "url": "https://www.epa.gov/sites/default/files/2015-09/documents/primer.pdf",
+      "title": "EPA, Primer for Municipal Wastewater Treatment Systems",
+      "locator": "Primary and secondary treatment"
+    },
+    "farm": {
+      "url": "https://agritech.tnau.ac.in/agriculture/agri_irrigationmgt_fieldcrops.html",
+      "title": "Tamil Nadu Agricultural University, Irrigation Management: Field Crops",
+      "locator": "Irrigated field crop examples"
+    },
+    "hoyt": {
+      "url": "https://transportgeography.org/contents/chapter8/urban-land-use-transportation/sector-nuclei-land-use/",
+      "title": "Rodrigue, The Geography of Transport Systems",
+      "locator": "Sector and nuclei urban land use representations"
+    },
+    "hoytcount": {
+      "url": "https://central.bac-lac.gc.ca/.item?app=Library&id=TC-QMM-50180&oclc_number=895199651&op=pdf#page=14",
+      "title": "Library and Archives Canada, Time and Land Use Theory",
+      "locator": "Sector theory and 142-city study"
+    },
+    "mud": {
+      "url": "https://www.usgs.gov/faqs/what-a-landslide-and-what-causes-one",
+      "title": "USGS, What is a landslide and what causes one?",
+      "locator": "Flows and slope movement"
+    },
+    "fertileloess": {
+      "url": "https://pubs.usgs.gov/info/loess/",
+      "title": "USGS, Geology of the Loess Hills, Iowa",
+      "locator": "Agricultural soils derived from loess"
+    },
+    "evap": {
+      "url": "https://pubs.usgs.gov/gip/235/gip235.pdf#page=1",
+      "title": "USGS, The Water Cycle",
+      "locator": "Evaporation"
+    },
+    "thunen": {
+      "url": "https://escholarship.org/content/qt02r7z6qw/qt02r7z6qw.pdf#page=2",
+      "title": "Center for Spatially Integrated Social Science, Johann-Heinrich von Thünen",
+      "locator": "The Isolated State, 1826"
+    },
+    "oxisol": {
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-06/Illustrated_Guide_to_Soil_Taxonomy.pdf#page=186",
+      "title": "USDA NRCS, Illustrated Guide to Soil Taxonomy",
+      "locator": "Key to soil orders, Oxisols"
+    },
+    "beach": {
+      "url": "https://repository.library.noaa.gov/view/noaa/2522/noaa_2522_DS1.pdf#page=58",
+      "title": "NOAA, Natural Resource Damage Assessment Emergency Guidance Manual",
+      "locator": "Beach sediment and size classes"
+    },
+    "nasaearth": {
+      "url": "https://science.nasa.gov/earth/facts/",
+      "title": "NASA Science, Facts About Earth",
+      "locator": "Formation"
+    },
+    "ssform": {
+      "url": "https://science.nasa.gov/astrobiology/learning-resources/alp/how-did-our-solar-system-form/",
+      "title": "NASA Astrobiology, How did our Solar System form?",
+      "locator": "Planet formation"
+    },
+    "thainso": {
+      "url": "https://www.nso.go.th/public/e-book/Statistical-Yearbook/SYB-2014/75/",
+      "title": "Thailand National Statistical Office, Statistical Yearbook 2014",
+      "locator": "Table 1.5, 2013 registered population"
+    },
+    "noaapress": {
+      "url": "https://www.noaa.gov/jetstream/global/global-atmospheric-circulations",
+      "title": "NOAA JetStream, Global Atmospheric Circulations",
+      "locator": "Idealized circulation and pressure belts"
+    },
+    "nwsfog": {
+      "url": "https://www.weather.gov/safety/fog-advection",
+      "title": "NWS, Advection Fog",
+      "locator": "Warm moist air over a cooler surface"
+    },
+    "gispeople": {
+      "url": "https://forestinfo.forest.go.th/Content/file/manualanddoc/29042557Intro%20to%20Geoinformatics.pdf#page=6",
+      "title": "Thailand Royal Forest Department, Introduction to Geoinformatics",
+      "locator": "People as a GIS component"
+    },
+    "hair": {
+      "url": "https://www.epa.gov/system/files/documents/2024-04/epa-commmonfun-webinar-1-508.pdf#page=20",
+      "title": "US EPA, Introduction to Air Quality Concepts and Regulations",
+      "locator": "Particle-size illustration"
+    },
+    "literacy": {
+      "url": "https://databrowser.uis.unesco.org/resources/glossary/2245",
+      "title": "UNESCO Institute for Statistics glossary",
+      "locator": "Literacy rate"
+    },
+    "gps": {
+      "url": "https://www.gps.gov/space-segment",
+      "title": "GPS.gov, Space Segment",
+      "locator": "Reference orbit altitude"
+    },
+    "mgrs": {
+      "url": "https://earth-info.nga.mil/?action=coordsys&dir=coordsys",
+      "title": "NGA Geomatics, Coordinate Systems",
+      "locator": "Military Grid Reference System"
+    },
+    "rivercap": {
+      "url": "https://revistas.usp.br/rdg/en/article/view/47240",
+      "title": "Salgado et al., River capture as evidence of relief evolution",
+      "locator": "Alternative processes of river capture"
+    },
+    "ssorbit": {
+      "url": "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/",
+      "title": "NASA Earth Observatory, Catalog of Earth Satellite Orbits",
+      "locator": "Sun-synchronous near-polar orbits and crossing times"
+    },
+    "cyclone": {
+      "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/tropical_stuff/hurricane_anatomy/hurricane_anatomy.html",
+      "title": "NWS, Hurricane Facts",
+      "locator": "Warm water and latitude"
+    },
+    "cumulonimbus": {
+      "url": "https://cloudatlas.wmo.int/en/cumulonimbus-cb.html",
+      "title": "WMO International Cloud Atlas",
+      "locator": "Cumulonimbus definition and species"
+    },
+    "glacial": {
+      "url": "https://home.nps.gov/articles/howglacierchangethelandscape.htm",
+      "title": "National Park Service, How Glaciers Change the Landscape",
+      "locator": "Glacial erosion processes"
+    },
+    "glacialwater": {
+      "url": "https://geomorphology.voices.wooster.edu/wp-content/uploads/sites/135/2018/08/Fundamentals_of_Geomorphology.pdf#page=99",
+      "title": "Huggett, Fundamentals of Geomorphology",
+      "locator": "Glacial abrasion, quarrying and meltwater erosion"
+    },
+    "contour": {
+      "url": "https://www.usgs.gov/faqs/what-a-topographic-map?items_per_page=6&page=1",
+      "title": "USGS, What is a topographic map?",
+      "locator": "Elevation contour lines"
+    }
+  },
+  "results": [
+    {
+      "verdict": "unsure",
+      "references": [
+        "asiadust"
+      ],
+      "explanation": "NASA independently documents Southwest Asian dust storms. The statement is about a specific figure, whose identity requires the scan.",
+      "scope": "scan_dependent",
+      "group_key": "1b0d3e150014c83368c9842b6e0a247695101f01f56e092822957e3e8c0d412c",
+      "statement_hashes": [
+        "df369633106c2c15baf81f86a618b30295ae95b5e181a4625ec23958d8898598"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "cod"
+      ],
+      "explanation": "COD includes chemically oxidizable inorganic constituents as well as organic matter, and reports an oxygen equivalent.",
+      "corrected_statement": "Chemical oxygen demand is the oxygen equivalent, usually in mg O₂/L, of the substances oxidized under the specified chemical test conditions. It can include both organic and oxidizable inorganic material.",
+      "group_key": "016da33eb9f5e4c9ba9a259db05d888be0623a5fcc75f1d0c98046cf0bd68e83",
+      "statement_hashes": [
+        "4b9ba095ab57a200d5fa1483a5087892b1613b140d1a6029cac3b9b21e8a3791"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gmo"
+      ],
+      "explanation": "The general wording matches common usage for engineered organisms. Legal product definitions and genome-editing exemptions can differ.",
+      "group_key": "2471b2e57c8867a4433ecbcaad7da4831daca60f37b672cc70d1b115b23d16e5",
+      "statement_hashes": [
+        "a6473ad651ec75bbb233beb5c4a1d61104d3184bd390c79edabba60035345460"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "industrial"
+      ],
+      "explanation": "Manufacturing and warehousing are typical uses. Local land-use schemes determine whether utilities or extraction are included.",
+      "group_key": "01eb144af81b28b2ac9888d5bfc1be43045a2e7e11f51f8dfa222859381bec05",
+      "statement_hashes": [
+        "d4b28013d7ba572be492f0f8279d649f0ca332208d95bcf1eb8d61ee6a78e83c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "undrr"
+      ],
+      "explanation": "Preparedness and response are important, but disaster loss reduction also depends on risk governance, prevention, mitigation and investment.",
+      "corrected_statement": "Disaster management reduces risk and losses through understanding hazards and exposure, prevention and mitigation, preparedness, response and recovery, with responsibilities shared across households, institutions and governments.",
+      "group_key": "0192fe62872e3e7489f815d6e4a97335f4609d604dc02c4f04312083fcbdb054",
+      "statement_hashes": [
+        "4775d3f432643efb77b95a1f00a8b3a6fab395b5637b93ad6eb8daf9b25075ae"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wwt"
+      ],
+      "explanation": "This is a fair description of conventional secondary biological treatment after primary settling, though it is not the only treatment train.",
+      "group_key": "0beb6a37aa73e1df05da5978fc0ace5d6ea513b9976496517c09bcc4672068fc",
+      "statement_hashes": [
+        "92fe3e3cde99e8acdc6b7e103cf42aa44ecf3ab548142d7c4b61d08adbeb2b83"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "farm"
+      ],
+      "explanation": "Field crops can be irrigated or grown in flooded fields. Labor and input intensity do not define the group.",
+      "corrected_statement": "Field crops are crops grown in fields, often at broad scale, including cereals, grain legumes, oilseeds, fiber, sugar, forage and root crops. They may be rainfed or irrigated.",
+      "group_key": "62246c1da639f8036d9586192775e7ebaaaacdf96f095fe0a1a23a8090cbfa57",
+      "statement_hashes": [
+        "72f484e2d9adc0c0f5a1d8a285ddafa1bbf9182fcdb2bc2e0cb57496a259c650"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "hoyt",
+        "hoytcount"
+      ],
+      "explanation": "The date, approximate sample size, wedge form and association with transport corridors match the historical model. Its description is strongest for residential land use.",
+      "group_key": "06e4ba4edd41a7cbafc5256ab357f100f9c2a1656846ba479b4df963aaaa2cfb",
+      "statement_hashes": [
+        "77addf8fcb6b88fbf49d5744eadc424adf7f9b1bc92b35bb1c1757035d07800d"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "mud"
+      ],
+      "explanation": "The proposed process can occur, but channels are not required to initiate a mudflow.",
+      "corrected_statement": "A mudflow is a gravity-driven flow of water-rich sediment downslope. It may initiate on a slope and then become channelized.",
+      "group_key": "461526bbc663d7c771dd8aba81f8458893c6943159660b2484c10fee0e10ed96",
+      "statement_hashes": [
+        "d6b2eee02d0c7249e786d42e0131753e1711a4646d8afa210c9f5d67150abea2"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "fertileloess"
+      ],
+      "explanation": "Many soils developed on loess are fertile and farmed. The statement is best read as a typical association, with local suitability depending on soil and terrain.",
+      "group_key": "796a74b4ad35349d66e49fe74483b72be171dc8234c40f874f9193de86e5a7d0",
+      "statement_hashes": [
+        "b9023a96b22bb2569c49d6f9a4ed785f92fc8daba3048508caa7d4d4c6d8b9b6"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "evap"
+      ],
+      "explanation": "Liquid water entering the atmosphere as vapor is evaporation. The required energy can come from the water and surroundings without boiling.",
+      "group_key": "0e46eb1a5abe207e43b483b5f529276168f7a6eb4172ba61c533a3af32829704",
+      "statement_hashes": [
+        "328912928ff79faa548fd4c0a562817defc90dce999ab9a5046b941a817334cb"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thunen"
+      ],
+      "explanation": "The 1826 publication sets out an idealized agricultural land-use model centered on access to a market and transport cost.",
+      "group_key": "78bf88f7d903967e2e659236b0855bbbf7f3b95b06f31582152c906d53909aa6",
+      "statement_hashes": [
+        "7e09c4015628921d3c8ca60849af2276d61aba2c8f554016ab5ae5307c446906"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "oxisol"
+      ],
+      "explanation": "The kandic route omits clay and weatherable-mineral criteria. An oxic horizon also entails more than the presence of iron and aluminum oxides.",
+      "corrected_statement": "In USDA Soil Taxonomy, an Oxisol generally has an oxic horizon within 150 cm, or satisfies a separate route involving a kandic horizon within 100 cm, high near-surface clay content and low weatherable-mineral content. Use the current taxonomic key for full criteria.",
+      "group_key": "02bf2fcad47131e5204d797dccccedacc321f61a9f77fe24c8a611cec329bf6f",
+      "statement_hashes": [
+        "d242b78576eb2450ef531b18351eb2eb02d23b8ae7fe3b31159c41d99f39950d"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "beach"
+      ],
+      "explanation": "Sand predominance identifies a sandy beach, and waves and currents move and deposit the sediment.",
+      "group_key": "0586d0d2a946010f4a9a95e3a1816593c30bd88009825115887e2d9206796278",
+      "statement_hashes": [
+        "d1b4ca70f6173d0995f1ec815f30101239fc76afe24881fdba15c22f6e926ded"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "wrong",
+      "references": [
+        "nasaearth",
+        "ssform"
+      ],
+      "explanation": "The age is broadly right, but accumulated heat was not the accretion mechanism. Impacts and internal processes heated the growing Earth.",
+      "corrected_statement": "The early Earth formed about 4.5 billion years ago through gravitational accretion of solid material and impacts among growing bodies in the solar nebula.",
+      "group_key": "07709f1f1b2a21c50d2bd4b639170c6807eed315876e78ea28bc34d7337053b6",
+      "statement_hashes": [
+        "2e38432412257ebeb24342415ad9554efac85c612ff37d4bdd036e3c143c6181"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thainso"
+      ],
+      "explanation": "The quotient is approximately 126.259. The Thai NSO independently gives 64,785,909 registered people for 2013 and reports density rounded to 126.3.",
+      "group_key": "078ed68ffff0766df58d14bcf4b8be4968098374db6a5539cbf295572890dab7",
+      "statement_hashes": [
+        "e2596b86ae8203996267d5e0e59a764fb384f9b8fd7436175f019b8434741413"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "noaapress"
+      ],
+      "explanation": "The idealized circulation has alternating pressure belts, including equatorial and subpolar lows and subtropical and polar highs.",
+      "group_key": "07c6f0d8935858f72970a909f58766daed3a221410e673628466c6d85e73f2ef",
+      "statement_hashes": [
+        "433ca74cc658cb92c23f7dbbde46657cb918106e1f5f12defe688a7f8c3b8dff"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "carbon"
+      ],
+      "explanation": "Carbon is a structural constituent of living organisms and circulates through biotic and abiotic reservoirs.",
+      "group_key": "07e9277f535be2f9a1fa7b5d029b10084b7388c614cf797f90e37a9a1b6e705b",
+      "statement_hashes": [
+        "4bcc0f7ca21488537633f29852e844db557a3251097d40bd941642b285ff66e5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "nwsfog"
+      ],
+      "explanation": "A very cold surface is unnecessary. Cooling to saturation is the relevant condition, and sea fog commonly forms through advection over cooler water.",
+      "corrected_statement": "Advection fog can develop when moist air moves over a cooler surface and cools to saturation. Over cooler seawater this commonly produces sea fog.",
+      "group_key": "08e4c5c7f1a8da949e091dedb81adfdef9b74799c5cebd9269dfd1c595fc8e20",
+      "statement_hashes": [
+        "afe2a6926dfef7d095afb289d28399502247da6c833e6e319cc8de7aa780e6b3"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gispeople"
+      ],
+      "explanation": "People are a standard component of GIS. The listed operators, analysts and users are reasonable examples.",
+      "group_key": "134894281cd95238f2b3b7f784b978633ca27bd59a7f443020377db4d5b9ff0b",
+      "statement_hashes": [
+        "2084ccdb999a7912dd53b56489c798d151866c26e0091ab8ff2137f0557006be"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "hair"
+      ],
+      "explanation": "The EPA illustration gives 50–70 µm as a comparative size range. Hair diameter varies among individuals and hairs.",
+      "corrected_statement": "A human hair is commonly illustrated as roughly 50–70 µm in diameter when comparing it with airborne particulate matter.",
+      "group_key": "14dcaebaf2343683b555b85c836836c61d5c3424f3e550db103d4d800ab887c1",
+      "statement_hashes": [
+        "09f0e8e283fc11e016393e4c5755f3d4591c62835757092b09f0927377b48dfa"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "literacy"
+      ],
+      "explanation": "A rate is a percentage across the age group. The original defines an individual's skill and gives the correct age band.",
+      "corrected_statement": "The youth literacy rate is the percentage of people aged 15–24 who can read and write with understanding a short, simple statement about everyday life.",
+      "group_key": "1b05804a5a6e3bcd59e5ebee35750aca100d02143892df01b6955177323aff87",
+      "statement_hashes": [
+        "1489bb22b68ab9d43431c80b282248953ade1c2a64be30e6178da470900d4b26"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gps"
+      ],
+      "explanation": "The original uses approximate values, and 12,500 miles converts to about 20,117 km. GPS.gov's standard reference altitude is about 20,200 km.",
+      "group_key": "1f163eba6df9d0b3287926e183e848c81078518beb8a833ff973a23cdd227ea3",
+      "statement_hashes": [
+        "c8a5546449b7d718efc740c54f23210b82d1cc22da23049d630e3b41b32ba0de"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mgrs"
+      ],
+      "explanation": "The contextual map-reading instruction is compatible with MGRS. A complete MGRS reference includes the square letters regardless of whether a line has been crossed.",
+      "group_key": "20332cee674a64a0daed1591d0a6cca256f15c2966047e1069c4103c669e394e",
+      "statement_hashes": [
+        "14092e93dda2694451116479d9dc36e86d025542ae14bbabcc0f1822dcb6be90"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Autotrophs such as plants and some bacteria make organic material from inorganic carbon using light or chemical energy.",
+      "group_key": "029875e50a3b54f083b6edb71d84192483502f597836128a79a159a17e234593",
+      "statement_hashes": [
+        "24be475a6f9c2c522d9bf95dc57080091ae0cabaeb505a3e4be32d6263ee90df"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "rivercap"
+      ],
+      "explanation": "Headward erosion through a drainage divide is a recognized stream-capture mechanism. Other routes exist.",
+      "group_key": "029cfe7c54a8a18056e7cc5d5b5bdf4b4f04e1173c31596681ecce7056b7ea70",
+      "statement_hashes": [
+        "4b278e80dcd427f14b56521e86ad5a0845386da3a69ae025a19a6ea6692eb02b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ssform"
+      ],
+      "explanation": "The essential mechanism is progressive aggregation of smaller solid particles into larger bodies.",
+      "group_key": "02b67fbb930c360eea41f0f057e2e254b2b466d8e29f5f472cefad2d0b97fe93",
+      "statement_hashes": [
+        "f763a256b54c6e1f8b1ca21cf5cc40b6691248186ef45b292b07a18ef1ad011a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "The text describes common resource-management activities and goals in broad terms.",
+      "group_key": "05c7e35b3e7e97a8fa9d9190044d05113675e5715e253640fc0f4bec654ab456",
+      "statement_hashes": [
+        "57b50a07c8fb51ff17086833f89f47a458e4a9f61420f74c6376d519ca7d30c5"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "ssorbit"
+      ],
+      "explanation": "Local solar time is approximately fixed for a given direction of crossing, with separate ascending and descending times. Orbital-plane precession maintains the orientation to the Sun.",
+      "corrected_statement": "A Sun-synchronous orbit precesses about once per year relative to inertial space. The satellite crosses the equator at approximately fixed local solar times for its ascending and descending passes, respectively.",
+      "group_key": "08efe233896f9ef0f053bf17db7ac45062304abc9734105b5a5d81a4d6bd0094",
+      "statement_hashes": [
+        "165bfb80cb9281df27e7fa086d234dc22a85fa95b1cd132530f7592215a38b31"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "cyclone"
+      ],
+      "explanation": "Warm tropical ocean water is the usual setting. Weak Coriolis forcing makes genesis close to the equator uncommon.",
+      "group_key": "09aac06a6a73e8bfadf49f77d890732e2508c8c807d2464d2f06e95d4377ae24",
+      "statement_hashes": [
+        "81041d363d5ed7bf61581b65a4cf54c487e70d4a3a9dc8cc7538eb4011197039"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Stabilization and solidification use chemical and physical mechanisms to reduce contaminant mobility in suitable wastes.",
+      "group_key": "0549b161c1ec7d179b51a1754e7b3028d03aee03559948434513b37509a90266",
+      "statement_hashes": [
+        "127ec2faec4aedbf2a96a3fffdd7cfaa1e6d8ff6860b94989fe24cb599cf389e"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Coarser visible platy minerals aligned in a penetrative foliation distinguish typical schist.",
+      "group_key": "05aaa6acf235947dd6614892801836aa3cf085ab9688fe75ebd47d4f974fba24",
+      "statement_hashes": [
+        "f7a3fe28f256525c42e240a721d0cfc1814a8e3064998cc1206479527a0ccca0"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "cumulonimbus"
+      ],
+      "explanation": "Deep towering form and a frequent anvil top are characteristic. Precipitation can evaporate before reaching the ground.",
+      "group_key": "08af2c9afd31fee1bb7f00d0fe25e68b60d1378fb61261993f617e9fe317755a",
+      "statement_hashes": [
+        "fc5bcc623ac0c4bf405c0a18cd09c647aa1df8c1815e14f78a2c48415b600f25"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "glacial",
+        "glacialwater"
+      ],
+      "explanation": "The claim supplies a fixed count without identifying mechanisms. Moving ice mainly abrades and plucks, while glacier meltwater can also erode.",
+      "corrected_statement": "Glaciers erode bedrock chiefly by abrasion and quarrying or plucking. Flowing meltwater can also erode in glaciated settings.",
+      "review_risk": "high",
+      "group_key": "0e7f835d80add87e139a918964acde828739789de3d9ee06f1bd7fc59114d439",
+      "statement_hashes": [
+        "bd08bfcd8985f987cb9e659084d31c99a20b09716affb5b56e091edd7689332b"
+      ],
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Three single-band images can be assigned to RGB channels to produce a color composite.",
+      "group_key": "13ea04c8fffbe88ed162f947203ff0368127c923dee15d19535e80c78281f058",
+      "statement_hashes": [
+        "6f0233977a4e8f921dd2c15101fcff51f6375711ff892d3d865c7decf4da0f04"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "contour"
+      ],
+      "explanation": "Equal elevation relative to a reference surface is the defining property of a topographic contour.",
+      "group_key": "1bb7a98ad9db087d102c246ed808f25cb995c83f099f732f2e692c18c02ff400",
+      "statement_hashes": [
+        "6e214872328b3bed34f5f16c9e0a84cfce4c8d048f707f5260bce00219358d4b"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

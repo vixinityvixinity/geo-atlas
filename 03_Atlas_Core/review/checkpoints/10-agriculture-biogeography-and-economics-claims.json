@@ -1,0 +1,783 @@
+{
+  "references": {
+    "transhum": {
+      "url": "https://www.unesco.org/archives/multimedia/document-4941",
+      "title": "UNESCO, Transhumance in the Mediterranean and Alps",
+      "locator": "Seasonal livestock movement"
+    },
+    "desertification": {
+      "url": "https://www.unccd.int/unccd-faq",
+      "title": "UNCCD FAQ",
+      "locator": "Definition and productivity effects"
+    },
+    "agriculture": {
+      "url": "https://pressbooks.nvcc.edu/nolgeo210/chapter/10-2-types-transformations-of-agriculture/",
+      "title": "Northern Virginia Community College, Introduction to Cultural Geography",
+      "locator": "Agricultural practices and transformations"
+    },
+    "dairy": {
+      "url": "https://www.fao.org/4/t0413e/T0413E14.htm",
+      "title": "FAO, Milk production systems based on pastures in the tropics",
+      "locator": "Tropical dairying"
+    },
+    "biofeed": {
+      "url": "https://www.fao.org/4/i3126e/i3126e.pdf#page=31",
+      "title": "FAO, Biofuels and the Sustainability Challenge",
+      "locator": "Table 1.1, feedstocks"
+    },
+    "biofood": {
+      "url": "https://www.fao.org/cfs/policy-products/voluntary-guidelines-and-policy-recommendations/biofuels-and-food-security",
+      "title": "FAO Committee on World Food Security, Biofuels and Food Security",
+      "locator": "Competition for land, water and crops"
+    },
+    "faoFood": {
+      "url": "https://www.fao.org/energy/resources/definitions/en",
+      "title": "FAO, Definitions: Energy and Food Security",
+      "locator": "Availability, access, utilization and stability"
+    },
+    "lesotho": {
+      "url": "https://lesotho.un.org/en/29213-humanitarian-country-team-flash-appeal-november-2019-april-2020",
+      "title": "UN Lesotho, Humanitarian Country Team Flash Appeal 2019–2020",
+      "locator": "Effects of drought on crops"
+    },
+    "jiangxi": {
+      "url": "https://www.cpc.ncep.noaa.gov/products/outreach/CDPW42/03-Yuan.pdf#page=3",
+      "title": "NOAA Climate Prediction Center workshop, June–July 2016 China floods",
+      "locator": "Flooding in Jiangxi"
+    },
+    "wfpMap": {
+      "url": "https://docs.wfp.org/api/documents/52c3c66390dc436da192ea782a2bdb3d/download/#page=1",
+      "title": "World Food Programme, Hunger Map 2019",
+      "locator": "Legend and observation years"
+    },
+    "medfarm": {
+      "url": "https://www.fao.org/4/X7660E/x7660e0c.htm",
+      "title": "FAO, Choice of Hay Crops",
+      "locator": "Mediterranean climates and irrigation"
+    },
+    "biodiversity": {
+      "url": "https://www.cbd.int/convention/articles/default.shtml?+a=cbd-02",
+      "title": "Convention on Biological Diversity",
+      "locator": "Article 2"
+    },
+    "terrestrial": {
+      "url": "https://openstax.org/books/biology-2e/pages/44-3-terrestrial-biomes",
+      "title": "OpenStax Biology 2e",
+      "locator": "Terrestrial biomes and the tundra"
+    },
+    "energyFlow": {
+      "url": "https://openstax.org/books/concepts-biology/pages/20-1-energy-flow-through-ecosystems",
+      "title": "OpenStax Concepts of Biology",
+      "locator": "Energy flow and trophic levels"
+    },
+    "cycles": {
+      "url": "https://openstax.org/books/biology-2e/pages/46-3-biogeochemical-cycles",
+      "title": "OpenStax Biology 2e",
+      "locator": "Biogeochemical cycles"
+    },
+    "sfm": {
+      "url": "https://www.fao.org/sustainable-forest-management-toolbox/modules/criteria---indicators--a-tool-for-enhancing-sustainable-forest-management--from-policy-to-practice/",
+      "title": "FAO Sustainable Forest Management Toolbox",
+      "locator": "Criteria and thematic areas"
+    },
+    "iloChild": {
+      "url": "https://www.ilo.org/media/413246/download#page=10",
+      "title": "International Labour Organization, What is Child Labour?",
+      "locator": "Minimum age and worst forms"
+    },
+    "opec": {
+      "url": "https://mdtc.opec.org/download/MDTC2025_Day1_Session_1_OPEC_mission_and_governing_bodies_Role_of_the_Office_of_the_Secretary_General.pdf#page=4",
+      "title": "OPEC, Mission and Governing Bodies",
+      "locator": "Objectives"
+    },
+    "container": {
+      "url": "https://unctad.org/news/container-ports-fastest-busiest-and-best-connected",
+      "title": "UNCTAD, Container Ports",
+      "locator": "Port efficiency and trade costs"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "transhum"
+      ],
+      "explanation": "Seasonal use of separate grazing grounds is transhumance and is compatible with a settled home base.",
+      "group_key": "ef4a42296cd5de16390cf2da4b850013be09771d0f25e51fe6a5480c8707cbba",
+      "statement_hashes": [
+        "e2fe0e51d2416460715a5ab7605cff6766866df09f95c76d75cba037f7b5327f"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "desertification"
+      ],
+      "explanation": "Dryland degradation can lower crop productivity and in severe cases can make cropping infeasible.",
+      "group_key": "b9444993a5fc676b8a1a49ecaa8ccbed62a60196c0a018c44a81af6d084f3d3b",
+      "statement_hashes": [
+        "9c62fa68418088a753682a9609ed3316aeb24c32ab6eda32741762515f85a895"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "agriculture"
+      ],
+      "explanation": "Market orientation defines commercial agriculture; it is not limited to wealthier countries, high capital or mechanization.",
+      "corrected_statement": "Commercial agriculture produces crops or livestock primarily for sale. Capital intensity, technology and farm size vary.",
+      "group_key": "b133a315956f222066121efd163787649945a4fce7afa9764666f1c3c0e6defa",
+      "statement_hashes": [
+        "1113231efa6862ba99986db6b4c01fad01f7af98ec50fd922c52d482bf958154"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "agriculture"
+      ],
+      "explanation": "Some commercial production is highly mechanized, but commercial farms also use labor-intensive methods. The specific example needs the figure.",
+      "scope": "scan_dependent",
+      "group_key": "8f7511bd7b700fd5b16d598cbb719b5b5943e70bddb36ecdbd7edbcc4ff51d43",
+      "statement_hashes": [
+        "ca54036fb798fe03a6e6a63c1cf48b0dce87ecae03219a9f98829c566bfdce4c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "dairy"
+      ],
+      "explanation": "Cool, moist climates can suit pasture dairying, but dairy production also occurs in tropical and confinement systems. Grazing duration varies.",
+      "corrected_statement": "Commercial dairying produces milk for sale in settings ranging from temperate or tropical pasture systems to housed systems with supplementary feed.",
+      "group_key": "8218801e656ac6fe46722d2f7039de91b300cff36ae67f08cc1ad314c27ab148",
+      "statement_hashes": [
+        "94e1fe26de33e559685ab9aaf46a9bdb37f9ca840bb82836386d71f1eee2b78f"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "Regional milk-production values and period labels require the original figure or linked dataset.",
+      "scope": "scan_dependent",
+      "group_key": "a2e5d7d8f0559f544edbd2efca80fcde886c5072fb496f0228ebf1e6a936228f",
+      "statement_hashes": [
+        "4a59b2ff1e55a85621f1436ec08cb241cf160f745407f31b2f0f4454feecac77"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "biofeed"
+      ],
+      "explanation": "Energy crops are distinguished by intended bioenergy use, not fixed cost, growth speed or cultivation requirements.",
+      "corrected_statement": "An energy crop is grown primarily as a feedstock for bioenergy or biofuels. Growth rate, input needs and costs depend on the crop and production system.",
+      "group_key": "deed0065e017c6b9c35c1352115b151d9d33818f5d119417e98242acee5c53b7",
+      "statement_hashes": [
+        "6e5ae79dc4d290056b181044e28ad327769320a37ac623f2b8b51d63d856b1fe"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "biofeed"
+      ],
+      "explanation": "Sugarcane and cassava can supply ethanol feedstock, and palm oil can supply biodiesel feedstock.",
+      "group_key": "a8421189140d314d62663636aff9275f296611dcf18b2645b447ab46d65d18f4",
+      "statement_hashes": [
+        "b65a0bc4a25c01b83d721c603fd1b2315bf63fab7a1219eb9b4971acf0e5ccd0"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "biofood"
+      ],
+      "explanation": "Food and biofuel uses can compete for crops, land, water and other resources.",
+      "review_risk": "high",
+      "group_key": "722a35796f877b92de8a84e21444771c0c5975ec04e4f431f1de24458b5ee3a6",
+      "statement_hashes": [
+        "dc3e63882dbb1d2d152b6ec04e816dc5c8e7a9672511533fe786df4213ada391"
+      ],
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "faoFood"
+      ],
+      "explanation": "Availability concerns whether adequate food of appropriate quality is supplied. Purchase affects household access as well as the stated ability to obtain food.",
+      "group_key": "bc294453ff1ac8676c248ab36da9c672dd58ce67f2481578995d839a4b3eb90d",
+      "statement_hashes": [
+        "e98591cf316f949acedfa1d1a57c556786a4f8b9f96d5f3f4a5de9ad67eabcbe"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "faoFood"
+      ],
+      "explanation": "Food insecurity can occur even when aggregate supply is adequate, due to weak access, poor utilization or unstable conditions.",
+      "corrected_statement": "Food insecurity arises when people lack reliable physical, social or economic access to enough safe and nutritious food. Production or import shortfalls are one potential cause.",
+      "group_key": "b5c5f0ddb95bf925213b081921a56c7a883c8ab884b940a617a552969c7f0b02",
+      "statement_hashes": [
+        "90882d8c5cd05443c996e904c86143062d453a3247bb9aa0c2c2de785ffc48d7"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "lesotho"
+      ],
+      "explanation": "The documented drought affected Lesotho crops, but photographer, crop and depicted event require the photo.",
+      "scope": "scan_dependent",
+      "group_key": "e51192c4d5903c244867bb30708f1af65fb1d2c60a3aa73da57ea109dd422529",
+      "statement_hashes": [
+        "eb3391c17fea777191ee3623742a4470fc85ce63b7cb5f842a72b0bc76cb304a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "jiangxi"
+      ],
+      "explanation": "Flooding is documented in Jiangxi in 2016. The specific rice harvest, source and circumstances need the photograph.",
+      "scope": "scan_dependent",
+      "group_key": "fb687423e588da8f5dbecd7872e45a360309c7424b2462605238ad100c4b77a7",
+      "statement_hashes": [
+        "00273085ee08eaec37f33a30f7c8e3c1800e77ba4d594e3cce8e1203a07e55bf"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "wfpMap"
+      ],
+      "explanation": "WFP's 2019 Hunger Map uses prevalence bands and 2016–2018 observations, not a ranked list. The exact figure remains uninspected.",
+      "corrected_statement": "WFP's Hunger Map 2019 shades countries by the prevalence of undernourishment in 2016–2018.",
+      "scope": "mixed",
+      "group_key": "7e9fcd5627d41b9afa04493d0fe7324fa8c504ec45fa174ace621725091939d7",
+      "statement_hashes": [
+        "138526f4ecda3bff574764960aa80a0c792d74d66f52cb9a27a1faced8fb7bb5"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "medfarm"
+      ],
+      "explanation": "Wet winters and dry summers favor cool-season rainfed cultivation. Irrigation and drought-adapted perennial crops allow other calendars.",
+      "group_key": "9448ecf2e9bbce72ef13fe5bff171f27313c233b45fdc350bab78271c108d85c",
+      "statement_hashes": [
+        "dc40288c0c16cd56bf08ede40a70274967f7fb0313f524212f86e133d4423e94"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "medfarm"
+      ],
+      "explanation": "Climate and agricultural practices are associated, but verifying the actual distribution shown needs the figure.",
+      "scope": "scan_dependent",
+      "group_key": "9d1a0246efd4071e9ba846b785d189755bf3a5baeb16bb224e087a4e12e7ac68",
+      "statement_hashes": [
+        "7fba8a002e2a591467244a9371f8634bd440f99f90ed0950fc5df9b4eb97bee1"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "agriculture"
+      ],
+      "explanation": "Foreign control has historical relevance but does not define plantation agriculture.",
+      "corrected_statement": "Plantation agriculture commonly involves large specialized commercial farms producing one or a few crops, often in tropical or subtropical regions. Ownership and labor arrangements vary.",
+      "group_key": "84ead6749198e1c5af8c39ad351bd5e1434345026b813e017b65b15d74141df2",
+      "statement_hashes": [
+        "77a297449b86b0b63f6a2bbb8ba31c7d894639832b323ca2c1b398576fe6b546"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The plantation and location need the original photo or an independently identified source image.",
+      "scope": "scan_dependent",
+      "group_key": "05eabfe9942af1d2573c55de07da4ad54cf77ec9d419d3b0ce86c406b9d0d500",
+      "statement_hashes": [
+        "dc6f304417fc286bf7163c92c78c0d2a9dbe7140eb35e93defa4f0efb793aaf7"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "agriculture"
+      ],
+      "explanation": "Rotational clearing, cultivation and fallow are common in tropical shifting cultivation. It also occurs in other ecological and market settings.",
+      "group_key": "9f2496d5ee33f2f4385be93482bdf940a3b8988db4c929c70391d6652dc7eb78",
+      "statement_hashes": [
+        "3c8262e687b3eb63b1727b53ccbb5ea00656ed174f9ba227616465291a8c8051"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "agriculture"
+      ],
+      "explanation": "Production primarily for household consumption is the defining idea. Low investment, exchange and specialization are common in some settings but not required.",
+      "group_key": "f83f26eb9c31e558dc9ae54ed9912040938c8269e70fc3e2b53ecdd389318c19",
+      "statement_hashes": [
+        "875f64f27a3c72c1c9ef17f97347e6d9ae643dabe95a5064dfeda9c5e27ab6fa"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "biodiversity"
+      ],
+      "explanation": "Biodiversity refers to variation, rather than just co-occurrence or abundance. The three categories are levels of diversity.",
+      "corrected_statement": "Biodiversity is variability among living organisms, including genetic diversity within species, diversity among species and diversity of ecosystems.",
+      "group_key": "eace6ec5a32766bf0d18a68fdb6dacf5903026a9abc01f074a21aaa5f212dcc9",
+      "statement_hashes": [
+        "ead95e7862bbd23c27ec3836cc6552256bf406021d391e8cb8896e95a3298537"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "Climate strongly structures vegetation distributions. Verifying the classes and zones drawn requires Figure 2.11.",
+      "scope": "scan_dependent",
+      "group_key": "4425e86e3b5e21cf3299f5f2bd9c1d1796af24b2e84218618778c08b0c4bbdd8",
+      "statement_hashes": [
+        "2f357992861ce834c678059adf499c75de068beabccf7d4daafb5f7e9dacc9e8"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "Climate and characteristic organisms help define biomes. Temperature and precipitation are key controls on terrestrial patterns.",
+      "group_key": "0f16163491205a7f1e845565bb5ba7c3ad9d9a83f5a4dc9b178dec194cfdd5d0",
+      "statement_hashes": [
+        "6894b2ba6d4b0a6cca3998795c60fd54a9faa4c385347a490ca727284bcc858a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "Biome distributions can be checked scientifically, but the claim supplies no particular boundaries or named classes to verify independently.",
+      "scope": "scan_dependent",
+      "group_key": "4e2e3e9d96da1249c1a50d5c8353904f097af4d54373a6be6bf96567a77c9bc6",
+      "statement_hashes": [
+        "5f4d892d357cd180c39854097461e240a683ab3ad99a07be4fe1538573e39ebd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "energyFlow"
+      ],
+      "explanation": "Higher-level consumers eat other consumers as well as, or instead of, producers. Not all heterotrophs are consumers in the narrower trophic sense.",
+      "corrected_statement": "Consumers are heterotrophs that obtain energy and organic material by feeding on other organisms. Primary consumers eat producers, while higher-level consumers eat other consumers.",
+      "group_key": "5b4b18c492f6229ad8a9fec42ea03e77e6a961ad2ad0c3a04aee60f27c76c60b",
+      "statement_hashes": [
+        "88795a753cf261642819f4b55b2f90f703d479d38ba0864fdf40716a3f63bced"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "energyFlow"
+      ],
+      "explanation": "Fungi and many bacteria break down organic material and absorb products, obtaining energy from dead material or waste.",
+      "group_key": "d2bb6f98d19ac84d970e64a3bc1dbd0ca148a786246192b213079cf384cf8687",
+      "statement_hashes": [
+        "9d99b4bfd476d3eed8443aaa187b6e5a419618d963e41771fcd77560414273be"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "biodiversity"
+      ],
+      "explanation": "Common indices such as Shannon diversity respond to richness and relative abundance. Different indices weight those inputs differently.",
+      "group_key": "ee5e49d0cecf2a30028233a58242b12d508aeaca2180d1ec03f190b825be6938",
+      "statement_hashes": [
+        "564a4055dfcf0d9fb251f048b8e74475594c2ca9fa3454930344b7e7b75520b3"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "biodiversity"
+      ],
+      "explanation": "Ecosystem diversity is variety among ecological systems, including their communities, habitats and abiotic settings.",
+      "group_key": "88440960404920974e7cc12f2f3891fded6f812c32eb10d920323af9fd1f94c2",
+      "statement_hashes": [
+        "06fd597e8a3603bf42d96a42988eff5ab946782d884723ea48ea329533458e5a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "energyFlow"
+      ],
+      "explanation": "Energy passes through grazing and detrital pathways, with decomposers acting on material from all trophic levels.",
+      "group_key": "d94a7b9e6abd58d9a549f845c66c5691d0270b96213170c66e6960c9e3827a89",
+      "statement_hashes": [
+        "0045d776b3888f0828c349458954629e0101b4fdd16d68b43851f12e2e24a2a3"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "energyFlow"
+      ],
+      "explanation": "A food chain models energy transfer as a linear feeding sequence.",
+      "group_key": "56bd6be097732c66fa00f6a72df6aca00715f39ed409bceb10acde7d40197cef",
+      "statement_hashes": [
+        "4bddc2f23460e31d62f99b286e231287d0a7a59f73410a50980405957b9cb6a8"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "energyFlow"
+      ],
+      "explanation": "Sequential feeding is what a food chain represents. The particular illustration and attribution are unverified.",
+      "scope": "scan_dependent",
+      "group_key": "fe462d246c73ca49e35a63de60b59f6f874d05ccef7ad0d5f457fbd14e69a9d6",
+      "statement_hashes": [
+        "9715041da9ece6fe9b8345aaafbe10cb91035156d31068f33e2939e074e79115"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "energyFlow"
+      ],
+      "explanation": "A food web represents multiple interconnected feeding relationships.",
+      "group_key": "16f88880141de68b71a9c65471ee48138d60e33fd24ad2edb0b06a1d7e170dbb",
+      "statement_hashes": [
+        "cbb86e4447b3e82efc1ec1e58b8f6d9a8357535a1325ded4ffb774812ab9a07f"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "energyFlow"
+      ],
+      "explanation": "Interconnection defines a food web. The diagram, specific pathways and source cannot be verified without the figure.",
+      "scope": "scan_dependent",
+      "group_key": "99640e566911e0adfd5171c8bbd28a745e2670aae9c191bdd6e79c32c51211e8",
+      "statement_hashes": [
+        "f59f7cd3204ceaa79a20ff4667a5dafecc8640212ac4f905f2bb1fe54fb654cd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "biodiversity"
+      ],
+      "explanation": "Within-species genetic variation includes different alleles and, in some organisms, differences in gene content.",
+      "group_key": "141d6439e8cd35b6bc20fce5190f81c17a08854b3a15a9f30d2d8a81f7920f82",
+      "statement_hashes": [
+        "d4ab2f4e75c7912f5335179a70e4b13ce6d36a6a2fafff8eb0e2172543d76cb0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "nitrogen",
+        "cycles"
+      ],
+      "explanation": "Fixation makes atmospheric N₂ biologically available; ammonification and nitrification transform already fixed nitrogen, and denitrification can return it to the atmosphere.",
+      "corrected_statement": "Nitrogen fixation converts atmospheric N₂ to biologically available compounds. Ammonification releases ammonium from organic nitrogen, nitrification produces nitrite and nitrate, and denitrification can return nitrogen to the atmosphere as N₂.",
+      "group_key": "2da0381a012512dbd7f90d6c5d9f47a6ae1a3732dc3f150e1024478cd9aa8b3e",
+      "statement_hashes": [
+        "76e468b7e9630b6df15f0ab73ae7f4b9fa7359f027f363401627a3f090d4c088"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "cycles"
+      ],
+      "explanation": "Decomposition contributes to recycling nutrients. The hydrologic cycle is conventionally treated as a related biogeochemical cycle.",
+      "group_key": "17e159079cfcecb394f3385e2b91767147170c65087d25f9739cacb66503aef5",
+      "statement_hashes": [
+        "2c3fbaf54b794fcc293f14ee33a3c10744327cdfe7f35cb37894d22468ba222d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "cycles"
+      ],
+      "explanation": "Phosphate is part of nucleic acids and ATP, giving phosphorus essential biological roles.",
+      "group_key": "fd084ae17f3b67333b5a856f33bc0a80782b02352b9775d70530cb3576a029ff",
+      "statement_hashes": [
+        "4688cc4d0f8c72a7b481c419975ce83671f31545fb732107562b32651809ea0b"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "biodiversity"
+      ],
+      "explanation": "Species diversity describes variety among species. Formal measures can include both richness and evenness.",
+      "group_key": "b684c1e34e602e0797a2202f746a0012dfabfb38c477bc66d82a28a78e31e792",
+      "statement_hashes": [
+        "9e56081add3a6e664e7676ab3fc5546418e0b76a15409c988224fe8f07fc1113"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sfm"
+      ],
+      "explanation": "Sustainable forest management integrates ecological, economic and social functions over time.",
+      "group_key": "27060cd6085f43486edf84877a141e96df6ce3856753fcb0b30040049c259b63",
+      "statement_hashes": [
+        "16e902fbb951d06d4125abd0c0c5b907b581dd756def838413af4694e2f28859"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "The examples are recognized terrestrial biome types, strongly structured by temperature and precipitation. Soils, fire and history also matter.",
+      "group_key": "964a4bbb086252c415fd3a28933411f571594522034a32dbfe20d222d05765cc",
+      "statement_hashes": [
+        "c3cd194c2d8850a015292e9ef2535d9649687431320773db08555a9222326721"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "Grassland species vary by region. The actual illustration and labels are needed to verify its examples.",
+      "scope": "scan_dependent",
+      "group_key": "3b095b48e101d650bf4fca4ececccd37ff0723f5021f8b33fcb44dc300c13b53",
+      "statement_hashes": [
+        "12f9513f9ebc77b1fa070d774f78c69f27ca35c2acc9e44d9cba598c4c0130fa"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "The suitability of the named plant examples requires the illustration and its annotations.",
+      "scope": "scan_dependent",
+      "group_key": "93e67485fccb5b83c042afa8906c792c7a4cd7708f9b247201ca093687f18263",
+      "statement_hashes": [
+        "91de25d557f64647605bd497b712b91cf279d1355d96ba19eafe9dd5677da0ab"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "Treelessness is characteristic, but continuous permafrost is not universal in alpine tundra. Mosses and lichens also occur.",
+      "corrected_statement": "Tundra is a cold, largely treeless biome dominated by low vegetation such as dwarf shrubs, grasses, mosses and lichens. Permafrost is widespread in Arctic tundra and varies in alpine tundra.",
+      "group_key": "8b6a63aa7bda6635e1c5b7c0c530c0d2d0f4a1943bd886fbf958451659eab8d2",
+      "statement_hashes": [
+        "be2c19fd5ff6e6dc7246e32ffcdc55a8e5aae60e032a9240fefa5d2736559383"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "terrestrial"
+      ],
+      "explanation": "Tundra vegetation is independently documented. The depicted species cannot be checked without the image.",
+      "scope": "scan_dependent",
+      "group_key": "b1109c730285491a8e3e6e5a071ffbe131bfc00cee8ad18df8255e1c4af80acd",
+      "statement_hashes": [
+        "6d0578534a3bbc1e820bfecab65ca6ff850e04b37a86944043ef84751ace1506"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "iloChild"
+      ],
+      "explanation": "The ILO covers both work below the applicable minimum age and hazardous or otherwise prohibited work by children under 18, with distinct tests and conditions.",
+      "corrected_statement": "Child labour includes work below the applicable minimum age and hazardous or other prohibited forms of work by persons under 18. Age-appropriate permitted work is treated separately.",
+      "group_key": "83a9fc1f4d38702aadace2e1d738640f15a9fce9fe4d6cf82d83b76350c78120",
+      "statement_hashes": [
+        "cfe60b9f72f804ee7a5a33044df36ceecdfae61127cd84a23e252f14a0bdeaac"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "container"
+      ],
+      "explanation": "Standard containers can reduce handling time and unit cost. Scale economies also depend on ship size, routing and utilization.",
+      "group_key": "53517de10637b2ce9429c2f8fb71f2e5f15277fa26f16afb7dde15cf225bd46a",
+      "statement_hashes": [
+        "2c7449b00ab0016e58c310fd8350392346eb428fc68c0fc57f8730ba6aefce85"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "opec"
+      ],
+      "explanation": "OPEC coordinates member petroleum policies and seeks stability in oil markets, among its stated objectives.",
+      "group_key": "d59801f8248dd8c048960e9eb25e8adacfb5823c89cff27a00347194c695de70",
+      "statement_hashes": [
+        "d98c8bc4e535b3a7f80fc9b8f4d1b59de93cd917daf6082bcbe1582fc389c39b"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Manufacturing transforms raw or intermediate inputs and is a standard secondary-sector activity.",
+      "group_key": "1c58eceb862dcde5e41121ae96e4c55de951939f4f64b4677d33ddeb7314e897",
+      "statement_hashes": [
+        "59428b64c29edbc8fda33c0fb7ca6d47b3f616c865806e632f29f01184705888"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

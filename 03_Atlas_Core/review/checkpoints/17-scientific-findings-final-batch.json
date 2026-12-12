@@ -1,0 +1,487 @@
+{
+  "references": {
+    "kurtosis": {
+      "url": "https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/kurtosis.htm",
+      "title": "NIST Dataplot, Kurtosis",
+      "locator": "Standardized fourth central moment"
+    },
+    "lorenz": {
+      "url": "https://cdn.www.census.gov/topics/income-poverty/income-inequality/about/metrics/gini-index.html",
+      "title": "US Census Bureau, Gini Index",
+      "locator": "Lorenz curve and line of equality"
+    },
+    "movingAverage": {
+      "url": "https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc421.htm",
+      "title": "NIST Engineering Statistics Handbook",
+      "locator": "Single Moving Average"
+    },
+    "regression": {
+      "url": "https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd624.htm",
+      "title": "NIST Engineering Statistics Handbook",
+      "locator": "Model fitting and meaning of predictors"
+    },
+    "pearson": {
+      "url": "https://online.stat.psu.edu/stat200/Lesson03",
+      "title": "Penn State STAT 200, Describing Data",
+      "locator": "Pearson linear correlation"
+    },
+    "tour18": {
+      "url": "https://www.igds.org/fileadmin/uploads/igds/Documents/Research_Reports/2019/UNWTO_Tourism_Highlights_2018_Edition.pdf#page=3",
+      "title": "UNWTO, Tourism Highlights 2018 edition",
+      "locator": "2017 transport-mode shares"
+    },
+    "tour19": {
+      "url": "https://fhta.com.fj/wp-content/uploads/2019/09/UNWTO-International-Tourism-Highlights_2019-Edition.pdf#page=17",
+      "title": "UNWTO, International Tourism Highlights 2019 edition",
+      "locator": "Regional 2018 receipts in dollars and euros"
+    },
+    "arrivals18": {
+      "url": "https://www.untourism.int/global/press-release/2019-01-21/international-tourist-arrivals-reach-14-billion-two-years-ahead-forecasts",
+      "title": "UNWTO, International Tourist Arrivals Reach 1.4 Billion in 2018",
+      "locator": "Observed 2018 milestone"
+    },
+    "arrivals20": {
+      "url": "https://www.untourism.int/impact-assessment-of-the-covid-19-outbreak-on-international-tourism",
+      "title": "UN Tourism, COVID-19 impact assessment",
+      "locator": "Observed 2020 decline"
+    },
+    "indiaUrb": {
+      "url": "https://censusindia.gov.in/nada/index.php/catalog/288/download/802/DH_2011_1024.PART_A_DCHB_MUNGER.pdf#page=37",
+      "title": "Census of India 2011, Munger District Census Handbook",
+      "locator": "Census town criteria"
+    },
+    "usUrb": {
+      "url": "https://www2.census.gov/geo/pdfs/reference/ua/Census_UA_CritDiff_2010_2020.pdf#page=1",
+      "title": "US Census Bureau, 2010 and 2020 Census Urban Area Criteria",
+      "locator": "Population and housing thresholds"
+    },
+    "thaiUrb": {
+      "url": "https://unstats.un.org/unsd/demographic-social/products/dyb/documents/dyb2021/Notes06.pdf#page=4",
+      "title": "UN Statistics Division, Demographic Yearbook 2021 notes",
+      "locator": "Thailand urban definition"
+    },
+    "jpnUrb": {
+      "url": "https://www.stat.go.jp/english/data/chiri/did/1-1.html",
+      "title": "Statistics Bureau of Japan, Densely Inhabited Districts",
+      "locator": "Density and population threshold"
+    },
+    "ausUrb": {
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/significant-urban-areas-urban-centres-and-localities-section-state/urban-centres-and-localities",
+      "title": "Australian Bureau of Statistics, Urban Centres and Localities",
+      "locator": "ASGS Edition 3 definition"
+    },
+    "megaCity": {
+      "url": "https://population.un.org/wup/assets/Publications/WUP2018-Report.pdf#page=97",
+      "title": "UN DESA, World Urbanization Prospects 2018",
+      "locator": "Urban agglomerations of 10 million or more"
+    },
+    "conurbation": {
+      "url": "https://www.tandfonline.com/doi/full/10.1080/13563475.2019.1555314",
+      "title": "Gottmann-related discussion in City Unbound: Emerging Mega-conurbations in Asia",
+      "locator": "Conurbation and physical coalescence"
+    },
+    "megaPolis": {
+      "url": "https://journals.sagepub.com/doi/10.1191/0309132504ph514oa",
+      "title": "Patrick Geddes, Lewis Mumford and Jean Gottmann: divisions over megalopolis",
+      "locator": "Evolution of terminology"
+    },
+    "unUrban18": {
+      "url": "https://population.un.org/wup/assets/Publications/WUP2018-Highlights.pdf#page=27",
+      "title": "UN DESA, World Urbanization Prospects Highlights 2018",
+      "locator": "Urban proportion for less developed regions"
+    },
+    "plvi": {
+      "url": "https://etheses.durham.ac.uk/id/eprint/9968/1/9968_6762.PDF?UkUDh%3ACyT=#page=84",
+      "title": "Durham University e-Theses, Urban land-value analysis",
+      "locator": "Peak land value intersection and accessibility"
+    },
+    "slums20": {
+      "url": "https://unstats.un.org/sdgs/report/2023/goal-11/",
+      "title": "UN SDG Report 2023, Goal 11",
+      "locator": "2020 slum population"
+    },
+    "slums22": {
+      "url": "https://unstats.un.org/sdgs/report/2024/goal-11/",
+      "title": "UN SDG Report 2024, Goal 11",
+      "locator": "2020 and 2022 slum prevalence and regional totals"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "statStrata"
+      ],
+      "explanation": "Disproportionate allocation means unequal fractions relative to stratum sizes. Equal counts can produce unequal fractions.",
+      "group_key": "1f04b67d9f64f2e4015741eda977ec927c014dd98eeab5651e827c766b67d463",
+      "statement_hashes": [
+        "12e4709a893ab0fdd65bacedd2fdb6820d6925ed29db95912589ea0a1afcedc6"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statSample"
+      ],
+      "explanation": "Representative cluster inference depends on selection design and relevant weights. Similarity within clusters can reduce precision.",
+      "group_key": "dedefe1d90d11fd21579aecb48bb6ea3c5d50da102019688a0b46841907adb89",
+      "statement_hashes": [
+        "f0b051e76bb53a2aad7c0eb3a6a725a7d63cab00009852f5ae579c00ae92e7b9"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statSample",
+        "statStrata"
+      ],
+      "explanation": "Ten times five times two yields 100. Equal counts per higher-level unit do not guarantee equal selection probabilities for universities.",
+      "group_key": "8a1ab6683b1ce8ec40ff7ae4bf1616b216fe25afc95f9b11b019ac153dc3aaff",
+      "statement_hashes": [
+        "ebe66ccbcbbef256012b0698d1d9f515f2eadc1bd43f3daeedce292a58918ab1"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "kurtosis"
+      ],
+      "explanation": "The fourth standardized moment weights extremes heavily. Histogram peak height alone cannot characterize it.",
+      "group_key": "e21123f2ebb844c7de6c73ad9e0c8f6f152564061a4c3c383229396568849563",
+      "statement_hashes": [
+        "fa9f57efa458b8a6a60f52dbdc320e542ee915b7de62b7e7f40e93a7890911d2"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "lorenz"
+      ],
+      "explanation": "For cumulative weighted regional shares the diagonal means equal income per person at the regional-average level. It does not describe geographic uniformity.",
+      "group_key": "3c64f0c66886a4169bf7d20ed1e48fa913c2c224bf80e40dab275ff2ab65e7e6",
+      "statement_hashes": [
+        "26e57d20fc07229dd600dd4db888812d119a8907cfeba4c6981c227d2ca5ccfe"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "lorenz"
+      ],
+      "explanation": "The aggregate-to-individual inference is invalid. Confirming the claimed 76.03% and 40.89% breakpoint requires the source table.",
+      "scope": "mixed",
+      "group_key": "112dfc15ceda358130110ce6e39f1680ece08d155f47570952b66c12b0e42f91",
+      "statement_hashes": [
+        "404be63f982538f34c54eb226c769da03998f3904207ed4683208fd08fab2d6d"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "movingAverage"
+      ],
+      "explanation": "The three stated inputs sum to 8,484 and average 2,828. Their presence in those years and the neighboring rows require the scan.",
+      "scope": "mixed",
+      "group_key": "f0960ae194b8a2b40768defb57e26c414acf2108b9322b291896b132c3fb26af",
+      "statement_hashes": [
+        "08e6b27d06480341e828d873333dda5c32f8308f6e1aeae618307399abad8718"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "movingAverage"
+      ],
+      "explanation": "A trailing average of three available observations differs from an average of three consecutive years if a year is missing. The underlying table was unavailable.",
+      "scope": "mixed",
+      "group_key": "d4adc479455a493496bd1989c3791224edae9f1e4dbaa377ebf57efbd1742157",
+      "statement_hashes": [
+        "faf2c3602fdbc8b8f1b0094d995c9e9c9df7cc1caae0190cdffdea1c70ddddfc"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "regression"
+      ],
+      "explanation": "An observation index differs from elapsed calendar time when years are skipped. The coefficients and plotted line cannot be reproduced from the available excerpt.",
+      "scope": "mixed",
+      "group_key": "603b26fb06932e62194444d7a49b6c25e3fc1ce62a7e6fc2136dc45c9eb99c70",
+      "statement_hashes": [
+        "90a2f4a350e8a9ff18371afc4ff6178a19bcd76339c9f8437b26cd475750cfca"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "pearson"
+      ],
+      "explanation": "Pearson r measures linear association. The symmetric x and squared y example has sample covariance exactly zero despite deterministic dependence.",
+      "group_key": "15267e3b0ca194f927565b3f9b89efc79583c85ac297e44847ad532e17123e96",
+      "statement_hashes": [
+        "e611f0594ac2aaaf34a5b3ccf67996e3c65c0aac50eeb6d0b4deee73c97a19a5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "tour18"
+      ],
+      "explanation": "The 2018 publication's mode-share chart is explicitly labeled 2017 and matches 57%, 37%, 4%, and 2%.",
+      "group_key": "0a1c4500d78bcd04f146899d74939f9df3d70a96a9085ce2b8db362d8a6e7e3d",
+      "statement_hashes": [
+        "53ac61c8070eaaebf3afc0238679bee8f81839267999c69c803da578a5ef3c3c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arrivals18",
+        "arrivals20"
+      ],
+      "explanation": "UN Tourism independently reports the 2018 milestone and the approximately 72% decline in 2020. Forecasts must retain their publication and target years.",
+      "group_key": "3e9f9648adb3b025f82897e27caefcf4036d7480bc8f0599c1dcefcd8800ecc5",
+      "statement_hashes": [
+        "cc681fed5cb5d70065253828a7cf71b57cf64a55f931d166f88f0ee264cdcf14"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "tour19"
+      ],
+      "explanation": "The 2019 edition has separate currency columns. Europe shows €483.0 billion, US$570.5 billion and 39.3%; the other regional values follow the same distinction. The textbook table was not inspected.",
+      "scope": "mixed",
+      "group_key": "b28c7b556f9432a5260f748032d51ce460cbd91756d7aa0102a583973ee8efdf",
+      "statement_hashes": [
+        "a02f63e69e7cb426dd8dddcfb5f15251c697e07fb3bc4dc152182855bdc2fa93"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "tour19"
+      ],
+      "explanation": "The 2019 UNWTO edition contains 2018 figures, but it does not identify the version reproduced in the unavailable textbook table.",
+      "scope": "scan_dependent",
+      "group_key": "57add040a6564fdad8da50fe9f04737922702512ed3f7523422c8fe57a5667ac",
+      "statement_hashes": [
+        "84e16f13f56b7ab7745ac9a45a9678f60be2cf7aa3329770852b1f3d2b7558bb"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "indiaUrb"
+      ],
+      "explanation": "The census-town test concerns at least 75% of male main workers in nonagricultural activity, with 5,000 population and 400 persons/km² thresholds.",
+      "group_key": "492116cfe9461b44c1734b69ad62a27a6fae768bccfaeab3cc901be5668ac53c",
+      "statement_hashes": [
+        "b0ca325b58aea3d7fdd2e53add17ced58ce9164dfeb7295f045fe5a341baf6a5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "usUrb"
+      ],
+      "explanation": "The two censuses apply different classifications and minimum sizes. The 2020 criteria use 2,000 housing units or 5,000 people.",
+      "group_key": "77a69ea5befb6c12bb504bdfdf7760c2c9befb110e0ae84bb1155cd029566b34",
+      "statement_hashes": [
+        "10bc87e7471d8ae68c63c64eafdc061d17bcab459d3c373b136ec74f278c76fd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thaiUrb"
+      ],
+      "explanation": "The UN Demographic Yearbook lists municipal areas for Thailand and no population floor in this definition.",
+      "group_key": "26cda57e84e99e906fbb3a9c14c4eaeaf842a16d2f8e8c39af01b3cb2e0847f0",
+      "statement_hashes": [
+        "a09d33329832788840ba9186db6d527d197b4623d1a3564d59a96f6ab80519f5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "jpnUrb"
+      ],
+      "explanation": "The Statistics Bureau specifies basic-unit-block density and a combined population criterion, with exceptions for certain built-up areas.",
+      "group_key": "1386e8fab6fb83a526fdc4a2fd79795e1295dc31cb3cc8bed7bf38da2e1fc7a2",
+      "statement_hashes": [
+        "c1ab3210ed5a4bb9553159d291870858f1760d98a575bf6bc2065255dee5ae25"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ausUrb"
+      ],
+      "explanation": "ASGS Edition 3 uses aggregated qualifying SA1s, urban identity and a 1,000-person threshold. The criteria are more detailed than a uniform person-density cutoff.",
+      "group_key": "d14c7231d37354eebc76bef80953c01fa52df1d4046cc309d3100b4f5b63880c",
+      "statement_hashes": [
+        "0cf1f8e1901b9087e78981425c6f150bfe12ddc09f420931417042e07ac4b7ea"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "megaCity"
+      ],
+      "explanation": "The UN's boundary includes exactly 10 million inhabitants and applies to agglomerations rather than city-proper populations.",
+      "group_key": "8736c39eb3600abf4416cfbd7853ae762990032e8f6c573a3a608a6e2be439f3",
+      "statement_hashes": [
+        "88ee78c85529e05512ba0b45cf4d99d0378b346f6e137f45307ff27816dc9eda"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "conurbation",
+        "megaPolis"
+      ],
+      "explanation": "Coalescence is central to conurbation, while megalopolis often describes a broader system or urban corridor. The concepts need no shared fixed threshold.",
+      "group_key": "d6172b6da07539e4bc3f264ce349ea7f32fe9d8476cbf3151cb8cfb5f8599fe1",
+      "statement_hashes": [
+        "06d90490a783eb3ac6c8831cc41dd0d77bdb195ed009c6a32f8eaa10bf5c75de"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "unUrban18"
+      ],
+      "explanation": "UN estimates corroborate an urban share near 49% for less developed regions. The alleged color reversal and exact labels require panel (c).",
+      "scope": "mixed",
+      "group_key": "381fa6eee87209f342ee4eb48929978239b486db1f35a237bab78da7db006742",
+      "statement_hashes": [
+        "53868bc4f40f3ba05c0968cd9b55b1d4b9ff89639da5c5f4e6cfccd5318fe95e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "plvi"
+      ],
+      "explanation": "The measure is the peak of the land-value surface. Accessibility can influence the peak but is not its definition.",
+      "group_key": "abd9ec427d1f3d95cad7c63629dec3465b6f75dc36a0593796ecafe8c0316f04",
+      "statement_hashes": [
+        "e966e059d115ebaab42c635ea27660bf99f8d7d8683e9c545a285a011edb4253"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "slums20",
+        "slums22"
+      ],
+      "explanation": "The 2023 report gives nearly 1.1 billion for 2020, and the 2024 report gives 1.12 billion for 2022. The projection should remain identified separately.",
+      "group_key": "0c978cf28b2dfd7ff6eb8e2ba6637f21f2e821ed47ab10dec07a3413701077ee",
+      "statement_hashes": [
+        "de92097858707c8c2dacd30dcf9e2576469df9919f3c4aacfb5e3a44b4db72ef"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "slums22"
+      ],
+      "explanation": "The UN gives the 50.2% and 53.6% sub-Saharan shares and the three regional counts. Asian regional counts are greater in total despite higher prevalence in sub-Saharan Africa.",
+      "group_key": "0393ebb5c0633fe812d7e3a6c5f121b6d91a6a1869ba758eb3b27b0ccb22a4bc",
+      "statement_hashes": [
+        "7f8a8365840ecdf254ab78f5237cca9ffbd2de2fd0ba2bf23a051189b2c5f2eb"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gentrify"
+      ],
+      "explanation": "Investment and refurbishment can be accompanied by shifts in population and housing affordability. The socioeconomic changes distinguish the process from restoration alone.",
+      "group_key": "3b7b662524cda12252e758148a1684223ddefa802cff8c7495886f1da9e2fed2",
+      "statement_hashes": [
+        "6edaabf60c3b5d5fdad197228d66305c1a197bf5525e22dc54c15d015b54bcc3"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}
