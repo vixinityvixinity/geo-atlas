@@ -1,4 +1,4 @@
-# Atlas World renderer (draft, not deployed)
+# Atlas World renderer (deprecated for release, comparison only)
 
 A successor to the Renderer v0.3 candidate in `../src`. It is a separate, additive
 build (uild_world.py is deliberately not named uild.py, so the workspace rebuild gate, which copies a build folder in isolation, does not treat it as a self-contained build): the existing site, `04_Website/dist` and the hosting configuration are not

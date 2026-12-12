@@ -1,3 +1,4 @@
+# Deprecated for release. Use 08_Tools/build_site.py from the repository root.
 """Build the world renderer into world/dist/index.html.
 
 Named build_world.py (not build.py) on purpose: the workspace rebuild gate copies a build.py's folder

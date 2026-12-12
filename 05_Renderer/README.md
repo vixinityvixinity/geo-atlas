@@ -1,4 +1,4 @@
-# TGeo renderer v0.3 (standalone integration candidate)
+# TGeo renderer v0.3 (deprecated standalone prototype)
 
 Open `index.html` in a browser that allows local HTML, or serve it as a static page. No external libraries, network calls or server required. The source HTML, JavaScript and an unmodified copy of the Core v0.2 JSON data are included. `python build.py` assembles the self-contained page. Pass a directory containing a compatible Core `manifest.json` to build with updated data. The live site and Dune Wind Lab bundle were not accessible in this session. This does not modify either of them.
 

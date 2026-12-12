@@ -31,12 +31,20 @@
     "url": "https://geography-concept-space.cladant8.chatgpt.site/",
     "hosting": "04_Website/.openai/hosting.json",
     "projectId": "appgprj_6b0f00112b748191927c716d344d77cb",
-    "entry": "04_Website/dist/index.html",
+    "entry": ".site-build/<commit>/dist/index.html",
+    "build": "08_Tools/build_site.py",
+    "decision": "00_Master/ADR-site-pipeline.md",
+    "core": "03_Atlas_Core/data/manifest.json",
+    "releaseRenderer": "regionsRenderer",
+    "buildManifest": ".site-build/<commit>/dist/build-manifest.json",
+    "deployment": "Manual Sites handoff from approved main via verify.yml",
+    "legacyEntry": "04_Website/dist/index.html",
     "references": {
       "textbookClaimPolicy": "audited",
       "test": "04_Website/check-references.cjs"
     },
     "renderer": {
+      "status": "deprecated for release, regression fixture",
       "layout": "continuous-world",
       "model": "04_Website/src/atlas-semantic.js",
       "tests": "04_Website/check-atlas.cjs",
@@ -48,7 +56,7 @@
       "candidateBenchmark": "04_Website/renderer-candidate.json"
     },
     "worldRenderer": {
-      "status": "draft, not deployed",
+      "status": "deprecated for release, preview only",
       "readme": "04_Website/world/README.md",
       "build": "04_Website/build_world.py",
       "stagedData": "04_Website/world/data/staged",
@@ -61,13 +69,14 @@
       ]
     },
     "regionsRenderer": {
-      "status": "draft, not deployed; recovered 2026-12-10 from the published preview artifact",
+      "status": "release renderer, Core-only via build_site.py; deployment requires owner approval",
       "readme": "04_Website/regions/README.md",
       "build": "04_Website/build_regions.py",
       "source": "04_Website/regions/src",
       "tests": [
         "04_Website/regions/layout-check.cjs",
-        "04_Website/regions/check-regions.cjs"
+        "04_Website/regions/check-regions.cjs",
+        "04_Website/regions/check-touch.cjs"
       ],
       "comparison": "04_Website/regions/comparison.json",
       "layoutResult": "04_Website/regions/layout-result.json"

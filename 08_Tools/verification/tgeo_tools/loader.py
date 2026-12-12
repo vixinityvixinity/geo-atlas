@@ -10,7 +10,7 @@ from pathlib import Path, PurePosixPath
 TOOLS_DIR = Path(__file__).resolve().parent.parent
 
 # Folders that are never scanned: large inputs, runtimes and outputs owned by other tools.
-IGNORED_DIRS = {"01_Textbooks", "02_OCR", "atlas-snapshots", ".git", ".openai", "node_modules", "__pycache__", ".venv"}
+IGNORED_DIRS = {"01_Textbooks", "02_OCR", "atlas-snapshots", ".site-build", ".git", ".openai", "node_modules", "__pycache__", ".venv"}
 
 
 def find_workspace(start=TOOLS_DIR):

@@ -1,5 +1,9 @@
 # TGeo Atlas
 
+Run `python 08_Tools/build_site.py` from the repository root. See the [release runbook](../00_Master/ADR-site-pipeline.md).
+
+## Legacy integration (deprecated for release)
+
 This is the source for the existing Geography Concept Space site. The original
 site export and supplied component archives remain in the central Atlas files.
 
@@ -29,8 +33,7 @@ in-memory fixture with 10,000 synthetic concepts. Optional `ATLAS_PLAYWRIGHT`
 and `ATLAS_CHROME` environment variables point to local installations.
 
 The existing project identity and static output directory live in
-`.openai/hosting.json`. Publish from the configured source repository's
-default branch and save/deploy the matching `dist/` build to that project.
+`.openai/hosting.json`. The tracked dist here is a test fixture. Never publish it.
 
 The atlas opens in Full atlas view. Turn on Lightweight overview in Explore
 for the compact six-branch map. Reset position restores the opening full map. Fit map

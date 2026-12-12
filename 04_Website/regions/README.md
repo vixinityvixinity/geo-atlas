@@ -1,4 +1,6 @@
-# Atlas regions renderer (draft, not deployed)
+# Atlas regions renderer
+
+Use [the release command](../../00_Master/ADR-site-pipeline.md) for Core only. The following notes describe the historical preview and test datasets.
 
 The renderer the owner prefers: one continuous Canvas map in which each branch and subject is an organic shaded region
 (`AtlasTerritory`), with a Browse panel, editorial seed positions and a bottom sheet on phones. Its source was lost when the

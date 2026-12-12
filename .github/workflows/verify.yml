@@ -4,6 +4,11 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      approved_commit:
+        description: 'Optional full main SHA to prepare for manual Sites deployment'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -21,8 +26,10 @@ jobs:
           node-version: "22"
       - name: Unit tests and workspace gate
         run: python -B -X utf8 08_Tools/verification/run_tests.py
-      - name: Full gate report
-        run: python -B -X utf8 08_Tools/verification/tgeo.py all --gate
+      - name: Full gate and reproducible Core-only regions build
+        run: |
+          python -B -X utf8 08_Tools/build_site.py
+          python -B -X utf8 08_Tools/build_site.py --check-drift ".site-build/$GITHUB_SHA/dist"
       - name: Atlas ingestion tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools -p "test_atlas_ingest.py"
       # portable fixtures and committed pilot files; classes named LocalOCR*/RealPilot skip without workspace OCR
@@ -62,3 +69,35 @@ jobs:
           python -B -X utf8 08_Tools/extraction/ingest_plan.py preview --run 03_Atlas_Core/enrichment/pilot-development-settlement --mode secondary --out "$RUNNER_TEMP/sec-staged"
           python -B -X utf8 04_Website/build_world.py --staged "$RUNNER_TEMP/sec-staged" --out "$RUNNER_TEMP/sec-preview"
           ATLAS_WORLD_DIST="$RUNNER_TEMP/sec-preview" ATLAS_PREVIEW_STAGED="$RUNNER_TEMP/sec-staged" node 04_Website/world/check-preview.cjs
+      - name: Test the release artifact on desktop and phone
+        run: ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist" node 04_Website/regions/check-touch.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: atlas-dist-${{ github.sha }}
+          path: .site-build/${{ github.sha }}/dist/
+          if-no-files-found: error
+
+  prepare-sites:
+    needs: gate
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approved_commit == github.sha
+    runs-on: ubuntu-latest
+    environment: atlas-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: atlas-dist-${{ github.sha }}
+          path: site/dist
+      - name: Bind tested dist to the existing Sites project
+        run: |
+          mkdir site/.openai
+          cp 04_Website/.openai/hosting.json site/.openai/
+          echo 'Owner must verify the project and authorize publication in Sites. Nothing was deployed.' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sites-handoff-${{ github.sha }}
+          path: site/
+          include-hidden-files: true
+          if-no-files-found: error

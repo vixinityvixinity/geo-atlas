@@ -6,13 +6,13 @@ The atlas is mobile-first and cluster-based. Keep source claims and corrected kn
 
 ## Website
 
-The canonical production address is https://geography-concept-space.cladant8.chatgpt.site/. Use the existing hosting project recorded in 04_Website/.openai/hosting.json. The local website source includes the current integrated Atlas Core, renderer and Dune Wind Lab. From 04_Website, run python build.py and open dist/index.html. See that folder's README for tests and deployment. Centralization did not publish a new version.
+The canonical production address is https://geography-concept-space.cladant8.chatgpt.site/. Use the existing hosting project recorded in 04_Website/.openai/hosting.json. From a clean Git checkout run `python 08_Tools/build_site.py`. See the [release decision and runbook](00_Master/ADR-site-pipeline.md).
 
 ## Data and tools
 
 - 01_Textbooks holds the original OCR source PDFs. A working copy also remains in the OCR pipeline's expected sources directory.
 - 02_OCR contains the batch, review, source scans and local runtime. Run commands in its OCR README from 02_OCR. Historical utility scripts are kept under 08_Tools.
-- 03_Atlas_Core is the working Core package. From that directory, run python -X utf8 -m unittest test_core to read the Thai-language JSON correctly on Windows. 05_Renderer is the standalone renderer package. Treat their copies embedded in 04_Website as integration inputs and review changes before updating the integrated site.
+- 03_Atlas_Core is the working Core package. From that directory, run python -X utf8 -m unittest test_core to read the Thai-language JSON correctly on Windows. 05_Renderer is the standalone renderer package. The website and standalone data mirrors are compatibility fixtures. Release builds read Core directly.
 - 00_Master/ONTOLOGY_ENRICHMENT.md specifies the post-editorial ontology enrichment stage (taxonomy, grouping and relationship proposals for ontology review, run before ingestion); its tool is 08_Tools/extraction/enrich.py and the Development and Settlement pilot is in 03_Atlas_Core/enrichment/pilot-development-settlement.
 - 06_GeoLab contains the standalone lab and source archive. 07_Visual_Assets holds recovered previews.
 - 00_Master/Skills/apple-design holds the upstream project-local design skill. 09_Archives holds previous exports and packages.
