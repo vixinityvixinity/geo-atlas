@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-12. Added [automated PR review](08_Tools/review/README.md) with path-based browser checks, risk evidence and optional capped Anthropic review. Historical PRs 66 and 68 passed all nine checks and triggered owner review.
+
 2026-12-12. Added [PC comparison, backup and branch export](08_Tools/sync/README.md) and [reviewed the 13 website differences](08_Tools/sync/website-review.md). Release builds now resolve the existing Dune Wind Lab from bundled metadata separately from Core. CI opens References and the lab on desktop and phone. No publication or Core edits.
 
 2026-12-12. The regions release now precomputes positions and contours, grows branches in stable order and uses a cached layer for pan and zoom. Verification checks startup through 10,000 nodes, desktop and mobile interaction, and layout through 20,000 nodes. [Measurements and design](00_Master/ADR-regions-performance.md). Core and the deployment are unchanged.
