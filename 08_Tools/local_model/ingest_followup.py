@@ -4,7 +4,7 @@
   (on the PC) followup_paid.py external|scan|review <dir>
   python ingest_followup.py ingest <dir>    # no model calls: appends what passed to 03_Atlas_Core/data
   python ingest_followup.py plan <dir>      # no model calls: what would be admitted, held and why
-  python ingest_followup.py fix-prepare <dir>  # no model calls: <dir>/quote-fixes.json -> <dir>/fix/ (re-check only those)
+  python ingest_followup.py fix-prepare <dir> [--name fix-2 --fixes quote-fixes-2.json]  # no model calls: corrections -> <dir>/fix*/ (re-check only those)
 
 Two mechanisms, both deterministic around the model checks:
 
@@ -148,25 +148,28 @@ def evidence_claim(target, en, th, record):
     return claim, flags
 
 
-def fix_folder(folder):
-    return folder / "fix"
+def fix_folders(folder):
+    """<dir>/fix, <dir>/fix-2, ... in order; a later one replaces an earlier one for the same claim."""
+    return [p for p in sorted(folder.glob("fix*")) if (p / "claims.json").exists()]
 
 
 def overlay_claims(folder, claims):
-    """`claims` with the fixed-quote claims of <dir>/fix/claims.json replacing the earlier ones."""
-    path = fix_folder(folder) / "claims.json"
-    return {**claims, **({c["id"]: c for c in load(path)} if path.exists() else {})}
+    """`claims` with the fixed claims of every <dir>/fix*/claims.json replacing the earlier ones."""
+    out = dict(claims)
+    for fix in fix_folders(folder):
+        out.update({c["id"]: c for c in load(fix / "claims.json")})
+    return out
 
 
-def fix_prepare(folder):
-    """Apply <dir>/quote-fixes.json: re-draft only those claims into <dir>/fix/ and refresh their manifest hashes."""
-    fixes = load(folder / "quote-fixes.json")
-    ids = {f"ENRH-{rid}": q for rid, q in fixes.items()}
-    claims = [dict(c, quote=ids[c["id"]]) for c in load(folder / "claims.json") if c["id"] in ids]
-    inputs = [dict(r, quote=ids[r["claim_id"]]) for r in load(folder / "review-input.json") if r["claim_id"] in ids]
-    if len(claims) != len(ids) or len(inputs) != len(ids):
-        raise SystemExit("quote-fixes.json names a record with no held claim: " + ", ".join(sorted(set(ids) - {c["id"] for c in claims})))
-    out = fix_folder(folder)
+def fix_prepare(folder, name="fix", fixes="quote-fixes.json"):
+    """Apply <dir>/<fixes> ({record id: corrected quote, or {"quote": ..., "statement": ...}}): re-draft only those
+    claims into <dir>/<name>/ and refresh their manifest hashes."""
+    spec = {f"ENRH-{rid}": (v if isinstance(v, dict) else {"quote": v}) for rid, v in load(folder / fixes).items()}
+    claims = [dict(c, **spec[c["id"]]) for c in load(folder / "claims.json") if c["id"] in spec]
+    inputs = [dict(r, **spec[r["claim_id"]]) for r in load(folder / "review-input.json") if r["claim_id"] in spec]
+    if len(claims) != len(spec) or len(inputs) != len(spec):
+        raise SystemExit("fixes name a record with no held claim: " + ", ".join(sorted(set(spec) - {c["id"] for c in claims})))
+    out = folder / name
     fp.dump(out / "claims.json", claims)
     fp.dump(out / "review-input.json", inputs)
     fp.dump(out / "review-input-types.json", load(folder / "review-input-types.json"))
@@ -286,8 +289,7 @@ def results(folder):
     """{claim id: verdict} with the scan check, the review and (concepts) the reference check folded together."""
     scans = fp.scan_results(folder)
     reviews = fp.review_results(folder) if (folder / "review").exists() or fp.exported(folder) else {}
-    fix = fix_folder(folder)
-    if (fix / "claims.json").exists():  # re-checked claims: only their new verdicts count
+    for fix in fix_folders(folder):  # re-checked claims: only their new verdicts count
         fixed = {c["id"] for c in load(fix / "claims.json")}
         fix_reviews = fp.review_results(fix) if (fix / "review").exists() or fp.exported(fix) else {}
         scans = {**{i: v for i, v in scans.items() if i not in fixed}, **fp.scan_results(fix)}
@@ -539,11 +541,13 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("command", choices=("prepare", "plan", "ingest", "fix-prepare"))
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--name", default="fix", help="fix-prepare: output folder under <dir> (fix, fix-2, ...)")
+    parser.add_argument("--fixes", default="quote-fixes.json", help="fix-prepare: corrections file under <dir>")
     args = parser.parse_args(argv)
     if args.command == "prepare":
         prepare(args.folder)
     elif args.command == "fix-prepare":
-        fix_prepare(args.folder)
+        fix_prepare(args.folder, args.name, args.fixes)
     elif args.command == "plan":
         verdicts = plan(args.folder)
         print(json.dumps(dict(Counter(v["result"] if v["result"] == "ok" else v.get("check", "hold")
