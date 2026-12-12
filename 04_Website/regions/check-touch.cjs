@@ -88,9 +88,14 @@ async function run(browser, { name, mobile }) {
     // 3. Touch: one-finger drag pans with the finger, a flick keeps moving then settles, touching again stops it.
     await idle(page);
     const z = (await cam(page)).z;
-    await page.evaluate(z => { const w = __atlas.world; w.flyTo({ x: w.camera.x, y: w.camera.y, z: Math.max(z * 2.5, 0.6) }); }, z);
-    await idle(page);
-    const spot = await emptySpot(page);
+    // A denser map (more relationships pull concepts together) needs more zoom before a free spot exists: zoom in until one does.
+    let spot = null;
+    for (const k of [2.5, 4, 6, 9]) {
+      await page.evaluate(([z, k]) => { const w = __atlas.world; w.flyTo({ x: w.camera.x, y: w.camera.y, z: Math.max(z * k, 0.6) }); }, [z, k]);
+      await idle(page);
+      spot = await emptySpot(page);
+      if (spot) break;
+    }
     assert.ok(spot, name + ': no free spot on the map to drag from');
     const cx = spot.x, cy = spot.y;
     const a = await cam(page);
