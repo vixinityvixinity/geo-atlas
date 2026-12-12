@@ -37,6 +37,8 @@ def dataset(root=ROOT):
     delta = load(root / "03_Atlas_Core" / "ingestion" / "combined" / "candidate-delta.json")
     mapping = load(root / "03_Atlas_Core" / "ingestion" / "combined" / "id-mapping.json")
     p2g = {m["provisional"]: m["permanent"] for m in mapping["concepts"]}
+    # later runs (night-01, tables, follow-up) record their provisional ids on the Core concepts themselves
+    p2g.update({c["provisional_id"]: c["id"] for c in core["concepts"] if c.get("provisional_id")})
     for path in EXTRA_DELTAS:  # further candidates (provisional ids, not allocated); absent file = skipped
         if (root / path).exists():
             merge_candidate(delta, load(root / path), {c["provisional_id"]: c["id"] for c in core["concepts"] if c.get("provisional_id")})
