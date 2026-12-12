@@ -1,0 +1,374 @@
+{
+  "references": {
+    "bod": {
+      "url": "https://pubs.usgs.gov/twri/twri9a7/twri9a7_NFMChap7.pdf#page=25",
+      "title": "USGS National Field Manual, Biochemical Oxygen Demand",
+      "locator": "Five-day BOD method"
+    },
+    "waterCycle": {
+      "url": "https://www.usgs.gov/water-science-school/water-cycle-diagrams",
+      "title": "USGS Water Science School, Water Cycle Diagrams",
+      "locator": "Transfers among atmosphere, land and ocean"
+    },
+    "flood": {
+      "url": "https://www.weather.gov/mrx/flood_and_flash",
+      "title": "NWS, Flood and flash flood definitions",
+      "locator": "Flood"
+    },
+    "overland": {
+      "url": "https://www.tucson.ars.ag.gov/unit/publications/PDFfiles/703.pdf#page=25",
+      "title": "USDA ARS, Hortonian Overland Flow",
+      "locator": "Infiltration excess and ponding"
+    },
+    "runoffTypes": {
+      "url": "https://getd.libs.uga.edu/pdfs/tedela_negussie_h_200908_phd.pdf#page=15",
+      "title": "Tedela, Rainfall–Runoff Relationships for Small Mountainous Watersheds",
+      "locator": "Infiltration-excess and saturation-excess flow"
+    },
+    "soilkeys": {
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2022-09/Keys-to-Soil-Taxonomy.pdf",
+      "title": "USDA NRCS, Keys to Soil Taxonomy, 13th ed.",
+      "locator": "Key to soil orders and diagnostic horizons"
+    },
+    "soil": {
+      "url": "https://www.nrcs.usda.gov/resources/education-and-teaching-materials/what-is-soil",
+      "title": "USDA NRCS, What Is Soil?",
+      "locator": "SSSA definition"
+    },
+    "soilFactor": {
+      "url": "https://www.nrcs.usda.gov/sites/default/files/2024-06/Soil%20handbook%20Final%20Version.pdf#page=6",
+      "title": "USDA NRCS, Soil Judging Handbook",
+      "locator": "Five soil-forming factors"
+    },
+    "soildeg": {
+      "url": "https://www.fao.org/4/x6625e/x6625e02c.htm",
+      "title": "FAO, Poverty Alleviation and Food Security in Asia",
+      "locator": "Factors underlying soil productivity decline"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "bod"
+      ],
+      "explanation": "The stated conditions are the usual BOD₅ test: milligrams of oxygen consumed per liter in five days at 20 °C.",
+      "group_key": "2853caf23b21aae4238fd941d904501987f796be8c1f15b911932b244000b3b5",
+      "statement_hashes": [
+        "0f8d31dcd26ff3f341d061b839249695c47305d62206c738f69dd4a9df152717"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "bod",
+        "cod"
+      ],
+      "explanation": "The three are standard water-quality indicators of oxygen availability and demand, including operationally measured properties.",
+      "group_key": "70dcf19f75bd6cfd47fad17e2fcdb1628a1f9dbe4c4554de9904136faade8a77",
+      "statement_hashes": [
+        "26c56ad4066d6f1a43781ed4e067becad0170787f4bc833535569de3515b28c2"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wwt"
+      ],
+      "explanation": "Chemical treatment can change water properties or remove contaminants by reactions such as coagulation or precipitation. It often complements other stages.",
+      "group_key": "a6cfa5e546a146b1822a44ec60f50e82bbe42b7806a5b9b8014e7b90f3679758",
+      "statement_hashes": [
+        "8b3432909978ecc5cfc9726be988f5531d9fc6a6280c62e1d4d2329b0c8e00c8"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wwt"
+      ],
+      "explanation": "Dissolved oxygen is typically expressed as a concentration in mg O₂/L and affects aquatic organisms.",
+      "group_key": "97fd35b58f2901ff160e50cfd90f8937bdafca469cb8a9595ecbb1aa044cb0a9",
+      "statement_hashes": [
+        "98e77f4a06876a0b4c7e26602aa29f555b57017ac2179b74422ead676d5f8d00"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "waterCycle"
+      ],
+      "explanation": "Evapotranspiration combines evaporation from surfaces with transpiration from vegetation.",
+      "group_key": "1c803c50fdd707c32a67028f6073efc54f5daa5718170e40e3e3651e2ba068f7",
+      "statement_hashes": [
+        "4ada777e736bc53ec317608760c185a3c425ea382e0fc7cc588fe9835e70179a"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "flood"
+      ],
+      "explanation": "River overflow and rainfall ponding are both examples of inundation of normally dry land.",
+      "group_key": "62cb629281a2b72e8467962c7f00e7bd1bb5da63dde7d4a61518aa74cd37e6d9",
+      "statement_hashes": [
+        "f02a9d978497688a1f965f7c788a3de0a09ae8d7b41afcc323b26e1902ab61c7"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The pictured location and inundation require the specific map or photograph.",
+      "scope": "scan_dependent",
+      "group_key": "fbb7cb04c3e66bdd6489fe11d5c27571460f6a3d1d6f4543aafeaacb8e0956ec",
+      "statement_hashes": [
+        "71468ea793d4f32632f01c32ccb507d6ea5c660bd55d0bd8d2fa2056f0078293"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "overland"
+      ],
+      "explanation": "If rainfall exceeds infiltration capacity and enough water ponds, it can flow downslope.",
+      "group_key": "bef9ddda4980af0c6115bbb273c252c62729d3efd96e9aa6696ef23907d4132a",
+      "statement_hashes": [
+        "610289d1dd9d940d4e9419ec0c4df964dced0cbbf6316de4dbbcaf894cd16083"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "waterCycle"
+      ],
+      "explanation": "Infiltration is entry of water into soil through connected pores and openings, distinct from its later subsurface movement.",
+      "group_key": "7f429d43925cfef0e061af92dc5909f520f9df88a74cd109890dff9a9d1d8823",
+      "statement_hashes": [
+        "d817e96735b2cfb41580e6811a557604fc575b566d2c0e18ac80014b3b78dfae"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "waterCycle"
+      ],
+      "explanation": "Interception is temporary capture. Some intercepted water evaporates and some can reach the ground as drip or stemflow.",
+      "corrected_statement": "Interception is the temporary capture of precipitation on vegetation or other surfaces before it reaches the ground. Water may evaporate or later drain from the intercepting surfaces.",
+      "group_key": "75a41306ed5de45fe6da98436704b84f743984a45f82fb812f02d65c2a1b5cdc",
+      "statement_hashes": [
+        "b76dfadbed858905afc29f7a82ef04dcfa6da11389a427e0ddc21a8ad4bd45b9"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Temperature, color, odor, taste and turbidity are common physical or sensory water-quality characteristics.",
+      "group_key": "effacf92d0b47954bf01b43bbc91ed31657964f348d3849990e8bb7acd56af8c",
+      "statement_hashes": [
+        "f54aecd333af3089a167d2af833f5fe7367fd5edb78eee2fd6b82ae2bb6917a9"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wwt"
+      ],
+      "explanation": "Sedimentation and filtration physically separate suspended or insoluble material from water.",
+      "group_key": "82644ab8dc0856c670879d12013fa4cca7b3f9307db6eb732cdeabefba9c3f58",
+      "statement_hashes": [
+        "2bd244adbf5b58611775112f38dd6838c5ed6bda8a019738232f8a13ef07964e"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "overland",
+        "runoffTypes"
+      ],
+      "explanation": "Infiltration excess is one route to runoff. Runoff also occurs over saturated soils and from other water inputs such as melt.",
+      "corrected_statement": "Surface runoff is water that flows over the land surface, for example when water input exceeds infiltration capacity or the soil is already saturated.",
+      "group_key": "4b300153cf28cded8d45002d07c5fe5b3c7cfd95976068c4ae247b3eff2e5d2a",
+      "statement_hashes": [
+        "7be9c0c5b13798b993e56bd4751397703b0b40c848627c32f7be856e4bd1ce39"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "waterCycle"
+      ],
+      "explanation": "Water moves through plants and is lost as vapor principally through leaf stomata.",
+      "group_key": "cbd3cf19b40e9b31a10c9d556639a7e0841e6f4e263f1356a5d57008c2abe84d",
+      "statement_hashes": [
+        "db1fb062c8d0eff5240c21742b12c4d66cfeff17e78599fdbd313337ac587166"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "waterCycle"
+      ],
+      "explanation": "This describes representative paths of runoff, evaporation, condensation, precipitation and infiltration.",
+      "group_key": "57e8b1c6b742bdedca2ac24d89a883bdd9380e8ce06c099aae12c3d4a025c029",
+      "statement_hashes": [
+        "57e10d217ad15be53dd6e2b2cfec0ebd7e061c981bdc028968ac00fae6f9e437"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "waterCycle"
+      ],
+      "explanation": "The cycle is independently supported. The statement identifies an unavailable illustration.",
+      "scope": "scan_dependent",
+      "group_key": "f6e0a2708ab0d36cb440ee3496c1fa69330333f8640c7581dd913b7d3db3cd0e",
+      "statement_hashes": [
+        "ab9478db05fdf5de8277254950024fd7250be4ca0b4cddcc1592c585e991acce"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "soilkeys"
+      ],
+      "explanation": "Volcanic ash is a common parent material, but USDA requires diagnostic andic properties and specified thickness criteria rather than simply thick ash.",
+      "corrected_statement": "Andisols are soils that meet USDA criteria for andic soil properties over the required part of the profile. They commonly develop in volcanic materials such as ash.",
+      "group_key": "cf76031046807c04afe708ffe74fd27686359956f69747f2cb58faf76174ffc1",
+      "statement_hashes": [
+        "066f092817fce13e77bf995a11bac6ca7848c1a3293ac2b0d3d4652ab381b663"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "soilkeys"
+      ],
+      "explanation": "A single 40 cm threshold omits alternative texture, density, depth and underlying-material criteria.",
+      "corrected_statement": "Histosols are soils dominated near the surface by organic soil materials meeting specified diagnostic thickness, depth and composition criteria. Consult the full USDA key to classify a profile.",
+      "group_key": "f6c7bb469aaec9b76f3de32246b8e0f2f705b041cc6ced600b7050454da0f09d",
+      "statement_hashes": [
+        "c0a0c680bbf395362a48bb215c0872b5ce4514ce0ca8c96c94fd746eb83fa070"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "soil"
+      ],
+      "explanation": "The statement reduces soil to an agricultural use and leaves out naturally occurring land soils without crops.",
+      "corrected_statement": "Soil is natural, unconsolidated mineral or organic material at Earth's surface, altered by soil-forming processes and capable of supporting rooted land plants in appropriate conditions.",
+      "group_key": "a643f760643ce9a82645d5900a3bd487ed010d76c365b0888dc1fdc9598c0669",
+      "statement_hashes": [
+        "e1dae28bf91e10bc7547b2ed0a9cc4f2154ae70a2f2d70cff3fc0b798b8ce9cf"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "soildeg"
+      ],
+      "explanation": "Degradation can reduce yield potential, but causes and remedies differ. High fertilizer application can be ineffective or harmful.",
+      "corrected_statement": "Soil degradation can lower agricultural productivity by impairing water supply, nutrient availability, rooting conditions or other soil functions. Rehabilitation depends on the degradation process.",
+      "group_key": "1fa8adff24b5435061704148f288859475e4e75fc41e53d0676d6e536c39e2a2",
+      "statement_hashes": [
+        "90d8459a31ec05cfc546df23b5689f0e84d99b6258342937badf68f86dc39403"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "soilkeys"
+      ],
+      "explanation": "These are the six hierarchical categories in USDA Soil Taxonomy ordered from broadest to most specific.",
+      "group_key": "b0c8cc372b1255c655f85b4b48c6181b04a3a4eb0dcd05908add4c729307c0a9",
+      "statement_hashes": [
+        "8a9066d980dbf0acfcaa2b02787ef8377b6baff828d2a2462a2df74a9e2f0c70"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "soilFactor"
+      ],
+      "explanation": "Parent material, topography, time, climate and organisms are the classical soil-forming factors.",
+      "group_key": "adc34e32cc94701d6e0c2f280c5d56775fd6a6f767040e9c3057cd774de989ca",
+      "statement_hashes": [
+        "1ef486162257bcd60150d471ebd7dbc9ade0329175878865c862662141ff149d"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "soilkeys"
+      ],
+      "explanation": "Spodic materials are enriched in organic matter and aluminum, with or without iron. The order's depth conditions have alternatives and cannot be reduced to a blanket 200 cm cutoff.",
+      "corrected_statement": "Spodosols typically have a spodic horizon enriched by illuviation of organic matter and aluminum, with or without iron. Apply the depth and diagnostic conditions of the USDA soil-order key.",
+      "group_key": "f9bd015c82c727c54a819ed97866b97c115f731a18935160402664412e86a58e",
+      "statement_hashes": [
+        "8649fafd08d27df878de0eb4caad172f5b7e437ae5585f169d33e0f302af3861"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

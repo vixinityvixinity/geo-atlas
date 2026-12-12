@@ -1,0 +1,1034 @@
+{
+  "references": {
+    "mapNorth": {
+      "url": "https://www.usgs.gov/faqs/what-do-different-north-arrows-a-usgs-topographic-map-mean",
+      "title": "USGS, What do the different north arrows on a topographic map mean?",
+      "locator": "True, grid and magnetic north"
+    },
+    "mapGuide": {
+      "url": "https://www.usgs.gov/ngp-standards-and-specifications/us-topo-map-symbol-guide",
+      "title": "USGS, US Topo Map Symbol Guide",
+      "locator": "Scale and feature symbology"
+    },
+    "mapSymbols": {
+      "url": "https://www.usgs.gov/educational-resources/topographic-map-symbols",
+      "title": "USGS, Topographic Map Symbols",
+      "locator": "Map legend and contour symbology"
+    },
+    "thaiMap": {
+      "url": "https://orgweb.ldd.go.th/sources/img/part_lesson/FILES_2677_67ca93d6b02ef.pdf#page=26",
+      "title": "Thailand Land Development Department, map-reading training",
+      "locator": "Series code L7017 and scale digit 7"
+    },
+    "thaiMap18": {
+      "url": "https://www.rdpb.go.th/MediaUploader/File/10176/%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A0%E0%B8%B9%E0%B8%A1%E0%B8%B4%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8.pdf#page=23",
+      "title": "Thailand RDPB training text, Topographic Map Reading",
+      "locator": "L7017 and L7018"
+    },
+    "mapScaleEU": {
+      "url": "https://ec.europa.eu/eurostat/documents/3859598/5854849/KS-34-00-407-EN.PDF.pdf/29c7f777-fdbe-405e-a29d-7dde0536a68c#page=70",
+      "title": "Eurostat, Manual of Concepts on Land Cover and Land Use Information Systems",
+      "locator": "Examples of medium-scale map categories"
+    },
+    "propSym": {
+      "url": "https://pro.arcgis.com/en/pro-app/2.9/help/mapping/layer-properties/proportional-symbology.htm",
+      "title": "ArcGIS Pro, Proportional symbols",
+      "locator": "Symbol size and data values"
+    },
+    "dotDensity": {
+      "url": "https://pro.arcgis.com/en/pro-app/2.8/help/mapping/layer-properties/dot-density.htm",
+      "title": "ArcGIS Pro, Dot density",
+      "locator": "Dot values and distribution"
+    },
+    "crs": {
+      "url": "https://docs.ogc.org/is/18-010r11/18-010r11.pdf#page=17",
+      "title": "OGC, Referencing by coordinates",
+      "locator": "Coordinate reference systems and datums"
+    },
+    "arcAnalysis": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.6/tool-reference/analysis/an-overview-of-the-analysis-toolbox.htm",
+      "title": "ArcGIS Pro, Analysis toolbox",
+      "locator": "Analysis, extract, overlay and proximity"
+    },
+    "arcDissolve": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.4/tool-reference/data-management/an-overview-of-the-generalization-toolset.htm",
+      "title": "ArcGIS Pro, Generalization toolbox",
+      "locator": "Dissolve"
+    },
+    "arcAppend": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.2/tool-reference/data-management/append.htm",
+      "title": "ArcGIS Pro, Append",
+      "locator": "Appending to an existing target"
+    },
+    "arcUnion": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.4/tool-reference/analysis/how-union-analysis-works.htm",
+      "title": "ArcGIS Pro, How Union works",
+      "locator": "Overlaps and non-overlapping areas"
+    },
+    "arcFeature": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.5/help/data/geodatabases/overview/feature-class-basics.htm",
+      "title": "ArcGIS Pro, Feature class basics",
+      "locator": "Geometry and attribute schema"
+    },
+    "arcRaster": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.3/help/data/imagery/introduction-to-raster-data.htm",
+      "title": "ArcGIS Pro, Introduction to image and raster data",
+      "locator": "Cell grid, resolution and raster formats"
+    },
+    "arcQuery": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.4/help/mapping/navigation/sql-reference-for-elements-used-in-query-expressions.htm",
+      "title": "ArcGIS Pro, SQL reference for query expressions",
+      "locator": "Conditional operators and functions"
+    },
+    "arcReclass": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.6/tool-reference/spatial-analyst/reclassify.htm",
+      "title": "ArcGIS Pro, Reclassify",
+      "locator": "Mapping input class or value to new value"
+    },
+    "arcWorkflow": {
+      "url": "https://www.esri.com/content/dam/esrisites/sitecore-archive/Files/Pdfs/library/books/the-language-of-spatial-analysis.pdf#page=41",
+      "title": "Esri, The Language of Spatial Analysis",
+      "locator": "Spatial problem-solving workflow"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "A navigation azimuth is conventionally the clockwise angle from a specified north reference.",
+      "group_key": "ba257d8ec239abf2c970c9976dd183de6f85b5c2750a20d5ccfd63cb4500644f",
+      "statement_hashes": [
+        "46a71c7968b03503f5fa48bb3cc2ae7e1f8baf88b102a4c35ec1b8c087452823"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "This correctly describes a quadrantal bearing. Whole-circle bearings are also used.",
+      "group_key": "bcc8c19d27af9885d9fb00a49c8ae8af991c30dca778ca99e99a89a3cd1774b6",
+      "statement_hashes": [
+        "71ed9a901c620ce1b99ee6968d531722ff330d68e89185395c0d2fe9bab5b29a"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapSymbols"
+      ],
+      "explanation": "Brown is conventionally used for topographic contours and some relief features. Individual maps can use different legends.",
+      "group_key": "dfdcd2b898d3c8692b5368125e3c6cfcec6843a28c8dfb29e96c557ae3cdcc93",
+      "statement_hashes": [
+        "a667afd3a29b7eed6a50aafa247e1cbc85c0eebf4434a0bf645ca12a776c207d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "thaiMap18"
+      ],
+      "explanation": "The Thai scale and series are documented. The components displayed in Figure 1.9 need the original page.",
+      "scope": "scan_dependent",
+      "group_key": "989f3b44f1636db0aef404e927df9ae21683191658d0de2206543b08c6f42243",
+      "statement_hashes": [
+        "98efda335c586015fbb4a4fcf50f82f57cb4d5b839d18d10b45d2b50aeaad1ad"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thaiMap",
+        "thaiMap18"
+      ],
+      "explanation": "Thai government training material assigns the 7 digit in this map-series scheme to the stated scale range. Both L7017 and L7018 are 1:50,000 series.",
+      "group_key": "6c82753ca75c97bb31c66235f54d8dbee957aa92f64a29d6eed1866d4f123fa5",
+      "statement_hashes": [
+        "4410c0d0651e30eb5e9aed652d96fd1c0a6acc82e53b1bd16dde57d42b240ecc"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mgrs"
+      ],
+      "explanation": "NGA uses UTM between 80°S and 84°N and UPS in the polar areas beyond those limits.",
+      "group_key": "4a1371a867faac37c52a04c994a978fd62f5936feb5d2607aa58e079cba0031c",
+      "statement_hashes": [
+        "2cb81749dbc389fdaa4f948f54708b0be7c3397fdc7b05c0bd1d094210611776"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "contour"
+      ],
+      "explanation": "A topographic contour joins locations with the same elevation.",
+      "group_key": "ff9d552da7086666366a9e2a22a865b7fe14304091d2359380d9a5eb4998a931",
+      "statement_hashes": [
+        "3725c24336ca52bc54232f3f442a4a3b8a81cf64d4f14b82285d835b676cb0ae"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Choropleth maps encode area-level values with systematic shading or color. Rates or other standardized values are usually more appropriate than raw totals.",
+      "group_key": "2b852e7b298b68e466ce28f4707e6679ea9a7d282847539ec314aca5182adbf7",
+      "statement_hashes": [
+        "a64d4ab3b9118b99d468e58b7472d63af3ab00c8e030b06b9da3beb78dd87ac9"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "profile"
+      ],
+      "explanation": "A contour map supports elevation profile construction. The exact procedure shown requires the figure.",
+      "scope": "scan_dependent",
+      "group_key": "2405fa2b9a2865951b66f55046acf34cfca6e2929a42ef009cb436aad831fc6e",
+      "statement_hashes": [
+        "b3d5ae35839eea226e69d98bb4c044359f81220c3c4fe6ae3190cfe02efd09f6"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "contour"
+      ],
+      "explanation": "The depicted relief features require the contour pattern and corresponding image or map.",
+      "scope": "scan_dependent",
+      "group_key": "4a187036588aab0247e1ed7510c9ba85092b99c9d6767245c6aa62f72c40d3e0",
+      "statement_hashes": [
+        "d5196c0e7dbddd84f2331cb871d4aff370702a68ada3d1a4d28339dd186a17cd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "contour"
+      ],
+      "explanation": "The alleged saddle, ridge and peak cannot be identified without the figure.",
+      "scope": "scan_dependent",
+      "group_key": "c6e664fb10fd71aa065f798c243c3a9eace97ee65ec3b84577bf027d94e51bf6",
+      "statement_hashes": [
+        "d84a562f19999629e05dd63598fe8089a83b91f9cb338f09679a6f0866224bcc"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "crs"
+      ],
+      "explanation": "Graticules and grids display coordinates. A CRS also defines how coordinates relate to the Earth, and geographic and UTM systems are not exhaustive.",
+      "corrected_statement": "A coordinate reference system defines the coordinate system and its relationship to Earth through a datum or reference frame. Geographic systems use angular coordinates, and projected systems such as UTM use planar coordinates.",
+      "group_key": "71273cca6d84924411e8f63ffd0d325e862d07d782e6c6f86e99c682c5603f06",
+      "statement_hashes": [
+        "87d442e5a9c2b8162a2a3572ee73f4e73c5635417deec878d7ff0b532c778672"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "dotDensity"
+      ],
+      "explanation": "A dot-density map assigns a fixed quantity to each dot and uses their distribution to represent spatial density.",
+      "group_key": "b377ae1d6f01d66ebe0d910790d2dafce89faa79b4e5aeab62a8e00d19b16c4d",
+      "statement_hashes": [
+        "6d425ffe1bce4f00f3cbecf5ac6acb7270dd9c8241b21d2c05201aeaef3e500e"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "The equator is the zero-latitude line separating geographic hemispheres.",
+      "group_key": "569d946795aaebfdd5ba92d559327d8db62563076755222690e512c08e270638",
+      "statement_hashes": [
+        "2685897f4438af69dcc402850d096b1bff04f996fc2a1348a9f12f29814f819d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "propSym"
+      ],
+      "explanation": "Weighted flow lines can encode direction and magnitude, with widths scaled to measured flows.",
+      "group_key": "e4d94ce00a52122165d34976825de8b599ff4233653ad4483d7bd5e9969f7b52",
+      "statement_hashes": [
+        "f7b210b1b250b42f472c856ebf20dc1c3ff644236c0ba42132aea8c13db2ee8e"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "propSym"
+      ],
+      "explanation": "Width can encode traffic volumes in a flow map. The exact directions and line-width mapping require the figure.",
+      "scope": "scan_dependent",
+      "group_key": "f94c45e929b3dece9a6aa4bfd91b3670ffa138d07ae1d5b0458a09c352c3139e",
+      "statement_hashes": [
+        "50591c3d142d849c19347287fa3b02b3ce676e8ae5400d78559da9cce194a0fc"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "crs"
+      ],
+      "explanation": "Latitude and longitude express angular position relative to a defined ellipsoid, equator and prime meridian.",
+      "group_key": "f69032146f9f3f9b9b877a6183169ac724e5de9a57198c7beb70cd653d02b780",
+      "statement_hashes": [
+        "6806baa596ab30598197279eb759d21b07d458152d50f68020c6605c62a1f43d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapGuide"
+      ],
+      "explanation": "A graphic scale is a graduated bar relating map lengths to ground distances.",
+      "group_key": "c20d444e47fffef86e139308e751ed3d1c0e5e6887f09dbaa25ec3fbf6cf5baf",
+      "statement_hashes": [
+        "5fedf8f39b116d27870e5b75f8b236638984958715c56a6fbd674e127bf41bf5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapNorth"
+      ],
+      "explanation": "Grid north follows a projected grid direction. The convergence angle can make it differ from true north, while at some places they coincide.",
+      "group_key": "eaa6d2b909ca65fb85ba7bc79052bcc42fb6af7741bd9eee35932093a57dad8c",
+      "statement_hashes": [
+        "8d229517422548ae5081d6b39116aa78c81a9a8005a6704d8dfa12ea99530b16"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapGuide"
+      ],
+      "explanation": "Map scale expresses the map-to-ground ratio. Its position on the sheet is a common design choice and varies by layout.",
+      "group_key": "94e153d9933aa31043d54a6ab2ce352b769ddc8deb04b21812b61f93372e080b",
+      "statement_hashes": [
+        "f99e49f6298545337a09d87db7fa5547233c182affeef6a6e06d86741d7e2975"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "mapScaleEU"
+      ],
+      "explanation": "Medium scale is a relative or publisher-specific category. The stated thresholds are not generally applicable.",
+      "corrected_statement": "Medium scale describes maps between the large- and small-scale categories of a specified mapping program. Quote the program's numerical range when using the category.",
+      "group_key": "eaf53f0e7aad1e72b24678362b3b89f6e0e587fd342477ab00e2fd2b3710a6c3",
+      "statement_hashes": [
+        "0d44d860f5df553b40d852760d522a2eca26ed0b49a0f211506c128dd49a5930"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapGuide"
+      ],
+      "explanation": "A representative fraction is map distance divided by ground distance in the same units.",
+      "group_key": "c664a22d6e9e853b17df373249a3b88fdb644e5396ffba560516c428794a05c0",
+      "statement_hashes": [
+        "8b057a3e633b662b7766d525525b5d6c9c320868c1dd9cd7d0547ccddcae3137"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "propSym"
+      ],
+      "explanation": "A proportional symbol map scales symbol sizes to quantitative values. Symbol shapes or colors can additionally convey categories.",
+      "group_key": "cdffeeb3e0e365f96d2d323d05375a2c127783b7ef836e6b80e36ad114417318",
+      "statement_hashes": [
+        "38aadff28efeef0a2977079fb1723c8d438a6ecbaaec13299bf6dcb2dd705cab"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapGuide"
+      ],
+      "explanation": "The form 1:n expresses equal units on the map and ground and is independent of the unit chosen.",
+      "group_key": "27e65da3cb290d42323987a7fa4e9d0dfae11fb05a1ba35fd8d0de7896056d1f",
+      "statement_hashes": [
+        "451d1d030d0aaa62c1f3711c942eda849505c53cd5ff39ba9035448592832dd8"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Thematic cartography maps a selected phenomenon or theme such as population, climate or land use.",
+      "group_key": "a337535d7d1b8db011213b33980f6a73206b3a574940693d5bb6cc3e2e41d11b",
+      "statement_hashes": [
+        "4d423db39fd0f0c338af1b13c1c1a29b7f93c32a360a4fd3b9c576e43d66fc14"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapNorth"
+      ],
+      "explanation": "True north is the local direction along the meridian toward the geographic North Pole. A map projection can curve the meridian on larger maps.",
+      "group_key": "7b84a271d8e49bc75380e63e5ae89e73632c58a03c9518bf368da1ad5d590290",
+      "statement_hashes": [
+        "c587dcb5c06542e653e9e883dc51a174d388b7929e70e5f2df91e63d1acb749a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "mapNorth"
+      ],
+      "explanation": "Maps commonly show the three north arrows, but their particular symbols and arrangement need the figure.",
+      "scope": "scan_dependent",
+      "group_key": "1a800d76c1749ab41e0b93a0a0e2a1b8cb737895926773fdd3168ba184e763f1",
+      "statement_hashes": [
+        "a7c13bb00a139cd21be19441bc1b164791245830e5d6aba97ba114d75f28db96"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "mgrs"
+      ],
+      "explanation": "UTM is widespread but excludes the polar areas. UPS supplies coordinates beyond the UTM limits.",
+      "corrected_statement": "UTM is a widely used projected coordinate system covering latitudes from 80°S to 84°N. UPS is used in the remaining polar areas.",
+      "group_key": "eccaeb49d80a0b79323ed0d420f65e374d878997f48c4b19cdfecf83f87919a6",
+      "statement_hashes": [
+        "eb013dcc607f8c9811f08a13fe342dd2736fdd7a397e4923ccd3ec32374e30c5"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "mgrs"
+      ],
+      "explanation": "The coordinate system is documented. Identifying the table and confirming its coordinates needs the source page.",
+      "review_risk": "high",
+      "scope": "scan_dependent",
+      "group_key": "761f6bf296ce6cb70c3405b93cb5d82d7d4feab07aab9d737b07c2ec1f3976bb",
+      "statement_hashes": [
+        "a4425dd9df16027d4a641a74584829c3e3d8b8ffcc49dc871cd800b99f93c9e9"
+      ],
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mapGuide"
+      ],
+      "explanation": "A verbal scale states a map distance and its ground equivalent in words. The example is equivalent to 1:100,000.",
+      "group_key": "f6443beefa331b638262e3593f6cbc974a72433a909e7d04c4678e2b77200555",
+      "statement_hashes": [
+        "97d7ede48f496d4ba4accc7f17ba2bacaf49a3ae41d136cfdeb940ed4fedae75"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAppend"
+      ],
+      "explanation": "Append adds input records or features into an existing target dataset, subject to geometry and schema compatibility.",
+      "group_key": "6e6000a9fca7e798cccc8682d2b50a43a624e8be7c5b710fa1d35696f415ffbe",
+      "statement_hashes": [
+        "b3173431df0b6db7d204489ebbb71d375cf8c782f6386a2dacc7a4288a120041"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "GIS attributes store characteristics associated with features and can be linked to other tables with keys.",
+      "group_key": "674764893fe23c47d22730ddcfa977ba337efc0da011d3f7a19b3181cb915e00",
+      "statement_hashes": [
+        "60e65c3dfc3b62247f37669fc5c1ffc3e6731710b217d29ea8923735820626c6"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Buffering produces zones within a specified distance of points, lines or areas.",
+      "group_key": "23f3baa54f82063b21e5d3b6dbb19be0a15f270065fb7ccd56d3c698ad3a6d1a",
+      "statement_hashes": [
+        "7f287a10bca3f4b29577c9a9c534cebecae4157c97966f8fd45d9b3ea5357c5b"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Clipping extracts portions of input features within the clipping geometry.",
+      "group_key": "564e34b201eebe8ab9c237f983b8048faf2b30a5b644eb4199d5cff89c88bdae",
+      "statement_hashes": [
+        "f1b98d7cd17b5fbdc171727f3761f3b2ff025dd915e997ecb9604d650973d846"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Clipping has the stated general logic, but checking the rectangle and circular clip mask requires the figure.",
+      "scope": "scan_dependent",
+      "group_key": "8f7b9a317f54a30b8787fa40e8aba5ec1276664a92e09dbdac019bce17b69409",
+      "statement_hashes": [
+        "04bb0c10b28d32f2e07f5f000aa83e18350e1100b0011b3811772a8ee34b54ff"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "crs"
+      ],
+      "explanation": "GIS can contain nonspatial tables and can transform between known CRSs. Coordinates or another geographic reference are required to locate spatial features.",
+      "corrected_statement": "For spatial analysis, GIS features need a known location or geographic reference. Datasets may use different coordinate reference systems and can be transformed to a common system. Related tables may be nonspatial.",
+      "group_key": "ccbbaefcfb954073894fd0113e43fbcff00bae2cc6246748f3b882eea362c069",
+      "statement_hashes": [
+        "8784b7c8949eb1b885f72a1174794ad9344954783ba972c5ec16a4f3db53a61f"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcDissolve"
+      ],
+      "explanation": "Dissolve aggregates features sharing chosen attributes and can merge adjacent boundaries. Multipart outputs may include disjoint parts.",
+      "group_key": "d9c99c71b51a633cb5a0614c57eb8ae6cad7b7c509194c8a32bd9d9352531022",
+      "statement_hashes": [
+        "2ecca66a8f6392b7d390160f2369cbde1798319fb6fa333ab08c08c1abaf1cb3"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Erase removes overlapping portions and retains input features or parts outside the mask.",
+      "group_key": "5984d4389098ae8ae3d289e9c3d01a0ff39500204fc2051f23d5777eb1939223",
+      "statement_hashes": [
+        "d64ad8bd4f02c42f933f199f3f87628007e6d23156234d3f81d48e1331f76d21"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "The erase operation is documented. The exact result shown depends on the depicted input and mask.",
+      "scope": "scan_dependent",
+      "group_key": "8e13d9d20e2d432898903b502a3b034b552323e2158d115b402f9963061ed696",
+      "statement_hashes": [
+        "c42c62682d692d755606be90a9cd1e71ba68b53f2ceff15f5a7e1fc60a91721b"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "Vector geometry commonly uses coordinates to represent points, lines and polygons.",
+      "group_key": "d9fc3359292fbe0c1a45a984bb7575e1c553aadea2fd23c64b9a027388a4a10c",
+      "statement_hashes": [
+        "8e98ce506dd7451e558015804684048487689088f94366c6ac572423b4c58b54"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "vectors",
+        "arcRaster"
+      ],
+      "explanation": "Both conversions are possible under suitable rules, and raster cell size or vectorization can change geometry and detail.",
+      "group_key": "cdaaf396313b889b63e80fcd98de9b27cbacc7106e2aa98267129b486d113c5b",
+      "statement_hashes": [
+        "c2357d0a79df8b6b4a4c54ac93b114e4e024addcb4bf7da276ca74c5396af77a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gispeople"
+      ],
+      "explanation": "Hardware, software, data, people and methods form a common introductory GIS framework.",
+      "group_key": "bb327e9ec2ab4a0ec45d714493027c383f6b8ef9671958a2f8d5b15ce7be1e30",
+      "statement_hashes": [
+        "03bbe10178fba7d975b7a24aa29499a1666f461fc2130136e04c518494c9255b"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "GIS stores geographic information in datasets and often uses links between geometries and descriptive records.",
+      "group_key": "cc732c1986a12e97dfc86cd77b63c3666271cdbad7c529c14ea5d2abe2c01d58",
+      "statement_hashes": [
+        "9b6378fcea5bc4dd18d44c84e504da65af1db19761f15ecfb40bfbb541d4fe31"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "A feature class commonly has one geometry type, while map layers can reference different data sources or group several sublayers. Storage is not necessarily one file per layer.",
+      "corrected_statement": "A conventional vector feature class stores features of a common geometry type. A GIS map layer presents or references data and is distinct from the underlying storage.",
+      "group_key": "3398c2275b642e01b499f5ef590eadcdb95adcea9b7263a4c385a9b442a3b210",
+      "statement_hashes": [
+        "a76ad66a14f56c6f7269ff8e2779827b224e11c48fa6129197539c80676b79b1"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "GIS hardware includes computing, data-capture and output devices used in geospatial work.",
+      "group_key": "3479824dde87755bd18a8bf3eff432864852fa7ef2b4606ac5a3e15ea8f62c32",
+      "statement_hashes": [
+        "ef9c82474db464e615efade52f27e0851f1a0072ac7e6dedc3607470c457049c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Filtering or extracting relevant records is a valid preparatory GIS operation.",
+      "group_key": "7b9784023c4a600cecfb89a43d923b8236a8c30876206e9bf12f1529d92ee4be",
+      "statement_hashes": [
+        "850cb8cbccb0946b88ef37c28572737364218fe30fbb7512ed1fa727cd99f508"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcWorkflow"
+      ],
+      "explanation": "The stated five phases describe a common GIS workflow, with checks and iteration as needed.",
+      "group_key": "9b885f221c7c98e5367ea45fb4b719120d000af3555f5237ce869b18c665a802",
+      "statement_hashes": [
+        "8c10d8d7ef09c6bf24f87db47f82d95e5aca7cc399ac68ce4cc7d6d5e13662b4"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "The functions and named desktop GIS software examples are valid.",
+      "group_key": "c490eabbc9dc15e95497a4a89ca84847d7a1886eb25617e0cd7385e96ca0a0b4",
+      "statement_hashes": [
+        "a10fe7bf636f93174eb7f89dea0914afdd67f7418556ca9aacc9cd7a72edca5b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Intersect retains coincident portions of inputs and can be used for the described area overlap.",
+      "group_key": "696232e9b85006d5d42329c07def50d7197fa6efb373e26bb8bc309e48495ee5",
+      "statement_hashes": [
+        "4f423a956d473eeb5a358336eb8e0b1035ae6b20dfba03717a4d7cfe2edae2f4"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "An ordinary polyline has at least two vertices and models linear objects. Its stored vertex order can express direction.",
+      "group_key": "b8cf09306ee67ffac39f7d18defb583c60ee222c8b8c4d4d79d8cab46c80127e",
+      "statement_hashes": [
+        "e1493eaa1e9e9f7188b519455c965bc76903ffdf237e51d99fc7196d91d429cb"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAppend",
+        "arcFeature"
+      ],
+      "explanation": "Merge combines compatible datasets into one output. It retains features, rather than necessarily dissolving internal boundaries.",
+      "group_key": "859fab085febe8b52db552b503ef7527094b566208168e77d92e07548e933b8c",
+      "statement_hashes": [
+        "82ed03e15a89f5713d60e03c3e69514258ad3f9b11deb8f34b3e21a3ae1f9c9b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "arcAppend"
+      ],
+      "explanation": "Merge can combine input features. The figure-specific labels and output require the original illustration.",
+      "scope": "scan_dependent",
+      "group_key": "cee3b720527dc315ee8976b80b8dedc61dec676345a10d4b52b55f3ffe093a83",
+      "statement_hashes": [
+        "9286cdc541fc7f29e3bbf345840a9d4645a87c286a7f2a2507401e68dfce6324"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Overlay combines information from co-located layers to derive spatial relationships or new outputs.",
+      "group_key": "708e5809930d0d822996a91f3022edcd5315ed658289c2625f155caa64e5c1df",
+      "statement_hashes": [
+        "e598644bf49e28d2cdd7cd890ebcb018021f10c46470b9abcb9c9380aeff052d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "A point represents a position and lacks area or length in its geometry. An attribute can still store orientation or physical size.",
+      "group_key": "154045d3c87cb59d0741bf5dc8c42b482e0bee93486c4e706b07bdb827d6fdfd",
+      "statement_hashes": [
+        "569a08271ab38d38497eeb27cf6c2a152c806bd929f2285fccf13928ca4ef19d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "propSym"
+      ],
+      "explanation": "Size and color can encode two attributes. The particular student and teacher symbology requires the figure.",
+      "scope": "scan_dependent",
+      "group_key": "216931ea3394af2e02d669a1b0be06c88bf61e7c4f6d49e85d565a48c9d3ce44",
+      "statement_hashes": [
+        "f7c2c8b6dcf53c759311e81d558c43ee780d92f0b804d191221a1fd412cc88a3"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "Polygon geometry encloses an area with a closed exterior ring and at least three distinct vertices in a simple polygon.",
+      "group_key": "f0ef9dc7d3f7abfc26ad07c88c54fc877efdba74a4f53e89a0f61b16adcd575c",
+      "statement_hashes": [
+        "f39260d95c93d988f80716e500aca77880d18f7638abc905081543504e8ab510"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Category codes describe properties rather than magnitudes. Frequency/count summaries remain possible.",
+      "group_key": "bbb43b0b539d4e51528a6c560b54faaf4ac1e9cf21cbc6774588ab1fc8e45064",
+      "statement_hashes": [
+        "cae2dee428e4a7083eefdaba2b81b59b5cf04b7d88918b547e9f6365d33cac3d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "The listed variables are measurable quantities and support numerical summaries.",
+      "group_key": "9addfd7786fc70e8b78a8a78058fcbd612e97896c03af481708ce4a4ca74eb4c",
+      "statement_hashes": [
+        "a83aa64ec697a66d8d6f8467f35d006635bb2f1cdbd0615ffd28e41fd9f9aacf"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcQuery"
+      ],
+      "explanation": "Spatial or attribute queries can use one or more criteria, and query results can be ordered in systems supporting sorting.",
+      "group_key": "b4ca56151cacab374b614950f8f651e569f1754bfd21129ca52f01d6160ec382",
+      "statement_hashes": [
+        "e77e776d7fc3e8264c3133d5b45d40820ae6d53706a92e34bb2b265aeccdf05f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "arcQuery"
+      ],
+      "explanation": "Selecting above a threshold is valid. Figure labels A and B and their areas require the illustration.",
+      "scope": "scan_dependent",
+      "group_key": "fa8e40e752f23f1f2c508dcf09dfcca352c6b8cc5a77e8e423d2ea27d9a417c5",
+      "statement_hashes": [
+        "341c011150a2fd9b03b7d480ce1f551b2eaac3bbb5100994b52d3bd926ddc673"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcRaster"
+      ],
+      "explanation": "Regular raster grids facilitate cell-wise overlays. Storage can be large at high resolution and also depends on compression, extent and data type.",
+      "group_key": "f79c84759d8c50721139f007a51e66c61c9da6935ac826c0eee53d4ccb63fa24",
+      "statement_hashes": [
+        "60e8ae91d96f1521565db34209f332aee517df603bd987b735e570fb0f31708c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcReclass"
+      ],
+      "explanation": "Reclassification assigns existing values, ranges or combinations to revised categories.",
+      "group_key": "c4f4516b5b3dae3d6af66c1f6ca163111500bcc4ff2f258a0520fcce899ff1ce",
+      "statement_hashes": [
+        "892b987bdb424ac47f6cb6137eec66e8b83b2e96b2ddacc3d02888bd170a927c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "arcReclass"
+      ],
+      "explanation": "The regrouping approach is valid. The specific class assignments need the figure.",
+      "scope": "scan_dependent",
+      "group_key": "b8276f0a537dee84e719cfe69ead152874696401e16a28a3acd31304c7a1fcf1",
+      "statement_hashes": [
+        "7461f9beef0179803bd184b8a557f17bd4220d6f7a436de0f4e5eb81ef8c2a85"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "crs"
+      ],
+      "explanation": "Geospatial data associate phenomena with geographic positions or areas.",
+      "group_key": "55e0401e03eb3aa20103b6685d9b5829cd7cb85f79aa7d15bb03e861c7d44a30",
+      "statement_hashes": [
+        "b36bfc6801f1b111ba6c95384626ab5b91da6db0195b3cda4c046044dbcb113e"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "arcUnion"
+      ],
+      "explanation": "Intersection requires shared space for output there; union also retains non-overlapping portions of polygon inputs.",
+      "corrected_statement": "Polygon union combines input geometries and attributes and preserves both overlapping and non-overlapping areas.",
+      "group_key": "d8008572979235e3241c792984be0a3000260a606336ef2a33f4538d56fbb298",
+      "statement_hashes": [
+        "6dda4fa9caf834f61000a21a67bf71e8cbd26c38a3cf27b65d835e3d0a0f9eb6"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcAnalysis"
+      ],
+      "explanation": "Polygon update can replace parts of an input with a newer layer, depending on how overlaps and borders are configured.",
+      "group_key": "82768600784108adf707c3134cd5e0054ce9ac0c707f5d2ab9d1d7f26125a9cc",
+      "statement_hashes": [
+        "8013c63adfe89d8b5a1f598927846a921ad005159997db6335b74aff51b735d3"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "arcFeature"
+      ],
+      "explanation": "Point, line and polygon coordinates are standard vector geometry. The named figure was not inspected.",
+      "scope": "mixed",
+      "group_key": "275189858e0059eaa543222f4d51277487d59a98bf36b9d11d5c8fbf13c4af37",
+      "statement_hashes": [
+        "119d4acce64a38017601e79b65f072b0524d53c16bb77e31b0039a9d3bcdfce8"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}
