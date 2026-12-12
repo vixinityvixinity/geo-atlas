@@ -35,7 +35,7 @@ PRICES = {SONNET: (2.0, 10.0, 2.5, 0.10)}  # $/M input, output, cache write, cac
 DPI = 120
 PAGES_PER_CALL = 10
 REVIEW_BATCH = 40
-MARGIN = 0.20
+MARGIN = 0.03  # reserved per call before the cap check (was 0.20: a small re-check could never start)
 
 SCAN_SYSTEM = """You check machine-read quotations against scanned Thai textbook pages.
 

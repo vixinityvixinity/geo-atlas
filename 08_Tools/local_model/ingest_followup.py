@@ -4,6 +4,7 @@
   (on the PC) followup_paid.py external|scan|review <dir>
   python ingest_followup.py ingest <dir>    # no model calls: appends what passed to 03_Atlas_Core/data
   python ingest_followup.py plan <dir>      # no model calls: what would be admitted, held and why
+  python ingest_followup.py fix-prepare <dir> [--name fix-2 --fixes quote-fixes-2.json]  # no model calls: corrections -> <dir>/fix*/ (re-check only those)
 
 Two mechanisms, both deterministic around the model checks:
 
@@ -21,6 +22,12 @@ Two mechanisms, both deterministic around the model checks:
    must find the statement correct and about that concept. A passing claim is appended to claims.json and to the
    concept's `evidence` and `claims`; the concept's own review state is not changed. Records attached to concepts
    that are not in Core wait (listed in the record).
+
+3. Quote fixes. A concept held only because its quote carries OCR errors gets a corrected quote read from the printed
+   scan: `<dir>/quote-fixes.json` ({record id: corrected quote}, workspace only). `fix-prepare` writes `<dir>/fix/`
+   (claims.json, review-input.json for just those claims) and updates their hashes in the manifest; the PC then runs
+   `followup_paid.py scan|review|export <dir>/fix`, and `results()` lets those verdicts replace the earlier ones for the
+   same claim ids. Nothing else is re-sent, so a fix costs a few cents.
 
 Quotes stay on the workspace; Core and the repo get hashes. Idempotent: running `ingest` twice adds nothing.
 """
@@ -141,6 +148,46 @@ def evidence_claim(target, en, th, record):
     return claim, flags
 
 
+def fix_folders(folder):
+    """<dir>/fix, <dir>/fix-2, ... in order; a later one replaces an earlier one for the same claim."""
+    return [p for p in sorted(folder.glob("fix*")) if (p / "claims.json").exists()]
+
+
+def overlay_claims(folder, claims):
+    """`claims` with the fixed claims of every <dir>/fix*/claims.json replacing the earlier ones."""
+    out = dict(claims)
+    for fix in fix_folders(folder):
+        out.update({c["id"]: c for c in load(fix / "claims.json")})
+    return out
+
+
+def fix_prepare(folder, name="fix", fixes="quote-fixes.json"):
+    """Apply <dir>/<fixes> ({record id: corrected quote, or {"quote": ..., "statement": ...}}): re-draft only those
+    claims into <dir>/<name>/ and refresh their manifest hashes."""
+    spec = {f"ENRH-{rid}": (v if isinstance(v, dict) else {"quote": v}) for rid, v in load(folder / fixes).items()}
+    claims = [dict(c, **spec[c["id"]]) for c in load(folder / "claims.json") if c["id"] in spec]
+    inputs = [dict(r, **spec[r["claim_id"]]) for r in load(folder / "review-input.json") if r["claim_id"] in spec]
+    if len(claims) != len(spec) or len(inputs) != len(spec):
+        raise SystemExit("fixes name a record with no held claim: " + ", ".join(sorted(set(spec) - {c["id"] for c in claims})))
+    out = folder / name
+    fp.dump(out / "claims.json", claims)
+    fp.dump(out / "review-input.json", inputs)
+    fp.dump(out / "review-input-types.json", load(folder / "review-input-types.json"))
+    manifest = load(MANIFEST)
+    by_id = {c["id"]: c for c in claims}
+    for m in manifest["claims"]:
+        c = by_id.get(m["claim_id"])
+        if not c:
+            continue
+        new_q, new_c = digest(c["quote"].encode("utf-8")), digest(encode(c))
+        if m["claim_sha256"] != new_c:
+            m.setdefault("quote_fix", {"quote_sha256_before": m["quote_sha256"], "claim_sha256_before": m["claim_sha256"],
+                                       "reason": "OCR errors corrected from the printed scan"})
+            m["quote_sha256"], m["claim_sha256"] = new_q, new_c
+    save(MANIFEST, manifest)
+    print(f"{len(claims)} claims re-drafted in {out}")
+
+
 def evidence_targets(core, dec):
     """[(target ref or Core id, record id)] for every table/figure evidence record, and {ref: n} that must wait."""
     delta = load(OUT / "candidate-delta.json")
@@ -242,6 +289,11 @@ def results(folder):
     """{claim id: verdict} with the scan check, the review and (concepts) the reference check folded together."""
     scans = fp.scan_results(folder)
     reviews = fp.review_results(folder) if (folder / "review").exists() or fp.exported(folder) else {}
+    for fix in fix_folders(folder):  # re-checked claims: only their new verdicts count
+        fixed = {c["id"] for c in load(fix / "claims.json")}
+        fix_reviews = fp.review_results(fix) if (fix / "review").exists() or fp.exported(fix) else {}
+        scans = {**{i: v for i, v in scans.items() if i not in fixed}, **fp.scan_results(fix)}
+        reviews = {**{i: v for i, v in reviews.items() if i not in fixed}, **fix_reviews}
     checks = reference_checks(folder)
     out = {}
     for m in load(MANIFEST)["claims"]:
@@ -442,7 +494,7 @@ def ingest(folder):
     data, files, core = core_files()
     dec = decisions()
     manifest = load(MANIFEST)["claims"]
-    claims = {c["id"]: c for c in load(folder / "claims.json")}
+    claims = overlay_claims(folder, {c["id"]: c for c in load(folder / "claims.json")})
     for m in manifest:
         if digest(encode(claims[m["claim_id"]])) != m["claim_sha256"]:
             raise SystemExit("claim changed since the manifest: " + m["claim_id"])
@@ -487,11 +539,15 @@ def ingest(folder):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("prepare", "plan", "ingest"))
+    parser.add_argument("command", choices=("prepare", "plan", "ingest", "fix-prepare"))
     parser.add_argument("folder", type=Path)
+    parser.add_argument("--name", default="fix", help="fix-prepare: output folder under <dir> (fix, fix-2, ...)")
+    parser.add_argument("--fixes", default="quote-fixes.json", help="fix-prepare: corrections file under <dir>")
     args = parser.parse_args(argv)
     if args.command == "prepare":
         prepare(args.folder)
+    elif args.command == "fix-prepare":
+        fix_prepare(args.folder, args.name, args.fixes)
     elif args.command == "plan":
         verdicts = plan(args.folder)
         print(json.dumps(dict(Counter(v["result"] if v["result"] == "ok" else v.get("check", "hold")
