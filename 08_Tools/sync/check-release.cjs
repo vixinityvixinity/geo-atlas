@@ -28,7 +28,23 @@ async function check(browser, mobile) {
   }
   await activate(page.locator('#langToggle'));
   assert.equal(await page.locator('#langToggle').getAttribute('aria-pressed'), 'true');
+  const reset = page.getByRole('button', {name: 'Reset position'});
+  await activate(reset);
+  assert.equal(await page.locator('#search').count(), 0);
+  assert.equal(await page.locator('#langToggle').getAttribute('aria-pressed'), 'true');
   await activate(page.locator('#langToggle'));
+  await page.evaluate(() => { location.hash = 'G000015'; });
+  await page.waitForFunction(() => __atlas.world.selected >= 0);
+  await activate(reset);
+  await page.waitForFunction(() => {
+    const w = __atlas.world, s = w.state;
+    return !location.hash && !s.anim && !s.inertia && w.selected === -1 &&
+      Math.abs(w.camera.z - s.fitZ) < 1e-6 &&
+      Math.abs(w.camera.x - (s.bounds.minX + s.bounds.maxX) / 2) < 1e-4 &&
+      Math.abs(w.camera.y - (s.bounds.minY + s.bounds.maxY) / 2) < 1e-4;
+  });
+  assert.equal(await page.locator('#sheetToggle').getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.locator('#panelContent h2').first().textContent(), 'Browse');
   for (const key of ['claims', 'scientific_findings']) {
     const statement = await page.evaluate(key => {
       const data = JSON.parse(document.getElementById('atlas-data').textContent);

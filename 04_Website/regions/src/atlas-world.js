@@ -278,7 +278,7 @@
     function reservedRects(now) {
       if (now - S.reservedAt < 600) return S.reserved;
       S.reservedAt = now; S.reserved = []; const c = canvas.getBoundingClientRect();
-      for (const q of ['.map-tools', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
+      for (const q of ['.map-tools', '.reset-position', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
       return S.reserved;
     }
     function placeLabels(now) {
