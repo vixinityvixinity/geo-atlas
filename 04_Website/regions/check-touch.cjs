@@ -117,6 +117,8 @@ async function run(browser, { name, mobile }) {
     // a row where both fingers (up to 100 px either side of the centre) land on the map, not on a control
     const py = await page.evaluate(([x, y0, h]) => { const m = document.getElementById('map'); for (let f = 0.14; f < 0.9; f += 0.02) { const y = y0 + h * f; if ([-90, -30, 0, 30, 90].every(d => document.elementFromPoint(x + d, y) === m)) return y; } return y0 + h * 0.4; }, [px, mapBox.y, mapBox.height]);
     // 4. Pinch: spreading zooms in about the midpoint, closing zooms out, and the camera stays finite.
+    await page.evaluate(z => { const w = __atlas.world; w.flyTo({ x: w.camera.x, y: w.camera.y, z: Math.max(z * 2.5, 0.6) }); }, z);  // leave room to pinch in
+    await idle(page);
     const before = await cam(page);
     await touch(cdp, 'touchStart', [[px - 30, py], [px + 30, py]]);
     for (let k = 1; k <= 8; k++) { await touch(cdp, 'touchMove', [[px - 30 - k * 8, py], [px + 30 + k * 8, py]]); await wait(page, 12); }
