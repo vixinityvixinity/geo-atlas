@@ -334,6 +334,9 @@ def apply(write_core):
         if t not in c["vocabulary"]["relationship_types"]:
             held.append({"i": i, "source": a, "target": b, "type": t, "reason": "reviewer proposed an unknown type"})
             continue
+        if c["vocabulary"].get("relationship_semantics", {}).get(t, {}).get("requires_evidence"):
+            held.append({"i": i, "source": a, "target": b, "type": t, "reason": f"{t} requires an evidence record (vocabulary); none for a proposed link"})
+            continue
         if v["verdict"] == "S":
             a, b = b, a
         if t in SYMMETRIC and a > b:
@@ -351,7 +354,7 @@ def apply(write_core):
         p = x["astra"]
         new.append({"id": f"R{nxt + k:06d}", "from": x["from"], "to": x["to"], "type": x["type"], "evidence": [],
                     "origin": "inferred", "scientific_status": "pending", "strength": x["strength"], "visibility": "provisional",
-                    "justification": p["justification"], "references": p["references"], "context_claims": p["contextClaims"],
+                    "justification": p["justification"], "references": p.get("references", []), "context_claims": p.get("contextClaims", []),
                     "link_review": {"set": MARK, "proposal": x["i"], "by": f"{MODEL} API review of Astra proposal, provisional self-review",
                                     "relevance_level": x["level"], "confidence": x["confidence"], "retyped": x["retyped"], "swapped": x["swapped"]}})
     from collections import Counter
