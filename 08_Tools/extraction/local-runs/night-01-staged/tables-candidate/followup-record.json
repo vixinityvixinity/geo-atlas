@@ -1,0 +1,2771 @@
+{
+  "schema": 1,
+  "run": "night-01-tables-followup",
+  "date": "2026-12-12",
+  "authorization": "owner, project thread, 2026-12-12: \"You can figure it out\" (held concepts and evidence records); permanent IDs authorized for what passes; Claude review is enough to ingest, as for PR 45/49/56",
+  "summary": {
+    "concepts_admitted": 14,
+    "first": "G000790",
+    "last": "G000803",
+    "reparented": 7,
+    "evidence_claims_added": 156,
+    "evidence_concepts": 101,
+    "evidence_held": 283,
+    "evidence_held_by_check": {
+      "scan": 221,
+      "about": 49,
+      "science": 13
+    },
+    "evidence_waiting_for_concept": 17,
+    "concepts_held_or_closed": {
+      "reject": 3,
+      "fold": 1,
+      "hold": 7,
+      "scan": 3,
+      "science": 2,
+      "place": 1,
+      "scope": 1,
+      "type": 1
+    },
+    "findings_added": 6,
+    "usd": 1.339,
+    "core_after": {
+      "concepts": 569,
+      "aliases": 47,
+      "categories": 29,
+      "relationships": 37,
+      "navigation_edges": 554,
+      "claims": 679,
+      "assets": 6
+    }
+  },
+  "ids": [
+    {
+      "provisional": "TGF-water-pollution",
+      "permanent": "G000790",
+      "label": "Water pollution",
+      "claim": "C000556",
+      "source_claim": "ENRH-PHYS-03-p0067-x001",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGN-425cd15313",
+      "permanent": "G000791",
+      "label": "Upslope fog",
+      "claim": "C000557",
+      "source_claim": "ENRH-PHYS-02-p0090-x003",
+      "basis": "external"
+    },
+    {
+      "provisional": "TGN-589c910b7f",
+      "permanent": "G000792",
+      "label": "Migrant",
+      "claim": "C000558",
+      "source_claim": "ENRH-HUM-01-p0059-x003",
+      "basis": "external"
+    },
+    {
+      "provisional": "TGN-67ea58c106",
+      "permanent": "G000793",
+      "label": "Aging society",
+      "claim": "C000559",
+      "source_claim": "ENRH-HUM-01-p0060-x004",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGN-d7bb13fedd",
+      "permanent": "G000794",
+      "label": "Andisols",
+      "claim": "C000560",
+      "source_claim": "ENRH-PHYS-02-p0038-x009",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGN-e8deacc688",
+      "permanent": "G000795",
+      "label": "Troposphere",
+      "claim": "C000561",
+      "source_claim": "ENRH-PHYS-02-p0078-x004",
+      "basis": "external"
+    },
+    {
+      "provisional": "TGP-555988f500",
+      "permanent": "G000796",
+      "label": "Mid-ocean ridge",
+      "claim": "C000562",
+      "source_claim": "ENRH-PHYS-01-p0025-x003",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGP-8a4d7ae169",
+      "permanent": "G000797",
+      "label": "Plateau",
+      "claim": "C000563",
+      "source_claim": "ENRH-PHYS-01-p0021-x004",
+      "basis": "external"
+    },
+    {
+      "provisional": "TGP-c56fc477b3",
+      "permanent": "G000798",
+      "label": "Land use and land cover classification",
+      "claim": "C000564",
+      "source_claim": "ENRH-TECH-01-p0066-x001",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGP-d24b12c87e",
+      "permanent": "G000799",
+      "label": "Satellite orbit",
+      "claim": "C000565",
+      "source_claim": "ENRH-TECH-01-p0092-x007",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGP-eb162190ac",
+      "permanent": "G000800",
+      "label": "Wave refraction",
+      "claim": "C000566",
+      "source_claim": "ENRH-PHYS-02-p0008-x002",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGP-ef3cfeec6c",
+      "permanent": "G000801",
+      "label": "Biome",
+      "claim": "C000567",
+      "source_claim": "ENRH-PHYS-02-p0046-x001",
+      "basis": "textbook"
+    },
+    {
+      "provisional": "TGN-54486e7120",
+      "permanent": "G000802",
+      "label": "Immigrant",
+      "claim": "C000568",
+      "source_claim": "ENRH-HUM-01-p0059-x005",
+      "basis": "external"
+    },
+    {
+      "provisional": "TGN-c393e04de4",
+      "permanent": "G000803",
+      "label": "Emigrant",
+      "claim": "C000569",
+      "source_claim": "ENRH-HUM-01-p0059-x004",
+      "basis": "external"
+    }
+  ],
+  "reparented": [
+    {
+      "concept": "G000757",
+      "from": "G000034",
+      "to": "G000796"
+    },
+    {
+      "concept": "G000452",
+      "from": "G000057",
+      "to": "G000799"
+    },
+    {
+      "concept": "G000614",
+      "from": "G000057",
+      "to": "G000799"
+    },
+    {
+      "concept": "G000616",
+      "from": "G000057",
+      "to": "G000799"
+    },
+    {
+      "concept": "G000617",
+      "from": "G000057",
+      "to": "G000799"
+    },
+    {
+      "concept": "G000776",
+      "from": "G000672",
+      "to": "G000799"
+    },
+    {
+      "concept": "G000755",
+      "from": "G000032",
+      "to": "G000801"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "C000570",
+      "concept": "G000047",
+      "source_claim": "ENRE-HUM-01-p0059-x006"
+    },
+    {
+      "claim": "C000571",
+      "concept": "G000393",
+      "source_claim": "ENRE-HUM-02-p0016-x009"
+    },
+    {
+      "claim": "C000572",
+      "concept": "G000393",
+      "source_claim": "ENRE-HUM-02-p0016-x010"
+    },
+    {
+      "claim": "C000573",
+      "concept": "G000316",
+      "source_claim": "ENRE-HUM-02-p0097-x010"
+    },
+    {
+      "claim": "C000574",
+      "concept": "G000629",
+      "source_claim": "ENRE-HUM-03-p0045-x002"
+    },
+    {
+      "claim": "C000575",
+      "concept": "G000456",
+      "source_claim": "ENRE-HUM-03-p0047-x001"
+    },
+    {
+      "claim": "C000576",
+      "concept": "G000363",
+      "source_claim": "ENRE-HUM-04-p0032-x001"
+    },
+    {
+      "claim": "C000577",
+      "concept": "G000734",
+      "source_claim": "ENRE-HUM-04-p0033-x001"
+    },
+    {
+      "claim": "C000578",
+      "concept": "G000375",
+      "source_claim": "ENRE-HUM-04-p0035-x001"
+    },
+    {
+      "claim": "C000579",
+      "concept": "G000599",
+      "source_claim": "ENRE-HUM-04-p0036-x001"
+    },
+    {
+      "claim": "C000580",
+      "concept": "G000509",
+      "source_claim": "ENRE-HUM-04-p0044-x005"
+    },
+    {
+      "claim": "C000581",
+      "concept": "G000052",
+      "source_claim": "ENRE-HUM-04-p0046-x002"
+    },
+    {
+      "claim": "C000582",
+      "concept": "G000346",
+      "source_claim": "ENRE-HUM-04-p0047-x004"
+    },
+    {
+      "claim": "C000583",
+      "concept": "G000346",
+      "source_claim": "ENRE-HUM-04-p0047-x005"
+    },
+    {
+      "claim": "C000584",
+      "concept": "G000509",
+      "source_claim": "ENRE-HUM-04-p0048-x001"
+    },
+    {
+      "claim": "C000585",
+      "concept": "G000509",
+      "source_claim": "ENRE-HUM-04-p0048-x003"
+    },
+    {
+      "claim": "C000586",
+      "concept": "G000509",
+      "source_claim": "ENRE-HUM-04-p0053-x004"
+    },
+    {
+      "claim": "C000587",
+      "concept": "G000352",
+      "source_claim": "ENRE-HUM-04-p0066-x001"
+    },
+    {
+      "claim": "C000588",
+      "concept": "G000491",
+      "source_claim": "ENRE-PHYS-01-p0018-x009"
+    },
+    {
+      "claim": "C000589",
+      "concept": "G000034",
+      "source_claim": "ENRE-PHYS-01-p0020-x001"
+    },
+    {
+      "claim": "C000590",
+      "concept": "G000407",
+      "source_claim": "ENRE-PHYS-01-p0021-x001"
+    },
+    {
+      "claim": "C000591",
+      "concept": "G000364",
+      "source_claim": "ENRE-PHYS-01-p0022-x006"
+    },
+    {
+      "claim": "C000592",
+      "concept": "G000560",
+      "source_claim": "ENRE-PHYS-01-p0026-x011"
+    },
+    {
+      "claim": "C000593",
+      "concept": "G000681",
+      "source_claim": "ENRE-PHYS-01-p0031-x004"
+    },
+    {
+      "claim": "C000594",
+      "concept": "G000321",
+      "source_claim": "ENRE-PHYS-01-p0035-x001"
+    },
+    {
+      "claim": "C000595",
+      "concept": "G000001",
+      "source_claim": "ENRE-PHYS-01-p0035-x002"
+    },
+    {
+      "claim": "C000596",
+      "concept": "G000770",
+      "source_claim": "ENRE-PHYS-01-p0037-x001"
+    },
+    {
+      "claim": "C000597",
+      "concept": "G000770",
+      "source_claim": "ENRE-PHYS-01-p0037-x002"
+    },
+    {
+      "claim": "C000598",
+      "concept": "G000324",
+      "source_claim": "ENRE-PHYS-01-p0037-x003"
+    },
+    {
+      "claim": "C000599",
+      "concept": "G000770",
+      "source_claim": "ENRE-PHYS-01-p0038-x001"
+    },
+    {
+      "claim": "C000600",
+      "concept": "G000725",
+      "source_claim": "ENRE-PHYS-01-p0041-x011"
+    },
+    {
+      "claim": "C000601",
+      "concept": "G000035",
+      "source_claim": "ENRE-PHYS-01-p0043-x013"
+    },
+    {
+      "claim": "C000602",
+      "concept": "G000626",
+      "source_claim": "ENRE-PHYS-02-p0003-x004"
+    },
+    {
+      "claim": "C000603",
+      "concept": "G000605",
+      "source_claim": "ENRE-PHYS-02-p0007-x005"
+    },
+    {
+      "claim": "C000604",
+      "concept": "G000619",
+      "source_claim": "ENRE-PHYS-02-p0012-x001"
+    },
+    {
+      "claim": "C000605",
+      "concept": "G000017",
+      "source_claim": "ENRE-PHYS-02-p0016-x001"
+    },
+    {
+      "claim": "C000606",
+      "concept": "G000503",
+      "source_claim": "ENRE-PHYS-02-p0017-x003"
+    },
+    {
+      "claim": "C000607",
+      "concept": "G000503",
+      "source_claim": "ENRE-PHYS-02-p0017-x005"
+    },
+    {
+      "claim": "C000608",
+      "concept": "G000580",
+      "source_claim": "ENRE-PHYS-02-p0020-x001"
+    },
+    {
+      "claim": "C000609",
+      "concept": "G000339",
+      "source_claim": "ENRE-PHYS-02-p0034-x002"
+    },
+    {
+      "claim": "C000610",
+      "concept": "G000032",
+      "source_claim": "ENRE-PHYS-02-p0045-x011"
+    },
+    {
+      "claim": "C000611",
+      "concept": "G000497",
+      "source_claim": "ENRE-PHYS-02-p0065-x006"
+    },
+    {
+      "claim": "C000612",
+      "concept": "G000407",
+      "source_claim": "ENRE-PHYS-02-p0080-x002"
+    },
+    {
+      "claim": "C000613",
+      "concept": "G000665",
+      "source_claim": "ENRE-PHYS-02-p0084-x005"
+    },
+    {
+      "claim": "C000614",
+      "concept": "G000536",
+      "source_claim": "ENRE-PHYS-02-p0086-x010"
+    },
+    {
+      "claim": "C000615",
+      "concept": "G000003",
+      "source_claim": "ENRE-PHYS-02-p0086-x011"
+    },
+    {
+      "claim": "C000616",
+      "concept": "G000751",
+      "source_claim": "ENRE-PHYS-02-p0086-x012"
+    },
+    {
+      "claim": "C000617",
+      "concept": "G000003",
+      "source_claim": "ENRE-PHYS-02-p0087-x003"
+    },
+    {
+      "claim": "C000618",
+      "concept": "G000437",
+      "source_claim": "ENRE-PHYS-02-p0088-x005"
+    },
+    {
+      "claim": "C000619",
+      "concept": "G000606",
+      "source_claim": "ENRE-PHYS-02-p0088-x007"
+    },
+    {
+      "claim": "C000620",
+      "concept": "G000386",
+      "source_claim": "ENRE-PHYS-02-p0089-x008"
+    },
+    {
+      "claim": "C000621",
+      "concept": "G000590",
+      "source_claim": "ENRE-PHYS-02-p0090-x005"
+    },
+    {
+      "claim": "C000622",
+      "concept": "G000786",
+      "source_claim": "ENRE-PHYS-02-p0092-x001"
+    },
+    {
+      "claim": "C000623",
+      "concept": "G000493",
+      "source_claim": "ENRE-PHYS-02-p0094-x002"
+    },
+    {
+      "claim": "C000624",
+      "concept": "G000493",
+      "source_claim": "ENRE-PHYS-02-p0094-x003"
+    },
+    {
+      "claim": "C000625",
+      "concept": "G000676",
+      "source_claim": "ENRE-PHYS-02-p0096-x006"
+    },
+    {
+      "claim": "C000626",
+      "concept": "G000454",
+      "source_claim": "ENRE-PHYS-02-p0097-x005"
+    },
+    {
+      "claim": "C000627",
+      "concept": "G000586",
+      "source_claim": "ENRE-PHYS-02-p0097-x009"
+    },
+    {
+      "claim": "C000628",
+      "concept": "G000762",
+      "source_claim": "ENRE-PHYS-03-p0008-x004"
+    },
+    {
+      "claim": "C000629",
+      "concept": "G000454",
+      "source_claim": "ENRE-PHYS-03-p0008-x005"
+    },
+    {
+      "claim": "C000630",
+      "concept": "G000454",
+      "source_claim": "ENRE-PHYS-03-p0009-x002"
+    },
+    {
+      "claim": "C000631",
+      "concept": "G000505",
+      "source_claim": "ENRE-PHYS-03-p0009-x004"
+    },
+    {
+      "claim": "C000632",
+      "concept": "G000724",
+      "source_claim": "ENRE-PHYS-03-p0010-x003"
+    },
+    {
+      "claim": "C000633",
+      "concept": "G000021",
+      "source_claim": "ENRE-PHYS-03-p0013-x001"
+    },
+    {
+      "claim": "C000634",
+      "concept": "G000016",
+      "source_claim": "ENRE-PHYS-03-p0013-x002"
+    },
+    {
+      "claim": "C000635",
+      "concept": "G000016",
+      "source_claim": "ENRE-PHYS-03-p0013-x004"
+    },
+    {
+      "claim": "C000636",
+      "concept": "G000009",
+      "source_claim": "ENRE-PHYS-03-p0014-x001"
+    },
+    {
+      "claim": "C000637",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0017-x006"
+    },
+    {
+      "claim": "C000638",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0018-x001"
+    },
+    {
+      "claim": "C000639",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0018-x002"
+    },
+    {
+      "claim": "C000640",
+      "concept": "G000407",
+      "source_claim": "ENRE-PHYS-03-p0019-x001"
+    },
+    {
+      "claim": "C000641",
+      "concept": "G000692",
+      "source_claim": "ENRE-PHYS-03-p0020-x002"
+    },
+    {
+      "claim": "C000642",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0021-x003"
+    },
+    {
+      "claim": "C000643",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0021-x004"
+    },
+    {
+      "claim": "C000644",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0021-x005"
+    },
+    {
+      "claim": "C000645",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0024-x007"
+    },
+    {
+      "claim": "C000646",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0026-x001"
+    },
+    {
+      "claim": "C000647",
+      "concept": "G000052",
+      "source_claim": "ENRE-PHYS-03-p0028-x002"
+    },
+    {
+      "claim": "C000648",
+      "concept": "G000752",
+      "source_claim": "ENRE-PHYS-03-p0029-x005"
+    },
+    {
+      "claim": "C000649",
+      "concept": "G000752",
+      "source_claim": "ENRE-PHYS-03-p0029-x006"
+    },
+    {
+      "claim": "C000650",
+      "concept": "G000739",
+      "source_claim": "ENRE-PHYS-03-p0039-x017"
+    },
+    {
+      "claim": "C000651",
+      "concept": "G000801",
+      "source_claim": "ENRE-PHYS-03-p0043-x003"
+    },
+    {
+      "claim": "C000652",
+      "concept": "G000745",
+      "source_claim": "ENRE-PHYS-03-p0044-x001"
+    },
+    {
+      "claim": "C000653",
+      "concept": "G000755",
+      "source_claim": "ENRE-PHYS-03-p0045-x001"
+    },
+    {
+      "claim": "C000654",
+      "concept": "G000755",
+      "source_claim": "ENRE-PHYS-03-p0045-x004"
+    },
+    {
+      "claim": "C000655",
+      "concept": "G000735",
+      "source_claim": "ENRE-PHYS-03-p0046-x005"
+    },
+    {
+      "claim": "C000656",
+      "concept": "G000758",
+      "source_claim": "ENRE-PHYS-03-p0048-x003"
+    },
+    {
+      "claim": "C000657",
+      "concept": "G000428",
+      "source_claim": "ENRE-PHYS-03-p0054-x009"
+    },
+    {
+      "claim": "C000658",
+      "concept": "G000445",
+      "source_claim": "ENRE-PHYS-03-p0054-x010"
+    },
+    {
+      "claim": "C000659",
+      "concept": "G000398",
+      "source_claim": "ENRE-PHYS-03-p0055-x004"
+    },
+    {
+      "claim": "C000660",
+      "concept": "G000574",
+      "source_claim": "ENRE-PHYS-03-p0056-x008"
+    },
+    {
+      "claim": "C000661",
+      "concept": "G000354",
+      "source_claim": "ENRE-PHYS-03-p0061-x011"
+    },
+    {
+      "claim": "C000662",
+      "concept": "G000602",
+      "source_claim": "ENRE-PHYS-03-p0064-x001"
+    },
+    {
+      "claim": "C000663",
+      "concept": "G000602",
+      "source_claim": "ENRE-PHYS-03-p0064-x002"
+    },
+    {
+      "claim": "C000664",
+      "concept": "G000602",
+      "source_claim": "ENRE-PHYS-03-p0064-x003"
+    },
+    {
+      "claim": "C000665",
+      "concept": "G000602",
+      "source_claim": "ENRE-PHYS-03-p0064-x004"
+    },
+    {
+      "claim": "C000666",
+      "concept": "G000602",
+      "source_claim": "ENRE-PHYS-03-p0064-x005"
+    },
+    {
+      "claim": "C000667",
+      "concept": "G000537",
+      "source_claim": "ENRE-PHYS-03-p0065-x001"
+    },
+    {
+      "claim": "C000668",
+      "concept": "G000790",
+      "source_claim": "ENRE-PHYS-03-p0068-x001"
+    },
+    {
+      "claim": "C000669",
+      "concept": "G000533",
+      "source_claim": "ENRE-PHYS-03-p0075-x001"
+    },
+    {
+      "claim": "C000670",
+      "concept": "G000533",
+      "source_claim": "ENRE-PHYS-03-p0075-x002"
+    },
+    {
+      "claim": "C000671",
+      "concept": "G000352",
+      "source_claim": "ENRE-PHYS-03-p0079-x007"
+    },
+    {
+      "claim": "C000672",
+      "concept": "G000317",
+      "source_claim": "ENRE-PHYS-03-p0082-x005"
+    },
+    {
+      "claim": "C000673",
+      "concept": "G000312",
+      "source_claim": "ENRE-PHYS-03-p0092-x004"
+    },
+    {
+      "claim": "C000674",
+      "concept": "G000327",
+      "source_claim": "ENRE-PHYS-03-p0092-x009"
+    },
+    {
+      "claim": "C000675",
+      "concept": "G000454",
+      "source_claim": "ENRE-PHYS-03-p0095-x001"
+    },
+    {
+      "claim": "C000676",
+      "concept": "G000586",
+      "source_claim": "ENRE-PHYS-03-p0098-x001"
+    },
+    {
+      "claim": "C000677",
+      "concept": "G000770",
+      "source_claim": "ENRE-PHYS-03-p0103-x001"
+    },
+    {
+      "claim": "C000678",
+      "concept": "G000324",
+      "source_claim": "ENRE-PHYS-03-p0106-x010"
+    },
+    {
+      "claim": "C000679",
+      "concept": "G000324",
+      "source_claim": "ENRE-PHYS-03-p0108-x002"
+    },
+    {
+      "claim": "C000680",
+      "concept": "G000332",
+      "source_claim": "ENRE-PHYS-03-p0108-x007"
+    },
+    {
+      "claim": "C000681",
+      "concept": "G000508",
+      "source_claim": "ENRE-TECH-01-p0013-x010"
+    },
+    {
+      "claim": "C000682",
+      "concept": "G000055",
+      "source_claim": "ENRE-TECH-01-p0020-x003"
+    },
+    {
+      "claim": "C000683",
+      "concept": "G000055",
+      "source_claim": "ENRE-TECH-01-p0020-x009"
+    },
+    {
+      "claim": "C000684",
+      "concept": "G000508",
+      "source_claim": "ENRE-TECH-01-p0021-x002"
+    },
+    {
+      "claim": "C000685",
+      "concept": "G000548",
+      "source_claim": "ENRE-TECH-01-p0024-x007"
+    },
+    {
+      "claim": "C000686",
+      "concept": "G000540",
+      "source_claim": "ENRE-TECH-01-p0028-x002"
+    },
+    {
+      "claim": "C000687",
+      "concept": "G000489",
+      "source_claim": "ENRE-TECH-01-p0030-x004"
+    },
+    {
+      "claim": "C000688",
+      "concept": "G000489",
+      "source_claim": "ENRE-TECH-01-p0030-x009"
+    },
+    {
+      "claim": "C000689",
+      "concept": "G000489",
+      "source_claim": "ENRE-TECH-01-p0032-x001"
+    },
+    {
+      "claim": "C000690",
+      "concept": "G000489",
+      "source_claim": "ENRE-TECH-01-p0032-x002"
+    },
+    {
+      "claim": "C000691",
+      "concept": "G000506",
+      "source_claim": "ENRE-TECH-01-p0040-x004"
+    },
+    {
+      "claim": "C000692",
+      "concept": "G000722",
+      "source_claim": "ENRE-TECH-01-p0062-x002"
+    },
+    {
+      "claim": "C000693",
+      "concept": "G000421",
+      "source_claim": "ENRE-TECH-01-p0064-x001"
+    },
+    {
+      "claim": "C000694",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x001"
+    },
+    {
+      "claim": "C000695",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x002"
+    },
+    {
+      "claim": "C000696",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x004"
+    },
+    {
+      "claim": "C000697",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x005"
+    },
+    {
+      "claim": "C000698",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x006"
+    },
+    {
+      "claim": "C000699",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x008"
+    },
+    {
+      "claim": "C000700",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x009"
+    },
+    {
+      "claim": "C000701",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0068-x010"
+    },
+    {
+      "claim": "C000702",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0072-x001"
+    },
+    {
+      "claim": "C000703",
+      "concept": "G000798",
+      "source_claim": "ENRE-TECH-01-p0072-x002"
+    },
+    {
+      "claim": "C000704",
+      "concept": "G000672",
+      "source_claim": "ENRE-TECH-01-p0082-x001"
+    },
+    {
+      "claim": "C000705",
+      "concept": "G000672",
+      "source_claim": "ENRE-TECH-01-p0082-x002"
+    },
+    {
+      "claim": "C000706",
+      "concept": "G000672",
+      "source_claim": "ENRE-TECH-01-p0082-x003"
+    },
+    {
+      "claim": "C000707",
+      "concept": "G000057",
+      "source_claim": "ENRE-TECH-01-p0083-x010"
+    },
+    {
+      "claim": "C000708",
+      "concept": "G000699",
+      "source_claim": "ENRE-TECH-01-p0086-x001"
+    },
+    {
+      "claim": "C000709",
+      "concept": "G000451",
+      "source_claim": "ENRE-TECH-01-p0086-x003"
+    },
+    {
+      "claim": "C000710",
+      "concept": "G000702",
+      "source_claim": "ENRE-TECH-01-p0090-x004"
+    },
+    {
+      "claim": "C000711",
+      "concept": "G000535",
+      "source_claim": "ENRE-TECH-01-p0099-x005"
+    },
+    {
+      "claim": "C000712",
+      "concept": "G000708",
+      "source_claim": "ENRE-TECH-01-p0102-x004"
+    },
+    {
+      "claim": "C000713",
+      "concept": "G000342",
+      "source_claim": "ENRE-TECH-02-p0001-x003"
+    },
+    {
+      "claim": "C000714",
+      "concept": "G000340",
+      "source_claim": "ENRE-TECH-02-p0003-x002"
+    },
+    {
+      "claim": "C000715",
+      "concept": "G000505",
+      "source_claim": "ENRE-TECH-02-p0008-x006"
+    },
+    {
+      "claim": "C000716",
+      "concept": "G000332",
+      "source_claim": "ENRE-TECH-02-p0009-x001"
+    },
+    {
+      "claim": "C000717",
+      "concept": "G000733",
+      "source_claim": "ENRE-TECH-02-p0009-x004"
+    },
+    {
+      "claim": "C000718",
+      "concept": "G000704",
+      "source_claim": "ENRE-TECH-02-p0017-x002"
+    },
+    {
+      "claim": "C000719",
+      "concept": "G000341",
+      "source_claim": "ENRE-TECH-02-p0020-x009"
+    },
+    {
+      "claim": "C000720",
+      "concept": "G000374",
+      "source_claim": "ENRE-TECH-02-p0021-x011"
+    },
+    {
+      "claim": "C000721",
+      "concept": "G000371",
+      "source_claim": "ENRE-TECH-02-p0022-x002"
+    },
+    {
+      "claim": "C000722",
+      "concept": "G000441",
+      "source_claim": "ENRE-TECH-02-p0022-x006"
+    },
+    {
+      "claim": "C000723",
+      "concept": "G000446",
+      "source_claim": "ENRE-TECH-02-p0022-x008"
+    },
+    {
+      "claim": "C000724",
+      "concept": "G000705",
+      "source_claim": "ENRE-TECH-02-p0023-x002"
+    },
+    {
+      "claim": "C000725",
+      "concept": "G000477",
+      "source_claim": "ENRE-TECH-02-p0027-x001"
+    }
+  ],
+  "held_concepts": {
+    "TGP-05ebf7dca1": {
+      "result": "reject",
+      "reason": "A product label (energy-saving label No. 5) in a figure, not a geographic concept; the record stays a source record."
+    },
+    "TGP-0d86c93231": {
+      "result": "fold",
+      "reason": "Covered by Water pollution, whose textbook definition names pollutants; the figure caption defines nothing."
+    },
+    "TGP-182e724063": {
+      "result": "reject",
+      "reason": "\"External factors of tourism growth\" is not the textbook's grouping (it lists socioeconomic and cultural factors) nor an established concept; no supportable name."
+    },
+    "TGP-1a290a112e": {
+      "result": "hold",
+      "reason": "No passage found that names the soil texture triangle; the figure caption names particle-size proportions and its OCR differs from the scan."
+    },
+    "TGP-215381d826": {
+      "result": "reject",
+      "reason": "Demand for metal minerals is a statistic shown in a chart, not a concept."
+    },
+    "TGP-504b1c7184": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"กลุ่มประเทศพัฒนามาก...กลุ่มพัฒนาน้อย\"; quote omits \"ประเทศ\" in the second group)"
+    },
+    "TGP-57f3710c66": {
+      "result": "hold",
+      "reason": "Metal recycling is covered by Core Recyclable resource (G000556); the record is a two-word fragment."
+    },
+    "TGP-59d47dc43b": {
+      "result": "hold",
+      "check": "science",
+      "reason": "A headland is formed by differential erosion of resistant rock, with wave refraction concentrating energy on it. Calling it a result of refraction garbles the cause."
+    },
+    "TGP-6ff9df4c39": {
+      "result": "hold",
+      "check": "place",
+      "reason": "Natural gas is a fossil fuel resource, and the nonrenewable resource ancestor makes sense, but type \"material\" and the statement are weak. \"Used up\" is overgeneralised."
+    },
+    "TGP-80caa3b63f": {
+      "result": "hold",
+      "reason": "The textbook defines language families by structural similarity (grammar, tones), which conflicts with the genealogical definition (descent from a common ancestor); a reference definition could not be fetched in this run."
+    },
+    "TGP-820e9306b8": {
+      "result": "hold",
+      "check": "science",
+      "reason": "A wave-cut terrace is an erosional platform formed by wave cutting. The statement describes an uplifted flat of unconsolidated sediment, which is wrong."
+    },
+    "TGP-8e8a5b756d": {
+      "result": "hold",
+      "check": "scope",
+      "reason": "The statement is a one-off IKONOS example, not the concept itself. It does not define spatial resolution."
+    },
+    "TGP-a0a7aeb986": {
+      "result": "hold",
+      "reason": "No defining passage found for forest resources; the records are a map caption and a loss statistic."
+    },
+    "TGP-a2a3f7ee66": {
+      "result": "hold",
+      "reason": "Only a dated (2002) map caption of emission regions; no defining passage, and the OCR is truncated."
+    },
+    "TGP-a480481da4": {
+      "result": "hold",
+      "reason": "No passage found that names age structure; the record is an elderly health survey."
+    },
+    "TGP-ba3c034561": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Printed \"หิมะภาค\" not \"ทิมะภาค\"; also \"สภาวะ\" ok)"
+    },
+    "TGP-bde0e3b5f6": {
+      "result": "hold",
+      "reason": "No passage found that classifies water pollution sources (point and non-point); the textbook only says sources vary."
+    },
+    "TGP-caca34eb66": {
+      "result": "hold",
+      "check": "type",
+      "reason": "\"Crop pests and diseases\" is a pair of concepts, not a single phenomenon; the statement is a loose one-off detail."
+    },
+    "TGP-e6a17088ab": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Text says \"ป่าสนเขตหนาวนี้\" and omits nothing else; quote has \"ป่าสนเขตนี้หนาวนี้\"; \"largest in world\" present)"
+    }
+  },
+  "held_evidence": {
+    "ENRE-HUM-01-p0011-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support no (Passage is a contents list; it does not state change includes innovation and diffusion)",
+      "target": "G000040"
+    },
+    "ENRE-HUM-01-p0061-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Passage names Complete Aged Society but 20% not stated in the quote)",
+      "target": "G000793"
+    },
+    "ENRE-HUM-01-p0061-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Label only; the 20% definition comes from the chart, not this quote)",
+      "target": "G000793"
+    },
+    "ENRE-HUM-01-p0061-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Label shown over 28% in chart; the quote itself has no figure)",
+      "target": "G000793"
+    },
+    "ENRE-HUM-01-p0081-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote adds \"Bahá's\" and merges the notes; footnote wording differs from print)",
+      "target": "G000040"
+    },
+    "ENRE-HUM-01-p0081-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Religion adherents chart is not evidence about Cultural geography broadly; it is a specific religion-statistics figure.",
+      "target": "G000040"
+    },
+    "ENRE-HUM-01-p0088-x012": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Torii as Shinto symbol is a specific religion figure, not about Cultural geography generally.",
+      "target": "G000040"
+    },
+    "ENRE-HUM-02-p0015-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption says religion map and Paris mosque; \"distribution\" is interpretive)",
+      "target": "G000539"
+    },
+    "ENRE-HUM-02-p0037-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Intro supports the branch of human geography; spatial patterns are mentioned beyond the quote)",
+      "target": "G000041"
+    },
+    "ENRE-HUM-02-p0038-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Rubber planting factors are a specific crop; not about Agricultural geography generally.",
+      "target": "G000045"
+    },
+    "ENRE-HUM-02-p0038-x005": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Rubber plantation map in Thailand is a specific crop figure, not general Agricultural geography.",
+      "target": "G000045"
+    },
+    "ENRE-HUM-02-p0069-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Figure labels give 1995 and 2015 stocks for ASEAN; passage also gives 2015 value.)",
+      "target": "G000047"
+    },
+    "ENRE-HUM-02-p0072-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support no (Caption mentions child labor from globalization; no multinational shifting production to low-cost areas stated in caption.)",
+      "target": "G000513"
+    },
+    "ENRE-HUM-02-p0100-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Dash/hyphen differences and line breaks only.)",
+      "target": "G000760"
+    },
+    "ENRE-HUM-02-p0102-x007": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Caption calls them Millennium goals, but the 17 SDGs are not Millennium Development Goals; garbled.",
+      "target": "G000352"
+    },
+    "ENRE-HUM-02-p0105-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote shows title only; map exists but \"older than 14 years\" is in subtitle not quoted.)",
+      "target": "G000357"
+    },
+    "ENRE-HUM-03-p0003-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support partly (Text says two approaches; land use patterns not stated in quote; quote omits line breaks.)",
+      "target": "G000042"
+    },
+    "ENRE-HUM-03-p0029-x001": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Caption says North America region models; the Burgess, Hoyt and Harris-Ullman models are general; \"Ulman\" garbled.",
+      "target": "G000769"
+    },
+    "ENRE-HUM-03-p0030-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed names/numbers differ: Ciutat Vella, Horta Guinardó, Sarrià; quote has spellings and Sant Martí altered.)",
+      "target": "G000042"
+    },
+    "ENRE-HUM-03-p0044-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption only says urban sprawl in LEDC and MEDC; photo details are in page text.)",
+      "target": "G000733"
+    },
+    "ENRE-HUM-04-p0020-x001": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Chapter title page, no content about Agricultural geography.",
+      "target": "G000045"
+    },
+    "ENRE-HUM-04-p0029-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Printed \"รูฟีจี\" (Rufiji), quote has \"รูปจี\"; the Tanzania caption is otherwise as printed.)",
+      "target": "G000582"
+    },
+    "ENRE-HUM-04-p0031-x009": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Central Thailand rice cultivation is largely commercial, not intensive subsistence; overgeneralised.",
+      "target": "G000368"
+    },
+    "ENRE-HUM-04-p0034-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Quote has stray spaces after \"ซีก\" and \"ทาง\"; otherwise matches.)",
+      "target": "G000375"
+    },
+    "ENRE-HUM-04-p0036-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Table matches, but the statement's crop list lacks soybean order and mismatches rice, corn and wheat labels.)",
+      "target": "G000372"
+    },
+    "ENRE-HUM-04-p0037-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption lists crops; statement says map of production areas, \"corn\" vs ข้าวโพด, fine but broad)",
+      "target": "G000372"
+    },
+    "ENRE-HUM-04-p0043-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Heading only; the efficiency claim is in the following paragraph, not the quoted text)",
+      "target": "G000509"
+    },
+    "ENRE-HUM-04-p0045-x012": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Map legend only; no concept content about climate change.",
+      "target": "G000052"
+    },
+    "ENRE-HUM-04-p0047-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote omits \"ภาพที่ 7.31\", \"มากกว่า\" spacing and \"ประเทศพัฒนาน้อยกว่า\" wording; text omits \"ประเทศ\", \"สำหรับประชาชน\" and \"ทว่า\" lines)",
+      "target": "G000346"
+    },
+    "ENRE-HUM-04-p0054-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Center pivot irrigation figure is specific, not about Agricultural geography broadly.",
+      "target": "G000045"
+    },
+    "ENRE-HUM-04-p0054-x004": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Center pivot irrigation figure is specific, not about Agricultural geography broadly.",
+      "target": "G000045"
+    },
+    "ENRE-HUM-04-p0058-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Axis tick labels only; no evidence about malnutrition.",
+      "target": "G000495"
+    },
+    "ENRE-HUM-04-p0058-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Chart year axis labels only; no evidence about malnutrition.",
+      "target": "G000495"
+    },
+    "ENRE-HUM-04-p0058-x004": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Chart region legend labels only; no evidence about malnutrition.",
+      "target": "G000495"
+    },
+    "ENRE-HUM-04-p0058-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Caption says \"ภาวะโภชนาการต่ำ\"; printed is \"ภาวะโภชนาการต่ำของ\"; also caption has no line-chart or years)",
+      "target": "G000495"
+    },
+    "ENRE-HUM-04-p0062-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (OCR text garbled/reordered; yeast, wheat details present but quote not exact; \"Examples include\" fine)",
+      "target": "G000502"
+    },
+    "ENRE-HUM-04-p0063-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption only; map content and 2013 shown in figure, not caption text)",
+      "target": "G000502"
+    },
+    "ENRE-HUM-04-p0064-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Caption printed is \"การกระจายของพืชที่มีการดัดแปลงทางพันธุกรรม ค.ศ. 2010\")",
+      "target": "G000502"
+    },
+    "ENRE-PHYS-01-p0019-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Heading is \"(Layering by Physical Properties)\" and page header order differs; quote truncated)",
+      "target": "G000491"
+    },
+    "ENRE-PHYS-01-p0020-x005": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Oxygen did not originate 2,500 Ma with lower plants and animals; animals appeared much later.",
+      "target": "G000034"
+    },
+    "ENRE-PHYS-01-p0022-x007": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Moho depth is deepest under Tibet and the Andes, but \"South America\" overgeneralises; also deep Moho is continental.",
+      "target": "G000364"
+    },
+    "ENRE-PHYS-01-p0025-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption only says map of plates; ridge/Iceland labels are key, not about lithospheric plate itself.)",
+      "target": "G000555"
+    },
+    "ENRE-PHYS-01-p0026-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Text 'ร่องสมุทร (rift)' is actually 'ร่องสมุทร'; plate label differs; no magma upwelling stated.)",
+      "target": "G000796"
+    },
+    "ENRE-PHYS-01-p0026-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Panel (c) has no such numbers; 100, 35, 0 depth labels are in panel (b).)",
+      "target": "G000647"
+    },
+    "ENRE-PHYS-01-p0026-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly ('อเมริกา' appears abbreviated in the figure; ridge labels present but sea-floor spreading not stated.)",
+      "target": "G000647"
+    },
+    "ENRE-PHYS-01-p0026-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Labels are different: 'ฝ่ายอเมริกา/อัฟริกา' not clearly shown; 'ดินหนืดดันตัวออกมา' text omitted.)",
+      "target": "G000647"
+    },
+    "ENRE-PHYS-01-p0027-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote omits/alters labels; 'ทวีป' diagram labels only partly match; no sediment or rift valleys text.)",
+      "target": "G000560"
+    },
+    "ENRE-PHYS-01-p0028-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support partly (Caption is cut off; shows Pangaea only, not Gondwana, Laurasia and Tethys in this quote.)",
+      "target": "G000480"
+    },
+    "ENRE-PHYS-01-p0031-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Says three types, but six rocks are listed; classification by texture is stated.)",
+      "target": "G000681"
+    },
+    "ENRE-PHYS-01-p0037-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote ends before the 2.4 m eastward shift; Sendai flooding stated.)",
+      "target": "G000324"
+    },
+    "ENRE-PHYS-01-p0039-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Title says 'มาตริกเตอร์' where the page reads 'มาตราริกเตอร์'; otherwise matches.)",
+      "target": "G000768"
+    },
+    "ENRE-PHYS-01-p0040-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Quote ends with \"ดังภาพที่ 1.20\"; the figure is not about Mt. Fuji or Krakatoa as 1.19.)",
+      "target": "G000725"
+    },
+    "ENRE-PHYS-01-p0040-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Caption says \"นักท่องเที่ยวและชาวประมงหวาดกลัว\"; the printed text says \"นักท่องเที่ยวและชาวประมงหวาดกลัว\"? Actually printed \"ชาวประมง\" is wrong: scan reads \"ชาว)",
+      "target": "G000725"
+    },
+    "ENRE-PHYS-01-p0044-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote splices caption fragments; \"พัดกราด\" is an OCR slip for \"พัดกราด\" differing from print, and the caption omits the desert pavement part.)",
+      "target": "G000010"
+    },
+    "ENRE-PHYS-01-p0052-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"ดินระแหง\", quote has \"ดินระเหง\".)",
+      "target": "G000674"
+    },
+    "ENRE-PHYS-02-p0001-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Source printed as \"Strekeisen\", quote has \"Streikeisen\".)",
+      "target": "G000004"
+    },
+    "ENRE-PHYS-02-p0002-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"กุมภลักษณ์\", quote has \"ภูมิลักษณ์\" instead.)",
+      "target": "G000476"
+    },
+    "ENRE-PHYS-02-p0002-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Statement adds that the Altamaha headwaters were captured; the quote is cut off before that.)",
+      "target": "G000653"
+    },
+    "ENRE-PHYS-02-p0002-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Printed new stream is \"ออกมุลจี\", not Ocmulgee; quote ends before the name.)",
+      "target": "G000653"
+    },
+    "ENRE-PHYS-02-p0004-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Printed \"เนินทราย\" and \"สันดอน\"; statement calls them \"barrier bars\" and \"fan-shaped\", which the caption only partly supports.)",
+      "target": "G000626"
+    },
+    "ENRE-PHYS-02-p0005-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote cuts off before the Bahamas and karst text; the statement goes beyond it.)",
+      "target": "G000682"
+    },
+    "ENRE-PHYS-02-p0007-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (quote is only the start of the caption; the diagram itself is not described)",
+      "target": "G000598"
+    },
+    "ENRE-PHYS-02-p0007-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (quote only gives the labels; \"in diagrams\" and the filing concept are not stated)",
+      "target": "G000605"
+    },
+    "ENRE-PHYS-02-p0008-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (quote is only the figure number; no description of wave paths bending)",
+      "target": "G000800"
+    },
+    "ENRE-PHYS-02-p0009-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (ตึกลับ read for ตีกลับ; \"riptide\" not named in the caption, which says seaward current)",
+      "target": "G000605"
+    },
+    "ENRE-PHYS-02-p0012-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly ((ก) is glacial valleys; Georges River label differs; Norway printed as Norwegia)",
+      "target": "G000619"
+    },
+    "ENRE-PHYS-02-p0014-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (caption shows desert pavement and saltation; the sources are in the caption)",
+      "target": "G000008"
+    },
+    "ENRE-PHYS-02-p0016-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Only a photo source credit for the dune image; no content about dunes themselves.",
+      "target": "G000015"
+    },
+    "ENRE-PHYS-02-p0016-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Only a photo source credit for the bajada image; no content about bajadas themselves.",
+      "target": "G000017"
+    },
+    "ENRE-PHYS-02-p0016-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Mississippi given as Widesburg; scan reads Vicksburg-like name, wrong in quote)",
+      "target": "G000016"
+    },
+    "ENRE-PHYS-02-p0016-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (quote omits the line break and is missing the country line)",
+      "target": "G000016"
+    },
+    "ENRE-PHYS-02-p0018-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (caption does not say \"illustration\" but it fits)",
+      "target": "G000675"
+    },
+    "ENRE-PHYS-02-p0020-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (caption says till accumulates in glacial landform; the glacial drift filing is not stated)",
+      "target": "G000459"
+    },
+    "ENRE-PHYS-02-p0034-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Source reads \"Pregun Csaba\", not \"Prejun Csaba\"; caption fine otherwise)",
+      "target": "G000329"
+    },
+    "ENRE-PHYS-02-p0034-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Table shows total, no atmosphere label; \"ชั้นบรรยากาศ\" present; statement's cubic km fine)",
+      "target": "G000329"
+    },
+    "ENRE-PHYS-02-p0049-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support no (Option ค is building a weir; pond for fish is option ข)",
+      "target": "G000045"
+    },
+    "ENRE-PHYS-02-p0052-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Table order/headers rearranged; \"แร่อโลหะ\" vs printed \"แร่อโลหะ\" ok, but layout scrambled and \"borax\" merged)",
+      "target": "G000481"
+    },
+    "ENRE-PHYS-02-p0053-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Quote's figures and items are garbled and do not match the printed totals)",
+      "target": "G000690"
+    },
+    "ENRE-PHYS-02-p0053-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Mineral reserves distribution is a broad resources figure, not specific; the statement is also vague.",
+      "target": "G000050"
+    },
+    "ENRE-PHYS-02-p0055-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Page says OECD ranking figure 2.16; Germany detail present, \"burned\" is disposal by incineration)",
+      "target": "G000600"
+    },
+    "ENRE-PHYS-02-p0056-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (\"Luxembourgourg\" misspelled and an added \"ประเทศ %\" header)",
+      "target": "G000600"
+    },
+    "ENRE-PHYS-02-p0056-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Caption has \"วัสดุกลับ\" ; printed \"วัสดุกลับ\" ok but \"นำวัสดุ\" vs \"การนำวัสดุกลับ\" missing การ)",
+      "target": "G000600"
+    },
+    "ENRE-PHYS-02-p0060-x001": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Peat's carbon content is given as 60 and volatile matter as over 53, inconsistent with the lignite ranges; the values are garbled.",
+      "target": "G000597"
+    },
+    "ENRE-PHYS-02-p0061-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Quote has errors (Iran, Venezuela rows); the statement names no concept; \"Nigeria\" row is spliced.)",
+      "target": "G000501"
+    },
+    "ENRE-PHYS-02-p0062-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support partly (Quote omits words between lines; chart shown, but \"by resource type\" is correct; concept unnamed.)",
+      "target": "G000050"
+    },
+    "ENRE-PHYS-02-p0063-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (\"AFRCA\" typo in quote; printed is AFRICA; also quote lacks L. AMERICA barrel figures.)",
+      "target": "G000730"
+    },
+    "ENRE-PHYS-02-p0063-x002": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Percentages are shares of something unstated and omit major producers; the listed values are ambiguous, undated and unreliable, and the table is not specifically about crude oil.",
+      "target": "G000730"
+    },
+    "ENRE-PHYS-02-p0063-x007": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Combined oil, coal and gas reserves figure is a broad resources figure, not specific to this concept.",
+      "target": "G000050"
+    },
+    "ENRE-PHYS-02-p0066-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote truncated; statement says wind most, solar and geothermal close; countries beyond quote.)",
+      "target": "G000497"
+    },
+    "ENRE-PHYS-02-p0067-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote's rank table is garbled with wrong numbering and order.)",
+      "target": "G000497"
+    },
+    "ENRE-PHYS-02-p0067-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote says biomassmagazine.com source \"National Renewable Energy Laboratory, http://biomassmagazine.com\"; printed has \"K. Fletcher, National Renewable Energy La)",
+      "target": "G000497"
+    },
+    "ENRE-PHYS-02-p0069-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (\"Infomation\" printed in source; quote says Information.)",
+      "target": "G000050"
+    },
+    "ENRE-PHYS-02-p0069-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Heading \"ทรัพยากรทดแทน ไม่ได้\" spacing only.)",
+      "target": "G000499"
+    },
+    "ENRE-PHYS-02-p0079-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Page lists elements, but only section 2.1 solar radiation; list is not on this heading.)",
+      "target": "G000322"
+    },
+    "ENRE-PHYS-02-p0081-x009": {
+      "result": "hold",
+      "check": "about",
+      "reason": "A fragment about the southern hemisphere's opposite seasons, with no context or evidence specific to axial tilt.",
+      "target": "G000407"
+    },
+    "ENRE-PHYS-02-p0085-x011": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Printed \"McKninght\" (typo) vs quote \"Mcknight\")",
+      "target": "G000334"
+    },
+    "ENRE-PHYS-02-p0090-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Passage is only an exercise answer list; no definition of ground fog given)",
+      "target": "G000386"
+    },
+    "ENRE-PHYS-02-p0090-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Only a list item in exercise; formation mechanism not stated here)",
+      "target": "G000606"
+    },
+    "ENRE-PHYS-02-p0093-x001": {
+      "result": "hold",
+      "check": "about",
+      "reason": "An exam question about identifying a cloud in a figure; it is not evidence about clouds.",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-02-p0093-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "A multiple-choice question; it is not evidence about clouds.",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-02-p0093-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Quiz question about climate type of an unseen cloud from another question; not evidence about clouds themselves.",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-02-p0093-x004": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Exercise asking to name a cloud in an unseen figure; no cloud content provided.",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-02-p0093-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed: อาจเกิดร่วมกับ; quote says ปรากฏการณ์ใดอาจเกิดร่วม... close; also \"ข้อ 15.\" fine)",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-02-p0093-x006": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Exercise asking to name a cloud in an unseen figure; no cloud content provided.",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-02-p0093-x007": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Exercise asking to name a cloud in an unseen figure; no cloud content provided.",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-02-p0097-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"แอลาแบมา\"/ \"รัฐแอละแบมา\" vs quote \"แอลแบมา\"; spelling differs slightly)",
+      "target": "G000454"
+    },
+    "ENRE-PHYS-02-p0097-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Quote cut off mid-word \"นาค\"; text continues \"เล่นน้ำ\")",
+      "target": "G000744"
+    },
+    "ENRE-PHYS-02-p0098-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Symbol glyphs for TS/TY read as 9; otherwise matches)",
+      "target": "G000454"
+    },
+    "ENRE-PHYS-02-p0098-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Symbol glyph read as 9)",
+      "target": "G000454"
+    },
+    "ENRE-PHYS-02-p0098-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Symbol glyph read as 9)",
+      "target": "G000454"
+    },
+    "ENRE-PHYS-02-p0098-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support partly (Passage only says named cyclone; no locations Samoa, Fiji, Australia in quoted text)",
+      "target": "G000454"
+    },
+    "ENRE-PHYS-03-p0001-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Heading is only on page; no statement about temperature and precipitation categorizing)",
+      "target": "G000668"
+    },
+    "ENRE-PHYS-03-p0004-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Quote truncated; Cristobal values not fully shown)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0004-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Quote truncated; Tehran not included)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0004-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote begins with practice-table text; Yakutsk -49 cut off; coordinates partial)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0004-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Cochin coordinates not in quote; Monterey follows in other quote)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0004-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Ibadan and Santiago coordinates present; table values split across lines)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0004-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Barrow Point row mixed with Santiago; values interleaved)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0004-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote reads \"Bushireh\"; printed \"Bushire\"; Nemuro values attached to Bushire)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0004-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Yuma row truncated; Nemuro and Yuma values mixed)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0007-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Quote omits 17 ft text; statement about up to 17 ft is in caption)",
+      "target": "G000762"
+    },
+    "ENRE-PHYS-03-p0013-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"เกรตเพลนส์\", quote has \"เกรดเพลนส์\")",
+      "target": "G000016"
+    },
+    "ENRE-PHYS-03-p0013-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption text cut before agricultural/air effects; dust-mixing-in-precipitation not in quoted part)",
+      "target": "G000009"
+    },
+    "ENRE-PHYS-03-p0014-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote cut off; fish deaths, stranded ships not included; says drought worst in decade)",
+      "target": "G000326"
+    },
+    "ENRE-PHYS-03-p0015-x004": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Winter storm snow traffic jams are not about adverse weather in a specific enough way? Actually generic; but fits winter storm impacts.",
+      "target": "G000661"
+    },
+    "ENRE-PHYS-03-p0020-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption says sulphur dioxide survey; \"1991\" June approximate; 14 May–June)",
+      "target": "G000692"
+    },
+    "ENRE-PHYS-03-p0020-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption lacks the 11-year variation detail in quoted text)",
+      "target": "G000052"
+    },
+    "ENRE-PHYS-03-p0022-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"หิมะและน้ำแข็ง\", quote has \"ทีมะ\")",
+      "target": "G000052"
+    },
+    "ENRE-PHYS-03-p0024-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Dates and \"2050: Sea level rise\" text not as printed; quote doesn't support statement)",
+      "target": "G000052"
+    },
+    "ENRE-PHYS-03-p0025-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption mentions fires and drought; statement adds urban heat dome detail loosely)",
+      "target": "G000552"
+    },
+    "ENRE-PHYS-03-p0026-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote covers SE Asia and India; statement matches, but quote truncated at item 4)",
+      "target": "G000052"
+    },
+    "ENRE-PHYS-03-p0026-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Brazil dengue/respiratory not stated; Brazil has dengue fever per item 4 only)",
+      "target": "G000052"
+    },
+    "ENRE-PHYS-03-p0026-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote cut off before 50-year flooding claim; \"สูงจากระดับทะเล\" fine, statement beyond quote)",
+      "target": "G000052"
+    },
+    "ENRE-PHYS-03-p0027-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption doesn't mention low fish stocks specifically beyond reduced aquatic animals; mostly supported)",
+      "target": "G000326"
+    },
+    "ENRE-PHYS-03-p0027-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption says oxygen reduced by chemical change; \"fish extinction\" ok; fresh water supported)",
+      "target": "G000052"
+    },
+    "ENRE-PHYS-03-p0031-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Exercise label only; no example data shown in text)",
+      "target": "G000752"
+    },
+    "ENRE-PHYS-03-p0031-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Exercise label only; matching not given in text)",
+      "target": "G000057"
+    },
+    "ENRE-PHYS-03-p0031-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Exercise label only)",
+      "target": "G000057"
+    },
+    "ENRE-PHYS-03-p0031-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Exercise label only)",
+      "target": "G000057"
+    },
+    "ENRE-PHYS-03-p0032-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Term appears in exercise; concept solar radiation not stated)",
+      "target": "G000772"
+    },
+    "ENRE-PHYS-03-p0032-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Term appears in exercise only)",
+      "target": "G000308"
+    },
+    "ENRE-PHYS-03-p0032-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Term only in exercise; air impurity not stated)",
+      "target": "G000354"
+    },
+    "ENRE-PHYS-03-p0032-x005": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Merely a term in a matching exercise; no information about carbon monoxide.",
+      "target": "G000713"
+    },
+    "ENRE-PHYS-03-p0039-x015": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote only covers Yakutsk, not Monterrey)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0039-x016": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote only covers Santiago, not Bushire)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0046-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Passage calls it a warm temperate zone (เขตอบอุ่น); statement matches text as printed.)",
+      "target": "G000735"
+    },
+    "ENRE-PHYS-03-p0046-x004": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Kangaroo paw is Australian; elephant grass and river bushwillow fit savanna, but kangaroo paw is not typical savanna example; list is unsupported.",
+      "target": "G000735"
+    },
+    "ENRE-PHYS-03-p0050-x001": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Quiz question with unlabeled images; no content evidence about terrestrial biomes themselves.",
+      "target": "G000755"
+    },
+    "ENRE-PHYS-03-p0052-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Passage says nutrient cycling roles are divided into three groups; the statement's wording on organisms is looser.)",
+      "target": "G000673"
+    },
+    "ENRE-PHYS-03-p0052-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption and reference only; the passage does not describe the steps in the statement.)",
+      "target": "G000032"
+    },
+    "ENRE-PHYS-03-p0052-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Two separate text fragments merged.)",
+      "target": "G000765"
+    },
+    "ENRE-PHYS-03-p0054-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Merely a reference to Figure 4.17; no substantive content about food webs.",
+      "target": "G000445"
+    },
+    "ENRE-PHYS-03-p0055-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption confirms carbon storage amount; the map classification appears only in the legend.)",
+      "target": "G000398"
+    },
+    "ENRE-PHYS-03-p0056-x015": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Passage concerns marine organisms transferring phosphorus along the food chain, with a pointer to a figure; statement describes nitrogen diagram instead.",
+      "target": "G000564"
+    },
+    "ENRE-PHYS-03-p0057-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Source printed as Wikimedia, not Wikipedia.)",
+      "target": "G000564"
+    },
+    "ENRE-PHYS-03-p0063-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Subscript 2.5 formatting; scale labels 1, 10, 100 present)",
+      "target": "G000602"
+    },
+    "ENRE-PHYS-03-p0069-x012": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Concept filed as Hydrology; passage is about turbidity units)",
+      "target": "G000030"
+    },
+    "ENRE-PHYS-03-p0069-x013": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Concept filed as Hydrology; passage is about turbidity units)",
+      "target": "G000030"
+    },
+    "ENRE-PHYS-03-p0069-x014": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Concept filed as Hydrology; passage is about turbidity units)",
+      "target": "G000030"
+    },
+    "ENRE-PHYS-03-p0074-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote has typos (JANTIGUA, Haiti case); misses DOMINICA, ST KITTS & NEVIS, other labels)",
+      "target": "G000600"
+    },
+    "ENRE-PHYS-03-p0076-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (URL misread 'unsiats'; 'qindicators' typo; omitted 'ของเสียอันตราย' wording differences; map shows country production not just hazardous)",
+      "target": "G000416"
+    },
+    "ENRE-PHYS-03-p0081-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Quote omits the source URL after ที่มา:; content otherwise matches; ec.europa.eu URL is on the page.)",
+      "target": "G000376"
+    },
+    "ENRE-PHYS-03-p0092-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Warning system and communication channels are printed; the statement's \"lacking emergency units\" is also listed but is not in the quote.)",
+      "target": "G000312"
+    },
+    "ENRE-PHYS-03-p0092-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Dot size showing deaths per event is not stated; text says magnitude reflects fatalities; figure absent.)",
+      "target": "G000327"
+    },
+    "ENRE-PHYS-03-p0094-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (The caption says general air mass circulation; warm and cold exchange paths come from the text before the figure.)",
+      "target": "G000493"
+    },
+    "ENRE-PHYS-03-p0096-x008": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Tropical cyclones have seven basins, but the map shows regional centers; statement unverified and possibly garbled.",
+      "target": "G000454"
+    },
+    "ENRE-PHYS-03-p0100-x011": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"SDRN-FAO\", quote has \"SDRN-PAD\"; also line break is fine.)",
+      "target": "G000326"
+    },
+    "ENRE-PHYS-03-p0100-x012": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"Semiarid\", not \"Semi-arid\"; also climate classification is not Köppen but dryland systems.)",
+      "target": "G000566"
+    },
+    "ENRE-PHYS-03-p0100-x013": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Mali is omitted from the quote; \"Guinea Bissau\" is split across lines; fine otherwise.)",
+      "target": "G000326"
+    },
+    "ENRE-PHYS-03-p0101-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption says plate tectonic map and earthquake zones; \"deformation\" not stated.)",
+      "target": "G000560"
+    },
+    "ENRE-PHYS-03-p0103-x004": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Table conflates earthquake magnitude with intensity; magnitude ranges mapped to Mercalli intensity is wrong as a general scale.",
+      "target": "G000433"
+    },
+    "ENRE-PHYS-03-p0104-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (table header column text; quote merges header; the title matches)",
+      "target": "G000768"
+    },
+    "ENRE-PHYS-03-p0106-x006": {
+      "result": "hold",
+      "check": "science",
+      "reason": "Lists \"crust movement\" and \"fault movement\" as separate causes and nuclear tests; garbled and overgeneralised causes.",
+      "target": "G000324"
+    },
+    "ENRE-PHYS-03-p0107-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (caption names stages? caption only gives title; stages in diagram labels)",
+      "target": "G000324"
+    },
+    "ENRE-PHYS-03-p0109-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support partly (statement paraphrase is garbled; printed list differs in wording)",
+      "target": "G000332"
+    },
+    "ENRE-TECH-01-p0014-x005": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Generic figure of map components filed under Cartography; not about the concept specifically.",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0014-x006": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Source citation for a map only; no content about cartography.",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (quote garbled: stray \"แผนที่ 3\", numbers and Thai words altered)",
+      "target": "G000508"
+    },
+    "ENRE-TECH-01-p0015-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (legend text fragmentary; village and roads listed, built-up not shown in quote)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (quote garbled OCR of road legend; words altered)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (garbled legend text; stations and turntables not in quote)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (legend text garbled; \"แนวมณฑล\" misread, administrative orders not stated)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (OCR garbled legend words; mosques, hospitals not in quote)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (garbled legend words; ruins and tank text altered)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (garbled; \"สะพานคอนเดิน\" and คันดิน altered; bridge types partly shown)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (garbled legend; no highest/normal spot elevation shown in quote)",
+      "target": "G000489"
+    },
+    "ENRE-TECH-01-p0015-x011": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (quote shows only streams; other drainage items not included)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x012": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (quote lists only sand and gravel; bluffs, cliffs not quoted)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0015-x013": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support partly (quote covers only trees and bamboo; entity &gt; escapes)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0016-x001": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Thai place-name prefix glossary, not about cartography as a concept.",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0016-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (caption gives glossary at 1:50,000; not administrative and physical features)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0017-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Garbled header/sheet code; heading text differs; datum and publisher only partly supported.)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0017-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Bare source citation; no content about cartography.",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0018-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Caption is an index of location data; the statement says administrative zones, adjoining sheets.)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0018-x005": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Slope and elevation guide for one map series; too narrow for Cartography.",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0021-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote drops words; \"1:1,000,000 and 1 unit = 50,000\" is not fully in the quote.)",
+      "target": "G000348"
+    },
+    "ENRE-TECH-01-p0027-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote omits 6° and Equator text; the central meridian label is on the page.)",
+      "target": "G000540"
+    },
+    "ENRE-TECH-01-p0027-x004": {
+      "result": "hold",
+      "check": "science",
+      "reason": "UTM covers 84°N to 80°S; the statement's wording is garbled, and the cylindrical plane does not wrap the earth between those latitudes as a single cylinder.",
+      "target": "G000540"
+    },
+    "ENRE-TECH-01-p0027-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote drops the 177 label's wording; equator intersection is not in quoted text.)",
+      "target": "G000540"
+    },
+    "ENRE-TECH-01-p0029-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support no (Quote is the Figure 1.19 caption, not Figure 1.20 mountain model.)",
+      "target": "G000489"
+    },
+    "ENRE-TECH-01-p0029-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Minor wording slips and merged lines; the boundaries list is on the page.)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0029-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote lists three items; the statement's built-up/village classes are only partly matched.)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0029-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (OCR garbled road terms; statement partly supported.)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0029-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote garbled and merged; markers A2 and 324 are printed.)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0029-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote garbled; railway single/multiple only partly shown.)",
+      "target": "G000055"
+    },
+    "ENRE-TECH-01-p0029-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Caption has OCR errors, e.g. \"Ordinance\" for \"Ordnance\" and word slips.)",
+      "target": "G000489"
+    },
+    "ENRE-TECH-01-p0030-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Passage describes contour drawing; example points differ somewhat from statement.)",
+      "target": "G000489"
+    },
+    "ENRE-TECH-01-p0030-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote has altered contour labels and scale numbers; the figure shows a cross-section.)",
+      "target": "G000489"
+    },
+    "ENRE-TECH-01-p0031-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Quote is only the page header; the contour statement is not in it.)",
+      "target": "G000489"
+    },
+    "ENRE-TECH-01-p0034-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote says \"the world's largest cities\"; page says \"world's largest cities\" with \"population\" in the text; quote omits \"population\" and the line break differs.)",
+      "target": "G000330"
+    },
+    "ENRE-TECH-01-p0034-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote has \"แสดงร้อยละของ บ้านที่มีเตาไฟ\" fine, but the passage concerns a bar graph, not a dot map; \"ในเมือง Hampshire\" matches. The quote is missing \"ที่มา\" bu)",
+      "target": "G000347"
+    },
+    "ENRE-TECH-01-p0034-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption is on a bar-graph map, not a dot map; the statement says \"displays different stove types\".)",
+      "target": "G000347"
+    },
+    "ENRE-TECH-01-p0035-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote adds 1,200,000+ and says 13 May; page shows 12 May and no such class.)",
+      "target": "G000330"
+    },
+    "ENRE-TECH-01-p0037-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote adds a second caption line, which is on the page but is not part of the same passage; the main sentence matches.)",
+      "target": "G000507"
+    },
+    "ENRE-TECH-01-p0037-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support no (Passage is about Latin American city populations, not isolines.)",
+      "target": "G000330"
+    },
+    "ENRE-TECH-01-p0038-x001": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Rainfall isoline map is an isohyet/isopleth map, not clearly evidence of a thematic map concept; a generic example.",
+      "target": "G000330"
+    },
+    "ENRE-TECH-01-p0039-x006": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Graduated symbols for traffic movement are not clearly a flow map with flow lines; the figure is unclear.",
+      "target": "G000506"
+    },
+    "ENRE-TECH-01-p0040-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote omits the weekday and the 1 mm = 100 vehicles part; that is in the next line.)",
+      "target": "G000506"
+    },
+    "ENRE-TECH-01-p0040-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption says \"ในระหว่างสัปดาห์\", not a week diagram; the statement mischaracterises it.)",
+      "target": "G000506"
+    },
+    "ENRE-TECH-01-p0042-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption gives the United Kingdom as origin; the statement agrees, but it is a desire line, not a flow map.)",
+      "target": "G000506"
+    },
+    "ENRE-TECH-01-p0042-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote omits \"ไข้\" in \"โรคไข้เลือดออก\"? Page has \"ในประเทศอินโดนีเซีย\" with a different clause order; text is from 1.46 on the next page.)",
+      "target": "G000547"
+    },
+    "ENRE-TECH-01-p0043-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote says \"สีอ่อนแสดงจำนวนประชากรจำนวนมาก\" while page says light means few; also \"Chambers\" vs \"Cambers\".)",
+      "target": "G000547"
+    },
+    "ENRE-TECH-01-p0043-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Population density by land use zones in Japan is not clearly a choropleth map; the figure is unclear.",
+      "target": "G000547"
+    },
+    "ENRE-TECH-01-p0049-x007": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Fiducial marks on aerial photos are about aerial photography, not remote sensing broadly.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0050-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Item 8 แนวบิน omitted from quote; statement also lists flight line.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0050-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Aerial photo marginal information is a narrow photogrammetry detail, not the concept of remote sensing.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0051-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Header text \"ภาพถ่ายทางอากาศและการตีความ 39\" ordering; caption matches.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0051-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Photo overlap in aerial survey is a photogrammetry detail, not the concept of remote sensing.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0052-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption only says side lap; statement about adjacent flight lines goes beyond.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0060-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote is the end of the definition sentence; Giza pyramids named in the caption, not the quote.)",
+      "target": "G000449"
+    },
+    "ENRE-TECH-01-p0061-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption says flower plots for cutting at Carlsbad; flower farm 'sales' fine, but photo is aerial image claim partly.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0061-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption says flooded housing estate in suburban Bangkok; 'suburban residential village' ok, partly.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0061-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Terraced fields photo is an interpretation example, not evidence about remote sensing as a concept.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0064-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote omits \"ล่างขวาเป็นทุ่งหญ้า\" is included but statement says top right bush; caption lacks \"smooth\".)",
+      "target": "G000421"
+    },
+    "ENRE-TECH-01-p0064-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Printed \"รัฐซาราวัก\" not \"ธาราวัจ\"; quote misread.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0068-x003": {
+      "result": "hold",
+      "check": "science",
+      "reason": "California Aqueduct is an artificial canal, not a stream; the statement calls it a stream or canal example, which is garbled.",
+      "target": "G000798"
+    },
+    "ENRE-TECH-01-p0068-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote adds \"7 barren land 7.1 dry salt flats\" beyond wetland passage.)",
+      "target": "G000798"
+    },
+    "ENRE-TECH-01-p0069-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Spacing lost between items; content matches.)",
+      "target": "G000798"
+    },
+    "ENRE-TECH-01-p0070-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "A Phu Wiang image pair is a passing example, not about remote sensing as a concept.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0082-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote splits \"Ocean Buoy\"; Land Surface Temperature is not named in the statement; sea ice differs.)",
+      "target": "G000672"
+    },
+    "ENRE-TECH-01-p0082-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (\"Sea Ice Information\" is listed separately in the quote; the page's order and words differ.)",
+      "target": "G000672"
+    },
+    "ENRE-TECH-01-p0082-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (\"Sea Current\" is printed as \"Ocean Current Information\"; botanical growth is not in the quote.)",
+      "target": "G000672"
+    },
+    "ENRE-TECH-01-p0082-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Quote says Botanical Growth; statement says land surface temperature, so the passage does not support it.)",
+      "target": "G000672"
+    },
+    "ENRE-TECH-01-p0082-x008": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Figure on global resource survey does not itself show the concept; generic figure filed under a broad concept.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0083-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote has \"Atmospheres\" for \"Atmospherics\" and its ordering differs; the content is supported.)",
+      "target": "G000524"
+    },
+    "ENRE-TECH-01-p0083-x009": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote uses Cyrillic letters (а, б) and the wording \"ระยะไกล\" in (b) differs.)",
+      "target": "G000367"
+    },
+    "ENRE-TECH-01-p0084-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Caption is correct; the passage names three parts, but the figure caption does not.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0086-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Table number appears on the page, but the passage gives no list of bands.)",
+      "target": "G000699"
+    },
+    "ENRE-TECH-01-p0087-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Table header is correct; absorption and reflection details are only partly shown in the quote.)",
+      "target": "G000699"
+    },
+    "ENRE-TECH-01-p0092-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote has Latin \"а\" and \"b\" mixed; page shows \"(a)\" and \"(b)\" differently.)",
+      "target": "G000799"
+    },
+    "ENRE-TECH-01-p0094-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote has \"Space Imaginging\", orbit and WorldView pixel size errors differ from the page.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0095-x004": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Table of satellite specifications is about specific satellites, not remote sensing as a concept.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0095-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support no (Quote is only the header row; ownership data not quoted.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0095-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote omits many years (2515 list, 2525 etc.); Landsat 2518 ok but incomplete.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0095-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote garbled: \"OIL&amp;\" and order; heights jumbled, 705 placement.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0095-x010": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote garbled mixing columns; SPOT 0.50-0.89 range not shown as stated.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0095-x011": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote mixes Landsat TM with SPOT and IRS values; claim about band types unsupported.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0095-x013": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote mixes unrelated values; SPOT 4-5 bands not given as stated.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0096-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote has OCR slips: 0.48-0.70 (pan) ordering, merged text, \"11 แบนด์\" misplaced.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0096-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote includes merged jumbled text; bands present but quote scrambled.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0096-x003": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Claim omits bands 9-11 ranges; quote scrambled; band 1 label.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0096-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote jumbled with trailing unrelated text.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0096-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote is merged cells with extra trailing text.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0096-x007": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Landsat scene coverage is a satellite specification detail, not about the broad concept.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0096-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote merged cells; WiFS and extra values mixed.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0097-x005": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Start years differ: NOAA 2503 printed, quote says 2503... but MODIS 2543 vs 2543; orbit and SPOT 2541 wrong.)",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0099-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote is only a title; brightness values not in quote.)",
+      "target": "G000736"
+    },
+    "ENRE-TECH-01-p0099-x002": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote omits axis labels order; grid values correct but heading text altered.)",
+      "target": "G000736"
+    },
+    "ENRE-TECH-01-p0099-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote shows heading, not 0-255 range explicitly.)",
+      "target": "G000535"
+    },
+    "ENRE-TECH-01-p0099-x007": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote includes merged extra text; formatting of table altered.)",
+      "target": "G000535"
+    },
+    "ENRE-TECH-01-p0100-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Spectral resolution comparison of Landsat 7 and 8 is a figure about spectral resolution, not remote sensing broadly; weak concept fit.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-01-p0102-x001": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Additive and subtractive primary colors are general color theory, not specific to color composite images.",
+      "target": "G000683"
+    },
+    "ENRE-TECH-01-p0103-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Printed says สีผสมเท็จ? Caption prints สีผสมเท็จ; quote says เทียม.)",
+      "target": "G000417"
+    },
+    "ENRE-TECH-02-p0002-x002": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Field verification steps are a general procedure and not specific to visual image interpretation.",
+      "target": "G000342"
+    },
+    "ENRE-TECH-02-p0003-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote omits equipment text and sub-bullets; the figure labels are non-contiguous, and the pages show no accuracy-assessment claim beyond the step labels.)",
+      "target": "G000340"
+    },
+    "ENRE-TECH-02-p0005-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "Image shows forest leaf fall and burned area; it is a general application example, not specific to remote sensing as a concept.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-02-p0005-x004": {
+      "result": "hold",
+      "check": "about",
+      "reason": "An IKONOS image example of lychee and terraces is an application figure, not evidence about the concept of remote sensing.",
+      "target": "G000057"
+    },
+    "ENRE-TECH-02-p0006-x001": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote minor, support yes (Quote \"สหรัฐอเมริกา\" line break only; \"ฟลอริดา\" vs printed \"ฟลอริดา\" fine.)",
+      "target": "G000051"
+    },
+    "ENRE-TECH-02-p0018-x003": {
+      "result": "hold",
+      "check": "about",
+      "reason": "The table compares advantages and disadvantages of vector and raster data, not spatial data in general.",
+      "target": "G000704"
+    },
+    "ENRE-TECH-02-p0018-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote exact, support partly (Quote is only the heading; the scale explanation is in the text below, not quoted.)",
+      "target": "G000508"
+    },
+    "ENRE-TECH-02-p0022-x004": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support yes (Quote truncated; the caption continues with \"เป็นข้อมูลพื้นที่ B และการยุบรวม C1 ถึง C4\".)",
+      "target": "G000403"
+    },
+    "ENRE-TECH-02-p0023-x006": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote is only the figure label; the caption text is missing.)",
+      "target": "G000712"
+    },
+    "ENRE-TECH-02-p0023-x008": {
+      "result": "hold",
+      "check": "scan",
+      "reason": "scan check: quote differs, support partly (Quote cuts off before the end of the caption (พื้นที่สีเทา); the \"grey area\" part is missing.)",
+      "target": "G000576"
+    }
+  },
+  "waiting_for_concept": {
+    "TGP-504b1c7184": 1,
+    "TGP-6ff9df4c39": 4,
+    "TGP-820e9306b8": 1,
+    "TGP-8e8a5b756d": 8,
+    "TGP-ba3c034561": 1,
+    "TGP-caca34eb66": 1,
+    "TGP-e6a17088ab": 1
+  },
+  "rollback": "remove the listed concept IDs, their claims, findings and membership, navigation, heading and spatial rows; restore the reparented navigation edges (from); remove the evidence claims and their ids and evidence rows from the concepts"
+}

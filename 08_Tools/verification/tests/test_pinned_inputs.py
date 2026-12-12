@@ -92,8 +92,9 @@ class PinnedInputsTest(unittest.TestCase):
             historical_claims = legacy + supported
             # This historical import stays intact when later approved content is appended.
             self.assertEqual(integrated["claims"][:len(historical_claims)], historical_claims)
-            self.assertEqual(integrated["scientific_findings"], findings)
-            self.assertEqual(integrated["finding_sources"], originals)
+            # Findings that later approved ingestion appends (with their own sources) follow the pinned ones.
+            self.assertEqual(integrated["scientific_findings"][:len(findings)], findings)
+            self.assertEqual(integrated["finding_sources"][:len(originals)], originals)
             for name in ("claims", "coverage", "scientific_findings", "finding_sources", "manifest"):
                 self.assertEqual((REPO / f"03_Atlas_Core/data/{name}.json").read_bytes(),
                                  (REPO / f"04_Website/src/data/{name}.json").read_bytes())

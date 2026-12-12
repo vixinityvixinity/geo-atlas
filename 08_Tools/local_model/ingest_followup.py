@@ -241,7 +241,7 @@ def reference_checks(folder):
 def results(folder):
     """{claim id: verdict} with the scan check, the review and (concepts) the reference check folded together."""
     scans = fp.scan_results(folder)
-    reviews = fp.review_results(folder) if (folder / "review").exists() else {}
+    reviews = fp.review_results(folder) if (folder / "review").exists() or fp.exported(folder) else {}
     checks = reference_checks(folder)
     out = {}
     for m in load(MANIFEST)["claims"]:

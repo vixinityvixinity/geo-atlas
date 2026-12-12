@@ -144,3 +144,26 @@ Spend: scan check $0.123 (3 Sonnet calls), review $0.011 (1 Sonnet call); total 
 $2.00. Fix found on the way: `claim_sha256` in `claims-manifest.json` was computed before the ENRC to ENRT rename
 (36 hashes rewritten; `claims()` now hashes the renamed claim). `taxonomy.py` now skips candidates Core already holds
 (otherwise an ingested concept counted twice and pushed Meteorology to 11); audit: parents over 10 children: 0.
+
+## Follow-up: held concepts and evidence on existing concepts (2026-12-12, branch claude/project-thread-ol67tg, on PR 56)
+
+State: **14 held concepts ingested (G000790-G000803, claims C000556-C000569) and 156 evidence claims on 101 existing
+concepts (C000570-C000679)**; Core 555 to 569 concepts, 509 to 679 claims. Claude Sonnet review, not independent;
+nothing deployed. Record with ids, reparents, held items, reasons and rollback: `followup-record.json`. Decisions:
+`held-resolution.json`. Parsed checks from the PC (no quotes): `followup-checks/`. Spend $1.339 of a $3.00 cap.
+
+| Gate | Concepts (22 drafted) | Evidence (456 drafted, 183 targets) |
+| --- | --- | --- |
+| Scan check (exact quote, full support) | 19 pass, 3 held (OCR errors in the quote: Life expectancy, Natural environment, Taiga) | 227 pass, 229 held |
+| Strict review | 14 OK; held: Headland, Wave-cut terrace (science), Natural gas (place), Spatial resolution (scope), Crop pests and diseases (type) | 160 OK; 50 not about the concept, 17 science |
+| Reference quote verbatim on the page (external only) | 6 of 6 (Plateau by script; IOM and AMS in the browser, the script fetch was refused) | n/a |
+| Ingested | 14 | 156 (4 more passed but sit on held concepts; 17 records wait in total) |
+
+Editorial (no model): 3 rejected (energy label, external tourism factors, metal demand), 1 folded into Water pollution,
+7 held for lack of a supportable passage (metal recycling, soil texture triangle, water pollution sources, forest
+resources, emission regions, age structure, language family). Biome is the parent of Terrestrial biome.
+
+Rerun, no API calls: `python ingest_followup.py plan|ingest ../extraction/controller-runs/ingestion-claims-followup`
+(needs the workspace claims.json; with the scan and review replies absent it reads `verdicts.json`). Next: re-quote the
+3 OCR-error concepts from the scan text and re-check them (a few cents), and a better passage or reference for the 5
+review holds.
