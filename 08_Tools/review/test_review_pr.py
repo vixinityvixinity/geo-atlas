@@ -36,6 +36,11 @@ class Fixture(unittest.TestCase):
     def verdict(self, result, status="pass"):
         return pr.report("a", "b", result, [("tests", status)], "off", False)[0]
 
+    def test_secret_patterns(self):
+        self.assertIsNone(pr.SECRET.search(Path(pr.__file__).read_text(encoding="utf8")))
+        self.assertTrue(pr.SECRET.search("password=" + "a"*12))
+        self.assertTrue(pr.SECRET.search("-----BEGIN " + "RSA PRIVATE KEY-----"))
+
     def test_docs(self):
         result = self.scan({"README.md": "risk-reduction-strategies\n"})
         self.assertFalse(result.visual)
