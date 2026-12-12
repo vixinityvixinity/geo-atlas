@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-12. The regions release now precomputes positions and contours, grows branches in stable order and uses a cached layer for pan and zoom. Verification checks startup, touch, overlap, append stability and uniform link strengths through 10,000 nodes. [Measurements and design](00_Master/ADR-regions-performance.md). Core and the deployment are unchanged.
+
 - 2026-12-12 — Added a gated, reproducible Core-only regions build, PC drift report, PR artifact and manually approved Sites handoff. [Decision and commands](00_Master/ADR-site-pipeline.md). No Core edits or deployment.
 
 - Applied the scan check of the 124 claims the independent review marked unsure (2026-12-12, `08_Tools/review/apply_scan_check.py`, no model calls, $0 here; the check itself cost $0.07, Haiku with Sonnet escalation, Claude review, not independent): 117 supported get a `scan_check` note only; 6 corrected (C000577, C000594, C000605, C000641, C000689, C000700) leave the audited graph as source records and get findings FND-<claim id>; C000001 stays unsure (the page shows no heading to judge the placement). Core claims/findings and the website data copy updated, `dist` rebuilt, not deployed. No IDs allocated. Merged first: PRs 56, 58, 60 into main; PR 61's review file and checker script carried over.

@@ -73,8 +73,11 @@
       "readme": "04_Website/regions/README.md",
       "build": "04_Website/build_regions.py",
       "source": "04_Website/regions/src",
+      "geometryBuild": "04_Website/regions/precompute.cjs",
+      "performanceDecision": "00_Master/ADR-regions-performance.md",
       "tests": [
         "04_Website/regions/layout-check.cjs",
+        "04_Website/regions/check-perf.cjs",
         "04_Website/regions/check-regions.cjs",
         "04_Website/regions/check-touch.cjs"
       ],
