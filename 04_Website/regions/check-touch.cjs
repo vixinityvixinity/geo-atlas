@@ -6,7 +6,8 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
-const url = pathToFileURL(path.join(__dirname, 'dist', 'index.html')).href;
+const release = process.env.ATLAS_RELEASE_DIST;
+const url = pathToFileURL(path.join(release || path.join(__dirname, 'dist'), 'index.html')).href;
 
 const S = () => __atlas.world.state;                       // evaluated in the page
 const idle = page => page.waitForFunction(() => { const s = __atlas.world.state; return !s.raf && !s.anim && !s.inertia && s.moving.size === 0; }, null, { timeout: 8000 });
@@ -43,9 +44,16 @@ async function run(browser, { name, mobile }) {
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e.message)));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(url);
+  await page.goto(url + (release && mobile ? '?data=staged' : ''));
   await page.waitForFunction(() => window.__atlas && __atlas.model && __atlas.model.nodes.length > 0);
   await idle(page);
+  if (release) {
+    assert.equal(await page.evaluate(() => __atlas.dataset), 'core');
+    const ids = await page.evaluate(() => __atlas.model.nodes.map(n => n.id));
+    const concepts = require('../../03_Atlas_Core/data/concepts.json');
+    const headings = require('../../03_Atlas_Core/data/headings.json');
+    assert.deepEqual(ids.sort(), [...concepts, ...headings].map(n => n.id).sort());
+  }
   const cdp = await ctx.newCDPSession(page);
   const report = { name };
 
