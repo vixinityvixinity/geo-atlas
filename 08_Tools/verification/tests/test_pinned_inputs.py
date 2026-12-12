@@ -91,7 +91,9 @@ class PinnedInputsTest(unittest.TestCase):
             legacy = json.loads((fixtures / "claims.json").read_text(encoding="utf-8"))
             historical_claims = legacy + supported
             # This historical import stays intact when later approved content is appended.
-            self.assertEqual(integrated["claims"][:len(historical_claims)], historical_claims)
+            # A later scan check (apply_scan_check.py) may add a `scan_check` note to a pinned claim; nothing else changes.
+            self.assertEqual([{k: v for k, v in c.items() if k != "scan_check"} for c in integrated["claims"][:len(historical_claims)]],
+                             historical_claims)
             # Findings that later approved ingestion appends (with their own sources) follow the pinned ones.
             # A later independent review (apply_independent_review.py) may reword a pinned finding in place; it then
             # keeps the pinned wording as superseded_statement. Everything else in the pinned record must be unchanged.

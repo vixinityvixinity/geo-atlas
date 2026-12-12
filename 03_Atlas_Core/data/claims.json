@@ -33,7 +33,16 @@
     ],
     "status": "flagged",
     "reason": "Check whether categories are mutually exclusive and whether transport mode is being conflated with sediment origin.",
-    "graph_policy": "exclude_until_review"
+    "graph_policy": "exclude_until_review",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The page says wind carries two types, suspended sediment (ตะกอนแขวนลอย) and detrital sediment (ตะกอนหนัก), matching the claim.",
+      "locations": [
+        "PHY-V02 p14"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000003",
@@ -51,7 +60,16 @@
     ],
     "status": "pending",
     "reason": "Retain wording and context for scientific review; do not assign a wind transport mode.",
-    "graph_policy": "exclude_until_review"
+    "graph_policy": "exclude_until_review",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The page says wind cannot carry dissolved sediment (ตะกอนละลาย), except in some cases, contrasting it with windblown sediment.",
+      "locations": [
+        "PHY-V02 p14"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "claim_sha256": "26effdbdf3963ee5bcd8bb68907c7b059abe1f8e5e3c8528696add11e99fdd9c",
@@ -12624,7 +12642,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.22's caption and the left-side labels High (6-12 km), Middle (2-6 km), and Low (0-2 km) show cloud types by altitude.",
+      "locations": [
+        "PHY-V02 p91"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000553",
@@ -12751,7 +12778,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The word bank at top left includes \"upslope fog\" among the fog types to match to the photos.",
+      "locations": [
+        "PHY-V02 p90"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000558",
@@ -12773,7 +12809,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The page defines migrant as \"คือ ผู้ย้ายถิ่น\", matching the statement exactly.",
+      "locations": [
+        "HUM-V01 p59"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000559",
@@ -12849,7 +12894,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Page lists three sublayers after the homosphere description, with \"ก. โทรโพสเฟียร์\" (troposphere) first.",
+      "locations": [
+        "PHY-V02 p78"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000562",
@@ -12893,7 +12947,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of Figure 1.5 reads \"ที่ราบสูงและที่ราบ\" (plateaus and plains) as important components of land-surface topography.",
+      "locations": [
+        "PHY-V01 p21"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000564",
@@ -12985,7 +13048,26 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The Table 2.1 caption describes a land use and land cover classification system used with remote sensing data (การรับรู้ระยะไกล).",
+      "locations": [
+        "TEC-V01 p66",
+        "TEC-V01 p68",
+        "TEC-V01 p68",
+        "TEC-V01 p68",
+        "TEC-V01 p68",
+        "TEC-V01 p68",
+        "TEC-V01 p68",
+        "TEC-V01 p68",
+        "TEC-V01 p68",
+        "TEC-V01 p72",
+        "TEC-V01 p72"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000565",
@@ -13007,7 +13089,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The page says orbits are classified by the time a satellite takes to move around the Earth, with \"มี 2 ประเภท\" (two types).",
+      "locations": [
+        "TEC-V01 p92"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000566",
@@ -13080,7 +13171,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The page defines immigrant as \"คือ ผู้ย้ายถิ่นเข้า\", matching the statement exactly.",
+      "locations": [
+        "HUM-V01 p59"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000569",
@@ -13102,7 +13202,16 @@
     "status": "verified",
     "graph_policy": "audited",
     "reference_date": null,
-    "qualification": "Claude model review, not independent; the quotation is held on the workspace."
+    "qualification": "Claude model review, not independent; the quotation is held on the workspace.",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The page defines emigrant as \"คือ ผู้ย้ายถิ่นออก\", matching the statement exactly.",
+      "locations": [
+        "HUM-V01 p59"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000570",
@@ -13158,7 +13267,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption (a) and (b) show Andean Indigenous people's way of life; the Andes region is named in the caption.",
+      "locations": [
+        "HUM-V02 p16"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000572",
@@ -13181,7 +13299,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption says the dress of Indigenous people in South America differs by group, \"แตกต่างกันที่หมวก\" (differing at the hat).",
+      "locations": [
+        "HUM-V02 p16"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000573",
@@ -13204,7 +13331,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ร้อยละของประชากรรายประเทศที่มีรายได้น้อยกว่า 1.90 ดอลลาร์สหรัฐต่อวัน ใน ค.ศ.2017\", matching the statement's description of the map.",
+      "locations": [
+        "HUM-V02 p97"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000574",
@@ -13227,7 +13363,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 5.20 is captioned urban heat island and shows a city warmer than surrounding countryside, matching the statement.",
+      "locations": [
+        "HUM-V03 p45"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000575",
@@ -13273,7 +13418,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of Figure 7.15 says commercial farming emphasizes machinery use over human labor, matching the statement.",
+      "locations": [
+        "HUM-V04 p32"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000577",
@@ -13292,11 +13446,22 @@
     ],
     "claim_sha256": "3771486ee5417a1912e84b8b6bab394c9376e0407acd0f0c108dfc1b9482405c",
     "quote_sha256": "6c3fb45790ea73c2dd85b44f632a6b8e24d13522d18aba88ac06158577fcd897",
-    "status": "verified",
-    "graph_policy": "audited",
+    "status": "corrected",
+    "graph_policy": "source_record_only",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption matches the period and regional breakdown, but the section on this page is mixed farming, not commercial dairying.",
+      "locations": [
+        "HUM-V04 p33"
+      ],
+      "scope": "scan_check",
+      "finding": "FND-C000577"
+    },
+    "reason": "Scan check: corrected. The caption matches the period and regional breakdown, but the section on this page is mixed farming, not commercial dairying. Textbook statement kept as a source record; scan-checked wording is in the linked finding."
   },
   {
     "id": "C000578",
@@ -13319,7 +13484,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The caption says Mediterranean climate has a relationship with the distribution of Mediterranean agriculture, matching the claim.",
+      "locations": [
+        "HUM-V04 p35"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000579",
@@ -13342,7 +13516,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ไร่ชาขนาดใหญ่ ในประเทศศรีลังกา\" (large tea plantation in Sri Lanka), Figure 7.19, sourced to Sri Lanka Export Development Board (2015).",
+      "locations": [
+        "HUM-V04 p36"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000580",
@@ -13365,7 +13548,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption for figure 7.27 cites BBC News (2019) and links Venezuela's food prices to severe inflation causing food security problems. The filing metadata is not visible on the page.",
+      "locations": [
+        "HUM-V04 p44"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000581",
@@ -13457,7 +13649,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption 7.32 reads Lesotho farmers harvesting corn hit by drought in 2019, sourced to United Nations (2019). The category label is not on the page.",
+      "locations": [
+        "HUM-V04 p48"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000585",
@@ -13480,7 +13681,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption 7.33 reads Chinese farmers in Jiangxi harvesting rice in flooded paddy in 2016, sourced to Xinhua (2016). The category label is not on the page.",
+      "locations": [
+        "HUM-V04 p48"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000586",
@@ -13537,7 +13747,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ภาพที่ 7.55 ระบบการผลิตอาหารภายใต้กรอบเป้าหมายการพัฒนาที่ยั่งยืน\", meaning a food production system under the SDG framework.",
+      "locations": [
+        "HUM-V04 p66"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000588",
@@ -13560,7 +13779,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"cross section\" of the Earth showing internal components in layers, matching Figure 1.2 and the diagram.",
+      "locations": [
+        "PHY-V01 p18"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000589",
@@ -13583,7 +13811,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The page shows a geologic time scale table with columns for Eon, Era, Period, ช่วงเวลา (ล้านปี) and key events, running from Precambrian to Holocene.",
+      "locations": [
+        "PHY-V01 p20"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000590",
@@ -13662,7 +13899,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.10 caption describes plate movement process; panels (b) and (c) show ridge and rift formation at divergence.",
+      "locations": [
+        "PHY-V01 p26"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000593",
@@ -13685,7 +13931,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.13 (\"หินตะกอนชนิดต่างๆ\") labels all six: conglomerate, sandstone, shale, limestone, chert and rock salt.",
+      "locations": [
+        "PHY-V01 p31"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000594",
@@ -13704,11 +13959,22 @@
     ],
     "claim_sha256": "8b29cdc180e816436270d261c3d77366f25c730b6b49509ff7ac34cf6c3cb735",
     "quote_sha256": "c133bfbffc885b768a380701a65e3162a277ad5d5a4cdde850926edcfdae8d7a",
-    "status": "verified",
-    "graph_policy": "audited",
+    "status": "corrected",
+    "graph_policy": "source_record_only",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-sonnet-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption of Figure 1.15 says the rock cycle shows rock circulating from one rock type to another, but it ends after \"โดยเริ่มต้นจาก\" with no starting rock named, and the diagram shows several pathways.",
+      "locations": [
+        "PHY-V01 p35"
+      ],
+      "scope": "scan_check",
+      "finding": "FND-C000594"
+    },
+    "reason": "Scan check: corrected. The caption of Figure 1.15 says the rock cycle shows rock circulating from one rock type to another, but it ends after \"โดยเริ่มต้นจาก\" with no starting rock named, and the diagram shows several pathways. Textbook statement kept as a source record; scan-checked wording is in the linked finding."
   },
   {
     "id": "C000595",
@@ -13731,7 +13997,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption calls them \"three principles\" of Davis showing landform evolution over time; panels A Youth, B Maturity, C Old Age.",
+      "locations": [
+        "PHY-V01 p35"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000596",
@@ -13844,7 +14119,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption describes a semi-3D figure showing the fault plane, fault scarp formation, and waves spreading outward around the source.",
+      "locations": [
+        "PHY-V01 p38"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000600",
@@ -13867,7 +14151,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.20 caption reads \"โครงสร้างภายในของภูเขาไฟ\" (internal structure of a volcano), sourced to \"U.S. Geological Survey (2008)\".",
+      "locations": [
+        "PHY-V01 p41"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000601",
@@ -13890,7 +14183,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption \"วัฏจักรการกร่อน\" (Figure 1.21) and text equate cycle of denudation with cycle of erosion; diagram shows young, mature and old stages.",
+      "locations": [
+        "PHY-V01 p43"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000602",
@@ -13946,7 +14248,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.37 caption says the longshore current arises from swash and backwash waves, and the diagram labels B=backwash, S=swash.",
+      "locations": [
+        "PHY-V02 p7"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000604",
@@ -13969,7 +14280,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.44 shows (ก) emergent and (ข) submergent coasts, sourced to Arizona State University (2004). The record filing is not on the page.",
+      "locations": [
+        "PHY-V02 p12"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000605",
@@ -13988,11 +14308,22 @@
     ],
     "claim_sha256": "488afccdc4e5cb131adfcb897be6c6d40a26abfff64309f1ab21d44f15ea2235",
     "quote_sha256": "5c9637b31793c29dba0fae978d14198b2bbcf3296561118dfbd560a9311450b0",
-    "status": "verified",
-    "graph_policy": "audited",
+    "status": "corrected",
+    "graph_policy": "source_record_only",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption's \"formed from fan-shaped sediment\" clause attaches to the bajada (ข), not the dunes (ก); the record filed under Bajada is not visible on this page.",
+      "locations": [
+        "PHY-V02 p16"
+      ],
+      "scope": "scan_check",
+      "finding": "FND-C000605"
+    },
+    "reason": "Scan check: corrected. The caption's \"formed from fan-shaped sediment\" clause attaches to the bajada (ข), not the dunes (ก); the record filed under Bajada is not visible on this page. Textbook statement kept as a source record; scan-checked wording is in the linked finding."
   },
   {
     "id": "C000606",
@@ -14015,7 +14346,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of Figure 1.51(a) gives snow line around Wasilla, Alaska, September 2008, matching the statement.",
+      "locations": [
+        "PHY-V02 p17"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000607",
@@ -14038,7 +14378,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.52 is labeled \"Zone of accumulation\" at the upper part and \"Zone of ablation\" at the lower part, matching the statement.",
+      "locations": [
+        "PHY-V02 p17"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000608",
@@ -14061,7 +14410,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of Figure 1.55 gives \"lateral moraine\" with \"(เส้นสีดำ)\" (black line), at Salmon Glacier, British Columbia, Canada. The filing under Glacial drift is not visible on the page.",
+      "locations": [
+        "PHY-V02 p20"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000609",
@@ -14084,7 +14442,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 2.3, titled วัฏจักรน้ำ (water cycle), shows precipitation, evaporation, runoff and groundwater linking ocean, land and atmosphere.",
+      "locations": [
+        "PHY-V02 p34"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000610",
@@ -14107,7 +14474,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ภาพที่ 2.11 ชนิดของป่าไม้แบ่งตามเขตสภาพภูมิอากาศ\", matching forest types classified by climate zones. The \"Biogeography\" filing is not on the page.",
+      "locations": [
+        "PHY-V02 p45"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000611",
@@ -14130,7 +14506,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 2.24 caption covers quantity of energy from renewable and non-renewable resources; the chart shows renewable energy at 10%.",
+      "locations": [
+        "PHY-V02 p65"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000612",
@@ -14153,7 +14538,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table 3.1 lists 0° to 90° latitudes for March 21, June 21, Sept. 23 and Dec. 21; June 21 shows 2, 4 and 6 months at 70°, 80° and 90°.",
+      "locations": [
+        "PHY-V02 p80"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000613",
@@ -14176,7 +14570,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.10 caption \"ผลของการเปลี่ยนแปลงอเดียบติก\" (effects of adiabatic change) matches the diagram showing temperature changes on a mountain slope.",
+      "locations": [
+        "PHY-V02 p84"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000614",
@@ -14199,7 +14602,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption \"แนวลาดเทของความกดอากาศ\" and figure show isobars with wind arrows, labeled \"Gradient strong\" and \"Gradient weak\".",
+      "locations": [
+        "PHY-V02 p86"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000615",
@@ -14222,7 +14634,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.13 \"ทิศทางการเคลื่อนที่ของลม\" shows cyclones and anticyclones for northern and southern hemispheres with wind-direction arrows.",
+      "locations": [
+        "PHY-V02 p86"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000616",
@@ -14245,7 +14666,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.14 caption \"ทิศทางการเคลื่อนที่ของอากาศตามกฎเฟอร์เรล\" with deflection-to-right and deflection-to-left arrows matches the claim.",
+      "locations": [
+        "PHY-V02 p86"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000617",
@@ -14268,7 +14698,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Section 2.4.2 heading \"earth's surface wind systems\" and Figure 3.15 caption show (a) wind systems and (b) wind movement direction. The \"Wind\" filing cannot be checked from the page.",
+      "locations": [
+        "PHY-V02 p87"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000618",
@@ -14291,7 +14730,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.16 (หมอกพื้นดิน) shows ground radiating heat under cooler air, matching radiation fog over land.",
+      "locations": [
+        "PHY-V02 p88"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000619",
@@ -14314,7 +14762,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.17 (หมอกแอดเวกชัน) shows air chilled by cooler water below, forming fog; text says it moves over a cold surface.",
+      "locations": [
+        "PHY-V02 p88"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000620",
@@ -14360,7 +14817,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption for ภาพที่ 3.21 places the smoggy haze over Los Angeles, California, citing Ahrens (2007: 508).",
+      "locations": [
+        "PHY-V02 p90"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000622",
@@ -14383,7 +14849,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table 3.2 (การแบ่งประเภทของเมฆตามระดับความสูง) lists high, middle and low cloud types with named genera such as cirrus, altostratus and stratus.",
+      "locations": [
+        "PHY-V02 p92"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000623",
@@ -14406,7 +14881,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.23 is a globe diagram labelling air mass source regions with codes such as A, mP and cT.",
+      "locations": [
+        "PHY-V02 p94"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000624",
@@ -14429,7 +14913,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table 3.3 lists A, cP, mP, cT, mT and E with source regions and properties, matching the claim.",
+      "locations": [
+        "PHY-V02 p94"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000625",
@@ -14452,7 +14945,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.29 is captioned \"ฝนปะทะภูเขา\" and shows moist air rising over mountains, with heavy rain on the windward side and dry air on the leeward side.",
+      "locations": [
+        "PHY-V02 p96"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000626",
@@ -14521,7 +15023,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.36 caption says a US hurricane affects storm surge formation; source listed as National Hurricane Center (2008).",
+      "locations": [
+        "PHY-V03 p8"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000629",
@@ -14577,7 +15088,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table lists six storms (Haiyan, Katrina, Sandy, Gay, Usagi, Nargis) with dates, km/h wind speeds and death counts.",
+      "locations": [
+        "PHY-V03 p9"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000631",
@@ -14600,7 +15120,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption says (a) flooding in Mumbai, India, with thousands wading to work, and (b) Lucerne, Switzerland, August 2005.",
+      "locations": [
+        "PHY-V03 p9"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000632",
@@ -14623,7 +15152,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.41 caption reads \"number of thunderstorm days in various regions of the world,\" with the map legend \"Thunderstorm Days\" and source National Lightning Safety Institute (2014).",
+      "locations": [
+        "PHY-V03 p10"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000633",
@@ -14646,7 +15184,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.48 caption reads \"บริเวณที่ตั้งของทะเลทรายตามภูมิภาคต่างๆ ของโลก\", a world map of desert locations by region.",
+      "locations": [
+        "PHY-V03 p13"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000634",
@@ -14725,7 +15272,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.51 caption describes a dust storm in the southwest Asia region (เอเชียตะวันตกเฉียงใต้); the \"Aeolian erosion\" filing label is not on the page.",
+      "locations": [
+        "PHY-V03 p14"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000637",
@@ -14748,7 +15304,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption lists (a) global average surface temperature, (b) global sea level, and (c) Northern Hemisphere snow cover for March-May, matching the statement.",
+      "locations": [
+        "PHY-V03 p17"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000638",
@@ -14771,7 +15336,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption says black dots are annual mean temperatures and the legend lists 25, 50, 100 and 150-year trend lines.",
+      "locations": [
+        "PHY-V03 p18"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000639",
@@ -14794,7 +15368,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.57 places \"Surface\" and \"Troposphere\" warming-rate maps side by side on one °C per decade scale.",
+      "locations": [
+        "PHY-V03 p18"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000640",
@@ -14817,7 +15400,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.58, \"Milankovitch Cycles\", marks a tilt arrow (T) on the tilted axis relative to the orbital ellipse.",
+      "locations": [
+        "PHY-V03 p19"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000641",
@@ -14836,11 +15428,22 @@
     ],
     "claim_sha256": "7358674a68ab98945b79a299d5c587ee6a9be3cf31206f2c05b03d6fad3c0e7f",
     "quote_sha256": "5f671ff59ae4e3bfc13eefda835d9d6722553db8599575becfd1dadc20d035a7",
-    "status": "verified",
-    "graph_policy": "audited",
+    "status": "corrected",
+    "graph_policy": "source_record_only",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "Figure 3.60 caption says a space survey found sulphur dioxide over the tropics, dated May–June 1991, and does not name Pinatubo.",
+      "locations": [
+        "PHY-V03 p20"
+      ],
+      "scope": "scan_check",
+      "finding": "FND-C000641"
+    },
+    "reason": "Scan check: corrected. Figure 3.60 caption says a space survey found sulphur dioxide over the tropics, dated May–June 1991, and does not name Pinatubo. Textbook statement kept as a source record; scan-checked wording is in the linked finding."
   },
   {
     "id": "C000642",
@@ -14863,7 +15466,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"แหล่งที่มาของก๊าซเรือนกระจก\" (sources of greenhouse gases), with source labels and IPCC credit shown.",
+      "locations": [
+        "PHY-V03 p21"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000643",
@@ -14886,7 +15498,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ปริมาณก๊าซเรือนกระจก\" (amount of greenhouse gases); the pie chart shows gas shares, and the statement claims no units.",
+      "locations": [
+        "PHY-V03 p21"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000644",
@@ -14909,7 +15530,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ร้อยละของแหล่งที่มาของก๊าซเรือนกระจก\" (percentage of sources of greenhouse gases), matching the statement.",
+      "locations": [
+        "PHY-V03 p21"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000645",
@@ -14932,7 +15562,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Map legend shows sea level fall and rise bins; caption gives \"2 มม.ต่อปี\" to \"มากกว่า 6 มม.ต่อปี\", matching the statement.",
+      "locations": [
+        "PHY-V03 p24"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000646",
@@ -14988,7 +15627,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption says CIRES stations, more than 20, found 1990 to 2005 temperature rose 4°F and the white area shrank.",
+      "locations": [
+        "PHY-V03 p28"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000648",
@@ -15011,7 +15659,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.83 caption: \"สภาวะปกติของการเคลื่อนที่ของกระแสลมและกระแสน้ำในมหาสมุทรแปซิฟิกใต้เขตร้อน\", a normal wind and current diagram for the tropical South Pacific.",
+      "locations": [
+        "PHY-V03 p29"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000649",
@@ -15034,7 +15691,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.84 caption: \"ช่วงของการเกิดปรากฏการณ์เอลนีโญ\" in the tropical South Pacific, matching the statement.",
+      "locations": [
+        "PHY-V03 p29"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000650",
@@ -15080,7 +15746,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The caption reads \"Figure 4.2\" on biome classification and geographical distribution of biomes, matching the statement.",
+      "locations": [
+        "PHY-V03 p43"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000652",
@@ -15103,7 +15778,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.4 caption reads \"examples of plant species found in tropical rainforest\" with source \"Blue Planet Biomes (2002)\".",
+      "locations": [
+        "PHY-V03 p44"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000653",
@@ -15126,7 +15810,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.5 caption reads \"ตัวอย่างพันธุ์พืชที่พบในทุ่งหญ้าเขตอบอุ่น\" (plant examples in temperate grassland), showing corn and wheat.",
+      "locations": [
+        "PHY-V03 p45"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000654",
@@ -15149,7 +15842,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.6 caption reads \"ตัวอย่างพันธุ์พืชที่พบในป่าผลัดใบเขตอบอุ่น\" (plant examples in temperate deciduous forest), showing white birch, lady fern and Guelder rose.",
+      "locations": [
+        "PHY-V03 p45"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000655",
@@ -15172,7 +15874,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.8 caption reads \"examples of plant species\" found in tropical grasslands (ทุ่งหญ้าเขตร้อน). The \"Tropical savanna climate\" filing is not visible on the page.",
+      "locations": [
+        "PHY-V03 p46"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000656",
@@ -15195,7 +15906,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.12 is captioned as examples of plant species found in the tundra region, under section 2.1.9 ทุนดรา.",
+      "locations": [
+        "PHY-V03 p48"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000657",
@@ -15218,7 +15938,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"การกินต่อกันเป็นทอดๆ ในโซ่อาหาร\" (sequential feeding in a food chain); source line reads National Biodiversity Teach-in (2014).",
+      "locations": [
+        "PHY-V03 p54"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000658",
@@ -15241,7 +15970,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ความสัมพันธ์ภายในสายใยอาหาร\" (relationships within a food web); source line reads Bigelow laboratory for ocean sciences (2014).",
+      "locations": [
+        "PHY-V03 p54"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000659",
@@ -15264,7 +16002,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The caption for the carbon cycle diagram (ภาพที่ 4.18) gives its source as Hofstra University (2014), matching the claim.",
+      "locations": [
+        "PHY-V03 p55"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000660",
@@ -15287,7 +16034,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The caption under figure 4.20 (nitrogen cycle) reads \"ที่มา: TYGAE Aex (n.d.)\", matching the stated source.",
+      "locations": [
+        "PHY-V03 p56"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000661",
@@ -15310,7 +16066,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.23 shows air pollution sources, including natural ones like Lightning and Fire and human ones like Industry and Transportation.",
+      "locations": [
+        "PHY-V03 p61"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000662",
@@ -15455,7 +16220,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.26 compares human hair, fine beach sand, and PM2.5/PM10 dust particle sizes, matching the claim's content. The \"filed under\" metadata is not visible on the page.",
+      "locations": [
+        "PHY-V03 p64"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000667",
@@ -15478,7 +16252,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"effects of acid rain on structures\" (ผลกระทบของฝนกรดต่อสิ่งก่อสร้าง); two carved-figure photographs appear, and the text links NOx to acid rain.",
+      "locations": [
+        "PHY-V03 p65"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000668",
@@ -15501,7 +16284,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption credits \"UNEP/GRID-Arendal (2010)\" and the map title reads \"Wastewater, a global problem with differing regional issues,\" matching the statement.",
+      "locations": [
+        "PHY-V03 p68"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000669",
@@ -15524,7 +16316,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.32 caption reads \"convergence zone กลางมหาสมุทรแปซิฟิก\", and the red band lies across the central Pacific.",
+      "locations": [
+        "PHY-V03 p75"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000670",
@@ -15547,7 +16348,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.33 caption reads \"การกระจายของแพขยะขนาดใหญ่ทั่วโลกในมหาสมุทร\", a global map of large debris patches in the oceans.",
+      "locations": [
+        "PHY-V03 p75"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000671",
@@ -15570,7 +16380,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ภาพที่ 4.35 เป้าหมายแห่งการพัฒนาที่ยั่งยืน (SDGs)\", so the figure is the Sustainable Development Goals.",
+      "locations": [
+        "PHY-V03 p79"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000672",
@@ -15682,7 +16501,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The diagram and text group cyclone hazards into three groups: storm surge (คลื่นพายุซัดฝั่ง), wind (ลม), and rain effects (ผลจากฝน).",
+      "locations": [
+        "PHY-V03 p95"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000676",
@@ -15705,7 +16533,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption labels Figure 5.5 as a tornado (พายุทอร์นาโด), and the photo shows a funnel cloud touching down.",
+      "locations": [
+        "PHY-V03 p98"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000677",
@@ -15751,7 +16588,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table 5.2 under the tsunami section lists all nine regions with the same percentage values, under the header \"ร้อยละ\".",
+      "locations": [
+        "PHY-V03 p106"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000679",
@@ -15876,7 +16722,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"องค์ประกอบในขอบวางแผนที่ประเทศไทย 1:50,000\", matching components in the margin of the Thailand 1:50,000 map.",
+      "locations": [
+        "TEC-V01 p20"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000684",
@@ -15922,7 +16777,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.13 shows a star for true north, an arrow for magnetic north and a line labelled \"GN\" for grid north, as the text describes.",
+      "locations": [
+        "TEC-V01 p24"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000686",
@@ -15945,7 +16809,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The caption reads \"ตารางกริดระบุตำแหน่งระบบพิกัดกริด UTM\" (UTM grid position table), matching the claim.",
+      "locations": [
+        "TEC-V01 p28"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000687",
@@ -15991,7 +16864,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.22 is titled \"การสร้างภาพตัดขวางจากเส้นชั้นความสูง\", showing a cross-section built from contour lines.",
+      "locations": [
+        "TEC-V01 p30"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000689",
@@ -16010,11 +16892,22 @@
     ],
     "claim_sha256": "25d10d3d86c28c7213f1b211d2b46cef8763701bf9a684a6edb6fea4bd1cab97",
     "quote_sha256": "7a1d3d1a97db6833576dc60952d73787b61827888286acc02bc8ce926615aa71",
-    "status": "verified",
-    "graph_policy": "audited",
+    "status": "corrected",
+    "graph_policy": "source_record_only",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-sonnet-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "Figure 1.26 caption says ridge and knoll (สันเขาและโกกหิน), not \"rock hill\"; labels show \"Ridge\" and \"Knoll\".",
+      "locations": [
+        "TEC-V01 p32"
+      ],
+      "scope": "scan_check",
+      "finding": "FND-C000689"
+    },
+    "reason": "Scan check: corrected. Figure 1.26 caption says ridge and knoll (สันเขาและโกกหิน), not \"rock hill\"; labels show \"Ridge\" and \"Knoll\". Textbook statement kept as a source record; scan-checked wording is in the linked finding."
   },
   {
     "id": "C000690",
@@ -16037,7 +16930,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-sonnet-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.27 caption covers saddle (สันเขาอานม้า) and peak (ยอดเขา); panels labeled \"Saddle\" and \"Peak\" with contour maps and photos.",
+      "locations": [
+        "TEC-V01 p32"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000691",
@@ -16060,7 +16962,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 1.41 caption describes two-way traffic movement with line size showing volume going and returning; the width scale runs 0 to 160 pedestrians.",
+      "locations": [
+        "TEC-V01 p40"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000692",
@@ -16083,7 +16994,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption 2.25 reads \"เงาที่ทอดยาว\" (long shadow) of Shwesandaw and neighbouring pagodas at Pagan, \"ถ่ายจากบัลลูน\" (taken from a balloon), under section 6.4 Shadow.",
+      "locations": [
+        "TEC-V01 p62"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000693",
@@ -16106,7 +17026,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 2.29 caption contrasts an asphalt road with bushes that have coarser texture (\"ลายเนื้อหยาบกว่า\"), matching the statement's texture difference.",
+      "locations": [
+        "TEC-V01 p64"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000694",
@@ -16129,7 +17058,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table shows Level I and II columns with categories 5 water, 6 wetland, and 7 barren land, each with examples.",
+      "locations": [
+        "TEC-V01 p68"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000695",
@@ -16244,7 +17182,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Category 7.1 lists \"dry salt flats\", and the photo caption reads \"Aerial photo of salt flats- approaching San Francisco International Airport\".",
+      "locations": [
+        "TEC-V01 p68"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000700",
@@ -16263,11 +17210,22 @@
     ],
     "claim_sha256": "9b247fcb790ab4f029db58a9f7634cac3a9115a5bc11287f49ef393dc185eeb4",
     "quote_sha256": "16d258a404cad4b344063fcee3f01eb08edaf0ab780211d5708d87d39423f955",
-    "status": "verified",
-    "graph_policy": "audited",
+    "status": "corrected",
+    "graph_policy": "source_record_only",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption says \"salt flats\", not \"dry salt flats\", and the photo shows water-filled ponds, so \"dry\" is not on the page.",
+      "locations": [
+        "TEC-V01 p68"
+      ],
+      "scope": "scan_check",
+      "finding": "FND-C000700"
+    },
+    "reason": "Scan check: corrected. The caption says \"salt flats\", not \"dry salt flats\", and the photo shows water-filled ponds, so \"dry\" is not on the page. Textbook statement kept as a source record; scan-checked wording is in the linked finding."
   },
   {
     "id": "C000701",
@@ -16313,7 +17271,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads land use in Devon, UK, with annotated labels on the aerial image. The \"record filed under\" classification is not visible on this page.",
+      "locations": [
+        "TEC-V01 p72"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000703",
@@ -16336,7 +17303,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption lists agricultural areas, forest, river, golf course and other areas of Duncan, British Columbia, Canada, shown in an aerial photo.",
+      "locations": [
+        "TEC-V01 p72"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000704",
@@ -16428,7 +17404,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption reads \"ภาพที่ 3.2 ประเภทของการรับรู้จากระยะไกล\" (types of remote sensing), with panels (a) passive and (b) active.",
+      "locations": [
+        "TEC-V01 p83"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000708",
@@ -16451,7 +17436,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.4 is titled characteristics of electromagnetic waves (ลักษณะของคลื่นแม่เหล็กไฟฟ้า), matching the statement.",
+      "locations": [
+        "TEC-V01 p86"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000709",
@@ -16474,7 +17468,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.5 is titled wavelength of electromagnetic waves and shows a labeled wavelength scale from radio to gamma ray.",
+      "locations": [
+        "TEC-V01 p86"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000710",
@@ -16497,7 +17500,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.7 plots reflectance curves for Soil, Vegetation and Water, and the text says objects can be told apart into three types on this basis.",
+      "locations": [
+        "TEC-V01 p90"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000711",
@@ -16553,7 +17565,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of ภาพที่ 3.14 reads \"การทำข้อมูลภาพสีผสมจริง (RGB 321) จากดาวเทียม Landsat 5 TM\", matching the claim's true color composite and Landsat 5 TM.",
+      "locations": [
+        "TEC-V01 p102"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000713",
@@ -16576,7 +17597,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table 3.6 lists land use with sample image, color, texture (เนื้อภาพ), shape (รูปร่าง) and pattern (รูปแบบ) for Landsat 5 TM (RGB 453).",
+      "locations": [
+        "TEC-V02 p1"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000714",
@@ -16599,7 +17629,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 3.21 shows five numbered steps from selecting satellite data to accuracy assessment (\"การประเมินความถูกต้อง\"). The \"filed under\" label is not visible on the page.",
+      "locations": [
+        "TEC-V02 p3"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000715",
@@ -16622,7 +17661,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "The caption reads \"พื้นที่น้ำท่วมในประเทศกัมพูชา\", meaning flooded areas in Cambodia, matching Figure 3.29.",
+      "locations": [
+        "TEC-V02 p8"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000716",
@@ -16668,7 +17716,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of ภาพที่ 3.31 names Minneapolis and St. Paul, Minnesota (รัฐมินนิโซตา), shows urban expansion, and cites U.S. Geological Survey (2014). The \"Urban sprawl\" filing cannot be checked from the page.",
+      "locations": [
+        "TEC-V02 p9"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000718",
@@ -16691,7 +17748,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.2 is captioned \"ข้อมูลเวกเตอร์ และข้อมูลแรสเตอร์\" (vector and raster data) under the spatial data section 3.1.",
+      "locations": [
+        "TEC-V02 p17"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000719",
@@ -16714,7 +17780,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Table 4.2 compares the four scales across classifying, ranking, calculating and true zero (ศูนย์ที่แท้จริง), matching the statement.",
+      "locations": [
+        "TEC-V02 p20"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000720",
@@ -16737,7 +17812,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption says query selects areas over 500 ตารางเมตร (square meters), with A and B grey. Figure shows A(750), B(800) grey; C(750) is not grey.",
+      "locations": [
+        "TEC-V02 p21"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000721",
@@ -16760,7 +17844,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.5 shows areas A, B, C and D reclassified into high, medium and low groups, as the statement describes.",
+      "locations": [
+        "TEC-V02 p22"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000722",
@@ -16783,7 +17876,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.7 caption reads clipping a rectangular area by a circular area's boundary, matching the statement.",
+      "locations": [
+        "TEC-V02 p22"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000723",
@@ -16806,7 +17908,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Figure 4.8 caption describes erasing a rectangular area by a circular area's boundary, matching the statement.",
+      "locations": [
+        "TEC-V02 p22"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000724",
@@ -16829,7 +17940,16 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of ภาพที่ 4.9 says areas A and B are merged into a new merged data layer, matching the statement.",
+      "locations": [
+        "TEC-V02 p23"
+      ],
+      "scope": "scan_check"
+    }
   },
   {
     "id": "C000725",
@@ -16852,6 +17972,15 @@
     "graph_policy": "audited",
     "reference_date": null,
     "qualification": "Evidence attachment: scan-checked quote and Claude review, not independent; quotation on the workspace.",
-    "role": "evidence"
+    "role": "evidence",
+    "scan_check": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "supported",
+      "explanation": "Caption of Figure 4.16 says size indicates students (ขนาด) and color indicates teachers (สี), as the statement says.",
+      "locations": [
+        "TEC-V02 p27"
+      ],
+      "scope": "scan_check"
+    }
   }
 ]
