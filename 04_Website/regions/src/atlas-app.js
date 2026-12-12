@@ -42,7 +42,6 @@ function pageList(list, entries, append) {
 // ---------------------------------------------------------------- data
 const G = AtlasGraph;
 const BRANCH_LIGHT = G.BRANCH_COLORS, BRANCH_DARK = ['#8bc0a9', '#d3aa74', '#cc8e91', '#8db8da', '#b3a0dc', '#a9bd84'];
-const coreConcepts = new Map(original.concepts.map(c => [c.id, c]));
 const knowledgeBy = new Map();
 for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.concept, []); knowledgeBy.get(k.concept).push(k); }
 const assetsBy = new Map();

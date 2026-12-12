@@ -39,9 +39,9 @@
       S.ox = new Float32Array(S.N); S.oy = new Float32Array(S.N); S.ovx = new Float32Array(S.N); S.ovy = new Float32Array(S.N);
       S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
       S.moving.clear(); S.tug.clear(); S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
-      S.adj = Array.from({ length: S.N }, () => []);
-      model.nodes.forEach((n, i) => { if (n.parent >= 0) { S.adj[i].push({ to: n.parent, kind: 'tree' }); S.adj[n.parent].push({ to: i, kind: 'tree' }); } });
-      model.edges.forEach((e, k) => { S.adj[e.a].push({ to: e.b, kind: 'rel', k }); S.adj[e.b].push({ to: e.a, kind: 'rel', k }); });
+      // No selection exists at launch. Build the interaction index once on first use.
+      S.adj = null;
+      S.initialLabels = true;
       S.regions = (regions || []).map(r => Object.assign({}, r, { size: Math.sqrt(Math.max(1, areaOf(r.coarse))) })).sort((a, b) => a.depth - b.depth);
       S.regionOf = new Map(S.regions.map(r => [r.v, r]));
       let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
@@ -49,7 +49,7 @@
       for (let i = 0; i < S.N; i++) grow(hx[i], hy[i]);
       for (const r of S.regions) if (r.depth === 0) for (const l of r.coarse) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
       S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 };
-      paint(); regrid(); fit({ instant: true }); invalidate();
+      paint(); S.grid.clear(); fit({ instant: true }); invalidate();
     }
     function trail(loops) {
       const p = new Path2D();
@@ -171,11 +171,20 @@
     }
 
     // ---------- selection ----------
+    function neighbors(i) {
+      if (!S.adj) {
+        const model = S.model;
+        S.adj = Array.from({ length: S.N }, () => []);
+        model.nodes.forEach((n, i) => { if (n.parent >= 0) { S.adj[i].push({ to: n.parent, kind: 'tree' }); S.adj[n.parent].push({ to: i, kind: 'tree' }); } });
+        model.edges.forEach((e, k) => { S.adj[e.a].push({ to: e.b, kind: 'rel', k }); S.adj[e.b].push({ to: e.a, kind: 'rel', k }); });
+      }
+      return S.adj[i];
+    }
     function select(i, { fly = false, zoom = 0, silent = false } = {}) {
       S.sel = i; S.nbr = new Set(); S.nbrEdges = []; S.labelKey = '';
       if (i >= 0) {
         S.nbr.add(i);
-        for (const a of S.adj[i]) { S.nbr.add(a.to); S.nbrEdges.push({ a: i, b: a.to, kind: a.kind, k: a.k }); }
+        for (const a of neighbors(i)) { S.nbr.add(a.to); S.nbrEdges.push({ a: i, b: a.to, kind: a.kind, k: a.k }); }
         if (fly) flyTo({ x: px(i), y: py(i), z: Math.min(Math.max(S.cam.z, zoom || 1.35), zMax()) });
       }
       invalidate(); if (!silent) emit('select', i);
@@ -183,6 +192,7 @@
 
     // ---------- hit testing ----------
     function candidatesNear(sx, sy, reach) {
+      if (!S.grid.size) regrid();
       const w = toWorld(sx, sy), rw = reach / S.cam.z, out = [], seen = new Set();
       const test = i => { if (seen.has(i)) return; seen.add(i); const d = Math.hypot(toScreenX(px(i)) - sx, toScreenY(py(i)) - sy); if (d <= reach) out.push({ i, d }); };
       const x0 = Math.floor((w.x - rw) / CELL), x1 = Math.floor((w.x + rw) / CELL), y0 = Math.floor((w.y - rw) / CELL), y1 = Math.floor((w.y + rw) / CELL);
@@ -332,7 +342,8 @@
       for (const r of subjects.slice(0, phone ? 16 : 40)) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
       // Concepts: hierarchy and importance first, then nearness to the middle of the view.
       const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
-      for (const i of S.visible) {
+      // Below every eligible zoom threshold only region names can appear.
+      if (z >= 0.28) for (const i of S.visible) {
         if (next.has(i)) continue; const n = nodes[i];
         const need = n.depth === 1 && n.status === 'core' ? 0.36 : n.status === 'core' ? 0.5 : 0.78 - 0.5 * n.imp;
         if (z < need || (z < need + 0.04 && !S.labels.get(i)?.on)) continue;
@@ -397,7 +408,10 @@
       const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
       let pending = false;
       if (stamp !== S.labelKey) { if (!busy || dt >= 1000) { placeLabels(now); S.labelKey = stamp; locateView(); } else pending = !!S.anim || !!S.inertia; }
-      const ease = dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = pending;
+      // First paint should show legible names immediately, without redrawing
+      // the entire map for an initial fade. Later transitions still animate.
+      const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = pending;
+      S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       const halo = dark ? 'rgba(17,27,27,.86)' : 'rgba(245,244,238,.86)';
       for (const kind of [2, 1, 0]) for (const [i, l] of S.labels) {
@@ -508,7 +522,7 @@
     }
     function startTug(n) {
       S.tug.clear(); S.moving.add(n);
-      for (const a of S.adj[n].slice(0, 40)) { S.tug.set(a.to, a.kind === 'tree' ? 0.22 : 0.06 + 0.2 * (S.model.edges[a.k].w || 0)); S.moving.add(a.to); }
+      for (const a of neighbors(n).slice(0, 40)) { S.tug.set(a.to, a.kind === 'tree' ? 0.22 : 0.06 + 0.2 * (S.model.edges[a.k].w || 0)); S.moving.add(a.to); }
     }
     canvas.addEventListener('pointerdown', e => {
       if (e.button !== 0 || S.pointers.size >= 2) return;
