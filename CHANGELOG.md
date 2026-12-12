@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-12. Restored one-tap Reset position, tuned native UI typography and recorded owner acceptance of English fallbacks and manual approval for the first release. Publication remains pending.
+
 2026-12-12. Reduced first-frame work, added real-data startup checks, control screenshots, Thai proposals and an opt-in backed-up website sync plan for #71.
 
 2026-12-12. Compared the [first main candidate](00_Master/RELEASE_CHECKLIST.md) with Sites v15 and added bilingual release search checks. No deployment or PC sync.

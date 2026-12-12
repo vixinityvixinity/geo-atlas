@@ -192,14 +192,15 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .panel { padding-top: .3rem; }
   .layout-note { bottom: calc(var(--dock) + 1rem); }
 }
-@media (max-width: 23.5em) {
+@media (max-width: 23em) {
   .reset-position { padding: 0; }
   .reset-position span { display: none; }
   .brand b { font-size: 1.1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reset-position:active, .search-pill:active, .tool:active { scale: 1; }
-  * { transition: none !important; animation: none !important; } }
+  * { transition: none !important; animation: none !important; }
+}
 .footnote { border-top: 1px solid var(--border); margin: .7rem 0; padding-top: .55rem; color: var(--muted); font-size: .8rem; line-height: 1.45; }
 .footnote p { margin: .3rem 0; }
 .footnote a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }

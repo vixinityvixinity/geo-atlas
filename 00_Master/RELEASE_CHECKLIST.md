@@ -2,6 +2,12 @@
 
 **Hold for owner review.** Main baseline 278a281e50d795580392de89631b1f620f52f63c predates the performance fix. Do not deploy that build as the revised release. After an owner-authorized merge, record the new full main SHA and manifest digest in #57 and obtain approval for that exact pair. Repeat if main moves. Neither the PR head nor an Actions merge ref is a production candidate.
 
+## Owner decisions
+
+- Approved for this release — keep the 45 English fallbacks and use written manual authorization. The wording proposals remain separate from Core.
+- Requested change — restore Reset position. Review the updated screenshots below. The legend remains in View and there is no manual branches-only switch.
+- Still pending — approval of the PR for merge, the post-merge main SHA and digest for handoff, then separate publication authorization. No PC sync is implied.
+
 ## Evidence
 
 Historical baseline only. [Main CI](https://github.com/vixinityvixinity/geo-atlas/actions/runs/48982542486) passed. Its six dist files match the clean local build byte for byte. SHA-256 of build-manifest.json is `b7ca82e6bcab7a847340747ed2e2c7e0f180edabd78a19814192b8e9ca67a01c`. Core schema 0.2.0, data tree `08efe7f421f54d7f64c6c05fa349cddcf0b71fc5`. 571 concepts plus 23 headings, 665 relationships, 681 claims, 327 findings, 150 finding sources. Regions starts with inline geometry and loads hashed fine contours.
@@ -10,7 +16,7 @@ Gate passed with 0 errors and 8 warnings. Require both layout checks and release
 
 ### Startup and interaction budgets
 
-Windows i5-12400, Node 22.23.5, Playwright 1.62.1 with bundled Chromium headless shell 151.0.7922.34. Local renderer revision f9a62bd. All times in ms. The unmodified dist has 571 concepts plus 23 headings. Synthetic sizes include headings and use seed 13.
+Windows i5-12400, Node 22.23.5, Playwright 1.62.1 with bundled Chromium headless shell 151.0.7922.34. Baseline before the reset control at f9a62bd. Use the latest PR checks for current results. All times in ms. The unmodified dist has 571 concepts plus 23 headings. Synthetic sizes include headings and use seed 13.
 
 | Dataset | View | Startup samples in order | Median | Hydration¹ | Draw p95 | Frame interval p95 |
 |---|---|---|---:|---:|---:|---:|
@@ -32,24 +38,24 @@ Anonymous HTTP returned 401. Sites confirmed successful v15 deployment and the s
 - All 71 concepts and labels, 47 aliases, 37 relations, 25 claims, 144 findings and 144 finding source IDs survive. No lost navigation or membership rows. Thirteen concepts gain evidence and all nine coverage records retain prior excerpt pages. HUM-04-p0054-c01 now uses the 2025 Singapore sourcing statement and three scientific references instead of two. Keep Core wording separate from the source claim.
 - All three GeoLab files match after newline normalization. V000006 remains external_pending in Core. The website launch map opens Dune Wind Lab at G000015. Both versions filter claims to audited entries. Dark mode, browse, hash navigation, search, zoom, fit and relationship visibility remain.
 - Review the control differences below. The legend moved into View. No missing packaged data or lab was found.
-- Owner content decision — 526/571 Thai concept labels and 23/23 Thai heading labels. G000027 through G000071 retain English fallback as on live. Review Thai wording and the held Taiga, Food security ID, 125 links and unclear claim separately under #57. Do not promote held material during publication. See [45 proposals](THAI_LABEL_PROPOSALS.md), including 10 owner flags. No proposed label ships.
+- Approved fallback — 526/571 Thai concept labels and 23/23 Thai heading labels. G000027 through G000071 retain English fallback as on live. Review Thai wording and the held Taiga, Food security ID, 125 links and unclear claim separately under #57. Do not promote held material during publication. See [45 proposals](THAI_LABEL_PROPOSALS.md), including 10 owner flags. No proposed label ships.
 
 ### Control comparison
 
-Before shows the verified v15 checkout. After shows the PR release build. Same Chromium, light mode, reduced motion and CSS pixel size in each pair. Phone uses touch emulation. Open images at full size to inspect the controls.
+Before shows the verified v15 checkout. After shows the PR release build. Same Chromium, light mode, reduced motion and CSS pixel size in each pair. The interface follows the [Apple Design typography guidance](https://www.ui-skills.com/skills/emilkowalski/apple-design) with native system type, tighter headings and roomier captions. Geographic labels retain their cartographic serif. At 23em or narrower, reset shows an arrow with an accessible name. Phone uses touch emulation. Open images at full size to inspect the controls.
 
 | Owner decision | Before | After |
 |---|---|---|
-| Reset position | Separate reset clears the URL fragment, restores default overview and closes the sheet | Fit recenters the camera. Browse returns to the tree. Neither gives a single full reset. |
+| Reset position | Separate reset clears the URL fragment, restores default overview and closes the sheet | Reset position clears the fragment, selection, search and branch focus, closes the phone sheet and fits all branches. It preserves language and theme. Fit remains camera-only. |
 | Lightweight overview | An on-screen choice to show main branches | No manual simplification. Automatic bitmap caching during motion at 1,000+ nodes changes rendering cost, not the chosen content. The current 594-node map stays vector. |
 | Legend | Always visible in Explore, with parent and provisional line samples | Browse → View contains the parent and provisional line samples below the switches. Open View and scroll on phone. |
 
 | Desktop · 1440 × 900 | Before | After |
 |---|---|---|
-| Map and reset | ![v15 reset](release-71/desktop-before-map.png) | ![Regions fit](release-71/desktop-after-map.png) |
+| Map and reset | ![v15 reset](release-71/desktop-before-map.png) | ![Regions reset and fit](release-71/desktop-after-map.png) |
 | Overview and legend | ![v15 controls](release-71/desktop-before-view.png) | ![Regions View](release-71/desktop-after-view.png) |
 | Phone · 390 × 844 | Before | After |
-| Map and reset | ![v15 phone reset](release-71/phone-before-map.png) | ![Regions phone fit](release-71/phone-after-map.png) |
+| Map and reset | ![v15 phone reset](release-71/phone-before-map.png) | ![Regions phone reset and fit](release-71/phone-after-map.png) |
 | Overview and legend | ![v15 phone switches](release-71/phone-before-view.png) | ![Regions phone View](release-71/phone-after-view.png) |
 
 Compare the old branches-only mode on [desktop](release-71/desktop-before-light.png) and [phone](release-71/phone-before-light.png). The owner can accept these differences or request specific controls back before publication.
@@ -95,7 +101,7 @@ The script checks current main, HEAD and all 18 expected PC states, backs up ori
 
 ## Owner runbook
 
-1. The owner configured **atlas-production** with only branch **main** and no tags. The API returned only branch_policy. This private repository has no required reviewer rule. Branch restriction alone cannot enforce owner approval. Check [environment settings](https://github.com/vixinityvixinity/geo-atlas/settings/environments) again before dispatch. If available require only @vixinityvixinity and disable bypass. Otherwise **stop unless the owner explicitly accepts manual approval on #57** for this release. Record owner, exact main SHA, digest and decision there before dispatch. Keep Sites credentials outside Actions. See [GitHub plan limits](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments).
+1. The owner configured **atlas-production** with only branch **main** and no tags. The API returned only branch_policy. This private repository has no required reviewer rule. Branch restriction alone cannot enforce owner approval. Check [environment settings](https://github.com/vixinityvixinity/geo-atlas/settings/environments) again before dispatch. If available require only @vixinityvixinity and disable bypass. The owner accepted a manual gate for this release. The exact artifact still requires written approval on #57. Record owner, exact main SHA, digest and decision there before dispatch. Keep Sites credentials outside Actions. See [GitHub plan limits](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments).
 2. In a clean trusted clone with Python 3.12, Node 22 and Playwright 1.62.1 and its Chromium installed as in verify.yml, without browser overrides, run in PowerShell. Stop on any failure. Verify the printed SHA, counts and digest against the approved record. Inspect the exact main push gate including performance.
 
 ~~~powershell
