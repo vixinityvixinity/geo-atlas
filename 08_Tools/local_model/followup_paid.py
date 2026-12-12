@@ -3,6 +3,7 @@
   python followup_paid.py external <dir>          # no model calls: fetch each reference page, check its quote verbatim
   python followup_paid.py scan <dir> [--cap 3]    # paid Sonnet: every drafted quote against its rendered scan page
   python followup_paid.py review <dir> [--cap 3]  # paid Sonnet: strict text review of what the scan check passed
+  python followup_paid.py export <dir>           # no model calls: verdicts.json (parsed checks, no quotes or replies)
   python followup_paid.py status <dir>
 
 Self-contained on purpose: it reads only <dir>/claims.json and <dir>/review-input.json (written by
@@ -111,10 +112,16 @@ def dump(path, value):
 
 
 # ---------------------------------------------------------------- spend
+def exported(folder):
+    """verdicts.json written by `export`: the parsed checks without the model replies (moved off the PC that way)."""
+    path = folder / "verdicts.json"
+    return load(path) if path.exists() else None
+
+
 def spent(folder):
     path = folder / "usage.jsonl"
     if not path.exists():
-        return 0.0
+        return exported(folder)["usd"] if exported(folder) else 0.0
     return sum(json.loads(x)["usd"] for x in path.read_text(encoding="utf-8").splitlines() if x.strip())
 
 
@@ -199,6 +206,8 @@ def parse_scan(text, wanted):
 
 
 def scan_results(folder):
+    if not (folder / "scan-check").exists() and exported(folder):
+        return exported(folder)["scan"]
     claims = load(folder / "claims.json")
     out = {}
     for k, (_, rows) in enumerate(scan_batches(claims), 1):
@@ -266,6 +275,8 @@ def parse_review(text, wanted):
 
 
 def review_results(folder):
+    if not (folder / "review").exists() and exported(folder):
+        return exported(folder)["review"]
     out = {}
     for kind, batches in review_batches(folder).items():
         for k, batch in enumerate(batches, 1):
@@ -338,6 +349,16 @@ def external(folder, opener=fetch):
     return rows
 
 
+def export(folder):
+    """verdicts.json: per claim id the parsed scan row (note cut to 160 characters) and review row, plus the spend.
+    It carries no quote and no model reply, so it can leave the workspace; `ingest_followup.py` reads it."""
+    scans = {i: {**r, "note": r.get("note", "")[:160]} for i, r in scan_results(folder).items()}
+    value = {"schema": 1, "claims": len(load(folder / "claims.json")), "scan": scans,
+             "review": review_results(folder) if (folder / "review").exists() else {}, "usd": round(spent(folder), 4)}
+    dump(folder / "verdicts.json", value)
+    print(f"verdicts.json: {len(scans)} scan rows, {len(value['review'])} review rows, ${value['usd']:.3f}")
+
+
 def status(folder):
     scans = scan_results(folder)
     reviews = review_results(folder) if (folder / "review").exists() else {}
@@ -350,7 +371,7 @@ def status(folder):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=("external", "scan", "review", "status"))
+    parser.add_argument("command", choices=("external", "scan", "review", "export", "status"))
     parser.add_argument("folder", type=Path)
     parser.add_argument("--cap", type=float, default=3.0)
     args = parser.parse_args(argv)
@@ -360,6 +381,8 @@ def main(argv=None):
         scan(args.folder, args.cap)
     elif args.command == "review":
         review(args.folder, args.cap, load(args.folder / "review-input-types.json"))
+    elif args.command == "export":
+        export(args.folder)
     else:
         status(args.folder)
 
