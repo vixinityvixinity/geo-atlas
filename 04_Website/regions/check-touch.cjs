@@ -37,6 +37,56 @@ const emptySpot = page => page.evaluate(() => {
 });
 const screenOf = (page, i) => page.evaluate(i => { const p = __atlas.world.position(i), r = document.getElementById('map').getBoundingClientRect(); return { x: p.x + r.left, y: p.y + r.top }; }, i);
 
+// Inspect actual canvas commands while the pointer is down. metrics() forces
+// a settled draw, so calling it here would mask the disappearing layers.
+async function checkPanLayers(page, cdp, mobile) {
+  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+  await centreOnNode(page, 'G000057'); // Remote sensing
+  const spot = await emptySpot(page);
+  assert.ok(spot, 'Remote sensing pan needs a clear start');
+  await page.evaluate(() => {
+    const ctx = document.getElementById('map').getContext('2d');
+    for (const key of ['clearRect', 'fill', 'lineTo']) {
+      const draw = ctx[key];
+      ctx[key] = function (...args) {
+        if (key === 'clearRect') window.layerCounts = { fills: 0, lines: 0 };
+        if (key === 'fill' && args[0] instanceof Path2D) layerCounts.fills++;
+        if (key === 'lineTo') layerCounts.lines++;
+        return draw.apply(this, args);
+      };
+    }
+    __atlas.world.invalidate();
+  });
+  await idle(page);
+  const before = await page.evaluate(() => ({
+    ...layerCounts, frame: __atlas.world.state.frames, labels: __atlas.world.state.labelAt
+  }));
+  assert.ok(before.fills > 2 && before.lines > 2, 'detail fixture lacks overlays');
+  const { x, y } = spot;
+  if (mobile) await touch(cdp, 'touchStart', [[x, y]]);
+  else { await page.mouse.move(x, y); await page.mouse.down(); }
+  await page.waitForFunction(frame => {
+    const s = __atlas.world.state;
+    return s.pointers.size && s.frames > frame && !s.raf;
+  }, before.frame, { timeout: 3000 });
+  const held = await page.evaluate(() => layerCounts);
+  assert.equal(held.fills, before.fills, 'territories vanished on press');
+  assert.equal(held.lines, before.lines, 'hierarchy vanished on press');
+
+  const dx = x > page.viewportSize().width / 2 ? -48 : 48;
+  if (mobile) await touch(cdp, 'touchMove', [[x + dx, y]]);
+  else await page.mouse.move(x + dx, y);
+  await page.waitForFunction(t => {
+    const s = __atlas.world.state;
+    return s.drag?.moved && s.drag.n < 0 && s.labelAt > t && !s.raf;
+  }, before.labels, { timeout: 4000 });
+  const pan = await page.evaluate(() => ({ ...layerCounts, names: __atlas.world.state.labelRects.length }));
+  assert.ok(pan.fills > 2 && pan.lines > 2 && pan.names, 'layers missing during pan');
+  if (mobile) await touch(cdp, 'touchCancel', []);
+  else await page.mouse.up();
+  await idle(page);
+}
+
 async function run(browser, { name, mobile }) {
   const ctx = await browser.newContext(mobile
     ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }
@@ -187,6 +237,11 @@ async function run(browser, { name, mobile }) {
   const second = await page.evaluate(() => Array.from({ length: Math.min(80, __atlas.model.nodes.length) }, (_, i) => __atlas.world.worldPosition(i)));
   assert.deepEqual(second, first, name + ': layout changed between loads');
 
+  if (release) {
+    await page.waitForFunction(() => __atlas.world.state.regions.every(r => r.outer && r.inner));
+    await checkPanLayers(page, cdp, mobile);
+    report.panLayers = 'ok';
+  }
   assert.deepEqual(errors, [], name + ': page errors');
   await ctx.close();
   return report;

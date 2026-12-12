@@ -25,7 +25,7 @@
       dark: false, lang: 'en', showLinks: false, sel: -1, hover: -1, nbr: new Set(), nbrEdges: [],
       moving: new Set(), tug: new Map(), pointers: new Map(), gesture: null, drag: null, raf: 0, last: 0,
       fitZ: 1, bounds: null, grid: new Map(), adj: null, sx: null, sy: null, buckets: [], rad: null,
-      regions: [], regionOf: new Map(), labels: new Map(), labelAt: 0, labelKey: '', labelRects: [], reserved: [], reservedAt: -1e9, place: '',
+      regions: [], regionOf: new Map(), labels: new Map(), labelAt: 0, heldTimer: 0, heldKey: null, labelKey: '', labelRects: [], reserved: [], reservedAt: -1e9, place: '',
       visible: [], frameMs: [], drawMs: [], frames: 0, listeners: {}, colors: [], inertia: null,
     };
     const CELL = 36;
@@ -38,6 +38,7 @@
       S.model = model; S.N = model.nodes.length; S.hx = hx; S.hy = hy; S.colors = colors;
       S.ox = new Float32Array(S.N); S.oy = new Float32Array(S.N); S.ovx = new Float32Array(S.N); S.ovy = new Float32Array(S.N);
       S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
+      S.labelView = null;
       S.moving.clear(); S.tug.clear(); S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
       // No selection exists at launch. Build the interaction index once on first use.
       S.adj = null;
@@ -273,7 +274,7 @@
 
     // ---------- labels ----------
     // A label is a block of lines fixed to its concept by a screen offset. Placement runs when the
-    // view has changed (after camera motion settles); between runs labels ride their concepts.
+    // view changes, with bounded refreshes during motion. Between runs labels ride their concepts.
     const rectOf = l => { const x = toScreenX(px(l.i)) + l.dx, y = toScreenY(py(l.i)) + l.dy; return { x0: x, y0: y, x1: x + l.w, y1: y + l.h, i: l.i, kind: l.kind }; };
     function reservedRects(now) {
       if (now - S.reservedAt < 600) return S.reserved;
@@ -281,7 +282,7 @@
       for (const q of ['.map-tools', '.reset-position', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
       return S.reserved;
     }
-    function placeLabels(now) {
+    function placeLabels(now, moving = false) {
       const { W, H, sx, sy, rad } = S, z = S.cam.z, nodes = S.model.nodes, phone = W < 600, bottom = H - S.inset, dim = S.sel >= 0;
       const cell = 64, taken = new Map(), dots = new Map(), DC = 32;
       const key = (a, b) => a * 4099 + b;
@@ -293,6 +294,17 @@
       for (const r of reservedRects(now)) occupy(r.x0, r.y0, r.x1, r.y1);
 
       const next = new Map();
+      // On a long pan, keep valid names fixed to their nodes and fill only
+      // the newly exposed gaps. Save polygon scoring for a stationary camera.
+      if (moving) {
+        for (const [i, label] of S.labels) {
+          if (!label.on) continue;
+          const { x0, y0, x1, y1 } = rectOf(label);
+          if (x0 < 5 || y0 < 5 || x1 > W - 5 || y1 > bottom - 4 || blocked(x0, y0, x1, y1, 4)) continue;
+          occupy(x0, y0, x1, y1);
+          next.set(i, label);
+        }
+      }
       // kind 0 branch name, 1 subject name, 2 concept name
       const tryPlace = (i, kind, must) => {
         if (next.has(i)) return true;
@@ -301,7 +313,7 @@
         const font = kind < 2 ? (kind === 0 ? '600 ' : '400 ') + size + 'px ' + SERIF : (i === S.sel || n.imp > 0.34 ? '600 ' : '500 ') + size + 'px ' + SANS;
         const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
         let best = null, options = 0;
-        const region = kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
+        const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
         const seen = new Set(), here = onScreen(i);
         for (const max of widths) {
           const t = wrapText(name, font, max), sig = t.lines.length + '|' + t.w; if (seen.has(sig)) continue; seen.add(sig);
@@ -312,6 +324,7 @@
             for (const u of [0.25, 0.5, 0.75]) for (const v of [0.18, 0.34, 0.5, 0.66, 0.82]) spots.push([bx0 + (bx1 - bx0) * u - w / 2 - x, by0 + (by1 - by0) * v - h / 2 - y, 1]);
           }
           spots.forEach(([dx, dy, al], k) => {
+            if (moving && best) return;
             const x0 = x + dx, y0 = y + dy, id = max + ':' + k;
             if (x0 < 5 || x0 + w > W - 5 || y0 < 5 || y0 + h > bottom - 4) return;
             if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : 5)) return;
@@ -330,6 +343,7 @@
             options++;
             if (!best || cost < best.cost) best = { cost, dx, dy, w, h, lines: t.lines, al, spot: id };
           });
+          if (moving && best) break;
         }
         if (!best) return false;
         occupy(x + best.dx, y + best.dy, x + best.dx + best.w, y + best.dy + best.h);
@@ -351,11 +365,16 @@
         list.push([n.imp + 0.14 * (1 - Math.hypot(sx[i] - cx, sy[i] - cy) / far) + (o && o.on ? 0.1 : 0), i]);
       }
       list.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-      for (let k = 0; k < list.length && next.size < limit; k++) tryPlace(list[k][1], 2, false);
+      const deadline = moving ? performance.now() + 2 : Infinity;
+      for (let k = 0; k < list.length && next.size < limit; k++) {
+        if (moving && performance.now() >= deadline) break;
+        tryPlace(list[k][1], 2, false);
+      }
 
       for (const [i, l] of S.labels) if (!next.has(i)) l.on = false;
       for (const [i, l] of next) { const o = S.labels.get(i); l.on = true; l.alpha = o ? (o.spot === l.spot && o.kind === l.kind ? o.alpha : Math.min(o.alpha, 0.35)) : 0; S.labels.set(i, l); }
       S.labelAt = now;
+      S.labelView = { x: S.cam.x, y: S.cam.y, z };
     }
     // A region is named while its anchor is in view, or while a good part of it is and it does not yet fill the screen.
     const inSight = r => {
@@ -368,14 +387,17 @@
     // ---------- drawing ----------
     // Render the same base layer once in world coordinates for moving cameras. No
     // labels, selection or displaced nodes are baked in. Cap memory at 16 MiB.
+    // The texture resolution may be much lower than its display zoom. Bake
+    // detail through the whole cached range so motion never drops a layer.
+    const cacheZoom = 0.65;
     function overview() {
       if (S.overview) return S.overview;
       const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
-      const z = Math.min(0.65, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
+      const z = Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
       const layer = document.createElement('canvas');
       layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
       baseLayer(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
-        b.minY + layer.height / (2*z), z, layer.height / 2, true);
+        b.minY + layer.height / (2*z), z, layer.height / 2, cacheZoom);
       layer.className = 'map-overview';
       layer.hidden = true;
       layer.setAttribute('aria-hidden', 'true');
@@ -392,7 +414,9 @@
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
       let tp1;
-      if (busy && dt < 1000 && z < 0.65 && N >= 1000 && !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0)) {
+      const cached = busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
+        !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
+      if (cached) {
         const { layer, z: scale } = overview();
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
@@ -401,16 +425,38 @@
         tp1 = performance.now();
       } else {
         if (S.overview && !S.overview.layer.hidden) S.overview.layer.hidden = true;
-        tp1 = baseLayer(ctx, W, H, DPR, cx, cy, z, hh, busy);
+        tp1 = baseLayer(ctx, W, H, DPR, cx, cy, z, hh);
       }
       const tp2 = performance.now();
       // Names
       const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
-      let pending = false;
-      if (stamp !== S.labelKey) { if (!busy || dt >= 1000) { placeLabels(now); S.labelKey = stamp; locateView(); } else pending = !!S.anim || !!S.inertia; }
+      // Keep labels attached through motion. A short pause with a finger still
+      // down deserves the same full placement as releasing the pointer.
+      const held = S.pointers.size && !S.moving.size && stamp !== S.labelKey ? stamp : null;
+      if (S.heldKey !== held) {
+        clearTimeout(S.heldTimer);
+        S.heldKey = held;
+        S.heldTimer = held ? setTimeout(() => {
+          S.heldTimer = 0;
+          invalidate();
+        }, 100) : 0;
+      }
+      if (stamp !== S.labelKey) {
+        const full = !busy || dt >= 1000 || (held && !S.heldTimer);
+        const prev = S.labelView;
+        if (full) {
+          if (cached) project(S, W, H, cx, cy, z, hh);
+          placeLabels(now);
+          S.labelKey = stamp;
+          locateView();
+        } else if (!cached && prev && z >= cacheZoom && now - S.labelAt >= 110 &&
+          (Math.hypot(cx - prev.x, cy - prev.y) * z > Math.min(W, H) / 3 || z > prev.z * 1.5)) {
+          placeLabels(now, true);
+        }
+      }
       // First paint should show legible names immediately, without redrawing
       // the entire map for an initial fade. Later transitions still animate.
-      const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = pending;
+      const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
       S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       const halo = dark ? 'rgba(17,27,27,.86)' : 'rgba(245,244,238,.86)';
@@ -431,17 +477,22 @@
       pr.under = pr.under * 0.9 + (tp1 - tp0) * 0.1; pr.nodes = pr.nodes * 0.9 + (tp2 - tp1) * 0.1; pr.labels = pr.labels * 0.9 + (tp3 - tp2) * 0.1;
       return fading;
     }
-    function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, busy) {
-      const { N, model, dark } = S, hw = W / 2, m = 24;
-      const { sx, sy, rad, visible } = ctx.canvas === canvas ? S : {
-        sx: new Float32Array(N), sy: new Float32Array(N), rad: new Float32Array(N), visible: []
-      };
-      const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
+    function project({ sx, sy, rad, visible }, W, H, cx, cy, z, hh) {
+      const { N, model } = S, hw = W / 2, m = 24;
       visible.length = 0;
       for (let i = 0; i < N; i++) {
         const x = (S.hx[i] + S.ox[i] - cx) * z + hw, y = (S.hy[i] + S.oy[i] - cy) * z + hh; sx[i] = x; sy[i] = y;
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
       }
+    }
+    function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z) {
+      const { N, model, dark } = S, hw = W / 2, m = 24;
+      const view = ctx.canvas === canvas ? S : {
+        sx: new Float32Array(N), sy: new Float32Array(N), rad: new Float32Array(N), visible: []
+      };
+      const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
+      project(view, W, H, cx, cy, z, hh);
+      const { sx, sy, rad, visible } = view;
       const dim = S.sel >= 0;
       // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
       // big enough on screen to read, and thins out when the view is deep inside it.
@@ -449,12 +500,12 @@
       const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z, span = Math.min(W, H);
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
-        if (r.depth && (busy || z < (r.depth === 1 ? 0.18 : 0.45))) continue;
-        const px = r.size * z, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? smooth(30, 80, px) : smooth(54, 120, px); if (show < 0.02) continue;
-        const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || busy || z < 0.35 || px < 150
+        if (r.depth && detailZoom < (r.depth === 1 ? 0.18 : 0.45)) continue;
+        const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? smooth(30, 80, px) : smooth(54, 120, px); if (show < 0.02) continue;
+        const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || detailZoom < 0.35 || px < 150
           ? (r.rough ||= trail(r.coarse)) : (r.fine ||= trail(r.outer));
         ctx.fillStyle = S.colors[r.branch]; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
-        if (r.inner && !busy && z >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(r.soft ||= trail(r.inner), 'evenodd'); }
+        if (r.inner && detailZoom >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(r.soft ||= trail(r.inner), 'evenodd'); }
         ctx.strokeStyle = S.colors[r.branch]; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
       }
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
@@ -462,11 +513,11 @@
       const off = (a, b) => (sx[a] < -m && sx[b] < -m) || (sx[a] > W + m && sx[b] > W + m) || (sy[a] < -m && sy[b] < -m) || (sy[a] > H + m && sy[b] > H + m);
       const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1);
       for (const deep of [false, true]) {
-        if (deep && (z < 0.26 || busy)) continue;
+        if (deep && detailZoom < 0.26) continue;
         const paths = new Map();
         for (let i = 0; i < N; i++) { const n = model.nodes[i], p = n.parent; if (p < 0 || (n.depth > 1) !== deep || off(i, p)) continue;
           // Leave long hierarchy links to the selection overlay at detail zoom.
-          if (deep && Math.abs(sx[i] - sx[p]) + Math.abs(sy[i] - sy[p]) > 230) continue;
+          if (deep && Math.abs(sx[i] - sx[p]) + Math.abs(sy[i] - sy[p]) > 230 * z / detailZoom) continue;
           let g = paths.get(n.branch); if (!g) paths.set(n.branch, g = []); g.push(i); }
         for (const [b, ids] of paths) { ctx.beginPath(); ctx.strokeStyle = S.colors[b]; ctx.lineWidth = clamp(z, 0.5, 1.1); ctx.globalAlpha = treeA * (deep ? 0.8 : 1.2); for (const i of ids) { const p = model.nodes[i].parent; ctx.moveTo(sx[i], sy[i]); ctx.lineTo(sx[p], sy[p]); } ctx.stroke(); }
       }
@@ -638,6 +689,9 @@
           const view = S.regionOf.get(r.v);
           view.outer = r.outer; view.inner = r.inner;
         }
+        // An early gesture may have populated the cache before contours arrived.
+        S.overview?.layer.remove();
+        S.overview = null;
         invalidate();
         // Avoid constructing a large offscreen canvas on the first pointer move.
         if (S.N >= 1000) window.requestIdleCallback?.(() => {

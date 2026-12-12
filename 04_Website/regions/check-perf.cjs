@@ -59,6 +59,14 @@ async function sample(browser, phone, size, sweep) {
     await page.evaluate(async () => {
       const w = __atlas.world, next = () => new Promise(resolve => requestAnimationFrame(resolve));
       const i = __atlas.model.nodes.length - 1, target = w.worldPosition(i);
+      // Explicitly cross from the far overview into detail, even when the
+      // starting fit zoom is already above the bitmap threshold.
+      if (w.state.N >= 1000) {
+        w.flyTo({ ...target, z: 0.1 }, { instant: true });
+        w.flyTo({ ...target, z: 0.11 });
+        await next();
+        if (!w.state.overview || w.state.overview.layer.hidden) throw Error('Overview cache not exercised');
+      }
       w.flyTo({ ...target, z: 1.5 });
       await next();
       w.flyTo({ ...target, z: 2 }, { instant: true });
