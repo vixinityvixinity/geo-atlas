@@ -49,6 +49,9 @@ async function run(browser, { name, mobile }) {
   await idle(page);
   if (release) {
     assert.equal(await page.evaluate(() => __atlas.dataset), 'core');
+    assert.ok(await page.evaluate(() => __atlas.built.get('core').precomputed), 'release ran live layout');
+    await page.waitForFunction(() => __atlas.world.state.regions.every(r => r.outer && r.inner));
+    await idle(page);
     const ids = await page.evaluate(() => __atlas.model.nodes.map(n => n.id));
     const concepts = require('../../03_Atlas_Core/data/concepts.json');
     const headings = require('../../03_Atlas_Core/data/headings.json');
