@@ -52,6 +52,24 @@ class ExternalTest(unittest.TestCase):
         self.assertEqual([r["status"] for r in rows], ["verified", "quote_not_found", "fetch_error"])
 
 
+class ReferenceTest(unittest.TestCase):
+    def test_browser_check_replaces_only_a_failed_fetch_of_the_same_quote(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            fp.dump(folder / "external-browser.json", {"rows": [
+                {"url": "u", "quote_sha256": "a", "found": True, "page_sha256": "p", "checked": "d"},
+                {"url": "u", "quote_sha256": "b", "found": False, "page_sha256": "p", "checked": "d"}]})
+            fp.dump(folder / "external-check.json", [
+                {"ref": "A", "url": "u", "quote_sha256": "a", "status": "fetch_error"},
+                {"ref": "B", "url": "u", "quote_sha256": "b", "status": "fetch_error"},
+                {"ref": "C", "url": "v", "quote_sha256": "c", "status": "verified"}])
+            with mock.patch.object(f, "OUT", folder):
+                checks = f.reference_checks(folder)
+        self.assertEqual({r: rows[0]["status"] for r, rows in checks.items()},
+                         {"A": "verified_in_browser", "B": "fetch_error", "C": "verified"})
+
+
 class ParseTest(unittest.TestCase):
     def test_scan_and_review_replies(self):
         self.assertEqual(fp.parse_scan("1|exact|yes\n2|HUM-01-p0001|minor|partly|slip\nE|2", {1, 2}),

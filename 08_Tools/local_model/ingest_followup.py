@@ -224,14 +224,25 @@ def prepare(folder):
 
 
 # ---------------------------------------------------------------- results
+def reference_checks(folder):
+    """{ref: rows} from the PC fetch check (external-check.json in <dir>), with a refused or split fetch replaced by
+    the browser check of the same URL and quote (tables-candidate/external-browser.json) where that found it."""
+    path = folder / "external-check.json"
+    browser = {(r["url"], r["quote_sha256"]): r for r in load(OUT / "external-browser.json")["rows"] if r["found"]}
+    checks = defaultdict(list)
+    for row in (load(path) if path.exists() else []):
+        hit = browser.get((row["url"], row["quote_sha256"]))
+        if row["status"] != "verified" and hit:
+            row = {**row, "status": "verified_in_browser", "checked": hit["checked"], "page_sha256": hit["page_sha256"]}
+        checks[row["ref"]].append(row)
+    return checks
+
+
 def results(folder):
     """{claim id: verdict} with the scan check, the review and (concepts) the reference check folded together."""
     scans = fp.scan_results(folder)
     reviews = fp.review_results(folder) if (folder / "review").exists() else {}
-    path = folder / "external-check.json"
-    checks = defaultdict(list)
-    for row in (load(path) if path.exists() else []):
-        checks[row["ref"]].append(row)
+    checks = reference_checks(folder)
     out = {}
     for m in load(MANIFEST)["claims"]:
         s, r = scans.get(m["claim_id"]), reviews.get(m["claim_id"], {"result": "unchecked"})
@@ -254,7 +265,7 @@ def plan(folder):
     for m in load(MANIFEST)["claims"]:
         v = verdicts[m["claim_id"]]
         if m["kind"] == "concept" and v["result"] == "ok" and dec[m["target"]]["action"] == "external":
-            bad = [c for c in checks.get(m["target"], []) if c["status"] != "verified"] or (
+            bad = [c for c in checks.get(m["target"], []) if not c["status"].startswith("verified")] or (
                 [] if checks.get(m["target"]) else [{"status": "not run"}])
             if bad:
                 v = {"result": "hold", "check": "reference", "reason": "reference quote " + bad[0]["status"]}
@@ -357,7 +368,8 @@ def build(core, dec, manifest, claims, verdicts, external_rows):
                     "claim_sha256": m["claim_sha256"], "evidence": evidence, "id": fid, "related": None,
                     "scientific_sources": [{"url": s["url"], "title": s["title"], "locator": s["locator"],
                                             "quote_sha256": checked[s["url"]]["quote_sha256"],
-                                            "check": f"verbatim on fetched page, {checked[s['url']]['checked']}"}
+                                            "check": ("verbatim on the page, " + ("script fetch" if checked[s["url"]]["status"] == "verified"
+                                                                    else "browser page text") + ", " + checked[s["url"]]["checked"])}
                                            for s in x["sources"]],
                     "source_excerpt_sha256": m["quote_sha256"], "statement": x["finding"], "subject": new})
                 d["finding_sources"].append({"id": fid, "claim_sha256": m["claim_sha256"], "statement": statement,
@@ -435,10 +447,7 @@ def ingest(folder):
         if digest(encode(claims[m["claim_id"]])) != m["claim_sha256"]:
             raise SystemExit("claim changed since the manifest: " + m["claim_id"])
     verdicts = plan(folder)
-    path = folder / "external-check.json"
-    external_rows = defaultdict(list)
-    for row in (load(path) if path.exists() else []):
-        external_rows[row["ref"]].append(row)
+    external_rows = reference_checks(folder)
     new, mapping, moved, added, held, waiting = build(core, dec, manifest, claims, verdicts, external_rows)
     stats = validate(new)
     if not mapping and not added:

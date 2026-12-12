@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "method": "Claude desktop built-in browser on the workspace PC: page text (innerText, or the fetched page's article text) normalised as followup_paid.norm (NFKC, quote marks and dashes unified, whitespace collapsed, lower case) and searched for the normalised quote; SHA-256 of both. Used only where the script fetch was refused (IOM) or its tag stripping split the text (AMS links).",
+  "checked_by": "Claude (Opus 5.5), 2026-12-12",
+  "rows": [
+    {"url": "https://www.iom.int/key-migration-terms", "quote_sha256": "86a0d260424a8832d90d889b158e3bf3b995e11f44a3ca2ccc2fe2b48686a85b", "found": true, "page_sha256": "4f101d9735528da3962a37811e8e2137a3482ce18e2f71eb42506a82bcdc914c", "checked": "2026-12-12"},
+    {"url": "https://www.iom.int/key-migration-terms", "quote_sha256": "7de53582a88fd9b6f5fc75ba5c262e85beb064a92f16d37b7754227aff79fd9f", "found": true, "page_sha256": "4f101d9735528da3962a37811e8e2137a3482ce18e2f71eb42506a82bcdc914c", "checked": "2026-12-12"},
+    {"url": "https://www.iom.int/key-migration-terms", "quote_sha256": "b4b80ed5f1f20193e107cbebb0a707ff770b88f351a03bba77f77f7ff21f4b25", "found": true, "page_sha256": "4f101d9735528da3962a37811e8e2137a3482ce18e2f71eb42506a82bcdc914c", "checked": "2026-12-12"},
+    {"url": "https://glossary.ametsoc.org/wiki/Troposphere", "quote_sha256": "02e1490906a9b525508445b83aa7374f14990675eaa24256aec6995d7e87ee4a", "found": true, "page_sha256": "51aa8215dda25abc943a9df9129bc7a4e95f1113a89255bb3e9cf6aac5d16151", "checked": "2026-12-12"},
+    {"url": "https://glossary.ametsoc.org/wiki/Homosphere", "quote_sha256": "150236b45e9169e5fc147c5319d156d5f14f5b58bb43d449e95aed069752a0f5", "found": true, "page_sha256": "07a1a0d602aa492c3fb31015e5cf2db58f0adfd19c58bf43299fdd74a7837cd0", "checked": "2026-12-12"},
+    {"url": "https://glossary.ametsoc.org/wiki/Upslope_fog", "quote_sha256": "02b11f190b2c78ae10ddec5cc7d8f29dbe903274f43e9e5fa134c33fdf18c960", "found": true, "page_sha256": "77fd0bd30a81d011e7ce908984ded5a4067f0445ccd619781e4b74e5ca3116b2", "checked": "2026-12-12"}
+  ]
+}

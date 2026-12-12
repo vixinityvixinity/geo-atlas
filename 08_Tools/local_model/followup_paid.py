@@ -296,7 +296,9 @@ def norm(text):
     text = unicodedata.normalize("NFKC", html.unescape(text))
     text = text.translate(str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"',
                                          "–": "-", "—": "-", "‐": "-", "‑": "-", "\xa0": " "}))
-    return re.sub(r"\s+", " ", text).strip().casefold()
+    text = re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r" ([;:,.)!?])", r"\1", re.sub(r"\( ", "(", text))  # tag stripping leaves "word ;" around links
+    return text.casefold()
 
 
 def page_text(raw):
