@@ -1,0 +1,809 @@
+{
+  "references": {
+    "gnssFour": {
+      "url": "https://archive.gps.gov/cgsic/meetings/2020/coleman.pdf#page=3",
+      "title": "GPS Civil Service Interface Committee, GPS signal and clock algorithms",
+      "locator": "Four unknowns and four satellites"
+    },
+    "gnssSps": {
+      "url": "https://www.gps.gov/sites/default/files/2025-07/1995-SPS-signal-specification.pdf#page=9",
+      "title": "GPS SPS Signal Specification",
+      "locator": "2D and 3D positioning"
+    },
+    "erectus": {
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-erectus",
+      "title": "Smithsonian Human Origins, Homo erectus",
+      "locator": "Age range"
+    },
+    "sapiens": {
+      "url": "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens",
+      "title": "Smithsonian Human Origins, Homo sapiens",
+      "locator": "Origin around 300,000 years ago"
+    },
+    "asthen": {
+      "url": "https://www.usgs.gov/faqs/are-tectonic-plates-floating-magma",
+      "title": "USGS, Are tectonic plates floating on magma?",
+      "locator": "Solid mantle flow"
+    },
+    "mantle": {
+      "url": "https://pubs.usgs.gov/bul/2195/b2195.pdf#page=24",
+      "title": "USGS Bulletin 2195",
+      "locator": "Mantle composition"
+    },
+    "megaquake": {
+      "url": "https://www.usgs.gov/faqs/can-megaquakes-really-happen-a-magnitude-10-or-larger",
+      "title": "USGS, Can Megaquakes Really Happen?",
+      "locator": "Magnitude limits and recorded maximum"
+    },
+    "eqTrigger": {
+      "url": "https://www.usgs.gov/faqs/can-earthquakes-trigger-volcanic-eruptions?page=0",
+      "title": "USGS, Can earthquakes trigger volcanic eruptions?",
+      "locator": "Conditional regional triggering"
+    },
+    "kalapana": {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp0000dsc",
+      "title": "USGS ComCat, Kalapana Earthquake",
+      "locator": "Modern catalog magnitude"
+    },
+    "kalapanaTime": {
+      "url": "https://pubs.usgs.gov/of/2007/1284/pdf/OF7-1284_508.pdf#page=82",
+      "title": "USGS Open-File Report 2007-1284, Quaternary faults and folds in Hawaii",
+      "locator": "Kalapana earthquake and eruption chronology"
+    },
+    "caulle": {
+      "url": "https://volcano.si.edu/gallery/ShowImage.cfm?photo=GVP-06980",
+      "title": "Smithsonian Global Volcanism Program, Cordón Caulle",
+      "locator": "Eruption on May 24, 1960"
+    },
+    "chile60": {
+      "url": "https://www.usgs.gov/programs/earthquake-hazards/cool-earthquake-facts",
+      "title": "USGS, Cool Earthquake Facts",
+      "locator": "1960 Chile earthquake, Mw 9.5"
+    },
+    "inventoryWater": {
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth",
+      "title": "USGS, How Much Water Is There on Earth?",
+      "locator": "World water inventory"
+    },
+    "deepCrustWater": {
+      "url": "https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2021GL093549",
+      "title": "Gleeson et al., Crustal Groundwater Volumes Greater Than Previously Thought",
+      "locator": "2–10 km groundwater estimates"
+    },
+    "massEarth": {
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "title": "NASA NSSDC, Earth Fact Sheet",
+      "locator": "Earth mass"
+    },
+    "darcy": {
+      "url": "https://water.usgs.gov/ogw/pubs/TWRI3-B2/TWRI3-B2-with-links.pdf#page=30",
+      "title": "USGS Techniques of Water-Resources Investigations, Aquifer-Test Design",
+      "locator": "Darcy relation and hydraulic conductivity"
+    },
+    "artesian": {
+      "url": "https://pubs.usgs.gov/circ/circ1217/html/boxa.html",
+      "title": "USGS Circular 1217, Ground Water and Surface Water",
+      "locator": "Confined and unconfined aquifers"
+    },
+    "aquitard": {
+      "url": "https://pubs.usgs.gov/wsp/2025/report.pdf#page=7",
+      "title": "USGS Water Supply Paper 2025",
+      "locator": "Aquitard definition"
+    },
+    "faoWithdrawals": {
+      "url": "https://www.fao.org/sustainable-development-goals-data-portal/data/indicators/642-water-stress/en",
+      "title": "FAO SDG Indicator 6.4.2",
+      "locator": "2023 global sectoral freshwater withdrawals"
+    },
+    "faoOldWithdrawals": {
+      "url": "https://www.fao.org/aquastat/en/overview/methodology/water-use/index.html",
+      "title": "FAO AQUASTAT, Water Use Methodology",
+      "locator": "Illustrative sectoral withdrawal breakdown"
+    },
+    "infiltration": {
+      "url": "https://www.usgs.gov/water-science-school/science/infiltration-and-water-cycle",
+      "title": "USGS Water Science School, Infiltration and the Water Cycle",
+      "locator": "Percolation and shallow groundwater"
+    },
+    "flashFlood": {
+      "url": "https://forecast.weather.gov/glossary.php?word=Flash+Flood",
+      "title": "NWS glossary, Flash Flood",
+      "locator": "Causative event and onset window"
+    },
+    "futureCrop": {
+      "url": "https://documents1.worldbank.org/curated/en/946731593673121971/Main-Report.pdf#page=45",
+      "title": "World Bank, The Next Generation Africa Climate Business Plan",
+      "locator": "Map 4.1, reproducing World Development Report 2010 yield projections"
+    },
+    "kayCarbon": {
+      "url": "https://see.isbscience.org/wp-content/uploads/files/mmw_CO2footprint_111510.pdf#page=1",
+      "title": "Stanford Kay, Tracking Carbon Emissions",
+      "locator": "Source graphic footer and data year"
+    },
+    "unfcccStatus": {
+      "url": "https://unfccc.int/cop3/fccc/climate/fc1__017.htm",
+      "title": "UNFCCC, State of Ratification",
+      "locator": "Thailand chronology"
+    },
+    "unfcccText": {
+      "url": "https://unfccc.int/sites/default/files/convention_text_with_annexes_english_for_posting.pdf#page=5",
+      "title": "United Nations Framework Convention on Climate Change",
+      "locator": "Article 2"
+    },
+    "tsuGeneration": {
+      "url": "https://www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes",
+      "title": "NOAA JetStream, Tsunami Generation: Earthquakes",
+      "locator": "Seafloor and water column displacement"
+    },
+    "ramsarDates": {
+      "url": "https://www.ramsar.org/document/present-text-convention-wetlands",
+      "title": "Convention on Wetlands, Present Text",
+      "locator": "Adoption and entry into force"
+    },
+    "sdgIcons": {
+      "url": "https://www.un.org/sustainabledevelopment/news/communications-material/",
+      "title": "United Nations Sustainable Development Communications Materials",
+      "locator": "SDG icon set"
+    },
+    "faoWaste": {
+      "url": "https://www.fao.org/newsroom/detail/Cutting-food-waste-to-feed-the-world/en",
+      "title": "FAO, Cutting food waste to feed the world (2011)",
+      "locator": "1.3 billion tonnes and one third"
+    },
+    "paperRecycle": {
+      "url": "https://archive.epa.gov/wastes/conserve/materials/paper/web/html/papermaking.html",
+      "title": "EPA, Paper Recycling: Papermaking",
+      "locator": "Recovered fiber and limits on recycling"
+    },
+    "deRecycling": {
+      "url": "https://ec.europa.eu/eurostat/documents/2995521/6757479/8-26032015-AP-EN.pdf#page=2",
+      "title": "Eurostat, Municipal Waste Treatment in 2013",
+      "locator": "Germany recycled or composted share"
+    },
+    "energyImpacts": {
+      "url": "https://www.eia.gov/energyexplained/energy-and-the-environment/",
+      "title": "EIA, Energy and the Environment",
+      "locator": "Environmental effects by source"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "gnssFour",
+        "gnssSps"
+      ],
+      "explanation": "A general 3D fix includes clock bias; imposing a fixed altitude can reduce the unknown count. More observations support redundant solutions.",
+      "group_key": "4486374d05829d98dc3d694491437fcb9f54bed551729575495f366c2fad9826",
+      "statement_hashes": [
+        "f573f4255a8e2dc2dae391e8849e49545e3e5be453413e934ce2cecb698ba68b"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ics"
+      ],
+      "explanation": "The chart treats Precambrian as a collective span and shows the Hadean–Archean boundary near 4,031 Ma.",
+      "group_key": "ebead12b91d7cc08a0bd65f5946da81a64de19744a71398a8289cd339a86294b",
+      "statement_hashes": [
+        "c6c5a55228f8eae27f786fc0fa09b317d59103c74df827a461f676d6baa789e4"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ics"
+      ],
+      "explanation": "The chart marks the base of the Pleistocene and Quaternary at 2.58 Ma and the Holocene at 0.0117 Ma.",
+      "group_key": "ea4fd4c61b9effd6ec5af541b265bcc6c0ed0cee2a7a6a6c2c0c54e8a91bad13",
+      "statement_hashes": [
+        "38913d6d4db838917dda11800421af666504d2a018cc113fe41058d3dee64e90"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "erectus",
+        "sapiens",
+        "ics"
+      ],
+      "explanation": "The oldest documented ranges of both species begin within the Pleistocene under current boundaries.",
+      "group_key": "15f100890e08a5918c546116718530d7b32b4f6087b9abdb407188a9aa9ed5f1",
+      "statement_hashes": [
+        "7c2728439e1696c987afcee0074d08e578109e328b9dba7dc70e11f89c76ee28"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "asthen"
+      ],
+      "explanation": "The upper mantle is generally solid but deforms over geologic time. Partial melt is local rather than diagnostic everywhere.",
+      "group_key": "04b1b255f6e87d3b6d92b7981cc4407d8e5687cd7c015f78d21efe2e2a6a24fe",
+      "statement_hashes": [
+        "dcf40e308a4210a767824e9e6bd3bf1c215f271f57a88fdb7072af4ed476d836"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mantle"
+      ],
+      "explanation": "Mantle minerals are predominantly oxygen-bearing silicates rich in magnesium and iron; the metals do not by themselves describe composition.",
+      "group_key": "f90e302763c1be77c98de43a92d553b2964573d8c860f1b5f7793f5678420a66",
+      "statement_hashes": [
+        "d97a38b01dd0b254be1e1380a40d12b52c0a2744535573a9ce6fc0d320eb9888"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "plate"
+      ],
+      "explanation": "Oceanic and continental crust are distinct. Determining which block and which English/Thai labels appear requires the figure.",
+      "scope": "scan_dependent",
+      "group_key": "3206698ac18665c7727626ee7ed98713ae9b9d8cac9f14ae29fedbe5ce4d3c29",
+      "statement_hashes": [
+        "4cfdd0c3fd8f862501cb0ed8fa5414272ecc3e3a7f436e304d8e779d086e70f5"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sed"
+      ],
+      "explanation": "Chemical precipitation and biological accumulation are additional sedimentary pathways, beyond clast deposition and lithification.",
+      "group_key": "49b1db0687551170b4cd4bba21373a6eb4f128f1c1975aeffc59801949e67a99",
+      "statement_hashes": [
+        "7b03aff1cc8589f770f280b699cc88d45210fe1c0cea226a4b82605e06fdd99a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "eqmag",
+        "megaquake"
+      ],
+      "explanation": "Magnitude, local intensity and damages have distinct meanings. No magnitude-10 event is recorded.",
+      "group_key": "858c3bcc049145d474fd564c57c8f74985b932bb003915334d6e9fb4306756f0",
+      "statement_hashes": [
+        "d03d8d399b447b12496cda5107f81f718f23d347ae884c3a1748505b781252e6"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "eqmag"
+      ],
+      "explanation": "The standard moment uses rigidity, slipped area and mean slip. The Mw conversion does not contain a separate focal-depth term.",
+      "group_key": "9c2c73b6f3b2a5d235cabd1cf272c294a6c7c5e0a5dffca25233292a01250bf0",
+      "statement_hashes": [
+        "0681edfd887c0ce4da4a1fb9d6f7cc10503847df3ef95c6da70218d5b1de46b0"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "eqTrigger"
+      ],
+      "explanation": "Only a small subset of regional earthquakes has documented eruption or unrest associations. The volcano's preexisting state matters.",
+      "group_key": "48baf56583bc89ff7e095937f27900420a2ff9db7cbeb8c99dbd0b57cf402f80",
+      "statement_hashes": [
+        "9b21306c35c6f508275568d49c545dee216840bfd485793341f78158940664f9"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "kalapana",
+        "kalapanaTime"
+      ],
+      "explanation": "The modern catalog and eruption chronology support Mw 7.7 and the approximately 44-minute interval, distinct from earlier magnitude scales.",
+      "group_key": "94f402f6c0cad76761527f9e07f96c6b8b8424b79edead2ea968b905a85f8752",
+      "statement_hashes": [
+        "ed0cd4187387888a42c88265fc3315828cbc6882ca26304f5db42d2f20c3418e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "caulle",
+        "chile60"
+      ],
+      "explanation": "The GVP documents eruption about two days after the May 1960 earthquake. Mw is the scale for the reported 9.5.",
+      "group_key": "fa4b7edd3c688035447bc174a00871c7be869c04480195a2eb7447f5f80f8b42",
+      "statement_hashes": [
+        "dfdc761e1136dd130638a4b0a1be6158e36121bfe20acf72df1e4e7201fd3a88"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "striations",
+        "glacial"
+      ],
+      "explanation": "Abrasion is the process and a striation is a mark it produces. Flow orientation can be derived from the marks.",
+      "group_key": "ba6e97851123de0689d4b8880d060efbcce7b2b291274c16a99948de10a80c8d",
+      "statement_hashes": [
+        "5f2bd971e74689bd8d801d160d231263bc86c0b3681ab4c600c99e40c6f6e072"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "davis"
+      ],
+      "explanation": "Davis's cycle is a historical idealization. Uplift, erosion and other processes can overlap in time.",
+      "group_key": "491f0f4096eebb56dd7a81910b130ef78d1ccc3b18897a1f1be5629f062427e2",
+      "statement_hashes": [
+        "0d23235423a8ada56b3332c751966760cbd952ed668e933ac8bf6b07897a5f1f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "glossGlac"
+      ],
+      "explanation": "Ablation is mass loss by melt and other processes. It is distinct from bedrock erosion, and the ablation zone has a negative mass balance over the period.",
+      "group_key": "fa451e98d91a88bc32f78fa08468500307636754e10ddddc8e3b520880ff911d",
+      "statement_hashes": [
+        "260a71f9b24de8195231033dfce9891b560993092a41cf6c54c4085b03c25d5c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "inventoryWater",
+        "deepCrustWater"
+      ],
+      "explanation": "The classic inventory gives all three percentages stated. More recent estimates with deeper bounds are not directly interchangeable.",
+      "group_key": "8644d5fae5ff3796448735114fa85428617b8627aa5c4f05e9735af05b63ecdb",
+      "statement_hashes": [
+        "c9d0cd8fefcbfc58e7e5b1acd627954c3fce11971832d5fab0952f62f2820ab5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "deepCrustWater"
+      ],
+      "explanation": "Deep groundwater is documented or estimated well below 750 m. Depth and salinity are geologically variable.",
+      "group_key": "76c58698d9533598132599203a75be9be4418a7f8ae3d8a8bf90061bd33deddc",
+      "statement_hashes": [
+        "8294a45bc8db06849638e34a124a209171e23172efd843c3aa5cd906bbbae73a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "inventoryWater",
+        "massEarth"
+      ],
+      "explanation": "Using water density approximately 1,000 kg/m³ gives 0.023% of Earth mass for this inventory. The ocean covers about 71% of surface area and holds about 96.5% of inventoried water volume.",
+      "group_key": "0d0ae98abbbcdfeca90c64125fcd30dff05c11c486a2b909bcbdb8c33e4bd81c",
+      "statement_hashes": [
+        "859ecd694b3d1d832283ca5e857667270f024abbd3ca84822ddef1851b12ccbd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "darcy",
+        "artesian"
+      ],
+      "explanation": "Conductivity enters Darcy's law. Confinement describes the geometry and pressure conditions of the groundwater system.",
+      "group_key": "8f8a54d41948ce26cefc8a7e94f9db63dc68b98cfb9f00630ccdc11d28ad2f68",
+      "statement_hashes": [
+        "c4f6102391939091f9d52fbb21e4e70f32629cd1d4d14245e17f6994a8588273"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "aquitard"
+      ],
+      "explanation": "An aquitard impedes or slows transmission and can store or slowly leak water.",
+      "group_key": "2aedabb3949ec8e9c6f1e1b1042e4db712ce443911652bb38e613d0ce8cb95b3",
+      "statement_hashes": [
+        "19c8d6122f9685702c54bf870aee519a3c557869ce35fb9566ba87d64b2ea507"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "faoWithdrawals",
+        "faoOldWithdrawals"
+      ],
+      "explanation": "The sources describe withdrawal flows, not a fraction of the total freshwater stock. Dated sectoral shares and sector boundaries matter.",
+      "group_key": "67a46893b2f8bbe08a9048bb918dcad201b68a7d805c453243254c6deb6b6cfb",
+      "statement_hashes": [
+        "16a84706beb6ffbac94a2d0c0585da87c6e67614b95d14423a91c6e9289f88a6"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "artesian"
+      ],
+      "explanation": "Water rises to the potentiometric head, and only wells with head above the opening flow at the surface. Figure details remain unverified.",
+      "scope": "mixed",
+      "group_key": "0314478848cce54339089ad0dc4bd142f401dcc287e576a6b934b869beb44884",
+      "statement_hashes": [
+        "366da81db076d55771bb6b0e582c5b798cfbcef4116b890948ab88040829068f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "infiltration"
+      ],
+      "explanation": "Water entering soil can remain in storage, percolate or move laterally below ground. The Thai and English labels are scan-dependent.",
+      "scope": "mixed",
+      "group_key": "de1a8b2ae1df60d77b93a431df679da5fd3dec9d79dd4feae22097e5cfabf3e9",
+      "statement_hashes": [
+        "ac5dd228b3f92fda25f6fe49d8ec27d4b8cbf6a6c5bdea150451bc2fc316d716"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "flashFlood"
+      ],
+      "explanation": "The NWS glossary measures six hours from the causative event. It includes a range of causes and gives no universal second two-hour threshold.",
+      "group_key": "83b042c2fa2fb8c3093535ffb08e6453177c3e878bb58ad18c3b11436d53c816",
+      "statement_hashes": [
+        "b4904352467b8958d0b73e70ce999d4525bfd5a18f9326200cee31cdff7f63a2"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "futureCrop"
+      ],
+      "explanation": "The World Bank reproduction identifies 11 crops, both comparison periods and the projection ensemble. The map includes positive and negative yield changes.",
+      "group_key": "65aaf29d2f2a76448459ed33f56677e6e295452d74bcc916e33601980899835d",
+      "statement_hashes": [
+        "6ada7c3f53f77f7ef848136066e1d3819f08b088ab0b2408c174cc9b78db0ac2"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "kayCarbon"
+      ],
+      "explanation": "The independently located Stanford Kay graphic attributes its data to 2007. Whether the textbook crops or reposts it as described needs the source scan.",
+      "scope": "mixed",
+      "group_key": "2117e74f00b5cb6dee5f03a1309bbeaa7ffe36c0e9188a901f38619ba40cfd22",
+      "statement_hashes": [
+        "5e2488dd2a2c4933326b7b1e58260c20a664e2bac41d87c22927de09429aa4e8"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "unfcccStatus"
+      ],
+      "explanation": "The UNFCCC register verifies all three Thailand dates.",
+      "group_key": "aa6c4c7260dd270d8a344842969442cb3461d95b962a15aad7e8f355a7843459",
+      "statement_hashes": [
+        "1cb6ea32984d3c888240fd1cdbd923c9d06e9305af91615d36b94ccc3443874e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "unfcccText"
+      ],
+      "explanation": "Article 2's objective is stabilization of concentrations, a stock measure distinct from emissions flows.",
+      "group_key": "80d94751c3f8a09362164b3bc4e13ba0165fe3854daf206c2b6e5b533ef10b2f",
+      "statement_hashes": [
+        "6b836f6018cd27bcc1da4f5a52d9a56aeed91efbe490c0f9a5a3ded0998867ef"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "returnPeriod"
+      ],
+      "explanation": "Recurrence interval under the annual exceedance convention is the reciprocal of probability, with stable assumptions.",
+      "group_key": "09b48207bca3bf7092378d4818fd3c3fd03948f04f1ce1258bf355f20d05585f",
+      "statement_hashes": [
+        "e15dc59d2b6b67edcdc095b1f77b6199ccefbdae2815b740a76ad2837d78a6c5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "surge",
+        "flood"
+      ],
+      "explanation": "Storm surge is a coastal water-level anomaly principally driven by wind stress. Rainfall primarily contributes runoff and can compound coastal flooding.",
+      "group_key": "aefb868bf36ca5988b0799bb0273865a9a4c1ccb2659f46a651994cb995af21b",
+      "statement_hashes": [
+        "31ced31e84aa4940014ccc2152a13d6ea5cef89975ba55c167944326620d36e4"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "tsuGeneration",
+        "tsunami",
+        "asthen"
+      ],
+      "explanation": "Rapid water displacement causes tsunami generation. Mantle convection is too slow and generally occurs in solid deformable rock.",
+      "group_key": "0a42631a96d2d6f088153b59469ded4ebbfa164bab1a32231229637f3731c00d",
+      "statement_hashes": [
+        "6bb1e41975c89f47fec78fde1dae6673951ebaf72639fe1944f7c13dcead3a7e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "elsal"
+      ],
+      "explanation": "USGS identifies Las Colinas in Santa Tecla and numerous other slides from the two earthquakes. The source photograph requires identification.",
+      "scope": "mixed",
+      "group_key": "3faff92416bf88602b6b59351a4fdefc084e63926fe0d4e38f4bf13dec6522c0",
+      "statement_hashes": [
+        "d7de151cd2f1102e678521868fbdf18ff0d37e80aca714fa0af8808936cd6173"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ramsarDates"
+      ],
+      "explanation": "The Secretariat confirms adoption on February 2, 1971 and entry into force on December 21, 1975.",
+      "group_key": "9be096f75d58bca7bc09c8d39742de0dffaaa0dd45bd58397f367898ec723816",
+      "statement_hashes": [
+        "236f3ef8e5e79271f30f2b997165c31e852791d4cd2f198611a5afcb2d843bc8"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "resources",
+        "sfm"
+      ],
+      "explanation": "Replenishable resource stocks can be depleted by overuse. Continuous renewable flows differ from stocks.",
+      "group_key": "c36f4ebb82111a3dcc5401752d64aa5181d9dbc5acf3cb73ae3c924b057951d2",
+      "statement_hashes": [
+        "2ce425452e0062eff1064460eba484399c2759d006ae44ed255a081f3fa6dd67"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "resources"
+      ],
+      "explanation": "Unconventional fossil fuels remain nonrenewable; renewable energy is classified by replenishment.",
+      "group_key": "b8e36ae9d173f7bc7e2e8a5c5f8ae33209ca7a285f91248d62cb5a471e353826",
+      "statement_hashes": [
+        "d40a643bf115c7cb5209e4039e2097c2bce7ee21a931f634efe8a54612007e52"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sdg"
+      ],
+      "explanation": "Agenda adoption and goal activation occurred on the two specified dates. The framework extends through 2030.",
+      "group_key": "bf0fb97c8df93418018d2ef6825f427b215e3f4219dbc4dfe3e4810caff6a75d",
+      "statement_hashes": [
+        "bd4ab231ce789b000c6a56dcdc4d6e3ba8f268898a716e27e31cab1e9f99069c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "sdgIcons"
+      ],
+      "explanation": "The official SDG icon grid is available. Confirming the textbook's labels, dates and caption requires the figure.",
+      "scope": "scan_dependent",
+      "group_key": "0d32e78c423d2cce3946ef9a396d7b44ce6d442b67a4b1a21eb603f61cf67d15",
+      "statement_hashes": [
+        "f27aac63e12ccec8ef9b3f858b551602d79f8cee3f727cb9612cb2e996d63671"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "faoWaste"
+      ],
+      "explanation": "FAO's 2011 estimate is about 1.3 billion tonnes per year for combined losses and waste, roughly one third of production for human consumption.",
+      "group_key": "70e6a8f503ddde4c11fac39ebebac8acd121e3227811b74338a124896cff1ab1",
+      "statement_hashes": [
+        "52882f859922f32b18d646a1b88df1783e5a73cd1e0b48cc2a73a757f7b09696"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "paperRecycle"
+      ],
+      "explanation": "A paper product can use entirely recovered fiber even though recovery is incomplete and fibers degrade during repeated processing.",
+      "group_key": "2dae7fd1cb76005abeff3bb787a2fc01ea0888873e7eb1d9ba1b4cbfd5f395b8",
+      "statement_hashes": [
+        "c5765a0f6019c91f2bd11b46f66c89802b9e880fc972f48528fd61c8d731c160"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "deRecycling"
+      ],
+      "explanation": "Eurostat's 65% is for treated municipal waste, including composting and recycling. The arithmetic 152.8/353 gives about 43.3%, a distinct denominator.",
+      "group_key": "2a180bce4f1152010196129fa6f337ac12819c7a71adae569904b3f9fe48d916",
+      "statement_hashes": [
+        "3a843fbc6e651ec287fe2b92c70093f09f059294745f227bfdfb18b659552531"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "energyImpacts"
+      ],
+      "explanation": "Low direct emissions from some renewable sources do not eliminate environmental effects during their life cycle or operation.",
+      "group_key": "7c1d4e202f836727971892c1ac147db2d8601c138c271465efc445776080548d",
+      "statement_hashes": [
+        "0f6146588da51a0af3c85767b70e3320214cdd24357488fc2dfdbd4a63ece436"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "noaatm"
+      ],
+      "explanation": "In the broad stratospheric profile, ozone absorbs UV and contributes to warming with altitude, especially above the lower layer.",
+      "group_key": "a7cac62ec6089db55d8b40b6b7be420163d4a8c73449515a41dfb2c29e6e6f17",
+      "statement_hashes": [
+        "1f90efe6c81ed078af6d7a1f876c59742f57a6e25f47fe36324ea76cde3f7275"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sunPhotosphere"
+      ],
+      "explanation": "Solar constant denotes irradiance at the mean Earth–Sun distance above the atmosphere, on a surface normal to the rays.",
+      "group_key": "8e055fb63caff8304d928ceea6862f2e228e9df25559eb5e99bfc1c09cf64d9f",
+      "statement_hashes": [
+        "fc170b39c71894bcc03ac8b3e2e446b0c7efba3dbef71b2a3b9c61645e44a4be"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

@@ -40,6 +40,7 @@ WRAPPER = re.compile(r"^The textbook (?:presents |states, in a record filed unde
 TIERS = ("low", "medium", "high")
 ESTIMATED_TOKENS = {"low": (100, 250), "medium": (250, 600), "high": (800, 2500)}
 VERDICTS = ("supported", "corrected", "wrong", "unsure")
+SCOPES = ("scientific_content", "scan_dependent", "mixed")
 
 
 def digest(text):
@@ -116,7 +117,12 @@ def inventory(tables):
             group["flags"] = sorted(set(group["flags"]) | set(flags))
             group["members"].append({
                 "id": row["id"], "statement_sha256": digest(original),
-                "role": row.get("role"), "source_record": row.get("source_claim"),
+                "role": row.get("role"),
+                "source_record": row["id"] if kind == "finding" else row.get("source_claim"),
+                "source_locations": [
+                    {k: evidence.get(k) for k in ("source_id", "pdf_page", "locator")}
+                    for evidence in row["evidence"]
+                ],
             })
             if kind == "finding":
                 source = finding_sources[row["id"]]
@@ -187,11 +193,13 @@ def atomic_json(path, data):
     Path(temp.name).replace(path)
 
 
-def load_results(review, groups):
+def load_results(review, groups, pending=None):
     results = {}
     references = {}
-    for path in sorted((review / "checkpoints").glob("*.json")):
-        batch = read_json(path)
+    batches = [(path, read_json(path)) for path in sorted((review / "checkpoints").glob("*.json"))]
+    if pending is not None:
+        batches.append(pending)
+    for path, batch in batches:
         if batch["snapshot"] != SNAPSHOT:
             raise ValueError(f"Wrong snapshot in {path}")
         for alias, ref in batch["references"].items():
@@ -211,6 +219,8 @@ def load_results(review, groups):
         group = groups[key]
         if item["verdict"] not in VERDICTS or not item["explanation"]:
             raise ValueError(f"Invalid judgment: {item}")
+        if item.get("scope", "scientific_content") not in SCOPES:
+            raise ValueError(f"Invalid scope: {item}")
         if set(item["references"]) - references.keys():
             raise ValueError(f"Unknown supporting source: {item}")
         if item["verdict"] == "corrected" and not item["corrected_statement"]:
@@ -245,44 +255,62 @@ def record(review, groups, batch_path):
     path = review / "checkpoints" / batch_path.name
     if path.exists():
         raise FileExistsError(path)
+    load_results(review, groups, pending=(path, batch))
     atomic_json(path, batch)
-    try:
-        load_results(review, groups)
-    except (ValueError, KeyError):
-        path.unlink()
-        raise
 
 
-def export(review, groups, results, references, pilot):
+def export(review, groups, results, references, pilot, require_complete=False):
     rows = defaultdict(list)
     for key, group in groups.items():
         if key not in results:
             continue
         result = results[key]
         for member in group["members"]:
-            row = {**member, "reviewed_as": group["members"][0]["id"],
+            row = {k: v for k, v in member.items() if k != "source_locations"}
+            row.update({"reviewed_as": group["members"][0]["id"],
                    "subject": group["subject"], "related": group["related"],
                    "topic": group["topic"], "triage_risk": group["risk"],
-                   "triage_flags": group["flags"], "pilot_stratum": pilot.get(key)}
+                   "triage_flags": group["flags"], "pilot_stratum": pilot.get(key)})
             row.update({k: result[k] for k in ("verdict", "explanation", "references",
                         "corrected_statement", "review_risk", "scan_status")})
             row["scope"] = result.get("scope", "scientific_content")
+            if row["scope"] != "scientific_content" or row["verdict"] == "unsure":
+                row["source_locations"] = member["source_locations"]
             rows[group["kind"]].append(row)
     population = {kind: sum(len(g["members"]) for g in groups.values() if g["kind"] == kind)
                   for kind in ("claim", "finding")}
-    coverage = {kind: {"reviewed": len(rows[kind]), "total": total,
-                       "verdicts": dict(Counter(r["verdict"] for r in rows[kind]))}
-                for kind, total in population.items()}
-    bounds = [sum(ESTIMATED_TOKENS[g["risk"]][i] for g in groups.values()
-                  if g["kind"] == "claim") for i in (0, 1)]
+    coverage = {}
+    for kind, total in population.items():
+        counts = Counter(r["verdict"] for r in rows[kind])
+        coverage[kind] = {
+            "reviewed": len(rows[kind]), "total": total,
+            "verdicts": {verdict: counts[verdict] for verdict in VERDICTS},
+        }
+    complete = all(c["reviewed"] == c["total"] for c in coverage.values())
+    if require_complete and not complete:
+        raise ValueError(f"Review is incomplete: {coverage}")
+
+    def estimate(items):
+        return [sum(ESTIMATED_TOKENS[g["risk"]][i] for g in items) for i in (0, 1)]
+
+    pilot_results = [results[k] for k in pilot if k in results]
+    pilot_counts = Counter(result["verdict"] for result in pilot_results)
     atomic_json(review / "independent-claim-review-codex.json", {
-        "snapshot": SNAPSHOT, "complete": all(c["reviewed"] == c["total"] for c in coverage.values()),
+        "snapshot": SNAPSHOT, "complete": complete, "snapshot_concepts": 569,
         "hash_algorithm": "SHA-256 of original UTF-8 statement", "coverage": coverage,
         "unique_claim_groups": sum(g["kind"] == "claim" for g in groups.values()),
-        "pilot": {"selected_groups": len(pilot), "reviewed_groups": len(pilot.keys() & results.keys()),
-                  "strata": dict(Counter(pilot.values()))},
-        "usage": {"actual_chatgpt_tokens": None, "claim_budget_estimate_tokens": bounds,
-                  "estimate_excludes": "findings, variable reasoning and tool overhead"},
+        "unique_finding_groups": sum(g["kind"] == "finding" for g in groups.values()),
+        "checkpoint_batches": len(list((review / "checkpoints").glob("*.json"))),
+        "pilot": {"selected_groups": len(pilot), "reviewed_groups": len(pilot_results),
+                  "strata": dict(Counter(pilot.values())),
+                  "verdicts": {verdict: pilot_counts[verdict] for verdict in VERDICTS}},
+        "usage": {
+            "actual_chatgpt_tokens": None,
+            "claim_budget_estimate_tokens": estimate([g for g in groups.values() if g["kind"] == "claim"]),
+            "pilot_budget_estimate_tokens": estimate([groups[k] for k in pilot]),
+            "estimation_basis_tokens_per_group": ESTIMATED_TOKENS,
+            "estimate_excludes": "variable reasoning and tool overhead; claim estimate also excludes findings",
+        },
         "references": references, "claims": sorted(rows["claim"], key=lambda r: r["id"]),
         "scientific_findings": sorted(rows["finding"], key=lambda r: r["id"]),
     })
@@ -303,7 +331,8 @@ def main():
     queue.add_argument("--limit", type=int, default=25)
     record_action = actions.add_parser("record")
     record_action.add_argument("batch", type=Path)
-    actions.add_parser("export")
+    export_action = actions.add_parser("export")
+    export_action.add_argument("--require-complete", action="store_true")
     args = parser.parse_args()
     groups = inventory(read_snapshot(args.data))
     pilot = select_pilot(groups)
@@ -313,7 +342,8 @@ def main():
         return
     results, references = load_results(args.review, groups)
     if args.action == "export":
-        print(json.dumps(export(args.review, groups, results, references, pilot), ensure_ascii=False))
+        print(json.dumps(export(args.review, groups, results, references, pilot,
+                                args.require_complete), ensure_ascii=False))
     if args.action == "stats":
         print(json.dumps({
             "groups_by_kind_and_risk": dict(Counter(f"{g['kind']} {g['risk']}" for g in groups.values())),

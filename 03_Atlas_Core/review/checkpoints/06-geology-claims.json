@@ -124,6 +124,11 @@
       "url": "https://pubs.usgs.gov/of/2010/1083/f/",
       "title": "USGS, Seismicity of the Earth 1900–2010: Mexico and Vicinity",
       "locator": "Pacific–North America boundary"
+    },
+    "tarlayCatalog": {
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp000hyfx",
+      "title": "USGS ComCat, Mw 6.9 northwest of Tachilek, Myanmar",
+      "locator": "Reviewed event magnitude and UTC time"
     }
   },
   "results": [
@@ -371,10 +376,11 @@
     {
       "verdict": "wrong",
       "references": [
+        "tarlayCatalog",
         "tarlay"
       ],
-      "explanation": "The damaging eastern Myanmar event is independently dated 24 March local time, with reported magnitude 6.8. The precise figure contents were not inspected.",
-      "corrected_statement": "On 24 March 2011 a magnitude-6.8 earthquake struck eastern Shan State near Tarlay, Myanmar. Verify specific infrastructure shown against the source figure.",
+      "explanation": "USGS ComCat gives Mw 6.9 at 13:55 UTC on 24 March, still 24 March local time. UN-Habitat reports 6.8. The error is the event date, and the specific damage pictured needs the source figure.",
+      "corrected_statement": "On 24 March 2011, an earthquake catalogued by USGS as Mw 6.9 struck eastern Shan State near Tarlay, Myanmar.",
       "scope": "mixed",
       "group_key": "21dafe439dd8ba229b6a62601ae851c54a9801530c01787c3d9f2ea545e4b466",
       "statement_hashes": [

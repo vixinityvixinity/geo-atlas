@@ -1,0 +1,719 @@
+{
+  "references": {
+    "thaiAge": {
+      "url": "https://www.dop.go.th/download/statistics/th1768287262-2583_1.pdf#page=17",
+      "title": "Thailand Department of Older Persons, Situation of Thai Older Persons 2024",
+      "locator": "Levels of an aged society"
+    },
+    "infant": {
+      "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/1",
+      "title": "WHO Global Health Observatory",
+      "locator": "Infant mortality rate metadata"
+    },
+    "malnutrition": {
+      "url": "https://www.who.int/news-room/fact-sheets/detail/malnutrition",
+      "title": "WHO, Malnutrition",
+      "locator": "Deficiencies, excesses and imbalances"
+    },
+    "edema": {
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/?report=reader",
+      "title": "StatPearls, Severe Acute Malnutrition: Marasmus and Kwashiorkor",
+      "locator": "Edematous malnutrition and etiology"
+    },
+    "urbanUse": {
+      "url": "https://transportgeography.org/contents/chapter8/urban-land-use-transportation/formal-functional-land-use/",
+      "title": "Rodrigue, The Geography of Transport Systems",
+      "locator": "Formal and functional urban land use"
+    },
+    "burgess": {
+      "url": "https://transportgeography.org/contents/chapter8/urban-land-use-transportation/burgess-land-use/",
+      "title": "Rodrigue, The Geography of Transport Systems",
+      "locator": "Burgess urban land-use model"
+    },
+    "gentrify": {
+      "url": "https://www.urban.org/sites/default/files/2025-07/Gentrification%20Guide%20-%20NCHRP08-160IR_0.pdf#page=19",
+      "title": "Urban Institute, Gentrification and Transportation Guide",
+      "locator": "Definition and relationship to displacement"
+    },
+    "estates": {
+      "url": "https://www.unido.org/sites/default/files/files/2020-05/International_Guidelines_for_Industrial_Parks_EN.pdf",
+      "title": "UNIDO, International Guidelines for Industrial Parks",
+      "locator": "Park definition and planning"
+    },
+    "openspace": {
+      "url": "https://www.epa.gov/system/files/documents/2022-02/beavercreek_green_infra_report.pdf#page=28",
+      "title": "EPA, Beavercreek Green Infrastructure Report",
+      "locator": "Open space network"
+    },
+    "urbCa": {
+      "url": "https://www150.statcan.gc.ca/n1/pub/92-195-x/2021001/geo/pop/pop-eng.htm",
+      "title": "Statistics Canada, Population centre glossary",
+      "locator": "Population and density thresholds"
+    },
+    "wup": {
+      "url": "https://population.un.org/wup/assets/WUP2018-Report.pdf#page=43",
+      "title": "UN DESA, World Urbanization Prospects: The 2018 Revision",
+      "locator": "Global 2018 urban percentage"
+    },
+    "heatIsland": {
+      "url": "https://www.epa.gov/sites/default/files/2018-09/documents/1-heat-island-webcast-cool-fixes-part-2-2018-09-12.pdf#page=11",
+      "title": "EPA, Heat Island Effect",
+      "locator": "Urban/rural and day/night contrasts"
+    },
+    "urbanClimate": {
+      "url": "https://urban-climate.org/wp-content/uploads/2023/10/Oke_1974.pdf#page=70",
+      "title": "Oke, Review of Urban Climatology 1968–1973",
+      "locator": "Urban dome versus plume"
+    },
+    "planning": {
+      "url": "https://unhabitat.org/sites/default/files/download-manager-files/IG-UTP_English.pdf#page=30",
+      "title": "UN-Habitat, International Guidelines on Urban and Territorial Planning",
+      "locator": "Spatial planning purpose"
+    },
+    "urbanRehab": {
+      "url": "https://documents1.worldbank.org/curated/en/325271468294312181/pdf/843260WP0P132300Box0382136B00OUO070.pdf#page=16",
+      "title": "World Bank, Urban Regeneration",
+      "locator": "Physical rehabilitation and economic revitalization"
+    },
+    "sprawl": {
+      "url": "https://www.oecd.org/en/publications/rethinking-urban-sprawl_9789264189881-en.html",
+      "title": "OECD, Rethinking Urban Sprawl",
+      "locator": "Definition and drivers"
+    },
+    "agenda21": {
+      "url": "https://sdgs.un.org/publications/agenda21",
+      "title": "UN DESA, Agenda 21",
+      "locator": "Adoption at UNCED 1992"
+    },
+    "hdi": {
+      "url": "https://hdr.undp.org/data-center/human-development-index",
+      "title": "UNDP, Human Development Index",
+      "locator": "Dimensions and rationale"
+    },
+    "povertyLine": {
+      "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/746172-why-raise-the-poverty-line-to-2-15-a-day-what-wa",
+      "title": "World Bank Data Help Desk",
+      "locator": "Historic $1.90 and PPP bases"
+    },
+    "sdg": {
+      "url": "https://sdgs.un.org/2030agenda",
+      "title": "United Nations, Transforming our world: the 2030 Agenda",
+      "locator": "Adoption, integrated dimensions and 17 goals"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "thaiAge"
+      ],
+      "explanation": "The Thai framework uses a threshold around 10% aged 60 or older, with official wording exceeding 10% and an alternate 65+ measure. Book wording was not inspected.",
+      "scope": "mixed",
+      "group_key": "09c83f7b24d22999917a7bfee8189e17fc33793490e660d2bda0d5cb468d5ce0",
+      "statement_hashes": [
+        "cc515b12648ed17b8aa56dd5795fc1a567115d00cb42df5b659327be6463d0d7"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "iomemi"
+      ],
+      "explanation": "The external source supports the migration concept but does not verify what the textbook printed or its Thai wording.",
+      "scope": "scan_dependent",
+      "group_key": "b633edeb5d3c7c69301604484a0a2fb3ea051e82e9f8d02694d96e7094d6cd3e",
+      "statement_hashes": [
+        "c55029cb63fefa4072e3fa40b3f4db4a3fdb7756d9cb477e1de0750d6681905f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "iomemi"
+      ],
+      "explanation": "Emigration takes the perspective of departure. International migration usage typically concerns leaving a country for residence elsewhere.",
+      "group_key": "70a90e0693d7f882622318be4c59b75d209aa3ea5cc338327649c321eb116394",
+      "statement_hashes": [
+        "36e2731d9c5df0c50bda6c461d8a06eb9fb2f94a57f1eda04055adbf9ab15db1"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "iomimm"
+      ],
+      "explanation": "The international definition is corroborated. Confirming the textbook's Thai rendering requires the page.",
+      "scope": "scan_dependent",
+      "group_key": "0e4986ef8e88f5a6c5c7a2bf823e46a43d9def8d1ded5a0f6b058588eb074194",
+      "statement_hashes": [
+        "9e5324267c43154e959f5d9119b445bbeaeb86cb409179039c833ee02ef6605c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "iomimm"
+      ],
+      "explanation": "Immigration is inward migration from the receiving place's perspective, especially a move into a country for usual residence.",
+      "group_key": "9ea94296d8594a777e1e629e6b9f635768bc73d75a7347e9730d80eeb0d27291",
+      "statement_hashes": [
+        "99e0a443c853fd4a2b186b59b589a7e9e939f55b75c4add371be36217d8ec0fe"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "infant"
+      ],
+      "explanation": "Infant mortality is commonly expressed as deaths before age one per 1,000 live births. WHO's comparable indicator is the probability before age one under age-specific rates.",
+      "group_key": "eae8b428bbc4bffb7a9e2217f10c452a34e8a7a7448d8a6bd7ff40f33b6f39e8",
+      "statement_hashes": [
+        "cd997f7b5eb1b8a087596255113e9fcc1c74b8c79602dd779ee376056e7f6a33"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "edema"
+      ],
+      "explanation": "Kwashiorkor is distinguished by nutritional edema, and its cause is multifactorial. A severe isolated protein deficit is an insufficient explanation.",
+      "corrected_statement": "Kwashiorkor is a form of severe malnutrition characterized by bilateral nutritional edema. Its development can involve multiple dietary, infectious and metabolic factors.",
+      "review_risk": "high",
+      "group_key": "9aa01535971d374ef05af95cb96f3c9f6f542f989e085bdaff3fe818c9dd83a5",
+      "statement_hashes": [
+        "4eb0ce57454e3e8ab6aba49726666b865bc2ff570dec9c4cce01cfe79ffacdb8"
+      ],
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "malnutrition"
+      ],
+      "explanation": "Malnutrition includes deficiencies, excesses or imbalances of energy and nutrients. Clinical symptoms need not be immediately visible.",
+      "review_risk": "high",
+      "group_key": "f9d69e7c6655276f255ace9dc1649ad3131ab1dff376960827d1cb2b39c9fd3f",
+      "statement_hashes": [
+        "3ec50328448e223846d8192a8bca66e822beada25cce73c5c68a1935044eb39b"
+      ],
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "edema"
+      ],
+      "explanation": "Marasmus is characterized by severe wasting with loss of subcutaneous fat and muscle and without nutritional edema.",
+      "review_risk": "high",
+      "group_key": "8e8d3fd2dd67d4a2d9d9d096c8970874e587a5b8aeb0c9be9c1ee0c94210216b",
+      "statement_hashes": [
+        "8e92c6e6e9771bfae61f5568267cba7bbdc0883000fc03610489ed812ccb98ae"
+      ],
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "iommig"
+      ],
+      "explanation": "The meaning of migrant is independently supported. The textbook's use of the Thai term requires the original page.",
+      "scope": "scan_dependent",
+      "group_key": "22f177b68ba36fd373d576887286b600e0b9a4eb06ff74a303c25ca1cef518e1",
+      "statement_hashes": [
+        "7153ae939f1d86e5d507b32e2f9b5d2d5da690a05463d7202e555d78d7640535"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "iommig"
+      ],
+      "explanation": "The wording would include ordinary trips and commutes. Migration normally involves moving away from the place of usual residence.",
+      "corrected_statement": "Migration is a movement away from the place of usual residence, within a country or across an international border, for a temporary or permanent change in residence.",
+      "group_key": "458c515510358bcf18409688896e09082c78467d0c59ace3e122701b86f72333",
+      "statement_hashes": [
+        "bad4e5cc47a834270f11ad95e2ce066c3cf0e719bc3a6c42c57574d912965d07"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "urbanUse"
+      ],
+      "explanation": "The text makes a sweeping economic claim and does not define the land-use category. Cities have diverse economic bases.",
+      "corrected_statement": "Commercial areas are urban land uses primarily devoted to retail, offices and other market services. The importance of these activities varies across cities.",
+      "group_key": "ccd2418a72af2982a0e974554724c14e14b9ab827625b74097f8fdd5678750c7",
+      "statement_hashes": [
+        "b1be59804a5807e78227070d3254be14662db96b219c18951e7db5825537a2c2"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "burgess"
+      ],
+      "explanation": "Burgess's published exposition is generally dated 1925. His model describes urban growth and social succession in five rings, rather than deriving the rings solely from land value.",
+      "corrected_statement": "Burgess's 1925 concentric zone model, based on Chicago, depicts a central business district surrounded by four broadly concentric zones and links their arrangement to urban growth and succession.",
+      "group_key": "c9774ac96fc0f3403c82d174b4c0179305d9b5cd273fb7a7cfd6163e058ddcb4",
+      "statement_hashes": [
+        "3085e5e340dceba3a556e676d877eda3f5909475587d6091f901ea3ccf12dec3"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "gentrify"
+      ],
+      "explanation": "Renovation can accompany gentrification but is insufficient. Changes in investment, household composition and affordability are central.",
+      "corrected_statement": "Gentrification is a process in which reinvestment and the arrival of higher-income residents or businesses change a lower-income neighborhood. It can lead to exclusion or displacement.",
+      "group_key": "60dfaf6e5cf548e80d15c81b5a3545c1b78097d0ad480271feeddabde79468a2",
+      "statement_hashes": [
+        "16abdd26663f557d3a4620340e580fe5fef77b639e51f2ae39cac939b430c65c"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "greenPurpose"
+      ],
+      "explanation": "Green belts restrict outward development to check sprawl. Land within them may serve several agricultural, recreational or conservation purposes.",
+      "group_key": "129c395f7a0953c8a80df6787c60daede6bc1c7a6e28f49d4a49be17eabbf1e0",
+      "statement_hashes": [
+        "b4592b7bb8e680e971fbf007400d5516743caeb93be36ac066ec48bda42ef8d4"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "estates"
+      ],
+      "explanation": "A planned industrial cluster does not require government ownership or a remote location.",
+      "corrected_statement": "An industrial estate is a planned area of sites and supporting infrastructure for industrial businesses. Public or private entities can develop and operate it.",
+      "group_key": "f4db41a937da61b7d63257969663bd68c1f5d03819fda460ad73c1b6a754a038",
+      "statement_hashes": [
+        "ac6a52bf91683df21dcc9aad2e82baf2d28fe4d4f2c86980d0d2a0acab0bf65f"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "urbanUse",
+        "openspace"
+      ],
+      "explanation": "Institutional use generally includes civic, educational, health or religious uses. Parks are often classified as recreation or open space.",
+      "corrected_statement": "Institutional land use includes civic facilities such as government offices, schools, health facilities and places of worship. Parks are commonly classified separately as recreation or open space.",
+      "group_key": "670c7d3e51cd31e89e7ef26cacc643fafef66197eb76ff3b496161c618ae9516",
+      "statement_hashes": [
+        "3f6b375d74e7b3900cda0da7c280e7243f68c23c7887fbdbd6ed351bb713e0f8"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "planning",
+        "gentrify"
+      ],
+      "explanation": "Zoning and green-belt policies regulate land use. Site redevelopment is a development strategy and gentrification describes neighborhood change.",
+      "corrected_statement": "Land-use controls include zoning, development permissions and designated green belts. Greenfield and brownfield development are development strategies, while gentrification describes socioeconomic change.",
+      "group_key": "6a56fe7b97fb6d0ea62956f3493a5439b0cfaa00f42551d61ef1b05668ec3411",
+      "statement_hashes": [
+        "ccd45a459e49b6b51c1a94a4c0c598508fec05c17a01405c085984aecc74a0ae"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "openspace"
+      ],
+      "explanation": "Undeveloped land can be actively used, and open space includes additional settings such as wetlands, greenways, farms and plazas.",
+      "corrected_statement": "Open space includes developed or undeveloped land with limited building coverage, such as parks, plazas, greenways, working farmland or protected natural areas.",
+      "group_key": "8bd0a2b010f9ff0e72f51e71792058f62a9b1c8bc48589feae6dd84b5b00f2a4",
+      "statement_hashes": [
+        "48a58aad31057db0840f19c0bd4acf385be8780f2cbea8da53d0842b5bd2a417"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "urbanUse"
+      ],
+      "explanation": "The examples represent surface, rail, air and maritime facilities that support movements of people and goods.",
+      "group_key": "a2357f8335557b60bd07e7d852a6211f4cee59acb1bf14d08b66d7ea8edff953",
+      "statement_hashes": [
+        "79af72989ba9c6b73c2fa14099e39877103dd156fee2a49c57f693373c8c64f3"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "urbCa",
+        "wup"
+      ],
+      "explanation": "Permanent settlement alone does not distinguish urban places. Statistical definitions can combine size, density, built-up form or functional criteria.",
+      "corrected_statement": "An urban area is a concentrated settlement or built-up area identified using the criteria of the relevant authority, often including population and density.",
+      "group_key": "bc01304a5d6aba463e63efefdd4fe61ffb9eb1776133208c80cbbdd78e29028b",
+      "statement_hashes": [
+        "8407b28bba360b7e0663974cea6e379288c520807fa1f1d12514d59042cea5bc"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "urbanClimate"
+      ],
+      "explanation": "Urban emissions can contribute to a pollutant dome under weak ventilation. Winds can instead produce a downwind plume.",
+      "group_key": "d11c0061f1d8b38c54d21385f655572af732a0c8a91fb9051c45b36b5e0db82a",
+      "statement_hashes": [
+        "026cca1010d14b7fd2b53920d9ac247fae23acb6e9a582fc8a2881bc8f5d4bd4"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "urbCa"
+      ],
+      "explanation": "The 2021 Canadian census glossary uses those thresholds for population centres.",
+      "group_key": "594ce6c1ec6642be3acaa979be737c3863d2b5c247a74c0ce0b5d5476fe7caef",
+      "statement_hashes": [
+        "03739e87a6d7400f330367b8df2efbf206374ebc3e6f7523bfeb5a54221a55f2"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wup"
+      ],
+      "explanation": "The UN's 2018 revision estimated 55.3% urban in 2018. The complementary rural share is 44.7%; this is a dated estimate.",
+      "group_key": "b02302df964fcba36cc36ff984b67ce0510ff84d41273c9c89bb727a6eb9e150",
+      "statement_hashes": [
+        "5a43d3df94940d5d9ee138e314b06a439ee4b502688ce3e1d85d703d47311a67"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "heatIsland"
+      ],
+      "explanation": "The magnitude varies by city, weather, surrounding reference and measurement. Air heat islands can be strongest at night, while daytime surface heat islands can be stronger.",
+      "corrected_statement": "An urban heat island occurs when an urban area is warmer than nearby less-developed surroundings. The temperature difference varies by time, weather, surface and measure.",
+      "group_key": "e60aa5dbd0800f2a3ac0f25435716a755448466d89cc7c723410b904042e0e64",
+      "statement_hashes": [
+        "caf0494c3a4cf0759da65dbcae838ce726639a024178bba859a94fb7395db2c1"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "heatIsland"
+      ],
+      "explanation": "The phenomenon is established. The illustrated profile and its implied measurement type need the diagram.",
+      "scope": "scan_dependent",
+      "group_key": "6dd04ac80e5972d6437e916e0c080cb1ff60fde7d9e5e56193e941cc1538e7ee",
+      "statement_hashes": [
+        "465c83131bf72c9905bce3857a28c1e82e48e9e800887bea2163ae4385152e6e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "urbanUse"
+      ],
+      "explanation": "Land-use models simplify the spatial distribution and structure of urban functions and social groups.",
+      "group_key": "257a2d7f7996d3fa61606247c83efa4c3803ad99c99f3377098811754ceb03c9",
+      "statement_hashes": [
+        "4a39cc5ac310efb830adaf84656dca9927437820c7ed219cf2216e47f555460a"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "planning"
+      ],
+      "explanation": "Planning guides urban development and coordinates spatial decisions. Growth management is one among multiple objectives.",
+      "group_key": "db2dad97813fc093f88d636882c47c7d93d222891d8210e8416f9d2c358be21b",
+      "statement_hashes": [
+        "8d0b64e117003d10f2997b996c358a390df9e3b4fe3c87159ea9b9495b0fedd0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "urbanRehab"
+      ],
+      "explanation": "Retaining buildings may be a technique, but rehabilitation can also improve infrastructure, public spaces and existing housing. Attracting workers back is not a requirement.",
+      "corrected_statement": "Urban rehabilitation improves the condition and use of existing urban areas through measures such as repairing buildings, upgrading infrastructure and improving public space.",
+      "group_key": "79bdcdbdef630a8f564c70449b160bbfe652f08a725afabca4a0777361ff289a",
+      "statement_hashes": [
+        "cdc717faeaed5ab13f8ac33757dbd14be06e2c59e608b52def2a9dcbb880a508"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "sprawl"
+      ],
+      "explanation": "Sprawl is a development pattern. Policy, transport, land markets and other factors can contribute, and inadequate utilities are a possible consequence rather than a requirement.",
+      "corrected_statement": "Urban sprawl is dispersed development with features such as low density, fragmentation or decentralization. Its causes and impacts vary by metropolitan area.",
+      "group_key": "f3cf3ddc8d4406eef28cba99aa66829e0b467749f32dad61e4c222500dd0577d",
+      "statement_hashes": [
+        "b1fccaa80f6af770bf2300c50994fb2f608383b9072cc1cd12c036916513f046"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The depicted footprint, date and USGS attribution require the figure or a matching map source.",
+      "scope": "scan_dependent",
+      "group_key": "c39b31b87efa6186a03704982d6035a07ed99ef17712239807ec8ac5d13a643e",
+      "statement_hashes": [
+        "1a83bab7fbc64246195ebdd86c6338cc7f05a7bd5fc1ed0599fc80ad0155980a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "industrial",
+        "planning"
+      ],
+      "explanation": "Zoning designates permissible uses, often separating incompatible activities. It limits conflicts but does not eliminate all spillovers.",
+      "group_key": "cf811cff08bf5449bf434665bb13b4acdcd93787607bca7c26db3fe8e9de9673",
+      "statement_hashes": [
+        "a902292e0f25d986242379d3d9550fd9d19c2188666ec54373a636c00a203536"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "povertyLine"
+      ],
+      "explanation": "Absolute poverty can be defined against a minimum material standard, including the inability to obtain basic needs, rather than a relative social rank.",
+      "group_key": "78be5c737b7b8ce944c8875f671c013599cb6553b8a54bf0fde9fe0e6f4cbc01",
+      "statement_hashes": [
+        "0cc45fc89258b424975b8a231a9073ec19861ba09c7fc726f8e5f4acc085ebe6"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "literacy"
+      ],
+      "explanation": "This describes an ability and age band, but fails to define a rate.",
+      "corrected_statement": "The adult literacy rate is the percentage of people aged 15 years or older who can read and write with understanding a short, simple statement about everyday life.",
+      "group_key": "f5140edecb3228acee658ceaa89e9765921b410415a88ca84e3bfc888ae851a9",
+      "statement_hashes": [
+        "914783a7fbc5519091bd4dc98dac53347c0bae434e42e8c87885da695d551a20"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "wrong",
+      "references": [
+        "agenda21"
+      ],
+      "explanation": "Agenda 21 was adopted at the 1992 Earth Summit and is not a 1991–1999 program.",
+      "corrected_statement": "Agenda 21 is a comprehensive sustainable-development action plan adopted at the United Nations Conference on Environment and Development in Rio de Janeiro in 1992.",
+      "group_key": "f3aab943fa45f1bfcee200412873c288cc50cd65a3441555c4d37473916c1d3a",
+      "statement_hashes": [
+        "6b7ffc0321f680e35686780687105545a55fde94af0af3b9298fbdc460123c04"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "hdi"
+      ],
+      "explanation": "UNDP developed the HDI to complement income-only comparisons with health and education dimensions.",
+      "group_key": "58eb129daa8856592c0d800995433327a82e294d9ff6345cc64f4e207bb7e86e",
+      "statement_hashes": [
+        "c27dd2470133cff67d242e9d62e495f549c5bc0d91fc647dd5e3a06258c91067"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "povertyLine",
+        "hdi"
+      ],
+      "explanation": "Inadequate resources relative to a standard define monetary poverty. Broader frameworks also consider nonmonetary deprivation.",
+      "group_key": "3d643de3dd0115686af6a9e7d3e07cce11a7b21c17433a2b455e7b9a8f270eb5",
+      "statement_hashes": [
+        "336d99eae6212b484cb7c8a8513f9d36bd276c2bdad6a922f44a8e85752538aa"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "povertyLine"
+      ],
+      "explanation": "The $1.90 line is a documented historical threshold in 2011 PPP. Verifying the year, plotted country values and series requires the map.",
+      "scope": "scan_dependent",
+      "group_key": "467ed669ec0b6c2c828ca3628083bc1cb5f5f8c6299156f9b6f5d678941d49cf",
+      "statement_hashes": [
+        "e82f616fc301c76b76714db77a6f1d856d5fdd3026e02fd5a22819208c7a5a54"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "povertyLine"
+      ],
+      "explanation": "A poverty line operationalizes a minimum standard using income or consumption. Relative and absolute thresholds are both used.",
+      "group_key": "b0ef716e57142c5ec0c1d53bbc352d61c48a8fdcdf9dbc2416e7cc21518ec2bc",
+      "statement_hashes": [
+        "47615ff5549d715b6d9513906073abfd69b80d9138f445058f8f499f9e7f8270"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Relative poverty compares resources with prevailing living standards, often measured against a fraction of median income.",
+      "group_key": "40cfeb60dd6c3a4f89c1ff5e89ee95c790fc1ecc20bdd1212c491c430d2086fc",
+      "statement_hashes": [
+        "046a6d5dab47f8904850ed1224f6c35b03728a7006e7fb7ce54db69ae4dd17ae"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sdg"
+      ],
+      "explanation": "The United Nations adopted the SDGs in 2015 as integrated economic, social and environmental goals under the 2030 Agenda.",
+      "group_key": "e38bfbbe8d087610dca68055d0c7257bbe2ca43ad060049f8ea8a89f66d55826",
+      "statement_hashes": [
+        "b64a7ef7f4343276a06fc8f03d88ef87525f0a6369acfb8c0fac80c77c245729"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "sdg"
+      ],
+      "explanation": "Food systems relate to multiple SDGs. The actual structure and labels in the textbook figure need inspection.",
+      "scope": "scan_dependent",
+      "group_key": "25a3a61791ba23b49c96f8da4922a5b48b15518cdb48451307e498bea3961677",
+      "statement_hashes": [
+        "e31b70926a457a63ce2ef0044b316fa2db0fbb2a62817e636147500d3beea5b3"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "sdg"
+      ],
+      "explanation": "The official 17 goals are available. Which goals and labels Figure 4.35 depicts requires the source page.",
+      "scope": "scan_dependent",
+      "group_key": "6d04029de4ec48516a86a099b445c3188e597b6b363c2469288cae84a7184e07",
+      "statement_hashes": [
+        "161383e69fb6cfd120f0aa87fb1e11fa975139d635084602279e0a6700862816"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}
