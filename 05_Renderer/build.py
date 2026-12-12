@@ -1,3 +1,4 @@
+# Deprecated for release. Use 08_Tools/build_site.py from the repository root.
 from pathlib import Path
 import json,sys
 p=Path(__file__).parent
