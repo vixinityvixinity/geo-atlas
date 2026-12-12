@@ -245,20 +245,20 @@ def model_review(result, enabled, cap):
 
 def safe(value):
     # Never interpret filenames or model output as Markdown or workflow commands.
-    return " ".join(value.replace(chr(96), "'").replace("@", "ï¼ ").split())[:1500]
+    return " ".join(value.replace(chr(96), "'").replace("@", "＠").split())[:1500]
 
 
 def report(base, head, result, runs, model, concern):
     failed = result.secret or any(status.startswith("FAIL") for _, status in runs)
     owner = result.flags or concern or not runs or not result.files
     verdict = "needs fixes" if failed else "needs owner" if owner else "merge-ready"
-    lines = [f"## Atlas PR review â€” {verdict}", "",
-             f"{base[:12]}..{head[:12]} Â· {result.files} files Â· {result.lines} changed lines Â· "
+    lines = [f"## Atlas PR review — {verdict}", "",
+             f"{base[:12]}..{head[:12]} · {result.files} files · {result.lines} changed lines · "
              + ", ".join(sorted(result.kinds)), "", "### Checks"]
-    lines.extend(f"- {name} â€” {status}" for name, status in runs)
+    lines.extend(f"- {name} — {status}" for name, status in runs)
     if not runs:
         lines.append("- Diff-only supplement. Consult deterministic CI for this SHA.")
-    lines += ["", "### Rules (+new / âˆ’old)"]
+    lines += ["", "### Rules (+new / −old)"]
     for flag in sorted(result.flags, key=lambda s: "sensitive file" not in s)[:35]:
         lines.append("- " + chr(96) + safe(flag)[:350] + chr(96))
     if len(result.flags) > 35:
@@ -313,4 +313,4 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     except (OSError, ValueError, sp.SubprocessError, InvalidOperation):
-        sys.exit("## Atlas PR review â€” needs fixes\nCheck refs, clean checkout, GitHub access or posting.")
+        sys.exit("## Atlas PR review — needs fixes\nCheck refs, clean checkout, GitHub access or posting.")
