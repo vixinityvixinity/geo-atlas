@@ -14,11 +14,12 @@ const fixture = global.window.ATLAS_FIXTURES['records-664'];
 
 function run(label, g, opts) {
   const nodes = g.nodes.map(n => ({ id: n.id, parent: n.parent, branch: n.branch, level: n.level, seed: n.seed, pin: n.pin }));
-  const edges = g.edges.concat(g.soft || []).map(e => ({ a: e.a, b: e.b, w: e.w }));
+  const edges = g.edges.concat(g.soft || []).map(e => ({ a: e.a, b: e.b, w: e.w, soft: e.soft }));
   const t = process.hrtime.bigint();
   const r = Lay.layout(nodes, edges, opts);
   const ms = Number(process.hrtime.bigint() - t) / 1e6;
   const n = nodes.length, X = r.x, Y = r.y;
+  if (![...X, ...Y].every(Number.isFinite)) throw Error(label + ': non-finite position');
   // nearest neighbour distances via grid
   const cell = 40, grid = new Map();
   for (let i = 0; i < n; i++) { const k = Math.floor(X[i] / cell) + ',' + Math.floor(Y[i] / cell); (grid.get(k) || grid.set(k, []).get(k)).push(i); }
@@ -52,6 +53,7 @@ function run(label, g, opts) {
     branchCoherence: +(same / tot).toFixed(3), orphans, meanTreeEdge: +(tl / tc).toFixed(1), result: r };
 }
 
+const growLinked = require('./grow-linked.cjs');
 const coreOnly = G.fromCore(core, null), withStaged = G.fromCore(core, staged), records = G.withRecords(withStaged, fixture);
 const runs = [
   ['Core concepts (production)', coreOnly],
@@ -81,52 +83,54 @@ d2.sort((a, b) => a - b);
 const stability = { coreNodes: c, cataloguedMedianShift: +disp[Math.floor(c / 2)].toFixed(1), cataloguedMaxShift: +disp[c - 1].toFixed(1), uncataloguedMedianShift: +d2[Math.floor(c / 2)].toFixed(1), uncataloguedMaxShift: +d2[c - 1].toFixed(1) };
 // determinism
 const again = run('again', coreOnly); let same = true; for (let i = 0; i < core71.x.length; i++) if (again.result.x[i] !== core71.x[i] || again.result.y[i] !== core71.y[i]) same = false;
+// Freeze the old links as well as the old nodes. Regrowing separately rewires the prefix.
+const growth = [1000, 2000, 5000, 10000, 15000, 20000].map(size => growLinked(withStaged, size, 13));
+const large = growth.at(-1);
+const split = Math.max(5000, withStaged.nodes.length);
+const prefix = { nodes: large.nodes.slice(0, split), edges: large.edges.filter(e => e.a < split && e.b < split) };
+const previous = run('prefix', prefix).result;
+let maxShift = 0;
+for (const g of growth) {
+  const r = run('linked mixed ' + g.nodes.length, g);
+  if (g === large) for (let i = 0; i < prefix.nodes.length; i++) {
+    maxShift = Math.max(maxShift, Math.hypot(previous.x[i] - r.result.x[i], previous.y[i] - r.result.y[i]));
+  }
+  out.push(r);
+}
+stability.appendMaxShift = maxShift;
 for (const r of out) delete r.result;
 console.table(out.map(r => ({ label: r.label, nodes: r.nodes, ms: r.layoutMs, R: r.worldRadius, nnMin: r.nearestMin, nnP05: r.nearestP05, nnMed: r.nearestMedian, '<12': r.pairsUnder12, '<20': r.pairsUnder20, coherence: r.branchCoherence, orphans: r.orphans, treeEdge: r.meanTreeEdge })));
 console.log('stability', stability, 'deterministic', same);
 // Strength response: the layout must react to the strength of a relationship, not only to its existence.
 // Every relationship gets the same weak strength (0.35), then the same strong one (0.8); linked pairs must sit clearly closer in the second layout.
-const dose = w => { const g = Object.assign({}, withStaged, { edges: withStaged.edges.map(e => Object.assign({}, e, { w })) });
-  const r = run('dose', g), d = g.edges.map(e => Math.hypot(r.result.x[e.a] - r.result.x[e.b], r.result.y[e.a] - r.result.y[e.b]));
-  return d.reduce((x, y) => x + y, 0) / d.length; };
-const weakMean = dose(0.35), strongMean = dose(0.8), pullRatio = +(strongMean / weakMean).toFixed(2);
-console.log('strength response: all-0.35 ' + weakMean.toFixed(0) + ', all-0.8 ' + strongMean.toFixed(0) + ', ratio ' + pullRatio);
+const doseOn = (base, w) => {
+  const g = { ...base, edges: base.edges.map(e => ({ ...e, w })) };
+  const r = run('linked ' + g.nodes.length + ' strength ' + w, g), { x, y } = r.result;
+  delete r.result;
+  out.push(r);
+  return g.edges.reduce((sum, { a, b }) => sum + Math.hypot(x[a] - x[b], y[a] - y[b]), 0) / g.edges.length;
+};
+const weakMean = doseOn(withStaged, 0.35), strongMean = doseOn(withStaged, 0.8), pullRatio = strongMean / weakMean;
 // Strength response under growth: the Core is expected to reach thousands of concepts, and the ratio drifted with size
 // before (0.78 at 434, 0.91 at 5,000). Grow the real Core + staged graph with the link pattern the real Core has
 // (57% same subject, 21% same branch, 22% across branches; about 1.6 links per concept, mild hub preference) and repeat the dose test.
-function growLinked(base, target, seed, meanDeg = 1.6) {
-  const g = G.grow(base, target, seed), rnd = G.mulberry(seed * 7 + 1);
-  g.edges = g.edges.filter(e => e.kind !== 'provisional');
-  const n = g.nodes.length, T = Lay.structure(g.nodes.map(x => ({ id: x.id, parent: x.parent }))), deg = new Array(n).fill(0);
-  for (const e of g.edges) { deg[e.a]++; deg[e.b]++; }
-  const group = key => { const M = new Map(); for (let i = 0; i < n; i++) { const k = key(i); if (k >= 0) (M.get(k) || M.set(k, []).get(k)).push(i); } return M; };
-  const bySubject = group(i => T.anc1[i]), byBranch = group(i => T.top[i]), all = [...Array(n).keys()];
-  const pick = L => { let b = L[(rnd() * L.length) | 0]; for (let t = 0; t < 2; t++) { const c = L[(rnd() * L.length) | 0]; if (deg[c] > deg[b]) b = c; } return b; };
-  for (let k = Math.round(meanDeg * n / 2) - g.edges.length; k > 0; k--) {
-    const a = (rnd() * n) | 0, u = rnd(), b = pick(u < 0.55 && T.anc1[a] >= 0 ? bySubject.get(T.anc1[a]) : u < 0.78 ? byBranch.get(T.top[a]) : all);
-    if (a === b || (T.depth[a] === 0 && T.depth[b] === 0)) continue;
-    g.edges.push({ a, b, w: 0.2 + 0.7 * rnd(), kind: 'synthetic' }); deg[a]++; deg[b]++;
-  }
-  return G.finish(g);
-}
-const doseOn = (g0, w) => { const g = Object.assign({}, g0, { edges: g0.edges.map(e => Object.assign({}, e, { w })) });
-  const r = run('dose', g), d = g.edges.map(e => Math.hypot(r.result.x[e.a] - r.result.x[e.b], r.result.y[e.a] - r.result.y[e.b]));
-  return d.reduce((x, y) => x + y, 0) / d.length; };
 const scaling = [[withStaged.nodes.length, pullRatio]];
-for (const size of [1000, 2000, 5000]) { const g = growLinked(withStaged, size, 13); scaling.push([size, +(doseOn(g, 0.8) / doseOn(g, 0.35)).toFixed(3)]); }
+for (const g of growth) scaling.push([g.nodes.length, doseOn(g, 0.8) / doseOn(g, 0.35)]);
 console.log('strength response by size: ' + scaling.map(([s, r]) => s + ' ' + r).join(', '));
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify({ runs: out, stability, deterministic: same, strengthResponse: { weakMean, strongMean, pullRatio }, strengthBySize: scaling }, null, 1));
 // Thresholds: fail the check (exit 1) when layout quality regresses.
 const fails = [];
 for (const r of out) {
   if (r.orphans) fails.push(r.label + ': orphans');
-  if (r.nearestMin < 14) fails.push(r.label + ': nearest pair ' + r.nearestMin + ' < 14');
+  if (!(r.nearestMin >= 24) || r.pairsUnder20) fails.push(r.label + ': nearest pair ' + r.nearestMin + ' < 24');
+  if (r.layoutMs > 3000) fails.push(r.label + ': position solve took ' + r.layoutMs + ' ms');
   if (r.pairsUnder12) fails.push(r.label + ': pairs under 12 units');
-  if (r.branchCoherence < 0.8) fails.push(r.label + ': coherence ' + r.branchCoherence);
+  if (!(r.branchCoherence >= 0.8)) fails.push(r.label + ': coherence ' + r.branchCoherence);
 }
+if (maxShift > 0.01) fails.push('Append moved existing IDs by ' + maxShift);
 if (!same) fails.push('layout not deterministic');
-if (pullRatio > 0.8) fails.push('strong relationships are not pulled closer than weak ones (ratio ' + pullRatio + ' > 0.8)');
-for (const [size, r] of scaling.slice(1)) if (r > 0.8) fails.push('strength response fades with growth: ratio ' + r + ' at ' + size + ' concepts > 0.8');
+if (!(pullRatio <= 0.8)) fails.push('strong relationships are not pulled closer than weak ones (ratio ' + pullRatio + ' > 0.8)');
+for (const [size, r] of scaling.slice(1)) if (!(r <= 0.8)) fails.push('strength response fades with growth: ratio ' + r + ' at ' + size + ' concepts > 0.8');
 if (stability.cataloguedMedianShift > 15) fails.push('catalogued Core positions moved ' + stability.cataloguedMedianShift);
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
 console.log('layout checks passed');

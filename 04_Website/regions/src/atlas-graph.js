@@ -15,16 +15,15 @@
   const TYPE_BASE = { discipline: .72, system: .68, concept: .52, process: .49, technique: .43, phenomenon: .42, environment: .40, region: .37, variable: .36 };
   const PREREQ = new Set(['drives', 'modulates', 'contributes_to', 'foundational_to']);
   const assessed = w => typeof w === 'number' && Number.isFinite(w) && w > 0 && w <= 1 ? w : null;
-  function importance(data, concept, anchors, topAnchors, primary) {
+  function importance({ links, childCount }, concept, anchors, topAnchors, primary) {
     const facets = new Map(), strong = []; let pre = 0;
-    for (const r of data.relationships) {
-      if (r.from !== concept.id && r.to !== concept.id) continue;
+    for (const r of links.get(concept.id) || []) {
       const w = assessed(r.strength); if (w === null) continue;
       const other = r.from === concept.id ? r.to : r.from; strong.push(w);
       const f = primary.get(other); if (f && f !== primary.get(concept.id)) facets.set(f, Math.max(facets.get(f) || 0, w));
       if (r.from === concept.id && PREREQ.has(r.type)) pre += w;
     }
-    const kids = data.navigation.filter(e => e.parent === concept.id).length;
+    const kids = childCount.get(concept.id) || 0;
     const top = (l, k) => l.sort((a, b) => b - a).slice(0, k).reduce((s, w) => s + w * w, 0);
     const foundation = Math.min(1, (TYPE_BASE[concept.type] ?? .32) + (anchors.has(concept.id) ? .12 : 0) + (topAnchors.has(concept.id) ? .12 : 0));
     return .64 * foundation + .15 * Math.min(1, top(strong, 4) / 2) + .14 * Math.min(1, (pre + .18 * Math.log2(1 + kids)) / 1.6) + .07 * Math.min(1, top([...facets.values()], 3) / 1.4);
@@ -51,6 +50,46 @@
     });
   }
 
+  // Resolve labels and references from Core. Only numeric navigation and layout
+  // metadata are cached. Use the same visibility filter and colour mixing on both paths.
+  function fromGeometry(data, { ids, ranks }) {
+    const concepts = new Map(data.concepts.map(c => [c.id, c]));
+    for (const { id, label } of data.headings || []) {
+      concepts.set(id, { id, label, type: 'navigation category', evidence: [] });
+    }
+    const index = new Map(ids.map((id, i) => [id, i]));
+    if (concepts.size !== ids.length || index.size !== ids.length) throw Error('Invalid map index');
+    const nodes = ids.map((id, i) => {
+      const concept = concepts.get(id);
+      if (!concept) throw Error('Map geometry differs from Core');
+      const [parent, branch, level, cluster, depth, sub, imp] = ranks[i];
+      return { id, i, parent, branch, level, cluster, depth, sub, imp, concept,
+        label: concept.label, type: concept.type, status: 'core' };
+    });
+    const edges = coreEdges(data, index);
+    const degree = new Int32Array(nodes.length);
+    for (const { a, b } of edges) { degree[a]++; degree[b]++; }
+    return tint({ nodes, edges, index, degree, soft: [], roots: rootsOf(data), synthetic: false });
+  }
+
+  function rootsOf(data) {
+    return data.clusters.filter(c => !c.parent_cluster).map((c, i) => ({
+      id: c.id, label: c.label, anchor: c.anchor, color: BRANCH_COLORS[i % BRANCH_COLORS.length]
+    }));
+  }
+
+  function coreEdges(data, index) {
+    const edges = [];
+    for (const r of data.relationships) {
+      if (r.visibility !== 'provisional' && !(r.visibility === 'verified' && r.scientific_status === 'verified')) continue;
+      const a = index.get(r.from), b = index.get(r.to);
+      if (a !== undefined && b !== undefined && a !== b) {
+        edges.push({ a, b, w: typeof r.strength === 'number' ? r.strength : null, kind: r.visibility, type: r.type });
+      }
+    }
+    return edges;
+  }
+
   function fromCore(data, staged) {
     data = withHeadings(data);
     const clusters = new Map(data.clusters.map(c => [c.id, c]));
@@ -68,11 +107,19 @@
     const primaryCat = new Map(data.memberships.filter(m => m.role === 'primary').map(m => [m.concept_id, m.category_id]));
     const nodes = [], index = new Map();
     const add = (o) => { o.i = nodes.length; index.set(o.id, o.i); nodes.push(o); return o; };
+    const links = new Map(), childCount = new Map();
+    for (const r of data.relationships) {
+      for (const id of r.from === r.to ? [r.from] : [r.from, r.to]) {
+        if (!links.has(id)) links.set(id, []);
+        links.get(id).push(r);
+      }
+    }
+    for (const { parent } of data.navigation) childCount.set(parent, (childCount.get(parent) || 0) + 1);
     const sorted = data.concepts.slice().sort((a, b) => a.id < b.id ? -1 : 1);
     for (const c of sorted) {
       const cl = clusterOfConcept.get(c.id), r = cl ? rootOf(cl) : null;
       add({ id: c.id, label: c.label, type: c.type, status: c.preview_status || 'core', cluster: cl || null,
-            branch: r ? rootIndex.get(r.id) : 0, level: anchorLevel.has(c.id) ? anchorLevel.get(c.id) : 2, parent: -1, concept: c, seed: seeds.get(c.id) || null, score: importance(data, c, anchorSet, topSet, primaryCat) });
+            branch: r ? rootIndex.get(r.id) : 0, level: anchorLevel.has(c.id) ? anchorLevel.get(c.id) : 2, parent: -1, concept: c, seed: seeds.get(c.id) || null, score: importance({ links, childCount }, c, anchorSet, topSet, primaryCat) });
     }
     // Tree parents: navigation first, then cluster anchors, then branch anchor.
     const navParent = new Map();
@@ -90,12 +137,8 @@
     }
     // Break accidental cycles deterministically.
     for (const nd of nodes) { let p = nd.parent, hops = 0; while (p >= 0 && hops++ < 60) { if (p === nd.i) { nd.parent = -1; break; } p = nodes[p].parent; } }
-    const edges = [];
+    const edges = coreEdges(data, index);
     const addEdge = (a, b, w, kind, type) => { if (a !== undefined && b !== undefined && a !== b) edges.push({ a, b, w: w == null ? null : w, kind, type }); };
-    for (const r of data.relationships) {
-      if (r.visibility !== 'provisional' && !(r.visibility === 'verified' && r.scientific_status === 'verified')) continue;
-      addEdge(index.get(r.from), index.get(r.to), typeof r.strength === 'number' ? r.strength : null, r.visibility, r.type);
-    }
 
     if (staged) {
       const stagedRels = staged.relationships;
@@ -147,12 +190,12 @@
         soft.push({ a, b, w: Math.min(0.5, 0.15 + 0.08 * c), soft: true });
       }
     }
-    return finish({ nodes, edges, soft, index, roots: roots.map((c, i) => ({ id: c.id, label: c.label, anchor: c.anchor, color: BRANCH_COLORS[i % BRANCH_COLORS.length] })), synthetic: false });
+    return finish({ nodes, edges, soft, index, roots: rootsOf(data), synthetic: false });
   }
 
   function finish(g) {
     const n = g.nodes.length, sub = new Int32Array(n).fill(1);
-    const order = g.nodes.map((_, i) => i).sort((a, b) => depth(g, b) - depth(g, a));
+    const order = L.structure(g.nodes).order.reverse();
     for (const i of order) { const p = g.nodes[i].parent; if (p >= 0) sub[p] += sub[i]; }
     const degree = new Int32Array(n);
     for (const e of g.edges) { degree[e.a]++; degree[e.b]++; }
@@ -166,6 +209,9 @@
       if (!nd.status) nd.status = 'core';
     }
     g.degree = degree; if (!g.soft) g.soft = [];
+    return tint(g);
+  }
+  function tint(g) {
     // Interdisciplinary hue, as in the existing renderer: assessed cross-branch links tint a concept's dot.
     for (const nd of g.nodes) nd.mix = null;
     for (const e of g.edges) { const w = assessed(e.w); if (w === null) continue; for (const [p, q] of [[e.a, e.b], [e.b, e.a]]) { const a = g.nodes[p], b = g.nodes[q]; if (a.branch === b.branch || a.depth === 0) continue; (a.mix = a.mix || new Map()).set(b.branch, Math.max(a.mix.get(b.branch) || 0, w)); } }
@@ -210,6 +256,6 @@
     return finish(g);
   }
 
-  const api = { fromCore, withRecords, grow, finish, BRANCH_COLORS, mulberry };
+  const api = { fromGeometry, fromCore, withRecords, grow, finish, BRANCH_COLORS, mulberry };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AtlasGraph = api;
 })(typeof window !== 'undefined' ? window : globalThis);

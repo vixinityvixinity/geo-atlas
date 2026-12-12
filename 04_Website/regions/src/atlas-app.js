@@ -100,9 +100,19 @@ function catalogued(nodes) {
 }
 async function buildDataset(key) {
   if (built.has(key)) return built.get(key);
+  const geometry = key === 'core' && $('atlas-geometry');
+  if (geometry) {
+    const t = performance.now(), cache = JSON.parse(geometry.textContent);
+    const { x, y, regions } = cache;
+    const m = G.fromGeometry(original, cache);
+    const entry = { model: m, x: Float32Array.from(x), y: Float32Array.from(y), regions,
+      precomputed: true, layoutMs: performance.now() - t };
+    built.set(key, entry);
+    return entry;
+  }
   const def = DATASETS.find(d => d.key === key), core = G.fromCore(original, original.staged);
   let m;
-  if (key === 'core') m = G.fromCore(original, null);
+  if (key === 'core') m = preview ? G.fromCore(original, null) : core;
   else if (key === 'staged') m = core;
   else if (key === 'records-664') m = G.withRecords(core, await loadFixture('records-664'));
   else if (key === 'syn-skew') m = G.grow(core, def.size, 17, def.only);
@@ -132,9 +142,23 @@ async function load(key, { keepFocus = false } = {}) {
   if (def.synthetic) { banner.textContent = 'Synthetic performance fixture · ' + model.nodes.length.toLocaleString() + ' generated nodes · not Atlas data'; banner.hidden = false; }
   else if (def.fixture) { banner.textContent = 'Reference view · every approved extracted record drawn as a node · not production'; banner.hidden = false; }
   else banner.hidden = true;
-  buildSearch(); renderBrowse(); syncInset();
+  searchRows = null; renderBrowse(); syncInset();
   try { const u = new URL(location.href); u.searchParams.set('data', key); history.replaceState(null, '', u); } catch {}
   window.dispatchEvent(new CustomEvent('atlas-loaded', { detail: key }));
+  if (entry.precomputed && !entry.requested) {
+    entry.requested = true;
+    // Keep the overview usable offline if only index.html was copied. Loading
+    // the full release upgrades paths without resetting the camera or selection.
+    window.atlasContours = paths => {
+      entry.regions.forEach((r, i) => { [r.outer, r.inner] = paths[i]; });
+      if (model === entry.model) world.refine(entry.regions);
+    };
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      const script = document.createElement('script');
+      script.src = $('atlas-geometry').dataset.detail;
+      document.head.append(script);
+    }));
+  }
 }
 const statusLabel = n => n.status === 'core' ? 'Core concept' : n.status === 'proposed' ? (n.concept && n.concept.status === 'enrichment_provisional' ? (n.concept.enrichment && n.concept.enrichment.review === 'claude_secondary' ? 'Proposed · Claude secondary review, not independent' : 'Proposed · enrichment, awaiting independent review') : n.concept && n.concept.enrichment ? 'Proposed · pending editorial · enrichment attached (provisional)' : 'Proposed · pending editorial') : n.status === 'record' ? 'Extracted record' : 'Synthetic';
 const colorOf = n => (dark ? BRANCH_DARK : BRANCH_LIGHT)[n.branch % 6];
@@ -334,8 +358,7 @@ world.on('hover', (i, p) => { const tip = $('tip'); if (i < 0 || !p) { tip.hidde
 // ---------------------------------------------------------------- search
 const fold = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase();
 function buildSearch() {
-  const idx = new Map(model.nodes.map(n => [n.id, n.i]));
-  model.index = idx;
+  const idx = model.index;
   searchRows = model.nodes.map(n => ({ i: n.i, text: [n.label.en, n.label.th, n.id, ...((n.concept && n.concept.aliases) || []), legacyIds.get(n.id)].filter(Boolean).join(' ') }));
   for (const r of searchRows) r.text = fold(r.text);
   const via = [];
@@ -343,6 +366,7 @@ function buildSearch() {
   searchRows.via = via;
 }
 function openSearch() {
+  if (!searchRows) buildSearch();
   if (!$('search')) {
     setPanel('Search'); $('browseBack').hidden = false; panelContent.append($('searchTemplate').content.cloneNode(true));
     const input = $('search'), list = panelContent.querySelector('.concept-list');
