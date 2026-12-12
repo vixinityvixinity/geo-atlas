@@ -34,6 +34,15 @@ const emptySpot = page => page.evaluate(() => {
   }
   return best && bestD > 27 ? Object.assign(best, { clear: bestD }) : null;
 });
+// A pinch centre whose fingers (up to 90 px either side) all land on the map canvas, not on a control button.
+const pinchSpot = page => page.evaluate(() => {
+  const r = document.getElementById('map').getBoundingClientRect(), map = document.getElementById('map');
+  for (let f = 0.12; f < 0.9; f += 0.04) for (const gx of [0.5, 0.45, 0.55, 0.4, 0.6, 0.35, 0.65, 0.3, 0.7]) {
+    const x = r.left + r.width * gx, y = r.top + r.height * f;
+    if ([-90, -30, 30, 90].every(d => document.elementFromPoint(x + d, y) === map)) return { x, y };
+  }
+  return null;
+});
 const screenOf = (page, i) => page.evaluate(i => { const p = __atlas.world.position(i), r = document.getElementById('map').getBoundingClientRect(); return { x: p.x + r.left, y: p.y + r.top }; }, i);
 
 async function run(browser, { name, mobile }) {
@@ -80,9 +89,14 @@ async function run(browser, { name, mobile }) {
     // 3. Touch: one-finger drag pans with the finger, a flick keeps moving then settles, touching again stops it.
     await idle(page);
     const z = (await cam(page)).z;
-    await page.evaluate(z => { const w = __atlas.world; w.flyTo({ x: w.camera.x, y: w.camera.y, z: Math.max(z * 2.5, 0.6) }); }, z);
-    await idle(page);
-    const spot = await emptySpot(page);
+    // A denser map (more relationships pull concepts together) needs more zoom before a free spot exists: zoom in until one does.
+    let spot = null;
+    for (const k of [2.5, 4, 6, 9]) {
+      await page.evaluate(([z, k]) => { const w = __atlas.world; w.flyTo({ x: w.camera.x, y: w.camera.y, z: Math.max(z * k, 0.6) }); }, [z, k]);
+      await idle(page);
+      spot = await emptySpot(page);
+      if (spot) break;
+    }
     assert.ok(spot, name + ': no free spot on the map to drag from');
     const cx = spot.x, cy = spot.y;
     const a = await cam(page);
@@ -100,8 +114,10 @@ async function run(browser, { name, mobile }) {
     await touch(cdp, 'touchEnd', []);
     await idle(page);
 
-    const mapBox = await page.locator('#map').boundingBox(), px = mapBox.x + mapBox.width / 2, py = mapBox.y + mapBox.height * 0.4;
+    const ps = await pinchSpot(page); assert.ok(ps, name + ': no pinch spot clear of controls'); const px = ps.x, py = ps.y;
     // 4. Pinch: spreading zooms in about the midpoint, closing zooms out, and the camera stays finite.
+    await page.evaluate(z => { const w = __atlas.world; w.flyTo({ x: w.camera.x, y: w.camera.y, z: Math.max(z * 2.5, 0.6) }); }, z);  // leave room to pinch in
+    await idle(page);
     const before = await cam(page);
     await touch(cdp, 'touchStart', [[px - 30, py], [px + 30, py]]);
     for (let k = 1; k <= 8; k++) { await touch(cdp, 'touchMove', [[px - 30 - k * 8, py], [px + 30 + k * 8, py]]); await wait(page, 12); }
