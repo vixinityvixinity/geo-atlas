@@ -1,6 +1,6 @@
 # Changelog
 
-2026-12-12. The regions release now precomputes positions and contours, grows branches in stable order and uses a cached layer for pan and zoom. Verification checks startup, touch, overlap, append stability and uniform link strengths through 10,000 nodes. [Measurements and design](00_Master/ADR-regions-performance.md). Core and the deployment are unchanged.
+2026-12-12. The regions release now precomputes positions and contours, grows branches in stable order and uses a cached layer for pan and zoom. Verification checks startup through 10,000 nodes, desktop and mobile interaction, and layout through 20,000 nodes. [Measurements and design](00_Master/ADR-regions-performance.md). Core and the deployment are unchanged.
 
 - 2026-12-12 — Added a gated, reproducible Core-only regions build, PC drift report, PR artifact and manually approved Sites handoff. [Decision and commands](00_Master/ADR-site-pipeline.md). No Core edits or deployment.
 

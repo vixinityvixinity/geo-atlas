@@ -84,7 +84,7 @@ const stability = { coreNodes: c, cataloguedMedianShift: +disp[Math.floor(c / 2)
 // determinism
 const again = run('again', coreOnly); let same = true; for (let i = 0; i < core71.x.length; i++) if (again.result.x[i] !== core71.x[i] || again.result.y[i] !== core71.y[i]) same = false;
 // Freeze the old links as well as the old nodes. Regrowing separately rewires the prefix.
-const growth = [1000, 2000, 5000, 10000].map(size => growLinked(withStaged, size, 13));
+const growth = [1000, 2000, 5000, 10000, 15000, 20000].map(size => growLinked(withStaged, size, 13));
 const large = growth.at(-1);
 const split = Math.max(5000, withStaged.nodes.length);
 const prefix = { nodes: large.nodes.slice(0, split), edges: large.edges.filter(e => e.a < split && e.b < split) };

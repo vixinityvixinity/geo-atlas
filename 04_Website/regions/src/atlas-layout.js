@@ -324,7 +324,7 @@
       const phase = unit(nodes[i].id) * 2 * Math.PI;
       for (let k = 0; k < 8; k++) {
         const a = phase + k * Math.PI / 4;
-        frontier.get(branch).push({ x: u + Math.cos(a) * (radius[i] + 17), y: v + Math.sin(a) * (radius[i] + 17) });
+        frontier.get(branch).push({ x: u + Math.cos(a) * (radius[i] + 19), y: v + Math.sin(a) * (radius[i] + 19) });
       }
       x[i] = u; y[i] = v; done[i] = 1;
       const k = key(Math.floor(u / step), Math.floor(v / step));
@@ -366,7 +366,7 @@
         u += weight * x[to]; v += weight * y[to]; sum += weight;
       }
       u /= sum; v /= sum;
-      radius[i] = Math.max(12, 17 - 9 * strength ** 2);
+      radius[i] = Math.max(12, 19 - 11.9 * strength ** 2);
       const list = frontier.get(T.top[i]);
       let best = null, distance = Infinity;
       for (let k = list.length - 1; k >= 0; k--) {
