@@ -94,6 +94,27 @@ def build():
         payload = html.split('<script id="atlas-data" type="application/json">', 1)[1].split("</script>", 1)[0]
         if json.loads(payload) != dict(records, manifest=core):
             raise ValueError("Embedded data differs from Core")
+        # Run the release renderer's own graph, layout and contour code in the clean snapshot.
+        geometry = subprocess.check_output(
+            ["node", "04_Website/regions/precompute.cjs"], cwd=snapshot, input=payload.encode("utf-8")
+        ).decode("utf-8")
+        layers = json.loads(geometry)
+        cache = layers["overview"]
+        ids = sorted(row["id"] for key in ("concepts", "headings") for row in records[key])
+        if (cache["ids"] != ids or len(cache["x"]) != len(ids) or len(cache["y"]) != len(ids)
+                or None in cache["x"] or None in cache["y"] or not cache["regions"]):
+            raise ValueError("Invalid regions geometry")
+        marker = "<!-- atlas-geometry -->"
+        if html.count(marker) != 1:
+            raise ValueError("Missing or repeated geometry slot")
+        # Keep launch geometry inline. Only finer contours require another file.
+        name = "contours-" + hashlib.sha256(geometry.encode()).hexdigest()[:20] + ".js"
+        contours = json.dumps(layers["detail"], separators=(",", ":"), allow_nan=False)
+        (dist / name).write_bytes(("window.atlasContours(" + contours + ");\n").encode())
+        overview = json.dumps(cache, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
+        slot = f'<script id="atlas-geometry" type="application/json" data-detail="{name}">'
+        html = html.replace(marker, slot + overview + "</script>")
+        (dist / "index.html").write_bytes(html.encode("utf-8"))
         manifest = {
             "commit": commit,
             "coreVersion": core["schema_version"],

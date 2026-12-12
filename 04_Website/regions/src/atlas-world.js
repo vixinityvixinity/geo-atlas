@@ -42,12 +42,12 @@
       S.adj = Array.from({ length: S.N }, () => []);
       model.nodes.forEach((n, i) => { if (n.parent >= 0) { S.adj[i].push({ to: n.parent, kind: 'tree' }); S.adj[n.parent].push({ to: i, kind: 'tree' }); } });
       model.edges.forEach((e, k) => { S.adj[e.a].push({ to: e.b, kind: 'rel', k }); S.adj[e.b].push({ to: e.a, kind: 'rel', k }); });
-      S.regions = (regions || []).map(r => Object.assign({}, r, { fine: trail(r.outer), soft: trail(r.inner), rough: trail(r.coarse), size: Math.sqrt(Math.max(1, areaOf(r.outer))) })).sort((a, b) => a.depth - b.depth);
+      S.regions = (regions || []).map(r => Object.assign({}, r, { size: Math.sqrt(Math.max(1, areaOf(r.coarse))) })).sort((a, b) => a.depth - b.depth);
       S.regionOf = new Map(S.regions.map(r => [r.v, r]));
       let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
       const grow = (x, y) => { a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); };
       for (let i = 0; i < S.N; i++) grow(hx[i], hy[i]);
-      for (const r of S.regions) if (r.depth === 0) for (const l of r.outer) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
+      for (const r of S.regions) if (r.depth === 0) for (const l of r.coarse) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
       S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 };
       paint(); regrid(); fit({ instant: true }); invalidate();
     }
@@ -65,6 +65,7 @@
     // Static paint: interdisciplinary concepts lean toward the branches they have assessed links with.
     function paint() {
       if (!S.model) return;
+      S.overview = null;
       const map = new Map(); S.tint = [];
       for (let i = 0; i < S.N; i++) {
         const n = S.model.nodes[i]; let col = S.colors[n.branch] || '#888888';
@@ -89,7 +90,7 @@
     // and never wider than the space the layout leaves around a concept.
     function radius(n, z) {
       const r = (n.depth === 0 ? 5.4 : 2.2 + n.imp * (3 + Math.min(2, z))) * clamp(0.46 + 0.56 * z, 0.5, 1.25);
-      return Math.max(0.7, Math.min(r, n.depth === 0 ? 8 : Math.max(0.8, 34 * z * 0.36)));
+      return Math.min(r, 11.8 * z);
     }
 
     // ---------- camera ----------
@@ -261,7 +262,7 @@
 
     // ---------- labels ----------
     // A label is a block of lines fixed to its concept by a screen offset. Placement runs when the
-    // view has changed (at most every 90 ms while it moves); between runs labels ride their concepts.
+    // view has changed (after camera motion settles); between runs labels ride their concepts.
     const rectOf = l => { const x = toScreenX(px(l.i)) + l.dx, y = toScreenY(py(l.i)) + l.dy; return { x0: x, y0: y, x1: x + l.w, y1: y + l.h, i: l.i, kind: l.kind }; };
     function reservedRects(now) {
       if (now - S.reservedAt < 600) return S.reserved;
@@ -297,18 +298,22 @@
           const spots = [[gap, -h / 2, 0], [-w / 2, gap, 1], [-w / 2, -gap - h, 1], [-w - gap, -h / 2, 2], [gap * 0.7, gap * 0.6, 0], [gap * 0.7, -gap * 0.6 - h, 0], [-w - gap * 0.7, gap * 0.6, 2], [-w - gap * 0.7, -gap * 0.6 - h, 2]];
           if (region) { // anywhere inside the part of its territory that is in view
             const bx0 = Math.max(6, toScreenX(region.box[0])), bx1 = Math.min(W - 6, toScreenX(region.box[2])), by0 = Math.max(S.top, toScreenY(region.box[1])), by1 = Math.min(bottom - 4, toScreenY(region.box[3]));
-            for (const u of [0.2, 0.35, 0.5, 0.65, 0.8]) for (const v of [0.14, 0.26, 0.38, 0.5, 0.62, 0.74, 0.86]) spots.push([bx0 + (bx1 - bx0) * u - w / 2 - x, by0 + (by1 - by0) * v - h / 2 - y, 1]);
+            for (const u of [0.25, 0.5, 0.75]) for (const v of [0.18, 0.34, 0.5, 0.66, 0.82]) spots.push([bx0 + (bx1 - bx0) * u - w / 2 - x, by0 + (by1 - by0) * v - h / 2 - y, 1]);
           }
           spots.forEach(([dx, dy, al], k) => {
             const x0 = x + dx, y0 = y + dy, id = max + ':' + k;
             if (x0 < 5 || x0 + w > W - 5 || y0 < 5 || y0 + h > bottom - 4) return;
             if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : 5)) return;
-            if (region) { const q = toWorld(x0 + w / 2, y0 + h / 2); if ((k >= 8 || !here) && !inLoops(region.outer, q.x, q.y)) return; }
-            const cap = kind === 0 ? 400 : kind === 1 ? 30 : must ? 2 : 0, c = covered(x0, y0, x0 + w, y0 + h, i, cap); if (c > cap) return;
+            if (region) { const q = toWorld(x0 + w / 2, y0 + h / 2); if ((k >= 8 || !here) && !inLoops(region.coarse, q.x, q.y)) return; }
+            // Coverage cost saturates at 15 dots for region names. Dense branch
+            // labels remain mandatory even at the smallest phone overview.
+            const cap = kind === 0 ? 15 : kind === 1 ? 30 : must ? 2 : 0;
+            const c = covered(x0, y0, x0 + w, y0 + h, i, cap);
+            if (kind !== 0 && c > cap) return;
             let cost = Math.min(60, c * (kind < 2 ? 4 : 8)) + (kind < 2 && x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + h + r ? 16 : 0) + Math.min(k, 8) * 0.7 + Math.hypot(dx + w / 2, dy + h / 2) * (kind < 2 ? 0.1 : 0.05) + (t.lines.length - 1) * (kind === 2 ? 1.6 : 0.8);
-            if (region) { // the whole name should sit in its own ground
+            if (region && (!best || cost < best.cost + 9)) { // the whole name should sit in its own ground
               const a = toWorld(x0, y0 + h / 2), b = toWorld(x0 + w, y0 + h / 2), c0 = toWorld(x0 + w / 2, y0), c1 = toWorld(x0 + w / 2, y0 + h);
-              for (const q of [a, b, c0, c1]) if (!inLoops(region.outer, q.x, q.y)) cost += kind === 1 ? 22 : 14;
+              for (const q of [a, b, c0, c1]) if (!inLoops(region.coarse, q.x, q.y)) cost += kind === 1 ? 22 : 14;
             }
             if (old && old.on && old.spot === id) cost -= 9;
             options++;
@@ -322,8 +327,8 @@
       };
       if (dim) { tryPlace(S.sel, 2, true); const l = [...S.nbr].filter(i => i !== S.sel).sort((a, b) => nodes[b].imp - nodes[a].imp); if (z > 0.5) for (const i of l) if (onScreen(i)) tryPlace(i, 2, true); }
       for (const r of S.regions) if (r.depth === 0 && inSight(r)) tryPlace(r.v, 0, true);
-      const subjects = S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
-      for (const r of subjects) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
+      const subjects = z < 0.15 ? [] : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
+      for (const r of subjects.slice(0, phone ? 16 : 40)) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
       // Concepts: hierarchy and importance first, then nearness to the middle of the view.
       const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
       for (const i of S.visible) {
@@ -349,28 +354,82 @@
     const onScreen = i => S.sx[i] > -20 && S.sx[i] < S.W + 20 && S.sy[i] > -20 && S.sy[i] < S.H - S.inset + 20;
 
     // ---------- drawing ----------
+    // Render the same base layer once in world coordinates for moving cameras. No
+    // labels, selection or displaced nodes are baked in. Cap memory at 16 MiB.
+    function overview() {
+      if (S.overview) return S.overview;
+      const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
+      const z = Math.min(0.65, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
+      const layer = document.createElement('canvas');
+      layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
+      baseLayer(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
+        b.minY + layer.height / (2*z), z, layer.height / 2, true);
+      return S.overview = { layer, z };
+    }
+
     function draw(dt = 1000, now = performance.now()) {
-      const { W, H, DPR, cam, N } = S, model = S.model, dark = S.dark, paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
+      const { W, H, DPR, cam, N } = S, model = S.model, dark = S.dark, ink = dark ? INK.dark : INK.light;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
       if (!model) return false;
-      const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2, hh = midY(), sx = S.sx, sy = S.sy, rad = S.rad, m = 24;
+      const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2, hh = midY();
+      const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
+      const dim = S.sel >= 0, tp0 = performance.now();
+      let tp1;
+      if (busy && dt < 1000 && z < 0.65 && N >= 1000 && !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0)) {
+        const { layer, z: scale } = overview();
+        ctx.drawImage(layer, hw + (S.bounds.minX - cx) * z, hh + (S.bounds.minY - cy) * z,
+          layer.width * z / scale, layer.height * z / scale);
+        tp1 = performance.now();
+      } else {
+        tp1 = baseLayer(ctx, W, H, DPR, cx, cy, z, hh, busy);
+      }
+      const tp2 = performance.now();
+      // Names
+      const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
+      let pending = false;
+      if (stamp !== S.labelKey) { if (!busy || dt >= 1000) { placeLabels(now); S.labelKey = stamp; locateView(); } else pending = !!S.anim || !!S.inertia; }
+      const ease = dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = pending;
+      S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+      const halo = dark ? 'rgba(17,27,27,.86)' : 'rgba(245,244,238,.86)';
+      for (const kind of [2, 1, 0]) for (const [i, l] of S.labels) {
+        if (l.kind !== kind) continue;
+        l.alpha += ((l.on ? 1 : 0) - l.alpha) * ease;
+        if (Math.abs((l.on ? 1 : 0) - l.alpha) > 0.02) fading = true; else l.alpha = l.on ? 1 : 0;
+        if (!l.on && l.alpha <= 0) { S.labels.delete(i); continue; }
+        const r = rectOf(l); if (r.x1 < 0 || r.x0 > W || r.y1 < 0 || r.y0 > H) continue;
+        if (l.on) S.labelRects.push(r);
+        ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
+        ctx.lineWidth = kind === 2 ? 3 : 3.4; ctx.strokeStyle = halo; ctx.fillStyle = kind < 2 ? S.ink[model.nodes[i].branch] : ink;
+        const tx = l.al === 0 ? r.x0 + 1 : l.al === 1 ? (r.x0 + r.x1) / 2 : r.x1 - 1;
+        l.lines.forEach((s, k) => ctx.strokeText(s, tx, r.y0 + (k + 0.5) * l.lh)); l.lines.forEach((s, k) => ctx.fillText(s, tx, r.y0 + (k + 0.5) * l.lh));
+      }
+      ctx.globalAlpha = 1;
+      const tp3 = performance.now(), pr = S.prof || (S.prof = { under: 0, nodes: 0, labels: 0 });
+      pr.under = pr.under * 0.9 + (tp1 - tp0) * 0.1; pr.nodes = pr.nodes * 0.9 + (tp2 - tp1) * 0.1; pr.labels = pr.labels * 0.9 + (tp3 - tp2) * 0.1;
+      return fading;
+    }
+    function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, busy) {
+      const { N, model, dark, sx, sy, rad } = S, hw = W / 2, m = 24;
+      const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
       const visible = S.visible; visible.length = 0;
       for (let i = 0; i < N; i++) {
         const x = (S.hx[i] + S.ox[i] - cx) * z + hw, y = (S.hy[i] + S.oy[i] - cy) * z + hh; sx[i] = x; sy[i] = y;
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
       }
-      const dim = S.sel >= 0, tp0 = performance.now();
+      const dim = S.sel >= 0;
       // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
       // big enough on screen to read, and thins out when the view is deep inside it.
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
       const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z, span = Math.min(W, H);
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
+        if (r.depth && (busy || z < (r.depth === 1 ? 0.18 : 0.45))) continue;
         const px = r.size * z, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? smooth(30, 80, px) : smooth(54, 120, px); if (show < 0.02) continue;
-        const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = px < 150 ? r.rough : r.fine;
+        const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || busy || z < 0.35 || px < 150
+          ? (r.rough ||= trail(r.coarse)) : (r.fine ||= trail(r.outer));
         ctx.fillStyle = S.colors[r.branch]; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
-        if (r.depth === 0 || px > 120) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(r.soft, 'evenodd'); }
+        if (r.inner && !busy && z >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(r.soft ||= trail(r.inner), 'evenodd'); }
         ctx.strokeStyle = S.colors[r.branch]; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
       }
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
@@ -378,8 +437,12 @@
       const off = (a, b) => (sx[a] < -m && sx[b] < -m) || (sx[a] > W + m && sx[b] > W + m) || (sy[a] < -m && sy[b] < -m) || (sy[a] > H + m && sy[b] > H + m);
       const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1);
       for (const deep of [false, true]) {
+        if (deep && (z < 0.26 || busy)) continue;
         const paths = new Map();
-        for (let i = 0; i < N; i++) { const n = model.nodes[i], p = n.parent; if (p < 0 || (n.depth > 1) !== deep || off(i, p)) continue; let g = paths.get(n.branch); if (!g) paths.set(n.branch, g = []); g.push(i); }
+        for (let i = 0; i < N; i++) { const n = model.nodes[i], p = n.parent; if (p < 0 || (n.depth > 1) !== deep || off(i, p)) continue;
+          // Leave long hierarchy links to the selection overlay at detail zoom.
+          if (deep && Math.abs(sx[i] - sx[p]) + Math.abs(sy[i] - sy[p]) > 230) continue;
+          let g = paths.get(n.branch); if (!g) paths.set(n.branch, g = []); g.push(i); }
         for (const [b, ids] of paths) { ctx.beginPath(); ctx.strokeStyle = S.colors[b]; ctx.lineWidth = clamp(z, 0.5, 1.1); ctx.globalAlpha = treeA * (deep ? 0.8 : 1.2); for (const i of ids) { const p = model.nodes[i].parent; ctx.moveTo(sx[i], sy[i]); ctx.lineTo(sx[p], sy[p]); } ctx.stroke(); }
       }
       // Relationships: off until asked for. Strength sets width and opacity; unreviewed ones are dashed.
@@ -401,7 +464,7 @@
       }
       const tp1 = performance.now();
       // Concepts. All of them, batched by colour; proposed ones hollow.
-      const dot = (x, y, r) => { if (r < 1) ctx.rect(x - r, y - r, 2 * r, 2 * r); else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); } };
+      const dot = (x, y, r) => { if (r < 0.8) ctx.rect(x - r, y - r, 2 * r, 2 * r); else { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, TAU); } };
       for (const b of S.buckets) {
         ctx.beginPath(); let any = false;
         for (const i of b.ids) { const x = sx[i], y = sy[i]; if (x < -m || x > W + m || y < -m || y > H + m || (dim && S.nbr.has(i))) continue; any = true; dot(x, y, b.hollow ? Math.max(0.7, rad[i] - 0.4) : rad[i]); }
@@ -415,35 +478,12 @@
         if (model.nodes[i].status === 'proposed') { ctx.fillStyle = paper; ctx.fill(); ctx.strokeStyle = S.tint[i]; ctx.lineWidth = 1.6; ctx.stroke(); } else { ctx.fillStyle = S.tint[i]; ctx.fill(); }
         if (i === S.sel) { ctx.beginPath(); ctx.arc(sx[i], sy[i], r + 3.5, 0, TAU); ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.stroke(); }
       }
-      const tp2 = performance.now();
-      // Names
-      const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|'), busy = S.anim || S.inertia || S.pointers.size || S.moving.size;
-      let pending = false;
-      if (stamp !== S.labelKey) { if (!busy || now - S.labelAt > 90 || dt >= 1000) { placeLabels(now); S.labelKey = stamp; locateView(); } else pending = true; }
-      const ease = dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = pending;
-      S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-      const halo = dark ? 'rgba(17,27,27,.86)' : 'rgba(245,244,238,.86)';
-      for (const kind of [2, 1, 0]) for (const [i, l] of S.labels) {
-        if (l.kind !== kind) continue;
-        l.alpha += ((l.on ? 1 : 0) - l.alpha) * ease;
-        if (Math.abs((l.on ? 1 : 0) - l.alpha) > 0.02) fading = true; else l.alpha = l.on ? 1 : 0;
-        if (!l.on && l.alpha <= 0) { S.labels.delete(i); continue; }
-        const r = rectOf(l); if (r.x1 < 0 || r.x0 > W || r.y1 < 0 || r.y0 > H) continue;
-        if (l.on) S.labelRects.push(r);
-        ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
-        ctx.lineWidth = kind === 2 ? 3 : 3.4; ctx.strokeStyle = halo; ctx.fillStyle = kind < 2 ? S.ink[model.nodes[i].branch] : ink;
-        const tx = l.al === 0 ? r.x0 + 1 : l.al === 1 ? (r.x0 + r.x1) / 2 : r.x1 - 1;
-        l.lines.forEach((s, k) => ctx.strokeText(s, tx, r.y0 + (k + 0.5) * l.lh)); l.lines.forEach((s, k) => ctx.fillText(s, tx, r.y0 + (k + 0.5) * l.lh));
-      }
-      ctx.globalAlpha = 1;
-      const tp3 = performance.now(), pr = S.prof || (S.prof = { under: 0, nodes: 0, labels: 0 });
-      pr.under = pr.under * 0.9 + (tp1 - tp0) * 0.1; pr.nodes = pr.nodes * 0.9 + (tp2 - tp1) * 0.1; pr.labels = pr.labels * 0.9 + (tp3 - tp2) * 0.1;
-      return fading;
+      return tp1;
     }
     // Where am I: the regions around the middle of the view, once they fill it.
     function locateView() {
       const chain = [], span = Math.min(S.W, S.H - S.top - S.inset);
-      if (S.cam.z > S.fitZ * 1.3) for (const r of S.regions) { if (r.size * S.cam.z < span * 0.75) continue; const b = r.box; if (S.cam.x < b[0] || S.cam.x > b[2] || S.cam.y < b[1] || S.cam.y > b[3]) continue; if (r.depth < 2 && inLoops(r.outer, S.cam.x, S.cam.y)) chain[r.depth] = r.v; }
+      if (S.cam.z > S.fitZ * 1.3) for (const r of S.regions) { if (r.size * S.cam.z < span * 0.75) continue; const b = r.box; if (S.cam.x < b[0] || S.cam.x > b[2] || S.cam.y < b[1] || S.cam.y > b[3]) continue; if (r.depth < 2 && inLoops(r.outer || r.coarse, S.cam.x, S.cam.y)) chain[r.depth] = r.v; }
       const key = chain.join('>'); if (key !== S.place) { S.place = key; emit('place', chain.filter(v => v !== undefined)); }
     }
 
@@ -530,7 +570,7 @@
     canvas.addEventListener('pointerup', e => endPointer(e, false));
     canvas.addEventListener('pointercancel', e => endPointer(e, true));
     canvas.addEventListener('lostpointercapture', e => { if (S.pointers.has(e.pointerId)) endPointer(e, true); });
-    canvas.addEventListener('wheel', e => { e.preventDefault(); const p = pos(e); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), p.x, p.y); clearTimeout(S.wheelT); S.wheelT = setTimeout(settleLimits, 140); }, { passive: false });
+    canvas.addEventListener('wheel', e => { e.preventDefault(); const p = pos(e); zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), p.x, p.y); clearTimeout(S.wheelT); S.wheeling = true; S.wheelT = setTimeout(() => { S.wheeling = false; settleLimits(); invalidate(); }, 100); }, { passive: false });
     canvas.addEventListener('dblclick', e => e.preventDefault());
 
     // ---------- metrics for tests ----------
@@ -568,6 +608,13 @@
     }
 
     return {
+      refine(regions) {
+        for (const r of regions) {
+          const view = S.regionOf.get(r.v);
+          view.outer = r.outer; view.inner = r.inner;
+        }
+        invalidate();
+      },
       on, setModel, resize, fit, fitNodes, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, metrics, benchmark, invalidate,
       setTheme: d => { S.dark = d; paint(); invalidate(); }, setColors: c => { S.colors = c; paint(); invalidate(); }, setLang: l => { S.lang = l; S.labels.clear(); S.labelKey = ''; invalidate(); }, setShowLinks: v => { S.showLinks = v; invalidate(); }, setTop: v => { S.top = v; },
       get camera() { return S.cam; }, get selected() { return S.sel; }, get state() { return S; }, position: i => ({ x: toScreenX(px(i)), y: toScreenY(py(i)) }), worldPosition: i => ({ x: px(i), y: py(i) }),
