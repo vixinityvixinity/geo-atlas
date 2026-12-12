@@ -1,5 +1,17 @@
 {
   "schemaVersion": 1,
+  "independentScientificReview": {
+    "date": "2026-12-12",
+    "issue": 57,
+    "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0",
+    "tool": "08_Tools/review/independent_claim_review.py",
+    "checkpoints": "03_Atlas_Core/review/checkpoints",
+    "results": "03_Atlas_Core/review/independent-claim-review-codex.json",
+    "report": "03_Atlas_Core/review/independent-claim-review-codex.md",
+    "claimsReviewed": 679,
+    "scientificFindingsReviewed": 150,
+    "status": "Independent scientific review complete with unresolved items. Original scans unavailable."
+  },
   "taxonomyHeadingReview": {"date": "2026-12-11", "tools": ["08_Tools/taxonomy/fold_concepts.py", "08_Tools/taxonomy/split_headings.py"], "specs": ["03_Atlas_Core/taxonomy/fold-concepts.json", "03_Atlas_Core/taxonomy/split-headings.json"], "conceptsFolded": 0, "coreConcepts": 551, "parentsOver10": 0, "status": "provisional Claude review, Thai labels unverified, not deployed"},
   "taxonomyRebalance": {"date": "2026-12-12", "tool": "08_Tools/taxonomy/taxonomy.py", "spec": "03_Atlas_Core/taxonomy/split-headings.json", "reparentedConcepts": 13, "parentsOver10": 0, "includes": "PR 54 tables candidate (36 concepts)", "status": "provisional, Thai labels unverified, not ingested, not deployed"},
   "taxonomySplitHeadings": {"date": "2026-12-11", "tool": "08_Tools/taxonomy/split_headings.py", "spec": "03_Atlas_Core/taxonomy/split-headings.json", "coreHeadingsAdded": 3, "overlayCategoriesAdded": 9, "parentsOver10": 4, "status": "provisional, Thai labels unverified, not deployed"},
