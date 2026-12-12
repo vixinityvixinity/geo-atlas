@@ -7,10 +7,9 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT / "04_Website"
-CORE = ROOT / "03_Atlas_Core/data"
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
 
 
@@ -50,6 +49,8 @@ def drift(dist, local):
     # Accept a static directory or the owner's complete Website folder.
     if not (local / "dist").is_dir() and not (local / "src").is_dir():
         return compare(hashes(dist), hashes(local))
+    if not (local / "src").is_dir() and (local / "dist").is_dir():
+        return compare(hashes(dist), hashes(local / "dist"))
     expected = {}
     for name in git("ls-files", "-z", "04_Website").split("\0"):
         if name and not name.startswith("04_Website/dist/"):
@@ -66,25 +67,27 @@ def revision():
 
 def build():
     commit = revision()
-    subprocess.run(PYTHON + ["08_Tools/verification/tgeo.py", "all", "--gate"], cwd=ROOT, check=True)
-    target = read(ROOT / "MANIFEST.json")["website"]
-    config = SITE / ".openai/hosting.json"
-    if read(config) != {"project_id": target["projectId"], "static": {"directory": "dist"}}:
-        raise ValueError("Hosting identity or static configuration mismatch")
-
     output = ROOT / ".site-build" / commit
     output.parent.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        # Verify and render the same tracked bytes, isolated from local preview outputs.
+        snapshot = Path(tmp) / "source"
+        archive = Path(tmp) / "source.zip"
+        subprocess.run(["git", "archive", "--format=zip", "-o", str(archive), commit], cwd=ROOT, check=True)
+        with zipfile.ZipFile(archive) as files:
+            files.extractall(snapshot)
+        subprocess.run(PYTHON + ["08_Tools/verification/tgeo.py", "all", "--gate"], cwd=snapshot, check=True)
+        target = read(snapshot / "MANIFEST.json")["website"]
+        config = snapshot / "04_Website/.openai/hosting.json"
+        if read(config) != {"project_id": target["projectId"], "static": {"directory": "dist"}}:
+            raise ValueError("Hosting identity or static configuration mismatch")
         package = Path(tmp) / "site"
         dist = package / "dist"
-        subprocess.run(PYTHON + [str(SITE / "build_regions.py"), "--core-only", "--out", str(dist)],
-                       cwd=ROOT, check=True)
-        # Require every packaged asset to be tracked, including ignored local files.
-        assets = set(git("ls-files", "-z", "04_Website/src/geolab").split("\0")) - {""}
-        if assets != {"04_Website/src/geolab/" + name for name in hashes(dist / "geolab")}:
-            raise ValueError("Unexpected or missing GeoLab assets")
-        core = read(CORE / "manifest.json")
-        records = {key: read(CORE / name) for key, name in core["files"].items()}
+        subprocess.run(PYTHON + ["04_Website/build_regions.py", "--core-only", "--out", str(dist)],
+                       cwd=snapshot, check=True)
+        data = snapshot / "03_Atlas_Core/data"
+        core = read(data / "manifest.json")
+        records = {key: read(data / name) for key, name in core["files"].items()}
         html = (dist / "index.html").read_text(encoding="utf-8")
         payload = html.split('<script id="atlas-data" type="application/json">', 1)[1].split("</script>", 1)[0]
         if json.loads(payload) != dict(records, manifest=core):
