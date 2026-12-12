@@ -2767,5 +2767,46 @@
     "TGP-caca34eb66": 1,
     "TGP-e6a17088ab": 1
   },
-  "rollback": "remove the listed concept IDs, their claims, findings and membership, navigation, heading and spatial rows; restore the reparented navigation edges (from); remove the evidence claims and their ids and evidence rows from the concepts"
+  "rollback": "remove the listed concept IDs, their claims, findings and membership, navigation, heading and spatial rows; restore the reparented navigation edges (from); remove the evidence claims and their ids and evidence rows from the concepts",
+  "quote_fix": {
+    "date": "2026-12-12",
+    "authorization": "owner, project thread, 2026-12-12: approved fixing the OCR-misread quotes of Taiga, Life expectancy and Natural environment, then ingesting those that pass; Claude review, not independent",
+    "method": "corrected quotes read from the printed scans (workspace quote-fixes.json, not in the repo); only these 3 claims re-checked with followup_paid.py scan/review ($0.018, Sonnet); verdicts in followup-checks/fix/verdicts.json",
+    "ids": [
+      {
+        "provisional": "TGP-504b1c7184",
+        "permanent": "G000804",
+        "label": "Life expectancy",
+        "claim": "C000726",
+        "source_claim": "ENRH-HUM-01-p0061-x014",
+        "basis": "textbook"
+      },
+      {
+        "provisional": "TGP-ba3c034561",
+        "permanent": "G000805",
+        "label": "Natural environment",
+        "claim": "C000727",
+        "source_claim": "ENRH-PHYS-01-p0017-x001",
+        "basis": "textbook"
+      }
+    ],
+    "held": {
+      "TGP-e6a17088ab": {
+        "result": "hold",
+        "check": "scan",
+        "reason": "scan check: quote differs, support partly (Model note contradicts itself: reads the printed text as the same words; says the statement overstates 'largest forest zone')"
+      }
+    },
+    "usd": 0.0181,
+    "core_after": {
+      "concepts": 571,
+      "aliases": 47,
+      "categories": 29,
+      "relationships": 37,
+      "navigation_edges": 556,
+      "claims": 681,
+      "assets": 6
+    },
+    "rollback": "remove the listed concept IDs with their claims, membership, navigation, heading and spatial rows"
+  }
 }
