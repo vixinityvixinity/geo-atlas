@@ -1,0 +1,958 @@
+{
+  "references": {
+    "acidrain": {
+      "url": "https://www.epa.gov/acidrain/what-acid-rain",
+      "title": "EPA, What is Acid Rain?",
+      "locator": "Formation and wet deposition"
+    },
+    "airmass": {
+      "url": "https://www.noaa.gov/jetstream/synoptic/air-masses",
+      "title": "NOAA JetStream, Air Masses",
+      "locator": "Temperature, humidity and source-region classes"
+    },
+    "wmoCloud": {
+      "url": "https://cloudatlas.wmo.int/en/definitions-of-clouds.html",
+      "title": "WMO International Cloud Atlas",
+      "locator": "Definitions of clouds and genera"
+    },
+    "cirrus": {
+      "url": "https://cloudatlas.wmo.int/en/definition-cirrus-ci.html",
+      "title": "WMO International Cloud Atlas",
+      "locator": "Definition of Cirrus"
+    },
+    "cirrostratus": {
+      "url": "https://cloudatlas.wmo.int/en/definition-cirrostratus-cs.html",
+      "title": "WMO International Cloud Atlas",
+      "locator": "Definition of Cirrostratus"
+    },
+    "cloudform": {
+      "url": "https://www.noaa.gov/jetstream/clouds/how-clouds-form",
+      "title": "NOAA JetStream, How Clouds Form",
+      "locator": "Condensation and particles"
+    },
+    "metrain": {
+      "url": "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/rain/rain-and-showers",
+      "title": "UK Met Office, What is the difference between rain and showers?",
+      "locator": "Frontal rain and convection showers"
+    },
+    "orographic": {
+      "url": "https://forecast.weather.gov/glossary.php?word=orographic+lifting",
+      "title": "NWS Glossary",
+      "locator": "Orographic lifting"
+    },
+    "fogGuide": {
+      "url": "https://www.weather.gov/media/zhu/ZHU_Training_Page/fog_stuff/fog_guide/fog.pdf#page=1",
+      "title": "NWS Fog Guide",
+      "locator": "Formation by cooling or adding moisture"
+    },
+    "radiationFog": {
+      "url": "https://www.weather.gov/safety/fog-radiation",
+      "title": "NWS, Radiation Fog",
+      "locator": "Formation and variable depth"
+    },
+    "extra": {
+      "url": "https://www.aoml.noaa.gov/hrd/tcfaq/A7.html?print=yes",
+      "title": "NOAA AOML Tropical Cyclone FAQ",
+      "locator": "Extratropical cyclones"
+    },
+    "hail": {
+      "url": "https://www.nssl.noaa.gov/education/svrwx101/hail/forecasting/",
+      "title": "NOAA National Severe Storms Laboratory, Hail Forecasting",
+      "locator": "Updrafts and supercooled water"
+    },
+    "heat": {
+      "url": "https://www.climate.gov/teaching/climate/key-definitions-and-literature-cited",
+      "title": "NOAA Climate.gov, Key Definitions",
+      "locator": "Heatwave"
+    },
+    "thunder": {
+      "url": "https://www.weather.gov/safety/lightning-science-thunder",
+      "title": "NWS, Understanding Lightning: Thunder",
+      "locator": "Rapid heating and expansion"
+    },
+    "lightning": {
+      "url": "https://www.weather.gov/safety/lightning-science-overview",
+      "title": "NWS, Understanding Lightning Science",
+      "locator": "Electrical discharge and heating"
+    },
+    "thunderForm": {
+      "url": "https://www.nssl.noaa.gov/education/svrwx101/thunderstorms/faq/",
+      "title": "NOAA National Severe Storms Laboratory, Thunderstorm FAQ",
+      "locator": "Convection and condensation heating"
+    },
+    "seasmoke": {
+      "url": "https://glossary.ametsoc.org/wiki/sea-smoke/",
+      "title": "AMS Glossary of Meteorology",
+      "locator": "Sea smoke"
+    },
+    "surge": {
+      "url": "https://www.nhc.noaa.gov/surge/",
+      "title": "National Hurricane Center, Storm Surge Overview",
+      "locator": "Definition and causes"
+    },
+    "tornado": {
+      "url": "https://www.nssl.noaa.gov/education/svrwx101/tornadoes/",
+      "title": "NOAA National Severe Storms Laboratory, Tornado Basics",
+      "locator": "Rotating column and ground contact"
+    },
+    "catarina": {
+      "url": "https://www.nesdis.noaa.gov/news/record-breaking-hurricanes-tracked-noaa-satellites",
+      "title": "NOAA NESDIS, Record-breaking Hurricanes",
+      "locator": "Catarina (2004)"
+    },
+    "haiyan": {
+      "url": "https://repository.library.noaa.gov/view/noaa/17468/noaa_17468_DS1.pdf#page=129",
+      "title": "Lander, Guard and Camargo, Super Typhoon Haiyan, State of the Climate in 2013",
+      "locator": "Landfall time, winds and surge"
+    },
+    "haiyanImpact": {
+      "url": "https://www.dwd.de/EN/ourservices/specialevents/storms/20131213_taifun_haiyan_philippinen_en.pdf?__blob=publicationFile&v=3#page=2",
+      "title": "Deutscher Wetterdienst, Typhoon Haiyan special event report",
+      "locator": "Philippine NDRRMC impact totals and reporting date"
+    },
+    "nhcTerms": {
+      "url": "https://www.nhc.noaa.gov/aboutgloss.shtml",
+      "title": "National Hurricane Center Glossary",
+      "locator": "Tropical depression"
+    },
+    "waterspout": {
+      "url": "https://oceantoday.noaa.gov/waterspouts/",
+      "title": "NOAA Ocean Today, Waterspouts",
+      "locator": "Fair-weather and tornadic varieties"
+    },
+    "front": {
+      "url": "https://forecast.weather.gov/glossary.php?word=Front",
+      "title": "NWS Glossary",
+      "locator": "Front"
+    },
+    "windpressure": {
+      "url": "https://repository.library.noaa.gov/view/noaa/37675/noaa_37675_DS3.pdf#page=20",
+      "title": "NOAA, Reading the Weather",
+      "locator": "Surface wind and pressure systems"
+    }
+  },
+  "results": [
+    {
+      "verdict": "corrected",
+      "references": [
+        "acidrain"
+      ],
+      "explanation": "The gases primarily form sulfuric and nitric acids through atmospheric reactions. Acids can then enter rain and fog.",
+      "corrected_statement": "Acid rain or fog occurs when acidic products formed from atmospheric sulfur dioxide and nitrogen oxides are incorporated into rain or fog droplets.",
+      "group_key": "b10bf11f3bd36f19376166f61c1b61f1c8f9c31ad7cb9baa3d12250f2010fcaf",
+      "statement_hashes": [
+        "4e415f96b43a33b41d67aa44958c56f5c7a28ec36a975eefc38d5e028b244ce7"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "acidrain"
+      ],
+      "explanation": "Acid deposition can damage stone, but identifying the photographs and attributing their damage needs the original figure.",
+      "scope": "scan_dependent",
+      "group_key": "5e401bca4cabec1b0fd4eb9d1a3bdec6b81de4b505f966b6047fc06f073ab792",
+      "statement_hashes": [
+        "6073c2f32fcfebfdcabaf1a4c82161356e92639196ef9ccfdeee8f2e776e3f1a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "nwsfog"
+      ],
+      "explanation": "The scientific mechanism is documented. The claim describes the contents of an unavailable illustration.",
+      "scope": "scan_dependent",
+      "group_key": "cda95e31336cdb692dc5e7e043084e377187f3c6715eee1e78e382b91fff3718",
+      "statement_hashes": [
+        "9790345ca20d5634c3a463c8049e3d63b1a99b64a187fe6a0f1f830c54a608ae"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Adverse weather refers broadly to conditions producing harmful or disruptive effects. Tropical cyclones are a valid example.",
+      "group_key": "dfdccecf44b58384ba8054ecfb8fbf59ef5549155953aa2333587a6516eb774d",
+      "statement_hashes": [
+        "cc595f2e7e119a522ce45f7667dc1306ca39802cb78b5f51bbcf92e24aba11fa"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "airmass"
+      ],
+      "explanation": "Temperature and moisture are the defining nearly uniform horizontal properties. Pressure and wind need not be uniform.",
+      "corrected_statement": "An air mass is a large body of air with relatively uniform horizontal temperature and moisture. It is commonly classified by latitude and whether it formed over land or water.",
+      "group_key": "3c4162e953429a0e4415cbcea03fbcb59b792fd527be45f018d445267e9e495e",
+      "statement_hashes": [
+        "8f691bdd6c9e583747b15c10e095396c2e32904fa037d995faed93a41d921a3c"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "airmass"
+      ],
+      "explanation": "The classification by source region is sound. The specific diagram requires inspection.",
+      "scope": "scan_dependent",
+      "group_key": "3f8d07648e7e90de74c4d43bb1cea88943f5b77a5fc3b84678bf2a49ab83b2be",
+      "statement_hashes": [
+        "9b38b32bac6c24f3b1b0705c605f68f2f2f260d239818c53426f8af7329b5904"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "airmass"
+      ],
+      "explanation": "Common source-region codes are documented, but the exact displayed values, local conventions and property mappings require the table.",
+      "scope": "scan_dependent",
+      "group_key": "47afd2f88fe936896ed7b78428d47689108e1519d06145b6807d3c3bbc38519e",
+      "statement_hashes": [
+        "ab30af683bf19e3e61f644fc1c979bc5769bfa084c15574fe403d60c6dd0cae0"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wmoCloud"
+      ],
+      "explanation": "Altocumulus commonly has white or gray rounded elements or rolls in patches, rows or layers.",
+      "group_key": "333aad5ea433358d7ab8b53876f57e9db00f76b4d26b18e2d649295259d21c5d",
+      "statement_hashes": [
+        "43b9553ef0c59a5e020ad92638cae3013dbb84a3d598af39dec7b1db95a86db2"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wmoCloud"
+      ],
+      "explanation": "A grayish or bluish sheet through which the Sun can look dimly visible agrees with the WMO description.",
+      "group_key": "4b724c1f8500a5eabccffc6ad44aadf6166e2cbc672a1f09cb3021e39f041517",
+      "statement_hashes": [
+        "ecaee5f7f95c59ad673de475e656506da30674a8d7896498d781232d78585c7b"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wmoCloud"
+      ],
+      "explanation": "Small regularly arranged cloudlets are characteristic of cirrocumulus.",
+      "group_key": "7ffe7d28f68d0a2fb056f76e14a1a8e7f25c6309223f714474fe9d7c4bab4019",
+      "statement_hashes": [
+        "09b0efd5ffa7fea8e46d238a3ba988a2ff03bb2c8c3908ead8c7dfaddd6686a0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "cirrostratus"
+      ],
+      "explanation": "Halos are frequent with suitable ice crystals, but obscuration of a luminary does not guarantee a halo.",
+      "corrected_statement": "Cirrostratus is a thin whitish cloud veil that often produces a halo around the Sun or Moon.",
+      "group_key": "8b3ba6dda4f256c2599f80223b86bc2f1062f4ff67dd43702c2eb76e485ca53a",
+      "statement_hashes": [
+        "2777781afb432ceab185ee23e4fa2d0b99647121e977711ab15a98e34a49a6e3"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "cirrus"
+      ],
+      "explanation": "The filaments are characteristic, but cirrus can accompany approaching weather systems and does not uniquely signal fair weather.",
+      "corrected_statement": "Cirrus consists of delicate, often hairlike or fibrous high clouds composed mostly of ice crystals.",
+      "group_key": "6112f8cfddad63365d9f677c46fe07217fe7a0b194fad36f691d9900f5a5ed83",
+      "statement_hashes": [
+        "42b8ceb2805341f1806499099e272da3457073a5db4aa34152fe60fb23b52c91"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "wmoCloud",
+        "cloudform"
+      ],
+      "explanation": "Water vapor itself is invisible. Cloud particles vary by phase and cloud conditions, so one universal average size is misleading.",
+      "corrected_statement": "Clouds are visible aggregates of suspended liquid water droplets, ice crystals or both. Particle sizes vary among clouds.",
+      "group_key": "7fc2b6d75b72a7a65fc169a864ddb72dbb5ba362abb9fac64e4d4c1256d23476",
+      "statement_hashes": [
+        "93abe4f4d998654da2a8c573e48681957bf2c93695d135a269cde0d6b9a354ba"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "wmolevel"
+      ],
+      "explanation": "WMO cloud levels support the general framework. The caption's particular diagram remains unverifiable without the source page.",
+      "scope": "scan_dependent",
+      "group_key": "0b32072d22638e176ef21714986975d15f8f4821a0d7cf44675bd817bdfd287c",
+      "statement_hashes": [
+        "c22b6938b3416960c51f0848d42aeddfb6759bdede34967874a6e90c80d5c85d"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thunderForm"
+      ],
+      "explanation": "Condensation releases latent heat to the surrounding air.",
+      "group_key": "f44367b7e737f9c0d58b47d445c74550e5e526fc3ecc0474d9721be3d3ce79a5",
+      "statement_hashes": [
+        "9126e47e41907cc53495c3cb40bf04bc209c07799f77d3ba8f41ee8c11e32caf"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "metrain"
+      ],
+      "explanation": "Convective lifting cools moist air to condensation and commonly produces localized, brief showers.",
+      "group_key": "eecf95e59125ceda434a8f06e65278f7bca5c908b1c62ed000768dc965c0b51f",
+      "statement_hashes": [
+        "7529deedeb2cdf6e586ab5d6d83e2cee2e4a8e33ca05f94363b731e0ad6cbaae"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wmoCloud"
+      ],
+      "explanation": "The flat base and rounded, developing cloud top are typical.",
+      "group_key": "be752dc4ec7b526b06bf266ff0660b026e82c139e8eb3c34a7fb88b933a78df0",
+      "statement_hashes": [
+        "e7e0394c12d51815c404927e7aaf5d4ca1c367c656492942e8138c522c3115ba"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "extra",
+        "metrain"
+      ],
+      "explanation": "Ascent within cyclones supports precipitation. In extratropical systems, ascent is often concentrated along fronts rather than at the low center.",
+      "group_key": "9c3e5725cbbf38b0be99a134e1d968c68c008a90ee99383e22836d86b9365985",
+      "statement_hashes": [
+        "ced139852c45f584447000c12f47c2a1ab15a73c4c77f3dfe0b27c32a328edbd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "fogGuide"
+      ],
+      "explanation": "Classic steam or evaporation fog results when evaporation from warm water moistens cooler overlying air toward saturation.",
+      "corrected_statement": "Evaporation fog can form when cool air passes over warmer water and gains enough water vapor to reach saturation and condense into droplets.",
+      "group_key": "56ba80b99342368378e3c15a19e1a8bf6693ae855214c2c533703b4a713953dc",
+      "statement_hashes": [
+        "b0804d6cb0cd67858342a198e83200969db6aaf64ddbfbda39691394c97c823c"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "extra"
+      ],
+      "explanation": "Midlatitude cyclone development is linked to horizontal temperature contrasts and associated frontal dynamics. The statement gives the broad mechanism.",
+      "group_key": "519ec65c1049356d87cde503015dab6ab9c84473cd41bea56abe027efdd773b5",
+      "statement_hashes": [
+        "90fca63f4736e428eac9762b4ae2546673182d0c4810dbad8116978fb78c6963"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "fogGuide"
+      ],
+      "explanation": "Condensation near the surface is a common mechanism. Fog may contain ice crystals, and there are more than four recognized formation categories across schemes.",
+      "corrected_statement": "Fog consists of tiny water droplets or, in ice fog, ice crystals near the surface that reduce visibility. Common mechanisms include radiative cooling, advection, upslope cooling and moisture addition.",
+      "group_key": "b49730b7a23cdb7881a0d0db888119f473628069fe855610c8c16822287e03f6",
+      "statement_hashes": [
+        "9401d2f9c06d85c3d3ab70727deb00c145b0bb9bcda305c575a0af049c6eea03"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "front",
+        "metrain"
+      ],
+      "explanation": "Frontal lift can produce rain, but cold fronts can yield brief convective showers and fronts can produce snow or other precipitation.",
+      "corrected_statement": "Frontal precipitation can occur when less dense warm air rises over cooler air, cools and condenses. Its intensity, phase and duration vary with the frontal system.",
+      "group_key": "4b4f43630b8926eacecee691dbed81d98874f55b944eea347c7ec6221ffbcdc6",
+      "statement_hashes": [
+        "7af58271a059cb661428a2e3ceef284daf74413172c5843a8ea7fb540e182ea2"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "hail"
+      ],
+      "explanation": "Hail grows by accretion of supercooled droplets in strong updrafts. The stated altitude is an example, with no defining height.",
+      "corrected_statement": "Hailstones grow inside thunderstorms as supercooled water droplets freeze onto ice particles carried by strong updrafts. They fall when the rising air no longer supports them.",
+      "group_key": "523f40ebd57861b5c5c20661673bfbbc73c758c15c7a58e17a79381cb14e521d",
+      "statement_hashes": [
+        "dfdcbacd52323c219009f3e51ea6b464ead864ecda24d8bfc253cae41025e094"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "heat"
+      ],
+      "explanation": "Local conditions such as dry ground and stagnant air can aggravate heat, but dryness and calm winds do not define heatwaves.",
+      "corrected_statement": "A heatwave is a sustained interval of unusually hot weather relative to local climatology. Humidity, atmospheric circulation and land-surface conditions influence its impacts.",
+      "group_key": "448380d7852dad5c8b113267e27794135d7e413ccfeef4cdad33b6f35ff03041",
+      "statement_hashes": [
+        "8cf7b4b4ea663bd5d95c9bbe9f464e5a44e5810b223e2bbe56ae14720d493373"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "wmolevel"
+      ],
+      "explanation": "The genera are right, but height is latitude-dependent. WMO gives approximate high levels of 3–8 km in polar regions, 5–13 km in temperate regions and 6–18 km in the tropics.",
+      "corrected_statement": "High clouds include cirrus, cirrostratus and cirrocumulus. Typical high-level ranges depend on latitude and are approximately 3–8 km near the poles, 5–13 km in temperate regions and 6–18 km in the tropics.",
+      "group_key": "a11fb6db10ab6055724a28e07aa441f90fc8ea5100cd300eec2dcceb1b73ff55",
+      "statement_hashes": [
+        "097074b234ddaa437307cc0c44b486e413b1dac28267ef43ecdf566ed9646188"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "orographic"
+      ],
+      "explanation": "Leeward denotes the downwind side. Descending air can warm and produce a rain shadow, but leeward terrain need not be dry.",
+      "corrected_statement": "The leeward side is the side sheltered from or downwind of the prevailing flow. Descending air there can warm and help produce a rain shadow.",
+      "group_key": "ce0f8b9ac9997657804e60040549c6fe3adda9048c592c67935816e0221e6b3e",
+      "statement_hashes": [
+        "c250f58aacca07f5bf456aa2990fe7d2c3894ecc3fc78852590c7b07a0b1b1ee"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "lightning"
+      ],
+      "explanation": "Lightning is an electrical discharge within or between clouds, in air, or between cloud and ground, and can produce a visible flash.",
+      "group_key": "75663932cb705f7c1c152129dc45bcc16837ae8b26e85949df7f53e7cc74a833",
+      "statement_hashes": [
+        "a95fe359e817a61bbd59c60e6b98646584ea81931f54aa1c33b0901d89eedc01"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "The list gives standard observed elements of weather and their measured quantities.",
+      "group_key": "1a94f46f932f12d12d99af0f893bc74456777b41ad506264ab0b29782c91bb43",
+      "statement_hashes": [
+        "19b868db3fa95f75fb0eef770dfed8171c1f0e6b7071de9a7f2bd2a25202575c"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "orographic"
+      ],
+      "explanation": "Forced ascent over terrain cools moist air and can yield precipitation.",
+      "group_key": "fd0261e4607ce84547e514eacb93e70c1c0e430fc467107c061ad7c19c0cab4b",
+      "statement_hashes": [
+        "e6f0485f689d5be9e40566410d8638a51049c7ce10270aff2065f5f9c2c5fbce"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "wmolevel"
+      ],
+      "explanation": "The WMO altitude ranges depend on latitude, and the genus is spelled Altostratus.",
+      "corrected_statement": "Middle-level cloud genera include Altocumulus, Altostratus and Nimbostratus. The middle level is typically about 2–4 km in polar regions, 2–7 km in temperate regions and 2–8 km in the tropics.",
+      "group_key": "a99d8a98d174e6452a374b564667ba3498af159870ca24a641e42553ee4f0af4",
+      "statement_hashes": [
+        "e1ec1e04d9363a3f2bcb43ab678e8cfbf12e7fe32a75a82c5b58c6f8ab1b5a47"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "orographic"
+      ],
+      "explanation": "Uplift and cooling are sound, but moisture need not come directly from a nearby water body. Precipitation can have phases other than rain.",
+      "corrected_statement": "Orographic precipitation can occur when terrain forces moist air upward, where it cools and condenses. The upwind slope commonly receives enhanced precipitation.",
+      "group_key": "12e926daf3fde3e7fcd56abfbb17644677fa7eb12298bcbc97f0b9e30698c0c6",
+      "statement_hashes": [
+        "c4f3354ebd5d9142ced102c188f99b2a6491d5db23cbcac358c57f08da63293e"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "orographic"
+      ],
+      "explanation": "Orographic precipitation is physically supported. The claim identifies the contents of a specific figure that could not be examined.",
+      "scope": "scan_dependent",
+      "group_key": "9a1938dc69c6fec50d9615559c303ba5023b730a0668dbc424b97500bd869398",
+      "statement_hashes": [
+        "5118ac28a90ff0e8683ba73b89ffa9a2eeb98fa8620640d3fb146f6b61d5dadf"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "radiationFog"
+      ],
+      "explanation": "Radiation fog is caused by nighttime surface cooling under favorable conditions. It is neither confined to temperate zones nor 2–3 ft deep by definition.",
+      "corrected_statement": "Radiation fog forms when radiative cooling of the surface, often on clear nights with light winds, cools near-surface air to saturation. Its depth varies.",
+      "group_key": "42b5d2b415d15ce6ea3b6da2ba67cb5386742052fb8b4db0b8fb280c1a080345",
+      "statement_hashes": [
+        "79b226862b7530ee4c185c1e5176d5cd75541243ad18dd0c77de3a7bf697f3b9"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "radiationFog"
+      ],
+      "explanation": "The process is established, but the illustration itself needs inspection.",
+      "scope": "scan_dependent",
+      "group_key": "50c62d6c084c1d7c6175c634fe791db0c1a140e66bf86ddcb4e04bc71ca2e05c",
+      "statement_hashes": [
+        "1a0339bdf31ec8d3b5388058bf1df1b545ee6313a1d332787f4723d644fb53af"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "orographic"
+      ],
+      "explanation": "Mountains can create a comparatively dry area to leeward through upwind moisture loss and warming during descent.",
+      "group_key": "b1c8ea6941c229ea17b788462be473ae59c1b7c89daa1718fde1ad3775d40ef4",
+      "statement_hashes": [
+        "5365ad882da322f882423ada376107d5f40fbd3f5c83ef9d34e80c1de9a55540"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "seasmoke",
+        "fogGuide"
+      ],
+      "explanation": "Sea smoke is a recognized name, especially in polar settings. The claim provides no support for the quoted 5,000-ft height.",
+      "corrected_statement": "Steam fog forms when evaporation from relatively warm water moistens colder air to saturation. In polar marine settings it is often called sea smoke.",
+      "group_key": "b058f9e0c9a966a95a2f0668a77126911f5bd933f4d5b1ebf28b7319be49d78e",
+      "statement_hashes": [
+        "3ffd126f4e23f9d66ca16748d1cc67a687f4a220999336905e2cff60b730cdc4"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "surge"
+      ],
+      "explanation": "Storm-driven rise is the essential feature. Operationally it is measured relative to the predicted astronomical tide.",
+      "group_key": "c30d990ed6f1998ce9459bce5fb76a9c7440f219a54e7a59e8d469bd462013c7",
+      "statement_hashes": [
+        "ecc941fe7726c2240e80a9d6aa236e238cbf1a859b06320d77d0e3d0e28ff197"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "surge"
+      ],
+      "explanation": "Hurricanes can generate surge, but the event and cited 2008 item are insufficiently identified.",
+      "scope": "scan_dependent",
+      "group_key": "2ea12984c78407eb4c35f897d34d9f6c704fb3697fced01bc42d1ce41efaff2d",
+      "statement_hashes": [
+        "b78d83442bad6fe57a344608493fb8dee950ca6fa86925c75aa84b0b9fdac377"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wmoCloud"
+      ],
+      "explanation": "Cloud patches, sheets or layers of rolls or rounded masses can merge into wide coverage.",
+      "group_key": "573c403741babf2127d4f9ddf7c31ffe275cea0fdcf63e3a20f27ae17887aff2",
+      "statement_hashes": [
+        "fc6dfdb54e092cc5059594cc406578b667c4d78521fc184627afb5fb6444d14d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thunder"
+      ],
+      "explanation": "Sudden heating by lightning makes air expand and produces the acoustic wave.",
+      "group_key": "297ea9503647176a30f051d1359c39d6c5580761f920c5edfab7452317b4c871",
+      "statement_hashes": [
+        "9d020834f76f840c34d99d9a6a0819a8bc3dcb266b254627c3e72d661a07a45a"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thunderForm"
+      ],
+      "explanation": "The general warm-season and tropical distribution is reasonable. Local dynamics can also support winter thunderstorms.",
+      "group_key": "11a0f64159a9f4bb4de0315ab379d5026803f52fd21f58bd77c1d7b246a880bf",
+      "statement_hashes": [
+        "19a3ea8d581332f9b81bc938e263311a500dd3fb2680a07b13afa28ba116d2f7"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The figure, measurement period and source are required to verify its mapped thunderstorm-day counts.",
+      "scope": "scan_dependent",
+      "group_key": "39ad92cf1ae142fd81b5fec73ea512c487eac20decba56a45a7fa60a1ae8f6fa",
+      "statement_hashes": [
+        "58d6c53dcf50529334dc891db35692b8eea4be5e323c82027d1f09cffa131a30"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "tornado"
+      ],
+      "explanation": "Ground contact is essential and the proposed rotation narrative is underspecified and too restrictive.",
+      "corrected_statement": "A tornado is a violently rotating column of air that extends between a cumuliform cloud and the ground. A visible funnel need not reach all the way to the surface.",
+      "group_key": "4460a0d6f54a063c258319139b10c53fd59f5e35a97b83431f694b2fd12ced16",
+      "statement_hashes": [
+        "2bd37b9fb3d451b5e40cc41644412bf0eb96a0e9281475073709d065c062225f"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Twister is a common informal synonym for tornado.",
+      "group_key": "e1d6e4f6bd0aba7d4494fff6b0e5e3824592ffdd81e43b87642a82dfa59bfd88",
+      "statement_hashes": [
+        "77203956fde857b7de183ee1787eaa67f64e5e129d468275ec502cce3ae13420"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "tornado"
+      ],
+      "explanation": "The identity of the object in the figure is a scan-dependent claim.",
+      "scope": "scan_dependent",
+      "group_key": "e2cea695fe185da1c9b8bec5bce4847f31b2ffde5a7e85ee660ef4cf5ef59e46",
+      "statement_hashes": [
+        "a7f045b3bde291966980cd92b3478b15654808a062c9319b10f51d7cda7fc148"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "catarina"
+      ],
+      "explanation": "Hurricane Catarina made landfall on the southern Brazilian coast in the vicinity of 28°S in 2004.",
+      "group_key": "42096c78fd7cb7cd7958fa827b107c7c5053b07607472884b82f08bcf2a96510",
+      "statement_hashes": [
+        "7b3e861a2c140c4948b0c76d6eb3f8605e9c88d4979b25c1287ffa0ecfc80818"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "wrong",
+      "references": [
+        "haiyan",
+        "haiyanImpact"
+      ],
+      "explanation": "Haiyan hit the central Philippines and Tacloban on 8 November local time. Winds depend on averaging convention, surge height is site-specific, and early casualty counts changed.",
+      "corrected_statement": "Super Typhoon Haiyan struck the central Philippines on 8 November 2013 and generated a devastating storm surge in Tacloban. Specify the reporting agency and averaging interval for winds, the measurement site for surge, and the report date for casualties.",
+      "group_key": "a6e8ceb589c3c50238df54f2bc2db24e5c990e729fc660558589499652c918c3",
+      "statement_hashes": [
+        "19bebd0d6747b78e6efe9a91d637f6db2a27f039510ae438688111d7c8ba3679"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "haiyan"
+      ],
+      "explanation": "These storm names are plausible, but the cited table and its individual dates, wind conventions and casualty counts are unavailable.",
+      "scope": "scan_dependent",
+      "group_key": "627654fe5ec18277bb0234c0876574f99dc5bb636f2c55adfc20b8948c79bd30",
+      "statement_hashes": [
+        "5d71e28897d6f305b8301a6011bc2b12837dba75899fc560335fbecdba3b7818"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "surge",
+        "cyclone"
+      ],
+      "explanation": "Surge, wind and rainfall are major hazards. Determining whether the diagram uses these exact three groups requires inspection.",
+      "scope": "scan_dependent",
+      "group_key": "5ced5cbf88e5062487d2d380a4e452f681778c746704c3ac0d4d5457bed1b63c",
+      "statement_hashes": [
+        "b598977deeb88963c048ec1e34b6c243f8e2458355440decb6621f71dee29b75"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "nhcTerms"
+      ],
+      "explanation": "Use the responsible agency's threshold and maximum sustained surface wind. NHC uses 33 knots or less, with its published conversion rounded to 62 km/h.",
+      "corrected_statement": "In National Hurricane Center usage, a tropical depression is a tropical cyclone with maximum one-minute sustained surface winds of 33 knots or less.",
+      "group_key": "5a02d5e46cc2a5b3a7c85596464969a809065ca3bed9e7b1bb77f787c30543a5",
+      "statement_hashes": [
+        "37e33af9bbf8e40ebacc1766ae63c2ecff80c33f5def9d198650521fa1053e0b"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "amsfog"
+      ],
+      "explanation": "Upslope fog is a recognized type. Whether it appears in the exercise answer is scan-dependent.",
+      "scope": "scan_dependent",
+      "group_key": "1d6553e39863dee9b936c140bfeb524cc9013cd2446ac00a2e715600bcb1bd96",
+      "statement_hashes": [
+        "2488863439e0e834bb952252a915d4e9761ab3835dfbbb423f037164dec06ebd"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "waterspout"
+      ],
+      "explanation": "Both fair-weather and tornadic waterspouts can appear as rotating columns and associated funnels over water.",
+      "group_key": "d2def0c31d380c64402f72361cd05986f31bd9cf52b6830147a25f343eb642a8",
+      "statement_hashes": [
+        "756701e128c706d373f13700941bcb2a357f526f1d169421d2598dcf6e82956c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Weather is the state of the atmosphere at a given place and time.",
+      "group_key": "e1ace8ae09c91169cc009f4be848cd08339ca9b9680039efe695d7f34931a5d4",
+      "statement_hashes": [
+        "6a0ba494121672b3e24729c933023fba003f8cc0ac61a97eedea2f680bbf0c9b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "front"
+      ],
+      "explanation": "A front is a transition zone and permits mixing. The listed variables need not all exhibit a discontinuity.",
+      "corrected_statement": "A weather front is a boundary or transition zone between air masses with different densities, usually associated with temperature differences.",
+      "group_key": "eb9597b2abe538ba02ae2d14693d12aac87a64961ef3b73214bc400a1c8bf808",
+      "statement_hashes": [
+        "540c6c1d8ecbbd4831942d7fdcfe9121105a89df5045c3ef589604d6a2f3272a"
+      ],
+      "review_risk": "low",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "windpressure"
+      ],
+      "explanation": "Standard circulation directions can be checked against meteorology. The claim gives no directions to test and instead identifies the contents of a particular figure.",
+      "scope": "scan_dependent",
+      "group_key": "a292bb8276347b416031c3f7f3239d50c14ebf857416286b3e25b78b39756677",
+      "statement_hashes": [
+        "88a639806fb6e4be15ad75986ee87e7527a6fdce37d5f9ea4f33f5a9a6e7308f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "noaapress"
+      ],
+      "explanation": "Idealized global winds are documented, but the figure itself and its directional arrows require inspection.",
+      "scope": "scan_dependent",
+      "group_key": "9b649ef2545772a7868f3343cff0ee6d4fdb312e070b406b9a96a9d08c7a6ba8",
+      "statement_hashes": [
+        "b343be735c9e6b24cee8121e43b6dfe77e7c2af8785c893ec4f821addafd6ee1"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "orographic"
+      ],
+      "explanation": "Windward refers to the direction of incoming flow. Ascent and rain occur only when other atmospheric conditions permit.",
+      "corrected_statement": "The windward side faces the incoming wind. Air forced up that slope can cool to saturation and produce orographic precipitation.",
+      "group_key": "18c3a66b6e1b8bb6bd0535cebcf55e9672a0d4b39bf29761413e22ad0fd80f43",
+      "statement_hashes": [
+        "207c7e8ff2f49d5dc18dc1010ebb3ca6fb5d76ad7fc9a4a413bc97b9b80b6db5"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Heavy snow, blizzards, sleet and ice storms are all recognized forms or hazards of winter storms.",
+      "group_key": "0c837360ed0242f5c57d88f0fae66a4f3171bfba00603041c0c7fc727ef07aa3",
+      "statement_hashes": [
+        "5842016c532c026b903c5cf808447c35b339a0194a8b56731e9b30b7324a7fff"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}
