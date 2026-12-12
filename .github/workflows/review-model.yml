@@ -1,0 +1,40 @@
+name: Optional Atlas diff review
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number to review after deterministic CI
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  advisory:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Read PR objects only. Never check out, import or execute the proposed code.
+      - name: Resolve PR commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+        run: |
+          [[ "$PR" =~ ^[1-9][0-9]*$ ]] || exit 1
+          pair=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.base.sha + " " + .head.sha')
+          read -r base head <<< "$pair"
+          git fetch --no-tags origin "$base" "$head"
+          echo "RANGE=$(git merge-base "$base" "$head")..$head" >> "$GITHUB_ENV"
+      - name: Review flagged fragments only
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          python -I -B -X utf8 08_Tools/review/review_pr.py "$RANGE" --diff-only --model >> "$GITHUB_STEP_SUMMARY"
