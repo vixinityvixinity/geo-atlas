@@ -1,5 +1,11 @@
 # Changelog
 
+2026-12-12. Restored one-tap Reset position, tuned native UI typography and recorded owner acceptance of English fallbacks and manual approval for the first release. Publication remains pending.
+
+2026-12-12. Reduced first-frame work, added real-data startup checks, control screenshots, Thai proposals and an opt-in backed-up website sync plan for #71.
+
+2026-12-12. Compared the [first main candidate](00_Master/RELEASE_CHECKLIST.md) with Sites v15 and added bilingual release search checks. No deployment or PC sync.
+
 2026-12-12. Added [automated PR review](08_Tools/review/README.md) with path-based browser checks, risk evidence and optional capped Anthropic review. Historical PRs 66 and 68 passed all nine checks and triggered owner review.
 
 2026-12-12. Added [PC comparison, backup and branch export](08_Tools/sync/README.md) and [reviewed the 13 website differences](08_Tools/sync/website-review.md). Release builds now resolve the existing Dune Wind Lab from bundled metadata separately from Core. CI opens References and the lab on desktop and phone. No publication or Core edits.

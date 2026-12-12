@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "firstReleaseReview": {"checklist": "00_Master/RELEASE_CHECKLIST.md", "baseline": "278a281e50d795580392de89631b1f620f52f63c", "thaiProposals": "00_Master/THAI_LABEL_PROPOSALS.md", "status": "awaiting_owner"},
   "prReview": {"tool": "08_Tools/review/review_pr.py", "usage": "08_Tools/review/README.md", "ci": ".github/workflows/verify.yml", "optional": ".github/workflows/review-model.yml", "defaultCapUSD": 0.30},
   "workspaceSync": {"tool": "08_Tools/sync/sync.py", "usage": "08_Tools/sync/README.md", "review": "08_Tools/sync/website-review.md", "releaseTest": "08_Tools/sync/check-release.cjs"},
   "scanCheckApplied": {"date": "2026-12-12", "tool": "08_Tools/review/apply_scan_check.py", "test": "08_Tools/review/test_apply_scan_check.py", "source": "03_Atlas_Core/review/unsure-scan-check-claude.json (PR 61)", "claimsDemoted": 6, "findingsAdded": 6, "supportedMarked": 117, "unsureUntouched": 1, "idsAllocated": 0},

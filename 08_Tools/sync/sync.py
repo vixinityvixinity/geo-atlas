@@ -153,17 +153,7 @@ def protected(name):
                                     "05_renderer/data/", "06_geolab/", "09_archives/"))
 
 
-def pull(pc, result, disk, blobs, force):
-    state = Path(git("rev-parse", "--absolute-git-dir").decode().strip()) / (
-        "pc-" + hashlib.sha256(os.fsencode(pc)).hexdigest() + ".json")
-    base = json.loads(state.read_bytes()) if state.exists() else None
-    rows = result["changes"]
-    if rows and not force and disk != base:
-        raise ValueError("Unsynced PC changes or unknown baseline. Review status before --force.")
-    work = [r for r in rows if not protected(r["path"]) and r["status"] != "new"]
-    for r in rows:
-        if protected(r["path"]) or r["status"] == "new":
-            print("Owner review, left untouched", r["path"])
+def install_with_backup(pc, result, disk, blobs, work):
     if work:
         archive = checked(pc, "09_Archives/sync/backups/placeholder").parent
         archive.mkdir(parents=True, exist_ok=True)
@@ -196,6 +186,20 @@ def pull(pc, result, disk, blobs, force):
                 os.link(f.name, path)
                 os.unlink(f.name)
             disk[name] = row["repo"]
+
+
+def pull(pc, result, disk, blobs, force):
+    state = Path(git("rev-parse", "--absolute-git-dir").decode().strip()) / (
+        "pc-" + hashlib.sha256(os.fsencode(pc)).hexdigest() + ".json")
+    base = json.loads(state.read_bytes()) if state.exists() else None
+    rows = result["changes"]
+    if rows and not force and disk != base:
+        raise ValueError("Unsynced PC changes or unknown baseline. Review status before --force.")
+    work = [r for r in rows if not protected(r["path"]) and r["status"] != "new"]
+    for r in rows:
+        if protected(r["path"]) or r["status"] == "new":
+            print("Owner review, left untouched", r["path"])
+    install_with_backup(pc, result, disk, blobs, work)
     # Never record unresolved local edits as a clean baseline.
     expected = disk.copy()
     for r in rows:

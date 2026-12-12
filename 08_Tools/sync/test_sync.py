@@ -42,6 +42,41 @@ class Mirror(unittest.TestCase):
         self.assertEqual(run.returncode, code, run.stderr + run.stdout)
         return run
 
+    def test_reviewed_website_subset(self):
+        from website_71 import select
+        name = "04_Website/main.js"
+        added = "04_Website/new.js"
+        keep = "04_Website/RENDERER.md"
+        for base in (self.pc, self.upstream):
+            (base / "04_Website").mkdir()
+            (base / keep).write_bytes(b"notes")
+        (self.pc / name).write_bytes(b"old")
+        (self.upstream / name).write_bytes(b"new")
+        (self.upstream / added).write_bytes(b"added")
+        self.commit()
+        sync.git("pull", "--ff-only", cwd=self.clone)
+        runner = self.script.with_name("website_71.py")
+        runner.write_bytes(Path(sync.__file__).with_name(runner.name).read_bytes())
+        plan = {name: sync.digest(b"old"), added: None}
+        runner.with_name("website-71.json").write_text(json.dumps(plan))
+        self.script = runner
+        sha = sync.git("rev-parse", "HEAD", cwd=self.clone).decode().strip()
+        self.cli()
+        self.cli("--apply", "0" * 40, code=2)
+        self.assertFalse((self.pc / added).exists())
+        self.assertEqual((self.pc / name).read_bytes(), b"old")
+        self.cli("--apply", sha)
+        self.assertEqual((self.pc / added).read_bytes(), b"added")
+        self.assertEqual((self.pc / name).read_bytes(), b"new")
+        self.assertEqual((self.pc / keep).read_bytes(), b"notes")
+        saved = list(self.pc.glob("09_Archives/sync/backups/*/files/" + name))
+        self.assertEqual([f.read_bytes() for f in saved], [b"old"])
+        for path in (keep, "04_Website/src/data/relationships.json", "03_Atlas_Core/x"):
+            with self.assertRaises(ValueError):
+                select([dict(path=path, repo="1", pc=None)], {path: None})
+        with self.assertRaises(ValueError):
+            select([dict(path=name, repo="1", pc="changed")], {name: "old"})
+
     def test_report(self):
         (self.pc / "a file").write_bytes(b"old\r\n")
         (self.pc / "x.PDF").write_bytes(b"private")

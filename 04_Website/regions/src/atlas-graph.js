@@ -214,7 +214,18 @@
   function tint(g) {
     // Interdisciplinary hue, as in the existing renderer: assessed cross-branch links tint a concept's dot.
     for (const nd of g.nodes) nd.mix = null;
-    for (const e of g.edges) { const w = assessed(e.w); if (w === null) continue; for (const [p, q] of [[e.a, e.b], [e.b, e.a]]) { const a = g.nodes[p], b = g.nodes[q]; if (a.branch === b.branch || a.depth === 0) continue; (a.mix = a.mix || new Map()).set(b.branch, Math.max(a.mix.get(b.branch) || 0, w)); } }
+    function mix(a, b, w) {
+      if (a.branch === b.branch || a.depth === 0) return;
+      const weights = a.mix ||= new Map();
+      weights.set(b.branch, Math.max(weights.get(b.branch) || 0, w));
+    }
+    for (const e of g.edges) {
+      const w = assessed(e.w);
+      if (w === null) continue;
+      const a = g.nodes[e.a], b = g.nodes[e.b];
+      mix(a, b, w);
+      mix(b, a, w);
+    }
     return g;
   }
   function depth(g, i) { let d = 0, p = g.nodes[i].parent; while (p >= 0 && d < 80) { d++; p = g.nodes[p].parent; } return d; }

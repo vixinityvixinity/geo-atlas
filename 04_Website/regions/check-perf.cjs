@@ -2,11 +2,15 @@
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
+// Never silently substitute installed Chrome or an executable-path wrapper.
+const { chromium } = require('playwright');
+const pw = require('playwright/package.json').version;
+if (pw !== '1.62.1') throw Error('Match verify.yml: playwright@1.62.1');
 const G = require('./src/atlas-graph.js'), growLinked = require('./grow-linked.cjs');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-perf-'));
 const file = path.join(dir, 'index.html');
-const html = fs.readFileSync(process.argv[2] || path.join(process.env.ATLAS_RELEASE_DIST, 'index.html'), 'utf8');
+const release = path.resolve(process.argv[2] || path.join(process.env.ATLAS_RELEASE_DIST, 'index.html'));
+const html = fs.readFileSync(release, 'utf8');
 const dataTag = /(<script id="atlas-data" type="application\/json">)(.*?)<\/script>/s;
 const core = JSON.parse(html.match(dataTag)[2]);
 if (core.staged || !html.includes('id="atlas-geometry"')) throw Error('Expected Core-only release');
@@ -30,13 +34,15 @@ async function sample(browser, phone, size, sweep) {
     { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } :
     { viewport: { width: 1440, height: 900 } });
   try {
-    if (phone) await (await page.context().newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const session = await page.context().newCDPSession(page);
+    await session.send('Network.setCacheDisabled', {cacheDisabled: true});
+    await session.send('Emulation.setCPUThrottlingRate', {rate: phone ? 4 : 1});
     const errors = [];
     page.on('pageerror', e => errors.push(e));
     await page.addInitScript(() => window.addEventListener('atlas-loaded', () => {
       requestAnimationFrame(() => requestAnimationFrame(() => { window.firstMap = performance.now(); }));
     }));
-    await page.goto(pathToFileURL(file).href, { timeout: 120000 });
+    await page.goto(pathToFileURL(size === base.nodes.length ? release : file).href, { timeout: 120000 });
     await page.waitForFunction(() => window.firstMap, null, { timeout: 120000 });
     if (errors.length) throw errors[0];
     if (!sweep) return await page.evaluate(() => window.firstMap);
@@ -58,7 +64,7 @@ async function sample(browser, phone, size, sweep) {
       w.flyTo({ ...target, z: 2 }, { instant: true });
       await next();
       const s = w.state;
-      if (s.anim || !s.overview?.layer.hidden || w.camera.z !== 2 || !s.visible.includes(i) ||
+      if (s.anim || (s.N >= 1000 && !s.overview?.layer.hidden) || w.camera.z !== 2 || !s.visible.includes(i) ||
           !s.labelRects.some(l => l.kind === 2)) throw Error('Detail did not return after motion');
       __atlas.openSearch();
       if (!document.getElementById('search')) throw Error('Search failed to open');
@@ -71,22 +77,25 @@ async function sample(browser, phone, size, sweep) {
 (async () => {
   const browser = await chromium.launch();
   try {
+    console.log({pw, browser: browser.version(), node: process.version, os: os.platform(), cpu: os.cpus()[0].model});
     const failures = [];
-    for (const size of new Set([1000, 5000, 10000].map(n => Math.max(n, base.nodes.length)))) {
-      const data = synthetic(size);
-      const { overview, detail } = require('./precompute.cjs')(data);
-      fs.writeFileSync(path.join(dir, 'test-contours.js'), 'window.atlasContours(' + JSON.stringify(detail) + ');\n');
-      const page = html.replace(/(<script id="atlas-geometry" [^>]+>).*?<\/script>/s,
-        (_, tag) => tag.replace(/contours-[a-f0-9]+\.js/, 'test-contours.js') +
-          JSON.stringify(overview).replaceAll('<', '\\u003c') + '</script>')
-        .replace(dataTag, (_, tag) => tag + JSON.stringify(data).replaceAll('<', '\\u003c') + '</script>');
-      fs.writeFileSync(file, page);
+    for (const size of new Set([base.nodes.length, 1000, 5000, 10000].map(n => Math.max(n, base.nodes.length)))) {
+      if (size !== base.nodes.length) {
+        const data = synthetic(size);
+        const { overview, detail } = require('./precompute.cjs')(data);
+        fs.writeFileSync(path.join(dir, 'test-contours.js'), 'window.atlasContours(' + JSON.stringify(detail) + ');\n');
+        const page = html.replace(/(<script id="atlas-geometry" [^>]+>).*?<\/script>/s,
+          (_, tag) => tag.replace(/contours-[a-f0-9]+\.js/, 'test-contours.js') +
+            JSON.stringify(overview).replaceAll('<', '\\u003c') + '</script>')
+          .replace(dataTag, (_, tag) => tag + JSON.stringify(data).replaceAll('<', '\\u003c') + '</script>');
+        fs.writeFileSync(file, page);
+      }
       for (const phone of [false, true]) {
         const result = await sample(browser, phone, size, true);
         const times = [result.ready];
         for (let i = 0; i < 2; i++) times.push(Math.round(await sample(browser, phone, size, false)));
-        const median = times.sort((a, b) => a - b)[1];
-        const label = size + (phone ? ' phone 4x' : ' desktop');
+        const median = times.slice().sort((a, b) => a - b)[1];
+        const label = (size === base.nodes.length ? 'release ' + core.concepts.length + ' concepts / ' : 'synthetic ') + size + (phone ? ' phone 4x' : ' desktop');
         console.log(label, { ...result, times, median });
         if (median >= (phone ? 1500 : 800)) failures.push(label + ' median startup ' + median + ' ms');
         if (!(result.draw95 > 0 && result.draw95 <= 16.7)) failures.push(label + ' p95 draw ' + result.draw95 + ' ms');

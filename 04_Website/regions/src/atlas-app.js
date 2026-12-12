@@ -42,7 +42,6 @@ function pageList(list, entries, append) {
 // ---------------------------------------------------------------- data
 const G = AtlasGraph;
 const BRANCH_LIGHT = G.BRANCH_COLORS, BRANCH_DARK = ['#8bc0a9', '#d3aa74', '#cc8e91', '#8db8da', '#b3a0dc', '#a9bd84'];
-const coreConcepts = new Map(original.concepts.map(c => [c.id, c]));
 const knowledgeBy = new Map();
 for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.concept, []); knowledgeBy.get(k.concept).push(k); }
 const assetsBy = new Map();
@@ -402,6 +401,15 @@ function syncInset() { const px = mobile.matches ? (sheet.open ? Math.round(insp
 $('searchTrigger').onclick = openSearch;
 $('browseBack').onclick = () => { focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); };
 $('fit').onclick = () => world.fit();
+$('reset').onclick = () => {
+  if (!model) return;
+  if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
+  focus = -1;
+  renderBrowse();
+  panel.scrollTop = 0;
+  setSheet(false);
+  world.fit();
+};
 $('zoomin').onclick = () => world.zoomAt(1.4);
 $('zoomout').onclick = () => world.zoomAt(1 / 1.4);
 $('langToggle').onclick = () => { lang = lang === 'en' ? 'th' : 'en'; world.setLang(lang); $('langToggle').textContent = lang === 'en' ? 'EN' : 'ไทย'; $('langToggle').setAttribute('aria-pressed', lang === 'th'); world.state.place = null; if (world.selected >= 0) { const i = world.selected, open = sheet.open; detail(i); if (!open) setSheet(false, true); } else if (!$('search')) renderBrowse(); };
