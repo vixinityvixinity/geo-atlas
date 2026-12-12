@@ -16,6 +16,19 @@ async function check(browser, mobile) {
   await page.goto(url.href);
   await page.waitForFunction(() => window.__atlas?.model?.nodes.length);
   const activate = el => mobile ? el.tap() : el.click();
+  const label = await page.evaluate(() =>
+    JSON.parse(document.querySelector('#atlas-data').textContent).concepts
+      .find(c => c.id === 'G000001').label);
+  assert.ok(label.en && label.th);
+  await activate(page.locator('#searchTrigger'));
+  for (const query of [label.en, label.th, 'G000001']) {
+    await page.locator('#search').fill(query);
+    await page.locator('#panelContent .concept-list button')
+      .filter({hasText: label.en}).first().waitFor({state: 'visible'});
+  }
+  await activate(page.locator('#langToggle'));
+  assert.equal(await page.locator('#langToggle').getAttribute('aria-pressed'), 'true');
+  await activate(page.locator('#langToggle'));
   for (const key of ['claims', 'scientific_findings']) {
     const statement = await page.evaluate(key => {
       const data = JSON.parse(document.getElementById('atlas-data').textContent);
