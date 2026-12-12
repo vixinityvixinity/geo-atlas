@@ -1,12 +1,29 @@
 # First Atlas release · owner decision pending
 
-Candidate on main at inspection, 2026-12-12 — **278a281e50d795580392de89631b1f620f52f63c**. Nothing published. Approve only this revision while it is the main tip. This PR adds evidence and tests. Merging it changes the SHA. If main moves, repeat the checks on the new tip, record its full SHA and new manifest digest in #57 and obtain fresh approval before dispatch. Never substitute the PR head or an Actions merge ref.
+**Hold for owner review.** Main baseline 278a281e50d795580392de89631b1f620f52f63c predates the performance fix. Do not deploy that build as the revised release. After an owner-authorized merge, record the new full main SHA and manifest digest in #57 and obtain approval for that exact pair. Repeat if main moves. Neither the PR head nor an Actions merge ref is a production candidate.
 
 ## Evidence
 
-[Main CI](https://github.com/vixinityvixinity/geo-atlas/actions/runs/48982542486) passed. Its six dist files match the clean local build byte for byte. SHA-256 of build-manifest.json is `b7ca82e6bcab7a847340747ed2e2c7e0f180edabd78a19814192b8e9ca67a01c`. Core schema 0.2.0, data tree `08efe7f421f54d7f64c6c05fa349cddcf0b71fc5`. 571 concepts plus 23 headings, 665 relationships, 681 claims, 327 findings, 150 finding sources. Regions starts with inline geometry and loads hashed fine contours.
+Historical baseline only. [Main CI](https://github.com/vixinityvixinity/geo-atlas/actions/runs/48982542486) passed. Its six dist files match the clean local build byte for byte. SHA-256 of build-manifest.json is `b7ca82e6bcab7a847340747ed2e2c7e0f180edabd78a19814192b8e9ca67a01c`. Core schema 0.2.0, data tree `08efe7f421f54d7f64c6c05fa349cddcf0b71fc5`. 571 concepts plus 23 headings, 665 relationships, 681 claims, 327 findings, 150 finding sources. Regions starts with inline geometry and loads hashed fine contours.
 
-Gate passed with 0 errors and 8 warnings. Both layout suites passed on source fixtures. Release touch passed with 594 nodes on desktop and emulated phone, as did audited claim and finding References, GeoLab canvas, English/Thai/ID search and language switching. Rebuild reported no drift. Local Node 24 and Chrome missed one synthetic startup budget at 10,000 nodes on a 4× slowed phone (1,735 ms median, limit below 1,500 ms). Main CI measured 1,274 ms. All local draw budgets passed. Review this variance before approval. No physical handset measurement.
+Gate passed with 0 errors and 8 warnings. Require both layout checks and release touch, References, GeoLab, bilingual search, label switching and byte-for-byte rebuild before approval.
+
+### Startup and interaction budgets
+
+Windows i5-12400, Node 22.23.5, Playwright 1.62.1 with bundled Chromium headless shell 151.0.7922.34. Local renderer revision f9a62bd. All times in ms. The unmodified dist has 571 concepts plus 23 headings. Synthetic sizes include headings and use seed 13.
+
+| Dataset | View | Startup samples in order | Median | Hydration¹ | Draw p95 | Frame interval p95 |
+|---|---|---|---:|---:|---:|---:|
+| Real | Desktop | 181, 173, 174 | 174 | 3 | 0.8 | 33.3 |
+| Real | Phone | 809, 784, 761 | 784 | 13 | 3.8 | 50 |
+| 10,000 | Desktop | 928, 320, 312 | 320 | 23 | 1.9 | 33.4 |
+| 10,000 | Phone | 1414, 1449, 1460 | 1449 | 97 | 1.5 | 16.8 |
+
+¹ Geometry parse and graph hydration in the first sample. Draw measures JS during the two-second sweep. Frame intervals include browser scheduling and compositing. The real phone p95 interval of 50 ms means occasional uneven motion even though JS draw passed. No hardware phone measurement.
+
+- Earlier installed Chrome measured 1,735 versus 1,274 on Linux CI. Instrumented same-host 10k phone runs before fixes gave 1,877 in installed Chrome and 1,629 in bundled Chromium. Browser choice mattered. CPU throttling is relative to the host. A trace also showed substantial HTML parsing and frame commit time. Exact historical host load and OS cache state are unknown.
+- The old initial fade repeatedly redrew the full map. The first two measured draws took about 188 and 47 ms on one throttled trace. Show names fully on the first frame, preserve subsequent fades, build hit and neighbor indexes on demand and avoid redundant graph work. The revised 10k phone median has 51 ms headroom. Treat it as a regression check, not a device guarantee.
+- Local and CI use the same [script](../04_Website/regions/check-perf.cjs), bundled shell, file navigation, one browser and three fresh contexts per case with browser cache disabled. OS file caches can warm. Desktop 1440×900 DPR 1 at 1×, mobile touch 390×844 DPR 2 at 4× CDP CPU slowdown. Measure from navigation through two animation frames after atlas-loaded. Require median below 800 desktop and 1500 phone, p95 draw at most 16.7. Retain the 1k and 5k synthetic checks too. No discarded first sample.
 
 ### Published comparison
 
@@ -14,8 +31,28 @@ Anonymous HTTP returned 401. Sites confirmed successful v15 deployment and the s
 
 - All 71 concepts and labels, 47 aliases, 37 relations, 25 claims, 144 findings and 144 finding source IDs survive. No lost navigation or membership rows. Thirteen concepts gain evidence and all nine coverage records retain prior excerpt pages. HUM-04-p0054-c01 now uses the 2025 Singapore sourcing statement and three scientific references instead of two. Keep Core wording separate from the source claim.
 - All three GeoLab files match after newline normalization. V000006 remains external_pending in Core. The website launch map opens Dune Wind Lab at G000015. Both versions filter claims to audited entries. Dark mode, browse, hash navigation, search, zoom, fit and relationship visibility remain.
-- Owner UX decision — live has a separate Reset position action clearing the hash, manual Lightweight overview and a parent/provisional legend. Regions has fit and browse, adaptive overview and Relationship lines. These controls are not exact replacements. No missing packaged data or lab was found.
-- Owner content decision — 526/571 Thai concept labels and 23/23 Thai heading labels. G000027 through G000071 retain English fallback as on live. Review Thai wording and the held Taiga, Food security ID, 125 links and unclear claim separately under #57. Do not promote held material during publication.
+- Review the control differences below. The legend moved into View. No missing packaged data or lab was found.
+- Owner content decision — 526/571 Thai concept labels and 23/23 Thai heading labels. G000027 through G000071 retain English fallback as on live. Review Thai wording and the held Taiga, Food security ID, 125 links and unclear claim separately under #57. Do not promote held material during publication. See [45 proposals](THAI_LABEL_PROPOSALS.md), including 10 owner flags. No proposed label ships.
+
+### Control comparison
+
+Before shows the verified v15 checkout. After shows the PR release build. Same Chromium, light mode, reduced motion and CSS pixel size in each pair. Phone uses touch emulation. Open images at full size to inspect the controls.
+
+| Owner decision | Before | After |
+|---|---|---|
+| Reset position | Separate reset clears the URL fragment, restores default overview and closes the sheet | Fit recenters the camera. Browse returns to the tree. Neither gives a single full reset. |
+| Lightweight overview | An on-screen choice to show main branches | No manual simplification. Automatic bitmap caching during motion at 1,000+ nodes changes rendering cost, not the chosen content. The current 594-node map stays vector. |
+| Legend | Always visible in Explore, with parent and provisional line samples | Browse → View contains the parent and provisional line samples below the switches. Open View and scroll on phone. |
+
+| Desktop · 1440 × 900 | Before | After |
+|---|---|---|
+| Map and reset | ![v15 reset](release-71/desktop-before-map.png) | ![Regions fit](release-71/desktop-after-map.png) |
+| Overview and legend | ![v15 controls](release-71/desktop-before-view.png) | ![Regions View](release-71/desktop-after-view.png) |
+| Phone · 390 × 844 | Before | After |
+| Map and reset | ![v15 phone reset](release-71/phone-before-map.png) | ![Regions phone fit](release-71/phone-after-map.png) |
+| Overview and legend | ![v15 phone switches](release-71/phone-before-view.png) | ![Regions phone View](release-71/phone-after-view.png) |
+
+Compare the old branches-only mode on [desktop](release-71/desktop-before-light.png) and [phone](release-71/phone-before-light.png). The owner can accept these differences or request specific controls back before publication.
 
 ## PC drift · proposals only
 
@@ -44,10 +81,22 @@ Read-only [sync status](../08_Tools/sync/README.md) against the candidate found 
 | world/README.md | 3466f4a4 → b565db47 | Replace for preview guidance |
 | world/check-world.cjs | 66e8a9f1 → ca7e8db1 | Replace for pinch targeting |
 
+### Optional PC reconciliation · separate owner decision
+
+No sync is needed for release. After merge, use a separate clean clone at the exact owner-approved main SHA. Close PC writers. Preview with `python -B 08_Tools/sync/website_71.py --pc "C:\Users\vijir\Documents\TGeo Atlas"`. Review the 15 replacements and 3 additions above against that SHA. Keep RENDERER.md and src/data/relationships.json. The table hashes describe the original comparison, so expect updated renderer and benchmark hashes after merge.
+
+Only after approval, substitute the full approved main SHA for the placeholder in this single PowerShell command.
+
+~~~powershell
+python -B 08_Tools/sync/website_71.py --pc "C:\Users\vijir\Documents\TGeo Atlas" --apply APPROVED_MAIN_SHA
+~~~
+
+The script checks current main, HEAD and all 18 expected PC states, backs up originals and plan.json under the printed 09_Archives/sync/backups folder, then verifies replacements. It does not advance the global sync baseline. If interrupted, inspect plan.json. Restore changed paths from files/ and remove only new paths with a null PC hash that still match the plan's repo hash. Stop on intervening edits.
+
 ## Owner runbook
 
-1. In [repository environments](https://github.com/vixinityvixinity/geo-atlas/settings/environments) create **atlas-production** (absent at inspection). Enable Required reviewers with only the owner @vixinityvixinity and save. Under Deployment branches and tags choose Selected branches and tags, add branch **main** only, no tags. Disable administrator bypass where available. If self-review is blocked, have another authorized maintainer dispatch so the owner can approve. Verify saved rules before dispatch. If reviewer protection is unavailable, stop. See [GitHub environment settings](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments). No Sites secrets in Actions.
-2. In a clean trusted clone with Python 3.12, Node 22 and workflow Playwright/Chromium installed, run in PowerShell. Stop on any failure. Verify the printed SHA, counts and digest against the approved record. Inspect the exact main push gate including performance.
+1. The owner configured **atlas-production** with only branch **main** and no tags. The API returned only branch_policy. This private repository has no required reviewer rule. Branch restriction alone cannot enforce owner approval. Check [environment settings](https://github.com/vixinityvixinity/geo-atlas/settings/environments) again before dispatch. If available require only @vixinityvixinity and disable bypass. Otherwise **stop unless the owner explicitly accepts manual approval on #57** for this release. Record owner, exact main SHA, digest and decision there before dispatch. Keep Sites credentials outside Actions. See [GitHub plan limits](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments).
+2. In a clean trusted clone with Python 3.12, Node 22 and Playwright 1.62.1 and its Chromium installed as in verify.yml, without browser overrides, run in PowerShell. Stop on any failure. Verify the printed SHA, counts and digest against the approved record. Inspect the exact main push gate including performance.
 
 ~~~powershell
 git fetch origin main
@@ -66,7 +115,7 @@ node 04_Website/regions/check-perf.cjs
 python -B -X utf8 08_Tools/build_site.py --check-drift "$env:ATLAS_RELEASE_DIST"
 ~~~
 
-3. In Actions → verify → Run workflow select **main** and paste the full approved SHA into **approved_commit**. Confirm the run SHA matches. After gate succeeds the owner reviews pending **atlas-production** and approves **prepare-sites** only. This produces an artifact without publishing.
+3. In Actions → verify → Run workflow select **main** and paste the full approved SHA into **approved_commit**. Confirm the run SHA matches. With required reviewers enabled, the owner reviews the pending job and approves **prepare-sites** only. With branch protection alone this job runs automatically after the gate, so obtain the written decision first. This produces an artifact without publishing.
 4. Extract **sites-handoff-<sha>** into an empty sibling folder named handoff. Run `python -B -X utf8 08_Tools/build_site.py --check-drift ../handoff/dist` and `git diff --no-index --exit-code 04_Website/.openai/hosting.json ../handoff/.openai/hosting.json`. Require no differences. Check hidden config, project `appgprj_6b0f00112b748191927c716d344d77cb`, custom audience, static dist and [canonical URL](https://geography-concept-space.cladant8.chatgpt.site/).
 5. **Separate owner publication approval required.** Before any write, record current live version, source SHA, deployment ID and audience in #57. Baseline v15 above, deployment `appgdep_6b14162449e08191aead8f368b349c4d`. If changed, stop and compare again. With authorization open this existing Sites source on main, preserve its config and replace only dist with the verified contents including removal of stale static files. Repeat drift against that dist. Save the matching Sites source and package, publish that version to the same project and audience and wait for success. Never upload the GitHub workspace or legacy dist.
 6. Signed in, hard refresh the canonical URL. Check /build-manifest.json SHA, counts and file hashes, zoom for contours, search both languages, open References and G000015 lab on desktop and phone. Record new version and result on #57.
