@@ -158,5 +158,29 @@ class DecisionsTest(unittest.TestCase):
                 self.assertTrue(d["reason"], ref)
 
 
+class QuoteFixTest(unittest.TestCase):
+    def test_fix_folder_verdicts_replace_the_earlier_ones_for_the_same_claim_only(self):
+        from unittest import mock
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            man = folder / "manifest.json"
+            c1, c2 = claim("ENRH-A", "T1"), claim("ENRH-B", "T2")
+            fp.dump(man, {"claims": [entry("ENRH-A", "concept", "T1"), entry("ENRH-B", "concept", "T2")]})
+            fp.dump(folder / "verdicts.json", {"schema": 1, "claims": 2, "usd": 0, "review": {
+                "ENRH-A": {"result": "ok"}, "ENRH-B": {"result": "ok"}},
+                "scan": {"ENRH-A": {"match": "differs", "support": "yes"}, "ENRH-B": {"match": "exact", "support": "yes"}}})
+            fp.dump(folder / "claims.json", [c1, c2])
+            self.assertEqual(set(f.overlay_claims(folder, {c["id"]: c for c in [c1, c2]})), {"ENRH-A", "ENRH-B"})
+            fixed = dict(c1, quote="ข้อความแก้")
+            fp.dump(folder / "fix" / "claims.json", [fixed])
+            fp.dump(folder / "fix" / "verdicts.json", {"schema": 1, "claims": 1, "usd": 0.01, "review": {"ENRH-A": {"result": "ok", "th": "ก"}},
+                    "scan": {"ENRH-A": {"match": "exact", "support": "yes"}}})
+            self.assertEqual(f.overlay_claims(folder, {"ENRH-A": c1, "ENRH-B": c2})["ENRH-A"]["quote"], "ข้อความแก้")
+            with mock.patch.object(f, "MANIFEST", man), mock.patch.object(f, "reference_checks", lambda _: {}):
+                verdicts, _ = f.results(folder)
+        self.assertEqual(verdicts["ENRH-A"]["result"], "ok")
+        self.assertEqual(verdicts["ENRH-B"]["result"], "ok")
+
+
 if __name__ == "__main__":
     unittest.main()
