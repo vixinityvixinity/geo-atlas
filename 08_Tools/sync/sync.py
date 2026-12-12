@@ -85,35 +85,32 @@ def hashes(blobs):
 def compare(pc, revision):
     sha = git("rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     blobs = blob_map(sha)
-    # Use an empty index so even tracked paths obey the exclusions.
+    local = checked(pc, ".gitignore")
+    policies = [git("show", sha + ":.gitignore")]
+    if local.exists() and local.read_bytes() != policies[0]:
+        policies.append(local.read_bytes())
+    # Empty index, independent policies. Local negations cannot expose
+    # excluded material and ignored tracked files stay outside the mirror.
     with tempfile.TemporaryDirectory() as tmp:
         git("init", "-q", tmp)
-        rules = Path(tmp, "rules")
-        rules.write_bytes(git("show", sha + ":.gitignore"))
-        args = ["--work-tree", str(pc), "-c", "core.ignorecase=true"]
-        excludes = ["--exclude-from=" + str(rules)]
-        local = checked(pc, ".gitignore")
-        if local.exists():
-            excludes.append("--exclude-from=" + str(local))
-        def scoped(*cmd, data=None):
-            return git(*args, *cmd, cwd=tmp, data=data).decode().split("\0")[:-1]
-        names = set(scoped("ls-files", "-zo", excludes[0]))
-        # Apply each root policy independently so a local negation cannot
-        # expose paths excluded by the pinned revision.
-        for rule in excludes:
-            if blobs:
-                paths = ("\0".join(blobs) + "\0").encode()
-                if rule != excludes[0]:
-                    names.intersection_update(scoped("ls-files", "-zo", rule))
-                # check-ignore reads .gitignore from its own working tree.
-                shutil.copyfile(rule.split("=", 1)[1], Path(tmp, ".gitignore"))
-                ignored = subprocess.run(["git", "-c", "core.ignorecase=true", "check-ignore",
-                                          "--no-index", "-z", "--stdin"], cwd=tmp,
-                                         input=paths, stdout=subprocess.PIPE)
-                if ignored.returncode not in (0, 1):
-                    raise ValueError("Ignore check failed")
-                for name in ignored.stdout.decode().split("\0")[:-1]:
-                    blobs.pop(name)
+        rules = Path(tmp, ".gitignore")
+        config = ["-c", "core.ignorecase=true", "-c", "core.excludesFile=" + os.devnull]
+        names = None
+        for policy in policies:
+            rules.write_bytes(policy)
+            raw = git(*config, "--work-tree", str(pc), "ls-files", "-zo",
+                      "--exclude-from=" + str(rules), cwd=tmp)
+            found = set(raw.decode().split("\0")[:-1])
+            names = found if names is None else names & found
+            if not blobs:
+                continue
+            ignored = subprocess.run(["git", *config, "check-ignore", "--no-index", "-z", "--stdin"],
+                                     cwd=tmp, input=("\0".join(blobs) + "\0").encode(),
+                                     stdout=subprocess.PIPE)
+            if ignored.returncode not in (0, 1):
+                raise ValueError("Ignore check failed")
+            for name in ignored.stdout.decode().split("\0")[:-1]:
+                blobs.pop(name)
     if len({n.casefold() for n in names | blobs.keys()}) != len(names | blobs.keys()):
         raise ValueError("Case collision in mirror")
     remote = hashes(blobs)
@@ -134,13 +131,17 @@ def report(result, out):
     summary = ", ".join(f"{sum(r['status'] == s for r in rows)} {s}" for s in ("new", "changed", "deleted"))
     print(result["commit"], summary)
     if out:
+        for name in ("status.json", "status.md"):
+            checked(out, name)
         out.mkdir(parents=True, exist_ok=True)
         lines = [f"# PC against {result['commit']}", "", summary, ""]
         lines.extend(f"- {r['status']} `{r['path']}`" for r in rows[:25])
         if len(rows) > 25:
             lines.append("See status.json for all paths and SHA-256 hashes.")
-        (out / "status.json").write_bytes((json.dumps(result, indent=2) + "\n").encode())
-        (out / "status.md").write_bytes(("\n".join(lines) + "\n").encode())
+        for name, content in (("status.json", json.dumps(result, indent=2)), ("status.md", "\n".join(lines))):
+            with tempfile.NamedTemporaryFile(dir=out, delete=False) as f:
+                f.write((content + "\n").encode())
+            os.replace(f.name, out / name)
     else:
         for r in rows:
             print(r["status"], r["path"])
@@ -157,11 +158,11 @@ def pull(pc, result, disk, blobs, force):
         "pc-" + hashlib.sha256(os.fsencode(pc)).hexdigest() + ".json")
     base = json.loads(state.read_bytes()) if state.exists() else None
     rows = result["changes"]
-    if not force and (disk != base if base is not None else bool(rows)):
+    if rows and not force and disk != base:
         raise ValueError("Unsynced PC changes or unknown baseline. Review status before --force.")
     work = [r for r in rows if not protected(r["path"]) and r["status"] != "new"]
     for r in rows:
-        if r not in work:
+        if protected(r["path"]) or r["status"] == "new":
             print("Owner review, left untouched", r["path"])
     if work:
         archive = checked(pc, "09_Archives/sync/backups/placeholder").parent
@@ -189,8 +190,11 @@ def pull(pc, result, disk, blobs, force):
                     raise ValueError(f"Changed during pull {name}")
                 os.replace(f.name, path)
             else:
-                with path.open("xb") as f:
+                with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
                     f.write(body)
+                # Publish a complete new file only if the destination still doesn't exist.
+                os.link(f.name, path)
+                os.unlink(f.name)
             disk[name] = row["repo"]
     # Never record unresolved local edits as a clean baseline.
     expected = disk.copy()
@@ -238,6 +242,12 @@ def main():
         raise ValueError("Use a separate non-Git PC folder")
     if args.out and args.out.resolve().is_relative_to(pc) and not args.out.resolve().is_relative_to(pc / "09_Archives"):
         raise ValueError("Keep reports outside mirror scope")
+    if args.out and args.out.resolve().is_relative_to(REPO):
+        raise ValueError("Keep reports outside the Git checkout")
+    if args.action != "pull" and args.force:
+        parser.error("--force is pull-only")
+    if args.action != "status" and not (pc / "MANIFEST.json").is_file():
+        raise ValueError("Missing PC workspace manifest")
     if args.action != "status":
         if args.commit:
             parser.error("--commit is status-only")
