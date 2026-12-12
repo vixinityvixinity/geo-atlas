@@ -9639,5 +9639,167 @@
     ],
     "statement": "In an 8-bit image with a standard linear black-to-white grayscale lookup table, 0 displays as black, 255 as white and 127 as near-mid gray.",
     "subject": "G000535"
+  },
+  {
+    "claim_sha256": "3771486ee5417a1912e84b8b6bab394c9376e0407acd0f0c108dfc1b9482405c",
+    "corrects_claim": "C000577",
+    "evidence": [
+      {
+        "source_id": "HUM-V04",
+        "pdf_page": 33,
+        "locator": "merged OCR lines HUM-04-p0033 3",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "id": "FND-C000577",
+    "related": null,
+    "scientific_review": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption matches the period and regional breakdown, but the section on this page is mixed farming, not commercial dairying.",
+      "locations": [
+        "HUM-V04 p33"
+      ],
+      "scope": "scan_check"
+    },
+    "scientific_sources": [],
+    "statement": "The textbook states, in its mixed-farming section, that Figure 7.16 shows world milk production by region between 2005 and 2015.",
+    "subject": "G000734"
+  },
+  {
+    "claim_sha256": "8b29cdc180e816436270d261c3d77366f25c730b6b49509ff7ac34cf6c3cb735",
+    "corrects_claim": "C000594",
+    "evidence": [
+      {
+        "source_id": "PHY-V01",
+        "pdf_page": 35,
+        "locator": "merged OCR lines PHYS-01-p0035 2,3",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "id": "FND-C000594",
+    "related": null,
+    "scientific_review": {
+      "reviewer": "Scan check against the printed page (claude-sonnet-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption of Figure 1.15 says the rock cycle shows rock circulating from one rock type to another, but it ends after \"โดยเริ่มต้นจาก\" with no starting rock named, and the diagram shows several pathways.",
+      "locations": [
+        "PHY-V01 p35"
+      ],
+      "scope": "scan_check"
+    },
+    "scientific_sources": [],
+    "statement": "The textbook's Figure 1.15 caption describes the rock cycle as circulation from one rock type to another, beginning \"from\" an unnamed starting point, and the diagram shows multiple pathways among the rock types.",
+    "subject": "G000321"
+  },
+  {
+    "claim_sha256": "488afccdc4e5cb131adfcb897be6c6d40a26abfff64309f1ab21d44f15ea2235",
+    "corrects_claim": "C000605",
+    "evidence": [
+      {
+        "source_id": "PHY-V02",
+        "pdf_page": 16,
+        "locator": "merged OCR lines PHYS-02-p0016 2",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "id": "FND-C000605",
+    "related": null,
+    "scientific_review": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption's \"formed from fan-shaped sediment\" clause attaches to the bajada (ข), not the dunes (ก); the record filed under Bajada is not visible on this page.",
+      "locations": [
+        "PHY-V02 p16"
+      ],
+      "scope": "scan_check"
+    },
+    "scientific_sources": [],
+    "statement": "Figure 1.49 shows a sand dune field (ก) and a bajada in the desert formed from connected fan-shaped sediment deposits in mountain foothills (ข).",
+    "subject": "G000017"
+  },
+  {
+    "claim_sha256": "7358674a68ab98945b79a299d5c587ee6a9be3cf31206f2c05b03d6fad3c0e7f",
+    "corrects_claim": "C000641",
+    "evidence": [
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 20,
+        "locator": "merged OCR lines PHYS-03-p0020 6,7,8",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "id": "FND-C000641",
+    "related": null,
+    "scientific_review": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "Figure 3.60 caption says a space survey found sulphur dioxide over the tropics, dated May–June 1991, and does not name Pinatubo.",
+      "locations": [
+        "PHY-V03 p20"
+      ],
+      "scope": "scan_check"
+    },
+    "scientific_sources": [],
+    "statement": "The textbook shows a space survey finding sulphur dioxide gas over the tropical region, 14 May to June 1991, with Pinatubo's June 1991 eruption shown separately in Figure 3.61.",
+    "subject": "G000692"
+  },
+  {
+    "claim_sha256": "25d10d3d86c28c7213f1b211d2b46cef8763701bf9a684a6edb6fea4bd1cab97",
+    "corrects_claim": "C000689",
+    "evidence": [
+      {
+        "source_id": "TEC-V01",
+        "pdf_page": 32,
+        "locator": "merged OCR lines TECH-01-p0032 2",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "id": "FND-C000689",
+    "related": null,
+    "scientific_review": {
+      "reviewer": "Scan check against the printed page (claude-sonnet-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "Figure 1.26 caption says ridge and knoll (สันเขาและโกกหิน), not \"rock hill\"; labels show \"Ridge\" and \"Knoll\".",
+      "locations": [
+        "TEC-V01 p32"
+      ],
+      "scope": "scan_check"
+    },
+    "scientific_sources": [],
+    "statement": "Figure shows contour lines and actual terrain map of a ridge and knoll landscape",
+    "subject": "G000489"
+  },
+  {
+    "claim_sha256": "9b247fcb790ab4f029db58a9f7634cac3a9115a5bc11287f49ef393dc185eeb4",
+    "corrects_claim": "C000700",
+    "evidence": [
+      {
+        "source_id": "TEC-V01",
+        "pdf_page": 68,
+        "locator": "merged OCR lines TECH-01-p0068 16,17",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "id": "FND-C000700",
+    "related": null,
+    "scientific_review": {
+      "reviewer": "Scan check against the printed page (claude-haiku-5-5, PR 61); model verdict, not independent of Claude",
+      "verdict": "corrected",
+      "explanation": "The caption says \"salt flats\", not \"dry salt flats\", and the photo shows water-filled ponds, so \"dry\" is not on the page.",
+      "locations": [
+        "TEC-V01 p68"
+      ],
+      "scope": "scan_check"
+    },
+    "scientific_sources": [],
+    "statement": "Aerial photo shows salt flats approaching San Francisco International Airport.",
+    "subject": "G000798"
   }
 ]

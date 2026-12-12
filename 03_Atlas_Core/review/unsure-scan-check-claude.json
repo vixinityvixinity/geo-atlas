@@ -1,0 +1,1272 @@
+{
+ "about": "Scan check of the claims the independent review (issue #57) marked unsure. Model verdicts against the printed page, not edits; Core is untouched. Reasons are short paraphrases.",
+ "source_review": "03_Atlas_Core/review/independent-claim-review-codex.json",
+ "models": {
+  "first": "claude-haiku-5-5",
+  "escalation": "claude-sonnet-5-5"
+ },
+ "counts": {
+  "unsure": 1,
+  "supported": 117,
+  "corrected": 6
+ },
+ "usd_total": 0.069,
+ "claims": [
+  {
+   "id": "C000001",
+   "locations": [
+    "PHY-V02 p16"
+   ],
+   "codex_concern": "Bajadas are coalesced alluvial fans. Whether the book places this one under aeolian deposition requires checking the original page.",
+   "verdict": "unsure",
+   "reason": "The page shows no subsection heading above Figure 1.49; the only heading is \"3.6\" on glaciers. The caption describes \"บาฮาดา (Bahada)\" as coalesced alluvial fans, so placement can't be judged here.",
+   "checked_by": "sonnet"
+  },
+  {
+   "id": "C000002",
+   "locations": [
+    "PHY-V02 p14"
+   ],
+   "codex_concern": "Suspension is a transport mode and detrital describes origin. The claim concerns how a particular passage groups those categories, which needs scan inspection.",
+   "verdict": "supported",
+   "reason": "The page says wind carries two types, suspended sediment (ตะกอนแขวนลอย) and detrital sediment (ตะกอนหนัก), matching the claim.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000003",
+   "locations": [
+    "PHY-V02 p14"
+   ],
+   "codex_concern": "Dissolved load is distinct from solid windblown particles. What the paragraph contrasts requires the page.",
+   "verdict": "supported",
+   "reason": "The page says wind cannot carry dissolved sediment (ตะกอนละลาย), except in some cases, contrasting it with windblown sediment.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000552",
+   "locations": [
+    "PHY-V02 p91"
+   ],
+   "codex_concern": "WMO cloud levels support the general framework. The caption's particular diagram remains unverifiable without the source page.",
+   "verdict": "supported",
+   "reason": "Figure 3.22's caption and the left-side labels High (6-12 km), Middle (2-6 km), and Low (0-2 km) show cloud types by altitude.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000557",
+   "locations": [
+    "PHY-V02 p90"
+   ],
+   "codex_concern": "Upslope fog is a recognized type. Whether it appears in the exercise answer is scan-dependent.",
+   "verdict": "supported",
+   "reason": "The word bank at top left includes \"upslope fog\" among the fog types to match to the photos.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000558",
+   "locations": [
+    "HUM-V01 p59"
+   ],
+   "codex_concern": "The meaning of migrant is independently supported. The textbook's use of the Thai term requires the original page.",
+   "verdict": "supported",
+   "reason": "The page defines migrant as \"คือ ผู้ย้ายถิ่น\", matching the statement exactly.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000561",
+   "locations": [
+    "PHY-V02 p78"
+   ],
+   "codex_concern": "The troposphere is the lowest thermal layer inside the homosphere. The claimed division is a textbook-specific classification whose full labels are unavailable.",
+   "verdict": "supported",
+   "reason": "Page lists three sublayers after the homosphere description, with \"ก. โทรโพสเฟียร์\" (troposphere) first.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000563",
+   "locations": [
+    "PHY-V01 p21"
+   ],
+   "codex_concern": "The landform is established independently. Whether the book names it in the specified figure requires the page.",
+   "verdict": "supported",
+   "reason": "Caption of Figure 1.5 reads \"ที่ราบสูงและที่ราบ\" (plateaus and plains) as important components of land-surface topography.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000564",
+   "locations": [
+    "TEC-V01 p66",
+    "TEC-V01 p68",
+    "TEC-V01 p68",
+    "TEC-V01 p68",
+    "TEC-V01 p68",
+    "TEC-V01 p68",
+    "TEC-V01 p68",
+    "TEC-V01 p68",
+    "TEC-V01 p68",
+    "TEC-V01 p72",
+    "TEC-V01 p72"
+   ],
+   "codex_concern": "The USGS system is available independently. Whether the textbook's Table 2.1 presents it and how remains scan-dependent.",
+   "verdict": "supported",
+   "reason": "The Table 2.1 caption describes a land use and land cover classification system used with remote sensing data (การรับรู้ระยะไกล).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000565",
+   "locations": [
+    "TEC-V01 p92"
+   ],
+   "codex_concern": "Orbital period is a valid classification attribute. The textbook's particular two-group scheme requires the page.",
+   "verdict": "supported",
+   "reason": "The page says orbits are classified by the time a satellite takes to move around the Earth, with \"มี 2 ประเภท\" (two types).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000568",
+   "locations": [
+    "HUM-V01 p59"
+   ],
+   "codex_concern": "The international definition is corroborated. Confirming the textbook's Thai rendering requires the page.",
+   "verdict": "supported",
+   "reason": "The page defines immigrant as \"คือ ผู้ย้ายถิ่นเข้า\", matching the statement exactly.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000569",
+   "locations": [
+    "HUM-V01 p59"
+   ],
+   "codex_concern": "The external source supports the migration concept but does not verify what the textbook printed or its Thai wording.",
+   "verdict": "supported",
+   "reason": "The page defines emigrant as \"คือ ผู้ย้ายถิ่นออก\", matching the statement exactly.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000571",
+   "locations": [
+    "HUM-V02 p16"
+   ],
+   "codex_concern": "The place, people and activities shown require the illustration and its source.",
+   "verdict": "supported",
+   "reason": "Caption (a) and (b) show Andean Indigenous people's way of life; the Andes region is named in the caption.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000572",
+   "locations": [
+    "HUM-V02 p16"
+   ],
+   "codex_concern": "The image and local context are needed to establish the communities and garments, and the record alone does not justify a general classification by hat.",
+   "verdict": "supported",
+   "reason": "Caption says the dress of Indigenous people in South America differs by group, \"แตกต่างกันที่หมวก\" (differing at the hat).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000573",
+   "locations": [
+    "HUM-V02 p97"
+   ],
+   "codex_concern": "The $1.90 line is a documented historical threshold in 2011 PPP. Verifying the year, plotted country values and series requires the map.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ร้อยละของประชากรรายประเทศที่มีรายได้น้อยกว่า 1.90 ดอลลาร์สหรัฐต่อวัน ใน ค.ศ.2017\", matching the statement's description of the map.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000574",
+   "locations": [
+    "HUM-V03 p45"
+   ],
+   "codex_concern": "The phenomenon is established. The illustrated profile and its implied measurement type need the diagram.",
+   "verdict": "supported",
+   "reason": "Figure 5.20 is captioned urban heat island and shows a city warmer than surrounding countryside, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000576",
+   "locations": [
+    "HUM-V04 p32"
+   ],
+   "codex_concern": "Some commercial production is highly mechanized, but commercial farms also use labor-intensive methods. The specific example needs the figure.",
+   "verdict": "supported",
+   "reason": "Caption of Figure 7.15 says commercial farming emphasizes machinery use over human labor, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000577",
+   "locations": [
+    "HUM-V04 p33"
+   ],
+   "codex_concern": "Regional milk-production values and period labels require the original figure or linked dataset.",
+   "verdict": "corrected",
+   "reason": "The caption matches the period and regional breakdown, but the section on this page is mixed farming, not commercial dairying.",
+   "corrected_statement": "The textbook states, in its mixed-farming section, that Figure 7.16 shows world milk production by region between 2005 and 2015.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000578",
+   "locations": [
+    "HUM-V04 p35"
+   ],
+   "codex_concern": "Climate and agricultural practices are associated, but verifying the actual distribution shown needs the figure.",
+   "verdict": "supported",
+   "reason": "The caption says Mediterranean climate has a relationship with the distribution of Mediterranean agriculture, matching the claim.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000579",
+   "locations": [
+    "HUM-V04 p36"
+   ],
+   "codex_concern": "The plantation and location need the original photo or an independently identified source image.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ไร่ชาขนาดใหญ่ ในประเทศศรีลังกา\" (large tea plantation in Sri Lanka), Figure 7.19, sourced to Sri Lanka Export Development Board (2015).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000580",
+   "locations": [
+    "HUM-V04 p44"
+   ],
+   "codex_concern": "The WFP assessment corroborates inflation-related loss of food purchasing power in 2019. The specific BBC item and what the textbook reproduces remain unverified.",
+   "verdict": "supported",
+   "reason": "Caption for figure 7.27 cites BBC News (2019) and links Venezuela's food prices to severe inflation causing food security problems. The filing metadata is not visible on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000584",
+   "locations": [
+    "HUM-V04 p48"
+   ],
+   "codex_concern": "The documented drought affected Lesotho crops, but photographer, crop and depicted event require the photo.",
+   "verdict": "supported",
+   "reason": "Caption 7.32 reads Lesotho farmers harvesting corn hit by drought in 2019, sourced to United Nations (2019). The category label is not on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000585",
+   "locations": [
+    "HUM-V04 p48"
+   ],
+   "codex_concern": "Flooding is documented in Jiangxi in 2016. The specific rice harvest, source and circumstances need the photograph.",
+   "verdict": "supported",
+   "reason": "Caption 7.33 reads Chinese farmers in Jiangxi harvesting rice in flooded paddy in 2016, sourced to Xinhua (2016). The category label is not on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000587",
+   "locations": [
+    "HUM-V04 p66"
+   ],
+   "codex_concern": "Food systems relate to multiple SDGs. The actual structure and labels in the textbook figure need inspection.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ภาพที่ 7.55 ระบบการผลิตอาหารภายใต้กรอบเป้าหมายการพัฒนาที่ยั่งยืน\", meaning a food production system under the SDG framework.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000588",
+   "locations": [
+    "PHY-V01 p18"
+   ],
+   "codex_concern": "The layered structure is established, but the exact layers and labels shown require the source cross-section.",
+   "verdict": "supported",
+   "reason": "Caption reads \"cross section\" of the Earth showing internal components in layers, matching Figure 1.2 and the diagram.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000589",
+   "locations": [
+    "PHY-V01 p20"
+   ],
+   "codex_concern": "The ICS chart provides an independent comparison, but the textbook table's hierarchy, events and exact ages require inspection.",
+   "verdict": "supported",
+   "reason": "The page shows a geologic time scale table with columns for Eon, Era, Period, ช่วงเวลา (ล้านปี) and key events, running from Precambrian to Holocene.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000592",
+   "locations": [
+    "PHY-V01 p26"
+   ],
+   "codex_concern": "Rifting and spreading-ridge formation are established, but the sketch and depicted sequence need inspection.",
+   "verdict": "supported",
+   "reason": "Figure 1.10 caption describes plate movement process; panels (b) and (c) show ridge and rift formation at divergence.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000593",
+   "locations": [
+    "PHY-V01 p31"
+   ],
+   "codex_concern": "The rock examples are valid, but verifying which specimens the figure includes requires the image.",
+   "verdict": "supported",
+   "reason": "Figure 1.13 (\"หินตะกอนชนิดต่างๆ\") labels all six: conglomerate, sandstone, shale, limestone, chert and rock salt.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000594",
+   "locations": [
+    "PHY-V01 p35"
+   ],
+   "codex_concern": "Multiple rock-cycle pathways are established and have no mandatory starting point. The illustrated route cannot be determined without the scan.",
+   "verdict": "corrected",
+   "reason": "The caption of Figure 1.15 says the rock cycle shows rock circulating from one rock type to another, but it ends after \"โดยเริ่มต้นจาก\" with no starting rock named, and the diagram shows several pathways.",
+   "corrected_statement": "The textbook's Figure 1.15 caption describes the rock cycle as circulation from one rock type to another, beginning \"from\" an unnamed starting point, and the diagram shows multiple pathways among the rock types.",
+   "checked_by": "sonnet"
+  },
+  {
+   "id": "C000595",
+   "locations": [
+    "PHY-V01 p35"
+   ],
+   "codex_concern": "Davis's structure–process–stage framework can be checked independently, but the number and labels displayed require the figure.",
+   "verdict": "supported",
+   "reason": "Caption calls them \"three principles\" of Davis showing landform evolution over time; panels A Youth, B Maturity, C Old Age.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000599",
+   "locations": [
+    "PHY-V01 p38"
+   ],
+   "codex_concern": "Fault rupture and seismic waves are established. The rendered geometry, scarp and wave paths require the illustration.",
+   "verdict": "supported",
+   "reason": "Caption describes a semi-3D figure showing the fault plane, fault scarp formation, and waves spreading outward around the source.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000600",
+   "locations": [
+    "PHY-V01 p41"
+   ],
+   "codex_concern": "The USGS attribution, year and drawing cannot be verified without the textbook figure or identifying details.",
+   "verdict": "supported",
+   "reason": "Figure 1.20 caption reads \"โครงสร้างภายในของภูเขาไฟ\" (internal structure of a volcano), sourced to \"U.S. Geological Survey (2008)\".",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000601",
+   "locations": [
+    "PHY-V01 p43"
+   ],
+   "codex_concern": "Cycles of denudation are conceptual models. The contents and model attribution of this diagram require the scan.",
+   "verdict": "supported",
+   "reason": "Caption \"วัฏจักรการกร่อน\" (Figure 1.21) and text equate cycle of denudation with cycle of erosion; diagram shows young, mature and old stages.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000603",
+   "locations": [
+    "PHY-V02 p7"
+   ],
+   "codex_concern": "An alongshore current is usually driven by oblique wave breaking; swash and backwash also transport beach sediment. The diagram's treatment requires inspection.",
+   "verdict": "supported",
+   "reason": "Figure 1.37 caption says the longshore current arises from swash and backwash waves, and the diagram labels B=backwash, S=swash.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000604",
+   "locations": [
+    "PHY-V02 p12"
+   ],
+   "codex_concern": "The scientific distinction is established. The specific illustration and date require independent identification or scan inspection.",
+   "verdict": "supported",
+   "reason": "Figure 1.44 shows (ก) emergent and (ข) submergent coasts, sourced to Arizona State University (2004). The record filing is not on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000605",
+   "locations": [
+    "PHY-V02 p16"
+   ],
+   "codex_concern": "Fans can merge into bajadas, while dunes are wind deposits. The figure and antecedent of the formation phrase are needed to tell whether the record combines these mechanisms.",
+   "verdict": "corrected",
+   "reason": "The caption's \"formed from fan-shaped sediment\" clause attaches to the bajada (ข), not the dunes (ก); the record filed under Bajada is not visible on this page.",
+   "corrected_statement": "Figure 1.49 shows a sand dune field (ก) and a bajada in the desert formed from connected fan-shaped sediment deposits in mountain foothills (ข).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000606",
+   "locations": [
+    "PHY-V02 p17"
+   ],
+   "codex_concern": "The claim identifies a specific photograph or observation by location and month. No independent identification of the Wasilla image was established.",
+   "verdict": "supported",
+   "reason": "Caption of Figure 1.51(a) gives snow line around Wasilla, Alaska, September 2008, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000607",
+   "locations": [
+    "PHY-V02 p17"
+   ],
+   "codex_concern": "The mass-balance zones are valid, but whether the diagram depicts them correctly requires the image.",
+   "verdict": "supported",
+   "reason": "Figure 1.52 is labeled \"Zone of accumulation\" at the upper part and \"Zone of ablation\" at the lower part, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000608",
+   "locations": [
+    "PHY-V02 p20"
+   ],
+   "codex_concern": "A lateral moraine can occur along a glacier flank, but the specific line and its location cannot be identified without the figure.",
+   "verdict": "supported",
+   "reason": "Caption of Figure 1.55 gives \"lateral moraine\" with \"(เส้นสีดำ)\" (black line), at Salmon Glacier, British Columbia, Canada. The filing under Glacial drift is not visible on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000609",
+   "locations": [
+    "PHY-V02 p34"
+   ],
+   "codex_concern": "The cycle is independently supported. The statement identifies an unavailable illustration.",
+   "verdict": "supported",
+   "reason": "Figure 2.3, titled วัฏจักรน้ำ (water cycle), shows precipitation, evaporation, runoff and groundwater linking ocean, land and atmosphere.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000610",
+   "locations": [
+    "PHY-V02 p45"
+   ],
+   "codex_concern": "Climate strongly structures vegetation distributions. Verifying the classes and zones drawn requires Figure 2.11.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ภาพที่ 2.11 ชนิดของป่าไม้แบ่งตามเขตสภาพภูมิอากาศ\", matching forest types classified by climate zones. The \"Biogeography\" filing is not on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000611",
+   "locations": [
+    "PHY-V02 p65"
+   ],
+   "codex_concern": "No quantities, dates, location or denominator are stated. The referenced data are needed.",
+   "verdict": "supported",
+   "reason": "Figure 2.24 caption covers quantity of energy from renewable and non-renewable resources; the chart shows renewable energy at 10%.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000612",
+   "locations": [
+    "PHY-V02 p80"
+   ],
+   "codex_concern": "Polar day and seasonal variation in day length are established. The exact tabulated dates, values and interpretation need the scan.",
+   "verdict": "supported",
+   "reason": "Table 3.1 lists 0° to 90° latitudes for March 21, June 21, Sept. 23 and Dec. 21; June 21 shows 2, 4 and 6 months at 70°, 80° and 90°.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000613",
+   "locations": [
+    "PHY-V02 p84"
+   ],
+   "codex_concern": "Adiabatic parcel cooling and warming are documented. Verifying the figure's contents requires the scan.",
+   "verdict": "supported",
+   "reason": "Figure 3.10 caption \"ผลของการเปลี่ยนแปลงอเดียบติก\" (effects of adiabatic change) matches the diagram showing temperature changes on a mountain slope.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000614",
+   "locations": [
+    "PHY-V02 p86"
+   ],
+   "codex_concern": "The isobar and wind relationship is established, but the specific arrows and lines in Figure 3.12 require the scan.",
+   "verdict": "supported",
+   "reason": "Caption \"แนวลาดเทของความกดอากาศ\" and figure show isobars with wind arrows, labeled \"Gradient strong\" and \"Gradient weak\".",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000615",
+   "locations": [
+    "PHY-V02 p86"
+   ],
+   "codex_concern": "Standard circulation directions can be checked against meteorology. The claim gives no directions to test and instead identifies the contents of a particular figure.",
+   "verdict": "supported",
+   "reason": "Figure 3.13 \"ทิศทางการเคลื่อนที่ของลม\" shows cyclones and anticyclones for northern and southern hemispheres with wind-direction arrows.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000616",
+   "locations": [
+    "PHY-V02 p86"
+   ],
+   "codex_concern": "The directional rule is corroborated, but the specific depicted flows and arrows cannot be checked without the figure.",
+   "verdict": "supported",
+   "reason": "Figure 3.14 caption \"ทิศทางการเคลื่อนที่ของอากาศตามกฎเฟอร์เรล\" with deflection-to-right and deflection-to-left arrows matches the claim.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000617",
+   "locations": [
+    "PHY-V02 p87"
+   ],
+   "codex_concern": "Idealized global winds are documented, but the figure itself and its directional arrows require inspection.",
+   "verdict": "supported",
+   "reason": "Section 2.4.2 heading \"earth's surface wind systems\" and Figure 3.15 caption show (a) wind systems and (b) wind movement direction. The \"Wind\" filing cannot be checked from the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000618",
+   "locations": [
+    "PHY-V02 p88"
+   ],
+   "codex_concern": "The process is established, but the illustration itself needs inspection.",
+   "verdict": "supported",
+   "reason": "Figure 3.16 (หมอกพื้นดิน) shows ground radiating heat under cooler air, matching radiation fog over land.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000619",
+   "locations": [
+    "PHY-V02 p88"
+   ],
+   "codex_concern": "The scientific mechanism is documented. The claim describes the contents of an unavailable illustration.",
+   "verdict": "supported",
+   "reason": "Figure 3.17 (หมอกแอดเวกชัน) shows air chilled by cooler water below, forming fog; text says it moves over a cold surface.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000621",
+   "locations": [
+    "PHY-V02 p90"
+   ],
+   "codex_concern": "Los Angeles photochemical smog is documented. The image and Ahrens citation require the corresponding page or original.",
+   "verdict": "supported",
+   "reason": "Caption for ภาพที่ 3.21 places the smoggy haze over Los Angeles, California, citing Ahrens (2007: 508).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000622",
+   "locations": [
+    "PHY-V02 p92"
+   ],
+   "codex_concern": "WMO recognizes three overlapping cloud levels, but confirmation of the table's individual genera and categories requires the source page.",
+   "verdict": "supported",
+   "reason": "Table 3.2 (การแบ่งประเภทของเมฆตามระดับความสูง) lists high, middle and low cloud types with named genera such as cirrus, altostratus and stratus.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000623",
+   "locations": [
+    "PHY-V02 p94"
+   ],
+   "codex_concern": "The classification by source region is sound. The specific diagram requires inspection.",
+   "verdict": "supported",
+   "reason": "Figure 3.23 is a globe diagram labelling air mass source regions with codes such as A, mP and cT.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000624",
+   "locations": [
+    "PHY-V02 p94"
+   ],
+   "codex_concern": "Common source-region codes are documented, but the exact displayed values, local conventions and property mappings require the table.",
+   "verdict": "supported",
+   "reason": "Table 3.3 lists A, cP, mP, cT, mT and E with source regions and properties, matching the claim.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000625",
+   "locations": [
+    "PHY-V02 p96"
+   ],
+   "codex_concern": "Orographic precipitation is physically supported. The claim identifies the contents of a specific figure that could not be examined.",
+   "verdict": "supported",
+   "reason": "Figure 3.29 is captioned \"ฝนปะทะภูเขา\" and shows moist air rising over mountains, with heavy rain on the windward side and dry air on the leeward side.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000628",
+   "locations": [
+    "PHY-V03 p8"
+   ],
+   "codex_concern": "Hurricanes can generate surge, but the event and cited 2008 item are insufficiently identified.",
+   "verdict": "supported",
+   "reason": "Figure 3.36 caption says a US hurricane affects storm surge formation; source listed as National Hurricane Center (2008).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000630",
+   "locations": [
+    "PHY-V03 p9"
+   ],
+   "codex_concern": "These storm names are plausible, but the cited table and its individual dates, wind conventions and casualty counts are unavailable.",
+   "verdict": "supported",
+   "reason": "Table lists six storms (Haiyan, Katrina, Sandy, Gay, Usagi, Nargis) with dates, km/h wind speeds and death counts.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000631",
+   "locations": [
+    "PHY-V03 p9"
+   ],
+   "codex_concern": "Flood events in both cities are independently documented, including Lucerne in August 2005. The identities and claimed activities of the specific figure subjects need scan confirmation.",
+   "verdict": "supported",
+   "reason": "Caption says (a) flooding in Mumbai, India, with thousands wading to work, and (b) Lucerne, Switzerland, August 2005.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000632",
+   "locations": [
+    "PHY-V03 p10"
+   ],
+   "codex_concern": "The figure, measurement period and source are required to verify its mapped thunderstorm-day counts.",
+   "verdict": "supported",
+   "reason": "Figure 3.41 caption reads \"number of thunderstorm days in various regions of the world,\" with the map legend \"Thunderstorm Days\" and source National Lightning Safety Institute (2014).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000633",
+   "locations": [
+    "PHY-V03 p13"
+   ],
+   "codex_concern": "Deserts can be mapped under different criteria. The missing map is needed to verify its locations and classification.",
+   "verdict": "supported",
+   "reason": "Figure 3.48 caption reads \"บริเวณที่ตั้งของทะเลทรายตามภูมิภาคต่างๆ ของโลก\", a world map of desert locations by region.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000636",
+   "locations": [
+    "PHY-V03 p14"
+   ],
+   "codex_concern": "NASA independently documents Southwest Asian dust storms. The statement is about a specific figure, whose identity requires the scan.",
+   "verdict": "supported",
+   "reason": "Figure 3.51 caption describes a dust storm in the southwest Asia region (เอเชียตะวันตกเฉียงใต้); the \"Aeolian erosion\" filing label is not on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000637",
+   "locations": [
+    "PHY-V03 p17"
+   ],
+   "codex_concern": "The series, scale and seasonal snow definition require the particular figure or its original source.",
+   "verdict": "supported",
+   "reason": "Caption lists (a) global average surface temperature, (b) global sea level, and (c) Northern Hemisphere snow cover for March-May, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000638",
+   "locations": [
+    "PHY-V03 p18"
+   ],
+   "codex_concern": "Checking the plotted data and trend windows requires the identified graph.",
+   "verdict": "supported",
+   "reason": "Caption says black dots are annual mean temperatures and the legend lists 25, 50, 100 and 150-year trend lines.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000639",
+   "locations": [
+    "PHY-V03 p18"
+   ],
+   "codex_concern": "The statement gives neither numerical comparison nor direction. The referenced data or figure is needed.",
+   "verdict": "supported",
+   "reason": "Figure 3.57 places \"Surface\" and \"Troposphere\" warming-rate maps side by side on one °C per decade scale.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000640",
+   "locations": [
+    "PHY-V03 p19"
+   ],
+   "codex_concern": "Obliquity is established, but the diagram's reference plane and values require inspection.",
+   "verdict": "supported",
+   "reason": "Figure 3.58, \"Milankovitch Cycles\", marks a tilt arrow (T) on the tilted axis relative to the orbital ellipse.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000641",
+   "locations": [
+    "PHY-V03 p20"
+   ],
+   "codex_concern": "Pinatubo emitted a large stratospheric sulfur dioxide plume in June 1991. Verifying the distribution presented requires its source map.",
+   "verdict": "corrected",
+   "reason": "Figure 3.60 caption says a space survey found sulphur dioxide over the tropics, dated May–June 1991, and does not name Pinatubo.",
+   "corrected_statement": "The textbook shows a space survey finding sulphur dioxide gas over the tropical region, 14 May to June 1991, with Pinatubo's June 1991 eruption shown separately in Figure 3.61.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000642",
+   "locations": [
+    "PHY-V03 p21"
+   ],
+   "codex_concern": "The figure-specific greenhouse-gas source labels were unavailable.",
+   "verdict": "supported",
+   "reason": "Caption reads \"แหล่งที่มาของก๊าซเรือนกระจก\" (sources of greenhouse gases), with source labels and IPCC credit shown.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000643",
+   "locations": [
+    "PHY-V03 p21"
+   ],
+   "codex_concern": "Verification requires knowing the gases shown, the units and whether the figure concerns concentrations or emissions.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ปริมาณก๊าซเรือนกระจก\" (amount of greenhouse gases); the pie chart shows gas shares, and the statement claims no units.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000644",
+   "locations": [
+    "PHY-V03 p21"
+   ],
+   "codex_concern": "The denominator, year and source percentages require the original figure.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ร้อยละของแหล่งที่มาของก๊าซเรือนกระจก\" (percentage of sources of greenhouse gases), matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000645",
+   "locations": [
+    "PHY-V03 p24"
+   ],
+   "codex_concern": "Sea-level trends vary regionally. The indicated bins, measurement period and rate definition need the map.",
+   "verdict": "supported",
+   "reason": "Map legend shows sea level fall and rise bins; caption gives \"2 มม.ต่อปี\" to \"มากกว่า 6 มม.ต่อปี\", matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000647",
+   "locations": [
+    "PHY-V03 p28"
+   ],
+   "codex_concern": "CIRES documents a Greenland network of 21 stations, but the quoted period, decline in white area and 4 °F rise are not established by that source.",
+   "verdict": "supported",
+   "reason": "Caption says CIRES stations, more than 20, found 1990 to 2005 temperature rose 4°F and the white area shrank.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000648",
+   "locations": [
+    "PHY-V03 p29"
+   ],
+   "codex_concern": "The neutral tropical Pacific circulation is established. The unusual regional wording and the displayed currents require the original diagram.",
+   "verdict": "supported",
+   "reason": "Figure 3.83 caption: \"สภาวะปกติของการเคลื่อนที่ของกระแสลมและกระแสน้ำในมหาสมุทรแปซิฟิกใต้เขตร้อน\", a normal wind and current diagram for the tropical South Pacific.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000649",
+   "locations": [
+    "PHY-V03 p29"
+   ],
+   "codex_concern": "El Niño is an established ENSO phase, but the figure's region and exact depiction require inspection.",
+   "verdict": "supported",
+   "reason": "Figure 3.84 caption: \"ช่วงของการเกิดปรากฏการณ์เอลนีโญ\" in the tropical South Pacific, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000651",
+   "locations": [
+    "PHY-V03 p43"
+   ],
+   "codex_concern": "Biome distributions can be checked scientifically, but the claim supplies no particular boundaries or named classes to verify independently.",
+   "verdict": "supported",
+   "reason": "The caption reads \"Figure 4.2\" on biome classification and geographical distribution of biomes, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000652",
+   "locations": [
+    "PHY-V03 p44"
+   ],
+   "codex_concern": "The plants and their attribution to the 2002 source cannot be checked without the illustration or a uniquely identified original.",
+   "verdict": "supported",
+   "reason": "Figure 4.4 caption reads \"examples of plant species found in tropical rainforest\" with source \"Blue Planet Biomes (2002)\".",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000653",
+   "locations": [
+    "PHY-V03 p45"
+   ],
+   "codex_concern": "Grassland species vary by region. The actual illustration and labels are needed to verify its examples.",
+   "verdict": "supported",
+   "reason": "Figure 4.5 caption reads \"ตัวอย่างพันธุ์พืชที่พบในทุ่งหญ้าเขตอบอุ่น\" (plant examples in temperate grassland), showing corn and wheat.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000654",
+   "locations": [
+    "PHY-V03 p45"
+   ],
+   "codex_concern": "The suitability of the named plant examples requires the illustration and its annotations.",
+   "verdict": "supported",
+   "reason": "Figure 4.6 caption reads \"ตัวอย่างพันธุ์พืชที่พบในป่าผลัดใบเขตอบอุ่น\" (plant examples in temperate deciduous forest), showing white birch, lady fern and Guelder rose.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000655",
+   "locations": [
+    "PHY-V03 p46"
+   ],
+   "codex_concern": "The claim is about plant identifications in a specific unavailable figure.",
+   "verdict": "supported",
+   "reason": "Figure 4.8 caption reads \"examples of plant species\" found in tropical grasslands (ทุ่งหญ้าเขตร้อน). The \"Tropical savanna climate\" filing is not visible on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000656",
+   "locations": [
+    "PHY-V03 p48"
+   ],
+   "codex_concern": "Tundra vegetation is independently documented. The depicted species cannot be checked without the image.",
+   "verdict": "supported",
+   "reason": "Figure 4.12 is captioned as examples of plant species found in the tundra region, under section 2.1.9 ทุนดรา.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000657",
+   "locations": [
+    "PHY-V03 p54"
+   ],
+   "codex_concern": "Sequential feeding is what a food chain represents. The particular illustration and attribution are unverified.",
+   "verdict": "supported",
+   "reason": "Caption reads \"การกินต่อกันเป็นทอดๆ ในโซ่อาหาร\" (sequential feeding in a food chain); source line reads National Biodiversity Teach-in (2014).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000658",
+   "locations": [
+    "PHY-V03 p54"
+   ],
+   "codex_concern": "Interconnection defines a food web. The diagram, specific pathways and source cannot be verified without the figure.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ความสัมพันธ์ภายในสายใยอาหาร\" (relationships within a food web); source line reads Bigelow laboratory for ocean sciences (2014).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000659",
+   "locations": [
+    "PHY-V03 p55"
+   ],
+   "codex_concern": "The concept is well established. The year and Hofstra attribution describe the particular diagram, which could not be identified independently.",
+   "verdict": "supported",
+   "reason": "The caption for the carbon cycle diagram (ภาพที่ 4.18) gives its source as Hofstra University (2014), matching the claim.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000660",
+   "locations": [
+    "PHY-V03 p56"
+   ],
+   "codex_concern": "The nitrogen cycle is independently established, but the specific diagram and the source name require the page image.",
+   "verdict": "supported",
+   "reason": "The caption under figure 4.20 (nitrogen cycle) reads \"ที่มา: TYGAE Aex (n.d.)\", matching the stated source.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000661",
+   "locations": [
+    "PHY-V03 p61"
+   ],
+   "codex_concern": "Both natural and anthropogenic sources exist. Identifying the diagram's examples and labels requires the page.",
+   "verdict": "supported",
+   "reason": "Figure 4.23 shows air pollution sources, including natural ones like Lightning and Fire and human ones like Industry and Transportation.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000666",
+   "locations": [
+    "PHY-V03 p64"
+   ],
+   "codex_concern": "EPA has published this kind of comparison, but the textbook's exact figure and labels were not available.",
+   "verdict": "supported",
+   "reason": "Figure 4.26 compares human hair, fine beach sand, and PM2.5/PM10 dust particle sizes, matching the claim's content. The \"filed under\" metadata is not visible on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000667",
+   "locations": [
+    "PHY-V03 p65"
+   ],
+   "codex_concern": "Acid deposition can damage stone, but identifying the photographs and attributing their damage needs the original figure.",
+   "verdict": "supported",
+   "reason": "Caption reads \"effects of acid rain on structures\" (ผลกระทบของฝนกรดต่อสิ่งก่อสร้าง); two carved-figure photographs appear, and the text links NOx to acid rain.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000668",
+   "locations": [
+    "PHY-V03 p68"
+   ],
+   "codex_concern": "The attributed source and regional classes need the map or an identifiable original.",
+   "verdict": "supported",
+   "reason": "Caption credits \"UNEP/GRID-Arendal (2010)\" and the map title reads \"Wastewater, a global problem with differing regional issues,\" matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000669",
+   "locations": [
+    "PHY-V03 p75"
+   ],
+   "codex_concern": "Convergence can concentrate debris in the North Pacific, but the exact position and feature drawn need the figure.",
+   "verdict": "supported",
+   "reason": "Figure 4.32 caption reads \"convergence zone กลางมหาสมุทรแปซิฟิก\", and the red band lies across the central Pacific.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000670",
+   "locations": [
+    "PHY-V03 p75"
+   ],
+   "codex_concern": "Debris accumulation occurs in multiple gyres. Exact map locations and boundaries remain unverified.",
+   "verdict": "supported",
+   "reason": "Figure 4.33 caption reads \"การกระจายของแพขยะขนาดใหญ่ทั่วโลกในมหาสมุทร\", a global map of large debris patches in the oceans.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000671",
+   "locations": [
+    "PHY-V03 p79"
+   ],
+   "codex_concern": "The official 17 goals are available. Which goals and labels Figure 4.35 depicts requires the source page.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ภาพที่ 4.35 เป้าหมายแห่งการพัฒนาที่ยั่งยืน (SDGs)\", so the figure is the Sustainable Development Goals.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000675",
+   "locations": [
+    "PHY-V03 p95"
+   ],
+   "codex_concern": "Surge, wind and rainfall are major hazards. Determining whether the diagram uses these exact three groups requires inspection.",
+   "verdict": "supported",
+   "reason": "The diagram and text group cyclone hazards into three groups: storm surge (คลื่นพายุซัดฝั่ง), wind (ลม), and rain effects (ผลจากฝน).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000676",
+   "locations": [
+    "PHY-V03 p98"
+   ],
+   "codex_concern": "The identity of the object in the figure is a scan-dependent claim.",
+   "verdict": "supported",
+   "reason": "Caption labels Figure 5.5 as a tornado (พายุทอร์นาโด), and the photo shows a funnel cloud touching down.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000678",
+   "locations": [
+    "PHY-V03 p106"
+   ],
+   "codex_concern": "The values have no stated time period, catalog or categories' definitions, and several regional labels may overlap. The original table and denominator are required.",
+   "verdict": "supported",
+   "reason": "Table 5.2 under the tsunami section lists all nine regions with the same percentage values, under the header \"ร้อยละ\".",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000683",
+   "locations": [
+    "TEC-V01 p20"
+   ],
+   "codex_concern": "The Thai scale and series are documented. The components displayed in Figure 1.9 need the original page.",
+   "verdict": "supported",
+   "reason": "Caption reads \"องค์ประกอบในขอบวางแผนที่ประเทศไทย 1:50,000\", matching components in the margin of the Thailand 1:50,000 map.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000685",
+   "locations": [
+    "TEC-V01 p24"
+   ],
+   "codex_concern": "Maps commonly show the three north arrows, but their particular symbols and arrangement need the figure.",
+   "verdict": "supported",
+   "reason": "Figure 1.13 shows a star for true north, an arrow for magnetic north and a line labelled \"GN\" for grid north, as the text describes.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000686",
+   "locations": [
+    "TEC-V01 p28"
+   ],
+   "codex_concern": "The coordinate system is documented. Identifying the table and confirming its coordinates needs the source page.",
+   "verdict": "supported",
+   "reason": "The caption reads \"ตารางกริดระบุตำแหน่งระบบพิกัดกริด UTM\" (UTM grid position table), matching the claim.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000688",
+   "locations": [
+    "TEC-V01 p30"
+   ],
+   "codex_concern": "A contour map supports elevation profile construction. The exact procedure shown requires the figure.",
+   "verdict": "supported",
+   "reason": "Figure 1.22 is titled \"การสร้างภาพตัดขวางจากเส้นชั้นความสูง\", showing a cross-section built from contour lines.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000689",
+   "locations": [
+    "TEC-V01 p32"
+   ],
+   "codex_concern": "The depicted relief features require the contour pattern and corresponding image or map.",
+   "verdict": "corrected",
+   "reason": "Figure 1.26 caption says ridge and knoll (สันเขาและโกกหิน), not \"rock hill\"; labels show \"Ridge\" and \"Knoll\".",
+   "corrected_statement": "Figure shows contour lines and actual terrain map of a ridge and knoll landscape",
+   "checked_by": "sonnet"
+  },
+  {
+   "id": "C000690",
+   "locations": [
+    "TEC-V01 p32"
+   ],
+   "codex_concern": "The alleged saddle, ridge and peak cannot be identified without the figure.",
+   "verdict": "supported",
+   "reason": "Figure 1.27 caption covers saddle (สันเขาอานม้า) and peak (ยอดเขา); panels labeled \"Saddle\" and \"Peak\" with contour maps and photos.",
+   "checked_by": "sonnet"
+  },
+  {
+   "id": "C000691",
+   "locations": [
+    "TEC-V01 p40"
+   ],
+   "codex_concern": "Width can encode traffic volumes in a flow map. The exact directions and line-width mapping require the figure.",
+   "verdict": "supported",
+   "reason": "Figure 1.41 caption describes two-way traffic movement with line size showing volume going and returning; the width scale runs 0 to 160 pedestrians.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000692",
+   "locations": [
+    "TEC-V01 p62"
+   ],
+   "codex_concern": "Verification requires identifying the photograph, the pagoda and the airborne platform.",
+   "verdict": "supported",
+   "reason": "Caption 2.25 reads \"เงาที่ทอดยาว\" (long shadow) of Shwesandaw and neighbouring pagodas at Pagan, \"ถ่ายจากบัลลูน\" (taken from a balloon), under section 6.4 Shadow.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000693",
+   "locations": [
+    "TEC-V01 p64"
+   ],
+   "codex_concern": "Smooth and coarse textures can aid interpretation. Verifying the depicted road and bush pattern requires the image.",
+   "verdict": "supported",
+   "reason": "Figure 2.29 caption contrasts an asphalt road with bushes that have coarser texture (\"ลายเนื้อหยาบกว่า\"), matching the statement's texture difference.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000694",
+   "locations": [
+    "TEC-V01 p68"
+   ],
+   "codex_concern": "The reproduced USGS scheme lists these categories; verifying the particular table requires the scan.",
+   "verdict": "supported",
+   "reason": "Table shows Level I and II columns with categories 5 water, 6 wetland, and 7 barren land, each with examples.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000699",
+   "locations": [
+    "TEC-V01 p68"
+   ],
+   "codex_concern": "Anderson classifies dry salt flats as barren, but nearby engineered evaporating salt ponds may contain water. The actual image is needed to distinguish them.",
+   "verdict": "supported",
+   "reason": "Category 7.1 lists \"dry salt flats\", and the photo caption reads \"Aerial photo of salt flats- approaching San Francisco International Airport\".",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000700",
+   "locations": [
+    "TEC-V01 p68"
+   ],
+   "codex_concern": "Salt-production features are present around South San Francisco Bay. The absent aerial image is needed to identify the specific features.",
+   "verdict": "corrected",
+   "reason": "The caption says \"salt flats\", not \"dry salt flats\", and the photo shows water-filled ponds, so \"dry\" is not on the page.",
+   "corrected_statement": "Aerial photo shows salt flats approaching San Francisco International Airport.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000702",
+   "locations": [
+    "TEC-V01 p72"
+   ],
+   "codex_concern": "The location and annotations are properties of the missing aerial image.",
+   "verdict": "supported",
+   "reason": "Caption reads land use in Devon, UK, with annotated labels on the aerial image. The \"record filed under\" classification is not visible on this page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000703",
+   "locations": [
+    "TEC-V01 p72"
+   ],
+   "codex_concern": "The place and depicted land uses require the identified original photograph.",
+   "verdict": "supported",
+   "reason": "Caption lists agricultural areas, forest, river, golf course and other areas of Duncan, British Columbia, Canada, shown in an aerial photo.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000707",
+   "locations": [
+    "TEC-V01 p83"
+   ],
+   "codex_concern": "Active and passive sensing are standard categories. Whether that is the figure's classification requires inspection.",
+   "verdict": "supported",
+   "reason": "Caption reads \"ภาพที่ 3.2 ประเภทของการรับรู้จากระยะไกล\" (types of remote sensing), with panels (a) passive and (b) active.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000708",
+   "locations": [
+    "TEC-V01 p86"
+   ],
+   "codex_concern": "The physical wave properties are standard, but the contents of the figure were unavailable.",
+   "verdict": "supported",
+   "reason": "Figure 3.4 is titled characteristics of electromagnetic waves (ลักษณะของคลื่นแม่เหล็กไฟฟ้า), matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000709",
+   "locations": [
+    "TEC-V01 p86"
+   ],
+   "codex_concern": "The electromagnetic spectrum is well established, but the figure's wavelength cutoffs and labeling require inspection.",
+   "verdict": "supported",
+   "reason": "Figure 3.5 is titled wavelength of electromagnetic waves and shows a labeled wavelength scale from radio to gamma ray.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000710",
+   "locations": [
+    "TEC-V01 p90"
+   ],
+   "codex_concern": "Common spectral differences are established. The curves, axes and class descriptions in the specific diagram need inspection.",
+   "verdict": "supported",
+   "reason": "Figure 3.7 plots reflectance curves for Soil, Vegetation and Water, and the text says objects can be told apart into three types on this basis.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000712",
+   "locations": [
+    "TEC-V01 p102"
+   ],
+   "codex_concern": "Landsat imagery can make a true-color image, but the sensor and band assignment cannot be certified for the specific figure.",
+   "verdict": "supported",
+   "reason": "Caption of ภาพที่ 3.14 reads \"การทำข้อมูลภาพสีผสมจริง (RGB 321) จากดาวเทียม Landsat 5 TM\", matching the claim's true color composite and Landsat 5 TM.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000713",
+   "locations": [
+    "TEC-V02 p1"
+   ],
+   "codex_concern": "The validity of the table's assignments depends on the displayed Landsat band order, scene and stretch. Its contents require the scan.",
+   "verdict": "supported",
+   "reason": "Table 3.6 lists land use with sample image, color, texture (เนื้อภาพ), shape (รูปร่าง) and pattern (รูปแบบ) for Landsat 5 TM (RGB 453).",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000714",
+   "locations": [
+    "TEC-V02 p3"
+   ],
+   "codex_concern": "The processing stages are plausible. The sequence in the particular diagram requires the figure.",
+   "verdict": "supported",
+   "reason": "Figure 3.21 shows five numbered steps from selecting satellite data to accuracy assessment (\"การประเมินความถูกต้อง\"). The \"filed under\" label is not visible on the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000715",
+   "locations": [
+    "TEC-V02 p8"
+   ],
+   "codex_concern": "The pictured location and inundation require the specific map or photograph.",
+   "verdict": "supported",
+   "reason": "The caption reads \"พื้นที่น้ำท่วมในประเทศกัมพูชา\", meaning flooded areas in Cambodia, matching Figure 3.29.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000717",
+   "locations": [
+    "TEC-V02 p9"
+   ],
+   "codex_concern": "The depicted footprint, date and USGS attribution require the figure or a matching map source.",
+   "verdict": "supported",
+   "reason": "Caption of ภาพที่ 3.31 names Minneapolis and St. Paul, Minnesota (รัฐมินนิโซตา), shows urban expansion, and cites U.S. Geological Survey (2014). The \"Urban sprawl\" filing cannot be checked from the page.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000718",
+   "locations": [
+    "TEC-V02 p17"
+   ],
+   "codex_concern": "Raster and vector are standard spatial data models. Confirming what the particular figure illustrates requires the source page.",
+   "verdict": "supported",
+   "reason": "Figure 4.2 is captioned \"ข้อมูลเวกเตอร์ และข้อมูลแรสเตอร์\" (vector and raster data) under the spatial data section 3.1.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000719",
+   "locations": [
+    "TEC-V02 p20"
+   ],
+   "codex_concern": "The four-scale taxonomy is standard. Evaluating the precise comparisons in the table requires the original page.",
+   "verdict": "supported",
+   "reason": "Table 4.2 compares the four scales across classifying, ranking, calculating and true zero (ศูนย์ที่แท้จริง), matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000720",
+   "locations": [
+    "TEC-V02 p21"
+   ],
+   "codex_concern": "Selecting above a threshold is valid. Figure labels A and B and their areas require the illustration.",
+   "verdict": "supported",
+   "reason": "Caption says query selects areas over 500 ตารางเมตร (square meters), with A and B grey. Figure shows A(750), B(800) grey; C(750) is not grey.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000721",
+   "locations": [
+    "TEC-V02 p22"
+   ],
+   "codex_concern": "The regrouping approach is valid. The specific class assignments need the figure.",
+   "verdict": "supported",
+   "reason": "Figure 4.5 shows areas A, B, C and D reclassified into high, medium and low groups, as the statement describes.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000722",
+   "locations": [
+    "TEC-V02 p22"
+   ],
+   "codex_concern": "Clipping has the stated general logic, but checking the rectangle and circular clip mask requires the figure.",
+   "verdict": "supported",
+   "reason": "Figure 4.7 caption reads clipping a rectangular area by a circular area's boundary, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000723",
+   "locations": [
+    "TEC-V02 p22"
+   ],
+   "codex_concern": "The erase operation is documented. The exact result shown depends on the depicted input and mask.",
+   "verdict": "supported",
+   "reason": "Figure 4.8 caption describes erasing a rectangular area by a circular area's boundary, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000724",
+   "locations": [
+    "TEC-V02 p23"
+   ],
+   "codex_concern": "Merge can combine input features. The figure-specific labels and output require the original illustration.",
+   "verdict": "supported",
+   "reason": "Caption of ภาพที่ 4.9 says areas A and B are merged into a new merged data layer, matching the statement.",
+   "checked_by": "haiku"
+  },
+  {
+   "id": "C000725",
+   "locations": [
+    "TEC-V02 p27"
+   ],
+   "codex_concern": "Size and color can encode two attributes. The particular student and teacher symbology requires the figure.",
+   "verdict": "supported",
+   "reason": "Caption of Figure 4.16 says size indicates students (ขนาด) and color indicates teachers (สี), as the statement says.",
+   "checked_by": "haiku"
+  }
+ ]
+}

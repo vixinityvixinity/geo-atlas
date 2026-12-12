@@ -29,7 +29,9 @@ jobs:
       - name: Knowledge extraction tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools/extraction -p "test_*.py" -v
       - name: Independent review application tests
-        run: python -B -X utf8 08_Tools/review/test_apply_independent_review.py
+        run: |
+          python -B -X utf8 08_Tools/review/test_apply_independent_review.py
+          python -B -X utf8 08_Tools/review/test_apply_scan_check.py
       - name: Taxonomy audit tests
         run: python -B -X utf8 -m unittest discover -s 08_Tools/taxonomy -p "test_*.py" -v
       - name: Atlas world staging tests and layout gates
