@@ -48,6 +48,21 @@ async function sample(browser, phone, size, sweep) {
       return { ready: Math.round(window.firstMap), layout: Math.round(__atlas.built.get('core').layoutMs),
         draw95: b.drawMsP95, frame95: b.frameMsP95, avg: b.frameMsAvg, dots: m.overlappingDots };
     }, size);
+    // Exercise the handoff back to live vectors. Interrupt the spring mid-flight,
+    // then verify that detail labels, visible nodes and the search index still work.
+    await page.evaluate(async () => {
+      const w = __atlas.world, next = () => new Promise(resolve => requestAnimationFrame(resolve));
+      const i = __atlas.model.nodes.length - 1, target = w.worldPosition(i);
+      w.flyTo({ ...target, z: 1.5 });
+      await next();
+      w.flyTo({ ...target, z: 2 }, { instant: true });
+      await next();
+      const s = w.state;
+      if (s.anim || !s.overview?.layer.hidden || w.camera.z !== 2 || !s.visible.includes(i) ||
+          !s.labelRects.some(l => l.kind === 2)) throw Error('Detail did not return after motion');
+      __atlas.openSearch();
+      if (!document.getElementById('search')) throw Error('Search failed to open');
+    });
     if (errors.length) throw errors[0];
     return result;
   } finally { await page.close(); }

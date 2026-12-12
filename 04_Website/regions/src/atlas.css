@@ -55,6 +55,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .workspace { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); gap: 0; }
 .stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
 #map { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.map-overview { position: absolute; top: 0; left: 0; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+.map-overview:not([hidden]) ~ .glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 #map:active { cursor: grabbing; }
 .stage::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto 0; height: 4.4rem; pointer-events: none; background: linear-gradient(var(--paper) 30%, transparent); }
 .brand { position: absolute; z-index: 2; left: 1.1rem; top: .75rem; display: flex; flex-direction: column; max-width: min(64vw, 30rem); pointer-events: none; text-shadow: 0 0 8px var(--paper), 0 0 3px var(--paper); }

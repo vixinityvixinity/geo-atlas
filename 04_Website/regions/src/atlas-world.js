@@ -65,6 +65,7 @@
     // Static paint: interdisciplinary concepts lean toward the branches they have assessed links with.
     function paint() {
       if (!S.model) return;
+      S.overview?.layer.remove();
       S.overview = null;
       const map = new Map(); S.tint = [];
       for (let i = 0; i < S.N; i++) {
@@ -364,6 +365,10 @@
       layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
       baseLayer(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
         b.minY + layer.height / (2*z), z, layer.height / 2, true);
+      layer.className = 'map-overview';
+      layer.hidden = true;
+      layer.setAttribute('aria-hidden', 'true');
+      canvas.before(layer);
       return S.overview = { layer, z };
     }
 
@@ -378,10 +383,13 @@
       let tp1;
       if (busy && dt < 1000 && z < 0.65 && N >= 1000 && !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0)) {
         const { layer, z: scale } = overview();
-        ctx.drawImage(layer, hw + (S.bounds.minX - cx) * z, hh + (S.bounds.minY - cy) * z,
-          layer.width * z / scale, layer.height * z / scale);
+        // Let the compositor pan the cached bitmap. Keep names at screen resolution.
+        if (layer.hidden) layer.hidden = false;
+        const left = hw + (S.bounds.minX - cx) * z, top = hh + (S.bounds.minY - cy) * z;
+        layer.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0) scale(' + z / scale + ')';
         tp1 = performance.now();
       } else {
+        if (S.overview && !S.overview.layer.hidden) S.overview.layer.hidden = true;
         tp1 = baseLayer(ctx, W, H, DPR, cx, cy, z, hh, busy);
       }
       const tp2 = performance.now();
@@ -410,9 +418,12 @@
       return fading;
     }
     function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, busy) {
-      const { N, model, dark, sx, sy, rad } = S, hw = W / 2, m = 24;
+      const { N, model, dark } = S, hw = W / 2, m = 24;
+      const { sx, sy, rad, visible } = ctx.canvas === canvas ? S : {
+        sx: new Float32Array(N), sy: new Float32Array(N), rad: new Float32Array(N), visible: []
+      };
       const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
-      const visible = S.visible; visible.length = 0;
+      visible.length = 0;
       for (let i = 0; i < N; i++) {
         const x = (S.hx[i] + S.ox[i] - cx) * z + hw, y = (S.hy[i] + S.oy[i] - cy) * z + hh; sx[i] = x; sy[i] = y;
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
@@ -614,6 +625,10 @@
           view.outer = r.outer; view.inner = r.inner;
         }
         invalidate();
+        // Avoid constructing a large offscreen canvas on the first pointer move.
+        if (S.N >= 1000) window.requestIdleCallback?.(() => {
+          if (!S.moving.size && !S.pointers.size && !S.showLinks && S.sel < 0) overview();
+        });
       },
       on, setModel, resize, fit, fitNodes, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, metrics, benchmark, invalidate,
       setTheme: d => { S.dark = d; paint(); invalidate(); }, setColors: c => { S.colors = c; paint(); invalidate(); }, setLang: l => { S.lang = l; S.labels.clear(); S.labelKey = ''; invalidate(); }, setShowLinks: v => { S.showLinks = v; invalidate(); }, setTop: v => { S.top = v; },
