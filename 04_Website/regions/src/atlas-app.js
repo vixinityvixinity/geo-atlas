@@ -3,6 +3,8 @@ function visual(id){if(id==='delta')return `<div class="visual"><svg viewBox="0 
 /* Atlas app shell: datasets, browse, search, inspector, sheet, theme. */
 const $ = id => document.getElementById(id);
 const original = JSON.parse($('atlas-data').textContent);
+const preview = Boolean(original.staged);
+const knowledge = original.staged?.knowledge || [];
 const mobile = matchMedia('(max-width: 779px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const workspace = $('workspace'), inspector = $('inspector'), sheetToggle = $('sheetToggle'), panel = $('panel'), panelContent = $('panelContent');
@@ -42,7 +44,7 @@ const G = AtlasGraph;
 const BRANCH_LIGHT = G.BRANCH_COLORS, BRANCH_DARK = ['#8bc0a9', '#d3aa74', '#cc8e91', '#8db8da', '#b3a0dc', '#a9bd84'];
 const coreConcepts = new Map(original.concepts.map(c => [c.id, c]));
 const knowledgeBy = new Map();
-for (const k of original.staged.knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.concept, []); knowledgeBy.get(k.concept).push(k); }
+for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.concept, []); knowledgeBy.get(k.concept).push(k); }
 const assetsBy = new Map();
 for (const a of original.assets || []) for (const id of a.nodes) { if (!assetsBy.has(id)) assetsBy.set(id, []); assetsBy.get(id).push(a); }
 const aliases = new Map(), legacyIds = new Map();
@@ -52,11 +54,13 @@ const PREVIEW_NOTE = (original.preview && original.preview.note) || '';
 
 const DATASETS = [
   { key: 'core', title: 'Core concepts', note: original.concepts.length + ' concepts · production', real: true },
+  ...(preview ? [
   { key: 'staged', title: 'Core + staged proposals', note: (original.concepts.length + original.staged.concepts.length) + ' concepts · real, ' + original.staged.concepts.length + ' pending editorial approval', real: true },
   { key: 'records-664', title: 'Extracted records', note: 'every approved extracted record as a node · reference, not production', real: true, fixture: true },
   { key: 'syn-1900', title: 'Synthetic 1,900', note: 'performance fixture, not Atlas data', synthetic: true, size: 1900 },
   { key: 'syn-5000', title: 'Synthetic 5,000', note: 'performance fixture, not Atlas data', synthetic: true, size: 5000 },
   { key: 'syn-skew', title: 'Synthetic, one branch overgrown', note: 'all growth in Core concepts, to test boundaries', synthetic: true, size: 1900, only: 5 },
+  ] : []),
 ];
 const built = new Map();
 let current = null, model = null, dark = document.documentElement.dataset.theme === 'dark', lang = 'en', showLinks = false, focus = -1, kids = [], searchRows = [];
@@ -185,11 +189,13 @@ function focusOn(i) {
   if (focus < 0) world.fit(); else world.fitNodes(subtreeOf(focus));
 }
 function renderSettings() {
-  const sec = inspectorSection('Preview data');
-  const seg = element('div', '', sec, 'segmented');
-  for (const d of DATASETS) {
-    const b = button('', () => load(d.key), seg); b.setAttribute('aria-pressed', current && current.key === d.key);
-    const t = element('span', '', b); t.append(d.title); element('small', d.note, t);
+  if (preview) {
+    const sec = inspectorSection('Preview data');
+    const seg = element('div', '', sec, 'segmented');
+    for (const d of DATASETS) {
+      const b = button('', () => load(d.key), seg); b.setAttribute('aria-pressed', current && current.key === d.key);
+      const t = element('span', '', b); t.append(d.title); element('small', d.note, t);
+    }
   }
   const view = inspectorSection('View');
   const wrap = element('div', '', view);
@@ -199,10 +205,11 @@ function renderSettings() {
   const lg = element('div', '', view, 'legend');
   const row = (cls, text, color) => { const s = element('span', '', lg); const i = element('i', '', s, cls); if (color) i.style.cssText = 'width:.62rem;height:.62rem;border-radius:50%;' + color; s.append(text); };
   row('dot', 'Core concept (in the atlas)', 'background:var(--accent)');
-  row('', 'Proposed concept (pending editorial approval)', 'border:1.6px solid var(--accent)');
+  if (preview) row('', 'Proposed concept (pending editorial approval)', 'border:1.6px solid var(--accent)');
   row('l-tree', 'Parent and subtopic');
   row('l-rel', 'Relationship (provisional, not yet reviewed)');
   row('l-area', 'Shaded area: a branch or subject and its concepts');
+  if (!preview) return;
   const q = original.queue, report = original.report.counts;
   const qs = inspectorSection('Editorial queue · not on the map');
   const box = element('div', '', qs, 'queue');
@@ -332,7 +339,7 @@ function buildSearch() {
   searchRows = model.nodes.map(n => ({ i: n.i, text: [n.label.en, n.label.th, n.id, ...((n.concept && n.concept.aliases) || []), legacyIds.get(n.id)].filter(Boolean).join(' ') }));
   for (const r of searchRows) r.text = fold(r.text);
   const via = [];
-  if (current.key === 'staged' || current.key === 'core') for (const k of original.staged.knowledge) if (idx.has(k.concept)) via.push({ i: idx.get(k.concept), text: fold([k.label, k.gloss].filter(Boolean).join(' ')), via: k.label });
+  if (current.key === 'staged' || current.key === 'core') for (const k of knowledge) if (idx.has(k.concept)) via.push({ i: idx.get(k.concept), text: fold([k.label, k.gloss].filter(Boolean).join(' ')), via: k.label });
   searchRows.via = via;
 }
 function openSearch() {
@@ -385,7 +392,7 @@ window.__atlas = { world, load, get model() { return model; }, get dataset() { r
 (async () => {
   let q = null; try { q = new URLSearchParams(location.search).get('data'); } catch {}
   world.setTop(mobile.matches ? 64 : 20); world.resize(); setSheet(false, true); syncInset();
-  await load(DATASETS.some(d => d.key === q) ? q : 'staged');
+  await load(DATASETS.some(d => d.key === q) ? q : (preview ? 'staged' : 'core'));
   followAtlasLink();
 })();
 
