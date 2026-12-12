@@ -1,0 +1,252 @@
+{
+ "schema": 1,
+ "run": "night-01-tables",
+ "date": "2026-12-12",
+ "authorization": "owner, project thread, 2026-12-12: Claude review is enough to ingest, as for PR 45/49",
+ "summary": {
+  "reviewed": 14,
+  "results": {
+   "ok": 4,
+   "hold": 10
+  },
+  "held_by_check": {
+   "place": 2,
+   "scope": 8
+  },
+  "ingested": 4,
+  "first": "G000786",
+  "last": "G000789",
+  "thai_names_proposed_by_review": 53,
+  "core_after": {
+   "concepts": 555,
+   "aliases": 47,
+   "categories": 29,
+   "relationships": 37,
+   "navigation_edges": 540,
+   "claims": 509,
+   "assets": 6
+  },
+  "parents_over_10": {
+   "Geology": 33,
+   "Integrated geography": 30,
+   "Meteorology": 19,
+   "Remote sensing": 18,
+   "Geomorphology": 16,
+   "Physical geography": 15,
+   "Climatology": 11,
+   "GIS preliminary analysis tool": 11,
+   "Urban geography": 11
+  }
+ },
+ "ids": [
+  {
+   "provisional": "TGP-91efdf6acb",
+   "permanent": "G000786",
+   "claim": "C000552",
+   "source_claim": "ENRT-PHYS-02-p0091-x005"
+  },
+  {
+   "provisional": "TGN-2f4776837a",
+   "permanent": "G000787",
+   "claim": "C000553",
+   "source_claim": "ENRT-HUM-01-p0059-x008"
+  },
+  {
+   "provisional": "TGN-55015ae89a",
+   "permanent": "G000788",
+   "claim": "C000554",
+   "source_claim": "ENRT-PHYS-03-p0102-x006"
+  },
+  {
+   "provisional": "TGN-e7819f4c13",
+   "permanent": "G000789",
+   "claim": "C000555",
+   "source_claim": "ENRT-HUM-01-p0059-x007"
+  }
+ ],
+ "held": {
+  "TGN-425cd15313": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-PHYS-02-p0090-x003"
+  },
+  "TGN-54486e7120": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-HUM-01-p0059-x005"
+  },
+  "TGN-589c910b7f": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-HUM-01-p0059-x003"
+  },
+  "TGN-67ea58c106": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote minor, support no",
+   "claim": "ENRT-HUM-01-p0061-x004"
+  },
+  "TGN-c393e04de4": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-HUM-01-p0059-x004"
+  },
+  "TGN-d7bb13fedd": {
+   "result": "hold",
+   "check": "place",
+   "reason": "Andisols are filed under Alfisols but are a separate soil order, not a kind of Alfisol."
+  },
+  "TGN-e8deacc688": {
+   "result": "hold",
+   "check": "place",
+   "reason": "Troposphere is not a sublayer of the homosphere; the homosphere is a different, broader division, and the troposphere is a layer of the atmosphere in its own right."
+  },
+  "TGP-05ebf7dca1": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A specific energy-saving label figure caption, not a geography concept; the type \"index\" is also wrong."
+  },
+  "TGP-0d86c93231": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A figure caption for a map of water pollution; it does not describe water pollutants."
+  },
+  "TGP-182e724063": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support no",
+   "claim": "ENRT-HUM-04-p0008-x002"
+  },
+  "TGP-1a290a112e": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote differs, support partly",
+   "claim": "ENRT-PHYS-02-p0038-x004"
+  },
+  "TGP-215381d826": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A figure caption for demand charts; it does not define the concept."
+  },
+  "TGP-504b1c7184": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote minor, support yes",
+   "claim": "ENRT-HUM-01-p0061-x001"
+  },
+  "TGP-555988f500": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote differs, support partly",
+   "claim": "ENRT-PHYS-01-p0026-x007"
+  },
+  "TGP-57f3710c66": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-PHYS-02-p0057-x004"
+  },
+  "TGP-59d47dc43b": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote differs, support partly",
+   "claim": "ENRT-PHYS-02-p0010-x005"
+  },
+  "TGP-6ff9df4c39": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A table of gas reserves by country; it does not describe what natural gas is, and the figures are doubtful."
+  },
+  "TGP-80caa3b63f": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-HUM-01-p0077-x007"
+  },
+  "TGP-820e9306b8": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote differs, support partly",
+   "claim": "ENRT-PHYS-02-p0010-x004"
+  },
+  "TGP-8a4d7ae169": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A figure caption only; it does not describe the plateau as a landform."
+  },
+  "TGP-8e8a5b756d": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-TECH-01-p0101-x001"
+  },
+  "TGP-a0a7aeb986": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A figure caption for a forest cover map; it does not describe forest resources as a concept."
+  },
+  "TGP-a2a3f7ee66": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote differs, support yes",
+   "claim": "ENRT-PHYS-03-p0019-x002"
+  },
+  "TGP-a480481da4": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote minor, support partly",
+   "claim": "ENRT-HUM-01-p0061-x002"
+  },
+  "TGP-ba3c034561": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-PHYS-01-p0017-x009"
+  },
+  "TGP-bde0e3b5f6": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A figure caption about pollution paths; it does not classify pollution source types (point vs non-point)."
+  },
+  "TGP-c56fc477b3": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote minor, support yes",
+   "claim": "ENRT-TECH-01-p0066-x001"
+  },
+  "TGP-caca34eb66": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-HUM-04-p0049-x004"
+  },
+  "TGP-d24b12c87e": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote differs, support partly",
+   "claim": "ENRT-TECH-01-p0092-x010"
+  },
+  "TGP-e6a17088ab": {
+   "result": "hold",
+   "check": "scope",
+   "reason": "A figure caption about example plant species; it does not describe the taiga. The Thai name also adds \"ป่าสน\", which is not part of the name for the biome."
+  },
+  "TGP-eb162190ac": {
+   "result": "hold",
+   "check": "scan",
+   "reason": "scan check: quote exact, support partly",
+   "claim": "ENRT-PHYS-02-p0008-x001"
+  },
+  "TGP-ef3cfeec6c": {
+   "result": "hold",
+   "check": "overlap",
+   "reason": "pending proposal overlaps Core 'Terrestrial biome'; not resolved here, owner decision",
+   "claim": "ENRT-PHYS-03-p0043-x003"
+  }
+ },
+ "rollback": "remove the listed concept IDs, their claims and the membership, navigation and spatial rows"
+}

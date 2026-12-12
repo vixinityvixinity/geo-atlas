@@ -16408,5 +16408,130 @@
     },
     "record_origin": "night01_ingestion",
     "provisional_id": "TGN-27998e08b8"
+  },
+  {
+    "id": "G000786",
+    "label": {
+      "en": "Cloud classification by altitude",
+      "th": "การจำแนกเมฆตามระดับความสูง"
+    },
+    "type": "classification",
+    "aliases": [],
+    "origin": "source",
+    "label_status": "editorial_normalization",
+    "inventory_id": "PHYS-02-p0091-x005",
+    "evidence": [
+      {
+        "source_id": "PHY-V02",
+        "pdf_page": 91,
+        "locator": "merged OCR lines PHYS-02-p0091 10",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "claims": [
+      "C000552"
+    ],
+    "review": {
+      "transcription": "model_scan_checked",
+      "scientific": "claude_reviewed",
+      "independent": false
+    },
+    "record_origin": "night01_ingestion",
+    "provisional_id": "TGP-91efdf6acb"
+  },
+  {
+    "id": "G000787",
+    "label": {
+      "en": "Immigration",
+      "th": "การย้ายถิ่นเข้า"
+    },
+    "type": "process",
+    "aliases": [],
+    "origin": "source",
+    "label_status": "editorial_normalization",
+    "inventory_id": "HUM-01-p0059-x008",
+    "evidence": [
+      {
+        "source_id": "HUM-V01",
+        "pdf_page": 59,
+        "locator": "merged OCR lines HUM-01-p0059 14",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "claims": [
+      "C000553"
+    ],
+    "review": {
+      "transcription": "model_scan_checked",
+      "scientific": "claude_reviewed",
+      "independent": false
+    },
+    "record_origin": "night01_ingestion",
+    "provisional_id": "TGN-2f4776837a"
+  },
+  {
+    "id": "G000788",
+    "label": {
+      "en": "Volcanic earthquake",
+      "th": "แผ่นดินไหวจากภูเขาไฟ"
+    },
+    "type": "classification",
+    "aliases": [],
+    "origin": "source",
+    "label_status": "editorial_normalization",
+    "inventory_id": "PHYS-03-p0102-x006",
+    "evidence": [
+      {
+        "source_id": "PHY-V03",
+        "pdf_page": 102,
+        "locator": "merged OCR lines PHYS-03-p0102 8,11",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "claims": [
+      "C000554"
+    ],
+    "review": {
+      "transcription": "model_scan_checked",
+      "scientific": "claude_reviewed",
+      "independent": false
+    },
+    "record_origin": "night01_ingestion",
+    "provisional_id": "TGN-55015ae89a",
+    "label_th_status": "claude_proposed_unverified"
+  },
+  {
+    "id": "G000789",
+    "label": {
+      "en": "Emigration",
+      "th": "การย้ายถิ่นออก"
+    },
+    "type": "process",
+    "aliases": [],
+    "origin": "source",
+    "label_status": "editorial_normalization",
+    "inventory_id": "HUM-01-p0059-x007",
+    "evidence": [
+      {
+        "source_id": "HUM-V01",
+        "pdf_page": 59,
+        "locator": "merged OCR lines HUM-01-p0059 13",
+        "printed_page": null,
+        "method": "model_scan_check"
+      }
+    ],
+    "claims": [
+      "C000555"
+    ],
+    "review": {
+      "transcription": "model_scan_checked",
+      "scientific": "claude_reviewed",
+      "independent": false
+    },
+    "record_origin": "night01_ingestion",
+    "provisional_id": "TGN-e7819f4c13"
   }
 ]

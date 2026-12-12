@@ -115,3 +115,32 @@ records, 1 for the 6 released records). No Opus.
 
 Rebuild without API calls (from `08_Tools/local_model`): `python build_tables_candidate.py match`, `assemble`, then
 `claims --out ../extraction/controller-runs/ingestion-claims-tables`.
+
+## Ingestion (2026-12-12, branch claude/ingest-tables-candidate, after PR 54 and 55 merged)
+
+State: **4 of the 36 claims ingested**; Core 551 to 555 concepts, 505 to 509 claims. Claude review, not independent;
+nothing deployed. Record, held list with reasons and the rollback line: `ingestion-record.json`. Script:
+`08_Tools/local_model/ingest_tables.py` (reuses `scan_check.py` and `ingest_night01.py`).
+
+| Gate | Result |
+| --- | --- |
+| Scan check (Sonnet, exact quote and full support) | 15 pass; 21 held. Only 14 of the 15 reach the review: the `biome` proposal is held for its Core overlap |
+| `needs_correction_verdict` (Aged society) | held (also failed the scan check) |
+| Strict review (Sonnet, 14 claims) | 4 OK; 10 held (8 scope: figure captions that do not describe the concept; 2 place: Andisols, Troposphere) |
+| Ingested | G000786 Cloud classification by altitude, G000787 Immigration, G000788 Volcanic earthquake, G000789 Emigration |
+
+Held by the scan check: Upslope fog, Immigrant, Migrant, Emigrant (the passage gives the term, not the definition),
+Aged society, External factors of tourism growth, Soil texture triangle, life expectancy, oceanic ridge, Metal mineral
+recycling, Headland, Language family, Wave-cut terrace, Spatial resolution, carbon emissions, age structure, natural
+environment, Land use and land cover classification, Crop pests and diseases, Satellite orbit, Wave refraction.
+`biome` is held and **not resolved**: the pending proposal still overlaps Core `Terrestrial biome` (ontology decision).
+
+Not ingested, gap: the 417 evidence records on 168 existing Core concepts (and 59 on pending concepts). Core attaches
+evidence to a concept only through a claim with a verified quote (PR 45/49 added concepts only); no tested mechanism
+exists, so none was invented. The 8 number-held records and the 12 source-only records stay source records.
+Numbers: no ingested claim carries a number the scan did not confirm.
+
+Spend: scan check $0.123 (3 Sonnet calls), review $0.011 (1 Sonnet call); total for the tables candidate $0.412 of
+$2.00. Fix found on the way: `claim_sha256` in `claims-manifest.json` was computed before the ENRC to ENRT rename
+(36 hashes rewritten; `claims()` now hashes the renamed claim). `taxonomy.py` now skips candidates Core already holds
+(otherwise an ingested concept counted twice and pushed Meteorology to 11); audit: parents over 10 children: 0.
