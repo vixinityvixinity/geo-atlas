@@ -69,7 +69,9 @@ def build():
     commit = revision()
     output = ROOT / ".site-build" / commit
     output.parent.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+    # Keep deep repository paths out of the checkout prefix on Windows.
+    # Stage the package beside its destination for a same-volume rename.
+    with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory(dir=output.parent) as staging:
         # Verify and render the same tracked bytes, isolated from local preview outputs.
         snapshot = Path(tmp) / "source"
         archive = Path(tmp) / "source.zip"
@@ -81,7 +83,7 @@ def build():
         config = snapshot / "04_Website/.openai/hosting.json"
         if read(config) != {"project_id": target["projectId"], "static": {"directory": "dist"}}:
             raise ValueError("Hosting identity or static configuration mismatch")
-        package = Path(tmp) / "site"
+        package = Path(staging) / "site"
         dist = package / "dist"
         subprocess.run(PYTHON + ["04_Website/build_regions.py", "--core-only", "--out", str(dist)],
                        cwd=snapshot, check=True)
