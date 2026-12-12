@@ -148,7 +148,7 @@ $2.00. Fix found on the way: `claim_sha256` in `claims-manifest.json` was comput
 ## Follow-up: held concepts and evidence on existing concepts (2026-12-12, branch claude/project-thread-ol67tg, on PR 56)
 
 State: **14 held concepts ingested (G000790-G000803, claims C000556-C000569) and 156 evidence claims on 101 existing
-concepts (C000570-C000679)**; Core 555 to 569 concepts, 509 to 679 claims. Claude Sonnet review, not independent;
+concepts (C000570-C000725)**; Core 555 to 569 concepts, 509 to 679 claims. Claude Sonnet review, not independent;
 nothing deployed. Record with ids, reparents, held items, reasons and rollback: `followup-record.json`. Decisions:
 `held-resolution.json`. Parsed checks from the PC (no quotes): `followup-checks/`. Spend $1.339 of a $3.00 cap.
 
