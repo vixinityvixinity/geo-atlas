@@ -1,0 +1,1236 @@
+{
+  "references": {
+    "ccrs": {
+      "url": "https://natural-resources.canada.ca/sites/nrcan/files/earthsciences/pdf/resource/tutor/fundam/pdf/fundamentals_e.pdf",
+      "title": "Canada Centre for Remote Sensing, Fundamentals of Remote Sensing",
+      "locator": "Radiation, interaction, sensors, photogrammetry, interpretation and processing chapters"
+    },
+    "atmWindow": {
+      "url": "https://www.noaa.gov/jetstream/satellites/absorb",
+      "title": "NOAA JetStream, The Atmospheric Window",
+      "locator": "Selective absorption and transmission"
+    },
+    "remotePhys": {
+      "url": "https://dust.trainhub.eumetsat.int/docs/satellite.html",
+      "title": "EUMETSAT, Remote Sensing by Satellite",
+      "locator": "Reflected, emitted and active signals"
+    },
+    "accuracy": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.3/tool-reference/image-analyst/create-accuracy-assessment-points.htm",
+      "title": "ArcGIS Pro, Create Accuracy Assessment Points",
+      "locator": "Reference sampling"
+    },
+    "classify": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.4/help/analysis/image-analyst/classify.htm",
+      "title": "ArcGIS Pro, Classify",
+      "locator": "Supervised and unsupervised methods"
+    },
+    "falseColor": {
+      "url": "https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/",
+      "title": "NASA Earth Observatory, Interpreting False-Color Satellite Images",
+      "locator": "Band assignments"
+    },
+    "orbits": {
+      "url": "https://www.esa.int/articles/about-us/directorates/space-transportation/types-of-orbits",
+      "title": "ESA, Types of orbits",
+      "locator": "LEO, MEO, GEO and inclination"
+    },
+    "orbitsBounds": {
+      "url": "https://www.sdo.esoc.esa.int/publications/Space_Environment_Report_I10R0_20260501.pdf#page=15",
+      "title": "ESA Space Environment Report 2026",
+      "locator": "Operational orbital-class boundaries"
+    },
+    "stretch": {
+      "url": "https://pro.arcgis.com/en/pro-app/3.6/help/data/imagery/raster-data-display-decisions.htm",
+      "title": "ArcGIS Pro, Raster Data Display Decisions",
+      "locator": "Contrast stretching"
+    },
+    "histogram": {
+      "url": "https://scikit-image.org/docs/stable/auto_examples/color_exposure/plot_equalize.html",
+      "title": "scikit-image documentation, Histogram Equalization",
+      "locator": "Equalization and cumulative distribution"
+    },
+    "anderson": {
+      "url": "https://pubs.usgs.gov/of/1983/0886/report.pdf#page=16",
+      "title": "USGS reproduced Anderson et al. (1976) classification",
+      "locator": "Table 2, levels I and II"
+    },
+    "caCanal": {
+      "url": "https://www.water.ca.gov/About/Facilities",
+      "title": "California Department of Water Resources, State Water Project Facilities",
+      "locator": "California Aqueduct"
+    },
+    "chesWet": {
+      "url": "https://www.chesapeakebay.net/news/blog/near-the-birthplace-of-frederick-douglass-a-lush-wetland-park-awaits",
+      "title": "Chesapeake Bay Program, Tuckahoe Creek wetland",
+      "locator": "Forested wetland example"
+    },
+    "baySalt": {
+      "url": "https://pubs.usgs.gov/of/2018/1039/ofr20181039.pdf#page=42",
+      "title": "USGS, South Bay Salt Pond Restoration Project",
+      "locator": "Engineered evaporation ponds"
+    },
+    "napp": {
+      "url": "https://www.usgs.gov/centers/eros/science/national-aerial-photography-program-napp-data-dictionary",
+      "title": "USGS, NAPP Data Dictionary",
+      "locator": "60 percent forward overlap"
+    },
+    "sidelap": {
+      "url": "https://ftp.dot.state.tx.us/pub/txdot/row/surveyor-toolkit/photogrammetry-guide.pdf#page=15",
+      "title": "Texas Department of Transportation, Photogrammetry Guide",
+      "locator": "Flight plan overlap tolerances"
+    },
+    "vegSpectrum": {
+      "url": "https://science.nasa.gov/ems/08_nearinfraredwaves/",
+      "title": "NASA Science, Reflected Near-Infrared Waves",
+      "locator": "Visible and near-infrared leaf reflectance"
+    },
+    "theos": {
+      "url": "https://demoweb.gistda.or.th/news_view.php?lang=EN&n_id=2426",
+      "title": "GISTDA, Thaichote",
+      "locator": "Thailand's first Earth observation satellite"
+    },
+    "modis": {
+      "url": "https://modis.gsfc.nasa.gov/about/specifications.php",
+      "title": "NASA MODIS, Specifications",
+      "locator": "Terra and Aqua orbits and instrument capabilities"
+    },
+    "mirror": {
+      "url": "https://transcended-engineering2.odoo.com/slides/slide/elements-of-photogrammetry-with-applications-in-gis-by-paul-r-wolf-bon-a-dewitt-z-liborg-819/pdf_content#page=161",
+      "title": "Wolf and Dewitt, Elements of Photogrammetry with Applications in GIS",
+      "locator": "Mirror stereoscope design and Fig. 7-10"
+    },
+    "relay": {
+      "url": "https://www.esa.int/esapub/bulletin/bullet111/chapter6_bul111.pdf#page=2",
+      "title": "ESA, MSG's communications payload",
+      "locator": "Receive, amplify and transmit channels"
+    },
+    "em": {
+      "url": "https://science.nasa.gov/learn/basics-of-space-flight/chapter6-2/",
+      "title": "NASA Science, Basics of Space Flight: Electromagnetics",
+      "locator": "Electromagnetic waves"
+    },
+    "statsScale": {
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2016/NIST.IR.8101.pdf#page=10",
+      "title": "NIST IR 8101, Developing an Ontology of Units of Measure",
+      "locator": "Stevens measurement scales"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "atmWindow"
+      ],
+      "explanation": "Atmospheric gases selectively absorb wavelength bands, leaving more transmissive windows.",
+      "group_key": "fecf2bf78e2102799d8745f8344d8b9db5d1e8c63273876ce41a8af3b766d942",
+      "statement_hashes": [
+        "af764938a02c40ed8ccf6f983e48823a9397fd7f3a2d8aaa2ede866fe9c500d3"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "accuracy"
+      ],
+      "explanation": "Accuracy assessment compares mapped classes with independent reference labels and estimates errors.",
+      "group_key": "a649ac5a3c4e9e8c678d35a6f24bd1ad748afb20c74c0c4a1bf1174ae8e2a542",
+      "statement_hashes": [
+        "0faed69869541d37faf118b3e10c4470920f6ae7e35ce099081628dcd9612f72"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "remotePhys"
+      ],
+      "explanation": "Radar and lidar emit energy and measure a returned signal.",
+      "group_key": "24b8de712a1573ae65514ebd37d3ec0bd041848eaf24af17bb730050c530eb66",
+      "statement_hashes": [
+        "97650555dcf83050b5aa8a4b6a393bd099bc03309dcbad6f2d4c54be4edde1e5"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "An aerial mosaic combines adjoining overlapping photographs into a continuous image.",
+      "group_key": "ab302ce5618b14fc82967c326cf46e9410bf5b59b2ebd389b099629db3eae498",
+      "statement_hashes": [
+        "67bc13b091017e6b57b90ae72b559870e6fad3465863688b9cb2f983420da4bb"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Association uses the spatial relationship to nearby features as an interpretation cue.",
+      "group_key": "e31519bb069f004610d4395d1d56a217511d0dfee74b406a9886283b5baf2791",
+      "statement_hashes": [
+        "2ab3e591bc3f4b3dffb2f2312ed401a3a9c8d61967e5f03d46ee56f5f0d47ba0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "Space telescopes and other astronomy satellites observe celestial objects.",
+      "group_key": "1c0326fe6f6a2ffdea68ac25faa1d60ce34406d75034fa27e39b397f2acd9ac0",
+      "statement_hashes": [
+        "852ff22742b006ec846c2bee85d3840dc34b89f5e4e717931ad1fb5f1da3de44"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "A spatially varying refractive index changes the direction of wave propagation.",
+      "group_key": "d2a1a777a1c356a9f33cbcd62689d5a7e3ad19027533de37e8812ba1a09fb3db",
+      "statement_hashes": [
+        "19b307dfbe9af28ca0dba835027a09c8361ef53402f9bcb9888d86a534748485"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Scattering redirects radiation and can change the intensity at the sensor.",
+      "group_key": "bfd2fb5a9a3384ee92b9d6e03f51416279dd866066959e47c361ca3ac7a860ae",
+      "statement_hashes": [
+        "d4a2ff10712308f91929b85b0748ba7831f730f0bfc8d7d5e06c3854120ec31f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "atmWindow"
+      ],
+      "explanation": "Atmospheric windows are wavelength intervals with comparatively high transmittance.",
+      "group_key": "41f1fb5f3c7439ce9b4e357ef315abfd500b588da3e3fd35052e8b521678c2af",
+      "statement_hashes": [
+        "f06bcd47f96b977687498f36c193089b6527dd09bc6f78232bc4ca56d5565dbb"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "relay"
+      ],
+      "explanation": "A conventional transponder receives, processes or amplifies, and retransmits an uplink signal.",
+      "group_key": "0c58b09b48386032db57653fb9f219b1978b4e24230fdc1b8da1c291ba4e0312",
+      "statement_hashes": [
+        "e62058d2cec4c2821b66b1f35e4092f93fba67596bdd58358d14e1ab59485ad2"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Computer-based digital processing is an established way to process and interpret satellite imagery.",
+      "group_key": "dd1c4498702e5711a19d6989ca4068be7c902e57ecc85afe4cfe42fba4aa851a",
+      "statement_hashes": [
+        "965ad80589611b03c82f67549233ff3a3d2220ae14dc9ecca1d517bc1cb04b72"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "The processing stages are plausible. The sequence in the particular diagram requires the figure.",
+      "scope": "scan_dependent",
+      "group_key": "d2b9b464241fbbc044320f79d8ec7788fdcc582dab5193ea05a52e2f7f6d9ea6",
+      "statement_hashes": [
+        "a081a95313bba875e62cce7781ca6c45538185702b55c92f3eeb77a4449ab760"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs",
+        "imagej"
+      ],
+      "explanation": "An n-bit quantizer can distinguish 2ⁿ codes. A sensor's digital number is a quantized signal value.",
+      "group_key": "2934d7de338142bb04adf34faf657a1d65a9939eed533240fc55058968eddbcb",
+      "statement_hashes": [
+        "18116235ca62dd70c6078b35dbabe82fbea9283356627a714008321df72e84ad"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "remotePhys"
+      ],
+      "explanation": "The statement describes one reflected-energy remote-sensing path. Thermal emission is another.",
+      "group_key": "b7c986675680f3385931727f4daa208419d2a782335931465dad34802a6f29f4",
+      "statement_hashes": [
+        "500a49271940baad0852cfa804ee0ad43dff53f0624a23b40d98601ca8fb79eb"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "em"
+      ],
+      "explanation": "The physical wave properties are standard, but the contents of the figure were unavailable.",
+      "scope": "scan_dependent",
+      "group_key": "77bb3d85ec1a44e540ec5c41d05807c8c6a67b866dac1d091e16d5a6ef1e81b7",
+      "statement_hashes": [
+        "f5a55c250eef8af0d66db820a38b627198dbfa2f8b5ff7871596728d5f5c03d4"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Color, tone, size and shape are standard visual interpretation cues.",
+      "group_key": "d4bd701cb9be23f9c7bac84ddad752ed0ec7ef94715f6933b10dcab106f483b1",
+      "statement_hashes": [
+        "d567c936d20220d58aede11a3f48412bb6678087e1d1e9fbe9dde678b2cf4b8c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "atmWindow",
+        "ccrs"
+      ],
+      "explanation": "Surfaces and the atmosphere interact differently with different wavelengths, which enables spectral discrimination.",
+      "group_key": "93779c08680e97e89aba5efe6b4d178b205f9b7b61dc0f38f5059645182729d1",
+      "statement_hashes": [
+        "b2ffcf323ea0e4d0cd40a2acb4862d0f3b72699561f9b402f823afd9c7c7860c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "falseColor"
+      ],
+      "explanation": "False color can remap visible bands as well as use nonvisible wavelengths. The defining property is the non-natural color assignment.",
+      "corrected_statement": "A false-color composite maps spectral bands to display colors in a way that differs from natural vision. It often includes a near-infrared or another nonvisible band.",
+      "group_key": "4aec3a8ab4261e8e81b572bccff10f96fb15af7f46bfba3fd7d999b8a4254ec7",
+      "statement_hashes": [
+        "946b0d9338b998c8a218d5dec6096c4b5b1a8cba9a2d1ec8311d863e80848de2"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "orbits"
+      ],
+      "explanation": "An ideal geostationary satellite remains above the same equatorial longitude. Stationkeeping limits real position drift.",
+      "group_key": "5a1caf0f438d3ac131ada5bb8fba4889f4163f631dbe2d8be64edf6f51dc7629",
+      "statement_hashes": [
+        "fbb21a9209b0dc888c9b26da4f19341c58a7c69d8a09fd269e287c24b1042bb4"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "histogram"
+      ],
+      "explanation": "The nonlinear intensity remapping tends to flatten the histogram. Discrete counts need not be perfectly uniform.",
+      "group_key": "d1477b656cbcac712d51c20199c6539c3cced6be9a307841203e000a8266c39c",
+      "statement_hashes": [
+        "853bc0d2039b6f87f583c6a73b68e5bd44117aaf6f14e0903747de0e453f880b"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "classify"
+      ],
+      "explanation": "Clustering only describes some unsupervised methods. Supervised and object-based classifiers may use labeled training data or segments.",
+      "corrected_statement": "Image classification assigns pixels or image objects to mapped classes using spectral and possibly other features. It may use labeled training data or unsupervised clustering.",
+      "group_key": "ba500021fa6756842b820fb2ca9ff5958292ccc2f9552c3884bdb86dec0504ab",
+      "statement_hashes": [
+        "40432e11c2318b9cdb443815d5be2a25fcd193800ea93efc010f61a25026f3cc"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "classify"
+      ],
+      "explanation": "Editing and area calculation can follow classification. Spectral clustering typically occurs during unsupervised classification.",
+      "corrected_statement": "Post-classification processing can edit or filter the classified raster, combine classes, and calculate class areas. Unsupervised spectral clustering is usually part of classification itself.",
+      "group_key": "12d6e9da9f76a80db33fd1798110027d4d584c8fe8cd3d8e228d940d75a0e125",
+      "statement_hashes": [
+        "9548746e511e39bc3a0d616e361264ef0824b7575214cb3437c60a5e3d63135a"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "orbits"
+      ],
+      "explanation": "Inclination is the angle of an orbital plane to a designated reference plane, conventionally the equator for Earth orbits.",
+      "group_key": "68ea9037d844ea3acbfa654c5a8551ac42aef8255fb215224cf33c0015ed17fb",
+      "statement_hashes": [
+        "5897cd604fdb37bd72f68024b6b5f7c0850a35ee2dd4662374bf59f1dfa0394c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "anderson"
+      ],
+      "explanation": "The USGS system is available independently. Whether the textbook's Table 2.1 presents it and how remains scan-dependent.",
+      "scope": "scan_dependent",
+      "group_key": "95c0ae4469e2eed075e30529e49c8c3c5b7dd1a3a8bbdd2b5309dafac8daf2c1",
+      "statement_hashes": [
+        "307c30bf457111538c6977f9de49de0f9e6b09de96f3a2e960f1f143f4278852"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "anderson"
+      ],
+      "explanation": "The reproduced USGS scheme lists these categories; verifying the particular table requires the scan.",
+      "scope": "scan_dependent",
+      "group_key": "09841b3e9d853d6fc0fd90439bc0d5736dc71c1ae7561891600be4e7c4674f2e",
+      "statement_hashes": [
+        "5f8416811721fd392a5fa34895df5aa31558467abacf9cf82517dfda2882a3ea"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "anderson",
+        "caCanal"
+      ],
+      "explanation": "Streams and Canals is a Level II water class in the Anderson system. The aqueduct includes a major canal.",
+      "group_key": "4118973439e500fc4592125f5ce383f3d68c13fed21331bd0cb32a59abf3ab9e",
+      "statement_hashes": [
+        "5e3b359d2dba36ac37f291d85ec69516cde303e46d28a04b6e9199246530641d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "anderson"
+      ],
+      "explanation": "Lakes, reservoirs, bays and estuaries fall within the Level I water category of this scheme.",
+      "group_key": "72c3bc4a88e12f44d6bee66871f2be126ec8878cd3ee149493c29a5e051d6483",
+      "statement_hashes": [
+        "8fa7a141bd8c528b3b7e9d7e24b8d4123e65d7189f73d113721bd6e15e0a600f"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "anderson",
+        "chesWet"
+      ],
+      "explanation": "Forested wetland is a Level II wetland class, and documented examples occur in the Chesapeake Bay watershed.",
+      "group_key": "92749b111cfdf0208611f0d473de879e49f2cca601cdc9c49b92900c6a41dea0",
+      "statement_hashes": [
+        "effe379ab1843068a1fe10092315d73bde3df88e048dbbf72bf96cc2d5268ebb"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "chesWet"
+      ],
+      "explanation": "The Chesapeake Bay watershed includes forested wetlands. The record does not identify a narrower site.",
+      "group_key": "72f35c21bc6b4ab0b999e27f85b320f5b21d86356e8003a0fa6c9796db15b6db",
+      "statement_hashes": [
+        "7b89d611e4880f6cef5c48ab611db64480ba7e44efeb58cdd2ae52c8c829eb47"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "anderson",
+        "baySalt"
+      ],
+      "explanation": "Anderson classifies dry salt flats as barren, but nearby engineered evaporating salt ponds may contain water. The actual image is needed to distinguish them.",
+      "scope": "mixed",
+      "group_key": "9ff5d899b86c86131ecc921933e4c0b6790d9ff8eda570912d9aaa5436ec3ae8",
+      "statement_hashes": [
+        "8ad40c8695d46fae861c1278118a05a69c16faab0ddbd039e195770338490471"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "baySalt"
+      ],
+      "explanation": "Salt-production features are present around South San Francisco Bay. The absent aerial image is needed to identify the specific features.",
+      "scope": "scan_dependent",
+      "group_key": "6ccd207328ed2ea9c5b1dcc862cc9d9ab813d40ab501d41d62eaa8c20d2b6ec6",
+      "statement_hashes": [
+        "5ff382b2a5ebb04f4dd66e85651b8b25329535061f7bccdf5ffe730b719774f0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "anderson"
+      ],
+      "explanation": "All listed subcategories appear under Barren Land in the historical Anderson classification.",
+      "group_key": "192a2315b29ce6c63734d6eec5c2e204afe9bf1158ff3a5d830b723dab444b70",
+      "statement_hashes": [
+        "d0b02249c43ebdef172aa9355aa7e4d221f655a8c8fea610ff4b61a70965bab9"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The location and annotations are properties of the missing aerial image.",
+      "scope": "scan_dependent",
+      "group_key": "a428181a48b4aa5fdcb3c8e024569827e8f0d87e083c67c92951032c9da8800a",
+      "statement_hashes": [
+        "d2c7c08d6126498419928c005b264ec640f9371b514ec8be5a9f24095bfa61a9"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The place and depicted land uses require the identified original photograph.",
+      "scope": "scan_dependent",
+      "group_key": "bbf5e446c2c47b9dbe48ad0911c2f77e6c3fa00ea2650af0abd57c2987efbc8a",
+      "statement_hashes": [
+        "353682bd93598ef422c8531b803965bae962c9b643045d5944db17abf4a2ec2d"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "stretch"
+      ],
+      "explanation": "A linear stretch remaps a selected input intensity interval across a wider display range.",
+      "group_key": "491d3564e54d64f37e6c844ea766768124be27578c9bfbdd0f474fbd303158c8",
+      "statement_hashes": [
+        "97f332bb8268bf59a639dbae283a345eaaccdb665f8a5d0334ac5cac355b9952"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "orbits",
+        "orbitsBounds"
+      ],
+      "explanation": "Some missions operate below 1,000 km, but ESA reporting recognizes LEO up to around 2,000 km.",
+      "corrected_statement": "Low Earth orbit is the near-Earth orbital region, commonly extending to roughly 2,000 km altitude under ESA conventions.",
+      "group_key": "8ed426959b03b5083abba0646f3d38342ae92274841e369d4df360eb280cf615",
+      "statement_hashes": [
+        "a9a65854d35e6ba26968da588d08fb5be74ae2898a86c935db62d752da47cbbf"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "orbits",
+        "gps"
+      ],
+      "explanation": "MEO lies between low and geostationary orbit regions and includes GPS and other navigation constellations.",
+      "group_key": "ca9361351f5849c300ff7c58ba24bfb652e22c2ec57f5d6598d26122249157dd",
+      "statement_hashes": [
+        "303ae2ba4a31fcb5acc9a5bb411b4ff84cc7f2cbba5d2147bbf13fc4a68fb3be"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "modis",
+        "remotePhys"
+      ],
+      "explanation": "Meteorological satellites measure atmospheric properties and observe clouds and storms, supporting weather and climate analysis.",
+      "group_key": "8436c556feb54851cc018b8ddeddde00eb14ff595f3b68c03471f340438e1a40",
+      "statement_hashes": [
+        "ee150b76308e93332a79c39f1716eb878b95e76c0c223251acbdf176c99d6eb4"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "mirror"
+      ],
+      "explanation": "Two large and two small mirrors at the stated angles describe a standard stereoscope configuration. Other designs exist.",
+      "group_key": "db90f7d3622457fda526d67a87089635cad889fd2350e67e212345b53f34bf3e",
+      "statement_hashes": [
+        "8a496b45384dd1023810c87574947e9c233d3507bdf321a1c05db9bc51fcd633"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "gps"
+      ],
+      "explanation": "Navigation satellites support positioning, navigation and timing, enabling the stated applications.",
+      "group_key": "c08d0e721c349af8f60cd2cfb8947591ba167a8f5cbe077afd050fa56682c913",
+      "statement_hashes": [
+        "d8afd86099e3733e3f144e84ad872ec67109902365e7359f21b1083a4eeeb8e8"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "remotePhys"
+      ],
+      "explanation": "Passive sensing can detect reflected sunlight or naturally emitted thermal and microwave radiation. Emission from the Earth is not merely emitted sunlight.",
+      "corrected_statement": "Passive remote sensors detect naturally available radiation, such as sunlight reflected by Earth's surface or radiation emitted by the surface and atmosphere.",
+      "group_key": "c741a37520543bef2a1cf25f5345f76278bd5484a9e95a66647d22d7b05491ed",
+      "statement_hashes": [
+        "e122e64bc1e32e77f55339bda08f9a7a98d9b18f384715a657765ce829d49801"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Spatial arrangement or repetition of image features is an interpretation cue called pattern.",
+      "group_key": "e64734edda268e99d4562ca795d8153b7bcb5ce89c488b914aecbd83e439d9fb",
+      "statement_hashes": [
+        "7156084e7c9e77e67cb98e6722449c734d994feb58585b1853b28c4420696fc5"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "remotePhys"
+      ],
+      "explanation": "Active and passive sensing are standard categories. Whether that is the figure's classification requires inspection.",
+      "scope": "scan_dependent",
+      "group_key": "0253afea5cf8a7e7ee432c889d089c3a17d7f07b59e712cb77ad17855b8420ed",
+      "statement_hashes": [
+        "4d0cba3d0024fe497e091ab32bc4162918fb33e88052f24e3bd88f40259cf8ec"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "napp",
+        "ccrs"
+      ],
+      "explanation": "About 60% forward overlap is conventional and enables stereoscopic observation. The particular illustration was not inspected.",
+      "scope": "mixed",
+      "group_key": "7600bf9700b394ef2ad39c555b27cfa001d04b37e9706fc7f8c57b4ee691fc51",
+      "statement_hashes": [
+        "06e933db1f926617750929375e04afceed90fbb9eeac490ae41e40eee8c75472"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sidelap"
+      ],
+      "explanation": "Thirty-percent sidelap is a conventional design target in aerial photogrammetry. The example's exact overlap needs the scan.",
+      "scope": "mixed",
+      "group_key": "6c65d60c19cbc50189b74f0143fd9ca55c4e5483fb5f28044743c2600efe721e",
+      "statement_hashes": [
+        "c3009a884585715e62e64867e4a1b1e943ab85b2de60d2293e32d6c1b548368f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "vegSpectrum"
+      ],
+      "explanation": "Healthy green leaves usually have visible blue and red chlorophyll absorption and a relative green reflectance peak.",
+      "group_key": "6945f3712b09c5cd26df2520d90bd8ceb127a276192c7451592ff35edbfb5bf2",
+      "statement_hashes": [
+        "a9b0dc6d3927aab45aa73f4b52a2713acb3596214343401dedfe25f87d29d1c8"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "theos"
+      ],
+      "explanation": "GISTDA identifies Thaichote, or THEOS, as Thailand's first Earth observation satellite.",
+      "group_key": "485b6d06728f2a7b829157e40615150070bef38eeab9f75b2cb1f397cabcb791",
+      "statement_hashes": [
+        "955e3c983b0c3495785dab91f0e7e44fab01eea40babac1ba3383879b24de89c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "modis"
+      ],
+      "explanation": "NASA lists MODIS on both Terra and Aqua.",
+      "group_key": "7a433e3313fecab347361c8638cee3ffbea4b9c2d6b4772299a2d8aabc72d213",
+      "statement_hashes": [
+        "9a10b27f3790b649f54aeea203a61d69147feaa2034a857442d07a410cb488a9"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "remotePhys"
+      ],
+      "explanation": "The described reflected-energy path omits passive detection of emitted energy and some forms of active scattering.",
+      "corrected_statement": "Remote sensing acquires reflected, emitted or backscattered energy at a distance. Active sensors such as radar and lidar supply their own signal, while passive sensors use natural sources.",
+      "group_key": "3c70d8e4b56d7e4d46e18c902408d5d507cb752f89043441ccbbd21059017552",
+      "statement_hashes": [
+        "75f1f5870bb83dbdbc1324fb0498832a0706ead26149d0fbf9ea8be6b0e0a234"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "modis",
+        "remotePhys"
+      ],
+      "explanation": "Satellite instruments can retrieve clouds, atmospheric water vapor and precipitation, depending on sensor and method.",
+      "group_key": "25cf62e6cb3e4c309c667a8afd92ba633e1fe1a32e8338818e851b1e3f78c702",
+      "statement_hashes": [
+        "3f6e42a5c34ba4b21ab3772d8c27104b542488ff6e26bcf78ca4f268dae03cc4"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Aircraft can carry instruments to sample atmospheric pollution and observe ocean surface properties, wave state and winds.",
+      "group_key": "7d1f94b2109574bf604e57eb979e25be4840d5eba8d6a9f0a912d5177702ccf2",
+      "statement_hashes": [
+        "5acb1e08a9b6651df445d94dc8e25fa9809ec66140ecd99ecf92c9f87445a880"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "orbits"
+      ],
+      "explanation": "Orbital period is a valid classification attribute. The textbook's particular two-group scheme requires the page.",
+      "scope": "scan_dependent",
+      "group_key": "ef66df1a66b814f2dd03282e5b5eb6034f6660eeb9cd2e0707134a087973d184",
+      "statement_hashes": [
+        "844681f0a0462b2c50b799e3a31ac0d998722ac9f48e6e682cf1883f53c9b484"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Shadows help infer height and profile while obscuring reflected-light features within shaded areas.",
+      "group_key": "8f9581706a5d1f67127500625b9f6764e8fab5e8dcf4c2aae8194d69c3f1247e",
+      "statement_hashes": [
+        "e251c8167a3de151c450286c354a19aece8a494b4f287393436454fa28f7a3b0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "Verification requires identifying the photograph, the pagoda and the airborne platform.",
+      "scope": "scan_dependent",
+      "group_key": "b1d46cad3769e82cbe30adcb653b94a956933e0c9e765a8541230870d0ffc8f0",
+      "statement_hashes": [
+        "bccefac2d8804df67a53444f6820ccd6377cb4061a90914bfb5f7e78ab4a11d9"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Site is a feature's geographic setting and relations to terrain or environment, useful for interpreting imagery.",
+      "group_key": "1b26ed88650c9b7bc12509e6b5759fb0ad82650f509d252514f902e1e110ad11",
+      "statement_hashes": [
+        "b565a719e666258a42ab12cca545fed3db0d408fd9142e90b01687f10716115c"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Image size depends on scale, and interpreters can assess absolute size or compare relative dimensions.",
+      "group_key": "6f1fa76d34f2698b7c6a8d083f4be3aa1a51fc88eb239f22f71f5fd37c030742",
+      "statement_hashes": [
+        "d55a0f371851e153da24e7a2f2968af67f589ea58dd0913583814d60d9c0f927"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "A space station provides a sustained habitable orbital platform for experimentation and operations.",
+      "group_key": "423ed4f7ebd1e5de4a676c74c62b76ac60a63c1dd833a083d3141d27e8b71611",
+      "statement_hashes": [
+        "c8e14160aaf0e515c0405d4c4d0e1a6e4d6869712af186f8c6f1e248a27651d8"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "vegSpectrum",
+        "ccrs"
+      ],
+      "explanation": "Different spectral responses can help separate vegetation, soil and water, with overlap between classes possible.",
+      "group_key": "c510290323837474fe97271b35050172d4c9573943a107475d9e20cb1f1b689e",
+      "statement_hashes": [
+        "a47ff8abf2db662f025d1a20a1f7f0e6fe17f8ec5d04cdf0c0cb3bb541fc7892"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "vegSpectrum",
+        "ccrs"
+      ],
+      "explanation": "Common spectral differences are established. The curves, axes and class descriptions in the specific diagram need inspection.",
+      "scope": "scan_dependent",
+      "group_key": "240ed73389022fd040d17011823d6019fd7fe2aa1f4af3530cdc337b5bde6a18",
+      "statement_hashes": [
+        "76ebcfb3457ae3cc520e6ecc14690241df82dfc5fbf8fed91ee263721de9759e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "classify"
+      ],
+      "explanation": "Supervised classification learns or applies class decision rules from labeled examples.",
+      "group_key": "463311265afb2e501f675952881ccab383e33f56778cf7f4b092b05e9f8fdb5e",
+      "statement_hashes": [
+        "59e9c046297f95f0fd3b1ea505051078b9dd2e1c053e1c43500289e2253ed1ee"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Smooth surfaces tend toward specular reflection and rough surfaces scatter more diffusely relative to the wavelength. Real surfaces can exhibit both.",
+      "group_key": "bacbc36cb390ee4d5954aaa3befd9cd46827737c5157fcb6be65f2ac229f6d44",
+      "statement_hashes": [
+        "445a80e2fcd8f77135e1172953e730d642fd6adda971f09149e1f11f45394b3c"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Image texture reflects the spatial frequency and arrangement of tonal variation and changes with resolution and scale.",
+      "group_key": "99a5644e8a2650281de64a27fbdab9f15b8fd2696bfb563b640ad06ee45eb9c7",
+      "statement_hashes": [
+        "52e268fb645d21ef9ab543bba2c1d192642cff6dacd0a9df75ea68e38d3f5240"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Smooth and coarse textures can aid interpretation. Verifying the depicted road and bush pattern requires the image.",
+      "scope": "scan_dependent",
+      "group_key": "2b9b52ea54c67c94c0a90138c29fde1855ba7d03564fa8fb31db985570712670",
+      "statement_hashes": [
+        "cb255d96efbd28716898956854225b956e64b654b2475d469f4a434947417d71"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "Tone describes relative image brightness. It depends on signal strength, illumination, sensor behavior and display.",
+      "group_key": "dd46547e25cbfbdba9740eefcfdef03c472b547123ab95ed375ec4e6af83476f",
+      "statement_hashes": [
+        "b24e09f4f949b8c9941448e6238a478dbd5ef8c468bc7843f589dd991a20a3c6"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "falseColor"
+      ],
+      "explanation": "A natural-color composite places visible red, green and blue measurements in their corresponding display channels.",
+      "group_key": "18b7080d5bdbbd9539b140f734ab833d3870359293ff7b052a6a59014141e27c",
+      "statement_hashes": [
+        "62340061237252da22b447f2bfcc50414246001019584e583f66e845a1e389e8"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "falseColor"
+      ],
+      "explanation": "Landsat imagery can make a true-color image, but the sensor and band assignment cannot be certified for the specific figure.",
+      "scope": "scan_dependent",
+      "group_key": "540df918316b986c63fc2170b2f3f4d4d73a9c30b9447d4f493e5bd394baecc6",
+      "statement_hashes": [
+        "4ac0c3513674db5626914e2f4e351dffae1c3105aaa12b9f9f399ac3163c3f27"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "classify"
+      ],
+      "explanation": "Unsupervised methods cluster image data by similarity. Analysts can later associate clusters with thematic classes.",
+      "group_key": "65429b601f87e4f8d9162a8a46b88da65599aa75a923794afade1d1f578dff63",
+      "statement_hashes": [
+        "69e4a53d2d5f167c363a95103a793e33a28eecd16a43ed61577f38031ff2ffdb"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "ccrs"
+      ],
+      "explanation": "The listed properties are established visual interpretation cues.",
+      "group_key": "7279f1afc6e09369bd1a968883f7ac8db0cf643c7abdba19f0f95effd91f952f",
+      "statement_hashes": [
+        "48e37b2e1c4b8c187de76861cf4b1681b79ce9fe489ef2f88f258c8137e06144"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "falseColor",
+        "ccrs"
+      ],
+      "explanation": "The validity of the table's assignments depends on the displayed Landsat band order, scene and stretch. Its contents require the scan.",
+      "scope": "scan_dependent",
+      "group_key": "77b5adb45ecda9223f84671a3daf6a9f437e6e0c49579d472f7eb3db7339fec9",
+      "statement_hashes": [
+        "04c32d60ec87948e6dcf8d3b8f7b80460af20583ebac73691769a3430b3dd521"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "em"
+      ],
+      "explanation": "Frequency counts cycles per unit time. Counting successive crests is one way to express it.",
+      "group_key": "411f2a5cf2b84212b5e6ec477cff6a59dffbbeeaf9e6b326011fc4c4188b8b0d",
+      "statement_hashes": [
+        "52b39ed3ff2a57965d3d11f80b65a6703727206ab8540f37fabf519ad7b92cf1"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "em"
+      ],
+      "explanation": "Wavelength is the distance between successive positions in phase, such as crests. Nanometers and meters are example units.",
+      "group_key": "321ed48e2f2621c9ed1c693ae0cb8be24a076497d0270d7894a40cdcd04d47a2",
+      "statement_hashes": [
+        "3fcf9a3516dae3c2b7ded0e2575894745962aa73b8330f2c5826aa96c8f4f5fd"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "em"
+      ],
+      "explanation": "The electromagnetic spectrum is well established, but the figure's wavelength cutoffs and labeling require inspection.",
+      "scope": "scan_dependent",
+      "group_key": "e666972caa0881a8245245229a04785d2a60e7145420a22ca9d2a287ac3ba233",
+      "statement_hashes": [
+        "d74ce81e060e01b72d1fd3c3262686725838b213c03d448316259153d7aa6188"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statsScale"
+      ],
+      "explanation": "Interval scales support meaningful differences, with an arbitrary origin rather than a meaningful absolute zero.",
+      "group_key": "9634dad07526d5fab419ab1e730dd3efd6de9b1c838ec82cdb86ce7cb79bf83d",
+      "statement_hashes": [
+        "5cda4f06df1075cd522c332a63d05b1fced654e3ce2da8f19c5d849ef4f5833a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statsScale"
+      ],
+      "explanation": "Levels of measurement affect which comparisons and analyses are appropriate.",
+      "group_key": "bf5f6df1906a72de8723c715da1d28f2f6280326dccff57bb69b63dee65c2e5a",
+      "statement_hashes": [
+        "a1f6fe4133a2c36dbb3f95abae93b97b7447ce934b9c538c017cfdf1a6cedcd0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "statsScale"
+      ],
+      "explanation": "The four-scale taxonomy is standard. Evaluating the precise comparisons in the table requires the original page.",
+      "scope": "scan_dependent",
+      "group_key": "d1fc77c61704989f7c6c4073b06907a1e1d5db241496b736fb8fb27cd2f03857",
+      "statement_hashes": [
+        "d00766657b7ecdd6dbf964b61a861bb1c6650d6c63a7e6935abae4292a335e65"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statsScale"
+      ],
+      "explanation": "Nominal categories have no intrinsic order or arithmetic distance. Their counts can still be analyzed.",
+      "group_key": "991f22e566240f657ee5ccd5c3afc80e98c5cb97fe2a008daa7b683b7dca4364",
+      "statement_hashes": [
+        "7ab2b92b48fc3e312ce84d00af9bbf6ec3f21409038e115098fb5ca5545f8817"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statsScale"
+      ],
+      "explanation": "Ordinal data preserve ordering without guaranteeing equal or measurable intervals.",
+      "group_key": "feae8f117da430cf8651d0210c852ba1e3e26a95c826b70b92216ea20177513e",
+      "statement_hashes": [
+        "5d2139c9de1444251acde0bd8ae5635f8d984dc828a7542247170b2a204c70cf"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statsScale"
+      ],
+      "explanation": "A ratio scale has a meaningful zero, so both differences and ratios can be interpreted.",
+      "group_key": "28259866b47c04aae77356f5cd0f04db21685de9d655d53135d8866faeb4897a",
+      "statement_hashes": [
+        "4934c1eebdaf84f1f44821d217ee4690f187c2b406b3c67bb7001169ab4a037f"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

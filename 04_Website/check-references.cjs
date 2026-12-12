@@ -67,7 +67,8 @@ async function check(page, touch) {
   assert.equal(await isOpen(), false);
   assert.equal(await references.getByRole('heading', {level: 4}).count(), 0);
   await activate(toggle);
-  const rows = findings.filter(row => covers(row, 'G000052'));
+  // Findings from the independent review (FND-C...) correct a textbook claim and carry no original quote.
+  const rows = findings.filter(row => covers(row, 'G000052') && originals.some(o => o.id === row.id));
   assert.equal(rows.length, 4);
   for (const finding of rows) {
     const entry = references.locator('details').filter({

@@ -93,7 +93,16 @@ class PinnedInputsTest(unittest.TestCase):
             # This historical import stays intact when later approved content is appended.
             self.assertEqual(integrated["claims"][:len(historical_claims)], historical_claims)
             # Findings that later approved ingestion appends (with their own sources) follow the pinned ones.
-            self.assertEqual(integrated["scientific_findings"][:len(findings)], findings)
+            # A later independent review (apply_independent_review.py) may reword a pinned finding in place; it then
+            # keeps the pinned wording as superseded_statement. Everything else in the pinned record must be unchanged.
+            reviewed = []
+            for row in integrated["scientific_findings"][:len(findings)]:
+                if "scientific_review" in row:
+                    row = {k: v for k, v in row.items() if k not in ("scientific_review",)}
+                    row["statement"] = row.pop("superseded_statement")
+                    row["scientific_sources"] = row["scientific_sources"][:-1]
+                reviewed.append(row)
+            self.assertEqual(reviewed, findings)
             self.assertEqual(integrated["finding_sources"][:len(originals)], originals)
             for name in ("claims", "coverage", "scientific_findings", "finding_sources", "manifest"):
                 self.assertEqual((REPO / f"03_Atlas_Core/data/{name}.json").read_bytes(),

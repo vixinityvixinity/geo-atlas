@@ -1,0 +1,598 @@
+{
+  "references": {
+    "jma": {
+      "url": "https://www.data.jma.go.jp/multi/cyclone/cyclone_caplink.html?lang=en",
+      "title": "Japan Meteorological Agency, Tropical Cyclone Information",
+      "locator": "Tropical storm and severe tropical storm thresholds"
+    },
+    "shelf": {
+      "url": "https://pubs.usgs.gov/of/1975/0061/report.pdf#page=32",
+      "title": "USGS, Mid-Atlantic Shelf",
+      "locator": "Variation in shelf width and shelf-break depth"
+    },
+    "rip": {
+      "url": "https://oceanservice.noaa.gov/facts/ripcurrent.html",
+      "title": "NOAA National Ocean Service, What is a rip current?",
+      "locator": "Channelized seaward current and difference from rip tide"
+    },
+    "landOcean": {
+      "url": "https://oceanservice.noaa.gov/facts/howmanyoceans.html",
+      "title": "NOAA National Ocean Service, How many oceans are there?",
+      "locator": "Ocean surface coverage"
+    },
+    "lightTime": {
+      "url": "https://science.nasa.gov/mission/voyager/voyager-1/voyager-1-what-is-a-light-day/",
+      "title": "NASA Voyager, What is a light-day?",
+      "locator": "Sun–Earth light travel time"
+    },
+    "waitangi": {
+      "url": "https://nzhistory.govt.nz/politics/treaty/the-treaty-in-brief",
+      "title": "NZ History, The Treaty in Brief",
+      "locator": "Treaty date, parties and differing texts"
+    },
+    "nzWars": {
+      "url": "https://nzhistory.govt.nz/war/new-zealands-19th-century-wars/nzwars-timeline",
+      "title": "NZ History, New Zealand Wars timeline",
+      "locator": "Post-1840 conflicts"
+    },
+    "lee1966": {
+      "url": "https://newdoc.nccu.edu.tw/teasyllabus/1102265813001/3_ATheoryOfMigration_EverettLee.pdf#page=5",
+      "title": "Everett S. Lee (1966), A Theory of Migration",
+      "locator": "Origin and destination, obstacles and personal factors"
+    },
+    "morocco": {
+      "url": "https://cadmus.eui.eu/bitstreams/9a30d350-1c6e-5091-8ecf-e6250de92a53/download#page=6",
+      "title": "European University Institute, Moroccan migrant educational attainment",
+      "locator": "OECD-DIOC 2010–11 chart"
+    },
+    "birth": {
+      "url": "https://unstats.un.org/unsd/demographic-social/Standards-and-Methods/files/Handbooks/crvs/Series_F7-E.pdf#page=216",
+      "title": "UN Statistics Division, Handbook on Vital Statistics",
+      "locator": "Crude live-birth rate"
+    },
+    "fertility": {
+      "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2025_wfr_2024_final.pdf#page=9",
+      "title": "UN DESA, World Fertility 2024",
+      "locator": "Period fertility and replacement level"
+    },
+    "chinaPolicy": {
+      "url": "https://www.un.org/development/desa/pd/sites/www.un.org.development.desa.pd/files/undesa_pd_2021_wpp-fertility_policies.pdf#page=31",
+      "title": "UN DESA, World Population Policies 2021: Fertility",
+      "locator": "Chinese policy chronology"
+    },
+    "china3": {
+      "url": "https://en.nhc.gov.cn/2021-08/23/c_84455.htm",
+      "title": "China National Health Commission, Population and Family Planning Law Amendment",
+      "locator": "Three-child provision"
+    },
+    "abs2020": {
+      "url": "https://www.abs.gov.au/statistics/people/population/national-state-and-territory-population/dec-2020",
+      "title": "Australian Bureau of Statistics, National, State and Territory Population, December 2020",
+      "locator": "National growth and natural increase"
+    },
+    "indiaFP": {
+      "url": "https://www.mohfw.gov.in/sites/default/files/Publication%20Health%20and%20Family%20Welfare%20Statistics%20in%20India%202023.pdf#page=170",
+      "title": "India Ministry of Health and Family Welfare, Statistics 2023",
+      "locator": "Family-planning methods"
+    },
+    "thaiAgeCross": {
+      "url": "https://thailand.unfpa.org/en/NTA-Global-BKK-2025-English",
+      "title": "UNFPA Thailand, National Transfer Accounts brief",
+      "locator": "Date of crossing the 20% mark"
+    },
+    "thaiAgeReg": {
+      "url": "https://www.dop.go.th/download/statistics/th1793240761-2616_0.pdf#page=6",
+      "title": "Thailand Department of Older Persons, Older Persons Statistics",
+      "locator": "Registered population measure"
+    },
+    "oldAgePension": {
+      "url": "https://www.gov.uk/government/publications/enews-from-gad-issue-35-april-2019--2/enews-from-gad-issue-35-april-2019",
+      "title": "UK Government Actuary's Department, history of the State Pension",
+      "locator": "1908 Old Age Pensions Act and age 70"
+    },
+    "onsAge70": {
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/lifeexpectancies/articles/howhaslifeexpectancychangedovertime/2015-09-09",
+      "title": "ONS, How has life expectancy changed over time?",
+      "locator": "Life expectancy conditional on surviving to age 70"
+    },
+    "lidar": {
+      "url": "https://edcintl.cr.usgs.gov/downloads/sciweb1/shared/co/nli_pecora/pecora_22/presentations/TS_1-6_USGS%20DEM%20Historical%20Change%20Detection%20Pecora%202022.pdf#page=20",
+      "title": "USGS, DEM Historical Change Detection",
+      "locator": "Topographic 1064 nm and bathymetric 532 nm"
+    },
+    "landsatBands": {
+      "url": "https://www.usgs.gov/faqs/what-are-band-designations-landsat-satellites",
+      "title": "USGS, Landsat Band Designations",
+      "locator": "TM band 6 and nominal scene dimensions"
+    },
+    "landsatCycle": {
+      "url": "https://www.usgs.gov/faqs/what-are-acquisition-schedules-landsat-satellites",
+      "title": "USGS, Landsat Acquisition Schedules",
+      "locator": "Repeat cycle and swath width"
+    },
+    "jarosite": {
+      "url": "https://www.qld.gov.au/environment/land/management/soil/acid-sulfate/identified",
+      "title": "Queensland Government, Identifying Acid Sulfate Soils",
+      "locator": "Actual and potential acid sulfate soils"
+    },
+    "salinity": {
+      "url": "https://www.fao.org/fileadmin/user_upload/GSP/pillar4/GSSmap_Technical_manual_3.pdf#page=30",
+      "title": "FAO Global Soil Partnership, Global Map of Salt-Affected Soils Technical Manual",
+      "locator": "Diagnostic properties and pH"
+    },
+    "statSample": {
+      "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm",
+      "title": "Statistics Canada, Probability sampling",
+      "locator": "Simple random, systematic and stratified sampling"
+    },
+    "statStrata": {
+      "url": "https://www150.statcan.gc.ca/n1/pub/12-001-x/2020002/article/00001/04-eng.htm",
+      "title": "Statistics Canada, Survey Methodology",
+      "locator": "Allocation among strata"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "wmolevel"
+      ],
+      "explanation": "Nimbostratus often spans more than one height level. Three kilometers is an example, not a defining altitude.",
+      "group_key": "52a3bf547527e6623b070e87899766a80f40d8848d8a6f9658f85b254a4e0694",
+      "statement_hashes": [
+        "268c1586f70163cf17217e638e432c9978ddf2b61078212545d293e490704420"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "nhcTerms",
+        "jma"
+      ],
+      "explanation": "NHC gives 34–63 knots, equivalent to roughly 63–117 km/h with rounding. JMA distinguishes a separate severe tropical storm class.",
+      "group_key": "34ff272e6d0d3a57ae3e68ddc9c09eb7ea070e068fd96c1afbc440765c6c7ad1",
+      "statement_hashes": [
+        "d15c543cb3d44c3e0a67178eb5ed2144fc2a00043d2d80eab46696582243675e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "windGradient",
+        "noaapress"
+      ],
+      "explanation": "Horizontal pressure gradients drive winds; unequal heating can create the gradients. There is no universal temperature difference at onset.",
+      "group_key": "390bbf1bbd6d12f36bf72228ff8cf7a1e213fe95d2022750836ede0a40de7394",
+      "statement_hashes": [
+        "ce2d72e0a24faf0c2cce3de393efca9a364f2e1678977504a9d41fcad5144275"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "shelf"
+      ],
+      "explanation": "Observed shelf widths and depths vary materially even within a region. The shelf break is the transition to the steeper slope.",
+      "group_key": "71c213988d1be07542a66b768233488c015e348ea17a397eb2e35bb3ac5d07de",
+      "statement_hashes": [
+        "4af1df782e4702a6e360bd70706725940d79dfd54753cdd1e068cf88594633d1"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "rip"
+      ],
+      "explanation": "NOAA distinguishes wave-driven rip currents from rapid tidal flows through constrictions. Exact figure arrows remain unverified.",
+      "scope": "mixed",
+      "group_key": "bf5c7196a6bf7c7c22c1cf8e1022b432ce6ccd33fd147c4962171cf72d72ab15",
+      "statement_hashes": [
+        "70ee7fa63fb43a610db6ad5a44314dc6d8123ce5479714566a406169c2ac4d03"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "landOcean"
+      ],
+      "explanation": "NOAA's rounded ocean cover of 71% implies approximately 29% land.",
+      "group_key": "2a2327c1092ca9badbd0d0d515f9bfe1b3ce0005e17fddbf40a3bfb5c3920f7f",
+      "statement_hashes": [
+        "52d3256d2a5dd8e8ffee674b8a0840365ba49b35e1cd9dd1071f2c4ffe8fb3d7"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "tsunami",
+        "tsunamiSpeed"
+      ],
+      "explanation": "The long-wave relation supports the approximate offshore speeds and slowing in shallow water. Open ocean tsunami heights can be well below a meter.",
+      "group_key": "dbc39cea1bb22b4eeb32d5e9a46ad25db403facaad8c24c28c1d297dfbb5673e",
+      "statement_hashes": [
+        "577562cc2e94db5b975aa5215d53c1a6b0d56a527f8433dd5f67f856917673e6"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "lightTime"
+      ],
+      "explanation": "A 1-au travel path at light speed takes about 499 seconds, or 8 minutes 19 seconds.",
+      "group_key": "b3b5e0ac992891275ab0d2781f358c08902151c8b7080a1ce2cf874b10e3edde",
+      "statement_hashes": [
+        "b93a4dc66417f37730793809d69c0c79ff0537f88e9d92851395061fa578d264"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "waitangi",
+        "nzWars"
+      ],
+      "explanation": "The British Crown and Māori leaders signed distinct language texts in 1840, and conflict continued afterward.",
+      "group_key": "120541bf7f633c708324ab57c4923a2ae66e8d7cac7bb13f49eaf06b340aeaeb",
+      "statement_hashes": [
+        "928b8c77e7e615165cd67baa47e0ea3760a78ebc10eb648911afccac64b61fb7"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "lee1966"
+      ],
+      "explanation": "Lee's article explicitly sets out the four categories named in the finding and acknowledges Ravenstein's preceding work.",
+      "group_key": "dee3ca51ae6b381bf52a9e5a8d29b1df6594191a450d290aff2014c3d85d4811",
+      "statement_hashes": [
+        "859c2578fed94b3ff6ae81f594b41a26581014de93ef376f386cc57d9ddd21c5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "morocco"
+      ],
+      "explanation": "The source chart compares high educational attainment within destination groups, not the distribution of workers among countries. The Thai caption remains uninspected.",
+      "scope": "mixed",
+      "group_key": "53cd46a88f98f310f2b0de54414aa067c165464ebe462572413eb6a8f68483fd",
+      "statement_hashes": [
+        "de12d0ca999dd4500a228b28ef6a83cda94289fd88b2e20253530b60f2e5791f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "birth"
+      ],
+      "explanation": "Crude birth rate uses live births in the numerator and the midyear total population in the denominator, scaled per thousand.",
+      "group_key": "2476d1a4c0fcfb529d4516fe11def63cf6d909b57724311facb96678265e29a1",
+      "statement_hashes": [
+        "6fff0b7e217df2564fd25e817dc60936ead2e28d4aadbfdfc2ea5d6fecb4fc29"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "fertility"
+      ],
+      "explanation": "Period TFR is a synthetic measure based on rates from a reference period, not the completed fertility of an actual cohort.",
+      "group_key": "1aebc1b26edc9ff6cd86b12e3be35922473f9f4e7e9ae3f5b73f15fe08443d97",
+      "statement_hashes": [
+        "3311ab3acc63a746304714bb497d4b5a65c6a1319bfece4bcb5a8c415e654b2a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "fertility"
+      ],
+      "explanation": "Replacement fertility is near 2.1 for low mortality and typical sex ratios. The book's figure and its separate 2.3 value remain unverified.",
+      "scope": "mixed",
+      "group_key": "d65c4630790322d8c4e5d90d97f47bf0ba396738d3808af35d23f51146c98fd4",
+      "statement_hashes": [
+        "d31c42d2adf562efed4b524c05bf2ace41fab0e6fb0bd01be5d5160b93152be8"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "chinaPolicy",
+        "china3"
+      ],
+      "explanation": "China's two- and three-child policy changes occurred after the cited chart's stated end. The historical dates should be labeled individually.",
+      "group_key": "e4d54369c1ebbbcc15361d7a0ec43265d70770389ea7c7318b39905581360298",
+      "statement_hashes": [
+        "cc3220583dd96aca8b8c3d4a1ed3d77fd43f188c6339de91bff105780ddecf50"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "abs2020"
+      ],
+      "explanation": "ABS's recorded growth and natural increase rule out a literally stationary population in the reference period.",
+      "group_key": "1cb375a2ba5938ebbf9faf30b5585acf067b02a741f2b459f2974c7d44bebb28",
+      "statement_hashes": [
+        "0f18428a298bee59c246de70bb890044eaa30a77a3bca034d80b79dcb278da31"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "indiaFP"
+      ],
+      "explanation": "Official statistics document multiple contraceptive and sterilization options.",
+      "group_key": "c487eb423d59da2e305f24f6dea20c1f943bb22a589a173a534cb40fd960bd6b",
+      "statement_hashes": [
+        "1d4a121795d0900c1d9c84dffc931b56924d9ab4cc8292ed5f32661ce7f0c4d3"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "thaiAgeCross",
+        "thaiAgeReg"
+      ],
+      "explanation": "The sources report a later crossing and a dated administrative percentage. The original 2021 figure should be identified as a past projection.",
+      "group_key": "ac4a95a5f10e095eb01dd0f9e55b55a1637e49c391da32525bc6f8ae9276951f",
+      "statement_hashes": [
+        "ac3bd8275065212cb5cf1a0543ff97f4920df4cfa815ab4377587de0ea4aa2ce"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "oldAgePension",
+        "onsAge70"
+      ],
+      "explanation": "The 1908 pension eligibility age was 70. Remaining life expectancy at eligibility is the relevant period measure, distinct from life expectancy at birth.",
+      "group_key": "3d38ac85ab3f6de9d7a13186d30b8b9a5f61e5191c837149f24dbaa071e6b5dc",
+      "statement_hashes": [
+        "5b707bc4f5674afaf3a03f9822db0f97bb68d64e7682dda1b0b2eed8a7101992"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "lidar"
+      ],
+      "explanation": "1064 nm and 532 nm are common topographic and bathymetric wavelengths respectively. Other instruments can use different wavelengths.",
+      "group_key": "afa9b3d86154e230d799b51a14c5796f6b9120229177aa34977d2d4e69209025",
+      "statement_hashes": [
+        "99e1b75c3e498f14e54d67c2050d01109a2df50d059883cec8234bc845456341"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "sunPhotosphere",
+        "falseColor"
+      ],
+      "explanation": "A roughly 5,800 K photospheric spectrum peaks near 0.5 µm per unit wavelength. The target and atmosphere modify reflected sunlight measured by instruments.",
+      "group_key": "d56ddfd70b7896a2ffb8091c9795a2f6e35f714f784436b81d2866f333bce60f",
+      "statement_hashes": [
+        "e30524bbbb751014ccbca15a91b077b2629e3fe14f5689d1bc6d4f7a3613540a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "landsatBands"
+      ],
+      "explanation": "USGS lists 10.40–12.50 µm for the Landsat TM thermal band.",
+      "group_key": "c455e7c8e977f09006aea06e8ac32a65d7e9b48fdc909f878ee7546cb5880e87",
+      "statement_hashes": [
+        "0853fb77caab29b5de16344179035825eec8066741663866d9a4fef422adf0c5"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "landsatCycle"
+      ],
+      "explanation": "The per-satellite repeat is 16 days. The offset pair offers an eight-day nominal interval, independent of usable observations.",
+      "group_key": "50e36fbbb8176143b37e63bdf008487bc26ef15b9f11594f865ddcb6e1e8d0bd",
+      "statement_hashes": [
+        "04077ee7bae8707f0bac859b2bcfdd07c2652f2e2ab4b8cb04c1001883ad1f34"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "landsatCycle",
+        "landsatBands"
+      ],
+      "explanation": "USGS distinguishes nominal 185 km swath from approximate 170 by 183 km packaged scenes.",
+      "group_key": "6da92edfcc7cfc6e5553ceb33b2d70505eb1993ae45adb0a6558a45847f4b19f",
+      "statement_hashes": [
+        "d76c5a96fb4f5b84172a04ee16cc0df95fb464556e40dfc9d79f6239e7dc6add"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "modis"
+      ],
+      "explanation": "MODIS specifications list nominal 500 m resolution for bands 3–7.",
+      "group_key": "5e12c017a8665f544fa3092a32b5725f873020c550b57c30cd37e24bee949a76",
+      "statement_hashes": [
+        "9e5b48a3f92efd58b45d2d3d13b76d620e788ee3b7399f55cce0a7b3d2e27186"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "modis"
+      ],
+      "explanation": "The NASA spec gives a scan dimension of 2,330 km cross-track and 10 km along-track at nadir. Multi-scan products need a separate definition.",
+      "group_key": "9ec92465dfc8016df321a199bd48e8ab6bc19bc6f47f542edfe1287bee2ff17a",
+      "statement_hashes": [
+        "260f99a5c51fb320b7e207f621c5b1e96e881089847ceb6a0cac13d020facc8e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "classify"
+      ],
+      "explanation": "Training labels distinguish supervised methods. Random sampling or initialization is optional.",
+      "group_key": "dd1730cce047486c6ea0d1a3b39347af42996ed179101f2533e4d1a22db146e8",
+      "statement_hashes": [
+        "d5643fa07e9209231a0a27cbaaa0545f6c81f740265faa17649e7f20ef2e44ac"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "jarosite"
+      ],
+      "explanation": "Visible jarosite is possible in oxidized profiles but is not obligatory. Oxidation can acidify previously reduced material.",
+      "group_key": "20a8afdeb1fe5443cf18863623e6f98c9103799c8c36fc38564680b3939fbfe0",
+      "statement_hashes": [
+        "eda6d1cc7563452c7ca77a086cfe4175022046e84e86a83ad1d9caf32a5c6e6a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "salinity"
+      ],
+      "explanation": "Electrical conductivity, sodicity measures and pH diagnose different aspects of salt-affected soils.",
+      "group_key": "8857ba9359f47d2a5e56a59d7db647306b45c991574d987624023576e69004d4",
+      "statement_hashes": [
+        "7d5379318086907d8bee5258ef8499946dcedc0f93c6bc7e3a8f1cc2b7833954"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statSample"
+      ],
+      "explanation": "Other probability designs support uncertainty estimation. Simple random sampling makes every sample of a given size equally likely.",
+      "group_key": "3fee760d901084289f3c745959302b03fee1f5b810dea2e0b019f043b4443327",
+      "statement_hashes": [
+        "0e4e1555bfcf11e8598954708b6efec4c21e75070072084a7905b9e780de7f41"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statSample"
+      ],
+      "explanation": "The progression follows the stated start and interval. An equal-probability systematic design uses a randomized start.",
+      "group_key": "f5d07c72bfbd2f262c740b0467f710e8cbeda198c71b89189b980ce4e42ddc4d",
+      "statement_hashes": [
+        "746b5d7d14467b0e8d42b3005f44035302ea7640dbdd543a3c7a70c39aa202c2"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "statSample",
+        "statStrata"
+      ],
+      "explanation": "Proportional allocation applies a constant sampling fraction to all strata. Equal allocation applies a constant sample count.",
+      "group_key": "b874bfb0938276b6a0564e4feffabac708911fabc56893860fa21e5a3663355c",
+      "statement_hashes": [
+        "6e86b701306250c343b8b404c6889c75f1793b7f128ea47aead97b2487f3e77e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}

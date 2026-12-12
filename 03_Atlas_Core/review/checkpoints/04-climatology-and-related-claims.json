@@ -1,0 +1,663 @@
+{
+  "references": {
+    "dryadia": {
+      "url": "https://www.noaa.gov/jetstream/upperair/severe-weather",
+      "title": "NOAA JetStream, Severe Weather",
+      "locator": "Dry adiabatic lapse rate and lifting condensation level"
+    },
+    "adiabatic": {
+      "url": "https://forecast.weather.gov/glossary.php?word=diabatic",
+      "title": "NWS glossary",
+      "locator": "Adiabatic and moist adiabatic lapse rate"
+    },
+    "pressure": {
+      "url": "https://www.noaa.gov/jetstream/atmosphere/air-pressure",
+      "title": "NOAA JetStream, Air Pressure",
+      "locator": "Pressure and overlying air"
+    },
+    "paleo": {
+      "url": "https://www.ncei.noaa.gov/products/paleoclimatology",
+      "title": "NOAA NCEI, Paleoclimatology",
+      "locator": "Proxy archive types"
+    },
+    "enso": {
+      "url": "https://www.climate.gov/news-features/understanding-climate/climate-variability-southern-oscillation-index",
+      "title": "NOAA Climate.gov, Climate Variability: Southern Oscillation Index",
+      "locator": "Tahiti–Darwin pressure and ENSO"
+    },
+    "circulation": {
+      "url": "https://repository.library.noaa.gov/view/noaa/32293/noaa_32293_DS1.pdf#page=2",
+      "title": "NOAA, Large-Scale Circulation and Climate Variability",
+      "locator": "Idealized circulation cells and pressure belts"
+    },
+    "windGradient": {
+      "url": "https://www.aoml.noaa.gov/ftp/hrd/annane/prelim_notes/Forecasting_manual.pdf#page=64",
+      "title": "NOAA AOML, Forecasting Manual",
+      "locator": "Pressure-gradient force and isobars"
+    },
+    "conveyor": {
+      "url": "https://oceanservice.noaa.gov/facts/conveyor.html",
+      "title": "NOAA National Ocean Service, Global ocean conveyor belt",
+      "locator": "Deep and surface circulation"
+    },
+    "wgs84": {
+      "url": "https://earth-info.nga.mil/?action=wgs84&dir=wgs84",
+      "title": "NGA Geomatics, WGS 84",
+      "locator": "Reference ellipsoid"
+    }
+  },
+  "results": [
+    {
+      "verdict": "supported",
+      "references": [
+        "adiabatic"
+      ],
+      "explanation": "A rising parcel expands and cools as external pressure falls, with an adiabatic process assuming no heat exchange.",
+      "group_key": "be20b4ee7e789da54861c2900f77420439a77ec538dd3ee8492077f2b6a20e0b",
+      "statement_hashes": [
+        "47ffcdc2e78c67cb42694a626830c5c9f1a6563b1821f1f8a44d08e1eb46b75d"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "adiabatic"
+      ],
+      "explanation": "Adiabatic parcel cooling and warming are documented. Verifying the figure's contents requires the scan.",
+      "scope": "scan_dependent",
+      "group_key": "4f4e48f25cc5d0c7ed74ca1067d4b9188f2138fb6c50679ae8c788a79960752e",
+      "statement_hashes": [
+        "406702d852ff7bed9d6e514a8866fcefffb0d15a0f4bf6218c2270e4a969ac10"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "pressure"
+      ],
+      "explanation": "For an atmosphere close to hydrostatic balance, pressure corresponds to the weight per unit area of the air column above.",
+      "group_key": "910bf16b9e0a29d4caee61a58e71fd7c7f160377a28100205d1c96a668f3955a",
+      "statement_hashes": [
+        "cf9b7f06d371411eacae589720cedabed1a86fd15d70366e2a8963758eb3f086"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "koppen",
+        "extra"
+      ],
+      "explanation": "Climate classification families use different criteria. Temperature and precipitation characterize empirical schemes, while circulation can inform genetic schemes and vegetation can guide boundary interpretation.",
+      "group_key": "b4aec4a534025dbdf74294871b4fcc7992330692414f1ced1d07650edb69d795",
+      "statement_hashes": [
+        "1d7394cbf842d35ee57f961163fcf3defd4e035faa6f2dab8728a8a2c67ffd6e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "paleo"
+      ],
+      "explanation": "These are recognized paleoclimate archives. Their signals need calibration and interpretation.",
+      "group_key": "63a167411f49f2a11d3e40111dbc72deecc79de7c7e8cc789f3f89120a09c49c",
+      "statement_hashes": [
+        "14943c032e3f8ea9746b9490a16c8a8eb6cc3a729f20094040bfda77314eba46"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "The coldest-month threshold varies between Köppen–Geiger implementations, and Beck et al. use 0 °C. Label the chosen implementation.",
+      "corrected_statement": "In commonly used Köppen–Geiger implementations, D climates have a warmest-month mean above 10 °C and a coldest-month mean at or below a defined threshold, often 0 °C or −3 °C.",
+      "group_key": "14c85d61acc7468cbd4f5f44a5c6968c24d2cdcc3ceb3ddb76d70e1a62d74dda",
+      "statement_hashes": [
+        "5779eb6d43260a90a89d4145fbef414ce24cd5f1c47e9b46c876b7c2c81078fb"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "noaapress"
+      ],
+      "explanation": "Horizontal Coriolis deflection is to the right in the Northern Hemisphere and left in the Southern Hemisphere.",
+      "group_key": "ff3e434852b6a82aa4a00234ecb02152df49514a44ac0dbe599051328a339584",
+      "statement_hashes": [
+        "3eeaa8faf1fc415f0e33a66df037bb9363efaa77e026aca06431b4eef9376e85"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "noaapress"
+      ],
+      "explanation": "The directional rule is corroborated, but the specific depicted flows and arrows cannot be checked without the figure.",
+      "scope": "scan_dependent",
+      "group_key": "bd9fb60fee20ba003ef724146f511bacd2c7a1c090e1a097ecc062d2b7cf33ec",
+      "statement_hashes": [
+        "2515f39ded689f6e2b8cde4640f1403a426676c7ffe29a3151b2d598b2c7d700"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "In Köppen–Geiger, the threshold is calculated from temperature and precipitation seasonality. A fixed 250 mm cutoff is a rough generalization, and deserts also occur in coastal regions.",
+      "corrected_statement": "The Köppen–Geiger BW desert group is the drier subtype of the B group. It has annual precipitation below half the aridity threshold calculated from temperature and the seasonal distribution of precipitation.",
+      "group_key": "d36cb3c69893e49b21c327984290ec8c5a1ad4cec118b842c915ae6d6d6f5028",
+      "statement_hashes": [
+        "d4efe5c691bbed65d3a4ef4595a56c7ef9db5024a602b45688f87fd4c3ba3e0a"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "dryadia"
+      ],
+      "explanation": "The dry rate is about 9.8 °C/km, and the stated 10 °C/km and 5.5 °F per 1,000 ft are reasonable rounded approximations for unsaturated ascent.",
+      "group_key": "da9313e0c960eb84dc6565d5b23a6ab83dafc3d3fa83de7f2a6e7585d1c40fd8",
+      "statement_hashes": [
+        "ea144d0f4ba55b6950573662a79dd16aba0897c36c7e918450fa409fca4c88ed"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "enso"
+      ],
+      "explanation": "ENSO is a coupled tropical Pacific ocean–atmosphere pattern involving sea-surface temperature and atmospheric circulation and pressure.",
+      "group_key": "68ce8e229f274cc899ed8c17c65404fef15d8beafc777fdd3e08e188661ee720",
+      "statement_hashes": [
+        "9d438e275929106694d2a757071da718613098d7bf953b6830ad0df4e7d1b37a"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "enso"
+      ],
+      "explanation": "The neutral tropical Pacific circulation is established. The unusual regional wording and the displayed currents require the original diagram.",
+      "scope": "scan_dependent",
+      "group_key": "7ecb253a54a2ff192705308520513673648334e24c22f0493aed1aeb8dc86655",
+      "statement_hashes": [
+        "9f680cbf32ec65747d9a50edbcc81718abd4fd2f3c6e1890b4b60694a1ba873a"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "enso"
+      ],
+      "explanation": "El Niño is an established ENSO phase, but the figure's region and exact depiction require inspection.",
+      "scope": "scan_dependent",
+      "group_key": "981a976d1df64b545d6f6aaf1afbd3bbafe06a81d2fc48c931fff210cfd19696",
+      "statement_hashes": [
+        "e34517cf03c127f027f16049876414fcb7d2e2970c56cfef0c5817337bd5351e"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "circulation",
+        "noaapress"
+      ],
+      "explanation": "Convergence and ascent near the equator are standard in an idealized model. The quoted latitude band is schematic and shifts seasonally and regionally.",
+      "group_key": "69d78acb952032edbfd54ed9faab7ce665872be0be6995debaf40b24e4224b1b",
+      "statement_hashes": [
+        "adbd416e7235e2d3368bf84c82c20133dde2106003630681a3951de115fd5842"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "EF is the ice-cap climate with a warmest-month mean no higher than freezing in Beck's implementation. It occurs chiefly in polar regions and can occur at very high elevation.",
+      "group_key": "dc111f81a5e1878a109fc44fa29ef6bed2a05e4c8545e3bf12a8eef6bc327296",
+      "statement_hashes": [
+        "701ab55a638faa167ff03c47c9177dc042b092f32f67e6de977983bf5dc45113"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "The parent group E is the polar group, including both tundra and ice-cap climates. Some implementations include the 10 °C boundary.",
+      "corrected_statement": "Köppen–Geiger polar climates (E) have a warmest-month mean temperature at or below 10 °C in the Beck et al. implementation. They include tundra (ET) and ice-cap climates (EF).",
+      "group_key": "8a6ff773e24d12a40665b7c504d59f869414628d95a0c7d5a39fc61413902b3d",
+      "statement_hashes": [
+        "d97b992e964f90f3db574371ca4514fde5d520af60bc3b5adebb5268fd69ea5d"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "paleo"
+      ],
+      "explanation": "Ice cores preserve proxy records including isotope, dust and gas information useful for climate reconstruction.",
+      "group_key": "d6e61134d6c42ee37c1739574db6755ebb2cf4190a50f6c83b3e96b7dc93deb1",
+      "statement_hashes": [
+        "500e4df67cc41f80e7f2d45c063acf3994c3a3ebdf8c07fbee77e390279a0b05"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "The standard five major groups use temperature and precipitation thresholds.",
+      "group_key": "ec2f2478081139fc7951b37edbfdcc6a2dd84dfdd34a15eab54744bcc60175b9",
+      "statement_hashes": [
+        "6e714e4317fc8a9c56c1e2866b4bdde2aa7697279196cc40ffbae83f64ac45c3"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "dryadia"
+      ],
+      "explanation": "The LCL is where a parcel lifted dry adiabatically first reaches saturation.",
+      "group_key": "7cd34f0c1529f115152a910f67ef8ae01393b6c07c8d0ee508cf39058db86ff6",
+      "statement_hashes": [
+        "63eac4a7e5ae5856cbc54c86c71ededcee7920a187ae605575500d661b6e5b37"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "Dry summers and wetter winters are characteristic. Köppen–Geiger uses relative and absolute thresholds for the driest summer month.",
+      "group_key": "7392df4ba8ac0132a388b91c41d8e4fcd53c854d2ccbd01ae9f3f189452f1596",
+      "statement_hashes": [
+        "8b8778ccdf73111903157558eae96a42f98b56e5b99c2f87d978109e23f02ec0"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "paleo"
+      ],
+      "explanation": "Paleoclimatology reconstructs past climates from proxies and tests explanations for climate behavior.",
+      "group_key": "765ecdb3987c2fcf8d978a4c71141bf1dc8b3ef9a9c1270e02f0c20d2bcf0ba1",
+      "statement_hashes": [
+        "aa08b754b9f61f0cf360e0d48d95fa440d21029d59d42c44e1fdf56e5336ceed"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "circulation"
+      ],
+      "explanation": "The schematic polar-cell surface branch spans approximately 60° to 90°. Severe winds are not a defining feature.",
+      "corrected_statement": "In an idealized three-cell circulation, polar easterlies are the mainly east-to-west surface winds from polar highs toward the subpolar lows, roughly poleward of 60° in each hemisphere.",
+      "group_key": "1bd427e39f20300c68d03eecaabece1e8ceb5b6a527ec2aecde7f8a83274d24c",
+      "statement_hashes": [
+        "3f6297e7af30a3be1bcd5012717e8e2b761e09190749a1bc20a5e33fcc6a6ff2"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "circulation",
+        "noaapress"
+      ],
+      "explanation": "The polar high is a climatological idealization. Its location and pressure vary, and no fixed 1,030–1,032 hPa range defines it.",
+      "corrected_statement": "The polar high is a broad region of relatively high surface pressure in the idealized polar circulation. Its strength and position vary with location and time.",
+      "group_key": "5053bac5832a9e713fe2567b2df587296e25bb6453132b5401bc8e1aa0478d3d",
+      "statement_hashes": [
+        "b542f5056c1d403bd2f4335e162d035810047a5a03c8c0608d3b79b67d8c03ea"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "windGradient"
+      ],
+      "explanation": "Closely spaced isobars indicate a larger horizontal pressure gradient and generally stronger wind, other conditions being comparable.",
+      "group_key": "dac83f0fb6635cd4c95a5eb1dca15170db7ce8690554d7e5c2793bc6ce8122ae",
+      "statement_hashes": [
+        "638b2109dd7ec05e485907055ec8c157d47361fe8f46ab935ab478ffe1378ca5"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [
+        "windGradient"
+      ],
+      "explanation": "The isobar and wind relationship is established, but the specific arrows and lines in Figure 3.12 require the scan.",
+      "scope": "scan_dependent",
+      "group_key": "33af9c3d6ff65be85e862a0adaf383d14e8432811b02e177327834b92a822430",
+      "statement_hashes": [
+        "a834de4c75f15d8e4f7b78d51583565cb3c642dd337d2d716fb739eff0a41688"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "enso"
+      ],
+      "explanation": "The Southern Oscillation concerns an east–west tropical Pacific pressure seesaw, commonly indexed between Tahiti and Darwin. Describing it as a contrast between whole ocean basins is misleading.",
+      "corrected_statement": "The Southern Oscillation is a fluctuation in surface pressure across the tropical Pacific and Maritime Continent region. Its conventional index uses pressure anomalies at Tahiti and Darwin.",
+      "group_key": "408107d3879af806038ce688d7be9477661eed3baac5217bbcac3abcf6256d19",
+      "statement_hashes": [
+        "57caec884e2a532b4e840889e15374e0e86fb401ec2f4954cb39e9971fe62a64"
+      ],
+      "review_risk": "medium",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "The fixed annual range and vegetation do not define BS. The classification uses a seasonality- and temperature-adjusted aridity threshold.",
+      "corrected_statement": "The Köppen–Geiger steppe group (BS) is the semiarid subtype of the B group. Annual precipitation is at least half the calculated aridity threshold but falls below the full threshold.",
+      "group_key": "37e2201761095facef7c9b74e4d8478414dd1d9441956598e1a61bb2ea41a2af",
+      "statement_hashes": [
+        "ce51aa3ccc01e87b1de05b9222226febed6e7d3a5a7d381634d6e8e5faefa2c2"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "circulation",
+        "extra"
+      ],
+      "explanation": "The subpolar lows are a broad climatological feature near 60° with frequent extratropical cyclone activity. Latitude varies.",
+      "group_key": "b78f302fdc8bc898d0b897ccb4d5432c10f9f1688aed9bdf0bb4b24e782f8271",
+      "statement_hashes": [
+        "67103617259fd3cf52d20c6af9082c560a12a54cbc10aaa8036c29dff1d41d28"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "circulation",
+        "noaapress"
+      ],
+      "explanation": "Descending subtropical air around the poleward edge of the Hadley cells contributes to high surface pressure and many subtropical deserts. Exact boundaries vary.",
+      "group_key": "80b8e5b9ae4ff4c3af823cbb8a8168e3ca69151532aef847ead174d917c2ca4d",
+      "statement_hashes": [
+        "596227c2c1212a533d0c7e7212eafe7d63ed4b7105750dbef4f1b26815315df3"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [],
+      "explanation": "The wording conveys the ordinary meteorological quantity expressing how warm or cold the air is.",
+      "group_key": "f5909f959b36a6a890cd150e14390cfe68e526bf18bc2f35f80a961ac7ef7308",
+      "statement_hashes": [
+        "431940d6e9036be06e8ff17d5811996bde06be0566ebfd0620fb72adefc74278"
+      ],
+      "review_risk": "medium",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "circulation",
+        "noaapress"
+      ],
+      "explanation": "The trades flow equatorward from subtropical highs. A practical lower latitude boundary follows the migrating convergence zone.",
+      "group_key": "83532d275a48b78e68038afaae77eac983ba64f9b8c46cb316e92c096c004b8f",
+      "statement_hashes": [
+        "fbacba68cf75db5d585b12d820996357feafce16fea6a9c72838eb2e2f48ce60"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "The tropical A criterion includes equality at 18 °C and is applied after excluding dry B climates.",
+      "corrected_statement": "In the Beck et al. Köppen–Geiger implementation, tropical A climates are non-B climates with a mean temperature of at least 18 °C in the coldest month. Precipitation distinguishes their subtypes.",
+      "group_key": "2c4ef60a3c10c1b59c32478f8adf6393845e1d1351d45235c9d458d4e045525b",
+      "statement_hashes": [
+        "9e3e8e1403baf5b7495254788a69b4ee5c9bd5fff00ada87fdfc40c3a78af551"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "Am is set by the driest-month and annual precipitation thresholds. The count of dry months is not fixed.",
+      "corrected_statement": "Am is a tropical Köppen–Geiger subtype with a driest month below 60 mm of precipitation but at or above 100 minus annual precipitation divided by 25, using millimeters.",
+      "group_key": "4a6cdd8812e70d7e04695f76864939914d6e49d505ef6d31dd7b1c4f74da3fba",
+      "statement_hashes": [
+        "2c7fc9f3934c42be2ac6c276e8039490e15ad1e7d57cec10d54ca29a1f1ad903"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "Af includes exactly 60 mm in the driest month.",
+      "corrected_statement": "In the Köppen–Geiger tropical group, Af has at least 60 mm of precipitation in the driest month.",
+      "group_key": "91868007e11134b8ecbc694bd9ecc8cec9469faa7a8869495c25fb0c5d4d2186",
+      "statement_hashes": [
+        "c74f116fed12059a269e1e49ee10948753fdd5d8b4c40382fe65c86b8b7ba551"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The plants and their attribution to the 2002 source cannot be checked without the illustration or a uniquely identified original.",
+      "scope": "scan_dependent",
+      "group_key": "bc8715854610a64f23e20ad08fefe520ddaee9ff433dc16fee6eb07c0d5fa86b",
+      "statement_hashes": [
+        "65f1ba773244567d147c8f144484cec3294dd684b28632c09d8db37dc29b85e1"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "Aw generally has a wet and dry season, but classification uses the driest-month threshold and seasonal phase rather than counting months below 60 mm.",
+      "corrected_statement": "Aw denotes a tropical savanna climate with a dry winter. Köppen–Geiger uses driest-month and annual precipitation thresholds to distinguish it from tropical rainforest and monsoon climates.",
+      "group_key": "c995b964d70bcef716fbd5e406b41cb1f621fd5b8acf28041f1c022498864e02",
+      "statement_hashes": [
+        "ca7c59b2023705202bea5f9563120af080fdd689768321164cf70b877f072e39"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "unsure",
+      "references": [],
+      "explanation": "The claim is about plant identifications in a specific unavailable figure.",
+      "scope": "scan_dependent",
+      "group_key": "7bf1ae2833b62fde4980e247520298b41498b5e5bafddeeab03a336c30de26f1",
+      "statement_hashes": [
+        "52f9340a7232c3030e5bf6baf1b178e83c648c7257fd7977c8163828da9ab579"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "ET is defined thermally. Its warmest month is above freezing and at or below 10 °C in Beck's version, regardless of seasonal ice cover or number of thaw months.",
+      "corrected_statement": "Köppen–Geiger tundra climate (ET) has a warmest-month mean above 0 °C and at or below 10 °C in the Beck et al. implementation. It occurs at high latitudes and can occur at high elevations.",
+      "group_key": "a377646d7e0653aad38e420f8650b57d5cd4cbcdfb802addd13623cdb2126c54",
+      "statement_hashes": [
+        "7b147c1a380bc481f425051ce6bdc110d0a10dc8276344160fffd8bec46b7a4c"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "koppen"
+      ],
+      "explanation": "Cold-month bounds depend on the implementation, and the warmest month and exclusion of arid climates also matter.",
+      "corrected_statement": "In Beck et al.'s Köppen–Geiger implementation, C climates are non-B climates with a warmest month above 10 °C and a coldest-month mean above 0 °C but below 18 °C. Other versions use −3 °C as the colder boundary.",
+      "group_key": "33fe5a0729dc93cc388dc6ae1a63a82a610265f1df200cae28af31589205ef0b",
+      "statement_hashes": [
+        "d6fec646983cbbf2690772dcb8679da43d80b719f55874d99703c68288f0c73e"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "circulation",
+        "noaapress"
+      ],
+      "explanation": "Midlatitude westerlies occupy approximately the 30–60° zone in the idealized circulation model.",
+      "group_key": "174bd73ef73db69c6c6a975fe9478efda4cf47a3773f15cb215f7987508bcab5",
+      "statement_hashes": [
+        "88305c358c4338510b1e7aeea1e36bcf4dd7da17a5793794700c720dbe262844"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "corrected",
+      "references": [
+        "adiabatic"
+      ],
+      "explanation": "The moist adiabatic lapse rate varies with the temperature and pressure of a saturated parcel. Six degrees per kilometer is a representative approximation.",
+      "corrected_statement": "Saturated rising air cools at a variable moist adiabatic lapse rate, often illustrated as about 6 °C/km. Latent heating generally makes it smaller than the dry adiabatic rate.",
+      "group_key": "ae634480973329797a74e6e3648d978f1ea4a66705c5f9da1131f92f2a625a84",
+      "statement_hashes": [
+        "86b8933c4276a47c5279ccffd5f7d6ec2d180fa29b62c0ab268f9b1d3b0bc632"
+      ],
+      "review_risk": "high",
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "conveyor"
+      ],
+      "explanation": "Large-scale overturning connects warm and cold currents and redistributes heat. The conveyor belt is a schematic of more complex flows.",
+      "group_key": "24dfc159f33a6c4dfe01e8ec89169da1b1382bcd7658a1f1816463b8f57b8a9d",
+      "statement_hashes": [
+        "64040a8daa63fc6e097ede5985867b1102060f13e6a151a677f56124f8b7aad4"
+      ],
+      "review_risk": "low",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    },
+    {
+      "verdict": "supported",
+      "references": [
+        "wgs84",
+        "gps"
+      ],
+      "explanation": "GPS uses WGS 84, whose geodetic heights are ellipsoidal. Receivers may display a converted height referenced to a geoid model.",
+      "group_key": "23d42f790416974f8a5e0df838bdc4f82f4f7c6dc2de3df5e045b85bb3c5d242",
+      "statement_hashes": [
+        "7236363fc190c9ee420c9abbfad677d46dd32991d17e6b75f5d7a92c8b5b6d8f"
+      ],
+      "review_risk": "high",
+      "corrected_statement": null,
+      "scan_status": "not_inspected"
+    }
+  ],
+  "snapshot": "e6c99deec4cc077d5cf3c49cdf6673b3b950f1e0"
+}
