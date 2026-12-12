@@ -71,6 +71,8 @@ jobs:
           ATLAS_WORLD_DIST="$RUNNER_TEMP/sec-preview" ATLAS_PREVIEW_STAGED="$RUNNER_TEMP/sec-staged" node 04_Website/world/check-preview.cjs
       - name: Test the release artifact on desktop and phone
         run: ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist" node 04_Website/regions/check-touch.cjs
+      - name: Regions startup and pan/zoom budgets
+        run: ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist" node 04_Website/regions/check-perf.cjs
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-dist-${{ github.sha }}
