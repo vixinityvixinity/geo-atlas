@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "workspaceSync": {"tool": "08_Tools/sync/sync.py", "usage": "08_Tools/sync/README.md", "review": "08_Tools/sync/website-review.md", "releaseTest": "08_Tools/sync/check-release.cjs"},
   "scanCheckApplied": {"date": "2026-12-12", "tool": "08_Tools/review/apply_scan_check.py", "test": "08_Tools/review/test_apply_scan_check.py", "source": "03_Atlas_Core/review/unsure-scan-check-claude.json (PR 61)", "claimsDemoted": 6, "findingsAdded": 6, "supportedMarked": 117, "unsureUntouched": 1, "idsAllocated": 0},
   "independentReviewApplied": {"date": "2026-12-12", "tool": "08_Tools/review/apply_independent_review.py", "test": "08_Tools/review/test_apply_independent_review.py", "review": "03_Atlas_Core/review/independent-claim-review-codex.json (Codex, PR 59)", "claimsDemoted": 171, "findingsAdded": 171, "findingsReworded": 2, "unsureUntouched": 124, "idsAllocated": 0},
   "taxonomyHeadingReview": {"date": "2026-12-11", "tools": ["08_Tools/taxonomy/fold_concepts.py", "08_Tools/taxonomy/split_headings.py"], "specs": ["03_Atlas_Core/taxonomy/fold-concepts.json", "03_Atlas_Core/taxonomy/split-headings.json"], "conceptsFolded": 0, "coreConcepts": 551, "parentsOver10": 0, "status": "provisional Claude review, Thai labels unverified, not deployed"},

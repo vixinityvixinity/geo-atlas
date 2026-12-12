@@ -26,6 +26,8 @@ jobs:
           node-version: "22"
       - name: Unit tests and workspace gate
         run: python -B -X utf8 08_Tools/verification/run_tests.py
+      - name: Workspace sync fixtures
+        run: python -B -X utf8 -m unittest discover -s 08_Tools/sync
       - name: Full gate and reproducible Core-only regions build
         run: |
           python -B -X utf8 08_Tools/build_site.py
@@ -70,7 +72,10 @@ jobs:
           python -B -X utf8 04_Website/build_world.py --staged "$RUNNER_TEMP/sec-staged" --out "$RUNNER_TEMP/sec-preview"
           ATLAS_WORLD_DIST="$RUNNER_TEMP/sec-preview" ATLAS_PREVIEW_STAGED="$RUNNER_TEMP/sec-staged" node 04_Website/world/check-preview.cjs
       - name: Test the release artifact on desktop and phone
-        run: ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist" node 04_Website/regions/check-touch.cjs
+        run: |
+          export ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist"
+          node 04_Website/regions/check-touch.cjs
+          node 08_Tools/sync/check-release.cjs
       - name: Regions startup and pan/zoom budgets
         run: ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist" node 04_Website/regions/check-perf.cjs
       - uses: actions/upload-artifact@v4

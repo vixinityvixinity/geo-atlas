@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -65,6 +66,28 @@ def revision():
     return git("rev-parse", "HEAD")
 
 
+def packaged_labs(snapshot, dist, records):
+    # Resolve existing website integrations independently of Core review status.
+    website = read(snapshot / "04_Website/src/data/assets.json")
+    labs = read(dist / "geolab/simulation-assets.json")["assets"]
+    launches = {}
+    for asset in website:
+        if asset["kind"] != "simulation" or asset["status"] != "integrated":
+            continue
+        matches = [a for a in records["assets"] if a["id"] == asset["id"]
+                   and a["kind"] == "simulation" and a["nodes"] == asset["nodes"]]
+        entries = [lab["entry"] for lab in labs if lab["id"] == asset["simulation_id"]]
+        file = asset["file"]
+        if (len(matches) != 1 or len(entries) != 1 or file != "geolab/" + entries[0]
+                or not re.fullmatch(r"geolab/[\w-]+\.html", file) or not (dist / file).is_file()):
+            raise ValueError(f"Unresolved GeoLab mapping for {asset['id']}")
+        launches[asset["id"]] = file
+    if not launches:
+        raise ValueError("Missing GeoLab integration")
+    data = json.dumps(launches, sort_keys=True).replace("<", r"\u003c")
+    return f'<script id="atlas-labs" type="application/json">{data}</script>'
+
+
 def build():
     commit = revision()
     output = ROOT / ".site-build" / commit
@@ -113,7 +136,7 @@ def build():
         (dist / name).write_bytes(("window.atlasContours(" + contours + ");\n").encode())
         overview = json.dumps(cache, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
         slot = f'<script id="atlas-geometry" type="application/json" data-detail="{name}">'
-        html = html.replace(marker, slot + overview + "</script>")
+        html = html.replace(marker, packaged_labs(snapshot, dist, records) + slot + overview + "</script>")
         (dist / "index.html").write_bytes(html.encode("utf-8"))
         manifest = {
             "commit": commit,
