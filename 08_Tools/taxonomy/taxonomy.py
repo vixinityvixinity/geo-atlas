@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TAX = ROOT / "03_Atlas_Core" / "taxonomy"
 BRANCH_ROOTS = ["G000027", "G000038", "G000048", "G000054", "G000062", "G000067"]
 CATEGORY_TYPE = "navigation category"
+EXTRA_DELTAS = ["08_Tools/extraction/local-runs/night-01-staged/tables-candidate/candidate-delta.json"]
 
 
 def load(path):
@@ -36,7 +37,33 @@ def dataset(root=ROOT):
     delta = load(root / "03_Atlas_Core" / "ingestion" / "combined" / "candidate-delta.json")
     mapping = load(root / "03_Atlas_Core" / "ingestion" / "combined" / "id-mapping.json")
     p2g = {m["provisional"]: m["permanent"] for m in mapping["concepts"]}
+    for path in EXTRA_DELTAS:  # further candidates (provisional ids, not allocated); absent file = skipped
+        if (root / path).exists():
+            merge_candidate(delta, load(root / path))
     return core, delta, p2g
+
+
+def merge_candidate(delta, extra):
+    """Add a night-01 style candidate (concepts with `parent`, `memberships` with `concept`) to the delta in place."""
+    seen = {c["id"] for c in delta["concepts"]}
+    clusters = {m["concept_id"]: m["cluster_id"] for m in delta["spatial_memberships"]}
+    for c in extra["concepts"]:
+        cid = c["provisional_id"]
+        if cid in seen:
+            continue
+        delta["concepts"].append({"id": cid, "label": c["label"], "type": c["type"], "provisional_id": cid, "origin": "tables-candidate"})
+        delta["navigation"].append({"parent": c["parent"], "child": cid, "origin": "tables-candidate"})
+    known = {c["id"] for c in delta["concepts"]}
+    for c in extra["concepts"]:  # a parent that is a registry proposal not in any delta: add the proposal itself
+        par = c["parent"]
+        if par.startswith("TGP-") and par not in known:
+            prop = next(p for p in load(ROOT / "08_Tools" / "extraction" / "registry" / "proposals.json")["entries"] if p["pid"] == par)
+            delta["concepts"].append({"id": par, "label": {"en": prop["en"], "th": prop["th"]}, "type": prop["type"], "provisional_id": par, "origin": "registry-proposal"})
+            delta["memberships"].append({"concept_id": par, "category_id": prop["category"], "role": "primary"})
+            known.add(par)
+    for m in extra["memberships"]:
+        if not any(x["concept_id"] == m["concept"] for x in delta["memberships"]):
+            delta["memberships"].append({"concept_id": m["concept"], "category_id": m["category_id"], "role": m["role"]})
 
 
 def original_tree(core, delta):

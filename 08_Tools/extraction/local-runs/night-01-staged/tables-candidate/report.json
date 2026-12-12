@@ -1,0 +1,168 @@
+{
+ "records": 558,
+ "match": {
+  "matched": 12,
+  "ambiguous": 0,
+  "unmatched": 546,
+  "known_concepts": 1074
+ },
+ "actions": {
+  "attach": 536,
+  "new": 10,
+  "source_only": 12
+ },
+ "undecided": 0,
+ "candidate_concepts": 36,
+ "llm_new_concepts": 10,
+ "evidence_only_concepts": 194,
+ "unplaced": [],
+ "cycles": [],
+ "reply_problems": [],
+ "parents_over_10": {
+  "Integrated geography": 35,
+  "Geology": 35,
+  "Remote sensing": 21,
+  "Geomorphology": 20,
+  "Meteorology": 19,
+  "Physical geography": 15,
+  "Urban geography": 15,
+  "Agricultural geography": 14,
+  "Climatology": 12,
+  "Cultural geography": 12,
+  "Development": 12,
+  "Biogeography": 11,
+  "Economic geography": 11,
+  "GIS preliminary analysis tool": 11
+ },
+ "new_parent_fanout": {
+  "Geomorphology": {
+   "core_children": 14,
+   "added": 4,
+   "after": 18
+  },
+  "Migration": {
+   "core_children": 0,
+   "added": 3,
+   "after": 3
+  },
+  "Remote sensing": {
+   "core_children": 18,
+   "added": 3,
+   "after": 21
+  },
+  "Biogeography": {
+   "core_children": 8,
+   "added": 3,
+   "after": 11
+  },
+  "TGN-589c910b7f": {
+   "core_children": 0,
+   "added": 2,
+   "after": 2
+  },
+  "Integrated geography": {
+   "core_children": 30,
+   "added": 2,
+   "after": 32
+  },
+  "Hydrology": {
+   "core_children": 8,
+   "added": 2,
+   "after": 10
+  },
+  "Economic geography": {
+   "core_children": 4,
+   "added": 2,
+   "after": 6
+  },
+  "Population": {
+   "core_children": 3,
+   "added": 2,
+   "after": 5
+  },
+  "Fog": {
+   "core_children": 3,
+   "added": 1,
+   "after": 4
+  },
+  "Earthquake classification": {
+   "core_children": 2,
+   "added": 1,
+   "after": 3
+  },
+  "age structure": {
+   "core_children": 0,
+   "added": 1,
+   "after": 1
+  },
+  "Alfisols": {
+   "core_children": 0,
+   "added": 1,
+   "after": 1
+  },
+  "Atmosphere": {
+   "core_children": 3,
+   "added": 1,
+   "after": 4
+  },
+  "Tourism geography": {
+   "core_children": 2,
+   "added": 1,
+   "after": 3
+  },
+  "Soil geography": {
+   "core_children": 4,
+   "added": 1,
+   "after": 5
+  },
+  "Oceanography": {
+   "core_children": 1,
+   "added": 1,
+   "after": 2
+  },
+  "Geology": {
+   "core_children": 33,
+   "added": 1,
+   "after": 34
+  },
+  "Cultural geography": {
+   "core_children": 5,
+   "added": 1,
+   "after": 6
+  },
+  "Meteorology": {
+   "core_children": 18,
+   "added": 1,
+   "after": 19
+  },
+  "Climatology": {
+   "core_children": 11,
+   "added": 1,
+   "after": 12
+  },
+  "Agricultural geography": {
+   "core_children": 10,
+   "added": 1,
+   "after": 11
+  }
+ },
+ "parents_over_10_caused_here": [
+  "Agricultural geography",
+  "Biogeography",
+  "Climatology",
+  "Geology",
+  "Geomorphology",
+  "Integrated geography",
+  "Meteorology",
+  "Remote sensing"
+ ],
+ "evidence_records_on_core": 417,
+ "evidence_records_on_pending": 59,
+ "concepts_with_evidence_on_core": 168,
+ "held": {
+  "total": 8,
+  "number_failed": 8,
+  "unresolved": 0
+ },
+ "spend_usd": 0.2782
+}

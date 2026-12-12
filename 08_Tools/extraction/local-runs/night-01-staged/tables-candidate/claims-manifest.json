@@ -1,0 +1,456 @@
+{
+ "schema": 1,
+ "run": "night-01-tables",
+ "stage": "evidence-claims",
+ "summary": {
+  "new_concepts": 36,
+  "claims_drafted": 36,
+  "excerpt_verifications": 0,
+  "scientific_verdicts": 0,
+  "flags": {
+   "needs_correction_verdict": 1,
+   "number_checked_by_haiku": 14,
+   "quote_needs_scan_transcript": 36,
+   "record_does_not_name_concept": 25
+  }
+ },
+ "note": "Claim text stays on the workspace (claims.json). Quotes are unverified merged OCR and the classification is Claude review, not independent; nothing here is admitted.",
+ "claims": [
+  {
+   "claim_id": "ENRT-HUM-01-p0059-x008",
+   "inventory_id": "HUM-01-p0059-x008",
+   "provisional_ref": "TGN-2f4776837a",
+   "subject": "G000047",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "e0f941557ab69005758f6537977892193d19edfab2d8dcfa10bf1ad79e1040aa",
+   "claim_sha256": "32580f9fa3c3779d202316dee003514542acd3ab0b2f2345a87e3998535cb509"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0090-x003",
+   "inventory_id": "PHYS-02-p0090-x003",
+   "provisional_ref": "TGN-425cd15313",
+   "subject": "G000386",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "aa7ecdac21982a60e1f56bceb9fb988d4063c1612388cecb5ef1b4222db59aeb",
+   "claim_sha256": "02cc9719391fd06f65d4678d605bf5e8ea66b1ea5c0df9a71e7ef4fa171d69fc"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0059-x005",
+   "inventory_id": "HUM-01-p0059-x005",
+   "provisional_ref": "TGN-54486e7120",
+   "subject": "G000047",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "77825d929843d340cf14f0455a98c51e0862205daafd30767c987e39d6a276f9",
+   "claim_sha256": "c1f45098b6e3c48d4fb56f2db420434fff8c620966472c9e5d692e633eedb76c"
+  },
+  {
+   "claim_id": "ENRT-PHYS-03-p0102-x006",
+   "inventory_id": "PHYS-03-p0102-x006",
+   "provisional_ref": "TGN-55015ae89a",
+   "subject": "G000571",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "d8ae50188ef25736854aefb7a4a3c9714aa518368d9c5ddbc1fa8266bf71405d",
+   "claim_sha256": "4a26ceffe91edf5abf23dec5aeced287d6710666b23ae3df473ddf942a4a1a84"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0059-x003",
+   "inventory_id": "HUM-01-p0059-x003",
+   "provisional_ref": "TGN-589c910b7f",
+   "subject": "G000047",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "b8d924e4c48a22bc5b77beaa668bf66da159f29d2e3c1353891e8f0a7613de29",
+   "claim_sha256": "8c72c0cd43ce9a06ee817339c2a6d92e1c8391d6f3b3ae2b3653379d92bd7d4d"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0061-x004",
+   "inventory_id": "HUM-01-p0061-x004",
+   "provisional_ref": "TGN-67ea58c106",
+   "subject": "G000039",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "needs_correction_verdict",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "4828a442df23fb17dedcefdd8917009172c1aefd9d7499ee0f7c90f22f6728c4",
+   "claim_sha256": "722c7a27f889ea8cfc5674b467f0db13ac69037463109247daa499b3e3ac6226"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0059-x004",
+   "inventory_id": "HUM-01-p0059-x004",
+   "provisional_ref": "TGN-c393e04de4",
+   "subject": "G000047",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "f1aeeb71052f8e4bb823a20d581aabc8c7698ec68c13b88e91eb8e2c308ad3ee",
+   "claim_sha256": "07ec163146a4a396cbc8f0afb2e722c0b4a52533a3882dedb33f9a1f9dae6da8"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0038-x009",
+   "inventory_id": "PHYS-02-p0038-x009",
+   "provisional_ref": "TGN-d7bb13fedd",
+   "subject": "G000033",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "d56f4b0dfaf6e8d56a18b46c8243842d7c7f919272bd49fd6e418101ee39f708",
+   "claim_sha256": "69fd9ec5ed15efe656fd079891d04f2a9b848f58e7b965b634a96a2c13067800"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0059-x007",
+   "inventory_id": "HUM-01-p0059-x007",
+   "provisional_ref": "TGN-e7819f4c13",
+   "subject": "G000047",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "5d65f3454cedd152f8f6a7af3e2252359dcebda0b2a0ec42bfd86d6f424c682e",
+   "claim_sha256": "69011f2e019cf5c3bc9f662a89b97b99bad3c461dce17170431f0c8ab5c3d930"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0078-x004",
+   "inventory_id": "PHYS-02-p0078-x004",
+   "provisional_ref": "TGN-e8deacc688",
+   "subject": "G000334",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "7c0744b1219f5470736d5c0084c5fc93a7c69cc09dd7d0db91982eafc78abfc7",
+   "claim_sha256": "72e3358b5c0146e0ae03ac9cbc4a295f715e2a222e81a02ca8e979b8d88b6dc7"
+  },
+  {
+   "claim_id": "ENRT-PHYS-03-p0083-x001",
+   "inventory_id": "PHYS-03-p0083-x001",
+   "provisional_ref": "TGP-05ebf7dca1",
+   "subject": "G000048",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "4c17888aa6fdfe4a29c789ddf74cc366cfa05aff5e766376ad2bbe06c11d7467",
+   "claim_sha256": "192796205801b6139aac40646d6672b3b5062ae548bab3d1786c044a96528faa"
+  },
+  {
+   "claim_id": "ENRT-PHYS-03-p0068-x001",
+   "inventory_id": "PHYS-03-p0068-x001",
+   "provisional_ref": "TGP-0d86c93231",
+   "subject": "G000030",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "5854afd20779aa62b9a36d4c00c55f823220b532eb9c266e895ec205ea68b519",
+   "claim_sha256": "434e64ee89eb34e8a553e15e8116074e0fbb8ecb58b6cceec8d866ea23f5c5bb"
+  },
+  {
+   "claim_id": "ENRT-HUM-04-p0008-x002",
+   "inventory_id": "HUM-04-p0008-x002",
+   "provisional_ref": "TGP-182e724063",
+   "subject": "G000046",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "a3bf7987e0c424f07f1c2f3727e2a6b23c25978b4dace45495df4241cda5b006",
+   "claim_sha256": "6a1a5705c682b9adf28b5a2ff551df58c3cc868527a73cd5669b6bbb9b767c9e"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0038-x004",
+   "inventory_id": "PHYS-02-p0038-x004",
+   "provisional_ref": "TGP-1a290a112e",
+   "subject": "G000033",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "524f1c6ad0a551fec8469a3f5693860b662fd2dd60022600c0b1dccc86828fc9",
+   "claim_sha256": "40293d18278fc1b7603b784e0c8397ffea88611e44f5150457af1b744d6813a8"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0057-x005",
+   "inventory_id": "PHYS-02-p0057-x005",
+   "provisional_ref": "TGP-215381d826",
+   "subject": "G000041",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "939e67edb6877bdfd1f06db2b0eb7a11dc123696be60b19381736964c75acabc",
+   "claim_sha256": "0ba40c73bd82accf81bafae789c1c47269a14546da8500a5c4c65bb5259c3735"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0061-x001",
+   "inventory_id": "HUM-01-p0061-x001",
+   "provisional_ref": "TGP-504b1c7184",
+   "subject": "G000039",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "d44b72eda1970b20027e3ba89f7e8c0dd88c63bf188e6ffd93d21a27c786e156",
+   "claim_sha256": "7e2edd23506b793e28e52b2820331cfba6e338db3b5f023d0ec8dede384a8805"
+  },
+  {
+   "claim_id": "ENRT-PHYS-01-p0026-x007",
+   "inventory_id": "PHYS-01-p0026-x007",
+   "provisional_ref": "TGP-555988f500",
+   "subject": "G000031",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "583faff3decb2a8ad3e4d98a660436110e18be1f8212aba9cc28b359b0d873e3",
+   "claim_sha256": "41aa37afe275149c0dc406f8fce8f6395980ff4285f63a902405f4adff508c3b"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0057-x004",
+   "inventory_id": "PHYS-02-p0057-x004",
+   "provisional_ref": "TGP-57f3710c66",
+   "subject": "G000041",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "8cbff8872b81d4a14ac1b035362bcf3c294e1448b6bfa0b8a1642f4f6420c6dd",
+   "claim_sha256": "74de73a52c6c779effa6eb4d293b22366ec240f809b67258724359d40055076f"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0010-x005",
+   "inventory_id": "PHYS-02-p0010-x005",
+   "provisional_ref": "TGP-59d47dc43b",
+   "subject": "G000001",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "fcb41991a245cc7fbd9667e9dd478966fd1072f5b855629671485b48c86d6b64",
+   "claim_sha256": "132adc21dc136b011e3a0723a7b20682a8e7043da31b8c258daeecd4912fc396"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0063-x005",
+   "inventory_id": "PHYS-02-p0063-x005",
+   "provisional_ref": "TGP-6ff9df4c39",
+   "subject": "G000034",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "c8b875c98c24f40d884de6bcaff1d7fa3e845325bd92aabbbba6831bc3d1d176",
+   "claim_sha256": "323f5f3faca513ebb201e29121f70aafc3d8d0033bdf8697e909fc474f323bb0"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0077-x007",
+   "inventory_id": "HUM-01-p0077-x007",
+   "provisional_ref": "TGP-80caa3b63f",
+   "subject": "G000040",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "0f552f8101623214db8be0b61ee06ff2f7e3d041441f7ed0bdb30ad64c645444",
+   "claim_sha256": "8641f21abb2be09ea0a3b1b8816481cf6c8046b8d4ff176df193b2de88b21d9f"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0010-x004",
+   "inventory_id": "PHYS-02-p0010-x004",
+   "provisional_ref": "TGP-820e9306b8",
+   "subject": "G000001",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "9e84fb3e285344e859498d2ff9839bd4be588c298d39f3bfb789d4a7ce650842",
+   "claim_sha256": "80bddbeed0deba21ecb64ccd4616dbc6008e804786a648fc89bc0ba9800e4186"
+  },
+  {
+   "claim_id": "ENRT-PHYS-01-p0021-x004",
+   "inventory_id": "PHYS-01-p0021-x004",
+   "provisional_ref": "TGP-8a4d7ae169",
+   "subject": "G000001",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "061a0bf35e919220a86d5e1e8757e3a414efd5cd3837f17a1da3c8d269efa490",
+   "claim_sha256": "7e5e17b9bee64caeb8d9b558e6001d960607bf35d0e4378c01bd476a7ffe62ee"
+  },
+  {
+   "claim_id": "ENRT-TECH-01-p0101-x001",
+   "inventory_id": "TECH-01-p0101-x001",
+   "provisional_ref": "TGP-8e8a5b756d",
+   "subject": "G000057",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "e411e066ada94f9245db6f73b528b8067e1dce044d2f5a2b3d023efec8c84374",
+   "claim_sha256": "970320033a00f0c71ae559cf33bee0951e7437886dfd5f18559f6bf47a83c23e"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0091-x005",
+   "inventory_id": "PHYS-02-p0091-x005",
+   "provisional_ref": "TGP-91efdf6acb",
+   "subject": "G000029",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "1d4e44722a65e86a6a840537cc59098e2448c31941a1978ba19ff441189b13c7",
+   "claim_sha256": "7cc797d4e95312a95e3282a894ad4443438c5e0eb8fe2b53dc0b79d45657d4e6"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0047-x005",
+   "inventory_id": "PHYS-02-p0047-x005",
+   "provisional_ref": "TGP-a0a7aeb986",
+   "subject": "G000032",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "43d9ca88c23884ecab9467b31471f215331c67f670d596e4e7cf32d4522d99d9",
+   "claim_sha256": "a851e452b85cd34c99ebe96621f366dc697bf4992b7ed35d5b97fe569411e16d"
+  },
+  {
+   "claim_id": "ENRT-PHYS-03-p0019-x002",
+   "inventory_id": "PHYS-03-p0019-x002",
+   "provisional_ref": "TGP-a2a3f7ee66",
+   "subject": "G000028",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "9db871ca716748855e4b479f2fff80e7f78dc73b4ea5ceaf986e87128cebb4fd",
+   "claim_sha256": "f78d7bd8aed894c165198298838f7b8dbb406afaad97cec8405ed339214fb5e8"
+  },
+  {
+   "claim_id": "ENRT-HUM-01-p0061-x002",
+   "inventory_id": "HUM-01-p0061-x002",
+   "provisional_ref": "TGP-a480481da4",
+   "subject": "G000039",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "c02eada9087966ce53a1e76876f684a2a6138fbe52e555b9c9f820137ed33ded",
+   "claim_sha256": "705d73b551d1569a63f0e610882c01437339bb65955692a023d074270062848f"
+  },
+  {
+   "claim_id": "ENRT-PHYS-01-p0017-x009",
+   "inventory_id": "PHYS-01-p0017-x009",
+   "provisional_ref": "TGP-ba3c034561",
+   "subject": "G000048",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "084dc3db0644b9967ceca97aa64e872dfa565f5e4a87fa5ccb36d3e401a15546",
+   "claim_sha256": "b77389092dfe9865a53788d0516faf9fc2fbf63be32fd5021214158d67d2b1f4"
+  },
+  {
+   "claim_id": "ENRT-PHYS-03-p0067-x005",
+   "inventory_id": "PHYS-03-p0067-x005",
+   "provisional_ref": "TGP-bde0e3b5f6",
+   "subject": "G000030",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "fcc18874515da50e8932e8a840eb67801743a89057a5a2b6a47c8c0d715aed23",
+   "claim_sha256": "e3a0eed24ef4a875772ba605d4dcaa6edf4fa72cd3b911d3670516d7dc317792"
+  },
+  {
+   "claim_id": "ENRT-TECH-01-p0066-x001",
+   "inventory_id": "TECH-01-p0066-x001",
+   "provisional_ref": "TGP-c56fc477b3",
+   "subject": "G000057",
+   "flags": [
+    "quote_needs_scan_transcript"
+   ],
+   "quote_sha256": "80b469fde8e8db9ad42e6c9fc177ada692b468952343391de5abd904ef9edf6d",
+   "claim_sha256": "7662ea577a6676790dd268159b0f31fd8e0ea673e010b9b2d5e414f447d14fd1"
+  },
+  {
+   "claim_id": "ENRT-HUM-04-p0049-x004",
+   "inventory_id": "HUM-04-p0049-x004",
+   "provisional_ref": "TGP-caca34eb66",
+   "subject": "G000045",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "9d98af1043382f5b2f26d1adb034ecbe521e3f45d798dd78658f615fedf075b6",
+   "claim_sha256": "1326ffed108ffa611e2ab122257f2d0200678bb3da7d523134cc83085a113ed4"
+  },
+  {
+   "claim_id": "ENRT-TECH-01-p0092-x010",
+   "inventory_id": "TECH-01-p0092-x010",
+   "provisional_ref": "TGP-d24b12c87e",
+   "subject": "G000057",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept",
+    "number_checked_by_haiku"
+   ],
+   "quote_sha256": "48dbccb3d068c0b8309929ad5dcd633649b5bb128546a722f639ddc55cd651b7",
+   "claim_sha256": "cd06ba88d30ae835b722973adb6e3d717e789d5d3eb433ed5440fe8229c8cfad"
+  },
+  {
+   "claim_id": "ENRT-PHYS-03-p0048-x001",
+   "inventory_id": "PHYS-03-p0048-x001",
+   "provisional_ref": "TGP-e6a17088ab",
+   "subject": "G000032",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "64d2f4c203c39c20419039f7fef323477816a856374095c6e2d8dc9d5f6f7446",
+   "claim_sha256": "c702b183391cc6bfbd349ce02c205130a6a5959249e75cbbdbc364dcdbdc997f"
+  },
+  {
+   "claim_id": "ENRT-PHYS-02-p0008-x001",
+   "inventory_id": "PHYS-02-p0008-x001",
+   "provisional_ref": "TGP-eb162190ac",
+   "subject": "G000001",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "428490b138ec602987c6d017201c07edba1a8e0d19201c08dcb349eba8fb5a55",
+   "claim_sha256": "f126ead01673c1175c8abdb005d6699bf7a99e024ce5eebda7631c3382a731d6"
+  },
+  {
+   "claim_id": "ENRT-PHYS-03-p0043-x003",
+   "inventory_id": "PHYS-03-p0043-x003",
+   "provisional_ref": "TGP-ef3cfeec6c",
+   "subject": "G000032",
+   "flags": [
+    "quote_needs_scan_transcript",
+    "record_does_not_name_concept"
+   ],
+   "quote_sha256": "f3bbab407106ff93d9c07110f178275713f0f18c544d9314715a9c27a83ab87f",
+   "claim_sha256": "73b477544bec9a2cadf04347646a6df7a59bead022b59b091c9446a7d681f501"
+  }
+ ]
+}
