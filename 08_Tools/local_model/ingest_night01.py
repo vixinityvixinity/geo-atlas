@@ -21,6 +21,9 @@ import build_candidate as bc
 LABEL = "science-review"
 BATCH = 40
 MARGIN = 0.20
+RUN, DATE = "night-01-prose", "2026-12-11"
+AUTHORIZATION = "owner, project thread, 2026-12-11: Claude review is enough to ingest for now"
+EXTRA_HELD = {}  # provisional ref -> {"result": "hold", "check": ..., "reason": ...}: held before the review (set by a caller)
 FIRST_NOTE = "Claude model review, not independent; the quotation is held on the workspace."
 
 SYSTEM = """You are the last check before records enter a geography knowledge base. Be strict: holding is cheap,
@@ -41,6 +44,10 @@ n|OK                    everything holds
 n|OK|ชื่อไทย              when the Thai name given is "?": the standard Thai academic term (hold with "name" if unsure)
 n|HOLD|check|reason     check is science, name, type, place or scope; reason at most 20 words
 E|records               always the last line
+
+A record whose statement starts with "[NOT NAMED]" is a textbook table or figure filed under the concept without naming
+it. Mark it OK only if the statement really describes that concept as the name says; otherwise hold it ("scope" or
+"place"). Hold anything you are unsure of.
 """
 
 
@@ -87,7 +94,8 @@ def prompt(cand, claims, rows):
         ref, claim = entry["provisional_ref"], claims[entry["claim_id"]]
         c = cand.concepts[ref]
         path = " > ".join(cand.label[r] for r in reversed(cand.ancestors(ref)))
-        out.append(f"{n}|{path}|{c['label']['en']}|{c['label']['th'] or '?'}|{c['type']}|{claim['statement']}\n"
+        mark = "[NOT NAMED] " if "record_does_not_name_concept" in entry["flags"] else ""
+        out.append(f"{n}|{path}|{c['label']['en']}|{c['label']['th'] or '?'}|{c['type']}|{mark}{claim['statement']}\n"
                    f"{claim['quote']}")
     return "\n\n".join(out)
 
@@ -259,10 +267,10 @@ def ingest(folder):
                "core_after": stats,
                "parents_over_10": {names[p]: n for p, n in children.most_common() if n > 10}}
     bc.dump(bc.OUT / "ingestion-record.json", {
-        "schema": 1, "run": "night-01-prose", "date": "2026-12-11",
-        "authorization": "owner, project thread, 2026-12-11: Claude review is enough to ingest for now",
+        "schema": 1, "run": RUN, "date": DATE,
+        "authorization": AUTHORIZATION,
         "summary": summary, "ids": mapping,
-        "held": {r: {k: v for k, v in h.items() if k != "th"} for r, h in sorted(held.items())},
+        "held": {r: {k: v for k, v in h.items() if k != "th"} for r, h in sorted({**EXTRA_HELD, **held}.items())},
         "rollback": "remove the listed concept IDs, their claims and the membership, navigation and spatial rows"})
     print(json.dumps(summary, ensure_ascii=False))
 

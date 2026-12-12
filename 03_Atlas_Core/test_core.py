@@ -1,10 +1,10 @@
-import copy,unittest
+﻿import copy,unittest
 from pathlib import Path
 from validate import load,validate
 
 class CoreTests(unittest.TestCase):
     def setUp(self):self.d=load(Path(__file__).parent/'data')
-    def test_valid(self):self.assertEqual(validate(self.d)['concepts'],551)
+    def test_valid(self):self.assertEqual(validate(self.d)['concepts'],555)
     def test_aliases(self):
         a={r['legacy_id']:r['concept_id'] for r in self.d['id_aliases']};self.assertEqual(a['dunes'],'G000015');self.assertEqual(a['geomorph'],'G000001');self.assertEqual(len(a),47)
     def test_dangling_relation(self):

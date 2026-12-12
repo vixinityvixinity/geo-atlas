@@ -510,6 +510,7 @@ def assemble():
 # ---- claims (candidate_claims logic, no model calls) --------------------------------------------------
 def claims(out_dir):
     import candidate_claims as cc
+    from atlas_ingest import digest, encode
 
     patch()
     delta = bc.load(OUT / "candidate-delta.json")
@@ -532,6 +533,7 @@ def claims(out_dir):
         claim, entry = cc.draft(ref, (en, th), record, subject)
         claim["id"] = claim["id"].replace("ENRC-", "ENRT-", 1)
         entry["claim_id"] = claim["id"]
+        entry["claim_sha256"] = digest(encode(claim))  # the hash covers the renamed id
         entry["flags"] += ["number_checked_by_haiku"] if qc.numbers(record["gloss_en"]) else []
         made.append(claim)
         manifest.append(entry)
