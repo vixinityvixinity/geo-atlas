@@ -7,7 +7,7 @@ const out = {};
 for (const variant of ['original', 'revised']) {
   const site = path.join(base, variant, 'site');
   const G = require(path.join(site, 'regions/src/atlas-graph.js')), L = require(path.join(site, 'regions/src/atlas-layout.js'));
-  const J = f => JSON.parse(fs.readFileSync(path.join(site, 'src/data', f), 'utf8'));
+  const J = f => JSON.parse(fs.readFileSync(path.join(site, '../03_Atlas_Core/data', f), 'utf8'));
   const core = {};
   for (const [k, f] of Object.entries(J('manifest.json').files)) core[k] = J(f);
   const g = G.fromCore(core, null);

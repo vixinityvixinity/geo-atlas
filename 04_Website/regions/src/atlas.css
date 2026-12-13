@@ -105,6 +105,10 @@ h4 { font-size: .82rem; font-weight: 650; margin: .7rem 0 .1rem; color: var(--mu
 h2 + .eyebrow, .eyebrow + h2 { margin-top: .15rem; }
 .eyebrow { color: var(--muted); font-size: .78rem; font-weight: 600; letter-spacing: .005em; margin: 0 0 .35rem; display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; }
 .sub { color: var(--muted); font-size: .84rem; margin-top: .35rem; }
+.description-sources { color: var(--muted); font-size: .82rem; line-height: 1.5; margin-bottom: .8rem; overflow-wrap: anywhere; }
+.description-sources p { margin: 0 0 .25rem; }
+.description-sources a { display: block; color: inherit; padding-block: .25rem; text-underline-offset: .15em; }
+.description-sources summary { cursor: pointer; padding-block: .25rem; }
 .definition { margin: 0 0 .8rem; line-height: 1.5; }
 .chip { display: inline-flex; align-items: center; gap: .35rem; font-size: .72rem; font-weight: 650; padding: .15rem .55rem; border-radius: 99px; background: var(--surface); color: var(--ink); }
 .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--c, var(--accent)); }

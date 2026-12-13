@@ -66,30 +66,53 @@ def revision():
     return git("rev-parse", "HEAD")
 
 
-def packaged_labs(snapshot, dist, records):
-    # Resolve existing website integrations independently of Core review status.
-    website = read(snapshot / "04_Website/src/data/assets.json")
-    labs = read(dist / "geolab/simulation-assets.json")["assets"]
+def load_core(data):
+    manifest = read(data / "manifest.json")
+    records = {key: read(data / name) for key, name in manifest["files"].items()}
+    return dict(records, manifest=manifest)
+
+
+def lab_files(site, records):
+    # Keep packaging independent of the Core asset's editorial status.
+    labs = read(site / "src/geolab/simulation-assets.json")["assets"]
     launches = {}
-    for asset in website:
-        if asset["kind"] != "simulation" or asset["status"] != "integrated":
+    for asset in records["assets"]:
+        if asset["kind"] != "simulation":
             continue
-        matches = [a for a in records["assets"] if a["id"] == asset["id"]
-                   and a["kind"] == "simulation" and a["nodes"] == asset["nodes"]]
-        entries = [lab["entry"] for lab in labs if lab["id"] == asset["simulation_id"]]
-        file = asset["file"]
-        if (len(matches) != 1 or len(entries) != 1 or file != "geolab/" + entries[0]
-                or not re.fullmatch(r"geolab/[\w-]+\.html", file) or not (dist / file).is_file()):
+        legacy = asset.get("legacy_target", {}).get("legacy_id")
+        entries = [lab["entry"] for lab in labs if legacy and
+                   {"namespace": "tgeo.viewer", "id": legacy} in lab["conceptRefs"]]
+        if len(entries) != 1 or not re.fullmatch(r"[\w-]+\.html", entries[0]):
             raise ValueError(f"Unresolved GeoLab mapping for {asset['id']}")
-        launches[asset["id"]] = file
+        launches[asset["id"]] = "geolab/" + entries[0]
     if not launches:
         raise ValueError("Missing GeoLab integration")
+    return launches
+
+
+def load_preview(site, data):
+    # Preview renderers expect launch info on the asset. Never write this back to Core.
+    packed = load_core(data)
+    labs = lab_files(site, packed)
+    for asset in packed["assets"]:
+        if asset["id"] in labs:
+            asset.update(status="integrated", file=labs[asset["id"]])
+    return packed
+
+
+def packaged_labs(snapshot, dist, records):
+    launches = lab_files(snapshot / "04_Website", records)
+    for file in launches.values():
+        if not (dist / file).is_file():
+            raise ValueError(f"Missing lab {file}")
     data = json.dumps(launches, sort_keys=True).replace("<", r"\u003c")
     return f'<script id="atlas-labs" type="application/json">{data}</script>'
 
 
 def build():
     commit = revision()
+    if git("ls-files", "--", "04_Website/src/data", "04_Website/dist"):
+        raise ValueError("Website data drift: remove tracked src/data and dist. Build from Core.")
     output = ROOT / ".site-build" / commit
     output.parent.mkdir(exist_ok=True)
     # Keep deep repository paths out of the checkout prefix on Windows.
@@ -111,8 +134,8 @@ def build():
         subprocess.run(PYTHON + ["04_Website/build_regions.py", "--core-only", "--out", str(dist)],
                        cwd=snapshot, check=True)
         data = snapshot / "03_Atlas_Core/data"
-        core = read(data / "manifest.json")
-        records = {key: read(data / name) for key, name in core["files"].items()}
+        records = load_core(data)
+        core = records.pop("manifest")
         html = (dist / "index.html").read_text(encoding="utf-8")
         payload = html.split('<script id="atlas-data" type="application/json">', 1)[1].split("</script>", 1)[0]
         if json.loads(payload) != dict(records, manifest=core):
@@ -138,11 +161,13 @@ def build():
         slot = f'<script id="atlas-geometry" type="application/json" data-detail="{name}">'
         html = html.replace(marker, packaged_labs(snapshot, dist, records) + slot + overview + "</script>")
         (dist / "index.html").write_bytes(html.encode("utf-8"))
+        counts = {key: len(rows) for key, rows in records.items() if isinstance(rows, list)}
+        counts["descriptions"] = sum(bool(c.get("description", {}).get("en")) for c in records["concepts"])
         manifest = {
             "commit": commit,
             "coreVersion": core["schema_version"],
             "coreTree": git("rev-parse", f"{commit}:03_Atlas_Core/data"),
-            "counts": {key: len(rows) for key, rows in records.items() if isinstance(rows, list)},
+            "counts": counts,
             "renderer": "regions",
             "url": target["url"],
             "sha256": hashes(dist),

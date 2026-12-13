@@ -106,9 +106,6 @@ class PinnedInputsTest(unittest.TestCase):
                 reviewed.append(row)
             self.assertEqual(reviewed, findings)
             self.assertEqual(integrated["finding_sources"][:len(originals)], originals)
-            for name in ("claims", "coverage", "scientific_findings", "finding_sources", "manifest"):
-                self.assertEqual((REPO / f"03_Atlas_Core/data/{name}.json").read_bytes(),
-                                 (REPO / f"04_Website/src/data/{name}.json").read_bytes())
             with self.assertRaisesRegex(ValueError, "outside the approved"):
                 preflight(baseline, "v1-wrong")
             finding_path = baseline / contract["active_content_integration"]["snapshot_directory"] / "scientific_findings.json"

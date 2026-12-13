@@ -2,9 +2,9 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
-const claims = require('./src/data/claims.json');
-const findings = require('./src/data/scientific_findings.json');
-const originals = require('./src/data/finding_sources.json');
+const claims = require('../03_Atlas_Core/data/claims.json');
+const findings = require('../03_Atlas_Core/data/scientific_findings.json');
+const originals = require('../03_Atlas_Core/data/finding_sources.json');
 const url = pathToFileURL(path.join(__dirname, 'dist', 'index.html')).href;
 const covers = (row, id) => row.subject === id || row.related === id;
 

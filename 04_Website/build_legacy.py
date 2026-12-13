@@ -2,16 +2,16 @@
 from pathlib import Path
 import json
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "08_Tools"))
+from build_site import load_preview
 
 root = Path(__file__).resolve().parent
 src = root / "src"
 output = root / "dist"
 output.mkdir(exist_ok=True)
-data = src / "data"
-manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
-packed = {key:json.loads((data / path).read_text(encoding="utf-8"))
-          for key,path in manifest["files"].items()}
-packed["manifest"] = manifest
+packed = load_preview(root, root.parent / "03_Atlas_Core/data")
 html = (src / "atlas-shell.html").read_text(encoding="utf-8-sig")
 styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 script = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in [

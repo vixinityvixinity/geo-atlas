@@ -2,13 +2,6 @@
   "note": "Folders or files that should stay identical. The first path of each group is the reference. Line-ending differences are ignored.",
   "groups": [
     {
-      "name": "Core data",
-      "paths": [
-        "03_Atlas_Core/data",
-        "04_Website/src/data"
-      ]
-    },
-    {
       "name": "Standalone renderer graph",
       "paths": [
         "03_Atlas_Core/data",
@@ -31,8 +24,7 @@
       "name": "Dune Wind Lab bundle",
       "paths": [
         "06_GeoLab/Dune Wind Lab/outputs",
-        "04_Website/src/geolab",
-        "04_Website/dist/geolab"
+        "04_Website/src/geolab"
       ],
       "only": [
         "dune-wind-lab.html",

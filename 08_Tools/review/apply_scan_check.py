@@ -12,7 +12,7 @@ import argparse, json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = [ROOT / "03_Atlas_Core/data", ROOT / "04_Website/src/data"]
+DATA = [ROOT / "03_Atlas_Core/data"]
 SCAN = ROOT / "03_Atlas_Core/review/unsure-scan-check-claude.json"
 MODELS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5"}
 NOTE = "Textbook statement kept as a source record; scan-checked wording is in the linked finding."

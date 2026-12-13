@@ -15,7 +15,6 @@ VERSION = "v1-6925f129da36307707bf0e9e969f867e6b372f5486c416f4485549e69cb7eb64"
 HANDOFF = "08_Tools/content-integration-audit-handoff-2026-12-05.json"
 HANDOFF_HASH = "5fba04edb42bca6030e4d125e1556dc64c4c1911b983f941923f9cb527b37415"
 CORE = Path("03_Atlas_Core/data")
-WEB = Path("04_Website/src/data")
 
 
 class ContentConflict(ValueError):
@@ -155,7 +154,7 @@ def build_candidate(root, inputs, output, version, pilot):
         candidate = Path(temp) / "candidate"
         for folder in ("03_Atlas_Core", "04_Website"):
             shutil.copytree(root / folder, candidate / folder)
-        for directory in (CORE, WEB):
+        for directory in (CORE,):
             path = candidate / directory
             dest_manifest, dest = graph(path)
             require(dest["claims"] == core["claims"], "Core and website claims differ")

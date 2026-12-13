@@ -14,7 +14,7 @@ import argparse, hashlib, json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = [ROOT / "03_Atlas_Core/data", ROOT / "04_Website/src/data"]
+DATA = [ROOT / "03_Atlas_Core/data"]
 REVIEW = ROOT / "03_Atlas_Core/review/independent-claim-review-codex.json"
 REVIEWER = "Independent scientific review (Codex GPT-6.3 Astra, PR 59, snapshot of PR 58); scans not inspected"
 NOTE = "Textbook statement kept as a source record; scientific wording is in the linked finding."
