@@ -40,6 +40,7 @@
       S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
       S.dotNext = new Int32Array(S.N);
       S.typeset = new Array(S.N);
+      S.blockers = new Int32Array(S.N * 8).fill(-1);
       S.moving.clear(); S.tug.clear(); S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
       // No selection exists at launch. Build the interaction index once on first use.
       S.adj = null;
@@ -324,7 +325,17 @@
         const k = bucket(sx[i], sy[i]);
         links[i] = heads[k]; heads[k] = i;
       }
-      const covered = (x0, y0, x1, y1, self, cap) => {
+      // A previous dot obstruction is only a hint. Recheck it in this frame
+      // before walking the grid, even while zooming or dragging a node.
+      const { blockers } = S;
+      const covered = (x0, y0, x1, y1, self, cap, slot = -1) => {
+        if (slot >= 0) {
+          const j = blockers[slot];
+          if (j >= 0) {
+            const r = rad[j] + 1;
+            if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r) return 1;
+          }
+        }
         let c = 0;
         const first = bucket(x0 - 8, y0 - 8), last = bucket(x1 + 8, y1 + 8);
         const width = last % cols - first % cols;
@@ -332,7 +343,10 @@
           for (let j = heads[k]; j >= 0; j = links[j]) {
             if (j === self) continue;
             const r = rad[j] + 1;
-            if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) return c;
+            if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) {
+              if (slot >= 0) blockers[slot] = j;
+              return c;
+            }
           }
         }
         return c;
@@ -396,7 +410,7 @@
             }
             const x0 = x + dx, y0 = y + dy;
             if (x0 < 5 || x0 + w > W - 5 || y0 < 5 || y0 + h > bottom - 4) continue;
-            const c = covered(x0, y0, x0 + w, y0 + h, i, cap);
+            const c = covered(x0, y0, x0 + w, y0 + h, i, cap, cap === 0 ? i * 8 + k : -1);
             if (kind !== 0 && c > cap) continue;
             if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : 5)) continue;
             if (region) { const q = toWorld(x0 + w / 2, y0 + h / 2); if ((k >= 8 || !here) && !inLoops(region.coarse, q.x, q.y)) continue; }
@@ -452,16 +466,19 @@
     // Render the same base layer once in world coordinates for moving cameras. No
     // labels, selection or displaced nodes are baked in. Cap memory at 16 MiB.
     // Bake all detail available in the cached zoom range.
-    const cacheZoom = 0.65, deepLinkZoom = 0.26;
+    // Dense maps can have thousands of visible dots at unit scale. Use the
+    // same bounded texture farther into zoom there, keeping names native.
+    const cacheZoom = () => S.N >= 4000 ? 1.25 : 0.65;
+    const deepLinkZoom = 0.26;
     const useOverview = () => S.N >= 1000 || (S.W < 600 && S.N >= 500);
     function overview() {
       if (S.overview) return S.overview;
       const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
-      const z = Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
+      const z = Math.min(cacheZoom(), (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
       const layer = document.createElement('canvas');
       layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
       baseLayer(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
-        b.minY + layer.height / (2*z), z, layer.height / 2, cacheZoom);
+        b.minY + layer.height / (2*z), z, layer.height / 2, cacheZoom());
       layer.className = 'map-overview';
       layer.hidden = true;
       layer.setAttribute('aria-hidden', 'true');
@@ -478,7 +495,7 @@
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
       let tp1;
-      const cached = busy && dt < 1000 && z < cacheZoom && useOverview() &&
+      const cached = busy && dt < 1000 && z < cacheZoom() && useOverview() &&
         !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
       if (cached) {
         const { layer, z: scale } = overview();
