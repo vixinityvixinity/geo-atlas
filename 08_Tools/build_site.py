@@ -90,6 +90,16 @@ def lab_files(site, records):
     return launches
 
 
+def load_preview(site, data):
+    # Preview renderers expect launch info on the asset. Never write this back to Core.
+    packed = load_core(data)
+    labs = lab_files(site, packed)
+    for asset in packed["assets"]:
+        if asset["id"] in labs:
+            asset.update(status="integrated", file=labs[asset["id"]])
+    return packed
+
+
 def packaged_labs(snapshot, dist, records):
     launches = lab_files(snapshot / "04_Website", records)
     for file in launches.values():

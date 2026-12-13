@@ -6,7 +6,7 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "08_Tools"))
-from build_site import load_core
+from build_site import load_preview
 
 site = Path(__file__).resolve().parent
 root = site / "world"
@@ -18,7 +18,7 @@ ap.add_argument("--core", default=str(site.parent / "03_Atlas_Core/data"), help=
 args = ap.parse_args()
 output = Path(args.out)
 output.mkdir(parents=True, exist_ok=True)
-packed = load_core(Path(args.core))
+packed = load_preview(site, Path(args.core))
 staged = Path(args.staged)
 packed["staged"] = json.loads((staged / "staged.json").read_text(encoding="utf-8"))
 packed["queue"] = json.loads((staged / "editorial_queue.json").read_text(encoding="utf-8"))

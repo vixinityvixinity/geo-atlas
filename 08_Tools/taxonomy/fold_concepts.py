@@ -3,7 +3,7 @@
 A folded child concept leaves concepts, navigation, memberships and spatial_memberships; its label (en, th), evidence and
 claim ids move to the parent concept; the parent gets the spec summary; id_aliases keeps child id -> parent
 (namespace "folded-concept"). Claim records are not edited. Writes 03_Atlas_Core/data and its renderer copy
-and 05_Renderer/data. Usage: fold_concepts.py [--check]
+at 05_Renderer/data. Usage: fold_concepts.py [--check]
 """
 import json, sys
 from pathlib import Path

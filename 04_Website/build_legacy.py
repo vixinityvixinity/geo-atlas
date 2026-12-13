@@ -5,17 +5,13 @@ import shutil
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "08_Tools"))
-from build_site import load_core, lab_files
+from build_site import load_preview
 
 root = Path(__file__).resolve().parent
 src = root / "src"
 output = root / "dist"
 output.mkdir(exist_ok=True)
-packed = load_core(root.parent / "03_Atlas_Core/data")
-labs = lab_files(root, packed)
-for asset in packed["assets"]:
-    if asset["id"] in labs:
-        asset.update(status="integrated", file=labs[asset["id"]])
+packed = load_preview(root, root.parent / "03_Atlas_Core/data")
 html = (src / "atlas-shell.html").read_text(encoding="utf-8-sig")
 styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 script = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in [
