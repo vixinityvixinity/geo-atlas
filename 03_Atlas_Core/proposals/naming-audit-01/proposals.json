@@ -1,0 +1,4209 @@
+{
+ "status": "proposals only; owner approval needed before any Core change",
+ "concepts_audited": {
+  "core": 571,
+  "candidate_pr78": 40
+ },
+ "renames": [
+  {
+   "id": "G000011",
+   "en": "Deflated area",
+   "status": "core",
+   "reason": "Standard landform term is deflation basin/hollow, as in the Big Hollow article.",
+   "source": "The Big Hollow (Wyoming)",
+   "new_en": "Deflation hollow",
+   "new_th": "แอ่งที่เกิดจากการพัดกร่อนของลม",
+   "keep_as_aliases": [
+    "Deflated area",
+    "Deflation basin"
+   ]
+  },
+  {
+   "id": "G000026",
+   "en": "Dissolved sediment",
+   "status": "core",
+   "reason": "Standard term is dissolved load, per Wikipedia.",
+   "source": "Dissolved load",
+   "new_en": "Dissolved load",
+   "new_th": "ตะกอนสารละลาย",
+   "keep_as_aliases": [
+    "Dissolved sediment"
+   ]
+  },
+  {
+   "id": "G000039",
+   "en": "Population",
+   "status": "core",
+   "reason": "The discipline is population geography; bare 'Population' is vague.",
+   "source": "Population geography",
+   "new_en": "Population geography",
+   "new_th": "ภูมิศาสตร์ประชากร",
+   "keep_as_aliases": [
+    "Population"
+   ]
+  },
+  {
+   "id": "G000056",
+   "en": "GIS",
+   "status": "core",
+   "reason": "The full name with its abbreviation is the standard term; the bare acronym is not.",
+   "source": "Geographic information system",
+   "new_en": "Geographic information system (GIS)",
+   "new_th": "ระบบสารสนเทศภูมิศาสตร์",
+   "keep_as_aliases": [
+    "GIS"
+   ]
+  },
+  {
+   "id": "G000307",
+   "en": "3S technology",
+   "status": "core",
+   "reason": "Geospatial technologies is the standard term. 3S is regional jargon and is kept as an alias.",
+   "source": "",
+   "new_en": "Geospatial technologies (3S: GIS, GPS, RS)",
+   "new_th": "เทคโนโลยีภูมิสารสนเทศ",
+   "keep_as_aliases": [
+    "3S technology",
+    "Geoinformatics"
+   ]
+  },
+  {
+   "id": "G000331",
+   "en": "Environmental self-recovery",
+   "status": "core",
+   "reason": "Ecosystem recovery is the recognised term; the current English label is a paraphrase.",
+   "source": "Ecosystem",
+   "new_en": "Ecosystem recovery",
+   "new_th": "การฟื้นตัวของระบบนิเวศ",
+   "keep_as_aliases": [
+    "Environmental self-recovery",
+    "Ecological resilience"
+   ]
+  },
+  {
+   "id": "G000344",
+   "en": "Dry adiabatic rate",
+   "status": "core",
+   "reason": "Standard term is 'dry adiabatic lapse rate', as in the Lapse rate article.",
+   "source": "Lapse rate",
+   "new_en": "Dry adiabatic lapse rate",
+   "new_th": "อัตราลดของอุณหภูมิตามความสูงแบบแอเดียแบติกของอากาศแห้ง",
+   "keep_as_aliases": [
+    "Dry adiabatic rate",
+    "DALR"
+   ]
+  },
+  {
+   "id": "G000345",
+   "en": "Physical property of minerals",
+   "status": "core",
+   "reason": "Plural is standard, and the Thai term needs แร่ to be specific.",
+   "source": "List of minerals",
+   "new_en": "Physical properties of minerals",
+   "new_th": "สมบัติทางกายภาพของแร่",
+   "keep_as_aliases": [
+    "Physical property of minerals"
+   ]
+  },
+  {
+   "id": "G000354",
+   "en": "Air impurity",
+   "status": "core",
+   "reason": "'Air pollutant' is the standard term for substances in air.",
+   "source": "Air pollution",
+   "new_en": "Air pollutant",
+   "new_th": "มลสารทางอากาศ",
+   "keep_as_aliases": [
+    "Air impurity"
+   ]
+  },
+  {
+   "id": "G000361",
+   "en": "Environmental label type 3",
+   "status": "core",
+   "reason": "ISO 14025 Type III declaration corresponds to the EPD.",
+   "source": "Environmental Product Declaration",
+   "new_en": "Type III environmental declaration (ISO 14025)",
+   "new_th": "ฉลากสิ่งแวดล้อมประเภทที่ 3",
+   "keep_as_aliases": [
+    "Environmental label type 3",
+    "Environmental Product Declaration",
+    "EPD"
+   ]
+  },
+  {
+   "id": "G000366",
+   "en": "Environmental label type 2",
+   "status": "core",
+   "reason": "Provided Wikipedia items are irrelevant; ISO 14021 self-declared claim is the standard knowledge.",
+   "source": "",
+   "new_en": "Type II environmental label (self-declared environmental claim, ISO 14021)",
+   "new_th": "ฉลากสิ่งแวดล้อมประเภทที่ 2",
+   "keep_as_aliases": [
+    "Environmental label type 2",
+    "Self-declared environmental claim"
+   ]
+  },
+  {
+   "id": "G000376",
+   "en": "Environmental label type 1",
+   "status": "core",
+   "reason": "ISO 14024 Type I labels are third-party ecolabels.",
+   "source": "Ecolabel",
+   "new_en": "Type I environmental label (ecolabel, ISO 14024)",
+   "new_th": "ฉลากสิ่งแวดล้อมประเภทที่ 1",
+   "keep_as_aliases": [
+    "Environmental label type 1",
+    "Ecolabel"
+   ]
+  },
+  {
+   "id": "G000360",
+   "en": "Wet adiabatic rate",
+   "status": "core",
+   "reason": "Standard term is saturated or moist adiabatic lapse rate.",
+   "source": "Lapse rate",
+   "new_en": "Wet adiabatic lapse rate",
+   "new_th": "อัตราลดลงของอุณหภูมิแบบแอเดียแบติกอิ่มตัว",
+   "keep_as_aliases": [
+    "Wet adiabatic rate",
+    "Saturated adiabatic lapse rate",
+    "Moist adiabatic lapse rate",
+    "SALR",
+    "MALR"
+   ]
+  },
+  {
+   "id": "G000364",
+   "en": "Mohorovicic discontinuity",
+   "status": "core",
+   "reason": "Standard spelling includes diacritics.",
+   "source": "Mohorovičić discontinuity",
+   "new_en": "Mohorovičić discontinuity",
+   "new_th": "แนวความไม่ต่อเนื่องโมโฮโรวิชิช",
+   "keep_as_aliases": [
+    "Mohorovicic discontinuity",
+    "Moho",
+    "Moho discontinuity"
+   ]
+  },
+  {
+   "id": "G000371",
+   "en": "Reclassify",
+   "status": "core",
+   "reason": "Noun form 'reclassification' is the standard concept name.",
+   "source": "Reclassification",
+   "new_en": "Reclassification",
+   "new_th": "การจัดกลุ่มข้อมูลใหม่",
+   "keep_as_aliases": [
+    "Reclassify"
+   ]
+  },
+  {
+   "id": "G000398",
+   "en": "carbon cycle",
+   "status": "core",
+   "reason": "The carbon cycle is a biogeochemical cycle; 'Nutrient cycle' is not the right parent.",
+   "source": "Carbon cycle",
+   "new_en": "Carbon cycle",
+   "new_th": "วัฏจักรคาร์บอน",
+   "keep_as_aliases": [
+    "carbon cycle",
+    "Biogeochemical carbon cycle"
+   ]
+  },
+  {
+   "id": "G000408",
+   "en": "Urban rehabilitation",
+   "status": "core",
+   "reason": "Wikipedia gives urban regeneration and urban renewal as the standard terms; the Thai label stays.",
+   "source": "Urban renewal",
+   "new_en": "Urban regeneration",
+   "new_th": "การฟื้นฟูเมือง",
+   "keep_as_aliases": [
+    "Urban rehabilitation",
+    "Urban renewal",
+    "Urban redevelopment"
+   ]
+  },
+  {
+   "id": "G000410",
+   "en": "Transform plate motion",
+   "status": "core",
+   "reason": "Standard term is transform boundary or transform fault, not 'plate motion'.",
+   "source": "Transform fault",
+   "new_en": "Transform plate boundary",
+   "new_th": "ขอบแผ่นเปลือกโลกแบบเลื่อนตัดผ่าน",
+   "keep_as_aliases": [
+    "Transform plate motion",
+    "Transform fault",
+    "Transform boundary"
+   ]
+  },
+  {
+   "id": "G000435",
+   "en": "Divergent plate motion",
+   "status": "core",
+   "reason": "Standard term is divergent plate boundary; Thai was a paraphrase.",
+   "source": "Divergent boundary",
+   "new_en": "Divergent plate boundary",
+   "new_th": "ขอบแผ่นเปลือกโลกแบบแยกออกจากกัน",
+   "keep_as_aliases": [
+    "Divergent plate motion",
+    "Divergent boundary",
+    "Constructive boundary"
+   ]
+  },
+  {
+   "id": "G000604",
+   "en": "Convergent plate motion",
+   "status": "core",
+   "reason": "Standard term is convergent boundary; 'plate motion' is non-standard.",
+   "source": "Convergent boundary",
+   "new_en": "Convergent plate boundary",
+   "new_th": "ขอบแผ่นเปลือกโลกแบบเข้าหากัน",
+   "keep_as_aliases": [
+    "Convergent plate motion",
+    "Convergent boundary",
+    "Destructive boundary"
+   ]
+  },
+  {
+   "id": "G000444",
+   "en": "Eccentricity",
+   "status": "core",
+   "reason": "Orbital eccentricity is the standard parameter name; bare 'Eccentricity' is vague.",
+   "source": "Orbital eccentricity",
+   "new_en": "Orbital eccentricity",
+   "new_th": "ความรีของวงโคจร",
+   "keep_as_aliases": [
+    "Eccentricity"
+   ]
+  },
+  {
+   "id": "G000459",
+   "en": "Till",
+   "status": "core",
+   "reason": "'Till, or glacial till' is standard; the longer form disambiguates.",
+   "source": "Till",
+   "new_en": "Glacial till",
+   "new_th": "ตะกอนธารน้ำแข็ง",
+   "keep_as_aliases": [
+    "Till"
+   ]
+  },
+  {
+   "id": "G000465",
+   "en": "Sand beach",
+   "status": "core",
+   "reason": "'Sandy beach' is the more idiomatic form, though the provided Wikipedia items don't support it.",
+   "source": "",
+   "new_en": "Sandy beach",
+   "new_th": "หาดทราย",
+   "keep_as_aliases": [
+    "Sand beach"
+   ]
+  },
+  {
+   "id": "G000468",
+   "en": "Dumping at sea",
+   "status": "core",
+   "reason": "Source states deliberate disposal of wastes at sea is called ocean dumping.",
+   "source": "Marine debris",
+   "new_en": "Ocean dumping",
+   "new_th": "การทิ้งขยะในทะเล",
+   "keep_as_aliases": [
+    "Dumping at sea",
+    "Marine dumping"
+   ]
+  },
+  {
+   "id": "G000470",
+   "en": "Cirrus",
+   "status": "core",
+   "reason": "Source gives cloud classification symbol Ci.",
+   "source": "Cirrus cloud",
+   "new_en": "Cirrus (Ci)",
+   "new_th": "เมฆซีร์รัส",
+   "keep_as_aliases": [
+    "Cirrus",
+    "Cirrus cloud"
+   ]
+  },
+  {
+   "id": "G000471",
+   "en": "Stratocumulus",
+   "status": "core",
+   "reason": "Standard WMO genus code Sc; parent left unchanged because the low-cloud grouping isn't confirmed.",
+   "source": "Stratocumulus cloud",
+   "new_en": "Stratocumulus (Sc)",
+   "new_th": "เมฆสเตรโตคิวมูลัส",
+   "keep_as_aliases": [
+    "Stratocumulus",
+    "Stratocumulus cloud"
+   ]
+  },
+  {
+   "id": "G000472",
+   "en": "Altocumulus",
+   "status": "core",
+   "reason": "Standard WMO genus code Ac for this middle-altitude genus.",
+   "source": "Altocumulus cloud",
+   "new_en": "Altocumulus (Ac)",
+   "new_th": "เมฆแอลโตคิวมูลัส",
+   "keep_as_aliases": [
+    "Altocumulus",
+    "Altocumulus cloud"
+   ]
+  },
+  {
+   "id": "G000474",
+   "en": "Erratic",
+   "status": "core",
+   "reason": "Standard term is glacial erratic; bare 'Erratic' is vague.",
+   "source": "Glacial erratic",
+   "new_en": "Glacial erratic",
+   "new_th": "หินพลัดถิ่น",
+   "keep_as_aliases": [
+    "Erratic"
+   ]
+  },
+  {
+   "id": "G000483",
+   "en": "Classical Period geography",
+   "status": "core",
+   "reason": "Standard label for geography of ancient Greece and Rome.",
+   "source": "List of Graeco-Roman geographers",
+   "new_en": "Greco-Roman geography",
+   "new_th": "ภูมิศาสตร์กรีก-โรมัน",
+   "keep_as_aliases": [
+    "Classical Period geography",
+    "Classical geography",
+    "Graeco-Roman geography"
+   ]
+  },
+  {
+   "id": "G000501",
+   "en": "Organization of the Petroleum Exporting Countries",
+   "status": "core",
+   "reason": "Add the standard acronym OPEC; the existing Thai name is the official one.",
+   "source": "OPEC",
+   "new_en": "Organization of the Petroleum Exporting Countries (OPEC)",
+   "new_th": "องค์การประเทศผู้ส่งน้ำมันเป็นสินค้าออก",
+   "keep_as_aliases": [
+    "Organization of the Petroleum Exporting Countries",
+    "OPEC",
+    "โอเปก"
+   ]
+  },
+  {
+   "id": "G000502",
+   "en": "Genetically modified organism",
+   "status": "core",
+   "reason": "Standard acronym GMO should be included.",
+   "source": "Genetically modified organism",
+   "new_en": "Genetically modified organism (GMO)",
+   "new_th": "สิ่งมีชีวิตดัดแปรพันธุกรรม",
+   "keep_as_aliases": [
+    "Genetically modified organism",
+    "GMO",
+    "GM organism"
+   ]
+  },
+  {
+   "id": "G000514",
+   "en": "Convectional rainfall",
+   "status": "core",
+   "reason": "Scientific term is 'convective precipitation'; 'convectional' is the textbook variant.",
+   "source": "Precipitation types",
+   "new_en": "Convective rainfall",
+   "new_th": "ฝนพาความร้อน",
+   "keep_as_aliases": [
+    "Convectional rainfall",
+    "Convective precipitation"
+   ]
+  },
+  {
+   "id": "G000516",
+   "en": "Regularity of hazard occurrence",
+   "status": "core",
+   "reason": "Hazard frequency/recurrence is the standard risk concept; 'regularity' is vague.",
+   "source": "Hazard",
+   "new_en": "Hazard frequency",
+   "new_th": "ความถี่ของการเกิดภัย",
+   "keep_as_aliases": [
+    "Regularity of hazard occurrence",
+    "Hazard recurrence"
+   ]
+  },
+  {
+   "id": "G000523",
+   "en": "Spatial dispersion",
+   "status": "core",
+   "reason": "Spatial distribution is the standard term for arrangement of a phenomenon across the Earth's surface.",
+   "source": "Spatial distribution",
+   "new_en": "Spatial distribution",
+   "new_th": "การกระจายเชิงพื้นที่",
+   "keep_as_aliases": [
+    "Spatial dispersion",
+    "Spatial pattern",
+    "Spatial extent"
+   ]
+  },
+  {
+   "id": "G000541",
+   "en": "External geological process",
+   "status": "core",
+   "reason": "Exogenic process is the standard geomorphology term, but none of the Wikipedia intros given supports it.",
+   "source": "",
+   "new_en": "Exogenic process",
+   "new_th": "กระบวนการภายนอกโลก",
+   "keep_as_aliases": [
+    "External geological process",
+    "Exogenous process"
+   ]
+  },
+  {
+   "id": "G000553",
+   "en": "Vienna Convention and Montreal Protocol",
+   "status": "core",
+   "reason": "Vienna Convention and Montreal Protocol are separate treaties; the Montreal Protocol is the one the evidence supports, so the label is narrowed to it.",
+   "source": "Montreal Protocol",
+   "new_en": "Montreal Protocol",
+   "new_th": "พิธีสารมอนทรีออล",
+   "keep_as_aliases": [
+    "Vienna Convention and Montreal Protocol",
+    "Montreal Protocol on Substances That Deplete the Ozone Layer"
+   ]
+  },
+  {
+   "id": "G000558",
+   "en": "CITES",
+   "status": "core",
+   "reason": "The formal treaty name is better for an academic label than the bare acronym.",
+   "source": "Wildlife trade",
+   "new_en": "Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITES)",
+   "new_th": "อนุสัญญาว่าด้วยการค้าระหว่างประเทศซึ่งชนิดสัตว์ป่าและพืชป่าที่ใกล้สูญพันธุ์ (ไซเตส)",
+   "keep_as_aliases": [
+    "CITES",
+    "Washington Convention"
+   ]
+  },
+  {
+   "id": "G000564",
+   "en": "phosphorus cycle",
+   "status": "core",
+   "reason": "Standard capitalisation of the label.",
+   "source": "Phosphorus cycle",
+   "new_en": "Phosphorus cycle",
+   "new_th": "วัฏจักรฟอสฟอรัส",
+   "keep_as_aliases": [
+    "phosphorus cycle"
+   ]
+  },
+  {
+   "id": "G000567",
+   "en": "surface runoff",
+   "status": "core",
+   "reason": "Standard capitalisation of the label.",
+   "source": "Surface runoff",
+   "new_en": "Surface runoff",
+   "new_th": "การไหลบนผิวดิน",
+   "keep_as_aliases": [
+    "surface runoff",
+    "Overland flow"
+   ]
+  },
+  {
+   "id": "G000573",
+   "en": "infiltration",
+   "status": "core",
+   "reason": "Standard capitalisation of the label.",
+   "source": "Infiltration (hydrology)",
+   "new_en": "Infiltration",
+   "new_th": "การซึมผ่านผิวดิน",
+   "keep_as_aliases": [
+    "infiltration",
+    "Infiltration (hydrology)"
+   ]
+  },
+  {
+   "id": "G000591",
+   "en": "Warm temperate climate",
+   "status": "core",
+   "reason": "Köppen group C is defined as temperate; 'Warm temperate' is non-standard and the code is missing.",
+   "source": "Temperate climate",
+   "new_en": "Temperate climate (C)",
+   "new_th": "ภูมิอากาศอบอุ่น",
+   "keep_as_aliases": [
+    "Warm temperate climate",
+    "Mesothermal climate"
+   ]
+  },
+  {
+   "id": "G000593",
+   "en": "Stream pattern",
+   "status": "core",
+   "reason": "Patterns formed by streams in a basin are drainage patterns in geomorphology, not hydrosphere.",
+   "source": "Drainage system (geomorphology)",
+   "new_en": "Drainage pattern",
+   "new_th": "รูปแบบการระบายน้ำ",
+   "keep_as_aliases": [
+    "Stream pattern",
+    "Drainage system"
+   ]
+  },
+  {
+   "id": "G000594",
+   "en": "Ice climate",
+   "status": "core",
+   "reason": "Köppen group E is the polar climate, identified with the letter E.",
+   "source": "Polar climate",
+   "new_en": "Polar climate (E)",
+   "new_th": "ภูมิอากาศขั้วโลก",
+   "keep_as_aliases": [
+    "Ice climate"
+   ]
+  },
+  {
+   "id": "G000600",
+   "en": "Refuse disposal",
+   "status": "core",
+   "reason": "'Waste management or waste disposal' is the standard term; Thai is fine.",
+   "source": "Waste management",
+   "new_en": "Waste disposal",
+   "new_th": "การกำจัดขยะมูลฝอย",
+   "keep_as_aliases": [
+    "Refuse disposal"
+   ]
+  },
+  {
+   "id": "G000623",
+   "en": "Tundra climate",
+   "status": "core",
+   "reason": "Wikipedia: tundra climate is a polar climate sub-type classified ET in Köppen.",
+   "source": "Tundra climate",
+   "new_en": "Tundra climate (ET)",
+   "new_th": "ภูมิอากาศแบบทุนดรา",
+   "keep_as_aliases": [
+    "Tundra climate",
+    "ET climate",
+    "Polar tundra climate"
+   ]
+  },
+  {
+   "id": "G000636",
+   "en": "Open dump",
+   "status": "core",
+   "reason": "Open dumping is the standard practice term; parent should be waste disposal, not Integrated geography. Wikipedia intros give no direct support.",
+   "source": "",
+   "new_en": "Open dumping",
+   "new_th": "การทิ้งขยะแบบเปิดโล่ง",
+   "keep_as_aliases": [
+    "Open dump"
+   ]
+  },
+  {
+   "id": "G000643",
+   "en": "Mediterranean climate",
+   "status": "core",
+   "reason": "Wikipedia identifies Mediterranean climate as Köppen Cs.",
+   "source": "Mediterranean climate",
+   "new_en": "Mediterranean climate (Cs)",
+   "new_th": "ภูมิอากาศแบบเมดิเตอร์เรเนียน",
+   "keep_as_aliases": [
+    "Mediterranean climate",
+    "Dry summer climate",
+    "Csa",
+    "Csb"
+   ]
+  },
+  {
+   "id": "G000645",
+   "en": "Pyroclastic debris",
+   "status": "core",
+   "reason": "Tephra/pyroclasts are the standard terms for fragmental volcanic material.",
+   "source": "Tephra",
+   "new_en": "Pyroclastic material (tephra)",
+   "new_th": "วัตถุปะทุภูเขาไฟ (เทฟรา)",
+   "keep_as_aliases": [
+    "Pyroclastic debris",
+    "Tephra",
+    "Pyroclasts"
+   ]
+  },
+  {
+   "id": "G000653",
+   "en": "Stream piracy",
+   "status": "core",
+   "reason": "Wikipedia titles it stream capture; piracy is a synonym.",
+   "source": "Stream capture",
+   "new_en": "Stream capture",
+   "new_th": "การดักจับลำน้ำ",
+   "keep_as_aliases": [
+    "Stream piracy",
+    "River capture",
+    "River piracy"
+   ]
+  },
+  {
+   "id": "G000661",
+   "en": "Adverse weather",
+   "status": "core",
+   "reason": "Severe weather is the standard meteorological term.",
+   "source": "Severe weather",
+   "new_en": "Severe weather",
+   "new_th": "อากาศรุนแรง",
+   "keep_as_aliases": [
+    "Adverse weather",
+    "Hazardous weather"
+   ]
+  },
+  {
+   "id": "G000664",
+   "en": "Ocean conveyor belt",
+   "status": "core",
+   "reason": "Standard academic term is thermohaline circulation; conveyor belt is a colloquial metaphor.",
+   "source": "Thermohaline circulation",
+   "new_en": "Thermohaline circulation",
+   "new_th": "การไหลเวียนแบบเทอร์โมฮาลีน",
+   "keep_as_aliases": [
+    "Ocean conveyor belt",
+    "Global conveyor belt",
+    "THC"
+   ]
+  },
+  {
+   "id": "G000686",
+   "en": "GIS people",
+   "status": "core",
+   "reason": "'GIS people' is colloquial; 'personnel' is the standard component term, though the Wikipedia intros given do not cover it.",
+   "source": "",
+   "new_en": "GIS personnel",
+   "new_th": "บุคลากรจีไอเอส",
+   "keep_as_aliases": [
+    "GIS people",
+    "GIS professionals"
+   ]
+  },
+  {
+   "id": "G000692",
+   "en": "Volcanic eruption cooling",
+   "status": "core",
+   "reason": "Volcanic cooling or volcanic winter is the standard term; the current compound is unnatural.",
+   "source": "Volcanic winter",
+   "new_en": "Volcanic cooling",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Volcanic eruption cooling",
+    "Volcanic winter"
+   ]
+  },
+  {
+   "id": "G000707",
+   "en": "Tropical climate",
+   "status": "core",
+   "reason": "Wikipedia gives Köppen group A; the Thai term needs เขต.",
+   "source": "Tropical climate",
+   "new_en": "Tropical climate (A)",
+   "new_th": "ภูมิอากาศเขตร้อน",
+   "keep_as_aliases": [
+    "Tropical climate",
+    "Tropical climates"
+   ]
+  },
+  {
+   "id": "G000735",
+   "en": "Tropical savanna climate",
+   "status": "core",
+   "reason": "Wikipedia gives Köppen codes Aw and As.",
+   "source": "Tropical savanna climate",
+   "new_en": "Tropical savanna climate (Aw/As)",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Tropical savanna climate",
+    "Tropical wet and dry climate"
+   ]
+  },
+  {
+   "id": "G000739",
+   "en": "Desert climate",
+   "status": "core",
+   "reason": "Wikipedia gives Köppen codes BWh and BWk.",
+   "source": "Desert climate",
+   "new_en": "Desert climate (BWh/BWk)",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Desert climate",
+    "Arid climate"
+   ]
+  },
+  {
+   "id": "G000742",
+   "en": "Steppe climate",
+   "status": "core",
+   "reason": "Steppe climate equals semi-arid climate; Köppen codes are BSh and BSk.",
+   "source": "Semi-arid climate",
+   "new_en": "Steppe climate (BSh/BSk)",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Steppe climate",
+    "Semi-arid climate"
+   ]
+  },
+  {
+   "id": "G000743",
+   "en": "Tropical monsoon climate",
+   "status": "core",
+   "reason": "Wikipedia gives Köppen code Am.",
+   "source": "Tropical monsoon climate",
+   "new_en": "Tropical monsoon climate (Am)",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Tropical monsoon climate"
+   ]
+  },
+  {
+   "id": "G000745",
+   "en": "Tropical rainforest climate",
+   "status": "core",
+   "reason": "Wikipedia gives Köppen code Af.",
+   "source": "Tropical rainforest climate",
+   "new_en": "Tropical rainforest climate (Af)",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Tropical rainforest climate",
+    "Equatorial climate"
+   ]
+  },
+  {
+   "id": "G000752",
+   "en": "El Niño-Southern Oscillation",
+   "status": "core",
+   "reason": "ENSO abbreviation is standard; the Thai transliterated acronym alone is weak, so a descriptive Thai term is better.",
+   "source": "El Niño–Southern Oscillation",
+   "new_en": "El Niño-Southern Oscillation (ENSO)",
+   "new_th": "ปรากฏการณ์เอลนีโญ-ความผันแปรใต้ (เอนโซ)",
+   "keep_as_aliases": [
+    "El Niño-Southern Oscillation",
+    "ENSO",
+    "เอนโซ",
+    "ปรากฏการณ์เอลนีโญ-ลานีญา"
+   ]
+  },
+  {
+   "id": "G000754",
+   "en": "Identity",
+   "status": "core",
+   "reason": "In cultural geography the concept is cultural identity; the bare term is vague.",
+   "source": "Cultural identity",
+   "new_en": "Cultural identity",
+   "new_th": "อัตลักษณ์ทางวัฒนธรรม",
+   "keep_as_aliases": [
+    "Identity",
+    "อัตลักษณ์"
+   ]
+  },
+  {
+   "id": "G000766",
+   "en": "Butler tourist area life cycle model",
+   "status": "core",
+   "reason": "Possessive form and TALC abbreviation are standard; the Wikipedia intros given do not cover it.",
+   "source": "",
+   "new_en": "Butler's tourist area life cycle model (TALC)",
+   "new_th": "แบบจำลองวงจรชีวิตแหล่งท่องเที่ยวของบัตเลอร์",
+   "keep_as_aliases": [
+    "Butler tourist area life cycle model",
+    "TALC",
+    "Butler model",
+    "tourist area life cycle"
+   ]
+  },
+  {
+   "id": "G000777",
+   "en": "Cumulonimbus",
+   "status": "core",
+   "reason": "Wikipedia states the standard abbreviation Cb.",
+   "source": "Cumulonimbus cloud",
+   "new_en": "Cumulonimbus (Cb)",
+   "new_th": "เมฆคิวมูโลนิมบัส",
+   "keep_as_aliases": [
+    "Cumulonimbus",
+    "Cb",
+    "thunderhead"
+   ]
+  },
+  {
+   "id": "G000780",
+   "en": "Ice cap climate",
+   "status": "core",
+   "reason": "Köppen code EF is standard for ice cap climate.",
+   "source": "Ice cap climate",
+   "new_en": "Ice cap climate (EF)",
+   "new_th": "ภูมิอากาศแบบน้ำแข็งปกคลุม",
+   "keep_as_aliases": [
+    "Ice cap climate",
+    "EF"
+   ]
+  },
+  {
+   "id": "G000793",
+   "en": "Aging society",
+   "status": "core",
+   "reason": "Atlas uses British spelling; Wikipedia gives 'ageing' as the main form, 'aging' as American.",
+   "source": "Ageing",
+   "new_en": "Ageing society",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Aging society",
+    "Population ageing"
+   ]
+  },
+  {
+   "id": "G000804",
+   "en": "Life expectancy",
+   "status": "core",
+   "reason": "Most commonly used measure is life expectancy at birth (LEB).",
+   "source": "Life expectancy",
+   "new_en": "Life expectancy at birth",
+   "new_th": "อายุขัยเฉลี่ยเมื่อแรกเกิด",
+   "keep_as_aliases": [
+    "Life expectancy",
+    "อายุคาดเฉลี่ย",
+    "อายุขัยคาดเฉลี่ย"
+   ]
+  },
+  {
+   "id": "CAND-002",
+   "en": "Tourist carrying capacity",
+   "status": "candidate_pr78",
+   "reason": "The standard term is 'tourism carrying capacity' (TCC), as defined by the World Tourism Organization.",
+   "source": "Tourism carrying capacity",
+   "new_en": "Tourism carrying capacity",
+   "new_th": "",
+   "keep_as_aliases": [
+    "Tourist carrying capacity"
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "id": "G000004",
+   "en": "Sediment transport",
+   "status": "core",
+   "reason": "Occurs via air, water and ice, so it belongs under general geomorphology, not only aeolian.",
+   "source": "Sediment transport",
+   "from": [
+    "Aeolian geomorphology"
+   ],
+   "to": "Geomorphology"
+  },
+  {
+   "id": "G000027",
+   "en": "Physical geography",
+   "status": "core",
+   "reason": "Thai term was missing; the standard term is ภูมิศาสตร์กายภาพ. It is a main branch of geography, so its parent should not be itself.",
+   "source": "Physical geography",
+   "from": [
+    "Physical geography"
+   ],
+   "to": "Geography"
+  },
+  {
+   "id": "G000359",
+   "en": "Classification of mineral deposits",
+   "status": "core",
+   "reason": "Ore deposits are classified by deposit type within geology; belongs under economic geology, not Integrated geography.",
+   "source": "Ore",
+   "from": [
+    "Mineral properties and deposits",
+    "Integrated geography"
+   ],
+   "to": "Economic geology"
+  },
+  {
+   "id": "G000369",
+   "en": "Agenda 21",
+   "status": "core",
+   "reason": "Agenda 21 is a UN sustainable development action plan.",
+   "source": "Agenda 21",
+   "from": [
+    "Development"
+   ],
+   "to": "Sustainability"
+  },
+  {
+   "id": "G000398",
+   "en": "carbon cycle",
+   "status": "core",
+   "reason": "The carbon cycle is a biogeochemical cycle; 'Nutrient cycle' is not the right parent.",
+   "source": "Carbon cycle",
+   "from": [
+    "Nutrient cycle",
+    "Biogeography"
+   ],
+   "to": "Biogeochemical cycles"
+  },
+  {
+   "id": "G000562",
+   "en": "Decomposer",
+   "status": "core",
+   "reason": "Decomposers are a trophic role in food webs and nutrient cycling, so Food web is the better parent.",
+   "source": "Decomposer",
+   "from": [
+    "Biogeography"
+   ],
+   "to": "Food web"
+  },
+  {
+   "id": "G000593",
+   "en": "Stream pattern",
+   "status": "core",
+   "reason": "Patterns formed by streams in a basin are drainage patterns in geomorphology, not hydrosphere.",
+   "source": "Drainage system (geomorphology)",
+   "from": [
+    "Hydrosphere",
+    "Integrated geography"
+   ],
+   "to": "Geomorphology"
+  },
+  {
+   "id": "G000621",
+   "en": "Sandstone",
+   "status": "core",
+   "reason": "Sandstone is a clastic sedimentary rock, so it belongs under sedimentary rock.",
+   "source": "Sandstone",
+   "from": [
+    "Rocks and the rock cycle",
+    "Geology"
+   ],
+   "to": "Sedimentary rock"
+  },
+  {
+   "id": "G000623",
+   "en": "Tundra climate",
+   "status": "core",
+   "reason": "Wikipedia: tundra climate is a polar climate sub-type classified ET in Köppen.",
+   "source": "Tundra climate",
+   "from": [
+    "Ice climate",
+    "Climatology"
+   ],
+   "to": "Polar climate"
+  },
+  {
+   "id": "G000658",
+   "en": "Gentrification",
+   "status": "core",
+   "reason": "Gentrification is a neighborhood change process, not a land-use control measure.",
+   "source": "Gentrification",
+   "from": [
+    "Land use control measure",
+    "Urban geography"
+   ],
+   "to": "Urban social processes"
+  },
+  {
+   "id": "G000666",
+   "en": "Communication satellite",
+   "status": "core",
+   "reason": "Communications satellites relay signals; not remote sensing data acquisition.",
+   "source": "Communications satellite",
+   "from": [
+    "Remote sensing data acquisition",
+    "Remote sensing"
+   ],
+   "to": "Space technology and satellites"
+  },
+  {
+   "id": "G000673",
+   "en": "Nutrient cycle",
+   "status": "core",
+   "reason": "Nutrient cycles (carbon, nitrogen, phosphorus) are biogeochemical cycles, better placed there than biogeography.",
+   "source": "Nutrient cycle",
+   "from": [
+    "Biogeography"
+   ],
+   "to": "Biogeochemical cycles"
+  },
+  {
+   "id": "G000677",
+   "en": "Basel Convention",
+   "status": "core",
+   "reason": "An international treaty belongs under multilateral environmental agreements.",
+   "source": "Basel Convention",
+   "from": [
+    "Environmental management instruments",
+    "Integrated geography"
+   ],
+   "to": "Multilateral environmental agreements"
+  },
+  {
+   "id": "G000720",
+   "en": "Aquifer",
+   "status": "core",
+   "reason": "Wikipedia places aquifer study in hydrogeology; Integrated geography is not the right parent.",
+   "source": "Aquifer",
+   "from": [
+    "Groundwater",
+    "Integrated geography"
+   ],
+   "to": "Hydrogeology"
+  },
+  {
+   "id": "G000732",
+   "en": "Peat",
+   "status": "core",
+   "reason": "Peat is organic material; soils made mainly of peat are histosols.",
+   "source": "Peat",
+   "from": [
+    "Coal formation",
+    "Geology"
+   ],
+   "to": "Histosol"
+  },
+  {
+   "id": "G000795",
+   "en": "Troposphere",
+   "status": "core",
+   "reason": "It is the lowest atmospheric layer, not under Integrated geography; its height is about 6-18 km, mean 13 km.",
+   "source": "Troposphere",
+   "from": [
+    "Homosphere",
+    "Integrated geography"
+   ],
+   "to": "Atmosphere"
+  }
+ ],
+ "duplicates": [
+  {
+   "id": "G000050",
+   "en": "Resources",
+   "status": "core",
+   "reason": "Duplicate of the existing Natural resource concept, which has the same definition.",
+   "source": "Natural resource",
+   "duplicate_of": "G000662",
+   "other_en": "Natural resource"
+  },
+  {
+   "id": "G000411",
+   "en": "Evaporation fog",
+   "status": "core",
+   "reason": "Steam fog is the standard term, and the concept is the same as G000463.",
+   "source": "Sea smoke",
+   "duplicate_of": "G000463",
+   "other_en": "Steam fog"
+  },
+  {
+   "id": "G000434",
+   "en": "Coal formation",
+   "status": "core",
+   "reason": "Coal formation (plants to peat to coal) is the same process as coalification, G000639.",
+   "source": "Coal",
+   "duplicate_of": "G000639",
+   "other_en": "Coalification"
+  },
+  {
+   "id": "G000482",
+   "en": "Coordinate system",
+   "status": "core",
+   "reason": "Generic GIS coordinate system is the same as the CRS entry G000328.",
+   "source": "Spatial reference system",
+   "duplicate_of": "G000328",
+   "other_en": "Coordinate reference system"
+  },
+  {
+   "id": "G000494",
+   "en": "Resource management",
+   "status": "core",
+   "reason": "Duplicates G000382, the same concept under the same parent.",
+   "source": "Natural resource management",
+   "duplicate_of": "G000382",
+   "other_en": "Natural resource management"
+  }
+ ],
+ "unsure": [
+  {
+   "id": "G000309",
+   "verdict": "unsure",
+   "new_en": "",
+   "new_th": "",
+   "aliases": [],
+   "new_parent": "",
+   "dup_of": "",
+   "source": "",
+   "reason": "Multiple use is a real resource-management idea, but the evidence provided does not clearly support the proposed rename.",
+   "offered_sources": [
+    "Samlaut Multiple Use Area",
+    "Valuation using multiples"
+   ],
+   "en": "Multiple use concept"
+  },
+  {
+   "id": "G000343",
+   "verdict": "unsure",
+   "new_en": "",
+   "new_th": "",
+   "aliases": [],
+   "new_parent": "",
+   "dup_of": "",
+   "source": "Forest management",
+   "reason": "Forest management is a branch of forestry; no evidence given for a specific atlas parent.",
+   "offered_sources": [
+    "Forest management",
+    "Sustainable management"
+   ],
+   "en": "Sustainable forest management"
+  },
+  {
+   "id": "G000349",
+   "verdict": "unsure",
+   "new_en": "",
+   "new_th": "",
+   "aliases": [],
+   "new_parent": "",
+   "dup_of": "",
+   "source": "ISO 14000 family",
+   "reason": "Type 4 is not part of ISO 14020 types, but mapping it to Type III is unsupported.",
+   "offered_sources": [
+    "Environmental Product Declaration",
+    "ISO 14000 family"
+   ],
+   "en": "Environmental label type 4"
+  },
+  {
+   "id": "G000450",
+   "verdict": "unsure",
+   "new_en": "",
+   "new_th": "",
+   "aliases": [],
+   "new_parent": "",
+   "dup_of": "",
+   "source": "List of cloud types",
+   "reason": "Name is correct; parent change cannot be verified from the evidence given.",
+   "offered_sources": [
+    "Altocumulus cloud",
+    "List of cloud types"
+   ],
+   "en": "Middle clouds"
+  },
+  {
+   "id": "G000576",
+   "verdict": "unsure",
+   "new_en": "",
+   "new_th": "",
+   "aliases": [],
+   "new_parent": "",
+   "dup_of": "",
+   "source": "",
+   "reason": "Update is a data editing function, but the evidence does not identify the correct GIS parent.",
+   "offered_sources": [
+    "Update",
+    "Update (SQL)"
+   ],
+   "en": "Update"
+  },
+  {
+   "id": "G000721",
+   "verdict": "unsure",
+   "new_en": "",
+   "new_th": "",
+   "aliases": [],
+   "new_parent": "",
+   "dup_of": "",
+   "source": "",
+   "reason": "'Cold climate' could mean Köppen group D or E; the intended scope is unclear.",
+   "offered_sources": [
+    "Humid continental climate",
+    "Subarctic climate"
+   ],
+   "en": "Cold climate"
+  }
+ ],
+ "schemes": {
+  "Köppen climate classification": {
+   "article": "Köppen climate classification",
+   "applicable": true,
+   "root_id": "G000566",
+   "members": [
+    {
+     "code": "A",
+     "en": "Tropical climates",
+     "th": "ภูมิอากาศเขตร้อน",
+     "parent": "",
+     "id": "G000707"
+    },
+    {
+     "code": "Af",
+     "en": "Tropical rainforest climate",
+     "th": "ภูมิอากาศป่าฝนเขตร้อน",
+     "parent": "Tropical climates",
+     "id": "G000745"
+    },
+    {
+     "code": "Am",
+     "en": "Tropical monsoon climate",
+     "th": "ภูมิอากาศมรสุมเขตร้อน",
+     "parent": "Tropical climates",
+     "id": "G000743"
+    },
+    {
+     "code": "Aw",
+     "en": "Tropical savanna climate (dry winter)",
+     "th": "ภูมิอากาศสะวันนา",
+     "parent": "Tropical climates",
+     "id": "G000735"
+    },
+    {
+     "code": "As",
+     "en": "Tropical savanna climate (dry summer)",
+     "th": "",
+     "parent": "Tropical climates",
+     "id": ""
+    },
+    {
+     "code": "B",
+     "en": "Arid climates (desert and semi-arid)",
+     "th": "ภูมิอากาศแห้งแล้ง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "BW",
+     "en": "Desert climate",
+     "th": "ภูมิอากาศทะเลทราย",
+     "parent": "Arid climates (desert and semi-arid)",
+     "id": "G000739"
+    },
+    {
+     "code": "BWh",
+     "en": "Hot desert climate",
+     "th": "ทะเลทรายร้อน",
+     "parent": "Desert climate",
+     "id": ""
+    },
+    {
+     "code": "BWk",
+     "en": "Cold desert climate",
+     "th": "ทะเลทรายหนาว",
+     "parent": "Desert climate",
+     "id": ""
+    },
+    {
+     "code": "BS",
+     "en": "Semi-arid (steppe) climate",
+     "th": "ภูมิอากาศทุ่งหญ้าสเตปป์",
+     "parent": "Arid climates (desert and semi-arid)",
+     "id": "G000742"
+    },
+    {
+     "code": "BSh",
+     "en": "Hot semi-arid climate",
+     "th": "",
+     "parent": "Semi-arid (steppe) climate",
+     "id": ""
+    },
+    {
+     "code": "BSk",
+     "en": "Cold semi-arid climate",
+     "th": "",
+     "parent": "Semi-arid (steppe) climate",
+     "id": ""
+    },
+    {
+     "code": "C",
+     "en": "Temperate climates",
+     "th": "ภูมิอากาศอบอุ่น",
+     "parent": "",
+     "id": "G000591"
+    },
+    {
+     "code": "Csa",
+     "en": "Hot-summer Mediterranean climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Csb",
+     "en": "Warm-summer Mediterranean climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Csc",
+     "en": "Cold-summer Mediterranean climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Cwa",
+     "en": "Monsoon-influenced humid subtropical climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Cwb",
+     "en": "Subtropical highland climate (monsoon-influenced oceanic)",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Cwc",
+     "en": "Cold subtropical highland climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Cfa",
+     "en": "Humid subtropical climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Cfb",
+     "en": "Temperate oceanic climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "Cfc",
+     "en": "Subpolar oceanic climate",
+     "th": "",
+     "parent": "Temperate climates",
+     "id": ""
+    },
+    {
+     "code": "D",
+     "en": "Continental climates",
+     "th": "ภูมิอากาศภาคพื้นทวีป",
+     "parent": "",
+     "id": "G000721"
+    },
+    {
+     "code": "Dsa",
+     "en": "Mediterranean-influenced hot-summer humid continental climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dsb",
+     "en": "Mediterranean-influenced warm-summer humid continental climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dsc",
+     "en": "Mediterranean-influenced subarctic climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dsd",
+     "en": "Mediterranean-influenced extremely cold subarctic climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dwa",
+     "en": "Monsoon-influenced hot-summer humid continental climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dwb",
+     "en": "Monsoon-influenced warm-summer humid continental climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dwc",
+     "en": "Monsoon-influenced subarctic climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dwd",
+     "en": "Monsoon-influenced extremely cold subarctic climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dfa",
+     "en": "Hot-summer humid continental climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dfb",
+     "en": "Warm-summer humid continental climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dfc",
+     "en": "Subarctic climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "Dfd",
+     "en": "Extremely cold subarctic climate",
+     "th": "",
+     "parent": "Continental climates",
+     "id": ""
+    },
+    {
+     "code": "E",
+     "en": "Polar climates",
+     "th": "ภูมิอากาศขั้วโลก",
+     "parent": "",
+     "id": "G000594"
+    },
+    {
+     "code": "ET",
+     "en": "Tundra climate",
+     "th": "ภูมิอากาศทุนดรา",
+     "parent": "Polar climates",
+     "id": "G000623"
+    },
+    {
+     "code": "EF",
+     "en": "Ice cap climate",
+     "th": "ภูมิอากาศน้ำแข็งปกคลุม",
+     "parent": "Polar climates",
+     "id": "G000780"
+    }
+   ],
+   "note": "Article truncated after Cfa, but the full list of subtypes is given in its overview. Group B, As and the individual C/D subtypes have no exact atlas match."
+  },
+  "USDA soil taxonomy orders": {
+   "article": "USDA soil taxonomy",
+   "applicable": true,
+   "root_id": "G000671",
+   "members": [
+    {
+     "code": "Alfisol",
+     "en": "Alfisols",
+     "th": "แอลฟิซอลส์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Andisol",
+     "en": "Andisols",
+     "th": "แอนดิซอลส์",
+     "parent": "",
+     "id": "G000794"
+    },
+    {
+     "code": "Aridisol",
+     "en": "Aridisols",
+     "th": "แอริดิซอลส์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Entisol",
+     "en": "Entisols",
+     "th": "เอนทิซอลส์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Gelisol",
+     "en": "Gelisols",
+     "th": "เจลิซอลส์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Histosol",
+     "en": "Histosols",
+     "th": "ฮิสโทซอลส์",
+     "parent": "",
+     "id": "G000512"
+    },
+    {
+     "code": "Inceptisol",
+     "en": "Inceptisols",
+     "th": "อินเซปติซอลส์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Mollisol",
+     "en": "Mollisols",
+     "th": "มอลลิซอลส์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Oxisol",
+     "en": "Oxisols",
+     "th": "ออกซิซอลส์",
+     "parent": "",
+     "id": "G000531"
+    },
+    {
+     "code": "Spodosol",
+     "en": "Spodosols",
+     "th": "สโปโดซอลส์",
+     "parent": "",
+     "id": "G000527"
+    },
+    {
+     "code": "Ultisol",
+     "en": "Ultisols",
+     "th": "อัลทิซอลส์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Vertisol",
+     "en": "Vertisols",
+     "th": "เวอร์ทิซอลส์",
+     "parent": "",
+     "id": ""
+    }
+   ],
+   "note": "The article defines 12 soil orders as the top level. Lower levels (suborder to series) are only described generically or by example, so they are not included."
+  },
+  "WMO cloud genera": {
+   "article": "List of cloud types",
+   "applicable": true,
+   "root_id": "G000786",
+   "members": [
+    {
+     "code": "",
+     "en": "High clouds",
+     "th": "เมฆระดับสูง",
+     "parent": "",
+     "id": "G000767"
+    },
+    {
+     "code": "Ci",
+     "en": "Cirrus",
+     "th": "เมฆซีร์รัส",
+     "parent": "High clouds",
+     "id": "G000470"
+    },
+    {
+     "code": "Cc",
+     "en": "Cirrocumulus",
+     "th": "เมฆซีร์โรคิวมูลัส",
+     "parent": "High clouds",
+     "id": "G000747"
+    },
+    {
+     "code": "Cs",
+     "en": "Cirrostratus",
+     "th": "เมฆซีร์โรสเตรตัส",
+     "parent": "High clouds",
+     "id": "G000746"
+    },
+    {
+     "code": "",
+     "en": "Middle clouds",
+     "th": "เมฆระดับกลาง",
+     "parent": "",
+     "id": "G000450"
+    },
+    {
+     "code": "Ac",
+     "en": "Altocumulus",
+     "th": "เมฆอัลโตคิวมูลัส",
+     "parent": "Middle clouds",
+     "id": "G000472"
+    },
+    {
+     "code": "As",
+     "en": "Altostratus",
+     "th": "เมฆอัลโตสเตรตัส",
+     "parent": "Middle clouds",
+     "id": "G000650"
+    },
+    {
+     "code": "",
+     "en": "Low clouds",
+     "th": "เมฆระดับต่ำ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "St",
+     "en": "Stratus",
+     "th": "เมฆสเตรตัส",
+     "parent": "Low clouds",
+     "id": ""
+    },
+    {
+     "code": "Sc",
+     "en": "Stratocumulus",
+     "th": "เมฆสเตรโตคิวมูลัส",
+     "parent": "Low clouds",
+     "id": "G000471"
+    },
+    {
+     "code": "Cu",
+     "en": "Cumulus",
+     "th": "เมฆคิวมูลัส",
+     "parent": "Low clouds",
+     "id": "G000652"
+    },
+    {
+     "code": "",
+     "en": "Multi-level and vertical clouds",
+     "th": "เมฆที่เจริญในแนวตั้ง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "Ns",
+     "en": "Nimbostratus",
+     "th": "เมฆนิมโบสเตรตัส",
+     "parent": "Multi-level and vertical clouds",
+     "id": ""
+    },
+    {
+     "code": "Cb",
+     "en": "Cumulonimbus",
+     "th": "เมฆคิวมูโลนิมบัส",
+     "parent": "Multi-level and vertical clouds",
+     "id": "G000777"
+    }
+   ],
+   "note": "Ten genera grouped by altitude. Cumulus is placed under low (small cumulus); the article also lists it as multi-level. Species, varieties and stratospheric/mesospheric clouds omitted."
+  },
+  "Atmospheric layers": {
+   "article": "Atmosphere of Earth",
+   "applicable": true,
+   "root_id": "G000334",
+   "members": [
+    {
+     "code": "",
+     "en": "Troposphere",
+     "th": "โทรโพสเฟียร์",
+     "parent": "",
+     "id": "G000795"
+    },
+    {
+     "code": "",
+     "en": "Stratosphere",
+     "th": "สตราโตสเฟียร์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mesosphere",
+     "th": "มีโซสเฟียร์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Thermosphere",
+     "th": "เทอร์โมสเฟียร์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Exosphere",
+     "th": "เอกโซสเฟียร์",
+     "parent": "",
+     "id": ""
+    }
+   ],
+   " note": "Five layers by temperature profile with altitude ranges; only troposphere matches an atlas concept. Ionosphere is an overlapping region, not a separate layer."
+  },
+  "Air mass classification": {
+   "article": "Air mass",
+   "applicable": true,
+   "root_id": "G000493",
+   "members": [
+    {
+     "code": "c",
+     "en": "Continental air mass (dry)",
+     "th": "มวลอากาศภาคพื้นทวีป",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "m",
+     "en": "Maritime air mass (moist)",
+     "th": "มวลอากาศภาคพื้นสมุทร",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "T",
+     "en": "Tropical",
+     "th": "มวลอากาศเขตร้อน",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "P",
+     "en": "Polar",
+     "th": "มวลอากาศขั้วโลก",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "A",
+     "en": "Arctic or Antarctic",
+     "th": "มวลอากาศอาร์กติกหรืออแอนตาร์กติก",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "M",
+     "en": "Monsoon",
+     "th": "มวลอากาศมรสุม",
+     "parent": "",
+     "id": "G000037"
+    },
+    {
+     "code": "E",
+     "en": "Equatorial",
+     "th": "มวลอากาศศูนย์สูตร",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "S",
+     "en": "Superior (adiabatically drying and warming air)",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "k",
+     "en": "Colder than the underlying surface",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "w",
+     "en": "Warmer than the underlying surface",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "cT",
+     "en": "Continental tropical",
+     "th": "มวลอากาศร้อนแห้งแบบทวีป",
+     "parent": "Continental air mass (dry)",
+     "id": ""
+    },
+    {
+     "code": "cP",
+     "en": "Continental polar",
+     "th": "มวลอากาศขั้วโลกแบบทวีป",
+     "parent": "Continental air mass (dry)",
+     "id": ""
+    },
+    {
+     "code": "cA",
+     "en": "Continental arctic",
+     "th": "",
+     "parent": "Continental air mass (dry)",
+     "id": ""
+    },
+    {
+     "code": "mT",
+     "en": "Maritime tropical",
+     "th": "มวลอากาศร้อนชื้นแบบสมุทร",
+     "parent": "Maritime air mass (moist)",
+     "id": ""
+    },
+    {
+     "code": "mP",
+     "en": "Maritime polar",
+     "th": "มวลอากาศขั้วโลกแบบสมุทร",
+     "parent": "Maritime air mass (moist)",
+     "id": ""
+    }
+   ],
+   "note": "Members are the Bergeron notation letters (moisture, source region, stability) plus the standard combined types; the article's mixed hierarchy is simplified, and the Superior and Monsoon letters are listed but not subdivided."
+  },
+  "Rock classification": {
+   "article": "Rock (geology)",
+   "applicable": true,
+   "root_id": "G000663",
+   "members": [
+    {
+     "code": "",
+     "en": "Igneous rock",
+     "th": "หินอัคนี",
+     "parent": "",
+     "id": "G000532"
+    },
+    {
+     "code": "",
+     "en": "Plutonic (intrusive) rock",
+     "th": "หินอัคนีแทรกซอน",
+     "parent": "Igneous rock",
+     "id": "G000436"
+    },
+    {
+     "code": "",
+     "en": "Volcanic (extrusive) rock",
+     "th": "หินอัคนีพุ",
+     "parent": "Igneous rock",
+     "id": "G000423"
+    },
+    {
+     "code": "",
+     "en": "Sedimentary rock",
+     "th": "หินตะกอน",
+     "parent": "",
+     "id": "G000681"
+    },
+    {
+     "code": "",
+     "en": "Clastic sedimentary rock",
+     "th": "หินตะกอนเม็ดตะกอน",
+     "parent": "Sedimentary rock",
+     "id": "G000718"
+    },
+    {
+     "code": "",
+     "en": "Chemical sedimentary rock",
+     "th": "หินตะกอนเคมี",
+     "parent": "Sedimentary rock",
+     "id": "G000715"
+    },
+    {
+     "code": "",
+     "en": "Organic sedimentary rock",
+     "th": "หินตะกอนอินทรีย์",
+     "parent": "Sedimentary rock",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Metamorphic rock",
+     "th": "หินแปร",
+     "parent": "",
+     "id": "G000680"
+    },
+    {
+     "code": "",
+     "en": "Foliated metamorphic rock",
+     "th": "หินแปรเนื้อแถบ",
+     "parent": "Metamorphic rock",
+     "id": "G000607"
+    },
+    {
+     "code": "",
+     "en": "Non-foliated metamorphic rock",
+     "th": "หินแปรเนื้อไม่แถบ",
+     "parent": "Metamorphic rock",
+     "id": "G000584"
+    }
+   ],
+   "note": "Article gives three main classes; subdivisions are plutonic/volcanic, foliated/non-foliated, and clastic/chemical/organic sedimentary. Anthropic rock is only a proposed fourth class, so omitted."
+  },
+  "Plate boundary types": {
+   "article": "Plate tectonics",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Divergent boundary",
+     "th": "ขอบเขตแผ่นเปลือกโลกแบบแยกออกจากกัน",
+     "parent": "",
+     "id": "G000435"
+    },
+    {
+     "code": "",
+     "en": "Ocean-to-ocean rifting (seafloor spreading)",
+     "th": "",
+     "parent": "Divergent boundary",
+     "id": "G000647"
+    },
+    {
+     "code": "",
+     "en": "Continent-to-continent rifting",
+     "th": "",
+     "parent": "Divergent boundary",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Convergent boundary",
+     "th": "ขอบเขตแผ่นเปลือกโลกแบบเคลื่อนเข้าหากัน",
+     "parent": "",
+     "id": "G000604"
+    },
+    {
+     "code": "",
+     "en": "Subduction zone",
+     "th": "เขตการมุดตัว",
+     "parent": "Convergent boundary",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ocean-to-continent subduction",
+     "th": "",
+     "parent": "Subduction zone",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ocean-to-ocean subduction",
+     "th": "",
+     "parent": "Subduction zone",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Continental collision",
+     "th": "เขตการชนกันของทวีป",
+     "parent": "Convergent boundary",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Transform boundary",
+     "th": "ขอบเขตแผ่นเปลือกโลกแบบเคลื่อนที่ผ่านกัน",
+     "parent": "",
+     "id": "G000410"
+    },
+    {
+     "code": "",
+     "en": "Sinistral transform",
+     "th": "",
+     "parent": "Transform boundary",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Dextral transform",
+     "th": "",
+     "parent": "Transform boundary",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Plate boundary zone",
+     "th": "",
+     "parent": "",
+     "id": ""
+    }
+   ]
+  },
+  "Fault types": {
+   "article": "Fault (geology)",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Strike-slip fault",
+     "th": "รอยเลื่อนตามแนวระดับ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Sinistral (left-lateral) fault",
+     "th": "รอยเลื่อนปกติด้านซ้าย",
+     "parent": "Strike-slip fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Dextral (right-lateral) fault",
+     "th": "รอยเลื่อนปกติด้านขวา",
+     "parent": "Strike-slip fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Transform fault",
+     "th": "รอยเลื่อนแปรสภาพ",
+     "parent": "Strike-slip fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Dip-slip fault",
+     "th": "รอยเลื่อนตามแนวเอียงเท",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Normal fault",
+     "th": "รอยเลื่อนปกติ",
+     "parent": "Dip-slip fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Listric fault",
+     "th": "",
+     "parent": "Normal fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Detachment fault",
+     "th": "",
+     "parent": "Normal fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Reverse fault",
+     "th": "รอยเลื่อนย้อน",
+     "parent": "Dip-slip fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Thrust fault",
+     "th": "รอยเลื่อนย้อนมุมต่ำ",
+     "parent": "Reverse fault",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Oblique-slip fault",
+     "th": "รอยเลื่อนเฉียง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ring fault",
+     "th": "",
+     "parent": "",
+     "id": ""
+    }
+   ]
+  },
+  "Volcano types": {
+   "article": "Volcano",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Fissure vent",
+     "th": "ปล่องแบบรอยแยก",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Shield volcano",
+     "th": "ภูเขาไฟแบบโล่",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Lava dome",
+     "th": "โดมลาวา",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cryptodome",
+     "th": "",
+     "parent": "Lava dome",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cinder cone",
+     "th": "กรวยกรวดภูเขาไฟ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Stratovolcano (composite volcano)",
+     "th": "ภูเขาไฟแบบกรวยสลับชั้น",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Supervolcano",
+     "th": "ซูเปอร์ภูเขาไฟ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Caldera volcano",
+     "th": "ภูเขาไฟแบบแคลเดรา",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Submarine volcano",
+     "th": "ภูเขาไฟใต้ทะเล",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Subglacial volcano",
+     "th": "ภูเขาไฟใต้ธารน้ำแข็ง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mud volcano",
+     "th": "ภูเขาไฟโคลน",
+     "parent": "",
+     "id": ""
+    }
+   ],
+   "note": "Taken from the 'Volcanic features' section. Activity classes (active, dormant, extinct) and lava compositions are separate schemes, so they are excluded. Hydrothermal features are not volcano types."
+  },
+  "Weathering types": {
+   "article": "Weathering",
+   "applicable": true,
+   "root_id": "G000592",
+   "members": [
+    {
+     "code": "",
+     "en": "Physical weathering",
+     "th": "การผุพังทางกายภาพ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Frost weathering",
+     "th": "การผุพังจากน้ำค้างแข็ง",
+     "parent": "Physical weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Frost wedging",
+     "th": "การลิ่มของน้ำแข็ง",
+     "parent": "Frost weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ice segregation",
+     "th": "การแยกตัวของน้ำแข็ง",
+     "parent": "Frost weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Thermal stress weathering",
+     "th": "การผุพังจากความเค้นความร้อน",
+     "parent": "Physical weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Thermal shock",
+     "th": "",
+     "parent": "Thermal stress weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Thermal fatigue",
+     "th": "",
+     "parent": "Thermal stress weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Pressure release",
+     "th": "การคลายความดัน",
+     "parent": "Physical weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Salt crystal growth",
+     "th": "การเติบโตของผลึกเกลือ",
+     "parent": "Physical weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Biomechanical weathering",
+     "th": "",
+     "parent": "Physical weathering",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Chemical weathering",
+     "th": "การผุพังทางเคมี",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Dissolution",
+     "th": "การละลาย",
+     "parent": "Chemical weathering",
+     "id": "G000403"
+    },
+    {
+     "code": "",
+     "en": "Hydrolysis",
+     "th": "ไฮโดรลิซิส",
+     "parent": "Chemical weathering",
+     "id": "G000749"
+    },
+    {
+     "code": "",
+     "en": "Carbonation",
+     "th": "คาร์บอเนชัน",
+     "parent": "Chemical weathering",
+     "id": "G000748"
+    },
+    {
+     "code": "",
+     "en": "Oxidation",
+     "th": "ออกซิเดชัน",
+     "parent": "Chemical weathering",
+     "id": "G000750"
+    },
+    {
+     "code": "",
+     "en": "Hydration",
+     "th": "ไฮเดรชัน",
+     "parent": "Chemical weathering",
+     "id": "G000785"
+    },
+    {
+     "code": "",
+     "en": "Biological weathering",
+     "th": "การผุพังทางชีวภาพ",
+     "parent": "Chemical weathering",
+     "id": ""
+    }
+   ]
+  },
+  "Mass wasting types": {
+   "article": "Mass wasting",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Creep",
+     "th": "การคืบ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Solifluction",
+     "th": "โซลิฟลักชัน",
+     "parent": "Creep",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Landslide",
+     "th": "แผ่นดินถล่ม",
+     "parent": "",
+     "id": "G000332"
+    },
+    {
+     "code": "",
+     "en": "Rockfall",
+     "th": "หินร่วง",
+     "parent": "Landslide",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Debris avalanche",
+     "th": "หิมะถล่มเศษหิน",
+     "parent": "Landslide",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Earthflow",
+     "th": "ดินไหล",
+     "parent": "Landslide",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mudflow",
+     "th": "โคลนไหล",
+     "parent": "Landslide",
+     "id": "G000378"
+    },
+    {
+     "code": "",
+     "en": "Debris flow",
+     "th": "การไหลของเศษหิน",
+     "parent": "Landslide",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Subsidence",
+     "th": "การทรุดตัว",
+     "parent": "",
+     "id": ""
+    }
+   ]
+  },
+  "Soil horizons": {
+   "article": "Soil horizon",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "O",
+     "en": "O horizon (organic layer)",
+     "th": "ชั้นอินทรียวัตถุ (ชั้นโอ)",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "A",
+     "en": "A horizon (topsoil)",
+     "th": "ชั้นดินบน (ชั้นเอ)",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "E",
+     "en": "E horizon (eluvial/leached layer)",
+     "th": "ชั้นชะล้างแร่ธาตุ (ชั้นอี)",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "B",
+     "en": "B horizon (subsoil)",
+     "th": "ชั้นดินล่าง (ชั้นบี)",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "C",
+     "en": "C horizon (substratum/parent material)",
+     "th": "ชั้นวัตถุต้นกำเนิดดิน (ชั้นซี)",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "R",
+     "en": "R layer (bedrock)",
+     "th": "ชั้นหินพื้น (ชั้นอาร์)",
+     "parent": "",
+     "id": ""
+    }
+   ],
+   "note": "Only the six standard master horizons are listed; suffixes, transitional layers and system-specific H, L, W, I, P, M layers are omitted. No atlas concept matches the scheme or its members."
+  },
+  "Drainage patterns": {
+   "article": "Drainage system (geomorphology)",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Accordant drainage",
+     "th": "ระบบการระบายน้ำแบบสอดคล้อง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Dendritic drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบกิ่งไม้",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Parallel drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบขนาน",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Trellis drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบร่างแห",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Rectangular drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบสี่เหลี่ยมมุมฉาก",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Radial drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบรัศมี",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Centripetal drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบเข้าสู่ศูนย์กลาง",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Deranged drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบไร้ระเบียบ",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Annular drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบวงแหวน",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Angular drainage pattern",
+     "th": "รูปแบบการระบายน้ำแบบมุม",
+     "parent": "Accordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Discordant drainage",
+     "th": "ระบบการระบายน้ำแบบไม่สอดคล้อง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Antecedent drainage",
+     "th": "ทางน้ำแบบเดิมก่อนการยกตัว",
+     "parent": "Discordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Superimposed drainage",
+     "th": "ทางน้ำแบบซ้อนทับ",
+     "parent": "Discordant drainage",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Integrated drainage",
+     "th": "ระบบการระบายน้ำแบบบูรณาการ",
+     "parent": "",
+     "id": ""
+    }
+   ],
+   "note": "Article has no formal root concept. Accordant/discordant grouping is from the article; the integrated drainage placement is separate. Antepositioned drainage is mentioned only briefly, so it is omitted."
+  },
+  "Glacial landforms": {
+   "article": "Glacial landform",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Erosional landforms",
+     "th": "landforms จากการกร่อนของธารน้ำแข็ง",
+     "parent": "",
+     "id": "G000675"
+    },
+    {
+     "code": "",
+     "en": "Striations",
+     "th": "รอยขีดข่วนของธารน้ำแข็ง",
+     "parent": "Erosional landforms",
+     "id": "G000773"
+    },
+    {
+     "code": "",
+     "en": "Cirque",
+     "th": "คาร์",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cirque stairway",
+     "th": "",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "U-shaped valley",
+     "th": "หุบเขารูปตัวยู",
+     "parent": "Erosional landforms",
+     "id": "G000774"
+    },
+    {
+     "code": "",
+     "en": "Fjord",
+     "th": "ฟยอร์ด",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Arête",
+     "th": "สันเขาแหลม",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Horn",
+     "th": "ยอดเขาแหลมรูปพีระมิด",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Valley step",
+     "th": "",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Hanging valley",
+     "th": "หุบเขาแขวน",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Roche moutonnée",
+     "th": "",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Nunatak",
+     "th": "",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Depositional landforms",
+     "th": "landforms จากการสะสมตัวของธารน้ำแข็ง",
+     "parent": "",
+     "id": "G000380"
+    },
+    {
+     "code": "",
+     "en": "Esker",
+     "th": "เอสเกอร์",
+     "parent": "Depositional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Kame",
+     "th": "เคม",
+     "parent": "Depositional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Moraine",
+     "th": "ธารน้ำแข็งตะกอน (มอเรน)",
+     "parent": "Depositional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Terminal moraine",
+     "th": "",
+     "parent": "Moraine",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Lateral moraine",
+     "th": "",
+     "parent": "Moraine",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Medial moraine",
+     "th": "",
+     "parent": "Moraine",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Outwash fan",
+     "th": "",
+     "parent": "Depositional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Drumlin",
+     "th": "ดรัมลิน",
+     "parent": "Depositional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Glacial erratic",
+     "th": "หินพเนจร",
+     "parent": "Depositional landforms",
+     "id": "G000474"
+    },
+    {
+     "code": "",
+     "en": "Glacial lakes and ponds",
+     "th": "ทะเลสาบจากธารน้ำแข็ง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Kettle lake",
+     "th": "",
+     "parent": "Glacial lakes and ponds",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Moraine-dammed lake",
+     "th": "",
+     "parent": "Glacial lakes and ponds",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Tarn",
+     "th": "ทะเลสาบคาร์",
+     "parent": "Glacial lakes and ponds",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Paternoster lake",
+     "th": "",
+     "parent": "Glacial lakes and ponds",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Glacial lake",
+     "th": "",
+     "parent": "Glacial lakes and ponds",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ice features",
+     "th": "ลักษณะของน้ำแข็ง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Valley glacier",
+     "th": "ธารน้ำแข็งหุบเขา",
+     "parent": "Ice features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Crevasse",
+     "th": "รอยแยกในธารน้ำแข็ง",
+     "parent": "Ice features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Icefall",
+     "th": "",
+     "parent": "Ice features",
+     "id": ""
+    }
+   ],
+   "note": "Root left empty: no atlas concept for glacial landforms as a whole. Top-level group ids are approximate matches (glacial erosion/deposition); Ice features is a loose group."
+  },
+  "Coastal landforms": {
+   "article": "Coastal geography",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Spit",
+     "th": "สันดอนจะงอย",
+     "parent": "",
+     "id": "G000737"
+    },
+    {
+     "code": "",
+     "en": "Barrier (bar)",
+     "th": "สันดอนกั้นอ่าว",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Barrier island",
+     "th": "เกาะสันดอน",
+     "parent": "Barrier (bar)",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Lagoon",
+     "th": "ทะเลสาบน้ำเค็ม",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Tombolo",
+     "th": "สันดอนเชื่อมเกาะ",
+     "parent": "",
+     "id": "G000640"
+    },
+    {
+     "code": "",
+     "en": "Bay beach",
+     "th": "หาดอ่าว",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Sand dune",
+     "th": "เนินทราย",
+     "parent": "",
+     "id": "G000015"
+    },
+    {
+     "code": "",
+     "en": "Fjord",
+     "th": "ฟยอร์ด",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ria",
+     "th": "ริอา",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Raised beach",
+     "th": "ชายหาดยกตัว",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Salt marsh",
+     "th": "หนองน้ำเค็ม",
+     "parent": "",
+     "id": ""
+    }
+   ]
+  },
+  "Karst landforms": {
+   "article": "Karst",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Small-scale surface features",
+     "th": "ลักษณะผิวขนาดเล็ก",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Karren (lapiez)",
+     "th": "คาร์เรน",
+     "parent": "Small-scale surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Solution flutes (rillenkarren)",
+     "th": "ร่องละลาย",
+     "parent": "Karren (lapiez)",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Runnels",
+     "th": "ร่องธาร",
+     "parent": "Karren (lapiez)",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Limestone pavement (clints and grikes)",
+     "th": "ลานหินปูน",
+     "parent": "Karren (lapiez)",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Kamenitza",
+     "th": "แอ่งละลายขนาดเล็ก",
+     "parent": "Karren (lapiez)",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Medium-sized surface features",
+     "th": "ลักษณะผิวขนาดกลาง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Sinkhole (doline)",
+     "th": "หลุมยุบ",
+     "parent": "Medium-sized surface features",
+     "id": "G000682"
+    },
+    {
+     "code": "",
+     "en": "Cenote",
+     "th": "เซโนเต",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Vertical shaft (abîme)",
+     "th": "โพรงดิ่ง",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Foibe",
+     "th": "หลุมยุบรูปกรวยคว่ำ",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Uvala",
+     "th": "อูวาลา",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Disappearing stream (losing stream)",
+     "th": "ลำธารหายใต้ดิน",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Karst spring",
+     "th": "น้ำพุคาร์สต์",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Karst window (fenster)",
+     "th": "หน้าต่างคาร์สต์",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Turlough",
+     "th": "ทะเลสาบฤดูกาลคาร์สต์",
+     "parent": "Medium-sized surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Large-scale surface features",
+     "th": "ลักษณะผิวขนาดใหญ่",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Polje",
+     "th": "โพลเย",
+     "parent": "Large-scale surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Karst valley",
+     "th": "หุบเขาคาร์สต์",
+     "parent": "Large-scale surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Tower karst (karst towers)",
+     "th": "หอคาร์สต์",
+     "parent": "Large-scale surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Haystack/eggbox landscape (mogote)",
+     "th": "เนินกองฟางหรือภูมิประเทศแผงไข่",
+     "parent": "Large-scale surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Tufa terrace",
+     "th": "ลานทูฟา",
+     "parent": "Large-scale surface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Subsurface features",
+     "th": "ลักษณะใต้ผิวดิน",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cave and cavern system",
+     "th": "ถ้ำและระบบโพรงถ้ำ",
+     "parent": "Subsurface features",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Speleothem",
+     "th": "หินงอกหินย้อย",
+     "parent": "Cave and cavern system",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Karst aquifer",
+     "th": "ชั้นน้ำบาดาลคาร์สต์",
+     "parent": "Subsurface features",
+     "id": "G000720"
+    },
+    {
+     "code": "",
+     "en": "Karst types",
+     "th": "ชนิดของคาร์สต์",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Interstratal karst",
+     "th": "คาร์สต์ใต้ชั้นหินคลุม",
+     "parent": "Karst types",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Kegelkarst (cone karst)",
+     "th": "คาร์สต์รูปกรวย",
+     "parent": "Karst types",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Salt karst",
+     "th": "คาร์สต์เกลือ",
+     "parent": "Karst types",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Paleokarst",
+     "th": "คาร์สต์โบราณ",
+     "parent": "Karst types",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Pseudokarst",
+     "th": "คาร์สต์เทียม",
+     "parent": "Karst types",
+     "id": ""
+    }
+   ],
+   "note": "The article gives no formal typology; hierarchy is built from its Morphology section (by scale and location) and its karst-type subsections. No atlas concept for karst itself."
+  },
+  "Aeolian landforms": {
+   "article": "Aeolian landform",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Depositional landforms",
+     "th": " landform จากการสะสมตัวโดยลม",
+     "parent": "",
+     "id": "G000014"
+    },
+    {
+     "code": "",
+     "en": "Dune",
+     "th": "เนินทราย",
+     "parent": "Depositional landforms",
+     "id": "G000015"
+    },
+    {
+     "code": "",
+     "en": "Barchan",
+     "th": "เนินทรายรูปจันทร์เสี้ยว",
+     "parent": "Dune",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ripple marks",
+     "th": "ริ้วคลื่นทราย",
+     "parent": "Depositional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Loess",
+     "th": "เลิสส์",
+     "parent": "Depositional landforms",
+     "id": "G000016"
+    },
+    {
+     "code": "",
+     "en": "Desert varnish",
+     "th": "เคลือบทะเลทราย",
+     "parent": "Depositional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Erosional landforms",
+     "th": "landform จากการกร่อนโดยลม",
+     "parent": "",
+     "id": "G000009"
+    },
+    {
+     "code": "",
+     "en": "Deflation basin (blowout)",
+     "th": "แอ่งดูดซับลม",
+     "parent": "Erosional landforms",
+     "id": "G000012"
+    },
+    {
+     "code": "",
+     "en": "Ventifact",
+     "th": "หินขัดลม",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mushroom rock",
+     "th": "หินรูปเห็ด",
+     "parent": "Erosional landforms",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Desert pavement (lag deposit)",
+     "th": "ผิวหินกรวดทะเลทราย",
+     "parent": "Erosional landforms",
+     "id": "G000008"
+    },
+    {
+     "code": "",
+     "en": "Yardang",
+     "th": "ยาร์แดง",
+     "parent": "Erosional landforms",
+     "id": ""
+    }
+   ]
+  },
+  "Fluvial landforms": {
+   "article": "River",
+   "applicable": false,
+   "members": []
+  },
+  "Biomes": {
+   "article": "Biome",
+   "applicable": true,
+   "root_id": "G000801",
+   "members": [
+    {
+     "code": "T",
+     "en": "Terrestrial biomes",
+     "th": "ไบโอมบนบก",
+     "parent": "",
+     "id": "G000755"
+    },
+    {
+     "code": "1",
+     "en": "Tropical and subtropical moist broadleaf forests",
+     "th": "ป่าใบกว้างชื้นเขตร้อนและกึ่งเขตร้อน",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "2",
+     "en": "Tropical and subtropical dry broadleaf forests",
+     "th": "ป่าใบกว้างแล้งเขตร้อนและกึ่งเขตร้อน",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "3",
+     "en": "Tropical and subtropical coniferous forests",
+     "th": "ป่าสนเขตร้อนและกึ่งเขตร้อน",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "4",
+     "en": "Temperate broadleaf and mixed forests",
+     "th": "ป่าใบกว้างและป่าผสมเขตอบอุ่น",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "5",
+     "en": "Temperate coniferous forests",
+     "th": "ป่าสนเขตอบอุ่น",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "6",
+     "en": "Boreal forests/taiga",
+     "th": "ป่าไทกา",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "7",
+     "en": "Tropical and subtropical grasslands, savannas, and shrublands",
+     "th": "ทุ่งหญ้า สะวันนา และพุ่มไม้เขตร้อนและกึ่งเขตร้อน",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "8",
+     "en": "Temperate grasslands, savannas, and shrublands",
+     "th": "ทุ่งหญ้า สะวันนา และพุ่มไม้เขตอบอุ่น",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "9",
+     "en": "Flooded grasslands and savannas",
+     "th": "ทุ่งหญ้าและสะวันนาน้ำท่วมขัง",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "10",
+     "en": "Montane grasslands and shrublands",
+     "th": "ทุ่งหญ้าและพุ่มไม้บนภูเขา",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "11",
+     "en": "Tundra",
+     "th": "ทุนดรา",
+     "parent": "Terrestrial biomes",
+     "id": "G000758"
+    },
+    {
+     "code": "12",
+     "en": "Mediterranean forests, woodlands, and scrub",
+     "th": "ป่า ป่าละเมาะ และไม้พุ่มแบบเมดิเตอร์เรเนียน",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "13",
+     "en": "Deserts and xeric shrublands",
+     "th": "ทะเลทรายและไม้พุ่มทนแล้ง",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "14",
+     "en": "Mangroves",
+     "th": "ป่าชายเลน",
+     "parent": "Terrestrial biomes",
+     "id": ""
+    },
+    {
+     "code": "F",
+     "en": "Freshwater biomes",
+     "th": "ไบโอมน้ำจืด",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "F1",
+     "en": "Large lakes",
+     "th": "ทะเลสาบขนาดใหญ่",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F2",
+     "en": "Large river deltas",
+     "th": "สามเหลี่ยมปากแม่น้ำขนาดใหญ่",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F3",
+     "en": "Polar freshwaters",
+     "th": "แหล่งน้ำจืดเขตขั้วโลก",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F4",
+     "en": "Montane freshwaters",
+     "th": "แหล่งน้ำจืดบนภูเขา",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F5",
+     "en": "Temperate coastal rivers",
+     "th": "แม่น้ำชายฝั่งเขตอบอุ่น",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F6",
+     "en": "Temperate floodplain rivers and wetlands",
+     "th": "แม่น้ำที่ราบน้ำท่วมถึงและพื้นที่ชุ่มน้ำเขตอบอุ่น",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F7",
+     "en": "Temperate upland rivers",
+     "th": "แม่น้ำที่สูงเขตอบอุ่น",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F8",
+     "en": "Tropical and subtropical coastal rivers",
+     "th": "แม่น้ำชายฝั่งเขตร้อนและกึ่งเขตร้อน",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F9",
+     "en": "Tropical and subtropical floodplain rivers and wetlands",
+     "th": "แม่น้ำที่ราบน้ำท่วมถึงและพื้นที่ชุ่มน้ำเขตร้อนและกึ่งเขตร้อน",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F10",
+     "en": "Tropical and subtropical upland rivers",
+     "th": "แม่น้ำที่สูงเขตร้อนและกึ่งเขตร้อน",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F11",
+     "en": "Xeric freshwaters and endorheic basins",
+     "th": "แหล่งน้ำจืดแห้งแล้งและแอ่งน้ำปิด",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "F12",
+     "en": "Oceanic islands",
+     "th": "เกาะกลางมหาสมุทร",
+     "parent": "Freshwater biomes",
+     "id": ""
+    },
+    {
+     "code": "M",
+     "en": "Marine biomes",
+     "th": "ไบโอมทะเล",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "M1",
+     "en": "Polar",
+     "th": "เขตขั้วโลก",
+     "parent": "Marine biomes",
+     "id": ""
+    },
+    {
+     "code": "M2",
+     "en": "Temperate shelves and seas",
+     "th": "ไหล่ทวีปและทะเลเขตอบอุ่น",
+     "parent": "Marine biomes",
+     "id": ""
+    },
+    {
+     "code": "M3",
+     "en": "Temperate upwelling",
+     "th": "น้ำผุดเขตอบอุ่น",
+     "parent": "Marine biomes",
+     "id": ""
+    },
+    {
+     "code": "M4",
+     "en": "Tropical upwelling",
+     "th": "น้ำผุดเขตร้อน",
+     "parent": "Marine biomes",
+     "id": ""
+    },
+    {
+     "code": "M5",
+     "en": "Tropical coral",
+     "th": "แนวปะการังเขตร้อน",
+     "parent": "Marine biomes",
+     "id": "CAND-033"
+    }
+   ],
+   "note": "The article gives many biome schemes. I used the WWF (Olson & Dinerstein) major habitat types: 14 terrestrial, 12 freshwater and 5 marine. Codes F and M are my labels."
+  },
+  "Ocean zones": {
+   "article": "Pelagic zone",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Pelagic zone",
+     "th": "เขตน้ำเปิด",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Epipelagic zone (sunlight zone)",
+     "th": "เขตเอพิเพลาจิก",
+     "parent": "Pelagic zone",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mesopelagic zone (twilight zone)",
+     "th": "เขตเมโสเพลาจิก",
+     "parent": "Pelagic zone",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Bathypelagic zone (midnight zone)",
+     "th": "เขตแบทิเพลาจิก",
+     "parent": "Pelagic zone",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Abyssopelagic zone (abyssal zone)",
+     "th": "เขตแอบิสโซเพลาจิก",
+     "parent": "Pelagic zone",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Hadopelagic zone (hadal zone)",
+     "th": "เขตฮาโดเพลาจิก",
+     "parent": "Pelagic zone",
+     "id": ""
+    }
+   ],
+   "note": "The article defines five vertical pelagic layers. No atlas concept matches exactly, so ids are empty; the pelagic zone is not an atlas concept."
+  },
+  "Seismic waves": {
+   "article": "Seismic wave",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Body waves",
+     "th": "คลื่นในตัวกลาง",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "P",
+     "en": "Primary waves (P waves)",
+     "th": "คลื่นปฐมภูมิ",
+     "parent": "Body waves",
+     "id": ""
+    },
+    {
+     "code": "S",
+     "en": "Secondary waves (S waves)",
+     "th": "คลื่นทุติยภูมิ",
+     "parent": "Body waves",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Surface waves",
+     "th": "คลื่นพื้นผิว",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Rayleigh waves",
+     "th": "คลื่นเรย์ลี",
+     "parent": "Surface waves",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Love waves",
+     "th": "คลื่นเลิฟ",
+     "parent": "Surface waves",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Stoneley waves",
+     "th": "คลื่นสโตนลีย์",
+     "parent": "Surface waves",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Normal modes",
+     "th": "",
+     "parent": "Surface waves",
+     "id": ""
+    }
+   ],
+   "note": "The article's types are body and surface waves. Normal modes are placed under surface waves as a judgement call, since the article describes them as interference of surface waves. No atlas concept matches."
+  },
+  "Tropical cyclone intensity scales": {
+   "article": "Tropical cyclone scales",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "SSHWS",
+     "en": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "SSHWS-TD",
+     "en": "Tropical depression (SSHWS basins)",
+     "th": "พายุดีเปรสชันเขตร้อน",
+     "parent": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "id": "G000740"
+    },
+    {
+     "code": "SSHWS-TS",
+     "en": "Tropical storm (SSHWS basins)",
+     "th": "พายุโซนร้อน",
+     "parent": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "id": ""
+    },
+    {
+     "code": "SS1",
+     "en": "Category 1 hurricane",
+     "th": "เฮอริเคนระดับ 1",
+     "parent": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "id": ""
+    },
+    {
+     "code": "SS2",
+     "en": "Category 2 hurricane",
+     "th": "เฮอริเคนระดับ 2",
+     "parent": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "id": ""
+    },
+    {
+     "code": "SS3",
+     "en": "Category 3 hurricane (major)",
+     "th": "เฮอริเคนระดับ 3",
+     "parent": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "id": ""
+    },
+    {
+     "code": "SS4",
+     "en": "Category 4 hurricane",
+     "th": "เฮอริเคนระดับ 4",
+     "parent": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "id": ""
+    },
+    {
+     "code": "SS5",
+     "en": "Category 5 hurricane",
+     "th": "เฮอริเคนระดับ 5",
+     "parent": "Saffir–Simpson hurricane wind scale (Atlantic, Eastern and Central Pacific)",
+     "id": ""
+    },
+    {
+     "code": "TC",
+     "en": "Typhoon Committee scale (Western Pacific)",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "TC-TD",
+     "en": "Tropical depression (Typhoon Committee)",
+     "th": "พายุดีเปรสชันเขตร้อน",
+     "parent": "Typhoon Committee scale (Western Pacific)",
+     "id": ""
+    },
+    {
+     "code": "TC-TS",
+     "en": "Tropical storm (Typhoon Committee)",
+     "th": "พายุโซนร้อน",
+     "parent": "Typhoon Committee scale (Western Pacific)",
+     "id": ""
+    },
+    {
+     "code": "TC-STS",
+     "en": "Severe tropical storm",
+     "th": "พายุโซนร้อนกำลังแรง",
+     "parent": "Typhoon Committee scale (Western Pacific)",
+     "id": ""
+    },
+    {
+     "code": "TC-TY",
+     "en": "Typhoon",
+     "th": "ไต้ฝุ่น",
+     "parent": "Typhoon Committee scale (Western Pacific)",
+     "id": ""
+    },
+    {
+     "code": "IMD",
+     "en": "India Meteorological Department scale (North Indian Ocean)",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "IMD-D",
+     "en": "Depression",
+     "th": "",
+     "parent": "India Meteorological Department scale (North Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "IMD-DD",
+     "en": "Deep depression",
+     "th": "",
+     "parent": "India Meteorological Department scale (North Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "IMD-CS",
+     "en": "Cyclonic storm",
+     "th": "",
+     "parent": "India Meteorological Department scale (North Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "IMD-SCS",
+     "en": "Severe cyclonic storm",
+     "th": "",
+     "parent": "India Meteorological Department scale (North Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "IMD-VSCS",
+     "en": "Very severe cyclonic storm",
+     "th": "",
+     "parent": "India Meteorological Department scale (North Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "IMD-ESCS",
+     "en": "Extremely severe cyclonic storm",
+     "th": "",
+     "parent": "India Meteorological Department scale (North Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "IMD-SuCS",
+     "en": "Super cyclonic storm",
+     "th": "",
+     "parent": "India Meteorological Department scale (North Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "MFR",
+     "en": "Météo-France scale (South-West Indian Ocean)",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "MFR-DIST",
+     "en": "Tropical disturbance (Météo-France)",
+     "th": "",
+     "parent": "Météo-France scale (South-West Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "MFR-TD",
+     "en": "Tropical depression (Météo-France)",
+     "th": "พายุดีเปรสชันเขตร้อน",
+     "parent": "Météo-France scale (South-West Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "MFR-MTS",
+     "en": "Moderate tropical storm",
+     "th": "",
+     "parent": "Météo-France scale (South-West Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "MFR-STS",
+     "en": "Severe tropical storm (Météo-France)",
+     "th": "",
+     "parent": "Météo-France scale (South-West Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "MFR-TC",
+     "en": "Tropical cyclone (Météo-France category)",
+     "th": "",
+     "parent": "Météo-France scale (South-West Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "MFR-ITC",
+     "en": "Intense tropical cyclone",
+     "th": "",
+     "parent": "Météo-France scale (South-West Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "MFR-VITC",
+     "en": "Very intense tropical cyclone",
+     "th": "",
+     "parent": "Météo-France scale (South-West Indian Ocean)",
+     "id": ""
+    },
+    {
+     "code": "AUS",
+     "en": "Australian tropical cyclone intensity scale",
+     "th": "",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "AUS1",
+     "en": "Category 1 tropical cyclone",
+     "th": "",
+     "parent": "Australian tropical cyclone intensity scale",
+     "id": ""
+    },
+    {
+     "code": "AUS2",
+     "en": "Category 2 tropical cyclone",
+     "th": "",
+     "parent": "Australian tropical cyclone intensity scale",
+     "id": ""
+    },
+    {
+     "code": "AUS3",
+     "en": "Category 3 severe tropical cyclone",
+     "th": "",
+     "parent": "Australian tropical cyclone intensity scale",
+     "id": ""
+    },
+    {
+     "code": "AUS4",
+     "en": "Category 4 severe tropical cyclone",
+     "th": "",
+     "parent": "Australian tropical cyclone intensity scale",
+     "id": ""
+    },
+    {
+     "code": "AUS5",
+     "en": "Category 5 severe tropical cyclone",
+     "th": "",
+     "parent": "Australian tropical cyclone intensity scale",
+     "id": ""
+    }
+   ],
+   "note": "Five official regional scales as groups with their categories; unofficial indices (ACE, PDI, IKE, HSI) and national sub-divisions of typhoon omitted. Root is not an atlas concept."
+  },
+  "Geologic time scale (eon, era, period)": {
+   "article": "Geologic time scale",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Hadean",
+     "th": "ฮาดีน",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Archean",
+     "th": "อาร์เคียน",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Proterozoic",
+     "th": "โพรเทอโรโซอิก",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Phanerozoic",
+     "th": "ฟาเนอโรโซอิก",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Eoarchean",
+     "th": "",
+     "parent": "Archean",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Paleoarchean",
+     "th": "",
+     "parent": "Archean",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mesoarchean",
+     "th": "",
+     "parent": "Archean",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Neoarchean",
+     "th": "",
+     "parent": "Archean",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Paleoproterozoic",
+     "th": "",
+     "parent": "Proterozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mesoproterozoic",
+     "th": "",
+     "parent": "Proterozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Neoproterozoic",
+     "th": "",
+     "parent": "Proterozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Paleozoic",
+     "th": "พาลีโอโซอิก",
+     "parent": "Phanerozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Mesozoic",
+     "th": "มีโซโซอิก",
+     "parent": "Phanerozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cenozoic",
+     "th": "ซีโนโซอิก",
+     "parent": "Phanerozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ediacaran",
+     "th": "อีดีแอคารัน",
+     "parent": "Neoproterozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cambrian",
+     "th": "แคมเบรียน",
+     "parent": "Paleozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Ordovician",
+     "th": "ออร์โดวิเชียน",
+     "parent": "Paleozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Silurian",
+     "th": "ไซลูเรียน",
+     "parent": "Paleozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Devonian",
+     "th": "ดีโวเนียน",
+     "parent": "Paleozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Carboniferous",
+     "th": "คาร์บอนิเฟอรัส",
+     "parent": "Paleozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Permian",
+     "th": "เพอร์เมียน",
+     "parent": "Paleozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Triassic",
+     "th": "ไทรแอสซิก",
+     "parent": "Mesozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Jurassic",
+     "th": "จูแรสซิก",
+     "parent": "Mesozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cretaceous",
+     "th": "ครีเทเชียส",
+     "parent": "Mesozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Paleogene",
+     "th": "พาลีโอจีน",
+     "parent": "Cenozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Neogene",
+     "th": "นีโอจีน",
+     "parent": "Cenozoic",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Quaternary",
+     "th": "ควอเทอร์นารี",
+     "parent": "Cenozoic",
+     "id": ""
+    }
+   ],
+   "note": "Article text is truncated before the table. Eras are listed in the article; period list is partial there, with Devonian added from standard knowledge. Epochs and ages omitted."
+  },
+  "Demographic transition stages": {
+   "article": "Demographic transition",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "1",
+     "en": "Stage 1: pre-industrial society (high birth and death rates)",
+     "th": "ระยะที่ 1 สังคมก่อนอุตสาหกรรม (อัตราเกิดและอัตราตายสูง)",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "2",
+     "en": "Stage 2: developing country (death rates fall, rapid population growth)",
+     "th": "ระยะที่ 2 อัตราตายลดลง ประชากรเพิ่มอย่างรวดเร็ว",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "3",
+     "en": "Stage 3: birth rates fall (population growth levels off)",
+     "th": "ระยะที่ 3 อัตราเกิดลดลง การเพิ่มประชากรชะลอตัว",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "4",
+     "en": "Stage 4: low birth and death rates (stable population)",
+     "th": "ระยะที่ 4 อัตราเกิดและอัตราตายต่ำ ประชากรคงที่",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "5",
+     "en": "Stage 5: proposed, below-replacement or rising fertility",
+     "th": "ระยะที่ 5 (ที่มีผู้เสนอ) เจริญพันธุ์ต่ำกว่าระดับทดแทนหรือกลับสูงขึ้น",
+     "parent": "",
+     "id": ""
+    }
+   ],
+   "note": "Article describes four original stages plus a proposed, debated fifth. The scheme itself has no matching atlas concept, so root_id is empty."
+  },
+  "Economic sectors": {
+   "article": "Economic sector",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Primary sector",
+     "th": "ภาคเศรษฐกิจขั้นปฐมภูมิ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Secondary sector",
+     "th": "ภาคเศรษฐกิจขั้นทุติยภูมิ",
+     "parent": "",
+     "id": "G000356"
+    },
+    {
+     "code": "",
+     "en": "Tertiary sector",
+     "th": "ภาคเศรษฐกิจขั้นตติยภูมิ",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Quaternary sector",
+     "th": "ภาคเศรษฐกิจขั้นจตุรภูมิ",
+     "parent": "Tertiary sector",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Quinary sector",
+     "th": "ภาคเศรษฐกิจขั้นเบญจภูมิ",
+     "parent": "Tertiary sector",
+     "id": ""
+    }
+   ]
+  },
+  "Map projection classes": {
+   "article": "Map projection",
+   "applicable": true,
+   "root_id": "",
+   "members": [
+    {
+     "code": "",
+     "en": "Classification by projection surface",
+     "th": "การจำแนกตามพื้นผิวที่ใช้ฉาย",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Cylindrical",
+     "th": "แผนที่ฉายแบบทรงกระบอก",
+     "parent": "Classification by projection surface",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Normal cylindrical",
+     "th": "",
+     "parent": "Cylindrical",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Transverse cylindrical",
+     "th": "",
+     "parent": "Cylindrical",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Oblique cylindrical",
+     "th": "",
+     "parent": "Cylindrical",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Pseudocylindrical",
+     "th": "",
+     "parent": "Classification by projection surface",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Hybrid",
+     "th": "",
+     "parent": "Classification by projection surface",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Conic",
+     "th": "แผนที่ฉายแบบกรวย",
+     "parent": "Classification by projection surface",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Pseudoconic",
+     "th": "",
+     "parent": "Classification by projection surface",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Azimuthal (planar)",
+     "th": "แผนที่ฉายแบบระนาบ",
+     "parent": "Classification by projection surface",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Classification by preserved property",
+     "th": "การจำแนกตามคุณสมบัติที่รักษาไว้",
+     "parent": "",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Azimuthal (preserving direction)",
+     "th": "",
+     "parent": "Classification by preserved property",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Conformal",
+     "th": "แผนที่ฉายแบบคงรูป",
+     "parent": "Classification by preserved property",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Equal-area",
+     "th": "แผนที่ฉายแบบพื้นที่เท่ากัน",
+     "parent": "Classification by preserved property",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Equidistant",
+     "th": "แผนที่ฉายแบบระยะทางเท่ากัน",
+     "parent": "Classification by preserved property",
+     "id": ""
+    },
+    {
+     "code": "",
+     "en": "Gnomonic (preserving shortest route)",
+     "th": "",
+     "parent": "Classification by preserved property",
+     "id": ""
+    }
+   ],
+   "note": "Article gives two classification schemes (by surface, by preserved property); the text is truncated in the azimuthal section. No atlas concept matches, so ids are empty."
+  }
+ }
+}
