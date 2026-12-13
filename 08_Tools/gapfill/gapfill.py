@@ -32,7 +32,10 @@ OUT = ROOT / "03_Atlas_Core" / "proposals" / "gapfill-01"
 REPO, BASE_BRANCH, BRANCH = "vixinityvixinity/geo-atlas", "claude/coverage-gap-audit", "claude/gap-fill-sources"
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 PRICES = {HAIKU: (0.10, 0.50), SONNET: (2.0, 10.0)}  # $/M in, out
-CAP = 3.0
+PRIOR = 1.721  # spent by the first run (58 gaps)
+CAP = PRIOR + 3.0  # this run may add $3
+ACCEPTED = ("cited_reference", "wikipedia")
+GENERIC = {"resources", "natural environment", "system", "sustainability"}  # too broad to be a map edge
 AGENT = "TGeoAtlas-gapfill/1.0"
 
 
@@ -130,19 +133,20 @@ def get(url, timeout=30, limit=6_000_000):
 
 
 def get_json(url):
-    for i in range(4):
+    for i in range(8):
         try:
             data, _, _ = get(url)
             return json.loads(data)
         except urllib.error.HTTPError as e:
-            if e.code != 429 or i == 3:
+            if e.code != 429 or i == 7:
                 raise
-            time.sleep(10 * (i + 1))
+            wait = e.headers.get("retry-after") or ""
+            time.sleep(min(int(wait) if wait.isdigit() else 20 * 2 ** i, 600) + 1)
 
 
 def wiki(**q):
     q.update(format="json", formatversion=2)
-    time.sleep(0.5)
+    time.sleep(2)  # stay under Wikipedia's rate limit over hundreds of topics
     return get_json("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(q))
 
 
@@ -437,9 +441,8 @@ Use only the given sources. R* are references cited by Wikipedia and are preferr
 source supports the point; B* are Thai textbook OCR pages. Every claim and link needs a quote copied EXACTLY, character
 for character, from one source (one or two sentences, under 300 characters) that by itself supports it. Prefer
 accepted academic knowledge. Never add knowledge the quote does not state.
-claims: 2 to 5 short English statements about the topic itself: what it is, how it works, causes, effects. Items citing W
-or B are held back and not published, so read every R* source first and draft from R* wherever it supports a useful
-point; cite W only for what no R* source covers.
+claims: 2 to 5 short English statements about the topic itself: what it is, how it works, causes, effects. Items citing B
+are held back; R* and W are both accepted, so read every R* source first and use W for what no R* source covers.
 links: 0 to 6 relations between the topic ("T") and listed atlas concepts, only where the quote states the relation and
 mentions the linked concept. from/to give the direction defined for the relation type. Never link on shared words or
 shared category. If a source is about another sense or subject than the topic, ignore it."""
@@ -489,7 +492,7 @@ def draft(top):
         text += ('\n\nReturn {%s"claims":[{"statement":"","source":"R1","quote":""}],"links":[{"from":"T or G000000",'
                  '"type":"","to":"G000000 or T","source":"R1","quote":""}]}') % (
             "" if own else '"concept":{"th":"Thai term","type":"node type","category_id":""},')
-        ask("draft-%d" % t["i"], SONNET, DRAFT, text, max_out=5000)
+        ask("draft-%d" % t["i"], HAIKU, DRAFT, text, max_out=5000)
 
 
 BOOK = """You read OCR passages from unread pages of a Thai geography textbook. For each topic list what the passage itself
@@ -505,7 +508,7 @@ def book(top):
             if s["kind"] == "textbook_ocr":
                 rows.setdefault(t["name"], []).append(s)
     text = "\n\n".join("## %s | page %s\n%s" % (n, s["page_id"], s["text"]) for n, v in rows.items() for s in v)
-    ans = ask(sid("book-", text), SONNET, BOOK, text + '\n\nReturn {"c":[{"topic":"","page_id":"","statement":"",'
+    ans = ask(sid("book-", text), HAIKU, BOOK, text + '\n\nReturn {"c":[{"topic":"","page_id":"","statement":"",'
               '"quote":""}]}') if rows else {}
     kept = []
     for x in ans.get("c", []):
@@ -531,6 +534,7 @@ def items(top):
     d = core()
     byid = {c["id"]: c for c in d["concepts"]}
     types = d["vocabulary"]["relationship_types"]
+    weak_hosts = {h for h, ok in load(RUN / "domains.json", {}).items() if not ok}
     good, bad = [], []
     for t in gaps(top):
         data = load(RUN / "sources" / ("%d.json" % t["i"]))
@@ -555,6 +559,10 @@ def items(top):
                 other = next((e for e in ends if e != "T"), None)
                 if ends.count("T") != 1 or other not in byid or other == own or x.get("type") not in types:
                     why = "bad link ends or type"
+                elif x["type"] == "associated_with":
+                    why = "vague link type"
+                elif (byid[other]["label"].get("en") or "").lower() in GENERIC:
+                    why = "linked concept too broad"
                 else:
                     name = lambda e: t["name"] if e == "T" else byid[e]["label"].get("en")
                     row["statement"] = "%s --%s (%s)--> %s" % (name(x["from"]), x["type"], types[x["type"]],
@@ -572,9 +580,9 @@ def items(top):
                 if src["kind"] == "web":  # an archived page counts as the site it archived
                     row["source_data"]["kind"] = kind(re.sub(r"^https?://web\.archive\.org/web/[^/]+/(?=http)", "", link),
                                                       None)
-                row["tier"] = {"wikipedia": "wikipedia_only", "textbook_ocr": "textbook_unverified"}.get(
+                row["tier"] = {"wikipedia": "wikipedia", "textbook_ocr": "textbook_unverified"}.get(
                     src["kind"], "cited_reference")
-                if any(w in link for w in WEAK):
+                if any(w in link for w in WEAK) or (row["source_data"]["kind"] == "web" and host(link) in weak_hosts):
                     row["tier"] = "weak_source"
                 good.append(row)
     return good, bad
@@ -595,7 +603,8 @@ These items are permanent edges of a concept map. Also reject an edge that is tr
 named concept (soil salinisation is not "soil"), that rests on one study site or one method, that reads wrong or
 backwards under the relation definition, or that a geography teacher would not draw between these two concepts.
 The note says what the atlas means by the other concept; reject when the quote uses the word in another sense (the
-duration of irrigation is not rainfall duration)."""
+duration of irrigation is not rainfall duration). Reject vague edges: "contributes_to", "associated_with",
+"includes" or "depends_on" that names no clear mechanism or whose other end is a broad catch-all."""
 
 
 def judge(rows, model, tag, size, system=CHECK):
@@ -608,16 +617,40 @@ def judge(rows, model, tag, size, system=CHECK):
     return res
 
 
+def host(link):
+    link = re.sub(r"^https?://web\.archive\.org/web/[^/]+/(?=http)", "", link)
+    return (urllib.parse.urlsplit(link).hostname or "").removeprefix("www.")
+
+
+RATE = ("You judge whether a website is reliable enough to cite in a geography reference work. Reliable: government, "
+        "intergovernmental, university, scholarly publisher, established encyclopedia, major scientific society or NGO, "
+        "major news organisation. Unreliable: commercial blogs, content farms, slide or file sharing, forums, vendor "
+        "marketing, personal pages, homework sites, and any site you do not recognise.")
+
+
+def rate_hosts(rows):
+    known = load(RUN / "domains.json", {})
+    new = sorted({host(r["source_data"]["link"]) for r in rows if r["source_data"]["kind"] == "web"} - set(known))
+    for n in range(0, len(new), 60):
+        batch = new[n:n + 60]
+        ans = ask(sid("domains-", *batch), HAIKU, RATE,
+                  "\n".join(batch) + '\n\nReturn {"d":[{"host":"","reliable":true}]}')
+        got = {x.get("host"): bool(x.get("reliable")) for x in ans.get("d", [])}
+        known.update({h: got.get(h, False) for h in batch})
+    save(RUN / "domains.json", known)
+
+
 def verify(top):
+    rate_hosts(items(top)[0])
     good, _ = items(top)
-    cited = [r for r in good if r["tier"] == "cited_reference"]
-    first = judge(cited, HAIKU, "check-", 20)
-    disputed = [r for r in cited if not first.get(r["key"], {}).get("ok")]
-    second = judge(disputed, SONNET, "dispute-", 20)
+    ok = [r for r in good if r["tier"] in ACCEPTED]
+    first = judge(ok, HAIKU, "check2-", 20)
+    disputed = [r for r in ok if not first.get(r["key"], {}).get("ok")]
+    second = judge(disputed, SONNET, "dispute2-", 20)
     out = {r["key"]: {"haiku": first.get(r["key"]), "sonnet": second.get(r["key"]),
-                      "ok": bool((second.get(r["key"]) or first.get(r["key"]) or {}).get("ok"))} for r in cited}
-    links = [r for r in cited if r["k"] == "link" and out[r["key"]]["ok"]]
-    for key, v in judge(links, SONNET, "links-", 25, STRICT).items():  # an atlas edge has to hold in general
+                      "ok": bool((second.get(r["key"]) or first.get(r["key"]) or {}).get("ok"))} for r in ok}
+    links = [r for r in ok if r["k"] == "link" and out[r["key"]]["ok"]]
+    for key, v in judge(links, HAIKU, "links2-", 25, STRICT).items():  # an atlas edge has to hold in general
         if key in out:
             out[key].update(strict=v, ok=bool(v.get("ok")))
     save(RUN / "verdicts.json", out)
@@ -630,16 +663,16 @@ def report(top):
     good, bad = items(top)
     verdicts = load(RUN / "verdicts.json", {})
     kept = [r for r in good if verdicts.get(r["key"], {}).get("ok")]
-    rejected = [r for r in good if r["tier"] == "cited_reference" and r not in kept]
-    held = [r for r in good if r["tier"] != "cited_reference"]
+    rejected = [r for r in good if r["tier"] in ACCEPTED and r not in kept]
+    held = [r for r in good if r["tier"] not in ACCEPTED]
     weak = sum(r["tier"] == "weak_source" for r in held)
     have = {r["i"] for r in kept if r["k"] == "claim"}
     claims, links, concepts, members, sources = [], [], [], [], {}
     for r in kept:
         s = r["source_data"]
         key = sid("SRC-", s["link"])
-        sources[key] = {k: v for k, v in s.items() if k in ("url", "link", "doi", "kind", "part", "citation")}
-        ev = [{"source_id": key, "url": s["url"], "doi": s.get("doi"), "quote": r["quote"], "part": s["part"]}]
+        sources[key] = {k: v for k, v in s.items() if k in ("url", "link", "doi", "kind", "part", "citation", "title", "revision", "license")}
+        ev = [{"source_id": key, "url": s["url"], "doi": s.get("doi"), "quote": r["quote"], "part": s.get("part", "article text")}]
         check = {"by": "model check, not independent", **verdicts[r["key"]]}
         if r["k"] == "claim":
             claims.append({"provisional_id": sid("TGC-", r["concept"], r["statement"]), "subject": r["concept"],
@@ -677,7 +710,6 @@ def report(top):
               "thin_concepts_gaining_claims": sum(1 for r in rows if r[2] and r[0].get("concept")),
               "claims": len(claims), "links": len(links), "claim_sources": dict(kinds),
               "rejected_by_check": len(rejected), "rejected_by_rules": len(bad),
-              "held_wikipedia_only": sum(r["tier"] == "wikipedia_only" for r in held),
               "held_textbook": sum(r["tier"] == "textbook_unverified" for r in held), "held_weak_website": weak}
 
     def slim(r, why):
@@ -696,9 +728,10 @@ def report(top):
         "held": [slim(r, r["tier"]) for r in held],
         "rejected": [slim(r, (verdicts[r["key"]].get("sonnet") or {}).get("why")) for r in rejected]
         + [slim(r, r["why"]) for r in bad]})
-    md = ["# Gap fill 01: candidate from Wikipedia's cited references", "",
+    md = ["# Gap fill 01: candidate from Wikipedia and its cited references", "",
           "Candidate only. Core is unchanged and no permanent ID is allocated. Each kept claim and link quotes a "
-          "reference that a Wikipedia section cites; the quote was found verbatim by script and a Claude model judged "
+          "reference that a Wikipedia section cites, or a Wikipedia article revision (CC BY-SA 4.0); the quote was found "
+          "verbatim by script and a Claude model judged "
           "that it supports the statement. This is not independent scientific review. Many references are read as "
           "abstracts or single passages, not whole works.", "",
           "Textbook: the unread pages with a matching term covered %s. Their claims, if any, are unverified OCR and are "
@@ -709,6 +742,7 @@ def report(top):
     for t, data, n_c, n_l in rows:
         refs = "%d / %d" % (sum(k.startswith("R") for k in data["sources"]), data["refs_cited"]) if data else "-"
         md.append("| %s | %s | %s | %d | %d |" % (t["name"], data["article"] if data else "none", refs, n_c, n_l))
+    md += ["", "## Gaps still without a claim", ""] + ["- %s" % t["name"] for t, _, n_c, _ in rows if not n_c]
     (OUT / "REPORT.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(json.dumps(counts), "cost $%.3f" % spent())
 
