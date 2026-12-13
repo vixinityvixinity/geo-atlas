@@ -1,5 +1,7 @@
 # Changelog
 
+2026-12-13. Preserve region shading and hierarchy links during movement. Refresh names in newly visible areas and check the Remote sensing view with a mouse and a touch pointer held down.
+
 2026-12-12. Restored one-tap Reset position, tuned native UI typography and recorded owner acceptance of English fallbacks and manual approval for the first release. Publication remains pending.
 
 2026-12-12. Reduced first-frame work, added real-data startup checks, control screenshots, Thai proposals and an opt-in backed-up website sync plan for #71.
