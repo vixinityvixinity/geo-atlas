@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: core concepts 01 (candidate)
+
+- `08_Tools/coreconcepts/fill.py` grounds the core concepts of discovery-01 with sourced claims and typed links; output in `03_Atlas_Core/proposals/core-concepts-01/`. Core unchanged.
+
 ## Unreleased: concept discovery 01 (candidate)
 
 - `08_Tools/discovery/discover.py` lists standard concepts missing from Core per primary branch; output in `03_Atlas_Core/proposals/discovery-01/`. Core unchanged.
