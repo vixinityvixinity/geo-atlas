@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 · Core names and Köppen climate classification
+
+Applied 51 of 66 Core rename proposals from #79 with code refinements and normalized group D. Kept former names as aliases. Added 27 supplemental concepts (G000806–G000832) for the five-group, 31-class [Kottek et al. scheme](https://koeppen-geiger.vu-wien.ac.at/pdf/Paper_2006.pdf). Reused 11 matched IDs and G000643 (Cs). New Thai terms await review. Core now has 598 concepts, 681 unchanged claims and 665 unchanged relationships. Refreshed the taxonomy audit and standalone renderer. No deployment.
+
 ## 2026-12-13 · English descriptions (#57)
 
 Build the site directly from Core, reject tracked website data copies and show English descriptions with sources and summary fallback. No Core edits or publication.
