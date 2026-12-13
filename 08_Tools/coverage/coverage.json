@@ -1,0 +1,6336 @@
+{
+ "schema": "coverage-audit/1",
+ "core_commit": "b7046d5616ca29b743ae5de3cb22a18a1fe6bcb1",
+ "sources": {
+  "guidelines": "https://geoolympiad.org/wp-content/uploads/2025/04/Test-Guidelines-revised-2025.pdf",
+  "papers": {
+   "2012": "https://geoolympiad.org/wp-content/uploads/2025/04/2012WRT_QandA.pdf",
+   "2013": "https://geoolympiad.org/wp-content/uploads/2025/04/2013iGeo_WRT_QuestionAndAnswerBooklet.pdf",
+   "2014": "https://geoolympiad.org/wp-content/uploads/2025/04/2014iGeo_WRT_QuestionBooklet.pdf",
+   "2015": "https://geoolympiad.org/wp-content/uploads/2025/04/2015iGeo_WRT_QuestionBooklet.pdf",
+   "2016": "https://geoolympiad.org/wp-content/uploads/2025/04/2016iGeo_WRT_QUESTION-AND-ANSWER.pdf",
+   "2017": "https://geoolympiad.org/wp-content/uploads/2025/04/2017iGeo_WRT_QUESTION-AND-ANSWER-BOOK.pdf",
+   "2018": "https://geoolympiad.org/wp-content/uploads/2025/04/WRT_QUESTION_2018iGeo.pdf",
+   "2019": "https://geoolympiad.org/wp-content/uploads/2025/04/WRT_QA-Booklet_iGeo-2019.pdf",
+   "2021": "https://geoolympiad.org/wp-content/uploads/2025/04/2021iGeo_WRT_Question_and_Resource_Booklet.pdf",
+   "2022": "https://geoolympiad.org/wp-content/uploads/2025/04/2022iGeo_WRT-Question-and-Resources.pdf",
+   "2023": "https://geoolympiad.org/wp-content/uploads/2025/04/2023iGeo_WRT_Question-and-Answer-Booklet_Final.pdf",
+   "2024": "https://geoolympiad.org/wp-content/uploads/2025/04/WRT_QA_2024iGeo.pdf",
+   "2025": "https://geoolympiad.org/wp-content/uploads/2025/10/2025-WRT-2025-Question-and-Answer-Booklet.pdf",
+   "2026": "https://geoolympiad.org/wp-content/uploads/2026/11/2026-WRT-Question-and-Answer-Booklet.pdf"
+  }
+ },
+ "failed_papers": [],
+ "weighting": "2 if listed in guidelines + 1 per paper 2021-2026, 0.5 per earlier paper",
+ "themes": {
+  "1": "climate and climate change",
+  "2": "hazards and hazard management",
+  "3": "resources and resource management",
+  "4": "environmental geography and sustainable development",
+  "5": "landforms, landscapes and land use",
+  "6": "agricultural geography and food problems",
+  "7": "population and population change",
+  "8": "economic geography and globalization",
+  "9": "development geography and spatial inequality",
+  "10": "urban geography, urban renewal and urban planning",
+  "11": "tourism and tourism management",
+  "12": "cultural geography and regional identities"
+ },
+ "skills": [
+  "map skills (read, analyze, interpret and produce maps)",
+  "inquiry and problem-solving skills",
+  "graphicacy skills (read, analyze, interpret and produce images, graphs, photos and statistics)"
+ ],
+ "counts": {
+  "covered": 29,
+  "thin": 53,
+  "missing": 228
+ },
+ "disputed_to_sonnet": 123,
+ "cost_usd": 0.4206,
+ "cost_by_model": {
+  "claude-haiku-5-5": 0.1226,
+  "claude-sonnet-5-5": 0.298
+ },
+ "textbook": {
+  "pages": 826,
+  "read": 755,
+  "unread": 71,
+  "unread_ranges": [
+   {
+    "volume": "TECH-02",
+    "from": 52,
+    "to": 81,
+    "headings": [
+     "บทที่ 6\nงานภาคสนาม",
+     "3.1.1 การกำหนดขนาดตัวอย่าง (รลทple รize) บ่อยครั้งที่ผูวิจัยมักจะถา",
+     "3.1.2\nที่สำคัญ 2 ประการ คือ",
+     "3.1.4 ประเภทของการชักตัวอย่างเชิงพื้นที่",
+     "3.2.2 ประเภทของแบบสอบถาม แบบสอบถามที่ใช้ในกระบวนการเก็บรวบรวมข้อมูล",
+     "3.2.4 การลงหมายเลขและรหัส (ทนmberingaทd cอding)ทุกคำถามในแบบสอบถามจ"
+    ],
+    "gap_topics": [
+     "Atmospheric pressure",
+     "Groundwater",
+     "Lake",
+     "Land use"
+    ]
+   },
+   {
+    "volume": "TECH-02",
+    "from": 34,
+    "to": 50,
+    "headings": [
+     "บทที่ 5\nระบบกำหนดตำแหน่งบนโลก",
+     "2.1 ส่วนอวกาศ",
+     "6.2 โครงการวิจัยในรัฐมอนแทนา (Moทtลทล) สหรัฐอเมริกา บันทึกตำแหน่ง",
+     "6.3 นักภูมิศาสตร์การแพทย์ใช้ GPร กันมากในการบันทึกตำแหน่งของครัวเ",
+     "6.4 งานด้านคมนาคมขนส่งใช้ GPร เป็นเครื่องมือที่ช่วยในการบำรุงรักษ",
+     "7.1 เกม GeoCaching(ล่าขุมทรัพย์ กับ GPร)"
+    ],
+    "gap_topics": [
+     "Coral reef",
+     "Epidemic",
+     "Infectious disease"
+    ]
+   },
+   {
+    "volume": "TECH-02",
+    "from": 83,
+    "to": 106,
+    "headings": [
+     "7.1 สรุปผลการศึกษา (summary of the main findings)",
+     "บทที่ 7\nเทคนิคการวิเคราะห์ข้อมูล",
+     "1.1 ฮิสโตแกรม รูปหลายเหลี่ยมของความถี่ และความถี่สะสม (histoฐrams",
+     "1.1.1 ฮิสโตแกรม เป็นการนำข้อมูลจากตารางแจกแจงความถี่มาแสดงเป็นกราฟแ",
+     "1.1.2 รูปหลายเหลี่ยมของความถี่ เป็นการแจกแจงความถี่ของชุดข้อมูลในแต",
+     "5.5\nภาพที่7.5 กราฟความถี่สะสมของขนาดถือครองพื้นี่เพาะปลูก (ไร่)"
+    ],
+    "gap_topics": [
+     "Megacity",
+     "Population pyramid"
+    ]
+   }
+  ]
+ },
+ "topics": [
+  {
+   "name": "Global warming",
+   "th": "ภาวะโลกร้อน",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2014,
+    2018,
+    2019,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "i": 29,
+   "weight": 7.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000052",
+    "en": "Climate change",
+    "th": "",
+    "described": false,
+    "claims": 15
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 5
+  },
+  {
+   "name": "Sustainable development",
+   "th": "การพัฒนาที่ยั่งยืน",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2015,
+    2016,
+    2017,
+    2019,
+    2021,
+    2022,
+    2024,
+    2025
+   ],
+   "i": 26,
+   "weight": 7.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000053",
+    "en": "Sustainability",
+    "th": "",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 5
+  },
+  {
+   "name": "Deforestation",
+   "th": "การทำลายป่า",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2014,
+    2016,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "i": 53,
+   "weight": 6.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Land degradation",
+   "th": "การเสื่อมโทรมของที่ดิน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2016,
+    2019,
+    2022,
+    2023,
+    2024,
+    2026
+   ],
+   "i": 52,
+   "weight": 6.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000674",
+    "en": "Soil degradation"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Tourist carrying capacity",
+   "th": "ขีดความสามารถในการรองรับนักท่องเที่ยว",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2013,
+    2016,
+    2018,
+    2021,
+    2022,
+    2023,
+    2026
+   ],
+   "i": 61,
+   "weight": 5.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Food security",
+   "th": "ความมั่นคงทางอาหาร",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2013,
+    2014,
+    2017,
+    2019,
+    2022,
+    2023,
+    2026
+   ],
+   "i": 94,
+   "weight": 5.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000509",
+    "en": "Food insecurity",
+    "th": "ความไม่มั่นคงทางอาหาร",
+    "described": true,
+    "claims": 4
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 15
+  },
+  {
+   "name": "Greenhouse effect",
+   "th": "ปรากฏการณ์เรือนกระจก",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2014,
+    2021,
+    2022,
+    2024,
+    2025
+   ],
+   "i": 28,
+   "weight": 5.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Mass tourism",
+   "th": "การท่องเที่ยวมวลชน",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2013,
+    2018,
+    2021,
+    2022,
+    2023,
+    2026
+   ],
+   "i": 59,
+   "weight": 5.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000399",
+    "en": "Mass tourism",
+    "th": "การท่องเที่ยวกระแสหลัก",
+    "described": false,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Renewable energy",
+   "th": "พลังงานหมุนเวียน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2015,
+    2016,
+    2021,
+    2025,
+    2026
+   ],
+   "i": 36,
+   "weight": 5.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000497",
+    "en": "Renewable energy",
+    "th": "พลังงานทดแทน",
+    "described": false,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 13
+  },
+  {
+   "name": "Albedo",
+   "th": "ค่าการสะท้อนแสง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2015,
+    2018,
+    2021,
+    2024,
+    2025
+   ],
+   "i": 31,
+   "weight": 4.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000728",
+    "en": "Surface reflection"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Drainage basin",
+   "th": "ลุ่มน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2015,
+    2016,
+    2018,
+    2021,
+    2023,
+    2026
+   ],
+   "i": 139,
+   "weight": 4.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000030",
+    "en": "Hydrology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Ecosystem services",
+   "th": "บริการของระบบนิเวศ",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2014,
+    2016,
+    2018,
+    2023,
+    2024,
+    2026
+   ],
+   "i": 103,
+   "weight": 4.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ice-albedo feedback",
+   "th": "ผลป้อนกลับของน้ำแข็งและการสะท้อนแสง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2015,
+    2018,
+    2021,
+    2024,
+    2026
+   ],
+   "i": 32,
+   "weight": 4.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Urban heat island",
+   "th": "เกาะความร้อนในเมือง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2013,
+    2021,
+    2023,
+    2024,
+    2025
+   ],
+   "i": 74,
+   "weight": 4.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000629",
+    "en": "Urban heat island",
+    "th": "ปรากฏการณ์เกาะความร้อนเมือง",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Urban sustainability",
+   "th": "ความยั่งยืนของเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2013,
+    2021,
+    2022,
+    2023,
+    2024
+   ],
+   "i": 73,
+   "weight": 4.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000042",
+    "en": "Urban geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Desertification",
+   "th": "การกลายเป็นทะเลทราย",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2013,
+    2019,
+    2021,
+    2023,
+    2024
+   ],
+   "i": 64,
+   "weight": 4.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000326",
+    "en": "Desertification",
+    "th": "การขยายตัวของเขตทะเลทราย",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Globalisation",
+   "th": "โลกาภิวัตน์",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2013,
+    2014,
+    2015,
+    2019,
+    2021,
+    2023
+   ],
+   "i": 91,
+   "weight": 4.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 21
+  },
+  {
+   "name": "Irrigation",
+   "th": "การชลประทาน",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2015,
+    2019,
+    2022,
+    2023,
+    2025
+   ],
+   "i": 145,
+   "weight": 4.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 5
+  },
+  {
+   "name": "Sustainable transport",
+   "th": "การขนส่งที่ยั่งยืน",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2012,
+    2017,
+    2021,
+    2023,
+    2024
+   ],
+   "i": 27,
+   "weight": 4.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000053",
+    "en": "Sustainability"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Transboundary water resources",
+   "th": "ทรัพยากรน้ำข้ามพรมแดน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2015,
+    2019,
+    2022,
+    2023,
+    2025
+   ],
+   "i": 143,
+   "weight": 4.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Urban planning",
+   "th": "การวางผังเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2015,
+    2017,
+    2022,
+    2023,
+    2025
+   ],
+   "i": 150,
+   "weight": 4.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000660",
+    "en": "Urban planning",
+    "th": "การผังเมือง",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Aridity index",
+   "th": "ดัชนีความแห้งแล้ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2019,
+    2021,
+    2023,
+    2024
+   ],
+   "i": 231,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000668",
+    "en": "Climate classification"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Climate-smart agriculture",
+   "th": "เกษตรกรรมอัจฉริยะด้านภูมิอากาศ",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2019,
+    2022,
+    2023,
+    2026
+   ],
+   "i": 232,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000045",
+    "en": "Agricultural geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Coastal deposition",
+   "th": "การทับถมตะกอนชายฝั่ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2014,
+    2017,
+    2023,
+    2025
+   ],
+   "i": 19,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000598",
+    "en": "Marine depositional landform"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Coastal erosion",
+   "th": "การกัดเซาะชายฝั่ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2014,
+    2017,
+    2023,
+    2025
+   ],
+   "i": 18,
+   "weight": 3.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000651",
+    "en": "Coastal wave erosion",
+    "th": "การกร่อนโดยคลื่นชายฝั่ง",
+    "described": false,
+    "claims": 0
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Environmental impact of transport",
+   "th": "ผลกระทบต่อสิ่งแวดล้อมจากการคมนาคม",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2017,
+    2021,
+    2022,
+    2023
+   ],
+   "i": 192,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000484",
+    "en": "Environmental problem"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Flood",
+   "th": "อุทกภัย",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2014,
+    2022,
+    2024,
+    2026
+   ],
+   "i": 113,
+   "weight": 3.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000505",
+    "en": "Flood",
+    "th": "น้ำท่วม",
+    "described": true,
+    "claims": 2
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 29
+  },
+  {
+   "name": "Fossil fuel",
+   "th": "เชื้อเพลิงฟอสซิล",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2013,
+    2021,
+    2024,
+    2025
+   ],
+   "i": 78,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000730",
+    "en": "Crude oil"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 8
+  },
+  {
+   "name": "Hazard vulnerability",
+   "th": "ความเปราะบางต่อภัยธรรมชาติ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2016,
+    2018,
+    2019,
+    2022
+   ],
+   "i": 39,
+   "weight": 3.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000312",
+    "en": "Vulnerability",
+    "th": "ความเปราะบาง",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 8
+  },
+  {
+   "name": "Hydroelectric power",
+   "th": "พลังงานไฟฟ้าพลังน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2015,
+    2021,
+    2022,
+    2025
+   ],
+   "i": 144,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000497",
+    "en": "Renewable energy"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "River erosion and deposition",
+   "th": "การกัดเซาะและการทับถมของแม่น้ำ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2014,
+    2018,
+    2021,
+    2022
+   ],
+   "i": 47,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000626",
+    "en": "Stream erosion"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Socio-economic impacts of development",
+   "th": "ผลกระทบทางสังคมและเศรษฐกิจของการพัฒนา",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2018,
+    2021,
+    2024
+   ],
+   "i": 25,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000044",
+    "en": "Development"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Soil salinization",
+   "th": "การเค็มของดิน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2017,
+    2022,
+    2023,
+    2026
+   ],
+   "i": 204,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000674",
+    "en": "Soil degradation"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Undernourishment",
+   "th": "ภาวะขาดสารอาหาร",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2017,
+    2022,
+    2023,
+    2026
+   ],
+   "i": 208,
+   "weight": 3.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000495",
+    "en": "Malnutrition"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Biome",
+   "th": "ไบโอม",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2013,
+    2014,
+    2023,
+    2024
+   ],
+   "i": 85,
+   "weight": 3.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000801",
+    "en": "Biome",
+    "th": "ชีวนิเวศ",
+    "described": true,
+    "claims": 2
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Climate change adaptation",
+   "th": "การปรับตัวต่อการเปลี่ยนแปลงสภาพภูมิอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2014,
+    2019,
+    2022,
+    2026
+   ],
+   "i": 112,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000052",
+    "en": "Climate change"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Climate classification",
+   "th": "การจำแนกภูมิอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2013,
+    2016,
+    2021,
+    2022
+   ],
+   "i": 82,
+   "weight": 3.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000668",
+    "en": "Climate classification",
+    "th": "การจำแนกเขตภูมิอากาศ",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Climatograph",
+   "th": "แผนภูมิภูมิอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2024
+   ],
+   "i": 105,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Disaster risk reduction",
+   "th": "การลดความเสี่ยงภัยพิบัติ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2012,
+    2016,
+    2018,
+    2019,
+    2022
+   ],
+   "i": 40,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000485",
+    "en": "Disaster management"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ecotourism",
+   "th": "การท่องเที่ยวเชิงนิเวศ",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2013,
+    2018,
+    2021,
+    2026
+   ],
+   "i": 60,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Global atmospheric circulation",
+   "th": "การหมุนเวียนของบรรยากาศโลก",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2016,
+    2017,
+    2021,
+    2024
+   ],
+   "i": 161,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000693",
+    "en": "Pressure belt"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Green infrastructure",
+   "th": "โครงสร้างพื้นฐานสีเขียว",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2023,
+    2025,
+    2026
+   ],
+   "i": 268,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000660",
+    "en": "Urban planning"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Greenhouse gas",
+   "th": "ก๊าซเรือนกระจก",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2022,
+    2024,
+    2025
+   ],
+   "i": 251,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000052",
+    "en": "Climate change"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 11
+  },
+  {
+   "name": "Impervious surface",
+   "th": "พื้นผิวไม่ซึมน้ำ",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2024,
+    2025,
+    2026
+   ],
+   "i": 279,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000573",
+    "en": "infiltration"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "International trade",
+   "th": "การค้าระหว่างประเทศ",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2013,
+    2019,
+    2021,
+    2023
+   ],
+   "i": 92,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 12
+  },
+  {
+   "name": "Longshore drift",
+   "th": "การพัดพาตะกอนตามแนวชายฝั่ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2014,
+    2023,
+    2025
+   ],
+   "i": 17,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Natural hazard",
+   "th": "ภัยธรรมชาติ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2012,
+    2014,
+    2016,
+    2019,
+    2022
+   ],
+   "i": 37,
+   "weight": 3.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000318",
+    "en": "Hazard",
+    "th": "ภัย",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 29
+  },
+  {
+   "name": "Polar climate",
+   "th": "ภูมิอากาศขั้วโลก",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2015,
+    2021,
+    2024
+   ],
+   "i": 30,
+   "weight": 3.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000594",
+    "en": "Ice climate",
+    "th": "ภูมิอากาศน้ำแข็ง",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Prevailing winds",
+   "th": "ลมประจำ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2016,
+    2019,
+    2021,
+    2024
+   ],
+   "i": 163,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000003",
+    "en": "Wind"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Urban sprawl",
+   "th": "การขยายตัวของเมืองแบบกระจาย",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2013,
+    2016,
+    2022,
+    2025
+   ],
+   "i": 72,
+   "weight": 3.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000733",
+    "en": "Urban sprawl",
+    "th": "การแผ่ขยายของเมืองอย่างไม่เป็นระเบียบ",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 5
+  },
+  {
+   "name": "Water cycle",
+   "th": "วัฏจักรน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2015,
+    2019,
+    2024,
+    2026
+   ],
+   "i": 138,
+   "weight": 3.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000339",
+    "en": "water cycle",
+    "th": "วัฏจักรของน้ำ",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Water security",
+   "th": "ความมั่นคงด้านน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2015,
+    2019,
+    2022,
+    2025
+   ],
+   "i": 142,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Water-sensitive urban design",
+   "th": "การออกแบบเมืองที่คำนึงถึงน้ำ",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2023,
+    2024,
+    2026
+   ],
+   "i": 267,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000660",
+    "en": "Urban planning"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Wildfire",
+   "th": "ไฟป่า",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2022,
+    2023,
+    2025
+   ],
+   "i": 260,
+   "weight": 3.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000318",
+    "en": "Hazard"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 9
+  },
+  {
+   "name": "Coral reef",
+   "th": "แนวปะการัง",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2018,
+    2022,
+    2026
+   ],
+   "i": 216,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [
+    "TECH-02-p0046"
+   ],
+   "read_pages": 1
+  },
+  {
+   "name": "Earthquake",
+   "th": "แผ่นดินไหว",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2012,
+    2016,
+    2019,
+    2022
+   ],
+   "i": 41,
+   "weight": 2.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000770",
+    "en": "Earthquake",
+    "th": "แผ่นดินไหว",
+    "described": true,
+    "claims": 2
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 30
+  },
+  {
+   "name": "Energy conservation",
+   "th": "การอนุรักษ์พลังงาน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2013,
+    2021,
+    2025
+   ],
+   "i": 80,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Energy security",
+   "th": "ความมั่นคงด้านพลังงาน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2013,
+    2021,
+    2025
+   ],
+   "i": 79,
+   "weight": 2.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000315",
+    "en": "Energy security",
+    "th": "ความมั่นคงทางด้านพลังงาน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Evapotranspiration",
+   "th": "การคายระเหยน้ำ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2013,
+    2023,
+    2024
+   ],
+   "i": 81,
+   "weight": 2.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000764",
+    "en": "Evapotranspiration",
+    "th": "การคายระเหย",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Fluvial transport",
+   "th": "การพัดพาตะกอนโดยแม่น้ำ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2014,
+    2018,
+    2021
+   ],
+   "i": 45,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Freight transport",
+   "th": "การขนส่งสินค้า",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2017,
+    2021,
+    2023
+   ],
+   "i": 190,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Groundwater",
+   "th": "น้ำใต้ดิน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2015,
+    2022,
+    2025
+   ],
+   "i": 140,
+   "weight": 2.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000563",
+    "en": "Groundwater",
+    "th": "น้ำบาดาล",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [
+    "TECH-02-p0077"
+   ],
+   "read_pages": 15
+  },
+  {
+   "name": "Intensive and extensive farming",
+   "th": "การเกษตรเชิงเข้มข้นและเชิงกว้าง",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2012,
+    2022,
+    2026
+   ],
+   "i": 58,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Least developed countries",
+   "th": "ประเทศพัฒนาน้อยที่สุด",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2018,
+    2022,
+    2025
+   ],
+   "i": 211,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000044",
+    "en": "Development"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Meander",
+   "th": "แม่น้ำคดโค้ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2021,
+    2022
+   ],
+   "i": 48,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Overgrazing",
+   "th": "การเลี้ยงสัตว์เกินกำลังทุ่งหญ้า",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2017,
+    2023,
+    2026
+   ],
+   "i": 207,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Population growth",
+   "th": "การเพิ่มขึ้นของประชากร",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2016,
+    2018,
+    2019,
+    2022
+   ],
+   "i": 167,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000039",
+    "en": "Population"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Positive feedback",
+   "th": "ผลป้อนกลับเชิงบวก",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2018,
+    2021,
+    2024
+   ],
+   "i": 230,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000071",
+    "en": "System"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Precision agriculture",
+   "th": "เกษตรแม่นยำ",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2019,
+    2022,
+    2026
+   ],
+   "i": 233,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000045",
+    "en": "Agricultural geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sea level rise",
+   "th": "การสูงขึ้นของระดับน้ำทะเล",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2014,
+    2021,
+    2022
+   ],
+   "i": 110,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Smart city",
+   "th": "เมืองอัจฉริยะ",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2016,
+    2021,
+    2023
+   ],
+   "i": 176,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Soil erosion",
+   "th": "การพังทลายของดิน",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2012,
+    2016,
+    2017,
+    2026
+   ],
+   "i": 51,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000674",
+    "en": "Soil degradation"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Spatial inequality",
+   "th": "ความไม่เท่าเทียมเชิงพื้นที่",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2013,
+    2025,
+    2026
+   ],
+   "i": 88,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Subsistence farming",
+   "th": "การเกษตรเพื่อยังชีพ",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2012,
+    2022,
+    2023
+   ],
+   "i": 56,
+   "weight": 2.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000368",
+    "en": "Subsistence agriculture",
+    "th": "การเกษตรเพื่อยังชีพ",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 5
+  },
+  {
+   "name": "Transport network",
+   "th": "เครือข่ายคมนาคมขนส่ง",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2017,
+    2021,
+    2023
+   ],
+   "i": 189,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Urbanisation",
+   "th": "การเป็นเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2016,
+    2026
+   ],
+   "i": 12,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Volcanic eruption",
+   "th": "การปะทุของภูเขาไฟ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2018,
+    2022
+   ],
+   "i": 42,
+   "weight": 2.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000725",
+    "en": "Volcanic eruption",
+    "th": "การปะทุของภูเขาไฟ",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 9
+  },
+  {
+   "name": "Water withdrawal",
+   "th": "การดึงน้ำออกจากแหล่งน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2019,
+    2023,
+    2025
+   ],
+   "i": 245,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000030",
+    "en": "Hydrology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Wave-cut platform",
+   "th": "แท่นหินชายฝั่ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2023,
+    2025
+   ],
+   "i": 100,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000651",
+    "en": "Coastal wave erosion"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Wind power",
+   "th": "พลังงานลม",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2016,
+    2021,
+    2025
+   ],
+   "i": 165,
+   "weight": 2.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000497",
+    "en": "Renewable energy"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Aerosol",
+   "th": "แอโรซอล",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2022,
+    2024
+   ],
+   "i": 253,
+   "weight": 2.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000354",
+    "en": "Air impurity",
+    "th": "สิ่งเจือปนในอากาศ",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Agricultural systems",
+   "th": "ระบบการเกษตร",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2012,
+    2019,
+    2022
+   ],
+   "i": 54,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000045",
+    "en": "Agricultural geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Atoll",
+   "th": "หมู่เกาะปะการังวงแหวน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2022,
+    2026
+   ],
+   "i": 257,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000598",
+    "en": "Marine depositional landform"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Beach",
+   "th": "หาดทราย",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2023,
+    2025
+   ],
+   "i": 270,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000465",
+    "en": "Sand beach"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Climate change mitigation",
+   "th": "การลดผลกระทบจากการเปลี่ยนแปลงสภาพภูมิอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2022
+   ],
+   "i": 35,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000052",
+    "en": "Climate change"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Climate model projection",
+   "th": "การคาดการณ์จากแบบจำลองภูมิอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2021
+   ],
+   "i": 34,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Containerisation",
+   "th": "การขนส่งด้วยตู้คอนเทนเนอร์",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2021,
+    2023
+   ],
+   "i": 247,
+   "weight": 2.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000698",
+    "en": "Container transport",
+    "th": "การขนส่งด้วยตู้คอนเทนเนอร์",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Coriolis effect",
+   "th": "แรงเบี่ยงเบนโคริโอลิส",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2015,
+    2016,
+    2024
+   ],
+   "i": 135,
+   "weight": 2.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000751",
+    "en": "Coriolis force",
+    "th": "แรงคอริออลิส",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Development indicator",
+   "th": "ตัวชี้วัดการพัฒนา",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2013,
+    2018,
+    2021
+   ],
+   "i": 87,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000760",
+    "en": "Human Development Index"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Earth flow",
+   "th": "การไหลของดิน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2015,
+    2016,
+    2025
+   ],
+   "i": 131,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000378",
+    "en": "Mudflow"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Hjulström curve",
+   "th": "เส้นโค้งฮยูลสตรอม",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2018,
+    2021
+   ],
+   "i": 46,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Human Development Index",
+   "th": "ดัชนีการพัฒนามนุษย์",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2013,
+    2018,
+    2025
+   ],
+   "i": 86,
+   "weight": 2.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000760",
+    "en": "Human Development Index",
+    "th": "ดัชนีการพัฒนามนุษย์",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Land cover change",
+   "th": "การเปลี่ยนแปลงการปกคลุมดิน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2023,
+    2026
+   ],
+   "i": 266,
+   "weight": 2.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000051",
+    "en": "Land-use change",
+    "th": "",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Marine pollution",
+   "th": "มลพิษทางทะเล",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2012,
+    2019,
+    2024
+   ],
+   "i": 22,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000486",
+    "en": "Environmental pollution"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Mass movement",
+   "th": "การเคลื่อนที่ของมวลวัสดุ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2015,
+    2016,
+    2025
+   ],
+   "i": 129,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000332",
+    "en": "Landslide"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Mudflow",
+   "th": "การไหลของโคลน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2015,
+    2016,
+    2023
+   ],
+   "i": 130,
+   "weight": 2.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000378",
+    "en": "Mudflow",
+    "th": "โคลนไหล",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Plate tectonics",
+   "th": "การเคลื่อนที่ของแผ่นเปลือกโลก",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2013,
+    2016,
+    2019
+   ],
+   "i": 44,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000560",
+    "en": "Tectonic process"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Protected area",
+   "th": "พื้นที่คุ้มครอง",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2013,
+    2018,
+    2026
+   ],
+   "i": 62,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "River cross profile",
+   "th": "หน้าตัดตามขวางของลำน้ำและหุบเขา",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012,
+    2018,
+    2021
+   ],
+   "i": 49,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Rotational slide",
+   "th": "การเลื่อนไถลแบบหมุน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2015,
+    2016,
+    2025
+   ],
+   "i": 132,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000332",
+    "en": "Landslide"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sediment budget",
+   "th": "งบประมาณตะกอน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2023,
+    2025
+   ],
+   "i": 271,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000004",
+    "en": "Sediment transport"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Transnational corporation",
+   "th": "บรรษัทข้ามชาติ",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2014,
+    2019,
+    2026
+   ],
+   "i": 120,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Tropical cyclone",
+   "th": "พายุหมุนเขตร้อน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2012,
+    2015,
+    2022
+   ],
+   "i": 43,
+   "weight": 2.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000454",
+    "en": "Tropical cyclone",
+    "th": "พายุหมุนเขตร้อน",
+    "described": true,
+    "claims": 3
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 16
+  },
+  {
+   "name": "Water scarcity",
+   "th": "ภาวะขาดแคลนน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2015,
+    2019,
+    2025
+   ],
+   "i": 141,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Wind erosion",
+   "th": "การกัดเซาะโดยลม",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017,
+    2019,
+    2021
+   ],
+   "i": 206,
+   "weight": 2.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000009",
+    "en": "Aeolian erosion",
+    "th": "การกร่อนโดยลม",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "agricultural geography and food problems",
+   "th": "",
+   "theme": 6,
+   "listed": true,
+   "years": [],
+   "i": 5,
+   "weight": 2.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000045",
+    "en": "Agricultural geography",
+    "th": "",
+    "described": true,
+    "claims": 14
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "climate and climate change",
+   "th": "",
+   "theme": 1,
+   "listed": true,
+   "years": [],
+   "i": 0,
+   "weight": 2.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000052",
+    "en": "Climate change",
+    "th": "",
+    "described": false,
+    "claims": 15
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "cultural geography and regional identities",
+   "th": "",
+   "theme": 12,
+   "listed": true,
+   "years": [],
+   "i": 11,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000040",
+    "en": "Cultural geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "development geography and spatial inequality",
+   "th": "",
+   "theme": 9,
+   "listed": true,
+   "years": [],
+   "i": 8,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000044",
+    "en": "Development"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "economic geography and globalization",
+   "th": "",
+   "theme": 8,
+   "listed": true,
+   "years": [],
+   "i": 7,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000041",
+    "en": "Economic geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "environmental geography and sustainable development",
+   "th": "",
+   "theme": 4,
+   "listed": true,
+   "years": [],
+   "i": 3,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000053",
+    "en": "Sustainability"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "hazards and hazard management",
+   "th": "",
+   "theme": 2,
+   "listed": true,
+   "years": [],
+   "i": 1,
+   "weight": 2.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000485",
+    "en": "Disaster management",
+    "th": "การจัดการภัยพิบัติ",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 19
+  },
+  {
+   "name": "landforms, landscapes and land use",
+   "th": "",
+   "theme": 5,
+   "listed": true,
+   "years": [],
+   "i": 4,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000001",
+    "en": "Geomorphology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "population and population change",
+   "th": "",
+   "theme": 7,
+   "listed": true,
+   "years": [],
+   "i": 6,
+   "weight": 2.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000039",
+    "en": "Population",
+    "th": "",
+    "described": true,
+    "claims": 5
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "resources and resource management",
+   "th": "",
+   "theme": 3,
+   "listed": true,
+   "years": [],
+   "i": 2,
+   "weight": 2.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000494",
+    "en": "Resource management",
+    "th": "การจัดการทรัพยากร",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 42
+  },
+  {
+   "name": "tourism and tourism management",
+   "th": "",
+   "theme": 11,
+   "listed": true,
+   "years": [],
+   "i": 10,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000046",
+    "en": "Tourism geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "urban geography, urban renewal and urban planning",
+   "th": "",
+   "theme": 10,
+   "listed": true,
+   "years": [],
+   "i": 9,
+   "weight": 2.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000042",
+    "en": "Urban geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Atmospheric pressure",
+   "th": "ความกดอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 184,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000504",
+    "en": "Atmospheric pressure",
+    "th": "ความกดอากาศ",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [
+    "TECH-02-p0068"
+   ],
+   "read_pages": 18
+  },
+  {
+   "name": "Central business district",
+   "th": "ย่านธุรกิจใจกลางเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2015,
+    2016,
+    2018
+   ],
+   "i": 148,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000415",
+    "en": "Commercial area"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Chemical weathering",
+   "th": "การผุพังเชิงเคมี",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2015,
+    2026
+   ],
+   "i": 125,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000592",
+    "en": "Weathering"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Commercial farming",
+   "th": "การเกษตรเชิงพาณิชย์",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2012,
+    2022
+   ],
+   "i": 55,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000363",
+    "en": "Commercial agriculture",
+    "th": "การเกษตรเพื่อการค้า",
+    "described": false,
+    "claims": 1
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 12
+  },
+  {
+   "name": "Contour line",
+   "th": "เส้นชั้นความสูง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2019,
+    2025
+   ],
+   "i": 238,
+   "weight": 1.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000489",
+    "en": "Contour line",
+    "th": "เส้นชั้นความสูง",
+    "described": true,
+    "claims": 4
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 6
+  },
+  {
+   "name": "Coral bleaching",
+   "th": "การฟอกขาวของปะการัง",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2018,
+    2026
+   ],
+   "i": 217,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Core-periphery model",
+   "th": "แบบจำลองศูนย์กลาง-ชายขอบ",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2013,
+    2026
+   ],
+   "i": 93,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Delta",
+   "th": "สามเหลี่ยมปากแม่น้ำ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2022
+   ],
+   "i": 102,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000036",
+    "en": "Delta",
+    "th": "",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Desalination",
+   "th": "การทำน้ำจืดจากน้ำทะเล",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2019,
+    2025
+   ],
+   "i": 246,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000030",
+    "en": "Hydrology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Drought",
+   "th": "ภัยแล้ง",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2013,
+    2022
+   ],
+   "i": 71,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 14
+  },
+  {
+   "name": "Economic growth",
+   "th": "การเติบโตทางเศรษฐกิจ",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2018,
+    2021
+   ],
+   "i": 212,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000044",
+    "en": "Development"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Environmental migration",
+   "th": "การย้ายถิ่นเพราะปัจจัยสิ่งแวดล้อม",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2014,
+    2025
+   ],
+   "i": 114,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000047",
+    "en": "Migration"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Glacier mass balance",
+   "th": "สมดุลมวลของธารน้ำแข็ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2018,
+    2026
+   ],
+   "i": 229,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000503",
+    "en": "Glacier"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Hosting costs of mega-events",
+   "th": "ต้นทุนการจัดงานขนาดใหญ่",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 179,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ice sheet",
+   "th": "แผ่นน้ำแข็งภาคพื้นทวีป",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2018,
+    2026
+   ],
+   "i": 226,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000503",
+    "en": "Glacier"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Igneous rock",
+   "th": "หินอัคนี",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2022
+   ],
+   "i": 96,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000532",
+    "en": "Igneous rock",
+    "th": "หินอัคนี",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Intertropical convergence zone",
+   "th": "เขตบรรจบของลมค้า",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 182,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000587",
+    "en": "Equatorial low pressure belt",
+    "th": "แนวความกดอากาศต่ำบริเวณศูนย์สูตร",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Isotherm",
+   "th": "เส้นไอโซเทิร์ม",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2013,
+    2025
+   ],
+   "i": 84,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000319",
+    "en": "Temperature"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Jet stream",
+   "th": "กระแสลมกรด",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2016,
+    2024
+   ],
+   "i": 162,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Land use",
+   "th": "การใช้ที่ดิน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2016,
+    2023
+   ],
+   "i": 160,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000051",
+    "en": "Land-use change"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [
+    "TECH-02-p0054"
+   ],
+   "read_pages": 42
+  },
+  {
+   "name": "Landslide",
+   "th": "ดินถล่ม",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2016,
+    2025
+   ],
+   "i": 156,
+   "weight": 1.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000332",
+    "en": "Landslide",
+    "th": "แผ่นดินถล่ม",
+    "described": true,
+    "claims": 2
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 14
+  },
+  {
+   "name": "Legacy of mega-events",
+   "th": "มรดกจากการจัดงานขนาดใหญ่",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 180,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Metamorphic rock",
+   "th": "หินแปร",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2022
+   ],
+   "i": 98,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000680",
+    "en": "Metamorphic rock",
+    "th": "หินแปร",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 9
+  },
+  {
+   "name": "Modal split",
+   "th": "สัดส่วนรูปแบบการขนส่ง",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 191,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Monsoon",
+   "th": "ลมมรสุม",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 181,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000037",
+    "en": "Monsoon",
+    "th": "",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Ocean current",
+   "th": "กระแสน้ำในมหาสมุทร",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2019,
+    2024
+   ],
+   "i": 240,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000031",
+    "en": "Oceanography"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Ocean gyre",
+   "th": "วนน้ำมหาสมุทร",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2019,
+    2024
+   ],
+   "i": 239,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000031",
+    "en": "Oceanography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Permafrost",
+   "th": "ดินเยือกแข็งถาวร",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2015,
+    2024
+   ],
+   "i": 137,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000490",
+    "en": "Cryosphere"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Push and pull factors in migration",
+   "th": "ปัจจัยผลักและปัจจัยดึงดูดในการย้ายถิ่น",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2012,
+    2025
+   ],
+   "i": 16,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000047",
+    "en": "Migration"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Rock cycle",
+   "th": "วัฏจักรหิน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2022
+   ],
+   "i": 95,
+   "weight": 1.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000321",
+    "en": "Rock cycle",
+    "th": "วัฏจักรหิน",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Sea cliff",
+   "th": "หน้าผาชายฝั่ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2025
+   ],
+   "i": 101,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sedimentary rock",
+   "th": "หินตะกอน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2022
+   ],
+   "i": 97,
+   "weight": 1.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000681",
+    "en": "Sedimentary rock",
+    "th": "หินตะกอน",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 10
+  },
+  {
+   "name": "Settling velocity",
+   "th": "ความเร็วการตกตะกอน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2018,
+    2021
+   ],
+   "i": 222,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000588",
+    "en": "Sedimentation"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Soil compaction",
+   "th": "การอัดแน่นของดิน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2017,
+    2026
+   ],
+   "i": 205,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000674",
+    "en": "Soil degradation"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Soil degradation",
+   "th": "การเสื่อมโทรมของดิน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2017,
+    2026
+   ],
+   "i": 203,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000674",
+    "en": "Soil degradation",
+    "th": "ความเสื่อมโทรมของดิน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Solifluction",
+   "th": "การไหลของดินเยือกแข็ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2015,
+    2024
+   ],
+   "i": 134,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Spatial diffusion",
+   "th": "การแพร่กระจายเชิงพื้นที่",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2014,
+    2023
+   ],
+   "i": 122,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sporting mega-event",
+   "th": "เหตุการณ์กีฬาขนาดใหญ่",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 177,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Stream velocity",
+   "th": "ความเร็วกระแสน้ำ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2018,
+    2021
+   ],
+   "i": 221,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000404",
+    "en": "Discharge"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Tidal range",
+   "th": "พิสัยน้ำขึ้นน้ำลง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017,
+    2025
+   ],
+   "i": 194,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Tide",
+   "th": "น้ำขึ้นน้ำลง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017,
+    2025
+   ],
+   "i": 193,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Time-space compression",
+   "th": "การหดตัวของเวลาและระยะทาง",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2019,
+    2023
+   ],
+   "i": 242,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000038",
+    "en": "Human geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Tsunami",
+   "th": "สึนามิ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2016,
+    2022
+   ],
+   "i": 157,
+   "weight": 1.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000324",
+    "en": "Tsunami",
+    "th": "สึนามิ",
+    "described": true,
+    "claims": 3
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 12
+  },
+  {
+   "name": "Urban microclimate",
+   "th": "ภูมิอากาศขนาดจุลภาคในเมือง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2013,
+    2025
+   ],
+   "i": 75,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000629",
+    "en": "Urban heat island"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Urban renewal",
+   "th": "การฟื้นฟูเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2015,
+    2024
+   ],
+   "i": 149,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000408",
+    "en": "Urban rehabilitation",
+    "th": "การฟื้นฟูเมือง",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Urban tourism",
+   "th": "การท่องเที่ยวในเมือง",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2018,
+    2021
+   ],
+   "i": 213,
+   "weight": 1.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000046",
+    "en": "Tourism geography"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Waste management",
+   "th": "การจัดการขยะ",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2012,
+    2024
+   ],
+   "i": 23,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000600",
+    "en": "Refuse disposal",
+    "th": "การกำจัดขยะมูลฝอย",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Weather front",
+   "th": "แนวปะทะอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017,
+    2024
+   ],
+   "i": 187,
+   "weight": 1.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000335",
+    "en": "weather front",
+    "th": "แนวปะทะอากาศ",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Ablation zone",
+   "th": "เขตการสูญเสียมวลน้ำแข็ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 299,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000684",
+    "en": "Zone of ablation",
+    "th": "เขตการเสียดกร่อน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Accumulation zone",
+   "th": "เขตการสะสมมวลน้ำแข็ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 300,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000679",
+    "en": "Zone of accumulation",
+    "th": "เขตการสะสม",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Acid rain",
+   "th": "ฝนกรด",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2025
+   ],
+   "i": 285,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000537",
+    "en": "Acid rain",
+    "th": "ฝนกรด",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Ageing population",
+   "th": "ประชากรสูงวัย",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2016,
+    2018
+   ],
+   "i": 169,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000793",
+    "en": "Aging society",
+    "th": "สังคมสูงวัย",
+    "described": false,
+    "claims": 1
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 6
+  },
+  {
+   "name": "Agglomeration economies",
+   "th": "การประหยัดจากการรวมกลุ่มทางอุตสาหกรรม",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 308,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000041",
+    "en": "Economic geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Aquaculture",
+   "th": "การเพาะเลี้ยงสัตว์น้ำ",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 264,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000045",
+    "en": "Agricultural geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Avalanche",
+   "th": "หิมะถล่ม",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2023
+   ],
+   "i": 272,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000332",
+    "en": "Landslide"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Barrier reef",
+   "th": "แนวปะการังกั้น",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 305,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Bioplastic",
+   "th": "พลาสติกชีวภาพ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2024
+   ],
+   "i": 275,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Boserup theory",
+   "th": "ทฤษฎีของโบสรัป",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 262,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000039",
+    "en": "Population"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Braided river",
+   "th": "แม่น้ำแบบถักเปีย",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2021
+   ],
+   "i": 249,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000593",
+    "en": "Stream pattern"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Bulk-reducing industry",
+   "th": "อุตสาหกรรมที่ลดปริมาณวัตถุดิบ",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 295,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000041",
+    "en": "Economic geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Carbon footprint",
+   "th": "รอยเท้าคาร์บอน",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 255,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000052",
+    "en": "Climate change"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Coastal defence",
+   "th": "การป้องกันชายฝั่ง",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2025
+   ],
+   "i": 283,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000651",
+    "en": "Coastal wave erosion"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Coastal ecosystems",
+   "th": "ระบบนิเวศชายฝั่ง",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2012,
+    2016
+   ],
+   "i": 20,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Condensation trail",
+   "th": "เส้นไอน้ำจากเครื่องบิน",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 254,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000756",
+    "en": "Condensation"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Convectional precipitation",
+   "th": "ฝนแบบพาความร้อน",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2024
+   ],
+   "i": 278,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000514",
+    "en": "Convectional rainfall",
+    "th": "ฝนพาความร้อน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Convergent plate boundary",
+   "th": "ขอบแผ่นธรณีภาคแบบมาบรรจบ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2013,
+    2016
+   ],
+   "i": 67,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000604",
+    "en": "Convergent plate motion",
+    "th": "การเคลื่อนที่แบบเข้าหากันของแผ่นเปลือกโลก",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Cruise tourism",
+   "th": "การท่องเที่ยวทางเรือสำราญ",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2021
+   ],
+   "i": 248,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000046",
+    "en": "Tourism geography"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Data centre",
+   "th": "ศูนย์ข้อมูล",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 306,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Demographic transition model",
+   "th": "แบบจำลองการเปลี่ยนแปลงทางประชากร",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2016,
+    2018
+   ],
+   "i": 166,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Dependency ratio",
+   "th": "อัตราส่วนการพึ่งพิง",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2016,
+    2018
+   ],
+   "i": 170,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Digital divide",
+   "th": "ช่องว่างดิจิทัล",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 309,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Digital economy",
+   "th": "เศรษฐกิจดิจิทัล",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 307,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000041",
+    "en": "Economic geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "El Niño–Southern Oscillation",
+   "th": "เอลนีโญ–ความผันผวนทางใต้ (ENSO)",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2014,
+    2018
+   ],
+   "i": 111,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000752",
+    "en": "El Niño-Southern Oscillation",
+    "th": "เอนโซ",
+    "described": true,
+    "claims": 2
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Electric vehicle",
+   "th": "ยานยนต์ไฟฟ้า",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2023
+   ],
+   "i": 269,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Endorheic basin",
+   "th": "ลุ่มน้ำปิด",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2023
+   ],
+   "i": 265,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000030",
+    "en": "Hydrology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Erosion",
+   "th": "การกัดเซาะ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2015,
+    2018
+   ],
+   "i": 123,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000035",
+    "en": "Erosion",
+    "th": "",
+    "described": true,
+    "claims": 7
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 9
+  },
+  {
+   "name": "Eutrophication",
+   "th": "ภาวะยูโทรฟิเคชัน",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2012,
+    2016
+   ],
+   "i": 21,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Firn",
+   "th": "หิมะกึ่งน้ำแข็ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 301,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000522",
+    "en": "Firn",
+    "th": "หิมะน้ำแข็ง",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Floodplain",
+   "th": "ที่ราบน้ำท่วมถึง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2021
+   ],
+   "i": 250,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000689",
+    "en": "Floodplain",
+    "th": "ที่ราบน้ำท่วมถึง",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Fringing reef",
+   "th": "แนวปะการังริมฝั่ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 304,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Glacier",
+   "th": "ธารน้ำแข็ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2015,
+    2018
+   ],
+   "i": 136,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000503",
+    "en": "Glacier",
+    "th": "ธารน้ำแข็ง",
+    "described": true,
+    "claims": 2
+   },
+   "matched_by": "rule",
+   "unread_pages": [
+    "TECH-02-p0077"
+   ],
+   "read_pages": 16
+  },
+  {
+   "name": "Glacier calving",
+   "th": "การแตกหักของภูเขาน้ำแข็งลงสู่ทะเล",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 302,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000503",
+    "en": "Glacier"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Global warming potential",
+   "th": "ศักยภาพการทำให้โลกร้อน",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 252,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000052",
+    "en": "Climate change"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Green Revolution",
+   "th": "การปฏิวัติเขียว",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 263,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000045",
+    "en": "Agricultural geography"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Hydrograph",
+   "th": "ไฮโดรกราฟ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 287,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ice cap",
+   "th": "หมวกน้ำแข็ง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 298,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000503",
+    "en": "Glacier"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Infectious disease",
+   "th": "โรคติดต่อ",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2014,
+    2018
+   ],
+   "i": 116,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [
+    "TECH-02-p0046"
+   ],
+   "read_pages": 2
+  },
+  {
+   "name": "Irregular migration",
+   "th": "การย้ายถิ่นที่ไม่เป็นไปตามกฎหมาย",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2025
+   ],
+   "i": 286,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000047",
+    "en": "Migration"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Lag time",
+   "th": "เวลาหน่วง",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 288,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Lagoon",
+   "th": "ทะเลสาบน้ำเค็มชายฝั่ง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 258,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000598",
+    "en": "Marine depositional landform"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Land subsidence",
+   "th": "การทรุดตัวของแผ่นดิน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 259,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000682",
+    "en": "Sinkhole"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Laterite",
+   "th": "ลูกรัง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 294,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Life expectancy",
+   "th": "อายุขัยเฉลี่ย",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2014,
+    2018
+   ],
+   "i": 115,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000804",
+    "en": "Life expectancy",
+    "th": "อายุคาดเฉลี่ย",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Malthusian theory of population",
+   "th": "ทฤษฎีประชากรของมัลธัส",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 261,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000039",
+    "en": "Population"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "McKelvey diagram",
+   "th": "แผนภาพแมคเคลวีย์",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 296,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000359",
+    "en": "Classification of mineral deposits"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Megacity",
+   "th": "มหานคร",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2012,
+    2013
+   ],
+   "i": 14,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [
+    "TECH-02-p0104"
+   ],
+   "read_pages": 13
+  },
+  {
+   "name": "Mining",
+   "th": "การทำเหมือง",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 297,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000499",
+    "en": "Environmental impact of mining"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 9
+  },
+  {
+   "name": "Natural resource rent",
+   "th": "ค่าเช่าทรัพยากรธรรมชาติ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 293,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000662",
+    "en": "Natural resource"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ocean wave",
+   "th": "คลื่นในมหาสมุทร",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2025
+   ],
+   "i": 281,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000605",
+    "en": "Wave",
+    "th": "คลื่น",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [
+    "TECH-02-p0036",
+    "TECH-02-p0038"
+   ],
+   "read_pages": 67
+  },
+  {
+   "name": "Periglacial environment",
+   "th": "สภาพแวดล้อมแบบเพริกลาเซียล",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2024
+   ],
+   "i": 280,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000721",
+    "en": "Cold climate"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Pluvial flood",
+   "th": "น้ำท่วมจากฝนตกหนัก",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 289,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000505",
+    "en": "Flood"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Resource curse",
+   "th": "คำสาปทรัพยากร",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 292,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000050",
+    "en": "Resources"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sea ice",
+   "th": "น้ำแข็งทะเล",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 303,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000490",
+    "en": "Cryosphere"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ski resort",
+   "th": "รีสอร์ทสกี",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2023
+   ],
+   "i": 274,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000046",
+    "en": "Tourism geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Subtropical high-pressure belt",
+   "th": "แนวความกดอากาศสูงกึ่งเขตร้อน",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2024
+   ],
+   "i": 277,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000630",
+    "en": "Subtropical high pressure belt",
+    "th": "แนวความกดอากาศสูงกึ่งเขตร้อน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Surface runoff",
+   "th": "การไหลบ่าของน้ำผิวดิน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 290,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000567",
+    "en": "surface runoff",
+    "th": "การไหลบนผิวดิน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sustainable Development Goals",
+   "th": "เป้าหมายการพัฒนาที่ยั่งยืน",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2022
+   ],
+   "i": 256,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000352",
+    "en": "Sustainable Development Goals",
+    "th": "เป้าหมายการพัฒนาที่ยั่งยืน",
+    "described": true,
+    "claims": 2
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Sustainable drainage system",
+   "th": "ระบบระบายน้ำอย่างยั่งยืน",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2026
+   ],
+   "i": 291,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Thermohaline circulation",
+   "th": "การหมุนเวียนของมวลน้ำจากอุณหภูมิและความเค็ม",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2012,
+    2019
+   ],
+   "i": 33,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000664",
+    "en": "Ocean conveyor belt",
+    "th": "สายพานยักษ์แห่งมหาสมุทร",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Tropical rainforest",
+   "th": "ป่าฝนเขตร้อน",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2024
+   ],
+   "i": 276,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000745",
+    "en": "Tropical rainforest climate"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Urban land use",
+   "th": "การใช้ประโยชน์ที่ดินในเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2015,
+    2016
+   ],
+   "i": 147,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000517",
+    "en": "Urban area"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Water stress",
+   "th": "ความเครียดน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2025
+   ],
+   "i": 284,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000030",
+    "en": "Hydrology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Wave refraction",
+   "th": "การหักเหของคลื่น",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2025
+   ],
+   "i": 282,
+   "weight": 1.0,
+   "status": "covered",
+   "concept": {
+    "id": "G000800",
+    "en": "Wave refraction",
+    "th": "การหักเหของคลื่น",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Weathering",
+   "th": "การผุพัง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2014,
+    2015
+   ],
+   "i": 99,
+   "weight": 1.0,
+   "status": "thin",
+   "concept": {
+    "id": "G000592",
+    "en": "Weathering",
+    "th": "การผุพัง",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 8
+  },
+  {
+   "name": "Winter tourism",
+   "th": "การท่องเที่ยวฤดูหนาว",
+   "theme": 11,
+   "listed": false,
+   "years": [
+    2023
+   ],
+   "i": 273,
+   "weight": 1.0,
+   "status": "missing",
+   "nearest": {
+    "id": "G000046",
+    "en": "Tourism geography"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Biocapacity",
+   "th": "ความสามารถในการรองรับทางชีวภาพ",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 107,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Biological weathering",
+   "th": "การผุพังเชิงชีวภาพ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 126,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000592",
+    "en": "Weathering"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Catchment management",
+   "th": "การจัดการลุ่มน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 219,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000382",
+    "en": "Natural resource management"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Climate control of weathering",
+   "th": "การควบคุมการผุพังของหินโดยภูมิอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 128,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000592",
+    "en": "Weathering"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Colonialism",
+   "th": "ลัทธิล่าอาณานิคม",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 90,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Concentric zone model",
+   "th": "แบบจำลองวงแหวนศูนย์กลาง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 173,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000613",
+    "en": "Concentric zone model",
+    "th": "ทฤษฎีวงแหวนร่วม",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Cultural heritage",
+   "th": "มรดกทางวัฒนธรรม",
+   "theme": 12,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 155,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Deindustrialisation",
+   "th": "การลดลงของอุตสาหกรรม",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2019
+   ],
+   "i": 243,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000041",
+    "en": "Economic geography"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Dependency theory",
+   "th": "ทฤษฎีการพึ่งพา",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 89,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Divergent plate boundary",
+   "th": "ขอบแผ่นธรณีภาคแบบแยกออก",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 68,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000435",
+    "en": "Divergent plate motion",
+    "th": "การเคลื่อนแผ่นออกจากกัน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Earth–Moon system",
+   "th": "ระบบโลก-ดวงจันทร์",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 198,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ecological footprint",
+   "th": "รอยเท้าเชิงนิเวศ",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 106,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ecological overshoot",
+   "th": "การใช้ทรัพยากรเกินขีดความสามารถของโลก",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 108,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Economic recession",
+   "th": "ภาวะเศรษฐกิจถดถอย",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 109,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Environmental impact assessment",
+   "th": "การประเมินผลกระทบสิ่งแวดล้อม",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2012
+   ],
+   "i": 24,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000487",
+    "en": "Environmental impact assessment",
+    "th": "การประเมินผลกระทบสิ่งแวดล้อม",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Environmental lapse rate",
+   "th": "อัตราลดอุณหภูมิตามระดับความสูง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 183,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000665",
+    "en": "Adiabatic process"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Epidemic",
+   "th": "การระบาดของโรค",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 223,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [
+    "TECH-02-p0046"
+   ],
+   "read_pages": 0
+  },
+  {
+   "name": "Epidemiological transition",
+   "th": "การเปลี่ยนผ่านทางระบาดวิทยา",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 119,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Family planning",
+   "th": "การวางแผนครอบครัว",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 171,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 5
+  },
+  {
+   "name": "Food waste",
+   "th": "ขยะอาหาร",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 209,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 7
+  },
+  {
+   "name": "Frost shattering",
+   "th": "การแตกร้าวจากการแข็งตัวของน้ำ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 127,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000592",
+    "en": "Weathering"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Gentrification",
+   "th": "การยกระดับพื้นที่ (เจนทริฟิเคชัน)",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 215,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000658",
+    "en": "Gentrification",
+    "th": "การเปลี่ยนชนชั้นของย่านที่อยู่อาศัย",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Glocalisation",
+   "th": "การปรับสินค้าให้เข้ากับท้องถิ่น",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 121,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Hotspot (geology)",
+   "th": "จุดร้อนใต้ธรณีภาค",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 69,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000759",
+    "en": "Volcanism"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Hydraulic fracturing",
+   "th": "การแตกหักด้วยของเหลวแรงดันสูง",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 76,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Indigenous peoples",
+   "th": "ชนพื้นเมือง",
+   "theme": 12,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 153,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Isohyet",
+   "th": "เส้นไอโซไฮเอต",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 83,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Isovel",
+   "th": "เส้นความเร็วกระแสน้ำเท่ากัน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 220,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Katabatic wind",
+   "th": "ลมไหลลงจากที่สูง",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 164,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000003",
+    "en": "Wind"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Lake",
+   "th": "ทะเลสาบ",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 159,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [
+    "TECH-02-p0077"
+   ],
+   "read_pages": 8
+  },
+  {
+   "name": "Land reclamation",
+   "th": "การถมที่ดินจากทะเล",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 201,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Language endangerment",
+   "th": "ภาวะภาษาใกล้สูญ",
+   "theme": 12,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 154,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Malaria",
+   "th": "โรคมาลาเรีย",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 117,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Mangrove forest",
+   "th": "ป่าชายเลน",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 158,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Mechanical weathering",
+   "th": "การผุพังเชิงกล",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 124,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000592",
+    "en": "Weathering"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Mid-latitude cyclone",
+   "th": "พายุหมุนนอกเขตร้อน",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 186,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000443",
+    "en": "Extratropical cyclone",
+    "th": "พายุหมุนนอกเขตร้อน",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 4
+  },
+  {
+   "name": "Millennium Development Goals",
+   "th": "เป้าหมายการพัฒนาแห่งสหัสวรรษ",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 210,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000352",
+    "en": "Sustainable Development Goals"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Natural disaster",
+   "th": "ภัยพิบัติทางธรรมชาติ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2012
+   ],
+   "i": 38,
+   "weight": 0.5,
+   "status": "covered",
+   "concept": {
+    "id": "G000327",
+    "en": "Disaster",
+    "th": "ภัยพิบัติ",
+    "described": true,
+    "claims": 1
+   },
+   "matched_by": "haiku",
+   "unread_pages": [
+    "TECH-02-p0062",
+    "TECH-02-p0081"
+   ],
+   "read_pages": 27
+  },
+  {
+   "name": "Nature conservation",
+   "th": "การอนุรักษ์ธรรมชาติ",
+   "theme": 4,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 63,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Neap tide",
+   "th": "น้ำตาย",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 196,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Non-communicable disease",
+   "th": "โรคไม่ติดต่อ",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 118,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ocean acidification",
+   "th": "การเป็นกรดของมหาสมุทร",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 218,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Ocean salinity",
+   "th": "ความเค็มของน้ำทะเล",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2019
+   ],
+   "i": 241,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000031",
+    "en": "Oceanography"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Paralympic Games",
+   "th": "กีฬาพาราลิมปิก",
+   "theme": 12,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 178,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Population policy",
+   "th": "นโยบายประชากร",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 172,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Population pyramid",
+   "th": "พีระมิดประชากร",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 168,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [
+    "TECH-02-p0095"
+   ],
+   "read_pages": 9
+  },
+  {
+   "name": "Pothole (river)",
+   "th": "แอ่งหินน้ำวน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2012
+   ],
+   "i": 50,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000476",
+    "en": "Pothole",
+    "th": "กุมภลักษณ์",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Poverty cycle",
+   "th": "วงจรความยากจน",
+   "theme": 9,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 151,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000316",
+    "en": "Poverty"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Pressure gradient",
+   "th": "ความลาดความกดอากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 185,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000536",
+    "en": "Pressure gradient",
+    "th": "เกรเดียนต์ความกดอากาศ",
+    "described": false,
+    "claims": 1
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Reforestation",
+   "th": "การปลูกป่าทดแทน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2014
+   ],
+   "i": 104,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Rural-urban migration",
+   "th": "การย้ายถิ่นจากชนบทสู่เมือง",
+   "theme": 7,
+   "listed": false,
+   "years": [
+    2012
+   ],
+   "i": 15,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000047",
+    "en": "Migration"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sand dune",
+   "th": "เนินทราย",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2019
+   ],
+   "i": 237,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000015",
+    "en": "Dune",
+    "th": "เนินทราย",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 6
+  },
+  {
+   "name": "Sector model",
+   "th": "แบบจำลองภาคส่วน",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 174,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000615",
+    "en": "Sector model",
+    "th": "ทฤษฎีรูปเสี้ยวหรือลิ่ม",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Seismic wave",
+   "th": "คลื่นไหวสะเทือน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2019
+   ],
+   "i": 234,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000770",
+    "en": "Earthquake"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Seismometer",
+   "th": "เครื่องวัดแผ่นดินไหว",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2019
+   ],
+   "i": 235,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000770",
+    "en": "Earthquake"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Shale gas",
+   "th": "ก๊าซธรรมชาติจากหินดินดาน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 77,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Sharing economy",
+   "th": "เศรษฐกิจแบบแบ่งปัน",
+   "theme": 8,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 214,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Shield volcano",
+   "th": "ภูเขาไฟโล่",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 65,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Shifting cultivation",
+   "th": "การทำไร่หมุนเวียน",
+   "theme": 6,
+   "listed": false,
+   "years": [
+    2012
+   ],
+   "i": 57,
+   "weight": 0.5,
+   "status": "thin",
+   "concept": {
+    "id": "G000582",
+    "en": "Shifting cultivation",
+    "th": "การทำไร่เลื่อนลอย",
+    "described": true,
+    "claims": 0
+   },
+   "matched_by": "rule",
+   "unread_pages": [],
+   "read_pages": 3
+  },
+  {
+   "name": "Slum",
+   "th": "ชุมชนแออัด",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 146,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 5
+  },
+  {
+   "name": "Snow line",
+   "th": "เส้นหิมะถาวร",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 228,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000503",
+    "en": "Glacier"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Soil creep",
+   "th": "การคืบของดิน",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 133,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Soil functions",
+   "th": "หน้าที่ของดิน",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 202,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000670",
+    "en": "Soil"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Soil liquefaction",
+   "th": "การเหลวตัวของดิน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2019
+   ],
+   "i": 236,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000770",
+    "en": "Earthquake"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Spring tide",
+   "th": "น้ำเกิด",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 195,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 2
+  },
+  {
+   "name": "Stratovolcano",
+   "th": "ภูเขาไฟรูปกรวยชั้น",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 66,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Tidal barrage",
+   "th": "เขื่อนกั้นน้ำขึ้นน้ำลง",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 200,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000497",
+    "en": "Renewable energy"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Tidal force",
+   "th": "แรงก่อให้เกิดน้ำขึ้นน้ำลง",
+   "theme": 5,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 197,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Tidal power",
+   "th": "พลังงานน้ำขึ้นน้ำลง",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 199,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000497",
+    "en": "Renewable energy"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Urban growth",
+   "th": "การเติบโตของเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2012
+   ],
+   "i": 13,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Urban morphology",
+   "th": "สัณฐานวิทยาเมือง",
+   "theme": 10,
+   "listed": false,
+   "years": [
+    2016
+   ],
+   "i": 175,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000769",
+    "en": "Urban land-use model"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Valley glacier",
+   "th": "ธารน้ำแข็งหุบเขา",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 227,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000503",
+    "en": "Glacier"
+   },
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Vernacular architecture",
+   "th": "สถาปัตยกรรมพื้นถิ่น",
+   "theme": 12,
+   "listed": false,
+   "years": [
+    2015
+   ],
+   "i": 152,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Volcanic aerosol",
+   "th": "ละอองลอยจากภูเขาไฟ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 225,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000692",
+    "en": "Volcanic eruption cooling"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Volcanic eruption forecasting",
+   "th": "การพยากรณ์การปะทุของภูเขาไฟ",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2013
+   ],
+   "i": 70,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000725",
+    "en": "Volcanic eruption"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Water insecurity",
+   "th": "ความไม่มั่นคงด้านน้ำ",
+   "theme": 3,
+   "listed": false,
+   "years": [
+    2019
+   ],
+   "i": 244,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000030",
+    "en": "Hydrology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 0
+  },
+  {
+   "name": "Weather forecasting",
+   "th": "การพยากรณ์อากาศ",
+   "theme": 1,
+   "listed": false,
+   "years": [
+    2017
+   ],
+   "i": 188,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": {
+    "id": "G000029",
+    "en": "Meteorology"
+   },
+   "matched_by": "sonnet",
+   "unread_pages": [],
+   "read_pages": 1
+  },
+  {
+   "name": "Zoonotic disease",
+   "th": "โรคติดต่อจากสัตว์สู่คน",
+   "theme": 2,
+   "listed": false,
+   "years": [
+    2018
+   ],
+   "i": 224,
+   "weight": 0.5,
+   "status": "missing",
+   "nearest": null,
+   "matched_by": "haiku",
+   "unread_pages": [],
+   "read_pages": 0
+  }
+ ]
+}

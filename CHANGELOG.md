@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13 · Syllabus coverage audit
+
+Added `08_Tools/coverage/audit.py` with its report: iGeo test guidelines and 14 written papers mapped against Core. No Core edits, no new IDs.
+
 ## 2026-12-13 · English descriptions (#57)
 
 Build the site directly from Core, reject tracked website data copies and show English descriptions with sources and summary fallback. No Core edits or publication.
