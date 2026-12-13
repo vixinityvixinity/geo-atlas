@@ -54,6 +54,11 @@ async function sample(browser, phone, size, sweep) {
       return { ready: Math.round(window.firstMap), layout: Math.round(__atlas.built.get('core').layoutMs),
         draw95: b.drawMsP95, frame95: b.frameMsP95, avg: b.frameMsAvg, dots: m.overlappingDots };
     }, size);
+    // Exercise real input after collecting timings, including on PR builds
+    // where the full touch suite only runs on push.
+    if (size === base.nodes.length || size === 10000) {
+      await require('./check-touch.cjs').checkPanLayers(page, session, phone);
+    }
     // Exercise the handoff back to live vectors. Interrupt the spring mid-flight,
     // then verify that detail labels, visible nodes and the search index still work.
     await page.evaluate(async () => {

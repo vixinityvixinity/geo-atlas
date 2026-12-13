@@ -26,7 +26,10 @@ async function centreOnNode(page, id) {
 // A point on the canvas with no node within the touch hit radius (24 px) and no overlay on top, so a drag there pans the map.
 const emptySpot = page => page.evaluate(() => {
   const w = __atlas.world, r = document.getElementById('map').getBoundingClientRect(), pts = [];
-  for (let i = 0; i < __atlas.model.nodes.length; i++) pts.push(w.position(i));
+  for (let i = 0; i < __atlas.model.nodes.length; i++) {
+    const p = w.position(i);
+    if (p.x > -30 && p.x < r.width + 30 && p.y > -30 && p.y < r.height + 30) pts.push(p);
+  }
   let best = null, bestD = 0;
   for (let y = r.height * 0.12; y < r.height * 0.8; y += 8) for (let x = 30; x < r.width - 30; x += 8) {
     if (document.elementFromPoint(r.left + x, r.top + y) !== document.getElementById('map')) continue;
@@ -46,11 +49,14 @@ async function checkPanLayers(page, cdp, mobile) {
   assert.ok(spot, 'Remote sensing pan needs a clear start');
   await page.evaluate(() => {
     const ctx = document.getElementById('map').getContext('2d');
-    for (const key of ['clearRect', 'fill', 'lineTo']) {
+    const nested = new Set(__atlas.world.state.regions.filter(r => r.depth)
+      .flatMap(r => [r.fine, r.soft, r.rough]).filter(Boolean));
+    for (const key of ['clearRect', 'fill', 'lineTo', 'fillText']) {
       const draw = ctx[key];
       ctx[key] = function (...args) {
-        if (key === 'clearRect') window.layerCounts = { fills: 0, lines: 0 };
-        if (key === 'fill' && args[0] instanceof Path2D) layerCounts.fills++;
+        if (key === 'clearRect') window.layerCounts = { fills: 0, lines: 0, names: 0 };
+        if (key === 'fill' && nested.has(args[0]) && this.globalAlpha > 0) layerCounts.fills++;
+        if (key === 'fillText' && this.globalAlpha > 0) layerCounts.names++;
         if (key === 'lineTo') layerCounts.lines++;
         return draw.apply(this, args);
       };
@@ -61,7 +67,12 @@ async function checkPanLayers(page, cdp, mobile) {
   const before = await page.evaluate(() => ({
     ...layerCounts, frame: __atlas.world.state.frames, labels: __atlas.world.state.labelAt
   }));
-  assert.ok(before.fills > 2 && before.lines > 2, 'detail fixture lacks overlays');
+  const check = (frame, phase) => {
+    assert.ok(frame.fills && frame.lines > 2 && frame.names >= before.names / 2,
+      phase + ' lost layers ' + JSON.stringify({ frame, before }));
+  };
+  assert.ok(before.names > 2, 'detail fixture lacks labels');
+  check(before, 'stationary');
   const { x, y } = spot;
   if (mobile) await touch(cdp, 'touchStart', [[x, y]]);
   else { await page.mouse.move(x, y); await page.mouse.down(); }
@@ -74,17 +85,114 @@ async function checkPanLayers(page, cdp, mobile) {
   assert.equal(held.lines, before.lines, 'hierarchy vanished on press');
 
   const dx = x > page.viewportSize().width / 2 ? -48 : 48;
+  // The renderer queues its frame in pointermove. Sample immediately after
+  // that frame, before a pause or release can repair incomplete placement.
+  await page.evaluate(() => {
+    document.getElementById('map').addEventListener('pointermove', () => requestAnimationFrame(() => {
+      const s = __atlas.world.state;
+      window.dragFrame = { ...layerCounts, labels: s.labelAt, panning: s.drag?.moved && s.drag.n < 0 };
+    }), { once: true });
+  });
   if (mobile) await touch(cdp, 'touchMove', [[x + dx, y]]);
   else await page.mouse.move(x + dx, y);
-  await page.waitForFunction(t => {
-    const s = __atlas.world.state;
-    return s.drag?.moved && s.drag.n < 0 && s.labelAt > t && !s.raf;
-  }, before.labels, { timeout: 4000 });
-  const pan = await page.evaluate(() => ({ ...layerCounts, names: __atlas.world.state.labelRects.length }));
-  assert.ok(pan.fills > 2 && pan.lines > 2 && pan.names, 'layers missing during pan');
-  if (mobile) await touch(cdp, 'touchCancel', []);
+  await page.waitForFunction(() => window.dragFrame);
+  const pan = await page.evaluate(() => dragFrame);
+  assert.ok(pan.panning && pan.labels > before.labels, 'first pan frame used stale label placement');
+  check(pan, 'mid-pan');
+  await page.waitForTimeout(150);
+  await idle(page);
+  check(await page.evaluate(() => layerCounts), 'held');
+  if (mobile) await touch(cdp, 'touchEnd', []);
   else await page.mouse.up();
   await idle(page);
+  check(await page.evaluate(() => layerCounts), 'released');
+  if (await page.evaluate(() => __atlas.model.nodes.length < 1000)) {
+    await checkResourceLinks(page, cdp, mobile);
+  }
+}
+
+async function checkResourceLinks(page, cdp, mobile) {
+  await page.evaluate(() => {
+    const { world: w, model: { nodes } } = __atlas;
+    const ctx = document.getElementById('map').getContext('2d');
+    // Count only segments actually stroked in this frame, at their current projection.
+    let path, start, painted;
+    const key = (x, y, u, v) => {
+      const a = Math.round(x) + ',' + Math.round(y), b = Math.round(u) + ',' + Math.round(v);
+      return a < b ? a + '|' + b : b + '|' + a;
+    };
+    for (const method of ['clearRect', 'beginPath', 'moveTo', 'lineTo', 'stroke']) {
+      const draw = ctx[method];
+      ctx[method] = function (...args) {
+        if (method === 'clearRect') painted = new Set();
+        if (method === 'beginPath') { path = []; start = null; }
+        if (method === 'moveTo') start = args;
+        if (method === 'lineTo' && start) { path.push(key(...start, ...args)); start = args; }
+        if (method === 'stroke' && !args.length && this.globalAlpha > 0)
+          for (const segment of path) painted.add(segment);
+        return draw.apply(this, args);
+      };
+    }
+    const resources = nodes.find(n => n.id === 'G000050');
+    // Immutable resource is reached through Natural resource in Core.
+    const targets = ['G000494', 'G000315', 'G000662', 'G000551', 'G000382'];
+    window.readLinks = () => {
+      const { W, H } = w.state;
+      const inside = p => p.x >= 0 && p.x < W && p.y >= 0 && p.y < H;
+      // Intersect the segment's parameter interval with both viewport axes.
+      const crosses = (a, b) => {
+        let lo = 0, hi = 1;
+        for (const [p, d, limit] of [[a.x, b.x - a.x, W], [a.y, b.y - a.y, H]]) {
+          if (!d) { if (p < 0 || p >= limit) return false; continue; }
+          const t0 = -p / d, t1 = (limit - p) / d;
+          lo = Math.max(lo, Math.min(t0, t1));
+          hi = Math.min(hi, Math.max(t0, t1));
+        }
+        return lo < hi;
+      };
+      const result = { full: 0, partial: 0, through: 0, missing: [], resources: {} };
+      for (const n of nodes) {
+        if (n.parent < 0) continue;
+        const a = w.position(n.i), b = w.position(n.parent);
+        if (!crosses(a, b)) continue;
+        const drawn = painted.has(key(a.x, a.y, b.x, b.y));
+        if (targets.includes(n.id)) result.resources[n.label.en] = drawn;
+        if (!drawn) result.missing.push(n.id);
+        if (inside(a) && inside(b)) result.full++;
+        else if (inside(a) || inside(b)) result.partial++;
+        else result.through++;
+      }
+      return result;
+    };
+    w.flyTo({ ...w.worldPosition(resources.i), z: 3.4 }, { instant: true });
+  });
+  await idle(page);
+  const { x, y } = await emptySpot(page);
+  const dx = x > page.viewportSize().width / 2 ? -32 : 32;
+  if (mobile) await touch(cdp, 'touchStart', [[x, y]]);
+  else { await page.mouse.move(x, y); await page.mouse.down(); }
+  await page.evaluate(() => {
+    document.getElementById('map').addEventListener('pointermove', () => requestAnimationFrame(() => {
+      const s = __atlas.world.state;
+      window.resourceFrame = { ...readLinks(), panning: s.drag?.moved && s.drag.n < 0 };
+    }), { once: true });
+  });
+  if (mobile) await touch(cdp, 'touchMove', [[x + dx, y]]);
+  else await page.mouse.move(x + dx, y);
+  await page.waitForFunction(() => window.resourceFrame);
+  const pan = await page.evaluate(() => resourceFrame);
+  await page.waitForTimeout(150);
+  if (mobile) await touch(cdp, 'touchEnd', []);
+  else await page.mouse.up();
+  await idle(page);
+  const released = await page.evaluate(() => readLinks());
+  console.log('Resources', mobile ? 'touch' : 'mouse', { pan, released });
+  assert.ok(pan.panning);
+  for (const frame of [pan, released]) {
+    assert.ok(frame.full && frame.partial, 'need full and clipped links');
+    assert.equal(Object.keys(frame.resources).length, 5);
+    assert.deepEqual(frame.missing, []);
+  }
 }
 
 async function run(browser, { name, mobile }) {
@@ -247,7 +355,8 @@ async function run(browser, { name, mobile }) {
   return report;
 }
 
-(async () => {
+module.exports = { checkPanLayers };
+if (require.main === module) (async () => {
   const browser = await chromium.launch();
   try {
     for (const cfg of [{ name: 'desktop', mobile: false }, { name: 'phone', mobile: true }]) console.log(JSON.stringify(await run(browser, cfg)));
