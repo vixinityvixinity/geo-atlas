@@ -288,6 +288,35 @@ function renderReferences(id) {
 function sourceLine(k) { return [k.volume, 'PDF p.' + k.pdf_page, k.printed_page ? 'printed p.' + k.printed_page : '', k.page_id].filter(Boolean).join(' · '); }
 const KIND_PLURAL = { concept: 'Definitions', example: 'Examples', figure: 'Figures', classification: 'Classifications', terminology: 'Terms', formula: 'Formulas' };
 const KIND_LABEL = { concept: 'Definition', example: 'Example', figure: 'Figure', classification: 'Classification', terminology: 'Term', formula: 'Formula' };
+function showDefinition(concept, parent) {
+  const description = concept.description;
+  element('p', description?.en || concept.summary || 'No description available.', parent, 'definition');
+  if (!description?.en) return;
+  const sources = element('div', '', parent, 'description-sources');
+  if (description.status === 'model_drafted_source_checked') {
+    element('p', 'model-drafted, source-checked', sources);
+  }
+  for (const source of Object.values(description.sources)) {
+    if (source.kind === 'wikipedia_revision') {
+      const link = element('a', source.title + ' · Wikipedia revision ' + source.revision, sources);
+      if (/^https:\/\/(en|th)\.wikipedia\.org\/w\/index\.php\?oldid=\d+$/.test(source.url)) {
+        link.href = source.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+      }
+      link.append(' · ' + source.license);
+    } else if (source.kind === 'core_claim') {
+      const claim = original.claims.find(c => c.id === source.claim_id);
+      const record = element('details', '', sources);
+      element('summary', 'Textbook claim ' + source.claim_id, record);
+      element('p', claim.statement, record);
+      for (const page of claim.evidence || []) {
+        element('p', page.source_id + ' · PDF page ' + page.pdf_page, record);
+      }
+    }
+  }
+}
+
 function detail(i) {
   const n = model.nodes[i]; if (!n) return;
   setPanel(en(n));
@@ -301,7 +330,7 @@ function detail(i) {
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
   if (n.status === 'core') {
-    element('p', c.summary || 'No description available.', ov, 'definition');
+    showDefinition(c, ov);
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
     if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, ov, 'eyebrow');

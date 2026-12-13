@@ -71,7 +71,9 @@ jobs:
           node 04_Website/world/layout-check.cjs
           node 04_Website/regions/layout-check.cjs
       - name: References browser regression
-        run: node 04_Website/check-references.cjs
+        run: |
+          python -B -X utf8 04_Website/build_legacy.py
+          node 04_Website/check-references.cjs
       - name: Atlas site and Atlas World browser regression
         run: |
           node 04_Website/check-atlas.cjs

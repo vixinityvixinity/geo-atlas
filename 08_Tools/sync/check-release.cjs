@@ -59,6 +59,30 @@ async function check(browser, mobile) {
     await activate(refs.locator(':scope > summary'));
     await refs.getByText(statement, {exact: true}).first().waitFor({state: 'visible'});
   }
+  const concepts = require('../../03_Atlas_Core/data/concepts.json');
+  for (const id of ['G000001', 'G000016', 'G000052', 'G000010']) {
+    const concept = concepts.find(c => c.id === id);
+    await page.evaluate(id => __atlas.locate(id), id);
+    const description = concept.description;
+    const panel = page.locator('#panelContent');
+    assert.equal(await panel.locator('.definition').textContent(),
+      description?.en || concept.summary || 'No description available.');
+    const sources = panel.locator('.description-sources');
+    assert.equal(await sources.count(), description ? 1 : 0);
+    if (!description) continue;
+    assert.match(await sources.textContent(), /model-drafted, source-checked/);
+    for (const source of Object.values(description.sources)) {
+      if (source.kind === 'core_claim') {
+        const summary = sources.locator('summary').filter({hasText: source.claim_id});
+        await activate(summary);
+        assert.ok(await summary.locator('..').locator('p').first().isVisible());
+      } else {
+        const link = sources.locator('a').filter({hasText: String(source.revision)});
+        assert.equal(await link.getAttribute('href'), source.url);
+        assert.ok((await link.textContent()).includes(source.license));
+      }
+    }
+  }
   await page.evaluate(() => __atlas.locate('G000015'));
   await activate(page.getByRole('button', {name: 'Open Dune Wind Lab'}));
   await page.locator('#labDialog[open] #labFrame').waitFor({state: 'visible'});

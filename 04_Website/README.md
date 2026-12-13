@@ -7,11 +7,11 @@ Run `python 08_Tools/build_site.py` from the repository root. See the [release r
 This is the source for the existing Geography Concept Space site. The original
 site export and supplied component archives remain in the central Atlas files.
 
-Run `python build.py` with Python 3 to build `dist/`. Open `dist/index.html`
+Run `python build_legacy.py` with Python 3 to build `dist/`. Open `dist/index.html`
 with the rest of `dist/` alongside it, or serve that directory as a static site.
 The atlas graph and the bundled Dune Wind Lab work without network access.
 
-- `src/data/manifest.json` is the Atlas Core v0.2 entry point. Permanent IDs,
+- `../03_Atlas_Core/data/manifest.json` is the Atlas Core v0.2 entry point. Permanent IDs,
   taxonomy, spatial memberships, editorial navigation and evidence relationships
   retain their separate contracts. The browser build embeds these files as JSON.
 - `src/atlas-renderer.js` adapts Renderer v0.3 to the recovered atlas shell,
@@ -26,7 +26,7 @@ The atlas graph and the bundled Dune Wind Lab work without network access.
   and the details view marks them as provisional. Editorial navigation is
   available independently.
 
-Run `python src/validate-core.py src/data` for the Core structural checks.
+Run `python src/validate-core.py ../03_Atlas_Core/data` for the Core structural checks.
 Run `node check-atlas.cjs` with Playwright and Chrome or Chromium installed to
 check desktop, phone-size touch emulation, the bundled lab, and a separate
 in-memory fixture with 10,000 synthetic concepts. Optional `ATLAS_PLAYWRIGHT`

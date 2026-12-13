@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const {pathToFileURL} = require('node:url');
 const {chromium} = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
-const baseCount = require('./src/data/concepts.json').length;
+const baseCount = require('../03_Atlas_Core/data/concepts.json').length;
 const url = pathToFileURL(path.join(__dirname,'dist','index.html')).href;
 const points = (x,y,id) => ({x,y,id});
 const send = (cdp,type,touchPoints) => cdp.send('Input.dispatchTouchEvent',{type,touchPoints});

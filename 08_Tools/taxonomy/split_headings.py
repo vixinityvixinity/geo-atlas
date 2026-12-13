@@ -1,6 +1,6 @@
 """Apply 03_Atlas_Core/taxonomy/split-headings.json. Idempotent; standard library only.
 
-core_headings -> Core headings.json (+ 04_Website/src/data copy); the parent heading gives up its members.
+core_headings -> Core headings.json; the parent heading gives up its members.
 overlay_categories -> taxonomy/overlay.json categories + primary moves.
 reparent -> overlay primary moves for single concepts; dissolve -> remove overlay categories whose members were reparented.
 Usage: split_headings.py [--check]
@@ -10,7 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CORE = ROOT / "03_Atlas_Core" / "data" / "headings.json"
-COPY = ROOT / "04_Website" / "src" / "data" / "headings.json"
 OVERLAY = ROOT / "03_Atlas_Core" / "taxonomy" / "overlay.json"
 SPEC = ROOT / "03_Atlas_Core" / "taxonomy" / "split-headings.json"
 
@@ -66,7 +65,7 @@ def main():
         if rd(CORE) != heads or rd(OVERLAY) != ov:
             raise SystemExit("stale: run split_headings.py")
         print("ok"); return
-    wr(CORE, heads); wr(COPY, heads); wr(OVERLAY, ov, 1); print("written")
+    wr(CORE, heads); wr(OVERLAY, ov, 1); print("written")
 
 
 if __name__ == "__main__":

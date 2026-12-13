@@ -2,7 +2,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const G = require('./src/atlas-graph.js'), Lay = require('./src/atlas-layout.js');
-const dir = path.join(__dirname, '../src/data');
+const dir = path.join(__dirname, '../../03_Atlas_Core/data');
 const J = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const manifest = J('manifest.json'), core = {};
 for (const [k, f] of Object.entries(manifest.files)) core[k] = J(f);

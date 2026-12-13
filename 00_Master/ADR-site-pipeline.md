@@ -4,7 +4,7 @@ Proposed 2026-12-12 against main `7f178c7`. No publication.
 
 ## Findings
 
-The root PROJECT.md and website README previously pointed to `04_Website/build.py`. It embeds the compatibility mirror in `04_Website/src/data` into a tracked dist. The verifier checks mirror parity and rebuilds that legacy page. The owner's PC already differed from main in UI, data and HTML. Never sync those files back over Core.
+The root PROJECT.md and website README previously pointed to `04_Website/build.py`. The mirror and tracked dist were retired. The release gate rejects either path and compares the embedded payload to Core. The owner's PC already differed from main in UI, data and HTML. Never sync those files back over Core.
 
 Sites reports the active [Geography Concept Space](https://geography-concept-space.cladant8.chatgpt.site/) project recorded in MANIFEST.json and `04_Website/.openai/hosting.json`. Its configured source repository and static `dist/` are saved and deployed through Sites. GitHub verify previously tested previews without producing a release. The hosting identity alone cannot establish which GitHub commit is live.
 
@@ -16,7 +16,7 @@ The immutable package at `.site-build/<full-commit>/` contains the existing host
 
 Deprecated for release, retained for regression and review:
 
-- `04_Website/build.py` and tracked `04_Website/dist/` for check-atlas and reference checks.
+- `04_Website/build_legacy.py` and ignored `04_Website/dist/` for check-atlas and reference checks.
 - `04_Website/build_world.py` for force-layout comparisons and ingestion previews.
 - `05_Renderer/build.py` and its standalone HTML prototype.
 - Direct `04_Website/build_regions.py` preview builds with staged data, including `--preview`. Regions remains the single release renderer.

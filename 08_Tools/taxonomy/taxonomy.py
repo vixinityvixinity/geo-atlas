@@ -316,8 +316,14 @@ def preview(renderer, out, root=ROOT):
         data["categories"] = core["categories"] + delta["categories"]
         data["memberships"] = core["memberships"] + delta["memberships"]
         data["spatial_memberships"] = [{"concept_id": i, "cluster_id": k, "placement": "primary"} for i, k in cluster.items()]
+        candidate = site.parent / "03_Atlas_Core/data"
+        candidate.mkdir(parents=True, exist_ok=True)
+        tools = site.parent / "08_Tools"
+        tools.mkdir(exist_ok=True)
+        shutil.copyfile(Path(__file__).parents[1] / "build_site.py", tools / "build_site.py")
+        (candidate / "manifest.json").write_text(json.dumps(core["manifest"]), encoding="utf-8")
         for key, name in core["manifest"]["files"].items():
-            (site / "src" / "data" / name).write_text(json.dumps(data[key], ensure_ascii=False), encoding="utf-8")
+            (candidate / name).write_text(json.dumps(data[key], ensure_ascii=False), encoding="utf-8")
         empty = out / variant / "staged"
         empty.mkdir(parents=True, exist_ok=True)
         (empty / "staged.json").write_text('{"concepts":[],"relationships":[],"knowledge":[]}', encoding="utf-8")

@@ -1,14 +1,12 @@
-# Deprecated for release. Use 08_Tools/build_site.py from the repository root.
-"""Build the world renderer into world/dist/index.html.
-
-Named build_world.py (not build.py) on purpose: the workspace rebuild gate copies a build.py's folder
-in isolation, and this build also reads the site's Core copy (src/data) and GeoLab (src/geolab).
-Run from anywhere: python 04_Website/build_world.py
-"""
+"""Local world renderer. Use 08_Tools/build_site.py for release."""
 from pathlib import Path
 import argparse
 import json
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "08_Tools"))
+from build_site import load_core
 
 site = Path(__file__).resolve().parent
 root = site / "world"
@@ -16,14 +14,11 @@ src = root / "src"
 ap = argparse.ArgumentParser(description="Build Atlas World. --staged/--out build a review preview (for example the ingestion pilot) without touching world/dist.")
 ap.add_argument("--staged", default=str(root / "data" / "staged"), help="staged layer directory (default world/data/staged)")
 ap.add_argument("--out", default=str(root / "dist"), help="output directory (default world/dist)")
-ap.add_argument("--core", default=str(site / "src" / "data"), help="Core data directory (default the site's Core copy); a candidate Core renders a populated Atlas for review")
+ap.add_argument("--core", default=str(site.parent / "03_Atlas_Core/data"), help="Core data directory (default canonical Core); a candidate Core renders a populated Atlas for review")
 args = ap.parse_args()
 output = Path(args.out)
 output.mkdir(parents=True, exist_ok=True)
-data = Path(args.core)  # default: the site's Core copy (drift-checked against 03_Atlas_Core by tgeo.py copies)
-manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
-packed = {key: json.loads((data / path).read_text(encoding="utf-8")) for key, path in manifest["files"].items()}
-packed["manifest"] = manifest
+packed = load_core(Path(args.core))
 staged = Path(args.staged)
 packed["staged"] = json.loads((staged / "staged.json").read_text(encoding="utf-8"))
 packed["queue"] = json.loads((staged / "editorial_queue.json").read_text(encoding="utf-8"))

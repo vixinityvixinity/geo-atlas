@@ -35,7 +35,7 @@ TABLES = ("categories", "concepts", "relationships", "navigation", "memberships"
 
 def load_scope(name):
     run = ip.ROOT / "03_Atlas_Core/enrichment" / name
-    ctx, ledger, strengths, dr = ip.context(run, CORE, ip.ROOT / "04_Website/src/data")
+    ctx, ledger, strengths, dr = ip.context(run, CORE, ip.ROOT / "03_Atlas_Core/data")
     claims = ip.load(ING / name / "claims-manifest.json")["claims"]
     sec = ip.load(ING / name / "secondary-review.json")
     gn, ge = ip.gates(ctx, ledger, strengths, dr, {c["provisional_ref"] for c in claims if c.get("claim_sha256")})
@@ -212,7 +212,7 @@ def preview(report, delta, mapping, staged, out):
     src, out = Path(staged), Path(out)
     for name in SCOPES:
         ip.preview(argparse.Namespace(run=str(ip.ROOT / "03_Atlas_Core/enrichment" / name), core=str(CORE), mode="secondary",
-                                      website_data=str(ip.ROOT / "04_Website/src/data"), staged=str(src), out=str(out)))
+                                      website_data=str(ip.ROOT / "03_Atlas_Core/data"), staged=str(src), out=str(out)))
         src = out
     data = ip.load(out / "staged.json")
     nodes = {c["id"]: c for c in data["concepts"]}

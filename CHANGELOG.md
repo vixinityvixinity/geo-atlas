@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-13 · English descriptions (#57)
+
+Build the site directly from Core, reject tracked website data copies and show English descriptions with sources and summary fallback. No Core edits or publication.
+
+
 2026-12-13. Preserve region shading and hierarchy links during movement. Refresh names in newly visible areas and check the Remote sensing view with a mouse and a touch pointer held down.
 
 2026-12-13. Wrote 440 source-grounded English concept descriptions into Core (`description` with per-sentence sources, status model_drafted_source_checked) with `08_Tools/descriptions/apply_descriptions.py`. Excluded: failed source-fit, rejected, 8 with an English check failure. Thai not written. Renderer data and build refreshed.

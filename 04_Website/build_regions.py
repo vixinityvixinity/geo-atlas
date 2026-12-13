@@ -1,17 +1,12 @@
-"""Build the regions renderer (organic branch territories, Browse panel) into regions/dist/index.html.
-
-Named build_regions.py (not build.py) for the same reason as build_world.py: the workspace rebuild gate
-copies a build.py's folder in isolation, and this build reads the site's Core copy and GeoLab.
-Release mode (--core-only) reads 03_Atlas_Core/data directly.
-Preview data comes from the Core copy (src/data), the staged extraction layer (world/data/staged) and, optionally,
-a candidate Core overlay passed with --preview <dir> (a folder holding staged.json, editorial_queue.json,
-stage_report.json). Nothing here writes to 03_Atlas_Core.
-Run from anywhere: python 04_Website/build_regions.py [--preview DIR] [--out DIR]
-"""
+"""Local regions renderer. Use 08_Tools/build_site.py for release."""
 from pathlib import Path
 import argparse
 import json
 import shutil
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "08_Tools"))
+from build_site import load_core
 
 site = Path(__file__).resolve().parent
 root = site / "regions"
@@ -26,10 +21,7 @@ ap.add_argument("--out", help="output folder (default regions/dist)")
 args = ap.parse_args()
 output = Path(args.out) if args.out else root / "dist"
 output.mkdir(parents=True, exist_ok=True)
-data = site.parent / "03_Atlas_Core/data" if args.core_only else site / "src/data"
-manifest = json.loads((data / "manifest.json").read_text(encoding="utf-8"))
-packed = {key: json.loads((data / path).read_text(encoding="utf-8")) for key, path in manifest["files"].items()}
-packed["manifest"] = manifest
+packed = load_core(site.parent / "03_Atlas_Core/data")
 if not args.core_only:
     staged = Path(args.preview) if args.preview else world / "data" / "staged"
     packed["staged"] = json.loads((staged / "staged.json").read_text(encoding="utf-8"))
