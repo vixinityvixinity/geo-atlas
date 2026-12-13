@@ -49,6 +49,18 @@
           "properties": {"transcription": {"type": "string"}, "scientific": {"type": "string"}}
         },
         "summary": {"type": ["string", "null"]},
+        "description": {
+          "type": "object",
+          "required": ["en", "sentences", "sources", "status"],
+          "properties": {
+            "en": {"type": "string"},
+            "sentences": {"type": "array", "items": {"type": "object", "required": ["text", "sources"],
+              "properties": {"text": {"type": "string"}, "sources": {"type": "array", "items": {"type": "string"}}}}},
+            "sources": {"type": "object"},
+            "status": {"type": "string"},
+            "provenance": {"type": "string"}
+          }
+        },
         "exam_relevance": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
       }
     },
