@@ -38,7 +38,8 @@
       S.model = model; S.N = model.nodes.length; S.hx = hx; S.hy = hy; S.colors = colors;
       S.ox = new Float32Array(S.N); S.oy = new Float32Array(S.N); S.ovx = new Float32Array(S.N); S.ovy = new Float32Array(S.N);
       S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
-      S.labelView = null;
+      S.dotNext = new Int32Array(S.N);
+      S.typeset = new Array(S.N);
       S.moving.clear(); S.tug.clear(); S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
       // No selection exists at launch. Build the interaction index once on first use.
       S.adj = null;
@@ -252,29 +253,44 @@
     }
 
     // ---------- text ----------
-    const segTh = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+    let segTh;
     const textCache = new Map();
+    const measure = typeof OffscreenCanvas === 'function'
+      ? new OffscreenCanvas(1, 1).getContext('2d') : document.createElement('canvas').getContext('2d');
     const nameOf = i => { const l = S.model.nodes[i].label || {}; return ((S.lang === 'th' && l.th) || l.en || l.th || S.model.nodes[i].id).trim(); };
     // Wraps a full name to lines no wider than max. Thai breaks at word boundaries found by the
     // browser's segmenter; nothing is ever shortened.
     function wrapText(text, font, max) {
       const key = font + '|' + max + '|' + text, hit = textCache.get(key); if (hit) return hit;
-      ctx.font = font;
-      const width = s => ctx.measureText(s).width, out = [];
+      const width = s => measure.measureText(s).width, out = [];
+      // Most names fit a single line. Reuse that measurement at both widths.
+      if (textCache.size > 8000) textCache.clear();
+      const single = font + '||' + text;
+      let unwrapped = textCache.get(single);
+      if (unwrapped && unwrapped.w <= max) return unwrapped;
+      measure.font = font;
+      if (!unwrapped) {
+        unwrapped = { lines: [text], w: width(text) };
+        textCache.set(single, unwrapped);
+      }
+      if (unwrapped.w <= max) return unwrapped;
       const parts = [];
       for (const word of text.split(/(?<=[\s/])|(?<=-)/)) {
-        if (/[฀-๿]/.test(word) && segTh && width(word) > max) for (const s of segTh.segment(word)) parts.push(s.segment); else parts.push(word);
+        if (/[฀-๿]/.test(word) && typeof Intl !== 'undefined' && Intl.Segmenter && width(word) > max) {
+          segTh ||= new Intl.Segmenter('th', { granularity: 'word' });
+          for (const s of segTh.segment(word)) parts.push(s.segment);
+        } else parts.push(word);
       }
       let line = '';
       for (const p of parts) { if (line && width((line + p).trimEnd()) > max) { out.push(line.trim()); line = p.trimStart(); } else line += p; }
       if (line.trim()) out.push(line.trim());
       const r = { lines: out, w: Math.max(...out.map(width)) };
-      if (textCache.size > 8000) textCache.clear(); textCache.set(key, r); return r;
+      textCache.set(key, r); return r;
     }
 
     // ---------- labels ----------
     // A label is a block of lines fixed to its concept by a screen offset. Placement runs when the
-    // view changes, with bounded refreshes during motion. Between runs labels ride their concepts.
+    // view changes. Reuse valid offsets while panning, then refine the scores at rest.
     const rectOf = l => { const x = toScreenX(px(l.i)) + l.dx, y = toScreenY(py(l.i)) + l.dy; return { x0: x, y0: y, x1: x + l.w, y1: y + l.h, i: l.i, kind: l.kind }; };
     function reservedRects(now) {
       if (now - S.reservedAt < 600) return S.reserved;
@@ -284,65 +300,116 @@
     }
     function placeLabels(now, moving = false) {
       const { W, H, sx, sy, rad } = S, z = S.cam.z, nodes = S.model.nodes, phone = W < 600, bottom = H - S.inset, dim = S.sel >= 0;
-      const cell = 64, taken = new Map(), dots = new Map(), DC = 32;
+      const cell = 64, taken = new Map(), DC = 32;
+      // A dense screen grid avoids allocating a bucket per occupied cell on each pan.
+      const cols = Math.ceil(W / DC) + 2, cells = cols * (Math.ceil(H / DC) + 2);
+      if (S.dotHeads?.length !== cells) S.dotHeads = new Int32Array(cells);
+      const heads = S.dotHeads.fill(-1), links = S.dotNext;
+      const bucket = (x, y) => (Math.floor(y / DC) + 1) * cols + Math.floor(x / DC) + 1;
       const key = (a, b) => a * 4099 + b;
       const eachCell = (g, x0, y0, x1, y1, f) => { for (let a = Math.floor(x0 / g); a <= Math.floor(x1 / g); a++) for (let b = Math.floor(y0 / g); b <= Math.floor(y1 / g); b++) if (f(key(a, b))) return true; return false; };
       const occupy = (x0, y0, x1, y1) => { const r = { x0, y0, x1, y1 }; eachCell(cell, x0, y0, x1, y1, k => { let l = taken.get(k); if (!l) taken.set(k, l = []); l.push(r); }); };
-      const blocked = (x0, y0, x1, y1, gap) => eachCell(cell, x0 - gap, y0 - gap, x1 + gap, y1 + gap, k => { const l = taken.get(k); if (l) for (const r of l) if (x0 < r.x1 + gap && x1 > r.x0 - gap && y0 < r.y1 + 1 && y1 > r.y0 - 1) return true; return false; });
-      for (const i of S.visible) { const k = key(Math.floor(sx[i] / DC), Math.floor(sy[i] / DC)); let l = dots.get(k); if (!l) dots.set(k, l = []); l.push(i); }
-      const covered = (x0, y0, x1, y1, self, cap) => { let c = 0; eachCell(DC, x0 - 8, y0 - 8, x1 + 8, y1 + 8, k => { const l = dots.get(k); if (l) for (const j of l) { if (j === self) continue; const r = rad[j] + 1; if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) return true; } return false; }); return c; };
+      const blocked = (x0, y0, x1, y1, gap) => {
+        for (let a = Math.floor((x0 - gap) / cell); a <= (x1 + gap) / cell; a++) {
+          for (let b = Math.floor((y0 - gap) / cell); b <= (y1 + gap) / cell; b++) {
+            const list = taken.get(key(a, b));
+            if (list) for (const r of list) {
+              if (x0 < r.x1 + gap && x1 > r.x0 - gap && y0 < r.y1 + 1 && y1 > r.y0 - 1) return true;
+            }
+          }
+        }
+        return false;
+      };
+      for (const i of S.visible) {
+        const k = bucket(sx[i], sy[i]);
+        links[i] = heads[k]; heads[k] = i;
+      }
+      const covered = (x0, y0, x1, y1, self, cap) => {
+        let c = 0;
+        const first = bucket(x0 - 8, y0 - 8), last = bucket(x1 + 8, y1 + 8);
+        const width = last % cols - first % cols;
+        for (let row = first; row <= last; row += cols) for (let k = row; k <= row + width; k++) {
+          for (let j = heads[k]; j >= 0; j = links[j]) {
+            if (j === self) continue;
+            const r = rad[j] + 1;
+            if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) return c;
+          }
+        }
+        return c;
+      };
       for (const r of reservedRects(now)) occupy(r.x0, r.y0, r.x1, r.y1);
 
       const next = new Map();
-      // On a long pan, keep valid names fixed to their nodes and fill only
-      // the newly exposed gaps. Save polygon scoring for a stationary camera.
-      if (moving) {
-        for (const [i, label] of S.labels) {
-          if (!label.on) continue;
-          const { x0, y0, x1, y1 } = rectOf(label);
-          if (x0 < 5 || y0 < 5 || x1 > W - 5 || y1 > bottom - 4 || blocked(x0, y0, x1, y1, 4)) continue;
-          occupy(x0, y0, x1, y1);
-          next.set(i, label);
-        }
-      }
       // kind 0 branch name, 1 subject name, 2 concept name
       const tryPlace = (i, kind, must) => {
         if (next.has(i)) return true;
         const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
-        const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14);
-        const font = kind < 2 ? (kind === 0 ? '600 ' : '400 ') + size + 'px ' + SERIF : (i === S.sel || n.imp > 0.34 ? '600 ' : '500 ') + size + 'px ' + SANS;
-        const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
-        let best = null, options = 0;
-        const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
-        const seen = new Set(), here = onScreen(i);
-        for (const max of widths) {
-          const t = wrapText(name, font, max), sig = t.lines.length + '|' + t.w; if (seen.has(sig)) continue; seen.add(sig);
+        // Coverage cost saturates at 15 dots for branch names.
+        const cap = kind === 0 ? 15 : kind === 1 ? 30 : must ? 2 : 0;
+        if (moving && old?.on && old.kind === kind) {
+          const { x0, y0, x1, y1 } = rectOf(old);
+          if (x0 >= 5 && y0 >= 5 && x1 <= W - 5 && y1 <= bottom - 4 &&
+              !blocked(x0, y0, x1, y1, kind === 2 ? 4 : 5) &&
+              (kind === 0 || covered(x0, y0, x1, y1, i, cap) <= cap)) {
+            occupy(x0, y0, x1, y1);
+            next.set(i, old);
+            return true;
+          }
+        }
+        const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : clamp(11.5 + Math.round(2.4 * Math.log2(Math.max(0.5, z))) / 2 + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14);
+        // Cache the last typesetting per node, including failed collision
+        // candidates. Only offsets and occupancy change on a translation.
+        const bold = i === S.sel || n.imp > 0.34;
+        let type = S.typeset[i];
+        if (!type || type.kind !== kind || type.size !== size || type.lang !== S.lang || type.bold !== bold) {
+          const font = kind < 2 ? (kind === 0 ? '600 ' : '400 ') + size + 'px ' + SERIF : (bold ? '600 ' : '500 ') + size + 'px ' + SANS;
+          const widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
+          const name = nameOf(i), first = wrapText(name, font, widths[0]);
+          const variants = [{ ...first, max: widths[0] }];
+          if (first.lines.length > 1) {
+            const other = wrapText(name, font, widths[1]);
+            if (other.lines.length !== first.lines.length || other.w !== first.w) variants.push({ ...other, max: widths[1] });
+          }
+          type = S.typeset[i] = { kind, size, lang: S.lang, bold, font, variants };
+        }
+        const { font, variants } = type;
+        const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4);
+        let best = null;
+        const region = kind < 2 ? S.regionOf.get(i) : null, here = onScreen(i);
+        for (const t of variants) {
           const w = t.w + 2, h = t.lines.length * lh;
-          const spots = [[gap, -h / 2, 0], [-w / 2, gap, 1], [-w / 2, -gap - h, 1], [-w - gap, -h / 2, 2], [gap * 0.7, gap * 0.6, 0], [gap * 0.7, -gap * 0.6 - h, 0], [-w - gap * 0.7, gap * 0.6, 2], [-w - gap * 0.7, -gap * 0.6 - h, 2]];
+          const spots = region ? [] : null;
           if (region) { // anywhere inside the part of its territory that is in view
             const bx0 = Math.max(6, toScreenX(region.box[0])), bx1 = Math.min(W - 6, toScreenX(region.box[2])), by0 = Math.max(S.top, toScreenY(region.box[1])), by1 = Math.min(bottom - 4, toScreenY(region.box[3]));
             for (const u of [0.25, 0.5, 0.75]) for (const v of [0.18, 0.34, 0.5, 0.66, 0.82]) spots.push([bx0 + (bx1 - bx0) * u - w / 2 - x, by0 + (by1 - by0) * v - h / 2 - y, 1]);
           }
-          spots.forEach(([dx, dy, al], k) => {
-            if (moving && best) return;
-            const x0 = x + dx, y0 = y + dy, id = max + ':' + k;
-            if (x0 < 5 || x0 + w > W - 5 || y0 < 5 || y0 + h > bottom - 4) return;
-            if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : 5)) return;
-            if (region) { const q = toWorld(x0 + w / 2, y0 + h / 2); if ((k >= 8 || !here) && !inLoops(region.coarse, q.x, q.y)) return; }
-            // Coverage cost saturates at 15 dots for region names. Dense branch
-            // labels remain mandatory even at the smallest phone overview.
-            const cap = kind === 0 ? 15 : kind === 1 ? 30 : must ? 2 : 0;
+          // Try the eight anchor positions without allocating eight arrays per concept.
+          for (let k = 0; k < 8 + (spots?.length || 0); k++) {
+            let dx, dy, al;
+            if (k >= 8) [dx, dy, al] = spots[k - 8];
+            else if (k === 1 || k === 2) { dx = -w / 2; dy = k === 1 ? gap : -gap - h; al = 1; }
+            else {
+              const left = k === 3 || k >= 6, d = k < 4 ? gap : gap * 0.7;
+              dx = left ? -w - d : d;
+              dy = k < 4 ? -h / 2 : k % 2 ? -gap * 0.6 - h : gap * 0.6;
+              al = left ? 2 : 0;
+            }
+            const x0 = x + dx, y0 = y + dy;
+            if (x0 < 5 || x0 + w > W - 5 || y0 < 5 || y0 + h > bottom - 4) continue;
             const c = covered(x0, y0, x0 + w, y0 + h, i, cap);
-            if (kind !== 0 && c > cap) return;
+            if (kind !== 0 && c > cap) continue;
+            if (blocked(x0, y0, x0 + w, y0 + h, kind === 2 ? 4 : 5)) continue;
+            if (region) { const q = toWorld(x0 + w / 2, y0 + h / 2); if ((k >= 8 || !here) && !inLoops(region.coarse, q.x, q.y)) continue; }
+            const id = t.max + ':' + k;
             let cost = Math.min(60, c * (kind < 2 ? 4 : 8)) + (kind < 2 && x > x0 - r && x < x0 + w + r && y > y0 - r && y < y0 + h + r ? 16 : 0) + Math.min(k, 8) * 0.7 + Math.hypot(dx + w / 2, dy + h / 2) * (kind < 2 ? 0.1 : 0.05) + (t.lines.length - 1) * (kind === 2 ? 1.6 : 0.8);
-            if (region && (!best || cost < best.cost + 9)) { // the whole name should sit in its own ground
+            if (!moving && region && (!best || cost < best.cost + 9)) { // the whole name should sit in its own ground
               const a = toWorld(x0, y0 + h / 2), b = toWorld(x0 + w, y0 + h / 2), c0 = toWorld(x0 + w / 2, y0), c1 = toWorld(x0 + w / 2, y0 + h);
               for (const q of [a, b, c0, c1]) if (!inLoops(region.coarse, q.x, q.y)) cost += kind === 1 ? 22 : 14;
             }
             if (old && old.on && old.spot === id) cost -= 9;
-            options++;
             if (!best || cost < best.cost) best = { cost, dx, dy, w, h, lines: t.lines, al, spot: id };
-          });
+            if (moving && best) break;
+          }
           if (moving && best) break;
         }
         if (!best) return false;
@@ -365,16 +432,13 @@
         list.push([n.imp + 0.14 * (1 - Math.hypot(sx[i] - cx, sy[i] - cy) / far) + (o && o.on ? 0.1 : 0), i]);
       }
       list.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-      const deadline = moving ? performance.now() + 2 : Infinity;
       for (let k = 0; k < list.length && next.size < limit; k++) {
-        if (moving && performance.now() >= deadline) break;
         tryPlace(list[k][1], 2, false);
       }
 
       for (const [i, l] of S.labels) if (!next.has(i)) l.on = false;
       for (const [i, l] of next) { const o = S.labels.get(i); l.on = true; l.alpha = o ? (o.spot === l.spot && o.kind === l.kind ? o.alpha : Math.min(o.alpha, 0.35)) : 0; S.labels.set(i, l); }
       S.labelAt = now;
-      S.labelView = { x: S.cam.x, y: S.cam.y, z };
     }
     // A region is named while its anchor is in view, or while a good part of it is and it does not yet fill the screen.
     const inSight = r => {
@@ -387,9 +451,9 @@
     // ---------- drawing ----------
     // Render the same base layer once in world coordinates for moving cameras. No
     // labels, selection or displaced nodes are baked in. Cap memory at 16 MiB.
-    // The texture resolution may be much lower than its display zoom. Bake
-    // detail through the whole cached range so motion never drops a layer.
-    const cacheZoom = 0.65;
+    // Bake all detail available in the cached zoom range.
+    const cacheZoom = 0.65, deepLinkZoom = 0.26;
+    const useOverview = () => S.N >= 1000 || (S.W < 600 && S.N >= 500);
     function overview() {
       if (S.overview) return S.overview;
       const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
@@ -414,7 +478,7 @@
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
       let tp1;
-      const cached = busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
+      const cached = busy && dt < 1000 && z < cacheZoom && useOverview() &&
         !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
       if (cached) {
         const { layer, z: scale } = overview();
@@ -443,20 +507,15 @@
       }
       if (stamp !== S.labelKey) {
         const full = !busy || dt >= 1000 || (held && !S.heldTimer);
-        const prev = S.labelView;
-        if (full) {
-          if (cached) project(S, W, H, cx, cy, z, hh);
-          placeLabels(now);
-          S.labelKey = stamp;
-          locateView();
-        } else if (!cached && prev && z >= cacheZoom && now - S.labelAt >= 110 &&
-          (Math.hypot(cx - prev.x, cy - prev.y) * z > Math.min(W, H) / 3 || z > prev.z * 1.5)) {
-          placeLabels(now, true);
-        }
+        // The bitmap only caches paint. Label collisions always use this frame's camera.
+        if (cached) project(S, W, H, cx, cy, z, hh);
+        placeLabels(now, !full);
+        S.labelKey = full ? stamp : '';
+        if (full) locateView();
       }
-      // First paint should show legible names immediately, without redrawing
-      // the entire map for an initial fade. Later transitions still animate.
-      const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
+      // Show newly exposed names at full opacity. Fading out the previous
+      // camera's collisions can otherwise stack hundreds of stale names.
+      const ease = busy || S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
       S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       const halo = dark ? 'rgba(17,27,27,.86)' : 'rgba(245,244,238,.86)';
@@ -511,13 +570,16 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
       // Hierarchy lines, in the branch hue, quiet enough to sit under the territories' reading.
       const off = (a, b) => (sx[a] < -m && sx[b] < -m) || (sx[a] > W + m && sx[b] > W + m) || (sy[a] < -m && sy[b] < -m) || (sy[a] > H + m && sy[b] > H + m);
+      // The longest eligible links occur at the first deep-link zoom.
+      // Baking the upper zoom's shorter reach loses those links on a pan.
+      const linkReach = ctx.canvas === canvas ? 230 : 230 * z / deepLinkZoom;
       const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1);
       for (const deep of [false, true]) {
-        if (deep && detailZoom < 0.26) continue;
+        if (deep && detailZoom < deepLinkZoom) continue;
         const paths = new Map();
         for (let i = 0; i < N; i++) { const n = model.nodes[i], p = n.parent; if (p < 0 || (n.depth > 1) !== deep || off(i, p)) continue;
           // Leave long hierarchy links to the selection overlay at detail zoom.
-          if (deep && Math.abs(sx[i] - sx[p]) + Math.abs(sy[i] - sy[p]) > 230 * z / detailZoom) continue;
+          if (deep && Math.abs(sx[i] - sx[p]) + Math.abs(sy[i] - sy[p]) > linkReach) continue;
           let g = paths.get(n.branch); if (!g) paths.set(n.branch, g = []); g.push(i); }
         for (const [b, ids] of paths) { ctx.beginPath(); ctx.strokeStyle = S.colors[b]; ctx.lineWidth = clamp(z, 0.5, 1.1); ctx.globalAlpha = treeA * (deep ? 0.8 : 1.2); for (const i of ids) { const p = model.nodes[i].parent; ctx.moveTo(sx[i], sy[i]); ctx.lineTo(sx[p], sy[p]); } ctx.stroke(); }
       }
@@ -693,9 +755,17 @@
         S.overview?.layer.remove();
         S.overview = null;
         invalidate();
+        // Warm the browser's glyph cache after first paint. Otherwise crossing
+        // the detail threshold can synchronously load several whole faces.
+        const phone = S.W < 600;
+        for (const face of ['400 ' + (phone ? 12.5 : 15) + 'px ' + SERIF,
+          '500 11.5px ' + SANS, '600 11.5px ' + SANS]) {
+          measure.font = face;
+          measure.measureText('ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-() ');
+        }
         // Avoid constructing a large offscreen canvas on the first pointer move.
-        if (S.N >= 1000) window.requestIdleCallback?.(() => {
-          if (!S.moving.size && !S.pointers.size && !S.showLinks && S.sel < 0) overview();
+        if (useOverview()) requestAnimationFrame(() => {
+          if (useOverview() && !S.moving.size && !S.pointers.size && !S.showLinks && S.sel < 0) overview();
         });
       },
       on, setModel, resize, fit, fitNodes, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, metrics, benchmark, invalidate,
