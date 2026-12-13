@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13: Naming and classification audit 01 (proposals only)
+
+- Audited 571 Core concepts and 40 PR 78 candidates with `08_Tools/naming_audit/audit.py` ($1.95). Report and proposals in `03_Atlas_Core/proposals/naming-audit-01/`. Core is unchanged.
+
 ## 2026-12-13 · English descriptions (#57)
 
 Build the site directly from Core, reject tracked website data copies and show English descriptions with sources and summary fallback. No Core edits or publication.
