@@ -213,12 +213,16 @@
 
     // ---------- frame ----------
     function invalidate() { if (!S.raf) S.raf = requestAnimationFrame(frame); }
-    function physics(dt) {
+    function physics(elapsed) {
+      const dt = Math.min(40, elapsed);
       const sdt = dt / 1000;
       if (S.anim) {
-        [S.cam.x, S.vel.x] = stepSpring(S.cam.x, S.vel.x, S.anim.x, sdt, 12);
-        [S.cam.y, S.vel.y] = stepSpring(S.cam.y, S.vel.y, S.anim.y, sdt, 12);
-        let lz = Math.log(S.cam.z); [lz, S.vel.z] = stepSpring(lz, S.vel.z, S.anim.lz, sdt, 12); S.cam.z = Math.exp(lz);
+        // The camera spring is analytic. Use elapsed time even on slow raster
+        // frames, keeping the smaller integration step for displaced nodes.
+        const springDt = elapsed / 1000;
+        [S.cam.x, S.vel.x] = stepSpring(S.cam.x, S.vel.x, S.anim.x, springDt, 12);
+        [S.cam.y, S.vel.y] = stepSpring(S.cam.y, S.vel.y, S.anim.y, springDt, 12);
+        let lz = Math.log(S.cam.z); [lz, S.vel.z] = stepSpring(lz, S.vel.z, S.anim.lz, springDt, 12); S.cam.z = Math.exp(lz);
         if (Math.hypot(S.cam.x - S.anim.x, S.cam.y - S.anim.y) * S.cam.z < 0.3 && Math.abs(lz - S.anim.lz) < 0.001 && Math.abs(S.vel.x) * S.cam.z < 1) {
           S.cam.x = S.anim.x; S.cam.y = S.anim.y; S.cam.z = Math.exp(S.anim.lz); S.anim = null; S.vel.x = S.vel.y = S.vel.z = 0;
         }
@@ -243,7 +247,7 @@
     }
     function frame(t) {
       S.raf = 0;
-      const t0 = performance.now(), dt = S.last ? Math.min(40, t - S.last) : 16.7;
+      const t0 = performance.now(), dt = S.last ? Math.min(120, t - S.last) : 16.7;
       if (S.last && !S.bench) { S.frameMs.push(t - S.last); if (S.frameMs.length > 240) S.frameMs.shift(); }
       S.last = t;
       physics(dt);
@@ -465,7 +469,7 @@
     // ---------- drawing ----------
     // Render the same base layer once in world coordinates for moving cameras. No
     // labels, selection or displaced nodes are baked in. Cap memory at 16 MiB.
-    // Bake all detail available in the cached zoom range.
+    // Separate deep links so the same zoom threshold applies during motion.
     // Dense maps can have thousands of visible dots at unit scale. Use the
     // same bounded texture farther into zoom there, keeping names native.
     const cacheZoom = () => S.N >= 4000 ? 1.25 : 0.65;
@@ -474,16 +478,25 @@
     function overview() {
       if (S.overview) return S.overview;
       const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
-      const z = Math.min(cacheZoom(), (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
-      const layer = document.createElement('canvas');
-      layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
-      baseLayer(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
-        b.minY + layer.height / (2*z), z, layer.height / 2, cacheZoom());
+      const z = Math.min(cacheZoom(), (S.W < 600 ? 1280 : 1448) / Math.max(w, h));
+      // Two RGBA surfaces at most 1448 square together stay within 16 MiB.
+      const layer = document.createElement('div');
+      const surface = () => {
+        const c = document.createElement('canvas');
+        c.width = Math.ceil(w * z); c.height = Math.ceil(h * z);
+        c.style.position = 'absolute';
+        c.style.left = c.style.top = '0';
+        layer.append(c);
+        return c;
+      };
+      const base = surface(), links = surface();
+      baseLayer(base.getContext('2d'), base.width, base.height, 1, b.minX + base.width / (2*z),
+        b.minY + base.height / (2*z), z, base.height / 2, cacheZoom(), links.getContext('2d'));
       layer.className = 'map-overview';
       layer.hidden = true;
       layer.setAttribute('aria-hidden', 'true');
       canvas.before(layer);
-      return S.overview = { layer, z };
+      return S.overview = { layer, links, z };
     }
 
     function draw(dt = 1000, now = performance.now()) {
@@ -498,7 +511,8 @@
       const cached = busy && dt < 1000 && z < cacheZoom() && useOverview() &&
         !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
       if (cached) {
-        const { layer, z: scale } = overview();
+        const { layer, links, z: scale } = overview();
+        links.hidden = z < deepLinkZoom;
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
         const left = hw + (S.bounds.minX - cx) * z, top = hh + (S.bounds.minY - cy) * z;
@@ -561,7 +575,7 @@
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
       }
     }
-    function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z) {
+    function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z, deepCtx = ctx) {
       const { N, model, dark } = S, hw = W / 2, m = 24;
       const view = ctx.canvas === canvas ? S : {
         sx: new Float32Array(N), sy: new Float32Array(N), rad: new Float32Array(N), visible: []
@@ -587,18 +601,25 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
       // Hierarchy lines, in the branch hue, quiet enough to sit under the territories' reading.
       const off = (a, b) => (sx[a] < -m && sx[b] < -m) || (sx[a] > W + m && sx[b] > W + m) || (sy[a] < -m && sy[b] < -m) || (sy[a] > H + m && sy[b] > H + m);
-      // The longest eligible links occur at the first deep-link zoom.
-      // Baking the upper zoom's shorter reach loses those links on a pan.
-      const linkReach = ctx.canvas === canvas ? 230 : 230 * z / deepLinkZoom;
+      // Only reject segments wholly outside the same side. Canvas clips the
+      // remaining lines, including crossings with both endpoints off screen.
       const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1);
       for (const deep of [false, true]) {
         if (deep && detailZoom < deepLinkZoom) continue;
         const paths = new Map();
         for (let i = 0; i < N; i++) { const n = model.nodes[i], p = n.parent; if (p < 0 || (n.depth > 1) !== deep || off(i, p)) continue;
-          // Leave long hierarchy links to the selection overlay at detail zoom.
-          if (deep && Math.abs(sx[i] - sx[p]) + Math.abs(sy[i] - sy[p]) > linkReach) continue;
           let g = paths.get(n.branch); if (!g) paths.set(n.branch, g = []); g.push(i); }
-        for (const [b, ids] of paths) { ctx.beginPath(); ctx.strokeStyle = S.colors[b]; ctx.lineWidth = clamp(z, 0.5, 1.1); ctx.globalAlpha = treeA * (deep ? 0.8 : 1.2); for (const i of ids) { const p = model.nodes[i].parent; ctx.moveTo(sx[i], sy[i]); ctx.lineTo(sx[p], sy[p]); } ctx.stroke(); }
+        const pen = deep ? deepCtx : ctx;
+        pen.lineCap = 'round';
+        for (const [b, ids] of paths) {
+          pen.beginPath(); pen.strokeStyle = S.colors[b]; pen.lineWidth = clamp(z, 0.5, 1.1);
+          pen.globalAlpha = treeA * (deep ? 0.8 : 1.2);
+          for (const i of ids) {
+            const p = model.nodes[i].parent;
+            pen.moveTo(sx[i], sy[i]); pen.lineTo(sx[p], sy[p]);
+          }
+          pen.stroke();
+        }
       }
       // Relationships: off until asked for. Strength sets width and opacity; unreviewed ones are dashed.
       if (S.showLinks) {

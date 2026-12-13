@@ -106,6 +106,93 @@ async function checkPanLayers(page, cdp, mobile) {
   else await page.mouse.up();
   await idle(page);
   check(await page.evaluate(() => layerCounts), 'released');
+  if (await page.evaluate(() => __atlas.model.nodes.length < 1000)) {
+    await checkResourceLinks(page, cdp, mobile);
+  }
+}
+
+async function checkResourceLinks(page, cdp, mobile) {
+  await page.evaluate(() => {
+    const { world: w, model: { nodes } } = __atlas;
+    const ctx = document.getElementById('map').getContext('2d');
+    // Count only segments actually stroked in this frame, at their current projection.
+    let path, start, painted;
+    const key = (x, y, u, v) => {
+      const a = Math.round(x) + ',' + Math.round(y), b = Math.round(u) + ',' + Math.round(v);
+      return a < b ? a + '|' + b : b + '|' + a;
+    };
+    for (const method of ['clearRect', 'beginPath', 'moveTo', 'lineTo', 'stroke']) {
+      const draw = ctx[method];
+      ctx[method] = function (...args) {
+        if (method === 'clearRect') painted = new Set();
+        if (method === 'beginPath') { path = []; start = null; }
+        if (method === 'moveTo') start = args;
+        if (method === 'lineTo' && start) { path.push(key(...start, ...args)); start = args; }
+        if (method === 'stroke' && !args.length && this.globalAlpha > 0)
+          for (const segment of path) painted.add(segment);
+        return draw.apply(this, args);
+      };
+    }
+    const resources = nodes.find(n => n.id === 'G000050');
+    // Immutable resource is reached through Natural resource in Core.
+    const targets = ['G000494', 'G000315', 'G000662', 'G000551', 'G000382'];
+    window.readLinks = () => {
+      const { W, H } = w.state;
+      const inside = p => p.x >= 0 && p.x < W && p.y >= 0 && p.y < H;
+      // Intersect the segment's parameter interval with both viewport axes.
+      const crosses = (a, b) => {
+        let lo = 0, hi = 1;
+        for (const [p, d, limit] of [[a.x, b.x - a.x, W], [a.y, b.y - a.y, H]]) {
+          if (!d) { if (p < 0 || p >= limit) return false; continue; }
+          const t0 = -p / d, t1 = (limit - p) / d;
+          lo = Math.max(lo, Math.min(t0, t1));
+          hi = Math.min(hi, Math.max(t0, t1));
+        }
+        return lo < hi;
+      };
+      const result = { full: 0, partial: 0, through: 0, missing: [], resources: {} };
+      for (const n of nodes) {
+        if (n.parent < 0) continue;
+        const a = w.position(n.i), b = w.position(n.parent);
+        if (!crosses(a, b)) continue;
+        const drawn = painted.has(key(a.x, a.y, b.x, b.y));
+        if (targets.includes(n.id)) result.resources[n.label.en] = drawn;
+        if (!drawn) result.missing.push(n.id);
+        if (inside(a) && inside(b)) result.full++;
+        else if (inside(a) || inside(b)) result.partial++;
+        else result.through++;
+      }
+      return result;
+    };
+    w.flyTo({ ...w.worldPosition(resources.i), z: 3.4 }, { instant: true });
+  });
+  await idle(page);
+  const { x, y } = await emptySpot(page);
+  const dx = x > page.viewportSize().width / 2 ? -32 : 32;
+  if (mobile) await touch(cdp, 'touchStart', [[x, y]]);
+  else { await page.mouse.move(x, y); await page.mouse.down(); }
+  await page.evaluate(() => {
+    document.getElementById('map').addEventListener('pointermove', () => requestAnimationFrame(() => {
+      const s = __atlas.world.state;
+      window.resourceFrame = { ...readLinks(), panning: s.drag?.moved && s.drag.n < 0 };
+    }), { once: true });
+  });
+  if (mobile) await touch(cdp, 'touchMove', [[x + dx, y]]);
+  else await page.mouse.move(x + dx, y);
+  await page.waitForFunction(() => window.resourceFrame);
+  const pan = await page.evaluate(() => resourceFrame);
+  await page.waitForTimeout(150);
+  if (mobile) await touch(cdp, 'touchEnd', []);
+  else await page.mouse.up();
+  await idle(page);
+  const released = await page.evaluate(() => readLinks());
+  console.log('Resources', mobile ? 'touch' : 'mouse', { pan, released });
+  assert.ok(pan.panning);
+  for (const frame of [pan, released]) {
+    assert.ok(frame.full && frame.partial, 'need full and clipped links');
+    assert.equal(Object.keys(frame.resources).length, 5);
+    assert.deepEqual(frame.missing, []);
+  }
 }
 
 async function run(browser, { name, mobile }) {
