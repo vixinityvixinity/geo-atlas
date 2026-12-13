@@ -4,7 +4,7 @@ from validate import load,validate
 
 class CoreTests(unittest.TestCase):
     def setUp(self):self.d=load(Path(__file__).parent/'data')
-    def test_valid(self):self.assertEqual(validate(self.d)['concepts'],598)
+    def test_valid(self):self.assertEqual(validate(self.d)['concepts'],601)
     def test_koppen(self):
         rows = [x for x in self.d['concepts'] if 'koppen_code' in x]
         by_code = {x['koppen_code']: x for x in rows}
@@ -12,7 +12,8 @@ class CoreTests(unittest.TestCase):
         families = {
             'A': 'Af Am As Aw', 'B': 'BW BS', 'BW': 'BWh BWk', 'BS': 'BSh BSk',
             'C': 'Cs Cfa Cfb Cfc Cwa Cwb Cwc', 'Cs': 'Csa Csb Csc',
-            'D': 'Dsa Dsb Dsc Dsd Dwa Dwb Dwc Dwd Dfa Dfb Dfc Dfd', 'E': 'ET EF',
+            'D': 'Ds Dw Df', 'Ds': 'Dsa Dsb Dsc Dsd', 'Dw': 'Dwa Dwb Dwc Dwd',
+            'Df': 'Dfa Dfb Dfc Dfd', 'E': 'ET EF',
         }
         parents = {code: 'G000566' for code in 'ABCDE'}
         for family, children in families.items():
