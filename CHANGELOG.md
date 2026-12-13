@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: concept discovery 01 (candidate)
+
+- `08_Tools/discovery/discover.py` lists standard concepts missing from Core per primary branch; output in `03_Atlas_Core/proposals/discovery-01/`. Core unchanged.
+
 ## 2026-12-13 · English descriptions (#57)
 
 Build the site directly from Core, reject tracked website data copies and show English descriptions with sources and summary fallback. No Core edits or publication.
