@@ -283,6 +283,9 @@ def fill():
 
 
 # ---------- merge and publish ----------
+TAGS = re.compile(r"\s*\[(?:WEN|WTH|C\d+)(?:\s*,\s*(?:WEN|WTH|C\d+))*\]")
+
+
 def publish():
     d, ctx = context()
     packs = nightly_packs()
@@ -337,6 +340,11 @@ def publish():
         if f:
             x["thai_flag"] = f
         out[i] = x
+    for x in out.values():  # the local model sometimes writes its source ids into the sentence
+        for l in ("en", "th"):
+            for y in x["description"][l]:
+                y["s"] = TAGS.sub("", y["s"]).strip()
+    flags = [f[:5] + (TAGS.sub("", f[5]),) for f in flags]
     old["proposals"] = list(out.values())
     D.save("proposals.json", old)
     usable = sum(x["verdict"] != "rejected" for x in out.values())
