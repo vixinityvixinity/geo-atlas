@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: gap fill 01 (candidate)
+
+- `08_Tools/gapfill/gapfill.py` drafts claims and links for syllabus gaps from the references Wikipedia cites; output in `03_Atlas_Core/proposals/gapfill-01/`. Core unchanged.
+
 ## 2026-12-13 · Syllabus coverage audit
 
 Added `08_Tools/coverage/audit.py` with its report: iGeo test guidelines and 14 written papers mapped against Core. No Core edits, no new IDs.
