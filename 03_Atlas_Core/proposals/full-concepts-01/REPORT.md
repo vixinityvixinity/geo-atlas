@@ -2,7 +2,7 @@
 
 Candidate only. Core is unchanged and no permanent ID is allocated.
 
-Status: stopped at batch 1 of 7: Gate: integrity: 3 bad records, e.g. ['TGR-db7b432082', 'TGR-ad04e8be99', 'TGR-2825a74503']
+Status: running: 1 of 7 batches done
 
 - concepts on the list: 3394
 - skipped before search as duplicates: 131

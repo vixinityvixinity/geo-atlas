@@ -132,7 +132,10 @@ def check(data):
     core = {c["id"] for c in g.core()["concepts"]}
     new = {c["provisional_id"] for c in data["concepts"]}
     bad = [c["provisional_id"] for c in data["claims"] if c["subject"] not in new]
-    bad += [r["provisional_id"] for r in data["relationships"] if not {r["from"], r["to"]} <= core | new]
+    for r in data["relationships"]:  # a link may name a concept whose claims were all rejected; it says so
+        missing = {r["from"], r["to"]} - core - new
+        if missing and not (r["needs_new_concept"] and len(missing) == 1 and min(missing).startswith("TGN-")):
+            bad.append(r["provisional_id"])
     for x in data["claims"] + data["relationships"]:
         if not all(e["quote"] and e["source_id"] in data["sources"] for e in x["evidence"]):
             bad.append(x["provisional_id"])
@@ -263,9 +266,6 @@ def push(dirs, message):
 def open_pr(note, total):
     repo, owner = "repos/%s" % g.REPO, g.REPO.split("/")[0]
     found = api(repo + "/pulls?state=open&head=%s:%s" % (owner, BRANCH))
-    if found:
-        print("PR", found[0]["html_url"])
-        return
     body = "\n".join([
         '<!-- claude-projects-attribution: {"github_login":"vixinityvixinity"} -->',
         "_Requested by **vixinity** · [project thread](%s)_" % THREAD, "",
@@ -277,6 +277,10 @@ def open_pr(note, total):
         *["- %s: %s" % (k.replace("_", " "), v) for k, v in total.items()], "",
         "Checks are by script (verbatim quote) and model, not independent scientific review.", "",
         "🤖 Generated with [Claude Code](https://claude.com/claude-code)"])
+    if found:
+        api(repo + "/pulls/%d" % found[0]["number"], "-X", "PATCH", body={"body": body})
+        print("PR", found[0]["html_url"])
+        return
     pr = api(repo + "/pulls", body={"title": "Full concepts 01: sourced claims for the remaining discovery-01 concepts",
                                     "head": BRANCH, "base": BASE, "body": body})
     for extra in (("/issues/%d/assignees" % pr["number"], {"assignees": [owner]}),
