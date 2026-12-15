@@ -2,7 +2,7 @@
 
 ## Unreleased heading review
 
-- Added an optional [Sonnet review](08_Tools/review/HEADING_REVIEW.md) for the offline fill preview. The projected tree has 20 parents above ten children. Core is unchanged.
+- Added an optional [Sonnet review](08_Tools/review/HEADING_REVIEW.md) for the offline fill preview. Editorial regrouping brings all 20 oversized parents into the four-to-eight range and keeps Marine coastal ecosystem separate. Core is unchanged.
 
 ## Unreleased: full concepts 01 (candidate)
 

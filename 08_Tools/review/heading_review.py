@@ -222,8 +222,15 @@ def run(paid):
         if r["verdict"] in {"keep separate", "move", "merge"}:
             parent = pairs[i]["target"] if r["verdict"] == "merge" else r["value"]
             r["target_label"] = nodes[parent]["label"]["en"]
-    save(HERE / "heading-decisions.json", dict(model=MODEL, seed=SEED, source=preview.review_key(*snapshot),
-         microdollars=sum(r["cost"] for r in state.values()), decisions=decisions))
+    path = HERE / "heading-decisions.json"
+    result = dict(model=MODEL, seed=SEED, source=preview.review_key(*snapshot),
+                  microdollars=sum(r["cost"] for r in state.values()), decisions=decisions)
+    previous = preview.tax.load(path) if path.exists() else {}
+    if "editorial" in previous:
+        if previous["source"] != result["source"] or previous["decisions"] != decisions:
+            raise ValueError("changed model decisions require a fresh editorial review")
+        result["editorial"] = previous["editorial"]
+    save(path, result)
     print(Counter(v["verdict"] for v in decisions.values()))
 
 

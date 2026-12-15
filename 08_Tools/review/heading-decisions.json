@@ -4578,5 +4578,738 @@
       "reason": "Coastal landform types coherent",
       "label": "Headlands and islands"
     }
+  },
+  "editorial": {
+    "identities": {
+      "TGN-f85cae2975": {
+        "label": "Marine coastal ecosystem",
+        "verdict": "keep separate",
+        "value": "TGN-717a2be479",
+        "target_label": "Coastal ecosystems",
+        "reason": "Marine coastal ecosystems are a subtype. The broader record also covers terrestrial seabird colony soils."
+      }
+    },
+    "headings": {
+      "NAV-review-volcanology": "Volcanology",
+      "NAV-review-structural-geology-and-tectonics": "Structural geology and tectonics",
+      "NAV-review-historical-geology": "Historical geology",
+      "NAV-review-applied-geology": "Applied geology",
+      "NAV-review-glacial-and-periglacial-geomorphology": "Glacial and periglacial geomorphology",
+      "NAV-review-climate-variability-and-extremes": "Climate variability and extremes",
+      "NAV-review-species-distributions": "Species distributions",
+      "NAV-review-plant-geography": "Plant geography",
+      "NAV-review-water-quality": "Water quality",
+      "NAV-review-atmospheric-sciences": "Atmospheric sciences",
+      "NAV-review-earth-system-science": "Earth system science",
+      "NAV-review-observational-meteorology": "Observational meteorology",
+      "NAV-review-marine-geology": "Marine geology",
+      "NAV-review-physical-oceanography": "Physical oceanography",
+      "NAV-review-settlement-geography": "Settlement geography",
+      "NAV-review-social-geography": "Social geography",
+      "NAV-review-physics-of-remote-sensing": "Physics of remote sensing",
+      "NAV-review-economic-organization": "Economic organization",
+      "NAV-review-forms-of-tourism": "Forms of tourism",
+      "NAV-review-rocky-coasts": "Rocky coasts",
+      "NAV-review-pollution-control": "Pollution control"
+    },
+    "placements": {
+      "G000034": {
+        "label": "Geology",
+        "children": {
+          "NAV-review-volcanology": "Volcanology",
+          "TGN-00317362f8": "Geothermal activity",
+          "NAV-review-structural-geology-and-tectonics": "Structural geology and tectonics",
+          "NAV-review-historical-geology": "Historical geology",
+          "NAV-review-applied-geology": "Applied geology"
+        }
+      },
+      "NAV-review-volcanology": {
+        "label": "Volcanology",
+        "children": {
+          "G000759": "Volcanism",
+          "TGN-8ea2c5b5f2": "Volcano",
+          "G000725": "Volcanic eruption",
+          "NAV-fill-volcanic-activity": "Volcanic activity",
+          "NAV-fill-volcanic-provinces": "Volcanic provinces",
+          "NAV-fill-magmatic-processes": "Magmatic processes",
+          "TGN-10b0997132": "Bradyseism"
+        }
+      },
+      "G000725": {
+        "label": "Volcanic eruption",
+        "children": {
+          "G000462": "Fissure eruption",
+          "TGN-800e4d642c": "Eruption column",
+          "TGN-a79d8f91ca": "Lateral eruption",
+          "TGN-e1cb98862b": "Phreatomagmatic eruption",
+          "NAV-fill-lava-flows-and-deposits": "Lava flows and deposits",
+          "NAV-fill-pyroclastic-material": "Pyroclastic material"
+        }
+      },
+      "TGN-00317362f8": {
+        "label": "Geothermal activity",
+        "children": {
+          "NAV-fill-geothermal-emissions": "Geothermal emissions",
+          "TGN-2c039d0da5": "Hot spring",
+          "TGN-d76d50ef25": "Hydrothermal vent"
+        }
+      },
+      "TGN-51db24c633": {
+        "label": "Plate tectonics",
+        "children": {
+          "NAV-fill-basin-tectonics": "Basin tectonics",
+          "NAV-fill-margin-structures": "Margin structures",
+          "NAV-fill-plate-forces": "Plate forces",
+          "NAV-fill-plate-interactions": "Plate interactions",
+          "NAV-fill-rifting-and-spreading": "Rifting and spreading",
+          "NAV-fill-subduction-margins": "Subduction margins",
+          "NAV-fill-volcanic-arcs": "Volcanic arcs"
+        }
+      },
+      "NAV-review-structural-geology-and-tectonics": {
+        "label": "Structural geology and tectonics",
+        "children": {
+          "NAV-fill-crustal-structure-and-deformation": "Crustal structure and deformation",
+          "TGN-51db24c633": "Plate tectonics",
+          "NAV-N-6287b86599": "Earthquakes and their measurement",
+          "NAV-fill-plate-and-continent-history": "Plate and continent history"
+        }
+      },
+      "NAV-review-historical-geology": {
+        "label": "Historical geology",
+        "children": {
+          "NAV-fill-continental-evolution": "Continental evolution",
+          "NAV-fill-fossils-and-palaeoenvironments": "Fossils and palaeoenvironments",
+          "NAV-fill-geological-principles": "Historical geology concepts",
+          "TGN-099cb674fb": "Geochronology",
+          "NAV-fill-stratigraphic-methods": "Stratigraphic methods"
+        }
+      },
+      "TGN-099cb674fb": {
+        "label": "Geochronology",
+        "children": {
+          "NAV-fill-geological-dating": "Geological dating",
+          "NAV-fill-geological-periods": "Geological periods"
+        }
+      },
+      "NAV-fill-planetary-geology-and-geophysics": {
+        "label": "Planetary geology and geophysics",
+        "children": {
+          "NAV-fill-impacts-and-ejecta": "Impacts and ejecta",
+          "NAV-fill-impact-structures": "Impact structures",
+          "G000511": "Extraterrestrial process"
+        }
+      },
+      "NAV-review-applied-geology": {
+        "label": "Applied geology",
+        "children": {
+          "NAV-N-6c08c54cad": "Geological resources",
+          "TGN-8c96de1fe9": "Geological hazard",
+          "TGN-b51ea3c667": "Engineering geology",
+          "TGN-ce92a900ae": "Borehole",
+          "TGN-dc839d2864": "Environmental geology"
+        }
+      },
+      "TGN-dc839d2864": {
+        "label": "Environmental geology",
+        "children": {
+          "TGN-1b01a52ca9": "Geoconservation",
+          "TGN-bb8a953be1": "Geodiversity"
+        }
+      },
+      "TGN-8c96de1fe9": {
+        "label": "Geological hazard",
+        "children": {
+          "TGN-0c7aeee1de": "Limnic eruption"
+        }
+      },
+      "G000481": {
+        "label": "Mineral",
+        "children": {
+          "NAV-fill-physical-identification": "Physical identification",
+          "NAV-fill-silicate-groups": "Silicate groups",
+          "TGN-6c499114f0": "Calcite",
+          "TGN-fefafdee6c": "Magnetite"
+        }
+      },
+      "G000690": {
+        "label": "Ore deposit",
+        "children": {
+          "NAV-fill-mineral-economics": "Metallic ore resources",
+          "NAV-fill-ore-deposits": "Ore deposits"
+        }
+      },
+      "NAV-N-6c08c54cad": {
+        "label": "Geological resources",
+        "children": {
+          "NAV-fill-extraction-and-processing": "Extraction and processing"
+        }
+      },
+      "NAV-fill-magmatism-and-igneous-rocks": {
+        "label": "Magmatism and igneous rocks",
+        "children": {
+          "TGN-85bb96c381": "Mafic"
+        }
+      },
+      "G000001": {
+        "label": "Geomorphology",
+        "children": {
+          "NAV-review-glacial-and-periglacial-geomorphology": "Glacial and periglacial geomorphology"
+        }
+      },
+      "NAV-review-glacial-and-periglacial-geomorphology": {
+        "label": "Glacial and periglacial geomorphology",
+        "children": {
+          "G000503": "Glacier",
+          "NAV-fill-cryogenic-landscapes": "Cryogenic landscapes",
+          "NAV-fill-frost-processes": "Frost processes",
+          "NAV-fill-permafrost-landforms": "Permafrost landforms",
+          "TGN-cde9b33f29": "Glacial landform",
+          "NAV-fill-land-ice": "Land ice"
+        }
+      },
+      "TGN-db2e4b7a8b": {
+        "label": "Karst",
+        "children": {
+          "G000682": "Sinkhole",
+          "TGN-8eeb80e2d7": "Cave"
+        }
+      },
+      "TGN-2ce4fb016b": {
+        "label": "Landform",
+        "children": {
+          "NAV-fill-landforms-by-environment": "Landforms by environment",
+          "NAV-fill-relief-and-rock-structure": "Residual and structural landforms",
+          "NAV-fill-relief-and-structure": "Relief and structure",
+          "TGN-2513cf08a1": "Continent",
+          "TGN-66e315b91b": "Physiographic province",
+          "TGN-93b5843a51": "landforms, landscapes and land use"
+        }
+      },
+      "TGN-94a9c6e9c8": {
+        "label": "Hydrogeomorphology",
+        "children": {
+          "NAV-fill-river-systems": "River systems",
+          "TGN-db2e4b7a8b": "Karst",
+          "NAV-3069c38c69": "Coastal processes and landforms"
+        }
+      },
+      "NAV-fill-surface-processes": {
+        "label": "Surface processes",
+        "children": {
+          "NAV-geo-sediment": "Sediments and their properties"
+        }
+      },
+      "TGN-95f7cb1c09": {
+        "label": "Global atmospheric circulation",
+        "children": {
+          "G000504": "Atmospheric pressure",
+          "NAV-fill-circulation-cells": "Circulation cells",
+          "NAV-fill-pressure-centres": "Pressure centres",
+          "NAV-fill-wind-systems": "Wind systems"
+        }
+      },
+      "NAV-fill-atmospheric-dynamics-NAV-clim-circulation": {
+        "label": "Atmospheric dynamics",
+        "children": {
+          "NAV-fill-rotating-flow": "Rotating flow"
+        }
+      },
+      "NAV-fill-climate-oscillations": {
+        "label": "Climate oscillations",
+        "children": {
+          "NAV-fill-pacific-oscillations": "Pacific oscillations",
+          "NAV-fill-regional-oscillations": "Regional oscillations",
+          "G000752": "El Niño-Southern Oscillation"
+        }
+      },
+      "G000028": {
+        "label": "Climatology",
+        "children": {
+          "NAV-review-climate-variability-and-extremes": "Climate variability and extremes"
+        }
+      },
+      "NAV-review-climate-variability-and-extremes": {
+        "label": "Climate variability and extremes",
+        "children": {
+          "NAV-fill-aridity-and-drought": "Aridity and drought",
+          "NAV-fill-atmospheric-connections": "Atmospheric connections",
+          "NAV-fill-climate-extremes": "Climate extremes",
+          "NAV-fill-climate-oscillations": "Climate oscillations"
+        }
+      },
+      "G000668": {
+        "label": "Climate classification",
+        "children": {
+          "TGN-8aa87a4a0d": "Morphoclimatic zones"
+        }
+      },
+      "G000032": {
+        "label": "Biogeography",
+        "children": {
+          "NAV-review-species-distributions": "Species distributions",
+          "NAV-review-plant-geography": "Plant geography"
+        }
+      },
+      "NAV-review-species-distributions": {
+        "label": "Species distributions",
+        "children": {
+          "NAV-fill-biodiversity-gradients": "Biodiversity gradients",
+          "NAV-fill-biogeographic-rules": "Biogeographic rules",
+          "NAV-fill-dispersal-routes": "Dispersal routes",
+          "NAV-fill-distribution-limits": "Distribution limits",
+          "NAV-fill-island-ecology": "Island ecology",
+          "NAV-fill-regional-ranges": "Regional ranges",
+          "NAV-fill-seasonal-migration": "Seasonal migration"
+        }
+      },
+      "NAV-review-plant-geography": {
+        "label": "Plant geography",
+        "children": {
+          "NAV-fill-vegetation-metrics": "Vegetation metrics",
+          "NAV-fill-wetland-vegetation": "Wetland vegetation",
+          "TGN-801111671a": "Forb",
+          "TGN-fcad00363b": "Halophyte",
+          "TGN-f41c4e4dab": "Forest",
+          "NAV-fill-cold-climate-vegetation": "Cold climate vegetation"
+        }
+      },
+      "G000755": {
+        "label": "Terrestrial biome",
+        "children": {
+          "NAV-fill-grasslands-and-steppes": "Grasslands and steppes",
+          "NAV-fill-shrublands-and-tundra": "Shrublands and tundra"
+        }
+      },
+      "NAV-fill-environmental-tolerances": {
+        "label": "Environmental tolerances",
+        "children": {
+          "TGN-230d19ad49": "Chionophile"
+        }
+      },
+      "G000048": {
+        "label": "Integrated geography",
+        "children": {
+          "TGN-23ec85b568": "Environmental governance"
+        }
+      },
+      "TGN-23ec85b568": {
+        "label": "Environmental governance",
+        "children": {
+          "NAV-fill-economic-instruments": "Economic instruments",
+          "NAV-fill-environmental-evaluation": "Environmental evaluation",
+          "NAV-fill-international-agreements": "International agreements",
+          "NAV-fill-planning-and-regulation": "Planning and regulation",
+          "NAV-fill-protected-areas-and-stewardship": "Protected areas and stewardship",
+          "TGN-6976df7b96": "Catchment management"
+        }
+      },
+      "NAV-fill-geographical-perspectives": {
+        "label": "Geographical perspectives",
+        "children": {
+          "NAV-int-thought": "History of geographic thought"
+        }
+      },
+      "G000030": {
+        "label": "Hydrology",
+        "children": {
+          "TGN-089995257a": "Catchment hydrology",
+          "NAV-review-water-quality": "Water quality"
+        }
+      },
+      "TGN-089995257a": {
+        "label": "Catchment hydrology",
+        "children": {
+          "G000505": "Flood",
+          "NAV-fill-catchment-boundaries": "Catchment boundaries",
+          "NAV-fill-drainage-metrics": "Drainage metrics",
+          "NAV-fill-river-systems-and-channels": "River systems and channels",
+          "NAV-fill-surface-runoff": "Runoff pathways",
+          "TGN-b5f0e78f76": "Water balance",
+          "NAV-fill-stormwater-design": "Stormwater design"
+        }
+      },
+      "G000339": {
+        "label": "water cycle",
+        "children": {
+          "NAV-fill-evaporation-and-interception": "Evaporation and interception"
+        }
+      },
+      "NAV-review-water-quality": {
+        "label": "Water quality",
+        "children": {
+          "NAV-fill-supply-and-contamination": "Supply and contamination",
+          "NAV-fill-water-assessment": "Water assessment",
+          "NAV-fill-water-chemistry-methods": "Water chemistry methods",
+          "NAV-fill-water-treatment": "Water treatment",
+          "G000687": "Physical properties of water",
+          "G000697": "Chemical properties of water"
+        }
+      },
+      "NAV-fill-water-treatment": {
+        "label": "Water treatment",
+        "children": {
+          "NAV-fill-treatment-processes": "Treatment processes"
+        }
+      },
+      "TGN-28e4244141": {
+        "label": "Sustainable development",
+        "children": {
+          "G000352": "Sustainable Development Goals",
+          "G000369": "Agenda 21",
+          "TGN-042da76562": "Triple bottom line",
+          "TGN-06d5a7e078": "Sustainable livelihood",
+          "TGN-8be209fc2f": "Substitution principle (sustainability)",
+          "TGN-959631e827": "Dematerialization (economics)",
+          "TGN-97d85c4fd7": "Weak and strong sustainability"
+        }
+      },
+      "G000316": {
+        "label": "Poverty",
+        "children": {
+          "TGN-2bc509f4f7": "Basic needs",
+          "TGN-5889a20560": "Poverty map"
+        }
+      },
+      "NAV-fill-development-policy-and-practice": {
+        "label": "Development policy and practice",
+        "children": {
+          "TGN-e912c53190": "Microfinance"
+        }
+      },
+      "NAV-fill-income-and-poverty": {
+        "label": "Income and poverty",
+        "children": {
+          "TGN-77a5d119ce": "Lorenz curve"
+        }
+      },
+      "NAV-fill-national-accounts": {
+        "label": "National accounts",
+        "children": {
+          "TGN-45d43c44e0": "Green gross domestic product"
+        }
+      },
+      "G000027": {
+        "label": "Physical geography",
+        "children": {
+          "NAV-review-atmospheric-sciences": "Atmospheric sciences",
+          "NAV-review-earth-system-science": "Earth system science"
+        }
+      },
+      "NAV-review-atmospheric-sciences": {
+        "label": "Atmospheric sciences",
+        "children": {
+          "G000028": "Climatology",
+          "G000029": "Meteorology",
+          "NAV-fill-atmospheric-dynamics-NAV-clim-circulation": "Atmospheric dynamics",
+          "TGN-95f7cb1c09": "Global atmospheric circulation"
+        }
+      },
+      "NAV-review-earth-system-science": {
+        "label": "Earth system science",
+        "children": {
+          "NAV-fill-biogeochemical-cycles": "Biogeochemical cycles",
+          "NAV-fill-earth-in-space": "Earth in space",
+          "NAV-fill-heat-and-mechanics": "Heat and mechanics",
+          "TGN-610ad035c1": "Earth's critical zone",
+          "TGN-69a4b4585d": "Equifinality",
+          "NAV-core-spheres": "Earth spheres"
+        }
+      },
+      "TGN-405d48acf5": {
+        "label": "Geodesy",
+        "children": {
+          "NAV-fill-global-reference-lines": "Global reference lines"
+        }
+      },
+      "NAV-fill-environmental-change-and-risk": {
+        "label": "Environmental change and risk",
+        "children": {
+          "NAV-fill-environmental-hazards": "Environmental hazards"
+        }
+      },
+      "G000029": {
+        "label": "Meteorology",
+        "children": {
+          "NAV-review-observational-meteorology": "Observational meteorology"
+        }
+      },
+      "NAV-review-observational-meteorology": {
+        "label": "Observational meteorology",
+        "children": {
+          "G000322": "Meteorological element",
+          "NAV-fill-precipitation-analysis": "Precipitation analysis",
+          "NAV-fill-radar-signatures": "Radar signatures",
+          "NAV-fill-weather-charts": "Weather charts",
+          "NAV-fill-weather-instruments": "Weather instruments",
+          "NAV-fill-wind-systems-and-observation": "Wind systems and observation"
+        }
+      },
+      "G000333": {
+        "label": "Weather",
+        "children": {
+          "NAV-64d6053a0e": "Clouds and precipitation",
+          "NAV-e6b5856f92": "Storms and cyclones",
+          "NAV-fill-regional-winds": "Regional winds"
+        }
+      },
+      "G000031": {
+        "label": "Oceanography",
+        "children": {
+          "NAV-review-marine-geology": "Marine geology",
+          "NAV-review-physical-oceanography": "Physical oceanography"
+        }
+      },
+      "NAV-review-marine-geology": {
+        "label": "Marine geology",
+        "children": {
+          "NAV-fill-bottom-deposits": "Bottom deposits",
+          "NAV-fill-deep-ocean-relief": "Deep ocean relief",
+          "TGN-3e50427d76": "Extended continental shelf",
+          "TGN-5f1f48fed5": "Cold seep",
+          "TGN-93d50397e2": "Continental margin"
+        }
+      },
+      "NAV-review-physical-oceanography": {
+        "label": "Physical oceanography",
+        "children": {
+          "NAV-fill-marine-dynamics": "Marine dynamics",
+          "NAV-fill-sea-level-and-coastal-response": "Sea level and coastal response",
+          "NAV-fill-seawater-properties-and-processes": "Seawater properties and processes",
+          "NAV-fill-waves-and-tides": "Waves and tides",
+          "TGN-79ffdc139b": "Sea ice"
+        }
+      },
+      "G000038": {
+        "label": "Human geography",
+        "children": {
+          "NAV-review-settlement-geography": "Settlement geography",
+          "NAV-review-social-geography": "Social geography"
+        }
+      },
+      "NAV-review-settlement-geography": {
+        "label": "Settlement geography",
+        "children": {
+          "G000042": "Urban geography",
+          "NAV-fill-rural-settlements": "Rural settlements",
+          "TGN-aa201c78fe": "Land use",
+          "NAV-fill-historical-settlements": "Settlement history"
+        }
+      },
+      "NAV-review-social-geography": {
+        "label": "Social geography",
+        "children": {
+          "NAV-fill-population-and-health": "Population and health",
+          "TGN-24d01ec79b": "Digital divide",
+          "TGN-5d1fdc6fee": "Environmental justice",
+          "TGN-a45443fa6a": "Human ecology"
+        }
+      },
+      "TGN-80b1651475": {
+        "label": "Food loss and waste",
+        "children": {
+          "TGN-502f7fee1e": "Food waste"
+        }
+      },
+      "G000041": {
+        "label": "Economic geography",
+        "children": {
+          "G000045": "Agricultural geography",
+          "NAV-review-economic-organization": "Economic organization"
+        }
+      },
+      "TGN-8cc9123b95": {
+        "label": "Cultural diffusion",
+        "children": {
+          "TGN-1017039e4c": "Anglicisation (linguistics)",
+          "TGN-13abfc968f": "Cultural homogenization",
+          "TGN-2d0f6ef98b": "Creolization",
+          "TGN-461ddeee20": "Cultural assimilation",
+          "TGN-655dbaff4f": "Demic diffusion",
+          "TGN-76beffce21": "Westernization",
+          "TGN-9968b0070b": "Acculturation"
+        }
+      },
+      "NAV-fill-sports-and-popular-culture": {
+        "label": "Sports and popular culture",
+        "children": {
+          "TGN-04911d126b": "Paralympic Games"
+        }
+      },
+      "G000680": {
+        "label": "Metamorphic rock",
+        "children": {
+          "TGN-0f3b52fff1": "Migmatite",
+          "TGN-2787be6ea9": "Amphibolite",
+          "TGN-2a03bb9ebb": "Eclogite",
+          "TGN-d0e41e7222": "Foliation (geology)",
+          "TGN-f65a45d7ca": "Granoblastic",
+          "NAV-fill-metamorphic-groups": "Metamorphic groups"
+        }
+      },
+      "TGN-5a5638eeac": {
+        "label": "Metamorphism",
+        "children": {
+          "TGN-92d12ee94d": "Protolith",
+          "TGN-a53a349625": "Eclogitization"
+        }
+      },
+      "NAV-fill-rock-transformation": {
+        "label": "Rock transformation",
+        "children": {
+          "TGN-5a5638eeac": "Metamorphism"
+        }
+      },
+      "TGN-2cc20ecc03": {
+        "label": "Radiometry",
+        "children": {
+          "NAV-fill-radiation-instruments": "Radiation instruments",
+          "NAV-fill-radiation-quantities": "Radiation quantities",
+          "NAV-fill-spectral-properties": "Spectral properties",
+          "NAV-fill-thermal-emission": "Thermal emission",
+          "TGN-00f1c49b37": "Emissivity"
+        }
+      },
+      "G000057": {
+        "label": "Remote sensing",
+        "children": {
+          "NAV-review-physics-of-remote-sensing": "Physics of remote sensing"
+        }
+      },
+      "NAV-review-physics-of-remote-sensing": {
+        "label": "Physics of remote sensing",
+        "children": {
+          "NAV-fill-light-interaction": "Light interaction",
+          "NAV-fill-optical-processes": "Optical processes",
+          "TGN-2cc20ecc03": "Radiometry",
+          "G000699": "Electromagnetic radiation",
+          "G000701": "Energy-matter interaction in remote sensing"
+        }
+      },
+      "G000672": {
+        "label": "Remote sensing data acquisition",
+        "children": {
+          "NAV-0e9971f861": "Satellites and orbits"
+        }
+      },
+      "NAV-fill-economic-sectors": {
+        "label": "Economic sectors",
+        "children": {
+          "G000356": "Secondary economic activity"
+        }
+      },
+      "NAV-review-economic-organization": {
+        "label": "Economic organization",
+        "children": {
+          "NAV-fill-business-cycles": "Business cycles",
+          "NAV-fill-economic-sectors": "Economic sectors",
+          "NAV-fill-economic-systems": "Economic systems",
+          "NAV-fill-firms-and-finance": "Firms and finance",
+          "NAV-fill-labour-markets": "Labour markets"
+        }
+      },
+      "NAV-fill-trade-and-integration": {
+        "label": "Trade and integration",
+        "children": {
+          "TGN-7c5a732c29": "economic geography and globalization"
+        }
+      },
+      "G000046": {
+        "label": "Tourism geography",
+        "children": {
+          "NAV-review-forms-of-tourism": "Forms of tourism"
+        }
+      },
+      "NAV-review-forms-of-tourism": {
+        "label": "Forms of tourism",
+        "children": {
+          "NAV-fill-earth-and-nature-travel": "Earth and nature travel",
+          "NAV-fill-tourism-interests": "Tourism interests",
+          "NAV-fill-travel-experiences": "Nature and urban tourism",
+          "NAV-fill-travel-styles": "Travel styles",
+          "NAV-tou-setting": "Tourism by setting",
+          "TGN-da4a495cb6": "Nature tourism"
+        }
+      },
+      "NAV-tou-development": {
+        "label": "Tourism development",
+        "children": {
+          "G000766": "Butler tourist area life cycle model"
+        }
+      },
+      "TGN-7cb20ee153": {
+        "label": "Coast",
+        "children": {
+          "NAV-review-rocky-coasts": "Rocky coasts"
+        }
+      },
+      "NAV-review-rocky-coasts": {
+        "label": "Rocky coasts",
+        "children": {
+          "NAV-fill-marine-erosion-features": "Marine erosion features",
+          "TGN-1f711d7dd1": "Strandflat",
+          "TGN-2662a1b8cd": "Chine",
+          "TGN-31e6fe39d6": "Steep coast",
+          "TGN-33a692cbf0": "Cliffed coast",
+          "TGN-40e86b3e7b": "Tessellated pavement",
+          "TGN-b5325b64a5": "Rocky shore"
+        }
+      },
+      "NAV-fill-soil-survey-and-mapping": {
+        "label": "Soil survey and mapping",
+        "children": {
+          "TGN-5c0efa730b": "Soil sampling",
+          "TGN-7ee492d69a": "Tensiometer (soil science)",
+          "TGN-f2e91adca1": "Bevameter"
+        }
+      },
+      "G000670": {
+        "label": "Soil",
+        "children": {
+          "NAV-fill-profile-development": "Profile development",
+          "NAV-fill-soil-chemistry-and-biology": "Soil chemistry and biology",
+          "NAV-fill-soil-physics": "Soil physics",
+          "NAV-fill-soil-functions-and-quality": "Soil functions and quality"
+        }
+      },
+      "TGN-d178584835": {
+        "label": "Livestock",
+        "children": {
+          "NAV-fill-livestock-and-grazing": "Livestock and grazing",
+          "TGN-4bbd67ac88": "Precision livestock farming",
+          "TGN-62dcadb18a": "Poultry farming"
+        }
+      },
+      "TGN-d5a6726d8c": {
+        "label": "Agricultural systems",
+        "children": {
+          "NAV-fill-aquatic-farming": "Aquatic farming",
+          "TGN-d178584835": "Livestock",
+          "TGN-fca6fcda8e": "Irrigation"
+        }
+      },
+      "NAV-fill-air-quality": {
+        "label": "Air quality",
+        "children": {
+          "NAV-fill-atmospheric-pollutants": "Atmospheric pollutants",
+          "NAV-fill-emission-sources": "Emission sources"
+        }
+      },
+      "NAV-core-pollution": {
+        "label": "Pollution and environmental degradation",
+        "children": {
+          "NAV-review-pollution-control": "Pollution control"
+        }
+      },
+      "NAV-review-pollution-control": {
+        "label": "Pollution control",
+        "children": {
+          "NAV-fill-pollution-policy": "Pollution policy",
+          "NAV-fill-remediation-methods": "Remediation methods",
+          "NAV-fill-waste-and-recovery": "Waste and recovery",
+          "TGN-75725173e3": "Cleaner production"
+        }
+      }
+    }
   }
 }

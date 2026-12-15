@@ -83,6 +83,12 @@ def load_review(full, path):
     expected.update(i for i, r in original.items() if r["decision"] == "needs review")
     if data["source"] != review_key(nodes, parents, original) or rows.keys() != expected:
         raise ValueError("stale or incomplete heading review")
+    editorial = data.get("editorial", {})
+    for i, row in editorial.get("identities", {}).items():
+        if (i not in original or i not in rows or row["label"] != original[i]["label"]
+                or row["target_label"] != original[i]["target_label"]):
+            raise ValueError(f"stale identity override for {i}")
+        rows[i] = row
     for i, row in rows.items():
         v, value = row["verdict"], row["value"]
         allowed = {"keep", "rename", "move", "remove"} if i in parents else {"merge", "keep separate", "drop"}
@@ -92,7 +98,31 @@ def load_review(full, path):
         if v in {"move", "keep separate"} and (value not in parents and value not in tax.BRANCH_ROOTS
                                                 or value == parents.get(i)):
             raise ValueError(f"invalid parent for {i}")
-    return rows
+    return rows, editorial
+
+
+def regroup(nodes, parents, editorial):
+    """Apply academic placements after removals, before building the layout graph."""
+    headings = editorial["headings"]
+    roots = set(tax.BRANCH_ROOTS)
+    for i, label in headings.items():
+        if not i.startswith("NAV-review-") or i in nodes or not label.strip():
+            raise ValueError(f"invalid editorial heading {i}")
+        nodes[i] = dict(id=i, type=tax.CATEGORY_TYPE, label={"en": label})
+    eligible = parents.keys() | headings.keys()
+    moved = set()
+    for parent, group in editorial["placements"].items():
+        if parent not in eligible | roots or nodes[parent]["label"]["en"] != group["label"]:
+            raise ValueError(f"unknown or stale editorial parent {parent}")
+        for i, label in group["children"].items():
+            if i not in eligible or i in moved or nodes[i]["label"]["en"] != label:
+                raise ValueError(f"invalid or repeated editorial placement {i}")
+            parents[i] = parent
+            moved.add(i)
+    check_tree(parents, roots)
+    counts = Counter(parents.values())
+    if headings.keys() - moved or any(counts[i] < 2 for i in parents if i.startswith("NAV-")):
+        raise ValueError("unplaced or undersized navigation heading")
 
 
 def reviewed_tree(nodes, baseline, new, full, edits=None):
@@ -351,7 +381,7 @@ def simulate(full, snapshot=False, review_path=None):
     batches, candidates = inputs(full)
     proposed, matches = resolve(core, candidates)
     targets, decisions = review(core, candidates, proposed)
-    edits = load_review(full, review_path) if review_path else {}
+    edits, editorial = load_review(full, review_path) if review_path else ({}, {})
     for i in edits.keys() & decisions.keys():
         r = edits[i]
         decisions[i].update(decision=r["verdict"], reason=r["reason"])
@@ -413,6 +443,8 @@ def simulate(full, snapshot=False, review_path=None):
     nodes, baseline = tree(core, delta, mapping, new)
     before = Counter(baseline.values())
     parents = reviewed_tree(nodes, baseline, new, full, edits)
+    if editorial:
+        regroup(nodes, parents, editorial)
     if snapshot:
         return nodes, parents, decisions
     size, ratio, status, growth = layout(core, nodes, parents, links)
@@ -483,7 +515,7 @@ def simulate(full, snapshot=False, review_path=None):
               "The [taxonomy decisions](fill-taxonomy.tsv), [identity decisions](fill-review.tsv) and "
               "[fallback placements](fill-fallbacks.tsv) override the original primary tree in memory. "
               "All six branches remain. Navigation headings carry no evidence. No laws were folded.", "",
-              f"{sum(i.startswith('NAV-fill-') for i in parents)} new navigation headings. "
+              f"{sum(i.startswith(('NAV-fill-', 'NAV-review-')) for i in parents)} new navigation headings. "
               f"{sum(4 <= n <= 8 for n in counts.values())} of {len(counts)} parents have four to eight children. "
               f"Maximum direct children per parent is {max(counts.values())}. "
               f"All {sum(n > 10 for n in before.values())} previously oversized parents are listed below. "
