@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: concept discovery 01 (candidate)
+
+- `08_Tools/discovery/discover.py` lists standard concepts missing from Core per primary branch; output in `03_Atlas_Core/proposals/discovery-01/`. Core unchanged.
+
 ## Unreleased: gap fill 01 (candidate)
 
 - `08_Tools/gapfill/gapfill.py` drafts claims and links for syllabus gaps from the references Wikipedia cites; output in `03_Atlas_Core/proposals/gapfill-01/`. Core unchanged.
