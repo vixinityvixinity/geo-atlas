@@ -9,6 +9,29 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claim_sample_review as audit
 
 
+class PublishedReviewTests(unittest.TestCase):
+    @unittest.skipUnless(audit.RESULT.exists(), "No saved review")
+    def test_saved_results(self):
+        state = json.loads(audit.RESULT.read_bytes())
+        rows = state["sample"]
+        expected = audit.sample(audit.population(), state["seed"])
+        self.assertEqual(expected, [{k: r[k] for k in original}
+                                    for r, original in zip(rows, expected, strict=True)])
+        completed = []
+        for attempt in state["attempts"]:
+            if attempt["status"] == "ok":
+                completed.extend(attempt["ids"])
+                self.assertEqual(attempt["micro_usd"],
+                                 2 * attempt["input_tokens"] + 10 * attempt["output_tokens"])
+        self.assertCountEqual(completed, [r["id"] for r in rows if "verdict" in r])
+        for r in rows:
+            if "verdict" in r:
+                self.assertIn(r["verdict"], audit.VERDICTS)
+                self.assertTrue(r["reason"].strip())
+        self.assertLessEqual(audit.spent(state), audit.CAP)
+        self.assertEqual(audit.report(state), audit.RESULT.with_suffix(".md").read_text(encoding="utf8"))
+
+
 class ReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
