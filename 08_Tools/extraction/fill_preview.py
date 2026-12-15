@@ -1,5 +1,6 @@
 """Offline fill projection. Only the temporary renderer tree sees simulated IDs."""
 import argparse
+import csv
 import hashlib
 from collections import Counter, defaultdict
 import json
@@ -24,6 +25,21 @@ WEAK = ("slideshare.net", "bdcnetwork.com", "integrallc.com", "edumaritime.net",
 FALLBACK = {"Electric vehicle": "cat-economic", "Malaria": "cat-population",
             "Non-communicable disease": "cat-population", "Paralympic Games": "cat-culture",
             "Reforestation": "cat-bio"}
+
+
+# Prefer the more specific proposals only when they are in this projection.
+PLACEMENTS = {
+    "Electric vehicle": ("TGN-c10d76c9a4", "Electric propulsion defines a mode of transport. "
+                         "Use Economic geography when Transport is absent."),
+    "Malaria": ("TGN-627be60c9b", "The claims concern the distribution of a mosquito-borne disease. "
+                "Health geography covers disease patterns. Population is the broader alternative."),
+    "Non-communicable disease": ("TGN-627be60c9b", "The record describes disease determinants and burden. "
+                                 "Use Health geography when present, otherwise Population."),
+    "Paralympic Games": ("cat-culture", "Retain Cultural geography for an organized sporting event. "
+                         "The classification claim gives no evidence of visitor flows."),
+    "Reforestation": ("G000343", "Restoring damaged forests is a management practice. "
+                      "Sustainable forest management is more specific than Biogeography."),
+}
 
 
 def norm(value):
@@ -118,8 +134,28 @@ def inputs(full):
             if ref in candidates:
                 raise ValueError(f"repeated provisional ID {ref}")
             candidates[ref] = dict(c, batch=batch, wikipedia_title=titles[ref],
-                                   parent=parents.get(ref) or FALLBACK.get(name))
+                                   fallback=ref not in parents, parent=parents.get(ref) or FALLBACK.get(name))
     return batches, candidates
+
+
+def review(core, candidates, proposed):
+    """Decisions are specific to a directed pair and its labels, never a shared key."""
+    labels = {x["id"]: x["label"]["en"] for x in core["concepts"]}
+    labels.update({i: c["label"]["en"] for i, c in candidates.items()})
+    targets, decisions = dict(proposed), {}
+    with (ATLAS / "ingestion/fill-review.tsv").open(encoding="utf8", newline="") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            i, t = row["proposal"], row["target"]
+            if i not in candidates:
+                continue  # Short run without PR 83.
+            if (i in decisions or proposed[i] != t or i == t or labels[i] != row["label"]
+                    or labels[t] != row["target_label"] or not row["reason"].strip()):
+                raise ValueError(f"stale or duplicate review for {i}")
+            targets[i] = {"merge": t, "keep separate": i, "needs review": None}[row["decision"]]
+            decisions[i] = row
+    if set(decisions) != {i for i, t in proposed.items() if i != t}:
+        raise ValueError("unreviewed identity match")
+    return targets, decisions
 
 
 def tree(core, delta, mapping, new):
@@ -128,14 +164,19 @@ def tree(core, delta, mapping, new):
     base = dict(core, concepts=list(nodes.values()), headings=[],
                 navigation=[dict(child=i, parent=p) for i, p in primary.items()])
     delta = dict(concepts=[], categories=[], navigation=[], memberships=[])
+    categories = {x["id"] for x in core["categories"]}
     for ref, c in new.items():
         delta["concepts"].append(dict(c, id=ref))
         parent = c["parent"]
         if not parent:
             raise ValueError(f"missing placement for {ref}")
-        if parent.startswith("NAV-") and parent not in nodes:
-            raise ValueError(f"unknown heading {parent}")
-        if parent.startswith("NAV-"):
+        if c.get("fallback"):
+            preferred, _ = PLACEMENTS[c["label"]["en"]]
+            if preferred in new or preferred in nodes:
+                parent = preferred
+        if parent not in new and parent not in nodes and parent not in categories:
+            raise ValueError(f"unknown parent {parent}")
+        if parent in new or parent in nodes:
             delta["navigation"].append(dict(parent=parent, child=ref))
         else:
             delta["memberships"].append(dict(concept_id=ref, category_id=parent, role="primary"))
@@ -209,7 +250,9 @@ def layout(core, nodes, parents, new, claims, links):
 def simulate(full):
     core, delta, mapping = tax.dataset()
     batches, candidates = inputs(full)
-    targets, matches = resolve(core, candidates)
+    proposed, matches = resolve(core, candidates)
+    targets, decisions = review(core, candidates, proposed)
+    verdicts = Counter(row["decision"] for row in decisions.values())
     existing = {c["id"] for c in core["concepts"]}
     def target(i):
         return i if i in existing else targets.get(i)
@@ -226,7 +269,7 @@ def simulate(full):
             reason = gate(c, d["sources"])
             subject = target(c["subject"])
             if reason or not subject:
-                held[reason or "unresolved_subject"].append(f"{batch}/{ref}")
+                held[reason or ("subject_needs_review" if c["subject"] in decisions else "unresolved_subject")].append(f"{batch}/{ref}")
                 continue
             claims[ref] = subject
             wiki += all(d["sources"][e["source_id"]]["kind"] == "wikipedia" for e in c["evidence"])
@@ -234,7 +277,7 @@ def simulate(full):
     new = {i: c for i, c in candidates.items() if targets[i] == i and i in supported}
     for i, t in targets.items():
         if not t or (t not in existing and t not in new):
-            held["ambiguous_identity" if not t else "no_admitted_claim"].append(i)
+            held["identity_needs_review" if not t else "no_admitted_claim"].append(i)
     endpoints = existing | set(new)
     seen = {(r["from"], r["to"], r["type"]) for r in core["relationships"]}
     for batch, d in batches.items():
@@ -245,7 +288,8 @@ def simulate(full):
             reason = gate(r, d["sources"])
             if not reason:
                 if a not in endpoints or b not in endpoints:
-                    reason = "unresolved_endpoint"
+                    disputed = any(i in decisions and targets[i] is None for i in (r["from"], r["to"]))
+                    reason = "endpoint_needs_review" if disputed else "unresolved_endpoint"
                 elif a == b:
                     reason = "self_link"
                 elif edge in seen:
@@ -265,7 +309,7 @@ def simulate(full):
     duplicates = sum(t in candidates and i != t for i, t in targets.items())
     lines = [
         "# Fill ingestion preview", "",
-        "Offline projection only. All matches and placements need review. No IDs reserved or allocated.",
+        "Offline projection with editorial recommendations. No IDs reserved or allocated.",
         "", "Run `python -B -X utf8 08_Tools/extraction/fill_preview.py` from the repository root. "
         "On PR 82, append `--full PATH` pointing to the completed "
         "`03_Atlas_Core/proposals/full-concepts-01` directory from PR 83 to include it. "
@@ -273,7 +317,10 @@ def simulate(full):
         "Redirect stdout to save this report. Requires Python and Node.js.",
         "", "## Scope", "",
         f"- {len(candidates)} proposals from {', '.join(batches)}.",
-        f"- {core_matches} matches to Core, {duplicates} candidate duplicates, {len(new)} new concepts.",
+        f"- {len(decisions)} proposed matches reviewed. {verdicts['merge']} merge "
+        f"({core_matches} into Core and {duplicates} into other candidates), "
+        f"{verdicts['keep separate']} keep separate, {verdicts['needs review']} need review.",
+        f"- {len(new)} new concepts after excluding unresolved proposals.",
         f"- Core would grow from {len(existing)} to {len(existing)+len(new)} concepts.",
         f"- {len(claims)} of {sum(len(d['claims']) for d in batches.values())} source claims pass "
         f"({wiki} Wikipedia-only, {sum(admitted[i] for i in existing)} on existing concepts). "
@@ -290,19 +337,29 @@ def simulate(full):
         "The fills document a verbatim script check. Only excerpts are bundled, so this run relies on that "
         "check and cannot reconfirm the original passages. Wikipedia revisions qualify on their own. "
         "Upstream rejections stay excluded. No scientific verdicts or corrected knowledge are inferred.",
-        "", "## Proposed merges and conflicts", "",
-        "Exact normalized English, Thai, alias, legacy ID or article title matches form connected groups. "
-        "Earlier fills take precedence. Multiple Core hits block a group. Broad articles and homonyms can "
-        "create false positives. Inspect the matched keys before accepting any merge.", "",
-        "| Proposal | Label | Target | Target label | Shared keys or conflicting IDs |",
-        "|---|---|---|---|---|"]
+        "", "## Identity audit", "",
+        "Normalized English and Thai labels, aliases, legacy IDs and Wikipedia titles identify possible "
+        "matches. Decisions compare the scope of the labels and claims. Only merge rows redirect evidence. "
+        "Keep separate restores the original proposal. Needs review holds that proposal, its claims and "
+        "dependent links while retaining the proposed target. Counts refer to claim records, including "
+        "overlapping statements. See [review inputs](fill-review.tsv).", "",
+        "| Proposal | Label | Proposed target | Target label | Matched keys | Decision | Reason |",
+        "|---|---|---|---|---|---|---|"]
     label = lambda i: nodes[i]["label"]["en"].replace("|", "&#124;")
-    for i, c in candidates.items():
-        t = targets[i]
-        if t != i:
-            reason, hits = matches[i]
-            lines.append(f"| {i} | {c['label']['en']} | {t or 'hold'} | "
-                         f"{label(t) if t in nodes else '-'} | {', '.join(reason + hits)} |")
+    for i, row in decisions.items():
+        lines.append(f"| {i} | {row['label']} | {row['target']} | {row['target_label']} | "
+                     f"{', '.join(matches[i][0])} | {row['decision']} | {row['reason']} |")
+    lines += ["", "## Fallback placement audit", "",
+              "| Proposal | Original parent | Projected parent | Decision | Reason |",
+              "|---|---|---|---|---|"]
+    anchors = {c["id"]: c["anchor"] for c in core["categories"]}
+    for i, c in new.items():
+        if c["fallback"]:
+            title = c["label"]["en"]
+            original, projected = anchors[c["parent"]], parents[i]
+            action = "retain" if original == projected else "move"
+            lines.append(f"| {title} ({i}) | {label(original)} | {label(projected)} ({projected}) | "
+                         f"{action} | {PLACEMENTS[title][1]} |")
     lines += ["", "## Parents above ten", "",
               "Counts use taxonomy.py primary parents after the overlay. Unrelated pending ancestors are "
               "skipped. Keep existing headings whole where their named subject groups peer topics. "
@@ -330,7 +387,7 @@ def simulate(full):
     for i, c in candidates.items():
         t = targets[i]
         p = parents.get(t)
-        note = "fallback" if c["label"]["en"] in FALLBACK else ""
+        note = "fallback reviewed" if c["fallback"] else ""
         if norm(c["label"]["en"]) in headings:
             note += " heading " + headings[norm(c["label"]["en"])]
         place = f"{p} {label(p)}" if p else "root" if t in tax.BRANCH_ROOTS else "held"

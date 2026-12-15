@@ -1,132 +1,143 @@
 # Fill ingestion preview
 
-Offline projection only. All matches and placements need review. No IDs reserved or allocated.
+Offline projection with editorial recommendations. No IDs reserved or allocated.
 
 Run `python -B -X utf8 08_Tools/extraction/fill_preview.py` from the repository root. On PR 82, append `--full PATH` pointing to the completed `03_Atlas_Core/proposals/full-concepts-01` directory from PR 83 to include it. If present in the checkout, all seven batches are included automatically. Redirect stdout to save this report. Requires Python and Node.js.
 
 ## Scope
 
 - 3376 proposals from gapfill-01, core-concepts-01, batch-01, batch-02, batch-03, batch-04, batch-05, batch-06, batch-07.
-- 25 matches to Core, 79 candidate duplicates, 3272 new concepts.
-- Core would grow from 571 to 3843 concepts.
-- 12019 of 12020 source claims pass (6193 Wikipedia-only, 258 on existing concepts). Projected claim count 12700.
-- 2309 of 2349 proposed directed links survive endpoint, evidence and duplicate checks. Strength remains unassessed.
+- 104 proposed matches reviewed. 15 merge (2 into Core and 13 into other candidates), 80 keep separate, 9 need review.
+- 3352 new concepts after excluding unresolved proposals.
+- Core would grow from 571 to 3923 concepts.
+- 11992 of 12020 source claims pass (6184 Wikipedia-only, 187 on existing concepts). Projected claim count 12673.
+- 2316 of 2349 proposed directed links survive endpoint, evidence and duplicate checks. Strength remains unassessed.
 - 54 parents exceed ten direct children. No automatic splits.
-- Regions layout-check.cjs overall PASS. Projection with 3894 nodes including 51 headings has mean linked distance at 0.80 divided by that at 0.35 of 0.72496757 (limit 0.80). No unrelated staged layer.
-- Additional growth checks (nodes / ratio, limit 0.80) — 3894 / 0.75871507, 3894 / 0.75871507, 5000 / 0.74849164, 10000 / 0.76586833, 15000 / 0.75959084, 20000 / 0.74558292.
+- Regions layout-check.cjs overall PASS. Projection with 3974 nodes including 51 headings has mean linked distance at 0.80 divided by that at 0.35 of 0.72355360 (limit 0.80). No unrelated staged layer.
+- Additional growth checks (nodes / ratio, limit 0.80) — 3974 / 0.72956753, 3974 / 0.72956753, 5000 / 0.76991229, 10000 / 0.77299132, 15000 / 0.77295025, 20000 / 0.77890504.
 
 The source gate requires a matching HTTP(S) URL, nonblank quote and successful producer check. The fills document a verbatim script check. Only excerpts are bundled, so this run relies on that check and cannot reconfirm the original passages. Wikipedia revisions qualify on their own. Upstream rejections stay excluded. No scientific verdicts or corrected knowledge are inferred.
 
-## Proposed merges and conflicts
+## Identity audit
 
-Exact normalized English, Thai, alias, legacy ID or article title matches form connected groups. Earlier fills take precedence. Multiple Core hits block a group. Broad articles and homonyms can create false positives. Inspect the matched keys before accepting any merge.
+Normalized English and Thai labels, aliases, legacy IDs and Wikipedia titles identify possible matches. Decisions compare the scope of the labels and claims. Only merge rows redirect evidence. Keep separate restores the original proposal. Needs review holds that proposal, its claims and dependent links while retaining the proposed target. Counts refer to claim records, including overlapping statements. See [review inputs](fill-review.tsv).
 
-| Proposal | Label | Target | Target label | Shared keys or conflicting IDs |
+| Proposal | Label | Proposed target | Target label | Matched keys | Decision | Reason |
+|---|---|---|---|---|---|---|
+| TGN-f63e0e30e8 | River erosion and deposition | G000035 | Erosion | erosion | keep separate | River incision and deposition form a fluvial topic. Erosion alone omits deposition and includes other agents. |
+| TGN-b17591697b | Undernourishment | G000495 | Malnutrition | malnutrition | keep separate | The proposal concerns insufficient nourishment. Malnutrition also covers other nutritional imbalances. |
+| TGN-d5a6726d8c | Agricultural systems | G000045 | Agricultural geography | agriculture | keep separate | Farming systems are arrangements of production studied by agricultural geography. The article title Agriculture does not identify the discipline. |
+| TGN-911fbb6533 | Beach | G000465 | Sand beach | หาดทราย | keep separate | The shared Thai term suggests sand, but Beach does not specify sediment type. Sand beach is narrower. |
+| TGN-da3713c1cc | cultural geography and regional identities | G000040 | Cultural geography | cultural geography | merge | The claims cover the discipline, its origins and cultural landscapes. Core already includes identity in its scope. |
+| TGN-7c5a732c29 | economic geography and globalization | G000041 | Economic geography | economic geography | merge | The candidate defines economic geography and discusses trade as an application. Core covers the spatial organization of economic activity. |
+| TGN-f2efe842c3 | tourism and tourism management | G000046 | Tourism geography | tourism | needs review | The evidence covers travel and demand shocks. Decide whether the combined heading should cover management or the geography of tourism. |
+| TGN-6607b5d097 | Chemical weathering | G000592 | Weathering | weathering | keep separate | Reaction with water and gases is one mechanism of weathering. |
+| TGN-3bc3182b16 | Barrier reef | TGN-912b56f8f4 | Coral reef | coral reef | keep separate | The candidate explicitly lists barrier reefs as one of four reef forms. |
+| TGN-afb3f2e702 | Pluvial flood | G000505 | Flood | flood | keep separate | Rainfall flooding excludes other flood origins such as river overflow. |
+| TGN-13ca455f4b | Urban land use | TGN-aa201c78fe | Land use | land use | keep separate | Built-up urban uses are a specific setting within all land use. |
+| TGN-03c0217ade | Water stress | TGN-a19feedf2e | Water scarcity | water scarcity | keep separate | The stress claims describe symptoms and indices of scarcity. The scarcity record covers supply and demand. |
+| TGN-5bca6756fa | Biological weathering | G000592 | Weathering | weathering | keep separate | Organism-mediated weathering is one process within the broader weathering class. |
+| TGN-a5f807a645 | Isohyet | G000489 | Contour line | contour line | keep separate | An isohyet fixes rainfall for a period. Contours can represent many other variables. |
+| TGN-7ee7559812 | Mechanical weathering | G000592 | Weathering | weathering | keep separate | Physical breakdown is one weathering mechanism alongside chemical reactions. |
+| TGN-f42e06c597 | Neap tide | TGN-48591bc083 | Tide | tide | keep separate | Neap tide denotes the reduced-range phase of the tidal cycle. |
+| TGN-a7750ed355 | Spring tide | TGN-48591bc083 | Tide | tide | keep separate | Spring tide denotes the increased-range phase around new and full moons. |
+| TGN-ed6d1e6fda | Water insecurity | TGN-33e2b8b4d8 | Water security | water security | keep separate | Insecurity describes deprivation and risks. Its inverse is the desired security condition. |
+| TGN-9274746c0e | Demographic transition | TGN-a2715a1643 | Demographic transition model | demographic transition | keep separate | The historical demographic shift and the model explaining its stages serve different purposes even where claims overlap. |
+| TGN-4c3621649a | Malthusianism | TGN-8c78761b55 | Malthusian theory of population | malthusianism | merge | Both records describe the population and subsistence theory of Malthus and its constraints on living standards. |
+| TGN-de5f831f01 | Lapse rate | TGN-2494a2c4d0 | Environmental lapse rate | lapse rate | keep separate | The general rate applies to atmospheric variables. The environmental rate is the actual temperature profile at a place and time. |
+| TGN-135568fe89 | Climograph | TGN-4b97af62b0 | Climatograph | climograph | merge | Both define the same graphical climate summary using the term climograph. |
+| TGN-485786017d | Climate | G000028 | Climatology | climate | keep separate | Long-term weather patterns are the subject studied by climatology. The legacy key climate names the discipline. |
+| TGN-28e4244141 | Sustainable development | TGN-bc78bdfb0f | environmental geography and sustainable development | sustainable development | needs review | Both sets of claims define sustainable development, but the target also names environmental geography. Resolve the scope of that syllabus heading first. |
+| TGN-8d1cd3f01b | Agriculture | G000045 | Agricultural geography | agriculture | keep separate | Cultivation is an activity. Agricultural geography studies its spatial distribution. |
+| TGN-2ef7adb24b | Mass wasting | TGN-c8a997a48d | Mass movement | mass wasting | merge | Both cover gravity-driven downslope movement of material. Submarine slides in the target are examples of that movement. |
+| TGN-ba8b96b506 | Salinity | TGN-0f52afc077 | Ocean salinity | salinity | keep separate | Salinity also applies to lakes in the proposal. Ocean salinity restricts the water body. |
+| TGN-1db19285e4 | Culture | G000040 | Cultural geography | culture | keep separate | Culture is the subject of cultural geography. A short legacy key cannot equate it with the field. |
+| TGN-9e1f6748d3 | Shanty town | TGN-ed76c2b5fc | Slum | ชุมชนแออัด | keep separate | Improvised construction characterizes the shanty town record. Slum describes wider settlement conditions. |
+| TGN-3abeb21971 | Relative location | TGN-d219c68101 | Location | location | keep separate | Relative location describes relationships to other places. Location also admits absolute coordinates. |
+| TGN-76022a00a1 | Ocean | G000031 | Oceanography | ocean | keep separate | Oceans are water bodies. Oceanography is the discipline that studies them. |
+| TGN-33a692cbf0 | Cliffed coast | TGN-9579973461 | Sea cliff | cliffed coast | keep separate | A cliffed coast is a stretch of shoreline characterized by cliffs. A sea cliff is an individual feature, despite shared retreat claims. |
+| TGN-116e5576aa | Time–space compression | TGN-bdb788fb97 | Time-space compression | time space compression | merge | The dash is typographic. Both describe the same compression of perceived space and time. |
+| TGN-54c3b9cbf1 | Transport network analysis | TGN-b478d7aea7 | Transport network | transport network analysis | keep separate | Route analysis is a method applied to a network of nodes and edges. The network is the object analyzed. |
+| TGN-6f72ddbaf5 | Downhill creep | TGN-344d36ff93 | Soil creep | downhill creep | merge | Both definitions explicitly cover the slow downslope progression of rock and soil on gentle slopes. |
+| TGN-2ce4fb016b | Landform | TGN-93b5843a51 | landforms, landscapes and land use | landform | needs review | The target claims exemplify landforms but its heading also names landscapes and land use. Check whether it is a syllabus container. |
+| TGN-3d875cfed0 | Soil salinity | TGN-63beac70db | Soil salinization | soil salinity | keep separate | Soil salinity measures salt content. Salinization is the process increasing it. |
+| TGN-58c23f670b | Sea | G000064 | Southeast Asia | sea | keep separate | SEA abbreviates Southeast Asia here. The candidate describes a partially enclosed water body. |
+| TGN-b0a2a96847 | Climate model | TGN-47f7e1d182 | Climate model projection | climate model | keep separate | The model generates projections. A projection is an output under assumptions. |
+| TGN-8170f09e8a | Periglaciation | TGN-06ad801b66 | Periglacial environment | periglaciation | keep separate | Freeze-thaw processes shape the periglacial environment. The process and its setting need separate entries. |
+| TGN-69ebcd89b9 | Aerosol | TGN-5cb33577da | Volcanic aerosol | aerosol | keep separate | Volcanic aerosols are a source-specific subset of suspended particles. |
+| TGN-7c6d970149 | Integrated catchment management | TGN-6976df7b96 | Catchment management | integrated catchment management, การจัดการลุ่มน้ํา | merge | The target explicitly defines integrated management and discusses integration across scales and disciplines throughout. |
+| TGN-fb187254c1 | Watershed management | TGN-6976df7b96 | Catchment management | integrated catchment management, การจัดการลุ่มน้ํา | needs review | Watershed and catchment overlap, but the target emphasizes integrated planning while the proposal covers general runoff practices. Confirm intended scope. |
+| TGN-dbe33f48bd | Rainfed agriculture | TGN-c57ecd7587 | Dryland farming | เกษตรน้ําฝน | keep separate | Reliance on rainfall is broader than dry-season cultivation using residual moisture. |
+| TGN-5f131688e5 | Free-trade zone | TGN-312fa122e0 | Free trade area | เขตการค้าเสรี | keep separate | A special economic zone occupies a designated site. The trade area concerns agreements among economies. |
+| TGN-80b1651475 | Food loss and waste | TGN-502f7fee1e | Food waste | food loss and waste | needs review | The target uses waste broadly for losses along the chain. Decide whether to distinguish production losses from downstream waste before combining. |
+| TGN-b11232b2e0 | Human population projections | TGN-1f92cff43b | Population projection | การคาดประมาณประชากร | merge | Both estimate future human population sizes for specified dates using demographic data. |
+| TGN-91a6e1d474 | Cultural services | TGN-ffd10af16a | Ecosystem services | ecosystem service | keep separate | Cultural benefits are one class of ecosystem services. |
+| TGN-468705d656 | Inbound tourism | G000046 | Tourism geography | tourism | keep separate | Inbound visitor flows are a tourism measure within the discipline. |
+| TGN-921809aa07 | Linear dune | G000015 | Dune | dune | keep separate | A linear dune is one named morphological type of dune. |
+| TGN-6f416bed03 | Old-age dependency ratio | TGN-302d09da33 | Dependency ratio | dependency ratio | keep separate | Only the older dependent population enters this numerator. The general ratio can include children. |
+| TGN-f4225d78d0 | Outbound tourism | G000046 | Tourism geography | tourism | keep separate | Outbound travel describes departures from an origin. Tourism geography includes many other flows. |
+| TGN-1480947a5b | Polar cell | TGN-95f7cb1c09 | Global atmospheric circulation | atmospheric circulation | keep separate | The polar cell is one high-latitude component of global circulation. |
+| TGN-a3fc766912 | Regulating services | TGN-ffd10af16a | Ecosystem services | ecosystem service | keep separate | Regulating services are one explicitly enumerated service category. |
+| TGN-25a12b6d9d | Salinization | TGN-63beac70db | Soil salinization | soil salinity | merge | The unqualified proposal explicitly defines an increase in soil salt content and covers the same drought and irrigation processes. |
+| TGN-40b2fb5324 | Supporting services | TGN-ffd10af16a | Ecosystem services | ecosystem service | keep separate | Supporting services are one ecosystem service category. |
+| TGN-6bb5bf2094 | Youth dependency ratio | TGN-302d09da33 | Dependency ratio | dependency ratio | keep separate | This numerator counts young dependents only. The general ratio also covers older dependents. |
+| TGN-146b6bc1b6 | Fracking | TGN-5db7d98820 | Hydraulic fracturing | fracking | merge | Both terms refer to the same pressure-driven well stimulation technique. |
+| TGN-f85cae2975 | Marine coastal ecosystem | TGN-717a2be479 | Coastal ecosystems | marine coastal ecosystem | needs review | Both describe marine examples, but the target also describes coastal ecosystems generally. Check whether its scope includes nonmarine habitats. |
+| TGN-5071b0f563 | Sedimentary budget | TGN-5e501ddfe7 | Sediment budget | sedimentary budget | merge | Both define the coastal accounting of sediment inputs and outputs using sources and sinks. |
+| TGN-634dbd253b | Water extraction | TGN-a7a6cbbb5d | Water withdrawal | water extraction | merge | Both describe removal of water from a source and trace the same groundwater pressure and saltwater effects. |
+| TGN-2be9e4f5b2 | Urban microclimate | TGN-26ae17ee06 | Microclimate | microclimate, ภูมิอากาศจุลภาค | keep separate | Urban conditions restrict this microclimate topic to built environments. |
+| TGN-0b2272cc2c | Rangeland | TGN-1cdda02736 | Pasture | ทุ่งหญ้าเลี้ยงสัตว์ | keep separate | Rangelands encompass extensive grazing landscapes. The pasture record explicitly distinguishes a narrower land class. |
+| TGN-b1dd5ab01c | Greywater | TGN-beff86dacd | Effluent | น้ําทิ้ง | keep separate | Greywater is a household wastewater stream. Effluent also covers industrial discharges. |
+| TGN-ca6d0e3aaa | Stage (hydrology) | TGN-2acd312aaa | Water level | ระดับน้ํา | merge | The target explicitly gives stage and gauge height as names for water level relative to a datum. |
+| TGN-e41813b99e | Torrid zone | TGN-5e8c5dbcb3 | Tropics | เขตร้อน | keep separate | The proposal concerns a historical climatic classification and its assumptions. The target describes the physical tropics and their changing extent. |
+| TGN-66a67957ed | International waters | TGN-0893e49e03 | Transboundary water resources | international waters | needs review | The proposal uses international waters informally for shared systems. Confirm the intended usage before equating it with cross-border resources. |
+| TGN-3498f714af | Resource rent | TGN-6c7fbf4c81 | Natural resource rent | resource rent | merge | Both use the same natural dividend framework of differential, regulatory and locational rents. |
+| TGN-241fd2dfc3 | Apophyte | TGN-72ba59d473 | Anthropophyte | synanthrope | keep separate | The proposal specifies native origin and the target specifies introduced origin. Both share a broader synanthrope article. |
+| TGN-3dee40e6b4 | Base saturation | TGN-7be72b14ad | Cation-exchange capacity | cation exchange capacity | keep separate | Base saturation is the percentage of exchange capacity occupied by bases. Capacity is the denominator. |
+| TGN-6a517a8549 | Biomass gasification | TGN-558e4e74de | Gasification | gasification | keep separate | Biomass specifies a feedstock. The target also includes coal gasification. |
+| TGN-2e88da774f | Biotic pump | TGN-d48682f1b4 | Biological pump | ปั๊มชีวภาพ | keep separate | The biotic pump proposal concerns atmospheric winds. The biological pump record describes carbon transport into the ocean. |
+| TGN-17f5c097a4 | Box canyon | TGN-c83039d1ac | Canyon | canyon | keep separate | A box canyon is a specific canyon form with a restricted end. |
+| TGN-3a9e394304 | Class A pan | TGN-23a93d91f2 | Pan evaporation | pan evaporation | keep separate | Class A identifies a standardized instrument design. Pan evaporation is the measurement taken with it. |
+| TGN-6f669c81f1 | Complex crater | TGN-c2b3b0d73a | Central peak | complex crater | keep separate | A central peak is a feature of some complex craters. Other complex craters have rings instead. |
+| TGN-5802735642 | Endangered language | TGN-a59a3daf30 | Language endangerment | endangered language | needs review | The records repeat the same risk definition but distinguish an at-risk language from the endangerment process. Decide whether to model both. |
+| TGN-960ae1cf8e | Environmental monitoring | TGN-2404453e8e | Environmental audit | การตรวจสอบสิ่งแวดล้อม | keep separate | Monitoring collects observations over time. Auditing evaluates performance against criteria. |
+| TGN-85e6693cd3 | Evaporation pan | TGN-23a93d91f2 | Pan evaporation | pan evaporation | keep separate | The evaporation pan is the instrument used to measure the evaporation quantity. |
+| TGN-69ccf86134 | Flexible specialization | TGN-c2c5bcec4b | Post-Fordism | post fordism | keep separate | Flexible specialization is a production strategy. Post-Fordism also describes changes in labor and markets. |
+| TGN-804f6f8c72 | Frozen fog | G000386 | Fog | fog | needs review | The label says frozen fog but the evidence describes freezing of supercooled droplets on contact. Resolve terminology before placing this under Fog. |
+| TGN-b5163b0620 | Furrow irrigation | TGN-8c1fd97a29 | Surface irrigation | surface irrigation | keep separate | Furrows are one method of distributing surface irrigation water. |
+| TGN-73dfd5cb31 | Getis-Ord General G | TGN-c2236969cd | Hot spot analysis | getis ord statistics | keep separate | General G measures overall spatial association. Hot spot analysis also addresses local clusters. |
+| TGN-347ca596e0 | Hotine oblique Mercator projection | TGN-51b9508f03 | Oblique Mercator projection | oblique mercator projection | keep separate | Hotine specifies a particular formulation of the broader oblique projection. |
+| TGN-a2d8503310 | Ideoscape | TGN-fdafab13d6 | Global cultural flows | global cultural flows | keep separate | Ideoscape is explicitly one of five cultural flows. |
+| TGN-5e9824ef89 | Isodrosotherm | G000489 | Contour line | contour line | keep separate | This contour holds dew point constant. The target permits other variables. |
+| TGN-e44b6c1eb0 | Isogon (meteorology) | G000489 | Contour line | contour line | keep separate | The meteorological isogon joins equal directions. Contour line is generic. |
+| TGN-fd84e114bf | Isohume | G000489 | Contour line | contour line | keep separate | An isohume joins equal relative humidity values, one contour variable. |
+| TGN-e585682d2c | Lower plane bed | TGN-d2cdddb8f2 | Bedform | bedform | keep separate | A lower plane bed is a particular flat river bed configuration. |
+| TGN-f20f5a26ad | Macroburst | TGN-7a0b86e5e6 | Downburst | downburst | keep separate | The record distinguishes large macrobursts from microbursts within downbursts. |
+| TGN-c8e4999418 | Mini-supercell | TGN-bce17fd807 | Supercell | supercell | keep separate | The miniature storm is a size-specific supercell subtype. |
+| TGN-0fdeef900d | Nacreous cloud | TGN-c336f911e0 | Polar stratospheric cloud | polar stratospheric cloud | keep separate | The candidate explicitly limits nacreous clouds to Type II of the broader stratospheric class. |
+| TGN-59aea645fe | Nilas | TGN-79ffdc139b | Sea ice | sea ice | keep separate | Nilas is a thin crust with a thickness criterion. Sea ice includes thicker forms. |
+| TGN-60dad4389c | Prograde metamorphism | TGN-5a5638eeac | Metamorphism | metamorphism | keep separate | Prograde specifies a direction of changing metamorphic conditions. |
+| TGN-83f81bc155 | Reflective surfaces (climate engineering) | TGN-b14fa3e1e2 | Cool roof | reflective surfaces climate engineering | keep separate | Reflective surfaces cover a wider intervention class. Roofs are one application. |
+| TGN-a1c56eb412 | Semivariogram | TGN-322e113acc | Variogram | variogram | keep separate | The candidate explicitly states that the variogram is twice the semivariogram. |
+| TGN-9e82748a8b | Separatism | TGN-943df06a52 | Partition (politics) | การแบ่งแยกดินแดน | keep separate | Separatism is a political aim or movement. Partition describes territorial division. |
+| TGN-5910e91d39 | Stage–discharge relation | TGN-ea460005b3 | Stream gauge | stream gauge | keep separate | A rating relation converts measured stage into discharge. The gauge is the observation site. |
+| TGN-d99fa74d0a | Statistical hydrology | G000030 | Hydrology | hydrology | keep separate | Statistical methods applied to water data form one approach within hydrology. |
+| TGN-8137a13083 | Thaw lake | TGN-3c9ae33b1e | Thermokarst | thermokarst | keep separate | A thaw lake is a water body resulting from ground thaw. Thermokarst describes the process or terrain. |
+| TGN-5564406980 | Transmissivity | TGN-8452e60e0f | Hydraulic conductivity | hydraulic conductivity | keep separate | Transmissivity incorporates saturated thickness. Hydraulic conductivity characterizes the material. |
+| TGN-00f14f814a | Tropospheric delay | TGN-7e0e657d29 | Ionospheric delay | error analysis for the global positioning system | keep separate | The propagation delays arise in different atmospheric layers and require distinct corrections. |
+| TGN-3aec3c1221 | Untied aid | TGN-65f8be615c | Tied aid | tied aid | keep separate | Untied and tied aid impose opposite procurement conditions. |
+| TGN-975bf8d8d2 | Wind ripple | TGN-8d651f8567 | Wind abrasion | aeolian processes | keep separate | A wind ripple is a bedform. Abrasion describes wear by transported material. |
+| TGN-6e0e499d59 | Zonal flow | TGN-2f618c84b9 | Zonal and meridional flow | zonal and meridional flow | keep separate | Zonal flow is one directional component. The target explicitly includes the meridional counterpart. |
+
+## Fallback placement audit
+
+| Proposal | Original parent | Projected parent | Decision | Reason |
 |---|---|---|---|---|
-| TGN-f63e0e30e8 | River erosion and deposition | G000035 | Erosion | erosion, G000035 |
-| TGN-b17591697b | Undernourishment | G000495 | Malnutrition | malnutrition, G000495 |
-| TGN-d5a6726d8c | Agricultural systems | G000045 | Agricultural geography | agriculture, G000045 |
-| TGN-911fbb6533 | Beach | G000465 | Sand beach | หาดทราย, G000465 |
-| TGN-da3713c1cc | cultural geography and regional identities | G000040 | Cultural geography | cultural geography, G000040 |
-| TGN-7c5a732c29 | economic geography and globalization | G000041 | Economic geography | economic geography, G000041 |
-| TGN-f2efe842c3 | tourism and tourism management | G000046 | Tourism geography | tourism, G000046 |
-| TGN-6607b5d097 | Chemical weathering | G000592 | Weathering | weathering, G000592 |
-| TGN-3bc3182b16 | Barrier reef | TGN-912b56f8f4 | Coral reef | coral reef |
-| TGN-afb3f2e702 | Pluvial flood | G000505 | Flood | flood, G000505 |
-| TGN-13ca455f4b | Urban land use | TGN-aa201c78fe | Land use | land use |
-| TGN-03c0217ade | Water stress | TGN-a19feedf2e | Water scarcity | water scarcity |
-| TGN-5bca6756fa | Biological weathering | G000592 | Weathering | weathering, G000592 |
-| TGN-a5f807a645 | Isohyet | G000489 | Contour line | contour line, G000489 |
-| TGN-7ee7559812 | Mechanical weathering | G000592 | Weathering | weathering, G000592 |
-| TGN-f42e06c597 | Neap tide | TGN-48591bc083 | Tide | tide |
-| TGN-a7750ed355 | Spring tide | TGN-48591bc083 | Tide | tide |
-| TGN-ed6d1e6fda | Water insecurity | TGN-33e2b8b4d8 | Water security | water security |
-| TGN-9274746c0e | Demographic transition | TGN-a2715a1643 | Demographic transition model | demographic transition |
-| TGN-4c3621649a | Malthusianism | TGN-8c78761b55 | Malthusian theory of population | malthusianism |
-| TGN-de5f831f01 | Lapse rate | TGN-2494a2c4d0 | Environmental lapse rate | lapse rate |
-| TGN-135568fe89 | Climograph | TGN-4b97af62b0 | Climatograph | climograph |
-| TGN-485786017d | Climate | G000028 | Climatology | climate, G000028 |
-| TGN-28e4244141 | Sustainable development | TGN-bc78bdfb0f | environmental geography and sustainable development | sustainable development |
-| TGN-8d1cd3f01b | Agriculture | G000045 | Agricultural geography | agriculture, G000045 |
-| TGN-2ef7adb24b | Mass wasting | TGN-c8a997a48d | Mass movement | mass wasting |
-| TGN-ba8b96b506 | Salinity | TGN-0f52afc077 | Ocean salinity | salinity |
-| TGN-1db19285e4 | Culture | G000040 | Cultural geography | culture, G000040 |
-| TGN-9e1f6748d3 | Shanty town | TGN-ed76c2b5fc | Slum | ชุมชนแออัด |
-| TGN-3abeb21971 | Relative location | TGN-d219c68101 | Location | location |
-| TGN-76022a00a1 | Ocean | G000031 | Oceanography | ocean, G000031 |
-| TGN-33a692cbf0 | Cliffed coast | TGN-9579973461 | Sea cliff | cliffed coast |
-| TGN-116e5576aa | Time–space compression | TGN-bdb788fb97 | Time-space compression | time space compression |
-| TGN-54c3b9cbf1 | Transport network analysis | TGN-b478d7aea7 | Transport network | transport network analysis |
-| TGN-6f72ddbaf5 | Downhill creep | TGN-344d36ff93 | Soil creep | downhill creep |
-| TGN-2ce4fb016b | Landform | TGN-93b5843a51 | landforms, landscapes and land use | landform |
-| TGN-3d875cfed0 | Soil salinity | TGN-63beac70db | Soil salinization | soil salinity |
-| TGN-58c23f670b | Sea | G000064 | Southeast Asia | sea, G000064 |
-| TGN-b0a2a96847 | Climate model | TGN-47f7e1d182 | Climate model projection | climate model |
-| TGN-8170f09e8a | Periglaciation | TGN-06ad801b66 | Periglacial environment | periglaciation |
-| TGN-69ebcd89b9 | Aerosol | TGN-5cb33577da | Volcanic aerosol | aerosol |
-| TGN-7c6d970149 | Integrated catchment management | TGN-6976df7b96 | Catchment management | integrated catchment management, การจัดการลุ่มน้ํา |
-| TGN-fb187254c1 | Watershed management | TGN-6976df7b96 | Catchment management | integrated catchment management, การจัดการลุ่มน้ํา |
-| TGN-dbe33f48bd | Rainfed agriculture | TGN-c57ecd7587 | Dryland farming | เกษตรน้ําฝน |
-| TGN-5f131688e5 | Free-trade zone | TGN-312fa122e0 | Free trade area | เขตการค้าเสรี |
-| TGN-80b1651475 | Food loss and waste | TGN-502f7fee1e | Food waste | food loss and waste |
-| TGN-b11232b2e0 | Human population projections | TGN-1f92cff43b | Population projection | การคาดประมาณประชากร |
-| TGN-91a6e1d474 | Cultural services | TGN-ffd10af16a | Ecosystem services | ecosystem service |
-| TGN-468705d656 | Inbound tourism | G000046 | Tourism geography | tourism, G000046 |
-| TGN-921809aa07 | Linear dune | G000015 | Dune | dune, G000015 |
-| TGN-6f416bed03 | Old-age dependency ratio | TGN-302d09da33 | Dependency ratio | dependency ratio |
-| TGN-f4225d78d0 | Outbound tourism | G000046 | Tourism geography | tourism, G000046 |
-| TGN-1480947a5b | Polar cell | TGN-95f7cb1c09 | Global atmospheric circulation | atmospheric circulation |
-| TGN-a3fc766912 | Regulating services | TGN-ffd10af16a | Ecosystem services | ecosystem service |
-| TGN-25a12b6d9d | Salinization | TGN-63beac70db | Soil salinization | soil salinity |
-| TGN-40b2fb5324 | Supporting services | TGN-ffd10af16a | Ecosystem services | ecosystem service |
-| TGN-6bb5bf2094 | Youth dependency ratio | TGN-302d09da33 | Dependency ratio | dependency ratio |
-| TGN-146b6bc1b6 | Fracking | TGN-5db7d98820 | Hydraulic fracturing | fracking |
-| TGN-f85cae2975 | Marine coastal ecosystem | TGN-717a2be479 | Coastal ecosystems | marine coastal ecosystem |
-| TGN-5071b0f563 | Sedimentary budget | TGN-5e501ddfe7 | Sediment budget | sedimentary budget |
-| TGN-634dbd253b | Water extraction | TGN-a7a6cbbb5d | Water withdrawal | water extraction |
-| TGN-2be9e4f5b2 | Urban microclimate | TGN-26ae17ee06 | Microclimate | microclimate, ภูมิอากาศจุลภาค |
-| TGN-0b2272cc2c | Rangeland | TGN-1cdda02736 | Pasture | ทุ่งหญ้าเลี้ยงสัตว์ |
-| TGN-b1dd5ab01c | Greywater | TGN-beff86dacd | Effluent | น้ําทิ้ง |
-| TGN-ca6d0e3aaa | Stage (hydrology) | TGN-2acd312aaa | Water level | ระดับน้ํา |
-| TGN-e41813b99e | Torrid zone | TGN-5e8c5dbcb3 | Tropics | เขตร้อน |
-| TGN-66a67957ed | International waters | TGN-0893e49e03 | Transboundary water resources | international waters |
-| TGN-3498f714af | Resource rent | TGN-6c7fbf4c81 | Natural resource rent | resource rent |
-| TGN-241fd2dfc3 | Apophyte | TGN-72ba59d473 | Anthropophyte | synanthrope |
-| TGN-3dee40e6b4 | Base saturation | TGN-7be72b14ad | Cation-exchange capacity | cation exchange capacity |
-| TGN-6a517a8549 | Biomass gasification | TGN-558e4e74de | Gasification | gasification |
-| TGN-2e88da774f | Biotic pump | TGN-d48682f1b4 | Biological pump | ปั๊มชีวภาพ |
-| TGN-17f5c097a4 | Box canyon | TGN-c83039d1ac | Canyon | canyon |
-| TGN-3a9e394304 | Class A pan | TGN-23a93d91f2 | Pan evaporation | pan evaporation |
-| TGN-6f669c81f1 | Complex crater | TGN-c2b3b0d73a | Central peak | complex crater |
-| TGN-5802735642 | Endangered language | TGN-a59a3daf30 | Language endangerment | endangered language |
-| TGN-960ae1cf8e | Environmental monitoring | TGN-2404453e8e | Environmental audit | การตรวจสอบสิ่งแวดล้อม |
-| TGN-85e6693cd3 | Evaporation pan | TGN-23a93d91f2 | Pan evaporation | pan evaporation |
-| TGN-69ccf86134 | Flexible specialization | TGN-c2c5bcec4b | Post-Fordism | post fordism |
-| TGN-804f6f8c72 | Frozen fog | G000386 | Fog | fog, G000386 |
-| TGN-b5163b0620 | Furrow irrigation | TGN-8c1fd97a29 | Surface irrigation | surface irrigation |
-| TGN-73dfd5cb31 | Getis-Ord General G | TGN-c2236969cd | Hot spot analysis | getis ord statistics |
-| TGN-347ca596e0 | Hotine oblique Mercator projection | TGN-51b9508f03 | Oblique Mercator projection | oblique mercator projection |
-| TGN-a2d8503310 | Ideoscape | TGN-fdafab13d6 | Global cultural flows | global cultural flows |
-| TGN-5e9824ef89 | Isodrosotherm | G000489 | Contour line | contour line, G000489 |
-| TGN-e44b6c1eb0 | Isogon (meteorology) | G000489 | Contour line | contour line, G000489 |
-| TGN-fd84e114bf | Isohume | G000489 | Contour line | contour line, G000489 |
-| TGN-e585682d2c | Lower plane bed | TGN-d2cdddb8f2 | Bedform | bedform |
-| TGN-f20f5a26ad | Macroburst | TGN-7a0b86e5e6 | Downburst | downburst |
-| TGN-c8e4999418 | Mini-supercell | TGN-bce17fd807 | Supercell | supercell |
-| TGN-0fdeef900d | Nacreous cloud | TGN-c336f911e0 | Polar stratospheric cloud | polar stratospheric cloud |
-| TGN-59aea645fe | Nilas | TGN-79ffdc139b | Sea ice | sea ice |
-| TGN-60dad4389c | Prograde metamorphism | TGN-5a5638eeac | Metamorphism | metamorphism |
-| TGN-83f81bc155 | Reflective surfaces (climate engineering) | TGN-b14fa3e1e2 | Cool roof | reflective surfaces climate engineering |
-| TGN-a1c56eb412 | Semivariogram | TGN-322e113acc | Variogram | variogram |
-| TGN-9e82748a8b | Separatism | TGN-943df06a52 | Partition (politics) | การแบ่งแยกดินแดน |
-| TGN-5910e91d39 | Stage–discharge relation | TGN-ea460005b3 | Stream gauge | stream gauge |
-| TGN-d99fa74d0a | Statistical hydrology | G000030 | Hydrology | hydrology, G000030 |
-| TGN-8137a13083 | Thaw lake | TGN-3c9ae33b1e | Thermokarst | thermokarst |
-| TGN-5564406980 | Transmissivity | TGN-8452e60e0f | Hydraulic conductivity | hydraulic conductivity |
-| TGN-00f14f814a | Tropospheric delay | TGN-7e0e657d29 | Ionospheric delay | error analysis for the global positioning system |
-| TGN-3aec3c1221 | Untied aid | TGN-65f8be615c | Tied aid | tied aid |
-| TGN-975bf8d8d2 | Wind ripple | TGN-8d651f8567 | Wind abrasion | aeolian processes |
-| TGN-6e0e499d59 | Zonal flow | TGN-2f618c84b9 | Zonal and meridional flow | zonal and meridional flow |
+| Electric vehicle (TGN-0a2e23a305) | Economic geography | Transport (TGN-c10d76c9a4) | move | Electric propulsion defines a mode of transport. Use Economic geography when Transport is absent. |
+| Malaria (TGN-bd120a908e) | Population | Health geography (TGN-627be60c9b) | move | The claims concern the distribution of a mosquito-borne disease. Health geography covers disease patterns. Population is the broader alternative. |
+| Non-communicable disease (TGN-710922800c) | Population | Health geography (TGN-627be60c9b) | move | The record describes disease determinants and burden. Use Health geography when present, otherwise Population. |
+| Paralympic Games (TGN-04911d126b) | Cultural geography | Cultural geography (G000040) | retain | Retain Cultural geography for an organized sporting event. The classification claim gives no evidence of visitor flows. |
+| Reforestation (TGN-e8beaa91ec) | Biogeography | Sustainable forest management (G000343) | move | Restoring damaged forests is a management practice. Sustainable forest management is more specific than Biogeography. |
 
 ## Parents above ten
 
@@ -134,52 +145,52 @@ Counts use taxonomy.py primary parents after the overlay. Unrelated pending ance
 
 | Parent | Name | Before | Added | After | Recommendation and reason |
 |---|---|---:|---:|---:|---|
-| G000001 | Geomorphology | 9 | 256 | 265 | Review. Broad category anchor used as a fallback. |
-| G000032 | Biogeography | 6 | 220 | 226 | Review. Broad category anchor used as a fallback. |
-| G000029 | Meteorology | 10 | 195 | 205 | Review. Broad category anchor used as a fallback. |
-| G000034 | Geology | 7 | 193 | 200 | Review. Broad category anchor used as a fallback. |
-| G000030 | Hydrology | 5 | 188 | 193 | Review. Broad category anchor used as a fallback. |
-| G000031 | Oceanography | 1 | 156 | 157 | Review. Broad category anchor used as a fallback. |
-| G000042 | Urban geography | 8 | 134 | 142 | Review. Broad category anchor used as a fallback. |
-| G000033 | Soil geography | 4 | 136 | 140 | Review. Broad category anchor used as a fallback. |
-| G000028 | Climatology | 7 | 103 | 110 | Review. Broad category anchor used as a fallback. |
-| G000055 | Cartography | 10 | 98 | 108 | Review. Broad category anchor used as a fallback. |
+| G000001 | Geomorphology | 9 | 267 | 276 | Review. Broad category anchor used as a fallback. |
+| G000032 | Biogeography | 6 | 223 | 229 | Review. Broad category anchor used as a fallback. |
+| G000029 | Meteorology | 10 | 202 | 212 | Review. Broad category anchor used as a fallback. |
+| G000034 | Geology | 7 | 194 | 201 | Review. Broad category anchor used as a fallback. |
+| G000030 | Hydrology | 5 | 195 | 200 | Review. Broad category anchor used as a fallback. |
+| G000031 | Oceanography | 1 | 161 | 162 | Review. Broad category anchor used as a fallback. |
+| G000042 | Urban geography | 8 | 135 | 143 | Review. Broad category anchor used as a fallback. |
+| G000033 | Soil geography | 4 | 138 | 142 | Review. Broad category anchor used as a fallback. |
+| G000028 | Climatology | 7 | 109 | 116 | Review. Broad category anchor used as a fallback. |
+| G000055 | Cartography | 10 | 99 | 109 | Review. Broad category anchor used as a fallback. |
 | G000041 | Economic geography | 5 | 98 | 103 | Review. Broad category anchor used as a fallback. |
-| G000043 | Political geography | 0 | 100 | 100 | Review. Broad category anchor used as a fallback. |
-| G000045 | Agricultural geography | 4 | 83 | 87 | Review. Broad category anchor used as a fallback. |
-| G000039 | Population | 5 | 76 | 81 | Review. Broad category anchor used as a fallback. |
+| G000043 | Political geography | 0 | 101 | 101 | Review. Broad category anchor used as a fallback. |
+| G000045 | Agricultural geography | 4 | 87 | 91 | Review. Broad category anchor used as a fallback. |
+| G000039 | Population | 5 | 77 | 82 | Review. Broad category anchor used as a fallback. |
 | G000057 | Remote sensing | 6 | 71 | 77 | Review. Broad category anchor used as a fallback. |
-| NAV-3069c38c69 | Coastal processes and landforms | 7 | 59 | 66 | Keep whole. The same subject covers Coastal defence, Bayhead, Coastal flooding. A numerical split would separate related topics. |
-| NAV-N-6fb41e0ac2 | Energy and heat | 5 | 59 | 64 | Keep whole. The same subject covers Geothermal activity, Geothermal energy, Offshore wind power. A numerical split would separate related topics. |
+| NAV-3069c38c69 | Coastal processes and landforms | 7 | 60 | 67 | Keep whole. The same subject covers Coastal defence, Bayhead, Coastal flooding. A numerical split would separate related topics. |
+| NAV-N-6fb41e0ac2 | Energy and heat | 5 | 60 | 65 | Keep whole. The same subject covers Geothermal activity, Geothermal energy, Offshore wind power. A numerical split would separate related topics. |
 | NAV-core-pollution | Pollution and environmental degradation | 7 | 56 | 63 | Keep whole. The same subject covers Polluter pays principle, Point source pollution, Waste-to-energy. A numerical split would separate related topics. |
+| G000040 | Cultural geography | 6 | 54 | 60 | Review. Broad category anchor used as a fallback. |
 | NAV-N-91eb85885a | Volcanism and volcanic products | 7 | 52 | 59 | Keep whole. The same subject covers Volcanic cone, Large igneous province, Pit crater. A numerical split would separate related topics. |
-| G000040 | Cultural geography | 6 | 52 | 58 | Review. Broad category anchor used as a fallback. |
-| G000056 | GIS | 5 | 43 | 48 | Review. Broad category anchor used as a fallback. |
-| G000059 | Spatial statistics | 1 | 46 | 47 | Review. Broad category anchor used as a fallback. |
-| NAV-N-3a35828875 | Water quality and pollution | 4 | 43 | 47 | Keep whole. The same subject covers Oil spill, Nonpoint source pollution, Coliform bacteria. A numerical split would separate related topics. |
+| G000056 | GIS | 5 | 44 | 49 | Review. Broad category anchor used as a fallback. |
+| G000059 | Spatial statistics | 1 | 48 | 49 | Review. Broad category anchor used as a fallback. |
+| NAV-N-3a35828875 | Water quality and pollution | 4 | 45 | 49 | Keep whole. The same subject covers Oil spill, Nonpoint source pollution, Coliform bacteria. A numerical split would separate related topics. |
+| NAV-N-411432ab38 | Environmental management instruments | 9 | 34 | 43 | Keep whole. The same subject covers Pigouvian tax, DPSIR, Emissions trading. A numerical split would separate related topics. |
 | NAV-tou-types | Types of tourism | 1 | 42 | 43 | Keep whole. The same subject covers Religious tourism, Yoga tourism, Astrotourism. A numerical split would separate related topics. |
-| NAV-N-411432ab38 | Environmental management instruments | 9 | 33 | 42 | Keep whole. The same subject covers Pigouvian tax, DPSIR, Emissions trading. A numerical split would separate related topics. |
-| NAV-agr-systems | Agricultural systems | 4 | 36 | 40 | Keep whole. The same subject covers Industrial agriculture, Intercropping, Convertible husbandry. A numerical split would separate related topics. |
+| NAV-agr-systems | Agricultural systems | 4 | 37 | 41 | Keep whole. The same subject covers Industrial agriculture, Intercropping, Convertible husbandry. A numerical split would separate related topics. |
 | NAV-N-8edd1c2484 | Plate tectonics and plate boundaries | 4 | 35 | 39 | Keep whole. The same subject covers Andesite line, Passive margin, Pull-apart basin. A numerical split would separate related topics. |
-| G000044 | Development | 4 | 32 | 36 | Review. Broad category anchor used as a fallback. |
+| G000044 | Development | 4 | 34 | 38 | Review. Broad category anchor used as a fallback. |
 | G000027 | Physical geography | 9 | 26 | 35 | Review. Broad category anchor used as a fallback. |
+| NAV-clim-circulation | Atmospheric circulation | 6 | 28 | 34 | Keep whole. The same subject covers Antarctic oscillation, Polar cell, Brewer–Dobson circulation. A numerical split would separate related topics. |
 | G000060 | Fieldwork | 0 | 33 | 33 | Review. Broad category anchor used as a fallback. |
 | G000048 | Integrated geography | 9 | 23 | 32 | Review. Broad category anchor used as a fallback. |
 | NAV-0b7c962554 | Mineral properties and deposits | 3 | 29 | 32 | Keep whole. The same subject covers Tailings, Seafloor massive sulfide deposits, Feldspar. A numerical split would separate related topics. |
-| NAV-clim-circulation | Atmospheric circulation | 6 | 26 | 32 | Keep whole. The same subject covers Antarctic oscillation, Brewer–Dobson circulation, Intertropical Convergence Zone. A numerical split would separate related topics. |
 | NAV-geo-sediment | Sediments and their properties | 6 | 26 | 32 | Keep whole. The same subject covers Sapropel, Colluvium, Turbidite. A numerical split would separate related topics. |
-| NAV-e6b5856f92 | Storms and cyclones | 5 | 24 | 29 | Keep whole. The same subject covers Explosive cyclogenesis, Funnel cloud, Tornadogenesis. A numerical split would separate related topics. |
+| NAV-e6b5856f92 | Storms and cyclones | 5 | 26 | 31 | Keep whole. The same subject covers Explosive cyclogenesis, Funnel cloud, Tornadogenesis. A numerical split would separate related topics. |
 | G000038 | Human geography | 9 | 16 | 25 | Review. Broad category anchor used as a fallback. |
 | NAV-dev-theories | Development theories and models | 0 | 25 | 25 | Keep whole. The same subject covers Capability approach, Periphery countries, Harris–Todaro model. A numerical split would separate related topics. |
 | NAV-geo-landforms | Landforms and landscapes | 5 | 20 | 25 | Keep whole. The same subject covers Alluvial fan, Peninsula, Kame delta. A numerical split would separate related topics. |
+| G000002 | Aeolian geomorphology | 8 | 15 | 23 | Review. Broad category anchor used as a fallback. |
+| G000067 | Core concepts | 4 | 19 | 23 | Review. Broad category anchor used as a fallback. |
 | NAV-5d7b4465e4 | Radiation and the atmosphere | 5 | 18 | 23 | Keep whole. The same subject covers Crepuscular rays, Irradiance, Radiative transfer. A numerical split would separate related topics. |
 | NAV-64d6053a0e | Clouds and precipitation | 9 | 14 | 23 | Keep whole. The same subject covers Lenticular cloud, Ice pellets, Rain. A numerical split would separate related topics. |
 | NAV-772bf8bad8 | Rocks and the rock cycle | 7 | 16 | 23 | Keep whole. The same subject covers Igneous differentiation, Breccia, Metamorphism. A numerical split would separate related topics. |
 | NAV-dev-indicators | Development indicators and country groups | 3 | 20 | 23 | Keep whole. The same subject covers Gross enrolment ratio, Maternal mortality ratio, Improved water source. A numerical split would separate related topics. |
-| G000067 | Core concepts | 4 | 18 | 22 | Review. Broad category anchor used as a fallback. |
-| G000002 | Aeolian geomorphology | 8 | 13 | 21 | Review. Broad category anchor used as a fallback. |
+| G000058 | GNSS | 0 | 22 | 22 | Review. Broad category anchor used as a fallback. |
 | G000046 | Tourism geography | 9 | 12 | 21 | Review. Broad category anchor used as a fallback. |
-| G000058 | GNSS | 0 | 21 | 21 | Review. Broad category anchor used as a fallback. |
 | NAV-N-6287b86599 | Earthquakes and their measurement | 6 | 14 | 20 | Keep whole. The same subject covers Intermediate-depth earthquake, Megathrust earthquake, Megatsunami. A numerical split would separate related topics. |
 | NAV-agr-crops | Crops and agricultural biotechnology | 3 | 17 | 20 | Keep whole. The same subject covers Plant breeding, Vegetable oil, Perennial grain. A numerical split would separate related topics. |
 | G000054 | Geographical techniques | 7 | 11 | 18 | Review. Broad category anchor used as a fallback. |
@@ -193,28 +204,41 @@ Counts use taxonomy.py primary parents after the overlay. Unrelated pending ance
 
 Paths use the batch folder and zero-based array index for upstream holds. TGC identifies a claim and TGR a relationship.
 
-### duplicate_link (20)
+### duplicate_link (8)
 
 - gapfill-01/TGR-76f4147822
-- gapfill-01/TGR-de14e5248d
 - gapfill-01/TGR-3125e932ae
 - gapfill-01/TGR-98a72e965e
 - gapfill-01/TGR-cb9f1bb466
 - gapfill-01/TGR-77ae0bf8c9
-- gapfill-01/TGR-3ab32a3a30
 - gapfill-01/TGR-b25659d2c8
-- gapfill-01/TGR-f0d5d6c611
 - gapfill-01/TGR-545f1a0d8d
-- gapfill-01/TGR-524f7f0e24
 - core-concepts-01/TGR-ce4dfa311c
-- batch-01/TGR-01b4676240
+
+### endpoint_needs_review (10)
+
+- core-concepts-01/TGR-3060a62dd1
 - batch-01/TGR-ebdacae5b0
 - batch-01/TGR-1a7dd10716
-- batch-01/TGR-22471d9cc8
-- batch-01/TGR-1d49ae3427
-- batch-01/TGR-3551217eaa
-- batch-03/TGR-a0e988b7c0
-- batch-06/TGR-554933cb61
+- batch-01/TGR-b9158016f9
+- batch-02/TGR-678d9274bd
+- batch-05/TGR-0b051733a9
+- batch-05/TGR-cefda870fa
+- batch-06/TGR-d59fc593fb
+- batch-06/TGR-990f67a6fc
+- batch-06/TGR-9058d0ec52
+
+### identity_needs_review (9)
+
+- TGN-66a67957ed
+- TGN-28e4244141
+- TGN-2ce4fb016b
+- TGN-f2efe842c3
+- TGN-f85cae2975
+- TGN-fb187254c1
+- TGN-80b1651475
+- TGN-5802735642
+- TGN-804f6f8c72
 
 ### missing_or_invalid_url (2)
 
@@ -225,13 +249,35 @@ Paths use the batch folder and zero-based array index for upstream holds. TGC id
 
 - gapfill-01/textbook_claims/0 Atmospheric pressure
 
-### self_link (5)
+### subject_needs_review (27)
 
-- gapfill-01/TGR-96e73040b9
-- gapfill-01/TGR-b2b8f3207c
-- gapfill-01/TGR-22d3f46c33
-- batch-03/TGR-52b30b8e4c
-- batch-06/TGR-39ea61a513
+- gapfill-01/TGC-ba2f2858cd
+- gapfill-01/TGC-bddae5aa87
+- core-concepts-01/TGC-26a51a657c
+- core-concepts-01/TGC-9f04f4e0c4
+- core-concepts-01/TGC-e4c9c5fd6d
+- batch-01/TGC-c49b042ed3
+- batch-01/TGC-c2c299cc6a
+- batch-01/TGC-666086f7e1
+- batch-01/TGC-4414b88136
+- batch-02/TGC-fa9aeb6743
+- batch-02/TGC-388e623ea7
+- batch-02/TGC-eab384169a
+- batch-02/TGC-f68dacc265
+- batch-02/TGC-545de31abb
+- batch-02/TGC-8940b7a008
+- batch-02/TGC-d1d6c0cb6d
+- batch-03/TGC-bf5ab8c18c
+- batch-03/TGC-9fc378ee2a
+- batch-03/TGC-f7477e339a
+- batch-03/TGC-8b4b434f72
+- batch-05/TGC-2dbca82019
+- batch-05/TGC-f12bf0c01d
+- batch-06/TGC-b067032993
+- batch-06/TGC-82678c52f0
+- batch-06/TGC-087eda50d7
+- batch-06/TGC-294e7621d2
+- batch-06/TGC-827945b734
 
 ### unresolved_endpoint (14)
 
@@ -1487,36 +1533,36 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-f28543989c | Greenhouse effect | TGN-f28543989c | G000028 Climatology | 3 |  |
 | gapfill-01 | TGN-4a7c76e2ea | Albedo | TGN-4a7c76e2ea | G000028 Climatology | 5 |  |
 | gapfill-01 | TGN-6444ec9b5f | Drainage basin | TGN-6444ec9b5f | G000030 Hydrology | 5 |  |
-| gapfill-01 | TGN-ffd10af16a | Ecosystem services | TGN-ffd10af16a | G000032 Biogeography | 13 |  |
+| gapfill-01 | TGN-ffd10af16a | Ecosystem services | TGN-ffd10af16a | G000032 Biogeography | 4 |  |
 | gapfill-01 | TGN-fb279a2c4b | Ice-albedo feedback | TGN-fb279a2c4b | G000028 Climatology | 5 |  |
 | gapfill-01 | TGN-a593c85724 | Urban sustainability | TGN-a593c85724 | G000042 Urban geography | 4 |  |
 | gapfill-01 | TGN-ff0996c8ff | Globalisation | TGN-ff0996c8ff | G000038 Human geography | 4 |  |
 | gapfill-01 | TGN-fca6fcda8e | Irrigation | TGN-fca6fcda8e | G000045 Agricultural geography | 4 |  |
 | gapfill-01 | TGN-faed7dda72 | Sustainable transport | TGN-faed7dda72 | G000044 Development | 3 |  |
-| gapfill-01 | TGN-0893e49e03 | Transboundary water resources | TGN-0893e49e03 | G000030 Hydrology | 5 |  |
+| gapfill-01 | TGN-0893e49e03 | Transboundary water resources | TGN-0893e49e03 | G000030 Hydrology | 3 |  |
 | gapfill-01 | TGN-82004a7c4e | Aridity index | TGN-82004a7c4e | G000028 Climatology | 4 |  |
 | gapfill-01 | TGN-4295bdeb08 | Climate-smart agriculture | TGN-4295bdeb08 | G000045 Agricultural geography | 4 |  |
 | gapfill-01 | TGN-7489c908f4 | Environmental impact of transport | TGN-7489c908f4 | G000048 Integrated geography | 5 |  |
 | gapfill-01 | TGN-ae6d1bf617 | Fossil fuel | TGN-ae6d1bf617 | G000034 Geology | 1 |  |
 | gapfill-01 | TGN-45e7d66d98 | Hydroelectric power | TGN-45e7d66d98 | G000041 Economic geography | 3 |  |
-| gapfill-01 | TGN-f63e0e30e8 | River erosion and deposition | G000035 | G000001 Geomorphology | 4 |  |
-| gapfill-01 | TGN-63beac70db | Soil salinization | TGN-63beac70db | G000033 Soil geography | 11 |  |
-| gapfill-01 | TGN-b17591697b | Undernourishment | G000495 | G000039 Population | 5 |  |
+| gapfill-01 | TGN-f63e0e30e8 | River erosion and deposition | TGN-f63e0e30e8 | G000001 Geomorphology | 4 |  |
+| gapfill-01 | TGN-63beac70db | Soil salinization | TGN-63beac70db | G000033 Soil geography | 7 |  |
+| gapfill-01 | TGN-b17591697b | Undernourishment | TGN-b17591697b | G000044 Development | 5 |  |
 | gapfill-01 | TGN-a4986fae8b | Climate change adaptation | TGN-a4986fae8b | G000028 Climatology | 5 |  |
 | gapfill-01 | TGN-4b97af62b0 | Climatograph | TGN-4b97af62b0 | G000028 Climatology | 8 |  |
 | gapfill-01 | TGN-9172c43320 | Disaster risk reduction | TGN-9172c43320 | G000048 Integrated geography | 3 |  |
 | gapfill-01 | TGN-22de62569b | Ecotourism | TGN-22de62569b | G000046 Tourism geography | 1 |  |
-| gapfill-01 | TGN-95f7cb1c09 | Global atmospheric circulation | TGN-95f7cb1c09 | G000028 Climatology | 7 |  |
+| gapfill-01 | TGN-95f7cb1c09 | Global atmospheric circulation | TGN-95f7cb1c09 | G000028 Climatology | 3 |  |
 | gapfill-01 | TGN-143b8e7a99 | Green infrastructure | TGN-143b8e7a99 | G000042 Urban geography | 4 |  |
 | gapfill-01 | TGN-d44e109a78 | Greenhouse gas | TGN-d44e109a78 | G000028 Climatology | 5 |  |
 | gapfill-01 | TGN-dfd4b7e55d | Impervious surface | TGN-dfd4b7e55d | G000042 Urban geography | 4 |  |
 | gapfill-01 | TGN-c5567f8b0b | International trade | TGN-c5567f8b0b | G000041 Economic geography | 2 |  |
 | gapfill-01 | TGN-7cb985b03d | Longshore drift | TGN-7cb985b03d | G000001 Geomorphology | 4 |  |
 | gapfill-01 | TGN-4ab65d6a20 | Prevailing winds | TGN-4ab65d6a20 | G000029 Meteorology | 4 |  |
-| gapfill-01 | TGN-33e2b8b4d8 | Water security | TGN-33e2b8b4d8 | G000030 Hydrology | 8 |  |
+| gapfill-01 | TGN-33e2b8b4d8 | Water security | TGN-33e2b8b4d8 | G000030 Hydrology | 4 |  |
 | gapfill-01 | TGN-609b3ce066 | Water-sensitive urban design | TGN-609b3ce066 | G000042 Urban geography | 4 |  |
 | gapfill-01 | TGN-fc24ae3b89 | Wildfire | TGN-fc24ae3b89 | G000027 Physical geography | 4 |  |
-| gapfill-01 | TGN-912b56f8f4 | Coral reef | TGN-912b56f8f4 | G000032 Biogeography | 6 |  |
+| gapfill-01 | TGN-912b56f8f4 | Coral reef | TGN-912b56f8f4 | G000032 Biogeography | 3 |  |
 | gapfill-01 | TGN-4654e4e019 | Energy conservation | TGN-4654e4e019 | G000044 Development | 4 |  |
 | gapfill-01 | TGN-0d7086fb6a | Freight transport | TGN-0d7086fb6a | G000041 Economic geography | 4 |  |
 | gapfill-01 | TGN-e75d7c1e19 | Intensive and extensive farming | TGN-e75d7c1e19 | G000045 Agricultural geography | 4 |  |
@@ -1529,15 +1575,15 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-1aaf31ac54 | Smart city | TGN-1aaf31ac54 | G000042 Urban geography | 4 |  |
 | gapfill-01 | TGN-8fe1dabe75 | Soil erosion | TGN-8fe1dabe75 | G000033 Soil geography | 5 |  |
 | gapfill-01 | TGN-2ffb1796af | Spatial inequality | TGN-2ffb1796af | G000041 Economic geography | 4 |  |
-| gapfill-01 | TGN-b478d7aea7 | Transport network | TGN-b478d7aea7 | G000067 Core concepts | 5 |  |
+| gapfill-01 | TGN-b478d7aea7 | Transport network | TGN-b478d7aea7 | G000067 Core concepts | 3 |  |
 | gapfill-01 | TGN-d3204ac089 | Urbanisation | TGN-d3204ac089 | G000042 Urban geography | 3 |  |
 | gapfill-01 | TGN-a7a6cbbb5d | Water withdrawal | TGN-a7a6cbbb5d | G000030 Hydrology | 7 |  |
 | gapfill-01 | TGN-780b9afe3a | Wind power | TGN-780b9afe3a | G000027 Physical geography | 2 |  |
-| gapfill-01 | TGN-d5a6726d8c | Agricultural systems | G000045 | G000038 Human geography | 8 |  heading NAV-agr-systems |
+| gapfill-01 | TGN-d5a6726d8c | Agricultural systems | TGN-d5a6726d8c | G000045 Agricultural geography | 5 |  heading NAV-agr-systems |
 | gapfill-01 | TGN-d775a3b0ed | Atoll | TGN-d775a3b0ed | G000001 Geomorphology | 3 |  |
-| gapfill-01 | TGN-911fbb6533 | Beach | G000465 | G000598 Marine depositional landform | 4 |  |
+| gapfill-01 | TGN-911fbb6533 | Beach | TGN-911fbb6533 | G000001 Geomorphology | 4 |  |
 | gapfill-01 | TGN-9a7a48b82d | Climate change mitigation | TGN-9a7a48b82d | G000028 Climatology | 3 |  |
-| gapfill-01 | TGN-47f7e1d182 | Climate model projection | TGN-47f7e1d182 | G000028 Climatology | 8 |  |
+| gapfill-01 | TGN-47f7e1d182 | Climate model projection | TGN-47f7e1d182 | G000028 Climatology | 4 |  |
 | gapfill-01 | TGN-cfc3115db7 | Earth flow | TGN-cfc3115db7 | G000001 Geomorphology | 5 |  |
 | gapfill-01 | TGN-87daf102c6 | Hjulström curve | TGN-87daf102c6 | G000001 Geomorphology | 1 |  |
 | gapfill-01 | TGN-0e137e53d9 | Marine pollution | TGN-0e137e53d9 | G000031 Oceanography | 3 |  |
@@ -1546,16 +1592,16 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-3ae5b29fdc | Protected area | TGN-3ae5b29fdc | G000032 Biogeography | 4 |  |
 | gapfill-01 | TGN-5e501ddfe7 | Sediment budget | TGN-5e501ddfe7 | G000001 Geomorphology | 7 |  |
 | gapfill-01 | TGN-d069089418 | Transnational corporation | TGN-d069089418 | G000041 Economic geography | 4 |  |
-| gapfill-01 | TGN-a19feedf2e | Water scarcity | TGN-a19feedf2e | G000030 Hydrology | 7 |  |
-| gapfill-01 | TGN-da3713c1cc | cultural geography and regional identities | G000040 | G000038 Human geography | 7 |  |
+| gapfill-01 | TGN-a19feedf2e | Water scarcity | TGN-a19feedf2e | G000030 Hydrology | 4 |  |
+| gapfill-01 | TGN-da3713c1cc | cultural geography and regional identities | G000040 | G000038 Human geography | 3 |  |
 | gapfill-01 | TGN-0dea2a68c5 | development geography and spatial inequality | TGN-0dea2a68c5 | G000044 Development | 5 |  |
 | gapfill-01 | TGN-7c5a732c29 | economic geography and globalization | G000041 | G000038 Human geography | 3 |  |
-| gapfill-01 | TGN-bc78bdfb0f | environmental geography and sustainable development | TGN-bc78bdfb0f | G000044 Development | 6 |  |
-| gapfill-01 | TGN-93b5843a51 | landforms, landscapes and land use | TGN-93b5843a51 | G000001 Geomorphology | 8 |  |
-| gapfill-01 | TGN-f2efe842c3 | tourism and tourism management | G000046 | G000038 Human geography | 7 |  |
+| gapfill-01 | TGN-bc78bdfb0f | environmental geography and sustainable development | TGN-bc78bdfb0f | G000044 Development | 3 |  |
+| gapfill-01 | TGN-93b5843a51 | landforms, landscapes and land use | TGN-93b5843a51 | G000001 Geomorphology | 4 |  |
+| gapfill-01 | TGN-f2efe842c3 | tourism and tourism management | - | held | 0 |  |
 | gapfill-01 | TGN-67f4985450 | urban geography, urban renewal and urban planning | TGN-67f4985450 | G000042 Urban geography | 4 |  |
 | gapfill-01 | TGN-5510f69056 | Central business district | TGN-5510f69056 | G000042 Urban geography | 5 |  |
-| gapfill-01 | TGN-6607b5d097 | Chemical weathering | G000592 | G000541 External geological process | 18 |  |
+| gapfill-01 | TGN-6607b5d097 | Chemical weathering | TGN-6607b5d097 | G000001 Geomorphology | 5 |  |
 | gapfill-01 | TGN-45e2936fd0 | Coral bleaching | TGN-45e2936fd0 | G000031 Oceanography | 4 |  |
 | gapfill-01 | TGN-3a0172e1cb | Desalination | TGN-3a0172e1cb | G000030 Hydrology | 5 |  |
 | gapfill-01 | TGN-225c88a863 | Drought | TGN-225c88a863 | G000028 Climatology | 4 |  |
@@ -1563,35 +1609,35 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-bc5ed567b3 | Glacier mass balance | TGN-bc5ed567b3 | G000027 Physical geography | 3 |  |
 | gapfill-01 | TGN-0395bab3a5 | Ice sheet | TGN-0395bab3a5 | G000027 Physical geography | 4 |  |
 | gapfill-01 | TGN-7afcdb1349 | Jet stream | TGN-7afcdb1349 | G000029 Meteorology | 3 |  |
-| gapfill-01 | TGN-aa201c78fe | Land use | TGN-aa201c78fe | G000038 Human geography | 7 |  |
+| gapfill-01 | TGN-aa201c78fe | Land use | TGN-aa201c78fe | G000038 Human geography | 3 |  |
 | gapfill-01 | TGN-f97663a836 | Modal split | TGN-f97663a836 | G000042 Urban geography | 4 |  |
 | gapfill-01 | TGN-20539421d9 | Ocean current | TGN-20539421d9 | G000031 Oceanography | 4 |  |
 | gapfill-01 | TGN-3337bb2ff5 | Ocean gyre | TGN-3337bb2ff5 | G000031 Oceanography | 4 |  |
 | gapfill-01 | TGN-bb42657c89 | Permafrost | TGN-bb42657c89 | G000033 Soil geography | 4 |  |
 | gapfill-01 | TGN-1ee1755d73 | Push and pull factors in migration | TGN-1ee1755d73 | G000039 Population | 3 |  |
-| gapfill-01 | TGN-9579973461 | Sea cliff | TGN-9579973461 | G000001 Geomorphology | 8 |  |
+| gapfill-01 | TGN-9579973461 | Sea cliff | TGN-9579973461 | G000001 Geomorphology | 4 |  |
 | gapfill-01 | TGN-67bbd0f760 | Settling velocity | TGN-67bbd0f760 | G000027 Physical geography | 4 |  |
 | gapfill-01 | TGN-142624f639 | Soil compaction | TGN-142624f639 | G000033 Soil geography | 5 |  |
 | gapfill-01 | TGN-3f65faddc3 | Solifluction | TGN-3f65faddc3 | G000001 Geomorphology | 4 |  |
 | gapfill-01 | TGN-5934a1adc6 | Tidal range | TGN-5934a1adc6 | G000031 Oceanography | 3 |  |
-| gapfill-01 | TGN-48591bc083 | Tide | TGN-48591bc083 | G000031 Oceanography | 7 |  |
+| gapfill-01 | TGN-48591bc083 | Tide | TGN-48591bc083 | G000031 Oceanography | 3 |  |
 | gapfill-01 | TGN-bdb788fb97 | Time-space compression | TGN-bdb788fb97 | G000038 Human geography | 10 |  |
 | gapfill-01 | TGN-a827a130cb | Urban tourism | TGN-a827a130cb | G000046 Tourism geography | 4 |  |
 | gapfill-01 | TGN-0ac367a894 | Agglomeration economies | TGN-0ac367a894 | G000041 Economic geography | 4 |  |
 | gapfill-01 | TGN-1efd3e2801 | Aquaculture | TGN-1efd3e2801 | G000045 Agricultural geography | 5 |  |
 | gapfill-01 | TGN-b7b33d823b | Avalanche | TGN-b7b33d823b | G000027 Physical geography | 2 |  |
-| gapfill-01 | TGN-3bc3182b16 | Barrier reef | TGN-912b56f8f4 | G000032 Biogeography | 6 |  |
+| gapfill-01 | TGN-3bc3182b16 | Barrier reef | TGN-3bc3182b16 | G000001 Geomorphology | 3 |  |
 | gapfill-01 | TGN-d5c92d8c97 | Bioplastic | TGN-d5c92d8c97 | G000048 Integrated geography | 4 |  |
 | gapfill-01 | TGN-8cc347d09b | Boserup theory | TGN-8cc347d09b | G000045 Agricultural geography | 4 |  |
 | gapfill-01 | TGN-2989d736a8 | Braided river | TGN-2989d736a8 | G000001 Geomorphology | 1 |  |
 | gapfill-01 | TGN-3687b216f2 | Carbon footprint | TGN-3687b216f2 | G000028 Climatology | 3 |  |
-| gapfill-01 | TGN-717a2be479 | Coastal ecosystems | TGN-717a2be479 | G000032 Biogeography | 9 |  |
+| gapfill-01 | TGN-717a2be479 | Coastal ecosystems | TGN-717a2be479 | G000032 Biogeography | 5 |  |
 | gapfill-01 | TGN-41cebf2fba | Condensation trail | TGN-41cebf2fba | G000029 Meteorology | 1 |  |
 | gapfill-01 | TGN-1e34286fcc | Cruise tourism | TGN-1e34286fcc | G000046 Tourism geography | 4 |  |
-| gapfill-01 | TGN-a2715a1643 | Demographic transition model | TGN-a2715a1643 | G000039 Population | 7 |  |
-| gapfill-01 | TGN-302d09da33 | Dependency ratio | TGN-302d09da33 | G000039 Population | 9 |  |
+| gapfill-01 | TGN-a2715a1643 | Demographic transition model | TGN-a2715a1643 | G000039 Population | 4 |  |
+| gapfill-01 | TGN-302d09da33 | Dependency ratio | TGN-302d09da33 | G000039 Population | 1 |  |
 | gapfill-01 | TGN-24d01ec79b | Digital divide | TGN-24d01ec79b | G000038 Human geography | 5 |  |
-| gapfill-01 | TGN-0a2e23a305 | Electric vehicle | TGN-0a2e23a305 | G000041 Economic geography | 3 | fallback |
+| gapfill-01 | TGN-0a2e23a305 | Electric vehicle | TGN-0a2e23a305 | TGN-c10d76c9a4 Transport | 3 | fallback reviewed |
 | gapfill-01 | TGN-b537460cea | Endorheic basin | TGN-b537460cea | G000030 Hydrology | 3 |  |
 | gapfill-01 | TGN-3c247ff07c | Eutrophication | TGN-3c247ff07c | G000030 Hydrology | 3 |  |
 | gapfill-01 | TGN-35c801dc77 | Fringing reef | TGN-35c801dc77 | G000031 Oceanography | 2 |  |
@@ -1609,18 +1655,18 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-d2152e2656 | Megacity | TGN-d2152e2656 | G000042 Urban geography | 3 |  |
 | gapfill-01 | TGN-faabcf8b4b | Mining | TGN-faabcf8b4b | G000034 Geology | 3 |  |
 | gapfill-01 | TGN-6c7fbf4c81 | Natural resource rent | TGN-6c7fbf4c81 | G000041 Economic geography | 3 |  |
-| gapfill-01 | TGN-06ad801b66 | Periglacial environment | TGN-06ad801b66 | G000001 Geomorphology | 5 |  |
-| gapfill-01 | TGN-afb3f2e702 | Pluvial flood | G000505 | G000030 Hydrology | 3 |  |
+| gapfill-01 | TGN-06ad801b66 | Periglacial environment | TGN-06ad801b66 | G000001 Geomorphology | 2 |  |
+| gapfill-01 | TGN-afb3f2e702 | Pluvial flood | TGN-afb3f2e702 | G000030 Hydrology | 3 |  |
 | gapfill-01 | TGN-dc0c9996a4 | Resource curse | TGN-dc0c9996a4 | G000044 Development | 4 |  |
-| gapfill-01 | TGN-79ffdc139b | Sea ice | TGN-79ffdc139b | G000031 Oceanography | 7 |  |
+| gapfill-01 | TGN-79ffdc139b | Sea ice | TGN-79ffdc139b | G000031 Oceanography | 4 |  |
 | gapfill-01 | TGN-6dbe81a5a3 | Ski resort | TGN-6dbe81a5a3 | G000046 Tourism geography | 4 |  |
 | gapfill-01 | TGN-5759230f89 | Sustainable drainage system | TGN-5759230f89 | G000042 Urban geography | 3 |  |
 | gapfill-01 | TGN-dab388f9fe | Tropical rainforest | TGN-dab388f9fe | G000032 Biogeography | 2 |  |
-| gapfill-01 | TGN-13ca455f4b | Urban land use | TGN-aa201c78fe | G000038 Human geography | 7 |  |
-| gapfill-01 | TGN-03c0217ade | Water stress | TGN-a19feedf2e | G000030 Hydrology | 7 |  |
+| gapfill-01 | TGN-13ca455f4b | Urban land use | TGN-13ca455f4b | G000042 Urban geography | 4 |  |
+| gapfill-01 | TGN-03c0217ade | Water stress | TGN-03c0217ade | G000030 Hydrology | 3 |  |
 | gapfill-01 | TGN-ce5fc437b6 | Biocapacity | TGN-ce5fc437b6 | G000067 Core concepts | 4 |  |
-| gapfill-01 | TGN-5bca6756fa | Biological weathering | G000592 | G000541 External geological process | 18 |  |
-| gapfill-01 | TGN-6976df7b96 | Catchment management | TGN-6976df7b96 | G000048 Integrated geography | 12 |  |
+| gapfill-01 | TGN-5bca6756fa | Biological weathering | TGN-5bca6756fa | G000001 Geomorphology | 4 |  |
+| gapfill-01 | TGN-6976df7b96 | Catchment management | TGN-6976df7b96 | G000048 Integrated geography | 8 |  |
 | gapfill-01 | TGN-e92ea4449b | Colonialism | TGN-e92ea4449b | G000043 Political geography | 4 |  |
 | gapfill-01 | TGN-2932e852b6 | Cultural heritage | TGN-2932e852b6 | G000040 Cultural geography | 3 |  |
 | gapfill-01 | TGN-2c333ee207 | Deindustrialisation | TGN-2c333ee207 | G000041 Economic geography | 3 |  |
@@ -1628,34 +1674,34 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-deb5c9d46c | Ecological footprint | TGN-deb5c9d46c | G000048 Integrated geography | 3 |  |
 | gapfill-01 | TGN-bd2f6b2e23 | Ecological overshoot | TGN-bd2f6b2e23 | G000067 Core concepts | 2 |  |
 | gapfill-01 | TGN-2a9a931b48 | Economic recession | TGN-2a9a931b48 | G000041 Economic geography | 4 |  |
-| gapfill-01 | TGN-2494a2c4d0 | Environmental lapse rate | TGN-2494a2c4d0 | G000029 Meteorology | 7 |  |
+| gapfill-01 | TGN-2494a2c4d0 | Environmental lapse rate | TGN-2494a2c4d0 | G000029 Meteorology | 4 |  |
 | gapfill-01 | TGN-88b2cbe456 | Epidemic | TGN-88b2cbe456 | G000039 Population | 2 |  |
 | gapfill-01 | TGN-e20a7e91af | Epidemiological transition | TGN-e20a7e91af | G000039 Population | 4 |  |
 | gapfill-01 | TGN-ccaf0032df | Family planning | TGN-ccaf0032df | G000039 Population | 3 |  |
-| gapfill-01 | TGN-502f7fee1e | Food waste | TGN-502f7fee1e | G000038 Human geography | 7 |  |
+| gapfill-01 | TGN-502f7fee1e | Food waste | TGN-502f7fee1e | G000038 Human geography | 4 |  |
 | gapfill-01 | TGN-661039f112 | Frost shattering | TGN-661039f112 | G000001 Geomorphology | 3 |  |
 | gapfill-01 | TGN-40aaf71ed0 | Glocalisation | TGN-40aaf71ed0 | G000038 Human geography | 5 |  |
 | gapfill-01 | TGN-79cfb2c15e | Hotspot (geology) | TGN-79cfb2c15e | G000034 Geology | 5 |  |
 | gapfill-01 | TGN-5db7d98820 | Hydraulic fracturing | TGN-5db7d98820 | G000034 Geology | 8 |  |
 | gapfill-01 | TGN-3f54e823b1 | Indigenous peoples | TGN-3f54e823b1 | G000040 Cultural geography | 2 |  |
-| gapfill-01 | TGN-a5f807a645 | Isohyet | G000489 | G000055 Cartography | 8 |  |
+| gapfill-01 | TGN-a5f807a645 | Isohyet | TGN-a5f807a645 | G000028 Climatology | 2 |  |
 | gapfill-01 | TGN-eafcc8ba53 | Katabatic wind | TGN-eafcc8ba53 | G000029 Meteorology | 2 |  |
 | gapfill-01 | TGN-7c5c592ba1 | Lake | TGN-7c5c592ba1 | G000030 Hydrology | 3 |  |
 | gapfill-01 | TGN-23c3930715 | Land reclamation | TGN-23c3930715 | G000001 Geomorphology | 3 |  |
-| gapfill-01 | TGN-a59a3daf30 | Language endangerment | TGN-a59a3daf30 | G000040 Cultural geography | 8 |  |
-| gapfill-01 | TGN-bd120a908e | Malaria | TGN-bd120a908e | G000039 Population | 5 | fallback |
+| gapfill-01 | TGN-a59a3daf30 | Language endangerment | TGN-a59a3daf30 | G000040 Cultural geography | 5 |  |
+| gapfill-01 | TGN-bd120a908e | Malaria | TGN-bd120a908e | TGN-627be60c9b Health geography | 5 | fallback reviewed |
 | gapfill-01 | TGN-00b3d2ceb6 | Mangrove forest | TGN-00b3d2ceb6 | G000032 Biogeography | 5 |  |
-| gapfill-01 | TGN-7ee7559812 | Mechanical weathering | G000592 | G000541 External geological process | 18 |  |
+| gapfill-01 | TGN-7ee7559812 | Mechanical weathering | TGN-7ee7559812 | G000001 Geomorphology | 4 |  |
 | gapfill-01 | TGN-57d10b9a10 | Millennium Development Goals | TGN-57d10b9a10 | G000044 Development | 4 |  |
 | gapfill-01 | TGN-6b70408abe | Nature conservation | TGN-6b70408abe | G000067 Core concepts | 5 |  |
-| gapfill-01 | TGN-f42e06c597 | Neap tide | TGN-48591bc083 | G000031 Oceanography | 7 |  |
-| gapfill-01 | TGN-710922800c | Non-communicable disease | TGN-710922800c | G000039 Population | 4 | fallback |
+| gapfill-01 | TGN-f42e06c597 | Neap tide | TGN-f42e06c597 | G000031 Oceanography | 1 |  |
+| gapfill-01 | TGN-710922800c | Non-communicable disease | TGN-710922800c | TGN-627be60c9b Health geography | 4 | fallback reviewed |
 | gapfill-01 | TGN-46f98b531f | Ocean acidification | TGN-46f98b531f | G000031 Oceanography | 3 |  |
-| gapfill-01 | TGN-0f52afc077 | Ocean salinity | TGN-0f52afc077 | G000031 Oceanography | 4 |  |
-| gapfill-01 | TGN-04911d126b | Paralympic Games | TGN-04911d126b | G000040 Cultural geography | 1 | fallback |
+| gapfill-01 | TGN-0f52afc077 | Ocean salinity | TGN-0f52afc077 | G000031 Oceanography | 2 |  |
+| gapfill-01 | TGN-04911d126b | Paralympic Games | TGN-04911d126b | G000040 Cultural geography | 1 | fallback reviewed |
 | gapfill-01 | TGN-1c979c408a | Population pyramid | TGN-1c979c408a | G000039 Population | 3 |  |
 | gapfill-01 | TGN-c3d9fd0e30 | Poverty cycle | TGN-c3d9fd0e30 | G000044 Development | 4 |  |
-| gapfill-01 | TGN-e8beaa91ec | Reforestation | TGN-e8beaa91ec | G000032 Biogeography | 3 | fallback |
+| gapfill-01 | TGN-e8beaa91ec | Reforestation | TGN-e8beaa91ec | G000343 Sustainable forest management | 3 | fallback reviewed |
 | gapfill-01 | TGN-65b1690631 | Rural-urban migration | TGN-65b1690631 | G000038 Human geography | 2 |  |
 | gapfill-01 | TGN-a569280b3b | Seismic wave | TGN-a569280b3b | G000034 Geology | 3 |  |
 | gapfill-01 | TGN-c80a23b24b | Seismometer | TGN-c80a23b24b | G000054 Geographical techniques | 3 |  |
@@ -1666,7 +1712,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-344d36ff93 | Soil creep | TGN-344d36ff93 | G000001 Geomorphology | 9 |  |
 | gapfill-01 | TGN-dd4f356c22 | Soil functions | TGN-dd4f356c22 | G000033 Soil geography | 3 |  |
 | gapfill-01 | TGN-0175dad0e3 | Soil liquefaction | TGN-0175dad0e3 | G000033 Soil geography | 4 |  |
-| gapfill-01 | TGN-a7750ed355 | Spring tide | TGN-48591bc083 | G000031 Oceanography | 7 |  |
+| gapfill-01 | TGN-a7750ed355 | Spring tide | TGN-a7750ed355 | G000031 Oceanography | 3 |  |
 | gapfill-01 | TGN-3398606f4d | Stratovolcano | TGN-3398606f4d | G000034 Geology | 6 |  |
 | gapfill-01 | TGN-dc74574e57 | Tidal barrage | TGN-dc74574e57 | G000030 Hydrology | 4 |  |
 | gapfill-01 | TGN-78ea70509c | Tidal force | TGN-78ea70509c | G000027 Physical geography | 5 |  |
@@ -1674,28 +1720,28 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | gapfill-01 | TGN-5616ca21d4 | Urban morphology | TGN-5616ca21d4 | G000042 Urban geography | 3 |  |
 | gapfill-01 | TGN-e73c432ffe | Valley glacier | TGN-e73c432ffe | G000027 Physical geography | 4 |  |
 | gapfill-01 | TGN-9b6bbcf3a4 | Vernacular architecture | TGN-9b6bbcf3a4 | G000040 Cultural geography | 2 |  |
-| gapfill-01 | TGN-5cb33577da | Volcanic aerosol | TGN-5cb33577da | G000028 Climatology | 7 |  |
+| gapfill-01 | TGN-5cb33577da | Volcanic aerosol | TGN-5cb33577da | G000028 Climatology | 3 |  |
 | gapfill-01 | TGN-191fd88d8f | Volcanic eruption forecasting | TGN-191fd88d8f | G000034 Geology | 3 |  |
-| gapfill-01 | TGN-ed6d1e6fda | Water insecurity | TGN-33e2b8b4d8 | G000030 Hydrology | 8 |  |
+| gapfill-01 | TGN-ed6d1e6fda | Water insecurity | TGN-ed6d1e6fda | G000030 Hydrology | 4 |  |
 | gapfill-01 | TGN-6aab79f596 | Weather forecasting | TGN-6aab79f596 | G000029 Meteorology | 3 |  |
 | gapfill-01 | TGN-81fc571e13 | Zoonotic disease | TGN-81fc571e13 | G000038 Human geography | 5 |  |
-| core-concepts-01 | TGN-9274746c0e | Demographic transition | TGN-a2715a1643 | G000039 Population | 7 |  |
+| core-concepts-01 | TGN-9274746c0e | Demographic transition | TGN-9274746c0e | G000039 Population | 3 |  |
 | core-concepts-01 | TGN-2d60549043 | Meander | TGN-2d60549043 | G000001 Geomorphology | 3 |  |
 | core-concepts-01 | TGN-4c3621649a | Malthusianism | TGN-8c78761b55 | G000039 Population | 3 |  |
 | core-concepts-01 | TGN-855b89766b | Deposition (geology) | TGN-855b89766b | G000001 Geomorphology | 3 |  |
-| core-concepts-01 | TGN-ed76c2b5fc | Slum | TGN-ed76c2b5fc | NAV-urb-issues Urban functions and problems | 6 |  |
-| core-concepts-01 | TGN-de5f831f01 | Lapse rate | TGN-2494a2c4d0 | G000029 Meteorology | 7 |  |
+| core-concepts-01 | TGN-ed76c2b5fc | Slum | TGN-ed76c2b5fc | NAV-urb-issues Urban functions and problems | 3 |  |
+| core-concepts-01 | TGN-de5f831f01 | Lapse rate | TGN-de5f831f01 | G000029 Meteorology | 3 |  |
 | core-concepts-01 | TGN-135568fe89 | Climograph | TGN-4b97af62b0 | G000028 Climatology | 8 |  |
 | core-concepts-01 | TGN-9f12cdfc54 | Ecosystem | TGN-9f12cdfc54 | G000032 Biogeography | 5 |  |
 | core-concepts-01 | TGN-e7e950e5d3 | Estuary | TGN-e7e950e5d3 | NAV-3069c38c69 Coastal processes and landforms | 4 |  |
 | core-concepts-01 | TGN-8ea2c5b5f2 | Volcano | TGN-8ea2c5b5f2 | NAV-N-91eb85885a Volcanism and volcanic products | 5 |  |
-| core-concepts-01 | TGN-485786017d | Climate | G000028 | G000027 Physical geography | 3 |  |
+| core-concepts-01 | TGN-485786017d | Climate | TGN-485786017d | G000028 Climatology | 3 |  |
 | core-concepts-01 | TGN-ab478f3efc | Map | TGN-ab478f3efc | G000055 Cartography | 3 |  |
 | core-concepts-01 | TGN-ee8943744c | Continental shelf | TGN-ee8943744c | G000031 Oceanography | 1 |  |
-| core-concepts-01 | TGN-28e4244141 | Sustainable development | TGN-bc78bdfb0f | G000044 Development | 6 |  |
+| core-concepts-01 | TGN-28e4244141 | Sustainable development | - | held | 0 |  |
 | core-concepts-01 | TGN-77d0a4b78e | Meridian (geography) | TGN-77d0a4b78e | G000055 Cartography | 4 |  |
 | core-concepts-01 | TGN-5c43282756 | Wetland | TGN-5c43282756 | G000030 Hydrology | 3 |  |
-| core-concepts-01 | TGN-d219c68101 | Location | TGN-d219c68101 | G000067 Core concepts | 7 |  |
+| core-concepts-01 | TGN-d219c68101 | Location | TGN-d219c68101 | G000067 Core concepts | 4 |  |
 | core-concepts-01 | TGN-fb54995d6e | Environmental determinism | TGN-fb54995d6e | NAV-int-thought History of geographic thought | 1 |  |
 | core-concepts-01 | TGN-a0c8e71d6b | Digital elevation model | TGN-a0c8e71d6b | G000056 GIS | 4 |  |
 | core-concepts-01 | TGN-6f9f011c5d | Longitude | TGN-6f9f011c5d | G000055 Cartography | 1 |  |
@@ -1707,7 +1753,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | core-concepts-01 | TGN-a514da1094 | Elevation | TGN-a514da1094 | G000001 Geomorphology | 2 |  |
 | core-concepts-01 | TGN-28511eb60e | Central place theory | TGN-28511eb60e | NAV-urb-systems Urban hierarchy and systems | 3 |  |
 | core-concepts-01 | TGN-de019a901d | River | TGN-de019a901d | G000030 Hydrology | 1 |  |
-| core-concepts-01 | TGN-8d1cd3f01b | Agriculture | G000045 | G000038 Human geography | 8 |  |
+| core-concepts-01 | TGN-8d1cd3f01b | Agriculture | TGN-8d1cd3f01b | G000045 Agricultural geography | 3 |  |
 | core-concepts-01 | TGN-ced3905ec8 | Latitude | TGN-ced3905ec8 | G000067 Core concepts | 5 |  |
 | core-concepts-01 | TGN-34118050b2 | Plain | TGN-34118050b2 | G000001 Geomorphology | 4 |  |
 | core-concepts-01 | TGN-686569edfe | Ice age | TGN-686569edfe | G000028 Climatology | 3 |  |
@@ -1734,11 +1780,11 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | core-concepts-01 | TGN-36b875edce | Famine | TGN-36b875edce | NAV-agr-food-security Food security | 4 |  |
 | core-concepts-01 | TGN-ffa0293b1f | Taiga | TGN-ffa0293b1f | G000032 Biogeography | 4 |  |
 | core-concepts-01 | TGN-3ff13bd14d | Asthenosphere | TGN-3ff13bd14d | G000034 Geology | 5 |  |
-| core-concepts-01 | TGN-ba8b96b506 | Salinity | TGN-0f52afc077 | G000031 Oceanography | 4 |  |
+| core-concepts-01 | TGN-ba8b96b506 | Salinity | TGN-ba8b96b506 | NAV-N-3a35828875 Water quality and pollution | 2 |  |
 | core-concepts-01 | TGN-994c50e089 | Hadley cell | TGN-994c50e089 | NAV-clim-circulation Atmospheric circulation | 4 |  |
 | core-concepts-01 | TGN-ec5aa63868 | Possibilism (geography) | TGN-ec5aa63868 | NAV-int-thought History of geographic thought | 3 |  |
 | core-concepts-01 | TGN-0320902c1d | Distance decay | TGN-0320902c1d | G000067 Core concepts | 4 |  |
-| core-concepts-01 | TGN-1db19285e4 | Culture | G000040 | G000038 Human geography | 7 |  |
+| core-concepts-01 | TGN-1db19285e4 | Culture | TGN-1db19285e4 | G000040 Cultural geography | 4 |  |
 | core-concepts-01 | TGN-135c7e55f4 | Nation | TGN-135c7e55f4 | G000043 Political geography | 4 |  |
 | core-concepts-01 | TGN-3595b3150e | Geologic time scale | TGN-3595b3150e | G000034 Geology | 3 |  |
 | core-concepts-01 | TGN-f8474b4981 | Sovereign state | TGN-f8474b4981 | G000043 Political geography | 3 |  |
@@ -1769,7 +1815,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | core-concepts-01 | TGN-4bfff83884 | Pollutant | TGN-4bfff83884 | NAV-core-pollution Pollution and environmental degradation | 3 |  |
 | core-concepts-01 | TGN-388adf6c6e | Warm front | TGN-388adf6c6e | G000029 Meteorology | 5 |  |
 | core-concepts-01 | TGN-e06e2c3354 | Soil texture | TGN-e06e2c3354 | G000033 Soil geography | 4 |  |
-| core-concepts-01 | TGN-9e1f6748d3 | Shanty town | TGN-ed76c2b5fc | NAV-urb-issues Urban functions and problems | 6 |  |
+| core-concepts-01 | TGN-9e1f6748d3 | Shanty town | TGN-9e1f6748d3 | NAV-urb-issues Urban functions and problems | 3 |  |
 | core-concepts-01 | TGN-b784d86ce3 | Mountain breeze and valley breeze | TGN-b784d86ce3 | G000029 Meteorology | 4 |  |
 | core-concepts-01 | TGN-2c5d1407c4 | Stationary front | TGN-2c5d1407c4 | G000029 Meteorology | 3 |  |
 | core-concepts-01 | TGN-e5b11e4b67 | Domestic tourism | TGN-e5b11e4b67 | NAV-tou-visitors Visitor and travel classifications | 3 |  |
@@ -1782,7 +1828,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | core-concepts-01 | TGN-b85bcb910f | Hypocenter | TGN-b85bcb910f | NAV-N-6287b86599 Earthquakes and their measurement | 5 |  |
 | core-concepts-01 | TGN-db524321fc | Oceanic trench | TGN-db524321fc | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 4 |  |
 | core-concepts-01 | TGN-1db1efcc85 | Nimbostratus cloud | TGN-1db1efcc85 | NAV-64d6053a0e Clouds and precipitation | 4 |  |
-| core-concepts-01 | TGN-5a5638eeac | Metamorphism | TGN-5a5638eeac | NAV-772bf8bad8 Rocks and the rock cycle | 7 |  |
+| core-concepts-01 | TGN-5a5638eeac | Metamorphism | TGN-5a5638eeac | NAV-772bf8bad8 Rocks and the rock cycle | 5 |  |
 | core-concepts-01 | TGN-8cc9123b95 | Cultural diffusion | TGN-8cc9123b95 | NAV-cul-change Cultural diffusion and change | 4 |  |
 | core-concepts-01 | TGN-51b2db620a | Earth's energy budget | TGN-51b2db620a | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | core-concepts-01 | TGN-4be564884d | Cultural landscape | TGN-4be564884d | G000040 Cultural geography | 3 |  |
@@ -1809,12 +1855,12 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | core-concepts-01 | TGN-f24d769da9 | High-yielding variety | TGN-f24d769da9 | NAV-agr-crops Crops and agricultural biotechnology | 2 |  |
 | core-concepts-01 | TGN-caad30c432 | Spatial resolution | TGN-caad30c432 | G000057 Remote sensing | 1 |  |
 | core-concepts-01 | TGN-27a56d945a | Human–environment interaction | TGN-27a56d945a | G000067 Core concepts | 4 |  |
-| core-concepts-01 | TGN-3abeb21971 | Relative location | TGN-d219c68101 | G000067 Core concepts | 7 |  |
-| batch-01 | TGN-76022a00a1 | Ocean | G000031 | G000027 Physical geography | 2 |  |
-| batch-01 | TGN-33a692cbf0 | Cliffed coast | TGN-9579973461 | G000001 Geomorphology | 8 |  |
+| core-concepts-01 | TGN-3abeb21971 | Relative location | TGN-3abeb21971 | G000067 Core concepts | 3 |  |
+| batch-01 | TGN-76022a00a1 | Ocean | TGN-76022a00a1 | G000031 Oceanography | 2 |  |
+| batch-01 | TGN-33a692cbf0 | Cliffed coast | TGN-33a692cbf0 | NAV-3069c38c69 Coastal processes and landforms | 4 |  |
 | batch-01 | TGN-116e5576aa | Time–space compression | TGN-bdb788fb97 | G000038 Human geography | 10 |  |
 | batch-01 | TGN-ad5e166fac | Environmental migrant | TGN-ad5e166fac | G000039 Population | 1 |  |
-| batch-01 | TGN-54c3b9cbf1 | Transport network analysis | TGN-b478d7aea7 | G000067 Core concepts | 5 |  |
+| batch-01 | TGN-54c3b9cbf1 | Transport network analysis | TGN-54c3b9cbf1 | G000056 GIS | 2 |  |
 | batch-01 | TGN-6f72ddbaf5 | Downhill creep | TGN-344d36ff93 | G000001 Geomorphology | 9 |  |
 | batch-01 | TGN-01c186bc1d | Coastal defence | TGN-01c186bc1d | NAV-3069c38c69 Coastal processes and landforms | 1 |  |
 | batch-01 | TGN-405d48acf5 | Geodesy | TGN-405d48acf5 | G000054 Geographical techniques | 3 |  |
@@ -1858,7 +1904,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-da957185d5 | Bay | TGN-da957185d5 | NAV-3069c38c69 Coastal processes and landforms | 2 |  |
 | batch-01 | TGN-113ce078b8 | Fertilizer | TGN-113ce078b8 | G000045 Agricultural geography | 3 |  |
 | batch-01 | TGN-6032a672e3 | Frost | TGN-6032a672e3 | G000029 Meteorology | 2 |  |
-| batch-01 | TGN-c83039d1ac | Canyon | TGN-c83039d1ac | NAV-geo-landforms Landforms and landscapes | 4 |  |
+| batch-01 | TGN-c83039d1ac | Canyon | TGN-c83039d1ac | NAV-geo-landforms Landforms and landscapes | 1 |  |
 | batch-01 | TGN-074697ac05 | Water vapor | TGN-074697ac05 | G000029 Meteorology | 2 |  |
 | batch-01 | TGN-de9225f68e | Cliff | TGN-de9225f68e | NAV-geo-landforms Landforms and landscapes | 5 |  |
 | batch-01 | TGN-e236666c31 | Hydropower | TGN-e236666c31 | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
@@ -1866,7 +1912,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-222ef3633b | Marsh | TGN-222ef3633b | G000030 Hydrology | 3 |  |
 | batch-01 | TGN-c11c487f7b | Drainage divide | TGN-c11c487f7b | G000030 Hydrology | 5 |  |
 | batch-01 | TGN-e83b3a8527 | Humus | TGN-e83b3a8527 | G000033 Soil geography | 4 |  |
-| batch-01 | TGN-2ce4fb016b | Landform | TGN-93b5843a51 | G000001 Geomorphology | 8 |  |
+| batch-01 | TGN-2ce4fb016b | Landform | - | held | 0 |  |
 | batch-01 | TGN-fb858d496a | Swamp | TGN-fb858d496a | G000030 Hydrology | 4 |  |
 | batch-01 | TGN-e394fd1655 | Earth's magnetic field | TGN-e394fd1655 | G000034 Geology | 5 |  |
 | batch-01 | TGN-9de4e0248d | Grassland | TGN-9de4e0248d | G000032 Biogeography | 3 |  |
@@ -1886,7 +1932,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-7e4f498b4e | Global dimming | TGN-7e4f498b4e | G000028 Climatology | 5 |  |
 | batch-01 | TGN-62a6fab0bf | Guyot | TGN-62a6fab0bf | G000031 Oceanography | 3 |  |
 | batch-01 | TGN-c8aa0d5e26 | Holocene extinction | TGN-c8aa0d5e26 | G000032 Biogeography | 4 |  |
-| batch-01 | TGN-3d875cfed0 | Soil salinity | TGN-63beac70db | G000033 Soil geography | 11 |  |
+| batch-01 | TGN-3d875cfed0 | Soil salinity | TGN-3d875cfed0 | G000033 Soil geography | 4 |  |
 | batch-01 | TGN-7deb65f8e9 | Urban agriculture | TGN-7deb65f8e9 | G000042 Urban geography | 4 |  |
 | batch-01 | TGN-6f15735b0d | Echo sounding | TGN-6f15735b0d | G000031 Oceanography | 1 |  |
 | batch-01 | TGN-6f2ec4ab90 | Planetary boundaries | TGN-6f2ec4ab90 | G000048 Integrated geography | 4 |  |
@@ -1909,7 +1955,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-7ff2be75ec | Harmful algal bloom | TGN-7ff2be75ec | G000031 Oceanography | 5 |  |
 | batch-01 | TGN-073394448f | Coastal flooding | TGN-073394448f | NAV-3069c38c69 Coastal processes and landforms | 3 |  |
 | batch-01 | TGN-81dcffdd3b | Map algebra | TGN-81dcffdd3b | NAV-N-ca95820043 Overlay operations | 3 |  |
-| batch-01 | TGN-58c23f670b | Sea | G000064 | G000062 Regional geography | 4 |  |
+| batch-01 | TGN-58c23f670b | Sea | TGN-58c23f670b | G000031 Oceanography | 4 |  |
 | batch-01 | TGN-132a732d69 | Island | TGN-132a732d69 | G000001 Geomorphology | 5 |  |
 | batch-01 | TGN-260855af6e | Peninsula | TGN-260855af6e | NAV-geo-landforms Landforms and landscapes | 3 |  |
 | batch-01 | TGN-455252104d | Archipelago | TGN-455252104d | G000001 Geomorphology | 2 |  |
@@ -1953,7 +1999,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-d687596397 | Geodetic datum | TGN-d687596397 | G000055 Cartography | 5 |  |
 | batch-01 | TGN-9aee846613 | Chinook wind | TGN-9aee846613 | G000029 Meteorology | 3 |  |
 | batch-01 | TGN-6e1fbb3f85 | Transport geography | TGN-6e1fbb3f85 | G000041 Economic geography | 4 |  |
-| batch-01 | TGN-b0a2a96847 | Climate model | TGN-47f7e1d182 | G000028 Climatology | 8 |  |
+| batch-01 | TGN-b0a2a96847 | Climate model | TGN-b0a2a96847 | G000028 Climatology | 4 |  |
 | batch-01 | TGN-11069839ae | Carbon sink | TGN-11069839ae | G000028 Climatology | 2 |  |
 | batch-01 | TGN-eb0ebb5b1e | Orthophoto | TGN-eb0ebb5b1e | G000057 Remote sensing | 5 |  |
 | batch-01 | TGN-faa5486a17 | Rift valley | TGN-faa5486a17 | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 4 |  |
@@ -1962,7 +2008,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-249f3061b9 | Behavioral geography | TGN-249f3061b9 | NAV-int-thought History of geographic thought | 4 |  |
 | batch-01 | TGN-3e44ce8c4c | Col | TGN-3e44ce8c4c | G000001 Geomorphology | 4 |  |
 | batch-01 | TGN-93d0de6225 | Downwelling | TGN-93d0de6225 | G000031 Oceanography | 3 |  |
-| batch-01 | TGN-8170f09e8a | Periglaciation | TGN-06ad801b66 | G000001 Geomorphology | 5 |  |
+| batch-01 | TGN-8170f09e8a | Periglaciation | TGN-8170f09e8a | G000001 Geomorphology | 3 |  |
 | batch-01 | TGN-49f34f89c9 | Soil acidification | TGN-49f34f89c9 | G000033 Soil geography | 4 |  |
 | batch-01 | TGN-1064ca4e14 | Strategic environmental assessment | TGN-1064ca4e14 | NAV-N-411432ab38 Environmental management instruments | 3 |  |
 | batch-01 | TGN-a59491fd6f | Integrated coastal zone management | TGN-a59491fd6f | NAV-N-411432ab38 Environmental management instruments | 4 |  |
@@ -1990,7 +2036,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-5309b51fb3 | Human settlement | TGN-5309b51fb3 | G000038 Human geography | 4 |  |
 | batch-01 | TGN-f19a9f3c64 | Reservoir | TGN-f19a9f3c64 | G000030 Hydrology | 5 |  |
 | batch-01 | TGN-08ee748635 | Stratigraphy | TGN-08ee748635 | G000034 Geology | 2 |  |
-| batch-01 | TGN-69ebcd89b9 | Aerosol | TGN-5cb33577da | G000028 Climatology | 7 |  |
+| batch-01 | TGN-69ebcd89b9 | Aerosol | TGN-69ebcd89b9 | G000029 Meteorology | 4 |  |
 | batch-01 | TGN-d5c86ecad5 | Endemism | TGN-d5c86ecad5 | G000032 Biogeography | 4 |  |
 | batch-01 | TGN-95b5c5a4f3 | Dust storm | TGN-95b5c5a4f3 | G000029 Meteorology | 5 |  |
 | batch-01 | TGN-b992485cb1 | Ecological niche | TGN-b992485cb1 | G000032 Biogeography | 3 |  |
@@ -2035,16 +2081,16 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-3ee669ff98 | Volcanic arc | TGN-3ee669ff98 | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 5 |  |
 | batch-01 | TGN-45e68e546a | Geostrophic balance | TGN-45e68e546a | NAV-clim-circulation Atmospheric circulation | 3 |  |
 | batch-01 | TGN-fb1ad5c43e | Natural capital | TGN-fb1ad5c43e | NAV-N-411432ab38 Environmental management instruments | 2 |  |
-| batch-01 | TGN-7a0b86e5e6 | Downburst | TGN-7a0b86e5e6 | NAV-e6b5856f92 Storms and cyclones | 8 |  |
+| batch-01 | TGN-7a0b86e5e6 | Downburst | TGN-7a0b86e5e6 | NAV-e6b5856f92 Storms and cyclones | 4 |  |
 | batch-01 | TGN-d94a9a2d6d | Fluvial terrace | TGN-d94a9a2d6d | G000001 Geomorphology | 4 |  |
 | batch-01 | TGN-501eb1debf | World-systems theory | TGN-501eb1debf | NAV-dev-theories Development theories and models | 5 |  |
 | batch-01 | TGN-a93fd87506 | Cash crop | TGN-a93fd87506 | NAV-agr-crops Crops and agricultural biotechnology | 2 |  |
 | batch-01 | TGN-cd2b833b28 | Synoptic scale meteorology | TGN-cd2b833b28 | G000029 Meteorology | 3 |  |
-| batch-01 | TGN-3c9ae33b1e | Thermokarst | TGN-3c9ae33b1e | G000001 Geomorphology | 9 |  |
+| batch-01 | TGN-3c9ae33b1e | Thermokarst | TGN-3c9ae33b1e | G000001 Geomorphology | 5 |  |
 | batch-01 | TGN-51b82a7618 | Growing season | TGN-51b82a7618 | G000028 Climatology | 3 |  |
 | batch-01 | TGN-d525e9cb1d | Marine regression | TGN-d525e9cb1d | NAV-3069c38c69 Coastal processes and landforms | 4 |  |
 | batch-01 | TGN-0934430a0b | Carbon offsets and credits | TGN-0934430a0b | NAV-N-411432ab38 Environmental management instruments | 1 |  |
-| batch-01 | TGN-c57ecd7587 | Dryland farming | TGN-c57ecd7587 | NAV-agr-systems Agricultural systems | 6 |  |
+| batch-01 | TGN-c57ecd7587 | Dryland farming | TGN-c57ecd7587 | NAV-agr-systems Agricultural systems | 4 |  |
 | batch-01 | TGN-f5bcea171f | Haboob | TGN-f5bcea171f | G000029 Meteorology | 3 |  |
 | batch-01 | TGN-9ad0959af5 | Wind direction | TGN-9ad0959af5 | G000029 Meteorology | 3 |  |
 | batch-01 | TGN-73d864b831 | Crop yield | TGN-73d864b831 | G000045 Agricultural geography | 4 |  |
@@ -2058,7 +2104,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-27df9865dc | Brownfield land | TGN-27df9865dc | NAV-core-urb-issues Urban environmental effects | 3 |  |
 | batch-01 | TGN-b9371b8b1f | Time geography | TGN-b9371b8b1f | NAV-int-thought History of geographic thought | 4 |  |
 | batch-01 | TGN-2a6439acc4 | Carbon budget | TGN-2a6439acc4 | G000028 Climatology | 5 |  |
-| batch-01 | TGN-7be72b14ad | Cation-exchange capacity | TGN-7be72b14ad | G000033 Soil geography | 6 |  |
+| batch-01 | TGN-7be72b14ad | Cation-exchange capacity | TGN-7be72b14ad | G000033 Soil geography | 3 |  |
 | batch-01 | TGN-e140460ced | Productivity (ecology) | TGN-e140460ced | G000032 Biogeography | 4 |  |
 | batch-01 | TGN-7640b16699 | Carbon sequestration | TGN-7640b16699 | G000028 Climatology | 4 |  |
 | batch-01 | TGN-defcaacc49 | Transit-oriented development | TGN-defcaacc49 | G000042 Urban geography | 1 |  |
@@ -2088,7 +2134,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-ecf8a3fb58 | Physiological density | TGN-ecf8a3fb58 | G000039 Population | 4 |  |
 | batch-01 | TGN-582d8eb850 | Soil sealing | TGN-582d8eb850 | G000033 Soil geography | 4 |  |
 | batch-01 | TGN-304dd9fd7c | Viewshed | TGN-304dd9fd7c | G000056 GIS | 3 |  |
-| batch-01 | TGN-7c6d970149 | Integrated catchment management | TGN-6976df7b96 | G000048 Integrated geography | 12 |  |
+| batch-01 | TGN-7c6d970149 | Integrated catchment management | TGN-6976df7b96 | G000048 Integrated geography | 8 |  |
 | batch-01 | TGN-eea79afd83 | Time zone | TGN-eea79afd83 | G000067 Core concepts | 4 |  |
 | batch-01 | TGN-c69bd72e18 | Carbon dioxide | TGN-c69bd72e18 | G000028 Climatology | 4 |  |
 | batch-01 | TGN-22b83715c5 | Nuclear power | TGN-22b83715c5 | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
@@ -2096,7 +2142,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-8609b800d9 | Dew | TGN-8609b800d9 | G000029 Meteorology | 4 |  |
 | batch-01 | TGN-d338d3edac | Census | TGN-d338d3edac | G000039 Population | 3 |  |
 | batch-01 | TGN-aad82db2cb | Radar | TGN-aad82db2cb | G000057 Remote sensing | 3 |  |
-| batch-01 | TGN-5e8c5dbcb3 | Tropics | TGN-5e8c5dbcb3 | G000028 Climatology | 8 |  |
+| batch-01 | TGN-5e8c5dbcb3 | Tropics | TGN-5e8c5dbcb3 | G000028 Climatology | 3 |  |
 | batch-01 | TGN-42316a12b6 | Waste | TGN-42316a12b6 | NAV-core-pollution Pollution and environmental degradation | 4 |  |
 | batch-01 | TGN-643e3fb2e7 | Holocene | TGN-643e3fb2e7 | G000034 Geology | 1 |  |
 | batch-01 | TGN-9033464465 | Arctic Circle | TGN-9033464465 | G000067 Core concepts | 4 |  |
@@ -2133,7 +2179,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-2d7b99213e | Species distribution | TGN-2d7b99213e | G000032 Biogeography | 3 |  |
 | batch-01 | TGN-e1f78c85c8 | Uniformitarianism | TGN-e1f78c85c8 | G000034 Geology | 3 |  |
 | batch-01 | TGN-741384099d | Special economic zone | TGN-741384099d | G000041 Economic geography | 3 |  |
-| batch-01 | TGN-26ae17ee06 | Microclimate | TGN-26ae17ee06 | G000028 Climatology | 7 |  |
+| batch-01 | TGN-26ae17ee06 | Microclimate | TGN-26ae17ee06 | G000028 Climatology | 4 |  |
 | batch-01 | TGN-c47cadef07 | Water supply | TGN-c47cadef07 | G000030 Hydrology | 5 |  |
 | batch-01 | TGN-cb783d4a30 | Gross national income | TGN-cb783d4a30 | NAV-dev-indicators Development indicators and country groups | 3 |  |
 | batch-01 | TGN-dc0effd20f | Syncline | TGN-dc0effd20f | G000034 Geology | 3 |  |
@@ -2161,7 +2207,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-01 | TGN-2d8e7cad0f | Thermal pollution | TGN-2d8e7cad0f | NAV-N-3a35828875 Water quality and pollution | 4 |  |
 | batch-01 | TGN-0a83b98601 | Agribusiness | TGN-0a83b98601 | G000045 Agricultural geography | 2 |  |
 | batch-01 | TGN-7202f659d9 | Energy transition | TGN-7202f659d9 | G000041 Economic geography | 5 |  |
-| batch-01 | TGN-312fa122e0 | Free trade area | TGN-312fa122e0 | G000041 Economic geography | 6 |  |
+| batch-01 | TGN-312fa122e0 | Free trade area | TGN-312fa122e0 | G000041 Economic geography | 3 |  |
 | batch-01 | TGN-0ac28032b0 | Last Glacial Maximum | TGN-0ac28032b0 | G000028 Climatology | 3 |  |
 | batch-01 | TGN-53ac9c10dd | Aquatic ecosystem | TGN-53ac9c10dd | G000032 Biogeography | 5 |  |
 | batch-01 | TGN-906f065275 | Business cluster | TGN-906f065275 | G000041 Economic geography | 2 |  |
@@ -2376,7 +2422,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-02 | TGN-c028a2a427 | Bed load | TGN-c028a2a427 | G000001 Geomorphology | 3 |  |
 | batch-02 | TGN-29744f01a7 | Cultural globalization | TGN-29744f01a7 | G000040 Cultural geography | 4 |  |
 | batch-02 | TGN-4912c31661 | Demographic dividend | TGN-4912c31661 | G000039 Population | 4 |  |
-| batch-02 | TGN-2404453e8e | Environmental audit | TGN-2404453e8e | NAV-N-411432ab38 Environmental management instruments | 7 |  |
+| batch-02 | TGN-2404453e8e | Environmental audit | TGN-2404453e8e | NAV-N-411432ab38 Environmental management instruments | 3 |  |
 | batch-02 | TGN-cdba84f338 | Kernel density estimation | TGN-cdba84f338 | G000059 Spatial statistics | 4 |  |
 | batch-02 | TGN-4ffd8d68d7 | Nationally determined contribution | TGN-4ffd8d68d7 | NAV-N-411432ab38 Environmental management instruments | 3 |  |
 | batch-02 | TGN-acf810a519 | Representative Concentration Pathway | TGN-acf810a519 | G000028 Climatology | 3 |  |
@@ -2419,19 +2465,19 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-02 | TGN-043cf261f6 | Agricultural productivity | TGN-043cf261f6 | G000045 Agricultural geography | 4 |  |
 | batch-02 | TGN-beba2d5217 | Antecedent drainage stream | TGN-beba2d5217 | G000001 Geomorphology | 2 |  |
 | batch-02 | TGN-4d8202c50a | Doubling time | TGN-4d8202c50a | G000039 Population | 4 |  |
-| batch-02 | TGN-beff86dacd | Effluent | TGN-beff86dacd | NAV-N-3a35828875 Water quality and pollution | 5 |  |
+| batch-02 | TGN-beff86dacd | Effluent | TGN-beff86dacd | NAV-N-3a35828875 Water quality and pollution | 2 |  |
 | batch-02 | TGN-23ec85b568 | Environmental governance | TGN-23ec85b568 | NAV-N-411432ab38 Environmental management instruments | 3 |  |
 | batch-02 | TGN-feeb3412ed | Marxist geography | TGN-feeb3412ed | NAV-int-thought History of geographic thought | 3 |  |
 | batch-02 | TGN-d7e81ef30e | Moran's I | TGN-d7e81ef30e | G000059 Spatial statistics | 5 |  |
 | batch-02 | TGN-6c77df08fd | Peri-urbanisation | TGN-6c77df08fd | NAV-urb-change Urbanization and urban change | 3 |  |
 | batch-02 | TGN-03a0b0fdd6 | Periphery countries | TGN-03a0b0fdd6 | NAV-dev-theories Development theories and models | 1 |  |
 | batch-02 | TGN-b5325b64a5 | Rocky shore | TGN-b5325b64a5 | NAV-3069c38c69 Coastal processes and landforms | 4 |  |
-| batch-02 | TGN-fb187254c1 | Watershed management | TGN-6976df7b96 | G000048 Integrated geography | 12 |  |
+| batch-02 | TGN-fb187254c1 | Watershed management | - | held | 0 |  |
 | batch-02 | TGN-42b8c0f5d0 | Catena (soil) | TGN-42b8c0f5d0 | G000033 Soil geography | 2 |  |
 | batch-02 | TGN-6b1db31c9b | Habitat conservation | TGN-6b1db31c9b | G000032 Biogeography | 5 |  |
 | batch-02 | TGN-39ec9e5477 | Inverse distance weighting | TGN-39ec9e5477 | G000059 Spatial statistics | 2 |  |
 | batch-02 | TGN-173d34d7e0 | Pull-apart basin | TGN-173d34d7e0 | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 3 |  |
-| batch-02 | TGN-dbe33f48bd | Rainfed agriculture | TGN-c57ecd7587 | NAV-agr-systems Agricultural systems | 6 |  |
+| batch-02 | TGN-dbe33f48bd | Rainfed agriculture | TGN-dbe33f48bd | NAV-agr-systems Agricultural systems | 2 |  |
 | batch-02 | TGN-d07efc740e | Semi-periphery countries | TGN-d07efc740e | NAV-dev-theories Development theories and models | 3 |  |
 | batch-02 | TGN-60c09bae12 | Shrinking city | TGN-60c09bae12 | NAV-urb-change Urbanization and urban change | 4 |  |
 | batch-02 | TGN-b5d515219e | Adaptive capacity | TGN-b5d515219e | G000044 Development | 4 |  |
@@ -2538,7 +2584,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-02 | TGN-0241a6aec8 | Saffir–Simpson scale | TGN-0241a6aec8 | G000029 Meteorology | 4 |  |
 | batch-02 | TGN-1482e3a57c | Secularization | TGN-1482e3a57c | NAV-cul-religion Geography of religion | 5 |  |
 | batch-02 | TGN-7587f8766f | Bituminous coal | TGN-7587f8766f | NAV-N-6c08c54cad Geological resources | 4 |  |
-| batch-02 | TGN-5f131688e5 | Free-trade zone | TGN-312fa122e0 | G000041 Economic geography | 6 |  |
+| batch-02 | TGN-5f131688e5 | Free-trade zone | TGN-5f131688e5 | G000041 Economic geography | 3 |  |
 | batch-02 | TGN-02e9491241 | Oil spill | TGN-02e9491241 | NAV-N-3a35828875 Water quality and pollution | 5 |  |
 | batch-02 | TGN-e2fb981ba9 | Spheroid | TGN-e2fb981ba9 | G000055 Cartography | 4 |  |
 | batch-02 | TGN-ca59f9f287 | Staple food | TGN-ca59f9f287 | G000045 Agricultural geography | 3 |  |
@@ -2552,7 +2598,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-02 | TGN-044562ecb2 | Time series | TGN-044562ecb2 | G000059 Spatial statistics | 5 |  |
 | batch-02 | TGN-57189dc60a | Economic integration | TGN-57189dc60a | G000041 Economic geography | 4 |  |
 | batch-02 | TGN-b501f60256 | Linear regression | TGN-b501f60256 | G000059 Spatial statistics | 4 |  |
-| batch-02 | TGN-80b1651475 | Food loss and waste | TGN-502f7fee1e | G000038 Human geography | 7 |  |
+| batch-02 | TGN-80b1651475 | Food loss and waste | - | held | 0 |  |
 | batch-02 | TGN-f0f11c543d | Precious metal | TGN-f0f11c543d | NAV-0b7c962554 Mineral properties and deposits | 2 |  |
 | batch-02 | TGN-39e935c2d6 | Satellite imagery | TGN-39e935c2d6 | G000057 Remote sensing | 4 |  |
 | batch-02 | TGN-8ed096c888 | Aftershock | TGN-8ed096c888 | NAV-N-6287b86599 Earthquakes and their measurement | 4 |  |
@@ -2624,7 +2670,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-02 | TGN-b46347bea6 | Disturbance (ecology) | TGN-b46347bea6 | G000032 Biogeography | 3 |  |
 | batch-02 | TGN-d4c400c709 | Local extinction | TGN-d4c400c709 | G000032 Biogeography | 4 |  |
 | batch-02 | TGN-774f40267f | Partial melting | TGN-774f40267f | NAV-772bf8bad8 Rocks and the rock cycle | 4 |  |
-| batch-02 | TGN-c2c5bcec4b | Post-Fordism | TGN-c2c5bcec4b | NAV-eco-industry Industry and industrial location | 4 |  |
+| batch-02 | TGN-c2c5bcec4b | Post-Fordism | TGN-c2c5bcec4b | NAV-eco-industry Industry and industrial location | 1 |  |
 | batch-02 | TGN-5052e7b968 | Prospecting | TGN-5052e7b968 | NAV-0b7c962554 Mineral properties and deposits | 4 |  |
 | batch-02 | TGN-48f8712942 | Supercontinent cycle | TGN-48f8712942 | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 5 |  |
 | batch-02 | TGN-a5f16f88d7 | Wilson Cycle | TGN-a5f16f88d7 | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 3 |  |
@@ -2769,42 +2815,42 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-02 | TGN-63e1e59869 | Coastal hazards | TGN-63e1e59869 | NAV-3069c38c69 Coastal processes and landforms | 3 |  |
 | batch-02 | TGN-4de3d67146 | Commuting zone | TGN-4de3d67146 | G000042 Urban geography | 4 |  |
 | batch-02 | TGN-d6bbbc4ce8 | Control segment | TGN-d6bbbc4ce8 | G000058 GNSS | 3 |  |
-| batch-02 | TGN-91a6e1d474 | Cultural services | TGN-ffd10af16a | G000032 Biogeography | 13 |  |
+| batch-02 | TGN-91a6e1d474 | Cultural services | TGN-91a6e1d474 | G000032 Biogeography | 2 |  |
 | batch-02 | TGN-44e77ce478 | Cyclonic and anticyclonic rotation | TGN-44e77ce478 | NAV-clim-circulation Atmospheric circulation | 3 |  |
 | batch-02 | TGN-3cf2902e91 | Hard engineering | TGN-3cf2902e91 | NAV-3069c38c69 Coastal processes and landforms | 3 |  |
 | batch-02 | TGN-6a4b462409 | Hillslope | TGN-6a4b462409 | G000001 Geomorphology | 2 |  |
-| batch-02 | TGN-c2236969cd | Hot spot analysis | TGN-c2236969cd | G000059 Spatial statistics | 4 |  |
-| batch-02 | TGN-468705d656 | Inbound tourism | G000046 | G000038 Human geography | 7 |  |
+| batch-02 | TGN-c2236969cd | Hot spot analysis | TGN-c2236969cd | G000059 Spatial statistics | 2 |  |
+| batch-02 | TGN-468705d656 | Inbound tourism | TGN-468705d656 | NAV-tou-visitors Visitor and travel classifications | 2 |  |
 | batch-03 | TGN-79151713ab | Least-cost path analysis | TGN-79151713ab | G000056 GIS | 5 |  |
 | batch-03 | TGN-760a24f85c | Least-cost theory | TGN-760a24f85c | NAV-eco-industry Industry and industrial location | 2 |  |
-| batch-03 | TGN-921809aa07 | Linear dune | G000015 | G000002 Aeolian geomorphology | 3 |  |
+| batch-03 | TGN-921809aa07 | Linear dune | TGN-921809aa07 | G000002 Aeolian geomorphology | 2 |  |
 | batch-03 | TGN-1aa1d29e19 | Localization and Urbanization Economies | TGN-1aa1d29e19 | G000041 Economic geography | 5 |  |
 | batch-03 | TGN-1684ee27f3 | Mitigation hierarchy | TGN-1684ee27f3 | NAV-N-411432ab38 Environmental management instruments | 3 |  |
-| batch-03 | TGN-6f416bed03 | Old-age dependency ratio | TGN-302d09da33 | G000039 Population | 9 |  |
-| batch-03 | TGN-f4225d78d0 | Outbound tourism | G000046 | G000038 Human geography | 7 |  |
+| batch-03 | TGN-6f416bed03 | Old-age dependency ratio | TGN-6f416bed03 | G000039 Population | 4 |  |
+| batch-03 | TGN-f4225d78d0 | Outbound tourism | TGN-f4225d78d0 | NAV-tou-visitors Visitor and travel classifications | 3 |  |
 | batch-03 | TGN-fd3494b0db | Plot sampling | TGN-fd3494b0db | G000060 Fieldwork | 4 |  |
-| batch-03 | TGN-1480947a5b | Polar cell | TGN-95f7cb1c09 | G000028 Climatology | 7 |  |
-| batch-03 | TGN-a3fc766912 | Regulating services | TGN-ffd10af16a | G000032 Biogeography | 13 |  |
+| batch-03 | TGN-1480947a5b | Polar cell | TGN-1480947a5b | NAV-clim-circulation Atmospheric circulation | 4 |  |
+| batch-03 | TGN-a3fc766912 | Regulating services | TGN-a3fc766912 | G000032 Biogeography | 4 |  |
 | batch-03 | TGN-ce3581d236 | Relief map | TGN-ce3581d236 | G000055 Cartography | 3 |  |
 | batch-03 | TGN-11852396a9 | Residential segregation | TGN-11852396a9 | G000042 Urban geography | 4 |  |
 | batch-03 | TGN-6147d9d0c0 | Rimland theory | TGN-6147d9d0c0 | G000043 Political geography | 5 |  |
-| batch-03 | TGN-25a12b6d9d | Salinization | TGN-63beac70db | G000033 Soil geography | 11 |  |
+| batch-03 | TGN-25a12b6d9d | Salinization | TGN-63beac70db | G000033 Soil geography | 7 |  |
 | batch-03 | TGN-7e032e6665 | Secondary city | TGN-7e032e6665 | NAV-urb-systems Urban hierarchy and systems | 5 |  |
 | batch-03 | TGN-88d9a8c361 | Stream capacity | TGN-88d9a8c361 | G000030 Hydrology | 4 |  |
 | batch-03 | TGN-8bfaeb046b | Stream competency | TGN-8bfaeb046b | G000030 Hydrology | 4 |  |
 | batch-03 | TGN-4af84ab5c5 | Stunting | TGN-4af84ab5c5 | NAV-agr-food-security Food security | 4 |  |
-| batch-03 | TGN-40b2fb5324 | Supporting services | TGN-ffd10af16a | G000032 Biogeography | 13 |  |
+| batch-03 | TGN-40b2fb5324 | Supporting services | TGN-40b2fb5324 | G000032 Biogeography | 3 |  |
 | batch-03 | TGN-3eafc241e7 | Vital rates | TGN-3eafc241e7 | G000039 Population | 4 |  |
 | batch-03 | TGN-15b191c945 | Water, energy and food security nexus | TGN-15b191c945 | G000048 Integrated geography | 3 |  |
-| batch-03 | TGN-8d651f8567 | Wind abrasion | TGN-8d651f8567 | G000002 Aeolian geomorphology | 3 |  |
-| batch-03 | TGN-6bb5bf2094 | Youth dependency ratio | TGN-302d09da33 | G000039 Population | 9 |  |
+| batch-03 | TGN-8d651f8567 | Wind abrasion | TGN-8d651f8567 | G000002 Aeolian geomorphology | 2 |  |
+| batch-03 | TGN-6bb5bf2094 | Youth dependency ratio | TGN-6bb5bf2094 | G000039 Population | 4 |  |
 | batch-03 | TGN-146b6bc1b6 | Fracking | TGN-5db7d98820 | G000034 Geology | 8 |  |
 | batch-03 | TGN-b721fc8ac6 | Ice calving | TGN-b721fc8ac6 | G000001 Geomorphology | 4 |  |
 | batch-03 | TGN-6ef1b0826b | Maritime transport | TGN-6ef1b0826b | G000041 Economic geography | 4 |  |
-| batch-03 | TGN-f85cae2975 | Marine coastal ecosystem | TGN-717a2be479 | G000032 Biogeography | 9 |  |
+| batch-03 | TGN-f85cae2975 | Marine coastal ecosystem | - | held | 0 |  |
 | batch-03 | TGN-5071b0f563 | Sedimentary budget | TGN-5e501ddfe7 | G000001 Geomorphology | 7 |  |
 | batch-03 | TGN-634dbd253b | Water extraction | TGN-a7a6cbbb5d | G000030 Hydrology | 7 |  |
-| batch-03 | TGN-2be9e4f5b2 | Urban microclimate | TGN-26ae17ee06 | G000028 Climatology | 7 |  |
+| batch-03 | TGN-2be9e4f5b2 | Urban microclimate | TGN-2be9e4f5b2 | NAV-core-urb-issues Urban environmental effects | 3 |  |
 | batch-03 | TGN-1708813448 | Recycling | TGN-1708813448 | G000048 Integrated geography | 3 |  |
 | batch-03 | TGN-88ecee58dd | Biofuel | TGN-88ecee58dd | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | batch-03 | TGN-a8d78c26a1 | Summit | TGN-a8d78c26a1 | G000001 Geomorphology | 5 |  |
@@ -2842,7 +2888,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-03 | TGN-bc445f763a | Land change modeling | TGN-bc445f763a | G000056 GIS | 4 |  |
 | batch-03 | TGN-e49ebef713 | Participatory GIS | TGN-e49ebef713 | G000056 GIS | 1 |  |
 | batch-03 | TGN-c3215b7909 | Farm | TGN-c3215b7909 | NAV-agr-systems Agricultural systems | 4 |  |
-| batch-03 | TGN-1cdda02736 | Pasture | TGN-1cdda02736 | G000045 Agricultural geography | 6 |  |
+| batch-03 | TGN-1cdda02736 | Pasture | TGN-1cdda02736 | G000045 Agricultural geography | 2 |  |
 | batch-03 | TGN-deb7dc5b4a | Consumerism | TGN-deb7dc5b4a | G000041 Economic geography | 3 |  |
 | batch-03 | TGN-a51bf593de | Haze | TGN-a51bf593de | G000029 Meteorology | 4 |  |
 | batch-03 | TGN-508b61bc1e | Ranch | TGN-508b61bc1e | G000045 Agricultural geography | 3 |  |
@@ -2867,13 +2913,13 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-03 | TGN-cb2f1fcb91 | Muskeg | TGN-cb2f1fcb91 | G000033 Soil geography | 3 |  |
 | batch-03 | TGN-6f202ef33d | Durable good | TGN-6f202ef33d | G000041 Economic geography | 5 |  |
 | batch-03 | TGN-9bb87596d6 | Rill | TGN-9bb87596d6 | G000001 Geomorphology | 5 |  |
-| batch-03 | TGN-d48682f1b4 | Biological pump | TGN-d48682f1b4 | G000031 Oceanography | 8 |  |
+| batch-03 | TGN-d48682f1b4 | Biological pump | TGN-d48682f1b4 | G000031 Oceanography | 4 |  |
 | batch-03 | TGN-9a0d484301 | Ocean heat content | TGN-9a0d484301 | G000031 Oceanography | 4 |  |
 | batch-03 | TGN-6d328dbc2e | Environmental planning | TGN-6d328dbc2e | NAV-N-411432ab38 Environmental management instruments | 3 |  |
 | batch-03 | TGN-c947b478fb | Ecological sanitation | TGN-c947b478fb | G000042 Urban geography | 4 |  |
 | batch-03 | TGN-5935e8cfb8 | Woody plant encroachment | TGN-5935e8cfb8 | G000032 Biogeography | 4 |  |
 | batch-03 | TGN-32f696733b | Orthometric height | TGN-32f696733b | G000055 Cartography | 3 |  |
-| batch-03 | TGN-0b2272cc2c | Rangeland | TGN-1cdda02736 | G000045 Agricultural geography | 6 |  |
+| batch-03 | TGN-0b2272cc2c | Rangeland | TGN-0b2272cc2c | G000045 Agricultural geography | 4 |  |
 | batch-03 | TGN-b8ab251173 | Buffer strip | TGN-b8ab251173 | G000045 Agricultural geography | 1 |  |
 | batch-03 | TGN-6d130d3304 | Low-impact development (U.S. and Canada) | TGN-6d130d3304 | G000030 Hydrology | 3 |  |
 | batch-03 | TGN-de0d9f9d1f | Urban flooding | TGN-de0d9f9d1f | NAV-core-urb-issues Urban environmental effects | 4 |  |
@@ -2911,7 +2957,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-03 | TGN-3f30e57595 | Cogeneration | TGN-3f30e57595 | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | batch-03 | TGN-76caa72ff6 | Bioremediation | TGN-76caa72ff6 | NAV-core-pollution Pollution and environmental degradation | 4 |  |
 | batch-03 | TGN-1ba81ca881 | Cloudburst | TGN-1ba81ca881 | G000029 Meteorology | 4 |  |
-| batch-03 | TGN-bce17fd807 | Supercell | TGN-bce17fd807 | NAV-e6b5856f92 Storms and cyclones | 4 |  |
+| batch-03 | TGN-bce17fd807 | Supercell | TGN-bce17fd807 | NAV-e6b5856f92 Storms and cyclones | 3 |  |
 | batch-03 | TGN-1e926ac89a | Agritourism | TGN-1e926ac89a | NAV-tou-types Types of tourism | 3 |  |
 | batch-03 | TGN-b1aa789357 | Geoengineering | TGN-b1aa789357 | G000028 Climatology | 5 |  |
 | batch-03 | TGN-f75e639e75 | Nautical chart | TGN-f75e639e75 | G000055 Cartography | 1 |  |
@@ -2932,7 +2978,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-03 | TGN-627be60c9b | Health geography | TGN-627be60c9b | G000038 Human geography | 3 |  |
 | batch-03 | TGN-e6e693ce8d | Antarctic realm | TGN-e6e693ce8d | G000032 Biogeography | 4 |  |
 | batch-03 | TGN-fa561eb29f | Geotagging | TGN-fa561eb29f | G000056 GIS | 2 |  |
-| batch-03 | TGN-b1dd5ab01c | Greywater | TGN-beff86dacd | NAV-N-3a35828875 Water quality and pollution | 5 |  |
+| batch-03 | TGN-b1dd5ab01c | Greywater | TGN-b1dd5ab01c | NAV-N-3a35828875 Water quality and pollution | 3 |  |
 | batch-03 | TGN-b564b28da1 | Hydrometeorology | TGN-b564b28da1 | G000029 Meteorology | 3 |  |
 | batch-03 | TGN-a45a0541e4 | Participant observation | TGN-a45a0541e4 | G000060 Fieldwork | 3 |  |
 | batch-03 | TGN-9e1cb13490 | Wind chill | TGN-9e1cb13490 | G000029 Meteorology | 4 |  |
@@ -2959,7 +3005,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-03 | TGN-f555be24db | Slum tourism | TGN-f555be24db | NAV-tou-types Types of tourism | 1 |  |
 | batch-03 | TGN-2acd312aaa | Water level | TGN-2acd312aaa | G000030 Hydrology | 4 |  |
 | batch-03 | TGN-c7223fa552 | Fast ice | TGN-c7223fa552 | G000031 Oceanography | 3 |  |
-| batch-03 | TGN-8452e60e0f | Hydraulic conductivity | TGN-8452e60e0f | G000030 Hydrology | 5 |  |
+| batch-03 | TGN-8452e60e0f | Hydraulic conductivity | TGN-8452e60e0f | G000030 Hydrology | 2 |  |
 | batch-03 | TGN-3ba70663b7 | Meteotsunami | TGN-3ba70663b7 | G000031 Oceanography | 3 |  |
 | batch-03 | TGN-caa51a5a7c | Pycnocline | TGN-caa51a5a7c | G000031 Oceanography | 3 |  |
 | batch-03 | TGN-2bd83fccf6 | Sea state | TGN-2bd83fccf6 | G000031 Oceanography | 4 |  |
@@ -3003,7 +3049,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-03 | TGN-b33fb7bad2 | Duricrust | TGN-b33fb7bad2 | G000033 Soil geography | 3 |  |
 | batch-03 | TGN-44f4ae532e | Ecosystem management | TGN-44f4ae532e | G000032 Biogeography | 3 |  |
 | batch-03 | TGN-1f711d7dd1 | Strandflat | TGN-1f711d7dd1 | NAV-3069c38c69 Coastal processes and landforms | 5 |  |
-| batch-03 | TGN-8c1fd97a29 | Surface irrigation | TGN-8c1fd97a29 | G000045 Agricultural geography | 5 |  |
+| batch-03 | TGN-8c1fd97a29 | Surface irrigation | TGN-8c1fd97a29 | G000045 Agricultural geography | 3 |  |
 | batch-03 | TGN-14fc45700c | Wind profiler | TGN-14fc45700c | G000029 Meteorology | 4 |  |
 | batch-03 | TGN-643f9560cd | Fall line | TGN-643f9560cd | G000001 Geomorphology | 4 |  |
 | batch-03 | TGN-2d58b76034 | Hydric soil | TGN-2d58b76034 | G000033 Soil geography | 4 |  |
@@ -3085,7 +3131,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-03 | TGN-123a7f2fcc | Platform (geology) | TGN-123a7f2fcc | G000034 Geology | 4 |  |
 | batch-03 | TGN-eb5989c9da | Regenerative agriculture | TGN-eb5989c9da | G000045 Agricultural geography | 3 |  |
 | batch-03 | TGN-a50ee4a95a | Sill (geology) | TGN-a50ee4a95a | G000034 Geology | 4 |  |
-| batch-03 | TGN-ea460005b3 | Stream gauge | TGN-ea460005b3 | G000030 Hydrology | 4 |  |
+| batch-03 | TGN-ea460005b3 | Stream gauge | TGN-ea460005b3 | G000030 Hydrology | 2 |  |
 | batch-03 | TGN-6729292f6d | Subterranean river | TGN-6729292f6d | G000030 Hydrology | 4 |  |
 | batch-03 | TGN-ab54302d4e | Windbreak | TGN-ab54302d4e | G000045 Agricultural geography | 4 |  |
 | batch-03 | TGN-19be62e342 | Fossil water | TGN-19be62e342 | G000030 Hydrology | 4 |  |
@@ -3367,7 +3413,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-04 | TGN-c0c22f5291 | Cultural imperialism | TGN-c0c22f5291 | G000040 Cultural geography | 4 |  |
 | batch-04 | TGN-7f5d122d15 | Grand Tour | TGN-7f5d122d15 | NAV-tou-types Types of tourism | 3 |  |
 | batch-04 | TGN-d19eb30eaf | Orography | TGN-d19eb30eaf | G000001 Geomorphology | 2 |  |
-| batch-04 | TGN-c336f911e0 | Polar stratospheric cloud | TGN-c336f911e0 | G000029 Meteorology | 5 |  |
+| batch-04 | TGN-c336f911e0 | Polar stratospheric cloud | TGN-c336f911e0 | G000029 Meteorology | 3 |  |
 | batch-04 | TGN-29ee8822ff | Biostratigraphy | TGN-29ee8822ff | G000034 Geology | 4 |  |
 | batch-04 | TGN-ea32eb2707 | Commuter town | TGN-ea32eb2707 | G000042 Urban geography | 4 |  |
 | batch-04 | TGN-6fdf7d2230 | Flocculation | TGN-6fdf7d2230 | NAV-N-3a35828875 Water quality and pollution | 4 |  |
@@ -3403,7 +3449,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-04 | TGN-aecc49c153 | Grade (slope) | TGN-aecc49c153 | G000001 Geomorphology | 4 |  |
 | batch-04 | TGN-7ddde63da7 | Optical depth | TGN-7ddde63da7 | NAV-5d7b4465e4 Radiation and the atmosphere | 5 |  |
 | batch-04 | TGN-f60d32e0aa | Wadati–Benioff zone | TGN-f60d32e0aa | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 3 |  |
-| batch-04 | TGN-558e4e74de | Gasification | TGN-558e4e74de | NAV-N-6fb41e0ac2 Energy and heat | 2 |  |
+| batch-04 | TGN-558e4e74de | Gasification | TGN-558e4e74de | NAV-N-6fb41e0ac2 Energy and heat | 1 |  |
 | batch-04 | TGN-57aa552fea | Hardiness zone | TGN-57aa552fea | G000032 Biogeography | 3 |  |
 | batch-04 | TGN-da6a25f770 | Historic preservation | TGN-da6a25f770 | G000042 Urban geography | 3 |  |
 | batch-04 | TGN-2f093938d6 | Riparian forest | TGN-2f093938d6 | G000032 Biogeography | 4 |  |
@@ -3541,7 +3587,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-04 | TGN-747cdb0804 | Equatorial bulge | TGN-747cdb0804 | G000034 Geology | 5 |  |
 | batch-04 | TGN-b3799b9a23 | Geodetic astronomy | TGN-b3799b9a23 | G000054 Geographical techniques | 4 |  |
 | batch-04 | TGN-18e6ffccb2 | International Terrestrial Reference System and Frame | TGN-18e6ffccb2 | G000058 GNSS | 1 |  |
-| batch-04 | TGN-943df06a52 | Partition (politics) | TGN-943df06a52 | G000043 Political geography | 9 |  |
+| batch-04 | TGN-943df06a52 | Partition (politics) | TGN-943df06a52 | G000043 Political geography | 4 |  |
 | batch-04 | TGN-961ed15df6 | Rapid intensification | TGN-961ed15df6 | NAV-e6b5856f92 Storms and cyclones | 4 |  |
 | batch-04 | TGN-71ce06b9d2 | Regional economics | TGN-71ce06b9d2 | G000041 Economic geography | 4 |  |
 | batch-04 | TGN-0506c3e7ef | SOFAR channel | TGN-0506c3e7ef | G000031 Oceanography | 4 |  |
@@ -3855,7 +3901,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-1330902b35 | Spatial decision support system | TGN-1330902b35 | G000056 GIS | 3 |  |
 | batch-05 | TGN-0b713c44cd | Spice (oceanography) | TGN-0b713c44cd | G000031 Oceanography | 4 |  |
 | batch-05 | TGN-8304dd7798 | Telecoupling | TGN-8304dd7798 | G000048 Integrated geography | 4 |  |
-| batch-05 | TGN-e41813b99e | Torrid zone | TGN-5e8c5dbcb3 | G000028 Climatology | 8 |  |
+| batch-05 | TGN-e41813b99e | Torrid zone | TGN-e41813b99e | G000028 Climatology | 5 |  |
 | batch-05 | TGN-bc11418d3d | United Nations Framework Classification for Resources | TGN-bc11418d3d | NAV-N-6c08c54cad Geological resources | 4 |  |
 | batch-05 | TGN-3a59217439 | Volcano tourism | TGN-3a59217439 | NAV-tou-types Types of tourism | 1 |  |
 | batch-05 | TGN-c10d76c9a4 | Transport | TGN-c10d76c9a4 | G000041 Economic geography | 5 |  |
@@ -3879,7 +3925,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-973ddf3438 | Electoral system | TGN-973ddf3438 | G000043 Political geography | 4 |  |
 | batch-05 | TGN-9ffefb933e | Decentralization | TGN-9ffefb933e | G000043 Political geography | 4 |  |
 | batch-05 | TGN-a19e25a787 | Proportional representation | TGN-a19e25a787 | G000043 Political geography | 5 |  |
-| batch-05 | TGN-66a67957ed | International waters | TGN-0893e49e03 | G000030 Hydrology | 5 |  |
+| batch-05 | TGN-66a67957ed | International waters | - | held | 0 |  |
 | batch-05 | TGN-0e6cbbcb39 | Vegetable oil | TGN-0e6cbbcb39 | NAV-agr-crops Crops and agricultural biotechnology | 5 |  |
 | batch-05 | TGN-8061795005 | Speciation | TGN-8061795005 | G000032 Biogeography | 5 |  |
 | batch-05 | TGN-4c57c6cadc | Capillary action | TGN-4c57c6cadc | G000030 Hydrology | 3 |  |
@@ -3990,7 +4036,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-5b8ebe7494 | Satellite geodesy | TGN-5b8ebe7494 | G000057 Remote sensing | 2 |  |
 | batch-05 | TGN-9b2ee24275 | Suture (geology) | TGN-9b2ee24275 | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 4 |  |
 | batch-05 | TGN-94da7eb4dd | Tenant farmer | TGN-94da7eb4dd | G000045 Agricultural geography | 3 |  |
-| batch-05 | TGN-322e113acc | Variogram | TGN-322e113acc | G000059 Spatial statistics | 6 |  |
+| batch-05 | TGN-322e113acc | Variogram | TGN-322e113acc | G000059 Spatial statistics | 3 |  |
 | batch-05 | TGN-88ffbe1ddc | Azimuthal equidistant projection | TGN-88ffbe1ddc | G000055 Cartography | 1 |  |
 | batch-05 | TGN-e7f3e8fbf3 | Dead ice | TGN-e7f3e8fbf3 | G000001 Geomorphology | 3 |  |
 | batch-05 | TGN-bb8a953be1 | Geodiversity | TGN-bb8a953be1 | G000034 Geology | 4 |  |
@@ -4028,7 +4074,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-5dcb2ab1b6 | Humic substance | TGN-5dcb2ab1b6 | G000033 Soil geography | 4 |  |
 | batch-05 | TGN-a23dd2d2b3 | Loop Current | TGN-a23dd2d2b3 | G000031 Oceanography | 4 |  |
 | batch-05 | TGN-886163cb88 | Open-channel flow | TGN-886163cb88 | G000030 Hydrology | 3 |  |
-| batch-05 | TGN-23a93d91f2 | Pan evaporation | TGN-23a93d91f2 | G000030 Hydrology | 14 |  |
+| batch-05 | TGN-23a93d91f2 | Pan evaporation | TGN-23a93d91f2 | G000030 Hydrology | 5 |  |
 | batch-05 | TGN-372fd39fdd | Progradation | TGN-372fd39fdd | G000001 Geomorphology | 2 |  |
 | batch-05 | TGN-a65e7e24b9 | Pyrgeometer | TGN-a65e7e24b9 | NAV-5d7b4465e4 Radiation and the atmosphere | 5 |  |
 | batch-05 | TGN-5b66825c4e | River Continuum Concept | TGN-5b66825c4e | G000030 Hydrology | 4 |  |
@@ -4076,11 +4122,11 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-20a92088b0 | Postdevelopment theory | TGN-20a92088b0 | NAV-dev-theories Development theories and models | 4 |  |
 | batch-05 | TGN-3498f714af | Resource rent | TGN-6c7fbf4c81 | G000041 Economic geography | 3 |  |
 | batch-05 | TGN-6296d9aa51 | Shear strength (soil) | TGN-6296d9aa51 | G000033 Soil geography | 3 |  |
-| batch-05 | TGN-2f618c84b9 | Zonal and meridional flow | TGN-2f618c84b9 | G000028 Climatology | 6 |  |
+| batch-05 | TGN-2f618c84b9 | Zonal and meridional flow | TGN-2f618c84b9 | G000028 Climatology | 2 |  |
 | batch-05 | TGN-c0e9cdafdb | Aquifer storage and recovery | TGN-c0e9cdafdb | G000030 Hydrology | 3 |  |
 | batch-05 | TGN-4c37a4e976 | Arctic–alpine | TGN-4c37a4e976 | G000032 Biogeography | 5 |  |
 | batch-05 | TGN-aa8eb01ee8 | Basin and range topography | TGN-aa8eb01ee8 | NAV-geo-landforms Landforms and landscapes | 3 |  |
-| batch-05 | TGN-d2cdddb8f2 | Bedform | TGN-d2cdddb8f2 | G000001 Geomorphology | 6 |  |
+| batch-05 | TGN-d2cdddb8f2 | Bedform | TGN-d2cdddb8f2 | G000001 Geomorphology | 4 |  |
 | batch-05 | TGN-083223deb7 | Country rock (geology) | TGN-083223deb7 | G000034 Geology | 5 |  |
 | batch-05 | TGN-dc8640e0ed | Customary land | TGN-dc8640e0ed | G000043 Political geography | 4 |  |
 | batch-05 | TGN-a78f09fdce | Flow net | TGN-a78f09fdce | G000030 Hydrology | 4 |  |
@@ -4100,7 +4146,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-c41f4b10cc | Hemipelagic sediment | TGN-c41f4b10cc | NAV-geo-sediment Sediments and their properties | 5 |  |
 | batch-05 | TGN-61f8207cf1 | Idealized greenhouse model | TGN-61f8207cf1 | G000028 Climatology | 3 |  |
 | batch-05 | TGN-08b8598cb7 | Lee shore | TGN-08b8598cb7 | G000031 Oceanography | 4 |  |
-| batch-05 | TGN-51b9508f03 | Oblique Mercator projection | TGN-51b9508f03 | G000055 Cartography | 4 |  |
+| batch-05 | TGN-51b9508f03 | Oblique Mercator projection | TGN-51b9508f03 | G000055 Cartography | 2 |  |
 | batch-05 | TGN-c2611b9fdb | Patch dynamics | TGN-c2611b9fdb | G000032 Biogeography | 4 |  |
 | batch-05 | TGN-e00a2651ee | Plate reconstruction | TGN-e00a2651ee | NAV-N-8edd1c2484 Plate tectonics and plate boundaries | 4 |  |
 | batch-05 | TGN-f0ff5a1c40 | Pre-modern human migration | TGN-f0ff5a1c40 | G000039 Population | 3 |  |
@@ -4115,7 +4161,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-eea26a8934 | Chronosequence | TGN-eea26a8934 | G000033 Soil geography | 3 |  |
 | batch-05 | TGN-0c270853c8 | Convertible husbandry | TGN-0c270853c8 | NAV-agr-systems Agricultural systems | 4 |  |
 | batch-05 | TGN-1dcd3a4cd3 | Gap analysis (conservation) | TGN-1dcd3a4cd3 | G000056 GIS | 4 |  |
-| batch-05 | TGN-fdafab13d6 | Global cultural flows | TGN-fdafab13d6 | G000040 Cultural geography | 6 |  |
+| batch-05 | TGN-fdafab13d6 | Global cultural flows | TGN-fdafab13d6 | G000040 Cultural geography | 2 |  |
 | batch-05 | TGN-0a6f9c5c04 | Homocline | TGN-0a6f9c5c04 | G000034 Geology | 3 |  |
 | batch-05 | TGN-8bd3d6f44b | Panbiogeography | TGN-8bd3d6f44b | G000032 Biogeography | 5 |  |
 | batch-05 | TGN-c72b015640 | Paraglacial | TGN-c72b015640 | G000001 Geomorphology | 5 |  |
@@ -4176,9 +4222,9 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-05 | TGN-1017039e4c | Anglicisation (linguistics) | TGN-1017039e4c | NAV-cul-change Cultural diffusion and change | 5 |  |
 | batch-05 | TGN-fd896f583f | Animism | TGN-fd896f583f | NAV-cul-religion Geography of religion | 4 |  |
 | batch-05 | TGN-4f01474437 | Annular tropical cyclone | TGN-4f01474437 | NAV-e6b5856f92 Storms and cyclones | 4 |  |
-| batch-05 | TGN-72ba59d473 | Anthropophyte | TGN-72ba59d473 | G000032 Biogeography | 3 |  |
+| batch-05 | TGN-72ba59d473 | Anthropophyte | TGN-72ba59d473 | G000032 Biogeography | 1 |  |
 | batch-05 | TGN-4eb3992de0 | Antitropical distribution | TGN-4eb3992de0 | G000032 Biogeography | 4 |  |
-| batch-05 | TGN-241fd2dfc3 | Apophyte | TGN-72ba59d473 | G000032 Biogeography | 3 |  |
+| batch-05 | TGN-241fd2dfc3 | Apophyte | TGN-241fd2dfc3 | G000032 Biogeography | 2 |  |
 | batch-05 | TGN-3d97ee197f | Apparent polar wander | TGN-3d97ee197f | G000034 Geology | 4 |  |
 | batch-05 | TGN-757a9e0d97 | Aquatic biomonitoring | TGN-757a9e0d97 | NAV-N-3a35828875 Water quality and pollution | 4 |  |
 | batch-05 | TGN-d43627e09f | Aquifer susceptibility | TGN-d43627e09f | G000030 Hydrology | 3 |  |
@@ -4207,7 +4253,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-8a36b2cfa8 | Balanced flow | TGN-8a36b2cfa8 | NAV-clim-circulation Atmospheric circulation | 4 |  |
 | batch-06 | TGN-71413e1de3 | Baroclinic instability | TGN-71413e1de3 | NAV-clim-circulation Atmospheric circulation | 3 |  |
 | batch-06 | TGN-dfda88304b | Basal sliding | TGN-dfda88304b | G000001 Geomorphology | 4 |  |
-| batch-06 | TGN-3dee40e6b4 | Base saturation | TGN-7be72b14ad | G000033 Soil geography | 6 |  |
+| batch-06 | TGN-3dee40e6b4 | Base saturation | TGN-3dee40e6b4 | G000033 Soil geography | 3 |  |
 | batch-06 | TGN-e5e194d20f | Basement (geology) | TGN-e5e194d20f | G000034 Geology | 4 |  |
 | batch-06 | TGN-8ac7a7f817 | Bathythermograph | TGN-8ac7a7f817 | G000031 Oceanography | 4 |  |
 | batch-06 | TGN-05a655accd | Bayhead | TGN-05a655accd | NAV-3069c38c69 Coastal processes and landforms | 2 |  |
@@ -4228,7 +4274,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-6665de423e | Biofortification | TGN-6665de423e | G000045 Agricultural geography | 4 |  |
 | batch-06 | TGN-e18b51ed02 | Bioherm | TGN-e18b51ed02 | G000034 Geology | 2 |  |
 | batch-06 | TGN-8711f2ed3c | Biological pollution | TGN-8711f2ed3c | NAV-core-pollution Pollution and environmental degradation | 4 |  |
-| batch-06 | TGN-6a517a8549 | Biomass gasification | TGN-558e4e74de | NAV-N-6fb41e0ac2 Energy and heat | 2 |  |
+| batch-06 | TGN-6a517a8549 | Biomass gasification | TGN-6a517a8549 | NAV-N-6fb41e0ac2 Energy and heat | 1 |  |
 | batch-06 | TGN-295866d7f7 | Biomedical waste | TGN-295866d7f7 | NAV-core-pollution Pollution and environmental degradation | 4 |  |
 | batch-06 | TGN-a219551d8c | Biometeorology | TGN-a219551d8c | G000029 Meteorology | 5 |  |
 | batch-06 | TGN-be3d9f1522 | Biopitting | TGN-be3d9f1522 | G000001 Geomorphology | 4 |  |
@@ -4238,7 +4284,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-c70b106b21 | Biotechnology | TGN-c70b106b21 | NAV-agr-crops Crops and agricultural biotechnology | 4 |  |
 | batch-06 | TGN-47c63cc607 | Biotic index | TGN-47c63cc607 | NAV-N-3a35828875 Water quality and pollution | 5 |  |
 | batch-06 | TGN-11bf31201c | Biotic interchange | TGN-11bf31201c | G000032 Biogeography | 4 |  |
-| batch-06 | TGN-2e88da774f | Biotic pump | TGN-d48682f1b4 | G000031 Oceanography | 8 |  |
+| batch-06 | TGN-2e88da774f | Biotic pump | TGN-2e88da774f | G000028 Climatology | 4 |  |
 | batch-06 | TGN-19f203f53c | Biotic stress | TGN-19f203f53c | G000032 Biogeography | 4 |  |
 | batch-06 | TGN-73352b0eb8 | Biotite | TGN-73352b0eb8 | NAV-0b7c962554 Mineral properties and deposits | 4 |  |
 | batch-06 | TGN-033c7b0edf | Biotone | TGN-033c7b0edf | G000032 Biogeography | 4 |  |
@@ -4250,7 +4296,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-207d97ed6f | Boudinage | TGN-207d97ed6f | G000034 Geology | 5 |  |
 | batch-06 | TGN-c78fa8a89d | Bouguer anomaly | TGN-c78fa8a89d | G000034 Geology | 3 |  |
 | batch-06 | TGN-b2716f1858 | Boutique hotel | TGN-b2716f1858 | G000046 Tourism geography | 1 |  |
-| batch-06 | TGN-17f5c097a4 | Box canyon | TGN-c83039d1ac | NAV-geo-landforms Landforms and landscapes | 4 |  |
+| batch-06 | TGN-17f5c097a4 | Box canyon | TGN-17f5c097a4 | G000001 Geomorphology | 3 |  |
 | batch-06 | TGN-3797d6a1a8 | Brain circulation | TGN-3797d6a1a8 | G000039 Population | 4 |  |
 | batch-06 | TGN-756d591abf | Breast-shaped hill | TGN-756d591abf | G000001 Geomorphology | 3 |  |
 | batch-06 | TGN-18081c2a0e | Brewer–Dobson circulation | TGN-18081c2a0e | NAV-clim-circulation Atmospheric circulation | 3 |  |
@@ -4277,14 +4323,14 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-e29db923e2 | Ceiling (cloud) | TGN-e29db923e2 | G000029 Meteorology | 3 |  |
 | batch-06 | TGN-6851177972 | Cellular automaton | TGN-6851177972 | G000056 GIS | 4 |  |
 | batch-06 | TGN-48667903f4 | Cellulosic ethanol | TGN-48667903f4 | NAV-N-6fb41e0ac2 Energy and heat | 1 |  |
-| batch-06 | TGN-c2b3b0d73a | Central peak | TGN-c2b3b0d73a | G000001 Geomorphology | 9 |  |
+| batch-06 | TGN-c2b3b0d73a | Central peak | TGN-c2b3b0d73a | G000001 Geomorphology | 4 |  |
 | batch-06 | TGN-2e8bfa24e8 | Certified Emission Reduction | TGN-2e8bfa24e8 | NAV-N-411432ab38 Environmental management instruments | 4 |  |
 | batch-06 | TGN-540742424f | Cheluviation | TGN-540742424f | G000033 Soil geography | 4 |  |
 | batch-06 | TGN-230d19ad49 | Chionophile | TGN-230d19ad49 | G000032 Biogeography | 5 |  |
 | batch-06 | TGN-6bf4f625bd | Chlorinated hydrocarbon | TGN-6bf4f625bd | NAV-core-pollution Pollution and environmental degradation | 5 |  |
 | batch-06 | TGN-3257aa9b91 | Circumpolar distribution | TGN-3257aa9b91 | G000032 Biogeography | 3 |  |
 | batch-06 | TGN-239f354f27 | Clarifier | TGN-239f354f27 | NAV-N-3a35828875 Water quality and pollution | 1 |  |
-| batch-06 | TGN-3a9e394304 | Class A pan | TGN-23a93d91f2 | G000030 Hydrology | 14 |  |
+| batch-06 | TGN-3a9e394304 | Class A pan | TGN-3a9e394304 | G000029 Meteorology | 4 |  |
 | batch-06 | TGN-4ad362d374 | Clathrate hydrate | TGN-4ad362d374 | G000034 Geology | 3 |  |
 | batch-06 | TGN-1d40ddb91f | Climate ensemble | TGN-1d40ddb91f | G000028 Climatology | 4 |  |
 | batch-06 | TGN-4f568f19fb | Climate gentrification | TGN-4f568f19fb | G000042 Urban geography | 3 |  |
@@ -4298,7 +4344,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-19465542e6 | Community separator | TGN-19465542e6 | G000042 Urban geography | 2 |  |
 | batch-06 | TGN-528891647f | Community-based conservation | TGN-528891647f | NAV-N-411432ab38 Environmental management instruments | 4 |  |
 | batch-06 | TGN-23d387d1d2 | Company town | TGN-23d387d1d2 | G000042 Urban geography | 4 |  |
-| batch-06 | TGN-6f669c81f1 | Complex crater | TGN-c2b3b0d73a | G000001 Geomorphology | 9 |  |
+| batch-06 | TGN-6f669c81f1 | Complex crater | TGN-6f669c81f1 | G000001 Geomorphology | 5 |  |
 | batch-06 | TGN-54b7f90c75 | Complex system | TGN-54b7f90c75 | G000067 Core concepts | 4 |  |
 | batch-06 | TGN-bc6f9a36fe | Compressed air energy storage | TGN-bc6f9a36fe | NAV-N-6fb41e0ac2 Energy and heat | 3 |  |
 | batch-06 | TGN-c0c86af08e | Concentrated animal feeding operation | TGN-c0c86af08e | NAV-agr-systems Agricultural systems | 4 |  |
@@ -4309,7 +4355,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-a30c944ef6 | Conjunctive use | TGN-a30c944ef6 | G000030 Hydrology | 2 |  |
 | batch-06 | TGN-81ff41187d | Consolidation (soil) | TGN-81ff41187d | G000033 Soil geography | 4 |  |
 | batch-06 | TGN-39e19fb8d7 | Contourite | TGN-39e19fb8d7 | G000031 Oceanography | 3 |  |
-| batch-06 | TGN-b14fa3e1e2 | Cool roof | TGN-b14fa3e1e2 | G000042 Urban geography | 7 |  |
+| batch-06 | TGN-b14fa3e1e2 | Cool roof | TGN-b14fa3e1e2 | G000042 Urban geography | 3 |  |
 | batch-06 | TGN-8411ca9cfb | Coral sand | TGN-8411ca9cfb | NAV-geo-sediment Sediments and their properties | 4 |  |
 | batch-06 | TGN-181596db3c | Cotidal line | TGN-181596db3c | G000031 Oceanography | 1 |  |
 | batch-06 | TGN-8157dc0fc9 | Critical load | TGN-8157dc0fc9 | NAV-core-pollution Pollution and environmental degradation | 4 |  |
@@ -4367,7 +4413,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-f90e71e3c3 | Electrodialysis | TGN-f90e71e3c3 | G000030 Hydrology | 5 |  |
 | batch-06 | TGN-3f16469b3c | Embedded emissions | TGN-3f16469b3c | NAV-core-pollution Pollution and environmental degradation | 4 |  |
 | batch-06 | TGN-2e86505fc6 | Emissions intensity | TGN-2e86505fc6 | NAV-core-pollution Pollution and environmental degradation | 2 |  |
-| batch-06 | TGN-5802735642 | Endangered language | TGN-a59a3daf30 | G000040 Cultural geography | 8 |  |
+| batch-06 | TGN-5802735642 | Endangered language | - | held | 0 |  |
 | batch-06 | TGN-277ddae4f4 | Endocrine disruptor | TGN-277ddae4f4 | NAV-core-pollution Pollution and environmental degradation | 5 |  |
 | batch-06 | TGN-b06dddf3ff | Endosphere | TGN-b06dddf3ff | NAV-core-spheres Earth spheres | 3 |  |
 | batch-06 | TGN-ab1dfb3c5f | Energy carrier | TGN-ab1dfb3c5f | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
@@ -4375,7 +4421,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-a5b625b67f | Energy flux | TGN-a5b625b67f | NAV-N-6fb41e0ac2 Energy and heat | 2 |  |
 | batch-06 | TGN-546dec27fd | Energy supply | TGN-546dec27fd | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | batch-06 | TGN-14d4a34675 | Enotourism | TGN-14d4a34675 | NAV-tou-types Types of tourism | 2 |  |
-| batch-06 | TGN-960ae1cf8e | Environmental monitoring | TGN-2404453e8e | NAV-N-411432ab38 Environmental management instruments | 7 |  |
+| batch-06 | TGN-960ae1cf8e | Environmental monitoring | TGN-960ae1cf8e | NAV-N-411432ab38 Environmental management instruments | 4 |  |
 | batch-06 | TGN-57f1d0a316 | Ephemeris | TGN-57f1d0a316 | NAV-0e9971f861 Satellites and orbits | 4 |  |
 | batch-06 | TGN-69a4b4585d | Equifinality | TGN-69a4b4585d | G000027 Physical geography | 3 |  |
 | batch-06 | TGN-1636105cfc | Ethnic conflict | TGN-1636105cfc | G000043 Political geography | 3 |  |
@@ -4384,7 +4430,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-e7f603cb3d | Euler–Lotka equation | TGN-e7f603cb3d | G000039 Population | 4 |  |
 | batch-06 | TGN-c849f30d25 | Euroregion | TGN-c849f30d25 | G000043 Political geography | 5 |  |
 | batch-06 | TGN-82f4efdd9b | Euryhaline | TGN-82f4efdd9b | G000032 Biogeography | 3 |  |
-| batch-06 | TGN-85e6693cd3 | Evaporation pan | TGN-23a93d91f2 | G000030 Hydrology | 14 |  |
+| batch-06 | TGN-85e6693cd3 | Evaporation pan | TGN-85e6693cd3 | G000030 Hydrology | 5 |  |
 | batch-06 | TGN-7baf130159 | Excess mortality | TGN-7baf130159 | G000039 Population | 4 |  |
 | batch-06 | TGN-de609fb63a | Exhumation (geology) | TGN-de609fb63a | G000034 Geology | 4 |  |
 | batch-06 | TGN-01356b43ee | Exner equation | TGN-01356b43ee | G000001 Geomorphology | 3 |  |
@@ -4410,7 +4456,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-f056419036 | Fishery | TGN-f056419036 | G000041 Economic geography | 4 |  |
 | batch-06 | TGN-8c2982cde7 | Flaring | TGN-8c2982cde7 | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | batch-06 | TGN-68839cce52 | Flattening | TGN-68839cce52 | G000055 Cartography | 4 |  |
-| batch-06 | TGN-69ccf86134 | Flexible specialization | TGN-c2c5bcec4b | NAV-eco-industry Industry and industrial location | 4 |  |
+| batch-06 | TGN-69ccf86134 | Flexible specialization | TGN-69ccf86134 | NAV-eco-industry Industry and industrial location | 3 |  |
 | batch-06 | TGN-bcd0c9e8c4 | Floating solar | TGN-bcd0c9e8c4 | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | batch-06 | TGN-0d90019103 | Flood pulse concept | TGN-0d90019103 | G000030 Hydrology | 4 |  |
 | batch-06 | TGN-45ece08d24 | Flood risk assessment | TGN-45ece08d24 | G000027 Physical geography | 5 |  |
@@ -4424,12 +4470,12 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-cab4c25d29 | Frost boil | TGN-cab4c25d29 | G000001 Geomorphology | 4 |  |
 | batch-06 | TGN-d7c4bfe8a5 | Froth flotation | TGN-d7c4bfe8a5 | NAV-0b7c962554 Mineral properties and deposits | 3 |  |
 | batch-06 | TGN-019c956890 | Froude number | TGN-019c956890 | G000030 Hydrology | 2 |  |
-| batch-06 | TGN-804f6f8c72 | Frozen fog | G000386 | G000308 Cloud | 2 |  |
+| batch-06 | TGN-804f6f8c72 | Frozen fog | - | held | 0 |  |
 | batch-06 | TGN-a273995659 | Fuel cell | TGN-a273995659 | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | batch-06 | TGN-211ce4f094 | Fuel tax | TGN-211ce4f094 | NAV-N-411432ab38 Environmental management instruments | 3 |  |
 | batch-06 | TGN-65f6350587 | Fugitive emissions | TGN-65f6350587 | NAV-core-pollution Pollution and environmental degradation | 4 |  |
 | batch-06 | TGN-24664fcbeb | Fulgurite | TGN-24664fcbeb | G000034 Geology | 4 |  |
-| batch-06 | TGN-b5163b0620 | Furrow irrigation | TGN-8c1fd97a29 | G000045 Agricultural geography | 5 |  |
+| batch-06 | TGN-b5163b0620 | Furrow irrigation | TGN-b5163b0620 | G000045 Agricultural geography | 2 |  |
 | batch-06 | TGN-1b15fd63b5 | Fusion power | TGN-1b15fd63b5 | NAV-N-6fb41e0ac2 Energy and heat | 5 |  |
 | batch-06 | TGN-3be804ab9e | Föhn cloud | TGN-3be804ab9e | G000029 Meteorology | 1 |  |
 | batch-06 | TGN-cffb0cf324 | GMWL | TGN-cffb0cf324 | G000030 Hydrology | 3 |  |
@@ -4449,7 +4495,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-5111e71705 | Geostrategy | TGN-5111e71705 | G000043 Political geography | 4 |  |
 | batch-06 | TGN-9fecc3de3d | Germanosphere | TGN-9fecc3de3d | G000040 Cultural geography | 2 |  |
 | batch-06 | TGN-8909f04d7e | Germplasm | TGN-8909f04d7e | NAV-agr-crops Crops and agricultural biotechnology | 1 |  |
-| batch-06 | TGN-73dfd5cb31 | Getis-Ord General G | TGN-c2236969cd | G000059 Spatial statistics | 4 |  |
+| batch-06 | TGN-73dfd5cb31 | Getis-Ord General G | TGN-73dfd5cb31 | G000059 Spatial statistics | 2 |  |
 | batch-06 | TGN-67db20954d | Glamping | TGN-67db20954d | NAV-tou-types Types of tourism | 3 |  |
 | batch-06 | TGN-4da6328117 | Global atmospheric electrical circuit | TGN-4da6328117 | G000029 Meteorology | 3 |  |
 | batch-06 | TGN-649382f42c | Gloger's rule | TGN-649382f42c | G000032 Biogeography | 4 |  |
@@ -4493,7 +4539,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-65c5b55d75 | Holoplankton | TGN-65c5b55d75 | G000031 Oceanography | 3 |  |
 | batch-06 | TGN-11255724fd | Homeland | TGN-11255724fd | G000043 Political geography | 1 |  |
 | batch-06 | TGN-46be40cf7a | Homestay | TGN-46be40cf7a | NAV-tou-types Types of tourism | 3 |  |
-| batch-06 | TGN-347ca596e0 | Hotine oblique Mercator projection | TGN-51b9508f03 | G000055 Cartography | 4 |  |
+| batch-06 | TGN-347ca596e0 | Hotine oblique Mercator projection | TGN-347ca596e0 | G000055 Cartography | 2 |  |
 | batch-06 | TGN-6e3a16264f | Humidex | TGN-6e3a16264f | G000029 Meteorology | 5 |  |
 | batch-06 | TGN-5bc2e39795 | Hyaloclastite | TGN-5bc2e39795 | G000034 Geology | 4 |  |
 | batch-06 | TGN-378513bef5 | Hydraulic diameter | TGN-378513bef5 | G000030 Hydrology | 4 |  |
@@ -4501,7 +4547,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-49cbd4169f | Hydroclimatology | TGN-49cbd4169f | G000028 Climatology | 2 |  |
 | batch-06 | TGN-b4a9503493 | Hyperbolic growth | TGN-b4a9503493 | G000039 Population | 3 |  |
 | batch-06 | TGN-43068ff2cc | Hypersaline lake | TGN-43068ff2cc | G000030 Hydrology | 4 |  |
-| batch-06 | TGN-a2d8503310 | Ideoscape | TGN-fdafab13d6 | G000040 Cultural geography | 6 |  |
+| batch-06 | TGN-a2d8503310 | Ideoscape | TGN-a2d8503310 | G000040 Cultural geography | 4 |  |
 | batch-06 | TGN-41c83746a1 | Igapó | TGN-41c83746a1 | G000032 Biogeography | 1 |  |
 | batch-06 | TGN-fe8668853d | Incorporated town | TGN-fe8668853d | G000042 Urban geography | 3 |  |
 | batch-06 | TGN-37d39c24aa | Indigenous planning | TGN-37d39c24aa | G000042 Urban geography | 3 |  |
@@ -4512,11 +4558,11 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-9a322c1358 | Intervention prices | TGN-9a322c1358 | G000045 Agricultural geography | 2 |  |
 | batch-06 | TGN-9312265196 | Intra-industry trade | TGN-9312265196 | G000041 Economic geography | 4 |  |
 | batch-06 | TGN-895148f41e | Inverse synthetic-aperture radar | TGN-895148f41e | G000057 Remote sensing | 5 |  |
-| batch-06 | TGN-7e0e657d29 | Ionospheric delay | TGN-7e0e657d29 | G000058 GNSS | 5 |  |
+| batch-06 | TGN-7e0e657d29 | Ionospheric delay | TGN-7e0e657d29 | G000058 GNSS | 1 |  |
 | batch-06 | TGN-0b5f9ab2ba | Iron cycle | TGN-0b5f9ab2ba | G000027 Physical geography | 3 |  |
-| batch-06 | TGN-5e9824ef89 | Isodrosotherm | G000489 | G000055 Cartography | 8 |  |
-| batch-06 | TGN-e44b6c1eb0 | Isogon (meteorology) | G000489 | G000055 Cartography | 8 |  |
-| batch-06 | TGN-fd84e114bf | Isohume | G000489 | G000055 Cartography | 8 |  |
+| batch-06 | TGN-5e9824ef89 | Isodrosotherm | TGN-5e9824ef89 | G000029 Meteorology | 2 |  |
+| batch-06 | TGN-e44b6c1eb0 | Isogon (meteorology) | TGN-e44b6c1eb0 | G000029 Meteorology | 3 |  |
+| batch-06 | TGN-fd84e114bf | Isohume | TGN-fd84e114bf | G000029 Meteorology | 1 |  |
 | batch-06 | TGN-8253f23838 | Isolation index | TGN-8253f23838 | G000059 Spatial statistics | 3 |  |
 | batch-06 | TGN-97a65760b9 | Isolume | TGN-97a65760b9 | G000029 Meteorology | 3 |  |
 | batch-06 | TGN-b4293767f9 | Isovist | TGN-b4293767f9 | G000056 GIS | 3 |  |
@@ -4553,11 +4599,11 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-3f56ab8f37 | Lorenz energy cycle | TGN-3f56ab8f37 | G000028 Climatology | 4 |  |
 | batch-06 | TGN-566924d212 | Low-head hydro power | TGN-566924d212 | NAV-N-6fb41e0ac2 Energy and heat | 4 |  |
 | batch-06 | TGN-86aae7e1f7 | Low-tide elevation | TGN-86aae7e1f7 | NAV-3069c38c69 Coastal processes and landforms | 3 |  |
-| batch-06 | TGN-e585682d2c | Lower plane bed | TGN-d2cdddb8f2 | G000001 Geomorphology | 6 |  |
+| batch-06 | TGN-e585682d2c | Lower plane bed | TGN-e585682d2c | G000001 Geomorphology | 2 |  |
 | batch-06 | TGN-7c90ab3d1a | Loximuthal projection | TGN-7c90ab3d1a | G000055 Cartography | 3 |  |
 | batch-06 | TGN-ca4378df1b | Lugeon | TGN-ca4378df1b | G000030 Hydrology | 4 |  |
 | batch-06 | TGN-e5f09231f0 | MIRAB | TGN-e5f09231f0 | G000044 Development | 4 |  |
-| batch-06 | TGN-f20f5a26ad | Macroburst | TGN-7a0b86e5e6 | NAV-e6b5856f92 Storms and cyclones | 8 |  |
+| batch-06 | TGN-f20f5a26ad | Macroburst | TGN-f20f5a26ad | NAV-e6b5856f92 Storms and cyclones | 4 |  |
 | batch-06 | TGN-672db474f0 | Magmatic underplating | TGN-672db474f0 | G000034 Geology | 5 |  |
 | batch-06 | TGN-fefafdee6c | Magnetite | TGN-fefafdee6c | NAV-0b7c962554 Mineral properties and deposits | 3 |  |
 | batch-06 | TGN-22b99448cf | Maldevelopment | TGN-22b99448cf | NAV-dev-theories Development theories and models | 3 |  |
@@ -4584,7 +4630,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-96e30fa680 | Microregion | TGN-96e30fa680 | G000062 Regional geography | 2 |  |
 | batch-06 | TGN-76b1f94296 | Microwave radiometer | TGN-76b1f94296 | G000057 Remote sensing | 4 |  |
 | batch-06 | TGN-0f3b52fff1 | Migmatite | TGN-0f3b52fff1 | G000034 Geology | 4 |  |
-| batch-06 | TGN-c8e4999418 | Mini-supercell | TGN-bce17fd807 | NAV-e6b5856f92 Storms and cyclones | 4 |  |
+| batch-06 | TGN-c8e4999418 | Mini-supercell | TGN-c8e4999418 | NAV-e6b5856f92 Storms and cyclones | 1 |  |
 | batch-06 | TGN-492f74e357 | Minifundio | TGN-492f74e357 | NAV-agr-land-use Agricultural land use and location | 3 |  |
 | batch-06 | TGN-4201d3849e | Minimum viable population | TGN-4201d3849e | G000032 Biogeography | 4 |  |
 | batch-06 | TGN-c005c60e50 | Min–max normalization | TGN-c005c60e50 | G000059 Spatial statistics | 2 |  |
@@ -4601,7 +4647,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-30a2778593 | Multivariate map | TGN-30a2778593 | G000055 Cartography | 4 |  |
 | batch-06 | TGN-62249a73e8 | Municipal annexation | TGN-62249a73e8 | G000042 Urban geography | 3 |  |
 | batch-06 | TGN-b1917f637e | NPZ model | TGN-b1917f637e | G000031 Oceanography | 4 |  |
-| batch-06 | TGN-0fdeef900d | Nacreous cloud | TGN-c336f911e0 | G000029 Meteorology | 5 |  |
+| batch-06 | TGN-0fdeef900d | Nacreous cloud | TGN-0fdeef900d | G000029 Meteorology | 2 |  |
 | batch-06 | TGN-c2b34606c6 | Nash–Sutcliffe model efficiency coefficient | TGN-c2b34606c6 | G000030 Hydrology | 4 |  |
 | batch-06 | TGN-0de5793528 | Natrocarbonatite | TGN-0de5793528 | G000034 Geology | 5 |  |
 | batch-06 | TGN-3ccb96d73c | Naturalisation (biology) | TGN-3ccb96d73c | G000032 Biogeography | 4 |  |
@@ -4615,7 +4661,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-06 | TGN-94d730c60a | New Age Orientalism | TGN-94d730c60a | G000040 Cultural geography | 3 |  |
 | batch-06 | TGN-07493b01d2 | New production | TGN-07493b01d2 | G000031 Oceanography | 3 |  |
 | batch-06 | TGN-f343380fb1 | Niche construction | TGN-f343380fb1 | G000032 Biogeography | 4 |  |
-| batch-06 | TGN-59aea645fe | Nilas | TGN-79ffdc139b | G000031 Oceanography | 7 |  |
+| batch-06 | TGN-59aea645fe | Nilas | TGN-59aea645fe | G000031 Oceanography | 3 |  |
 | batch-06 | TGN-1306d6c180 | Niveo-aeolian deposition | TGN-1306d6c180 | G000002 Aeolian geomorphology | 4 |  |
 | batch-06 | TGN-5121ad4d68 | Nodule (geology) | TGN-5121ad4d68 | G000034 Geology | 4 |  |
 | batch-06 | TGN-15b378e93a | Noise (environmental) | TGN-15b378e93a | NAV-core-pollution Pollution and environmental degradation | 1 |  |
@@ -4675,7 +4721,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-62dcadb18a | Poultry farming | TGN-62dcadb18a | G000045 Agricultural geography | 2 |  |
 | batch-07 | TGN-4bbd67ac88 | Precision livestock farming | TGN-4bbd67ac88 | G000045 Agricultural geography | 4 |  |
 | batch-07 | TGN-60313325bd | Proglacial river | TGN-60313325bd | G000001 Geomorphology | 4 |  |
-| batch-07 | TGN-60dad4389c | Prograde metamorphism | TGN-5a5638eeac | NAV-772bf8bad8 Rocks and the rock cycle | 7 |  |
+| batch-07 | TGN-60dad4389c | Prograde metamorphism | TGN-60dad4389c | G000034 Geology | 2 |  |
 | batch-07 | TGN-a0b5929c6c | Protalus rampart | TGN-a0b5929c6c | G000001 Geomorphology | 4 |  |
 | batch-07 | TGN-044c006928 | Proto-city | TGN-044c006928 | G000042 Urban geography | 2 |  |
 | batch-07 | TGN-b8ee99d1cf | Proto-globalization | TGN-b8ee99d1cf | G000041 Economic geography | 4 |  |
@@ -4699,7 +4745,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-1ca1d9e735 | Rectangular polyconic projection | TGN-1ca1d9e735 | G000055 Cartography | 5 |  |
 | batch-07 | TGN-85546761b5 | Redevelopment | TGN-85546761b5 | G000042 Urban geography | 5 |  |
 | batch-07 | TGN-29f4cc2e97 | Redistricting | TGN-29f4cc2e97 | G000043 Political geography | 4 |  |
-| batch-07 | TGN-83f81bc155 | Reflective surfaces (climate engineering) | TGN-b14fa3e1e2 | G000042 Urban geography | 7 |  |
+| batch-07 | TGN-83f81bc155 | Reflective surfaces (climate engineering) | TGN-83f81bc155 | G000028 Climatology | 4 |  |
 | batch-07 | TGN-b734af9387 | Refugee camp | TGN-b734af9387 | G000039 Population | 5 |  |
 | batch-07 | TGN-f3e41d9a65 | Regional organization | TGN-f3e41d9a65 | G000043 Political geography | 4 |  |
 | batch-07 | TGN-fb5faa4e50 | Replacement migration | TGN-fb5faa4e50 | G000039 Population | 4 |  |
@@ -4718,8 +4764,8 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-a2572f38bf | Sea surface microlayer | TGN-a2572f38bf | G000031 Oceanography | 4 |  |
 | batch-07 | TGN-376b4f8414 | Seagrass | TGN-376b4f8414 | G000032 Biogeography | 5 |  |
 | batch-07 | TGN-0ea0efaf81 | Seismic reflection | TGN-0ea0efaf81 | G000034 Geology | 2 |  |
-| batch-07 | TGN-a1c56eb412 | Semivariogram | TGN-322e113acc | G000059 Spatial statistics | 6 |  |
-| batch-07 | TGN-9e82748a8b | Separatism | TGN-943df06a52 | G000043 Political geography | 9 |  |
+| batch-07 | TGN-a1c56eb412 | Semivariogram | TGN-a1c56eb412 | G000059 Spatial statistics | 3 |  |
+| batch-07 | TGN-9e82748a8b | Separatism | TGN-9e82748a8b | G000043 Political geography | 5 |  |
 | batch-07 | TGN-9b89861072 | Sequence stratigraphy | TGN-9b89861072 | G000034 Geology | 5 |  |
 | batch-07 | TGN-767d6f0be1 | Sewerage | TGN-767d6f0be1 | NAV-N-3a35828875 Water quality and pollution | 3 |  |
 | batch-07 | TGN-d1c1f0c9d8 | Sharp power | TGN-d1c1f0c9d8 | G000043 Political geography | 3 |  |
@@ -4747,13 +4793,13 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-e22bf9f51b | Specific ultraviolet absorbance | TGN-e22bf9f51b | NAV-N-3a35828875 Water quality and pollution | 4 |  |
 | batch-07 | TGN-3e5dd1db90 | Spring line settlement | TGN-3e5dd1db90 | G000042 Urban geography | 4 |  |
 | batch-07 | TGN-464ddafa9f | Spur and groove formation | TGN-464ddafa9f | NAV-3069c38c69 Coastal processes and landforms | 3 |  |
-| batch-07 | TGN-5910e91d39 | Stage–discharge relation | TGN-ea460005b3 | G000030 Hydrology | 4 |  |
+| batch-07 | TGN-5910e91d39 | Stage–discharge relation | TGN-5910e91d39 | G000030 Hydrology | 2 |  |
 | batch-07 | TGN-a1cbf7f69f | Standard temperature and pressure | TGN-a1cbf7f69f | G000029 Meteorology | 4 |  |
 | batch-07 | TGN-4597363fb6 | Standard time | TGN-4597363fb6 | G000067 Core concepts | 3 |  |
 | batch-07 | TGN-fc00191e1b | Standing crop | TGN-fc00191e1b | G000032 Biogeography | 2 |  |
 | batch-07 | TGN-9f156fcce7 | Standing wave | TGN-9f156fcce7 | G000031 Oceanography | 5 |  |
 | batch-07 | TGN-f38253b3ef | State-building | TGN-f38253b3ef | G000043 Political geography | 2 |  |
-| batch-07 | TGN-d99fa74d0a | Statistical hydrology | G000030 | G000027 Physical geography | 2 |  |
+| batch-07 | TGN-d99fa74d0a | Statistical hydrology | TGN-d99fa74d0a | G000030 Hydrology | 2 |  |
 | batch-07 | TGN-e494bca284 | Stiff diagram | TGN-e494bca284 | G000030 Hydrology | 4 |  |
 | batch-07 | TGN-6c945a937b | Sting jet | TGN-6c945a937b | NAV-e6b5856f92 Storms and cyclones | 3 |  |
 | batch-07 | TGN-292ceb2bc9 | Stochastic patch occupancy models | TGN-292ceb2bc9 | G000032 Biogeography | 2 |  |
@@ -4785,20 +4831,20 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-6c4fa9bb13 | Terra rosa (soil) | TGN-6c4fa9bb13 | G000033 Soil geography | 4 |  |
 | batch-07 | TGN-f25fb448ce | Terrorism | TGN-f25fb448ce | G000043 Political geography | 1 |  |
 | batch-07 | TGN-40e86b3e7b | Tessellated pavement | TGN-40e86b3e7b | NAV-3069c38c69 Coastal processes and landforms | 4 |  |
-| batch-07 | TGN-8137a13083 | Thaw lake | TGN-3c9ae33b1e | G000001 Geomorphology | 9 |  |
+| batch-07 | TGN-8137a13083 | Thaw lake | TGN-8137a13083 | G000001 Geomorphology | 4 |  |
 | batch-07 | TGN-392b53eca9 | Theme park | TGN-392b53eca9 | G000046 Tourism geography | 2 |  |
 | batch-07 | TGN-12894a79e1 | Third World | TGN-12894a79e1 | G000044 Development | 3 |  |
 | batch-07 | TGN-71b2fc79e3 | Tholeiitic magma series | TGN-71b2fc79e3 | G000034 Geology | 4 |  |
-| batch-07 | TGN-65f8be615c | Tied aid | TGN-65f8be615c | G000044 Development | 9 |  |
+| batch-07 | TGN-65f8be615c | Tied aid | TGN-65f8be615c | G000044 Development | 4 |  |
 | batch-07 | TGN-87987eb7eb | Timeshare | TGN-87987eb7eb | G000046 Tourism geography | 3 |  |
 | batch-07 | TGN-570797e029 | Total electron content | TGN-570797e029 | G000058 GNSS | 5 |  |
 | batch-07 | TGN-648572c6f3 | Tramp species | TGN-648572c6f3 | G000032 Biogeography | 4 |  |
 | batch-07 | TGN-4087783430 | Transfer station (waste management) | TGN-4087783430 | NAV-core-pollution Pollution and environmental degradation | 4 |  |
-| batch-07 | TGN-5564406980 | Transmissivity | TGN-8452e60e0f | G000030 Hydrology | 5 |  |
+| batch-07 | TGN-5564406980 | Transmissivity | TGN-5564406980 | G000030 Hydrology | 3 |  |
 | batch-07 | TGN-3234c7051d | Transverse aeolian ridges | TGN-3234c7051d | G000002 Aeolian geomorphology | 2 |  |
 | batch-07 | TGN-1ed6e6e175 | Trap crop | TGN-1ed6e6e175 | NAV-agr-crops Crops and agricultural biotechnology | 4 |  |
 | batch-07 | TGN-3b0738f04a | Tribe | TGN-3b0738f04a | G000040 Cultural geography | 5 |  |
-| batch-07 | TGN-00f14f814a | Tropospheric delay | TGN-7e0e657d29 | G000058 GNSS | 5 |  |
+| batch-07 | TGN-00f14f814a | Tropospheric delay | TGN-00f14f814a | G000058 GNSS | 4 |  |
 | batch-07 | TGN-d95f44195e | Two-line element set | TGN-d95f44195e | NAV-0e9971f861 Satellites and orbits | 3 |  |
 | batch-07 | TGN-c32c35a712 | Two-step floating catchment area method | TGN-c32c35a712 | G000059 Spatial statistics | 3 |  |
 | batch-07 | TGN-6319f7671e | Ultrafiltration | TGN-6319f7671e | NAV-N-3a35828875 Water quality and pollution | 5 |  |
@@ -4810,7 +4856,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-ef2751027a | Underwater mineral extraction | TGN-ef2751027a | NAV-0b7c962554 Mineral properties and deposits | 5 |  |
 | batch-07 | TGN-59acb8d3cb | Uneconomic growth | TGN-59acb8d3cb | NAV-dev-theories Development theories and models | 4 |  |
 | batch-07 | TGN-a94ec48b84 | Unitary urbanism | TGN-a94ec48b84 | G000042 Urban geography | 1 |  |
-| batch-07 | TGN-3aec3c1221 | Untied aid | TGN-65f8be615c | G000044 Development | 9 |  |
+| batch-07 | TGN-3aec3c1221 | Untied aid | TGN-3aec3c1221 | G000044 Development | 5 |  |
 | batch-07 | TGN-d31a567873 | Urban flight | TGN-d31a567873 | NAV-urb-change Urbanization and urban change | 3 |  |
 | batch-07 | TGN-a279200cd6 | Vertical disintegration | TGN-a279200cd6 | G000041 Economic geography | 3 |  |
 | batch-07 | TGN-df2a42fde4 | Vincenty's formulae | TGN-df2a42fde4 | G000055 Cartography | 4 |  |
@@ -4835,7 +4881,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-04c7835536 | Wetland conservation | TGN-04c7835536 | G000032 Biogeography | 3 |  |
 | batch-07 | TGN-5091b8640f | Wide-area motion imagery | TGN-5091b8640f | G000057 Remote sensing | 2 |  |
 | batch-07 | TGN-a982559999 | Wind profile power law | TGN-a982559999 | G000029 Meteorology | 5 |  |
-| batch-07 | TGN-975bf8d8d2 | Wind ripple | TGN-8d651f8567 | G000002 Aeolian geomorphology | 3 |  |
+| batch-07 | TGN-975bf8d8d2 | Wind ripple | TGN-975bf8d8d2 | G000002 Aeolian geomorphology | 1 |  |
 | batch-07 | TGN-1d9a656c81 | Wind run | TGN-1d9a656c81 | G000029 Meteorology | 4 |  |
 | batch-07 | TGN-d4f8df38b4 | Windstreak | TGN-d4f8df38b4 | G000002 Aeolian geomorphology | 4 |  |
 | batch-07 | TGN-6bb7074454 | Wing dam | TGN-6bb7074454 | G000030 Hydrology | 4 |  |
@@ -4853,7 +4899,7 @@ Targets retain their existing parent. Claim counts are totals on the target, rep
 | batch-07 | TGN-55ee9926f2 | Zanja | TGN-55ee9926f2 | G000030 Hydrology | 4 |  |
 | batch-07 | TGN-0a5de74960 | Zero-curtain effect | TGN-0a5de74960 | G000033 Soil geography | 3 |  |
 | batch-07 | TGN-814889f831 | Zircon | TGN-814889f831 | NAV-0b7c962554 Mineral properties and deposits | 3 |  |
-| batch-07 | TGN-6e0e499d59 | Zonal flow | TGN-2f618c84b9 | G000028 Climatology | 6 |  |
+| batch-07 | TGN-6e0e499d59 | Zonal flow | TGN-6e0e499d59 | NAV-clim-circulation Atmospheric circulation | 4 |  |
 | batch-07 | TGN-7463a6d160 | Zooplankton | TGN-7463a6d160 | G000031 Oceanography | 3 |  |
 | batch-07 | TGN-c9555d4287 | Zungenbecken | TGN-c9555d4287 | G000001 Geomorphology | 4 |  |
 | batch-07 | TGN-900ca27204 | Ñadi | TGN-900ca27204 | G000033 Soil geography | 4 |  |

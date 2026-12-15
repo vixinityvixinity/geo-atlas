@@ -1,3 +1,5 @@
+import csv
+from collections import Counter
 import hashlib
 from pathlib import Path
 import sys
@@ -43,6 +45,28 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(preview.allocate(core, "concepts", "G", ["b", "a"]),
                          {"a": "G999991", "b": "G999992"})
 
+    def test_review_inventory(self):
+        with (preview.ATLAS / "ingestion/fill-review.tsv").open(encoding="utf8") as source:
+            rows = list(csv.DictReader(source, delimiter="\t"))
+        self.assertEqual(len({r["proposal"] for r in rows}), 104)
+        self.assertEqual(Counter(r["decision"] for r in rows),
+                         {"merge": 15, "keep separate": 80, "needs review": 9})
+        self.assertTrue(all(r["reason"].strip() for r in rows))
+        self.assertEqual(set(preview.FALLBACK), set(preview.PLACEMENTS))
+
+    def test_pair_specific_review(self):
+        core, _, _ = preview.tax.dataset()
+        _, candidates = preview.inputs(None)
+        proposed, _ = preview.resolve(core, candidates)
+        targets, rows = preview.review(core, candidates, proposed)
+        ids = {c["label"]["en"]: i for i, c in candidates.items()}
+        self.assertEqual(targets[ids["Climate"]], ids["Climate"])
+        self.assertEqual(targets[ids["Climograph"]], ids["Climatograph"])
+        self.assertIsNone(targets[ids["tourism and tourism management"]])
+        proposed[ids["Climate"]] = "G000001"
+        with self.assertRaisesRegex(ValueError, "stale"):
+            preview.review(core, candidates, proposed)
+
     def test_base_projection(self):
         def snapshot():
             return {p: hashlib.sha256(p.read_bytes()).digest() for p in (preview.ATLAS / "data").glob("*.json")}
@@ -57,6 +81,15 @@ class PreviewTests(unittest.TestCase):
             self.assertTrue(all(parents[i] == c["parent"] for i, c in new.items()
                                 if c["parent"].startswith("NAV-")))
             self.assertTrue(all(a != b for a, b, _ in links.values()))
+            original = preview.inputs(None)[1]
+            ids = {c["label"]["en"]: i for i, c in original.items()}
+            disputed = ids["tourism and tourism management"]
+            self.assertNotIn(disputed, new)
+            self.assertNotIn(disputed, claims.values())
+            self.assertFalse(any(disputed in edge[:2] for edge in links.values()))
+            self.assertEqual(parents[ids["Reforestation"]], "G000343")
+            self.assertEqual(parents[ids["Malaria"]], "G000039")
+            self.assertEqual(parents[ids["Paralympic Games"]], "G000040")
             self.assertIn("weak_source (157)", report)
             self.assertIn("needs_scan_check", report)
             self.assertIn("Keep whole", report)
