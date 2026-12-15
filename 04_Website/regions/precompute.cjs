@@ -18,9 +18,15 @@ function precompute(data) {
   }
   const ranks = nodes.map(({ parent, branch, level, cluster, depth, sub, imp }) =>
     [parent, branch, level, cluster, depth, sub, imp]);
-  const detail = regions.map(({ outer, inner }) => [outer, inner]);
-  for (const r of regions) { delete r.outer; delete r.inner; }
-  const overview = { ranks, ids: nodes.map(n => n.id), x: Array.from(x), y: Array.from(y), regions };
+  // Deep territories are invisible below 0.45 zoom. Ship them with the fine
+  // paths, retaining branch and subject overviews in the standalone shell.
+  const shallow = regions.filter(r => r.depth < 2);
+  const detail = {
+    paths: shallow.map(({ outer, inner }) => [outer, inner]),
+    deep: regions.filter(r => r.depth >= 2)
+  };
+  for (const r of shallow) { delete r.outer; delete r.inner; }
+  const overview = { ranks, ids: nodes.map(n => n.id), x: Array.from(x), y: Array.from(y), regions: shallow };
   return { overview, detail };
 }
 module.exports = precompute;
