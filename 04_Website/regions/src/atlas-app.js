@@ -139,9 +139,9 @@ async function load(key, { keepFocus = false } = {}) {
   try { entry = await buildDataset(key); } catch (err) { note.textContent = String(err.message || err); note.hidden = false; return; }
   if (serial !== layoutSerial) return;
   note.hidden = true; current = def; model = entry.model; focus = -1;
-  kids = Array.from({ length: model.nodes.length }, () => []);
-  model.nodes.forEach(n => { if (n.parent >= 0) kids[n.parent].push(n.i); });
-  for (const l of kids) l.sort((a, b) => model.nodes[b].imp - model.nodes[a].imp || (model.nodes[a].id < model.nodes[b].id ? -1 : 1));
+  kids = new Array(model.nodes.length).fill(null);
+  model.nodes.forEach(n => { if (n.parent >= 0) (kids[n.parent] ||= []).push(n.i); });
+  for (const l of kids) if (l && l.length > 1) l.sort((a, b) => model.nodes[b].imp - model.nodes[a].imp || (model.nodes[a].id < model.nodes[b].id ? -1 : 1));
   world.setTheme(dark); world.setModel(model, entry.x, entry.y, dark ? BRANCH_DARK : BRANCH_LIGHT, entry.regions);
   const counts = { core: 0, proposed: 0, record: 0, synthetic: 0 }; for (const n of model.nodes) counts[n.status]++;
   $('count').textContent = [counts.core + ' concepts', counts.proposed && counts.proposed + ' proposed', counts.record && counts.record + ' records', counts.synthetic && counts.synthetic.toLocaleString() + ' synthetic'].filter(Boolean).join(' · ');
@@ -156,8 +156,9 @@ async function load(key, { keepFocus = false } = {}) {
     entry.requested = true;
     // Keep the overview usable offline if only index.html was copied. Loading
     // the full release upgrades paths without resetting the camera or selection.
-    window.atlasContours = paths => {
+    window.atlasContours = ({ paths, deep }) => {
       entry.regions.forEach((r, i) => { [r.outer, r.inner] = paths[i]; });
+      for (const r of deep) entry.regions.push(r);
       if (model === entry.model) world.refine(entry.regions);
     };
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -173,7 +174,7 @@ const en = n => (lang === 'th' && n.label && n.label.th) || (n.label && n.label.
 const other = n => n.label ? (lang === 'th' && n.label.th ? n.label.en : n.label.th) : '';
 const categories = new Map((original.categories || []).map(c => [c.id, c]));
 const categoryPath = id => { const out = []; let c = categories.get(id), k = 0; while (c && k++ < 6) { out.unshift(c.label); c = categories.get((c.parents || [])[0]); } return out.join(' › '); };
-const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { const v = stack.pop(); out.push(v); for (const c of kids[v]) stack.push(c); } return out; };
+const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { const v = stack.pop(); out.push(v); for (const c of kids[v] || []) stack.push(c); } return out; };
 
 // Contested classifications: a concept record may carry classification_note (see 03_Atlas_Core/README.md).
 const noteOf = n => n && n.concept && n.concept.classification_note;
@@ -205,9 +206,9 @@ function renderBrowse(open = false, headingFocus = false) {
     button('Up one level', () => { focusOn(f.parent); panelContent.querySelector('h2').focus(); }, actions);
   } else { element('p', 'Related ideas sit close together. Zoom for detail, tap a concept to read it.', panelContent, 'sub'); element('p', $('count').textContent, panelContent, 'sub'); }
   const list = element('div', '', panelContent, 'cluster-list');
-  const entries = f ? kids[focus].concat(alsoUnder(focus)) : model.nodes.filter(n => n.parent < 0).map(n => n.i);
+  const entries = f ? (kids[focus] || []).concat(alsoUnder(focus)) : model.nodes.filter(n => n.parent < 0).map(n => n.i);
   pageList(list, entries, i => {
-    const n = model.nodes[i], leaf = !kids[i].length, also = !!f && n.parent !== focus;
+    const n = model.nodes[i], leaf = !kids[i]?.length, also = !!f && n.parent !== focus;
     listButton(list, en(n), also ? 'Also classed here †' : leaf ? (other(n) || n.type) : (n.sub - 1) + ' ' + (n.sub === 2 ? 'concept' : 'concepts'),
       () => leaf ? locate(i) : focusOn(i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '', next: !leaf });
   });
@@ -325,7 +326,7 @@ function detail(i) {
   const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
   const actions = element('div', '', panelContent, 'actions');
   button('Center on map', () => locate(i, { collapse: true }), actions);
-  if (n.parent >= 0 || kids[i].length) button('Browse here', () => focusOn(kids[i].length ? i : n.parent), actions);
+  if (n.parent >= 0 || kids[i]?.length) button('Browse here', () => focusOn(kids[i]?.length ? i : n.parent), actions);
   for (const a of assetsBy.get(n.id) || []) if (a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file)) button('Open ' + a.caption_en, () => openLab(a), actions);
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
@@ -367,7 +368,7 @@ function detail(i) {
   }
   const hier = [];
   if (n.parent >= 0) hier.push({ i: n.parent, role: 'Parent topic' });
-  for (const k of kids[i]) hier.push({ i: k, role: 'Subtopic' });
+  for (const k of kids[i] || []) hier.push({ i: k, role: 'Subtopic' });
   for (const k of alsoUnder(i)) hier.push({ i: k, role: 'Also classed here †' });
   if (note) for (const v of note.views) { const p = model.index.get(v.parent); if (p !== undefined && p !== n.parent) hier.push({ i: p, role: 'Also classed under †' }); }
   if (hier.length) { const list = element('div', '', inspectorSection('Parent and subtopics · ' + hier.length), 'concept-list'); pageList(list, hier, e => listButton(list, en(model.nodes[e.i]), e.role, () => locate(e.i), { color: colorOf(model.nodes[e.i]), proposed: model.nodes[e.i].status === 'proposed' })); }
@@ -421,8 +422,12 @@ function openSearch() {
   }
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
-function openLab(asset) { $('labFrame').src = asset.file; $('labDialog').showModal(); }
-$('labDialog').addEventListener('close', () => $('labFrame').removeAttribute('src'));
+function openLab(asset) {
+  const frame = document.createElement('iframe');
+  frame.id = 'labFrame'; frame.title = 'Dune Wind Lab'; frame.src = asset.file;
+  $('labDialog').append(frame); $('labDialog').showModal();
+}
+$('labDialog').addEventListener('close', () => $('labFrame')?.remove());
 
 // ---------------------------------------------------------------- sheet and chrome
 function syncInset() { const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }

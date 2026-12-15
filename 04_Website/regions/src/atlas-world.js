@@ -43,14 +43,18 @@
       // No selection exists at launch. Build the interaction index once on first use.
       S.adj = null;
       S.initialLabels = true;
-      S.regions = (regions || []).map(r => Object.assign({}, r, { size: Math.sqrt(Math.max(1, areaOf(r.coarse))) })).sort((a, b) => a.depth - b.depth);
-      S.regionOf = new Map(S.regions.map(r => [r.v, r]));
+      setRegions(regions);
       let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
       const grow = (x, y) => { a = Math.min(a, x); c = Math.max(c, x); b = Math.min(b, y); d = Math.max(d, y); };
       for (let i = 0; i < S.N; i++) grow(hx[i], hy[i]);
       for (const r of S.regions) if (r.depth === 0) for (const l of r.coarse) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
       S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 };
       paint(); S.grid.clear(); fit({ instant: true }); invalidate();
+    }
+    function setRegions(regions) {
+      S.regions = (regions || []).map(r => ({ ...r, size: Math.sqrt(Math.max(1, areaOf(r.coarse))) }))
+        .sort((a, b) => a.depth - b.depth);
+      S.regionOf = new Map(S.regions.map(r => [r.v, r]));
     }
     function trail(loops) {
       const p = new Path2D();
@@ -252,7 +256,7 @@
     }
 
     // ---------- text ----------
-    const segTh = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+    let segTh;
     const textCache = new Map();
     const nameOf = i => { const l = S.model.nodes[i].label || {}; return ((S.lang === 'th' && l.th) || l.en || l.th || S.model.nodes[i].id).trim(); };
     // Wraps a full name to lines no wider than max. Thai breaks at word boundaries found by the
@@ -263,7 +267,10 @@
       const width = s => ctx.measureText(s).width, out = [];
       const parts = [];
       for (const word of text.split(/(?<=[\s/])|(?<=-)/)) {
-        if (/[฀-๿]/.test(word) && segTh && width(word) > max) for (const s of segTh.segment(word)) parts.push(s.segment); else parts.push(word);
+        if (/[฀-๿]/.test(word) && Intl.Segmenter && width(word) > max) {
+          segTh ||= new Intl.Segmenter('th', { granularity: 'word' });
+          for (const s of segTh.segment(word)) parts.push(s.segment);
+        } else parts.push(word);
       }
       let line = '';
       for (const p of parts) { if (line && width((line + p).trimEnd()) > max) { out.push(line.trim()); line = p.trimStart(); } else line += p; }
@@ -685,10 +692,8 @@
 
     return {
       refine(regions) {
-        for (const r of regions) {
-          const view = S.regionOf.get(r.v);
-          view.outer = r.outer; view.inner = r.inner;
-        }
+        setRegions(regions);
+        S.labelKey = '';
         // An early gesture may have populated the cache before contours arrived.
         S.overview?.layer.remove();
         S.overview = null;

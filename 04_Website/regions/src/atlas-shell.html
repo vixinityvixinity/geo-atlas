@@ -17,6 +17,52 @@ try {
 <style>
 <!-- styles -->
 </style>
+<script id="atlas-data" type="application/json"><!-- data --></script>
+<!-- atlas-geometry -->
+<script>
+// Decode the two independent release payloads while the browser builds the UI.
+// Local previews use plain JSON. Keep the decoded Core available to inspectors.
+async function inflate(payload) {
+  const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(payload)
+    : Uint8Array.from(atob(payload), c => c.charCodeAt(0));
+  const stream = new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'));
+  return new Response(stream).arrayBuffer();
+}
+async function unpackAtlas() {
+  const tags = [...document.querySelectorAll('script[type="application/gzip"]')];
+  if (!tags.length) return;
+  const restore = (tag, buffer) => {
+    tag.textContent = new TextDecoder().decode(buffer);
+    tag.type = 'application/json';
+  };
+  // Transfer inflated bytes, avoiding a structured clone of the parsed graph.
+  // Hosts that disallow blob workers can still use the same decoder locally.
+  const source = inflate.toString() + ';onmessage = async ({data}) => {' +
+    'try { const buffer = await inflate(data.payload); postMessage({i:data.i, buffer}, [buffer]); }' +
+    'catch (error) { postMessage({error:String(error)}); }}';
+  const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+  let worker;
+  try {
+    worker = new Worker(url);
+    await new Promise((resolve, reject) => {
+      let pending = tags.length;
+      worker.onerror = e => { e.preventDefault(); reject(e); };
+      worker.onmessage = ({ data }) => {
+        if (data.error) return reject(new Error(data.error));
+        restore(tags[data.i], data.buffer);
+        if (!--pending) resolve();
+      };
+      tags.forEach((tag, i) => worker.postMessage({ i, payload: tag.textContent }));
+    });
+  } catch {
+    for (const tag of tags) if (tag.type === 'application/gzip') restore(tag, await inflate(tag.textContent));
+  } finally {
+    worker?.terminate();
+    URL.revokeObjectURL(url);
+  }
+}
+const atlasReady = unpackAtlas();
+</script>
 </head>
 <body>
 <main class="workspace" id="workspace">
@@ -64,13 +110,17 @@ try {
 </template>
 <dialog id="labDialog" aria-labelledby="labTitle">
   <header class="lab-bar"><h2 id="labTitle">Dune Wind Lab</h2><form method="dialog"><button type="submit">Back to atlas</button></form></header>
-  <iframe id="labFrame" title="Dune Wind Lab"></iframe>
 </dialog>
-<script id="atlas-data" type="application/json"><!-- data --></script>
-<!-- atlas-geometry -->
 <script id="layout-src"><!-- layout --></script>
 <script>
+atlasReady.then(() => {
 <!-- logic -->
+}).catch(error => {
+  const note = document.getElementById('layoutNote');
+  note.textContent = 'Could not load the atlas. ' + error.message;
+  note.hidden = false;
+  throw error;
+});
 </script>
 </body>
 </html>

@@ -11,8 +11,10 @@ const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-perf-'));
 const file = path.join(dir, 'index.html');
 const release = path.resolve(process.argv[2] || path.join(process.env.ATLAS_RELEASE_DIST, 'index.html'));
 const html = fs.readFileSync(release, 'utf8');
-const dataTag = /(<script id="atlas-data" type="application\/json">)(.*?)<\/script>/s;
-const core = JSON.parse(html.match(dataTag)[2]);
+const { gzipSync, gunzipSync } = require('node:zlib');
+const pack = data => gzipSync(JSON.stringify(data), { level: 9 }).toString('base64');
+const dataTag = /(<script id="atlas-data" type="application\/gzip">)(.*?)<\/script>/s;
+const core = JSON.parse(gunzipSync(Buffer.from(html.match(dataTag)[2], 'base64')));
 if (core.staged || !html.includes('id="atlas-geometry"')) throw Error('Expected Core-only release');
 const base = G.fromCore(core, null);
 
@@ -94,8 +96,8 @@ async function sample(browser, phone, size, sweep) {
         fs.writeFileSync(path.join(dir, 'test-contours.js'), 'window.atlasContours(' + JSON.stringify(detail) + ');\n');
         const page = html.replace(/(<script id="atlas-geometry" [^>]+>).*?<\/script>/s,
           (_, tag) => tag.replace(/contours-[a-f0-9]+\.js/, 'test-contours.js') +
-            JSON.stringify(overview).replaceAll('<', '\\u003c') + '</script>')
-          .replace(dataTag, (_, tag) => tag + JSON.stringify(data).replaceAll('<', '\\u003c') + '</script>');
+            pack(overview) + '</script>')
+          .replace(dataTag, (_, tag) => tag + pack(data) + '</script>');
         fs.writeFileSync(file, page);
       }
       for (const phone of [false, true]) {
@@ -105,7 +107,8 @@ async function sample(browser, phone, size, sweep) {
         const median = times.slice().sort((a, b) => a - b)[1];
         const label = (size === base.nodes.length ? 'release ' + core.concepts.length + ' concepts / ' : 'synthetic ') + size + (phone ? ' phone 4x' : ' desktop');
         console.log(label, { ...result, times, median });
-        if (median >= (phone ? 1500 : 800)) failures.push(label + ' median startup ' + median + ' ms');
+        const budget = size >= 10000 ? (phone ? 1200 : 300) : (phone ? 1500 : 800);
+        if (size >= 10000 ? median > budget : median >= budget) failures.push(label + ' median startup ' + median + ' ms');
         if (!(result.draw95 > 0 && result.draw95 <= 16.7)) failures.push(label + ' p95 draw ' + result.draw95 + ' ms');
       }
     }

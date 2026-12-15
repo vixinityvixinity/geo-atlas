@@ -1,6 +1,16 @@
 # Atlas regions renderer
 
-Use [the release command](../../00_Master/ADR-site-pipeline.md) for Core only. The following notes describe the historical preview and test datasets.
+Use [the release command](../../00_Master/ADR-site-pipeline.md) for Core only.
+
+## Growth checks
+
+The [seeded layout](../../00_Master/ADR-regions-performance.md) still uses springs for editorial anchors. Each branch keeps its first 512 placements on the perimeter rule. This leaves the current largest branch (295 nodes) unchanged. From the next placement, an assessed strength of at least 0.65 to an already placed neighbor enables a search at the weighted centroid and eight points one base spacing away. If occupied, the existing perimeter search applies. Earlier nodes never move to make room.
+
+Run `node layout-check.cjs` here. Seed 13 compares uniform 0.8 and 0.35 strengths on identical graphs. The ratio limit is 0.78 at 10k, 15k and 20k, with the existing 24-unit spacing check throughout. Each mixed growth case above 5k replays its own first 5k nodes and their internal edges. Absolute displacement by ID must stay within 0.01 world units. Reparenting, changed editorial anchors and reassessed links among existing nodes can change the layout.
+
+For release tests set `ATLAS_RELEASE_DIST` to the built dist and run `node check-touch.cjs` and `node check-perf.cjs`. At 10k the median of three fresh navigations through the populated draw must stay within 300 ms desktop and 1,200 ms on the 4× CPU phone proxy. The shell decodes inline gzip Core and geometry with DecompressionStream. If blob workers are unavailable the same decoder runs on the main thread. Include the hashed contours script for deep territories and fine outlines.
+
+## Historical preview and test datasets
 
 The renderer the owner prefers: one continuous Canvas map in which each branch and subject is an organic shaded region
 (`AtlasTerritory`), with a Browse panel, editorial seed positions and a bottom sheet on phones. Its source was lost when the

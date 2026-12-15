@@ -1,5 +1,7 @@
 """Build one immutable Sites package from a clean Git checkout. Never publishes."""
 import argparse
+import base64
+import gzip
 import hashlib
 import json
 import re
@@ -158,7 +160,14 @@ def build():
         contours = json.dumps(layers["detail"], separators=(",", ":"), allow_nan=False)
         (dist / name).write_bytes(("window.atlasContours(" + contours + ");\n").encode())
         overview = json.dumps(cache, separators=(",", ":"), allow_nan=False).replace("<", r"\u003c")
-        slot = f'<script id="atlas-geometry" type="application/json" data-detail="{name}">'
+        # Keep both JSON documents embedded and lossless, including offline file: use.
+        def pack(text):
+            return base64.b64encode(gzip.compress(text.encode("utf-8"), mtime=0)).decode("ascii")
+
+        html = html.replace('<script id="atlas-data" type="application/json">' + payload,
+                            '<script id="atlas-data" type="application/gzip">' + pack(payload))
+        overview = pack(overview)
+        slot = f'<script id="atlas-geometry" type="application/gzip" data-detail="{name}">'
         html = html.replace(marker, packaged_labs(snapshot, dist, records) + slot + overview + "</script>")
         (dist / "index.html").write_bytes(html.encode("utf-8"))
         counts = {key: len(rows) for key, rows in records.items() if isinstance(rows, list)}
