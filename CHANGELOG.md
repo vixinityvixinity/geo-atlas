@@ -4,6 +4,10 @@
 
 - `08_Tools/fullfill/fullfill.py` grounds the score 1-2 concepts of discovery-01 with sourced claims and typed links; output in `03_Atlas_Core/proposals/full-concepts-01/`. Core unchanged.
 
+## Unreleased — offline fill preview
+
+- Added a deterministic simulation for gapfill-01, core-concepts-01 and all seven full-concepts-01 batches. See [the projection](03_Atlas_Core/ingestion/FILL_PREVIEW.md) for proposed merges, evidence holds, placements and the regions layout gate. Core data and reservations are unchanged.
+
 ## Unreleased: core concepts 01 (candidate)
 
 - `08_Tools/coreconcepts/fill.py` grounds the core concepts of discovery-01 with sourced claims and typed links; output in `03_Atlas_Core/proposals/core-concepts-01/`. Core unchanged.
