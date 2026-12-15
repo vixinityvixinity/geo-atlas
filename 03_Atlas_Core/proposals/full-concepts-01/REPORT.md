@@ -2,7 +2,7 @@
 
 Candidate only. Core is unchanged and no permanent ID is allocated.
 
-Status: running: 7 of 7 batches done
+Status: complete: all 7 batches done
 
 - concepts on the list: 3394
 - skipped before search as duplicates: 131
