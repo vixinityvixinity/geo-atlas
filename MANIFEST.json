@@ -206,6 +206,7 @@
       ]
     },
     "regionsRenderer": {
+      "growthBudgets": { "minNodes": 10000, "maxStrengthRatio": 0.78, "maxAppendShift": 0.01, "desktopMs": 300, "phone4xMs": 1200 },
       "panRegression": "04_Website/regions/check-touch.cjs#checkPanLayers",
       "status": "release renderer, Core-only via build_site.py; deployment requires owner approval",
       "readme": "04_Website/regions/README.md",

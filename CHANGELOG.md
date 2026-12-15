@@ -16,6 +16,10 @@
 
 - `08_Tools/gapfill/gapfill.py` drafts claims and links for syllabus gaps from the references Wikipedia cites; output in `03_Atlas_Core/proposals/gapfill-01/`. Core unchanged.
 
+## 2026-12-15 · Regions growth
+
+Strong relationships can fill gaps in large branches. The strong/weak distance ratio fell from 0.760 to 0.712 at 10k and 0.797 to 0.729 at 20k. The first 5k positions stayed fixed on append. Release builds compress embedded JSON and defer deep territories. [Method and checks](04_Website/regions/README.md#growth-checks). No Core changes or deployment.
+
 ## 2026-12-13 · Syllabus coverage audit
 
 Added `08_Tools/coverage/audit.py` with its report: iGeo test guidelines and 14 written papers mapped against Core. No Core edits, no new IDs.
