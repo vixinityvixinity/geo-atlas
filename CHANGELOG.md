@@ -4,6 +4,14 @@
 
 - `08_Tools/discovery/discover.py` lists standard concepts missing from Core per primary branch; output in `03_Atlas_Core/proposals/discovery-01/`. Core unchanged.
 
+## Unreleased: gap fill 01 (candidate)
+
+- `08_Tools/gapfill/gapfill.py` drafts claims and links for syllabus gaps from the references Wikipedia cites; output in `03_Atlas_Core/proposals/gapfill-01/`. Core unchanged.
+
+## 2026-12-13 · Syllabus coverage audit
+
+Added `08_Tools/coverage/audit.py` with its report: iGeo test guidelines and 14 written papers mapped against Core. No Core edits, no new IDs.
+
 ## 2026-12-13 · English descriptions (#57)
 
 Build the site directly from Core, reject tracked website data copies and show English descriptions with sources and summary fallback. No Core edits or publication.
