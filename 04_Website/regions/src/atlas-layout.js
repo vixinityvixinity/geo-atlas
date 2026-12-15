@@ -304,7 +304,7 @@
       adj[a].push({ to: b, w, soft }); adj[b].push({ to: a, w, soft });
     }
     const grid = new Map(), step = 60, key = (a, b) => a * 100000 + b;
-    const frontier = new Map(), radius = new Float32Array(n).fill(20);
+    const population = new Uint32Array(n), frontier = new Map(), radius = new Float32Array(n).fill(20);
     // A 3 x 3 neighbourhood covers every possible collision (largest clearance 48).
     function blocked(i, xx, yy) {
       const cx = Math.floor(xx / step), cy = Math.floor(yy / step);
@@ -320,6 +320,7 @@
     }
     const add = (i, u, v) => {
       const branch = T.top[i];
+      population[branch]++;
       if (!frontier.has(branch)) frontier.set(branch, []);
       const phase = unit(nodes[i].id) * 2 * Math.PI;
       for (let k = 0; k < 8; k++) {
@@ -367,9 +368,12 @@
       }
       u /= sum; v /= sum;
       radius[i] = Math.max(12, 19 - 11.9 * strength ** 2);
+      // Keep the first 512 placements per branch on the established perimeter
+      // rule (the largest existing branch has 295). Count only earlier placements
+      // so crossing the threshold never changes the prefix on replay.
       // A strong link can point into a gap behind the active perimeter.
       // Try the optimum and a single ring before searching the whole frontier.
-      if (strength >= 0.65) {
+      if (strength >= 0.65 && population[T.top[i]] >= 512) {
         if (!blocked(i, u, v)) { add(i, u, v); return; }
         const phase = unit(nodes[i].id) * 2 * Math.PI;
         for (let k = 0; k < 8; k++) {
