@@ -1,4 +1,4 @@
-"""Offline fill projection. Only the temporary renderer tree sees simulated IDs."""
+"""Offline fill projection. Uses provisional references throughout."""
 import argparse
 import csv
 import hashlib
@@ -21,25 +21,99 @@ import taxonomy as tax
 
 # gapfill.py WEAK plus the producer's per-item domain decisions in held[].
 WEAK = ("slideshare.net", "bdcnetwork.com", "integrallc.com", "edumaritime.net", "bigladdersoftware.com")
-# Five gapfill proposals lack memberships. Broad, provisional filing only.
-FALLBACK = {"Electric vehicle": "cat-economic", "Malaria": "cat-population",
-            "Non-communicable disease": "cat-population", "Paralympic Games": "cat-culture",
-            "Reforestation": "cat-bio"}
 
 
-# Prefer the more specific proposals only when they are in this projection.
-PLACEMENTS = {
-    "Electric vehicle": ("TGN-c10d76c9a4", "Electric propulsion defines a mode of transport. "
-                         "Use Economic geography when Transport is absent."),
-    "Malaria": ("TGN-627be60c9b", "The claims concern the distribution of a mosquito-borne disease. "
-                "Health geography covers disease patterns. Population is the broader alternative."),
-    "Non-communicable disease": ("TGN-627be60c9b", "The record describes disease determinants and burden. "
-                                 "Use Health geography when present, otherwise Population."),
-    "Paralympic Games": ("cat-culture", "Retain Cultural geography for an organized sporting event. "
-                         "The classification claim gives no evidence of visitor flows."),
-    "Reforestation": ("G000343", "Restoring damaged forests is a management practice. "
-                      "Sustainable forest management is more specific than Biogeography."),
-}
+def index_rows(filename, key="ref"):
+    rows = {}
+    with (ATLAS / "ingestion" / filename).open(encoding="utf8", newline="") as source:
+        for row in csv.DictReader(source, delimiter="\t"):
+            if row[key] in rows:
+                raise ValueError(f"duplicate {row[key]} in {filename}")
+            rows[row[key]] = row
+    return rows
+
+
+FALLBACKS = index_rows("fill-fallbacks.tsv")
+FALLBACK = {x["label"]: x["original"] for x in FALLBACKS.values()}
+
+
+def check_tree(parents, roots):
+    for child in parents:
+        seen = set()
+        while child in parents:
+            if child in seen:
+                raise ValueError(f"taxonomy cycle at {child}")
+            seen.add(child)
+            child = parents[child]
+        if child not in roots:
+            raise ValueError(f"unplaced taxonomy node {child}")
+
+
+def placements():
+    """One authoritative assignment per moved node across the three input files."""
+    rows = index_rows("fill-taxonomy.tsv")
+    for ref, row in index_rows("fill-review.tsv", "proposal").items():
+        separate = row["decision"] == "keep separate"
+        if any(bool(row[k]) != separate for k in ("parent", "parent_label")):
+            raise ValueError(f"missing or unexpected identity placement {ref}")
+        if ref in rows:
+            raise ValueError(f"duplicate or disputed placement {ref}")
+        if separate:
+            rows[ref] = row
+    if rows.keys() & FALLBACKS.keys():
+        raise ValueError("duplicate fallback placement")
+    rows.update(FALLBACKS)
+    return rows
+
+
+def reviewed_tree(nodes, baseline, new, full):
+    """Apply reviewed assignments after the baseline overlay, without touching Core."""
+    rows = placements()
+    if not new.keys() <= rows.keys():
+        raise ValueError("unreviewed concepts in projection")
+    if {i for i, c in new.items() if c["fallback"]} != FALLBACKS.keys():
+        raise ValueError("fallback inventory changed")
+    roots = set(tax.BRANCH_ROOTS)
+    parents = dict(baseline)
+    for i, row in rows.items():
+        if i.startswith("NAV-fill-"):
+            nodes[i] = dict(id=i, type=tax.CATEGORY_TYPE, label={"en": row["label"]})
+        elif i not in baseline and (full or not i.startswith("TGN-")):
+            raise ValueError(f"unexpected taxonomy entry {i}")
+        if i in nodes and nodes[i]["label"]["en"] != row["label"]:
+            raise ValueError(f"stale taxonomy entry {i}")
+        parents[i] = row["parent"]
+    for i, row in rows.items():
+        p = row["parent"]
+        if p not in parents and p not in roots:
+            raise ValueError(f"unknown reviewed parent {p}")
+        title = nodes[p]["label"]["en"] if p in nodes else rows[p]["label"]
+        if title != row["parent_label"]:
+            raise ValueError(f"stale parent for {i}")
+    check_tree(parents, roots)
+    if not full:
+        # Without #83, follow missing ancestors up to the nearest available family.
+        for i in FALLBACKS:
+            if parents[i] not in nodes:
+                parents[i] = baseline[i]
+        parents = {i: next(a for a in tax.path_up(parents, i)[1:] if a in nodes)
+                   for i in parents if i in nodes}
+    # Empty headings (including the old Agricultural systems container)
+    # and singleton containers disappear. Never collapse a concept.
+    while True:
+        counts = Counter(parents.values())
+        omit = {i for i in parents if i.startswith("NAV-") and counts[i] < 2}
+        if not omit:
+            break
+        retained = {}
+        for i, parent in parents.items():
+            if i not in omit:
+                while parent in omit:
+                    parent = parents[parent]
+                retained[i] = parent
+        parents = retained
+    check_tree(parents, roots)
+    return dict(sorted(parents.items()))
 
 
 def norm(value):
@@ -171,7 +245,7 @@ def tree(core, delta, mapping, new):
         if not parent:
             raise ValueError(f"missing placement for {ref}")
         if c.get("fallback"):
-            preferred, _ = PLACEMENTS[c["label"]["en"]]
+            preferred = FALLBACKS[ref]["parent"]
             if preferred in new or preferred in nodes:
                 parent = preferred
         if parent not in new and parent not in nodes and parent not in categories:
@@ -189,26 +263,13 @@ def tree(core, delta, mapping, new):
     return nodes, parents
 
 
-def allocate(core, field, prefix, refs):
-    used = [c["id"] for c in core[field]]
-    for path in (ATLAS / "ingestion").glob("*/id-reservations.json"):
-        used.extend(tax.load(path).get(field, {}).values())
-    floor = max([0] + [int(i[1:]) for i in used if re.fullmatch(prefix + r"\d+", i)])
-    return {ref: f"{prefix}{n:06}" for n, ref in enumerate(sorted(refs), floor + 1)}
-
-
-
-def layout(core, nodes, parents, new, claims, links):
-    ids = allocate(core, "concepts", "G", new)
-    claim_ids = allocate(core, "claims", "C", claims)
-    rel_ids = allocate(core, "relationships", "R", links)
-    name = lambda i: ids.get(i, i)
+def layout(core, nodes, parents, links):
     # Flatten the projected navigation into explicit nodes so headings appear exactly once.
     graph = {k: core[k] for k in ("categories", "clusters", "memberships", "layout")}
-    graph["concepts"] = [dict(nodes[i], id=name(i)) for i in sorted(set(parents) | set(tax.BRANCH_ROOTS))]
-    graph["navigation"] = [dict(child=name(i), parent=name(p)) for i, p in parents.items()]
+    graph["concepts"] = [nodes[i] for i in sorted(set(parents) | set(tax.BRANCH_ROOTS))]
+    graph["navigation"] = [dict(child=i, parent=p) for i, p in parents.items()]
     graph["relationships"] = core["relationships"] + [
-        {"id": rel_ids[r], "from": name(a), "to": name(b), "type": kind, "visibility": "provisional"}
+        {"id": r, "from": a, "to": b, "type": kind, "visibility": "provisional"}
         for r, (a, b, kind) in links.items()]
     clusters = {x["concept_id"]: x["cluster_id"] for x in core["spatial_memberships"]
                 if x["placement"] == "primary"}
@@ -216,11 +277,9 @@ def layout(core, nodes, parents, new, claims, links):
     for i in parents:
         if i not in clusters:
             cluster = next(clusters[p] for p in tax.path_up(parents, i) if p in clusters)
-            graph["spatial_memberships"].append(dict(concept_id=name(i), cluster_id=cluster, placement="primary"))
+            graph["spatial_memberships"].append(dict(concept_id=i, cluster_id=cluster, placement="primary"))
     with tempfile.TemporaryDirectory() as tmp:
         scratch = Path(tmp)
-        (scratch / "simulation.json").write_text(json.dumps(dict(concepts=ids, relationships=rel_ids,
-            claims={k: [v, name(claims[k])] for k, v in claim_ids.items()})), encoding="utf8")
         web = scratch / "04_Website"
         for file in ("regions/layout-check.cjs", "regions/grow-linked.cjs", "regions/src/atlas-graph.js",
                      "regions/src/atlas-layout.js", "world/src/fixtures/records-664.js"):
@@ -299,10 +358,11 @@ def simulate(full):
             else:
                 links[ref] = edge
                 seen.add(edge)
-    nodes, parents = tree(core, delta, mapping, new)
-    size, ratio, status, growth = layout(core, nodes, parents, new, claims, links)
+    nodes, baseline = tree(core, delta, mapping, new)
+    before = Counter(baseline.values())
+    parents = reviewed_tree(nodes, baseline, new, full)
+    size, ratio, status, growth = layout(core, nodes, parents, links)
     counts = Counter(parents.values())
-    added = Counter(parents[i] for i in new)
     over = sorted((p for p in counts if counts[p] > 10), key=lambda p: (-counts[p], p))
     admitted = Counter(claims.values())
     core_matches = sum(t in existing for t in targets.values())
@@ -311,12 +371,14 @@ def simulate(full):
         "# Fill ingestion preview", "",
         "Offline projection with editorial recommendations. No IDs reserved or allocated.",
         "", "Run `python -B -X utf8 08_Tools/extraction/fill_preview.py` from the repository root. "
-        "On PR 82, append `--full PATH` pointing to the completed "
-        "`03_Atlas_Core/proposals/full-concepts-01` directory from PR 83 to include it. "
+        "For the full report, append `--full PATH` pointing to the completed "
+        "`03_Atlas_Core/proposals/full-concepts-01` directory from PR 83 at `73a86d50a9037675856a081b70b2ff5a942cf647`. "
         "If present in the checkout, all seven batches are included automatically. "
         "Redirect stdout to save this report. Requires Python and Node.js.",
         "", "## Scope", "",
         f"- {len(candidates)} proposals from {', '.join(batches)}.",
+        f"- Original proposals included {sum(i in existing for i in proposed.values())} "
+        f"Core matches and {sum(t in candidates and t != i for i, t in proposed.items())} candidate pairs.",
         f"- {len(decisions)} proposed matches reviewed. {verdicts['merge']} merge "
         f"({core_matches} into Core and {duplicates} into other candidates), "
         f"{verdicts['keep separate']} keep separate, {verdicts['needs review']} need review.",
@@ -343,12 +405,13 @@ def simulate(full):
         "Keep separate restores the original proposal. Needs review holds that proposal, its claims and "
         "dependent links while retaining the proposed target. Counts refer to claim records, including "
         "overlapping statements. See [review inputs](fill-review.tsv).", "",
-        "| Proposal | Label | Proposed target | Target label | Matched keys | Decision | Reason |",
-        "|---|---|---|---|---|---|---|"]
+        "| Proposal | Label | Proposed target | Target label | Matched keys | Decision | Projected parent | Reason |",
+        "|---|---|---|---|---|---|---|---|"]
     label = lambda i: nodes[i]["label"]["en"].replace("|", "&#124;")
     for i, row in decisions.items():
+        parent = label(parents[i]) if i in parents else "—"
         lines.append(f"| {i} | {row['label']} | {row['target']} | {row['target_label']} | "
-                     f"{', '.join(matches[i][0])} | {row['decision']} | {row['reason']} |")
+                     f"{', '.join(matches[i][0])} | {row['decision']} | {parent} | {row['reason']} |")
     lines += ["", "## Fallback placement audit", "",
               "| Proposal | Original parent | Projected parent | Decision | Reason |",
               "|---|---|---|---|---|"]
@@ -359,31 +422,42 @@ def simulate(full):
             original, projected = anchors[c["parent"]], parents[i]
             action = "retain" if original == projected else "move"
             lines.append(f"| {title} ({i}) | {label(original)} | {label(projected)} ({projected}) | "
-                         f"{action} | {PLACEMENTS[title][1]} |")
-    lines += ["", "## Parents above ten", "",
-              "Counts use taxonomy.py primary parents after the overlay. Unrelated pending ancestors are "
-              "skipped. Keep existing headings whole where their named subject groups peer topics. "
-              "Broad category anchors need editorial placement review before ingestion.", "",
-              "| Parent | Name | Before | Added | After | Recommendation and reason |",
-              "|---|---|---:|---:|---:|---|"]
-    for p in over:
-        reason = "Review. Broad category anchor used as a fallback."
-        if p.startswith("NAV-"):
-            examples = [label(i) for i in sorted(new) if parents[i] == p][:3]
-            reason = ("Keep whole. The same subject covers " + ", ".join(examples) +
-                      ". A numerical split would separate related topics.")
-        lines.append(f"| {p} | {label(p)} | {counts[p]-added[p]} | {added[p]} | {counts[p]} | {reason} |")
+                         f"{action} | {FALLBACKS[i]['reason']} |")
+    lines += ["", "## Branching audit", "",
+              "Provisional editorial classification based on the candidate claims, academic subject scope "
+              "and [owner rules](../../00_Master/TAXONOMY.md). No external retrieval or model calls. "
+              "The [taxonomy decisions](fill-taxonomy.tsv), [identity decisions](fill-review.tsv) and "
+              "[fallback placements](fill-fallbacks.tsv) override the original primary tree in memory. "
+              "All six branches remain. Navigation headings carry no evidence. No laws were folded.", "",
+              f"{sum(i.startswith('NAV-fill-') for i in parents)} new navigation headings. "
+              f"{sum(4 <= n <= 8 for n in counts.values())} of {len(counts)} parents have four to eight children. "
+              f"Maximum direct children per parent is {max(counts.values())}. "
+              f"All {sum(n > 10 for n in before.values())} previously oversized parents are listed below. "
+              "Empty and single-child headings are omitted. Agricultural systems now uses the concept "
+              "in place of its identically named heading.", "",
+              "### Previously above ten", "",
+              "| Parent | Name | Before | After |",
+              "|---|---|---:|---:|"]
+    for i in sorted(before, key=lambda i: (-before[i], i)):
+        if before[i] > 10:
+            replacement = "TGN-d5a6726d8c" if i == "NAV-agr-systems" else i
+            lines.append(f"| {i} | {label(i)} | {before[i]} | {counts[replacement]} |")
+    lines += ["", "### Remaining above ten", ""]
+    if not over:
+        lines.append("None. No keep-whole exceptions needed.")
+    for i in over:
+        lines.append(f"- {label(i)} ({counts[i]}) requires review before acceptance.")
     lines += ["", "## Held items", "",
               "Paths use the batch folder and zero-based array index for upstream holds. "
               "TGC identifies a claim and TGR a relationship.", ""]
     for reason, rows in sorted(held.items()):
         lines += [f"### {reason} ({len(rows)})", ""] + ["- " + row for row in rows] + [""]
     lines += ["## Concept placements", "",
-              "Targets retain their existing parent. Claim counts are totals on the target, repeated for "
-              "duplicates. Fallback marks missing membership. A heading with the same name remains separate.", "",
+              "Claim counts are totals on the target, repeated for "
+              "duplicates. Fallback marks missing membership.", "",
               "| Batch | Proposal | Label | Target | Parent | Claims | Review |",
               "|---|---|---|---|---|---:|---|"]
-    headings = {norm(label(i)): i for i in nodes if i.startswith("NAV-")}
+    headings = {norm(label(i)): i for i in parents if i.startswith("NAV-")}
     for i, c in candidates.items():
         t = targets[i]
         p = parents.get(t)
@@ -392,7 +466,7 @@ def simulate(full):
             note += " heading " + headings[norm(c["label"]["en"])]
         place = f"{p} {label(p)}" if p else "root" if t in tax.BRANCH_ROOTS else "held"
         lines.append(f"| {c['batch']} | {i} | {c['label']['en']} | {t or '-'} | {place} | {admitted[t]} | {note} |")
-    return "\n".join(lines) + "\n", status
+    return "\n".join(lines) + "\n", status or int(bool(over))
 
 
 if __name__ == "__main__":

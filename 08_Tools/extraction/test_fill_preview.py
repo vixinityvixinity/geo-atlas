@@ -40,10 +40,41 @@ class PreviewTests(unittest.TestCase):
         sources["s"]["kind"] = "weak_source"
         self.assertEqual(preview.gate(item, sources), "weak_source")
 
-    def test_reserved_floor_and_order(self):
-        core = {"concepts": [{"id": "G999990"}]}
-        self.assertEqual(preview.allocate(core, "concepts", "G", ["b", "a"]),
-                         {"a": "G999991", "b": "G999992"})
+    def test_broken_tree(self):
+        for parents in ({"a": "b", "b": "a"}, {"a": "unknown"}):
+            with self.assertRaises(ValueError):
+                preview.check_tree(parents, {"root"})
+
+    def test_full_reviewed_tree(self):
+        # Replay every assignment even on the branch that lacks the PR 83 evidence files.
+        rows = preview.placements()
+        core, delta, mapping = preview.tax.dataset()
+        nodes, baseline = preview.tree(core, delta, mapping, {})
+        new = {}
+        for i, row in rows.items():
+            if i.startswith("TGN-"):
+                new[i] = dict(fallback=i in preview.FALLBACKS)
+                nodes[i] = dict(id=i, label={"en": row["label"]})
+                baseline[i] = row["parent"]
+        parents = preview.reviewed_tree(nodes, baseline, new, True)
+        self.assertEqual(set(parents.values()) - parents.keys(), set(preview.tax.BRANCH_ROOTS))
+        self.assertEqual(len(new), 3352)
+        self.assertTrue(new.keys() <= parents.keys())
+        counts = Counter(parents.values())
+        self.assertLessEqual(max(counts.values()), 10)
+        self.assertTrue(all(counts[i] >= 2 for i in parents if i.startswith("NAV-")))
+        for i, row in rows.items():
+            self.assertEqual(parents[i], row["parent"])
+        labels = {nodes[i]["label"]["en"]: nodes[parent]["label"]["en"]
+                  for i, parent in parents.items() if i in new}
+        for child, parent in {"Pluvial flood": "Flood", "Neap tide": "Tide", "Spring tide": "Tide",
+                              "Chemical weathering": "Weathering", "Mechanical weathering": "Weathering",
+                              "Biological weathering": "Weathering", "Culture": "Cultural geography",
+                              "Electric vehicle": "Transport", "Malaria": "Health geography",
+                              "Non-communicable disease": "Health geography",
+                              "Paralympic Games": "Cultural geography",
+                              "Reforestation": "Sustainable forest management"}.items():
+            self.assertEqual(labels[child], parent)
 
     def test_review_inventory(self):
         with (preview.ATLAS / "ingestion/fill-review.tsv").open(encoding="utf8") as source:
@@ -52,7 +83,7 @@ class PreviewTests(unittest.TestCase):
         self.assertEqual(Counter(r["decision"] for r in rows),
                          {"merge": 15, "keep separate": 80, "needs review": 9})
         self.assertTrue(all(r["reason"].strip() for r in rows))
-        self.assertEqual(set(preview.FALLBACK), set(preview.PLACEMENTS))
+        self.assertEqual(len(preview.FALLBACKS), 5)
 
     def test_pair_specific_review(self):
         core, _, _ = preview.tax.dataset()
@@ -75,24 +106,20 @@ class PreviewTests(unittest.TestCase):
             report, code = preview.simulate(None)
             self.assertEqual(code, 0)
             self.assertEqual(report, preview.simulate(None)[0])
-            _, nodes, parents, new, claims, links = gate.call_args.args
-            self.assertTrue(new.keys() <= parents.keys())
-            self.assertTrue(new.keys() <= set(claims.values()))
-            self.assertTrue(all(parents[i] == c["parent"] for i, c in new.items()
-                                if c["parent"].startswith("NAV-")))
+            _, nodes, parents, links = gate.call_args.args
+            new = {i for i in parents if i.startswith("TGN-")}
             self.assertTrue(all(a != b for a, b, _ in links.values()))
             original = preview.inputs(None)[1]
             ids = {c["label"]["en"]: i for i, c in original.items()}
             disputed = ids["tourism and tourism management"]
             self.assertNotIn(disputed, new)
-            self.assertNotIn(disputed, claims.values())
             self.assertFalse(any(disputed in edge[:2] for edge in links.values()))
             self.assertEqual(parents[ids["Reforestation"]], "G000343")
             self.assertEqual(parents[ids["Malaria"]], "G000039")
             self.assertEqual(parents[ids["Paralympic Games"]], "G000040")
             self.assertIn("weak_source (157)", report)
             self.assertIn("needs_scan_check", report)
-            self.assertIn("Keep whole", report)
+            self.assertIn("0 parents exceed ten", report)
         self.assertEqual(before, snapshot())
 
 

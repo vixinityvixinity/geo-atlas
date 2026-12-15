@@ -6,6 +6,7 @@
 
 ## Unreleased — offline fill preview
 
+- Assigned explicit parents to all 80 separate proposals and reviewed the 54 oversized branches. The preview uses provisional references throughout and reads the academic grouping and fallback decisions from TSV files.
 - Audited all 104 proposed matches and five fallback placements. The simulation redirects only 15 matches and holds nine proposals for review.
 - Added a deterministic simulation for gapfill-01, core-concepts-01 and all seven full-concepts-01 batches. See [the projection](03_Atlas_Core/ingestion/FILL_PREVIEW.md) for proposed merges, evidence holds, placements and the regions layout gate. Core data and reservations are unchanged.
 
