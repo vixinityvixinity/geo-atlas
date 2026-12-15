@@ -66,10 +66,70 @@ def placements():
     return rows
 
 
-def reviewed_tree(nodes, baseline, new, full):
+BORDER = {"TGN-da3713c1cc", "TGN-7c5a732c29", "TGN-ca6d0e3aaa"}
+
+
+def review_key(nodes, parents, decisions):
+    scope = {i: row for i, row in decisions.items() if i in BORDER or row["decision"] == "needs review"}
+    tree = [(i, nodes[i]["label"]["en"], parents.get(i)) for i in sorted(set(parents) | set(tax.BRANCH_ROOTS))]
+    return hashlib.sha256(json.dumps([tree, scope], sort_keys=True).encode()).hexdigest()
+
+
+def load_review(full, path):
+    nodes, parents, original = simulate(full, snapshot=True)
+    data = tax.load(path)
+    rows = data["decisions"]
+    expected = {i for i in parents if i.startswith("NAV-")} | BORDER
+    expected.update(i for i, r in original.items() if r["decision"] == "needs review")
+    if data["source"] != review_key(nodes, parents, original) or rows.keys() != expected:
+        raise ValueError("stale or incomplete heading review")
+    editorial = data.get("editorial", {})
+    for i, row in editorial.get("identities", {}).items():
+        if (i not in original or i not in rows or row["label"] != original[i]["label"]
+                or row["target_label"] != original[i]["target_label"]):
+            raise ValueError(f"stale identity override for {i}")
+        rows[i] = row
+    for i, row in rows.items():
+        v, value = row["verdict"], row["value"]
+        allowed = {"keep", "rename", "move", "remove"} if i in parents else {"merge", "keep separate", "drop"}
+        if (v not in allowed or not row["reason"].strip() or len(row["reason"].splitlines()) != 1
+                or bool(value.strip()) != (v in {"rename", "move", "keep separate"})):
+            raise ValueError(f"invalid review for {i}")
+        if v in {"move", "keep separate"} and (value not in parents and value not in tax.BRANCH_ROOTS
+                                                or value == parents.get(i)):
+            raise ValueError(f"invalid parent for {i}")
+    return rows, editorial
+
+
+def regroup(nodes, parents, editorial):
+    """Apply academic placements after removals, before building the layout graph."""
+    headings = editorial["headings"]
+    roots = set(tax.BRANCH_ROOTS)
+    for i, label in headings.items():
+        if not i.startswith("NAV-review-") or i in nodes or not label.strip():
+            raise ValueError(f"invalid editorial heading {i}")
+        nodes[i] = dict(id=i, type=tax.CATEGORY_TYPE, label={"en": label})
+    eligible = parents.keys() | headings.keys()
+    moved = set()
+    for parent, group in editorial["placements"].items():
+        if parent not in eligible | roots or nodes[parent]["label"]["en"] != group["label"]:
+            raise ValueError(f"unknown or stale editorial parent {parent}")
+        for i, label in group["children"].items():
+            if i not in eligible or i in moved or nodes[i]["label"]["en"] != label:
+                raise ValueError(f"invalid or repeated editorial placement {i}")
+            parents[i] = parent
+            moved.add(i)
+    check_tree(parents, roots)
+    counts = Counter(parents.values())
+    if headings.keys() - moved or any(counts[i] < 2 for i in parents if i.startswith("NAV-")):
+        raise ValueError("unplaced or undersized navigation heading")
+
+
+def reviewed_tree(nodes, baseline, new, full, edits=None):
     """Apply reviewed assignments after the baseline overlay, without touching Core."""
     rows = placements()
-    if not new.keys() <= rows.keys():
+    extra = {i for i, row in (edits or {}).items() if row["verdict"] == "keep separate"}
+    if not extra <= new.keys() or not new.keys() <= rows.keys() | extra:
         raise ValueError("unreviewed concepts in projection")
     if {i for i, c in new.items() if c["fallback"]} != FALLBACKS.keys():
         raise ValueError("fallback inventory changed")
@@ -98,11 +158,21 @@ def reviewed_tree(nodes, baseline, new, full):
                 parents[i] = baseline[i]
         parents = {i: next(a for a in tax.path_up(parents, i)[1:] if a in nodes)
                    for i in parents if i in nodes}
+    removed = set()
+    for i, row in (edits or {}).items():
+        action, value = row["verdict"], row["value"]
+        if action == "rename":
+            nodes[i]["label"]["en"] = value
+        elif action in {"move", "keep separate"}:
+            parents[i] = value
+        elif action == "remove":
+            removed.add(i)
+    check_tree(parents, roots)
     # Empty headings (including the old Agricultural systems container)
     # and singleton containers disappear. Never collapse a concept.
     while True:
         counts = Counter(parents.values())
-        omit = {i for i in parents if i.startswith("NAV-") and counts[i] < 2}
+        omit = removed.intersection(parents) | {i for i in parents if i.startswith("NAV-") and counts[i] < 2}
         if not omit:
             break
         retained = {}
@@ -306,11 +376,17 @@ def layout(core, nodes, parents, links):
         return size, ratio, proc.returncode, result["strengthBySize"][1:]
 
 
-def simulate(full):
+def simulate(full, snapshot=False, review_path=None):
     core, delta, mapping = tax.dataset()
     batches, candidates = inputs(full)
     proposed, matches = resolve(core, candidates)
     targets, decisions = review(core, candidates, proposed)
+    edits, editorial = load_review(full, review_path) if review_path else ({}, {})
+    for i in edits.keys() & decisions.keys():
+        r = edits[i]
+        decisions[i].update(decision=r["verdict"], reason=r["reason"])
+        targets[i] = {"merge": proposed[i], "keep separate": i, "drop": None}[r["verdict"]]
+    dropped = {i for i, r in edits.items() if r["verdict"] == "drop"}
     verdicts = Counter(row["decision"] for row in decisions.values())
     existing = {c["id"] for c in core["concepts"]}
     def target(i):
@@ -327,6 +403,8 @@ def simulate(full):
             ref = c["provisional_id"]
             reason = gate(c, d["sources"])
             subject = target(c["subject"])
+            if not reason and c["subject"] in dropped:
+                reason = "subject_dropped"
             if reason or not subject:
                 held[reason or ("subject_needs_review" if c["subject"] in decisions else "unresolved_subject")].append(f"{batch}/{ref}")
                 continue
@@ -335,7 +413,9 @@ def simulate(full):
     supported = set(claims.values())
     new = {i: c for i, c in candidates.items() if targets[i] == i and i in supported}
     for i, t in targets.items():
-        if not t or (t not in existing and t not in new):
+        if i in dropped:
+            held["identity_dropped"].append(i)
+        elif not t or (t not in existing and t not in new):
             held["identity_needs_review" if not t else "no_admitted_claim"].append(i)
     endpoints = existing | set(new)
     seen = {(r["from"], r["to"], r["type"]) for r in core["relationships"]}
@@ -349,6 +429,8 @@ def simulate(full):
                 if a not in endpoints or b not in endpoints:
                     disputed = any(i in decisions and targets[i] is None for i in (r["from"], r["to"]))
                     reason = "endpoint_needs_review" if disputed else "unresolved_endpoint"
+                    if dropped.intersection((r["from"], r["to"])):
+                        reason = "endpoint_dropped"
                 elif a == b:
                     reason = "self_link"
                 elif edge in seen:
@@ -360,7 +442,11 @@ def simulate(full):
                 seen.add(edge)
     nodes, baseline = tree(core, delta, mapping, new)
     before = Counter(baseline.values())
-    parents = reviewed_tree(nodes, baseline, new, full)
+    parents = reviewed_tree(nodes, baseline, new, full, edits)
+    if editorial:
+        regroup(nodes, parents, editorial)
+    if snapshot:
+        return nodes, parents, decisions
     size, ratio, status, growth = layout(core, nodes, parents, links)
     counts = Counter(parents.values())
     over = sorted((p for p in counts if counts[p] > 10), key=lambda p: (-counts[p], p))
@@ -429,7 +515,7 @@ def simulate(full):
               "The [taxonomy decisions](fill-taxonomy.tsv), [identity decisions](fill-review.tsv) and "
               "[fallback placements](fill-fallbacks.tsv) override the original primary tree in memory. "
               "All six branches remain. Navigation headings carry no evidence. No laws were folded.", "",
-              f"{sum(i.startswith('NAV-fill-') for i in parents)} new navigation headings. "
+              f"{sum(i.startswith(('NAV-fill-', 'NAV-review-')) for i in parents)} new navigation headings. "
               f"{sum(4 <= n <= 8 for n in counts.values())} of {len(counts)} parents have four to eight children. "
               f"Maximum direct children per parent is {max(counts.values())}. "
               f"All {sum(n > 10 for n in before.values())} previously oversized parents are listed below. "
@@ -466,6 +552,9 @@ def simulate(full):
             note += " heading " + headings[norm(c["label"]["en"])]
         place = f"{p} {label(p)}" if p else "root" if t in tax.BRANCH_ROOTS else "held"
         lines.append(f"| {c['batch']} | {i} | {c['label']['en']} | {t or '-'} | {place} | {admitted[t]} | {note} |")
+    if edits:
+        lines[2] += f" Applied offline review from {review_path.name}. Dropped proposals: {len(dropped)}."
+        lines[4] = lines[4].replace("fill_preview.py`", f"fill_preview.py --review {review_path.as_posix()}`")
     return "\n".join(lines) + "\n", status or int(bool(over))
 
 
@@ -473,6 +562,8 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--full", type=Path, default=next(PROPOSALS.glob("full-concepts-01"), None),
                      help="completed full-concepts-01 folder containing batches 01 through 07")
-    report, code = simulate(cli.parse_args().full)
+    cli.add_argument("--review", type=Path, help="apply offline Sonnet decisions to the full preview")
+    args = cli.parse_args()
+    report, code = simulate(args.full, review_path=args.review)
     sys.stdout.buffer.write(report.encode("utf8"))
     sys.exit(code)

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased heading review
+
+- Added an optional [Sonnet review](08_Tools/review/HEADING_REVIEW.md) for the offline fill preview. Editorial regrouping brings all 20 oversized parents into the four-to-eight range and keeps Marine coastal ecosystem separate. Core is unchanged.
+
 ## Unreleased: full concepts 01 (candidate)
 
 - `08_Tools/fullfill/fullfill.py` grounds the score 1-2 concepts of discovery-01 with sourced claims and typed links; output in `03_Atlas_Core/proposals/full-concepts-01/`. Core unchanged.
