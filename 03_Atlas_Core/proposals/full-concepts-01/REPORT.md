@@ -2,21 +2,21 @@
 
 Candidate only. Core is unchanged and no permanent ID is allocated.
 
-Status: running: 5 of 7 batches done
+Status: running: 6 of 7 batches done
 
 - concepts on the list: 3394
 - skipped before search as duplicates: 131
-- batches in this candidate: 5
-- listed: 2500
-- skipped as duplicates: 14
-- searched: 2486
-- with article: 2433
-- with cited reference text: 1976
-- concepts with claims: 2390
-- claims: 8428
-- links: 1732
-- rejected by check: 1166
-- rejected by rules: 840
-- held weak website: 859
+- batches in this candidate: 6
+- listed: 3000
+- skipped as duplicates: 34
+- searched: 2966
+- with article: 2884
+- with cited reference text: 2307
+- concepts with claims: 2828
+- claims: 9909
+- links: 1943
+- rejected by check: 1374
+- rejected by rules: 977
+- held weak website: 1021
 - fetch failed: 0
-- cost usd: 5.876
+- cost usd: 7.086
