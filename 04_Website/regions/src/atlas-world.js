@@ -252,7 +252,7 @@
     }
 
     // ---------- text ----------
-    const segTh = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : null;
+    let segTh;
     const textCache = new Map();
     const nameOf = i => { const l = S.model.nodes[i].label || {}; return ((S.lang === 'th' && l.th) || l.en || l.th || S.model.nodes[i].id).trim(); };
     // Wraps a full name to lines no wider than max. Thai breaks at word boundaries found by the
@@ -263,7 +263,10 @@
       const width = s => ctx.measureText(s).width, out = [];
       const parts = [];
       for (const word of text.split(/(?<=[\s/])|(?<=-)/)) {
-        if (/[฀-๿]/.test(word) && segTh && width(word) > max) for (const s of segTh.segment(word)) parts.push(s.segment); else parts.push(word);
+        if (/[฀-๿]/.test(word) && Intl.Segmenter && width(word) > max) {
+          segTh ||= new Intl.Segmenter('th', { granularity: 'word' });
+          for (const s of segTh.segment(word)) parts.push(s.segment);
+        } else parts.push(word);
       }
       let line = '';
       for (const p of parts) { if (line && width((line + p).trimEnd()) > max) { out.push(line.trim()); line = p.trimStart(); } else line += p; }

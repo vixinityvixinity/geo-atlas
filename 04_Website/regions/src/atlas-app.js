@@ -421,8 +421,12 @@ function openSearch() {
   }
   setSheet(true, true); $('search').focus({ preventScroll: true });
 }
-function openLab(asset) { $('labFrame').src = asset.file; $('labDialog').showModal(); }
-$('labDialog').addEventListener('close', () => $('labFrame').removeAttribute('src'));
+function openLab(asset) {
+  const frame = document.createElement('iframe');
+  frame.id = 'labFrame'; frame.title = 'Dune Wind Lab'; frame.src = asset.file;
+  $('labDialog').append(frame); $('labDialog').showModal();
+}
+$('labDialog').addEventListener('close', () => $('labFrame')?.remove());
 
 // ---------------------------------------------------------------- sheet and chrome
 function syncInset() { const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }

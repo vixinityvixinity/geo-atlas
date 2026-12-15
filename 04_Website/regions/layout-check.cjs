@@ -85,19 +85,24 @@ const stability = { coreNodes: c, cataloguedMedianShift: +disp[Math.floor(c / 2)
 const again = run('again', coreOnly); let same = true; for (let i = 0; i < core71.x.length; i++) if (again.result.x[i] !== core71.x[i] || again.result.y[i] !== core71.y[i]) same = false;
 // Freeze the old links as well as the old nodes. Regrowing separately rewires the prefix.
 const growth = [1000, 2000, 5000, 10000, 15000, 20000].map(size => growLinked(withStaged, size, 13));
-const large = growth.at(-1);
+
 const split = Math.max(5000, withStaged.nodes.length);
-const prefix = { nodes: large.nodes.slice(0, split), edges: large.edges.filter(e => e.a < split && e.b < split) };
-const previous = run('prefix', prefix).result;
-let maxShift = 0;
+stability.append = [];
 for (const g of growth) {
   const r = run('linked mixed ' + g.nodes.length, g);
-  if (g === large) for (let i = 0; i < prefix.nodes.length; i++) {
-    maxShift = Math.max(maxShift, Math.hypot(previous.x[i] - r.result.x[i], previous.y[i] - r.result.y[i]));
+  if (g.nodes.length > split) {
+    const prefix = { nodes: g.nodes.slice(0, split), edges: g.edges.filter(e => e.a < split && e.b < split),
+      soft: (g.soft || []).filter(e => e.a < split && e.b < split) };
+    const previous = run('prefix', prefix).result;
+    const shifts = prefix.nodes.map(({ id }, i) => {
+      const j = g.index.get(id);
+      return Math.hypot(previous.x[i] - r.result.x[j], previous.y[i] - r.result.y[j]);
+    }).sort((a, b) => a - b);
+    stability.append.push({ from: split, to: g.nodes.length, p95: shifts[Math.floor(split * .95)], max: shifts.at(-1) });
   }
   out.push(r);
 }
-stability.appendMaxShift = maxShift;
+stability.appendMaxShift = Math.max(...stability.append.map(s => s.max));
 for (const r of out) delete r.result;
 console.table(out.map(r => ({ label: r.label, nodes: r.nodes, ms: r.layoutMs, R: r.worldRadius, nnMin: r.nearestMin, nnP05: r.nearestP05, nnMed: r.nearestMedian, '<12': r.pairsUnder12, '<20': r.pairsUnder20, coherence: r.branchCoherence, orphans: r.orphans, treeEdge: r.meanTreeEdge })));
 console.log('stability', stability, 'deterministic', same);
@@ -127,10 +132,15 @@ for (const r of out) {
   if (r.pairsUnder12) fails.push(r.label + ': pairs under 12 units');
   if (!(r.branchCoherence >= 0.8)) fails.push(r.label + ': coherence ' + r.branchCoherence);
 }
-if (maxShift > 0.01) fails.push('Append moved existing IDs by ' + maxShift);
+for (const { from, to, max } of stability.append) {
+  if (!(max <= 0.01)) fails.push('Append ' + from + ' to ' + to + ' moved existing IDs by ' + max);
+}
 if (!same) fails.push('layout not deterministic');
 if (!(pullRatio <= 0.8)) fails.push('strong relationships are not pulled closer than weak ones (ratio ' + pullRatio + ' > 0.8)');
-for (const [size, r] of scaling.slice(1)) if (!(r <= 0.8)) fails.push('strength response fades with growth: ratio ' + r + ' at ' + size + ' concepts > 0.8');
+for (const [size, r] of scaling.slice(1)) {
+  const limit = size >= 10000 ? 0.78 : 0.8;
+  if (!(r <= limit)) fails.push('Strength ratio ' + r + ' at ' + size + ' concepts > ' + limit);
+}
 if (stability.cataloguedMedianShift > 15) fails.push('catalogued Core positions moved ' + stability.cataloguedMedianShift);
 if (fails.length) { console.error('FAIL\n' + fails.join('\n')); process.exit(1); }
 console.log('layout checks passed');

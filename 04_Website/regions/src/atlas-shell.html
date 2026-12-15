@@ -17,6 +17,19 @@ try {
 <style>
 <!-- styles -->
 </style>
+<script id="atlas-data" type="application/json"><!-- data --></script>
+<!-- atlas-geometry -->
+<script>
+// Decode the two independent release payloads while the browser builds the UI.
+// Local previews use plain JSON. Keep the decoded Core available to inspectors.
+const atlasReady = Promise.all(Array.from(document.querySelectorAll('script[type="application/gzip"]'), async tag => {
+  const bytes = Uint8Array.fromBase64 ? Uint8Array.fromBase64(tag.textContent)
+    : Uint8Array.from(atob(tag.textContent), c => c.charCodeAt(0));
+  const stream = new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'));
+  tag.textContent = await new Response(stream).text();
+  tag.type = 'application/json';
+}));
+</script>
 </head>
 <body>
 <main class="workspace" id="workspace">
@@ -64,13 +77,17 @@ try {
 </template>
 <dialog id="labDialog" aria-labelledby="labTitle">
   <header class="lab-bar"><h2 id="labTitle">Dune Wind Lab</h2><form method="dialog"><button type="submit">Back to atlas</button></form></header>
-  <iframe id="labFrame" title="Dune Wind Lab"></iframe>
 </dialog>
-<script id="atlas-data" type="application/json"><!-- data --></script>
-<!-- atlas-geometry -->
 <script id="layout-src"><!-- layout --></script>
 <script>
+atlasReady.then(() => {
 <!-- logic -->
+}).catch(error => {
+  const note = document.getElementById('layoutNote');
+  note.textContent = 'Could not load the atlas. ' + error.message;
+  note.hidden = false;
+  throw error;
+});
 </script>
 </body>
 </html>
