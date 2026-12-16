@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TAX = ROOT / "03_Atlas_Core" / "taxonomy"
 BRANCH_ROOTS = ["G000027", "G000038", "G000048", "G000054", "G000062", "G000067"]
 CATEGORY_TYPE = "navigation category"
+CORE_DIR = None  # tests pin this to 08_Tools/fixtures/core-pre-fill; None = live 03_Atlas_Core/data
 EXTRA_DELTAS = ["08_Tools/extraction/local-runs/night-01-staged/tables-candidate/candidate-delta.json"]
 
 
@@ -30,7 +31,7 @@ def load(path):
 
 
 def dataset(root=ROOT):
-    core_dir = root / "03_Atlas_Core" / "data"
+    core_dir = Path(CORE_DIR) if CORE_DIR else root / "03_Atlas_Core" / "data"
     manifest = load(core_dir / "manifest.json")
     core = {k: load(core_dir / f) for k, f in manifest["files"].items()}
     core["manifest"] = manifest
