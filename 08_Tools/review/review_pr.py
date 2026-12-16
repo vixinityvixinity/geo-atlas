@@ -161,6 +161,11 @@ def checks(folder, head, visual):
     for name, cmd in jobs:
         if name == "release touch":
             env["ATLAS_RELEASE_DIST"] = dist
+        # The legacy world layout check is pinned to the frozen pre-fill Core (see 08_Tools/fixtures/core-pre-fill).
+        if name == "world layout":
+            env["ATLAS_CORE_DIR"] = str(Path(folder, "08_Tools/fixtures/core-pre-fill").resolve())
+        else:
+            env.pop("ATLAS_CORE_DIR", None)
         try:
             run = sp.run(cmd, cwd=folder, env=env, capture_output=True, timeout=420)
             status = "pass" if not run.returncode else f"FAIL (exit {run.returncode})"

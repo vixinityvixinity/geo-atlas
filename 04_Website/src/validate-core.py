@@ -41,6 +41,23 @@ def validate(d):
     for n in d['navigation']:
         require(n['parent'] in c and n['child'] in c,'invalid navigation');nav.setdefault(n['child'],[]).append(n['parent'])
     acyclic(nav)
+    # Headings are editorial containers, not concepts: they only regroup the children of one navigation parent.
+    headings={h['id']:h for h in d.get('headings',[])};require(len(headings)==len(d.get('headings',[])),'duplicate headings')
+    labels={n['label']['en'].casefold() for n in d['concepts']};grouped=set()
+    for h in headings.values():
+        require(h['id'].startswith('NAV-'),'invalid heading id');require(bool(h['label']['en']) and (bool(h['label'].get('th')) or h.get('label_th_status')=='missing'),'heading needs both labels')
+        require(h['label']['en'].casefold() not in labels,'heading duplicates a concept label')
+        require(h['parent'] in c or h['parent'] in headings,'invalid heading parent')
+        require(len(h['members'])+sum(x['parent']==h['id'] for x in headings.values())>=2,'heading needs two children')
+    def home(i):
+        seen=set()
+        while i in headings:
+            require(i not in seen,'heading cycle');seen.add(i);i=headings[i]['parent']
+        return i
+    for h in headings.values():
+        for m in h['members']:
+            require(m not in grouped,'concept under two headings');grouped.add(m)
+            require(home(h['id']) in nav.get(m,[]),'heading member is not a child of the heading parent')
     for r in d['relationships']:
         require(r['from'] in c and r['to'] in c,'dangling relation');require(r['type'] in rel,'invalid relation');require(optional_score(r.get('strength')),'invalid weight');require(r['visibility'] in ('verified','provisional','hidden'),'invalid visibility');require(r['visibility']!='verified' or r['scientific_status']=='verified','unverified edge shown as verified');evidence(r['evidence'])
     for x in d['claims']:
@@ -65,7 +82,7 @@ def validate(d):
     return {'concepts':len(c),'aliases':len(aliaskeys),'categories':len(cats),'relationships':len(d['relationships']),'navigation_edges':len(d['navigation']),'claims':len(d['claims']),'assets':len(d['assets'])}
 
 def load(p):
-    manifest=json.loads((p/'manifest.json').read_text(encoding='utf-8'));return {k:json.loads((p/v).read_text(encoding='utf-8')) for k,v in manifest['files'].items()}
+    manifest=json.loads((p/'manifest.json').read_text());return {k:json.loads((p/v).read_text()) for k,v in manifest['files'].items()}
 if __name__=='__main__':
     p=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).parent/'data'
     print(json.dumps(validate(load(p)),indent=2));print('PASS')

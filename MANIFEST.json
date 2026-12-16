@@ -4,7 +4,11 @@
   "claimFullReview": "08_Tools/review/claim_full_review.py",
   "claimFullVerdicts": "08_Tools/review/full83/verdicts.json",
   "claimFullReport": "08_Tools/review/full83/REPORT.md",
-  "siteBuild": {"command": "python 08_Tools/build_site.py", "source": "03_Atlas_Core/data", "descriptionLanguage": "en"},
+  "siteBuild": {
+    "command": "python 08_Tools/build_site.py",
+    "source": "03_Atlas_Core/data",
+    "descriptionLanguage": "en"
+  },
   "firstReleaseReview": {
     "checklist": "00_Master/RELEASE_CHECKLIST.md",
     "baseline": "278a281e50d795580392de89631b1f620f52f63c",
@@ -210,7 +214,13 @@
       ]
     },
     "regionsRenderer": {
-      "growthBudgets": { "minNodes": 10000, "maxStrengthRatio": 0.78, "maxAppendShift": 0.01, "desktopMs": 300, "phone4xMs": 1200 },
+      "growthBudgets": {
+        "minNodes": 10000,
+        "maxStrengthRatio": 0.78,
+        "maxAppendShift": 0.01,
+        "desktopMs": 300,
+        "phone4xMs": 1200
+      },
       "panRegression": "04_Website/regions/check-touch.cjs#checkPanLayers",
       "status": "release renderer, Core-only via build_site.py; deployment requires owner approval",
       "readme": "04_Website/regions/README.md",
@@ -319,5 +329,16 @@
     "source": "03_Atlas_Core/proposals/descriptions-night1/proposals.json",
     "rule": "source_fit fit, verdict accepted/fixed, all English sentences verified, no English rule fault; English only, summary field untouched",
     "status": "model_drafted_source_checked, not independently reviewed"
+  },
+  "fillIngestion": {
+    "tool": "08_Tools/extraction/ingest_fill.py",
+    "test": "08_Tools/extraction/test_ingest_fill.py",
+    "fixes": "03_Atlas_Core/ingestion/fill-claim-fixes.json",
+    "output": "03_Atlas_Core/ingestion/fill-ingest/",
+    "reviewLevel": "single-model",
+    "recordOrigin": "fill_provisional_01",
+    "status": "provisional_unmerged",
+    "firstConceptId": "G000806",
+    "lastConceptId": "G004135"
   }
 }

@@ -3,6 +3,8 @@ import unittest
 
 import taxonomy as T
 
+T.CORE_DIR = T.ROOT / "08_Tools/fixtures/core-pre-fill"  # Core before the PR 88 fill ingestion
+
 
 class TaxonomyTest(unittest.TestCase):
     @classmethod

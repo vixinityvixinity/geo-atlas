@@ -1,6 +1,7 @@
 # Deprecated for release. Use 08_Tools/build_site.py from the repository root.
 from pathlib import Path
 import json
+import os
 import shutil
 import sys
 
@@ -11,7 +12,8 @@ root = Path(__file__).resolve().parent
 src = root / "src"
 output = root / "dist"
 output.mkdir(exist_ok=True)
-packed = load_preview(root, root.parent / "03_Atlas_Core/data")
+# ATLAS_CORE_DIR pins the legacy site to a frozen Core (CI uses 08_Tools/fixtures/core-pre-fill).
+packed = load_preview(root, Path(os.environ.get("ATLAS_CORE_DIR") or root.parent / "03_Atlas_Core/data"))
 html = (src / "atlas-shell.html").read_text(encoding="utf-8-sig")
 styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 script = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in [

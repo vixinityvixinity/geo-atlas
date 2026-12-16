@@ -3,6 +3,8 @@ import unittest
 
 import combine
 
+combine.CORE = combine.ip.ROOT / "08_Tools/fixtures/core-pre-fill"  # Core before the PR 88 fill ingestion
+
 
 class Combined(unittest.TestCase):
     @classmethod

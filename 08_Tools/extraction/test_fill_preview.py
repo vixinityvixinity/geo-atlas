@@ -9,6 +9,8 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fill_preview as preview
 
+preview.tax.CORE_DIR = preview.ROOT / "08_Tools/fixtures/core-pre-fill"  # Core before the PR 88 fill ingestion
+
 
 class PreviewTests(unittest.TestCase):
     def test_transitive_alias_and_title(self):
