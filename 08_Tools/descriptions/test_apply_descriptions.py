@@ -8,15 +8,15 @@ class T(unittest.TestCase):
     def test_core_matches_proposals(self):
         out, _ = a.build()
         core = {c["id"]: c for c in json.loads(a.CONC.read_text(encoding="utf-8"))}
-        self.assertEqual({k for k, c in core.items() if c.get("description", {}).get("status") == "model_drafted_source_checked"}, set(out))
+        self.assertEqual({k for k, c in core.items() if "description" in c}, set(out))
         for k, d in out.items():
             self.assertEqual(core[k]["description"], d)
             used = {s for x in d["sentences"] for s in x["sources"]}
             self.assertTrue(used and used <= set(d["sources"]))
             self.assertNotIn("th", d)
     def test_composed_match_selections(self):
-        concepts, fill, findings = compose.targets()
-        out = compose.build(fill, findings)
-        self.assertEqual({c["id"]: c["description"] for c in fill if "description" in c}, out)
+        _, fill, _ = compose.targets()
+        stored = {c["id"]: c["description_findings"] for c in fill if "description_findings" in c}
+        self.assertEqual(stored, compose.build(fill))
 if __name__ == "__main__":
     unittest.main()

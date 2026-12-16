@@ -1,6 +1,6 @@
 # Descriptions for the provisional fill concepts
 
-Each description is 1 to 3 of the concept's own findings, copied verbatim. A model only chose and ordered them. They are as reliable as those findings: single-model checked and provisional. English only.
+Each description is 1 to 3 of the concept's own findings, shown verbatim. Core stores only their ids (`description_findings`), which keeps the site fast. A model only chose and ordered them. They are as reliable as those findings: single-model checked and provisional. English only.
 
 - Targets: 3,330 concepts from the fill ingestion
 - Written: 3322 (2956 open with a definition, 366 describe without defining)

@@ -2,7 +2,7 @@
 
 ## English descriptions for fill concepts (provisional)
 
-- `08_Tools/descriptions/compose.py` wrote English descriptions for 3322 of the 3,330 fill concepts by copying 1-3 of each concept's own findings verbatim; Haiku/Sonnet only chose them (about $0.17). Marked `provisional`. [Report](03_Atlas_Core/proposals/descriptions-fill/REPORT.md). `apply_descriptions.py` no longer removes descriptions it did not write.
+- `08_Tools/descriptions/compose.py` wrote English descriptions for 3322 of the 3,330 fill concepts by selecting 1-3 of each concept's own findings (stored as `description_findings` ids; the site joins the statements); Haiku/Sonnet only chose them (about $0.17). Marked `provisional`. [Report](03_Atlas_Core/proposals/descriptions-fill/REPORT.md).
 
 ## Provisional fill ingestion (single-model review)
 

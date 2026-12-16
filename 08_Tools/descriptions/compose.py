@@ -1,9 +1,9 @@
 """English descriptions for the provisional fill concepts, composed verbatim from their own sourced findings.
 
   python compose.py pick    # API: Haiku chooses and orders finding numbers; Sonnet rechecks refusals
-  python compose.py apply   # deterministic: write Core descriptions from selections.json (--check: write nothing)
+  python compose.py apply   # deterministic: write each concept's description_findings from selections.json (--check: write nothing)
 
-No model writes any description text, so nothing can enter a description that is not already a finding.
+Core stores only the finding ids; the site joins their statements. No model writes any description text, so nothing can enter a description that is not already a finding.
 `pick` needs ANTHROPIC_API_KEY, is resumable and stops at CAP dollars (usage.jsonl beside the selections).
 """
 import json
@@ -21,7 +21,6 @@ OUT = ROOT / "03_Atlas_Core/proposals/descriptions-fill"
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 PRICES = {HAIKU: (0.10, 0.50), SONNET: (2.0, 10.0)}  # $/M in, out, as in describe.py
 CAP, BATCH, MOST = 3.0, 20, 3
-STATUS = "provisional_composed_from_findings"
 SYSTEM = """You assemble descriptions for a geography atlas. For each concept you get its name and numbered statements.
 Choose 1 to 3 statement numbers that together best describe the concept, the defining statement first.
 Skip statements that repeat each other, are trivia, or need missing context to be understood.
@@ -133,7 +132,7 @@ def pick():
     print("targets %d, decided %d, %s, spent $%.3f" % (len(fill), len(rows), count, spent()))
 
 
-def build(fill, findings):
+def build(fill):
     own = {c["id"]: set(c["findings"]) for c in fill}
     out = {}
     for r in read(OUT / "selections.json"):
@@ -141,21 +140,18 @@ def build(fill, findings):
             continue
         if not set(r["findings"]) <= own[r["id"]]:
             raise SystemExit("finding of another concept in %s" % r["id"])
-        out[r["id"]] = {"en": " ".join(findings[f]["statement"] for f in r["findings"]),
-                        "sentences": [{"text": findings[f]["statement"], "sources": [f]} for f in r["findings"]],
-                        "findings": r["findings"], "defines": r["flag"] == "D",
-                        "status": STATUS, "provisional": True, "sources": {}}
+        out[r["id"]] = r["findings"]
     return out
 
 
 def apply():
-    concepts, fill, findings = targets()
-    out = build(fill, findings)
+    concepts, fill, _ = targets()
+    out = build(fill)
     for c in fill:
         if c["id"] in out:
-            c["description"] = out[c["id"]]
+            c["description_findings"] = out[c["id"]]
         else:
-            c.pop("description", None)
+            c.pop("description_findings", None)
     print("written %d of %d fill concepts" % (len(out), len(fill)))
     if "--check" not in sys.argv:
         (DATA / "concepts.json").write_bytes((json.dumps(concepts, ensure_ascii=False, indent=2) + "\n").encode())

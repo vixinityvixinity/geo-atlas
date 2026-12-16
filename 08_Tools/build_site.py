@@ -171,7 +171,7 @@ def build():
         html = html.replace(marker, packaged_labs(snapshot, dist, records) + slot + overview + "</script>")
         (dist / "index.html").write_bytes(html.encode("utf-8"))
         counts = {key: len(rows) for key, rows in records.items() if isinstance(rows, list)}
-        counts["descriptions"] = sum(bool(c.get("description", {}).get("en")) for c in records["concepts"])
+        counts["descriptions"] = sum(bool(c.get("description", {}).get("en") or c.get("description_findings")) for c in records["concepts"])
         manifest = {
             "commit": commit,
             "coreVersion": core["schema_version"],
