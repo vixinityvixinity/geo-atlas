@@ -2,7 +2,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const G = require('./src/atlas-graph.js'), Lay = require('./src/atlas-layout.js');
-const dir = path.join(__dirname, '../../03_Atlas_Core/data');
+// Legacy world check is pinned to the frozen pre-fill Core (CI sets ATLAS_CORE_DIR); the regions layout check covers live Core.
+const dir = process.env.ATLAS_CORE_DIR || path.join(__dirname, '../../03_Atlas_Core/data');
 const J = f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
 const manifest = J('manifest.json'), core = {};
 for (const [k, f] of Object.entries(manifest.files)) core[k] = J(f);
