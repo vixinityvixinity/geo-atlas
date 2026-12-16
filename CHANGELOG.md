@@ -1,5 +1,14 @@
 # Changelog
 
+## Provisional fill ingestion (single-model review)
+
+- `08_Tools/extraction/ingest_fill.py` ingests gapfill-01, core-concepts-01 and full-concepts-01 into Core using the same projection as `fill_preview.py`: 3,330 concepts (G000806-G004135, sequential, none reused), 10,928 findings, 2,205 relationships, 725 new navigation headings and 60 reparented existing concepts. Core is now 3,901 concepts.
+- Everything new carries `review_level: "single-model"` and `provisional: true`. Web-sourced statements are `scientific_findings` (URL and quote hash, no quotes). Relationships are `provisional` with unassessed strength. Review basis: PR 86 Sonnet excerpt review for 9,592 findings (fresh-sample error 4.5%, 95% CI 2.4-8.3%) and the PR 78/82 producer checks for the other 1,336.
+- Fixed the nine substantive errors from the PR 86 independent sample before ingestion (`03_Atlas_Core/ingestion/fill-claim-fixes.json`): eight restated from their quotes, one dropped (Volcanic cone). Applied inside `fill_preview.py`, so the preview matches.
+- Held links (not ingested): 77 outside the relationship type's domain/range, 25 of types that require textbook evidence, 1 duplicate. 21 machine-proposed Thai names that another concept already used were withheld. 701 headings have no Thai label (`label_th_status: "missing"`; `validate.py` now accepts that).
+- `FILL_PREVIEW.md` is the pre-ingestion record. Mirrored `validate.py` and the renderer data copies. Rollback: revert the ingestion commit.
+- Known failing suites against the larger Core, all written for the 571-concept Core: taxonomy overlay tests, `test_combine`/`test_fill_preview`, the legacy world layout strength check and `check-atlas.cjs`. They need pinning to a frozen snapshot, not changes to Core.
+
 ## PR 83 full claim review
 
 - Reviewed the seven full-concepts-01 candidate batches. [Results](08_Tools/review/full83/REPORT.md) include regression checks, replacement verification and a fresh sample.

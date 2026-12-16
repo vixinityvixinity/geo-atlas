@@ -45,7 +45,7 @@ def validate(d):
     headings={h['id']:h for h in d.get('headings',[])};require(len(headings)==len(d.get('headings',[])),'duplicate headings')
     labels={n['label']['en'].casefold() for n in d['concepts']};grouped=set()
     for h in headings.values():
-        require(h['id'].startswith('NAV-'),'invalid heading id');require(bool(h['label']['en']) and bool(h['label'].get('th')),'heading needs both labels')
+        require(h['id'].startswith('NAV-'),'invalid heading id');require(bool(h['label']['en']) and (bool(h['label'].get('th')) or h.get('label_th_status')=='missing'),'heading needs both labels')
         require(h['label']['en'].casefold() not in labels,'heading duplicates a concept label')
         require(h['parent'] in c or h['parent'] in headings,'invalid heading parent')
         require(len(h['members'])+sum(x['parent']==h['id'] for x in headings.values())>=2,'heading needs two children')

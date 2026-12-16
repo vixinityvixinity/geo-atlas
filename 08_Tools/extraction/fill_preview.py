@@ -308,13 +308,39 @@ def layout(core, nodes, parents, links):
         return size, ratio, proc.returncode, result["strengthBySize"][1:]
 
 
-def simulate(full):
+FIXES = ATLAS / "ingestion/fill-claim-fixes.json"
+
+
+def apply_fixes(batches):
+    """Replace or drop claims named in fill-claim-fixes.json (the nine independent-sample errors)."""
+    fixes = tax.load(FIXES)["claims"] if FIXES.exists() else {}
+    seen, output = set(), dict(batches)
+    for name, d in batches.items():
+        rows = []
+        for c in d["claims"]:
+            fix = fixes.get(c["provisional_id"])
+            if not fix:
+                rows.append(c)
+                continue
+            seen.add(c["provisional_id"])
+            if fix["action"] == "replace":
+                rows.append(dict(c, statement=fix["statement"], original_statement=c.get("original_statement", c["statement"]),
+                                 review_verdict="corrected_by_audit"))
+        output[name] = dict(d, claims=rows)
+    if seen != fixes.keys():
+        raise ValueError(f"fix targets missing from candidates: {sorted(fixes.keys() - seen)}")
+    return output
+
+
+def project(full):
+    """Pure projection of the fill candidates onto Core. Never writes."""
     core, delta, mapping = tax.dataset()
     batches, candidates = inputs(full)
     original_count = sum(len(d["claims"]) for d in batches.values())
     reviews = {}
     if full:
         batches, reviews = claim_verdicts.apply(batches, candidates)
+        batches = apply_fixes(batches)
     proposed, matches = resolve(core, candidates)
     targets, decisions = review(core, candidates, proposed)
     verdicts = Counter(row["decision"] for row in decisions.values())
@@ -372,6 +398,13 @@ def simulate(full):
     excluded = {i for i, c in candidates.items() if c["batch"].startswith("batch-")
                 and targets[i] == i and i not in supported}
     parents = reviewed_tree(nodes, baseline, new, full, excluded)
+    return {k: v for k, v in locals().items() if k in {'parents', 'before', 'core', 'excluded', 'batches', 'reviews', 'original_count', 'decisions', 'verdicts', 'mapping', 'delta', 'links', 'new', 'supported', 'held', 'baseline', 'nodes', 'targets', 'existing', 'proposed', 'wiki', 'candidates', 'matches', 'claims'}}
+
+
+def simulate(full):
+    S = project(full)
+    core, batches, candidates, proposed, matches, targets, decisions, verdicts, existing, held, claims, links, wiki, supported, new, nodes, baseline, before, parents, reviews, original_count = (
+        S[k] for k in ('core', 'batches', 'candidates', 'proposed', 'matches', 'targets', 'decisions', 'verdicts', 'existing', 'held', 'claims', 'links', 'wiki', 'supported', 'new', 'nodes', 'baseline', 'before', 'parents', 'reviews', 'original_count'))
     size, ratio, status, growth = layout(core, nodes, parents, links)
     counts = Counter(parents.values())
     over = sorted((p for p in counts if counts[p] > 10), key=lambda p: (-counts[p], p))

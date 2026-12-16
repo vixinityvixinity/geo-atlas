@@ -1,3 +1,5 @@
+> Pre-ingestion record. The fill was ingested as provisional by `08_Tools/extraction/ingest_fill.py`; this report can no longer be regenerated against the current Core.
+
 # Fill ingestion preview
 
 Offline projection with editorial recommendations. No IDs reserved or allocated.
