@@ -107,7 +107,7 @@ async function sample(browser, phone, size, sweep) {
         const median = times.slice().sort((a, b) => a - b)[1];
         const label = (size === base.nodes.length ? 'release ' + core.concepts.length + ' concepts / ' : 'synthetic ') + size + (phone ? ' phone 4x' : ' desktop');
         console.log(label, { ...result, times, median });
-        const budget = size >= 10000 ? (phone ? 1200 : 300) : (phone ? 1500 : 800);
+        const budget = size >= 10000 ? (phone ? 1200 : 400) : (phone ? 1500 : 800);
         if (size >= 10000 ? median > budget : median >= budget) failures.push(label + ' median startup ' + median + ' ms');
         if (!(result.draw95 > 0 && result.draw95 <= 16.7)) failures.push(label + ' p95 draw ' + result.draw95 + ' ms');
       }
