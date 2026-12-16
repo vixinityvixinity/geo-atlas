@@ -1,5 +1,14 @@
 # Changelog
 
+## PR 83 full claim review
+
+- Reviewed the seven full-concepts-01 candidate batches. [Results](08_Tools/review/full83/REPORT.md) include regression checks, replacement verification and a fresh sample.
+- The offline fill preview reads the verdict file, projects verified text, omits wrong claims and holds uncertain claims. Earlier fills retain their existing checks.
+
+## PR 83 claim sample
+
+- Added a resumable, stratified excerpt audit in `08_Tools/review/claim_sample_review.py`. Run offline to preview the draw or use `--run` for the authorized Sonnet review. Keep the JSON checkpoint for budget accounting.
+
 ## Unreleased: full concepts 01 (candidate)
 
 - `08_Tools/fullfill/fullfill.py` grounds the score 1-2 concepts of discovery-01 with sourced claims and typed links; output in `03_Atlas_Core/proposals/full-concepts-01/`. Core unchanged.

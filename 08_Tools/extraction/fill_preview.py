@@ -17,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[2]
 ATLAS = ROOT / "03_Atlas_Core"
 PROPOSALS = ATLAS / "proposals"
 sys.path.insert(0, str(ROOT / "08_Tools/taxonomy"))
+sys.path.insert(0, str(ROOT / "08_Tools/review"))
+import claim_verdicts
 import taxonomy as tax
 
 # gapfill.py WEAK plus the producer's per-item domain decisions in held[].
@@ -66,19 +68,19 @@ def placements():
     return rows
 
 
-def reviewed_tree(nodes, baseline, new, full):
+def reviewed_tree(nodes, baseline, new, full, excluded=frozenset()):
     """Apply reviewed assignments after the baseline overlay, without touching Core."""
     rows = placements()
     if not new.keys() <= rows.keys():
         raise ValueError("unreviewed concepts in projection")
-    if {i for i, c in new.items() if c["fallback"]} != FALLBACKS.keys():
+    if {i for i, c in new.items() if c["fallback"]} != FALLBACKS.keys() - excluded:
         raise ValueError("fallback inventory changed")
     roots = set(tax.BRANCH_ROOTS)
     parents = dict(baseline)
     for i, row in rows.items():
         if i.startswith("NAV-fill-"):
             nodes[i] = dict(id=i, type=tax.CATEGORY_TYPE, label={"en": row["label"]})
-        elif i not in baseline and (full or not i.startswith("TGN-")):
+        elif i not in baseline and i not in excluded and (full or not i.startswith("TGN-")):
             raise ValueError(f"unexpected taxonomy entry {i}")
         if i in nodes and nodes[i]["label"]["en"] != row["label"]:
             raise ValueError(f"stale taxonomy entry {i}")
@@ -91,9 +93,9 @@ def reviewed_tree(nodes, baseline, new, full):
         if title != row["parent_label"]:
             raise ValueError(f"stale parent for {i}")
     check_tree(parents, roots)
-    if not full:
-        # Without #83, follow missing ancestors up to the nearest available family.
-        for i in FALLBACKS:
+    if not full or excluded:
+        # Follow missing or held ancestors up to the nearest available family.
+        for i in FALLBACKS.keys() & nodes.keys():
             if parents[i] not in nodes:
                 parents[i] = baseline[i]
         parents = {i: next(a for a in tax.path_up(parents, i)[1:] if a in nodes)
@@ -309,6 +311,10 @@ def layout(core, nodes, parents, links):
 def simulate(full):
     core, delta, mapping = tax.dataset()
     batches, candidates = inputs(full)
+    original_count = sum(len(d["claims"]) for d in batches.values())
+    reviews = {}
+    if full:
+        batches, reviews = claim_verdicts.apply(batches, candidates)
     proposed, matches = resolve(core, candidates)
     targets, decisions = review(core, candidates, proposed)
     verdicts = Counter(row["decision"] for row in decisions.values())
@@ -317,6 +323,9 @@ def simulate(full):
         return i if i in existing else targets.get(i)
 
     held, claims, links = defaultdict(list), {}, {}
+    held["excerpt_unsure"].extend(key for key, v in reviews.items() if v["verdict"] == "unsure")
+    if not held["excerpt_unsure"]:
+        del held["excerpt_unsure"]
     wiki = 0
     for batch, d in batches.items():
         for field in ("held", "textbook_claims"):
@@ -360,7 +369,9 @@ def simulate(full):
                 seen.add(edge)
     nodes, baseline = tree(core, delta, mapping, new)
     before = Counter(baseline.values())
-    parents = reviewed_tree(nodes, baseline, new, full)
+    excluded = {i for i, c in candidates.items() if c["batch"].startswith("batch-")
+                and targets[i] == i and i not in supported}
+    parents = reviewed_tree(nodes, baseline, new, full, excluded)
     size, ratio, status, growth = layout(core, nodes, parents, links)
     counts = Counter(parents.values())
     over = sorted((p for p in counts if counts[p] > 10), key=lambda p: (-counts[p], p))
@@ -372,8 +383,8 @@ def simulate(full):
         "Offline projection with editorial recommendations. No IDs reserved or allocated.",
         "", "Run `python -B -X utf8 08_Tools/extraction/fill_preview.py` from the repository root. "
         "For the full report, append `--full PATH` pointing to the completed "
-        "`03_Atlas_Core/proposals/full-concepts-01` directory from PR 83 at `73a86d50a9037675856a081b70b2ff5a942cf647`. "
-        "If present in the checkout, all seven batches are included automatically. "
+        "`03_Atlas_Core/proposals/full-concepts-01` directory from PR 83. "
+        "All seven batches require matching `08_Tools/review/full83/verdicts.json`. "
         "Redirect stdout to save this report. Requires Python and Node.js.",
         "", "## Scope", "",
         f"- {len(candidates)} proposals from {', '.join(batches)}.",
@@ -384,7 +395,7 @@ def simulate(full):
         f"{verdicts['keep separate']} keep separate, {verdicts['needs review']} need review.",
         f"- {len(new)} new concepts after excluding unresolved proposals.",
         f"- Core would grow from {len(existing)} to {len(existing)+len(new)} concepts.",
-        f"- {len(claims)} of {sum(len(d['claims']) for d in batches.values())} source claims pass "
+        f"- {len(claims)} of {original_count} source claims pass "
         f"({wiki} Wikipedia-only, {sum(admitted[i] for i in existing)} on existing concepts). "
         f"Projected claim count {len(core['claims'])+len(claims)}.",
         f"- {len(links)} of {sum(len(d['relationships']) for d in batches.values())} proposed directed links "
@@ -398,7 +409,7 @@ def simulate(full):
         "", "The source gate requires a matching HTTP(S) URL, nonblank quote and successful producer check. "
         "The fills document a verbatim script check. Only excerpts are bundled, so this run relies on that "
         "check and cannot reconfirm the original passages. Wikipedia revisions qualify on their own. "
-        "Upstream rejections stay excluded. No scientific verdicts or corrected knowledge are inferred.",
+        "Upstream rejections stay excluded. Excerpt checks do not establish scientific accuracy.",
         "", "## Identity audit", "",
         "Normalized English and Thai labels, aliases, legacy IDs and Wikipedia titles identify possible "
         "matches. Decisions compare the scope of the labels and claims. Only merge rows redirect evidence. "
@@ -407,6 +418,12 @@ def simulate(full):
         "overlapping statements. See [review inputs](fill-review.tsv).", "",
         "| Proposal | Label | Proposed target | Target label | Matched keys | Decision | Projected parent | Reason |",
         "|---|---|---|---|---|---|---|---|"]
+    if reviews:
+        outcomes = Counter(d["verdict"] for d in reviews.values())
+        lines.insert(lines.index("## Scope") + 2,
+                     f"- PR 83 before identity and source checks: {outcomes['supported']} supported, "
+                     f"{outcomes['corrected']} verified replacements, {outcomes['wrong']} dropped, "
+                     f"{outcomes['unsure']} held.")
     label = lambda i: nodes[i]["label"]["en"].replace("|", "&#124;")
     for i, row in decisions.items():
         parent = label(parents[i]) if i in parents else "—"
@@ -452,6 +469,14 @@ def simulate(full):
               "TGC identifies a claim and TGR a relationship.", ""]
     for reason, rows in sorted(held.items()):
         lines += [f"### {reason} ({len(rows)})", ""] + ["- " + row for row in rows] + [""]
+    if reviews:
+        lines += ["## Verified replacements admitted to the preview", "",
+                  "| Claim | Projected statement |", "|---|---|"]
+        for key, decision in reviews.items():
+            if key in claims and decision["verdict"] == "corrected":
+                text = decision["replacement"].replace("|", "&#124;").replace("\n", " ")
+                lines.append(f"| {key} | {text} |")
+        lines.append("")
     lines += ["## Concept placements", "",
               "Claim counts are totals on the target, repeated for "
               "duplicates. Fallback marks missing membership.", "",

@@ -1,5 +1,32 @@
 # Atlas PR review
 
+## Full candidate review for PR 83
+
+Run these offline from the repository root with Python 3.12 and Node.js for the preview.
+
+~~~sh
+python -B -X utf8 08_Tools/review/claim_full_review.py
+python -B -X utf8 08_Tools/review/test_claim_full_review.py
+python -B -X utf8 08_Tools/extraction/test_fill_preview.py
+python -B -X utf8 08_Tools/extraction/fill_preview.py
+~~~
+
+Only `claim_full_review.py --run` enables paid requests. It resumes serially with
+`ANTHROPIC_API_KEY` and uses one $12 ledger for the original seven batches,
+additional scope checks, correction verification and the 200-claim retest.
+Keep the whole `full83/` directory together across restarts. A pending reservation
+counts against the cap even if a process dies without a response. Each completed
+request saves its answers under provisional IDs. Input and prompt changes invalidate
+checkpoints. The first pass can be run separately with `--run --first-only`.
+
+[The report](full83/REPORT.md) distinguishes the model screen from the independent
+substantive review. The independent decisions are editorial input pinned to that
+sample. The script does not generate them. The preview requires the complete
+verdict file for full-concepts-01. It checks statement, subject, batch, excerpt,
+URL and replacement text against stored hashes and projects the changes in memory.
+
+## Reviewing pull requests
+
 From a trusted Git clone of vixinityvixinity/geo-atlas with origin pointing there, use Python 3.12 and Git. PR numbers also require authenticated gh and enough history for a merge base. The PC mirror without .git cannot resolve revisions.
 
 ~~~sh
