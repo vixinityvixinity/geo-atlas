@@ -142,6 +142,7 @@ def build(fill, findings):
         if not set(r["findings"]) <= own[r["id"]]:
             raise SystemExit("finding of another concept in %s" % r["id"])
         out[r["id"]] = {"en": " ".join(findings[f]["statement"] for f in r["findings"]),
+                        "sentences": [{"text": findings[f]["statement"], "sources": [f]} for f in r["findings"]],
                         "findings": r["findings"], "defines": r["flag"] == "D",
                         "status": STATUS, "provisional": True, "sources": {}}
     return out
