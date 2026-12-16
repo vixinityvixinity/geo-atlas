@@ -1,5 +1,9 @@
 # Changelog
 
+## English descriptions for fill concepts (provisional)
+
+- `08_Tools/descriptions/compose.py` wrote English descriptions for 3322 of the 3,330 fill concepts by copying 1-3 of each concept's own findings verbatim; Haiku/Sonnet only chose them (about $0.17). Marked `provisional`. [Report](03_Atlas_Core/proposals/descriptions-fill/REPORT.md). `apply_descriptions.py` no longer removes descriptions it did not write.
+
 ## Provisional fill ingestion (single-model review)
 
 - `08_Tools/extraction/ingest_fill.py` ingests gapfill-01, core-concepts-01 and full-concepts-01 into Core using the same projection as `fill_preview.py`: 3,330 concepts (G000806-G004135, sequential, none reused), 10,928 findings, 2,205 relationships, 725 new navigation headings and 60 reparented existing concepts. Core is now 3,901 concepts.

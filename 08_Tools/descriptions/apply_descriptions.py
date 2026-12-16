@@ -57,7 +57,8 @@ def main():
     if missing: raise SystemExit(f"unknown concepts: {sorted(missing)}")
     for c in concepts:
         if c["id"] in out: c["description"] = out[c["id"]]
-        else: c.pop("description", None)
+        elif c.get("description", {}).get("status") == "model_drafted_source_checked":
+            c.pop("description")
     print(f"written {len(out)}, not written {len(concepts)-len(out)}")
     if "--check" in sys.argv: return
     CONC.write_text(json.dumps(concepts, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

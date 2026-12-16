@@ -296,6 +296,8 @@ function showDefinition(concept, parent) {
   const sources = element('div', '', parent, 'description-sources');
   if (description.status === 'model_drafted_source_checked') {
     element('p', 'model-drafted, source-checked', sources);
+  } else if (description.status === 'provisional_composed_from_findings') {
+    element('p', 'provisional · composed from single-model-checked findings (see References)', sources);
   }
   for (const source of Object.values(description.sources)) {
     if (source.kind === 'wikipedia_revision') {
