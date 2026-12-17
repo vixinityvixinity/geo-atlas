@@ -28,6 +28,8 @@ PRICES = {HAIKU: (0.10, 0.50), SONNET: (2.0, 10.0)}  # $/M tokens in, out
 CAP = 2.0
 BATCH = 5
 AGENT = "TGeoAtlas-descriptions/1.0"
+# Passed the sentence check but describes the wrong thing (checked by hand)
+EXCLUDE = {"G000073": "describes von Thünen the economist, not his land-use model"}
 
 DRAFT = """You write short English definitions for a geography atlas (Thai Geography Olympiad and beyond).
 For each concept you get its label, type, parent heading and numbered sources: textbook claims (ids like C000123 or
@@ -329,9 +331,12 @@ def build():
     out = {}
     latest = {r["concept_id"]: r for r in lines("results.jsonl")}
     for r in latest.values():
-        if not r["passed"]:
+        if not r["passed"] or r["concept_id"] in EXCLUDE:
             continue
-        sents = r["sentences"]
+        # English only: drop any sentence that carries Thai script
+        sents = [x for x in r["sentences"] if not re.search(r"[\u0e00-\u0e7f]", x["s"])]
+        if not sents:
+            continue
         used = {k for s in sents for k in s["src"]}
         src = {k: v for k, v in r["sources"].items() if k in used}
         out[r["concept_id"]] = {
