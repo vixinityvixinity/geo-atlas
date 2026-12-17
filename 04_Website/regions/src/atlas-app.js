@@ -363,6 +363,7 @@ function fitParts(fig) {
 function buildDiagram(d, id, parent) {
   const fig = element('figure', '', parent, 'diagram');
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
+  zoomable(fig);
   const cap = element('figcaption', d.title + ' · ', fig);
   if (d.source.origin === 'commons') { const a = element('a', d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   else cap.append('original drawing, not to scale');
@@ -375,6 +376,46 @@ function buildDiagram(d, id, parent) {
   requestAnimationFrame(() => fitParts(fig));
   return fig;
 }
+// Scale a figure: pinch, ctrl/trackpad wheel or the +/− buttons; drag to pan when zoomed; double-tap/click resets.
+function zoomable(fig) {
+  const svg = fig.querySelector('svg'); if (!svg) return;
+  const view = document.createElement('div'); view.className = 'zoom-view'; fig.prepend(view); view.append(svg);
+  const ctl = element('div', '', view, 'zoom-ctl');
+  let s = 1, tx = 0, ty = 0, pts = new Map(), pinch = null, pan = null, moved = false, lastTap = 0, quiet = false;
+  view.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true); // a pan or pinch is not a tap
+  const apply = (anim) => {
+    const w = view.clientWidth, h = view.clientHeight;
+    s = clamp(s, 1, 6); tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
+    svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
+    svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    view.classList.toggle('zoomed', s > 1.01);
+  };
+  const zoomAt = (f, cx, cy, anim) => { const r = view.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, ns = clamp(s * f, 1, 6); tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim); };
+  const reset = () => { s = 1; tx = ty = 0; apply(true); };
+  const center = f => { const r = view.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2, true); };
+  button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
+  button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
+  view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
+  view.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zoom-ctl')) return;
+    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
+    else if (pts.size === 1) pan = { x: e.clientX - tx, y: e.clientY - ty, sx: e.clientX, sy: e.clientY };
+  });
+  view.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size >= 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); moved = true; zoomAt(pinch.s * d / pinch.d / s, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
+  });
+  const up = e => {
+    pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
+    if (moved) { quiet = true; return; }
+    if (e.type === 'pointerup' && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
+  };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  new ResizeObserver(() => apply()).observe(view);
+}
+
 // Desktop: diagrams open in a large floating window beside the panel (draggable, resizable, remembered).
 // Phone: they stay inline in the sheet, full width.
 let diagramWin = null;
@@ -423,11 +464,12 @@ function draggable(el, key, handle = el, onFirst) {
   el._key = key; el.classList.add('draggable');
   const saved = loadPref('tgeo.pos.' + key);
   if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
-  let start = null, moved = false;
+  let start = null, moved = false, quiet = false;
+  handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
   el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window')) el.style.zIndex = ++topZ; });
   handle.addEventListener('pointerdown', e => {
     if (mobile.matches || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
-    const p = el._pos || { x: 0, y: 0 }; start = { x: e.clientX - p.x, y: e.clientY - p.y, cx: e.clientX, cy: e.clientY, id: e.pointerId }; moved = false;
+    quiet = false; const p = el._pos || { x: 0, y: 0 }; start = { x: e.clientX - p.x, y: e.clientY - p.y, cx: e.clientX, cy: e.clientY, id: e.pointerId }; moved = false;
   });
   addEventListener('pointermove', e => {
     if (!start || e.pointerId !== start.id) return;
@@ -438,7 +480,7 @@ function draggable(el, key, handle = el, onFirst) {
     if (!start || e.pointerId !== start.id) return; start = null;
     if (!moved) return;
     el.classList.remove('dragging'); clampInto(el); storePref('tgeo.pos.' + key, el._pos);
-    handle.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true }); // a drag is not a press
+    quiet = true; // a drag is not a press
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
   handle.addEventListener('dblclick', e => { if (mobile.matches || e.target.closest('button:not(.drag-handle)') && e.target !== handle) return; try { localStorage.removeItem('tgeo.pos.' + key); } catch {} el._pos = null; el.style.translate = ''; if (key === 'inspector') workspace.classList.remove('floating'); });
