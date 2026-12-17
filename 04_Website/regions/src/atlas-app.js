@@ -263,6 +263,9 @@ function inspectorSection(label, open = false) {
 }
 
 // ---------------------------------------------------------------- inspector
+// Fill records ingested with a single-model review carry review_level 'single-model' in Core; mark them quietly.
+const PROVISIONAL_NOTE = 'Provisional · single-model review';
+function isProvisional(row) { return Boolean(row) && row.review_level === 'single-model'; }
 function renderReferences(id) {
   const covers = row => row.subject === id || row.related === id;
   const claims = (original.claims || []).filter(c => c.graph_policy === 'audited' && covers(c));
@@ -274,7 +277,7 @@ function renderReferences(id) {
   if (findings.length) {
     element('h4', 'Scientific findings', refs);
     for (const f of findings) {
-      const entry = element('details', '', refs); element('summary', f.statement, entry); showPages(f, entry);
+      const entry = element('details', '', refs); const sum = element('summary', f.statement, entry); if (isProvisional(f)) { entry.classList.add('provisional'); sum.title = PROVISIONAL_NOTE; } showPages(f, entry);
       const o = originals.get(f.id);
       if (o && o.quote && f.claim_sha256 && o.claim_sha256 === f.claim_sha256) { element('p', 'Original textbook wording · scan ' + (o.scan_status ? o.scan_status.replaceAll('_', ' ') : 'status unavailable'), entry, 'eyebrow'); element('blockquote', o.quote, entry).lang = 'th'; }
       else element('p', 'Original wording unavailable', entry, 'eyebrow');
@@ -292,6 +295,7 @@ const KIND_LABEL = { concept: 'Definition', example: 'Example', figure: 'Figure'
 function showDefinition(concept, parent) {
   const description = concept.description;
   element('p', description?.en || concept.summary || 'No description available.', parent, 'definition');
+  if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
   const sources = element('div', '', parent, 'description-sources');
   if (description.status === 'model_drafted_source_checked') {
