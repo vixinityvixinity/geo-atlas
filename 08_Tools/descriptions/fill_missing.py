@@ -4,6 +4,7 @@
   python fill_missing.py run              # Wikipedia (serial) + Sonnet draft + Haiku sentence check; resumable
   python fill_missing.py scope            # Haiku one-line scope notes for headings (proposals only)
   python fill_missing.py retry            # the concepts that failed in `run`, with hand-picked Wikipedia titles (retry_hints.json)
+  python fill_missing.py retry2           # round 2 (retry_hints2.json): the 3 still undescribed after retry
   python fill_missing.py apply [--check]  # deterministic: write passed descriptions into concepts.json
 
 Needs ANTHROPIC_API_KEY for run/scope (read from the Windows user environment if unset). Spend is capped at CAP
@@ -235,15 +236,15 @@ def parse_json(text):
     return json.loads(m.group(0)) if m else {}
 
 
-def run(retry=False):
+def run(retry=0):
     api_key()
     concepts = read(DATA / "concepts.json")
     claims = {c["id"]: c for c in read(DATA / "claims.json")}
     parents = parent_labels(read(DATA / "headings.json"))
-    hints = read(OUT / "retry_hints.json") if retry else {}
+    hints = read(OUT / ("retry_hints.json" if retry == 1 else "retry_hints%d.json" % retry)) if retry else {}
     if retry:
         failed = {r["concept_id"] for r in lines("results.jsonl") if not r["passed"]}
-        retried = {r["concept_id"] for r in lines("results.jsonl") if r.get("retry")}
+        retried = {r["concept_id"] for r in lines("results.jsonl") if (r.get("retry") or 0) >= retry}
         todo = [c for c in concepts if c["id"] in hints and c["id"] in failed and c["id"] not in retried and not has_description(c)]
     else:
         done = {r["concept_id"] for r in lines("results.jsonl")}
@@ -255,7 +256,7 @@ def run(retry=False):
         for c in group:
             if retry:
                 packs[c["id"]] = pack(c, claims, parents, search=False)
-                packs[c["id"]].update(wiki_titles(hints[c["id"]]["titles"], c["label"]["en"].lower().split() + hints[c["id"]].get("keys", [])))
+                packs[c["id"]].update(wiki_titles(hints[c["id"]]["titles"], ([] if hints[c["id"]].get("only_keys") else c["label"]["en"].lower().split()) + hints[c["id"]].get("keys", [])))
             else:
                 packs[c["id"]] = pack(c, claims, parents)
         draft = parse_json(ask(SONNET, DRAFT, "\n".join(block(c, packs[c["id"]], parents, hints.get(c["id"], {}).get("sense")) for c in group)))
@@ -284,7 +285,7 @@ def run(retry=False):
             append("results.jsonl", {
                 "concept_id": c["id"], "label": c["label"]["en"], "passed": ok, "sentences": sents,
                 "kept_sentences": kept, "checks": {k: v for k, v in checks.items() if k.startswith(c["id"] + ".")},
-                "sources": src, "had_sources": sorted(packs[c["id"]]), "retry": retry})
+                "sources": src, "had_sources": sorted(packs[c["id"]]), "retry": int(retry)})
         print("%d/%d done, $%.3f" % (min(i + BATCH, len(todo)), len(todo), spent()), flush=True)
     report()
 
@@ -331,7 +332,7 @@ def build():
     out = {}
     latest = {r["concept_id"]: r for r in lines("results.jsonl")}
     for r in latest.values():
-        if not r["passed"] or r["concept_id"] in EXCLUDE:
+        if not r["passed"] or (r["concept_id"] in EXCLUDE and (r.get("retry") or 0) < 2):
             continue
         # English only: drop any sentence that carries Thai script
         sents = [x for x in r["sentences"] if not re.search(r"[\u0e00-\u0e7f]", x["s"])]
@@ -367,5 +368,5 @@ def apply():
 
 
 if __name__ == "__main__":
-    {"audit": audit, "run": run, "retry": lambda: run(True), "scope": scope, "apply": apply, "report": report}.get(
+    {"audit": audit, "run": run, "retry": lambda: run(1), "retry2": lambda: run(2), "scope": scope, "apply": apply, "report": report}.get(
         sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
