@@ -1,5 +1,9 @@
 # Changelog
 
+## Diagram part links (candidate, stacked on PR 93)
+
+- Contract `tgeo-diagram-links-0.1`: per-diagram part lists tie labelled parts to Core concept IDs (`03_Atlas_Core/visuals/links/`). `08_Tools/diagrams/links.py validate|build` (no model calls) checks IDs, regions, Commons credit fields and writes tagged SVG copies, a concept-to-diagrams reverse index and a phone preview with peek card. 4 pilots, 17 live links, 6 gaps (parts with no Core concept). Core unchanged; lists are agent-authored, pending review.
+
 ## Faster map startup (lazy inspector evidence)
 
 - Release build (`08_Tools/build_site.py`) now ships `scientific_findings`, `finding_sources` and `claims` (about 12 of 17 MB of Core JSON) as a separate `atlas-evidence` payload. The shell inflates and parses it on first pointer, key or wheel input, or when an inspector opens; a concept whose description is composed from findings shows "Loading description…" until it arrives, then re-renders once.

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Diagram links prototype</title>
+<style>
+:root{--ink:#1d1d1f;--mut:#6e6e73;--bg:#fff;--card:#f5f5f7;--acc:#0071e3}
+@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--mut:#a1a1a6;--bg:#000;--card:#1c1c1e;--acc:#2997ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding-bottom:220px}
+main{max-width:720px;margin:0 auto;padding:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.tabs button,.chip{border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
+.stage{background:#fff;border-radius:14px;margin:8px 0;overflow:hidden;touch-action:pan-y pinch-zoom}.stage svg{display:block;width:100%;height:auto}
+.part{cursor:pointer;outline:none}.part .hit{fill:transparent;transition:fill .2s}.part:hover .hit,.part:focus-visible .hit{fill:rgba(0,113,227,.12)}
+.part.active .hit{fill:rgba(0,113,227,.22);stroke:#0071e3;stroke-width:1.5}.part.gap .hit{stroke:#0071e3;stroke-dasharray:3 3;stroke-width:.8}
+.credit{font-size:12px;color:var(--mut)}.parts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:var(--card);border-radius:20px 20px 0 0;padding:10px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.18);transform:translateY(110%);transition:transform .38s cubic-bezier(.2,.9,.25,1.05);touch-action:none}
+.sheet.open{transform:translateY(0)}.sheet.drag{transition:none}.grab{width:40px;height:5px;border-radius:3px;background:var(--mut);opacity:.5;margin:0 auto 10px}
+.sheet h3{margin:0 0 4px;font-size:18px}.sheet p{margin:4px 0 10px;color:var(--mut);font-size:15px}
+.go{border:0;background:var(--acc);color:#fff;border-radius:12px;padding:11px 18px;font:inherit;font-weight:600;cursor:pointer}
+.concept{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}.concept h2{margin:0 0 4px;font-size:20px}.concept .id{color:var(--mut);font-size:12px}
+.back{margin:8px 0}.note{color:var(--mut);font-size:13px;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style></head><body><main>
+<div class="tabs" id="tabs"></div>
+<div id="view"></div>
+<p class="note">Prototype. "Go to concept" opens a stand-in concept panel here; in the atlas it flies the map to the node. Parts with a dashed outline have no Core concept yet.</p>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-live="polite"><div class="grab"></div><div id="sheetBody"></div></div>
+<script>
+const DATA=/*DATA*/null;
+const $=s=>document.querySelector(s),dg={};DATA.diagrams.forEach(d=>dg[d.id]=d);
+let cur=DATA.diagrams[0].id,from=null;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function tabs(){$("#tabs").innerHTML=DATA.diagrams.map(d=>`<button aria-pressed="${d.id===cur}" data-d="${d.id}">${esc(d.id)}</button>`).join("");
+ $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){cur=b.dataset.d;from=null;closeSheet();tabs();diagram()}}}
+function credit(s){return s.origin==="commons"?`${esc(s.attribution)} · ${esc(s.license)} · <a href="${esc(s.source_url)}">source</a>`:"Original drawing, not to scale"}
+function diagram(hl){const d=dg[cur];
+ $("#view").innerHTML=(from?`<button class="chip back" id="back">← Back to diagram</button>`:"")+`<div class="stage">${d.svg}</div><div class="credit">${credit(d.source)}</div>
+ <div class="parts">${d.parts.map(p=>`<button class="chip" data-p="${p.part}">${esc(p.label_en)}</button>`).join("")}</div>`;
+ if(hl)$("#p-"+hl)?.classList.add("active");
+ $("#view").onclick=e=>{const g=e.target.closest(".part"),b=e.target.closest("[data-p]");const id=g?g.dataset.part:b&&b.dataset.p;if(id)peek(id);else if(e.target.id==="back")from=null,diagram()};
+ $("#view").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("part")){e.preventDefault();peek(e.target.dataset.part)}}}
+function peek(id){const d=dg[cur],p=d.parts.find(x=>x.part===id),c=p.concept&&DATA.concepts[p.concept];
+ document.querySelectorAll(".part.active").forEach(x=>x.classList.remove("active"));$("#p-"+id)?.classList.add("active");
+ const desc=(c&&c.desc)||p.caption_en;
+ $("#sheetBody").innerHTML=`<h3>${esc(p.label_en)}</h3><p>${esc(desc)}</p>`+(c?`<button class="go" data-c="${p.concept}">Go to concept</button> <span class="credit">${p.concept}</span>`:`<span class="credit">No Core concept yet</span>`);
+ $("#sheet").classList.add("open");$("#sheetBody").querySelector(".go")?.addEventListener("click",()=>concept(p.concept,id))}
+function closeSheet(){$("#sheet").classList.remove("open");document.querySelectorAll(".part.active").forEach(x=>x.classList.remove("active"))}
+function concept(c,part){closeSheet();from={d:cur,part};const i=DATA.concepts[c],r=DATA.reverse[c]||[];
+ $("#view").innerHTML=`<button class="chip back" id="back">← Back to diagram</button><div class="concept"><div class="id">${c}</div><h2>${esc(i.name)}</h2><p>${esc(i.desc||"No description available")}</p>
+ <b>Appears in diagrams</b><div class="parts">${r.map(x=>`<button class="chip" data-open="${x.diagram}|${x.part||""}">${esc(x.diagram)}${x.part?" · "+esc(x.part):""}</button>`).join("")}</div></div>`;
+ $("#view").onclick=e=>{if(e.target.id==="back"){cur=from.d;const h=from.part;from=null;tabs();diagram(h)}
+  const o=e.target.closest("[data-open]");if(o){const[v,pt]=o.dataset.open.split("|");cur=v;from=null;tabs();diagram(pt||null)}}}
+// drag-to-dismiss with velocity
+(()=>{const s=$("#sheet");let y0=null,t0=0,dy=0;
+ s.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;y0=e.clientY;t0=e.timeStamp;s.classList.add("drag");s.setPointerCapture(e.pointerId)});
+ s.addEventListener("pointermove",e=>{if(y0==null)return;dy=Math.max(0,e.clientY-y0);s.style.transform=`translateY(${dy}px)`});
+ const end=e=>{if(y0==null)return;const v=dy/(e.timeStamp-t0+1);s.classList.remove("drag");s.style.transform="";if(dy>80||v>.6)closeSheet();y0=null;dy=0};
+ s.addEventListener("pointerup",end);s.addEventListener("pointercancel",end)})();
+tabs();diagram();
+</script></body></html>
