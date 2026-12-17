@@ -129,7 +129,8 @@ def tag_svg(svg, parts):
                 cls = "part" + ("" if cid else " gap")
                 return (f'<g class="{cls}" id="p-{p["part"]}" data-part="{p["part"]}" data-concept="{cid}" '
                         f'role="button" tabindex="0" aria-label="{html.escape(p["label_en"])}">'
-                        f'<rect class="hit" x="{x0:.1f}" y="{y - fs - 5:.1f}" width="{w:.1f}" height="{fs + 14:.1f}" rx="6"/>'
+                        f'<rect class="tap" x="{x0 - 4:.1f}" y="{y - fs * 0.95 - 6:.1f}" width="{w + 8:.1f}" height="{fs * 1.3 + 12:.1f}"/>'
+                        f'<rect class="hit" x="{x0:.1f}" y="{y - fs * 0.95 - 2:.1f}" width="{w:.1f}" height="{fs * 1.3 + 4:.1f}" rx="5"/>'
                         f'{m.group(0)}</g>')
             svg = TEXT_RE.sub(wrap, svg)
     return svg
@@ -138,6 +139,7 @@ def tag_svg(svg, parts):
 def build(lists, concepts):
     out = VIS / "diagrams/linked"
     out.mkdir(exist_ok=True)
+    specs = {i["id"]: i for i in json.loads((VIS / "diagrams/specs.json").read_text("utf-8"))["items"]}
     reverse, bundle = {}, []
     for d in lists:
         svg = (ROOT / d["file"]).read_text("utf-8")
@@ -148,7 +150,7 @@ def build(lists, concepts):
                 reverse.setdefault(p["concept"], []).append({"diagram": d["diagram"], "part": p["part"]})
         if d.get("main_concept"):
             reverse.setdefault(d["main_concept"], []).append({"diagram": d["diagram"], "part": None})
-        bundle.append({"id": d["diagram"], "svg": (out / name).read_text("utf-8"), "source": d["source"],
+        bundle.append({"id": d["diagram"], "title": specs[d["diagram"]]["title_en"], "svg": (out / name).read_text("utf-8"), "source": d["source"],
                        "parts": [p for p in d["parts"] if live(p)]})
     (LINKS / "reverse_index.json").write_text(json.dumps(reverse, indent=1, sort_keys=True), "utf-8")
     need = set(reverse) | {p["concept"] for b in bundle for p in b["parts"] if p["concept"]}

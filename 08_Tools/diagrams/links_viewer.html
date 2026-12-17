@@ -2,76 +2,79 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Diagram links prototype</title>
 <style>
-:root{--ink:#1d1d1f;--mut:#6e6e73;--bg:#fff;--card:#f5f5f7;--acc:#0071e3}
-@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--mut:#a1a1a6;--bg:#000;--card:#1c1c1e;--acc:#2997ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;padding-bottom:220px}
-main{max-width:720px;margin:0 auto;padding:14px}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.tabs button,.chip{border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--acc);color:#fff}
-.stage{background:#fff;border-radius:14px;margin:8px 0;overflow:hidden;touch-action:pan-y pinch-zoom}.stage svg{display:block;width:100%;height:auto}
-.part{cursor:pointer;outline:none}.part .hit{fill:transparent;transition:fill .2s}.part:hover .hit,.part:focus-visible .hit{fill:rgba(0,113,227,.12)}
-.part.active .hit{fill:rgba(0,113,227,.22);stroke:#0071e3;stroke-width:1.5}.part.gap .hit{stroke:#0071e3;stroke-dasharray:3 3;stroke-width:.8}
-.credit{font-size:12px;color:var(--mut)}.parts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:720px;margin:0 auto;background:color-mix(in srgb,var(--card) 78%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border-radius:20px 20px 0 0;border-top:1px solid rgba(255,255,255,.45);padding:.625rem 1.125rem calc(1.125rem + env(safe-area-inset-bottom));box-shadow:0 -10px 36px rgba(0,0,0,.16);transform:translateY(110%);visibility:hidden;touch-action:none;will-change:transform}
-.sheet.open{visibility:visible}.grab{width:40px;height:5px;border-radius:3px;background:var(--mut);opacity:.5;margin:0 auto .625rem}
-.sheet h3{margin:0 0 .25rem;font-size:1.125rem;letter-spacing:-.01em}.sheet p{margin:.25rem 0 .625rem;color:var(--ink);opacity:.72;font-size:.9375rem;letter-spacing:.005em}
-.go{border:0;background:var(--acc);color:#fff;border-radius:12px;padding:.7rem 1.1rem;font:inherit;font-weight:600;cursor:pointer;transition:transform .1s ease-out}
-.go:active,.chip:active,.tabs button:active{transform:scale(.97)}
-.part:active .hit{fill:rgba(0,113,227,.3)}
-@supports (corner-shape:squircle){.sheet,.go,.concept,.stage{corner-shape:squircle}.sheet{border-radius:28px 28px 0 0}.go{border-radius:16px}.concept,.stage{border-radius:20px}}
+:root{--ink:#1d1d1f;--mut:#6e6e73;--bg:#fff;--card:#f5f5f7;--acc:#0071e3;--tint:rgba(0,113,227,.09)}
+@media(prefers-color-scheme:dark){:root{--ink:#f5f5f7;--mut:#a1a1a6;--bg:#000;--card:#1c1c1e;--acc:#2997ff;--tint:rgba(41,151,255,.16)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:100%/1.45 -apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:1rem 1rem 60vh}
+figure{margin:0 0 2rem}figcaption{font-size:.8125rem;color:var(--mut);margin:.5rem .25rem 0;letter-spacing:.01em}
+h2{font-size:1.0625rem;letter-spacing:-.01em;margin:0 .25rem .5rem}
+.stage{background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(128,128,128,.14)}.stage svg{display:block;width:100%;height:auto}
+.part{cursor:pointer;outline:none}.part .tap{fill:transparent}.part .hit{fill:var(--tint);stroke:rgba(0,113,227,.4);stroke-width:.8;pointer-events:none;transition:fill .18s ease-out}
+.part text{transition:fill .18s ease-out}.part:active .hit{fill:rgba(0,113,227,.3)}
+.part.active .hit{fill:rgba(0,113,227,.26)}
+.part.cue .hit{animation:cue .7s ease-out both;animation-delay:calc(var(--i)*70ms)}
+@keyframes cue{0%{fill:var(--tint)}35%{fill:rgba(0,113,227,.30)}100%{fill:var(--tint)}}
+.sheet{position:fixed;left:0;right:0;top:0;height:88dvh;max-width:720px;margin:0 auto;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border-radius:24px 24px 0 0;border-top:1px solid rgba(255,255,255,.45);box-shadow:0 -10px 40px rgba(0,0,0,.16);transform:translateY(110vh);visibility:hidden;will-change:transform;display:flex;flex-direction:column}
+.sheet.open{visibility:visible}.sheet.full{background:color-mix(in srgb,var(--card) 96%,transparent)}
+.head{padding:.5rem 1.25rem .9rem;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--mut);opacity:.45;margin:0 auto .7rem}
+.head h3{margin:0;font-size:1.25rem;letter-spacing:-.015em;display:flex;justify-content:space-between;align-items:center}
+.head h3 i{font-style:normal;color:var(--mut);font-weight:400;transition:transform .25s ease-out,opacity .2s}.sheet.full .head h3 i{transform:rotate(90deg)}.sheet.nogo .head h3 i{opacity:0}
+.cap{margin:.2rem 0 0;color:var(--ink);opacity:.7;font-size:.9375rem;letter-spacing:.005em;transition:opacity .12s}
+.body{overflow:auto;padding:0 1.25rem 3rem;touch-action:pan-y;flex:1}
+.body .id{color:var(--mut);font-size:.75rem;margin:.25rem 0 .5rem}.body h4{font-size:.8125rem;color:var(--mut);font-weight:600;margin:1.25rem 0 .4rem;letter-spacing:.02em;text-transform:uppercase}
+.row{display:block;width:100%;text-align:left;border:0;background:rgba(128,128,128,.12);color:var(--ink);font:inherit;font-size:.9375rem;padding:.75rem .9rem;border-radius:14px;margin-bottom:.4rem;cursor:pointer;transition:transform .1s ease-out}.row:active{transform:scale(.98)}
+.fade{opacity:0}
+@supports (corner-shape:squircle){.sheet,.stage,.row{corner-shape:squircle}.sheet{border-radius:34px 34px 0 0}.stage{border-radius:26px}.row{border-radius:20px}}
 @media(prefers-reduced-transparency:reduce){.sheet{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}}
-.concept{background:var(--card);border-radius:14px;padding:14px;margin-top:12px}.concept h2{margin:0 0 4px;font-size:20px}.concept .id{color:var(--mut);font-size:12px}
-.back{margin:8px 0}.note{color:var(--mut);font-size:13px;margin-top:14px}
-
-</style></head><body><main>
-<div class="tabs" id="tabs"></div>
-<div id="view"></div>
-<p class="note">Prototype. "Go to concept" opens a stand-in concept panel here; in the atlas it flies the map to the node. Parts with a dashed outline have no Core concept yet.</p>
-</main>
-<div class="sheet" id="sheet" role="dialog" aria-live="polite"><div class="grab"></div><div id="sheetBody"></div></div>
+@media(prefers-reduced-motion:reduce){.part.cue .hit{animation:none}}
+</style></head><body><main id="feed"></main>
+<div class="sheet" id="sheet" role="dialog" aria-live="polite"><div class="head" id="head"><div class="grab"></div><h3><span id="ttl"></span><i>›</i></h3><p class="cap" id="cap"></p></div><div class="body" id="body"></div></div>
 <script>
 const DATA=/*DATA*/null;
-const $=s=>document.querySelector(s),dg={};DATA.diagrams.forEach(d=>dg[d.id]=d);
-let cur=DATA.diagrams[0].id,from=null;
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function tabs(){$("#tabs").innerHTML=DATA.diagrams.map(d=>`<button aria-pressed="${d.id===cur}" data-d="${d.id}">${esc(d.id)}</button>`).join("");
- $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b){cur=b.dataset.d;from=null;closeSheet();tabs();diagram()}}}
-function credit(s){return s.origin==="commons"?`${esc(s.attribution)} · ${esc(s.license)} · <a href="${esc(s.source_url)}">source</a>`:"Original drawing, not to scale"}
-function diagram(hl){const d=dg[cur];
- $("#view").innerHTML=(from?`<button class="chip back" id="back">← Back to diagram</button>`:"")+`<div class="stage">${d.svg}</div><div class="credit">${credit(d.source)}</div>
- <div class="parts">${d.parts.map(p=>`<button class="chip" data-p="${p.part}">${esc(p.label_en)}</button>`).join("")}</div>`;
- if(hl)$("#p-"+hl)?.classList.add("active");
- $("#view").onclick=e=>{const g=e.target.closest(".part"),b=e.target.closest("[data-p]");const id=g?g.dataset.part:b&&b.dataset.p;if(id)peek(id);else if(e.target.id==="back")from=null,diagram()};
- $("#view").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList?.contains("part")){e.preventDefault();peek(e.target.dataset.part)}}}
-function peek(id){const d=dg[cur],p=d.parts.find(x=>x.part===id),c=p.concept&&DATA.concepts[p.concept];
- document.querySelectorAll(".part.active").forEach(x=>x.classList.remove("active"));$("#p-"+id)?.classList.add("active");
- const desc=(c&&c.desc)||p.caption_en;
- $("#sheetBody").innerHTML=`<h3>${esc(p.label_en)}</h3><p>${esc(desc)}</p>`+(c?`<button class="go" data-c="${p.concept}">Go to concept</button> <span class="credit">${p.concept}</span>`:`<span class="credit">No Core concept yet</span>`);
- openSheet();$("#sheetBody").querySelector(".go")?.addEventListener("click",()=>concept(p.concept,id))}
-function closeSheet(){sheetTo(1,0);document.querySelectorAll(".part.active").forEach(x=>x.classList.remove("active"))}
-function openSheet(){$("#sheet").classList.add("open");sheetTo(0,0)}
-function concept(c,part){closeSheet();from={d:cur,part};const i=DATA.concepts[c],r=DATA.reverse[c]||[];
- $("#view").innerHTML=`<button class="chip back" id="back">← Back to diagram</button><div class="concept"><div class="id">${c}</div><h2>${esc(i.name)}</h2><p>${esc(i.desc||"No description available")}</p>
- <b>Appears in diagrams</b><div class="parts">${r.map(x=>`<button class="chip" data-open="${x.diagram}|${x.part||""}">${esc(x.diagram)}${x.part?" · "+esc(x.part):""}</button>`).join("")}</div></div>`;
- $("#view").onclick=e=>{if(e.target.id==="back"){cur=from.d;const h=from.part;from=null;tabs();diagram(h)}
-  const o=e.target.closest("[data-open]");if(o){const[v,pt]=o.dataset.open.split("|");cur=v;from=null;tabs();diagram(pt||null)}}}
-// Sheet motion: spring (response in s, damping ratio), starts from the live position and velocity; grab to interrupt.
-const sh=$("#sheet"),RM=matchMedia("(prefers-reduced-motion:reduce)");
-let y=1e4,v=0,raf=0,tgt=0,H=0;
-const paint=()=>{sh.style.transform=`translateY(${y}px)`};
-function sheetTo(closed,vel,zeta){H=sh.offsetHeight+40;tgt=closed?H:0;cancelAnimationFrame(raf);
- if(y>1e3)y=H;                       // first open: start just offscreen
- if(RM.matches){sh.style.transition="opacity .2s";sh.style.opacity=closed?0:1;y=tgt;paint();if(closed)sh.classList.remove("open");return}
- sh.style.opacity=1;v=vel||0;const resp=.3,z=zeta||(Math.abs(v)>300?.8:1),k=(2*Math.PI/resp)**2,c=4*Math.PI*z/resp;let t0=performance.now();
- const step=t=>{const dt=Math.min((t-t0)/1e3,.032);t0=t;v+=(-k*(y-tgt)-c*v)*dt;y+=v*dt;paint();
-  if(Math.abs(y-tgt)<.3&&Math.abs(v)<5){y=tgt;paint();if(closed)sh.classList.remove("open");return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
-(()=>{let y0=null,base=0,hist=[];
- sh.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;cancelAnimationFrame(raf);y0=e.clientY;base=y;hist=[[e.timeStamp,y]];sh.setPointerCapture(e.pointerId)});
- sh.addEventListener("pointermove",e=>{if(y0==null)return;let d=base+(e.clientY-y0);if(d<0)d=-30*(1-Math.exp(-(-d)/60)); // rubber-band above the open position
-  y=d;paint();hist.push([e.timeStamp,y]);if(hist.length>6)hist.shift()});
+const $=s=>document.querySelector(s),sh=$("#sheet"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dg={};DATA.diagrams.forEach(d=>dg[d.id]=d);
+const credit=s=>s.origin==="commons"?`${esc(s.attribution)} · ${esc(s.license)} · <a href="${esc(s.source_url)}">source</a>`:"Original drawing, not to scale";
+$("#feed").innerHTML=DATA.diagrams.map(d=>`<figure id="f-${d.id}" data-d="${d.id}"><h2>${esc(d.title)}</h2><div class="stage">${d.svg}</div><figcaption>${credit(d.source)}</figcaption></figure>`).join("");
+// Anticipation: every part is tinted as tappable; a one-time ripple shows it as each diagram scrolls into view.
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.querySelectorAll(".part").forEach((g,i)=>{g.style.setProperty("--i",i);g.classList.add("cue")})}}),{threshold:.5});
+document.querySelectorAll("figure").forEach(f=>io.observe(f));
+// Keep tap targets >= 36 css px high regardless of diagram scale.
+function sizeHits(){document.querySelectorAll("figure").forEach(f=>{const s=f.querySelector("svg"),k=s.getBoundingClientRect().width/s.viewBox.baseVal.width;
+ f.querySelectorAll(".tap").forEach(r=>{if(!r.dataset.h){r.dataset.h=r.getAttribute("height");r.dataset.y=r.getAttribute("y")}
+  const h=+r.dataset.h,want=Math.max(h,36/k),y=+r.dataset.y;r.setAttribute("height",want);r.setAttribute("y",y-(want-h)/2)})})}
+addEventListener("resize",sizeHits);sizeHits();
+// ---- sheet: closed / peek / full, spring-driven
+let y=1e5,v=0,raf=0,state="closed",H=0,peekH=0,cur=null,vis=null;
+const paint=()=>{sh.style.transform=`translateY(${y}px)`},RM=matchMedia("(prefers-reduced-motion:reduce)");
+const snap=()=>({closed:H+30,peek:H-peekH,full:0});
+function go(to,vel){state=to;sh.classList.toggle("full",to==="full");H=sh.offsetHeight;peekH=$("#head").offsetHeight+env();const t=snap()[to];cancelAnimationFrame(raf);
+ if(to!=="closed")sh.classList.add("open");if(y>5e4)y=H+30;
+ if(RM.matches){y=t;paint();if(to==="closed")sh.classList.remove("open");return}
+ v=vel||0;const resp=.32,z=Math.abs(v)>300?.8:1,k=(2*Math.PI/resp)**2,c=4*Math.PI*z/resp;let t0=performance.now();
+ const step=n=>{const dt=Math.min((n-t0)/1e3,.032);t0=n;v+=(-k*(y-t)-c*v)*dt;y+=v*dt;paint();
+  if(Math.abs(y-t)<.3&&Math.abs(v)<5){y=t;paint();if(to==="closed")sh.classList.remove("open");return}raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const env=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sab"))||0;
+function mark(id){document.querySelectorAll(".part.active").forEach(x=>x.classList.remove("active"));if(id)document.getElementById("p-"+id)?.classList.add("active")}
+function show(did,pid){const d=dg[did],p=d.parts.find(x=>x.part===pid),c=p.concept&&DATA.concepts[p.concept];cur={d:did,p:pid,c:p.concept};mark(pid);
+ const fill=()=>{$("#ttl").textContent=p.label_en;$("#cap").textContent=(c&&c.desc)||p.caption_en;sh.classList.toggle("nogo",!c);
+  const r=(DATA.reverse[p.concept]||[]).filter(x=>x.part!==pid||x.diagram!==did);
+  $("#body").innerHTML=c?`<div class="id">${p.concept}</div><p>${esc(c.desc||"No description available")}</p>`+(r.length?`<h4>Also appears in</h4>`+r.map(x=>`<button class="row" data-d="${x.diagram}" data-p="${x.part||""}">${esc(dg[x.diagram].title)}${x.part?" · "+esc(dg[x.diagram].parts.find(q=>q.part===x.part)?.label_en||""):""}</button>`).join(""):""):"";
+  $("#cap").classList.remove("fade");};
+ if(state==="closed"){fill();go("peek")}else{$("#cap").classList.add("fade");setTimeout(()=>{fill();if(state==="full"&&!c)go("peek")},110)}
+ requestAnimationFrame(()=>{peekH=$("#head").offsetHeight;if(state==="peek")go("peek",v)})}
+$("#feed").addEventListener("click",e=>{const g=e.target.closest(".part");if(g)show(g.closest("figure").dataset.d,g.dataset.part);else if(state!=="closed"){mark(null);go("closed")}});
+$("#feed").addEventListener("keydown",e=>{const g=e.target.closest?.(".part");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(g.closest("figure").dataset.d,g.dataset.part)}});
+$("#body").addEventListener("click",e=>{const r=e.target.closest(".row");if(!r)return;const f=$("#f-"+r.dataset.d);go("closed");f.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"center"});
+ setTimeout(()=>{if(r.dataset.p)show(r.dataset.d,r.dataset.p)},450)});
+// drag the header: 1:1 tracking, rubber-band past full, snap by projected position
+(()=>{const hd=$("#head");let y0=null,base=0,hist=[],moved=0;
+ hd.addEventListener("pointerdown",e=>{cancelAnimationFrame(raf);y0=e.clientY;base=y;moved=0;hist=[[e.timeStamp,y]];hd.setPointerCapture(e.pointerId)});
+ hd.addEventListener("pointermove",e=>{if(y0==null)return;let d=base+(e.clientY-y0);moved=Math.max(moved,Math.abs(e.clientY-y0));if(d<0)d=-30*(1-Math.exp(d/60));y=d;paint();hist.push([e.timeStamp,y]);if(hist.length>6)hist.shift()});
  const end=e=>{if(y0==null)return;y0=null;const a=hist[0],b=hist[hist.length-1],vel=b[0]>a[0]?(b[1]-a[1])/(b[0]-a[0])*1e3:0;
-  const proj=y+vel*.25;                                  // project where the flick is heading
-  proj>H*.4?sheetTo(1,vel):sheetTo(0,vel)};
- sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end)})();
-tabs();diagram();
+  if(moved<6){go(state==="peek"&&cur&&cur.c?"full":"peek");return}
+  const proj=y+vel*.25,S=snap(),opts=cur&&cur.c?["closed","peek","full"]:["closed","peek"];
+  let best=opts[0];opts.forEach(k=>{if(Math.abs(S[k]-proj)<Math.abs(S[best]-proj))best=k});if(best==="closed")mark(null);go(best,vel)};
+ hd.addEventListener("pointerup",end);hd.addEventListener("pointercancel",end)})();
 </script></body></html>
