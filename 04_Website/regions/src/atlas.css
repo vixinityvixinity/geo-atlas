@@ -209,3 +209,8 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
 .footnote p { margin: .3rem 0; }
 .footnote a { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 h2 sup { font-size: .55em; margin-left: .15em; color: var(--muted); }
+
+/* Provisional (single-model review) markers: quiet, no extra chrome. */
+.provisional-note { margin: .35rem 0 0; font-size: .72rem; color: var(--muted, #8a5a1f); letter-spacing: .02em; cursor: help; }
+.provisional-note::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .4rem; border-radius: 50%; border: 1.5px solid currentColor; vertical-align: .05em; }
+details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5a1f); }
