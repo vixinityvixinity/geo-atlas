@@ -1,5 +1,11 @@
 # Changelog
 
+## Faster map startup (lazy inspector evidence)
+
+- Release build (`08_Tools/build_site.py`) now ships `scientific_findings`, `finding_sources` and `claims` (about 12 of 17 MB of Core JSON) as a separate `atlas-evidence` payload. The shell inflates and parses it on first pointer, key or wheel input, or when an inspector opens; a concept whose description is composed from findings shows "Loading description…" until it arrives, then re-renders once.
+- Measured on the 3,901-concept release build (this container, Chromium, `check-perf.cjs` medians): real release 334 -> 219 ms desktop, 1,309 -> 790 ms phone proxy; synthetic 10k 356 -> 226 ms desktop, 1,368 -> 901 ms phone proxy. Budgets unchanged (400 / 1,200 ms).
+- `check-perf.cjs` now takes the median of five fresh navigations instead of three. `08_Tools/sync/check-release.cjs` loads evidence through `__atlas.loadEvidence()` before checking References.
+
 ## English descriptions for fill concepts (provisional)
 
 - `08_Tools/descriptions/compose.py` wrote English descriptions for 3322 of the 3,330 fill concepts by selecting 1-3 of each concept's own findings (stored as `description_findings` ids; the site joins the statements); Haiku/Sonnet only chose them (about $0.17). Marked `provisional`. [Report](03_Atlas_Core/proposals/descriptions-fill/REPORT.md).
