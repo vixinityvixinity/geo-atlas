@@ -4,6 +4,7 @@
 
 - Contract `tgeo-diagram-links-0.1`: per-diagram part lists tie labelled parts to Core concept IDs (`03_Atlas_Core/visuals/links/`). `08_Tools/diagrams/links.py validate|build` (no model calls) checks IDs, regions, Commons credit fields and writes tagged SVG copies, a concept-to-diagrams reverse index and a phone preview with peek card. 4 pilots, 17 live links, 6 gaps (parts with no Core concept). Core unchanged; lists are agent-authored, pending review.
 - Preview builds (`build_regions.py` without `--core-only`) now show each concept's diagrams in the Overview, under the description. Tapping a labelled part opens a peek card (name, one line); tapping the card opens that concept. The release build is unchanged.
+- Desktop: diagrams open in a large floating window beside the panel (draggable, resizable; the panel keeps a thumbnail to reopen it). The concept panel, search, map tools and reset button can be dragged; positions and window size persist in localStorage, double-click a handle to restore. Phone keeps the bottom sheet with diagrams inline.
 ## Descriptions for all 139 concepts that had none (provisional)
 
 - Audit (`08_Tools/descriptions/fill_missing.py audit`, no model): 139 of 3,901 concepts have neither `description` nor `description_findings` (115 night01, 8 fill, 7 viewer demo, 5 follow-up, 3 pilot, 1 reviewed); 122 have a usable textbook claim; 11 have no claim and no summary. All 748 navigation headings lack a scope note.

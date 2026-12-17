@@ -239,3 +239,27 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .peek small { display: block; margin-top: .35rem; color: var(--muted); font-size: .74rem; }
 @supports (corner-shape: squircle) { .peek, .diagram svg { corner-shape: squircle; } .peek { border-radius: 26px; } .diagram svg { border-radius: 20px; } }
 @media (prefers-reduced-motion: reduce) { .peek { transition: opacity .16s; transform: translate(-50%, 0); } }
+
+/* Floating, draggable surfaces (desktop). Positions persist in localStorage; double-click a handle to restore. */
+.draggable.dragging { transition: none !important; cursor: grabbing; box-shadow: 0 18px 48px rgba(0, 0, 0, .28); }
+.draggable { transition: translate .28s cubic-bezier(.23, 1, .32, 1); }
+.workspace.floating { grid-template-columns: minmax(0, 1fr); }
+.workspace.floating .inspector { position: absolute; z-index: 5; top: 0; right: 0; width: var(--panel-w); height: calc(100% - 1.5rem); resize: both; }
+.inspector-grip { flex: none; height: 14px; cursor: grab; display: grid; place-items: center; }
+.inspector-grip::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--muted); opacity: .35; transition: opacity .15s; }
+.inspector-grip:hover::before { opacity: .7; }
+.diagram-window { position: absolute; z-index: 4; right: 1rem; top: 4.2rem; width: clamp(420px, 48vw, 860px); height: min(64vh, 580px); min-width: 320px; min-height: 240px; resize: both; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
+.diagram-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .45rem 1rem; cursor: grab; user-select: none; font-size: .9rem; letter-spacing: -.005em; }
+.win-close { width: 32px; height: 32px; border-radius: 50%; font-size: 1.15rem; color: var(--muted); }
+.win-close:hover { background: var(--surface); }
+.diagram-body { flex: 1; overflow: auto; padding: 0 .9rem .9rem; overscroll-behavior: contain; }
+.diagram-body .diagram { margin: 0 0 1rem; }
+.diagram-thumb { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .4rem; margin: .4rem 0; border-radius: 14px; background: var(--surface); font-weight: 600; font-size: .86rem; transition: scale .12s ease-out; }
+.diagram-thumb:active { scale: .98; }
+.thumb-svg { flex: none; width: 92px; pointer-events: none; }
+.thumb-svg svg { display: block; width: 100%; height: auto; border-radius: 8px; background: #fff; }
+.thumb-svg .hit, .thumb-svg .tap { display: none; }
+@supports (corner-shape: squircle) { .diagram-window, .diagram-thumb { corner-shape: squircle; } .diagram-window { border-radius: 30px; } }
+@media (max-width: 779px) { .diagram-window, .inspector-grip { display: none; } }
+@media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
+.workspace.floating .diagram-window { right: calc(var(--panel-w) + 1.5rem); }

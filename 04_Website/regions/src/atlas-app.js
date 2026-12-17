@@ -352,22 +352,103 @@ function fitParts(fig) {
     set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);
   }
 }
+function buildDiagram(d, id, parent) {
+  const fig = element('figure', '', parent, 'diagram');
+  fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
+  const cap = element('figcaption', d.title + ' · ', fig);
+  if (d.source.origin === 'commons') { const a = element('a', d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  else cap.append('original drawing, not to scale');
+  for (const g of fig.querySelectorAll('.part')) {
+    const part = d.parts.find(p => p.part === g.dataset.part); if (!part) continue;
+    if (part.concept === id) g.classList.add('self');
+    g.addEventListener('click', e => { e.stopPropagation(); peek(part, g, id); });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peek(part, g, id); } });
+  }
+  requestAnimationFrame(() => fitParts(fig));
+  return fig;
+}
+// Desktop: diagrams open in a large floating window beside the panel (draggable, resizable, remembered).
+// Phone: they stay inline in the sheet, full width.
+let diagramWin = null;
+function diagramWindow() {
+  if (diagramWin) return diagramWin;
+  const w = element('section', '', $('stage'), 'diagram-window glass'); w.setAttribute('aria-label', 'Diagram'); w.hidden = true;
+  const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
+  button('×', () => { w.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+  element('div', '', w, 'diagram-body');
+  const size = loadPref('tgeo.size.diagram'); if (size) { w.style.width = size.w + 'px'; w.style.height = size.h + 'px'; }
+  new ResizeObserver(() => { if (!w.hidden && w.offsetWidth) { storePref('tgeo.size.diagram', { w: w.offsetWidth, h: w.offsetHeight }); w.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(w);
+  draggable(w, 'diagram', bar);
+  return (diagramWin = w);
+}
+function showDiagramWindow(list, id, open) {
+  const w = diagramWindow(), body = w.querySelector('.diagram-body');
+  closePeek(); body.replaceChildren();
+  if (!list.length) { w.hidden = true; return; }
+  w.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
+  for (const d of list) buildDiagram(d, id, body);
+  if (open) { w.hidden = false; requestAnimationFrame(() => { clampInto(w); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+}
 function renderDiagrams(id, parent) {
-  for (const d of diagramsFor(id)) {
-    const fig = element('figure', '', parent, 'diagram');
-    fig.innerHTML = d.svg; // generated from our own reviewed SVG sources by 08_Tools/diagrams/links.py
-    const cap = element('figcaption', d.title + ' · ', fig);
-    if (d.source.origin === 'commons') { const a = element('a', d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    else cap.append('original drawing, not to scale');
-    for (const g of fig.querySelectorAll('.part')) {
-      const part = d.parts.find(p => p.part === g.dataset.part); if (!part) continue;
-      if (part.concept === id) g.classList.add('self');
-      g.addEventListener('click', e => { e.stopPropagation(); peek(part, g, id); });
-      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peek(part, g, id); } });
-    }
-    requestAnimationFrame(() => fitParts(fig));
+  const list = diagramsFor(id);
+  if (mobile.matches) { for (const d of list) buildDiagram(d, id, parent); return; }
+  showDiagramWindow(list, id, list.length && !loadPref('tgeo.diagram.closed'));
+  for (const d of list) {
+    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} showDiagramWindow(list, id, true); }, parent, 'diagram-thumb');
+    const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
+    element('span', d.title, row);
   }
 }
+
+// ---------------------------------------------------------------- draggable floating surfaces (desktop), positions remembered
+const loadPref = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const storePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+function clampInto(el) {
+  const r = el.getBoundingClientRect(), m = 8; let dx = 0, dy = 0;
+  if (r.right > innerWidth - m) dx = innerWidth - m - r.right; if (r.left + dx < m) dx = m - r.left;
+  if (r.bottom > innerHeight - m) dy = innerHeight - m - r.bottom; if (r.top + dy < m) dy = m - r.top;
+  if (dx || dy) { const p = el._pos || { x: 0, y: 0 }; place(el, p.x + dx, p.y + dy, true); }
+}
+let topZ = 6;
+function place(el, x, y, save) { el._pos = { x, y }; el.style.translate = x + 'px ' + y + 'px'; if (save && el._key) storePref('tgeo.pos.' + el._key, el._pos); }
+function draggable(el, key, handle = el, onFirst) {
+  el._key = key; el.classList.add('draggable');
+  const saved = loadPref('tgeo.pos.' + key);
+  if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
+  let start = null, moved = false;
+  el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window')) el.style.zIndex = ++topZ; });
+  handle.addEventListener('pointerdown', e => {
+    if (mobile.matches || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    const p = el._pos || { x: 0, y: 0 }; start = { x: e.clientX - p.x, y: e.clientY - p.y, cx: e.clientX, cy: e.clientY, id: e.pointerId }; moved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < 5) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
+    place(el, e.clientX - start.x, e.clientY - start.y);
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return; start = null;
+    if (!moved) return;
+    el.classList.remove('dragging'); clampInto(el); storePref('tgeo.pos.' + key, el._pos);
+    handle.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); }, { capture: true, once: true }); // a drag is not a press
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  handle.addEventListener('dblclick', e => { if (mobile.matches || e.target.closest('button:not(.drag-handle)') && e.target !== handle) return; try { localStorage.removeItem('tgeo.pos.' + key); } catch {} el._pos = null; el.style.translate = ''; if (key === 'inspector') workspace.classList.remove('floating'); });
+}
+function floatInspector() {
+  if (workspace.classList.contains('floating')) return;
+  const r = inspector.getBoundingClientRect(); workspace.classList.add('floating');
+  const s = inspector.getBoundingClientRect(); const p = inspector._pos || { x: 0, y: 0 };
+  place(inspector, p.x + r.left - s.left, p.y + r.top - s.top);
+}
+if (!mobile.matches) {
+  const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock'; inspector.prepend(grip);
+  draggable(inspector, 'inspector', grip, floatInspector);
+  draggable($('searchTrigger'), 'search');
+  draggable(document.querySelector('.map-tools'), 'tools');
+  draggable($('reset'), 'reset');
+}
+
 let peekCard = null, peekPart = null;
 function peek(part, g, here) {
   if (!peekCard) {
