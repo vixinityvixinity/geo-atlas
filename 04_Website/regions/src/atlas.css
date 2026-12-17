@@ -269,4 +269,4 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 @supports (corner-shape: squircle) { .diagram-window, .diagram-thumb { corner-shape: squircle; } .diagram-window { border-radius: 30px; } }
 @media (max-width: 779px) { .diagram-window, .inspector-grip { display: none; } }
 @media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
-.workspace.floating .diagram-window { right: calc(var(--panel-w) + 1.5rem); }
+.workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .map-tools { right: calc(var(--panel-w) + 1.5rem); }
