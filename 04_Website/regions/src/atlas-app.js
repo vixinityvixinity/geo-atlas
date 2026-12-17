@@ -200,7 +200,15 @@ const evidenceReady = () => !$('atlas-evidence');
 function loadEvidence() {
   const tag = $('atlas-evidence');
   if (!tag) return Promise.resolve();
-  return evidencePromise ||= inflate(tag.textContent).then(buffer => {
+  return evidencePromise ||= (() => {
+    // A release keeps the payload in a hashed script file (data-src) so startup never scans it. Local previews inline it.
+    return tag.dataset.src ? new Promise((resolve, reject) => {
+      window.atlasEvidence = resolve;
+      const script = document.createElement('script');
+      script.src = tag.dataset.src; script.onerror = () => reject(new Error('Could not load ' + tag.dataset.src));
+      document.head.append(script);
+    }) : Promise.resolve(tag.textContent);
+  })().then(inflate).then(buffer => {
     Object.assign(original, JSON.parse(new TextDecoder().decode(buffer)));
     tag.remove();
   });
