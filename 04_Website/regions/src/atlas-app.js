@@ -436,7 +436,22 @@ function showDiagramWindow(list, id, open) {
   if (!list.length) { w.hidden = true; return; }
   w.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
   for (const d of list) buildDiagram(d, id, body);
-  if (open) { w.hidden = false; requestAnimationFrame(() => { clampInto(w); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+  if (open) { w.hidden = false; if (!w._pos) defaultWindowRect(w); requestAnimationFrame(() => { clampInto(w); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+}
+// Default placement: below the title, clear of the panel and the map buttons; as large as that free area allows.
+function defaultWindowRect(w) {
+  const stage = $('stage').getBoundingClientRect(), m = 12;
+  const box = el => { const e = typeof el === 'string' ? document.querySelector(el) : el; if (!e || e.hidden || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
+  const brand = box('.brand'), search = box('#searchTrigger'), tools = box('.map-tools'), reset = box('#reset');
+  const panel = workspace.classList.contains('floating') ? box(inspector) : null;
+  const left = stage.left + m, right = (panel ? panel.left : stage.right) - m;
+  const top = Math.max(brand ? brand.bottom : 0, search ? search.bottom : 0, stage.top) + m;
+  const lows = [tools, reset].filter(Boolean).map(r => r.top);
+  let bottom = (lows.length ? Math.min(...lows) : stage.bottom) - m, maxRight = right;
+  if (bottom - top < 260 && tools) { bottom = (reset && reset.left < tools.left - m ? reset.top : stage.bottom) - m; maxRight = tools.left - m; } // short screens: use the height, stay left of the buttons
+  const size = loadPref('tgeo.size.diagram');
+  const width = Math.max(300, Math.min(size ? size.w : 860, maxRight - left)), height = Math.max(220, Math.min(size ? size.h : 640, bottom - top));
+  Object.assign(w.style, { left: (maxRight - width - stage.left) + 'px', top: (top - stage.top) + 'px', right: 'auto', width: width + 'px', height: height + 'px' });
 }
 function renderDiagrams(id, parent) {
   const list = diagramsFor(id);
