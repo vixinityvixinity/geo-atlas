@@ -16,6 +16,12 @@
   const hex = c => '#' + c.map(v => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, '0')).join('');
   const blend = (a, b, t) => { const p = rgb(a), q = rgb(b); return hex(p.map((v, k) => v + (q[k] - v) * t)); };
 
+  // Subtopic shades: each second-level heading keeps its field's hue family, shifted in hue and lightness.
+  const toHsl = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let hh = 0, ss = 0;
+    if (d) { ss = d / (1 - Math.abs(2 * l - 1)); hh = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; } return [hh * 60, ss, l]; };
+  const fromHsl = (h, s, l) => { const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return hex([f(0), f(8), f(4)].map(v => v * 255)); };
+  const shade = (base, k, m) => { if (m < 2) return base; const [h, s, l] = toHsl(base), t = k / (m - 1) - 0.5; return fromHsl((h + t * 30 + 360) % 360, clamp(s * 1.08, 0, 1), clamp(l + ([0.08, -0.06, 0.03, -0.1][k % 4]) , 0.3, 0.8)); };
+
   function create(canvas) {
     const ctx = canvas.getContext('2d');
     const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
@@ -73,8 +79,15 @@
       S.overview?.layer.remove();
       S.overview = null;
       const map = new Map(); S.tint = [];
+      const nodes = S.model.nodes, top = new Int32Array(S.N).fill(-1), kids = new Map();
+      for (let i = 0; i < S.N; i++) { let v = i, g = 0; while (v >= 0 && nodes[v].depth > 1 && g++ < 80) v = nodes[v].parent; top[i] = v >= 0 && nodes[v].depth === 1 ? v : -1; }
+      for (let i = 0; i < S.N; i++) if (nodes[i].depth === 1) { const b = nodes[i].branch; if (!kids.has(b)) kids.set(b, []); kids.get(b).push(i); }
+      S.subCol = new Map();
+      for (const [b, ids] of kids) ids.forEach((v, k) => S.subCol.set(v, shade(S.colors[b] || '#888888', k, ids.length)));
+      S.nodeInk = []; const inks = new Map();
       for (let i = 0; i < S.N; i++) {
-        const n = S.model.nodes[i]; let col = S.colors[n.branch] || '#888888';
+        const n = S.model.nodes[i]; let col = S.subCol.get(top[i]) || S.colors[n.branch] || '#888888';
+        let ik = inks.get(col); if (!ik) inks.set(col, ik = blend(col, S.dark ? INK.dark : INK.light, S.dark ? 0.35 : 0.58)); S.nodeInk[i] = ik;
         if (n.status === 'synthetic') col = blend(col, S.dark ? '#7f9199' : '#8b979c', 0.55);
         else if (n.mix) for (const [b, w] of n.mix) col = blend(col, S.colors[b], 0.34 * w);
         S.tint[i] = col;
@@ -84,6 +97,7 @@
       S.buckets = [...map.values()];
       S.ink = S.colors.map(c => blend(c, S.dark ? INK.dark : INK.light, S.dark ? 0.35 : 0.58));
     }
+    const subOf = v => { const nodes = S.model.nodes; let g = 0; while (v >= 0 && nodes[v].depth > 1 && g++ < 80) v = nodes[v].parent; return v; };
     const px = i => S.hx[i] + S.ox[i], py = i => S.hy[i] + S.oy[i];
     function regrid() {
       S.grid.clear();
@@ -475,7 +489,7 @@
         const r = rectOf(l); if (r.x1 < 0 || r.x0 > W || r.y1 < 0 || r.y0 > H) continue;
         if (l.on) S.labelRects.push(r);
         ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
-        ctx.lineWidth = kind === 2 ? 3 : 3.4; ctx.strokeStyle = halo; ctx.fillStyle = kind < 2 ? S.ink[model.nodes[i].branch] : ink;
+        ctx.lineWidth = kind === 2 ? 3 : 3.4; ctx.strokeStyle = halo; ctx.fillStyle = kind < 2 ? (S.nodeInk[i] || S.ink[model.nodes[i].branch]) : ink;
         const tx = l.al === 0 ? r.x0 + 1 : l.al === 1 ? (r.x0 + r.x1) / 2 : r.x1 - 1;
         l.lines.forEach((s, k) => ctx.strokeText(s, tx, r.y0 + (k + 0.5) * l.lh)); l.lines.forEach((s, k) => ctx.fillText(s, tx, r.y0 + (k + 0.5) * l.lh));
       }
@@ -507,13 +521,13 @@
       const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z, span = Math.min(W, H);
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
-        if (r.depth && detailZoom < (r.depth === 1 ? 0.18 : 0.45)) continue;
-        const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? smooth(30, 80, px) : smooth(54, 120, px); if (show < 0.02) continue;
+        if (r.depth > 1 && detailZoom < 0.45) continue;
+        const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? 1 : smooth(54, 120, px); if (show < 0.02) continue;
         const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || detailZoom < 0.35 || px < 150
           ? (r.rough ||= trail(r.coarse)) : (r.fine ||= trail(r.outer));
-        ctx.fillStyle = S.colors[r.branch]; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
+        const rc = r.depth ? S.subCol.get(r.depth === 1 ? r.v : subOf(r.v)) || S.colors[r.branch] : S.colors[r.branch]; ctx.fillStyle = rc; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
         if (r.inner && detailZoom >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(r.soft ||= trail(r.inner), 'evenodd'); }
-        ctx.strokeStyle = S.colors[r.branch]; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
+        ctx.strokeStyle = rc; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
       }
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
       // Hierarchy lines, in the branch hue, quiet enough to sit under the territories' reading.
