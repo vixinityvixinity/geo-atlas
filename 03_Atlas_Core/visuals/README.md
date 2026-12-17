@@ -12,3 +12,6 @@ Each item extends the `assets.json` contract (kind, nodes, file, display, status
 Original SVG only, no copied figures. viewBox-based, system font, one accent, neutral earth tones, labels as text, `<title>`/`<desc>` for accessibility, light-background friendly. Schematic, labelled "not to scale".
 
 Pilots P001-P004 are drafts awaiting design and scientific review.
+
+## Reusing open images (Wikimedia Commons)
+`python3 08_Tools/diagrams/commons_find.py --top 30` searches Commons (serial, generic User-Agent, no AI) and keeps only PD/CC0/CC BY/CC BY-SA files with author, license, source URL and attribution in `audit/commons-candidates.json`; it resumes, retrying only concepts with no hits. `commons_preview.py` builds a credited preview page. Candidates are unreviewed; Wikimedia throttles shared IPs, so a full run is slow. Our own SVGs are for gaps only.
