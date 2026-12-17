@@ -291,7 +291,9 @@ const KIND_PLURAL = { concept: 'Definitions', example: 'Examples', figure: 'Figu
 const KIND_LABEL = { concept: 'Definition', example: 'Example', figure: 'Figure', classification: 'Classification', terminology: 'Term', formula: 'Formula' };
 function showDefinition(concept, parent) {
   const description = concept.description;
-  element('p', description?.en || concept.summary || 'No description available.', parent, 'definition');
+  const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
+  element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
+  if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   if (!description?.en) return;
   const sources = element('div', '', parent, 'description-sources');
   if (description.status === 'model_drafted_source_checked') {

@@ -2,6 +2,7 @@ import json, unittest, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import apply_descriptions as a
+import compose
 
 class T(unittest.TestCase):
     def test_core_matches_proposals(self):
@@ -13,5 +14,9 @@ class T(unittest.TestCase):
             used = {s for x in d["sentences"] for s in x["sources"]}
             self.assertTrue(used and used <= set(d["sources"]))
             self.assertNotIn("th", d)
+    def test_composed_match_selections(self):
+        _, fill, _ = compose.targets()
+        stored = {c["id"]: c["description_findings"] for c in fill if "description_findings" in c}
+        self.assertEqual(stored, compose.build(fill))
 if __name__ == "__main__":
     unittest.main()
