@@ -171,7 +171,11 @@ def build():
         heavy = {key: full.pop(key) for key in EVIDENCE_KEYS if key in full}
         def dump(value):
             return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        evidence = f'<script id="atlas-evidence" type="application/gzip-lazy">{pack(dump(heavy))}</script>'
+        # Even inline, scanning ~3 MB of text delays first paint on phones, so it lives in a hashed script file.
+        evidence_text = pack(dump(heavy))
+        evidence_name = "evidence-" + hashlib.sha256(evidence_text.encode()).hexdigest()[:20] + ".js"
+        (dist / evidence_name).write_bytes(f'window.atlasEvidence("{evidence_text}");\n'.encode())
+        evidence = f'<script id="atlas-evidence" type="application/gzip-lazy" data-src="{evidence_name}"></script>'
         html = html.replace('<script id="atlas-data" type="application/json">' + payload,
                             evidence + '<script id="atlas-data" type="application/gzip">' + pack(dump(full)))
         overview = pack(overview)
