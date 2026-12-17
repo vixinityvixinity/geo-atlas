@@ -8,7 +8,7 @@ class T(unittest.TestCase):
     def test_core_matches_proposals(self):
         out, _ = a.build()
         core = {c["id"]: c for c in json.loads(a.CONC.read_text(encoding="utf-8"))}
-        self.assertEqual({k for k, c in core.items() if "description" in c}, set(out))
+        self.assertEqual({k for k, c in core.items() if "description" in c and not c["description"]["status"].endswith("_provisional")}, set(out))
         for k, d in out.items():
             self.assertEqual(core[k]["description"], d)
             used = {s for x in d["sentences"] for s in x["sources"]}
