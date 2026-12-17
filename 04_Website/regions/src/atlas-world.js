@@ -521,8 +521,8 @@
       const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z, span = Math.min(W, H);
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
-        if (r.depth && detailZoom < (r.depth === 1 ? 0.18 : 0.45)) continue;
-        const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? smooth(30, 80, px) : smooth(54, 120, px); if (show < 0.02) continue;
+        if (r.depth > 1 && detailZoom < 0.45) continue;
+        const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? 1 : smooth(54, 120, px); if (show < 0.02) continue;
         const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || detailZoom < 0.35 || px < 150
           ? (r.rough ||= trail(r.coarse)) : (r.fine ||= trail(r.outer));
         const rc = r.depth ? S.subCol.get(r.depth === 1 ? r.v : subOf(r.v)) || S.colors[r.branch] : S.colors[r.branch]; ctx.fillStyle = rc; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
