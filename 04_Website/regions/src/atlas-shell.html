@@ -32,7 +32,9 @@ async function unpackAtlas() {
   const tags = [...document.querySelectorAll('script[type="application/gzip"]')];
   if (!tags.length) return;
   const restore = (tag, buffer) => {
-    tag.textContent = new TextDecoder().decode(buffer);
+    // Decode on first read: writing a multi-megabyte string into the DOM here costs more than the inflate itself.
+    let text;
+    Object.defineProperty(tag, 'textContent', { configurable: true, get: () => text ??= new TextDecoder().decode(buffer) });
     tag.type = 'application/json';
   };
   // Transfer inflated bytes, avoiding a structured clone of the parsed graph.
