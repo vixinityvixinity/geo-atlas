@@ -1,10 +1,10 @@
 # Changelog
 
-## Descriptions for 136 of the 139 concepts without one (provisional)
+## Descriptions for all 139 concepts that had none (provisional)
 
 - Audit (`08_Tools/descriptions/fill_missing.py audit`, no model): 139 of 3,901 concepts have neither `description` nor `description_findings` (115 night01, 8 fill, 7 viewer demo, 5 follow-up, 3 pilot, 1 reviewed); 122 have a usable textbook claim; 11 have no claim and no summary. All 748 navigation headings lack a scope note.
 - Run on the PC for $0.32: 123 passed, 16 not described (11 no fitting source, 5 rejected by the sentence check); 737 of 748 heading scope notes drafted (proposals only, not in Core). `apply` wrote the 123 into Core (status `model_drafted_source_checked_provisional`); renderer data and index rebuilt. `apply_descriptions.py` now leaves these in place.
-- Retry with hand-picked Wikipedia articles and intended senses (`fill_missing.py retry`, +$0.06, total $0.38): 14 of the 16 passed; 13 written (Von Thünen excluded: the source describes the economist, not the model; a Thai-script sentence was dropped from Migrant). Still without a description: Space, Upslope fog, Von Thünen's agricultural land-use model.
+- Retry with hand-picked Wikipedia articles and intended senses (`fill_missing.py retry`, +$0.06, total $0.38): 14 of the 16 passed; 13 written (Von Thünen excluded: the source describes the economist, not the model; a Thai-script sentence was dropped from Migrant). Round 2 (`retry2`, +$0.02, total $0.39) filled the last three: Space, Upslope fog and Von Thünen's agricultural land-use model (from the model's own article section and Location theory). All 139 are written in Core.
 - `fill_missing.py run` drafts from textbook claims and a serially fetched Wikipedia intro (Sonnet), checks each sentence (Haiku), $2 cap, resumable; `scope` writes heading scope-note proposals (Haiku); `apply` writes passed descriptions as provisional. Proposals in `03_Atlas_Core/proposals/descriptions-missing/`.
 
 ## Faster map startup (lazy inspector evidence)
