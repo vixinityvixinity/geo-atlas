@@ -476,7 +476,7 @@ $('reset').onclick = () => {
 // Controls and chrome appear when they can help: Reset once the view has moved off home, the title only while the whole map is in view.
 function syncChrome() {
   const h = world.homeView(), c = world.camera;
-  const away = world.selected >= 0 || focus >= 0 || (h && (Math.abs(Math.log(c.z / h.z)) > .1 || Math.hypot(c.x - h.x, c.y - h.y) * c.z > 48));
+  const away = world.selected >= 0 || focus >= 0 || !!$('search') || (h && (Math.abs(Math.log(c.z / h.z)) > .1 || Math.hypot(c.x - h.x, c.y - h.y) * c.z > 48));
   $('reset').classList.toggle('away', !!away);
   document.querySelector('.brand').classList.toggle('quiet', !!h && (c.z > h.z * 1.4 || (mobile.matches && sheet.open)));
 }

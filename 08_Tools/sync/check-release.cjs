@@ -26,13 +26,17 @@ async function check(browser, mobile) {
     await page.locator('#panelContent .concept-list button')
       .filter({hasText: label.en}).first().waitFor({state: 'visible'});
   }
-  await activate(page.locator('#langToggle'));
-  assert.equal(await page.locator('#langToggle').getAttribute('aria-pressed'), 'true');
+  // The label-language switch lives in search and must survive closing it.
+  const langSwitch = page.locator('.lang-switch');
+  await activate(langSwitch);
+  assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
   const reset = page.getByRole('button', {name: 'Reset position'});
   await activate(reset);
   assert.equal(await page.locator('#search').count(), 0);
-  assert.equal(await page.locator('#langToggle').getAttribute('aria-pressed'), 'true');
-  await activate(page.locator('#langToggle'));
+  await activate(page.locator('#searchTrigger'));
+  assert.equal(await langSwitch.getAttribute('aria-pressed'), 'true');
+  await activate(langSwitch);
+  await activate(reset);
   await page.evaluate(() => { location.hash = 'G000015'; });
   await page.waitForFunction(() => __atlas.world.selected >= 0);
   await activate(reset);
