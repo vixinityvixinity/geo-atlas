@@ -490,15 +490,33 @@ function toggleLang() {
   if ($('search')) return;
   if (world.selected >= 0) { const i = world.selected, open = sheet.open; detail(i); if (!open) setSheet(false, true); } else renderBrowse();
 }
-canvas.addEventListener('keydown', e => {
-  const k = e.key, step = 80 / world.camera.z, c = world.camera;
-  if (k === '+' || k === '=') { e.preventDefault(); $('zoomin').onclick(); } else if (k === '-') { e.preventDefault(); $('zoomout').onclick(); } else if (k === '0') { e.preventDefault(); world.fit(); }
-  else if (k.startsWith('Arrow')) { e.preventDefault(); world.flyTo({ x: c.x + (k === 'ArrowRight' ? step : k === 'ArrowLeft' ? -step : 0), y: c.y + (k === 'ArrowDown' ? step : k === 'ArrowUp' ? -step : 0), z: c.z }); }
-});
+// Keyboard: nothing here animates except the camera spring, which stays interruptible so a held key moves continuously.
+function mapKey(e) {
+  const k = e.key, big = e.shiftKey ? 3 : 1, c = world.camera, step = 80 * big / c.z;
+  if (k === '+' || k === '=') $('zoomin').onclick(); else if (k === '-' || k === '_') $('zoomout').onclick();
+  else if (k === '0') world.fit(); else if (k === 'Home') $('reset').onclick();
+  else if (k.startsWith('Arrow')) world.flyTo({ x: c.x + (k === 'ArrowRight' ? step : k === 'ArrowLeft' ? -step : 0), y: c.y + (k === 'ArrowDown' ? step : k === 'ArrowUp' ? -step : 0), z: c.z });
+  else return false;
+  e.preventDefault(); return true;
+}
+const SHORTCUTS = [['/ or Ctrl+F', 'Search'], ['Esc', 'Close search, panel or this list'], ['+  −', 'Zoom'], ['0', 'Fit the whole map'], ['Home', 'Reset position'], ['Arrows (Shift = faster)', 'Pan'], ['?', 'This list']];
+let shortcutList = null;
+function toggleShortcuts(show = !shortcutList) {
+  if (!show) { shortcutList?.remove(); shortcutList = null; return; }
+  shortcutList = element('div', '', $('stage'), 'shortcuts glass'); shortcutList.setAttribute('role', 'dialog'); shortcutList.setAttribute('aria-label', 'Keyboard shortcuts');
+  element('h2', 'Keyboard shortcuts', shortcutList);
+  for (const [keys, what] of SHORTCUTS) { const row = element('p', '', shortcutList); element('kbd', keys, row); element('span', what, row); }
+}
 document.addEventListener('keydown', e => {
   if ($('labDialog').open) return;
-  if (e.key === 'Escape') { if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); }
-  else if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.matches('input,textarea,[contenteditable]')) { e.preventDefault(); openSearch(); }
+  const typing = e.target.matches('input,textarea,[contenteditable]');
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
+  if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }
+  if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === '/') { e.preventDefault(); toggleShortcuts(false); openSearch(); }
+  else if (e.key === '?') { e.preventDefault(); toggleShortcuts(); }
+  else if (shortcutList) toggleShortcuts(false);
+  else if (e.target === canvas || e.target === document.body) mapKey(e);
 });
 mobile.addEventListener('change', () => { world.setTop(mobile.matches ? 64 : 20); setSheet(false, true); world.resize(); });
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);

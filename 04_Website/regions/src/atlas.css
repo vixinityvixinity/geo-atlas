@@ -176,6 +176,12 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
 .visual svg { width: 100%; height: auto; display: block; }
 .visual small { display: block; color: var(--muted); font-size: .74rem; margin-top: .3rem; }
 
+.shortcuts { position: absolute; z-index: 5; left: 50%; top: 50%; translate: -50% -50%; width: min(26rem, 92%); padding: 1rem 1.2rem; border-radius: 18px; }
+.shortcuts h2 { font-size: 1rem; margin-bottom: .6rem; }
+.shortcuts p { display: flex; justify-content: space-between; gap: 1rem; font-size: .86rem; padding: .25rem 0; }
+.shortcuts kbd { font: 500 .78rem system-ui; color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 0 .4rem; white-space: nowrap; }
+@media (pointer: coarse) { .shortcuts { display: none; } }
+
 /* ---- lab dialog ---- */
 #labDialog { width: min(1100px, 96vw); height: min(780px, 92dvh); padding: 0; border: 0; border-radius: 18px; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
 #labDialog[open] { display: flex; flex-direction: column; }
