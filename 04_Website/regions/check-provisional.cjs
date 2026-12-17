@@ -19,7 +19,7 @@ if (!prov || !plain) { console.error('FAIL: no provisional/reviewed concept pair
       const a = window.__atlas, i = a.model.nodes.findIndex(n => n.id === id);
       a.world.select ? a.world.select(i) : a.focusOn(i);
       await new Promise(r => setTimeout(r, 300));
-      return { note: document.querySelectorAll('.provisional-note').length, marked: document.querySelectorAll('details.provisional').length };
+      return { note: document.querySelectorAll('.provisional-note').length + [...document.querySelectorAll('.description-sources p')].filter(p => /^provisional/i.test(p.textContent)).length, marked: document.querySelectorAll('details.provisional').length };
     }, c.id);
     if (expect && !(r.note === 1 && r.marked >= 1)) fails.push(c.id + ' provisional not marked ' + JSON.stringify(r));
     if (!expect && (r.note || r.marked)) fails.push(c.id + ' reviewed concept wrongly marked ' + JSON.stringify(r));
