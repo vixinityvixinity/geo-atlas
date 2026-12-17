@@ -338,6 +338,65 @@ function showDefinition(concept, parent) {
   }
 }
 
+// ---------------------------------------------------------------- diagrams (candidate part links, preview builds only)
+const diagramList = original.diagrams || [];
+function diagramsFor(id) { return diagramList.filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
+function fitParts(fig) {
+  const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
+  const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
+  const set = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
+  for (const g of fig.querySelectorAll('.part')) {
+    const t = g.querySelector('text'), b = t.getBBox();
+    set(g.querySelector('.hit'), b.x - 5, b.y - 2, b.width + 10, b.height + 4);
+    const w = Math.max(b.width + 16, 44 / k), h = Math.max(b.height + 12, 36 / k);
+    set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);
+  }
+}
+function renderDiagrams(id, parent) {
+  for (const d of diagramsFor(id)) {
+    const fig = element('figure', '', parent, 'diagram');
+    fig.innerHTML = d.svg; // generated from our own reviewed SVG sources by 08_Tools/diagrams/links.py
+    const cap = element('figcaption', d.title + ' · ', fig);
+    if (d.source.origin === 'commons') { const a = element('a', d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    else cap.append('original drawing, not to scale');
+    for (const g of fig.querySelectorAll('.part')) {
+      const part = d.parts.find(p => p.part === g.dataset.part); if (!part) continue;
+      if (part.concept === id) g.classList.add('self');
+      g.addEventListener('click', e => { e.stopPropagation(); peek(part, g, id); });
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peek(part, g, id); } });
+    }
+    requestAnimationFrame(() => fitParts(fig));
+  }
+}
+let peekCard = null, peekPart = null;
+function peek(part, g, here) {
+  if (!peekCard) {
+    peekCard = element('div', '', document.body, 'peek glass'); peekCard.setAttribute('role', 'dialog'); peekCard.tabIndex = -1;
+    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); locate(c); } });
+    let y0 = null, dy = 0;
+    peekCard.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; peekCard.setPointerCapture(e.pointerId); peekCard.classList.add('drag'); });
+    peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
+    const end = e => { if (y0 === null) return; y0 = null; peekCard.classList.remove('drag'); peekCard.style.translate = ''; if (dy > 40) { closePeek(); e.stopPropagation(); peekCard.addEventListener('click', ev => ev.stopImmediatePropagation(), { once: true, capture: true }); } };
+    peekCard.addEventListener('pointerup', end); peekCard.addEventListener('pointercancel', end);
+    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part')) closePeek(); }, true);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePeek(); });
+  }
+  document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); g.classList.add('active');
+  peekPart = part; peekCard.dataset.here = here;
+  const target = part.concept && model.index ? model.index.get(part.concept) : undefined, n = target !== undefined ? model.nodes[target] : null;
+  const c = n && n.concept || {};
+  const text = (c.description && c.description.en) || c.summary || part.caption_en;
+  const go = Boolean(n) && part.concept !== here;
+  peekCard.replaceChildren();
+  const head = element('div', '', peekCard, 'peek-head'); element('b', n ? en(n) : part.label_en, head); if (go) element('span', '›', head, 'peek-go');
+  element('p', text.length > 180 ? text.slice(0, text.lastIndexOf(' ', 176)) + '…' : text, peekCard);
+  if (!n) element('small', 'Not yet a concept in the atlas', peekCard);
+  else if (!go) element('small', 'You are here', peekCard);
+  peekCard.classList.toggle('can-go', go); peekCard.setAttribute('aria-label', (n ? en(n) : part.label_en) + (go ? ', open concept' : ''));
+  peekCard.classList.add('open');
+}
+function closePeek() { if (!peekCard) return; peekCard.classList.remove('open'); peekPart = null; document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); }
+
 function detail(i) {
   const n = model.nodes[i]; if (!n) return;
   setPanel(en(n));
@@ -352,6 +411,7 @@ function detail(i) {
   const c = n.concept || {};
   if (n.status === 'core') {
     showDefinition(c, ov);
+    renderDiagrams(n.id, ov);
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
     if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, ov, 'eyebrow');

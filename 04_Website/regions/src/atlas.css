@@ -214,3 +214,28 @@ h2 sup { font-size: .55em; margin-left: .15em; color: var(--muted); }
 .provisional-note { margin: .35rem 0 0; font-size: .72rem; color: var(--muted, #8a5a1f); letter-spacing: .02em; cursor: help; }
 .provisional-note::before { content: ""; display: inline-block; width: .45rem; height: .45rem; margin-right: .4rem; border-radius: 50%; border: 1.5px solid currentColor; vertical-align: .05em; }
 details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5a1f); }
+
+/* Diagrams in the Overview: labelled parts link to concepts (candidate, preview builds) */
+.diagram { margin: .9rem 0 .4rem; }
+.diagram svg { display: block; width: 100%; height: auto; background: #fff; border-radius: 14px; }
+.diagram figcaption { color: var(--muted); font-size: .74rem; margin-top: .35rem; letter-spacing: .01em; }
+.diagram figcaption a { color: inherit; }
+.diagram .part { cursor: pointer; outline: none; }
+.diagram .part .tap { fill: transparent; }
+.diagram .part .hit { fill: rgba(0, 113, 227, .09); stroke: rgba(0, 113, 227, .4); stroke-width: .8; pointer-events: none; transition: fill .16s ease-out; }
+.diagram .part:active .hit, .diagram .part.active .hit { fill: rgba(0, 113, 227, .28); }
+.diagram .part.self .hit { fill: rgba(31, 122, 74, .16); stroke: rgba(31, 122, 74, .6); }
+.diagram .part.gap .hit { stroke-dasharray: 2.5 2; }
+.diagram .part:focus-visible .hit { stroke-width: 2; }
+.peek { background: color-mix(in srgb, var(--paper) 94%, transparent); position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60; width: min(420px, calc(100vw - 24px)); padding: .8rem 1rem .9rem; border-radius: 18px; color: var(--ink);
+  transform: translate(-50%, 16px) scale(.97); opacity: 0; pointer-events: none; transition: transform .2s cubic-bezier(.23, 1, .32, 1), opacity .16s ease-out; touch-action: none; user-select: none; }
+.peek.open { transform: translate(-50%, 0) scale(1); opacity: 1; pointer-events: auto; }
+.peek.drag { transition: none; }
+.peek.can-go { cursor: pointer; }
+.peek.can-go:active { transform: translate(-50%, 0) scale(.98); }
+.peek-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-size: 1.02rem; letter-spacing: -.01em; }
+.peek-go { color: var(--muted); font-size: 1.3rem; line-height: 1; }
+.peek p { margin: .25rem 0 0; font-size: .88rem; line-height: 1.4; color: var(--ink); opacity: .78; }
+.peek small { display: block; margin-top: .35rem; color: var(--muted); font-size: .74rem; }
+@supports (corner-shape: squircle) { .peek, .diagram svg { corner-shape: squircle; } .peek { border-radius: 26px; } .diagram svg { border-radius: 20px; } }
+@media (prefers-reduced-motion: reduce) { .peek { transition: opacity .16s; transform: translate(-50%, 0); } }

@@ -161,6 +161,12 @@ def build(lists, concepts):
         cinfo[c] = {"name": rec["label"]["en"], "desc": desc}
     tpl = (Path(__file__).parent / "links_viewer.html").read_text("utf-8")
     data = json.dumps({"diagrams": bundle, "concepts": cinfo, "reverse": reverse}, ensure_ascii=False).replace("</", "<\\/")
+    compact = [{"id": b["id"], "title": b["title"], "svg": b["svg"], "source": b["source"],
+                "main": next(d["main_concept"] for d in lists if d["diagram"] == b["id"]),
+                "parts": [{k: p[k] for k in ("part", "label_en", "concept", "caption_en")} for p in b["parts"]]}
+               for b in bundle]
+    (LINKS / "diagrams.json").write_text(json.dumps({"schema": "tgeo-diagram-bundle-0.1", "diagrams": compact},
+                                                    ensure_ascii=False, separators=(",", ":")), "utf-8")
     (LINKS / "preview.html").write_text(tpl.replace("/*DATA*/null", data), "utf-8")
     print(f"built {len(bundle)} diagrams, {sum(len(v) for v in reverse.values())} links, preview.html")
 

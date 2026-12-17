@@ -28,6 +28,9 @@ if not args.core_only:
     packed["staged"] = json.loads((staged / "staged.json").read_text(encoding="utf-8"))
     packed["queue"] = json.loads((staged / "editorial_queue.json").read_text(encoding="utf-8"))
     packed["report"] = json.loads((staged / "stage_report.json").read_text(encoding="utf-8"))
+    diagrams = site.parent / "03_Atlas_Core/visuals/links/diagrams.json"
+    if diagrams.exists():  # candidate diagram links: preview builds only, never the --core-only release
+        packed["diagrams"] = json.loads(diagrams.read_text(encoding="utf-8"))["diagrams"]
     if (staged / "positions.json").exists():
         packed["positions"] = json.loads((staged / "positions.json").read_text(encoding="utf-8"))
 html = (src / "atlas-shell.html").read_text(encoding="utf-8-sig")
