@@ -510,7 +510,6 @@ function peek(part, g, here) {
     const end = e => { if (y0 === null) return; y0 = null; peekCard.classList.remove('drag'); peekCard.style.translate = ''; if (dy > 40) { closePeek(); e.stopPropagation(); peekCard.addEventListener('click', ev => ev.stopImmediatePropagation(), { once: true, capture: true }); } };
     peekCard.addEventListener('pointerup', end); peekCard.addEventListener('pointercancel', end);
     document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part')) closePeek(); }, true);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePeek(); });
   }
   document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); g.classList.add('active');
   peekPart = part; peekCard.dataset.here = here;
@@ -526,6 +525,14 @@ function peek(part, g, here) {
   peekCard.classList.toggle('can-go', go); peekCard.setAttribute('aria-label', (n ? en(n) : part.label_en) + (go ? ', open concept' : ''));
   peekCard.classList.add('open');
 }
+// Esc peels one layer at a time: peek card, then the diagram window, then the map's own Esc handling.
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  if (peekCard && peekCard.classList.contains('open')) closePeek();
+  else if (diagramWin && !diagramWin.hidden) { diagramWin.hidden = true; }
+  else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
 function closePeek() { if (!peekCard) return; peekCard.classList.remove('open'); peekPart = null; document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); }
 
 function detail(i) {
