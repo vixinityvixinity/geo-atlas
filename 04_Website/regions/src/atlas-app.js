@@ -455,13 +455,123 @@ function defaultWindowRect(w) {
 }
 function renderDiagrams(id, parent) {
   const list = diagramsFor(id);
-  if (mobile.matches) { for (const d of list) buildDiagram(d, id, parent); return; }
+  if (mobile.matches) {
+    showPip(list, id);
+    for (const d of list) {
+      const row = button('', e => openFull(list, id, e.currentTarget.querySelector('.thumb-svg').getBoundingClientRect()), parent, 'diagram-thumb');
+      const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
+      element('span', d.title, row);
+    }
+    return;
+  }
   showDiagramWindow(list, id, list.length && !loadPref('tgeo.diagram.closed'));
   for (const d of list) {
     const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} showDiagramWindow(list, id, true); }, parent, 'diagram-thumb');
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
     element('span', d.title, row);
   }
+}
+
+// ---------------------------------------------------------------- phone: floating diagram card + full-screen viewer
+// The card is a handle you can throw to any corner (or tuck off an edge); reading happens full screen.
+let fullView = null, pip = null, pipList = [], pipId = null;
+const pipPrefs = Object.assign({ corner: 'br', w: 0.46, tucked: null }, loadPrefSafe('tgeo.pip'));
+function loadPrefSafe(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
+function savePip() { try { localStorage.setItem('tgeo.pip', JSON.stringify(pipPrefs)); } catch {} }
+function aspectOf(d) { const m = /viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/.exec(d.svg); return m ? +m[2] / +m[1] : .7; }
+function openFull(list, id, from) {
+  closePeek();
+  if (!fullView) {
+    fullView = element('div', '', document.body, 'diagram-full'); fullView.hidden = true; fullView.setAttribute('role', 'dialog');
+    const bar = element('header', '', fullView); element('span', '', bar, 'grab'); element('b', '', bar);
+    button('×', closeFull, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    element('div', '', fullView, 'full-body');
+    let y0 = null, dy = 0;
+    bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; bar.setPointerCapture(e.pointerId); fullView.style.transition = 'none'; });
+    bar.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); fullView.style.translate = '0 ' + dy + 'px'; });
+    const end = () => { if (y0 === null) return; y0 = null; fullView.style.transition = ''; fullView.style.translate = ''; if (dy > 80) closeFull(); };
+    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
+    addEventListener('resize', () => { if (!fullView.hidden) fitFull(); });
+  }
+  const body = fullView.querySelector('.full-body'); body.replaceChildren();
+  fullView.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
+  for (const d of list) { const f = buildDiagram(d, id, body); f.dataset.aspect = aspectOf(d); }
+  fullView.hidden = false; if (pip) pip.hidden = true; fitFull();
+  const view = body.querySelector('.zoom-view');
+  if (from && view && !reduced.matches) { // grow out of the card or thumbnail it came from
+    const to = view.getBoundingClientRect(), k = from.width / to.width;
+    view.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${k})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
+    fullView.animate([{ backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: getComputedStyle(fullView).backgroundColor }], { duration: 240, easing: 'ease-out' });
+  }
+}
+function fitFull() { // in landscape, size each figure to the screen height so labels get as large as possible
+  const body = fullView.querySelector('.full-body'), avail = body.clientHeight - 40;
+  for (const f of body.querySelectorAll('figure.diagram')) { const v = f.querySelector('.zoom-view'); v.style.maxWidth = Math.max(200, avail / f.dataset.aspect) + 'px'; v.style.margin = '0 auto'; requestAnimationFrame(() => fitParts(f)); }
+}
+function closeFull() { if (!fullView || fullView.hidden) return; closePeek(); fullView.hidden = true; if (pip && pipList.length && mobile.matches) pip.hidden = false; }
+function showPip(list, id) {
+  pipList = list; pipId = id;
+  if (!list.length) { if (pip) pip.hidden = true; return; }
+  if (!pip) buildPip();
+  const t = pip.querySelector('.thumb-svg'); t.innerHTML = list[0].svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
+  pip.setAttribute('aria-label', 'Open diagram: ' + list[0].title);
+  pip.hidden = false; pip._aspect = aspectOf(list[0]); sizePip(); snapPip(0, 0, true);
+}
+function pipRect() { const w = clamp(pipPrefs.w, .3, .8) * innerWidth; return { w, h: w * (pip._aspect || .7) + 8 }; }
+function sizePip() { const { w, h } = pipRect(); pip.style.width = w + 'px'; pip.style.height = h + 'px'; }
+function pipTarget() {
+  const { w, h } = pipRect(), m = 10, brand = document.querySelector('.brand')?.getBoundingClientRect();
+  const top = (brand ? brand.bottom : 60) + m, bottom = innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock')) || 58) - h - 70;
+  const c = pipPrefs.corner, y = c[0] === 't' ? top : Math.max(top, bottom);
+  if (pipPrefs.tucked) return { x: pipPrefs.tucked === 'l' ? -w + 24 : innerWidth - 24, y };
+  return { x: c[1] === 'l' ? m : innerWidth - w - m, y };
+}
+const pipPos = { x: 0, y: 0, vx: 0, vy: 0, raf: 0 };
+function placePip() { pip.style.transform = `translate(${pipPos.x}px, ${pipPos.y}px)`; }
+function snapPip(vx, vy, jump) {
+  const t = pipTarget(); cancelAnimationFrame(pipPos.raf); pip.classList.toggle('tucked', Boolean(pipPrefs.tucked));
+  if (jump || reduced.matches) { pipPos.x = t.x; pipPos.y = t.y; placePip(); return; }
+  pipPos.vx = vx; pipPos.vy = vy; const resp = .42, z = Math.hypot(vx, vy) > 400 ? .8 : 1, k = (2 * Math.PI / resp) ** 2, c = 4 * Math.PI * z / resp; let t0 = performance.now();
+  const step = now => { const dt = Math.min((now - t0) / 1e3, .032); t0 = now;
+    for (const [p, v, g] of [['x', 'vx', t.x], ['y', 'vy', t.y]]) { pipPos[v] += (-k * (pipPos[p] - g) - c * pipPos[v]) * dt; pipPos[p] += pipPos[v] * dt; } // independent X and Y springs
+    placePip(); if (Math.abs(pipPos.x - t.x) + Math.abs(pipPos.y - t.y) < .5 && Math.hypot(pipPos.vx, pipPos.vy) < 8) { pipPos.x = t.x; pipPos.y = t.y; placePip(); return; }
+    pipPos.raf = requestAnimationFrame(step); };
+  pipPos.raf = requestAnimationFrame(step);
+}
+function buildPip() {
+  pip = element('button', '', document.body, 'pip'); pip.type = 'button'; pip.hidden = true;
+  element('span', '', pip, 'thumb-svg');
+  const pts = new Map(); let start = null, hist = [], pinch = null, moved = false;
+  pip.addEventListener('pointerdown', e => {
+    cancelAnimationFrame(pipPos.raf); pip.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 1) { start = { x: e.clientX - pipPos.x, y: e.clientY - pipPos.y, sx: e.clientX, sy: e.clientY }; hist = [[e.timeStamp, pipPos.x, pipPos.y]]; moved = false; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), w: pipPrefs.w }; moved = true; }
+  });
+  pip.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size >= 2) { const [a, b] = [...pts.values()]; pipPrefs.w = clamp(pinch.w * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, .3, .95); const { w } = pipRect(); pip.style.width = w + 'px'; pip.style.height = w * (pip._aspect || .7) + 8 + 'px'; return; }
+    if (!start) return;
+    if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < 6) return;
+    moved = true; pip.classList.add('dragging');
+    pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
+  });
+  const end = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size) return;
+    pip.classList.remove('dragging');
+    if (pinch) { pinch = null; start = null; if (pipPrefs.w > .8) { pipPrefs.w = .46; savePip(); sizePip(); openFull(pipList, pipId, pip.getBoundingClientRect()); return; } savePip(); snapPip(0, 0); return; }
+    start = null;
+    if (!moved) { if (pipPrefs.tucked) { pipPrefs.tucked = null; savePip(); snapPip(0, 0); } else openFull(pipList, pipId, pip.getBoundingClientRect()); return; }
+    const a = hist[0], b = hist[hist.length - 1], dt = Math.max(1, b[0] - a[0]), vx = (b[1] - a[1]) / dt * 1e3, vy = (b[2] - a[2]) / dt * 1e3;
+    const { w } = pipRect(), px = pipPos.x + vx * .2, py = pipPos.y + vy * .2, cx = px + w / 2; // project where the throw is heading
+    const now = pipPos.x + w / 2; // tuck only when dragged half off an edge, not when thrown toward a corner
+    if (now < 24) pipPrefs.tucked = 'l'; else if (now > innerWidth - 24) pipPrefs.tucked = 'r';
+    else { pipPrefs.tucked = null; pipPrefs.corner = (py + w * (pip._aspect || .7) / 2 < innerHeight / 2 ? 't' : 'b') + (cx < innerWidth / 2 ? 'l' : 'r'); }
+    savePip(); snapPip(vx, vy);
+  };
+  pip.addEventListener('pointerup', end); pip.addEventListener('pointercancel', end);
+  pip.addEventListener('click', e => e.preventDefault());
+  pip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFull(pipList, pipId, pip.getBoundingClientRect()); } });
+  addEventListener('resize', () => { if (!pip.hidden) { sizePip(); snapPip(0, 0, true); } });
 }
 
 // ---------------------------------------------------------------- draggable floating surfaces (desktop), positions remembered
@@ -544,6 +654,7 @@ function peek(part, g, here) {
 addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.defaultPrevented) return;
   if (peekCard && peekCard.classList.contains('open')) closePeek();
+  else if (fullView && !fullView.hidden) closeFull();
   else if (diagramWin && !diagramWin.hidden) { diagramWin.hidden = true; }
   else return;
   e.preventDefault(); e.stopImmediatePropagation();
