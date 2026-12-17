@@ -193,7 +193,20 @@ function footnote(note, heading) {
 }
 
 // ---------------------------------------------------------------- browse
-function setPanel(title) { panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; }
+// Findings, claims and their sources are only needed by the inspector (about 70% of the Core JSON).
+// A release ships them as a separate payload that is inflated and parsed on first interaction, not at startup.
+let panelSerial = 0, evidencePromise = null;
+const evidenceReady = () => !$('atlas-evidence');
+function loadEvidence() {
+  const tag = $('atlas-evidence');
+  if (!tag) return Promise.resolve();
+  return evidencePromise ||= inflate(tag.textContent).then(buffer => {
+    Object.assign(original, JSON.parse(new TextDecoder().decode(buffer)));
+    tag.remove();
+  });
+}
+for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
+function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
   const f = focus >= 0 ? model.nodes[focus] : null;
@@ -295,7 +308,8 @@ const KIND_LABEL = { concept: 'Definition', example: 'Example', figure: 'Figure'
 function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
-  element('p', description?.en || composed || concept.summary || 'No description available.', parent, 'definition');
+  const pending = !evidenceReady() && !description?.en && concept.description_findings?.length;
+  element('p', description?.en || composed || (pending ? 'Loading description…' : concept.summary) || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
@@ -384,6 +398,7 @@ function detail(i) {
     pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), String(e.type || 'related').replaceAll('_', ' ') + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });
   }
   if (n.status === 'core') renderReferences(n.id);
+  if (!evidenceReady()) { const serial = panelSerial; loadEvidence().then(() => { if (serial === panelSerial && model.nodes[i] === n) detail(i); }).catch(() => {}); }
   setSheet(true, true); h.focus({ preventScroll: true });
 }
 function locate(i, { collapse = false } = {}) {
@@ -468,7 +483,7 @@ window.visualViewport && window.visualViewport.addEventListener('resize', resize
 new ResizeObserver(() => { world.resize(); syncInset(); }).observe(canvas);
 function followAtlasLink() { const id = location.hash.slice(1); if (id && model && (model.index.has(id) || aliases.has(id))) locate(id); }
 window.addEventListener('hashchange', followAtlasLink);
-window.__atlas = { world, load, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
+window.__atlas = { world, load, loadEvidence, get data() { return original; }, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
 (async () => {
   let q = null; try { q = new URLSearchParams(location.search).get('data'); } catch {}
   world.setTop(mobile.matches ? 64 : 20); world.resize(); setSheet(false, true); syncInset();

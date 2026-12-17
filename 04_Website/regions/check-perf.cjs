@@ -103,8 +103,8 @@ async function sample(browser, phone, size, sweep) {
       for (const phone of [false, true]) {
         const result = await sample(browser, phone, size, true);
         const times = [result.ready];
-        for (let i = 0; i < 2; i++) times.push(Math.round(await sample(browser, phone, size, false)));
-        const median = times.slice().sort((a, b) => a - b)[1];
+        for (let i = 0; i < 4; i++) times.push(Math.round(await sample(browser, phone, size, false)));
+        const median = times.slice().sort((a, b) => a - b)[2];
         const label = (size === base.nodes.length ? 'release ' + core.concepts.length + ' concepts / ' : 'synthetic ') + size + (phone ? ' phone 4x' : ' desktop');
         console.log(label, { ...result, times, median });
         const budget = size >= 10000 ? (phone ? 1200 : 400) : (phone ? 1500 : 800);

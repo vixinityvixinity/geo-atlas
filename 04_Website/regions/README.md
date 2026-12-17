@@ -8,7 +8,7 @@ The [seeded layout](../../00_Master/ADR-regions-performance.md) still uses sprin
 
 Run `node layout-check.cjs` here. Seed 13 compares uniform 0.8 and 0.35 strengths on identical graphs. The ratio limit is 0.78 at 10k, 15k and 20k, with the existing 24-unit spacing check throughout. Each mixed growth case above 5k replays its own first 5k nodes and their internal edges. Absolute displacement by ID must stay within 0.01 world units. Reparenting, changed editorial anchors and reassessed links among existing nodes can change the layout.
 
-For release tests set `ATLAS_RELEASE_DIST` to the built dist and run `node check-touch.cjs` and `node check-perf.cjs`. At 10k the median of three fresh navigations through the populated draw must stay within 300 ms desktop and 1,200 ms on the 4× CPU phone proxy. The shell decodes inline gzip Core and geometry with DecompressionStream. If blob workers are unavailable the same decoder runs on the main thread. Include the hashed contours script for deep territories and fine outlines.
+For release tests set `ATLAS_RELEASE_DIST` to the built dist and run `node check-touch.cjs` and `node check-perf.cjs`. At 10k the median of five fresh navigations through the populated draw must stay within 400 ms desktop and 1,200 ms on the 4× CPU phone proxy. Findings, claims and finding sources ship as a separate `atlas-evidence` payload (about 70% of the Core JSON) that is inflated and parsed on first pointer, key or wheel input, so startup parses only the map data. The shell decodes inline gzip Core and geometry with DecompressionStream. If blob workers are unavailable the same decoder runs on the main thread. Include the hashed contours script for deep territories and fine outlines.
 
 ## Historical preview and test datasets
 

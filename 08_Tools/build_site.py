@@ -13,6 +13,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+EVIDENCE_KEYS = ("scientific_findings", "finding_sources", "claims")
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
 
 
@@ -164,8 +165,15 @@ def build():
         def pack(text):
             return base64.b64encode(gzip.compress(text.encode("utf-8"), mtime=0)).decode("ascii")
 
+        # Findings, claims and their sources only feed the inspector. Ship them as a separate lazy payload so
+        # startup parses about 30% of the Core JSON. The type is not application/gzip: the shell inflates it on demand.
+        full = json.loads(payload)
+        heavy = {key: full.pop(key) for key in EVIDENCE_KEYS if key in full}
+        def dump(value):
+            return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        evidence = f'<script id="atlas-evidence" type="application/gzip-lazy">{pack(dump(heavy))}</script>'
         html = html.replace('<script id="atlas-data" type="application/json">' + payload,
-                            '<script id="atlas-data" type="application/gzip">' + pack(payload))
+                            evidence + '<script id="atlas-data" type="application/gzip">' + pack(dump(full)))
         overview = pack(overview)
         slot = f'<script id="atlas-geometry" type="application/gzip" data-detail="{name}">'
         html = html.replace(marker, packaged_labs(snapshot, dist, records) + slot + overview + "</script>")

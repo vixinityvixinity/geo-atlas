@@ -46,8 +46,9 @@ async function check(browser, mobile) {
   assert.equal(await page.locator('#sheetToggle').getAttribute('aria-expanded'), 'false');
   assert.equal(await page.locator('#panelContent h2').first().textContent(), 'Browse');
   for (const key of ['claims', 'scientific_findings']) {
-    const statement = await page.evaluate(key => {
-      const data = JSON.parse(document.getElementById('atlas-data').textContent);
+    const statement = await page.evaluate(async key => {
+      await __atlas.loadEvidence();
+      const data = __atlas.data;
       const ids = new Set(__atlas.model.nodes.map(n => n.id));
       const row = data[key].find(r => ids.has(r.subject) &&
         (key !== 'claims' || r.graph_policy === 'audited'));
