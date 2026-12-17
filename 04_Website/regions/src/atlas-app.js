@@ -314,8 +314,8 @@ function showDefinition(concept, parent) {
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
   if (!description?.en) return;
   const sources = element('div', '', parent, 'description-sources');
-  if (description.status === 'model_drafted_source_checked') {
-    element('p', 'model-drafted, source-checked', sources);
+  if (description.status === 'model_drafted_source_checked' || description.status === 'model_drafted_source_checked_provisional') {
+    element('p', description.status.endsWith('_provisional') ? 'model-drafted, source-checked · provisional (single model)' : 'model-drafted, source-checked', sources);
   }
   for (const source of Object.values(description.sources)) {
     if (source.kind === 'wikipedia_revision') {
