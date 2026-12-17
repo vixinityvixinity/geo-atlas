@@ -40,10 +40,12 @@ $("#feed").innerHTML=DATA.diagrams.map(d=>`<figure id="f-${d.id}" data-d="${d.id
 // Anticipation: every part is tinted as tappable; a one-time ripple shows it as each diagram scrolls into view.
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.querySelectorAll(".part").forEach((g,i)=>{g.style.setProperty("--i",i);g.classList.add("cue")})}}),{threshold:.5});
 document.querySelectorAll("figure").forEach(f=>io.observe(f));
-// Keep tap targets >= 36 css px high regardless of diagram scale.
+// Fit highlight pills to the real rendered label (getBBox), and keep tap targets >= 36 css px high.
 function sizeHits(){document.querySelectorAll("figure").forEach(f=>{const s=f.querySelector("svg"),k=s.getBoundingClientRect().width/s.viewBox.baseVal.width;
- f.querySelectorAll(".tap").forEach(r=>{if(!r.dataset.h){r.dataset.h=r.getAttribute("height");r.dataset.y=r.getAttribute("y")}
-  const h=+r.dataset.h,want=Math.max(h,36/k),y=+r.dataset.y;r.setAttribute("height",want);r.setAttribute("y",y-(want-h)/2)})})}
+ f.querySelectorAll(".part").forEach(g=>{const t=g.querySelector("text"),b=t.getBBox(),hit=g.querySelector(".hit"),tap=g.querySelector(".tap");
+  const set=(r,x,y,w,h)=>{r.setAttribute("x",x);r.setAttribute("y",y);r.setAttribute("width",w);r.setAttribute("height",h)};
+  set(hit,b.x-5,b.y-2,b.width+10,b.height+4);
+  const w=Math.max(b.width+16,44/k),h=Math.max(b.height+12,36/k);set(tap,b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h)})})}
 addEventListener("resize",sizeHits);sizeHits();
 // ---- sheet: closed / peek / full, spring-driven
 let y=1e5,v=0,raf=0,state="closed",H=0,peekH=0,cur=null,vis=null;
