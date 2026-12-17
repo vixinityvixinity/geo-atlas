@@ -1,5 +1,10 @@
 # Changelog
 
+## Script for the 139 concepts without a description (not yet run)
+
+- Audit (`08_Tools/descriptions/fill_missing.py audit`, no model): 139 of 3,901 concepts have neither `description` nor `description_findings` (115 night01, 8 fill, 7 viewer demo, 5 follow-up, 3 pilot, 1 reviewed); 122 have a usable textbook claim; 11 have no claim and no summary. All 748 navigation headings lack a scope note.
+- `fill_missing.py run` drafts from textbook claims and a serially fetched Wikipedia intro (Sonnet), checks each sentence (Haiku), $2 cap, resumable; `scope` writes heading scope-note proposals (Haiku); `apply` writes passed descriptions as provisional. Proposals in `03_Atlas_Core/proposals/descriptions-missing/`.
+
 ## Faster map startup (lazy inspector evidence)
 
 - Release build (`08_Tools/build_site.py`) now ships `scientific_findings`, `finding_sources` and `claims` (about 12 of 17 MB of Core JSON) as a separate `atlas-evidence` payload. The shell inflates and parses it on first pointer, key or wheel input, or when an inspector opens; a concept whose description is composed from findings shows "Loading description…" until it arrives, then re-renders once.
