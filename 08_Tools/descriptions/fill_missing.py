@@ -3,6 +3,7 @@
   python fill_missing.py audit            # deterministic count, no model, no network (writes audit.json)
   python fill_missing.py run              # Wikipedia (serial) + Sonnet draft + Haiku sentence check; resumable
   python fill_missing.py scope            # Haiku one-line scope notes for headings (proposals only)
+  python fill_missing.py retry            # the concepts that failed in `run`, with hand-picked Wikipedia titles (retry_hints.json)
   python fill_missing.py apply [--check]  # deterministic: write passed descriptions into concepts.json
 
 Needs ANTHROPIC_API_KEY for run/scope (read from the Windows user environment if unset). Spend is capped at CAP
@@ -155,6 +156,26 @@ def wiki_source(label, aliases):
     return None
 
 
+def wiki_titles(titles, keys):
+    """Intro plus up to 3 keyword paragraphs of each named article (no search); ids W1, W2, ..."""
+    out = {}
+    for t in titles:
+        q = wiki_query(titles=t, prop="extracts|revisions|pageprops", explaintext=1, rvprop="ids", redirects=1)
+        p = (q.get("pages") or [{}])[0]
+        text = (p.get("extract") or "").strip()
+        if p.get("missing") or "disambiguation" in p.get("pageprops", {}) or len(text) < 80:
+            continue
+        paras = [x.strip() for x in text.split("\n") if len(x.strip()) > 60 and not x.startswith("=")]
+        low = [k.lower() for k in keys if k]
+        hits = [x for x in paras[1:] if any(k in x.lower() for k in low)][:3]
+        body = paras[0][:1500] + "".join("\n" + x[:600] for x in hits)
+        rev = p["revisions"][0]["revid"]
+        out["W%d" % (len(out) + 1)] = {"kind": "wikipedia_revision", "title": p["title"], "text": body[:2800],
+                                       "revision": rev, "license": "CC BY-SA 4.0",
+                                       "url": "https://en.wikipedia.org/w/index.php?oldid=%s" % rev}
+    return out
+
+
 def api_key():
     if not os.environ.get("ANTHROPIC_API_KEY"):
         import winreg
@@ -186,20 +207,22 @@ def parent_labels(heads):
     return out
 
 
-def pack(c, claims, parents):
+def pack(c, claims, parents, search=True):
     srcs = {}
     for i in c.get("claims", []):
         cl = claims.get(i)
         if cl and cl.get("status") != "flagged" and cl.get("statement"):
             srcs[i] = {"kind": "core_claim", "claim_id": i, "text": cl["statement"]}
-    w = wiki_source(c["label"]["en"], c.get("aliases"))
+    w = wiki_source(c["label"]["en"], c.get("aliases")) if search else None
     if w:
         srcs["WEN"] = w
     return srcs
 
 
-def block(c, srcs, parents):
+def block(c, srcs, parents, sense=None):
     t = "## %s | %s | type %s | parent: %s\n" % (c["id"], c["label"]["en"], c.get("type"), parents.get(c["id"], "-"))
+    if sense:
+        t += "Intended sense in this atlas: %s\n" % sense
     for k, v in srcs.items():
         t += "[%s] %s\n" % (k, v["text"])
     return t
@@ -210,18 +233,30 @@ def parse_json(text):
     return json.loads(m.group(0)) if m else {}
 
 
-def run():
+def run(retry=False):
     api_key()
     concepts = read(DATA / "concepts.json")
     claims = {c["id"]: c for c in read(DATA / "claims.json")}
     parents = parent_labels(read(DATA / "headings.json"))
-    done = {r["concept_id"] for r in lines("results.jsonl")}
-    todo = [c for c in missing(concepts) if c["id"] not in done]
+    hints = read(OUT / "retry_hints.json") if retry else {}
+    if retry:
+        failed = {r["concept_id"] for r in lines("results.jsonl") if not r["passed"]}
+        retried = {r["concept_id"] for r in lines("results.jsonl") if r.get("retry")}
+        todo = [c for c in concepts if c["id"] in hints and c["id"] in failed and c["id"] not in retried and not has_description(c)]
+    else:
+        done = {r["concept_id"] for r in lines("results.jsonl")}
+        todo = [c for c in missing(concepts) if c["id"] not in done]
     print("to do:", len(todo))
     for i in range(0, len(todo), BATCH):
         group = todo[i:i + BATCH]
-        packs = {c["id"]: pack(c, claims, parents) for c in group}
-        draft = parse_json(ask(SONNET, DRAFT, "\n".join(block(c, packs[c["id"]], parents) for c in group)))
+        packs = {}
+        for c in group:
+            if retry:
+                packs[c["id"]] = pack(c, claims, parents, search=False)
+                packs[c["id"]].update(wiki_titles(hints[c["id"]]["titles"], c["label"]["en"].lower().split() + hints[c["id"]].get("keys", [])))
+            else:
+                packs[c["id"]] = pack(c, claims, parents)
+        draft = parse_json(ask(SONNET, DRAFT, "\n".join(block(c, packs[c["id"]], parents, hints.get(c["id"], {}).get("sense")) for c in group)))
         checks = {}
         items = []
         for c in group:
@@ -247,13 +282,13 @@ def run():
             append("results.jsonl", {
                 "concept_id": c["id"], "label": c["label"]["en"], "passed": ok, "sentences": sents,
                 "kept_sentences": kept, "checks": {k: v for k, v in checks.items() if k.startswith(c["id"] + ".")},
-                "sources": src, "had_sources": sorted(packs[c["id"]])})
+                "sources": src, "had_sources": sorted(packs[c["id"]]), "retry": retry})
         print("%d/%d done, $%.3f" % (min(i + BATCH, len(todo)), len(todo), spent()), flush=True)
     report()
 
 
 def report():
-    res = {r["concept_id"]: r for r in lines("results.jsonl")}
+    res = {r["concept_id"]: r for r in lines("results.jsonl")}  # a later (retry) row replaces the first
     ok = [r for r in res.values() if r["passed"]]
     no_src = [r for r in res.values() if not r["had_sources"]]
     out = ["# Descriptions for concepts that had none", "",
@@ -292,7 +327,8 @@ def scope():
 # ---------- apply ----------
 def build():
     out = {}
-    for r in lines("results.jsonl"):
+    latest = {r["concept_id"]: r for r in lines("results.jsonl")}
+    for r in latest.values():
         if not r["passed"]:
             continue
         sents = r["sentences"]
@@ -326,5 +362,5 @@ def apply():
 
 
 if __name__ == "__main__":
-    {"audit": audit, "run": run, "scope": scope, "apply": apply, "report": report}.get(
+    {"audit": audit, "run": run, "retry": lambda: run(True), "scope": scope, "apply": apply, "report": report}.get(
         sys.argv[1] if len(sys.argv) > 1 else "", lambda: print(__doc__))()
