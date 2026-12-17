@@ -360,10 +360,10 @@ function fitParts(fig) {
     set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);
   }
 }
-function buildDiagram(d, id, parent) {
+function buildDiagram(d, id, parent, opts) {
   const fig = element('figure', '', parent, 'diagram');
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
-  zoomable(fig);
+  zoomable(fig, opts);
   const cap = element('figcaption', d.title + ' · ', fig);
   if (d.source.origin === 'commons') { const a = element('a', d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   else cap.append('original drawing, not to scale');
@@ -377,7 +377,7 @@ function buildDiagram(d, id, parent) {
   return fig;
 }
 // Scale a figure: pinch, ctrl/trackpad wheel or the +/− buttons; drag to pan when zoomed; double-tap/click resets.
-function zoomable(fig) {
+function zoomable(fig, opts = {}) {
   const svg = fig.querySelector('svg'); if (!svg) return;
   const view = document.createElement('div'); view.className = 'zoom-view'; fig.prepend(view); view.append(svg);
   const ctl = element('div', '', view, 'zoom-ctl');
@@ -396,9 +396,11 @@ function zoomable(fig) {
   button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
   button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
   view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
+  view._zoom = { get s() { return s; }, zoomAt, reset }; // a host (the phone card) can drive pinch itself
   view.addEventListener('pointerdown', e => {
     if (e.target.closest('.zoom-ctl')) return;
     quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    if (pts.size === 2 && opts.pinch === false) { pan = null; return; }
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
     else if (pts.size === 1) pan = { x: e.clientX - tx, y: e.clientY - ty, sx: e.clientX, sy: e.clientY };
   });
@@ -410,7 +412,7 @@ function zoomable(fig) {
   const up = e => {
     pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
     if (moved) { quiet = true; return; }
-    if (e.type === 'pointerup' && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
+    if (e.type === 'pointerup' && opts.dblTap !== false && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
   };
   view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
   new ResizeObserver(() => apply()).observe(view);
@@ -458,7 +460,7 @@ function renderDiagrams(id, parent) {
   if (mobile.matches) {
     showPip(list, id);
     for (const d of list) {
-      const row = button('', e => openFull(list, id, e.currentTarget.querySelector('.thumb-svg').getBoundingClientRect()), parent, 'diagram-thumb');
+      const row = button('', () => expandPip(), parent, 'diagram-thumb');
       const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
       element('span', d.title, row);
     }
@@ -472,59 +474,38 @@ function renderDiagrams(id, parent) {
   }
 }
 
-// ---------------------------------------------------------------- phone: floating diagram card + full-screen viewer
-// The card is a handle you can throw to any corner (or tuck off an edge); reading happens full screen.
-let fullView = null, pip = null, pipList = [], pipId = null;
-const pipPrefs = Object.assign({ corner: 'br', w: 0.46, tucked: null }, loadPrefSafe('tgeo.pip'));
+// ---------------------------------------------------------------- phone: floating diagram card
+// One surface, no modes: drag or throw the card to a corner, tuck it off an edge, and pinch it.
+// Pinching out first grows the card to full width, then zooms inside the diagram; pinching in undoes it in reverse.
+let pip = null, pipList = [], pipId = null;
+const pipPrefs = Object.assign({ corner: 'br', w: 0.46, small: 0.46, tucked: null }, loadPrefSafe('tgeo.pip'));
 function loadPrefSafe(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
 function savePip() { try { localStorage.setItem('tgeo.pip', JSON.stringify(pipPrefs)); } catch {} }
 function aspectOf(d) { const m = /viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/.exec(d.svg); return m ? +m[2] / +m[1] : .7; }
-function openFull(list, id, from) {
-  closePeek();
-  if (!fullView) {
-    fullView = element('div', '', document.body, 'diagram-full'); fullView.hidden = true; fullView.setAttribute('role', 'dialog');
-    const bar = element('header', '', fullView); element('span', '', bar, 'grab'); element('b', '', bar);
-    button('×', closeFull, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
-    element('div', '', fullView, 'full-body');
-    let y0 = null, dy = 0;
-    bar.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; dy = 0; bar.setPointerCapture(e.pointerId); fullView.style.transition = 'none'; });
-    bar.addEventListener('pointermove', e => { if (y0 === null) return; dy = Math.max(0, e.clientY - y0); fullView.style.translate = '0 ' + dy + 'px'; });
-    const end = () => { if (y0 === null) return; y0 = null; fullView.style.transition = ''; fullView.style.translate = ''; if (dy > 80) closeFull(); };
-    bar.addEventListener('pointerup', end); bar.addEventListener('pointercancel', end);
-    addEventListener('resize', () => { if (!fullView.hidden) fitFull(); });
-  }
-  const body = fullView.querySelector('.full-body'); body.replaceChildren();
-  fullView.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
-  for (const d of list) { const f = buildDiagram(d, id, body); f.dataset.aspect = aspectOf(d); }
-  fullView.hidden = false; if (pip) pip.hidden = true; fitFull();
-  const view = body.querySelector('.zoom-view');
-  if (from && view && !reduced.matches) { // grow out of the card or thumbnail it came from
-    const to = view.getBoundingClientRect(), k = from.width / to.width;
-    view.animate([{ transformOrigin: '0 0', transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${k})` }, { transformOrigin: '0 0', transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23,1,.32,1)' });
-    fullView.animate([{ backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: getComputedStyle(fullView).backgroundColor }], { duration: 240, easing: 'ease-out' });
-  }
-}
-function fitFull() { // in landscape, size each figure to the screen height so labels get as large as possible
-  const body = fullView.querySelector('.full-body'), avail = body.clientHeight - 40;
-  for (const f of body.querySelectorAll('figure.diagram')) { const v = f.querySelector('.zoom-view'); v.style.maxWidth = Math.max(200, avail / f.dataset.aspect) + 'px'; v.style.margin = '0 auto'; requestAnimationFrame(() => fitParts(f)); }
-}
-function closeFull() { if (!fullView || fullView.hidden) return; closePeek(); fullView.hidden = true; if (pip && pipList.length && mobile.matches) pip.hidden = false; }
+const PIP_MIN = .3, pipMax = () => (innerWidth - 20) / innerWidth;
+const pipZoom = () => pip && pip.querySelector('.zoom-view')?._zoom;
 function showPip(list, id) {
   pipList = list; pipId = id;
   if (!list.length) { if (pip) pip.hidden = true; return; }
   if (!pip) buildPip();
-  const t = pip.querySelector('.thumb-svg'); t.innerHTML = list[0].svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
-  pip.setAttribute('aria-label', 'Open diagram: ' + list[0].title);
-  pip.hidden = false; pip._aspect = aspectOf(list[0]); sizePip(); snapPip(0, 0, true);
+  const body = pip.querySelector('.pip-body'); body.replaceChildren();
+  buildDiagram(list[0], id, body, { pinch: false, dblTap: false });
+  pip._aspect = aspectOf(list[0]); pip.hidden = false; sizePip(); snapPip(0, 0, true);
+  requestAnimationFrame(() => body.querySelectorAll('figure.diagram').forEach(fitParts));
 }
-function pipRect() { const w = clamp(pipPrefs.w, .3, .8) * innerWidth; return { w, h: w * (pip._aspect || .7) + 8 }; }
-function sizePip() { const { w, h } = pipRect(); pip.style.width = w + 'px'; pip.style.height = h + 'px'; }
+function pipRect() { const w = clamp(pipPrefs.w, PIP_MIN, pipMax()) * innerWidth; return { w, h: w * (pip._aspect || .7) + 8 }; }
+function sizePip(anim) {
+  const { w, h } = pipRect(); pip.classList.toggle('full', pipPrefs.w >= pipMax() - .005);
+  pip.style.transition = anim && !reduced.matches ? 'width .3s cubic-bezier(.23,1,.32,1), height .3s cubic-bezier(.23,1,.32,1)' : 'none';
+  pip.style.width = w + 'px'; pip.style.height = h + 'px';
+  if (anim) setTimeout(() => pip.querySelectorAll('figure.diagram').forEach(fitParts), 320);
+}
 function pipTarget() {
   const { w, h } = pipRect(), m = 10, brand = document.querySelector('.brand')?.getBoundingClientRect();
   const top = (brand ? brand.bottom : 60) + m, bottom = innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock')) || 58) - h - 70;
-  const c = pipPrefs.corner, y = c[0] === 't' ? top : Math.max(top, bottom);
+  const y = pipPrefs.corner[0] === 't' ? top : Math.max(top, bottom);
   if (pipPrefs.tucked) return { x: pipPrefs.tucked === 'l' ? -w + 24 : innerWidth - 24, y };
-  return { x: c[1] === 'l' ? m : innerWidth - w - m, y };
+  return { x: pipPrefs.corner[1] === 'l' ? m : innerWidth - w - m, y };
 }
 const pipPos = { x: 0, y: 0, vx: 0, vy: 0, raf: 0 };
 function placePip() { pip.style.transform = `translate(${pipPos.x}px, ${pipPos.y}px)`; }
@@ -538,39 +519,55 @@ function snapPip(vx, vy, jump) {
     pipPos.raf = requestAnimationFrame(step); };
   pipPos.raf = requestAnimationFrame(step);
 }
+function setPipWidth(w, anim) { pipPrefs.w = clamp(w, PIP_MIN, pipMax()); if (pipPrefs.w < .8) pipPrefs.small = pipPrefs.w; sizePip(anim); snapPip(0, 0); }
+function expandPip() { pipPrefs.tucked = null; setPipWidth(pipMax(), true); savePip(); }
+function shrinkPip() { pipZoom()?.reset(); setPipWidth(pipPrefs.small || .46, true); savePip(); }
 function buildPip() {
-  pip = element('button', '', document.body, 'pip'); pip.type = 'button'; pip.hidden = true;
-  element('span', '', pip, 'thumb-svg');
-  const pts = new Map(); let start = null, hist = [], pinch = null, moved = false;
+  pip = element('div', '', document.body, 'pip'); pip.hidden = true; pip.setAttribute('role', 'group'); pip.setAttribute('aria-label', 'Diagram');
+  element('div', '', pip, 'pip-body');
+  const pts = new Map(); let start = null, hist = [], pinchD = 0, moved = false, quiet = false, lastTap = 0;
+  pip.addEventListener('click', e => { if (quiet) { quiet = false; e.stopPropagation(); e.preventDefault(); } }, true);
   pip.addEventListener('pointerdown', e => {
-    cancelAnimationFrame(pipPos.raf); pip.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); cancelAnimationFrame(pipPos.raf);
     if (pts.size === 1) { start = { x: e.clientX - pipPos.x, y: e.clientY - pipPos.y, sx: e.clientX, sy: e.clientY }; hist = [[e.timeStamp, pipPos.x, pipPos.y]]; moved = false; }
-    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), w: pipPrefs.w }; moved = true; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinchD = Math.hypot(a.x - b.x, a.y - b.y); moved = true; start = null; pip.style.transition = 'none'; }
   });
   pip.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pinch && pts.size >= 2) { const [a, b] = [...pts.values()]; pipPrefs.w = clamp(pinch.w * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, .3, .95); const { w } = pipRect(); pip.style.width = w + 'px'; pip.style.height = w * (pip._aspect || .7) + 8 + 'px'; return; }
-    if (!start) return;
+    if (pts.size >= 2 && pinchD) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); let f = d / pinchD; pinchD = d;
+      const z = pipZoom(), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      if (f > 1) { // grow the card first, then zoom inside it
+        const room = pipMax() / pipPrefs.w, g = Math.min(f, room); if (g > 1.0005) { pipPrefs.w *= g; sizePip(); snapPip(0, 0, true); } f /= g; if (f > 1.0005 && z) z.zoomAt(f, cx, cy);
+      } else if (f < 1) { // unzoom first, then shrink the card
+        if (z && z.s > 1.001) { const before = z.s; z.zoomAt(f, cx, cy); f = f * before / z.s; if (f > .9995) return; }
+        pipPrefs.w = Math.max(PIP_MIN, pipPrefs.w * f); sizePip(); snapPip(0, 0, true);
+      }
+      return;
+    }
+    if (!start || (pipZoom()?.s || 1) > 1.01) return; // zoomed: one finger pans the diagram instead
     if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < 6) return;
-    moved = true; pip.classList.add('dragging');
-    pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
+    if (!moved) { try { pip.setPointerCapture(e.pointerId); } catch {} pip.classList.add('dragging'); }
+    moved = true; pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size) return;
-    pip.classList.remove('dragging');
-    if (pinch) { pinch = null; start = null; if (pipPrefs.w > .8) { pipPrefs.w = .46; savePip(); sizePip(); openFull(pipList, pipId, pip.getBoundingClientRect()); return; } savePip(); snapPip(0, 0); return; }
-    start = null;
-    if (!moved) { if (pipPrefs.tucked) { pipPrefs.tucked = null; savePip(); snapPip(0, 0); } else openFull(pipList, pipId, pip.getBoundingClientRect()); return; }
+    pip.classList.remove('dragging'); if (moved) quiet = true;
+    if (pinchD) { pinchD = 0; start = null; if (pipPrefs.w < .8) pipPrefs.small = pipPrefs.w; sizePip(); savePip(); snapPip(0, 0); pip.querySelectorAll('figure.diagram').forEach(fitParts); return; }
+    if (!start) return; start = null;
+    if (!moved) { // tap: a tucked card comes back; a double-tap on empty space grows or shrinks it
+      if (pipPrefs.tucked) { pipPrefs.tucked = null; savePip(); snapPip(0, 0); quiet = true; return; }
+      if (e.target.closest('.part, .zoom-ctl')) return;
+      if (e.timeStamp - lastTap < 300) { lastTap = 0; pip.classList.contains('full') ? shrinkPip() : expandPip(); } else lastTap = e.timeStamp;
+      return;
+    }
     const a = hist[0], b = hist[hist.length - 1], dt = Math.max(1, b[0] - a[0]), vx = (b[1] - a[1]) / dt * 1e3, vy = (b[2] - a[2]) / dt * 1e3;
-    const { w } = pipRect(), px = pipPos.x + vx * .2, py = pipPos.y + vy * .2, cx = px + w / 2; // project where the throw is heading
-    const now = pipPos.x + w / 2; // tuck only when dragged half off an edge, not when thrown toward a corner
-    if (now < 24) pipPrefs.tucked = 'l'; else if (now > innerWidth - 24) pipPrefs.tucked = 'r';
-    else { pipPrefs.tucked = null; pipPrefs.corner = (py + w * (pip._aspect || .7) / 2 < innerHeight / 2 ? 't' : 'b') + (cx < innerWidth / 2 ? 'l' : 'r'); }
+    const { w, h } = pipRect(), now = pipPos.x + w / 2, cx = now + vx * .2, py = pipPos.y + vy * .2; // project where the throw is heading
+    if (now < 24) pipPrefs.tucked = 'l'; else if (now > innerWidth - 24) pipPrefs.tucked = 'r'; // tuck only when dragged half off an edge
+    else { pipPrefs.tucked = null; pipPrefs.corner = (py + h / 2 < innerHeight / 2 ? 't' : 'b') + (cx < innerWidth / 2 ? 'l' : 'r'); }
     savePip(); snapPip(vx, vy);
   };
   pip.addEventListener('pointerup', end); pip.addEventListener('pointercancel', end);
-  pip.addEventListener('click', e => e.preventDefault());
-  pip.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openFull(pipList, pipId, pip.getBoundingClientRect()); } });
   addEventListener('resize', () => { if (!pip.hidden) { sizePip(); snapPip(0, 0, true); } });
 }
 
@@ -628,7 +625,7 @@ let peekCard = null, peekPart = null;
 function peek(part, g, here) {
   if (!peekCard) {
     peekCard = element('div', '', document.body, 'peek glass'); peekCard.setAttribute('role', 'dialog'); peekCard.tabIndex = -1;
-    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); locate(c); } });
+    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip(); if (diagramWin && !diagramWin.hidden) diagramWin.querySelectorAll('.zoom-view').forEach(v => v._zoom?.reset()); locate(c, { collapse: true }); } });
     let y0 = null, dy = 0;
     peekCard.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; peekCard.setPointerCapture(e.pointerId); peekCard.classList.add('drag'); });
     peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
@@ -654,7 +651,7 @@ function peek(part, g, here) {
 addEventListener('keydown', e => {
   if (e.key !== 'Escape' || e.defaultPrevented) return;
   if (peekCard && peekCard.classList.contains('open')) closePeek();
-  else if (fullView && !fullView.hidden) closeFull();
+  else if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip();
   else if (diagramWin && !diagramWin.hidden) { diagramWin.hidden = true; }
   else return;
   e.preventDefault(); e.stopImmediatePropagation();
