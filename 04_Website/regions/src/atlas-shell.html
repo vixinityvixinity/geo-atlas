@@ -82,7 +82,6 @@ const atlasReady = unpackAtlas();
       <span>Reset position</span>
     </button>
     <div class="map-tools">
-      <button id="langToggle" type="button" class="glass tool lang" aria-pressed="false" aria-label="Show Thai labels" title="Label language">EN</button>
       <div class="glass zoom-controls" role="group" aria-label="Map view">
         <button class="tool" id="zoomout" type="button" aria-label="Zoom out">−</button>
         <button class="tool" id="zoomin" type="button" aria-label="Zoom in">+</button>
@@ -106,6 +105,7 @@ const atlasReady = unpackAtlas();
 <template id="searchTemplate">
   <h2 tabindex="-1">Search</h2>
   <label class="search-field"><span class="icon search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="Try monsoon, GIS or ท่องเที่ยว" aria-label="Search concepts in English or Thai" autocomplete="off"></label>
+  <button type="button" class="lang-switch" aria-pressed="false" aria-label="Show Thai map labels"></button>
   <p id="resultStatus" class="result-status" role="status"></p>
   <div class="concept-list"></div>
 </template>

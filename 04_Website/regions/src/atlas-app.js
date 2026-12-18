@@ -215,7 +215,7 @@ function loadEvidence() {
   });
 }
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
-function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; }
+function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
   const f = focus >= 0 ? model.nodes[focus] : null;
@@ -914,10 +914,9 @@ function renderDetail(i, into, win) {
   element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
   const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
-  const actions = element('div', '', panelContent, 'actions');
-  button('Center on map', () => locate(i, { collapse: true }), actions);
-  if (n.parent >= 0 || kids[i]?.length) button('Browse here', () => focusOn(kids[i]?.length ? i : n.parent), actions);
-  for (const a of assetsBy.get(n.id) || []) if (a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file)) button('Open ' + a.caption_en, () => openLab(a), actions);
+  // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
+  const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
+  if (labs.length) { const actions = element('div', '', panelContent, 'actions'); for (const a of labs) button('Open ' + a.caption_en, () => openLab(a), actions); }
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
   if (n.status === 'core') {
@@ -1007,6 +1006,7 @@ function openSearch() {
   if (!searchRows) buildSearch();
   if (!$('search')) {
     setPanel('Search'); $('browseBack').hidden = false; panelContent.append($('searchTemplate').content.cloneNode(true));
+    { const sw = panelContent.querySelector('.lang-switch'); syncLangSwitch(sw); sw.onclick = toggleLang; }
     const input = $('search'), list = panelContent.querySelector('.concept-list');
     function update() {
       const q = fold(input.value.trim());
@@ -1032,7 +1032,7 @@ $('labDialog').addEventListener('close', () => $('labFrame')?.remove());
 
 // ---------------------------------------------------------------- sheet and chrome
 function syncInset() { const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
-{ const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); }; }
+{ const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); syncChrome(); }; }
 $('searchTrigger').onclick = openSearch;
 $('browseBack').onclick = () => { focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); };
 $('reset').onclick = () => {
@@ -1044,18 +1044,50 @@ $('reset').onclick = () => {
   setSheet(false);
   world.fit();
 };
+// Controls and chrome appear when they can help: Reset once the view has moved off home, the title only while the whole map is in view.
+function syncChrome() {
+  const h = world.homeView(), c = world.camera;
+  const away = world.selected >= 0 || focus >= 0 || !!$('search') || (h && (Math.abs(Math.log(c.z / h.z)) > .1 || Math.hypot(c.x - h.x, c.y - h.y) * c.z > 48));
+  $('reset').classList.toggle('away', !!away);
+  document.querySelector('.brand').classList.toggle('quiet', !!h && (c.z > h.z * 1.4 || (mobile.matches && sheet.open)));
+}
+world.on('camera', syncChrome);
 $('zoomin').onclick = () => world.zoomAt(1.4);
 $('zoomout').onclick = () => world.zoomAt(1 / 1.4);
-$('langToggle').onclick = () => { lang = lang === 'en' ? 'th' : 'en'; world.setLang(lang); $('langToggle').textContent = lang === 'en' ? 'EN' : 'ไทย'; $('langToggle').setAttribute('aria-pressed', lang === 'th'); world.state.place = null; if (world.selected >= 0) { const i = world.selected, open = sheet.open; detail(i); if (!open) setSheet(false, true); } else if (!$('search')) renderBrowse(); };
-canvas.addEventListener('keydown', e => {
-  const k = e.key, step = 80 / world.camera.z, c = world.camera;
-  if (k === '+' || k === '=') { e.preventDefault(); $('zoomin').onclick(); } else if (k === '-') { e.preventDefault(); $('zoomout').onclick(); } else if (k === '0') { e.preventDefault(); world.fit(); }
-  else if (k.startsWith('Arrow')) { e.preventDefault(); world.flyTo({ x: c.x + (k === 'ArrowRight' ? step : k === 'ArrowLeft' ? -step : 0), y: c.y + (k === 'ArrowDown' ? step : k === 'ArrowUp' ? -step : 0), z: c.z }); }
-});
+// The label-language switch lives in search, where language already matters.
+function syncLangSwitch(b) { b.textContent = 'Map labels: ' + (lang === 'en' ? 'English' : 'ไทย'); b.setAttribute('aria-pressed', lang === 'th'); }
+function toggleLang() {
+  lang = lang === 'en' ? 'th' : 'en'; world.setLang(lang); document.querySelectorAll('.lang-switch').forEach(syncLangSwitch); world.state.place = null;
+  if ($('search')) return;
+  if (world.selected >= 0) { const i = world.selected, open = sheet.open; detail(i); if (!open) setSheet(false, true); } else renderBrowse();
+}
+// Keyboard: nothing here animates except the camera spring, which stays interruptible so a held key moves continuously.
+function mapKey(e) {
+  const k = e.key, big = e.shiftKey ? 3 : 1, c = world.camera, step = 80 * big / c.z;
+  if (k === '+' || k === '=') $('zoomin').onclick(); else if (k === '-' || k === '_') $('zoomout').onclick();
+  else if (k === '0') world.fit(); else if (k === 'Home') $('reset').onclick();
+  else if (k.startsWith('Arrow')) world.flyTo({ x: c.x + (k === 'ArrowRight' ? step : k === 'ArrowLeft' ? -step : 0), y: c.y + (k === 'ArrowDown' ? step : k === 'ArrowUp' ? -step : 0), z: c.z });
+  else return false;
+  e.preventDefault(); return true;
+}
+const SHORTCUTS = [['/ or Ctrl+F', 'Search'], ['Esc', 'Close search, panel or this list'], ['+  −', 'Zoom'], ['0', 'Fit the whole map'], ['Home', 'Reset position'], ['Arrows (Shift = faster)', 'Pan'], ['?', 'This list']];
+let shortcutList = null;
+function toggleShortcuts(show = !shortcutList) {
+  if (!show) { shortcutList?.remove(); shortcutList = null; return; }
+  shortcutList = element('div', '', $('stage'), 'shortcuts glass'); shortcutList.setAttribute('role', 'dialog'); shortcutList.setAttribute('aria-label', 'Keyboard shortcuts');
+  element('h2', 'Keyboard shortcuts', shortcutList);
+  for (const [keys, what] of SHORTCUTS) { const row = element('p', '', shortcutList); element('kbd', keys, row); element('span', what, row); }
+}
 document.addEventListener('keydown', e => {
   if ($('labDialog').open) return;
-  if (e.key === 'Escape') { if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); }
-  else if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.matches('input,textarea,[contenteditable]')) { e.preventDefault(); openSearch(); }
+  const typing = e.target.matches('input,textarea,[contenteditable]');
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
+  if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }
+  if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === '/') { e.preventDefault(); toggleShortcuts(false); openSearch(); }
+  else if (e.key === '?') { e.preventDefault(); toggleShortcuts(); }
+  else if (shortcutList) toggleShortcuts(false);
+  else if (e.target === canvas || e.target === document.body) mapKey(e);
 });
 mobile.addEventListener('change', () => { world.setTop(mobile.matches ? 64 : 20); setSheet(false, true); world.resize(); });
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);
