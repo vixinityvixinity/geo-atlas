@@ -18,3 +18,4 @@ Pilots P001-P004 are drafts awaiting design and scientific review.
 
 ## Physical Geology 2e figure index
 `python3 08_Tools/diagrams/pg_figures.py --pdf <Physical-Geology-2nd-Edition.pdf>` (poppler `pdftotext`, no network, no AI) writes `audit/physgeo-figures.json`: figure id, caption, image description, PDF page, licence class from the book's "Exceptions to the CC BY Licence" page, matched Core concepts. Kept = CC BY (default) or CC BY-SA only; all other exceptions dropped. Recall is partial (captions not found for some figures); the PDF itself (260 MB) is not committed. Figure images must be cropped from the PDF page later and checked by a person.
+`python3 08_Tools/diagrams/pg_crop.py --pdf <book.pdf>` crops the kept diagram-like figures to `pg-figures/PG-<fig>.png` with `manifest.json` (credit, licence, caption, matched concepts). Needs poppler and Pillow; no AI.
