@@ -464,6 +464,95 @@ function frontWin(w) {
   for (const o of conceptWins.values()) o.classList.toggle('front', o === w);
   w.style.zIndex = ++topZ; if (w._diagram && !w._diagram.hidden) w._diagram.style.zIndex = topZ;
 }
+// ---- Smart placement: nothing is hard-coded to a corner. Every new window scores candidate rectangles and takes the best:
+// a heavy penalty for covering the clicked node (plus padding), penalties for overlapping open windows or the docked Browse
+// panel, a penalty for leaving the free area, and a small pull toward where it wants to be (the corner for a concept,
+// beside its concept window for a diagram). Windows the reader has already moved are never touched; only new ones are placed.
+const NODE_PAD = 64;
+let nodeBias = { x: 0, y: 0 };
+function nodeSpot(i) {
+  const S = world.state, st = $('stage').getBoundingClientRect();
+  if (i < 0 || !S) return null;
+  if (!S.anim) { nodeBias = { x: 0, y: 0 }; const p = world.position(i); return { x: st.left + p.x, y: st.top + p.y }; } // camera at rest: the real position
+  return { x: st.left + S.W / 2 + nodeBias.x, y: st.top + (S.top + S.H - S.inset) / 2 + nodeBias.y }; // still flying: it will end at the middle (or where we pan it to)
+}
+// When a window covers the node, slide the map to the nearest spot where the node (plus padding) is clear of every window.
+function panNodeClear(i) {
+  const S = world.state, node = nodeSpot(i); if (!S || !node) return;
+  const a = freeArea(), others = obstacles(null);
+  const clear = (x, y, pad) => others.every(o => !overlapArea({ l: x - pad, r: x + pad, t: y - pad, b: y + pad }, o));
+  let best = null;
+  for (const pad of [NODE_PAD, 40, 22]) { // crowded screen: settle for less breathing room around the node rather than none
+    if (clear(node.x, node.y, pad)) return;
+    for (let x = a.left + pad; x <= a.right - pad; x += 16) for (let y = a.top + pad; y <= a.bottom - pad; y += 16) if (clear(x, y, pad)) { const d = Math.hypot(x - node.x, y - node.y); if (!best || d < best.d) best = { x, y, d }; }
+    if (best) break;
+  }
+  if (!best) return;
+  const z = S.anim ? Math.exp(S.anim.lz) : S.cam.z, c = S.anim ? S.anim : S.cam, sx = best.x - node.x, sy = best.y - node.y;
+  nodeBias = { x: nodeBias.x + sx, y: nodeBias.y + sy };
+  world.flyTo({ x: c.x - sx / z, y: c.y - sy / z, z });
+}
+const overlapArea = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+function layoutRect(e) { // where the window rests, ignoring any entry animation in flight
+  const st = $('stage').getBoundingClientRect(), p = e._pos || { x: 0, y: 0 }, l = st.left + e.offsetLeft + p.x, t = st.top + e.offsetTop + p.y;
+  return { left: l, top: t, right: l + e.offsetWidth, bottom: t + e.offsetHeight };
+}
+function obstacles(except) {
+  const out = [];
+  for (const w of conceptWins.values()) for (const e of [w, w._diagram]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  return out;
+}
+function scoreRect(c, a, node, others, want) {
+  let s = 0;
+  const area = (c.r - c.l) * (c.b - c.t);
+  if (node) s += 1e4 * (overlapArea(c, { l: node.x - NODE_PAD, r: node.x + NODE_PAD, t: node.y - NODE_PAD, b: node.y + NODE_PAD }) > 0 ? 1 : 0);
+  for (const o of others) s += 400 * overlapArea(c, o) / area;
+  const out = Math.max(0, a.left - c.l) + Math.max(0, c.r - a.right) + Math.max(0, a.top - c.t) + Math.max(0, c.b - a.bottom);
+  s += 40 * out;
+  if (want) s += 0.01 * Math.hypot(c.l - want.x, c.t - want.y);
+  return s;
+}
+function bestRect(cands, a, node, others, want) {
+  let best = null;
+  for (const c of cands) { const sc = scoreRect(c, a, node, others, want) + (c.cost || 0); if (!best || sc < best.score) best = { ...c, score: sc }; }
+  return best;
+}
+function placeAt(el, rect, from) { // position in the stage, then ease out from the node
+  const st = $('stage').getBoundingClientRect();
+  Object.assign(el.style, { left: (rect.l - st.left) + 'px', top: (rect.t - st.top) + 'px', right: 'auto' });
+  el._pos = null; el.style.translate = '';
+  if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return;
+  const dx = from.x - (rect.l + rect.r) / 2, dy = from.y - (rect.t + rect.b) / 2;
+  el.animate([{ transform: `translate(${dx * 0.35}px, ${dy * 0.35}px) scale(.82)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+}
+function placeConcept(w, i, width, height) {
+  const a = freeArea(), node = nodeSpot(i), others = obstacles(w), cands = [];
+  const wantX = a.right - width, wantY = a.top, want = { x: wantX, y: wantY };
+  for (let x = a.left; x <= a.right - width + 0.5; x += 32) for (let y = a.top; y <= a.bottom - height + 0.5; y += 32) cands.push({ l: x, t: y, r: x + width, b: y + height });
+  for (let k = 0; k < conceptWins.size + 1; k++) cands.push({ l: wantX - k * 30, t: wantY + k * 30, r: wantX - k * 30 + width, b: wantY + k * 30 + height, cost: -3 }); // cascade
+  if (!cands.length) cands.push({ l: a.left, t: a.top, r: a.left + width, b: a.top + height });
+  const b = bestRect(cands, a, node, others, want);
+  w._sized = false; w.style.width = width + 'px'; w.style.height = height + 'px';
+  placeAt(w, b, node);
+}
+function placeDiagram(dw, win, i, width, height) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
+  const a = freeArea(), node = nodeSpot(i), r = layoutRect(win), others = obstacles(dw), cands = [], g = 10;
+  const widths = [...new Set([width, Math.max(320, Math.min(width, 560)), 320])].filter(v => v <= a.right - a.left);
+  for (const w of widths) {
+    const h = Math.min(height, a.bottom - a.top), shrink = (width - w) * 0.2;
+    for (const dy of [0, -80, 80, -160, 160]) for (const side of ['l', 'r']) {
+      const l = side === 'l' ? r.left - g - w : r.right + g, t = r.top + dy;
+      cands.push({ l, t, r: l + w, b: t + h, cost: shrink + Math.abs(dy) * 0.05 });
+    }
+    for (const dx of [0, -120, 120]) { const l = r.left + dx; cands.push({ l, t: r.bottom + g, r: l + w, b: r.bottom + g + h, cost: shrink + 30 }); cands.push({ l, t: r.top - g - h, r: l + w, b: r.top - g, cost: shrink + 30 }); }
+  }
+  // anywhere else on the map, so long as it stays near its concept window (the node may sit between the two)
+  const gapTo = (l, t, w, h) => Math.hypot(Math.max(0, r.left - (l + w), l - r.right), Math.max(0, r.top - (t + h), t - r.bottom));
+  for (const w of widths) { const h = Math.min(height, a.bottom - a.top);
+    for (let x = a.left; x <= a.right - w + 0.5; x += 32) for (let y = a.top; y <= a.bottom - h + 0.5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * 0.2 + gapTo(x, y, w, h) * 0.08 }); }
+  return bestRect(cands, a, node, others, null);
+}
 function openConceptWin(i) {
   let w = conceptWins.get(i);
   if (!w) {
@@ -472,11 +561,11 @@ function openConceptWin(i) {
     const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
     button('×', () => closeConceptWin(i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
     w._body = element('div', '', w, 'concept-body'); w._i = i;
-    const a = freeArea(), size = loadPref('tgeo.size.concept'), k = conceptWins.size * 28;
-    const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top) - k);
-    Object.assign(w.style, { left: (a.right - width - a.stage.left - k) + 'px', top: (a.top - a.stage.top + k) + 'px', width: width + 'px', height: height + 'px' });
+    const a = freeArea(), size = loadPref('tgeo.size.concept');
+    const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top));
+    placeConcept(w, i, width, height);
     conceptWins.set(i, w);
-    draggable(w, 'concept', bar);
+    draggable(w, 'concept', bar, null, false);
     w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); });
     new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
     requestAnimationFrame(() => clampInto(w));
@@ -484,6 +573,7 @@ function openConceptWin(i) {
   w.querySelector('header b').textContent = en(model.nodes[i]); w.setAttribute('aria-label', en(model.nodes[i]));
   frontWin(w);
   sectionHost = w._body; try { renderDetail(i, w._body, w); } finally { sectionHost = null; }
+  panNodeClear(i); // after the diagram window has found its place too
 }
 function closeConceptWin(i) {
   const w = conceptWins.get(i); if (!w) return;
@@ -507,16 +597,16 @@ function sideDiagram(win, list, id, open, asked) {
   if (!dw) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
-    const right = r.left - a.m, room = right - a.left;
-    if (room < 300 && !asked) return; // no space beside it: the thumbnail in the text opens it on request
+    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(size ? size.h : 560, r.height));
+    const spot = placeDiagram(null, win, win._i, width, height);
+    if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
     button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
     element('div', '', dw, 'diagram-body');
-    const width = room >= 300 ? Math.min(size ? size.w : 720, room) : Math.min(size ? size.w : 560, a.right - a.left), height = Math.max(220, Math.min(size ? size.h : 560, r.height));
-    const left = room >= 300 ? right - width : r.left - 40;
-    Object.assign(dw.style, { left: (left - a.stage.left) + 'px', top: (r.top - a.stage.top) + 'px', right: 'auto', width: width + 'px', height: height + 'px' });
-    draggable(dw, 'cdiagram', bar);
+    dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
+    placeAt(dw, spot, nodeSpot(win._i));
+    draggable(dw, 'cdiagram', bar, null, false);
     new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');
@@ -704,9 +794,9 @@ function clampInto(el) {
 }
 let topZ = 6;
 function place(el, x, y, save) { el._pos = { x, y }; el.style.translate = x + 'px ' + y + 'px'; if (save && el._key) storePref(POS_KEY + el._key, el._pos);  if (el === inspector) followPanel(); }
-function draggable(el, key, handle = el, onFirst) {
-  el._key = key; el.classList.add('draggable');
-  const saved = loadPref(POS_KEY + key);
+function draggable(el, key, handle = el, onFirst, persist = true) {
+  el._key = persist ? key : null; el._dragKey = key; el.classList.add('draggable');
+  const saved = persist ? loadPref(POS_KEY + key) : null;
   if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
   let start = null, moved = false, quiet = false;
   handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
@@ -725,7 +815,7 @@ function draggable(el, key, handle = el, onFirst) {
     if (!moved) return;
     el.classList.remove('dragging'); clampInto(el);
     if (key === 'inspector' && el.getBoundingClientRect().left - workspace.getBoundingClientRect().left < 72) { dockInspector(); quiet = true; return; } // dropped near the left edge: dock it there
-    storePref(POS_KEY + key, el._pos);
+    if (persist) storePref(POS_KEY + key, el._pos);
     quiet = true; // a drag is not a press
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
@@ -893,9 +983,11 @@ function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
   if (i === undefined || i < 0) return;
   if (collapse && mobile.matches) { setSheet(false, true); syncInset(); }
+  const fly = () => world.select(i, { fly: true, zoom: Math.max(world.camera.z, 1.25), silent: true });
+  if (!mobile.matches) { nodeBias = { x: 0, y: 0 }; fly(); } // desktop: start the camera first, so the new windows know where the node will end up
   detail(i);
   if (collapse && mobile.matches) { setSheet(false, true); syncInset(); }
-  world.select(i, { fly: true, zoom: Math.max(world.camera.z, 1.25), silent: true });
+  if (mobile.matches) fly();
 }
 world.on('place', chain => { $('mapTitle').textContent = chain.length ? chain.map(v => en(model.nodes[v])).join(' › ') : 'All branches'; });
 world.on('select', i => { if (i >= 0) { const n = model.nodes[i]; if (n) { detail(i); syncInset(); world.flyTo({ x: world.worldPosition(i).x, y: world.worldPosition(i).y, z: Math.max(world.camera.z, 0.9) }); } } else if (mobile.matches) { setSheet(false); syncInset(); } });

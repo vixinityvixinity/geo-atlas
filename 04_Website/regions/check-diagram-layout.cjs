@@ -26,6 +26,25 @@ const SIZES = [[800, 700], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [
       if (hits.length) failures.push(`${w}x${h} ${state}: ${hits.join(', ')}`);
     }
   }
+  { // smart placement: opening concepts one after another never puts a new window over the clicked node, nor on top of its siblings' default spot
+    const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    await page.goto(url);
+    await page.waitForFunction(() => window.__atlas && __atlas.model, null, { timeout: 30000 });
+    const ids = await page.evaluate(() => (__atlas.data.diagrams || []).map(d => d.main).slice(0, 3));
+    const spots = [];
+    for (const id of ids) {
+      await page.evaluate(i => __atlas.locate(i), id); await page.waitForTimeout(900);
+      const r = await page.evaluate(() => {
+        const st = document.getElementById('stage').getBoundingClientRect(), q = __atlas.world.position(__atlas.world.selected);
+        const n = { x: st.left + q.x, y: st.top + q.y }, wins = [...document.querySelectorAll('.concept-window, .diagram-window')].filter(e => !e.hidden && e.offsetParent).map(e => e.getBoundingClientRect());
+        return { covered: wins.filter(w => n.x > w.left - 16 && n.x < w.right + 16 && n.y > w.top - 16 && n.y < w.bottom + 16).length, concept: [...document.querySelectorAll('.concept-window')].map(e => { const r = e.getBoundingClientRect(); return r.left + ',' + r.top; }) };
+      });
+      if (r.covered) failures.push(`placement: ${id} has ${r.covered} window(s) over its node`);
+      spots.push(r.concept);
+    }
+    const last = spots[spots.length - 1];
+    if (last.length > 1 && new Set(last).size !== last.length) failures.push('placement: concept windows stacked at the same spot');
+  }
   await browser.close();
   assert.deepStrictEqual(failures, [], 'overlapping surfaces:\n' + failures.join('\n'));
   console.log('diagram layout: no overlaps at', SIZES.length, 'sizes');
