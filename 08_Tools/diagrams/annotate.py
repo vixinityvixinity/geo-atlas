@@ -386,20 +386,22 @@ body{font:14px/1.4 system-ui,sans-serif;margin:0;background:#f6f6f3;color:#1d1d1
 header{position:sticky;top:0;background:#fff;border-bottom:1px solid #ddd;padding:.6rem 1rem;display:flex;gap:1rem;align-items:center;z-index:2}
 header b{font-weight:600}button{font:inherit;padding:.35rem .8rem;border-radius:8px;border:1px solid #bbb;background:#fff;cursor:pointer}
 main{padding:1rem;display:grid;gap:1.2rem}.card{background:#fff;border:1px solid #e2e2dc;border-radius:12px;padding:1rem;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:1rem}
-.card.skip{opacity:.45}.fig{position:relative;align-self:start}.fig img{width:100%;display:block}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.card[hidden]{display:none}.card.skip{opacity:.45}.fig{position:relative;align-self:start}.fig img{width:100%;display:block}.fig svg{position:absolute;inset:0;width:100%;height:100%}
 rect{fill:rgba(40,120,220,.12);stroke:#2878dc;stroke-width:.003;cursor:pointer}rect.gap{stroke:#d08000;fill:rgba(208,128,0,.12)}rect.off{stroke:#999;fill:none;stroke-dasharray:.01}rect.hl{stroke-width:.008}
-table{border-collapse:collapse;width:100%}td{padding:.2rem .3rem;border-top:1px solid #eee;vertical-align:top}tr.hl{background:#eef5ff}
+table{border-collapse:collapse;width:100%}td{padding:.2rem .3rem;border-top:1px solid #eee;vertical-align:top}tr.hl{background:#eef5ff}tr.unl{background:#fff8ec}
 input.cid{width:6.5rem;font:12px ui-monospace,monospace}.nm{color:#555;font-size:12px}.src{color:#666;font-size:12px}h2{font-size:15px;margin:0 0 .2rem}
 </style></head><body>
-<header><b>Diagram labels to review</b><span id="count"></span><span class="src">Untick a wrong label, or type another concept ID. Blue: linked. Orange: no concept yet (kept as a plain label only if ticked).</span>
+<header><b>Diagram labels to review</b><span id="count"></span><span class="src">Linked labels are accepted unless you tick <b>reject</b>. You can also type another concept ID. Unlinked labels (no concept) are hidden; the toggle shows them, where a tick keeps one as a plain label.</span>
+<label><input type="checkbox" id="unl"> show unlinked</label>
 <button id="save">Download decisions.json</button></header><main id="list"></main>
 <script>
 const DATA = /*DATA*/null, NAMES = /*NAMES*/null, KEY = 'tgeo.annotate.decisions';
+let showUnl = false; const repaints = [];
 const dec = JSON.parse(localStorage.getItem(KEY) || '{}');
 const list = document.getElementById('list'), NS = 'http://www.w3.org/2000/svg';
 function state(it, p) { const d = (dec[it.key] = dec[it.key] || {skip: false, parts: {}}); return (d.parts[p.part] = d.parts[p.part] || {ok: !!p.concept, concept: p.concept}); }
 function persist() { localStorage.setItem(KEY, JSON.stringify(dec)); count(); }
-function count() { let n = 0, t = 0; for (const it of DATA) for (const p of it.parts) { t++; if (!dec[it.key]?.skip && state(it, p).ok) n++; } document.getElementById('count').textContent = n + ' of ' + t + ' labels accepted'; }
+function count() { let n = 0, t = 0; for (const it of DATA) for (const p of it.parts) { t++; if (!dec[it.key]?.skip && state(it, p).ok) n++; } document.getElementById('count').textContent = n + ' of ' + t + ' labels accepted (ticked = rejected)'; }
 for (const it of DATA) {
   const card = document.createElement('section'); card.className = 'card';
   const fig = document.createElement('div'); fig.className = 'fig';
@@ -419,20 +421,22 @@ for (const it of DATA) {
     r.setAttribute('x', x0); r.setAttribute('y', y0); r.setAttribute('width', x1 - x0); r.setAttribute('height', y1 - y0);
     svg.append(r);
     const tr = document.createElement('tr'), ok = document.createElement('input'), cid = document.createElement('input'), nm = document.createElement('div');
-    ok.type = 'checkbox'; ok.checked = s.ok; cid.className = 'cid'; cid.value = s.concept || ''; cid.placeholder = 'no concept'; nm.className = 'nm';
+    ok.type = 'checkbox'; const linked = () => !!s.concept; const sh = () => { ok.checked = linked() ? !s.ok : s.ok; ok.title = linked() ? 'tick = reject' : 'tick = keep as plain label'; tr.className = linked() ? '' : 'unl'; r.style.display = tr.style.display = (linked() || showUnl) ? '' : 'none'; }; cid.className = 'cid'; cid.value = s.concept || ''; cid.placeholder = 'no concept'; nm.className = 'nm';
     const td1 = document.createElement('td'), td2 = document.createElement('td'), td3 = document.createElement('td');
     td1.append(ok); td2.textContent = p.label_en + (p.label_text !== p.label_en ? ' [' + p.label_text + ']' : ''); td3.append(cid, nm);
     tr.append(td1, td2, td3); tb.append(tr);
-    const paint = () => { nm.textContent = s.concept ? (NAMES[s.concept] || 'not in Core') + ' · ' + (s.concept === p.concept ? p.method.replace('_', ' ') : 'your pick') : ''; r.setAttribute('class', !s.ok ? 'off' : s.concept ? '' : 'gap'); };
-    ok.addEventListener('change', () => { s.ok = ok.checked; paint(); persist(); });
-    cid.addEventListener('input', () => { const v = cid.value.trim().toUpperCase(); s.concept = v || null; paint(); persist(); });
+    const paint = () => { sh(); nm.textContent = s.concept ? (NAMES[s.concept] || 'not in Core') + ' · ' + (s.concept === p.concept ? p.method.replace('_', ' ') : 'your pick') : ''; r.setAttribute('class', !s.ok ? 'off' : s.concept ? '' : 'gap'); };
+    ok.addEventListener('change', () => { s.ok = linked() ? !ok.checked : ok.checked; paint(); persist(); });
+    cid.addEventListener('input', () => { const v = cid.value.trim().toUpperCase(); const was = linked(); s.concept = v || null; if (!was && linked()) s.ok = true; paint(); persist(); });
     r.addEventListener('click', () => { ok.checked = !ok.checked; ok.dispatchEvent(new Event('change')); });
     for (const [a, b] of [[tr, r], [r, tr]]) { a.addEventListener('mouseenter', () => { tr.classList.add('hl'); r.classList.add('hl'); }); a.addEventListener('mouseleave', () => { tr.classList.remove('hl'); r.classList.remove('hl'); }); }
-    paint();
+    repaints.push(paint); paint();
   }
   card.append(fig, side); list.append(card);
+  repaints.push(() => { card.hidden = !tb.querySelector('tr:not([style*="none"])'); }); repaints[repaints.length - 1]();
 }
 count();
+document.getElementById('unl').addEventListener('change', e => { showUnl = e.target.checked; repaints.forEach(f => f()); });
 document.getElementById('save').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify({schema: 'tgeo-annotate-decisions-0.1', items: dec}, null, 1)], {type: 'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisions.json'; a.click();
