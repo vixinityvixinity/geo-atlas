@@ -24,7 +24,7 @@ import annotate as A  # noqa: E402
 ROOT = A.ROOT
 DEFAULT_OUT = ROOT / "03_Atlas_Core/visuals/annotate/gaps"
 DISCOVERY = ROOT / "03_Atlas_Core/proposals/discovery-01/candidates.json"
-BATCH = 80
+BATCH = 50
 FUZZY = 0.95
 
 UNIT = r"(?:ma|ka|ga|m|km|cm|mm|kg|g|mg|°?c|°?f|k|mb|hpa|kpa|pa|%|ppm|yr|yrs|years?|days?|h|s|å|angstroms?|mya|bya)"
@@ -38,7 +38,7 @@ Decide:
 - CONCEPT: a geographic or earth-science concept, term, feature, process, material, mineral, rock, organism group, unit of time, instrument or method that deserves its own atlas entry.
 For CONCEPT give the canonical English name (Wikipedia style title: singular, sentence case unless a proper name) and the best parent branch id from this list:
 %s
-Output one line per label and nothing else:
+Output one line per label and nothing else: no preamble, no markdown, no reasoning, no blank lines, no repeated labels.
 1|TEXT
 2|CONCEPT|Canonical name|cat-geo"""
 
@@ -127,7 +127,8 @@ def prepare(a):
 def parse(text, n):
     got = {}
     for line in (text or "").splitlines():
-        p = [x.strip() for x in line.split("|")]
+        line = re.sub(r"^[\s>*`#-]*(\d+)[.):]?\s*\|", r"\1|", line.replace("**", "").strip())
+        p = [x.strip(" `") for x in line.split("|")]
         if len(p) >= 2 and p[0].isdigit() and 1 <= int(p[0]) <= n:
             kind = p[1].upper()
             if kind == "TEXT":
@@ -152,9 +153,10 @@ def classify(a):
         chunk = todo[i:i + BATCH]
         lines = ["%d|%s|diagram %s|with: %s" % (j, e["text"], e["diagrams"][0], "; ".join(c for c in e["context"] if c != e["text"])[:160])
                  for j, e in enumerate(chunk, 1)]
-        text = A.ask(out, system, "\n".join(lines), sum(len(l) for l in lines) // 3 + len(system) // 3, a.dry_run, max_out=BATCH * 40)
+        text = A.ask(out, system, "\n".join(lines), sum(len(l) for l in lines) // 3 + len(system) // 3, a.dry_run, max_out=BATCH * 80)
         if text is None:
             continue
+        A.append(out / "raw.jsonl", {"first": chunk[0]["text"], "n": len(chunk), "text": text})
         got = parse(text, len(chunk))
         for j, e in enumerate(chunk, 1):
             g = got.get(j)
@@ -163,7 +165,7 @@ def classify(a):
             if g["kind"] == "CONCEPT" and g["parent"] not in valid:
                 g["parent"] = None
             A.append(out / "classified.jsonl", dict(g, key=norm(e["text"]), text=e["text"]))
-        print("batch %d/%d  spent $%.3f" % (i // BATCH + 1, -(-len(todo) // BATCH), A.spent(out)))
+        print("batch %d/%d  answered %d/%d  spent $%.3f" % (i // BATCH + 1, -(-len(todo) // BATCH), len(got), len(chunk), A.spent(out)))
 
 
 def report(a):
@@ -225,8 +227,16 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="max batches")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
-    for s in (["prepare", "classify", "report"] if a.step == "run" else [a.step]):
-        {"prepare": prepare, "classify": classify, "report": report}[s](a)
+    steps = ["prepare", "classify", "report"] if a.step == "run" else [a.step]
+    if a.step == "run" and (Path(a.out) / "prepared.json").exists():
+        steps = steps[1:]  # resume: keep the earlier preparation and answers
+    try:
+        for s in steps:
+            {"prepare": prepare, "classify": classify, "report": report}[s](a)
+    except BaseException:
+        if a.step == "run" and (Path(a.out) / "classified.jsonl").exists():
+            report(a)  # partial results are still written
+        raise
 
 
 if __name__ == "__main__":
