@@ -168,7 +168,8 @@ async function load(key, { keepFocus = false } = {}) {
     }));
   }
 }
-const statusLabel = n => n.status === 'core' ? 'Core concept' : n.status === 'proposed' ? (n.concept && n.concept.status === 'enrichment_provisional' ? (n.concept.enrichment && n.concept.enrichment.review === 'claude_secondary' ? 'Proposed · Claude secondary review, not independent' : 'Proposed · enrichment, awaiting independent review') : n.concept && n.concept.enrichment ? 'Proposed · pending editorial · enrichment attached (provisional)' : 'Proposed · pending editorial') : n.status === 'record' ? 'Extracted record' : 'Synthetic';
+const isNav = n => n.type === 'navigation category' || /^NAV-/.test(n.id || '');
+const statusLabel = n => isNav(n) ? 'Navigation category' : n.status === 'core' ? 'Core concept' : n.status === 'proposed' ? (n.concept && n.concept.status === 'enrichment_provisional' ? (n.concept.enrichment && n.concept.enrichment.review === 'claude_secondary' ? 'Proposed · Claude secondary review, not independent' : 'Proposed · enrichment, awaiting independent review') : n.concept && n.concept.enrichment ? 'Proposed · pending editorial · enrichment attached (provisional)' : 'Proposed · pending editorial') : n.status === 'record' ? 'Extracted record' : 'Synthetic';
 const colorOf = n => (dark ? BRANCH_DARK : BRANCH_LIGHT)[n.branch % 6];
 const en = n => (lang === 'th' && n.label && n.label.th) || (n.label && n.label.en) || n.id;
 const other = n => n.label ? (lang === 'th' && n.label.th ? n.label.en : n.label.th) : '';
@@ -278,8 +279,16 @@ function setDark(v) {
 }
 // A host page (such as the private phone preview) may set the theme on the root after load; the canvas follows it.
 new MutationObserver(() => { const v = document.documentElement.dataset.theme === 'dark'; if (v !== dark) { dark = v; world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-function inspectorSection(label, open = false) {
-  const s = element('details', '', panelContent, 'inspector-section'); if (open) s.open = true;
+// Every section starts open; opening or closing one applies to that section in every concept, now and later.
+const sectionPrefs = loadPrefSafe('tgeo.sections');
+let sectionHost = null; // a desktop concept window being filled, instead of the panel
+function inspectorSection(label) {
+  const key = label.split(' · ')[0];
+  const s = element('details', '', sectionHost || panelContent, 'inspector-section'); s.dataset.key = key; s.open = sectionPrefs[key] ?? true;
+  s.addEventListener('toggle', () => {
+    if (sectionPrefs[key] === s.open) return; sectionPrefs[key] = s.open; storePref('tgeo.sections', sectionPrefs);
+    for (const o of document.querySelectorAll('details.inspector-section')) if (o !== s && o.dataset.key === key) o.open = s.open;
+  });
   element('summary', label, s); return element('div', '', s, 'inspector-section-content');
 }
 
@@ -418,44 +427,7 @@ function zoomable(fig, opts = {}) {
   new ResizeObserver(() => apply()).observe(view);
 }
 
-// Desktop: diagrams open in a large floating window beside the panel (draggable, resizable, remembered).
-// Phone: they stay inline in the sheet, full width.
-let diagramWin = null;
-function diagramWindow() {
-  if (diagramWin) return diagramWin;
-  const w = element('section', '', $('stage'), 'diagram-window glass'); w.setAttribute('aria-label', 'Diagram'); w.hidden = true;
-  const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
-  button('×', () => { w.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
-  element('div', '', w, 'diagram-body');
-  const size = loadPref('tgeo.size.diagram'); if (size) { w.style.width = size.w + 'px'; w.style.height = size.h + 'px'; }
-  new ResizeObserver(() => { if (!w.hidden && w.offsetWidth) { storePref('tgeo.size.diagram', { w: w.offsetWidth, h: w.offsetHeight }); w.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(w);
-  draggable(w, 'diagram', bar);
-  return (diagramWin = w);
-}
-function showDiagramWindow(list, id, open) {
-  const w = diagramWindow(), body = w.querySelector('.diagram-body');
-  closePeek(); body.replaceChildren();
-  if (!list.length) { w.hidden = true; return; }
-  w.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
-  for (const d of list) buildDiagram(d, id, body);
-  if (open) { w.hidden = false; if (!w._pos) defaultWindowRect(w); requestAnimationFrame(() => { clampInto(w); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
-}
-// Default placement: below the title, clear of the panel and the map buttons; as large as that free area allows.
-function defaultWindowRect(w) {
-  const stage = $('stage').getBoundingClientRect(), m = 12;
-  const box = el => { const e = typeof el === 'string' ? document.querySelector(el) : el; if (!e || e.hidden || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
-  const brand = box('.brand'), search = box('#searchTrigger'), tools = box('.map-tools'), reset = box('#reset');
-  const panel = workspace.classList.contains('floating') ? box(inspector) : null;
-  const left = stage.left + m, right = (panel ? panel.left : stage.right) - m;
-  const top = Math.max(brand ? brand.bottom : 0, search ? search.bottom : 0, stage.top) + m;
-  const lows = [tools, reset].filter(Boolean).map(r => r.top);
-  let bottom = (lows.length ? Math.min(...lows) : stage.bottom) - m, maxRight = right;
-  if (bottom - top < 260 && tools) { bottom = (reset && reset.left < tools.left - m ? reset.top : stage.bottom) - m; maxRight = tools.left - m; } // short screens: use the height, stay left of the buttons
-  const size = loadPref('tgeo.size.diagram');
-  const width = Math.max(300, Math.min(size ? size.w : 860, maxRight - left)), height = Math.max(220, Math.min(size ? size.h : 640, bottom - top));
-  Object.assign(w.style, { left: (maxRight - width - stage.left) + 'px', top: (top - stage.top) + 'px', right: 'auto', width: width + 'px', height: height + 'px' });
-}
-function renderDiagrams(id, parent) {
+function renderDiagrams(id, parent, win) {
   const list = diagramsFor(id);
   if (mobile.matches) { // phone: inline under the description; lift one out to float it over the map
     const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;
@@ -464,12 +436,80 @@ function renderDiagrams(id, parent) {
     for (const d of list) d === lifted ? dockSlot(d, id, parent) : inlineDiagram(d, id, parent);
     return;
   }
-  showDiagramWindow(list, id, list.length && !loadPref('tgeo.diagram.closed'));
+  if (!win) return;
+  sideDiagram(win, list, id, list.length && !loadPref('tgeo.diagram.closed'));
   for (const d of list) {
-    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} showDiagramWindow(list, id, true); }, parent, 'diagram-thumb');
+    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
     element('span', d.title, row);
   }
+}
+
+// ---------------------------------------------------------------- desktop: concept windows
+// Browse stays docked on the left. Each concept opens in its own draggable, resizable window, so several can be read side by side;
+// its diagram opens in a second window beside it. Offsets and sizes are remembered.
+const conceptWins = new Map(), MAX_WINS = 6;
+function freeArea() {
+  const stage = $('stage').getBoundingClientRect(), m = 12;
+  const box = sel => { const e = document.querySelector(sel); if (!e || e.hidden || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
+  const tops = [box('.brand'), box('#searchTrigger')].filter(Boolean).map(r => r.bottom), lows = [box('.map-tools'), box('#reset')].filter(Boolean).map(r => r.top);
+  return { stage, m, left: stage.left + m, right: stage.right - m, top: Math.max(stage.top, ...tops) + m, bottom: Math.min(stage.bottom, ...lows) - m };
+}
+function frontWin(w) {
+  for (const o of conceptWins.values()) o.classList.toggle('front', o === w);
+  w.style.zIndex = ++topZ; if (w._diagram && !w._diagram.hidden) w._diagram.style.zIndex = topZ;
+}
+function openConceptWin(i) {
+  let w = conceptWins.get(i);
+  if (!w) {
+    if (conceptWins.size >= MAX_WINS) closeConceptWin(conceptWins.keys().next().value); // the oldest makes way
+    w = element('section', '', $('stage'), 'concept-window glass'); w.setAttribute('role', 'dialog');
+    const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
+    button('×', () => closeConceptWin(i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
+    w._body = element('div', '', w, 'concept-body'); w._i = i;
+    const a = freeArea(), size = loadPref('tgeo.size.concept'), k = conceptWins.size * 28;
+    const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top) - k);
+    Object.assign(w.style, { left: (a.right - width - a.stage.left - k) + 'px', top: (a.top - a.stage.top + k) + 'px', width: width + 'px', height: height + 'px' });
+    conceptWins.set(i, w);
+    draggable(w, 'concept', bar);
+    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); });
+    new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
+    requestAnimationFrame(() => clampInto(w));
+  }
+  w.querySelector('header b').textContent = en(model.nodes[i]); w.setAttribute('aria-label', en(model.nodes[i]));
+  frontWin(w);
+  sectionHost = w._body; try { renderDetail(i, w._body, w); } finally { sectionHost = null; }
+}
+function closeConceptWin(i) {
+  const w = conceptWins.get(i); if (!w) return;
+  closePeek(); w._diagram?.remove(); w.remove(); conceptWins.delete(i);
+  if (world.selected === i) world.select(-1, { silent: true });
+  const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
+  if (last) frontWin(last);
+}
+// The diagram window sits to the left of its concept window; it opens by itself only where it fits beside it.
+function sideDiagram(win, list, id, open, asked) {
+  let dw = win._diagram;
+  if (!list.length) { dw?.remove(); win._diagram = null; return; }
+  if (!dw) {
+    if (!open) return;
+    const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
+    const right = r.left - a.m, room = right - a.left;
+    if (room < 300 && !asked) return; // no space beside it: the thumbnail in the text opens it on request
+    dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram');
+    const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
+    button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    element('div', '', dw, 'diagram-body');
+    const width = room >= 300 ? Math.min(size ? size.w : 720, room) : Math.min(size ? size.w : 560, a.right - a.left), height = Math.max(220, Math.min(size ? size.h : 560, r.height));
+    const left = room >= 300 ? right - width : r.left - 40;
+    Object.assign(dw.style, { left: (left - a.stage.left) + 'px', top: (r.top - a.stage.top) + 'px', right: 'auto', width: width + 'px', height: height + 'px' });
+    draggable(dw, 'cdiagram', bar);
+    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
+  }
+  const body = dw.querySelector('.diagram-body');
+  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) buildDiagram(d, id, body); dw._id = id; }
+  dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
+  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
 }
 
 // Phone, inline: the diagram sits in the text at full width and pinches in place.
@@ -638,7 +678,7 @@ function draggable(el, key, handle = el, onFirst) {
   if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
   let start = null, moved = false, quiet = false;
   handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
-  el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window')) el.style.zIndex = ++topZ; });
+  el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window, .concept-window')) el.style.zIndex = ++topZ; });
   handle.addEventListener('pointerdown', e => {
     if (mobile.matches || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
     quiet = false; const p = el._pos || { x: 0, y: 0 }; start = { x: e.clientX - p.x, y: e.clientY - p.y, cx: e.clientX, cy: e.clientY, id: e.pointerId }; moved = false;
@@ -652,7 +692,7 @@ function draggable(el, key, handle = el, onFirst) {
     if (!start || e.pointerId !== start.id) return; start = null;
     if (!moved) return;
     el.classList.remove('dragging'); clampInto(el);
-    if (key === 'inspector' && $('stage').getBoundingClientRect().right - el.getBoundingClientRect().right < 72) { dockInspector(); quiet = true; return; } // dropped near the right edge: dock it there
+    if (key === 'inspector' && el.getBoundingClientRect().left - workspace.getBoundingClientRect().left < 72) { dockInspector(); quiet = true; return; } // dropped near the left edge: dock it there
     storePref(POS_KEY + key, el._pos);
     quiet = true; // a drag is not a press
   };
@@ -662,8 +702,9 @@ function draggable(el, key, handle = el, onFirst) {
 function dockInspector() { try { localStorage.removeItem(POS_KEY + 'inspector'); } catch {} inspector._pos = null; inspector.style.translate = ''; workspace.classList.remove('floating'); followPanel(); }
 // Search, the map buttons and the diagram window keep to the left of a floating panel, wherever it is dragged.
 function followPanel() {
-  if (mobile.matches || !workspace.classList.contains('floating')) { workspace.style.removeProperty('--panel-room'); return; }
-  workspace.style.setProperty('--panel-room', Math.max(16, $('stage').getBoundingClientRect().right - (workspace.getBoundingClientRect().left + inspector.offsetLeft + (inspector._pos?.x || 0)) + 12) + 'px');
+  const ws = workspace.getBoundingClientRect(), left = ws.left + inspector.offsetLeft + (inspector._pos?.x || 0); // layout box plus target offset; the rect lags behind the translate transition
+  if (mobile.matches || !workspace.classList.contains('floating') || left + inspector.offsetWidth / 2 < ws.left + ws.width / 2) { workspace.style.removeProperty('--panel-room'); return; } // only a panel dragged to the right half pushes them aside
+  workspace.style.setProperty('--panel-room', Math.max(16, ws.right - left + 12) + 'px');
 }
 function floatInspector() {
   if (workspace.classList.contains('floating')) return;
@@ -672,7 +713,7 @@ function floatInspector() {
   place(inspector, p.x + r.left - s.left, p.y + r.top - s.top);
 }
 if (!mobile.matches) {
-  const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock'; inspector.prepend(grip);
+  const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock on the left'; inspector.prepend(grip);
   draggable(inspector, 'inspector', grip, floatInspector);
   new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
   draggable($('searchTrigger'), 'search');
@@ -684,7 +725,7 @@ let peekCard = null, peekPart = null;
 function peek(part, g, here) {
   if (!peekCard) {
     peekCard = element('div', '', document.body, 'peek glass'); peekCard.setAttribute('role', 'dialog'); peekCard.tabIndex = -1;
-    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip(); if (diagramWin && !diagramWin.hidden) diagramWin.querySelectorAll('.zoom-view').forEach(v => v._zoom?.reset()); locate(c, { collapse: true }); } });
+    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip(); document.querySelectorAll('.diagram-window .zoom-view').forEach(v => v._zoom?.reset()); locate(c, { collapse: true }); } });
     let y0 = null, dy = 0;
     peekCard.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; peekCard.setPointerCapture(e.pointerId); peekCard.classList.add('drag'); });
     peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
@@ -712,18 +753,23 @@ addEventListener('keydown', e => {
   if (peekCard && peekCard.classList.contains('open')) closePeek();
   else if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip();
   else if (pip && !pip.hidden) dockDiagram();
-  else if (diagramWin && !diagramWin.hidden) { diagramWin.hidden = true; }
+  else if (!mobile.matches && conceptWins.size) { const top = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0]; closeConceptWin(top._i); }
   else return;
   e.preventDefault(); e.stopImmediatePropagation();
 }, true);
 function closePeek() { if (!peekCard) return; peekCard.classList.remove('open'); peekPart = null; document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); }
 
 function detail(i) {
+  if (!mobile.matches) return openConceptWin(i); // desktop: Browse stays put; the concept opens in its own window
+  renderDetail(i);
+}
+function renderDetail(i, into, win) {
+  const panelContent = into || $('panelContent');
   const n = model.nodes[i]; if (!n) return;
-  setPanel(en(n));
+  if (into) { panelSerial++; into.replaceChildren(); } else setPanel(en(n));
   element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
-  const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
+  const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : isNav(n) ? ' nav' : '')); chip.style.setProperty('--c', colorOf(n));
   const actions = element('div', '', panelContent, 'actions');
   button('Center on map', () => locate(i, { collapse: true }), actions);
   if (n.parent >= 0 || kids[i]?.length) button('Browse here', () => focusOn(kids[i]?.length ? i : n.parent), actions);
@@ -731,8 +777,14 @@ function detail(i) {
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
   if (n.status === 'core') {
-    renderDiagrams(n.id, ov); // the diagram leads, the description follows
-    showDefinition(c, ov);
+    if (isNav(n)) { // a folder that organises the map, not a sourced concept
+      const ks = kids[i] || [];
+      element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
+      element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
+    } else {
+      renderDiagrams(n.id, ov, win); // the diagram leads, the description follows
+      showDefinition(c, ov);
+    }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
     if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, ov, 'eyebrow');

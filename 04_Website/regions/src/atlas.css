@@ -272,6 +272,22 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 @media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
 .workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
 
+/* Desktop: Browse docked on the left; concepts open in their own windows on the map, diagrams beside them. */
+@media (min-width: 780px) {
+  .workspace:not(.floating) { grid-template-columns: var(--panel-w) minmax(0, 1fr); }
+  .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; margin: .75rem 0 .75rem .75rem; }
+  .workspace:not(.floating) .stage { grid-column: 2; grid-row: 1; }
+  .workspace.floating .inspector { right: auto; left: 0; margin-left: .75rem; }
+}
+.concept-window { position: absolute; z-index: 4; min-width: 300px; min-height: 240px; resize: both; overflow: hidden; border-radius: 20px; display: flex; flex-direction: column; }
+.concept-window > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .5rem .2rem 1.1rem; cursor: grab; user-select: none; font-size: .82rem; color: var(--muted); letter-spacing: .005em; }
+.concept-window > header b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.concept-window:not(.front) { box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+.concept-body { flex: 1; overflow: auto; padding: .2rem 1.1rem 1.4rem; overscroll-behavior: contain; }
+.chip.nav::before { background: transparent; border: 1.5px dashed var(--c, var(--accent)); border-radius: 3px; }
+@supports (corner-shape: squircle) { .concept-window { corner-shape: squircle; border-radius: 30px; } }
+@media (max-width: 779px) { .concept-window { display: none; } }
+
 /* Phone: floating diagram card. Pinch grows it to full width, then zooms inside; throw it to a corner or tuck it off an edge. */
 .pip { position: fixed; left: 0; top: 0; z-index: 40; padding: 4px; border-radius: 14px; background: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; overflow: hidden; }
 .pip .diagram { margin: 0; }

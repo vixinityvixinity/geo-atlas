@@ -134,7 +134,7 @@ async function run(browser, { name, mobile }) {
     const i = await centreOnNode(page, 'G000042'), p = await screenOf(page, i);
     await page.mouse.click(p.x, p.y); await idle(page);
     assert.equal(await page.evaluate(() => __atlas.world.selected), i, name + ': click does not select');
-    assert.match(await page.locator('#panelContent').innerText(), /Urban geography/, name + ': panel does not show the concept');
+    assert.match(await page.locator('.concept-window.front .concept-body').innerText(), /Urban geography/, name + ': the concept window does not show the concept');
     await page.keyboard.press('Escape');
     report.mouse = 'ok';
   } else {

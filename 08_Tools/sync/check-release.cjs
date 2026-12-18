@@ -16,6 +16,8 @@ async function check(browser, mobile) {
   await page.goto(url.href);
   await page.waitForFunction(() => window.__atlas?.model?.nodes.length);
   const activate = el => mobile ? el.tap() : el.click();
+  // Phone shows a concept in the bottom sheet; desktop opens it in its own window and keeps Browse in the panel.
+  const detail = mobile ? '#panelContent' : '.concept-window.front .concept-body';
   const label = await page.evaluate(() =>
     JSON.parse(document.querySelector('#atlas-data').textContent).concepts
       .find(c => c.id === 'G000001').label);
@@ -55,9 +57,9 @@ async function check(browser, mobile) {
       __atlas.locate(row.subject);
       return row.statement;
     }, key);
-    const refs = page.locator('#panelContent details.inspector-section')
+    const refs = page.locator(detail + ' details.inspector-section')
       .filter({has: page.getByText('References', {exact: true})});
-    await activate(refs.locator(':scope > summary'));
+    if (!await refs.evaluate(d => d.open)) await activate(refs.locator(':scope > summary')); // sections start open
     await refs.getByText(statement, {exact: true}).first().waitFor({state: 'visible'});
   }
   const concepts = require('../../03_Atlas_Core/data/concepts.json');
@@ -65,7 +67,7 @@ async function check(browser, mobile) {
     const concept = concepts.find(c => c.id === id);
     await page.evaluate(id => __atlas.locate(id), id);
     const description = concept.description;
-    const panel = page.locator('#panelContent');
+    const panel = page.locator(detail);
     assert.equal(await panel.locator('.definition').textContent(),
       description?.en || concept.summary || 'No description available.');
     const sources = panel.locator('.description-sources');
