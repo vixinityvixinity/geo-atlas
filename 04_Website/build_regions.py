@@ -34,7 +34,8 @@ if not args.core_only:
         packed["diagrams"] = json.loads(diagrams.read_text(encoding="utf-8"))["diagrams"]
         for d in packed["diagrams"]:  # a third-party image travels unmodified as a data URI under its overlay
             if d.get("image"):
-                kind = "png" if d["image"].lower().endswith(".png") else "jpeg"
+                ext = d["image"].lower().rsplit(".", 1)[-1]
+                kind = {"png": "png", "gif": "gif", "svg": "svg+xml"}.get(ext, "jpeg")
                 uri = "data:image/%s;base64,%s" % (kind, base64.b64encode((site.parent / d["image"]).read_bytes()).decode())
                 d["svg"] = d["svg"].replace("__TGEO_IMAGE__", uri)
     if (staged / "positions.json").exists():

@@ -4,8 +4,9 @@ One file per diagram, `VIS-*.json`, ties each labelled part to a Core concept. C
 
 ```
 { "schema": "tgeo-diagram-links-0.1", "diagram": "VIS-P002", "file": ".../meander.svg",
-  "source": {"origin": "original_drawing"}            // or commons: + license, author, source_url, attribution,
-                                                      //   file_sha1 for a raster image (PNG/JPEG)
+  "source": {"origin": "original_drawing"}            // or commons / textbook: + license, author, source_url,
+                                                      //   attribution, file_sha1 (any third-party file: PNG, JPEG,
+                                                      //   GIF or someone else's SVG, all shown under an overlay)
   "main_concept": "G001002",
   "parts": [{ "part": "cut-bank", "label_en": "Cut bank", "concept": "G001394",
               "region": {"svg_text": ["Cut bank"]},     // own SVG: exact <text> content(s)
@@ -22,4 +23,12 @@ One file per diagram, `VIS-*.json`, ties each labelled part to a Core concept. C
 
 Commands (no model calls): `python3 08_Tools/diagrams/links.py validate|build`.
 Build writes `diagrams/linked/*.svg` (tagged copies of our SVGs; `VIS-*.overlay.svg` = original image + hotspot layer; sources untouched), `links/reverse_index.json` (concept -> diagrams) and `links/preview.html` (phone prototype: peek card, Go to concept, back chip, appears-in list).
-Bulk annotation (label extraction, matching, Haiku for leftovers) is a later script run on the PC with the owner's API key.
+
+Bulk labelling: `08_Tools/diagrams/annotate.py` (run on the PC with the owner's API key, $2 cap, resumable).
+`fetch` downloads the open-licence Commons candidates (`audit/commons-candidates.json`, best 2 per concept) and lists the
+Physical Geology crops (`pg-figures/`, from `pg_crop.py`); `read` has Haiku list each printed label with its pixel box
+(images are sent at a size no model resizes, then boxes become 0..1); `match` links labels by exact name or alias, and
+legend keys ("A: central vent") through the caption, then asks Haiku to pick among shortlisted concepts for the rest;
+`review` writes `visuals/annotate/review.html` (outlines over each image; untick, retype a concept ID, download
+decisions.json); `accept decisions.json` writes `VIS-A###.json` + specs entries and runs validate and build.
+Nothing goes live before `accept`.

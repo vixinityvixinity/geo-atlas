@@ -44,14 +44,31 @@ def load_lists():
 IMAGE_SLOT = "__TGEO_IMAGE__"  # build_regions.py swaps in the image as a data URI
 
 
+THIRD_PARTY = ("commons", "textbook")
+
+
 def raster(path):
-    return path.suffix.lower() in (".png", ".jpg", ".jpeg")
+    return path.suffix.lower() in (".png", ".jpg", ".jpeg", ".gif")
+
+
+def overlaid(d, path):
+    """A third-party image (any raster, or someone else's SVG) is shown unmodified under a separate overlay."""
+    return raster(path) or (path.suffix.lower() == ".svg" and d.get("source", {}).get("origin") in THIRD_PARTY)
 
 
 def image_size(path):
     b = path.read_bytes()
     if b[:8] == b"\x89PNG\r\n\x1a\n":
         return struct.unpack(">II", b[16:24])
+    if b[:6] in (b"GIF87a", b"GIF89a"):
+        return struct.unpack("<HH", b[6:10])
+    if path.suffix.lower() == ".svg":
+        head = re.search(rb"<svg\b[^>]*>", b).group(0).decode("utf-8", "replace")
+        vb = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', head)
+        if vb:
+            return round(float(vb.group(1))), round(float(vb.group(2)))
+        wh = [re.search(r'\b%s="([\d.]+)' % k, head) for k in ("width", "height")]
+        return round(float(wh[0].group(1))), round(float(wh[1].group(1)))
     i = 2
     while i < len(b):  # JPEG: walk the markers to the frame header
         marker, size = b[i + 1], struct.unpack(">H", b[i + 2:i + 4])[0]
@@ -82,18 +99,18 @@ def validate(lists, concepts):
         svg = ""
         if not svg_path.is_file():
             errors.append(f"{where}: file missing {d.get('file')}")
-        elif raster(svg_path):
+        elif overlaid(d, svg_path):
             if hashlib.sha1(svg_path.read_bytes()).hexdigest() != d.get("source", {}).get("file_sha1"):
                 errors.append(f"{where}: image bytes differ from source.file_sha1 (third-party files stay unmodified)")
         else:
             svg = svg_path.read_text("utf-8")
         src = d.get("source", {})
-        if src.get("origin") == "commons":
-            for k in ("license", "author", "source_url", "attribution") + (("file_sha1",) if raster(svg_path) else ()):
+        if src.get("origin") in THIRD_PARTY:
+            for k in ("license", "author", "source_url", "attribution", "file_sha1"):
                 if not src.get(k):
-                    errors.append(f"{where}: commons source missing {k}")
+                    errors.append(f"{where}: {src['origin']} source missing {k}")
         elif src.get("origin") != "original_drawing":
-            errors.append(f"{where}: source.origin must be original_drawing or commons")
+            errors.append(f"{where}: source.origin must be original_drawing, commons or textbook")
         if d.get("main_concept") and d["main_concept"] not in concepts:
             errors.append(f"{where}: main_concept {d['main_concept']} not in Core")
         seen, present = set(), texts_in(svg)
@@ -115,8 +132,8 @@ def validate(lists, concepts):
             if not p.get("caption_en"):
                 errors.append(f"{w}: caption_en required (fallback when concept has no description)")
             r = p.get("region", {})
-            if "svg_text" in r and raster(svg_path):
-                errors.append(f"{w}: a raster image has no <text>; use norm_polygon")
+            if "svg_text" in r and overlaid(d, svg_path):
+                errors.append(f"{w}: a third-party image is not tagged; use norm_polygon")
             elif "svg_text" in r:
                 for t in r["svg_text"]:
                     if t not in present:
@@ -192,10 +209,10 @@ def build(lists, concepts):
     reverse, bundle = {}, []
     for d in lists:
         src = ROOT / d["file"]
-        if raster(src):
+        if overlaid(d, src):
             w, h = image_size(src)
             name = d["diagram"] + ".overlay.svg"
-            rel = Path("..") / src.relative_to(VIS / "diagrams")  # opens standalone beside the original
+            rel = Path(os.path.relpath(src, out))  # the standalone overlay opens with the original beside it
             (out / name).write_text(overlay_svg(d, w, h, rel.as_posix(), specs[d["diagram"]]["alt_en"]), "utf-8")
             d["_image"] = src.relative_to(ROOT).as_posix()
         else:

@@ -6,6 +6,7 @@ Deterministic, no model calls, no network. Needs poppler (pdftohtml, pdftoppm) a
 Input: audit/physgeo-figures.json (from pg_figures.py). Writes PG-<figure>.png (<=1000 px wide) and
 manifest.json (figure, page, caption, license, attribution, source book). A figure's image is the embedded
 raster closest above its caption line on the same page; figures with no such image are listed as "no_image".
+PNGs are saved with a 256-colour palette (about 100 KB each) so they can be committed for the diagram overlays.
 """
 import argparse, json, pathlib, re, subprocess, tempfile, xml.etree.ElementTree as ET
 from PIL import Image
@@ -58,7 +59,7 @@ def main():
             box = [int(im["left"] * s), int(im["top"] * s), int((im["left"] + im["w"]) * s), int((im["top"] + im["h"]) * s)]
             crop = rend.crop(box)
             if crop.width > 1000: crop = crop.resize((1000, int(crop.height * 1000 / crop.width)), Image.LANCZOS)
-            fn = f"PG-{it['figure']}.png"; crop.save(out / fn)
+            fn = f"PG-{it['figure']}.png"; crop.quantize(256, method=Image.Quantize.MEDIANCUT).save(out / fn)  # 256 colours: a third of the size, so the crops can live in git
             rec.update(status="cropped", file=f"03_Atlas_Core/visuals/pg-figures/{fn}", width=crop.width, height=crop.height)
             manifest.append(rec)
     json.dump({"schema": "tgeo-pg-figures-0.1", "items": manifest}, open(out / "manifest.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

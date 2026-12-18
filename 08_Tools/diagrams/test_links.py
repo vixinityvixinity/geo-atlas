@@ -19,7 +19,14 @@ class T(unittest.TestCase):
     def test_commons_needs_credit(self):
         bad = copy.deepcopy(self.lists[0]); bad["source"] = {"origin": "commons"}
         errors, _ = L.validate([bad], self.core)
-        self.assertEqual(sum("commons source missing" in e for e in errors), 4)
+        self.assertEqual(sum("commons source missing" in e for e in errors), 5)  # someone else's SVG is overlaid too, so it needs file_sha1
+    def test_third_party_svg_and_gif_are_overlaid(self):
+        own = self.lists[0]
+        self.assertFalse(L.overlaid(own, L.ROOT / own["file"]))
+        self.assertTrue(L.overlaid(dict(own, source={"origin": "textbook"}), L.ROOT / own["file"]))
+        self.assertTrue(L.raster(L.Path("x.gif")))
+        w, h = L.image_size(L.ROOT / own["file"])
+        self.assertTrue(w > 0 and h > 0)
     def test_tagging_idempotent_source_and_counts(self):
         d = self.lists[1]
         svg = (L.ROOT / d["file"]).read_text("utf-8")

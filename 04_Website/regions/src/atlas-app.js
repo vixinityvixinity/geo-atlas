@@ -379,7 +379,7 @@ function buildDiagram(d, id, parent, opts) {
   fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
   zoomable(fig, opts);
   const cap = element('figcaption', d.title + ' · ', fig);
-  if (d.source.origin === 'commons') { const a = element('a', d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  if (d.source.origin !== 'original_drawing') { const a = element('a', d.source.attribution.includes(d.source.license) ? d.source.attribution : d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
   else cap.append('original drawing, not to scale');
   for (const g of fig.querySelectorAll('.part')) {
     const part = d.parts.find(p => p.part === g.dataset.part); if (!part) continue;
