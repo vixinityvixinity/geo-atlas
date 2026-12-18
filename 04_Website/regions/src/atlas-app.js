@@ -769,7 +769,7 @@ function renderDetail(i, into, win) {
   if (into) { panelSerial++; into.replaceChildren(); } else setPanel(en(n));
   element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
-  const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : isNav(n) ? ' nav' : '')); chip.style.setProperty('--c', colorOf(n));
+  const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
   const actions = element('div', '', panelContent, 'actions');
   button('Center on map', () => locate(i, { collapse: true }), actions);
   if (n.parent >= 0 || kids[i]?.length) button('Browse here', () => focusOn(kids[i]?.length ? i : n.parent), actions);
@@ -778,6 +778,7 @@ function renderDetail(i, into, win) {
   const c = n.concept || {};
   if (n.status === 'core') {
     if (isNav(n)) { // a folder that organises the map, not a sourced concept
+      panelContent.querySelector('.chip')?.classList.add('nav');
       const ks = kids[i] || [];
       element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
