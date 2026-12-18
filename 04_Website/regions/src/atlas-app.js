@@ -363,7 +363,12 @@ function fitParts(fig) {
   const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
   const set = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
   for (const g of fig.querySelectorAll('.part')) {
-    const t = g.querySelector('text'), b = t.getBBox();
+    const t = g.querySelector('text');
+    if (!t || g.querySelector('polygon.hit')) { // a hotspot over a third-party image: the outline is fixed, only the tap target grows
+      const b = g.querySelector('.hit').getBBox(), w = Math.max(b.width + 8, 44 / k), h = Math.max(b.height + 6, 36 / k);
+      set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h); continue;
+    }
+    const b = t.getBBox();
     set(g.querySelector('.hit'), b.x - 5, b.y - 2, b.width + 10, b.height + 4);
     const w = Math.max(b.width + 16, 44 / k), h = Math.max(b.height + 12, 36 / k);
     set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);

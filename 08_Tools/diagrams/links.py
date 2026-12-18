@@ -5,9 +5,13 @@
   python3 08_Tools/diagrams/links.py build      # linked SVGs, reverse index, preview page
 
 Part lists: 03_Atlas_Core/visuals/links/VIS-*.json (contract in links/README.md).
-Source SVGs are never edited; tagged copies go to visuals/diagrams/linked/.
+Source files are never edited. Our own SVGs get tagged copies in visuals/diagrams/linked/; a third-party
+raster image (Commons) keeps its exact bytes (checked by sha1) and gets a separate overlay SVG of tappable regions.
 """
+import hashlib
+import os
 import html
+import struct
 import json
 import re
 import sys
@@ -37,6 +41,27 @@ def load_lists():
     return [json.loads(p.read_text("utf-8")) for p in sorted(LINKS.glob("VIS-*.json"))]
 
 
+IMAGE_TOKEN = "__TGEO_IMAGE__"  # build_regions.py swaps in the image as a data URI
+
+
+def raster(path):
+    return path.suffix.lower() in (".png", ".jpg", ".jpeg")
+
+
+def image_size(path):
+    b = path.read_bytes()
+    if b[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", b[16:24])
+    i = 2
+    while i < len(b):  # JPEG: walk the markers to the frame header
+        marker, size = b[i + 1], struct.unpack(">H", b[i + 2:i + 4])[0]
+        if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+            h, w = struct.unpack(">HH", b[i + 5:i + 9])
+            return w, h
+        i += 2 + size
+    raise ValueError(f"cannot read image size of {path}")
+
+
 def texts_in(svg):
     return [html.unescape(m.group(2)) for m in TEXT_RE.finditer(svg)]
 
@@ -54,14 +79,17 @@ def validate(lists, concepts):
         elif not specs[vid].get("alt_en"):
             errors.append(f"{where}: spec has no alt_en")
         svg_path = ROOT / d.get("file", "")
+        svg = ""
         if not svg_path.is_file():
             errors.append(f"{where}: file missing {d.get('file')}")
-            svg = ""
+        elif raster(svg_path):
+            if hashlib.sha1(svg_path.read_bytes()).hexdigest() != d.get("source", {}).get("file_sha1"):
+                errors.append(f"{where}: image bytes differ from source.file_sha1 (third-party files stay unmodified)")
         else:
             svg = svg_path.read_text("utf-8")
         src = d.get("source", {})
         if src.get("origin") == "commons":
-            for k in ("license", "author", "source_url", "attribution"):
+            for k in ("license", "author", "source_url", "attribution") + (("file_sha1",) if raster(svg_path) else ()):
                 if not src.get(k):
                     errors.append(f"{where}: commons source missing {k}")
         elif src.get("origin") != "original_drawing":
@@ -87,7 +115,9 @@ def validate(lists, concepts):
             if not p.get("caption_en"):
                 errors.append(f"{w}: caption_en required (fallback when concept has no description)")
             r = p.get("region", {})
-            if "svg_text" in r:
+            if "svg_text" in r and raster(svg_path):
+                errors.append(f"{w}: a raster image has no <text>; use norm_polygon")
+            elif "svg_text" in r:
                 for t in r["svg_text"]:
                     if t not in present:
                         errors.append(f"{w}: no <text> '{t}' in SVG")
@@ -136,22 +166,51 @@ def tag_svg(svg, parts):
     return svg
 
 
+def overlay_svg(d, w, h, href, alt):
+    """The untouched image plus a layer of tappable regions on top, one per live part."""
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" class="overlay" role="img" aria-label="{html.escape(alt)}">',
+           f'<image href="{href}" x="0" y="0" width="{w}" height="{h}" preserveAspectRatio="none"/>']
+    for p in d["parts"]:
+        if not live(p) or "norm_polygon" not in p.get("region", {}):
+            continue
+        pts = [(x * w, y * h) for x, y in p["region"]["norm_polygon"]]
+        xs, ys = [x for x, _ in pts], [y for _, y in pts]
+        cid = p.get("concept") or ""
+        out.append(f'<g class="part{"" if cid else " gap"}" id="p-{p["part"]}" data-part="{p["part"]}" data-concept="{cid}" '
+                   f'role="button" tabindex="0" aria-label="{html.escape(p["label_en"])}">'
+                   f'<rect class="tap" x="{min(xs):.1f}" y="{min(ys):.1f}" width="{max(xs) - min(xs):.1f}" height="{max(ys) - min(ys):.1f}"/>'
+                   f'<polygon class="hit" points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in pts)}"/>'
+                   + (f'<text class="overlay-label" x="{sum(xs) / len(xs):.1f}" y="{sum(ys) / len(ys):.1f}" text-anchor="middle" dominant-baseline="middle">{html.escape(p["label_en"])}</text>'
+                      if p["region"].get("draw_label") else "") + '</g>')
+    return "".join(out) + "</svg>"
+
+
 def build(lists, concepts):
     out = VIS / "diagrams/linked"
     out.mkdir(exist_ok=True)
     specs = {i["id"]: i for i in json.loads((VIS / "diagrams/specs.json").read_text("utf-8"))["items"]}
     reverse, bundle = {}, []
     for d in lists:
-        svg = (ROOT / d["file"]).read_text("utf-8")
-        name = Path(d["file"]).name
-        (out / name).write_text(tag_svg(svg, d["parts"]), "utf-8")
+        src = ROOT / d["file"]
+        if raster(src):
+            w, h = image_size(src)
+            name = d["diagram"] + ".overlay.svg"
+            rel = Path("..") / src.relative_to(VIS / "diagrams")  # opens standalone beside the original
+            (out / name).write_text(overlay_svg(d, w, h, rel.as_posix(), specs[d["diagram"]]["alt_en"]), "utf-8")
+            d["_image"] = src.relative_to(ROOT).as_posix()
+        else:
+            name = src.name
+            (out / name).write_text(tag_svg(src.read_text("utf-8"), d["parts"]), "utf-8")
         for p in d["parts"]:
             if live(p) and p["concept"]:
                 reverse.setdefault(p["concept"], []).append({"diagram": d["diagram"], "part": p["part"]})
         if d.get("main_concept"):
             reverse.setdefault(d["main_concept"], []).append({"diagram": d["diagram"], "part": None})
-        bundle.append({"id": d["diagram"], "title": specs[d["diagram"]]["title_en"], "svg": (out / name).read_text("utf-8"), "source": d["source"],
-                       "parts": [p for p in d["parts"] if live(p)]})
+        svg_out = (out / name).read_text("utf-8")
+        if d.get("_image"):
+            svg_out = re.sub(r'<image href="[^"]*"', f'<image href="{IMAGE_TOKEN}"', svg_out, count=1)
+        bundle.append({"id": d["diagram"], "title": specs[d["diagram"]]["title_en"], "svg": svg_out, "source": d["source"],
+                       "image": d.get("_image"), "parts": [p for p in d["parts"] if live(p)]})
     (LINKS / "reverse_index.json").write_text(json.dumps(reverse, indent=1, sort_keys=True), "utf-8")
     need = set(reverse) | {p["concept"] for b in bundle for p in b["parts"] if p["concept"]}
     cinfo = {}
@@ -160,8 +219,12 @@ def build(lists, concepts):
         desc = (rec.get("description") or {}).get("en") or rec.get("summary") or ""
         cinfo[c] = {"name": rec["label"]["en"], "desc": desc}
     tpl = (Path(__file__).parent / "links_viewer.html").read_text("utf-8")
-    data = json.dumps({"diagrams": bundle, "concepts": cinfo, "reverse": reverse}, ensure_ascii=False).replace("</", "<\\/")
-    compact = [{"id": b["id"], "title": b["title"], "svg": b["svg"], "source": b["source"],
+    def inline(b):  # the standalone preview (in links/) points at the original image beside it in the repo
+        if not b.get("image"):
+            return b
+        return dict(b, svg=b["svg"].replace(IMAGE_TOKEN, Path(os.path.relpath(ROOT / b["image"], LINKS)).as_posix()))
+    data = json.dumps({"diagrams": [inline(b) for b in bundle], "concepts": cinfo, "reverse": reverse}, ensure_ascii=False).replace("</", "<\\/")
+    compact = [{"id": b["id"], "title": b["title"], "svg": b["svg"], "source": b["source"], **({"image": b["image"]} if b.get("image") else {}),
                 "main": next(d["main_concept"] for d in lists if d["diagram"] == b["id"]),
                 "parts": [{k: p[k] for k in ("part", "label_en", "concept", "caption_en")} for p in b["parts"]]}
                for b in bundle]

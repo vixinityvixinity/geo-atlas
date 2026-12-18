@@ -1,6 +1,7 @@
 """Local regions renderer. Use 08_Tools/build_site.py for release."""
 from pathlib import Path
 import argparse
+import base64
 import json
 import shutil
 import sys
@@ -31,6 +32,11 @@ if not args.core_only:
     diagrams = site.parent / "03_Atlas_Core/visuals/links/diagrams.json"
     if diagrams.exists():  # candidate diagram links: preview builds only, never the --core-only release
         packed["diagrams"] = json.loads(diagrams.read_text(encoding="utf-8"))["diagrams"]
+        for d in packed["diagrams"]:  # a third-party image travels unmodified as a data URI under its overlay
+            if d.get("image"):
+                kind = "png" if d["image"].lower().endswith(".png") else "jpeg"
+                uri = "data:image/%s;base64,%s" % (kind, base64.b64encode((site.parent / d["image"]).read_bytes()).decode())
+                d["svg"] = d["svg"].replace("__TGEO_IMAGE__", uri)
     if (staged / "positions.json").exists():
         packed["positions"] = json.loads((staged / "positions.json").read_text(encoding="utf-8"))
 html = (src / "atlas-shell.html").read_text(encoding="utf-8-sig")

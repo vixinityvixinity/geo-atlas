@@ -234,6 +234,10 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram .part:active .hit, .diagram .part.active .hit { fill: rgba(0, 113, 227, .28); }
 .diagram .part.self .hit { fill: rgba(31, 122, 74, .16); stroke: rgba(31, 122, 74, .6); }
 .diagram .part.gap .hit { stroke-dasharray: 2.5 2; }
+.diagram .overlay .part .hit { fill: rgba(255, 255, 255, .14); stroke: rgba(0, 113, 227, .9); stroke-width: 1.6; stroke-linejoin: round; }
+.diagram .overlay .part:hover .hit, .diagram .overlay .part:active .hit, .diagram .overlay .part.active .hit { fill: rgba(0, 113, 227, .22); }
+.diagram .overlay .part.self .hit { stroke: rgba(31, 122, 74, .95); fill: rgba(31, 122, 74, .16); }
+.diagram .overlay-label { font: 600 13px var(--ui); fill: #111; paint-order: stroke; stroke: #fff; stroke-width: 3px; }
 .diagram .part:focus-visible .hit { stroke-width: 2; }
 .peek { background: color-mix(in srgb, var(--paper) 94%, transparent); position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 60; width: min(420px, calc(100vw - 24px)); padding: .8rem 1rem .9rem; border-radius: 18px; color: var(--ink);
   transform: translate(-50%, 16px) scale(.97); opacity: 0; pointer-events: none; transition: transform .2s cubic-bezier(.23, 1, .32, 1), opacity .16s ease-out; touch-action: none; user-select: none; }

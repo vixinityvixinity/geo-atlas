@@ -1,0 +1,493 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-P008",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Water_cycle.png",
+ "source": {
+  "origin": "commons",
+  "license": "Public domain",
+  "author": "John M. Even / USGS",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Water_cycle.png",
+  "attribution": "USGS (John M. Even), Wikimedia Commons",
+  "file_sha1": "5a04bf21fd1e2aa6e38dc550e9535711b9999b2a"
+ },
+ "main_concept": "G000339",
+ "authored_by": "agent (Claude), hotspots placed by eye on the 860x589 original, pending independent review",
+ "parts": [
+  {
+   "part": "precipitation",
+   "label_en": "Precipitation",
+   "concept": "G001018",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1523,
+      0.3005
+     ],
+     [
+      0.3047,
+      0.3005
+     ],
+     [
+      0.3047,
+      0.3379
+     ],
+     [
+      0.1523,
+      0.3379
+     ]
+    ]
+   },
+   "caption_en": "Water falling from clouds as rain, snow or hail.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "condensation",
+   "label_en": "Condensation",
+   "concept": "G000756",
+   "region": {
+    "norm_polygon": [
+     [
+      0.786,
+      0.1969
+     ],
+     [
+      0.9535,
+      0.1969
+     ],
+     [
+      0.9535,
+      0.236
+     ],
+     [
+      0.786,
+      0.236
+     ]
+    ]
+   },
+   "caption_en": "Water vapour cooling into cloud droplets.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "evaporation",
+   "label_en": "Evaporation",
+   "concept": "G000400",
+   "region": {
+    "norm_polygon": [
+     [
+      0.7477,
+      0.4007
+     ],
+     [
+      0.8884,
+      0.4007
+     ],
+     [
+      0.8884,
+      0.4397
+     ],
+     [
+      0.7477,
+      0.4397
+     ]
+    ]
+   },
+   "caption_en": "Water turning to vapour, here from the ocean surface.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "evaporation-lake",
+   "label_en": "Evaporation",
+   "concept": "G000400",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3942,
+      0.6265
+     ],
+     [
+      0.507,
+      0.6265
+     ],
+     [
+      0.507,
+      0.657
+     ],
+     [
+      0.3942,
+      0.657
+     ]
+    ]
+   },
+   "caption_en": "Evaporation from lakes and rivers.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "evapotranspiration",
+   "label_en": "Evapotranspiration",
+   "concept": "G000764",
+   "region": {
+    "norm_polygon": [
+     [
+      0.5395,
+      0.3039
+     ],
+     [
+      0.7651,
+      0.3039
+     ],
+     [
+      0.7651,
+      0.3413
+     ],
+     [
+      0.5395,
+      0.3413
+     ]
+    ]
+   },
+   "caption_en": "Evaporation from land plus transpiration from plants.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "sublimation",
+   "label_en": "Sublimation",
+   "concept": "G001416",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3674,
+      0.2581
+     ],
+     [
+      0.4919,
+      0.2581
+     ],
+     [
+      0.4919,
+      0.2903
+     ],
+     [
+      0.3674,
+      0.2903
+     ]
+    ]
+   },
+   "caption_en": "Ice and snow turning straight to vapour.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "surface-runoff",
+   "label_en": "Surface runoff",
+   "concept": "G000567",
+   "region": {
+    "norm_polygon": [
+     [
+      0.4477,
+      0.4907
+     ],
+     [
+      0.6163,
+      0.4907
+     ],
+     [
+      0.6163,
+      0.528
+     ],
+     [
+      0.4477,
+      0.528
+     ]
+    ]
+   },
+   "caption_en": "Water flowing over the land surface to streams.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "infiltration",
+   "label_en": "Infiltration",
+   "concept": "G000573",
+   "region": {
+    "norm_polygon": [
+     [
+      0.0023,
+      0.6044
+     ],
+     [
+      0.1233,
+      0.6044
+     ],
+     [
+      0.1233,
+      0.6435
+     ],
+     [
+      0.0023,
+      0.6435
+     ]
+    ]
+   },
+   "caption_en": "Water soaking from the surface into the soil.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "spring",
+   "label_en": "Spring",
+   "concept": "G001140",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2477,
+      0.6689
+     ],
+     [
+      0.3244,
+      0.6689
+     ],
+     [
+      0.3244,
+      0.7029
+     ],
+     [
+      0.2477,
+      0.7029
+     ]
+    ]
+   },
+   "caption_en": "Groundwater emerging at the surface.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "streamflow",
+   "label_en": "Streamflow",
+   "concept": "G000404",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2942,
+      0.5806
+     ],
+     [
+      0.4302,
+      0.5806
+     ],
+     [
+      0.4302,
+      0.6163
+     ],
+     [
+      0.2942,
+      0.6163
+     ]
+    ]
+   },
+   "caption_en": "Water flowing in stream channels (discharge).",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "freshwater-storage",
+   "label_en": "Freshwater storage",
+   "concept": "G001300",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3221,
+      0.7148
+     ],
+     [
+      0.4535,
+      0.7148
+     ],
+     [
+      0.4535,
+      0.7742
+     ],
+     [
+      0.3221,
+      0.7742
+     ]
+    ]
+   },
+   "caption_en": "Fresh water held in lakes and rivers.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "groundwater-storage",
+   "label_en": "Ground-water storage",
+   "concept": "G000563",
+   "region": {
+    "norm_polygon": [
+     [
+      0.286,
+      0.944
+     ],
+     [
+      0.5779,
+      0.944
+     ],
+     [
+      0.5779,
+      0.9847
+     ],
+     [
+      0.286,
+      0.9847
+     ]
+    ]
+   },
+   "caption_en": "Water stored underground in soil and rock.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "groundwater-discharge",
+   "label_en": "Ground-water discharge",
+   "concept": "G003046",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1116,
+      0.7199
+     ],
+     [
+      0.1279,
+      0.6825
+     ],
+     [
+      0.3744,
+      0.8693
+     ],
+     [
+      0.3651,
+      0.9117
+     ]
+    ]
+   },
+   "caption_en": "Groundwater seeping out into streams, lakes and the sea.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "ocean-storage",
+   "label_en": "Water storage in oceans",
+   "concept": "G001128",
+   "region": {
+    "norm_polygon": [
+     [
+      0.7372,
+      0.7742
+     ],
+     [
+      0.9047,
+      0.7742
+     ],
+     [
+      0.9047,
+      0.837
+     ],
+     [
+      0.7372,
+      0.837
+     ]
+    ]
+   },
+   "caption_en": "The oceans hold most of Earth's water.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "atmosphere-storage",
+   "label_en": "Water storage in the atmosphere",
+   "concept": "G000334",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2977,
+      0.1952
+     ],
+     [
+      0.6826,
+      0.1952
+     ],
+     [
+      0.6826,
+      0.2326
+     ],
+     [
+      0.2977,
+      0.2326
+     ]
+    ]
+   },
+   "caption_en": "Water held in the air as vapour and cloud.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "ice-snow-storage",
+   "label_en": "Water storage in ice and snow",
+   "concept": "G000490",
+   "region": {
+    "norm_polygon": [
+     [
+      0.0233,
+      0.1596
+     ],
+     [
+      0.2,
+      0.1596
+     ],
+     [
+      0.2,
+      0.2241
+     ],
+     [
+      0.0233,
+      0.2241
+     ]
+    ]
+   },
+   "caption_en": "Water held in glaciers, ice sheets and snow.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "snowmelt-runoff",
+   "label_en": "Snowmelt runoff to streams",
+   "concept": null,
+   "region": {
+    "norm_polygon": [
+     [
+      0.1,
+      0.5127
+     ],
+     [
+      0.2953,
+      0.5127
+     ],
+     [
+      0.2953,
+      0.5789
+     ],
+     [
+      0.1,
+      0.5789
+     ]
+    ]
+   },
+   "caption_en": "Meltwater from snow running off to streams.",
+   "status": "gap",
+   "method": "manual"
+  }
+ ]
+}

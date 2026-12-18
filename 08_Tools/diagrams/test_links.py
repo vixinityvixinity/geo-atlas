@@ -26,4 +26,19 @@ class T(unittest.TestCase):
         out = L.tag_svg(svg, d["parts"])
         self.assertEqual(out.count('data-part="cut-bank"'), 3)
         self.assertEqual(L.texts_in(out), L.texts_in(svg))
+    def overlay(self):
+        return next(d for d in self.lists if d["diagram"] == "VIS-P008")
+    def test_third_party_image_must_stay_unmodified(self):
+        bad = copy.deepcopy(self.overlay()); bad["source"]["file_sha1"] = "0" * 40
+        errors, _ = L.validate([bad], self.core)
+        self.assertTrue(any("unmodified" in e for e in errors))
+        bad = copy.deepcopy(self.overlay()); bad["parts"][0]["region"] = {"svg_text": ["Precipitation"]}
+        self.assertTrue(any("use norm_polygon" in e for e in L.validate([bad], self.core)[0]))
+    def test_overlay_has_one_region_per_live_part(self):
+        d = self.overlay(); w, h = L.image_size(L.ROOT / d["file"])
+        self.assertEqual((w, h), (860, 589))
+        svg = L.overlay_svg(d, w, h, "x.png", "alt")
+        self.assertEqual(svg.count('class="part'), sum(L.live(p) for p in d["parts"]))
+        self.assertEqual(svg.count("<image "), 1)
+        self.assertIn('data-part="condensation" data-concept="G000756"', svg)
 if __name__ == "__main__": unittest.main()
