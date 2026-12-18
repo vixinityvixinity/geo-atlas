@@ -721,8 +721,8 @@ function detail(i) {
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
   if (n.status === 'core') {
+    renderDiagrams(n.id, ov); // the diagram leads, the description follows
     showDefinition(c, ov);
-    renderDiagrams(n.id, ov);
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
     if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, ov, 'eyebrow');
@@ -826,7 +826,6 @@ function syncInset() { const px = mobile.matches ? (sheet.open ? Math.round(insp
 { const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); }; }
 $('searchTrigger').onclick = openSearch;
 $('browseBack').onclick = () => { focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); };
-$('fit').onclick = () => world.fit();
 $('reset').onclick = () => {
   if (!model) return;
   if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);

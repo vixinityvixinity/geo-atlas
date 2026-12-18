@@ -50,7 +50,6 @@ h1, h2, h3, h4, p { margin: 0; }
 .icon { display: inline-block; width: 1.05rem; height: 1.05rem; flex: none; }
 .search-icon { border: 2px solid currentColor; border-radius: 50%; width: .8rem; height: .8rem; position: relative; margin-right: .1rem; }
 .search-icon::after { content: ""; position: absolute; width: 2px; height: .4rem; background: currentColor; right: -.28rem; bottom: -.36rem; transform: rotate(-45deg); }
-.fit-icon { border: 2px solid currentColor; border-radius: 4px; width: .95rem; height: .95rem; }
 
 /* ---- layout ---- */
 .workspace { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) var(--panel-w); gap: 0; }
@@ -217,6 +216,8 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 
 /* Diagrams in the Overview: labelled parts link to concepts (candidate, preview builds) */
 .diagram { margin: .9rem 0 .4rem; }
+.inspector-section-content > :is(.diagram, .diagram-slot, .diagram-thumb):first-child { margin-top: .1rem; }
+.inspector-section-content > :is(.diagram, .diagram-slot) + .definition { margin-top: .7rem; }
 .diagram svg { display: block; width: 100%; height: auto; transform-origin: 0 0; will-change: transform; }
 .zoom-view { position: relative; overflow: hidden; background: #fff; border-radius: 14px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .zoom-view.zoomed { touch-action: none; cursor: grab; }
@@ -287,7 +288,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .lift::before, .pip-dock::before { content: ""; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, #fff 82%, transparent) var(--icon) center / 16px no-repeat; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 1px 6px rgba(0,0,0,.16); transition: scale .1s ease-out; }
 .lift:active::before, .pip-dock:active::before { scale: .9; }
 .lift { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231d1d1f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 2.5h4.5V7M13.5 2.5 8 8M6.5 3.5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 13.5h7a1.5 1.5 0 0 0 1.5-1.5V9.5'/%3E%3C/svg%3E"); }
-.pip-dock { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231d1d1f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2.5v8M4.5 7 8 10.5 11.5 7M3 13.5h10'/%3E%3C/svg%3E"); }
+.pip-dock { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231d1d1f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 2.5 8.5 7.5M8.5 3.5v4h4M6.5 3.5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 13.5h7a1.5 1.5 0 0 0 1.5-1.5V9.5'/%3E%3C/svg%3E"); }
 .pip.tucked .pip-dock { display: none; }
 .zoom-view.zoomed .lift { display: none; }
 .diagram.inline .zoom-view { transition: scale .38s cubic-bezier(.23,1,.32,1); }
