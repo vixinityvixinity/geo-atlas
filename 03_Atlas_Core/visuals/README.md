@@ -15,3 +15,6 @@ Pilots P001-P004 are drafts awaiting design and scientific review.
 
 ## Reusing open images (Wikimedia Commons)
 `python3 08_Tools/diagrams/commons_find.py --top 30` searches Commons (serial, generic User-Agent, no AI) and keeps only PD/CC0/CC BY/CC BY-SA files with author, license, source URL and attribution in `audit/commons-candidates.json`; it resumes, retrying only concepts with no hits. `commons_preview.py` builds a credited preview page. Candidates are unreviewed; Wikimedia throttles shared IPs, so a full run is slow. Our own SVGs are for gaps only.
+
+## Physical Geology 2e figure index
+`python3 08_Tools/diagrams/pg_figures.py --pdf <Physical-Geology-2nd-Edition.pdf>` (poppler `pdftotext`, no network, no AI) writes `audit/physgeo-figures.json`: figure id, caption, image description, PDF page, licence class from the book's "Exceptions to the CC BY Licence" page, matched Core concepts. Kept = CC BY (default) or CC BY-SA only; all other exceptions dropped. Recall is partial (captions not found for some figures); the PDF itself (260 MB) is not committed. Figure images must be cropped from the PDF page later and checked by a person.
