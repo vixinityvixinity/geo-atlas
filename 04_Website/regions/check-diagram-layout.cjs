@@ -1,5 +1,5 @@
 // Default desktop layout: with nothing dragged, no floating surface may overlap another
-// (title, search, map buttons, Browse panel, concept window, diagram window) at common desktop sizes.
+// (title, map buttons, Browse panel with its search field, concept window, diagram window) at common desktop sizes.
 const assert = require('assert');
 const path = require('path');
 const { chromium } = require('playwright');
@@ -17,7 +17,7 @@ const SIZES = [[800, 700], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [
     for (const state of ['home', 'concept']) {
       if (state === 'concept') { await page.evaluate(i => __atlas.locate(i), id); await page.waitForTimeout(700); }
       const hits = await page.evaluate(() => {
-        const sel = ['.brand', '#searchTrigger', '.map-tools', '#reset', '#inspector', '.concept-window', '.diagram-window'], R = {};
+        const sel = ['.brand', '.stage > #searchTrigger', '.map-tools', '#reset', '#inspector', '.concept-window', '.diagram-window'], R = {};
         for (const s of sel) { const e = document.querySelector(s); if (e && !e.hidden && e.offsetParent) { const r = e.getBoundingClientRect(); if (r.width) R[s] = r; } }
         const out = [], k = Object.keys(R);
         for (let i = 0; i < k.length; i++) for (let j = i + 1; j < k.length; j++) { const a = R[k[i]], b = R[k[j]]; if (a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push(k[i] + ' x ' + k[j]); }
