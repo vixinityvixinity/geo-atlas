@@ -496,12 +496,20 @@ function closeConceptWin(i) {
 function sideDiagram(win, list, id, open, asked) {
   let dw = win._diagram;
   if (!list.length) { dw?.remove(); win._diagram = null; return; }
+  const key = list.map(d => d.id || d.title).join('|');
+  if (!dw) { // the same diagram is already open for another concept: bring that window forward instead of opening a second one
+    for (const o of conceptWins.values()) {
+      const od = o !== win && o._diagram; if (!od || od._dkey !== key) continue;
+      if (open) { od.hidden = false; od.style.zIndex = ++topZ; od.classList.add('nudge'); setTimeout(() => od.classList.remove('nudge'), 500); requestAnimationFrame(() => { clampInto(od); od.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+      return;
+    }
+  }
   if (!dw) {
     if (!open) return;
     const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
     const right = r.left - a.m, room = right - a.left;
     if (room < 300 && !asked) return; // no space beside it: the thumbnail in the text opens it on request
-    dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram');
+    dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
     button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
     element('div', '', dw, 'diagram-body');
@@ -752,9 +760,24 @@ function placeSearch() {
 placeSearch(); mobile.addEventListener('change', placeSearch);
 
 let peekCard = null, peekPart = null;
+// The card appears beside the tapped part (below it, or above where there is no room), kept inside the viewport and clear of the part.
+// On a phone it stays a bottom sheet.
+function placePeek(g) {
+  const near = !mobile.matches && g && g.isConnected; peekCard.classList.toggle('near', near);
+  if (!near) { peekCard.style.left = peekCard.style.top = ''; return; }
+  const r = g.getBoundingClientRect(), w = peekCard.offsetWidth, h = peekCard.offsetHeight, m = 10;
+  const left = clamp(r.left + r.width / 2 - w / 2, m, innerWidth - w - m);
+  let top = r.bottom + 10; if (top + h > innerHeight - m) top = r.top - h - 10;
+  peekCard.style.left = left + 'px'; peekCard.style.top = clamp(top, m, innerHeight - h - m) + 'px';
+}
+// Dev/testing mode (?dev=1, or Alt+D): shows hotspot boxes and outlines and part ids. Normal mode keeps parts tappable but nearly invisible.
+function setDev(on) { document.body.classList.toggle('dev', on); try { localStorage.setItem('tgeo.dev', on ? '1' : ''); } catch {} }
+try { const q = new URLSearchParams(location.search).get('dev'); if (q !== null) setDev(q !== '0'); else if (localStorage.getItem('tgeo.dev')) setDev(true); } catch {}
+addEventListener('keydown', e => { if (e.altKey && (e.key === 'd' || e.key === 'D')) { setDev(!document.body.classList.contains('dev')); e.preventDefault(); } });
 function peek(part, g, here) {
   if (!peekCard) {
     peekCard = element('div', '', document.body, 'peek glass'); peekCard.setAttribute('role', 'dialog'); peekCard.tabIndex = -1;
+    peekCard.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); peekCard.click(); } });
     peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip(); document.querySelectorAll('.diagram-window .zoom-view').forEach(v => v._zoom?.reset()); locate(c, { collapse: true }); } });
     let y0 = null, dy = 0;
     peekCard.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; peekCard.setPointerCapture(e.pointerId); peekCard.classList.add('drag'); });
@@ -770,12 +793,13 @@ function peek(part, g, here) {
   const text = (c.description && c.description.en) || (evidenceReady() && (c.description_findings || []).map(f => (original.scientific_findings || []).find(x => x.id === f)?.statement).filter(Boolean).join(' ')) || c.summary || part.caption_en;
   const go = Boolean(n) && part.concept !== here;
   peekCard.replaceChildren();
-  const head = element('div', '', peekCard, 'peek-head'); element('b', n ? en(n) : part.label_en, head); if (go) element('span', '›', head, 'peek-go');
+  const head = element('div', '', peekCard, 'peek-head'); element('b', n ? en(n) : part.label_en, head); if (document.body.classList.contains('dev')) element('small', part.part + ' → ' + (part.concept || 'no concept'), head); if (go) element('span', '›', head, 'peek-go');
   element('p', text.length > 180 ? text.slice(0, text.lastIndexOf(' ', 176)) + '…' : text, peekCard);
   if (!n) element('small', 'Not yet a concept in the atlas', peekCard);
   else if (!go) element('small', 'You are here', peekCard);
   peekCard.classList.toggle('can-go', go); peekCard.setAttribute('aria-label', (n ? en(n) : part.label_en) + (go ? ', open concept' : ''));
   peekCard.classList.add('open');
+  placePeek(g);
 }
 // Esc peels one layer at a time: peek card, then the diagram window, then the map's own Esc handling.
 addEventListener('keydown', e => {
