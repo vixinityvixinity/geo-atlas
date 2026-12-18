@@ -41,7 +41,7 @@ def load_lists():
     return [json.loads(p.read_text("utf-8")) for p in sorted(LINKS.glob("VIS-*.json"))]
 
 
-IMAGE_TOKEN = "__TGEO_IMAGE__"  # build_regions.py swaps in the image as a data URI
+IMAGE_SLOT = "__TGEO_IMAGE__"  # build_regions.py swaps in the image as a data URI
 
 
 def raster(path):
@@ -208,7 +208,7 @@ def build(lists, concepts):
             reverse.setdefault(d["main_concept"], []).append({"diagram": d["diagram"], "part": None})
         svg_out = (out / name).read_text("utf-8")
         if d.get("_image"):
-            svg_out = re.sub(r'<image href="[^"]*"', f'<image href="{IMAGE_TOKEN}"', svg_out, count=1)
+            svg_out = re.sub(r'<image href="[^"]*"', f'<image href="{IMAGE_SLOT}"', svg_out, count=1)
         bundle.append({"id": d["diagram"], "title": specs[d["diagram"]]["title_en"], "svg": svg_out, "source": d["source"],
                        "image": d.get("_image"), "parts": [p for p in d["parts"] if live(p)]})
     (LINKS / "reverse_index.json").write_text(json.dumps(reverse, indent=1, sort_keys=True), "utf-8")
@@ -222,7 +222,7 @@ def build(lists, concepts):
     def inline(b):  # the standalone preview (in links/) points at the original image beside it in the repo
         if not b.get("image"):
             return b
-        return dict(b, svg=b["svg"].replace(IMAGE_TOKEN, Path(os.path.relpath(ROOT / b["image"], LINKS)).as_posix()))
+        return dict(b, svg=b["svg"].replace(IMAGE_SLOT, Path(os.path.relpath(ROOT / b["image"], LINKS)).as_posix()))
     data = json.dumps({"diagrams": [inline(b) for b in bundle], "concepts": cinfo, "reverse": reverse}, ensure_ascii=False).replace("</", "<\\/")
     compact = [{"id": b["id"], "title": b["title"], "svg": b["svg"], "source": b["source"], **({"image": b["image"]} if b.get("image") else {}),
                 "main": next(d["main_concept"] for d in lists if d["diagram"] == b["id"]),
