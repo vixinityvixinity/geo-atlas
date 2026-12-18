@@ -438,7 +438,7 @@ function renderDiagrams(id, parent, win) {
     const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;
     if (pip && !lifted) pip.hidden = true;
     if (lifted) showPip([lifted], id, true);
-    for (const d of list) d === lifted ? dockSlot(d, id, parent) : inlineDiagram(d, id, parent);
+    for (const d of list) d === lifted ? dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)) : inlineDiagram(d, id, parent);
     return;
   }
   if (!win) return;
@@ -550,9 +550,10 @@ function inlineDiagram(d, id, parent, before) {
   view.addEventListener('touchend', () => { lifted = false; });
   return fig;
 }
-function dockSlot(d, id, parent) {
+function dockSlot(d, id, parent, height) { // the diagram's place in the text while it floats: drop the card here, or tap Put back
   const slot = element('div', '', parent, 'diagram-slot');
-  element('span', 'Floating over the map', slot).title = d.title;
+  slot.style.height = height + 'px';
+  element('span', 'Drop here to put it back', slot).title = d.title;
   button('Put back', () => dockDiagram(), slot).setAttribute('aria-label', 'Put the diagram back in the text');
   slot._diagram = d; slot._id = id;
   return slot;
@@ -560,20 +561,11 @@ function dockSlot(d, id, parent) {
 function liftDiagram(d, id, fig, pointerId, at) {
   closePeek();
   const r = fig.querySelector('.zoom-view').getBoundingClientRect(), parent = fig.parentNode;
-  const slot = dockSlot(d, id, parent); fig.replaceWith(slot);
-  if (pointerId !== undefined && at) { // while the finger holds the card, the slot keeps the diagram's place so the text does not jump
-    slot.classList.add('holding'); slot.style.height = r.height + 'px'; slot.firstChild.textContent = 'Drop here to put it back';
-  }
+  fig.replaceWith(dockSlot(d, id, parent, r.height)); // same height, so the text does not jump
   pipPrefs.tucked = null; pipPrefs.w = clamp(r.width / innerWidth, PIP_MIN, pipMax());
   showPip([d], id); pipPos.x = r.left - 4; pipPos.y = r.top - 4; placePip();
   if (pointerId !== undefined && at) pip._grab(pointerId, at); // the finger keeps dragging the card it just lifted
-  else { setPipWidth(pipPrefs.small || .46, true); savePip(); }
-}
-function releaseSlot(slot) { // the drop missed the slot: it shrinks to its one-line form
-  if (!slot?.classList.contains('holding')) return;
-  const from = slot.offsetHeight;
-  slot.classList.remove('holding', 'over'); slot.style.height = ''; slot.firstChild.textContent = 'Floating over the map';
-  if (!reduced.matches) slot.animate([{ height: from + 'px' }, { height: slot.offsetHeight + 'px' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' });
+  else { setPipWidth(pipMax(), true); savePip(); } // it comes out at full size; making it smaller is the reader's call
 }
 function dockDiagram() {
   if (!pip) return; closePeek(); pip.hidden = true; pip.classList.remove('lifted');
@@ -602,7 +594,7 @@ function showPip(list, id, keep) {
 function pipRect() { const w = clamp(pipPrefs.w, PIP_MIN, pipMax()) * innerWidth; return { w, h: w * (pip._aspect || .7) + 8 }; }
 function sizePip(anim) {
   const { w, h } = pipRect(); pip.classList.toggle('full', pipPrefs.w >= pipMax() - .005);
-  pip.style.transition = anim && !reduced.matches ? 'width .3s cubic-bezier(.23,1,.32,1), height .3s cubic-bezier(.23,1,.32,1), scale .18s cubic-bezier(.23,1,.32,1), box-shadow .18s ease-out' : ''; // '' keeps the CSS lift transition
+  pip.style.transition = anim && !reduced.matches ? 'width .3s cubic-bezier(.23,1,.32,1), height .3s cubic-bezier(.23,1,.32,1), scale .18s cubic-bezier(.23,1,.32,1), box-shadow .18s ease-out, opacity .15s ease-out' : ''; // '' keeps the CSS lift transition
   pip.style.width = w + 'px'; pip.style.height = h + 'px';
   if (anim) setTimeout(() => pip.querySelectorAll('figure.diagram').forEach(fitParts), 320);
 }
@@ -633,15 +625,15 @@ function buildPip() {
   element('div', '', pip, 'pip-body');
   button('', e => { e.stopPropagation(); dockDiagram(); }, pip, 'pip-dock').setAttribute('aria-label', 'Put the diagram back in the text');
   const pts = new Map(); let start = null, hist = [], pinchD = 0, moved = false, quiet = false, lastTap = 0;
-  pip._grab = (id, at) => { // continue a drag that began on the inline diagram; the card settles to its small size under the finger
+  pip._grab = (id, at) => { // continue a drag that began on the inline diagram, under the same finger
     const old = pipRect().w, fx = (at.x - pipPos.x) / old, fy = (at.y - pipPos.y) / (old * (pip._aspect || .7));
-    pipPrefs.w = pipPrefs.small || .46; sizePip(true); const { w, h } = pipRect();
+    pipPrefs.w = pipMax(); sizePip(true); const { w, h } = pipRect(); // lifted cards open at full size; pinch or double-tap to shrink
     pipPos.x = at.x - fx * w; pipPos.y = at.y - fy * (h - 8); placePip();
     pts.set(id, { x: at.x, y: at.y }); start = { x: at.x - pipPos.x, y: at.y - pipPos.y, sx: at.x, sy: at.y };
     hist = [[performance.now(), pipPos.x, pipPos.y]]; moved = true; quiet = false;
     try { pip.setPointerCapture(id); } catch {} pip.classList.add('dragging', 'lifted');
   };
-  const holdSlot = () => pip.classList.contains('lifted') && panel.querySelector('.diagram-slot.holding');
+  const dropSlot = () => panel.querySelector('.diagram-slot');
   const overSlot = (slot, x, y) => { const r = slot.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
   pip.addEventListener('click', e => { if (quiet) { quiet = false; e.stopPropagation(); e.preventDefault(); } }, true);
   pip.addEventListener('pointerdown', e => {
@@ -666,17 +658,16 @@ function buildPip() {
     if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < 6) return;
     if (!moved) { try { pip.setPointerCapture(e.pointerId); } catch {} pip.classList.add('dragging'); }
     moved = true; pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
-    const slot = holdSlot();
-    if (slot) { const over = overSlot(slot, e.clientX, e.clientY); if (over !== slot.classList.contains('over')) { slot.classList.toggle('over', over); if (over) haptic(); } }
+    const slot = dropSlot();
+    if (slot) { const over = overSlot(slot, e.clientX, e.clientY); if (over !== slot.classList.contains('over')) { slot.classList.toggle('over', over); pip.classList.toggle('over-slot', over); if (over) haptic(); } }
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size) return;
     pip.classList.remove('dragging'); if (moved) quiet = true;
     if (pinchD) { pinchD = 0; start = null; if (pipPrefs.w < .8) pipPrefs.small = pipPrefs.w; sizePip(); savePip(); snapPip(0, 0); pip.querySelectorAll('figure.diagram').forEach(fitParts); return; }
     if (!start) return; start = null;
-    const slot = holdSlot(); pip.classList.remove('lifted');
-    if (slot && overSlot(slot, e.clientX, e.clientY)) { dockDiagram(); return; } // dropped back where it came from
-    releaseSlot(slot);
+    const slot = dropSlot(); pip.classList.remove('lifted', 'over-slot'); slot?.classList.remove('over');
+    if (moved && slot && overSlot(slot, e.clientX, e.clientY)) { dockDiagram(); return; } // dropped on its place in the text
     if (!moved) { // tap: a tucked card comes back; a double-tap on empty space grows or shrinks it
       if (pipPrefs.tucked) { pipPrefs.tucked = null; savePip(); snapPip(0, 0); quiet = true; return; }
       if (e.target.closest('.part, .zoom-ctl, .pip-dock')) return;
