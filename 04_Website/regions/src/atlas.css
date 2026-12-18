@@ -270,7 +270,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 @supports (corner-shape: squircle) { .diagram-window, .diagram-thumb { corner-shape: squircle; } .diagram-window { border-radius: 30px; } }
 @media (max-width: 779px) { .diagram-window, .inspector-grip { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools, .sheet-full .reset-position { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
 @media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
-.workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .map-tools { right: calc(var(--panel-w) + 1.5rem); }
+.workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
 
 /* Phone: floating diagram card. Pinch grows it to full width, then zooms inside; throw it to a corner or tuck it off an edge. */
 .pip { position: fixed; left: 0; top: 0; z-index: 40; padding: 4px; border-radius: 14px; background: #fff; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; overflow: hidden; }

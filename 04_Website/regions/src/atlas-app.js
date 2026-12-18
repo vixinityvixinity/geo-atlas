@@ -621,6 +621,7 @@ function buildPip() {
 }
 
 // ---------------------------------------------------------------- draggable floating surfaces (desktop), positions remembered
+const POS_KEY = 'tgeo.pos2.'; // v2: positions saved before Search learned to follow the panel are dropped once
 const loadPref = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
 const storePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 function clampInto(el) {
@@ -630,10 +631,10 @@ function clampInto(el) {
   if (dx || dy) { const p = el._pos || { x: 0, y: 0 }; place(el, p.x + dx, p.y + dy, true); }
 }
 let topZ = 6;
-function place(el, x, y, save) { el._pos = { x, y }; el.style.translate = x + 'px ' + y + 'px'; if (save && el._key) storePref('tgeo.pos.' + el._key, el._pos); }
+function place(el, x, y, save) { el._pos = { x, y }; el.style.translate = x + 'px ' + y + 'px'; if (save && el._key) storePref(POS_KEY + el._key, el._pos);  if (el === inspector) followPanel(); }
 function draggable(el, key, handle = el, onFirst) {
   el._key = key; el.classList.add('draggable');
-  const saved = loadPref('tgeo.pos.' + key);
+  const saved = loadPref(POS_KEY + key);
   if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
   let start = null, moved = false, quiet = false;
   handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
@@ -650,11 +651,19 @@ function draggable(el, key, handle = el, onFirst) {
   const end = e => {
     if (!start || e.pointerId !== start.id) return; start = null;
     if (!moved) return;
-    el.classList.remove('dragging'); clampInto(el); storePref('tgeo.pos.' + key, el._pos);
+    el.classList.remove('dragging'); clampInto(el);
+    if (key === 'inspector' && $('stage').getBoundingClientRect().right - el.getBoundingClientRect().right < 72) { dockInspector(); quiet = true; return; } // dropped near the right edge: dock it there
+    storePref(POS_KEY + key, el._pos);
     quiet = true; // a drag is not a press
   };
   addEventListener('pointerup', end); addEventListener('pointercancel', end);
-  handle.addEventListener('dblclick', e => { if (mobile.matches || e.target.closest('button:not(.drag-handle)') && e.target !== handle) return; try { localStorage.removeItem('tgeo.pos.' + key); } catch {} el._pos = null; el.style.translate = ''; if (key === 'inspector') workspace.classList.remove('floating'); });
+  handle.addEventListener('dblclick', e => { if (mobile.matches || e.target.closest('button:not(.drag-handle)') && e.target !== handle) return; if (key === 'inspector') return dockInspector(); try { localStorage.removeItem(POS_KEY + key); } catch {} el._pos = null; el.style.translate = ''; });
+}
+function dockInspector() { try { localStorage.removeItem(POS_KEY + 'inspector'); } catch {} inspector._pos = null; inspector.style.translate = ''; workspace.classList.remove('floating'); followPanel(); }
+// Search, the map buttons and the diagram window keep to the left of a floating panel, wherever it is dragged.
+function followPanel() {
+  if (mobile.matches || !workspace.classList.contains('floating')) { workspace.style.removeProperty('--panel-room'); return; }
+  workspace.style.setProperty('--panel-room', Math.max(16, $('stage').getBoundingClientRect().right - (workspace.getBoundingClientRect().left + inspector.offsetLeft + (inspector._pos?.x || 0)) + 12) + 'px');
 }
 function floatInspector() {
   if (workspace.classList.contains('floating')) return;
@@ -665,6 +674,7 @@ function floatInspector() {
 if (!mobile.matches) {
   const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock'; inspector.prepend(grip);
   draggable(inspector, 'inspector', grip, floatInspector);
+  new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
   draggable($('searchTrigger'), 'search');
   draggable(document.querySelector('.map-tools'), 'tools');
   draggable($('reset'), 'reset');
