@@ -314,9 +314,15 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .pip-dock { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231d1d1f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 2.5 8.5 7.5M8.5 3.5v4h4M6.5 3.5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 13.5h7a1.5 1.5 0 0 0 1.5-1.5V9.5'/%3E%3C/svg%3E"); }
 .pip.tucked .pip-dock { display: none; }
 .zoom-view.zoomed .lift { display: none; }
-.diagram.inline .zoom-view { transition: scale .38s cubic-bezier(.23,1,.32,1); }
-.diagram.inline .zoom-view.pressing { scale: .97; transition-duration: .38s; }
+.diagram.inline .zoom-view { transition: scale .2s cubic-bezier(.23,1,.32,1); -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.diagram.inline .zoom-view.pressing { scale: .98; transition-duration: .24s; } /* the hold reads as a press that is about to give */
+.pip { transition: scale .18s cubic-bezier(.23,1,.32,1), box-shadow .18s ease-out; }
+.pip.lifted { scale: 1.04; box-shadow: 0 22px 50px rgba(0, 0, 0, .34); } /* picked up: a little larger, higher shadow */
+.diagram-slot.holding { justify-content: center; transition: background-color .15s ease-out, border-color .15s ease-out; }
+.diagram-slot.holding button { display: none; }
+.diagram-slot.over { background: color-mix(in srgb, var(--accent, #2878dc) 9%, transparent); border-color: var(--accent, #2878dc); color: var(--ink); }
+.haptic { position: fixed; left: -100px; top: 0; opacity: 0; pointer-events: none; }
 .diagram-slot { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: .9rem 0 .4rem; padding: .3rem .3rem .3rem .8rem; border-radius: 14px; border: 1.5px dashed var(--border); color: var(--muted); font-size: .84rem; }
 .diagram-slot button { flex: none; white-space: nowrap; min-height: 40px; padding: 0 .85rem; border-radius: 11px; background: var(--surface); color: var(--ink); font-weight: 600; font-size: .84rem; }
 @media (min-width: 780px) { .lift { display: none; } }
-@media (prefers-reduced-motion: reduce) { .diagram.inline .zoom-view { transition: none; } .diagram.inline .zoom-view.pressing { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .diagram.inline .zoom-view, .pip { transition: none; } .diagram.inline .zoom-view.pressing, .pip.lifted { scale: 1; } }

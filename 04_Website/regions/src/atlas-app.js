@@ -518,21 +518,33 @@ function sideDiagram(win, list, id, open, asked) {
 }
 
 // Phone, inline: the diagram sits in the text at full width and pinches in place.
-// Press and hold, then drag, lifts it out into the floating card; the corner button does the same without a gesture.
+// Hold it briefly and it lifts (grows a little, the phone ticks) and follows the finger as a card; drop it on its
+// dashed slot to put it back, anywhere else to float it. The corner button does the same without a gesture.
+const HOLD_MS = 240;
+let hapticEl = null;
+function haptic() { // Android vibrates; iOS Safari has no vibrate(), but toggling a native switch control ticks (iOS 18+)
+  if (navigator.vibrate) { navigator.vibrate(8); return; }
+  if (!hapticEl) {
+    hapticEl = element('label', '', document.body, 'haptic'); hapticEl.setAttribute('aria-hidden', 'true');
+    const box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('switch', ''); box.tabIndex = -1; hapticEl.append(box);
+  }
+  hapticEl.click();
+}
 function inlineDiagram(d, id, parent, before) {
   const fig = buildDiagram(d, id, parent); if (before) before.replaceWith(fig);
   fig.classList.add('inline');
   const view = fig.querySelector('.zoom-view'); if (!view) return fig;
   const lift = button('', e => { e.stopPropagation(); liftDiagram(d, id, fig); }, view, 'lift');
   lift.setAttribute('aria-label', 'Float this diagram over the map'); lift.title = 'Float over the map';
-  let hold = 0, at = null, lifted = false;
+  let hold = 0, at = null, from = null, lifted = false;
   const cancel = () => { clearTimeout(hold); hold = 0; at = null; view.classList.remove('pressing'); };
   view.addEventListener('pointerdown', e => {
     if (e.target.closest('.zoom-ctl, .lift') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
-    at = { x: e.clientX, y: e.clientY }; lifted = false; view.classList.add('pressing');
-    hold = setTimeout(() => { hold = 0; view.classList.remove('pressing'); if (!at || !fig.isConnected) return; lifted = true; navigator.vibrate?.(8); liftDiagram(d, id, fig, e.pointerId, at); }, 380);
+    at = from = { x: e.clientX, y: e.clientY }; lifted = false; view.classList.add('pressing');
+    hold = setTimeout(() => { hold = 0; view.classList.remove('pressing'); if (!at || !fig.isConnected) return; lifted = true; haptic(); liftDiagram(d, id, fig, e.pointerId, at); }, HOLD_MS);
   });
-  view.addEventListener('pointermove', e => { if (hold && at && Math.hypot(e.clientX - at.x, e.clientY - at.y) > 8) cancel(); else if (at) at = { x: e.clientX, y: e.clientY }; });
+  view.addEventListener('pointermove', e => { if (hold && from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) cancel(); else if (at) at = { x: e.clientX, y: e.clientY }; }); // moving first scrolls the text
+  view.addEventListener('contextmenu', e => { if (at || lifted) e.preventDefault(); }); // no callout menu under a held finger
   view.addEventListener('pointerup', cancel); view.addEventListener('pointercancel', cancel);
   view.addEventListener('touchmove', e => { if (lifted) e.preventDefault(); }, { passive: false }); // once lifted, the finger drags the card, not the text
   view.addEventListener('touchend', () => { lifted = false; });
@@ -549,13 +561,22 @@ function liftDiagram(d, id, fig, pointerId, at) {
   closePeek();
   const r = fig.querySelector('.zoom-view').getBoundingClientRect(), parent = fig.parentNode;
   const slot = dockSlot(d, id, parent); fig.replaceWith(slot);
+  if (pointerId !== undefined && at) { // while the finger holds the card, the slot keeps the diagram's place so the text does not jump
+    slot.classList.add('holding'); slot.style.height = r.height + 'px'; slot.firstChild.textContent = 'Drop here to put it back';
+  }
   pipPrefs.tucked = null; pipPrefs.w = clamp(r.width / innerWidth, PIP_MIN, pipMax());
   showPip([d], id); pipPos.x = r.left - 4; pipPos.y = r.top - 4; placePip();
   if (pointerId !== undefined && at) pip._grab(pointerId, at); // the finger keeps dragging the card it just lifted
   else { setPipWidth(pipPrefs.small || .46, true); savePip(); }
 }
+function releaseSlot(slot) { // the drop missed the slot: it shrinks to its one-line form
+  if (!slot?.classList.contains('holding')) return;
+  const from = slot.offsetHeight;
+  slot.classList.remove('holding', 'over'); slot.style.height = ''; slot.firstChild.textContent = 'Floating over the map';
+  if (!reduced.matches) slot.animate([{ height: from + 'px' }, { height: slot.offsetHeight + 'px' }], { duration: 260, easing: 'cubic-bezier(.23,1,.32,1)' });
+}
 function dockDiagram() {
-  if (!pip) return; closePeek(); pip.hidden = true;
+  if (!pip) return; closePeek(); pip.hidden = true; pip.classList.remove('lifted');
   const slot = panel.querySelector('.diagram-slot'); if (slot) inlineDiagram(slot._diagram, slot._id, slot.parentNode, slot);
 }
 
@@ -581,7 +602,7 @@ function showPip(list, id, keep) {
 function pipRect() { const w = clamp(pipPrefs.w, PIP_MIN, pipMax()) * innerWidth; return { w, h: w * (pip._aspect || .7) + 8 }; }
 function sizePip(anim) {
   const { w, h } = pipRect(); pip.classList.toggle('full', pipPrefs.w >= pipMax() - .005);
-  pip.style.transition = anim && !reduced.matches ? 'width .3s cubic-bezier(.23,1,.32,1), height .3s cubic-bezier(.23,1,.32,1)' : 'none';
+  pip.style.transition = anim && !reduced.matches ? 'width .3s cubic-bezier(.23,1,.32,1), height .3s cubic-bezier(.23,1,.32,1), scale .18s cubic-bezier(.23,1,.32,1), box-shadow .18s ease-out' : ''; // '' keeps the CSS lift transition
   pip.style.width = w + 'px'; pip.style.height = h + 'px';
   if (anim) setTimeout(() => pip.querySelectorAll('figure.diagram').forEach(fitParts), 320);
 }
@@ -618,8 +639,10 @@ function buildPip() {
     pipPos.x = at.x - fx * w; pipPos.y = at.y - fy * (h - 8); placePip();
     pts.set(id, { x: at.x, y: at.y }); start = { x: at.x - pipPos.x, y: at.y - pipPos.y, sx: at.x, sy: at.y };
     hist = [[performance.now(), pipPos.x, pipPos.y]]; moved = true; quiet = false;
-    try { pip.setPointerCapture(id); } catch {} pip.classList.add('dragging');
+    try { pip.setPointerCapture(id); } catch {} pip.classList.add('dragging', 'lifted');
   };
+  const holdSlot = () => pip.classList.contains('lifted') && panel.querySelector('.diagram-slot.holding');
+  const overSlot = (slot, x, y) => { const r = slot.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
   pip.addEventListener('click', e => { if (quiet) { quiet = false; e.stopPropagation(); e.preventDefault(); } }, true);
   pip.addEventListener('pointerdown', e => {
     quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); cancelAnimationFrame(pipPos.raf);
@@ -643,12 +666,17 @@ function buildPip() {
     if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < 6) return;
     if (!moved) { try { pip.setPointerCapture(e.pointerId); } catch {} pip.classList.add('dragging'); }
     moved = true; pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
+    const slot = holdSlot();
+    if (slot) { const over = overSlot(slot, e.clientX, e.clientY); if (over !== slot.classList.contains('over')) { slot.classList.toggle('over', over); if (over) haptic(); } }
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size) return;
     pip.classList.remove('dragging'); if (moved) quiet = true;
     if (pinchD) { pinchD = 0; start = null; if (pipPrefs.w < .8) pipPrefs.small = pipPrefs.w; sizePip(); savePip(); snapPip(0, 0); pip.querySelectorAll('figure.diagram').forEach(fitParts); return; }
     if (!start) return; start = null;
+    const slot = holdSlot(); pip.classList.remove('lifted');
+    if (slot && overSlot(slot, e.clientX, e.clientY)) { dockDiagram(); return; } // dropped back where it came from
+    releaseSlot(slot);
     if (!moved) { // tap: a tucked card comes back; a double-tap on empty space grows or shrinks it
       if (pipPrefs.tucked) { pipPrefs.tucked = null; savePip(); snapPip(0, 0); quiet = true; return; }
       if (e.target.closest('.part, .zoom-ctl, .pip-dock')) return;
