@@ -31,7 +31,7 @@ def call(model, key, items):
     for attempt in range(4):
         try:
             r = json.load(urllib.request.urlopen(req, timeout=120))
-            txt = r["content"][0]["text"]; txt = txt[txt.index("["): txt.rindex("]") + 1]
+            txt = next(b["text"] for b in r["content"] if b.get("type") == "text"); txt = txt[txt.index("["): txt.rindex("]") + 1]
             return json.loads(txt), r["usage"]
         except (urllib.error.URLError, ValueError, KeyError) as e:
             err = e; time.sleep(2 ** attempt)
