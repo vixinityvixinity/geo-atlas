@@ -277,6 +277,9 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
 
 /* Desktop: Browse docked on the left; concepts open in their own windows on the map, diagrams beside them. */
+.inspector > .search-pill { position: static; flex: none; margin: .25rem 1rem .1rem; justify-content: flex-start; border-radius: 12px; background: var(--surface); color: var(--muted); box-shadow: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.inspector > .search-pill kbd { margin-left: auto; }
+.inspector:has(#search) > .search-pill { display: none; } /* the search field itself is open below */
 @media (min-width: 780px) {
   .workspace:not(.floating) { grid-template-columns: var(--panel-w) minmax(0, 1fr); }
   .workspace:not(.floating) .inspector { grid-column: 1; grid-row: 1; margin: .75rem 0 .75rem .75rem; }

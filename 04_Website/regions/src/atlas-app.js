@@ -721,10 +721,16 @@ if (!mobile.matches) {
   const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock on the left'; inspector.prepend(grip);
   draggable(inspector, 'inspector', grip, floatInspector);
   new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
-  draggable($('searchTrigger'), 'search');
   draggable(document.querySelector('.map-tools'), 'tools');
   draggable($('reset'), 'reset');
 }
+// Desktop: Search lives at the top of the Browse panel, as a field; the phone keeps it floating over the map.
+function placeSearch() {
+  const t = $('searchTrigger');
+  if (mobile.matches) { if (t.parentNode !== $('stage')) $('stage').append(t); return; }
+  if (t.parentNode !== inspector) inspector.insertBefore(t, $('panel'));
+}
+placeSearch(); mobile.addEventListener('change', placeSearch);
 
 let peekCard = null, peekPart = null;
 function peek(part, g, here) {
