@@ -32,7 +32,7 @@ def _opt(name, default):
 
 
 OUT = ROOT / _opt("--out", str(OUT.relative_to(ROOT)))
-CAP = float(_opt("--cap", CAP))
+CAP = float(_opt("--cap", os.environ.get("TGEO_CAP", CAP)))  # Actions passes the cap as TGEO_CAP
 ORIGIN = _opt("--origin", ORIGIN)
 ONLY_MISSING = "--only-missing" in sys.argv
 SYSTEM = """You assemble descriptions for a geography atlas. For each concept you get its name and numbered statements.
