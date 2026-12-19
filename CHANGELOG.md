@@ -1,5 +1,9 @@
 # Changelog
 
+## First zoom on the WebGL map
+
+Reuse the territory overview after contour refinement, measure upcoming headings in browser idle time and draw label halos from the shaped text mask in the fragment shader.
+
 ## Relationship contrast at high density
 
 The experimental WebGL map keeps the strongest relationship contribution per pixel. Dense crossings no longer obscure territory color. Selection highlights remain independent.
