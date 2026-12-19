@@ -1,4 +1,4 @@
-"""Sourced claims for the new-concept candidates found from unlinked diagram labels (label_gaps.py), one batch.
+﻿"""Sourced claims for the new-concept candidates found from unlinked diagram labels (label_gaps.py), one batch.
 
   python label_fill.py dedupe|run
 
@@ -41,7 +41,7 @@ def known():
             for n in names:
                 if not n:
                     continue
-                for k in ({n.strip()} if re.search("[฀-๿]", n) else f.variants(n)):
+                for k in ({n.strip()} if re.search("[α╕Ç-α╣┐]", n) else f.variants(n)):
                     have.setdefault(k, where)
 
         for c in g.core()["concepts"]:
@@ -90,12 +90,12 @@ def open_pr(total):
         return
     body = "\n".join([
         '<!-- claude-projects-attribution: {"github_login":"vixinityvixinity"} -->',
-        "_Requested by **vixinity** · [project thread](%s)_" % THREAD, "",
+        "_Requested by **vixinity** ┬╖ [project thread](%s)_" % THREAD, "",
         "Candidate claims, typed links and proposed parents for the new concepts found from unlinked diagram labels "
         "(`label_gaps.py`, PR 95). Core is unchanged and no permanent ID is allocated. Stacked on PR 95.", "",
         *["- %s: %s" % (k.replace("_", " "), v) for k, v in total.items()], "",
         "Checks are by script (verbatim quote) and model, not independent scientific review.", "",
-        "🤖 Generated with [Claude Code](https://claude.com/claude-code)"])
+        "≡ƒñû Generated with [Claude Code](https://claude.com/claude-code)"])
     pr = ff.api(repo + "/pulls", body={"title": "Label concepts 01: sourced claims for diagram-label concepts",
                                        "head": BRANCH, "base": BASE, "body": body})
     for extra in (("/issues/%d/assignees" % pr["number"], {"assignees": [owner]}),
