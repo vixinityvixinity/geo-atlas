@@ -1,18 +1,20 @@
 name: Paid script run
-# Manual only: never pull_request, push or fork events, so the API key cannot be reached from untrusted code.
+# Manual only: never pull_request, push or fork events.
+# Two jobs. `run` holds the API key, executes ONLY scripts from main and reads the target branch as data.
+# `commit` holds contents: write but never the key, and only copies plain data files into the branch.
 on:
   workflow_dispatch:
     inputs:
       branch:
-        description: Branch to run on and commit results to (never main)
+        description: Branch to read data from and commit results to (never main)
         required: true
         type: string
       job:
-        description: Allowlisted job id from 08_Tools/actions/allowlist.json
+        description: Allowlisted job id from 08_Tools/actions/allowlist.json (on main)
         required: true
         type: string
       cap:
-        description: Dollar cap, required, greater than 0 and at most 10
+        description: Dollar cap, required, greater than 0 and at most 10 (enforced by the workflow)
         required: true
         type: string
       arg:
@@ -20,8 +22,7 @@ on:
         required: false
         type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   group: paid-run
@@ -32,6 +33,8 @@ jobs:
     if: github.actor == github.repository_owner || github.triggering_actor == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      contents: read
     steps:
       - name: Validate inputs
         env:
@@ -40,7 +43,50 @@ jobs:
         run: |
           [[ "$BRANCH" =~ ^claude/[A-Za-z0-9._/-]+$ ]] || { echo "branch must match claude/*"; exit 1; }
           [[ "$CAP" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "cap is required and numeric"; exit 1; }
-      # Trusted tooling: the allowlist and wrapper always come from main, never from the target branch.
+          awk -v c="$CAP" 'BEGIN{exit !(c>0 && c<=10)}' || { echo "cap must be > 0 and <= 10"; exit 1; }
+      # Trusted code: scripts, allowlist and wrapper always come from main, never from the branch.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+      # Untrusted: the branch is read as data only. Nothing from it is executed.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          path: data
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install SDK for jobs that use it
+        working-directory: trusted
+        run: python -m pip install --quiet anthropic
+      - name: Run job (workflow-enforced cap, script from main)
+        working-directory: trusted
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JOB: ${{ inputs.job }}
+          CAP: ${{ inputs.cap }}
+          ARG: ${{ inputs.arg }}
+        run: |
+          python -I -B -X utf8 08_Tools/actions/paid_run.py 08_Tools/actions/allowlist.json "$JOB" "$CAP" "$GITHUB_WORKSPACE/data" "$RUNNER_TEMP/results" "$ARG"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paid-run-results
+          path: ${{ runner.temp }}/results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  commit:
+    needs: run
+    # Commit even when the cap stopped the job: money was spent, partial results are resumable. Not when cancelled or skipped.
+    if: ${{ always() && needs.run.result != 'skipped' && needs.run.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -51,25 +97,21 @@ jobs:
           ref: ${{ inputs.branch }}
           path: work
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/download-artifact@v4
         with:
-          python-version: "3.12"
-      - name: Run job
-        working-directory: work
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          JOB: ${{ inputs.job }}
-          CAP: ${{ inputs.cap }}
-          ARG: ${{ inputs.arg }}
-        run: |
-          python -I -B -X utf8 ../trusted/08_Tools/actions/paid_run.py ../trusted/08_Tools/actions/allowlist.json "$JOB" "$CAP" "$ARG"
-      - name: Commit results to the branch
+          name: paid-run-results
+          path: ${{ runner.temp }}/results
+        continue-on-error: true
+      - name: Apply data-only results and push
         working-directory: work
         env:
           BRANCH: ${{ inputs.branch }}
           JOB: ${{ inputs.job }}
           CAP: ${{ inputs.cap }}
         run: |
+          [[ "$BRANCH" =~ ^claude/[A-Za-z0-9._/-]+$ ]] || exit 1
+          [ -d "$RUNNER_TEMP/results" ] || { echo "no results"; exit 0; }
+          python -I -B -X utf8 ../trusted/08_Tools/actions/apply_results.py "$RUNNER_TEMP/results" "$PWD"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A

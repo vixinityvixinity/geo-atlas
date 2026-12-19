@@ -85,8 +85,10 @@ gh run list --workflow paid-run.yml --limit 3     # then: gh run view <id> --log
 ```
 
 Rules:
-- Manual dispatch only, from `main`, owner only. `cap` is required (> 0, max 10) and passed to the script, which stops at it; the run fails otherwise.
-- `branch` must be `claude/*`; results are committed back to it as `paid-run: <job>`, never to `main`. Commits pushed by Actions do not start CI: push an empty-free follow-up commit or re-run `verify` yourself.
-- Only jobs in `08_Tools/actions/allowlist.json` run (read from `main`). To add one, open a PR; the script must enforce its own cap (`TGEO_CAP` env or `--cap`). Jobs needing files absent from the repo (textbook PDFs, e.g. `followup_paid.py scan`) cannot run here.
-- The job script itself comes from the target branch and sees the key: read the branch diff before dispatching.
+- Manual dispatch only, from `main`, owner only. `cap` is required (> 0, max 10).
+- Two jobs. `run` has the API key and `contents: read`: it checks out `main` as code and the target branch as DATA only. Branch files that are not code (no .py/.js/.sh/.yml etc., nothing under `.github/` or `08_Tools/actions/`, no symlinks) are overlaid on the main tree; branch code is never copied or run. `commit` has `contents: write` but no key: it takes the result artifact, refuses code, symlinks or paths outside the repo (`apply_results.py`), and pushes `paid-run: <job>` to the `claude/*` branch, never `main`.
+- The cap is enforced by the workflow wrapper (`paid_run.py`, from main), not by the job script: it watches every `usage.jsonl` for new spend (`cost`/`usd`) and kills the job at the cap. Scripts keep their own cap as a second guard. Overshoot is at most one API call. Also set a monthly spend limit on the key in the Anthropic console.
+- Commits pushed by Actions do not start CI: push a follow-up commit or re-run `verify` yourself.
+- Only jobs in `08_Tools/actions/allowlist.json` on `main` run. To add one, open a PR; the script must write spend to `usage.jsonl`. Jobs needing files absent from the repo (textbook PDFs, e.g. `followup_paid.py scan`) cannot run here.
+- A job's script must be merged to `main` before it can run; changes to scripts on a branch have no effect on a paid run. Data (inputs under the branch) is taken from the branch.
 - Results are provisional candidates as usual.
