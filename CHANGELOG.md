@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased: label concepts 01 (candidate)
+
+- `08_Tools/diagrams/label_fill.py` grounds the 212 diagram-label concept candidates (`label_gaps.py`) with sourced claims and links using the PR 78/82/83 pipeline (Wikipedia serial, API, $2.5 cap); output in `03_Atlas_Core/proposals/label-concepts-01/`. Core unchanged, no IDs allocated.
+
 ## Diagram part links (candidate, stacked on PR 93)
 
 - Contract `tgeo-diagram-links-0.1`: per-diagram part lists tie labelled parts to Core concept IDs (`03_Atlas_Core/visuals/links/`). `08_Tools/diagrams/links.py validate|build` (no model calls) checks IDs, regions, Commons credit fields and writes tagged SVG copies, a concept-to-diagrams reverse index and a phone preview with peek card. 4 pilots, 17 live links, 6 gaps (parts with no Core concept). Core unchanged; lists are agent-authored, pending review.
