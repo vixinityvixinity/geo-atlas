@@ -27,6 +27,8 @@ def apply():
     by = {h["id"]: h for h in heads}
     for g in spec["core_headings"]:
         hid = "NAV-N-" + hashlib.sha1(f"split|{g['parent']}|{g['label']['en']}".encode()).hexdigest()[:10]
+        if g["parent"] not in by:
+            continue  # parent heading was removed by the heading review; its split children already live in Core
         if hid not in by:
             h = {"id": hid, "label": g["label"], "parent": g["parent"], "members": list(g["members"]),
                  "origin": "split_headings", "status": "provisional", "label_th_status": "unverified"}
