@@ -2,6 +2,7 @@
 // reduced motion, determinism and overflow, on desktop and phone viewports.
 //   node check-touch.cjs          (build first: python ../build_regions.py)
 'use strict';
+const backend = require('./test-backend.cjs');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
@@ -46,6 +47,15 @@ async function checkPanLayers(page, cdp, mobile) {
   assert.ok(spot, 'Remote sensing pan needs a clear start');
   await page.evaluate(() => {
     const ctx = document.getElementById('map').getContext('2d');
+    const gpu = __atlas.world.state.gpu;
+    if (gpu) {
+      const gl = gpu.layer.getContext('webgl2'), draw = gl.drawArraysInstanced;
+      gl.drawArraysInstanced = function (...args) {
+        const program = this.getParameter(this.CURRENT_PROGRAM);
+        if (this.getUniform(program, this.getUniformLocation(program, 'mode')) === 0) layerCounts.lines += args[3];
+        return draw.apply(this, args);
+      };
+    }
     for (const key of ['clearRect', 'fill', 'lineTo']) {
       const draw = ctx[key];
       ctx[key] = function (...args) {
@@ -94,7 +104,7 @@ async function run(browser, { name, mobile }) {
   const page = await ctx.newPage(), errors = [];
   page.on('pageerror', e => errors.push(String(e.message)));
   page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-  await page.goto(url + (release && mobile ? '?data=staged' : ''));
+  await backend.navigate(page, url + (release && mobile ? '?data=staged' : ''));
   await page.waitForFunction(() => window.__atlas && __atlas.model && __atlas.model.nodes.length > 0);
   await idle(page);
   if (release) {
@@ -252,7 +262,7 @@ async function run(browser, { name, mobile }) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(backend.launch);
   try {
     for (const cfg of [{ name: 'desktop', mobile: false }, { name: 'phone', mobile: true }]) console.log(JSON.stringify(await run(browser, cfg)));
     console.log('regions interaction checks passed');
