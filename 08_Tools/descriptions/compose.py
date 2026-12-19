@@ -41,7 +41,8 @@ Skip statements that repeat each other, are trivia, or need missing context to b
 Flag D if the first chosen statement says what the concept is, N if none does.
 If no statement is about this concept in the sense its name and field imply, answer NONE.
 Output exactly one line per concept, nothing else:
-ID|D|2,1,3   or   ID|N|1,4   or   ID|NONE|reason in at most 10 words"""
+ID|D|2,1,3   or   ID|N|1,4   or   ID|NONE|reason in at most 10 words
+No preamble, no explanations, no markdown."""
 
 
 def read(p):
@@ -74,7 +75,7 @@ def spent():
 
 def ask(model, content, rows=BATCH):
     pin, pout = PRICES[model]
-    max_out = min(4000, 60 + 40 * rows)  # one short line per concept
+    max_out = min(4000, 300 + 100 * rows)  # room for a line per concept (a 60+40 per concept limit cut Haiku off and parsed nothing)
     # three times the listed price is assumed for the guard, so a wrong price table cannot break the cap
     if spent() + ((len(content) + len(SYSTEM)) / 1.4 * pin + max_out * pout) / 3e5 > CAP:
         raise SystemExit("API cap reached, spent $%.3f" % spent())
@@ -97,7 +98,9 @@ def ask(model, content, rows=BATCH):
     tin = u.get("input_tokens", 0) + u.get("cache_creation_input_tokens", 0) + u.get("cache_read_input_tokens", 0)
     append("usage.jsonl", {"model": model, "in": tin, "out": u.get("output_tokens", 0),
                            "cost": (tin * pin + u.get("output_tokens", 0) * pout) / 1e6})
-    return "".join(b.get("text", "") for b in j["content"] if b.get("type") == "text")
+    text = "".join(b.get("text", "") for b in j["content"] if b.get("type") == "text")
+    append("raw.jsonl", {"model": model, "stop": j.get("stop_reason"), "text": text})
+    return text
 
 
 def pick_round(model, todo, findings):
