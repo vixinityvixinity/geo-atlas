@@ -8,15 +8,15 @@ Status: complete: 1 batch done
 - skipped before search as duplicates: 1
 - batches in this candidate: 1
 - listed: 211
-- skipped as duplicates: 16
-- searched: 195
-- with article: 164
-- with cited reference text: 149
-- concepts with claims: 160
-- claims: 549
-- links: 225
-- rejected by check: 95
-- rejected by rules: 105
-- held weak website: 51
+- skipped as duplicates: 17
+- searched: 194
+- with article: 172
+- with cited reference text: 155
+- concepts with claims: 168
+- claims: 574
+- links: 232
+- rejected by check: 96
+- rejected by rules: 107
+- held weak website: 52
 - fetch failed: 0
-- cost usd: 0.578
+- cost usd: 0.764

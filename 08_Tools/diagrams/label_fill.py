@@ -143,14 +143,49 @@ def relabel():
                          encoding="utf-8")
 
 
+def retry_misses():
+    """Topics that found no article before (no source file, not a duplicate) get a fresh look: an empty cached
+    candidate list is searched again (redirects + search, serial), and the pick is asked again with a fixed note
+    that a redirect or alias of the article, or the standard broader article, counts. Topics that already have
+    sources are left exactly as they are."""
+    ts = topics()["topics"]
+    miss = [t for t in ts if not (RUN / "sources" / ("%d.json" % t["i"])).exists()
+            and not (RUN / "dupes" / ("%d.json" % t["i"])).exists()]
+    if not miss:
+        return []
+    for t in miss:
+        cand = RUN / "cand" / ("%d.json" % t["i"])
+        if cand.exists() and not g.load(cand):
+            cand.unlink()
+    print("retrying %d topics with no article yet" % len(miss), flush=True)
+    original, note = g.pick, (" A redirect or alias of the article (the topic is another name for it), or the standard "
+                              "broader article that has a section on the topic, is acceptable.")
+    def pick(topics_, themes):
+        old = g.PICK
+        g.PICK = old + note
+        try:
+            ids = [t["i"] for t in miss]
+            got = original([t for t in topics_ if t["i"] in ids], themes) if any(t["i"] in ids for t in topics_) else {}
+        finally:
+            g.PICK = old
+        return got
+    ff.g.pick = pick
+    return miss
+
+
 def run():
     ts = topics()["topics"]
     note = "complete: 1 batch done"
+    miss = retry_misses()
     try:
         ff.batch(1, ts)
     except (ff.Gate, Exception, SystemExit) as e:
         traceback.print_exc()
         note = "stopped: %s: %s" % (type(e).__name__, str(e)[:300])
+    left = {t["full"]: [x["title"] for x in g.load(RUN / "cand" / ("%d.json" % t["i"]), [])] for t in miss
+            if not (RUN / "sources" / ("%d.json" % t["i"])).exists()}
+    g.save(RUN / "misses.json", left)  # still no article: what the search offered
+    print("still no article: %d (see run-label-fill/misses.json)" % len(left), flush=True)
     state = g.load(RUN / "state.json", {})
     state.get("1", {})["done"] = note.startswith("complete")
     g.save(RUN / "state.json", state)

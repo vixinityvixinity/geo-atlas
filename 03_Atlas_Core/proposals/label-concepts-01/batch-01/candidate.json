@@ -6,24 +6,24 @@
  "core_commit": "6e3aaf17fb441e9b86458e78ade964b85c2eadf8",
  "counts": {
   "listed": 211,
-  "skipped_as_duplicates": 16,
-  "searched": 195,
-  "with_article": 164,
-  "with_cited_reference_text": 149,
-  "concepts_with_claims": 160,
-  "claims": 549,
-  "links": 225,
+  "skipped_as_duplicates": 17,
+  "searched": 194,
+  "with_article": 172,
+  "with_cited_reference_text": 155,
+  "concepts_with_claims": 168,
+  "claims": 574,
+  "links": 232,
   "claim_sources": {
-   "wikipedia": 226,
-   "doi": 178,
-   "official": 89,
-   "web": 56
+   "wikipedia": 243,
+   "doi": 181,
+   "official": 91,
+   "web": 59
   },
-  "rejected_by_check": 95,
-  "rejected_by_rules": 105,
-  "held_weak_website": 51,
+  "rejected_by_check": 96,
+  "rejected_by_rules": 107,
+  "held_weak_website": 52,
   "fetch_failed": 0,
-  "cost_usd": 0.578
+  "cost_usd": 0.764
  },
  "concepts": [
   {
@@ -651,6 +651,19 @@
    ]
   },
   {
+   "provisional_id": "TGN-09cddee633",
+   "label": {
+    "en": "Beach face",
+    "th": ""
+   },
+   "type": "landform",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
    "provisional_id": "TGN-146d81fbae",
    "label": {
     "en": "Benguela Current",
@@ -703,12 +716,38 @@
    ]
   },
   {
+   "provisional_id": "TGN-f308becee7",
+   "label": {
+    "en": "Calcium",
+    "th": "แคลเซียม"
+   },
+   "type": "material",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
    "provisional_id": "TGN-850580d259",
    "label": {
     "en": "Canary Current",
     "th": ""
    },
    "type": "process",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-b2f34d7272",
+   "label": {
+    "en": "Cape Granite",
+    "th": "หินแกรนิตเคป"
+   },
+   "type": "entity",
    "nearest_core": null,
    "ingestion_gates": [
     "owner_approval",
@@ -846,12 +885,38 @@
    ]
   },
   {
+   "provisional_id": "TGN-5037de3a9f",
+   "label": {
+    "en": "Core–mantle boundary",
+    "th": ""
+   },
+   "type": "region",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
    "provisional_id": "TGN-7b974b7870",
    "label": {
     "en": "Corundum",
     "th": "คอรันดัม"
    },
    "type": "material",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-d7d971e791",
+   "label": {
+    "en": "Cretaceous–Paleogene extinction event",
+    "th": "เหตุการณ์สูญพันธุ์ครีเทเชียส–พาลีโอจีน"
+   },
+   "type": "event",
    "nearest_core": null,
    "ingestion_gates": [
     "owner_approval",
@@ -1834,6 +1899,19 @@
    ]
   },
   {
+   "provisional_id": "TGN-3da474537a",
+   "label": {
+    "en": "Skip (mining)",
+    "th": "สกิป"
+   },
+   "type": "entity",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
    "provisional_id": "TGN-5a0912b4c0",
    "label": {
     "en": "Snowmelt",
@@ -1877,6 +1955,19 @@
    "label": {
     "en": "South Atlantic Ocean",
     "th": "มหาสมุทรแอตแลนติกใต้"
+   },
+   "type": "region",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-62a6f880d5",
+   "label": {
+    "en": "South Indian Ocean",
+    "th": "มหาสมุทรอินเดียใต้"
    },
    "type": "region",
    "nearest_core": null,
@@ -1931,6 +2022,19 @@
     "th": ""
    },
    "type": "region",
+   "nearest_core": null,
+   "ingestion_gates": [
+    "owner_approval",
+    "classification_unreviewed"
+   ]
+  },
+  {
+   "provisional_id": "TGN-279516cb36",
+   "label": {
+    "en": "Table Mountain Group",
+    "th": ""
+   },
+   "type": "classification",
    "nearest_core": null,
    "ingestion_gates": [
     "owner_approval",
@@ -2349,6 +2453,11 @@
    "role": "primary"
   },
   {
+   "concept": "TGN-09cddee633",
+   "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
    "concept": "TGN-146d81fbae",
    "category_id": "cat-ocean",
    "role": "primary"
@@ -2369,8 +2478,18 @@
    "role": "primary"
   },
   {
+   "concept": "TGN-f308becee7",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
    "concept": "TGN-850580d259",
    "category_id": "cat-ocean",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-b2f34d7272",
+   "category_id": "cat-geo",
    "role": "primary"
   },
   {
@@ -2424,7 +2543,17 @@
    "role": "primary"
   },
   {
+   "concept": "TGN-5037de3a9f",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
    "concept": "TGN-7b974b7870",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-d7d971e791",
    "category_id": "cat-geo",
    "role": "primary"
   },
@@ -2804,6 +2933,11 @@
    "role": "primary"
   },
   {
+   "concept": "TGN-3da474537a",
+   "category_id": "cat-geo",
+   "role": "primary"
+  },
+  {
    "concept": "TGN-5a0912b4c0",
    "category_id": "cat-hydro",
    "role": "primary"
@@ -2820,6 +2954,11 @@
   },
   {
    "concept": "TGN-1492e9a2b0",
+   "category_id": "cat-ocean",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-62a6f880d5",
    "category_id": "cat-ocean",
    "role": "primary"
   },
@@ -2841,6 +2980,11 @@
   {
    "concept": "TGN-e1842b0f73",
    "category_id": "cat-geomorph",
+   "role": "primary"
+  },
+  {
+   "concept": "TGN-279516cb36",
+   "category_id": "cat-geo",
    "role": "primary"
   },
   {
@@ -5985,6 +6129,34 @@
    }
   },
   {
+   "provisional_id": "TGC-f900b945b4",
+   "subject": "TGN-ec026c3e3a",
+   "statement": "The African plate is a major tectonic plate that includes most of the continent of Africa and adjacent oceanic crust.",
+   "evidence": [
+    {
+     "source_id": "SRC-21817d0928",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391323785",
+     "doi": null,
+     "quote": "The African plate, also known as the Nubian plate, is a major tectonic plate that includes most of the continent of Africa (except for its easternmost part )",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "48.0",
+     "ok": false,
+     "why": "Quote omits the adjacent oceanic crust claim"
+    },
+    "sonnet": {
+     "key": "48.0",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-5609debdcd",
    "subject": "TGN-ec026c3e3a",
    "statement": "The African plate is bounded to the west by the North American and South American plates, separated by the Mid-Atlantic Ridge.",
@@ -6277,6 +6449,34 @@
      "why": ""
     },
     "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e3d609344e",
+   "subject": "TGN-b76702c36a",
+   "statement": "Because of their permeable skin and water-losing eggs, amphibians require relatively moist environments.",
+   "evidence": [
+    {
+     "source_id": "SRC-0856a61ad8",
+     "url": "https://doi.org/10.1093/oso/9780199541188.003.0001",
+     "doi": "10.1093/oso/9780199541188.003.0001",
+     "quote": "For these reasons, amphibians require relatively moist environments.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "51.1",
+     "ok": false,
+     "why": "Quote does not name permeable skin or water-losing eggs as the reasons."
+    },
+    "sonnet": {
+     "key": "51.1",
+     "ok": true,
+     "why": ""
+    },
     "ok": true
    }
   },
@@ -6865,6 +7065,54 @@
    }
   },
   {
+   "provisional_id": "TGC-1787a39830",
+   "subject": "TGN-09cddee633",
+   "statement": "The beach face is the slope of the berm that leads down towards the water from the berm crest.",
+   "evidence": [
+    {
+     "source_id": "SRC-033e9f0c82",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391263713",
+     "doi": null,
+     "quote": "The berm has a crest (top) and a face —the latter being the slope leading down towards the water from the crest.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "61.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-d5ab760526",
+   "subject": "TGN-09cddee633",
+   "statement": "The base of the beach face may grade into a trough, with long shore bars further seaward.",
+   "evidence": [
+    {
+     "source_id": "SRC-033e9f0c82",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391263713",
+     "doi": null,
+     "quote": "At the very bottom of the face, there may be a trough, and further seaward one or more long shore bars: slightly raised, underwater embankments formed where the waves first start to break.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "61.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-80066f42d0",
    "subject": "TGN-146d81fbae",
    "statement": "The Benguela upwelling ecosystem is repeatedly replenished with nutrients, which supports phytoplankton blooms when the wind relaxes.",
@@ -7177,6 +7425,102 @@
    }
   },
   {
+   "provisional_id": "TGC-3a83630964",
+   "subject": "TGN-f308becee7",
+   "statement": "Calcium is a chemical element with symbol Ca and atomic number 20.",
+   "evidence": [
+    {
+     "source_id": "SRC-1619e1bc2f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380108526",
+     "doi": null,
+     "quote": "Calcium is a chemical element; it has symbol Ca and atomic number 20.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "66.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b26d075a71",
+   "subject": "TGN-f308becee7",
+   "statement": "Calcium is the fifth most abundant element in Earth's crust and the third most abundant metal.",
+   "evidence": [
+    {
+     "source_id": "SRC-1619e1bc2f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380108526",
+     "doi": null,
+     "quote": "It is the fifth most abundant element in Earth's crust, and the third most abundant metal, after iron and aluminium.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "66.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-82c0a0f208",
+   "subject": "TGN-f308becee7",
+   "statement": "Calcium is almost always divalent in its compounds, which are usually ionic.",
+   "evidence": [
+    {
+     "source_id": "SRC-1619e1bc2f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380108526",
+     "doi": null,
+     "quote": "Hence, calcium is almost always divalent in its compounds, which are usually ionic.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "66.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-5e9954b5e0",
+   "subject": "TGN-f308becee7",
+   "statement": "Calcium compounds are widely used in industry, including in foods, pharmaceuticals, paper, cement, and soaps.",
+   "evidence": [
+    {
+     "source_id": "SRC-1619e1bc2f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1380108526",
+     "doi": null,
+     "quote": "Calcium compounds are widely used in many industries: in foods and pharmaceuticals for calcium supplementation, in the paper industry as bleaches, as components in cement and electrical insulators, and in the manufacture of soaps.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "66.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-7b1a6979c5",
    "subject": "TGN-850580d259",
    "statement": "The Canary Current is a wind-driven surface current that forms part of the North Atlantic Gyre.",
@@ -7273,6 +7617,77 @@
    }
   },
   {
+   "provisional_id": "TGC-fb1ee5b2ba",
+   "subject": "TGN-b2f34d7272",
+   "statement": "The Cape Granite suite formed as three large batholiths that were intruded into the Malmesbury Group about 630 million years ago as molten rock and crystallised deep in the earth.",
+   "evidence": [
+    {
+     "source_id": "SRC-37e5234044",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+     "doi": null,
+     "quote": "The Cape Granite suite is three huge batholiths that were intruded into the Malmesbury Group about 630 million years ago as molten rock and crystallised deep in the earth",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "69.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-c4d3b3c770",
+   "subject": "TGN-b2f34d7272",
+   "statement": "The characteristic spheroidal shapes of granite boulders result from preferential weathering along intersecting fractures.",
+   "evidence": [
+    {
+     "source_id": "SRC-37e5234044",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+     "doi": null,
+     "quote": "The characteristic spheroidal shapes of granite boulders are a result of preferential weathering along intersecting fractures",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "69.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-783c30befc",
+   "subject": "TGN-b2f34d7272",
+   "statement": "The granite is a coarse-grained rock made largely of large feldspar crystals, quartz and mica.",
+   "evidence": [
+    {
+     "source_id": "SRC-37e5234044",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+     "doi": null,
+     "quote": "Close up, the granite is a coarse-grained rock consisting of large (2–5 cm) white or pink feldspar crystals, glassy brown quartz and flakes of black mica",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "69.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-291c557cb9",
    "subject": "TGN-72af725a7a",
    "statement": "The Caribbean plate is a medium-size plate that moves eastward at about 2 cm per year.",
@@ -7289,8 +7704,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "71.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -7313,8 +7727,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "71.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -7337,8 +7750,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "71.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -7361,8 +7773,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "71.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -7385,8 +7796,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "71.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -7409,8 +7819,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "72.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -7433,8 +7842,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "72.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -7549,7 +7957,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "76.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7572,7 +7981,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "76.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7595,7 +8005,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "76.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7618,7 +8029,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "78.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7641,7 +8053,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "78.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7665,7 +8078,7 @@
     "haiku": {
      "key": "78.2",
      "ok": false,
-     "why": "Cocos Ridge is a hotspot track, not a spreading center."
+     "why": "Cocos Ridge is an aseismic hotspot track, not a spreading ridge"
     },
     "sonnet": {
      "key": "78.2",
@@ -7692,7 +8105,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "78.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7715,7 +8129,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7738,7 +8153,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7761,7 +8177,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7784,7 +8201,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7807,7 +8225,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "80.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7830,7 +8249,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "80.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7853,7 +8273,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "80.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7876,7 +8297,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "81.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7899,7 +8321,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "81.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7922,14 +8345,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "81.2",
-     "ok": false,
-     "why": "Source is about black hole sonification, not compression waves."
-    },
-    "sonnet": {
-     "key": "81.2",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -7950,7 +8369,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "81.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7973,7 +8393,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "82.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -7996,7 +8417,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "82.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8091,10 +8513,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "83.1",
+     "ok": false,
+     "why": "Quote doesn't say aquitards act as confining layers."
+    },
+    "sonnet": {
+     "key": "83.1",
      "ok": true,
      "why": ""
     },
-    "sonnet": null,
     "ok": true
    }
   },
@@ -8115,6 +8541,106 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "83.2",
+     "ok": false,
+     "why": "Quote is about aquitards, not confining layers generally."
+    },
+    "sonnet": {
+     "key": "83.2",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-bc99d13754",
+   "subject": "TGN-5037de3a9f",
+   "statement": "The core–mantle boundary lies between the silicate mantle and the liquid iron–nickel outer core, about 2,891 km below the surface.",
+   "evidence": [
+    {
+     "source_id": "SRC-f3c587348a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1374711378",
+     "doi": null,
+     "quote": "The core–mantle boundary ( CMB ) of Earth lies between the planet's silicate mantle and its liquid iron–nickel outer core, at a depth of 2,891 km (1,796 mi) below Earth's surface.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "85.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-8161cc6407",
+   "subject": "TGN-5037de3a9f",
+   "statement": "The boundary is detected as a seismic velocity discontinuity because of the acoustic impedance contrast between the solid mantle and the molten outer core.",
+   "evidence": [
+    {
+     "source_id": "SRC-f3c587348a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1374711378",
+     "doi": null,
+     "quote": "The boundary is observed via the discontinuity in seismic wave velocities at that depth due to the differences between the acoustic impedances of the solid mantle and the molten outer core.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "85.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-febcc77f5d",
+   "subject": "TGN-5037de3a9f",
+   "statement": "The uppermost outer core is thought to be much hotter than the overlying mantle, creating a thermal boundary layer.",
+   "evidence": [
+    {
+     "source_id": "SRC-f3c587348a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1374711378",
+     "doi": null,
+     "quote": "The uppermost section of the outer core is thought to be about 500–1,800 K hotter than the overlying mantle, creating a thermal boundary layer.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "85.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b7a722b3df",
+   "subject": "TGN-5037de3a9f",
+   "statement": "Thermal variations at the boundary may affect the flow of the outer core's iron-rich fluids, which are ultimately responsible for Earth's magnetic field.",
+   "evidence": [
+    {
+     "source_id": "SRC-f3c587348a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1374711378",
+     "doi": null,
+     "quote": "Variations in the thermal properties of the CMB may affect how the outer core's iron-rich fluids flow, which are ultimately responsible for Earth's magnetic field.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "85.3",
      "ok": true,
      "why": ""
     },
@@ -8195,30 +8721,74 @@
    }
   },
   {
-   "provisional_id": "TGC-bda99ba3b1",
-   "subject": "TGN-7b974b7870",
-   "statement": "Pure corundum has a Mohs hardness of 9.0, which lets it scratch almost all other minerals.",
+   "provisional_id": "TGC-8e4772584f",
+   "subject": "TGN-d7d971e791",
+   "statement": "Marine plankton extinction at the K-Pg boundary coincides with benthic disruption, a drop in carbonate content, and perturbation of the global carbon cycle.",
    "evidence": [
     {
-     "source_id": "SRC-0d171034cc",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1390264576",
+     "source_id": "SRC-135ee25d47",
+     "url": "https://lirias.kuleuven.be/retrieve/6b698205-ffba-4823-a0c0-9507d57fb467",
+     "doi": "10.1126/science.1177265",
+     "quote": "shows the coincidence of the mass extinction of marine plankton (calcareous nannofossils and planktonic foraminifera), ecological disruption at the sea floor (benthic foraminifera), drop in carbonate content, and perturbation of the global carbon cycle at the impact level",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "87.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-cb01999d56",
+   "subject": "TGN-d7d971e791",
+   "statement": "Most proposed scenarios for the extinction involve a short-lived global cooling, termed an impact winter.",
+   "evidence": [
+    {
+     "source_id": "SRC-3b9021052d",
+     "url": "https://doi.org/10.1073/pnas.1319253111",
+     "doi": "10.1073/pnas.1319253111",
+     "quote": "most postulated scenarios involve a short-lived global cooling, a so-called \"impact winter\" phase.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "87.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-59bf09ea8e",
+   "subject": "TGN-d7d971e791",
+   "statement": "The extinction is generally thought to have resulted from a massive asteroid impact that created the Chicxulub crater.",
+   "evidence": [
+    {
+     "source_id": "SRC-49d110be44",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391252671",
      "doi": null,
-     "quote": "pure corundum is defined to have 9.0 on the Mohs scale",
+     "quote": "It is generally thought that the K–Pg extinction resulted from the impact of a massive asteroid 10 to 15 km (6 to 9 mi) wide, creating the Chicxulub impact crater",
      "part": "article text"
     }
    ],
    "verification": {
     "by": "model check, not independent",
     "haiku": {
-     "key": "86.3",
-     "ok": false,
-     "why": "Quote gives Mohs 9.0 only; scratching almost all minerals is not stated"
-    },
-    "sonnet": {
-     "key": "86.3",
+     "key": "87.3",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -8287,9 +8857,38 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "89.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f0b89b06c6",
+   "subject": "TGN-9e75733290",
+   "statement": "Factors such as topography, soil type, bedrock type, climate, and vegetation cover influence the nature of the pattern of stream channels.",
+   "evidence": [
+    {
+     "source_id": "SRC-1683a2f87c",
+     "url": "http://www.physicalgeography.net/fundamentals/10aa.html",
+     "doi": null,
+     "quote": "These factors also influence the nature of the pattern of stream channels",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "89.2",
+     "ok": false,
+     "why": "Quote says 'these factors' without naming the listed factors"
+    },
+    "sonnet": {
+     "key": "89.2",
+     "ok": true,
+     "why": ""
+    },
     "ok": true
    }
   },
@@ -8310,7 +8909,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "89.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8333,7 +8933,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "89.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8356,7 +8957,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "90.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8380,38 +8982,10 @@
     "haiku": {
      "key": "90.1",
      "ok": false,
-     "why": "Quote gives the lattice contrast but does not state hardness or its cause."
+     "why": "Quote describes bonding structure but never mentions hardness"
     },
     "sonnet": {
      "key": "90.1",
-     "ok": true,
-     "why": ""
-    },
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-f3a0bfa70f",
-   "subject": "TGN-b3850e04b5",
-   "statement": "Most natural diamonds form in the mantle when carbon-bearing fluids under high pressure and temperature replace minerals with diamond.",
-   "evidence": [
-    {
-     "source_id": "SRC-587922a20f",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1390279544",
-     "doi": null,
-     "quote": "Under high pressure and temperature, carbon-containing fluids dissolved various minerals and replaced them with diamonds.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "90.2",
-     "ok": false,
-     "why": "Quote lacks 'most natural' and 'mantle'; it only describes the replacement process."
-    },
-    "sonnet": {
-     "key": "90.2",
      "ok": true,
      "why": ""
     },
@@ -8435,7 +9009,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "90.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8458,7 +9033,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "91.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8481,7 +9057,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "91.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8504,7 +9081,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "91.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8527,7 +9105,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "91.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8550,7 +9129,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "92.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8573,7 +9153,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "92.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8918,7 +9499,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "100.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8941,7 +9523,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "100.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -8964,7 +9547,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "100.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -9515,8 +10099,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -9539,10 +10122,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.1",
+     "ok": false,
+     "why": "Quote is about one specific St. Lawrence deposit, not fluorite generally"
+    },
+    "sonnet": {
+     "key": "110.1",
      "ok": true,
      "why": ""
     },
-    "sonnet": null,
     "ok": true
    }
   },
@@ -9563,8 +10150,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -9587,8 +10173,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -9611,8 +10196,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -9635,38 +10219,9 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "114.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-970a2a5598",
-   "subject": "TGN-ab20c38acb",
-   "statement": "Each period has a fixed span in time, for example the Carboniferous Period spanned 360 to 300 million years ago.",
-   "evidence": [
-    {
-     "source_id": "SRC-7982b9020c",
-     "url": "https://earthobservatory.nasa.gov/features/WilliamSmith",
-     "doi": null,
-     "quote": "the Carboniferous Period (360 to 300 million years ago)",
-     "part": "full text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "114.2",
-     "ok": false,
-     "why": "Quote gives one period's span; 'each period fixed' is not stated"
-    },
-    "sonnet": {
-     "key": "114.2",
-     "ok": true,
-     "why": ""
-    },
     "ok": true
    }
   },
@@ -9687,8 +10242,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "114.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -9711,8 +10265,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "115.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -9735,8 +10288,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "115.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -9759,10 +10311,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "115.2",
+     "ok": false,
+     "why": "Quote omits the grounding-line retreat and flotation context"
+    },
+    "sonnet": {
+     "key": "115.2",
      "ok": true,
      "why": ""
     },
-    "sonnet": null,
     "ok": true
    }
   },
@@ -9831,6 +10387,30 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "116.1",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-73e16d6256",
+   "subject": "TGN-fcc576945a",
+   "statement": "Because Earth is slightly oblate, the effect on weight is a slight increase at the poles and a slight decrease at the equator.",
+   "evidence": [
+    {
+     "source_id": "SRC-e5366dab07",
+     "url": "https://web.archive.org/web/20130728125707/http://curious.astro.cornell.edu/question.php?number=310",
+     "doi": null,
+     "quote": "This has the effect of slightly increasing your weight at the poles (since you are close to the centre of the Earth and the gravitational force depends on distance) and slightly decreasing it at the equator.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "116.2",
      "ok": true,
      "why": ""
     },
@@ -10079,6 +10659,30 @@
    }
   },
   {
+   "provisional_id": "TGC-4f190c9671",
+   "subject": "TGN-fd732da157",
+   "statement": "A headframe is a tall structure above a mine shaft, and the Robertson headframe is the centrepiece of the Con Mine in Yellowknife.",
+   "evidence": [
+    {
+     "source_id": "SRC-8198df97a2",
+     "url": "http://www.cbc.ca/news/canada/north/yellowknife-vote-saves-robertson-headframe-for-now-1.1705601",
+     "doi": null,
+     "quote": "Built in 1977, the headframe is the centrepiece of the Con Mine gold mine in Yellowknife, a 76-metre steel spire that dominates the skyline of the N.W.T. capital.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "119.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-eb9a07fb18",
    "subject": "TGN-fd732da157",
    "statement": "Headframes are built to handle hoisting loads and to move rock, equipment, people and materials into and out of the mine shaft.",
@@ -10144,13 +10748,37 @@
     "haiku": {
      "key": "119.3",
      "ok": false,
-     "why": "Quote gives landmark role but not that it applies after mine closure"
+     "why": "Quote says headframe currently serves as a marker; no mention of after mine closure"
     },
     "sonnet": {
      "key": "119.3",
      "ok": true,
      "why": ""
     },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-1d84c413c8",
+   "subject": "TGN-328b774bc8",
+   "statement": "High tide is the high phase of the predictable rise and fall of sea level at the coast.",
+   "evidence": [
+    {
+     "source_id": "SRC-4f8ef5f854",
+     "url": "http://faculty.washington.edu/luanne/pages/ocean420/notes/TidesIntro.pdf",
+     "doi": null,
+     "quote": "Along with surface gravity waves, the predictable rise and fall of sea level at the coast are our most familiar periodic motions.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "120.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -10267,14 +10895,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "121.3",
-     "ok": false,
-     "why": "Oldest Homo claim is contested; some assign ~2.8 Ma fossils to Homo"
-    },
-    "sonnet": {
-     "key": "121.3",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -10415,8 +11039,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "123.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10439,8 +11062,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "123.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10463,8 +11085,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "123.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10487,8 +11108,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "124.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10511,8 +11131,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "124.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10535,8 +11154,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "124.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10559,8 +11177,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "124.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10583,8 +11200,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "125.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10607,8 +11223,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "125.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10631,8 +11246,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "125.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10655,8 +11269,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "125.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10679,8 +11292,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "126.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10703,8 +11315,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "126.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10727,8 +11338,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "126.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -10752,7 +11362,7 @@
     "haiku": {
      "key": "126.4",
      "ok": false,
-     "why": "Quote concerns melting temperatures, not eruption temperatures"
+     "why": "Quote concerns melting temperatures of mantle source, not eruption temperatures"
     },
     "sonnet": {
      "key": "126.4",
@@ -10828,7 +11438,7 @@
     "haiku": {
      "key": "127.2",
      "ok": false,
-     "why": "Quote gives depth range only; 'below euphotic layer' not stated"
+     "why": "Quote gives 200-800 m depth but not that it lies below the euphotic layer"
     },
     "sonnet": {
      "key": "127.2",
@@ -11023,14 +11633,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "131.2",
-     "ok": false,
-     "why": "Quote's 'It' has no named antecedent; adaptive management not stated"
-    },
-    "sonnet": {
-     "key": "131.2",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -11147,14 +11753,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "134.4",
-     "ok": false,
-     "why": "Quote does not say the shift applies to low tide."
-    },
-    "sonnet": {
-     "key": "134.4",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -11511,14 +12113,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "138.1",
-     "ok": false,
-     "why": "Quote covers only silicon, a narrower special case"
-    },
-    "sonnet": {
-     "key": "138.1",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -11924,7 +12522,7 @@
     "haiku": {
      "key": "142.3",
      "ok": false,
-     "why": "Quote covers directional hardness, not that a single Mohs value hides it."
+     "why": "Quote covers mineral directional hardness, not Mohs value hiding it"
     },
     "sonnet": {
      "key": "142.3",
@@ -12335,14 +12933,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "148.1",
-     "ok": false,
-     "why": "Quote lacks the Upper Eocene to lower Oligocene time range."
-    },
-    "sonnet": {
-     "key": "148.1",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -12435,7 +13029,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "149.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12458,37 +13053,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "149.2",
-     "ok": true
-    },
-    "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-69d572cab6",
-   "subject": "TGN-fc36b77a2a",
-   "statement": "Ore contains unwanted material called gangue, which cannot be avoided in mining and is separated during mineral processing.",
-   "evidence": [
-    {
-     "source_id": "SRC-6f3209f87d",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1384965825",
-     "doi": null,
-     "quote": "The part of an ore that is not economically desirable and that cannot be avoided in mining is known as gangue.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "149.3",
-     "ok": false,
-     "why": "Quote lacks the claim that gangue is separated during processing."
-    },
-    "sonnet": {
-     "key": "149.3",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -12509,7 +13077,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "152.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12532,7 +13101,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "152.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12555,7 +13125,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "152.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12578,7 +13149,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "152.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12601,7 +13173,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "153.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12624,14 +13197,10 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "153.3",
-     "ok": false,
-     "why": "Quote doesn't say free oxygen became available; dating is contested."
-    },
-    "sonnet": {
-     "key": "153.3",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -12652,7 +13221,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "154.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12675,7 +13245,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "154.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12698,7 +13269,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "155.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12721,7 +13293,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "155.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12744,7 +13317,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "155.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12767,7 +13341,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12790,7 +13365,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12813,7 +13389,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12836,7 +13413,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12859,7 +13437,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12882,7 +13461,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "157.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12905,7 +13485,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "157.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12928,7 +13509,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "157.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12951,7 +13533,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "157.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -12974,7 +13557,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "157.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13125,34 +13709,6 @@
    }
   },
   {
-   "provisional_id": "TGC-beb2199ee0",
-   "subject": "TGN-2d319269e9",
-   "statement": "Plagioclase is the most abundant mineral in the Martian crust, according to thermal emission spectra analysis.",
-   "evidence": [
-    {
-     "source_id": "SRC-e4e2efedf2",
-     "url": "https://doi.org/10.1029/2009JE003495",
-     "doi": "10.1029/2009JE003495",
-     "quote": "plagioclase, the most abundant mineral in the Martian crust",
-     "part": "abstract"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "159.3",
-     "ok": false,
-     "why": "Quote lacks the thermal emission spectra method attribution"
-    },
-    "sonnet": {
-     "key": "159.3",
-     "ok": true,
-     "why": ""
-    },
-    "ok": true
-   }
-  },
-  {
    "provisional_id": "TGC-e490f243c2",
    "subject": "TGN-b80d1ba5cd",
    "statement": "A planetary nebula is an expanding, glowing shell of ionized gas ejected from a red giant star late in its life.",
@@ -13217,7 +13773,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "160.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13240,7 +13797,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "161.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13263,7 +13821,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "161.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13286,7 +13845,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "161.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13309,7 +13869,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "161.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13332,7 +13893,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "162.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13355,7 +13917,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "162.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13378,7 +13941,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "163.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13401,7 +13965,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "163.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13424,7 +13989,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "163.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13447,7 +14013,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "164.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13470,7 +14037,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "164.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13493,7 +14061,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "164.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13516,7 +14085,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "164.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13875,7 +14445,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "171.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13898,7 +14469,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "171.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13921,7 +14493,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "172.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13944,7 +14517,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "172.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13967,7 +14541,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "172.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -13990,7 +14565,32 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "172.3",
-     "ok": true
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-671b4625a5",
+   "subject": "TGN-07249aa4b1",
+   "statement": "Shear waves are S waves, one of the two main types of body waves that travel through the Earth.",
+   "evidence": [
+    {
+     "source_id": "SRC-c98968263c",
+     "url": "https://www.mtu.edu/geo/community/seismology/learn/seismology-study/",
+     "doi": null,
+     "quote": "Earthquakes send out seismic energy as body waves (P and S).",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "173.0",
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14013,7 +14613,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "173.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14036,7 +14637,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "173.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14059,7 +14661,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "173.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14082,7 +14685,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "173.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14105,7 +14709,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "178.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14128,7 +14733,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "178.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14151,7 +14757,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "178.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14174,7 +14781,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "178.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14197,7 +14805,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "179.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14220,7 +14829,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "179.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14243,7 +14853,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "179.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14266,7 +14877,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "179.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14289,7 +14901,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "180.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14312,7 +14925,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "180.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14335,7 +14949,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "180.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14359,13 +14974,61 @@
     "haiku": {
      "key": "180.3",
      "ok": false,
-     "why": "Sillimanite-group minerals are mined as refractory raw materials"
+     "why": "Sillimanite is in fact mined for refractory use; claim is wrong"
     },
     "sonnet": {
      "key": "180.3",
      "ok": true,
      "why": ""
     },
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-f5253374cb",
+   "subject": "TGN-3da474537a",
+   "statement": "In mine hoisting, the skip's economic performance is characterized by its skip factor S, which is its low empty mass.",
+   "evidence": [
+    {
+     "source_id": "SRC-b3009ee492",
+     "url": "https://actamont.tuke.sk/pdf/2002/n3/10carbogno.pdf",
+     "doi": null,
+     "quote": "low empty mass of the skip (the skip factor ”S”)",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "181.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-08ed74e1ce",
+   "subject": "TGN-3da474537a",
+   "statement": "A skip is a conveyance in a mine shaft that is connected to the hoisting ropes running from the drum over the headframe sheave.",
+   "evidence": [
+    {
+     "source_id": "SRC-01a6a617e6",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1392041142",
+     "doi": null,
+     "quote": "the hoisting ropes run from the drum, up to the top of the headframe, over a sheave wheel and down where they connect to the conveyance (cage or skip).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "181.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
     "ok": true
    }
   },
@@ -14386,7 +15049,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "184.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14409,7 +15073,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "184.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -14648,6 +15313,30 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "187.2",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-b87eb6a0e0",
+   "subject": "TGN-62a6f880d5",
+   "statement": "Upwelling in the southern part of the Indian Ocean occurs north of the trade winds in the Southern Hemisphere.",
+   "evidence": [
+    {
+     "source_id": "SRC-2f366f504f",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391742959",
+     "doi": null,
+     "quote": "Upwelling occurs near the Horn of Africa and the Arabian Peninsula in the Northern Hemisphere and north of the trade winds in the Southern Hemisphere.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "188.3",
      "ok": true,
      "why": ""
     },
@@ -14960,8 +15649,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "192.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -14984,8 +15672,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "192.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15008,8 +15695,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "192.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15032,8 +15718,76 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "192.3",
-     "ok": true,
-     "why": ""
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-e64d956712",
+   "subject": "TGN-279516cb36",
+   "statement": "The Table Mountain Group includes the Peninsula Formation Sandstone, the formal geological name for what is widely called Table Mountain Sandstone.",
+   "evidence": [
+    {
+     "source_id": "SRC-6b84f4f148",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1366272035",
+     "doi": null,
+     "quote": "the correct geological name is \"Peninsula Formation Sandstone,\" which is part of the Table Mountain Group",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "193.0",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-58687c656c",
+   "subject": "TGN-279516cb36",
+   "statement": "The Table Mountain Group is composed primarily of quartzitic sandstone and was deposited between about 510 and 400 million years ago.",
+   "evidence": [
+    {
+     "source_id": "SRC-6b84f4f148",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1366272035",
+     "doi": null,
+     "quote": "Composed primarily of quartzitic sandstone, Table Mountain Sandstone was deposited between 510 million years ago ( Cambrian Period ) and 400 million years ago ( Devonian Period ).",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "193.1",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
+   "provisional_id": "TGC-97d046f637",
+   "subject": "TGN-279516cb36",
+   "statement": "The Table Mountain Group is the hardest and most erosion-resistant layer of the Cape Supergroup, which makes it responsible for the highest peaks and steepest cliffs of the Cape Fold Belt.",
+   "evidence": [
+    {
+     "source_id": "SRC-6b84f4f148",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1366272035",
+     "doi": null,
+     "quote": "It is the hardest and most erosion -resistant layer of the Cape Supergroup, making it responsible for the highest peaks and steepest cliffs of the Cape Fold Belt.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "193.2",
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15125,9 +15879,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "194.4",
-     "ok": true
+     "ok": false,
+     "why": "Source concerns cosmetic talc use and cancer, not the mineral sense"
     },
-    "sonnet": null,
+    "sonnet": {
+     "key": "194.4",
+     "ok": true,
+     "why": ""
+    },
     "ok": true
    }
   },
@@ -15148,7 +15907,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "197.0",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -15171,7 +15931,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "197.1",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -15194,7 +15955,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "197.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -15218,12 +15980,12 @@
     "haiku": {
      "key": "197.3",
      "ok": false,
-     "why": "Topaz hardness is just below corundum; carborundum is mostly synthetic"
+     "why": "Scientifically wrong: topaz is not next in hardness to diamond and moissanite"
     },
     "sonnet": {
      "key": "197.3",
      "ok": true,
-     "why": "Quote directly states this."
+     "why": ""
     },
     "ok": true
    }
@@ -15245,7 +16007,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "197.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true
@@ -15364,8 +16127,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "199.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15388,8 +16150,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "199.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15412,8 +16173,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "200.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15436,8 +16196,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "200.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15460,8 +16219,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "200.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15484,8 +16242,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "200.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15508,8 +16265,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "201.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15532,8 +16288,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "201.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15556,8 +16311,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "201.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15580,8 +16334,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "202.0",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15604,8 +16357,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "202.1",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15628,8 +16380,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "202.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15652,8 +16403,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "202.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15676,8 +16426,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "203.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true
@@ -15924,6 +16673,30 @@
    }
   },
   {
+   "provisional_id": "TGC-9c6618aca2",
+   "subject": "TGN-9ec1983c6e",
+   "statement": "Low-mass stars that have finished their evolution end their lives as helium white dwarfs.",
+   "evidence": [
+    {
+     "source_id": "SRC-6ff30210eb",
+     "url": "https://iopscience.iop.org/article/10.1086/304125/pdf",
+     "doi": "10.1086/304125",
+     "quote": "these stars then end their lives as helium white dwarfs.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "207.0",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-cb6d2ce47e",
    "subject": "TGN-9ec1983c6e",
    "statement": "Around 10% of white dwarfs in the solar neighborhood are low-mass helium-core objects.",
@@ -15972,6 +16745,30 @@
    }
   },
   {
+   "provisional_id": "TGC-0540ca120b",
+   "subject": "TGN-9ec1983c6e",
+   "statement": "Age estimates based on white dwarfs are used to check the cosmic age derived from WMAP.",
+   "evidence": [
+    {
+     "source_id": "SRC-01382a26d2",
+     "url": "https://iopscience.iop.org/article/10.1086/513700/pdf",
+     "doi": "10.1086/513700",
+     "quote": "agrees with estimates of ages based on globular clusters (Chaboyer & Krauss 2002) and white dwarfs (Hansen et al. 2004; Richer et al. 2004).",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "207.3",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true
+   }
+  },
+  {
    "provisional_id": "TGC-cb3064fe62",
    "subject": "TGN-9ec1983c6e",
    "statement": "A white dwarf is supported against gravitational collapse only by electron degeneracy pressure, which makes it extremely dense.",
@@ -15992,34 +16789,6 @@
      "why": ""
     },
     "sonnet": null,
-    "ok": true
-   }
-  },
-  {
-   "provisional_id": "TGC-cdf4f9ae0d",
-   "subject": "TGN-51e49215e0",
-   "statement": "Wind lens is a technique for accelerating the wind to increase power output from a wind turbine.",
-   "evidence": [
-    {
-     "source_id": "SRC-2bfc5e4f1a",
-     "url": "https://www.mdpi.com/1996-1073/3/4/634/pdf?version=1426589298",
-     "doi": "10.3390/en3040634",
-     "quote": "this concept of accelerating the wind was named the \"wind-lens\" technology.",
-     "part": "full text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "208.0",
-     "ok": false,
-     "why": "Quote lacks the power-output purpose."
-    },
-    "sonnet": {
-     "key": "208.0",
-     "ok": true,
-     "why": "Quote names the wind-accelerating concept wind-lens technology."
-    },
     "ok": true
    }
   },
@@ -18267,6 +19036,38 @@
    "needs_new_concept": false
   },
   {
+   "provisional_id": "TGR-fe62832611",
+   "from": "G000670",
+   "to": "TGN-c63711546b",
+   "type": "composes",
+   "reading": "Soil --composes (material to entity)--> Berm",
+   "evidence": [
+    {
+     "source_id": "SRC-e6462eb900",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390132877",
+     "doi": null,
+     "quote": "usually made of compacted soil",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "63.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "63.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
    "provisional_id": "TGR-b287d73d61",
    "from": "G000022",
    "to": "TGN-c63711546b",
@@ -18523,6 +19324,99 @@
    "needs_new_concept": false
   },
   {
+   "provisional_id": "TGR-e22974a7fb",
+   "from": "TGN-b2f34d7272",
+   "to": "G001321",
+   "type": "includes",
+   "reading": "Cape Granite --includes (whole to member or subprocess)--> Batholith",
+   "evidence": [
+    {
+     "source_id": "SRC-37e5234044",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+     "doi": null,
+     "quote": "the Cape Granite suite, comprising the huge Peninsula, Kuilsriver-Helderberg, and Stellenbosch batholiths",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "69.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "69.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-71449755a6",
+   "from": "G001581",
+   "to": "TGN-b2f34d7272",
+   "type": "composes",
+   "reading": "Feldspar --composes (material to entity)--> Cape Granite",
+   "evidence": [
+    {
+     "source_id": "SRC-37e5234044",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+     "doi": null,
+     "quote": "Close up, the granite is a coarse-grained rock consisting of large (2–5 cm) white or pink feldspar crystals",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "69.5",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "69.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-03bd661e63",
+   "from": "TGN-b2f34d7272",
+   "to": "G001226",
+   "type": "occurs_in",
+   "reading": "Cape Granite --occurs_in (phenomenon to location)--> Peninsula",
+   "evidence": [
+    {
+     "source_id": "SRC-37e5234044",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+     "doi": null,
+     "quote": "The Peninsula batholith underlies the Cape Peninsula and the west side of False Bay",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "69.6",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "69.6",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
    "provisional_id": "TGR-112ca9d0a5",
    "from": "G001039",
    "to": "TGN-72af725a7a",
@@ -18541,49 +19435,12 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "71.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "71.5",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-3c02b4bd5a",
-   "from": "G000770",
-   "to": "TGN-72af725a7a",
-   "type": "occurs_in",
-   "reading": "Earthquake --occurs_in (phenomenon to location)--> Caribbean Plate",
-   "evidence": [
-    {
-     "source_id": "SRC-7cd53cf5de",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1390410988",
-     "doi": null,
-     "quote": "These borders are regions of intense seismic activity, including frequent earthquakes, occasional tsunamis, and volcanic eruptions.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "71.6",
-     "ok": false,
-     "why": "Quote concerns plate borders, not the plate interior"
-    },
-    "sonnet": {
-     "key": "71.6",
-     "ok": true,
-     "why": ""
-    },
-    "ok": true,
-    "strict": {
-     "key": "71.6",
      "ok": true,
      "why": ""
     }
@@ -18671,9 +19528,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "74.6",
-     "ok": true
+     "ok": false,
+     "why": "Quote says altered igneous rocks, narrower than igneous rock"
     },
-    "sonnet": null,
+    "sonnet": {
+     "key": "74.6",
+     "ok": true,
+     "why": ""
+    },
     "ok": true,
     "strict": {
      "key": "74.6",
@@ -18702,9 +19564,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "74.7",
-     "ok": true
+     "ok": false,
+     "why": "Quote says sedimentary rock containing clay minerals, narrower than sedimentary rock"
     },
-    "sonnet": null,
+    "sonnet": {
+     "key": "74.7",
+     "ok": true,
+     "why": ""
+    },
     "ok": true,
     "strict": {
      "key": "74.7",
@@ -18733,7 +19600,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "74.8",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18764,7 +19632,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "78.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18795,7 +19664,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "78.8",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18826,7 +19696,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18857,7 +19728,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18888,7 +19760,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18919,7 +19792,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "79.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18950,7 +19824,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "80.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -18981,7 +19856,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "80.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -19218,6 +20094,70 @@
    "needs_new_concept": false
   },
   {
+   "provisional_id": "TGR-784600689a",
+   "from": "TGN-d7d971e791",
+   "to": "G001428",
+   "type": "is_type_of",
+   "reading": "Cretaceous–Paleogene extinction event --is_type_of (subtype to broader class)--> Extinction event",
+   "evidence": [
+    {
+     "source_id": "SRC-49d110be44",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1391252671",
+     "doi": null,
+     "quote": "The Cretaceous–Paleogene ( K–Pg ) extinction event, formerly known as the Cretaceous–Tertiary ( K–T ) extinction event, was a major mass extinction",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "87.4",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "87.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-6f3b46f6dc",
+   "from": "TGN-9e75733290",
+   "to": "G000663",
+   "type": "depends_on",
+   "reading": "Dendritic drainage pattern --depends_on (dependent concept to prerequisite)--> Rock types",
+   "evidence": [
+    {
+     "source_id": "SRC-d108d3904a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1367956201",
+     "doi": null,
+     "quote": "Truly dendritic systems form in V-shaped valleys; as a result, the rock types must be impervious and non-porous.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "89.5",
+     "ok": true,
+     "why": ""
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "89.5",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
    "provisional_id": "TGR-cf102ffcd0",
    "from": "TGN-b3850e04b5",
    "to": "G000481",
@@ -19236,7 +20176,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "90.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -19267,7 +20208,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "90.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -19298,9 +20240,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "95.5",
-     "ok": true
+     "ok": false,
+     "why": "Quote restricts the claim to terrestrial animals; desalinated water complicates it"
     },
-    "sonnet": null,
+    "sonnet": {
+     "key": "95.5",
+     "ok": true,
+     "why": ""
+    },
     "ok": true,
     "strict": {
      "key": "95.5",
@@ -19559,7 +20506,8 @@
     "ok": true,
     "strict": {
      "key": "109.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19583,45 +20531,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "109.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "109.5",
-     "ok": true
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-b8a4e487ba",
-   "from": "TGN-ae5b381bf5",
-   "to": "G003486",
-   "type": "exemplifies",
-   "reading": "Flowering plant --exemplifies (example to concept)--> Autotroph",
-   "evidence": [
-    {
-     "source_id": "SRC-e7924b06fd",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1392107791",
-     "doi": null,
-     "quote": "some 99% of flowering plants are photosynthetic autotrophs",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "109.6",
      "ok": true,
      "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "109.6",
-     "ok": true
     }
    },
    "needs_new_concept": false
@@ -19645,14 +20562,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "110.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19676,14 +20593,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "110.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19707,14 +20624,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.7",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "110.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19738,14 +20655,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "110.8",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "110.8",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19769,14 +20686,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "114.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "114.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19807,7 +20724,8 @@
     "ok": true,
     "strict": {
      "key": "115.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19838,7 +20756,8 @@
     "ok": true,
     "strict": {
      "key": "115.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19869,7 +20788,8 @@
     "ok": true,
     "strict": {
      "key": "116.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19900,7 +20820,8 @@
     "ok": true,
     "strict": {
      "key": "117.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19931,7 +20852,8 @@
     "ok": true,
     "strict": {
      "key": "117.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19962,7 +20884,8 @@
     "ok": true,
     "strict": {
      "key": "118.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -19993,7 +20916,8 @@
     "ok": true,
     "strict": {
      "key": "118.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20024,7 +20948,8 @@
     "ok": true,
     "strict": {
      "key": "118.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20055,7 +20980,8 @@
     "ok": true,
     "strict": {
      "key": "122.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20086,7 +21012,8 @@
     "ok": true,
     "strict": {
      "key": "122.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20110,14 +21037,45 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "123.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "123.4",
+     "ok": true,
+     "why": ""
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-e3e72fa89b",
+   "from": "G003389",
+   "to": "TGN-3e6c9ec4b6",
+   "type": "maps",
+   "reading": "Plate reconstruction --maps (technique to mapped phenomenon)--> Indian Plate",
+   "evidence": [
+    {
+     "source_id": "SRC-bce49656a6",
+     "url": "https://gfzpublic.gfz-potsdam.de/pubman/item/item_236014_4/component/file_236013/10437.pdf",
+     "doi": "10.1038/nature06214",
+     "quote": "Plate reconstructions based on paleomagnetic data suggest that the Indian plate attained a very high speed",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "123.5",
      "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "123.5",
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20141,14 +21099,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "124.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "124.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20464,6 +21422,41 @@
    "needs_new_concept": false
   },
   {
+   "provisional_id": "TGR-8a7b47d012",
+   "from": "TGN-a84f9b221a",
+   "to": "G000334",
+   "type": "occurs_in",
+   "reading": "Methane release --occurs_in (phenomenon to location)--> Atmosphere",
+   "evidence": [
+    {
+     "source_id": "SRC-37a20ad8bd",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1390423146",
+     "doi": null,
+     "quote": "When methane reaches the surface and the atmosphere, it is known as atmospheric methane.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "139.4",
+     "ok": false,
+     "why": "Quote only names methane reaching the atmosphere; it does not say release occurs in the atmosphere."
+    },
+    "sonnet": {
+     "key": "139.4",
+     "ok": true,
+     "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "139.4",
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
    "provisional_id": "TGR-38f9b2ce73",
    "from": "TGN-ccfd29ec54",
    "to": "G001405",
@@ -20761,10 +21754,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "146.5",
+     "ok": false,
+     "why": "Quote concerns Andean orogeny, a narrower special case than orogeny"
+    },
+    "sonnet": {
+     "key": "146.5",
      "ok": true,
      "why": ""
     },
-    "sonnet": null,
     "ok": true,
     "strict": {
      "key": "146.5",
@@ -20830,7 +21827,8 @@
     "ok": true,
     "strict": {
      "key": "147.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20861,7 +21859,8 @@
     "ok": true,
     "strict": {
      "key": "148.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20892,38 +21891,8 @@
     "ok": true,
     "strict": {
      "key": "148.5",
-     "ok": true
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-1ba2c45496",
-   "from": "G002485",
-   "to": "TGN-ed8de45116",
-   "type": "occurs_in",
-   "reading": "Fracture zone --occurs_in (phenomenon to location)--> Oligocene",
-   "evidence": [
-    {
-     "source_id": "SRC-1a2ef3f139",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1390466113",
-     "doi": null,
-     "quote": "culminated with the arrival of the Murray and Mendocino Fracture Zones at the North American subduction zone in the Oligocene",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "148.6",
      "ok": true,
      "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "148.6",
-     "ok": true
     }
    },
    "needs_new_concept": false
@@ -20947,13 +21916,15 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "149.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "149.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -20977,13 +21948,15 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "154.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "154.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     }
    },
    "needs_new_concept": false
@@ -21007,7 +21980,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "154.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21038,7 +22012,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "154.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21069,7 +22044,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "155.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21100,7 +22076,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "155.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21131,7 +22108,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "155.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21162,7 +22140,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "155.9",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21193,7 +22172,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21224,7 +22204,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21255,7 +22236,8 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "156.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
@@ -21517,8 +22499,7 @@
     "ok": true,
     "strict": {
      "key": "159.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21549,8 +22530,7 @@
     "ok": true,
     "strict": {
      "key": "159.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21581,8 +22561,7 @@
     "ok": true,
     "strict": {
      "key": "159.7",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21606,14 +22585,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "161.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "161.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21637,14 +22616,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "162.2",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "162.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21668,14 +22647,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "162.3",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "162.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21699,14 +22678,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "163.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "163.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21730,14 +22709,49 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "163.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "163.5",
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-d306a2085d",
+   "from": "G001620",
+   "to": "TGN-a0c2251709",
+   "type": "drives",
+   "reading": "Bedrock --drives (driving factor to process)--> Rectangular drainage pattern",
+   "evidence": [
+    {
+     "source_id": "SRC-1683a2f87c",
+     "url": "http://www.physicalgeography.net/fundamentals/10aa.html",
+     "doi": null,
+     "quote": "Areas with tectonic faults or bedrock joints can cause streams to take on a grid-like or rectangular pattern.",
+     "part": "full text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "165.2",
+     "ok": false,
+     "why": "Quote attributes the pattern to bedrock joints specifically, not bedrock generally"
+    },
+    "sonnet": {
+     "key": "165.2",
      "ok": true,
      "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "165.2",
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21768,8 +22782,7 @@
     "ok": true,
     "strict": {
      "key": "168.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21800,8 +22813,7 @@
     "ok": true,
     "strict": {
      "key": "170.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21832,8 +22844,42 @@
     "ok": true,
     "strict": {
      "key": "170.6",
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-33ddadcea9",
+   "from": "TGN-9fdb8d78e8",
+   "to": "G002217",
+   "type": "part_of",
+   "reading": "Scotia Plate --part_of (component to whole)--> Land bridge",
+   "evidence": [
+    {
+     "source_id": "SRC-ca1d74b374",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1385243155",
+     "doi": null,
+     "quote": "It served as one end of the Antarctic land bridge, a wider land bridge that connected South America, Antarctica, and Australia.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "171.3",
+     "ok": false,
+     "why": "Quote covers only a specific Antarctic land bridge, not land bridges generally"
+    },
+    "sonnet": {
+     "key": "171.3",
      "ok": true,
      "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "171.3",
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21857,45 +22903,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "172.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "172.4",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-e0a578d2c5",
-   "from": "TGN-c5697f02ca",
-   "to": "G000681",
-   "type": "composes",
-   "reading": "Sediment --composes (material to entity)--> Sedimentary rock",
-   "evidence": [
-    {
-     "source_id": "SRC-bc50d3ed78",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1368851497",
-     "doi": null,
-     "quote": "Deposited sediments are the source of sedimentary rocks",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "172.5",
      "ok": true
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "172.5",
-     "ok": true,
-     "why": ""
     }
    },
    "needs_new_concept": false
@@ -21919,19 +22934,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "173.5",
-     "ok": false,
-     "why": "Quote says earthquakes emit S waves; it never equates them with shear waves."
-    },
-    "sonnet": {
-     "key": "173.5",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true,
     "strict": {
      "key": "173.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21955,14 +22965,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "173.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "173.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -21986,14 +22996,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "178.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "178.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22017,14 +23027,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "178.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "178.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22048,19 +23058,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "178.6",
-     "ok": false,
-     "why": "Quote covers only tridymite and cristobalite, a narrower case than silica"
-    },
-    "sonnet": {
-     "key": "178.6",
      "ok": true,
      "why": ""
     },
+    "sonnet": null,
     "ok": true,
     "strict": {
      "key": "178.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22084,14 +23089,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "179.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "179.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22115,14 +23120,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "179.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "179.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22146,14 +23151,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "180.4",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "180.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22177,14 +23182,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "180.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "180.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22208,14 +23213,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "180.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "180.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22246,8 +23251,7 @@
     "ok": true,
     "strict": {
      "key": "184.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22278,72 +23282,7 @@
     "ok": true,
     "strict": {
      "key": "184.5",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-d7badec4a0",
-   "from": "TGN-eeba02963f",
-   "to": "G001044",
-   "type": "contributes_to",
-   "reading": "South American Plate --contributes_to (factor or process to outcome)--> Mountain",
-   "evidence": [
-    {
-     "source_id": "SRC-9589c424af",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1317219506",
-     "doi": null,
-     "quote": "The collision of these two plates is responsible for lifting the massive Andes Mountains and for creating the numerous volcanoes (including both stratovolcanoes and shield volcanoes ) that are strewn throughout the Andes.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "186.5",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "186.5",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-253ebf8669",
-   "from": "TGN-eeba02963f",
-   "to": "G001008",
-   "type": "contributes_to",
-   "reading": "South American Plate --contributes_to (factor or process to outcome)--> Volcano",
-   "evidence": [
-    {
-     "source_id": "SRC-9589c424af",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1317219506",
-     "doi": null,
-     "quote": "The collision of these two plates is responsible for lifting the massive Andes Mountains and for creating the numerous volcanoes (including both stratovolcanoes and shield volcanoes ) that are strewn throughout the Andes.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "186.6",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "186.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22374,8 +23313,7 @@
     "ok": true,
     "strict": {
      "key": "189.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22406,8 +23344,7 @@
     "ok": true,
     "strict": {
      "key": "189.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22431,15 +23368,13 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "191.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "191.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22463,15 +23398,13 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "191.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "191.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22495,15 +23428,13 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "191.7",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "191.7",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22527,15 +23458,13 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "192.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "192.4",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22565,8 +23494,7 @@
     "ok": true,
     "strict": {
      "key": "192.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22596,8 +23524,97 @@
     "ok": true,
     "strict": {
      "key": "192.6",
-     "ok": true,
-     "why": ""
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-c3c97c83a6",
+   "from": "G000605",
+   "to": "TGN-e1842b0f73",
+   "type": "drives",
+   "reading": "Wave --drives (driving factor to process)--> Swash zone",
+   "evidence": [
+    {
+     "source_id": "SRC-a3ae5ee95a",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1374556143",
+     "doi": null,
+     "quote": "Swash, or forewash in geography, is a turbulent layer of water that washes up on the beach after an incoming wave has broken.",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "192.7",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "192.7",
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-d2bdfab34d",
+   "from": "G000621",
+   "to": "TGN-279516cb36",
+   "type": "composes",
+   "reading": "Sandstone --composes (material to entity)--> Table Mountain Group",
+   "evidence": [
+    {
+     "source_id": "SRC-6b84f4f148",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1366272035",
+     "doi": null,
+     "quote": "Composed primarily of quartzitic sandstone",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "193.3",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "193.3",
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-7b30f2c27b",
+   "from": "TGN-279516cb36",
+   "to": "G001176",
+   "type": "contributes_to",
+   "reading": "Table Mountain Group --contributes_to (factor or process to outcome)--> Cliff",
+   "evidence": [
+    {
+     "source_id": "SRC-6b84f4f148",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1366272035",
+     "doi": null,
+     "quote": "making it responsible for the highest peaks and steepest cliffs of the Cape Fold Belt",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "193.4",
+     "ok": true
+    },
+    "sonnet": null,
+    "ok": true,
+    "strict": {
+     "key": "193.4",
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22621,14 +23638,49 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "194.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "194.5",
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-ec7a28e61e",
+   "from": "TGN-a39f8cb147",
+   "to": "G001825",
+   "type": "is_type_of",
+   "reading": "Talc --is_type_of (subtype to broader class)--> Silicate mineral",
+   "evidence": [
+    {
+     "source_id": "SRC-0891e9e6a7",
+     "url": "https://doi.org/10.1097/CEJ.0b013e32811080ef",
+     "doi": "10.1097/CEJ.0b013e32811080ef",
+     "quote": "Talc, like asbestos, is a silicate that has been studied in relation to cancer risk.",
+     "part": "abstract"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "194.6",
+     "ok": false,
+     "why": "Source concerns talc use and cancer risk, not the mineral sense"
+    },
+    "sonnet": {
+     "key": "194.6",
      "ok": true,
      "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "194.6",
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22652,14 +23704,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "194.7",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "194.7",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22683,14 +23735,49 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "194.8",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "194.8",
+     "ok": true
+    }
+   },
+   "needs_new_concept": false
+  },
+  {
+   "provisional_id": "TGR-6ae192f998",
+   "from": "TGN-a39f8cb147",
+   "to": "G004081",
+   "type": "occurs_in",
+   "reading": "Talc --occurs_in (phenomenon to location)--> Ultramafic",
+   "evidence": [
+    {
+     "source_id": "SRC-6af56d3826",
+     "url": "https://en.wikipedia.org/w/index.php?oldid=1387128774",
+     "doi": null,
+     "quote": "Talc is a common metamorphic mineral in metamorphic belts that contain ultramafic rocks",
+     "part": "article text"
+    }
+   ],
+   "verification": {
+    "by": "model check, not independent",
+    "haiku": {
+     "key": "194.9",
+     "ok": false,
+     "why": "Quote says talc is in belts containing ultramafic rocks, not in ultramafic rocks"
+    },
+    "sonnet": {
+     "key": "194.9",
      "ok": true,
      "why": ""
+    },
+    "ok": true,
+    "strict": {
+     "key": "194.9",
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22714,14 +23801,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "197.5",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "197.5",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22745,14 +23832,14 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "197.6",
-     "ok": true
+     "ok": true,
+     "why": ""
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "197.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22783,8 +23870,7 @@
     "ok": true,
     "strict": {
      "key": "197.7",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22815,8 +23901,7 @@
     "ok": true,
     "strict": {
      "key": "197.8",
-     "ok": true,
-     "why": ""
+     "ok": true
     }
    },
    "needs_new_concept": false
@@ -22872,45 +23957,12 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "199.2",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "199.2",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-50b6c8a4de",
-   "from": "TGN-392190d75d",
-   "to": "G001565",
-   "type": "exemplifies",
-   "reading": "Trilobite --exemplifies (example to concept)--> Fossil",
-   "evidence": [
-    {
-     "source_id": "SRC-1aad935543",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1391701965",
-     "doi": null,
-     "quote": "Because trilobites had wide diversity and an easily fossilized mineralised exoskeleton made of calcite, they left an extensive fossil record",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "200.5",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "200.5",
      "ok": true,
      "why": ""
     }
@@ -22936,45 +23988,12 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "200.6",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
     "strict": {
      "key": "200.6",
-     "ok": true,
-     "why": ""
-    }
-   },
-   "needs_new_concept": false
-  },
-  {
-   "provisional_id": "TGR-de5a3fc1c0",
-   "from": "TGN-392190d75d",
-   "to": "G000867",
-   "type": "contributes_to",
-   "reading": "Trilobite --contributes_to (factor or process to outcome)--> Plate tectonics",
-   "evidence": [
-    {
-     "source_id": "SRC-1aad935543",
-     "url": "https://en.wikipedia.org/w/index.php?oldid=1391701965",
-     "doi": null,
-     "quote": "The study of their fossils has facilitated important contributions to biostratigraphy, paleontology, evolutionary biology, and plate tectonics.",
-     "part": "article text"
-    }
-   ],
-   "verification": {
-    "by": "model check, not independent",
-    "haiku": {
-     "key": "200.7",
-     "ok": true,
-     "why": ""
-    },
-    "sonnet": null,
-    "ok": true,
-    "strict": {
-     "key": "200.7",
      "ok": true,
      "why": ""
     }
@@ -23000,8 +24019,7 @@
     "by": "model check, not independent",
     "haiku": {
      "key": "201.3",
-     "ok": true,
-     "why": ""
+     "ok": true
     },
     "sonnet": null,
     "ok": true,
@@ -24087,6 +25105,14 @@
    "revision": 1381600111,
    "license": "CC BY-SA 4.0"
   },
+  "SRC-033e9f0c82": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391263713",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391263713",
+   "kind": "wikipedia",
+   "title": "Beach",
+   "revision": 1391263713,
+   "license": "CC BY-SA 4.0"
+  },
   "SRC-ed6d651257": {
    "url": "https://doi.org/10.2989/02577619209504704",
    "link": "https://doi.org/10.2989/02577619209504704",
@@ -24167,12 +25193,28 @@
    "revision": 1374850029,
    "license": "CC BY-SA 4.0"
   },
+  "SRC-1619e1bc2f": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1380108526",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1380108526",
+   "kind": "wikipedia",
+   "title": "Calcium",
+   "revision": 1380108526,
+   "license": "CC BY-SA 4.0"
+  },
   "SRC-27e311809c": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1383115215",
    "link": "https://en.wikipedia.org/w/index.php?oldid=1383115215",
    "kind": "wikipedia",
    "title": "Canary Current",
    "revision": 1383115215,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-37e5234044": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+   "kind": "wikipedia",
+   "title": "Geology of Cape Town",
+   "revision": 1372603970,
    "license": "CC BY-SA 4.0"
   },
   "SRC-1a6b14bcac": {
@@ -24327,6 +25369,14 @@
    "part": "full text",
    "citation": "\"Understanding Aquitards and Aquicludes | UNSW Connected Waters Initiative\" . www.connectedwaters.unsw.edu.au . Archived from the original on 2022-12-07 . Retrieved 2022-12-07 ."
   },
+  "SRC-f3c587348a": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1374711378",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1374711378",
+   "kind": "wikipedia",
+   "title": "Core–mantle boundary",
+   "revision": 1374711378,
+   "license": "CC BY-SA 4.0"
+  },
   "SRC-8eaffec650": {
    "url": "https://eprints.ugd.edu.mk/28037/1/2021_19%20Jer_Jova_Boev_Makres%20Corundum.pdf",
    "link": "https://doi.org/10.1007/s40828-021-00143-0",
@@ -24349,6 +25399,30 @@
    "kind": "wikipedia",
    "title": "Corundum",
    "revision": 1390264576,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-135ee25d47": {
+   "url": "https://lirias.kuleuven.be/retrieve/6b698205-ffba-4823-a0c0-9507d57fb467",
+   "link": "https://doi.org/10.1126/science.1177265",
+   "doi": "10.1126/science.1177265",
+   "kind": "doi",
+   "part": "full text",
+   "citation": "Schulte, Peter; Alegret, L.; Arenillas, I.; et al. (5 March 2010). \"The Chicxulub Asteroid Impact and Mass Extinction at the Cretaceous-Paleogene Boundary\" (PDF) . Science . 327 (5970): 1214– 1218. Bibcode : 2010Sci...327.1214S . doi : 10.1126/science.1177265 . PMID 20203042 . S2CID 2659741 . Archiv"
+  },
+  "SRC-3b9021052d": {
+   "url": "https://doi.org/10.1073/pnas.1319253111",
+   "link": "https://doi.org/10.1073/pnas.1319253111",
+   "doi": "10.1073/pnas.1319253111",
+   "kind": "doi",
+   "part": "abstract",
+   "citation": "Vellekoop, J.; Sluijs, A.; Smit, J.; et al. (May 2014). \"Rapid short-term cooling following the Chicxulub impact at the Cretaceous-Paleogene boundary\" . Proceedings of the National Academy of Sciences of the United States of America . 111 (21): 7537– 7541. Bibcode : 2014PNAS..111.7537V . doi : 10.10"
+  },
+  "SRC-49d110be44": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391252671",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391252671",
+   "kind": "wikipedia",
+   "title": "Cretaceous–Paleogene extinction event",
+   "revision": 1391252671,
    "license": "CC BY-SA 4.0"
   },
   "SRC-9737e872f4": {
@@ -24759,6 +25833,14 @@
    "part": "full text",
    "citation": "Nemiroff, R.; Bonnell, J., eds. (15 December 2014). \"The Potsdam Gravity Potato\" . Astronomy Picture of the Day . NASA ."
   },
+  "SRC-e5366dab07": {
+   "url": "https://web.archive.org/web/20130728125707/http://curious.astro.cornell.edu/question.php?number=310",
+   "link": "https://web.archive.org/web/20130728125707/http://curious.astro.cornell.edu/question.php?number=310",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Curious About Astronomy?\" . Cornell University . Archived from the original on 28 July 2013 . Retrieved 22 December 2023 ."
+  },
   "SRC-bca6a0c882": {
    "url": "https://www.metoffice.gov.uk/weather/learn-about/weather/oceans/what-is-the-gulf-stream",
    "link": "https://www.metoffice.gov.uk/weather/learn-about/weather/oceans/what-is-the-gulf-stream",
@@ -24806,6 +25888,14 @@
    "title": "Gypsum",
    "revision": 1388565530,
    "license": "CC BY-SA 4.0"
+  },
+  "SRC-8198df97a2": {
+   "url": "http://www.cbc.ca/news/canada/north/yellowknife-vote-saves-robertson-headframe-for-now-1.1705601",
+   "link": "http://www.cbc.ca/news/canada/north/yellowknife-vote-saves-robertson-headframe-for-now-1.1705601",
+   "doi": null,
+   "kind": "web",
+   "part": "full text",
+   "citation": "\"Yellowknife vote saves Robertson Headframe for now – North – CBC News\" . Archived from the original on 2013-09-21 . Retrieved 2013-11-06 ."
   },
   "SRC-e27071d582": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1371244672",
@@ -25086,14 +26176,6 @@
    "kind": "doi",
    "part": "abstract",
    "citation": "Makar, G. L.; Kruger, J. (1993). \"Corrosion of magnesium\". International Materials Reviews . 38 (3): 138– 153. Bibcode : 1993IMRv...38..138M . doi : 10.1179/imr.1993.38.3.138 ."
-  },
-  "SRC-37e5234044": {
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
-   "link": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
-   "kind": "wikipedia",
-   "title": "Geology of Cape Town",
-   "revision": 1372603970,
-   "license": "CC BY-SA 4.0"
   },
   "SRC-13939b625b": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1390655161",
@@ -25407,14 +26489,6 @@
    "revision": 1388564714,
    "license": "CC BY-SA 4.0"
   },
-  "SRC-e4e2efedf2": {
-   "url": "https://doi.org/10.1029/2009JE003495",
-   "link": "https://doi.org/10.1029/2009JE003495",
-   "doi": "10.1029/2009JE003495",
-   "kind": "doi",
-   "part": "abstract",
-   "citation": "Milam, K. A.; et al. (2010). \"Distribution and variation of plagioclase compositions on Mars\" . Journal of Geophysical Research: Planets . 115 (E9) 2009JE003495. Bibcode : 2010JGRE..115.9004M . doi : 10.1029/2009JE003495 ."
-  },
   "SRC-354be7d393": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391075436",
    "link": "https://en.wikipedia.org/w/index.php?oldid=1391075436",
@@ -25599,13 +26673,13 @@
    "part": "abstract",
    "citation": "Krumbein, William C. (1941). \"Measurement and Geological Significance of Shape and Roundness of Sedimentary Particles\". SEPM Journal of Sedimentary Research . 11 : 64– 72. doi : 10.1306/D42690F3-2B26-11D7-8648000102C1865D ."
   },
-  "SRC-bc50d3ed78": {
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1368851497",
-   "link": "https://en.wikipedia.org/w/index.php?oldid=1368851497",
-   "kind": "wikipedia",
-   "title": "Sediment",
-   "revision": 1368851497,
-   "license": "CC BY-SA 4.0"
+  "SRC-c98968263c": {
+   "url": "https://www.mtu.edu/geo/community/seismology/learn/seismology-study/",
+   "link": "https://www.mtu.edu/geo/community/seismology/learn/seismology-study/",
+   "doi": null,
+   "kind": "official",
+   "part": "full text",
+   "citation": "\"Seismology | UPSeis | Michigan Tech\" . Michigan Technological University . Retrieved 2023-10-07 ."
   },
   "SRC-158c415a52": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1384116006",
@@ -25638,14 +26712,6 @@
    "kind": "doi",
    "part": "abstract",
    "citation": "Rouze; Deng; Trutna; Palmeri; Nightengale (May 2018). \"Characterization of Viscoelastic Materials Using Group Shear Wave Speeds\" . IEEE Transactions on Ultrasonics, Ferroelectrics, and Frequency Control . 65 (5): 780– 794. Bibcode : 2018ITUFF..65..780R . doi : 10.1109/TUFFC.2018.2815505 . PMC 597254"
-  },
-  "SRC-c98968263c": {
-   "url": "https://www.mtu.edu/geo/community/seismology/learn/seismology-study/",
-   "link": "https://www.mtu.edu/geo/community/seismology/learn/seismology-study/",
-   "doi": null,
-   "kind": "official",
-   "part": "full text",
-   "citation": "\"Seismology | UPSeis | Michigan Tech\" . Michigan Technological University . Retrieved 2023-10-07 ."
   },
   "SRC-b3e0c54c76": {
    "url": "https://doi.org/10.1002/14356007.a23_583.pub3",
@@ -25709,6 +26775,22 @@
    "kind": "wikipedia",
    "title": "Sillimanite",
    "revision": 1223083680,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-b3009ee492": {
+   "url": "https://actamont.tuke.sk/pdf/2002/n3/10carbogno.pdf",
+   "link": "https://actamont.tuke.sk/pdf/2002/n3/10carbogno.pdf",
+   "doi": null,
+   "kind": "web",
+   "part": "full text",
+   "citation": "Carbogno, Alfred. \"Mine hoisting in deep shafts in the 1st half of 21st Century\" (PDF) . Acta Montanistica Slovaca . Technical University of Kosice . Retrieved 10 January 2025 ."
+  },
+  "SRC-01a6a617e6": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392041142",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1392041142",
+   "kind": "wikipedia",
+   "title": "Hoist (mining)",
+   "revision": 1392041142,
    "license": "CC BY-SA 4.0"
   },
   "SRC-b3a6540bf7": {
@@ -25783,6 +26865,14 @@
    "part": "full text",
    "citation": "World Heritage Centre: Mid-Atlantic Ridge \"The Mid-Atlantic Ridge\" . UNESCO World Heritage Centre. 2007–2008 . Retrieved 2 October 2016 ."
   },
+  "SRC-2f366f504f": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391742959",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1391742959",
+   "kind": "wikipedia",
+   "title": "Indian Ocean",
+   "revision": 1391742959,
+   "license": "CC BY-SA 4.0"
+  },
   "SRC-047c682eb3": {
    "url": "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun",
    "link": "https://scied.ucar.edu/learning-zone/earth-system/energy-from-sun",
@@ -25821,6 +26911,14 @@
    "kind": "wikipedia",
    "title": "Swash",
    "revision": 1374556143,
+   "license": "CC BY-SA 4.0"
+  },
+  "SRC-6b84f4f148": {
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1366272035",
+   "link": "https://en.wikipedia.org/w/index.php?oldid=1366272035",
+   "kind": "wikipedia",
+   "title": "Table Mountain Sandstone",
+   "revision": 1366272035,
    "license": "CC BY-SA 4.0"
   },
   "SRC-5e71321789": {
@@ -26015,6 +27113,14 @@
    "part": "full text",
    "citation": "\"wheat (plant)\" . britannica.com . Archived from the original on 5 May 2015 . Retrieved 23 December 2023 ."
   },
+  "SRC-6ff30210eb": {
+   "url": "https://iopscience.iop.org/article/10.1086/304125/pdf",
+   "link": "https://doi.org/10.1086/304125",
+   "doi": "10.1086/304125",
+   "kind": "doi",
+   "part": "full text",
+   "citation": "Laughlin, G.; Bodenheimer, P.; Adams, Fred C. (1997). \"The End of the Main Sequence\" . The Astrophysical Journal . 482 (1): 420– 432. Bibcode : 1997ApJ...482..420L . doi : 10.1086/304125 ."
+  },
   "SRC-e8e602f648": {
    "url": "https://iopscience.iop.org/article/10.1088/0004-637X/730/2/67/pdf",
    "link": "https://doi.org/10.1088/0004-637X/730/2/67",
@@ -26030,6 +27136,14 @@
    "kind": "doi",
    "part": "full text",
    "citation": "Zhang, Xianfei; Hall, Philip D.; Jeffery, C. Simon; Bi, Shaolan (2018). \"Evolution models of helium white dwarf–main-sequence star merger remnants: the mass distribution of single low-mass white dwarfs\" . Monthly Notices of the Royal Astronomical Society . 474 : 427– 432. arXiv : 1711.03285 . doi : "
+  },
+  "SRC-01382a26d2": {
+   "url": "https://iopscience.iop.org/article/10.1086/513700/pdf",
+   "link": "https://doi.org/10.1086/513700",
+   "doi": "10.1086/513700",
+   "kind": "doi",
+   "part": "full text",
+   "citation": "Spergel, D.N.; Bean, R.; Doré, O.; Nolta, M.R.; Bennett, C.L.; Dunkley, J.; et al. (2007). \"Wilkinson Microwave Anisotropy Probe (WMAP) three year results: Implications for cosmology\". The Astrophysical Journal Supplement Series . 170 (2): 377– 408. arXiv : astro-ph/0603449 . Bibcode : 2007ApJS..170"
   },
   "SRC-0fa7b0242f": {
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391417212",
@@ -26418,6 +27532,14 @@
    "page_id": null
   },
   {
+   "topic": "South Indian Ocean",
+   "statement": "The Indian Ocean is a large saline water body covering about 20% of the world's ocean total area.",
+   "quote": "The Indian Ocean is a large saline water body covering about 20% of the world’s ocean total area.",
+   "why": "weak_source",
+   "url": "https://www.worldatlas.com/oceans/indian-ocean.html",
+   "page_id": null
+  },
+  {
    "topic": "Uranium",
    "statement": "Uranium is a chemical element with symbol U and atomic number 92.",
    "quote": "A chemical element, symbol U, atomic number 92, atomic weight 238.03.",
@@ -26599,7 +27721,7 @@
    "topic": "Wrangellia",
    "statement": "Wrangellia rocks were probably created near the equator in the Panthalassic Ocean off the west coast of Laurentia, and their origin is one of two conflicting hypotheses.",
    "quote": "but probably near the equator, in the Panthalassic Ocean off the west coast of Laurentia (North American craton)",
-   "why": "Quote does not mention two conflicting hypotheses.",
+   "why": "Quote does not state the two conflicting hypotheses.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1389392403",
    "page_id": null
   },
@@ -26607,7 +27729,7 @@
    "topic": "Wrangellia",
    "statement": "Late Triassic flood basalts, which are the defining unit of Wrangellia, form a large igneous province exposed in a long belt.",
    "quote": "constitute a large igneous province, currently exposed in a 2,500 km (1,553 mi) long belt.",
-   "why": "Quote does not say the basalts are Wrangellia's defining unit.",
+   "why": "Quote omits Late Triassic flood basalts and their defining role.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1389392403",
    "page_id": null
   },
@@ -26628,26 +27750,10 @@
    "page_id": null
   },
   {
-   "topic": "Africa Plate",
-   "statement": "The African plate is a major tectonic plate that includes most of the continent of Africa and adjacent oceanic crust.",
-   "quote": "The African plate, also known as the Nubian plate, is a major tectonic plate that includes most of the continent of Africa (except for its easternmost part )",
-   "why": "Quote does not mention adjacent oceanic crust.",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1391323785",
-   "page_id": null
-  },
-  {
-   "topic": "Amphibian",
-   "statement": "Because of their permeable skin and water-losing eggs, amphibians require relatively moist environments.",
-   "quote": "For these reasons, amphibians require relatively moist environments.",
-   "why": "Quote does not state the reasons (skin, eggs).",
-   "url": "https://doi.org/10.1093/oso/9780199541188.003.0001",
-   "page_id": null
-  },
-  {
    "topic": "Anorthite",
    "statement": "Anorthite occurs in igneous rocks and in some metamorphic rocks.",
    "quote": "It also occurs in metamorphic rocks of granulite facies, in metamorphosed carbonate rocks, and corundum deposits.",
-   "why": "Quote covers only metamorphic rocks, not igneous.",
+   "why": "Quote mentions metamorphic occurrence only, not igneous.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1347696198",
    "page_id": null
   },
@@ -26655,7 +27761,7 @@
    "topic": "Archean",
    "statement": "The oldest exposed rock formations on Earth's surface are Archean, and the Earth's mantle was significantly hotter than today during this eon.",
    "quote": "the oldest rock formations exposed on the surface of the Earth are Archean.",
-   "why": "Quote says nothing about the hotter mantle.",
+   "why": "Hotter mantle claim is absent from the quote.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391901779",
    "page_id": null
   },
@@ -26676,27 +27782,43 @@
    "page_id": null
   },
   {
-   "topic": "Benguela Current",
-   "statement": "Benguela Niños are warm anomalous events in the South Atlantic off Angola and Namibia, and their generation is linked to wind stress events in the west-central equatorial Atlantic.",
-   "quote": "Benguela Niños are generated by specific wind stress events in the west‐central equatorial Atlantic",
-   "why": "Quote omits warm anomalies off Angola and Namibia.",
-   "url": "https://doi.org/10.1029/2003GL017172",
+   "topic": "Beach face",
+   "statement": "The berm is the deposit of material comprising the active shoreline, and the face is one of its parts.",
+   "quote": "The berm is the deposit of material comprising the active shoreline.",
+   "why": "Quote does not say the face is a part of the berm.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391263713",
    "page_id": null
   },
   {
-   "topic": "Berm",
-   "statement": "Soil --composes (material to entity)--> Berm",
-   "quote": "usually made of compacted soil",
-   "why": null,
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390132877",
+   "topic": "Benguela Current",
+   "statement": "Benguela Niños are warm anomalous events in the South Atlantic off Angola and Namibia, and their generation is linked to wind stress events in the west-central equatorial Atlantic.",
+   "quote": "Benguela Niños are generated by specific wind stress events in the west‐central equatorial Atlantic",
+   "why": "Quote lacks the definition and the Angola/Namibia location.",
+   "url": "https://doi.org/10.1029/2003GL017172",
    "page_id": null
   },
   {
    "topic": "Bird",
    "statement": "All birds lose water through evaporation from the moist lining of the lungs as they breathe, and the rate of water loss depends on several factors, including weather and body size.",
    "quote": "All birds lose water to their environment by evaporation from the moist lining of the lungs as they breathe, and although they lack specialized sweat glands, birds also lose water through the skin.",
-   "why": "Quote does not say what water loss rate depends on.",
+   "why": "Quote does not say loss rate depends on weather and body size.",
    "url": "http://www.stanford.edu/group/stanfordbirds/text/essays/Drinking.html",
+   "page_id": null
+  },
+  {
+   "topic": "Cape Granite",
+   "statement": "Under a warmer and wetter Cretaceous climate, severe chemical weathering turned the granite into saprolite rich in kaolin clays, decomposed from its potassium feldspar crystals.",
+   "quote": "This led to severe chemical weathering of the granite to saprolite rich in kaolin clays, decomposed from the large visible crystals of potassium feldspar",
+   "why": "Quote gives no warmer, wetter Cretaceous climate.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1372603970",
+   "page_id": null
+  },
+  {
+   "topic": "Caribbean Plate",
+   "statement": "Earthquake --occurs_in (phenomenon to location)--> Caribbean Plate",
+   "quote": "These borders are regions of intense seismic activity, including frequent earthquakes, occasional tsunamis, and volcanic eruptions.",
+   "why": "",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390410988",
    "page_id": null
   },
   {
@@ -26711,7 +27833,7 @@
    "topic": "Coast Plutonic Complex",
    "statement": "Subvertical, orogen-parallel shear zones in the western complex mainly reflect sinistral transpression and were active from about 110 to 87 Ma during batholith intrusion.",
    "quote": "These shear zones mainly reflect sinistral transpression and were sequentially active from ∼110 to 87 Ma during the intrusion of voluminous batholiths.",
-   "why": "Quote omits subvertical, orogen-parallel, western complex details.",
+   "why": "Quote lacks subvertical, orogen-parallel and western complex details.",
    "url": "https://doi.org/10.1029/1998TC900035",
    "page_id": null
   },
@@ -26719,7 +27841,7 @@
    "topic": "Columbia River Basalt Group",
    "statement": "More than 10,000 km3 of lava erupted from northerly trending feeder dikes in eastern Washington and northern Oregon during the most voluminous period of the group.",
    "quote": "More than 10,000 km3 of lava erupted from northerly trending feeder dikes in eastern Washington and northern Oregon",
-   "why": "Quote does not mention the most voluminous period.",
+   "why": "Quote omits 'most voluminous period'; statement adds that claim.",
    "url": "https://doi.org/10.1086/425966",
    "page_id": null
   },
@@ -26735,39 +27857,47 @@
    "topic": "Confining layer",
    "statement": "Confining layer --part_of (component to whole)--> Aquifer",
    "quote": "Confined aquifers have a layer of impenetrable rock or clay above them",
-   "why": "Confining layer bounds an aquifer; it is not part of it.",
+   "why": "Quote doesn't state confining layer is part of an aquifer; it lies above it.",
    "url": "https://education.nationalgeographic.org/resource/aquifers",
+   "page_id": null
+  },
+  {
+   "topic": "Corundum",
+   "statement": "Pure corundum has a Mohs hardness of 9.0, which lets it scratch almost all other minerals.",
+   "quote": "pure corundum is defined to have 9.0 on the Mohs scale",
+   "why": "Quote doesn't state it scratches almost all other minerals.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390264576",
+   "page_id": null
+  },
+  {
+   "topic": "Cretaceous–Paleogene extinction event",
+   "statement": "Spherule ejecta at the top of the Cretaceous indicates nearly instantaneous deposition from the Chicxulub impact, placing a single impact at the boundary time.",
+   "quote": "Spherical impressions of spherules at the top of the Cretaceous indicate nearly instantaneous deposition of ejecta from the Chicxulub impact.",
+   "why": "Quote doesn't establish a single impact at the boundary.",
+   "url": "https://doi.org/10.1130/0091-7613(1997)025<0759:ELATCT>2.3.CO;2",
    "page_id": null
   },
   {
    "topic": "Crusher",
    "statement": "A jaw crusher breaks particles using compressive force from a fixed jaw and a swing jaw.",
    "quote": "A jaw crusher uses compressive force for breaking of particle.",
-   "why": "Quote omits fixed jaw and swing jaw mechanism.",
+   "why": "Quote lacks fixed jaw and swing jaw detail.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1383078737",
    "page_id": null
   },
   {
-   "topic": "Dendritic drainage pattern",
-   "statement": "Factors such as topography, soil type, bedrock type, climate, and vegetation cover influence the nature of the pattern of stream channels.",
-   "quote": "These factors also influence the nature of the pattern of stream channels",
-   "why": "Quote doesn't list the factors; 'these factors' unspecified.",
-   "url": "http://www.physicalgeography.net/fundamentals/10aa.html",
-   "page_id": null
-  },
-  {
-   "topic": "Dendritic drainage pattern",
-   "statement": "Dendritic drainage pattern --depends_on (dependent concept to prerequisite)--> Rock types",
-   "quote": "Truly dendritic systems form in V-shaped valleys; as a result, the rock types must be impervious and non-porous.",
-   "why": null,
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1367956201",
+   "topic": "Diamond",
+   "statement": "Most natural diamonds form in the mantle when carbon-bearing fluids under high pressure and temperature replace minerals with diamond.",
+   "quote": "Under high pressure and temperature, carbon-containing fluids dissolved various minerals and replaced them with diamonds.",
+   "why": "Quote doesn't say most natural diamonds, nor mantle.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390279544",
    "page_id": null
   },
   {
    "topic": "Drinking water",
    "statement": "Water pollution --contributes_to (factor or process to outcome)--> Drinking water",
    "quote": "Unsafe water, typically due to water pollution and the lack of water treatment, can carry disease and is a major cause of preventable death and illness worldwide.",
-   "why": "Quote states pollution causes unsafe drinking water and illness.",
+   "why": "Quote concerns unsafe water causing disease, not pollution contributing to drinking water per se.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1392246613",
    "page_id": null
   },
@@ -26775,7 +27905,7 @@
    "topic": "Early Triassic",
    "statement": "The Early Triassic climate was generally arid and deserts were widespread, especially in the interior of Pangaea.",
    "quote": "was generally arid, rainless and dry, and deserts were widespread",
-   "why": "Quote lacks Early Triassic specificity and Pangaea interior detail.",
+   "why": "Quote lacks 'interior of Pangaea'.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1388824736",
    "page_id": null
   },
@@ -26783,7 +27913,7 @@
    "topic": "Earth's surface",
    "statement": "Greenhouse gases in the atmosphere maintain the average surface temperature at a level where water is liquid.",
    "quote": "This process maintains the current average surface temperature of 14.76 °C (58.57 °F), at which water is liquid under normal atmospheric pressure.",
-   "why": "Quote doesn't mention greenhouse gases; 'this process' unspecified.",
+   "why": "Quote doesn't mention greenhouse gases as the process.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1392309264",
    "page_id": null
   },
@@ -26791,7 +27921,7 @@
    "topic": "Earth's surface",
    "statement": "Uneven solar energy capture between regions drives atmospheric and ocean currents that shape the climate of the surface.",
    "quote": "drive atmospheric and ocean currents, producing a global climate system with different climate regions",
-   "why": "Quote omits uneven solar energy capture as the driver.",
+   "why": "Quote lacks uneven solar energy capture cause.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1392309264",
    "page_id": null
   },
@@ -26807,7 +27937,7 @@
    "topic": "Ecosystem collapse",
    "statement": "Collapse occurs when destabilizing processes cross a critical threshold within an ecosystem, causing loss of its defining characteristics.",
    "quote": "destabilizing processes become strong enough or fast enough to cross a critical threshold within that ecosystem",
-   "why": "Quote omits loss of defining characteristics.",
+   "why": "Quote lacks loss of defining characteristics.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391787023",
    "page_id": null
   },
@@ -26815,7 +27945,7 @@
    "topic": "Ecosystem collapse",
    "statement": "Human-caused disturbances have increased noticeably in recent decades, raising the risk of ecosystem collapse.",
    "quote": "there has been a noticeable increase in human-caused disturbances over the past fifty years.",
-   "why": "Quote doesn't say it raises collapse risk.",
+   "why": "Quote doesn't state raised collapse risk.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391787023",
    "page_id": null
   },
@@ -26823,7 +27953,7 @@
    "topic": "Eocene",
    "statement": "The Eocene is a geological epoch, the second epoch of the Paleogene Period in the Cenozoic Era, that began about 56 million years ago.",
    "quote": "is a geological epoch that began about 56 million years ago (Ma)",
-   "why": "Quote omits second epoch of Paleogene/Cenozoic.",
+   "why": "Quote omits second epoch of Paleogene, Cenozoic.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1387229038",
    "page_id": null
   },
@@ -26831,7 +27961,7 @@
    "topic": "Extreme weather",
    "statement": "Extreme weather events occur infrequently in a particular place, which makes systematic changes in their occurrence hard to detect from short observational records.",
    "quote": "Extreme weather and climate-related events occur in a particular place, by definition, infrequently.",
-   "why": "Quote doesn't mention difficulty detecting changes in short records.",
+   "why": "Quote doesn't mention difficulty detecting changes from short records.",
    "url": "https://doi.org/10.17226/21852",
    "page_id": null
   },
@@ -26839,7 +27969,7 @@
    "topic": "Extreme weather",
    "statement": "The main types of extreme weather include heat waves, cold waves, droughts, heavy precipitation or storms such as tropical cyclones, and extreme weather can cause floods and landslides.",
    "quote": "The main types of extreme weather include heat waves, cold waves, droughts, and heavy precipitation or storm events, such as tropical cyclones.",
-   "why": "Quote omits floods and landslides claim.",
+   "why": "Quote doesn't mention floods and landslides.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391201205",
    "page_id": null
   },
@@ -26847,7 +27977,7 @@
    "topic": "Extreme weather",
    "statement": "Climate change might make some extreme weather events more frequent and more intense, especially heat waves and cold waves.",
    "quote": "Climate change might make some extreme weather events more frequent and more intense.",
-   "why": "Quote doesn't specify heat waves and cold waves.",
+   "why": "Quote lacks the heat waves and cold waves specification.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391201205",
    "page_id": null
   },
@@ -26855,48 +27985,40 @@
    "topic": "Extreme weather",
    "statement": "Climate change --drives (driving factor to process)--> Extreme weather",
    "quote": "Climate change might make some extreme weather events more frequent and more intense.",
-   "why": null,
+   "why": "'Might make more frequent' is weaker than 'drives'; hedged, not a driving relation.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391201205",
+   "page_id": null
+  },
+  {
+   "topic": "Flowering plant",
+   "statement": "Flowering plant --exemplifies (example to concept)--> Autotroph",
+   "quote": "some 99% of flowering plants are photosynthetic autotrophs",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1392107791",
    "page_id": null
   },
   {
    "topic": "Geologic period",
    "statement": "Geologic periods are standard divisions of geologic time, and the timescale subdivides time using rock-based and absolute-age criteria.",
    "quote": "The geological timescale before 720 Ma uses rounded absolute ages rather than specific events recorded in rocks to subdivide time.",
-   "why": "Quote is about pre-720 Ma ages only, not rock-based criteria.",
+   "why": "Quote covers only pre-720 Ma absolute ages, not the full statement.",
    "url": "https://doi.org/10.1144/jgs2020-222",
+   "page_id": null
+  },
+  {
+   "topic": "Geologic period",
+   "statement": "Each period has a fixed span in time, for example the Carboniferous Period spanned 360 to 300 million years ago.",
+   "quote": "the Carboniferous Period (360 to 300 million years ago)",
+   "why": "Quote gives one example only; 'fixed span' for each period not stated.",
+   "url": "https://earthobservatory.nasa.gov/features/WilliamSmith",
    "page_id": null
   },
   {
    "topic": "Geologic period",
    "statement": "Geologic period --depends_on (dependent concept to prerequisite)--> Radiometric dating",
    "quote": "geochronology techniques, such as radiometric dating, to precisely date the boundaries between them",
-   "why": "Quote says radiometric dating dates boundaries, not period depends on it.",
+   "why": "",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391827226",
-   "page_id": null
-  },
-  {
-   "topic": "Gravity",
-   "statement": "Because Earth is slightly oblate, the effect on weight is a slight increase at the poles and a slight decrease at the equator.",
-   "quote": "This has the effect of slightly increasing your weight at the poles (since you are close to the centre of the Earth and the gravitational force depends on distance) and slightly decreasing it at the equator.",
-   "why": "Quote doesn't state oblateness as the cause.",
-   "url": "https://web.archive.org/web/20130728125707/http://curious.astro.cornell.edu/question.php?number=310",
-   "page_id": null
-  },
-  {
-   "topic": "Headframe",
-   "statement": "A headframe is a tall structure above a mine shaft, and the Robertson headframe is the centrepiece of the Con Mine in Yellowknife.",
-   "quote": "Built in 1977, the headframe is the centrepiece of the Con Mine gold mine in Yellowknife, a 76-metre steel spire that dominates the skyline of the N.W.T. capital.",
-   "why": "Quote doesn't define headframe or name Robertson.",
-   "url": "http://www.cbc.ca/news/canada/north/yellowknife-vote-saves-robertson-headframe-for-now-1.1705601",
-   "page_id": null
-  },
-  {
-   "topic": "High tide",
-   "statement": "High tide is the high phase of the predictable rise and fall of sea level at the coast.",
-   "quote": "Along with surface gravity waves, the predictable rise and fall of sea level at the coast are our most familiar periodic motions.",
-   "why": "Quote says rise and fall of sea level is predictable, not that high tide is its high phase.",
-   "url": "http://faculty.washington.edu/luanne/pages/ocean420/notes/TidesIntro.pdf",
    "page_id": null
   },
   {
@@ -26909,17 +28031,9 @@
   },
   {
    "topic": "Indian Plate",
-   "statement": "Plate reconstruction --maps (technique to mapped phenomenon)--> Indian Plate",
-   "quote": "Plate reconstructions based on paleomagnetic data suggest that the Indian plate attained a very high speed",
-   "why": "Quote about Indian plate speed; doesn't state technique maps phenomenon; concept filed elsewhere.",
-   "url": "https://gfzpublic.gfz-potsdam.de/pubman/item/item_236014_4/component/file_236013/10437.pdf",
-   "page_id": null
-  },
-  {
-   "topic": "Indian Plate",
    "statement": "Indian Plate --studied_by (phenomenon to discipline)--> Geology",
    "quote": "Geology and Tectonics of the Indian Sub-continent constitute a significant component of the Indian Plate",
-   "why": "Quote says geology is a component of the plate's study; weak, directionally unclear.",
+   "why": "Quote says geology is a component of the plate, not studied_by relation.",
    "url": "https://doi.org/10.1007/978-3-030-42845-7_1",
    "page_id": null
   },
@@ -26927,7 +28041,7 @@
    "topic": "Komatiite",
    "statement": "Komatiitic lava was extremely fluid when it erupted, flowing far more readily than basaltic lava and forming very thin flows.",
    "quote": "Komatiitic lava was extremely fluid when it erupted (possessing the viscosity close to that of water but with the density of rock).",
-   "why": "Quote gives water-like viscosity, not 'flowing more readily than basalt' or thin flows.",
+   "why": "Quote lacks the comparison with basalt and very thin flows.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1374862488",
    "page_id": null
   },
@@ -26935,7 +28049,7 @@
    "topic": "Land plant",
    "statement": "Extant bryophytes (mosses, liverworts and hornworts) form a monophyletic group, and are likely sisters to extant vascular plants.",
    "quote": "extant bryophytes (mosses, liverworts, and hornworts) form a monophyletic group with high statistical confidence",
-   "why": "Quote gives monophyly only, not sister relationship to vascular plants; also contested.",
+   "why": "Quote omits the sister-to-vascular-plants claim.",
    "url": "https://doi.org/10.1093/molbev/msh203",
    "page_id": null
   },
@@ -26951,7 +28065,7 @@
    "topic": "Low tide",
    "statement": "Tides are the most predictable and dominant component of sea-level fluctuations in many parts of the world, so they largely set the timing and height of low water.",
    "quote": "Tides are the most predictable and dominant component of sea‐level fluctuations in many parts of the world.",
-   "why": "Quote doesn't mention timing and height of low water; extrapolation.",
+   "why": "Quote doesn't state that tides set the timing and height of low water.",
    "url": "https://doi.org/10.1002/9781118476406.emoe122",
    "page_id": null
   },
@@ -26959,23 +28073,15 @@
    "topic": "Magnesium",
    "statement": "Grain size --modulates (variable to affected process)--> Magnesium",
    "quote": "The resultant cold-rolled sheet can be further formed without cracking due to grain size reduction",
-   "why": "Grain size of sediment concept mismatched with metal grain size; relation not shown.",
+   "why": "Grain size here is metallurgical, not the sediment-size geomorphology concept.",
    "url": "https://doi.org/10.1038/s41467-017-01330-9",
-   "page_id": null
-  },
-  {
-   "topic": "Methane release",
-   "statement": "Methane release --occurs_in (phenomenon to location)--> Atmosphere",
-   "quote": "When methane reaches the surface and the atmosphere, it is known as atmospheric methane.",
-   "why": "Quote defines atmospheric methane but not release occurring in atmosphere; release is from surface.",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1390423146",
    "page_id": null
   },
   {
    "topic": "Miocene",
    "statement": "Land bridge --occurs_in (phenomenon to location)--> Miocene",
    "quote": "has instead suggested the existence of temporary land bridges as early as the Middle or Late Miocene",
-   "why": "Land bridges existing in Miocene; concept sense mismatch and weak 'occurs_in' relation.",
+   "why": null,
    "url": "https://doi.org/10.1093/sysbio/syy006",
    "page_id": null
   },
@@ -26983,7 +28089,7 @@
    "topic": "Mozambique Current",
    "statement": "The current may appear intermittently for short durations, between eddies.",
    "quote": "it is impossible to rule out the possibility that the Mozambique Current may appear intermittently, for short durations.",
-   "why": "Quote only says possibility cannot be ruled out; 'between eddies' not stated.",
+   "why": "Quote only says it can't be ruled out; 'between eddies' not stated.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1169672523",
    "page_id": null
   },
@@ -26991,7 +28097,7 @@
    "topic": "Muscovite",
    "statement": "Muscovite's layers are bonded to each other by potassium cations, which are weaker bonds than those within the layers.",
    "quote": "a crystal of muscovite consists of layers ( TOT ) bonded to each other by potassium cations ( c ).",
-   "why": "Quote doesn't say potassium bonds are weaker than in-layer bonds.",
+   "why": "Quote doesn't state potassium bonds are weaker than in-layer bonds.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391906954",
    "page_id": null
   },
@@ -27007,8 +28113,24 @@
    "topic": "Nazca Plate",
    "statement": "Nazca Plate --part_of (component to whole)--> Triple junction",
    "quote": "A triple junction, the Chile triple junction, occurs on the seafloor of the Pacific Ocean off Taitao and Tres Montes Peninsula at the southern coast of Chile. Here, three tectonic plates meet: the Nazca plate, the South American plate, and the Antarctic plate.",
-   "why": "Plate meeting at a triple junction isn't part_of component-whole relation.",
+   "why": "",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1390424079",
+   "page_id": null
+  },
+  {
+   "topic": "Oligocene",
+   "statement": "Fracture zone --occurs_in (phenomenon to location)--> Oligocene",
+   "quote": "culminated with the arrival of the Murray and Mendocino Fracture Zones at the North American subduction zone in the Oligocene",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1390466113",
+   "page_id": null
+  },
+  {
+   "topic": "Ore",
+   "statement": "Ore contains unwanted material called gangue, which cannot be avoided in mining and is separated during mineral processing.",
+   "quote": "The part of an ore that is not economically desirable and that cannot be avoided in mining is known as gangue.",
+   "why": "Quote doesn't mention separation during mineral processing.",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1384965825",
    "page_id": null
   },
   {
@@ -27031,7 +28153,7 @@
    "topic": "Peridotite",
    "statement": "At the slowest-spreading ridges, about two-thirds of the rocks dredged at large offset transforms are residual mantle peridotites.",
    "quote": "Two-thirds of the rocks dredged at the numerous large offset transforms along the ridges are residual mantle peridotites.",
-   "why": "Quote omits 'slowest-spreading' ridges qualifier.",
+   "why": "Quote doesn't say slowest-spreading ridges; 'about' two-thirds context missing.",
    "url": "https://doi.org/10.1144/GSL.SP.1989.042.01.06",
    "page_id": null
   },
@@ -27039,7 +28161,7 @@
    "topic": "Peridotite",
    "statement": "Peridotite --composes (material to entity)--> Earth's mantle",
    "quote": "Peridotite is the dominant rock of the upper part of Earth's mantle.",
-   "why": "",
+   "why": null,
    "url": "https://en.wikipedia.org/w/index.php?oldid=1390847806",
    "page_id": null
   },
@@ -27047,7 +28169,7 @@
    "topic": "Peridotite",
    "statement": "Peridotite --occurs_in (phenomenon to location)--> Ophiolite",
    "quote": "upper mantle peridotites exposed in the Alpine–Apennine ophiolites",
-   "why": "",
+   "why": null,
    "url": "https://doi.org/10.1080/00206810903557829",
    "page_id": null
   },
@@ -27055,31 +28177,31 @@
    "topic": "Plagioclase",
    "statement": "Sodium and calcium atoms substitute for each other in the plagioclase crystal lattice, so the series runs from albite to anorthite.",
    "quote": "where sodium and calcium atoms can substitute for each other in the mineral's crystal lattice structure.",
-   "why": "Quote lacks albite-anorthite series claim.",
+   "why": "Quote doesn't mention albite-anorthite series.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1388564714",
+   "page_id": null
+  },
+  {
+   "topic": "Plagioclase",
+   "statement": "Plagioclase is the most abundant mineral in the Martian crust, according to thermal emission spectra analysis.",
+   "quote": "plagioclase, the most abundant mineral in the Martian crust",
+   "why": "Quote lacks thermal emission spectra basis.",
+   "url": "https://doi.org/10.1029/2009JE003495",
    "page_id": null
   },
   {
    "topic": "Potassium",
    "statement": "Potassium --depends_on (dependent concept to prerequisite)--> Hydration",
    "quote": "Owing to the high hydration energy of the K ion, these salts often exhibit excellent water solubility.",
-   "why": "Quote about salt solubility; doesn't establish potassium depends on hydration.",
+   "why": "Hydration energy explains solubility; not a prerequisite dependency of potassium.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1392112233",
-   "page_id": null
-  },
-  {
-   "topic": "Rectangular drainage pattern",
-   "statement": "Bedrock --drives (driving factor to process)--> Rectangular drainage pattern",
-   "quote": "Areas with tectonic faults or bedrock joints can cause streams to take on a grid-like or rectangular pattern.",
-   "why": "",
-   "url": "http://www.physicalgeography.net/fundamentals/10aa.html",
    "page_id": null
   },
   {
    "topic": "Reptile",
    "statement": "Modern cladistic taxonomy regards the traditional reptile group as paraphyletic, so birds are nested among reptiles and many cladistic systems redefine Reptilia as a clade including birds.",
    "quote": "Modern cladistic taxonomy regards that group as paraphyletic",
-   "why": "Quote lacks birds nested and Reptilia redefinition claims.",
+   "why": "Quote doesn't say birds nested or Reptilia redefined.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1390237532",
    "page_id": null
   },
@@ -27087,7 +28209,7 @@
    "topic": "Reverse osmosis",
    "statement": "RO applies pressure to overcome osmotic pressure, and an external pressure reverses the natural flow of pure solvent.",
    "quote": "RO applies pressure to overcome osmotic pressure that favors even distributions.",
-   "why": "Quote doesn't state external pressure reverses natural solvent flow.",
+   "why": "Quote omits external pressure reversing natural solvent flow.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1391462352",
    "page_id": null
   },
@@ -27095,31 +28217,31 @@
    "topic": "Scotia Plate",
    "statement": "The ocean floor of the Scotia region was created at the West Scotia Ridge, which was isolated from the major plates during much of the Neogene by the North and South Scotia Ridges.",
    "quote": "isolated from the major plates during much of the Neogene by additional boundaries corresponding to the North Scotia Ridge and South Scotia Ridge",
-   "why": "Quote omits West Scotia Ridge creating the ocean floor.",
+   "why": "Quote doesn't state ocean floor created at West Scotia Ridge.",
    "url": "http://epic.awi.de/12111/1/Liv2005a.pdf",
    "page_id": null
   },
   {
-   "topic": "Scotia Plate",
-   "statement": "Scotia Plate --part_of (component to whole)--> Land bridge",
-   "quote": "It served as one end of the Antarctic land bridge, a wider land bridge that connected South America, Antarctica, and Australia.",
-   "why": "",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1385243155",
+   "topic": "Sediment",
+   "statement": "Sediment --composes (material to entity)--> Sedimentary rock",
+   "quote": "Deposited sediments are the source of sedimentary rocks",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1368851497",
    "page_id": null
   },
   {
-   "topic": "Shear wave",
-   "statement": "Shear waves are S waves, one of the two main types of body waves that travel through the Earth.",
-   "quote": "Earthquakes send out seismic energy as body waves (P and S).",
-   "why": "Quote doesn't equate shear waves with S waves.",
-   "url": "https://www.mtu.edu/geo/community/seismology/learn/seismology-study/",
+   "topic": "Skip",
+   "statement": "Reducing the skip factor increases the depth a winder can reach and raises hoisting capacity.",
+   "quote": "A reduction of skip factor from 0,5 to 0,4 results in a depth gain of about 40 m for Blair winders and 50 m for single-rope winders.",
+   "why": "Quote gives depth gain only; capacity increase not supported.",
+   "url": "https://actamont.tuke.sk/pdf/2002/n3/10carbogno.pdf",
    "page_id": null
   },
   {
    "topic": "Snowmelt",
    "statement": "Snowmelt timing in northern Alaska has shifted toward earlier spring disappearance of snow under climate change.",
    "quote": "A review of earlier studies that documented a trend toward an earlier disappearance of snow in spring is given.",
-   "why": "Quote is generic review of trends; doesn't state northern Alaska or climate change.",
+   "why": "Quote is about a review of earlier studies, not northern Alaska.",
    "url": "https://doi.org/10.1029/2000jd000286",
    "page_id": null
   },
@@ -27127,7 +28249,7 @@
    "topic": "Snowmelt",
    "statement": "In hydrology, snowmelt is surface runoff produced from melting snow, and its melting involves several energy fluxes.",
    "quote": "In hydrology, snowmelt is surface runoff produced from melting snow.",
-   "why": "Quote omits the energy fluxes claim.",
+   "why": "Quote doesn't mention energy fluxes.",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1390428257",
    "page_id": null
   },
@@ -27143,7 +28265,7 @@
    "topic": "South American Plate",
    "statement": "Ridge push at the Mid-Atlantic ridge is thought to be the main force driving the South American plate, though some scientists consider it too small alone.",
    "quote": "The main force driving the South American plate is thought to be “ridge push”, which stems from the effect of gravity on the mid-Atlantic ridge, a few thousand kilometres off the east coast of South America.",
-   "why": "Quote lacks the claim some scientists consider it too small.",
+   "why": "Quote doesn't say some scientists consider it too small.",
    "url": "https://www.newscientist.com/article/mg14920142-800-south-america-buckles-under-the-pressure/",
    "page_id": null
   },
@@ -27151,16 +28273,32 @@
    "topic": "South American Plate",
    "statement": "South American Plate --part_of (component to whole)--> Mid-Atlantic Ridge",
    "quote": "with which it forms the southern part of the Mid-Atlantic Ridge",
-   "why": "Plate forms the southern part of ridge? Quote ambiguous subject; part_of dubious.",
+   "why": "",
    "url": "https://en.wikipedia.org/w/index.php?oldid=1317219506",
    "page_id": null
   },
   {
-   "topic": "Swash zone",
-   "statement": "Wave --drives (driving factor to process)--> Swash zone",
-   "quote": "Swash, or forewash in geography, is a turbulent layer of water that washes up on the beach after an incoming wave has broken.",
+   "topic": "South American Plate",
+   "statement": "South American Plate --contributes_to (factor or process to outcome)--> Mountain",
+   "quote": "The collision of these two plates is responsible for lifting the massive Andes Mountains and for creating the numerous volcanoes (including both stratovolcanoes and shield volcanoes ) that are strewn throughout the Andes.",
    "why": null,
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1374556143",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1317219506",
+   "page_id": null
+  },
+  {
+   "topic": "South American Plate",
+   "statement": "South American Plate --contributes_to (factor or process to outcome)--> Volcano",
+   "quote": "The collision of these two plates is responsible for lifting the massive Andes Mountains and for creating the numerous volcanoes (including both stratovolcanoes and shield volcanoes ) that are strewn throughout the Andes.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1317219506",
+   "page_id": null
+  },
+  {
+   "topic": "South Indian Ocean",
+   "statement": "The Indian Ocean has a much larger impact on climate variability than previously thought.",
+   "quote": "In recent years, the Indian Ocean (IO) has been discovered to have a much larger impact on climate variability than previously thought.",
+   "why": "Quote is about the whole Indian Ocean, not specifically the South Indian Ocean.",
+   "url": "https://doi.org/10.1029/2007RG000245",
    "page_id": null
   },
   {
@@ -27172,51 +28310,43 @@
    "page_id": null
   },
   {
-   "topic": "Talc",
-   "statement": "Talc --is_type_of (subtype to broader class)--> Silicate mineral",
-   "quote": "Talc, like asbestos, is a silicate that has been studied in relation to cancer risk.",
-   "why": null,
-   "url": "https://doi.org/10.1097/CEJ.0b013e32811080ef",
-   "page_id": null
-  },
-  {
-   "topic": "Talc",
-   "statement": "Talc --occurs_in (phenomenon to location)--> Ultramafic",
-   "quote": "Talc is a common metamorphic mineral in metamorphic belts that contain ultramafic rocks",
-   "why": "Talc occurs in metamorphic belts containing ultramafic rocks.",
-   "url": "https://en.wikipedia.org/w/index.php?oldid=1387128774",
+   "topic": "Trilobite",
+   "statement": "Some trilobites of the family Olenidae are argued to have been chemoautotrophic symbionts living in oxygen-poor, sulfur-rich sea floor conditions.",
+   "quote": "a case is made that they were chemoautotrophic symbionts",
+   "why": "Quote lacks Olenidae, oxygen-poor, sulfur-rich conditions; \"some\" and \"argued\" not shown.",
+   "url": "https://doi.org/10.1073/pnas.97.12.6574",
    "page_id": null
   },
   {
    "topic": "Trilobite",
-   "statement": "Some trilobites of the family Olenidae are argued to have been chemoautotrophic symbionts living in oxygen-poor, sulfur-rich sea floor conditions.",
-   "quote": "a case is made that they were chemoautotrophic symbionts",
-   "why": "Quote lacks Olenidae family and oxygen-poor, sulfur-rich conditions.",
-   "url": "https://doi.org/10.1073/pnas.97.12.6574",
+   "statement": "Trilobite --exemplifies (example to concept)--> Fossil",
+   "quote": "Because trilobites had wide diversity and an easily fossilized mineralised exoskeleton made of calcite, they left an extensive fossil record",
+   "why": "",
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391701965",
+   "page_id": null
+  },
+  {
+   "topic": "Trilobite",
+   "statement": "Trilobite --contributes_to (factor or process to outcome)--> Plate tectonics",
+   "quote": "The study of their fossils has facilitated important contributions to biostratigraphy, paleontology, evolutionary biology, and plate tectonics.",
+   "why": null,
+   "url": "https://en.wikipedia.org/w/index.php?oldid=1391701965",
    "page_id": null
   },
   {
    "topic": "Uranium",
    "statement": "Uranium and thorium decay releases antineutrinos, which could be detected to measure how much uranium Earth contains.",
    "quote": "These particles are the antimatter equivalent of the uncharged, almost massless particles called neutrinos and are released when uranium and thorium decay to form lead.",
-   "why": "Quote doesn't say antineutrinos are detected to measure uranium.",
+   "why": "Quote doesn't say detection of antineutrinos can measure Earth's uranium content.",
    "url": "https://www.newscientist.com/article/mg18725103-700-first-measurements-of-earths-core-radioactivity/",
    "page_id": null
   },
   {
-   "topic": "White dwarf",
-   "statement": "Low-mass stars that have finished their evolution end their lives as helium white dwarfs.",
-   "quote": "these stars then end their lives as helium white dwarfs.",
-   "why": "Quote lacks low-mass star context; overgeneralizes to all low-mass stars.",
-   "url": "https://iopscience.iop.org/article/10.1086/304125/pdf",
-   "page_id": null
-  },
-  {
-   "topic": "White dwarf",
-   "statement": "Age estimates based on white dwarfs are used to check the cosmic age derived from WMAP.",
-   "quote": "agrees with estimates of ages based on globular clusters (Chaboyer & Krauss 2002) and white dwarfs (Hansen et al. 2004; Richer et al. 2004).",
-   "why": "Quote says WMAP age agrees with white dwarf estimates; not used as check.",
-   "url": "https://iopscience.iop.org/article/10.1086/513700/pdf",
+   "topic": "Wind lens",
+   "statement": "Wind lens is a technique for accelerating the wind to increase power output from a wind turbine.",
+   "quote": "this concept of accelerating the wind was named the \"wind-lens\" technology.",
+   "why": "Quote doesn't mention increasing power output from a wind turbine.",
+   "url": "https://www.mdpi.com/1996-1073/3/4/634/pdf?version=1426589298",
    "page_id": null
   },
   {
@@ -27980,6 +29110,14 @@
    "page_id": null
   },
   {
+   "topic": "Skip",
+   "statement": "Unconventional skips have been proposed that could reach skip factors as low as 0.35, though they have not yet been built and tested.",
+   "quote": "some unconventional skips have been proposed (but not yet built and tested) that could offer skip factors as low as 0,35.",
+   "why": "number not in quote",
+   "url": null,
+   "page_id": null
+  },
+  {
    "topic": "Sodium",
    "statement": null,
    "quote": "Sodium is the sixth–most abundant element in the Earth's crust",
@@ -28000,6 +29138,14 @@
    "statement": null,
    "quote": "exists in numerous minerals such as feldspars, sodalite, and halite (NaCl).",
    "why": "bad link ends or type",
+   "url": null,
+   "page_id": null
+  },
+  {
+   "topic": "South Indian Ocean",
+   "statement": "The southern boundary of the Indian Ocean was redefined in 2000, when the IHO created the Southern Ocean and removed the waters south of 60°S from the Indian Ocean.",
+   "quote": "However, the IHO, in 2000, created the Southern Ocean, by including the northern marginal seas as part of the Indian Ocean and removing the portion south of the 600 south latitude.",
+   "why": "number not in quote",
    "url": null,
    "page_id": null
   },
@@ -28093,6 +29239,10 @@
   {
    "name": "Land productivity",
    "why": "same article as Agricultural productivity (Core G001727)"
+  },
+  {
+   "name": "Longshore bar",
+   "why": "same article as Shoal (Core G001191)"
   },
   {
    "name": "Salt weathering",
