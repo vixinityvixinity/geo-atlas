@@ -31,6 +31,20 @@ THREAD = ("https://claude.ai/code/project/chan_011TN8DjgpmJYzqpnKvfMchr"
           "?thread=cmsg_011TN8DjgpmJYzqpnKvfMchr9wLPyEWJ9zUt5ECrMz7TCA")
 
 
+def clean(s):
+    """Undo UTF-8 text that was decoded as a Windows code page (en-dash -> 'ΓÇô'); leaves good text alone."""
+    if not isinstance(s, str) or s.isascii():
+        return s
+    for cp in ("cp437", "cp1252"):
+        try:
+            fixed = s.encode(cp).decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            continue
+        if fixed != s:
+            return fixed
+    return s
+
+
 def known():
     """Normalised name -> where it already exists (Core, and every earlier candidate file)."""
     path = RUN / "known.json"
@@ -41,7 +55,7 @@ def known():
             for n in names:
                 if not n:
                     continue
-                for k in ({n.strip()} if re.search("[α╕Ç-α╣┐]", n) else f.variants(n)):
+                for k in ({n.strip()} if re.search("[\u0e00-\u0e7f]", n) else f.variants(n)):
                     have.setdefault(k, where)
 
         for c in g.core()["concepts"]:
@@ -58,12 +72,24 @@ def known():
 
 def topics():
     path = RUN / "topics.json"
-    if not path.exists():
+    if path.exists():  # a cache from before the repair: fix its names in place, keep every index
+        cached = g.load(path)
+        names = [t[k] for t in cached["topics"] for k in ("name", "full")]
+        for t in cached["topics"]:
+            for k in ("name", "full"):
+                t[k] = clean(t[k])
+        for x in cached["skipped"]:
+            x["name"] = clean(x["name"])
+        if names != [t[k] for t in cached["topics"] for k in ("name", "full")]:
+            g.save(path, cached)
+    else:
         RUN.mkdir(exist_ok=True)
         have = known()
         labels = {c["id"]: c["label"] for c in g.core()["categories"]}
         keep, skipped, seen = [], [], set()
         rows = g.load(GAPS)["candidates"]
+        for c in rows:
+            c["name"] = clean(c["name"])
         for i, c in enumerate(sorted(rows, key=lambda c: -c["count"])):
             parent = c["parent"] or "cat-geo"
             keys = f.variants(c["name"])
@@ -90,12 +116,12 @@ def open_pr(total):
         return
     body = "\n".join([
         '<!-- claude-projects-attribution: {"github_login":"vixinityvixinity"} -->',
-        "_Requested by **vixinity** ┬╖ [project thread](%s)_" % THREAD, "",
+        "_Requested by **vixinity** · [project thread](%s)_" % THREAD, "",
         "Candidate claims, typed links and proposed parents for the new concepts found from unlinked diagram labels "
         "(`label_gaps.py`, PR 95). Core is unchanged and no permanent ID is allocated. Stacked on PR 95.", "",
         *["- %s: %s" % (k.replace("_", " "), v) for k, v in total.items()], "",
         "Checks are by script (verbatim quote) and model, not independent scientific review.", "",
-        "≡ƒñû Generated with [Claude Code](https://claude.com/claude-code)"])
+        "🤖 Generated with [Claude Code](https://claude.com/claude-code)"])
     pr = ff.api(repo + "/pulls", body={"title": "Label concepts 01: sourced claims for diagram-label concepts",
                                        "head": BRANCH, "base": BASE, "body": body})
     for extra in (("/issues/%d/assignees" % pr["number"], {"assignees": [owner]}),
