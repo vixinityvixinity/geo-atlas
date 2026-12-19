@@ -1,5 +1,9 @@
 # Changelog
 
+## Core names and Köppen climate classification (rebased onto main, #80)
+
+Re-applied #80 on current main as a data-level three-way merge: 52 Core renames (former names kept as aliases) and 7 Köppen–Geiger descriptions rewritten to the Kottek et al. 2006 scheme (these replace the earlier Wikipedia-based descriptions of G000591, G000643 and G000721). The 30 supplemental Köppen concepts were renumbered from G000806–G000835, which the fill now uses, to G004136–G004165 (five groups, 31 classes under G000566). Core now has 3,931 concepts. Taxonomy overlay and audit stay pinned to the pre-fill fixture, so they were not changed. Rebuilt `05_Renderer/index.html`. No deployment.
+
 ## Diagram part links (candidate, stacked on PR 93)
 
 - Contract `tgeo-diagram-links-0.1`: per-diagram part lists tie labelled parts to Core concept IDs (`03_Atlas_Core/visuals/links/`). `08_Tools/diagrams/links.py validate|build` (no model calls) checks IDs, regions, Commons credit fields and writes tagged SVG copies, a concept-to-diagrams reverse index and a phone preview with peek card. 4 pilots, 17 live links, 6 gaps (parts with no Core concept). Core unchanged; lists are agent-authored, pending review.
@@ -16,6 +20,7 @@
 - Desktop: Search sits at the top of the Browse panel as a field (/ and Ctrl+F still open it); the phone keeps the floating Search button.
 - Navigation headings (NAV-) are labelled "Navigation category" and list the topics they group instead of "No description available". Every panel section starts open; opening or closing one applies to that section everywhere and is remembered (`tgeo.sections`).
 - Commons diagrams are labelled with an overlay (owner correction 2026-12-18): the image keeps its exact bytes (`source.file_sha1`, validated) and `links.py build` writes a separate layer of tappable `norm_polygon` regions on top (`linked/VIS-*.overlay.svg`); the preview build inlines the image as a data URI. Pilot VIS-P008: USGS water cycle (public domain), 16 linked regions + 1 gap, hotspots placed by eye, pending review. The PNG is force-added (`*.png` is ignored repo-wide).
+
 ## Descriptions for all 139 concepts that had none (provisional)
 
 - Audit (`08_Tools/descriptions/fill_missing.py audit`, no model): 139 of 3,901 concepts have neither `description` nor `description_findings` (115 night01, 8 fill, 7 viewer demo, 5 follow-up, 3 pilot, 1 reviewed); 122 have a usable textbook claim; 11 have no claim and no summary. All 748 navigation headings lack a scope note.

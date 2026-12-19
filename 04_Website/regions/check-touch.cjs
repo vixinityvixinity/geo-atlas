@@ -213,10 +213,14 @@ async function run(browser, { name, mobile }) {
     const zBefore = (await cam(page)).z;
     await page.evaluate(() => { const s = __atlas.world.state; s.sel = -1; });
     const e = await page.evaluate(() => { const r = document.getElementById('map').getBoundingClientRect(); return { x: r.left + 20, y: r.top + 120 }; });
-    await touch(cdp, 'touchStart', [[e.x, e.y]]); await touch(cdp, 'touchEnd', []);
-    await wait(page, 60);
-    await touch(cdp, 'touchStart', [[e.x, e.y]]); await touch(cdp, 'touchEnd', []);
-    await idle(page);
+    // The app times double taps on the wall clock (320 ms), so a slow CI runner can stretch two taps past it.
+    // Send both taps back to back, and retry once from a clean tap state if the pair was still too slow.
+    for (let attempt = 0; attempt < 3 && (await cam(page)).z <= zBefore; attempt++) {
+      if (attempt) await wait(page, 400);
+      await touch(cdp, 'touchStart', [[e.x, e.y]]); await touch(cdp, 'touchEnd', []);
+      await touch(cdp, 'touchStart', [[e.x, e.y]]); await touch(cdp, 'touchEnd', []);
+      await idle(page);
+    }
     assert.ok((await cam(page)).z > zBefore, name + ': double tap does not zoom in');
     report.touch = 'ok';
 
