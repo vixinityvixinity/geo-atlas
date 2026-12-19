@@ -1,5 +1,9 @@
 # Changelog
 
+## Regions motion performance
+
+Reuse a bounded territory canvas while moving the GPU camera, cull disconnected contour loops at rest and limit new label uploads per moving placement. Keep live links, dots and text in WebGL2.
+
 ## Opt-in regions GPU renderer
 
 Added WebGL2 instancing, a world quadtree and a shaped text atlas behind `?gpu=1`. Canvas remains the default and handles context loss. No new UI, model or layout changes.
