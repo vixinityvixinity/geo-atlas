@@ -3,7 +3,7 @@
 ## Diagram parts linked to the new label concepts (proposed) and description re-pick for 19
 
 - `08_Tools/diagrams/link_new.py propose --since G004166` (no model calls): exact name/alias match of still-unlinked diagram labels to Core concepts. 138 labels in 43 diagrams match; 77 in already accepted diagrams were appended as `proposed` parts (validated, not shown on the site); 61 in diagrams not yet accepted are only listed in `03_Atlas_Core/visuals/annotate/new-concept-links.json`. `promote` turns proposed parts into accepted after owner OK. Idempotent.
-- `08_Tools/descriptions/compose.py` gained `--origin`, `--only-missing`, `--out`, `--cap`; the cost guard now assumes 3x list price and a one-line-per-concept output size. Run on the PC for the 19 diagram-label concepts without a description (about 1 cent).
+- `08_Tools/descriptions/compose.py` gained `--origin`, `--only-missing`, `--out`, `--cap`; the cost guard now assumes 3x list price and a one-line-per-concept output size. Run on the PC for the 19 diagram-label concepts without a description: Haiku picked verbatim findings for all 19 (12 with a defining statement, 7 without one; $0.0039 including one failed first try). Written to `description_findings` (provisional); `05_Renderer` copy rebuilt.
 
 ## Diagram-label concepts ingested as provisional (163 concepts)
 
