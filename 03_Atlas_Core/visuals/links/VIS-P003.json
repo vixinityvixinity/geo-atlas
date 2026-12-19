@@ -1,0 +1,64 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-P003",
+ "file": "03_Atlas_Core/visuals/diagrams/ice-albedo-feedback.svg",
+ "source": {
+  "origin": "original_drawing"
+ },
+ "main_concept": "G000813",
+ "authored_by": "agent (Claude), pending independent review",
+ "parts": [
+  {
+   "part": "lower-albedo",
+   "label_en": "Lower surface albedo",
+   "concept": "G000810",
+   "region": {
+    "svg_text": [
+     "Lower surface albedo"
+    ]
+   },
+   "caption_en": "Darker surface reflects a smaller fraction of sunlight.",
+   "status": "accepted",
+   "method": "manual"
+  },
+  {
+   "part": "less-ice",
+   "label_en": "Less snow and ice cover",
+   "concept": null,
+   "region": {
+    "svg_text": [
+     "Less snow and ice cover"
+    ]
+   },
+   "caption_en": "Melting replaces bright ice with dark land or water.",
+   "status": "gap",
+   "method": "manual"
+  },
+  {
+   "part": "warmer",
+   "label_en": "Warmer surface temperature",
+   "concept": null,
+   "region": {
+    "svg_text": [
+     "Warmer surface temperature"
+    ]
+   },
+   "caption_en": "Start of the loop; each step amplifies the next.",
+   "status": "gap",
+   "method": "manual"
+  },
+  {
+   "part": "more-absorbed",
+   "label_en": "More sunlight absorbed",
+   "concept": null,
+   "region": {
+    "svg_text": [
+     "More sunlight absorbed"
+    ]
+   },
+   "caption_en": "Extra absorbed energy warms the surface further.",
+   "status": "gap",
+   "method": "manual"
+  }
+ ]
+}

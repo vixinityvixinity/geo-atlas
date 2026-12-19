@@ -1,0 +1,73 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A001",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-2.6.3.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 2.6.3, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "12b458ac9ed59399f6d24c9424b07da09bce3e25"
+ },
+ "main_concept": "G003546",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "calcite",
+   "label_en": "Calcite",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3003,
+      0.7369
+     ],
+     [
+      0.3379,
+      0.7369
+     ],
+     [
+      0.3379,
+      0.8357
+     ],
+     [
+      0.3003,
+      0.8357
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G003546",
+   "caption_en": "Calcite defines hardness 3 on the Mohs scale of mineral hardness.",
+   "status": "accepted"
+  },
+  {
+   "part": "feldspar",
+   "label_en": "Feldspar",
+   "region": {
+    "norm_polygon": [
+     [
+      0.5671,
+      0.6402
+     ],
+     [
+      0.6101,
+      0.6402
+     ],
+     [
+      0.6101,
+      0.7675
+     ],
+     [
+      0.5671,
+      0.7675
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001581",
+   "caption_en": "Feldspar weathers to clay, releasing cations such as sodium, calcium and potassium into solution.",
+   "status": "accepted"
+  }
+ ]
+}

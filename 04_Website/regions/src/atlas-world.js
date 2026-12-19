@@ -717,7 +717,7 @@
           if (!S.moving.size && !S.pointers.size && !S.showLinks && S.sel < 0) overview();
         });
       },
-      on, setModel, resize, fit, fitNodes, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, metrics, benchmark, invalidate,
+      on, setModel, resize, fit, fitNodes, homeView: () => { if (!S.bounds) return null; const v = viewFor(S.bounds); return { x: v.x, y: v.y, z: clamp(v.z, 0.02, 2) }; }, flyTo, zoomAt: (f, x, y) => { const v = toWorld(x ?? S.W / 2, y ?? midY()); flyTo({ x: v.x, y: v.y, z: clamp((S.anim ? Math.exp(S.anim.lz) : S.cam.z) * f, zMin(), zMax()) }); }, select, setInset, metrics, benchmark, invalidate,
       setTheme: d => { S.dark = d; paint(); invalidate(); }, setColors: c => { S.colors = c; paint(); invalidate(); }, setLang: l => { S.lang = l; S.labels.clear(); S.labelKey = ''; invalidate(); }, setShowLinks: v => { S.showLinks = v; invalidate(); }, setTop: v => { S.top = v; },
       get camera() { return S.cam; }, get selected() { return S.sel; }, get state() { return S; }, position: i => ({ x: toScreenX(px(i)), y: toScreenY(py(i)) }), worldPosition: i => ({ x: px(i), y: py(i) }),
     };
