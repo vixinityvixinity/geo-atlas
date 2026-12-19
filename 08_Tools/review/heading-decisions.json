@@ -1,0 +1,5315 @@
+{
+  "model": "claude-sonnet-5-5",
+  "seed": 84,
+  "source": "3f4948f8a8b69644aac1794de05e5e010f5c6df7b96284c36a1e54378eae496c",
+  "microdollars": 391104,
+  "decisions": {
+    "TGN-28e4244141": {
+      "verdict": "keep separate",
+      "value": "G000053",
+      "reason": "Sustainable development is a distinct concept from the broader environmental geography heading.",
+      "label": "Sustainable development",
+      "target_label": "Sustainability"
+    },
+    "TGN-2ce4fb016b": {
+      "verdict": "keep separate",
+      "value": "G000001",
+      "reason": "Landform is the core object of geomorphology, so it stays separate from the broad container.",
+      "label": "Landform",
+      "target_label": "Geomorphology"
+    },
+    "TGN-5802735642": {
+      "verdict": "keep separate",
+      "value": "TGN-a59a3daf30",
+      "reason": "An endangered language is a single at-risk language; the endangerment process is broader.",
+      "label": "Endangered language",
+      "target_label": "Language endangerment"
+    },
+    "TGN-66a67957ed": {
+      "verdict": "drop",
+      "value": "",
+      "reason": "International waters is informal and not equivalent to transboundary water resources.",
+      "label": "International waters"
+    },
+    "TGN-7c5a732c29": {
+      "verdict": "keep separate",
+      "value": "G000041",
+      "reason": "Globalization and trade are an application of economic geography, not identity with it.",
+      "label": "economic geography and globalization",
+      "target_label": "Economic geography"
+    },
+    "TGN-804f6f8c72": {
+      "verdict": "keep separate",
+      "value": "G000386",
+      "reason": "Freezing fog is a Fog subtype, not identical in scope.",
+      "label": "Frozen fog",
+      "target_label": "Fog"
+    },
+    "TGN-80b1651475": {
+      "verdict": "keep separate",
+      "value": "NAV-fill-food-systems",
+      "reason": "Food loss covers production losses; food waste covers downstream waste, so they are only partly overlapping.",
+      "label": "Food loss and waste",
+      "target_label": "Food systems"
+    },
+    "TGN-ca6d0e3aaa": {
+      "verdict": "merge",
+      "value": "",
+      "reason": "Stage and gauge height are named synonyms of water level, so these are equivalent.",
+      "label": "Stage (hydrology)",
+      "target_label": "Water level"
+    },
+    "TGN-da3713c1cc": {
+      "verdict": "merge",
+      "value": "",
+      "reason": "Regional identities fall within cultural geography's scope, so the proposal merges into it.",
+      "label": "cultural geography and regional identities",
+      "target_label": "Cultural geography"
+    },
+    "TGN-f2efe842c3": {
+      "verdict": "keep separate",
+      "value": "NAV-tou-development",
+      "reason": "Tourism management is an application distinct from the geography of tourism.",
+      "label": "tourism and tourism management",
+      "target_label": "Tourism development"
+    },
+    "TGN-f85cae2975": {
+      "verdict": "merge",
+      "value": "",
+      "reason": "Marine coastal ecosystem matches the target's marine coastal scope, so merge.",
+      "label": "Marine coastal ecosystem",
+      "target_label": "Coastal ecosystems"
+    },
+    "TGN-fb187254c1": {
+      "verdict": "merge",
+      "value": "",
+      "reason": "Watershed and catchment management are synonyms for the same basin-based practice.",
+      "label": "Watershed management",
+      "target_label": "Catchment management"
+    },
+    "NAV-fill-f-hn-winds": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent family of regional foehn-type winds",
+      "label": "Föhn winds"
+    },
+    "NAV-fill-tourism-settings": {
+      "verdict": "rename",
+      "value": "Rural and niche tourism",
+      "reason": "Mixed settings; slum tourism and honeypot not strictly settings",
+      "label": "Tourism settings"
+    },
+    "NAV-fill-past-climate-periods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid grouping of named past climate episodes",
+      "label": "Past climate periods"
+    },
+    "NAV-fill-economic-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent set of economic system types",
+      "label": "Economic systems"
+    },
+    "NAV-fill-convective-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid mesoscale convective systems and related features",
+      "label": "Convective systems"
+    },
+    "NAV-fill-industrialization-strategies": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent industrialization development strategies",
+      "label": "Industrialization strategies"
+    },
+    "NAV-fill-migration-flows": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid migration flow types and measures",
+      "label": "Migration flows"
+    },
+    "NAV-fill-land-tenure-NAV-agr-land-use": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent land tenure and holding topics",
+      "label": "Land tenure"
+    },
+    "NAV-fill-participatory-mapping": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid small family on participatory mapping",
+      "label": "Participatory mapping"
+    },
+    "NAV-fill-carbon-markets": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent carbon market mechanisms",
+      "label": "Carbon markets"
+    },
+    "NAV-fill-surface-water-erosion": {
+      "verdict": "rename",
+      "value": "Erosion processes",
+      "reason": "Includes groundwater sapping, abrasion, attrition; not just surface water",
+      "label": "Surface water erosion"
+    },
+    "NAV-fill-ice-margins-and-lakes": {
+      "verdict": "rename",
+      "value": "Glacial lakes and meltwater features",
+      "reason": "Includes icebergs and ice shelves; heading too narrow",
+      "label": "Ice margins and lakes"
+    },
+    "NAV-fill-environmental-pressures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent environmental pressure topics",
+      "label": "Environmental pressures"
+    },
+    "NAV-fill-compromise-projections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid compromise world map projections",
+      "label": "Compromise projections"
+    },
+    "NAV-fill-soil-assessment": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Soil assessment heading; promote children",
+      "label": "Soil assessment"
+    },
+    "NAV-dev-indicators": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent development indicators family",
+      "label": "Development indicators and country groups"
+    },
+    "NAV-fill-optical-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid atmospheric optics and radiative processes",
+      "label": "Optical processes"
+    },
+    "NAV-fill-data-classification": {
+      "verdict": "rename",
+      "value": "Classification and dimension reduction",
+      "reason": "PCA is not data classification; mixed methods",
+      "label": "Data classification"
+    },
+    "NAV-fill-measures-of-centre": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid small family of central tendency measures",
+      "label": "Measures of centre"
+    },
+    "NAV-fill-ice-and-frozen-ground": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent concept; children already separate topics",
+      "label": "Ice and frozen ground"
+    },
+    "NAV-fill-zoning-policy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent land-use zoning policy topics",
+      "label": "Zoning policy"
+    },
+    "NAV-fill-species-geography": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with parent Species geography; mixed bucket",
+      "label": "Species geography"
+    },
+    "NAV-fill-wind-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid global wind systems family",
+      "label": "Wind systems"
+    },
+    "NAV-fill-catchment-processes": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with parent Catchment processes name; promote children",
+      "label": "Catchment processes"
+    },
+    "NAV-fill-cold-soils": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Permafrost-related soil processes form a valid family",
+      "label": "Cold soils"
+    },
+    "NAV-fill-feeding-relationships": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid trophic ecology family",
+      "label": "Feeding relationships"
+    },
+    "NAV-fill-migration-drivers": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid small family of migration drivers",
+      "label": "Migration drivers"
+    },
+    "NAV-fill-ocean-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid small ocean dynamics family",
+      "label": "Ocean dynamics"
+    },
+    "NAV-fill-wind-deposits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent aeolian deposits",
+      "label": "Wind deposits"
+    },
+    "NAV-fill-agricultural-land": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid small agricultural land family",
+      "label": "Agricultural land"
+    },
+    "NAV-fill-carbon-cycle": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent carbon cycle topics",
+      "label": "Carbon stocks and fluxes"
+    },
+    "NAV-fill-globalization": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid globalization family",
+      "label": "Globalization"
+    },
+    "NAV-fill-volcanic-edifices": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent volcanic landform types",
+      "label": "Volcanic edifices"
+    },
+    "NAV-fill-crustal-deformation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent structural geology topics",
+      "label": "Crustal deformation"
+    },
+    "NAV-fill-biogeographic-rules": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ecogeographical rules are a recognized biogeographic family",
+      "label": "Biogeographic rules"
+    },
+    "NAV-fill-scale-and-regional-systems": {
+      "verdict": "rename",
+      "value": "Meteorological scales and subfields",
+      "reason": "Mixes scale concepts and subdisciplines",
+      "label": "Scale and regional systems"
+    },
+    "NAV-fill-human-and-natural-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid coupled human-environment systems concepts",
+      "label": "Human and natural systems"
+    },
+    "NAV-fill-flood-events": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid flood types family",
+      "label": "Flood events"
+    },
+    "NAV-fill-marine-productivity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent ocean primary productivity topics",
+      "label": "Marine productivity"
+    },
+    "NAV-fill-plate-and-continent-history": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid paleogeography and supercontinent history",
+      "label": "Plate and continent history"
+    },
+    "NAV-fill-water-power": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent hydro and marine renewable energy",
+      "label": "Water power"
+    },
+    "NAV-fill-spatial-interpolation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid spatial interpolation methods",
+      "label": "Spatial interpolation"
+    },
+    "NAV-fill-cold-region-hydrology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cryospheric hydrology elements are coherent",
+      "label": "Cold region hydrology"
+    },
+    "NAV-fill-political-institutions": {
+      "verdict": "rename",
+      "value": "Governance and political geography",
+      "reason": "Mixed topics, not only institutions",
+      "label": "Political institutions"
+    },
+    "NAV-fill-river-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent set of fluvial landform and process topics",
+      "label": "River systems"
+    },
+    "NAV-fill-geological-structures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid structural geology grouping of folds, faults and domes",
+      "label": "Geological structures"
+    },
+    "NAV-fill-plateaus-and-remnants": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small valid family of flat-topped erosional landforms",
+      "label": "Plateaus and remnants"
+    },
+    "NAV-fill-scanning-instruments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Scanner types form a coherent remote sensing instrument family",
+      "label": "Scanning instruments"
+    },
+    "NAV-fill-biodiversity-gradients": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent biogeographic diversity gradient topics",
+      "label": "Biodiversity gradients"
+    },
+    "NAV-fill-aluminosilicate-minerals": {
+      "verdict": "rename",
+      "value": "Phyllosilicates and feldspars",
+      "reason": "Feldspar is a tectosilicate; clay minerals are phyllosilicates, so the name is inaccurate",
+      "label": "Aluminosilicate minerals"
+    },
+    "NAV-fill-drainage-metrics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard quantitative drainage basin morphometry",
+      "label": "Drainage metrics"
+    },
+    "NAV-fill-ecological-regions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ecoregion and biogeographic classification units are coherent",
+      "label": "Ecological regions"
+    },
+    "NAV-fill-waves-and-tides": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent oceanographic wave and tide grouping",
+      "label": "Waves and tides"
+    },
+    "NAV-core-urb-issues": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban environmental impacts form a legitimate grouping",
+      "label": "Urban environmental effects"
+    },
+    "NAV-fill-trade-and-integration": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid economic geography topic on trade and globalization",
+      "label": "Trade and integration"
+    },
+    "NAV-urb-change": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent urban growth and decline processes",
+      "label": "Urbanization and urban change"
+    },
+    "NAV-fill-groundwater-movement": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent groundwater flow topics",
+      "label": "Groundwater movement"
+    },
+    "NAV-eco-industry": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Industrial location theory and production systems are coherent",
+      "label": "Industry and industrial location"
+    },
+    "NAV-fill-arid-soils": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small valid family of arid-zone soils",
+      "label": "Arid soils"
+    },
+    "NAV-fill-ecological-effects": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent bioaccumulation and ecological effect concepts",
+      "label": "Ecological effects"
+    },
+    "NAV-fill-catchment-boundaries": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Drainage basin boundary concepts are coherent",
+      "label": "Catchment boundaries"
+    },
+    "NAV-fill-atmospheric-pollutants": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard air pollutant group",
+      "label": "Atmospheric pollutants"
+    },
+    "NAV-fill-evaporation-and-interception": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent evapotranspiration and interception measurement topics",
+      "label": "Evaporation and interception"
+    },
+    "NAV-fill-palaeoclimate-evidence": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Proxies and abrupt events are palaeoclimate evidence",
+      "label": "Palaeoclimate evidence"
+    },
+    "NAV-fill-marine-observations": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Two heterogeneous items; promote them under Oceanography",
+      "label": "Marine observations"
+    },
+    "NAV-fill-decision-support": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spatial decision support methods are a real grouping",
+      "label": "Decision support"
+    },
+    "NAV-fill-earthquake-types": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Earthquake classification by type is coherent",
+      "label": "Earthquake types"
+    },
+    "NAV-fill-water-column-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent vertical ocean structure topics",
+      "label": "Water column structure"
+    },
+    "NAV-fill-distribution-limits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Range limits and niche concepts are biogeographic",
+      "label": "Distribution limits"
+    },
+    "NAV-fill-wetland-relief": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small valid family of wetland landforms",
+      "label": "Wetland relief"
+    },
+    "NAV-fill-littoral-deposits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent coastal depositional landforms",
+      "label": "Littoral deposits"
+    },
+    "NAV-fill-wildlife-and-disease": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Disease ecology topics form a valid small family",
+      "label": "Wildlife and disease"
+    },
+    "NAV-fill-mitigation-strategies": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent climate mitigation approaches",
+      "label": "Mitigation strategies"
+    },
+    "NAV-fill-plant-varieties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent crop variety and germplasm concepts",
+      "label": "Plant varieties"
+    },
+    "NAV-fill-physical-identification": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Mineral identification properties are coherent",
+      "label": "Physical identification"
+    },
+    "NAV-fill-waterlogged-soils": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent waterlogged soil family",
+      "label": "Waterlogged soils"
+    },
+    "NAV-fill-light-interaction": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent radiation-matter interaction topics",
+      "label": "Light interaction"
+    },
+    "NAV-fill-thermal-emission": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Blackbody radiation laws are coherent",
+      "label": "Thermal emission"
+    },
+    "NAV-fill-direction-and-measurement": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Direction concepts are coherent despite coastline paradox outlier",
+      "label": "Direction and measurement"
+    },
+    "NAV-fill-seasonal-migration": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Animal migration topics are coherent",
+      "label": "Seasonal migration"
+    },
+    "NAV-fill-urban-form": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban morphology topics are coherent",
+      "label": "Urban form"
+    },
+    "NAV-N-91eb85885a": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent heading name; redundant nesting",
+      "label": "Volcanism and volcanic products"
+    },
+    "NAV-fill-regional-oscillations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regional climate oscillation modes are coherent",
+      "label": "Regional oscillations"
+    },
+    "NAV-fill-orbital-mechanics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Orbit types and parameters are coherent",
+      "label": "Orbital mechanics"
+    },
+    "NAV-fill-karst-features": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent karst landform family",
+      "label": "Karst features"
+    },
+    "NAV-fill-cryogenic-landscapes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent periglacial and cold-region landscapes",
+      "label": "Cryogenic landscapes"
+    },
+    "NAV-fill-rotating-flow": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent rotational dynamics topics in atmosphere",
+      "label": "Rotating flow"
+    },
+    "NAV-fill-crop-uses": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Crops classified by use are valid",
+      "label": "Crop uses"
+    },
+    "NAV-fill-streets-and-access": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent grouping of street-related concepts",
+      "label": "Streets and access"
+    },
+    "NAV-fill-fossils-and-palaeoenvironments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Palaeoenvironmental fossil topics form a valid grouping",
+      "label": "Fossils and palaeoenvironments"
+    },
+    "NAV-fill-precipitation-analysis": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Precipitation estimation and forecasting concepts cohere",
+      "label": "Precipitation analysis"
+    },
+    "NAV-fill-farm-intensity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Farming intensity is a valid agricultural concept",
+      "label": "Farm intensity"
+    },
+    "NAV-fill-habitat-succession": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Seres are types of ecological succession",
+      "label": "Habitat succession"
+    },
+    "NAV-fill-residual-landforms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Residual landforms are a recognized geomorphological category",
+      "label": "Residual landforms"
+    },
+    "NAV-fill-ecology-of-human-activity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Human-influenced ecology is a reasonable grouping",
+      "label": "Ecology of human activity"
+    },
+    "NAV-fill-development-economics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Development economics models and concepts cohere",
+      "label": "Development economics"
+    },
+    "NAV-fill-mountain-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Mountain systems is a valid landform grouping",
+      "label": "Mountain systems"
+    },
+    "NAV-fill-terrain-analysis": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Terrain analysis is a recognized GIS method family",
+      "label": "Terrain analysis"
+    },
+    "NAV-fill-energy-and-resources": {
+      "verdict": "rename",
+      "value": "Energy and resource economics",
+      "reason": "Items are economics-focused; name should reflect that",
+      "label": "Energy and resources"
+    },
+    "NAV-fill-atmospheric-chemistry": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric trace gases and ozone cohere",
+      "label": "Atmospheric chemistry"
+    },
+    "NAV-fill-organic-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Biogeomorphic organic processes are a recognized grouping",
+      "label": "Organic processes"
+    },
+    "NAV-fill-energy-demand": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Energy demand and efficiency cohere",
+      "label": "Energy demand"
+    },
+    "NAV-fill-air-quality": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Air quality topics cohere under pollution",
+      "label": "Air quality"
+    },
+    "NAV-fill-species-and-communities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Species and community ecology concepts cohere",
+      "label": "Species and communities"
+    },
+    "NAV-fill-soil-physics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil physics is a recognized soil science field",
+      "label": "Soil physics"
+    },
+    "NAV-fill-air-masses-and-fronts": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Air masses and fronts are standard meteorology",
+      "label": "Air masses and fronts"
+    },
+    "NAV-fill-geometric-models": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geometric data models cohere in GIS",
+      "label": "Geometric models"
+    },
+    "NAV-fill-optical-measurements": {
+      "verdict": "rename",
+      "value": "Optical and particulate water measures",
+      "reason": "Includes air quality index, which is misplaced",
+      "label": "Optical measurements"
+    },
+    "NAV-fill-electoral-geography": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Electoral geography is an established subfield",
+      "label": "Electoral geography"
+    },
+    "NAV-fill-biogeochemical-cycles": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Biogeochemical cycles are a valid grouping",
+      "label": "Biogeochemical cycles"
+    },
+    "NAV-fill-marine-pressures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine pressures cohere as human impacts",
+      "label": "Marine pressures"
+    },
+    "NAV-fill-water-access-and-security": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water security topics cohere",
+      "label": "Water access and security"
+    },
+    "NAV-fill-image-correction": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Image correction is a standard remote sensing step",
+      "label": "Image correction"
+    },
+    "NAV-fill-basin-tectonics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Basin tectonics is a valid small family",
+      "label": "Basin tectonics"
+    },
+    "NAV-fill-remediation-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Remediation methods cohere",
+      "label": "Remediation methods"
+    },
+    "NAV-fill-plant-introductions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Synanthropic plants form a coherent biogeography concept",
+      "label": "Plants in human environments"
+    },
+    "NAV-fill-physical-properties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sediment physical properties cohere",
+      "label": "Physical properties"
+    },
+    "NAV-fill-global-and-social-change": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Heterogeneous grab-bag of unrelated topics",
+      "label": "Global and social change"
+    },
+    "NAV-fill-destinations-and-facilities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tourism destinations and facilities cohere",
+      "label": "Destinations and facilities"
+    },
+    "NAV-fill-land-and-marine-planning": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spatial planning of land and sea cohere",
+      "label": "Land and marine planning"
+    },
+    "NAV-fill-trade-policy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Trade policy is a valid grouping",
+      "label": "Trade policy"
+    },
+    "NAV-fill-deep-earth-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Deep Earth processes cohere",
+      "label": "Deep Earth processes"
+    },
+    "NAV-fill-resource-assessment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Resource assessment concepts cohere",
+      "label": "Resource assessment"
+    },
+    "NAV-fill-large-scale-winds": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Large-scale winds are standard climatology",
+      "label": "Large-scale winds"
+    },
+    "NAV-fill-karst-and-caves": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant; duplicates karst and caves topic 90",
+      "label": "Karst and caves"
+    },
+    "NAV-fill-heat-exchange": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Surface energy exchange concepts cohere",
+      "label": "Heat exchange"
+    },
+    "NAV-fill-geopolitical-theories": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geopolitical theories are a valid grouping",
+      "label": "Geopolitical theories"
+    },
+    "NAV-fill-urban-fringes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban fringe concepts cohere",
+      "label": "Urban fringes"
+    },
+    "NAV-fill-world-economic-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "World-systems and core-periphery theory cohere",
+      "label": "World economic structure"
+    },
+    "NAV-fill-petroleum-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Petroleum systems and hydrocarbons cohere",
+      "label": "Petroleum systems"
+    },
+    "NAV-fill-clay-and-density": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant; duplicates Soil physics child grouping",
+      "label": "Clay and density"
+    },
+    "NAV-fill-population-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Population ecology processes cohere",
+      "label": "Ecological population processes"
+    },
+    "NAV-fill-ocean-mixing": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent set of ocean mixing processes",
+      "label": "Ocean mixing"
+    },
+    "NAV-fill-slope-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid slope process grouping",
+      "label": "Slope processes"
+    },
+    "NAV-fill-water-pollution": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent water pollution sources and contaminants",
+      "label": "Water contaminants and sources"
+    },
+    "NAV-fill-orographic-effects": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Orographic effects form a real meteorological family",
+      "label": "Orographic effects"
+    },
+    "NAV-fill-magnitude-and-intensity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Earthquake magnitude and intensity scales are a coherent pair",
+      "label": "Magnitude and intensity"
+    },
+    "NAV-fill-dryland-depressions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Dryland depressions are a recognized landform family",
+      "label": "Dryland depressions"
+    },
+    "NAV-fill-heat-stress-indices": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Thermal comfort indices are coherent",
+      "label": "Heat stress indices"
+    },
+    "NAV-N-a00a7b001d": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant wrapper; children split into tectonics, volcanism, quakes",
+      "label": "Endogenic hazards and processes"
+    },
+    "NAV-fill-location-and-referencing": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Georeferencing concepts are coherent",
+      "label": "Location and referencing"
+    },
+    "NAV-3069c38c69": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coastal geomorphology is a valid grouping",
+      "label": "Coastal processes and landforms"
+    },
+    "NAV-fill-flow-measurement": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Hydrometry measurement grouping is coherent",
+      "label": "Flow measurement"
+    },
+    "NAV-fill-states-and-territories": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Political geography of states is coherent",
+      "label": "States and territories"
+    },
+    "NAV-fill-economic-instruments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Economic instruments are a real environmental policy category",
+      "label": "Economic instruments"
+    },
+    "NAV-core-pollution": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pollution and degradation is a coherent grouping",
+      "label": "Pollution and environmental degradation"
+    },
+    "NAV-fill-environmental-hazards": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Environmental hazards are a coherent grouping",
+      "label": "Environmental hazards"
+    },
+    "NAV-fill-language-varieties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Language varieties are a valid linguistic grouping",
+      "label": "Language varieties"
+    },
+    "NAV-fill-farm-tenure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Land tenure is a coherent agricultural topic",
+      "label": "Farm tenure"
+    },
+    "NAV-fill-sustainable-farming": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sustainable farming practices are coherent",
+      "label": "Sustainable farming"
+    },
+    "NAV-fill-marine-and-aquatic-habitats": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Aquatic habitats are a valid ecosystem grouping",
+      "label": "Marine and aquatic habitats"
+    },
+    "NAV-fill-regional-analysis": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regional economic analysis methods are coherent",
+      "label": "Regional analysis"
+    },
+    "NAV-fill-electricity-generation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Electricity generation technologies are coherent",
+      "label": "Electricity generation"
+    },
+    "NAV-fill-nearshore-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Nearshore wave and current processes are coherent",
+      "label": "Nearshore dynamics"
+    },
+    "NAV-fill-marine-erosion-features": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine erosion features are classic coastal landforms",
+      "label": "Marine erosion features"
+    },
+    "NAV-fill-slope-and-river-engineering": {
+      "verdict": "rename",
+      "value": "Erosion control engineering",
+      "reason": "Mixed engineering structures; erosion control fits better",
+      "label": "Slope and river engineering"
+    },
+    "NAV-fill-weather-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Weather dynamics is a valid meteorological grouping",
+      "label": "Weather dynamics"
+    },
+    "NAV-fill-metropolitan-forms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Metropolitan forms are a recognized urban category",
+      "label": "Metropolitan forms"
+    },
+    "NAV-fill-state-influence": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Forms of state power are coherent",
+      "label": "State influence"
+    },
+    "NAV-fill-energy-conversion-and-distribution": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Energy conversion and distribution is coherent",
+      "label": "Energy conversion and distribution"
+    },
+    "NAV-fill-water-composition": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water chemical composition is coherent",
+      "label": "Water composition"
+    },
+    "NAV-fill-planned-settlements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Planned settlements are a recognized planning family",
+      "label": "Planned settlements"
+    },
+    "NAV-fill-crustal-structure-and-deformation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Crustal structure and deformation is a valid structural geology grouping",
+      "label": "Crustal structure and deformation"
+    },
+    "NAV-fill-site-surveys": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fieldwork site survey methods are coherent",
+      "label": "Site surveys"
+    },
+    "NAV-fill-development-disparities": {
+      "verdict": "rename",
+      "value": "Poverty and displacement",
+      "reason": "Mixed contents; the name should reflect poverty and displacement",
+      "label": "Development disparities"
+    },
+    "NAV-fill-rocky-shores": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Coast and the Rocky shores child",
+      "label": "Rocky shores"
+    },
+    "NAV-fill-parent-materials": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Parent material soil types are coherent",
+      "label": "Parent materials"
+    },
+    "NAV-fill-ocean-currents": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ocean currents are a coherent grouping",
+      "label": "Ocean currents"
+    },
+    "NAV-fill-volcanic-materials": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Volcanic materials are a valid grouping",
+      "label": "Volcanic materials"
+    },
+    "NAV-fill-regulatory-principles": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regulatory principles are coherent",
+      "label": "Regulatory principles"
+    },
+    "NAV-agr-crops": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Agricultural crops grouping is valid",
+      "label": "Crops and agricultural biotechnology"
+    },
+    "NAV-fill-profile-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil profile development is coherent",
+      "label": "Profile development"
+    },
+    "NAV-fill-coastal-morphology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coastal headlands and capes are coherent",
+      "label": "Coastal morphology"
+    },
+    "NAV-fill-supply-chains": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Supply chains and value chains are coherent",
+      "label": "Supply chains"
+    },
+    "NAV-fill-landscape-patterns": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Landscape ecology patterns are coherent",
+      "label": "Landscape patterns"
+    },
+    "NAV-fill-firms-and-finance": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Corporate and financial actors are coherent",
+      "label": "Firms and finance"
+    },
+    "NAV-fill-environmental-tolerances": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent ecological tolerance and limiting factor concepts",
+      "label": "Environmental tolerances"
+    },
+    "NAV-fill-mortality-measures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Mortality measures form a valid demographic grouping",
+      "label": "Mortality measures"
+    },
+    "NAV-fill-relief-and-rock-structure": {
+      "verdict": "rename",
+      "value": "Residual and structural landforms",
+      "reason": "Mixed relief items; name better reflects erosional and structural forms",
+      "label": "Relief and rock structure"
+    },
+    "NAV-fill-soil-chemistry": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid soil chemistry subfield",
+      "label": "Soil chemistry"
+    },
+    "NAV-fill-aridity-and-drought": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Drought and aridity indices are a real climatological family",
+      "label": "Aridity and drought"
+    },
+    "NAV-fill-density-stratification": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard oceanographic stratification layers",
+      "label": "Density stratification"
+    },
+    "NAV-fill-aquifer-properties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid hydrogeology aquifer property grouping",
+      "label": "Aquifer properties"
+    },
+    "NAV-fill-craters-and-vents": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Volcanic craters and vents are coherent",
+      "label": "Craters and vents"
+    },
+    "NAV-fill-lake-types": {
+      "verdict": "rename",
+      "value": "Lake classification",
+      "reason": "Includes trophic and salinity types, not just types",
+      "label": "Lake types"
+    },
+    "NAV-fill-education-measures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Education indicators are a valid development group",
+      "label": "Education measures"
+    },
+    "NAV-fill-water-treatment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water treatment processes are coherent",
+      "label": "Water treatment"
+    },
+    "NAV-fill-nationhood": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Nation, nationalism, stateless nation are related political concepts",
+      "label": "Nationhood"
+    },
+    "NAV-N-411432ab38": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent name; promote children",
+      "label": "Environmental management instruments"
+    },
+    "NAV-fill-plate-interactions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Plate boundary interaction processes are coherent",
+      "label": "Plate interactions"
+    },
+    "NAV-fill-tornado-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tornado formation and forms are coherent",
+      "label": "Tornado development"
+    },
+    "NAV-fill-shoreline-change": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Shoreline change and sea-level concepts are coherent",
+      "label": "Shoreline change"
+    },
+    "NAV-fill-emission-sources": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Emission source types are a valid grouping",
+      "label": "Emission sources"
+    },
+    "NAV-fill-vegetation-metrics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Vegetation measures are coherent",
+      "label": "Vegetation metrics"
+    },
+    "NAV-fill-eruption-hazards": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Volcanic hazards are coherent",
+      "label": "Eruption hazards"
+    },
+    "NAV-fill-displacement-and-refuge": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Forced migration is a recognized subfield",
+      "label": "Displacement and refuge"
+    },
+    "NAV-fill-conservation-status": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small but valid conservation status family",
+      "label": "Conservation status"
+    },
+    "NAV-fill-particle-size-classes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard sediment grain size classes",
+      "label": "Particle size classes"
+    },
+    "NAV-fill-weather-hazards": {
+      "verdict": "rename",
+      "value": "Temperature and wind extremes",
+      "reason": "Heat dome, gale, cold wave are not storms",
+      "label": "Weather hazards"
+    },
+    "NAV-fill-permafrost-landforms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Periglacial permafrost landforms are coherent",
+      "label": "Permafrost landforms"
+    },
+    "NAV-fill-development-assistance": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Aid types form a valid small family",
+      "label": "Development assistance"
+    },
+    "NAV-fill-digital-mapping": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Digital cartography methods are coherent",
+      "label": "Digital mapping"
+    },
+    "NAV-fill-impacts-and-control": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Vague label; promote children",
+      "label": "Impacts and control"
+    },
+    "NAV-fill-food-and-distribution": {
+      "verdict": "rename",
+      "value": "Food systems and alternatives",
+      "reason": "Mixes food systems with alternative agriculture networks",
+      "label": "Food and distribution"
+    },
+    "NAV-fill-land-tenure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Land tenure and records are coherent",
+      "label": "Land rights and records"
+    },
+    "NAV-agr-land-use": {
+      "verdict": "rename",
+      "value": "Land tenure and use",
+      "reason": "Mostly land use and tenure items",
+      "label": "Agricultural land use and location"
+    },
+    "NAV-fill-image-resolution": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Resolution types of imagery are coherent",
+      "label": "Image resolution"
+    },
+    "NAV-fill-pollution-pathways": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small valid pathways grouping",
+      "label": "Pollution pathways"
+    },
+    "NAV-fill-eruption-styles": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Eruption styles; promote children",
+      "label": "Eruption styles"
+    },
+    "NAV-fill-atmospheric-optics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric optical phenomena are coherent",
+      "label": "Atmospheric optics"
+    },
+    "NAV-fill-climate-extremes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate extremes are a valid grouping",
+      "label": "Climate extremes"
+    },
+    "NAV-fill-dune-environments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Dune landforms and settings are coherent",
+      "label": "Dune environments"
+    },
+    "NAV-fill-mineral-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Crystallographic mineral structure is coherent",
+      "label": "Mineral structure"
+    },
+    "NAV-fill-heat-and-energy-budgets": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Energy budget concepts are coherent, though parent loop with row 15",
+      "label": "Heat and energy budgets"
+    },
+    "NAV-fill-seabed-morphology-and-deposits": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent name; promote children",
+      "label": "Seabed morphology and deposits"
+    },
+    "NAV-fill-rock-transformation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Rock cycle processes form a valid group",
+      "label": "Rock transformation"
+    },
+    "NAV-fill-religious-travel": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Faith-based tourism is a valid family",
+      "label": "Religious travel"
+    },
+    "NAV-fill-food-systems": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Food and distribution content; promote children",
+      "label": "Food systems"
+    },
+    "NAV-fill-heat-and-mechanics": {
+      "verdict": "move",
+      "value": "G000027",
+      "reason": "Physics-oriented energy concepts and budgets; not coherent under the energy-supply heading.",
+      "label": "Heat and mechanics",
+      "target_label": "Physical geography"
+    },
+    "NAV-fill-livestock-and-grazing": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pastoral livestock and grazing topics coherent",
+      "label": "Livestock and grazing"
+    },
+    "NAV-fill-indurated-layers": {
+      "verdict": "rename",
+      "value": "Soil hardpans and duricrusts",
+      "reason": "Cemented soil horizons, not profile development generally",
+      "label": "Indurated layers"
+    },
+    "NAV-fill-water-infrastructure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent set of engineered water-management structures",
+      "label": "Water infrastructure"
+    },
+    "NAV-fill-lake-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent lake processes and conditions",
+      "label": "Lake dynamics"
+    },
+    "NAV-fill-island-ecology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid island biogeography grouping",
+      "label": "Island ecology"
+    },
+    "NAV-fill-marine-resources": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine resource use is coherent despite mixed items",
+      "label": "Marine resources"
+    },
+    "NAV-fill-restoration-ecology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Restoration ecology is a real academic subfield",
+      "label": "Restoration ecology"
+    },
+    "NAV-fill-silicate-groups": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Silicate minerals are a standard mineralogical class",
+      "label": "Silicate groups"
+    },
+    "NAV-N-a4aea3e92c": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Early Earth history grouping is coherent",
+      "label": "Earth formation and early evolution"
+    },
+    "NAV-fill-international-agreements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "International environmental agreements form a real category",
+      "label": "International agreements"
+    },
+    "NAV-fill-sea-level-and-coastal-response": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sea level and coastal response are related topics",
+      "label": "Sea level and coastal response"
+    },
+    "NAV-fill-development-policy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Development policy and governance concepts are coherent",
+      "label": "Development policy"
+    },
+    "NAV-fill-state-forms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Forms of state are a legitimate political geography grouping",
+      "label": "State forms"
+    },
+    "NAV-fill-biological-indicators": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Biological water quality indicators are a standard group",
+      "label": "Biological indicators"
+    },
+    "NAV-fill-humus-forms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Humus forms are a standard soil classification group",
+      "label": "Humus forms"
+    },
+    "NAV-fill-residential-building-types": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Housing types are a legitimate urban geography grouping",
+      "label": "Residential building types"
+    },
+    "NAV-cul-religion": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geography of religion is an established subfield",
+      "label": "Geography of religion"
+    },
+    "NAV-fill-atmospheric-dynamics-NAV-clim-circulation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric dynamics concepts are coherent",
+      "label": "Atmospheric dynamics"
+    },
+    "NAV-fill-soil-inputs-and-protection": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fertilizer, biofortification and biofertilizer are coherent crop-nutrient inputs.",
+      "label": "Soil inputs and protection"
+    },
+    "NAV-fill-applied-geology": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Applied geology; promote children",
+      "label": "Applied geology"
+    },
+    "NAV-fill-upland-relief": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Upland landforms are a coherent group",
+      "label": "Upland relief"
+    },
+    "NAV-fill-forest-communities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Forest types form a coherent group",
+      "label": "Forest communities"
+    },
+    "NAV-fill-spatial-analysis-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spatial analysis methods are standard GIS topics",
+      "label": "Spatial analysis methods"
+    },
+    "NAV-fill-geodetic-reference-surfaces": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geodetic datums and heights are coherent",
+      "label": "Geodetic reference surfaces"
+    },
+    "NAV-fill-thermal-properties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Thermal properties of matter are coherent",
+      "label": "Thermal properties"
+    },
+    "NAV-fill-atmospheric-connections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Teleconnections are a recognized climate variability group",
+      "label": "Atmospheric connections"
+    },
+    "NAV-fill-economies-and-development": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with parent label; children belong elsewhere",
+      "label": "Economies and development"
+    },
+    "NAV-fill-spatial-association": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spatial autocorrelation statistics are a coherent family",
+      "label": "Spatial association"
+    },
+    "NAV-fill-tectonic-regions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tectonic terranes and regions are coherent",
+      "label": "Tectonic regions"
+    },
+    "NAV-fill-economic-and-social-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Development disparities and political economy are coherent",
+      "label": "Economic and social development"
+    },
+    "NAV-fill-map-design": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cartographic design is a coherent group",
+      "label": "Map design"
+    },
+    "NAV-fill-geothermal-emissions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geothermal emissions are coherent",
+      "label": "Geothermal emissions"
+    },
+    "NAV-fill-emissions-accounting": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Emissions accounting is coherent",
+      "label": "Emissions accounting"
+    },
+    "NAV-fill-pacific-oscillations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pacific climate oscillations form a coherent family",
+      "label": "Pacific oscillations"
+    },
+    "NAV-fill-mineral-economics": {
+      "verdict": "rename",
+      "value": "Metallic ore resources",
+      "reason": "Items concern ores and metals, not economics",
+      "label": "Mineral economics"
+    },
+    "NAV-fill-irrigation-techniques": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Irrigation methods are a coherent group",
+      "label": "Irrigation techniques"
+    },
+    "NAV-fill-cyclone-types": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cyclone types are coherent",
+      "label": "Cyclone types"
+    },
+    "NAV-fill-travel-styles": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Travel styles are coherent enough",
+      "label": "Travel styles"
+    },
+    "NAV-fill-trade-integration": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regional trade integration forms are coherent",
+      "label": "Trade integration"
+    },
+    "NAV-fill-humidity-measures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Humidity measures are coherent",
+      "label": "Humidity measures"
+    },
+    "NAV-N-3a35828875": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates children as existing siblings; promote children",
+      "label": "Water quality and pollution"
+    },
+    "NAV-fill-hydrological-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Hydrological methods is a coherent group",
+      "label": "Hydrological methods"
+    },
+    "NAV-fill-novel-map-projections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Novel projections are a valid small family",
+      "label": "Novel map projections"
+    },
+    "NAV-fill-surface-runoff": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Runoff pathways are a coherent hydrology group",
+      "label": "Runoff pathways"
+    },
+    "NAV-fill-weathering-products-and-textures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Weathering features are coherent",
+      "label": "Weathering products and textures"
+    },
+    "NAV-fill-peaks-and-passes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent group of high relief landforms and passes",
+      "label": "Peaks and passes"
+    },
+    "NAV-fill-water-assessment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water assessment methods form a valid grouping",
+      "label": "Water assessment"
+    },
+    "NAV-fill-population-studies": {
+      "verdict": "rename",
+      "value": "Population economics and history",
+      "reason": "Mixed health label; children are demographic subfields, not health",
+      "label": "Population studies"
+    },
+    "NAV-fill-ocean-temperatures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent ocean thermal measures",
+      "label": "Ocean temperatures"
+    },
+    "NAV-fill-vertical-temperature-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid vertical thermal structure concepts",
+      "label": "Vertical temperature structure"
+    },
+    "NAV-fill-sedimentary-rock-types": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid sedimentary rock classification group",
+      "label": "Sedimentary rock types"
+    },
+    "NAV-fill-dust-storms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Dust storm types and phenomena are coherent",
+      "label": "Dust storms"
+    },
+    "NAV-fill-parks-and-public-space": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban green and public space group is coherent",
+      "label": "Parks and public space"
+    },
+    "NAV-fill-geodetic-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geodetic methods are valid",
+      "label": "Geodetic methods"
+    },
+    "NAV-fill-atmospheric-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Convergence zones and flow are coherent climate dynamics topics",
+      "label": "Flow and convergence"
+    },
+    "NAV-fill-pyroclastic-material": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pyroclastic materials are a standard grouping",
+      "label": "Pyroclastic material"
+    },
+    "NAV-fill-signal-measurements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "GNSS signal measurement observables are coherent",
+      "label": "Signal measurements"
+    },
+    "NAV-fill-pollution-sources-and-types": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent name; redundant grouping",
+      "label": "Pollution sources and types"
+    },
+    "NAV-fill-farm-structures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Farm types and structures are coherent",
+      "label": "Farm structures"
+    },
+    "NAV-fill-spatial-geometry": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geometric constructs in spatial analysis are valid",
+      "label": "Spatial geometry"
+    },
+    "NAV-fill-protected-areas-and-stewardship": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Protected areas coherent conservation instruments",
+      "label": "Protected areas and stewardship"
+    },
+    "NAV-fill-land-stewardship": {
+      "verdict": "rename",
+      "value": "Agroforestry and land conservation practices",
+      "reason": "Children are conservation practices, not stewardship broadly",
+      "label": "Land stewardship"
+    },
+    "NAV-fill-network-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Network analysis methods are valid",
+      "label": "Network methods"
+    },
+    "NAV-fill-frozen-precipitation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Frozen precipitation types are coherent",
+      "label": "Frozen precipitation"
+    },
+    "NAV-fill-salt-affected-soils": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Salt-affected soils are a real soil group",
+      "label": "Salt-affected soils"
+    },
+    "NAV-fill-soil-classification-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil classification systems are valid",
+      "label": "Soil classification systems"
+    },
+    "NAV-fill-coastal-protection": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coastal protection engineering is coherent",
+      "label": "Coastal protection"
+    },
+    "NAV-fill-rock-alteration": {
+      "verdict": "rename",
+      "value": "Weathering and alteration",
+      "reason": "Weathering and alteration products are standard grouping",
+      "label": "Rock alteration"
+    },
+    "NAV-fill-navigation-infrastructure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "GNSS segments are valid grouping",
+      "label": "Navigation infrastructure"
+    },
+    "NAV-fill-circulation-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Dynamic vorticity and advection concepts are coherent",
+      "label": "Circulation dynamics"
+    },
+    "NAV-fill-planning-movements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban planning movements are coherent",
+      "label": "Planning movements"
+    },
+    "NAV-fill-azimuthal-projections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Azimuthal projections are standard class",
+      "label": "Azimuthal projections"
+    },
+    "NAV-fill-industrial-change": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Industrial restructuring concepts are coherent",
+      "label": "Industrial change"
+    },
+    "NAV-fill-environmental-change-and-risk": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Hazard risk and reduction topics are coherent",
+      "label": "Environmental change and risk"
+    },
+    "NAV-fill-atmospheric-electricity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric electricity and lightning phenomena are a valid family",
+      "label": "Atmospheric electricity"
+    },
+    "NAV-fill-optical-phenomena": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric optical phenomena are a valid family",
+      "label": "Optical phenomena"
+    },
+    "NAV-fill-radar-techniques": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Radar remote sensing techniques are coherent",
+      "label": "Radar techniques"
+    },
+    "NAV-tou-visitors": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tourism classifications by travel flows are valid",
+      "label": "Visitor and travel classifications"
+    },
+    "NAV-fill-farming-practices": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Farming practices are coherent",
+      "label": "Farming practices"
+    },
+    "NAV-fill-geological-dating": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Dating methods are valid",
+      "label": "Geological dating"
+    },
+    "NAV-fill-soil-nitrogen": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Nitrogen cycle processes in soil are coherent",
+      "label": "Soil nitrogen"
+    },
+    "NAV-fill-soil-survey-and-mapping": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil survey and mapping is valid",
+      "label": "Soil survey and mapping"
+    },
+    "NAV-fill-toxic-substances": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Toxic pollutants are coherent",
+      "label": "Toxic substances"
+    },
+    "NAV-fill-country-classifications": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Country classifications are valid",
+      "label": "Country classifications"
+    },
+    "NAV-fill-greenhouse-gases": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Greenhouse gases are a coherent family",
+      "label": "Greenhouse gases"
+    },
+    "NAV-fill-pore-properties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Aquifer pore properties are coherent",
+      "label": "Pore properties"
+    },
+    "NAV-fill-circulation-cells": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Circulation cells are valid",
+      "label": "Circulation cells"
+    },
+    "NAV-fill-ocean-observations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ocean observation methods are coherent",
+      "label": "Ocean observations"
+    },
+    "NAV-fill-economic-activity-and-institutions": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent name; children are broad economic topics",
+      "label": "Economic activity and institutions"
+    },
+    "NAV-fill-wind-profiles": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent family of wind profile laws and concepts",
+      "label": "Wind profiles"
+    },
+    "NAV-fill-climate-feedbacks": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid climate feedback mechanisms grouping",
+      "label": "Climate feedbacks"
+    },
+    "NAV-urb-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard urban morphology topics under urban structure",
+      "label": "Urban land use and internal structure"
+    },
+    "NAV-0e9971f861": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small but valid remote sensing platform family",
+      "label": "Satellites and orbits"
+    },
+    "NAV-fill-marine-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Core physical oceanography dynamics grouping",
+      "label": "Marine dynamics"
+    },
+    "NAV-fill-atmospheric-thermodynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard atmospheric thermodynamics topics",
+      "label": "Atmospheric thermodynamics"
+    },
+    "NAV-fill-wetland-vegetation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wetland plant communities form coherent vegetation group",
+      "label": "Wetland vegetation"
+    },
+    "NAV-fill-human-modified-soils": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Anthropogenic soils are a recognized taxonomic grouping",
+      "label": "Human-modified soils"
+    },
+    "NAV-fill-tropical-forests": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tropical forest types coherent under forest",
+      "label": "Tropical forests"
+    },
+    "NAV-fill-clastic-rock-varieties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Clastic rocks are a real sedimentary category",
+      "label": "Clastic rock varieties"
+    },
+    "NAV-fill-environmental-taxes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Taxes form a distinct economic instrument type",
+      "label": "Environmental taxes"
+    },
+    "NAV-tou-sustainability": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent tourism impacts and sustainability topics",
+      "label": "Tourism sustainability and impacts"
+    },
+    "NAV-fill-soil-biota": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil organisms and their processes cohere",
+      "label": "Soil biota"
+    },
+    "NAV-fill-carbon-export": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ocean carbon pumps are a recognized grouping",
+      "label": "Carbon export"
+    },
+    "NAV-fill-aerosols-and-dust": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric particulates form coherent group",
+      "label": "Aerosols and dust"
+    },
+    "NAV-fill-rock-exposures-and-textures": {
+      "verdict": "rename",
+      "value": "Rock outcrops and lithology",
+      "reason": "Mixed textures and exposures; name better reflects contents",
+      "label": "Rock exposures and textures"
+    },
+    "NAV-fill-national-autonomy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Self-determination and secession topics cohere",
+      "label": "National autonomy"
+    },
+    "NAV-fill-growth-equations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Mathematical population growth models cohere",
+      "label": "Growth equations"
+    },
+    "NAV-fill-crop-products": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Crop product categories are coherent",
+      "label": "Crop products"
+    },
+    "NAV-fill-ocean-fronts": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant single-level wrapper; fronts already under marine dynamics",
+      "label": "Ocean fronts"
+    },
+    "NAV-fill-marine-organisms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine organisms coherent, mainly plankton",
+      "label": "Marine organisms"
+    },
+    "NAV-fill-urban-expansion": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban sprawl and growth patterns cohere",
+      "label": "Urban expansion"
+    },
+    "NAV-fill-global-coordinates": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coordinate reference lines and terms cohere",
+      "label": "Global coordinates"
+    },
+    "NAV-fill-ellipsoid-parameters": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ellipsoid models and parameters cohere",
+      "label": "Ellipsoid parameters"
+    },
+    "NAV-fill-earth-and-nature-travel": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Nature-based special-interest tourism cohere",
+      "label": "Earth and nature travel"
+    },
+    "NAV-fill-settlement-traditions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Vernacular settlement traditions are a valid cultural family",
+      "label": "Settlement traditions"
+    },
+    "NAV-fill-wind-and-storm-scales": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wind and storm intensity scales cohere",
+      "label": "Wind and storm scales"
+    },
+    "NAV-fill-carbonate-rocks": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Carbonate sedimentary rocks valid grouping",
+      "label": "Carbonate rocks"
+    },
+    "NAV-fill-energy-sources-and-generation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Energy generation sources coherent",
+      "label": "Energy sources and generation"
+    },
+    "NAV-fill-natural-channels": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Natural channel types cohere",
+      "label": "Natural channels"
+    },
+    "NAV-fill-dimensions-of-diversity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Levels of biodiversity are standard",
+      "label": "Dimensions of diversity"
+    },
+    "NAV-fill-ridges-and-scarps": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tilted-strata ridge landforms cohere",
+      "label": "Ridges and scarps"
+    },
+    "NAV-tou-setting": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Resort and destination settings cohere",
+      "label": "Tourism by setting"
+    },
+    "NAV-fill-metamorphic-rocks": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates Metamorphic rocks heading at 113",
+      "label": "Metamorphic rocks"
+    },
+    "NAV-fill-state-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "State formation topics cohere",
+      "label": "State development"
+    },
+    "NAV-fill-border-geography": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Border-related geography cohere",
+      "label": "Border geography"
+    },
+    "NAV-fill-planetary-geology-and-geophysics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Earth interior and formation are planetary geology topics",
+      "label": "Planetary geology and geophysics"
+    },
+    "NAV-fill-bottom-deposits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Deep-sea sediments and processes cohere",
+      "label": "Bottom deposits"
+    },
+    "NAV-fill-pollution-policy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pollution policy principles and instruments cohere",
+      "label": "Pollution policy"
+    },
+    "NAV-fill-spectral-properties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Electromagnetic spectral properties cohere",
+      "label": "Spectral properties"
+    },
+    "NAV-fill-plains-and-planation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Low-relief landforms cohere",
+      "label": "Plains and planation"
+    },
+    "NAV-fill-housing-conditions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Substandard housing topics cohere",
+      "label": "Housing conditions"
+    },
+    "NAV-fill-glacial-erosion": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Glacial erosion features cohere",
+      "label": "Erosional glacial features"
+    },
+    "NAV-fill-wind-erosion": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wind erosion features coherent",
+      "label": "Wind erosion"
+    },
+    "NAV-fill-margin-structures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Passive margins, fracture zones and forearcs are tectonic margin structures",
+      "label": "Margin structures"
+    },
+    "NAV-fill-aquifer-zones": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Hydrogeological subsurface zones of saturation coherent",
+      "label": "Aquifer zones"
+    },
+    "NAV-fill-introduced-species": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Introduced species concepts form a coherent family",
+      "label": "Introduced species"
+    },
+    "NAV-fill-climate-forcing": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Radiative forcing and feedbacks form a coherent climate forcing group",
+      "label": "Climate forcing"
+    },
+    "NAV-fill-atmosphere-and-composition": {
+      "verdict": "rename",
+      "value": "Upper atmosphere and aerosols",
+      "reason": "Mixed heading duplicating parent; contents are atmospheric layers and particulates",
+      "label": "Atmosphere and composition"
+    },
+    "NAV-fill-tourism-interests": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Interest-based tourism types are a valid grouping",
+      "label": "Tourism interests"
+    },
+    "NAV-fill-volcanic-arcs": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Arc volcanism is a coherent tectonic topic",
+      "label": "Volcanic arcs"
+    },
+    "NAV-fill-waste-and-recovery": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Waste management and recovery are a coherent group",
+      "label": "Waste and recovery"
+    },
+    "NAV-fill-climate-variability": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with parent Climate variability; children can be promoted",
+      "label": "Climate variability"
+    },
+    "NAV-fill-mixed-production": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Mixed farming systems are a valid agricultural family",
+      "label": "Mixed production"
+    },
+    "NAV-fill-sports-and-popular-culture": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Popular culture and subculture are a valid small family",
+      "label": "Sports and popular culture"
+    },
+    "NAV-fill-adaptation-and-risk": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Adaptation and risk are standard climate change themes",
+      "label": "Adaptation and risk"
+    },
+    "NAV-fill-river-patterns": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "River channel patterns are a standard fluvial grouping",
+      "label": "River patterns"
+    },
+    "NAV-fill-inland-waters": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Inland water bodies and sources are coherent hydrology",
+      "label": "Inland waters"
+    },
+    "NAV-fill-sediment-consolidation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Diagenesis and lithification processes are coherent",
+      "label": "Sediment consolidation"
+    },
+    "NAV-fill-gender-indicators": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Gender indices are a valid small family",
+      "label": "Gender indicators"
+    },
+    "NAV-fill-urban-inequalities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban social inequality issues are coherent enough",
+      "label": "Urban inequalities"
+    },
+    "NAV-fill-radiation-instruments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Radiometric instruments form a coherent group",
+      "label": "Radiation instruments"
+    },
+    "NAV-fill-land-improvements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Agricultural land modifications such as terracing are coherent",
+      "label": "Land improvements"
+    },
+    "NAV-fill-human-development-and-critiques": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Critical development theory concepts are coherent",
+      "label": "Human development and critiques"
+    },
+    "NAV-fill-resources-and-conflict": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Resource geopolitics and conflict are a valid grouping",
+      "label": "Resources and conflict"
+    },
+    "NAV-fill-pelagic-depths": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ocean depth zones are a standard ecological classification",
+      "label": "Pelagic depths"
+    },
+    "NAV-fill-fluvial-landforms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fluvial landforms are a standard geomorphic grouping",
+      "label": "Fluvial landforms"
+    },
+    "NAV-fill-dispersal-routes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Biogeographic dispersal mechanisms and routes are coherent",
+      "label": "Dispersal routes"
+    },
+    "NAV-fill-water-storage-and-supply": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water storage and supply infrastructure is coherent",
+      "label": "Water storage and supply"
+    },
+    "NAV-fill-conservation-areas": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Protected areas and conservation concepts are coherent",
+      "label": "Conservation areas"
+    },
+    "NAV-fill-health-and-basic-services": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Health indicators for development are coherent",
+      "label": "Health and basic services"
+    },
+    "NAV-fill-chemical-treatment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Chemical water treatment processes are coherent",
+      "label": "Chemical treatment"
+    },
+    "NAV-fill-geostatistics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Kriging and variograms are geostatistical methods",
+      "label": "Geostatistics"
+    },
+    "NAV-fill-floodplains-and-drainage": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Floodplain features are a coherent fluvial grouping",
+      "label": "Floodplains and drainage"
+    },
+    "NAV-fill-wave-phenomena": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wave types are coherent, though Beaufort Gyre is misplaced",
+      "label": "Wave phenomena"
+    },
+    "NAV-fill-regional-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regional economic concepts form a coherent group",
+      "label": "Regional economies"
+    },
+    "NAV-core-spheres": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Earth spheres are a standard systems grouping",
+      "label": "Earth spheres"
+    },
+    "NAV-fill-green-architecture": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Green building and urban greening are coherent",
+      "label": "Green architecture"
+    },
+    "NAV-fill-regional-and-industrial-economics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regional and industrial economics is a valid economic geography subfield",
+      "label": "Regional and industrial economics"
+    },
+    "NAV-fill-wind-systems-and-observation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wind topics are coherent",
+      "label": "Wind systems and observation"
+    },
+    "NAV-fill-visibility-and-refraction": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric optical phenomena are coherent, Psychrometrics is misplaced",
+      "label": "Visibility and refraction"
+    },
+    "NAV-fill-national-accounts": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "National income accounts are a coherent set",
+      "label": "National accounts"
+    },
+    "NAV-fill-landscape-evolution": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Long-term landscape evolution and denudation are coherent",
+      "label": "Landscape evolution"
+    },
+    "NAV-dev-poverty": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates existing Poverty and inequality heading; merge children there",
+      "label": "Poverty and inequality"
+    },
+    "NAV-fill-sea-surface-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Air-sea interface processes are coherent",
+      "label": "Sea surface processes"
+    },
+    "NAV-fill-rural-settlements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Rural settlement is a valid settlement geography family",
+      "label": "Rural settlements"
+    },
+    "NAV-fill-atmospheric-stability": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Stability indices and parameters are a coherent family",
+      "label": "Atmospheric stability"
+    },
+    "NAV-fill-climate-regions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate regions are standard climate classification groups",
+      "label": "Climate regions"
+    },
+    "NAV-fill-soil-organic-carbon": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent grouping of soil organic matter topics",
+      "label": "Soil organic carbon"
+    },
+    "NAV-fill-water-masses": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water mass concepts form a valid oceanographic family",
+      "label": "Water masses"
+    },
+    "NAV-fill-geothermal-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geothermal energy topics coherent",
+      "label": "Geothermal systems"
+    },
+    "NAV-fill-groundwater-pressures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Groundwater stress effects are a real hydrogeology theme",
+      "label": "Groundwater pressures"
+    },
+    "NAV-fill-cloud-microphysics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cloud microphysics is a recognized subfield; items fit",
+      "label": "Cloud microphysics"
+    },
+    "NAV-fill-rainfall-mechanisms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Rainfall types are a standard classification",
+      "label": "Rainfall mechanisms"
+    },
+    "NAV-fill-labour-and-sector-transitions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Dual-sector development models form coherent family",
+      "label": "Labour and sector transitions"
+    },
+    "NAV-N-0f29823189": {
+      "verdict": "rename",
+      "value": "GIS overlay and merge tools",
+      "reason": "Dissolve and append are data merging operations",
+      "label": "Data consolidation tools"
+    },
+    "NAV-fill-resource-planning-and-supply": {
+      "verdict": "rename",
+      "value": "Water resources supply",
+      "reason": "Items are all water supply, not general resources",
+      "label": "Resource planning and supply"
+    },
+    "NAV-fill-special-interests": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Niche tourism interests are a coherent group",
+      "label": "Special interests"
+    },
+    "NAV-fill-global-reference-lines": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Reference lines and hemispheres relate to global geography",
+      "label": "Global reference lines"
+    },
+    "NAV-fill-volcanic-activity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Volcanic phenomena belong together",
+      "label": "Volcanic activity"
+    },
+    "NAV-geo-sediment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sediment properties is valid in geomorphology and sedimentology",
+      "label": "Sediments and their properties"
+    },
+    "NAV-fill-observation-methods": {
+      "verdict": "rename",
+      "value": "Remote sensing platforms and geometry",
+      "reason": "Mixed platforms, products and geometry terms; clearer name",
+      "label": "Observation methods"
+    },
+    "NAV-fill-clastic-sediments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Clastic rocks are a real sedimentary class",
+      "label": "Clastic sediments"
+    },
+    "NAV-fill-international-relations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "International relations topics fit political geography",
+      "label": "International relations"
+    },
+    "NAV-fill-colonial-power": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Colonialism and imperialism are a coherent theme",
+      "label": "Colonial power"
+    },
+    "NAV-fill-participatory-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Participatory research methods are a real group",
+      "label": "Participatory methods"
+    },
+    "NAV-fill-agricultural-landscapes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Rural landscape and land use forms fit",
+      "label": "Agricultural landscapes"
+    },
+    "NAV-fill-earth-in-space": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Earth-space relations are a valid theme",
+      "label": "Earth in space"
+    },
+    "NAV-fill-relief-mapping": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Relief representation on maps is coherent",
+      "label": "Relief mapping"
+    },
+    "NAV-fill-environmental-observation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Remote sensing of environment is coherent",
+      "label": "Environmental observation"
+    },
+    "NAV-fill-earth-systems-and-hazards": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant umbrella duplicating existing sibling categories",
+      "label": "Earth systems and hazards"
+    },
+    "NAV-fill-sustainable-production": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sustainable farming approaches are coherent",
+      "label": "Sustainable production"
+    },
+    "NAV-fill-earth-layers": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Earth's layers fit internal structure",
+      "label": "Earth layers"
+    },
+    "NAV-fill-basin-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sedimentary and tectonic basins are a coherent family",
+      "label": "Basin development"
+    },
+    "NAV-fill-political-economy-of-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Critical development political economy theme",
+      "label": "Political economy of development"
+    },
+    "NAV-fill-spatial-measurements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Distance-based spatial measurements are coherent",
+      "label": "Spatial measurements"
+    },
+    "NAV-int-thought": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geographic thought schools are a valid grouping",
+      "label": "History of geographic thought"
+    },
+    "NAV-fill-neighbourhood-planning": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small valid planning family",
+      "label": "Neighbourhood planning"
+    },
+    "NAV-fill-relief-and-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Relief forms and structure are a valid geomorphic grouping",
+      "label": "Relief and structure"
+    },
+    "NAV-fill-solar-technologies": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Solar energy technologies coherent",
+      "label": "Solar technologies"
+    },
+    "NAV-fill-geocoding": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geocoding is a distinct technique family",
+      "label": "Geocoding"
+    },
+    "NAV-fill-profile-horizons": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil horizons form a coherent family",
+      "label": "Profile horizons"
+    },
+    "NAV-fill-river-networks": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "River network features coherent",
+      "label": "River networks"
+    },
+    "NAV-fill-valleys-and-gaps": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valley features coherent small family",
+      "label": "Valleys and gaps"
+    },
+    "NAV-fill-ore-deposits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ore deposit topics coherent",
+      "label": "Ore deposits"
+    },
+    "NAV-fill-radar-signatures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Weather radar signatures are a real family",
+      "label": "Radar signatures"
+    },
+    "NAV-fill-geological-periods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geological time units coherent",
+      "label": "Geological periods"
+    },
+    "NAV-fill-distance-and-position": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Surveying distance and baseline tools are coherent",
+      "label": "Distance and position"
+    },
+    "NAV-e6b5856f92": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Storm and cyclone topics coherent",
+      "label": "Storms and cyclones"
+    },
+    "NAV-fill-regional-concepts": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regional geography concepts valid small family",
+      "label": "Regional concepts"
+    },
+    "NAV-fill-bays-and-embayments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Bays and embayments coherent",
+      "label": "Bays and embayments"
+    },
+    "NAV-fill-fluvial-erosion-and-hydraulics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fluvial processes and landforms coherent",
+      "label": "Fluvial erosion and hydraulics"
+    },
+    "NAV-fill-vertical-exchange": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Upwelling and downwelling are coherent vertical ocean exchange processes",
+      "label": "Vertical exchange"
+    },
+    "NAV-fill-cloud-forms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cloud forms and features form a coherent group",
+      "label": "Cloud forms"
+    },
+    "NAV-fill-community-interactions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Biotic interactions are a standard ecology grouping",
+      "label": "Community interactions"
+    },
+    "NAV-fill-wave-theory": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wave theory types are coherent",
+      "label": "Wave theory"
+    },
+    "NAV-fill-population-surveys": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Census and vital statistics are coherent demographic data sources",
+      "label": "Population surveys"
+    },
+    "NAV-fill-soil-amendments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil amendments is a coherent applied soil grouping",
+      "label": "Soil amendments"
+    },
+    "NAV-fill-reproduction-measures": {
+      "verdict": "rename",
+      "value": "Fertility measures",
+      "reason": "Items are fertility metrics, not general reproduction",
+      "label": "Reproduction measures"
+    },
+    "NAV-fill-travel-experiences": {
+      "verdict": "rename",
+      "value": "Nature and urban tourism",
+      "reason": "Heading too vague; items are specialized tourism forms",
+      "label": "Travel experiences"
+    },
+    "NAV-fill-glacier-types": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Only two items; redundant under Glacier",
+      "label": "Glacier types"
+    },
+    "NAV-fill-seawater-properties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Seawater properties is a valid grouping",
+      "label": "Seawater properties"
+    },
+    "NAV-fill-open-channel-equations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Open channel hydraulics equations coherent despite Darcy's law",
+      "label": "Open channel equations"
+    },
+    "NAV-fill-liquid-precipitation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Liquid precipitation is a valid meteorological subtype",
+      "label": "Liquid precipitation"
+    },
+    "NAV-fill-horticultural-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Horticulture is a real agricultural system group",
+      "label": "Horticultural systems"
+    },
+    "NAV-fill-weathered-tropical-soils": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Weathered tropical soils is a recognized soil grouping",
+      "label": "Weathered tropical soils"
+    },
+    "NAV-fill-image-validation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Accuracy assessment pair is a valid small family",
+      "label": "Image validation"
+    },
+    "NAV-fill-livestock-and-fisheries": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with Livestock and fisheries elsewhere and misplaced",
+      "label": "Livestock and fisheries"
+    },
+    "NAV-fill-growth-and-investment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Growth theories form a coherent economic development group",
+      "label": "Growth and investment"
+    },
+    "NAV-fill-regression-models": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regression models are a real statistical family",
+      "label": "Regression models"
+    },
+    "NAV-fill-environmental-politics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Environmental politics is a recognized subfield",
+      "label": "Environmental politics"
+    },
+    "NAV-fill-volcanic-provinces": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Volcanic provinces is a valid grouping",
+      "label": "Volcanic provinces"
+    },
+    "NAV-fill-texture-and-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil texture and structure is a standard grouping",
+      "label": "Texture and structure"
+    },
+    "NAV-fill-labour-markets": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Labour market topics are coherent",
+      "label": "Labour markets"
+    },
+    "NAV-fill-map-types": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Map types is a valid cartographic classification",
+      "label": "Map types"
+    },
+    "NAV-fill-sampling-designs": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sampling designs is a real methodological group",
+      "label": "Sampling designs"
+    },
+    "NAV-fill-production-economics": {
+      "verdict": "rename",
+      "value": "Agricultural economics",
+      "reason": "Items concern productivity and agribusiness economics",
+      "label": "Production economics"
+    },
+    "NAV-fill-pseudocylindrical-projections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pseudocylindrical projections are a standard class",
+      "label": "Pseudocylindrical projections"
+    },
+    "NAV-fill-habitat-change": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Habitat change topics are coherent",
+      "label": "Habitat change"
+    },
+    "NAV-fill-animal-production": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Animal production systems coherent",
+      "label": "Animal production"
+    },
+    "NAV-fill-fracture-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fractures and joints are brittle deformation structures",
+      "label": "Fracture systems"
+    },
+    "NAV-fill-marine-zones": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine zones is a standard ecological division",
+      "label": "Marine zones"
+    },
+    "NAV-fill-stratigraphic-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Stratigraphic methods is coherent",
+      "label": "Stratigraphic methods"
+    },
+    "NAV-fill-soil-water-storage": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil water storage is a coherent soil physics topic",
+      "label": "Soil water storage"
+    },
+    "NAV-fill-evolution-and-speciation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small valid evolutionary family",
+      "label": "Evolution and speciation"
+    },
+    "NAV-fill-social-identity": {
+      "verdict": "rename",
+      "value": "Ethnicity and social groups",
+      "reason": "Items concern ethnic and social groups",
+      "label": "Social identity"
+    },
+    "NAV-fill-extraction-and-processing": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Mining extraction and processing is coherent",
+      "label": "Extraction and processing"
+    },
+    "NAV-fill-continental-structures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Continental structures like cratons and shields are coherent",
+      "label": "Continental structures"
+    },
+    "NAV-fill-shrublands-and-tundra": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Shrubland and tundra vegetation fits",
+      "label": "Shrublands and tundra"
+    },
+    "NAV-fill-folds-and-faults": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Folds and faults are standard structural geology",
+      "label": "Folds and faults"
+    },
+    "NAV-fill-applied-spatial-models": {
+      "verdict": "rename",
+      "value": "Specialized spatial models",
+      "reason": "Applied is vague; items are specific spatial models",
+      "label": "Applied spatial models"
+    },
+    "NAV-fill-hydrocarbons": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Hydrocarbons is a valid resource group",
+      "label": "Hydrocarbons"
+    },
+    "NAV-fill-earth-system-processes": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Incoherent mix of unrelated items",
+      "label": "Earth system processes"
+    },
+    "NAV-fill-environmental-indicators": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Environmental indicators is coherent",
+      "label": "Environmental indicators"
+    },
+    "NAV-fill-convective-winds": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Convective wind phenomena coherent",
+      "label": "Convective winds"
+    },
+    "NAV-cul-change": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent name; promote children",
+      "label": "Cultural diffusion and change"
+    },
+    "NAV-fill-erosion-and-control": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent grouping of soil erosion topics",
+      "label": "Erosion and control"
+    },
+    "NAV-fill-geographical-perspectives": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid grouping of integrated geography perspectives",
+      "label": "Geographical perspectives"
+    },
+    "NAV-fill-travel-and-commuting": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Commuting and travel topics coherent",
+      "label": "Travel and commuting"
+    },
+    "NAV-fill-energy-economics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Energy economics is a real subfield",
+      "label": "Energy economics"
+    },
+    "NAV-tou-types": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with parent name; promote children",
+      "label": "Types of tourism"
+    },
+    "NAV-fill-culture-and-heritage": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cultural heritage tourism is a coherent family",
+      "label": "Culture and heritage"
+    },
+    "NAV-fill-river-channels-and-bars": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fluvial channel features and bedforms cohere",
+      "label": "River channels and bars"
+    },
+    "NAV-fill-cyclone-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cyclogenesis topics are coherent",
+      "label": "Cyclone development"
+    },
+    "NAV-fill-food-crops": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Food crops coherent crop grouping",
+      "label": "Food crops"
+    },
+    "NAV-fill-soil-geography-and-age": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pedogenesis and soil age concepts cohere",
+      "label": "Soil geography and age"
+    },
+    "NAV-fill-image-processing-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Image processing methods cohere",
+      "label": "Image processing methods"
+    },
+    "NAV-fill-territorial-law": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Legal territorial concepts cohere",
+      "label": "Territorial law"
+    },
+    "NAV-tou-development": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Small valid family on tourism development",
+      "label": "Tourism development"
+    },
+    "NAV-fill-filtration-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Filtration is a real water treatment category",
+      "label": "Filtration methods"
+    },
+    "NAV-fill-travel-patterns": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Travel patterns of tourism cohere",
+      "label": "Travel patterns"
+    },
+    "NAV-fill-urban-governance": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban governance is a real topic",
+      "label": "Urban governance"
+    },
+    "NAV-fill-river-ecosystems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Riverine ecology topics cohere",
+      "label": "River ecosystems"
+    },
+    "NAV-fill-habitat-types": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Habitat types coherent ecological grouping",
+      "label": "Habitat types"
+    },
+    "NAV-fill-interviews-and-questionnaires": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Survey interview methods cohere",
+      "label": "Interviews and questionnaires"
+    },
+    "NAV-fill-urban-food-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban food systems is a recognized topic",
+      "label": "Urban food systems"
+    },
+    "NAV-fill-distance-and-routes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geodesic and navigation distances cohere",
+      "label": "Distance and routes"
+    },
+    "NAV-fill-population-policy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Population policy topics are coherent",
+      "label": "Population policy"
+    },
+    "NAV-fill-planning-and-regulation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Environmental policy and planning instruments cohere",
+      "label": "Planning and regulation"
+    },
+    "NAV-fill-catchment-models": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Hydrological modelling topics cohere",
+      "label": "Catchment models"
+    },
+    "NAV-fill-urban-drainage": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban stormwater drainage cohere",
+      "label": "Urban drainage"
+    },
+    "NAV-fill-impacts-and-ejecta": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Impact products and craters are a valid small family",
+      "label": "Impacts and ejecta"
+    },
+    "NAV-fill-reference-frames": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Terrestrial reference frames are coherent geodetic topics",
+      "label": "Reference frames"
+    },
+    "NAV-fill-administrative-settlements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Administrative settlement categories cohere",
+      "label": "Administrative settlements"
+    },
+    "NAV-fill-cylindrical-projections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cylindrical projections are a standard class",
+      "label": "Cylindrical projections"
+    },
+    "NAV-fill-transport-modes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Transport modes coherent",
+      "label": "Transport modes"
+    },
+    "NAV-fill-geodetic-foundations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geodetic foundations valid under cartography",
+      "label": "Geodetic foundations"
+    },
+    "NAV-fill-environmental-limits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Limits and human-environment concepts cohere",
+      "label": "Environmental limits"
+    },
+    "NAV-urb-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban systems valid grouping",
+      "label": "Urban hierarchy and systems"
+    },
+    "NAV-fill-rifting-and-spreading": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Divergent boundary features cohere",
+      "label": "Rifting and spreading"
+    },
+    "NAV-fill-cultural-exchange": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cultural globalization exchange cohere",
+      "label": "Cultural exchange"
+    },
+    "NAV-fill-spatial-reference": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spatial referencing topics cohere",
+      "label": "Spatial reference"
+    },
+    "NAV-fill-hydrological-tracers": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tracer hydrology is a real method set",
+      "label": "Hydrological tracers"
+    },
+    "NAV-fill-photogrammetric-products": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Photogrammetry products cohere",
+      "label": "Photogrammetric products"
+    },
+    "NAV-N-6c08c54cad": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geological resources coherent",
+      "label": "Geological resources"
+    },
+    "NAV-fill-climate-analysis": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate analysis and scenarios cohere",
+      "label": "Climate analysis"
+    },
+    "NAV-fill-mechanical-behaviour": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil mechanics topics cohere",
+      "label": "Mechanical behaviour"
+    },
+    "NAV-fill-territorial-change": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Territorial change topics cohere",
+      "label": "Territorial change"
+    },
+    "NAV-fill-regional-cultures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cultural regions and landscapes cohere",
+      "label": "Regional cultures"
+    },
+    "NAV-fill-imaging-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Remote sensing imaging systems cohere",
+      "label": "Imaging systems"
+    },
+    "NAV-fill-market-geography": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent economic geography grouping of market and trade concepts",
+      "label": "Market geography"
+    },
+    "NAV-fill-location-and-markets": {
+      "verdict": "rename",
+      "value": "Agricultural location theory",
+      "reason": "Von Thünen, milkshed, and land suitability concern location, not markets",
+      "label": "Location and markets"
+    },
+    "NAV-fill-caves-and-deposits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cave formations and speleothems form a valid karst family",
+      "label": "Caves and deposits"
+    },
+    "NAV-fill-climate-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid climate dynamics grouping of forcing, feedbacks, and energy balance",
+      "label": "Climate dynamics"
+    },
+    "NAV-772bf8bad8": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Rock cycle is a standard geology grouping with valid children",
+      "label": "Rocks and the rock cycle"
+    },
+    "NAV-fill-magmatism-and-igneous-rocks": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Igneous rock bodies and compositions form a valid family",
+      "label": "Magmatism and igneous rocks"
+    },
+    "NAV-fill-thematic-techniques": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Thematic map types are a legitimate cartographic grouping",
+      "label": "Thematic techniques"
+    },
+    "NAV-fill-human-uses-and-impacts": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine pressures and resources fit human impacts on the ocean",
+      "label": "Human uses and impacts"
+    },
+    "NAV-fill-inlets-and-bays": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coastal inlets, bays, and estuaries are a coherent landform family",
+      "label": "Inlets and bays"
+    },
+    "NAV-fill-transport-of-sediment-by-flow": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sediment transport mechanisms form a coherent fluvial grouping",
+      "label": "Transport of sediment by flow"
+    },
+    "NAV-fill-springs-and-wells": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Springs and wells are a standard hydrogeology grouping",
+      "label": "Springs and wells"
+    },
+    "NAV-fill-spatial-practices": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Social-spatial concepts form a coherent cultural family",
+      "label": "Spatial practices"
+    },
+    "NAV-fill-accommodation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Accommodation types are a coherent tourism grouping",
+      "label": "Accommodation"
+    },
+    "NAV-fill-point-patterns": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Point pattern analysis is a standard spatial analysis topic",
+      "label": "Point patterns"
+    },
+    "NAV-fill-latitudinal-zones": {
+      "verdict": "rename",
+      "value": "Climate zones",
+      "reason": "Latitudinal zones are climate zones; snow line fits loosely",
+      "label": "Latitudinal zones"
+    },
+    "NAV-fill-resource-use": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water resource use and demand concepts cohere well",
+      "label": "Resource use"
+    },
+    "NAV-fill-geographic-coordinates": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coordinates graticule, longitude, and meridian form a coherent family",
+      "label": "Geographic coordinates"
+    },
+    "NAV-fill-quantitative-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Quantitative spatial methods grouping is sound",
+      "label": "Quantitative methods"
+    },
+    "NAV-fill-channel-erosion": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Scour is a valid small family of channel erosion",
+      "label": "Channel erosion"
+    },
+    "NAV-fill-industrial-clusters": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Industrial clusters is a recognized economic geography concept",
+      "label": "Industrial clusters"
+    },
+    "NAV-fill-renewable-energy-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Renewable energy systems is a valid grouping",
+      "label": "Renewable energy systems"
+    },
+    "NAV-fill-market-orientation": {
+      "verdict": "rename",
+      "value": "Commercial and subsistence farming",
+      "reason": "Children contrast farming orientation; Local food fits less",
+      "label": "Market orientation"
+    },
+    "NAV-fill-climate-engineering": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate engineering is a recognized group under climate change",
+      "label": "Climate engineering"
+    },
+    "NAV-fill-coal-geology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coal geology is a coherent resource geology grouping",
+      "label": "Coal geology"
+    },
+    "NAV-fill-treatment-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water treatment processes are a coherent family",
+      "label": "Treatment processes"
+    },
+    "NAV-fill-soil-functions-and-quality": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil quality, fertility, and functions are closely related",
+      "label": "Soil functions and quality"
+    },
+    "NAV-fill-aquatic-farming": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Aquaculture is a coherent small family",
+      "label": "Aquatic farming"
+    },
+    "NAV-fill-wetland-habitats": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wetland types are a coherent habitat grouping",
+      "label": "Wetland habitats"
+    },
+    "NAV-fill-historical-surveying-instruments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Historical angular surveying instruments form a valid small family",
+      "label": "Historical surveying instruments"
+    },
+    "NAV-fill-pressure-patterns": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pressure systems are a standard meteorological grouping",
+      "label": "Pressure patterns"
+    },
+    "NAV-fill-settlement-and-land-use": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with human geography children; vague bucket",
+      "label": "Settlement and land use"
+    },
+    "NAV-fill-magnetic-history": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Paleomagnetism topics are a coherent family",
+      "label": "Magnetic history"
+    },
+    "NAV-fill-wind-shaped-surfaces": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Aeolian surface features form a coherent family",
+      "label": "Wind-shaped surfaces"
+    },
+    "NAV-fill-land-surveys": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cadastral land survey methods are a valid grouping",
+      "label": "Land surveys"
+    },
+    "NAV-fill-sea-ice-forms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sea ice forms are a valid small family",
+      "label": "Sea ice forms"
+    },
+    "NAV-fill-image-transforms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Image transforms are a standard remote sensing grouping",
+      "label": "Image transforms"
+    },
+    "NAV-fill-water-management": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Irrigation and rainfed water management are coherent",
+      "label": "Water management"
+    },
+    "NAV-fill-compass-directions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Compass directions form a coherent navigation grouping",
+      "label": "Compass directions"
+    },
+    "NAV-fill-position-and-reference": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coordinates and time zones are core spatial concepts",
+      "label": "Position and reference"
+    },
+    "NAV-fill-marine-sediments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine sediments are a valid sedimentology grouping",
+      "label": "Marine sediments"
+    },
+    "NAV-fill-diaspora-and-skills": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Skilled migration and remittances are a coherent family",
+      "label": "Diaspora and skills"
+    },
+    "NAV-fill-water-chemistry-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water chemistry analysis methods form a coherent group",
+      "label": "Water chemistry methods"
+    },
+    "NAV-fill-surface-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Surface processes valid geomorphology grouping",
+      "label": "Surface processes"
+    },
+    "NAV-fill-stream-hydraulics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Open-channel hydraulics is a coherent family",
+      "label": "Stream hydraulics"
+    },
+    "NAV-fill-tidal-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent tidal dynamics topics",
+      "label": "Tidal dynamics"
+    },
+    "NAV-fill-genetic-improvement": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Genetic modification and breeding fit together",
+      "label": "Genetic improvement"
+    },
+    "NAV-fill-igneous-compositions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Compositional classification of igneous rocks is valid",
+      "label": "Igneous compositions"
+    },
+    "NAV-fill-lake-zones": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard limnological stratification zones",
+      "label": "Lake zones"
+    },
+    "NAV-fill-cold-climate-vegetation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Periglacial/alpine vegetation types coherent",
+      "label": "Cold climate vegetation"
+    },
+    "NAV-fill-igneous-bodies": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Igneous bodies is a valid grouping",
+      "label": "Igneous bodies"
+    },
+    "NAV-fill-weather-observations-and-prediction": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent name; promote children",
+      "label": "Weather observations and prediction"
+    },
+    "NAV-fill-geological-principles": {
+      "verdict": "rename",
+      "value": "Historical geology concepts",
+      "reason": "Expanding Earth is not a principle; broader concepts",
+      "label": "Geological principles"
+    },
+    "NAV-fill-place-and-meaning": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Humanistic geography place concepts",
+      "label": "Place and meaning"
+    },
+    "NAV-fill-intrusive-structures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Intrusive structures are a coherent group",
+      "label": "Intrusive structures"
+    },
+    "NAV-fill-supply-and-contamination": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water supply and contamination are linked",
+      "label": "Supply and contamination"
+    },
+    "NAV-clim-circulation": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Atmospheric circulation; redundant",
+      "label": "Atmospheric circulation"
+    },
+    "NAV-fill-weather-instruments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Meteorological instruments coherent",
+      "label": "Weather instruments"
+    },
+    "NAV-fill-sensory-pollution": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Noise and light pollution are sensory pollution",
+      "label": "Sensory pollution"
+    },
+    "NAV-fill-tornado-observations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tornado observation and rating coherent",
+      "label": "Tornado observations"
+    },
+    "NAV-fill-vertical-crustal-motion": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Vertical motions of the crust coherent",
+      "label": "Vertical crustal motion"
+    },
+    "NAV-0b7c962554": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent title; mixed children, promote",
+      "label": "Mineral properties and deposits"
+    },
+    "NAV-fill-climate-models": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate modelling methods coherent",
+      "label": "Climate modelling methods"
+    },
+    "NAV-fill-land-and-resource-pressures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Resource and land pressures coherent",
+      "label": "Land and resource pressures"
+    },
+    "NAV-fill-conservation-practices": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Conservation practices coherent",
+      "label": "Conservation practices"
+    },
+    "NAV-fill-growth-policy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban growth policy coherent",
+      "label": "Growth policy"
+    },
+    "NAV-fill-synanthropic-plants": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Synanthropic plants are a coherent small family",
+      "label": "Synanthropic plants"
+    },
+    "NAV-fill-sediment-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sediment transport and deposition coherent",
+      "label": "Sediment dynamics"
+    },
+    "NAV-fill-population-and-health": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Population geography and health valid",
+      "label": "Population and health"
+    },
+    "NAV-agr-food-security": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Food security topics coherent",
+      "label": "Food security"
+    },
+    "NAV-fill-land-management": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Farm land management practices coherent",
+      "label": "Land management"
+    },
+    "NAV-fill-lava-flows-and-deposits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Lava landforms and deposits coherent",
+      "label": "Lava flows and deposits"
+    },
+    "NAV-fill-ecosystem-functions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ecosystem processes coherent",
+      "label": "Ecosystem functions"
+    },
+    "NAV-fill-extinction-and-loss": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Extinction and biodiversity loss coherent",
+      "label": "Extinction and loss"
+    },
+    "NAV-fill-local-breezes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Local thermally driven winds coherent",
+      "label": "Local breezes"
+    },
+    "NAV-fill-origins-and-measurement": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Mixed bag, incoherent; promote children",
+      "label": "Origins and measurement"
+    },
+    "NAV-fill-coastal-islands-and-shores": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coastal island and shore features valid",
+      "label": "Coastal islands and shores"
+    },
+    "NAV-fill-regional-case-studies": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Regional examples grouping acceptable",
+      "label": "Regional case studies"
+    },
+    "NAV-fill-snow-and-ice-events": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wintry precipitation phenomena coherent",
+      "label": "Snow and ice events"
+    },
+    "NAV-dev-theories": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Development theory grouping valid",
+      "label": "Development theories and models"
+    },
+    "NAV-fill-agricultural-transitions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Agricultural history transitions coherent",
+      "label": "Agricultural transitions"
+    },
+    "NAV-fill-land-ice": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Glaciological land ice coherent",
+      "label": "Land ice"
+    },
+    "NAV-fill-urban-mobility-and-connectivity": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban transport topics coherent",
+      "label": "Urban mobility and connectivity"
+    },
+    "NAV-fill-outdoor-pursuits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Outdoor recreation tourism coherent",
+      "label": "Outdoor pursuits"
+    },
+    "NAV-fill-impact-structures": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Impact crater structures form a valid small family",
+      "label": "Impact structures"
+    },
+    "NAV-fill-subduction-margins": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Subduction zone features coherent",
+      "label": "Subduction margins"
+    },
+    "NAV-fill-crop-rotations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Crop rotation systems coherent",
+      "label": "Crop rotations"
+    },
+    "NAV-geo-landforms": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Geomorphology; mixed children",
+      "label": "Landforms and landscapes"
+    },
+    "NAV-fill-seawater-properties-and-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ocean water properties coherent",
+      "label": "Seawater properties and processes"
+    },
+    "NAV-fill-boundary-layer-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent meteorological topic on the planetary boundary layer",
+      "label": "Boundary layer processes"
+    },
+    "NAV-fill-chemical-and-biogenic-deposits": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Evaporites, concretions, diatomite are chemical/biogenic sediments",
+      "label": "Chemical and biogenic deposits"
+    },
+    "NAV-fill-continental-evolution": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Supercontinent cycle and orogeny form a coherent grouping",
+      "label": "Continental evolution"
+    },
+    "NAV-fill-terrain-measurement": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Hypsometry, elevation, slope, aspect are terrain measurement",
+      "label": "Terrain measurement"
+    },
+    "NAV-fill-pedogenic-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil-forming processes are a real pedology grouping",
+      "label": "Pedogenic processes"
+    },
+    "NAV-fill-frost-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Periglacial frost processes form a coherent group",
+      "label": "Frost processes"
+    },
+    "NAV-fill-projection-properties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Map projection distortion properties are a legitimate grouping",
+      "label": "Projection properties"
+    },
+    "NAV-fill-earthquake-hazards": {
+      "verdict": "rename",
+      "value": "Earthquake-related hazards",
+      "reason": "Mixed hazards; megatsunami isn't earthquake-specific, rename more broadly",
+      "label": "Earthquake hazards"
+    },
+    "NAV-fill-plate-forces": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Driving forces of plate motion form a coherent group",
+      "label": "Plate forces"
+    },
+    "NAV-fill-heritage-and-customs": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cultural heritage, cuisine, and material culture fit together",
+      "label": "Heritage and customs"
+    },
+    "NAV-fill-thermal-observation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Thermal remote sensing concepts are coherent",
+      "label": "Thermal observation"
+    },
+    "NAV-fill-cropping-patterns": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Multiple cropping systems are a recognized agronomic grouping",
+      "label": "Cropping patterns"
+    },
+    "NAV-fill-weather-charts": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Weather charts and diagrams are coherent",
+      "label": "Weather charts"
+    },
+    "NAV-fill-groundwater-monitoring": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Groundwater monitoring and testing are coherent",
+      "label": "Groundwater monitoring"
+    },
+    "NAV-N-6287b86599": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Seismology topics form a valid coherent family",
+      "label": "Earthquakes and their measurement"
+    },
+    "NAV-fill-national-identities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Nationalism and homeland concepts are coherent",
+      "label": "National identities"
+    },
+    "NAV-25d995b18b": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Image interpretation and processing are coherent in remote sensing",
+      "label": "Imagery interpretation and processing"
+    },
+    "NAV-fill-weather-prediction": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Forecasting methods and radar form a coherent group",
+      "label": "Weather prediction"
+    },
+    "NAV-fill-glacial-and-frost-landforms": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Glacial and periglacial landforms are a valid grouping",
+      "label": "Glacial and frost landforms"
+    },
+    "NAV-fill-resource-economics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Resource economics concepts are coherent",
+      "label": "Resource economics"
+    },
+    "NAV-fill-glacier-anatomy": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Glacier features form a coherent group",
+      "label": "Glacier anatomy"
+    },
+    "NAV-fill-intertidal-habitats": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Intertidal habitats are a coherent coastal ecological group",
+      "label": "Intertidal habitats"
+    },
+    "NAV-fill-trade-theory": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "International trade theory is a real academic grouping",
+      "label": "Trade theory"
+    },
+    "NAV-fill-thunderstorm-organization": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Thunderstorm types and structures are coherent",
+      "label": "Thunderstorm organization"
+    },
+    "NAV-fill-soil-chemistry-and-biology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Soil chemistry and biology are standard pedology fields",
+      "label": "Soil chemistry and biology"
+    },
+    "NAV-fill-marine-ecology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Marine ecology is a legitimate subfield",
+      "label": "Marine ecology"
+    },
+    "NAV-fill-waste-streams": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Waste types are a valid classification",
+      "label": "Waste streams"
+    },
+    "NAV-fill-social-segregation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Segregation topics are a coherent urban social grouping",
+      "label": "Social segregation"
+    },
+    "NAV-fill-biogeographic-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Methods in biogeography are coherent, though neoendemism is marginal",
+      "label": "Biogeographic methods"
+    },
+    "NAV-fill-spatial-relationships": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Space, distance decay, networks are core spatial concepts",
+      "label": "Spatial relationships"
+    },
+    "NAV-fill-vegetation-geography": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent vegetation geography; promote children",
+      "label": "Vegetation geography"
+    },
+    "NAV-fill-seismic-sources": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Earthquake source concepts are coherent",
+      "label": "Seismic sources"
+    },
+    "NAV-fill-landscape-history": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Landscape evolution topics are coherent",
+      "label": "Landscape history"
+    },
+    "NAV-fill-subsidence-and-rebound": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Vertical crustal motion processes are coherent",
+      "label": "Subsidence and rebound"
+    },
+    "NAV-fill-health-and-society": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Population health, policy, and migration topics are plausible",
+      "label": "Health and society"
+    },
+    "NAV-64d6053a0e": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent meteorological grouping of clouds and precipitation topics",
+      "label": "Clouds and precipitation"
+    },
+    "NAV-fill-climate-oscillations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate oscillations are a recognized grouping",
+      "label": "Climate oscillations"
+    },
+    "NAV-fill-grasslands-and-steppes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Grassland biomes form a coherent group",
+      "label": "Grasslands and steppes"
+    },
+    "NAV-fill-landforms-by-environment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Landforms classified by environment is valid",
+      "label": "Landforms by environment"
+    },
+    "NAV-fill-language-and-place": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Language geography topics are coherent",
+      "label": "Language and place"
+    },
+    "NAV-fill-globalization-and-flows": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Globalization topics are coherent",
+      "label": "Globalization and flows"
+    },
+    "NAV-fill-temperate-soil-groups": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Temperate soils are a real soil group",
+      "label": "Temperate soil groups"
+    },
+    "NAV-fill-metamorphic-groups": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Metamorphic rock classes are coherent",
+      "label": "Metamorphic groups"
+    },
+    "NAV-fill-maritime-jurisdiction": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates existing Maritime jurisdiction heading; promote children",
+      "label": "Maritime jurisdiction"
+    },
+    "NAV-fill-river-terraces": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fluvial terraces fit under river systems.",
+      "label": "River terraces"
+    },
+    "NAV-fill-passes-and-valley-gaps": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valley gaps are a coherent landform family.",
+      "label": "Passes and valley gaps"
+    },
+    "NAV-fill-data-structures-and-services": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Data structures and services is a coherent GIS grouping.",
+      "label": "Data structures and services"
+    },
+    "NAV-fill-town-functions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Town types and functions form a valid urban hierarchy grouping.",
+      "label": "Town functions"
+    },
+    "NAV-fill-channel-engineering": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "River engineering structures form a coherent family.",
+      "label": "Channel engineering"
+    },
+    "NAV-fill-geophysical-observations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Geophysical observation methods are a valid grouping.",
+      "label": "Geophysical observations"
+    },
+    "NAV-fill-spectral-imaging": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spectral imaging techniques are a coherent family.",
+      "label": "Spectral imaging"
+    },
+    "NAV-fill-farm-organization-and-production": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Farm organization and production types are coherent.",
+      "label": "Farm organization and production"
+    },
+    "NAV-fill-pressure-centres": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Pressure centres are a recognised circulation grouping.",
+      "label": "Pressure centres"
+    },
+    "NAV-N-8edd1c2484": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with plate tectonics; promote its children.",
+      "label": "Plate tectonics and plate boundaries"
+    },
+    "NAV-fill-business-cycles": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Business cycles and growth are a valid economics grouping.",
+      "label": "Business cycles"
+    },
+    "NAV-N-ca95820043": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Overlay operations are a standard GIS analysis family.",
+      "label": "Overlay operations"
+    },
+    "NAV-fill-wastewater-streams": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wastewater streams are a coherent family.",
+      "label": "Wastewater streams"
+    },
+    "NAV-fill-travel-purposes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Travel purposes form a valid tourism typology.",
+      "label": "Travel purposes"
+    },
+    "NAV-fill-shore-zones": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Shore zones are a valid coastal grouping.",
+      "label": "Shore zones"
+    },
+    "NAV-fill-earth-history-and-dating": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Earth history and dating; promote the children.",
+      "label": "Earth history and dating"
+    },
+    "NAV-fill-wave-measurements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wave measurements are a coherent small family.",
+      "label": "Wave measurements"
+    },
+    "NAV-urb-issues": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban social and environmental problems are a valid grouping.",
+      "label": "Urban functions and problems"
+    },
+    "NAV-fill-demographic-growth": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Population growth and decline are a coherent family.",
+      "label": "Demographic growth"
+    },
+    "NAV-fill-igneous-composition": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Igneous composition is a valid rock-type grouping.",
+      "label": "Igneous composition"
+    },
+    "NAV-fill-scale-and-context": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Scale and context problems are a recognised spatial analysis grouping.",
+      "label": "Scale and context"
+    },
+    "NAV-fill-magmatic-processes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Magma generation and chambers are coherent processes",
+      "label": "Magmatic processes"
+    },
+    "NAV-tou-system": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Tourism supply and facilities are a coherent group.",
+      "label": "Tourism system and supply"
+    },
+    "NAV-fill-economic-sectors": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Economic sectors are a valid grouping.",
+      "label": "Economic sectors"
+    },
+    "NAV-fill-glacier-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Glacier dynamics is a valid process grouping.",
+      "label": "Glacier dynamics"
+    },
+    "NAV-fill-development-policy-and-practice": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Development policy and practice is a valid grouping.",
+      "label": "Development policy and practice"
+    },
+    "NAV-fill-elections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Elections and electoral systems are a coherent family.",
+      "label": "Elections"
+    },
+    "NAV-fill-sustainable-infrastructure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sustainable infrastructure and adaptation are coherent policy topics",
+      "label": "Sustainable infrastructure"
+    },
+    "NAV-fill-spectral-indices": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spectral indices are a recognised remote sensing family.",
+      "label": "Spectral indices"
+    },
+    "NAV-fill-security-studies": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Security studies are a valid international relations subfield.",
+      "label": "Security studies"
+    },
+    "NAV-fill-wave-and-turbulence-dynamics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Atmospheric waves and turbulence are a coherent family.",
+      "label": "Wave and turbulence dynamics"
+    },
+    "NAV-fill-urban-districts": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban districts are a valid internal structure grouping.",
+      "label": "Urban districts"
+    },
+    "NAV-fill-thermodynamic-quantities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Thermodynamic quantities are a coherent family.",
+      "label": "Thermodynamic quantities"
+    },
+    "NAV-fill-wind-observation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Wind observation instruments and measures are coherent.",
+      "label": "Wind observation"
+    },
+    "NAV-core-urb-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban land-use zones are a valid grouping.",
+      "label": "Urban land-use zones"
+    },
+    "NAV-fill-propagation-delays": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "GNSS propagation delays are a coherent error family.",
+      "label": "Propagation delays"
+    },
+    "NAV-fill-data-systems": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Data systems are a valid GIS grouping.",
+      "label": "Data systems"
+    },
+    "NAV-dev-sustainability": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent sustainable development policy and goals; promote the children.",
+      "label": "Sustainable development policy and goals"
+    },
+    "NAV-fill-sedimentary-fabrics": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sedimentary fabrics and structures form a valid grouping.",
+      "label": "Sedimentary fabrics"
+    },
+    "NAV-fill-population-distribution": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Duplicates parent Population distribution; promote the children.",
+      "label": "Population distribution"
+    },
+    "NAV-fill-biological-treatment": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Biological treatment is a standard water treatment category.",
+      "label": "Biological treatment"
+    },
+    "NAV-fill-young-and-shallow-soils": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Young and shallow soils are a recognised soil grouping.",
+      "label": "Young and shallow soils"
+    },
+    "NAV-fill-climate-observations": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate observation measures are a coherent family.",
+      "label": "Climate observations"
+    },
+    "NAV-fill-conic-projections": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Conic projections are a standard projection family.",
+      "label": "Conic projections"
+    },
+    "NAV-fill-gravity-surveys": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent geodesy/geophysics topic on gravity measurement",
+      "label": "Gravity surveys"
+    },
+    "NAV-fill-coastal-water-levels": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coherent family of coastal water level phenomena",
+      "label": "Coastal water levels"
+    },
+    "NAV-fill-historical-settlements": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid grouping of historical settlement forms and planning",
+      "label": "Settlement history"
+    },
+    "NAV-fill-crustal-boundaries": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Valid crustal boundary discontinuities within Earth's interior",
+      "label": "Crustal boundaries"
+    },
+    "NAV-fill-orbit-descriptions": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Orbit description data and elements form coherent family",
+      "label": "Orbit descriptions"
+    },
+    "NAV-fill-environmental-evaluation": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Standard environmental assessment tools, coherent",
+      "label": "Environmental evaluation"
+    },
+    "NAV-fill-fuel-processing": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Fuel processing technologies coherent under energy conversion",
+      "label": "Fuel processing"
+    },
+    "NAV-N-6fb41e0ac2": {
+      "verdict": "move",
+      "value": "NAV-fill-energy-and-resources",
+      "reason": "Mostly energy engineering, policy and generation, not Earth-system hazards.",
+      "label": "Energy and heat",
+      "target_label": "Energy and resources"
+    },
+    "NAV-fill-cloud-varieties": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Cloud types are a coherent classification set",
+      "label": "Cloud varieties"
+    },
+    "NAV-fill-sampling-and-inference": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Statistical sampling and inference concepts are coherent",
+      "label": "Sampling and inference"
+    },
+    "NAV-fill-hierarchy-measures-and-theory": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Central place theory and rank-size are hierarchy theory",
+      "label": "Hierarchy measures and theory"
+    },
+    "NAV-fill-water-sources": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Water types by source are coherent",
+      "label": "Water sources"
+    },
+    "NAV-fill-rock-breakdown": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Physical weathering processes and features coherent",
+      "label": "Rock breakdown"
+    },
+    "NAV-fill-regional-winds": {
+      "verdict": "move",
+      "value": "G000029",
+      "reason": "Named local winds are meteorological phenomena, not climate variability.",
+      "label": "Regional winds",
+      "target_label": "Meteorology"
+    },
+    "NAV-fill-angular-instruments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Surveying angular instruments form a coherent family",
+      "label": "Angular instruments"
+    },
+    "NAV-fill-deep-ocean-relief": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Deep ocean floor features coherent",
+      "label": "Deep ocean relief"
+    },
+    "NAV-fill-alternative-travel": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Alternative tourism styles form a real grouping",
+      "label": "Alternative travel"
+    },
+    "NAV-fill-resource-extraction": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Resource extraction methods coherent under geological resources",
+      "label": "Resource extraction"
+    },
+    "NAV-fill-airborne-surveys": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Airborne survey methods coherent",
+      "label": "Airborne surveys"
+    },
+    "NAV-fill-positioning-methods": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Positioning techniques coherent under GNSS",
+      "label": "Positioning methods"
+    },
+    "NAV-fill-urban-models": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Urban land-use models are a coherent theory group",
+      "label": "Urban models"
+    },
+    "NAV-fill-continental-sediments": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Continental sediment types coherent",
+      "label": "Continental sediments"
+    },
+    "NAV-fill-farm-ecology": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Agroecology topics coherent",
+      "label": "Farm ecology"
+    },
+    "NAV-fill-stormwater-design": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Stormwater management features coherent",
+      "label": "Stormwater design"
+    },
+    "NAV-fill-intrusive-rock-types": {
+      "verdict": "rename",
+      "value": "Plutonic and related igneous rocks",
+      "reason": "Includes volcanic-related nephelinite and kimberlite, not only intrusive",
+      "label": "Intrusive rock types"
+    },
+    "NAV-fill-mobility-patterns": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Migration pattern types coherent",
+      "label": "Mobility patterns"
+    },
+    "NAV-fill-population-models": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Population theory and models coherent",
+      "label": "Population models"
+    },
+    "NAV-fill-river-systems-and-channels": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Matches existing river topic; coherent",
+      "label": "River systems and channels"
+    },
+    "NAV-fill-glacial-deposition": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Glacial depositional landforms coherent",
+      "label": "Glacial deposits and margins"
+    },
+    "NAV-fill-seasonal-climate": {
+      "verdict": "rename",
+      "value": "Seasonal climate phenomena",
+      "reason": "Seasons, not classification schemes",
+      "label": "Seasonal climate"
+    },
+    "NAV-fill-demographic-change": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Demography measures and growth coherent",
+      "label": "Demographic change"
+    },
+    "NAV-fill-succession-pathways": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Ecological succession types coherent",
+      "label": "Succession pathways"
+    },
+    "NAV-fill-location-models": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Spatial location models coherent",
+      "label": "Location models"
+    },
+    "NAV-fill-sediment-transport": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Sediment transport concepts coherent",
+      "label": "Fluvial sediment transport"
+    },
+    "NAV-fill-regional-ranges": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Range distribution patterns coherent",
+      "label": "Regional ranges"
+    },
+    "NAV-fill-political-institutions-and-identities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Political geography themes coherent",
+      "label": "Political institutions and identities"
+    },
+    "NAV-fill-energy-balance": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Climate energy budget topics coherent",
+      "label": "Energy balance"
+    },
+    "NAV-fill-income-and-poverty": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Poverty and inequality indices coherent",
+      "label": "Income and poverty"
+    },
+    "NAV-fill-usda-soil-orders": {
+      "verdict": "rename",
+      "value": "Soil orders",
+      "reason": "Not all USDA orders listed, but coherent",
+      "label": "USDA soil orders"
+    },
+    "NAV-fill-river-flow-regimes": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "River flow regime concepts coherent",
+      "label": "River flow regimes"
+    },
+    "NAV-5d7b4465e4": {
+      "verdict": "remove",
+      "value": "",
+      "reason": "Redundant with child Radiation and the atmosphere under climatology",
+      "label": "Radiation and the atmosphere"
+    },
+    "NAV-fill-radiation-quantities": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Radiometric quantities coherent",
+      "label": "Radiation quantities"
+    },
+    "NAV-fill-age-and-sex-structure": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Age and sex demographic structure coherent",
+      "label": "Age and sex structure"
+    },
+    "NAV-fill-headlands-and-islands": {
+      "verdict": "keep",
+      "value": "",
+      "reason": "Coastal landform types coherent",
+      "label": "Headlands and islands"
+    }
+  },
+  "editorial": {
+    "identities": {
+      "TGN-f85cae2975": {
+        "label": "Marine coastal ecosystem",
+        "verdict": "keep separate",
+        "value": "TGN-717a2be479",
+        "target_label": "Coastal ecosystems",
+        "reason": "Marine coastal ecosystems are a subtype. The broader record also covers terrestrial seabird colony soils."
+      }
+    },
+    "headings": {
+      "NAV-review-volcanology": "Volcanology",
+      "NAV-review-structural-geology-and-tectonics": "Structural geology and tectonics",
+      "NAV-review-historical-geology": "Historical geology",
+      "NAV-review-applied-geology": "Applied geology",
+      "NAV-review-glacial-and-periglacial-geomorphology": "Glacial and periglacial geomorphology",
+      "NAV-review-climate-variability-and-extremes": "Climate variability and extremes",
+      "NAV-review-species-distributions": "Species distributions",
+      "NAV-review-plant-geography": "Plant geography",
+      "NAV-review-water-quality": "Water quality",
+      "NAV-review-atmospheric-sciences": "Atmospheric sciences",
+      "NAV-review-earth-system-science": "Earth system science",
+      "NAV-review-observational-meteorology": "Observational meteorology",
+      "NAV-review-marine-geology": "Marine geology",
+      "NAV-review-physical-oceanography": "Physical oceanography",
+      "NAV-review-settlement-geography": "Settlement geography",
+      "NAV-review-social-geography": "Social geography",
+      "NAV-review-physics-of-remote-sensing": "Physics of remote sensing",
+      "NAV-review-economic-organization": "Economic organization",
+      "NAV-review-forms-of-tourism": "Forms of tourism",
+      "NAV-review-rocky-coasts": "Rocky coasts",
+      "NAV-review-pollution-control": "Pollution control"
+    },
+    "placements": {
+      "G000034": {
+        "label": "Geology",
+        "children": {
+          "NAV-review-volcanology": "Volcanology",
+          "TGN-00317362f8": "Geothermal activity",
+          "NAV-review-structural-geology-and-tectonics": "Structural geology and tectonics",
+          "NAV-review-historical-geology": "Historical geology",
+          "NAV-review-applied-geology": "Applied geology"
+        }
+      },
+      "NAV-review-volcanology": {
+        "label": "Volcanology",
+        "children": {
+          "G000759": "Volcanism",
+          "TGN-8ea2c5b5f2": "Volcano",
+          "G000725": "Volcanic eruption",
+          "NAV-fill-volcanic-activity": "Volcanic activity",
+          "NAV-fill-volcanic-provinces": "Volcanic provinces",
+          "NAV-fill-magmatic-processes": "Magmatic processes",
+          "TGN-10b0997132": "Bradyseism"
+        }
+      },
+      "G000725": {
+        "label": "Volcanic eruption",
+        "children": {
+          "G000462": "Fissure eruption",
+          "TGN-800e4d642c": "Eruption column",
+          "TGN-a79d8f91ca": "Lateral eruption",
+          "TGN-e1cb98862b": "Phreatomagmatic eruption",
+          "NAV-fill-lava-flows-and-deposits": "Lava flows and deposits",
+          "NAV-fill-pyroclastic-material": "Pyroclastic material"
+        }
+      },
+      "TGN-00317362f8": {
+        "label": "Geothermal activity",
+        "children": {
+          "NAV-fill-geothermal-emissions": "Geothermal emissions",
+          "TGN-2c039d0da5": "Hot spring",
+          "TGN-d76d50ef25": "Hydrothermal vent"
+        }
+      },
+      "TGN-51db24c633": {
+        "label": "Plate tectonics",
+        "children": {
+          "NAV-fill-basin-tectonics": "Basin tectonics",
+          "NAV-fill-margin-structures": "Margin structures",
+          "NAV-fill-plate-forces": "Plate forces",
+          "NAV-fill-plate-interactions": "Plate interactions",
+          "NAV-fill-rifting-and-spreading": "Rifting and spreading",
+          "NAV-fill-subduction-margins": "Subduction margins",
+          "NAV-fill-volcanic-arcs": "Volcanic arcs"
+        }
+      },
+      "NAV-review-structural-geology-and-tectonics": {
+        "label": "Structural geology and tectonics",
+        "children": {
+          "NAV-fill-crustal-structure-and-deformation": "Crustal structure and deformation",
+          "TGN-51db24c633": "Plate tectonics",
+          "NAV-N-6287b86599": "Earthquakes and their measurement",
+          "NAV-fill-plate-and-continent-history": "Plate and continent history"
+        }
+      },
+      "NAV-review-historical-geology": {
+        "label": "Historical geology",
+        "children": {
+          "NAV-fill-continental-evolution": "Continental evolution",
+          "NAV-fill-fossils-and-palaeoenvironments": "Fossils and palaeoenvironments",
+          "NAV-fill-geological-principles": "Historical geology concepts",
+          "TGN-099cb674fb": "Geochronology",
+          "NAV-fill-stratigraphic-methods": "Stratigraphic methods"
+        }
+      },
+      "TGN-099cb674fb": {
+        "label": "Geochronology",
+        "children": {
+          "NAV-fill-geological-dating": "Geological dating",
+          "NAV-fill-geological-periods": "Geological periods"
+        }
+      },
+      "NAV-fill-planetary-geology-and-geophysics": {
+        "label": "Planetary geology and geophysics",
+        "children": {
+          "NAV-fill-impacts-and-ejecta": "Impacts and ejecta",
+          "NAV-fill-impact-structures": "Impact structures",
+          "G000511": "Extraterrestrial process"
+        }
+      },
+      "NAV-review-applied-geology": {
+        "label": "Applied geology",
+        "children": {
+          "NAV-N-6c08c54cad": "Geological resources",
+          "TGN-8c96de1fe9": "Geological hazard",
+          "TGN-b51ea3c667": "Engineering geology",
+          "TGN-ce92a900ae": "Borehole",
+          "TGN-dc839d2864": "Environmental geology"
+        }
+      },
+      "TGN-dc839d2864": {
+        "label": "Environmental geology",
+        "children": {
+          "TGN-1b01a52ca9": "Geoconservation",
+          "TGN-bb8a953be1": "Geodiversity"
+        }
+      },
+      "TGN-8c96de1fe9": {
+        "label": "Geological hazard",
+        "children": {
+          "TGN-0c7aeee1de": "Limnic eruption"
+        }
+      },
+      "G000481": {
+        "label": "Mineral",
+        "children": {
+          "NAV-fill-physical-identification": "Physical identification",
+          "NAV-fill-silicate-groups": "Silicate groups",
+          "TGN-6c499114f0": "Calcite",
+          "TGN-fefafdee6c": "Magnetite"
+        }
+      },
+      "G000690": {
+        "label": "Ore deposit",
+        "children": {
+          "NAV-fill-mineral-economics": "Metallic ore resources",
+          "NAV-fill-ore-deposits": "Ore deposits"
+        }
+      },
+      "NAV-N-6c08c54cad": {
+        "label": "Geological resources",
+        "children": {
+          "NAV-fill-extraction-and-processing": "Extraction and processing"
+        }
+      },
+      "NAV-fill-magmatism-and-igneous-rocks": {
+        "label": "Magmatism and igneous rocks",
+        "children": {
+          "TGN-85bb96c381": "Mafic"
+        }
+      },
+      "G000001": {
+        "label": "Geomorphology",
+        "children": {
+          "NAV-review-glacial-and-periglacial-geomorphology": "Glacial and periglacial geomorphology"
+        }
+      },
+      "NAV-review-glacial-and-periglacial-geomorphology": {
+        "label": "Glacial and periglacial geomorphology",
+        "children": {
+          "G000503": "Glacier",
+          "NAV-fill-cryogenic-landscapes": "Cryogenic landscapes",
+          "NAV-fill-frost-processes": "Frost processes",
+          "NAV-fill-permafrost-landforms": "Permafrost landforms",
+          "TGN-cde9b33f29": "Glacial landform",
+          "NAV-fill-land-ice": "Land ice"
+        }
+      },
+      "TGN-db2e4b7a8b": {
+        "label": "Karst",
+        "children": {
+          "G000682": "Sinkhole",
+          "TGN-8eeb80e2d7": "Cave"
+        }
+      },
+      "TGN-2ce4fb016b": {
+        "label": "Landform",
+        "children": {
+          "NAV-fill-landforms-by-environment": "Landforms by environment",
+          "NAV-fill-relief-and-rock-structure": "Residual and structural landforms",
+          "NAV-fill-relief-and-structure": "Relief and structure",
+          "TGN-2513cf08a1": "Continent",
+          "TGN-66e315b91b": "Physiographic province",
+          "TGN-93b5843a51": "landforms, landscapes and land use"
+        }
+      },
+      "TGN-94a9c6e9c8": {
+        "label": "Hydrogeomorphology",
+        "children": {
+          "NAV-fill-river-systems": "River systems",
+          "TGN-db2e4b7a8b": "Karst",
+          "NAV-3069c38c69": "Coastal processes and landforms"
+        }
+      },
+      "NAV-fill-surface-processes": {
+        "label": "Surface processes",
+        "children": {
+          "NAV-geo-sediment": "Sediments and their properties"
+        }
+      },
+      "TGN-95f7cb1c09": {
+        "label": "Global atmospheric circulation",
+        "children": {
+          "G000504": "Atmospheric pressure",
+          "NAV-fill-circulation-cells": "Circulation cells",
+          "NAV-fill-pressure-centres": "Pressure centres",
+          "NAV-fill-wind-systems": "Wind systems"
+        }
+      },
+      "NAV-fill-atmospheric-dynamics-NAV-clim-circulation": {
+        "label": "Atmospheric dynamics",
+        "children": {
+          "NAV-fill-rotating-flow": "Rotating flow"
+        }
+      },
+      "NAV-fill-climate-oscillations": {
+        "label": "Climate oscillations",
+        "children": {
+          "NAV-fill-pacific-oscillations": "Pacific oscillations",
+          "NAV-fill-regional-oscillations": "Regional oscillations",
+          "G000752": "El Niño-Southern Oscillation"
+        }
+      },
+      "G000028": {
+        "label": "Climatology",
+        "children": {
+          "NAV-review-climate-variability-and-extremes": "Climate variability and extremes"
+        }
+      },
+      "NAV-review-climate-variability-and-extremes": {
+        "label": "Climate variability and extremes",
+        "children": {
+          "NAV-fill-aridity-and-drought": "Aridity and drought",
+          "NAV-fill-atmospheric-connections": "Atmospheric connections",
+          "NAV-fill-climate-extremes": "Climate extremes",
+          "NAV-fill-climate-oscillations": "Climate oscillations"
+        }
+      },
+      "G000668": {
+        "label": "Climate classification",
+        "children": {
+          "TGN-8aa87a4a0d": "Morphoclimatic zones"
+        }
+      },
+      "G000032": {
+        "label": "Biogeography",
+        "children": {
+          "NAV-review-species-distributions": "Species distributions",
+          "NAV-review-plant-geography": "Plant geography"
+        }
+      },
+      "NAV-review-species-distributions": {
+        "label": "Species distributions",
+        "children": {
+          "NAV-fill-biodiversity-gradients": "Biodiversity gradients",
+          "NAV-fill-biogeographic-rules": "Biogeographic rules",
+          "NAV-fill-dispersal-routes": "Dispersal routes",
+          "NAV-fill-distribution-limits": "Distribution limits",
+          "NAV-fill-island-ecology": "Island ecology",
+          "NAV-fill-regional-ranges": "Regional ranges",
+          "NAV-fill-seasonal-migration": "Seasonal migration"
+        }
+      },
+      "NAV-review-plant-geography": {
+        "label": "Plant geography",
+        "children": {
+          "NAV-fill-vegetation-metrics": "Vegetation metrics",
+          "NAV-fill-wetland-vegetation": "Wetland vegetation",
+          "TGN-801111671a": "Forb",
+          "TGN-fcad00363b": "Halophyte",
+          "TGN-f41c4e4dab": "Forest",
+          "NAV-fill-cold-climate-vegetation": "Cold climate vegetation"
+        }
+      },
+      "G000755": {
+        "label": "Terrestrial biome",
+        "children": {
+          "NAV-fill-grasslands-and-steppes": "Grasslands and steppes",
+          "NAV-fill-shrublands-and-tundra": "Shrublands and tundra"
+        }
+      },
+      "NAV-fill-environmental-tolerances": {
+        "label": "Environmental tolerances",
+        "children": {
+          "TGN-230d19ad49": "Chionophile"
+        }
+      },
+      "G000048": {
+        "label": "Integrated geography",
+        "children": {
+          "TGN-23ec85b568": "Environmental governance"
+        }
+      },
+      "TGN-23ec85b568": {
+        "label": "Environmental governance",
+        "children": {
+          "NAV-fill-economic-instruments": "Economic instruments",
+          "NAV-fill-environmental-evaluation": "Environmental evaluation",
+          "NAV-fill-international-agreements": "International agreements",
+          "NAV-fill-planning-and-regulation": "Planning and regulation",
+          "NAV-fill-protected-areas-and-stewardship": "Protected areas and stewardship",
+          "TGN-6976df7b96": "Catchment management"
+        }
+      },
+      "NAV-fill-geographical-perspectives": {
+        "label": "Geographical perspectives",
+        "children": {
+          "NAV-int-thought": "History of geographic thought"
+        }
+      },
+      "G000030": {
+        "label": "Hydrology",
+        "children": {
+          "TGN-089995257a": "Catchment hydrology",
+          "NAV-review-water-quality": "Water quality"
+        }
+      },
+      "TGN-089995257a": {
+        "label": "Catchment hydrology",
+        "children": {
+          "G000505": "Flood",
+          "NAV-fill-catchment-boundaries": "Catchment boundaries",
+          "NAV-fill-drainage-metrics": "Drainage metrics",
+          "NAV-fill-river-systems-and-channels": "River systems and channels",
+          "NAV-fill-surface-runoff": "Runoff pathways",
+          "TGN-b5f0e78f76": "Water balance",
+          "NAV-fill-stormwater-design": "Stormwater design"
+        }
+      },
+      "G000339": {
+        "label": "water cycle",
+        "children": {
+          "NAV-fill-evaporation-and-interception": "Evaporation and interception"
+        }
+      },
+      "NAV-review-water-quality": {
+        "label": "Water quality",
+        "children": {
+          "NAV-fill-supply-and-contamination": "Supply and contamination",
+          "NAV-fill-water-assessment": "Water assessment",
+          "NAV-fill-water-chemistry-methods": "Water chemistry methods",
+          "NAV-fill-water-treatment": "Water treatment",
+          "G000687": "Physical properties of water",
+          "G000697": "Chemical properties of water"
+        }
+      },
+      "NAV-fill-water-treatment": {
+        "label": "Water treatment",
+        "children": {
+          "NAV-fill-treatment-processes": "Treatment processes"
+        }
+      },
+      "TGN-28e4244141": {
+        "label": "Sustainable development",
+        "children": {
+          "G000352": "Sustainable Development Goals",
+          "G000369": "Agenda 21",
+          "TGN-042da76562": "Triple bottom line",
+          "TGN-06d5a7e078": "Sustainable livelihood",
+          "TGN-8be209fc2f": "Substitution principle (sustainability)",
+          "TGN-959631e827": "Dematerialization (economics)",
+          "TGN-97d85c4fd7": "Weak and strong sustainability"
+        }
+      },
+      "G000316": {
+        "label": "Poverty",
+        "children": {
+          "TGN-2bc509f4f7": "Basic needs",
+          "TGN-5889a20560": "Poverty map"
+        }
+      },
+      "NAV-fill-development-policy-and-practice": {
+        "label": "Development policy and practice",
+        "children": {
+          "TGN-e912c53190": "Microfinance"
+        }
+      },
+      "NAV-fill-income-and-poverty": {
+        "label": "Income and poverty",
+        "children": {
+          "TGN-77a5d119ce": "Lorenz curve"
+        }
+      },
+      "NAV-fill-national-accounts": {
+        "label": "National accounts",
+        "children": {
+          "TGN-45d43c44e0": "Green gross domestic product"
+        }
+      },
+      "G000027": {
+        "label": "Physical geography",
+        "children": {
+          "NAV-review-atmospheric-sciences": "Atmospheric sciences",
+          "NAV-review-earth-system-science": "Earth system science"
+        }
+      },
+      "NAV-review-atmospheric-sciences": {
+        "label": "Atmospheric sciences",
+        "children": {
+          "G000028": "Climatology",
+          "G000029": "Meteorology",
+          "NAV-fill-atmospheric-dynamics-NAV-clim-circulation": "Atmospheric dynamics",
+          "TGN-95f7cb1c09": "Global atmospheric circulation"
+        }
+      },
+      "NAV-review-earth-system-science": {
+        "label": "Earth system science",
+        "children": {
+          "NAV-fill-biogeochemical-cycles": "Biogeochemical cycles",
+          "NAV-fill-earth-in-space": "Earth in space",
+          "NAV-fill-heat-and-mechanics": "Heat and mechanics",
+          "TGN-610ad035c1": "Earth's critical zone",
+          "TGN-69a4b4585d": "Equifinality",
+          "NAV-core-spheres": "Earth spheres"
+        }
+      },
+      "TGN-405d48acf5": {
+        "label": "Geodesy",
+        "children": {
+          "NAV-fill-global-reference-lines": "Global reference lines"
+        }
+      },
+      "NAV-fill-environmental-change-and-risk": {
+        "label": "Environmental change and risk",
+        "children": {
+          "NAV-fill-environmental-hazards": "Environmental hazards"
+        }
+      },
+      "G000029": {
+        "label": "Meteorology",
+        "children": {
+          "NAV-review-observational-meteorology": "Observational meteorology"
+        }
+      },
+      "NAV-review-observational-meteorology": {
+        "label": "Observational meteorology",
+        "children": {
+          "G000322": "Meteorological element",
+          "NAV-fill-precipitation-analysis": "Precipitation analysis",
+          "NAV-fill-radar-signatures": "Radar signatures",
+          "NAV-fill-weather-charts": "Weather charts",
+          "NAV-fill-weather-instruments": "Weather instruments",
+          "NAV-fill-wind-systems-and-observation": "Wind systems and observation"
+        }
+      },
+      "G000333": {
+        "label": "Weather",
+        "children": {
+          "NAV-64d6053a0e": "Clouds and precipitation",
+          "NAV-e6b5856f92": "Storms and cyclones",
+          "NAV-fill-regional-winds": "Regional winds"
+        }
+      },
+      "G000031": {
+        "label": "Oceanography",
+        "children": {
+          "NAV-review-marine-geology": "Marine geology",
+          "NAV-review-physical-oceanography": "Physical oceanography"
+        }
+      },
+      "NAV-review-marine-geology": {
+        "label": "Marine geology",
+        "children": {
+          "NAV-fill-bottom-deposits": "Bottom deposits",
+          "NAV-fill-deep-ocean-relief": "Deep ocean relief",
+          "TGN-3e50427d76": "Extended continental shelf",
+          "TGN-5f1f48fed5": "Cold seep",
+          "TGN-93d50397e2": "Continental margin"
+        }
+      },
+      "NAV-review-physical-oceanography": {
+        "label": "Physical oceanography",
+        "children": {
+          "NAV-fill-marine-dynamics": "Marine dynamics",
+          "NAV-fill-sea-level-and-coastal-response": "Sea level and coastal response",
+          "NAV-fill-seawater-properties-and-processes": "Seawater properties and processes",
+          "NAV-fill-waves-and-tides": "Waves and tides",
+          "TGN-79ffdc139b": "Sea ice"
+        }
+      },
+      "G000038": {
+        "label": "Human geography",
+        "children": {
+          "NAV-review-settlement-geography": "Settlement geography",
+          "NAV-review-social-geography": "Social geography"
+        }
+      },
+      "NAV-review-settlement-geography": {
+        "label": "Settlement geography",
+        "children": {
+          "G000042": "Urban geography",
+          "NAV-fill-rural-settlements": "Rural settlements",
+          "TGN-aa201c78fe": "Land use",
+          "NAV-fill-historical-settlements": "Settlement history"
+        }
+      },
+      "NAV-review-social-geography": {
+        "label": "Social geography",
+        "children": {
+          "NAV-fill-population-and-health": "Population and health",
+          "TGN-24d01ec79b": "Digital divide",
+          "TGN-5d1fdc6fee": "Environmental justice",
+          "TGN-a45443fa6a": "Human ecology"
+        }
+      },
+      "TGN-80b1651475": {
+        "label": "Food loss and waste",
+        "children": {
+          "TGN-502f7fee1e": "Food waste"
+        }
+      },
+      "G000041": {
+        "label": "Economic geography",
+        "children": {
+          "G000045": "Agricultural geography",
+          "NAV-review-economic-organization": "Economic organization"
+        }
+      },
+      "TGN-8cc9123b95": {
+        "label": "Cultural diffusion",
+        "children": {
+          "TGN-1017039e4c": "Anglicisation (linguistics)",
+          "TGN-13abfc968f": "Cultural homogenization",
+          "TGN-2d0f6ef98b": "Creolization",
+          "TGN-461ddeee20": "Cultural assimilation",
+          "TGN-655dbaff4f": "Demic diffusion",
+          "TGN-76beffce21": "Westernization",
+          "TGN-9968b0070b": "Acculturation"
+        }
+      },
+      "NAV-fill-sports-and-popular-culture": {
+        "label": "Sports and popular culture",
+        "children": {
+          "TGN-04911d126b": "Paralympic Games"
+        }
+      },
+      "G000680": {
+        "label": "Metamorphic rock",
+        "children": {
+          "TGN-0f3b52fff1": "Migmatite",
+          "TGN-2787be6ea9": "Amphibolite",
+          "TGN-2a03bb9ebb": "Eclogite",
+          "TGN-d0e41e7222": "Foliation (geology)",
+          "TGN-f65a45d7ca": "Granoblastic",
+          "NAV-fill-metamorphic-groups": "Metamorphic groups"
+        }
+      },
+      "TGN-5a5638eeac": {
+        "label": "Metamorphism",
+        "children": {
+          "TGN-92d12ee94d": "Protolith",
+          "TGN-a53a349625": "Eclogitization"
+        }
+      },
+      "NAV-fill-rock-transformation": {
+        "label": "Rock transformation",
+        "children": {
+          "TGN-5a5638eeac": "Metamorphism"
+        }
+      },
+      "TGN-2cc20ecc03": {
+        "label": "Radiometry",
+        "children": {
+          "NAV-fill-radiation-instruments": "Radiation instruments",
+          "NAV-fill-radiation-quantities": "Radiation quantities",
+          "NAV-fill-spectral-properties": "Spectral properties",
+          "NAV-fill-thermal-emission": "Thermal emission",
+          "TGN-00f1c49b37": "Emissivity"
+        }
+      },
+      "G000057": {
+        "label": "Remote sensing",
+        "children": {
+          "NAV-review-physics-of-remote-sensing": "Physics of remote sensing"
+        }
+      },
+      "NAV-review-physics-of-remote-sensing": {
+        "label": "Physics of remote sensing",
+        "children": {
+          "NAV-fill-light-interaction": "Light interaction",
+          "NAV-fill-optical-processes": "Optical processes",
+          "TGN-2cc20ecc03": "Radiometry",
+          "G000699": "Electromagnetic radiation",
+          "G000701": "Energy-matter interaction in remote sensing"
+        }
+      },
+      "G000672": {
+        "label": "Remote sensing data acquisition",
+        "children": {
+          "NAV-0e9971f861": "Satellites and orbits"
+        }
+      },
+      "NAV-fill-economic-sectors": {
+        "label": "Economic sectors",
+        "children": {
+          "G000356": "Secondary economic activity"
+        }
+      },
+      "NAV-review-economic-organization": {
+        "label": "Economic organization",
+        "children": {
+          "NAV-fill-business-cycles": "Business cycles",
+          "NAV-fill-economic-sectors": "Economic sectors",
+          "NAV-fill-economic-systems": "Economic systems",
+          "NAV-fill-firms-and-finance": "Firms and finance",
+          "NAV-fill-labour-markets": "Labour markets"
+        }
+      },
+      "NAV-fill-trade-and-integration": {
+        "label": "Trade and integration",
+        "children": {
+          "TGN-7c5a732c29": "economic geography and globalization"
+        }
+      },
+      "G000046": {
+        "label": "Tourism geography",
+        "children": {
+          "NAV-review-forms-of-tourism": "Forms of tourism"
+        }
+      },
+      "NAV-review-forms-of-tourism": {
+        "label": "Forms of tourism",
+        "children": {
+          "NAV-fill-earth-and-nature-travel": "Earth and nature travel",
+          "NAV-fill-tourism-interests": "Tourism interests",
+          "NAV-fill-travel-experiences": "Nature and urban tourism",
+          "NAV-fill-travel-styles": "Travel styles",
+          "NAV-tou-setting": "Tourism by setting",
+          "TGN-da4a495cb6": "Nature tourism"
+        }
+      },
+      "NAV-tou-development": {
+        "label": "Tourism development",
+        "children": {
+          "G000766": "Butler tourist area life cycle model"
+        }
+      },
+      "TGN-7cb20ee153": {
+        "label": "Coast",
+        "children": {
+          "NAV-review-rocky-coasts": "Rocky coasts"
+        }
+      },
+      "NAV-review-rocky-coasts": {
+        "label": "Rocky coasts",
+        "children": {
+          "NAV-fill-marine-erosion-features": "Marine erosion features",
+          "TGN-1f711d7dd1": "Strandflat",
+          "TGN-2662a1b8cd": "Chine",
+          "TGN-31e6fe39d6": "Steep coast",
+          "TGN-33a692cbf0": "Cliffed coast",
+          "TGN-40e86b3e7b": "Tessellated pavement",
+          "TGN-b5325b64a5": "Rocky shore"
+        }
+      },
+      "NAV-fill-soil-survey-and-mapping": {
+        "label": "Soil survey and mapping",
+        "children": {
+          "TGN-5c0efa730b": "Soil sampling",
+          "TGN-7ee492d69a": "Tensiometer (soil science)",
+          "TGN-f2e91adca1": "Bevameter"
+        }
+      },
+      "G000670": {
+        "label": "Soil",
+        "children": {
+          "NAV-fill-profile-development": "Profile development",
+          "NAV-fill-soil-chemistry-and-biology": "Soil chemistry and biology",
+          "NAV-fill-soil-physics": "Soil physics",
+          "NAV-fill-soil-functions-and-quality": "Soil functions and quality"
+        }
+      },
+      "TGN-d178584835": {
+        "label": "Livestock",
+        "children": {
+          "NAV-fill-livestock-and-grazing": "Livestock and grazing",
+          "TGN-4bbd67ac88": "Precision livestock farming",
+          "TGN-62dcadb18a": "Poultry farming"
+        }
+      },
+      "TGN-d5a6726d8c": {
+        "label": "Agricultural systems",
+        "children": {
+          "NAV-fill-aquatic-farming": "Aquatic farming",
+          "TGN-d178584835": "Livestock",
+          "TGN-fca6fcda8e": "Irrigation"
+        }
+      },
+      "NAV-fill-air-quality": {
+        "label": "Air quality",
+        "children": {
+          "NAV-fill-atmospheric-pollutants": "Atmospheric pollutants",
+          "NAV-fill-emission-sources": "Emission sources"
+        }
+      },
+      "NAV-core-pollution": {
+        "label": "Pollution and environmental degradation",
+        "children": {
+          "NAV-review-pollution-control": "Pollution control"
+        }
+      },
+      "NAV-review-pollution-control": {
+        "label": "Pollution control",
+        "children": {
+          "NAV-fill-pollution-policy": "Pollution policy",
+          "NAV-fill-remediation-methods": "Remediation methods",
+          "NAV-fill-waste-and-recovery": "Waste and recovery",
+          "TGN-75725173e3": "Cleaner production"
+        }
+      }
+    }
+  }
+}
