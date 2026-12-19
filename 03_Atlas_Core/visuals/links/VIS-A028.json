@@ -1,0 +1,129 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A028",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-16.2.2.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 16.2.2, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "9a8acd011dd72c71ca72c74aa184aaa4bd5de713"
+ },
+ "main_concept": "G000883",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "sea-level",
+   "label_en": "Sea level",
+   "region": {
+    "norm_polygon": [
+     [
+      0.179,
+      0.4764
+     ],
+     [
+      0.253,
+      0.4764
+     ],
+     [
+      0.253,
+      0.5236
+     ],
+     [
+      0.179,
+      0.5236
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001135",
+   "caption_en": "Mean sea level can change because of a change in the volume of water or because of land movement, so relative sea level measured by a tide gauge can reflect either cause.",
+   "status": "accepted"
+  },
+  {
+   "part": "crust",
+   "label_en": "Crust",
+   "region": {
+    "norm_polygon": [
+     [
+      0.344,
+      0.5561
+     ],
+     [
+      0.395,
+      0.5561
+     ],
+     [
+      0.395,
+      0.6055
+     ],
+     [
+      0.344,
+      0.6055
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002118",
+   "caption_en": "Earth's crust is the least dense layer, and layers formed inside the Earth as denser material sank.",
+   "status": "accepted"
+  },
+  {
+   "part": "ice-sheet",
+   "label_en": "Ice sheet",
+   "region": {
+    "norm_polygon": [
+     [
+      0.35,
+      0.8488
+     ],
+     [
+      0.437,
+      0.8488
+     ],
+     [
+      0.437,
+      0.91
+     ],
+     [
+      0.35,
+      0.91
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000883",
+   "caption_en": "An ice sheet is a mass of glacial ice covering surrounding terrain with an area greater than 50,000 km².",
+   "status": "accepted"
+  },
+  {
+   "part": "sea-level-2",
+   "label_en": "Sea level",
+   "region": {
+    "norm_polygon": [
+     [
+      0.502,
+      0.9261
+     ],
+     [
+      0.577,
+      0.9261
+     ],
+     [
+      0.577,
+      0.9732
+     ],
+     [
+      0.502,
+      0.9732
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001135",
+   "caption_en": "Mean sea level can change because of a change in the volume of water or because of land movement, so relative sea level measured by a tide gauge can reflect either cause.",
+   "status": "accepted"
+  }
+ ]
+}

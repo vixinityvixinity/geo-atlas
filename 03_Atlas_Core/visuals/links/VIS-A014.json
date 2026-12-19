@@ -1,0 +1,269 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A014",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-9.2.1.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 9.2.1, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "2b84cc17bcfe53c3feba888b6b95245b26dfbc60"
+ },
+ "main_concept": "G000319",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "temperature-c",
+   "label_en": "Temperature (˚C)",
+   "region": {
+    "norm_polygon": [
+     [
+      0.21,
+      0.0113
+     ],
+     [
+      0.406,
+      0.0113
+     ],
+     [
+      0.406,
+      0.0614
+     ],
+     [
+      0.21,
+      0.0614
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000319",
+   "caption_en": "Temperature is a macroscopic state variable that reflects the average kinetic energy of particles in a system to provide a quantitative measure of relative hotness or coldness.",
+   "status": "accepted"
+  },
+  {
+   "part": "lithosphere",
+   "label_en": "Lithosphere",
+   "region": {
+    "norm_polygon": [
+     [
+      0.097,
+      0.1584
+     ],
+     [
+      0.238,
+      0.1584
+     ],
+     [
+      0.238,
+      0.2084
+     ],
+     [
+      0.097,
+      0.2084
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000310",
+   "caption_en": "A lithosphere is the rigid outermost rocky shell of a terrestrial planet or natural satellite.",
+   "status": "accepted"
+  },
+  {
+   "part": "asthenosphere-lvz",
+   "label_en": "Asthenosphere (LVZ)",
+   "region": {
+    "norm_polygon": [
+     [
+      0.101,
+      0.2968
+     ],
+     [
+      0.336,
+      0.2968
+     ],
+     [
+      0.336,
+      0.3468
+     ],
+     [
+      0.101,
+      0.3468
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001051",
+   "caption_en": "The asthenosphere is a mechanically weak layer on which rigid lithosphere plates slide, which is the basis of plate tectonics.",
+   "status": "accepted"
+  },
+  {
+   "part": "partial-melting",
+   "label_en": "partial melting",
+   "region": {
+    "norm_polygon": [
+     [
+      0.412,
+      0.2829
+     ],
+     [
+      0.554,
+      0.2829
+     ],
+     [
+      0.554,
+      0.333
+     ],
+     [
+      0.412,
+      0.333
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001926",
+   "caption_en": "Melt fraction varies from 0 at the solidus to 1 at the liquidus.",
+   "status": "accepted"
+  },
+  {
+   "part": "temperature",
+   "label_en": "Temperature",
+   "region": {
+    "norm_polygon": [
+     [
+      0.234,
+      0.4213
+     ],
+     [
+      0.378,
+      0.4213
+     ],
+     [
+      0.378,
+      0.4679
+     ],
+     [
+      0.234,
+      0.4679
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000319",
+   "caption_en": "Temperature is a macroscopic state variable that reflects the average kinetic energy of particles in a system to provide a quantitative measure of relative hotness or coldness.",
+   "status": "accepted"
+  },
+  {
+   "part": "asthenosphere",
+   "label_en": "Asthenosphere",
+   "region": {
+    "norm_polygon": [
+     [
+      0.789,
+      0.0632
+     ],
+     [
+      0.871,
+      0.0632
+     ],
+     [
+      0.871,
+      0.0994
+     ],
+     [
+      0.789,
+      0.0994
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001051",
+   "caption_en": "The asthenosphere is a mechanically weak layer on which rigid lithosphere plates slide, which is the basis of plate tectonics.",
+   "status": "accepted"
+  },
+  {
+   "part": "lithosphere-2",
+   "label_en": "Lithosphere",
+   "region": {
+    "norm_polygon": [
+     [
+      0.864,
+      0.0528
+     ],
+     [
+      0.946,
+      0.0528
+     ],
+     [
+      0.946,
+      0.089
+     ],
+     [
+      0.864,
+      0.089
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000310",
+   "caption_en": "A lithosphere is the rigid outermost rocky shell of a terrestrial planet or natural satellite.",
+   "status": "accepted"
+  },
+  {
+   "part": "mantle",
+   "label_en": "Mantle",
+   "region": {
+    "norm_polygon": [
+     [
+      0.87,
+      0.2622
+     ],
+     [
+      0.946,
+      0.2622
+     ],
+     [
+      0.946,
+      0.3036
+     ],
+     [
+      0.87,
+      0.3036
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001094",
+   "caption_en": "The mantle lies between the outer core and the crust and is the thickest layer of Earth.",
+   "status": "accepted"
+  },
+  {
+   "part": "outer-core",
+   "label_en": "Outer core",
+   "region": {
+    "norm_polygon": [
+     [
+      0.762,
+      0.6134
+     ],
+     [
+      0.868,
+      0.6134
+     ],
+     [
+      0.868,
+      0.6582
+     ],
+     [
+      0.762,
+      0.6582
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000550",
+   "caption_en": "The outer core is a fluid layer of the Earth composed mostly of iron and nickel.",
+   "status": "accepted"
+  }
+ ]
+}

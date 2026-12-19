@@ -1,0 +1,101 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A018",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-10.4.1.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 10.4.1, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "a4037f03842e1e1c6d9210220fc540663417f6c0"
+ },
+ "main_concept": "G000771",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "equator",
+   "label_en": "EQUATOR",
+   "region": {
+    "norm_polygon": [
+     [
+      0.246,
+      0.5109
+     ],
+     [
+      0.314,
+      0.5109
+     ],
+     [
+      0.314,
+      0.5376
+     ],
+     [
+      0.246,
+      0.5376
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000771",
+   "caption_en": "The equator is an imaginary circle of latitude that divides the Earth into the Northern and Southern Hemispheres.",
+   "status": "accepted"
+  },
+  {
+   "part": "pacific-plate",
+   "label_en": "Pacific plate",
+   "region": {
+    "norm_polygon": [
+     [
+      0.284,
+      0.599
+     ],
+     [
+      0.35,
+      0.599
+     ],
+     [
+      0.35,
+      0.6521
+     ],
+     [
+      0.284,
+      0.6521
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000596",
+   "caption_en": "The Pacific plate is an oceanic tectonic plate that lies beneath the Pacific Ocean.",
+   "status": "accepted"
+  },
+  {
+   "part": "plate",
+   "label_en": "Plate",
+   "region": {
+    "norm_polygon": [
+     [
+      0.932,
+      0.6357
+     ],
+     [
+      1,
+      0.6357
+     ],
+     [
+      1,
+      0.6727
+     ],
+     [
+      0.932,
+      0.6727
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000555",
+   "caption_en": "Lithospheric plates are pieces of the Earth's crust and uppermost mantle that together form the lithosphere.",
+   "status": "accepted"
+  }
+ ]
+}

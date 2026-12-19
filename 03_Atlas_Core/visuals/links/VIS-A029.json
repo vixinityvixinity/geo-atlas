@@ -1,0 +1,129 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A029",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-17.3.1.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 17.3.1, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "8d692cee2aa7b7dc740c96f34bfc0cfa3c04fc1d"
+ },
+ "main_concept": "G002292",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "breaker-zone",
+   "label_en": "Breaker zone",
+   "region": {
+    "norm_polygon": [
+     [
+      0.091,
+      0.3273
+     ],
+     [
+      0.22,
+      0.3273
+     ],
+     [
+      0.22,
+      0.3963
+     ],
+     [
+      0.091,
+      0.3963
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002292",
+   "caption_en": "The surf zone is the nearshore part of open water between the line where waves break and the shore.",
+   "status": "accepted"
+  },
+  {
+   "part": "surf-zone",
+   "label_en": "Surf zone",
+   "region": {
+    "norm_polygon": [
+     [
+      0.324,
+      0.3273
+     ],
+     [
+      0.42,
+      0.3273
+     ],
+     [
+      0.42,
+      0.3963
+     ],
+     [
+      0.324,
+      0.3963
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G002292",
+   "caption_en": "The surf zone is the nearshore part of open water between the line where waves break and the shore.",
+   "status": "accepted"
+  },
+  {
+   "part": "backshore",
+   "label_en": "Backshore",
+   "region": {
+    "norm_polygon": [
+     [
+      0.67,
+      0.0823
+     ],
+     [
+      0.774,
+      0.0823
+     ],
+     [
+      0.774,
+      0.1485
+     ],
+     [
+      0.67,
+      0.1485
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G002024",
+   "caption_en": "The backshore of a beach lies between the limit of high water foam lines and the dunes or the extreme inland limit of the beach.",
+   "status": "accepted"
+  },
+  {
+   "part": "longshore",
+   "label_en": "Longshore",
+   "region": {
+    "norm_polygon": [
+     [
+      0.22,
+      0.7404
+     ],
+     [
+      0.328,
+      0.7404
+     ],
+     [
+      0.328,
+      0.8066
+     ],
+     [
+      0.22,
+      0.8066
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000836",
+   "caption_en": "Longshore drift is the transport of sediments parallel to the shoreline, and it depends on the angle of the incoming waves.",
+   "status": "accepted"
+  }
+ ]
+}

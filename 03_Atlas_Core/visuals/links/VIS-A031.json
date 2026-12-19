@@ -1,0 +1,185 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A031",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-18.2.4.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 18.2.4, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "90e720801a668e6d2c286608be86f3b62fb40820"
+ },
+ "main_concept": "G000859",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "fringing-reef",
+   "label_en": "Fringing reef",
+   "region": {
+    "norm_polygon": [
+     [
+      0.307,
+      0.0005
+     ],
+     [
+      0.458,
+      0.0005
+     ],
+     [
+      0.458,
+      0.0904
+     ],
+     [
+      0.307,
+      0.0904
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000916",
+   "caption_en": "The reef flat, being nearest to land, suffers the most damage from runoff, sediment and human activities.",
+   "status": "accepted"
+  },
+  {
+   "part": "barrier-reef",
+   "label_en": "Barrier reef",
+   "region": {
+    "norm_polygon": [
+     [
+      0.552,
+      0.0005
+     ],
+     [
+      0.684,
+      0.0005
+     ],
+     [
+      0.684,
+      0.0904
+     ],
+     [
+      0.552,
+      0.0904
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000902",
+   "caption_en": "In Darwin's classical sequence, a fringing reef around a volcanic island becomes a barrier reef and then an atoll.",
+   "status": "accepted"
+  },
+  {
+   "part": "atoll",
+   "label_en": "Atoll",
+   "region": {
+    "norm_polygon": [
+     [
+      0.825,
+      0.0005
+     ],
+     [
+      0.916,
+      0.0005
+     ],
+     [
+      0.916,
+      0.0904
+     ],
+     [
+      0.825,
+      0.0904
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000859",
+   "caption_en": "Under Darwin's subsidence model, an atoll forms as a volcanic island sinks while the coral reef keeps growing upward and outward.",
+   "status": "accepted"
+  },
+  {
+   "part": "subsiding-volcano",
+   "label_en": "Subsiding volcano",
+   "region": {
+    "norm_polygon": [
+     [
+      0.545,
+      0.3771
+     ],
+     [
+      0.718,
+      0.3771
+     ],
+     [
+      0.718,
+      0.4605
+     ],
+     [
+      0.545,
+      0.4605
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001008",
+   "caption_en": "A volcano is both the vent through which molten rock and volcanic gases erupt from Earth's interior and the cone or mountain built up around that vent.",
+   "status": "accepted"
+  },
+  {
+   "part": "lagoon",
+   "label_en": "Lagoon",
+   "region": {
+    "norm_polygon": [
+     [
+      0.588,
+      0.8154
+     ],
+     [
+      0.646,
+      0.8154
+     ],
+     [
+      0.646,
+      0.8826
+     ],
+     [
+      0.588,
+      0.8826
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000923",
+   "caption_en": "A lagoon is a shallow body of water separated from a larger body of water by a narrow landform, such as a reef, a barrier island or islands, a barrier peninsula, or an isthmus.",
+   "status": "accepted"
+  },
+  {
+   "part": "lagoon-2",
+   "label_en": "Lagoon",
+   "region": {
+    "norm_polygon": [
+     [
+      0.816,
+      0.7213
+     ],
+     [
+      0.888,
+      0.7213
+     ],
+     [
+      0.888,
+      0.7917
+     ],
+     [
+      0.816,
+      0.7917
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000923",
+   "caption_en": "A lagoon is a shallow body of water separated from a larger body of water by a narrow landform, such as a reef, a barrier island or islands, a barrier peninsula, or an isthmus.",
+   "status": "accepted"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A013",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-9.1.4.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 9.1.4, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "b85970ffb85022ac83b82d0716c2e0bba7ed5bfc"
+ },
+ "main_concept": "G000310",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "lithosphere",
+   "label_en": "Lithosphere",
+   "region": {
+    "norm_polygon": [
+     [
+      0.472,
+      0.06
+     ],
+     [
+      0.572,
+      0.06
+     ],
+     [
+      0.572,
+      0.104
+     ],
+     [
+      0.472,
+      0.104
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000310",
+   "caption_en": "A lithosphere is the rigid outermost rocky shell of a terrestrial planet or natural satellite.",
+   "status": "accepted"
+  },
+  {
+   "part": "mantle",
+   "label_en": "Mantle",
+   "region": {
+    "norm_polygon": [
+     [
+      0.472,
+      0.312
+     ],
+     [
+      0.538,
+      0.312
+     ],
+     [
+      0.538,
+      0.358
+     ],
+     [
+      0.472,
+      0.358
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001094",
+   "caption_en": "The mantle lies between the outer core and the crust and is the thickest layer of Earth.",
+   "status": "accepted"
+  },
+  {
+   "part": "outer-core",
+   "label_en": "Outer core",
+   "region": {
+    "norm_polygon": [
+     [
+      0.472,
+      0.584
+     ],
+     [
+      0.564,
+      0.584
+     ],
+     [
+      0.564,
+      0.63
+     ],
+     [
+      0.472,
+      0.63
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000550",
+   "caption_en": "The outer core is a fluid layer of the Earth composed mostly of iron and nickel.",
+   "status": "accepted"
+  },
+  {
+   "part": "crust",
+   "label_en": "Crust",
+   "region": {
+    "norm_polygon": [
+     [
+      0.756,
+      0.1
+     ],
+     [
+      0.79,
+      0.1
+     ],
+     [
+      0.79,
+      0.126
+     ],
+     [
+      0.756,
+      0.126
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002118",
+   "caption_en": "Earth's crust is the least dense layer, and layers formed inside the Earth as denser material sank.",
+   "status": "accepted"
+  },
+  {
+   "part": "lithosphere-2",
+   "label_en": "Lithosphere",
+   "region": {
+    "norm_polygon": [
+     [
+      0.78,
+      0.114
+     ],
+     [
+      0.868,
+      0.114
+     ],
+     [
+      0.868,
+      0.156
+     ],
+     [
+      0.78,
+      0.156
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000310",
+   "caption_en": "A lithosphere is the rigid outermost rocky shell of a terrestrial planet or natural satellite.",
+   "status": "accepted"
+  },
+  {
+   "part": "low-velocity-zone",
+   "label_en": "Low velocity zone",
+   "region": {
+    "norm_polygon": [
+     [
+      0.64,
+      0.184
+     ],
+     [
+      0.76,
+      0.184
+     ],
+     [
+      0.76,
+      0.224
+     ],
+     [
+      0.64,
+      0.224
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G002005",
+   "caption_en": "The low-velocity zone is characterized by unusually low seismic shear-wave velocity relative to the surrounding depth intervals.",
+   "status": "accepted"
+  },
+  {
+   "part": "asthenosphere",
+   "label_en": "(asthenosphere)",
+   "region": {
+    "norm_polygon": [
+     [
+      0.757,
+      0.184
+     ],
+     [
+      0.871,
+      0.184
+     ],
+     [
+      0.871,
+      0.224
+     ],
+     [
+      0.757,
+      0.224
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001051",
+   "caption_en": "The asthenosphere is a mechanically weak layer on which rigid lithosphere plates slide, which is the basis of plate tectonics.",
+   "status": "accepted"
+  }
+ ]
+}
