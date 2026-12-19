@@ -123,9 +123,9 @@ Candidate only. Core is unchanged and no permanent ID is allocated. Every kept c
 | Compression wave | Longitudinal wave | 5 / 11 | 4 | 0 |
 | Confined aquifer | Aquifer | 5 / 14 | 4 | 1 |
 | Confining layer | Aquifer | 2 / 6 | 3 | 2 |
-| CoreΓÇômantle boundary | none | - | 0 | 0 |
+| Core–mantle boundary | none | - | 0 | 0 |
 | Corundum | Corundum | 4 / 24 | 4 | 4 |
-| CretaceousΓÇôPaleogene extinction event | none | - | 0 | 0 |
+| Cretaceous–Paleogene extinction event | none | - | 0 | 0 |
 | Crusher | Crusher | 2 / 2 | 1 | 0 |
 | Dendritic drainage pattern | Drainage system (geomorphology) | 2 / 9 | 4 | 0 |
 | Diamond | Diamond | 4 / 7 | 4 | 2 |
@@ -258,8 +258,8 @@ Candidate only. Core is unchanged and no permanent ID is allocated. Every kept c
 - Carbon stock
 - Centre of the Earth
 - Coastal submergence
-- CoreΓÇômantle boundary
-- CretaceousΓÇôPaleogene extinction event
+- Core–mantle boundary
+- Cretaceous–Paleogene extinction event
 - Dissolution
 - Driving force
 - Freshwater depletion
