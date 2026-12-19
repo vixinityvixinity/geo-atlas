@@ -47,7 +47,8 @@ if not args.core_only:
 styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 layout = "\n".join((src / n).read_text(encoding="utf-8-sig") for n in ["atlas-layout.js", "atlas-territory.js"])
 script = "(0,eval)(document.getElementById('layout-src').textContent);\n" + "\n".join(
-    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-world.js", "atlas-app.js"])
+    (src / name).read_text(encoding="utf-8-sig") for name in [
+        "atlas-graph.js", "atlas-lod.js", "atlas-gpu.js", "atlas-world.js", "atlas-app.js"])
 payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 html = (html.replace("<!-- styles -->", styles).replace("<!-- data -->", payload)
         .replace("<!-- layout -->", layout.replace("</script", "<\\/script")).replace("<!-- logic -->", script.replace("</script", "<\\/script")))

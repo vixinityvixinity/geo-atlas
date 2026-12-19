@@ -1,0 +1,255 @@
+/* WebGL2 overlay. The original map owns input, contours, collision boxes and
+ * typography. Link endpoints reference a position texture by model index. */
+(function (root) {
+  'use strict';
+  const vertex = `#version 300 es
+    layout(location=0) in vec4 box;
+    layout(location=1) in vec4 color;
+    layout(location=2) in vec4 extra;
+    uniform vec2 screen, origin;
+    uniform vec3 camera;
+    uniform sampler2D positions;
+    uniform int mode;
+    uniform float opacity;
+    out vec4 tint;
+    out vec2 local;
+    flat out vec4 params;
+    vec2 point(int i) {
+      vec2 p = texelFetch(positions, ivec2(i % 1024, i / 1024), 0).xy;
+      return (p - camera.xy) * camera.z + origin;
+    }
+    void main() {
+      vec2 corner = vec2(gl_VertexID & 1, gl_VertexID >> 1);
+      tint = vec4(color.rgb, color.a * opacity);
+      params = extra;
+      vec2 p;
+      if (mode == 0) {
+        vec2 a = point(int(box.x)), b = point(int(box.y)), d = b - a;
+        if (any(lessThan(max(a,b),vec2(-3))) || any(greaterThan(min(a,b),screen+3.)) ||
+            (extra.x > 0. && (camera.z < .26 || abs(d.x)+abs(d.y) > 230.))) {
+          gl_Position = vec4(2,2,0,1); return;
+        }
+        float width = box.z == 0. ? clamp(camera.z,.5,1.1) : box.z;
+        float len = max(.001,length(d));
+        local = vec2(corner.x * len, (corner.y-.5)*(width+1.5));
+        p = mix(a,b,corner.x) + vec2(-d.y,d.x) * (local.y/len);
+        params = vec4(width*.5,box.w,0,0);
+      } else if (mode == 1) {
+        local = (corner * 2. - 1.) * (box.z + 1.);
+        p = box.xy + local;
+        params = vec4(box.zw,0,0);
+      } else {
+        p = box.xy + corner * box.zw;
+        local = extra.xy + corner * extra.zw;
+      }
+      gl_Position = vec4((p / screen * 2. - 1.) * vec2(1,-1),0,1);
+    }`;
+  const fragment = `#version 300 es
+    precision highp float;
+    uniform highp int mode;
+    uniform sampler2D atlas;
+    uniform vec3 paper;
+    uniform float aa;
+    in vec4 tint;
+    in vec2 local;
+    flat in vec4 params;
+    out vec4 pixel;
+    void main() {
+      float coverage;
+      vec3 rgb = tint.rgb;
+      if (mode == 0) {
+        if (params.y > 0. && mod(local.x,params.y) >= params.y-4.) discard;
+        coverage = clamp(.5 + (params.x-abs(local.y))/aa, 0., 1.);
+      } else if (mode == 1) {
+        float dist = params.x - length(local);
+        coverage = clamp(.5 + dist/aa,0.,1.);
+        if (params.y > 0.) rgb = mix(rgb,paper,clamp(.5+(dist-params.y)/aa,0.,1.));
+        if (params.y < 0.) coverage *= clamp(.5-(dist+params.y)/aa,0.,1.);
+      } else {
+        pixel = texture(atlas, local) * tint.a;
+        return;
+      }
+      float alpha = tint.a * coverage;
+      pixel = vec4(rgb * alpha, alpha);
+    }`;
+
+  function create(canvas, s, fallback) {
+    const layer = document.createElement('canvas');
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
+    const gl = layer.getContext('webgl2', { antialias: false, depth: false, premultipliedAlpha: true });
+    if (!gl) return null;
+    const program = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, src);
+      gl.compileShader(shader);
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+    gl.useProgram(program);
+    const loc = name => gl.getUniformLocation(program, name);
+    const mode = loc('mode'), opacity = loc('opacity'), screen = loc('screen'), camera = loc('camera');
+    const origin = loc('origin'), aa = loc('aa'), paper = loc('paper');
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const rgba = new Map();
+    function rgb(hex) {
+      if (!rgba.has(hex)) {
+        const n = parseInt(hex.slice(1), 16);
+        rgba.set(hex, [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]);
+      }
+      return rgba.get(hex);
+    }
+    // Three vec4 attributes per instance. Static links upload once per palette.
+    function batch(type) {
+      const vao = gl.createVertexArray(), buffer = gl.createBuffer();
+      gl.bindVertexArray(vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      for (let k = 0; k < 3; k++) {
+        gl.enableVertexAttribArray(k);
+        gl.vertexAttribPointer(k, 4, gl.FLOAT, false, 48, k * 16);
+        gl.vertexAttribDivisor(k, 1);
+      }
+      let data = new Float32Array(12 * 256), used = 0, count = 0;
+      function add(x,y,w,h,c,a,u=0,v=0,r=0,b=0) {
+        if (used === data.length) {
+          const old = data;
+          data = new Float32Array(used * 2);
+          data.set(old);
+        }
+        data[used++] = x; data[used++] = y; data[used++] = w; data[used++] = h;
+        data[used++] = c[0]; data[used++] = c[1]; data[used++] = c[2]; data[used++] = a;
+        data[used++] = u; data[used++] = v; data[used++] = r; data[used++] = b;
+      }
+      function upload(fixed = false) {
+        count = used / 12;
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        if (count) gl.bufferData(gl.ARRAY_BUFFER, data, fixed ? gl.STATIC_DRAW : gl.STREAM_DRAW, 0, used);
+        used = 0;
+        if (fixed) data = new Float32Array(12 * 256);
+      }
+      function draw(alpha = 1) {
+        if (!count) return;
+        gl.uniform1i(mode, type);
+        gl.uniform1f(opacity, alpha);
+        gl.bindVertexArray(vao);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+      }
+      return { add, upload, draw, flush() { upload(); draw(); } };
+    }
+    function texture(unit, name, filter) {
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.uniform1i(loc(name), unit);
+      for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, filter);
+    }
+    texture(0, 'positions', gl.NEAREST);
+    texture(1, 'atlas', gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,2048,2048,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    const tree = batch(0), links = batch(0), selected = batch(0), nodes = batch(1), names = batch(2);
+    let palette, coords, displaced = new Set();
+    function install() {
+      palette = s.tint;
+      coords = new Float32Array(Math.ceil(s.N / 1024) * 2048);
+      displaced.clear();
+      s.model.nodes.forEach((n,i) => {
+        coords[i*2] = s.hx[i]; coords[i*2+1] = s.hy[i];
+        if (n.parent >= 0) tree.add(i,n.parent,0,0,rgb(s.colors[n.branch]),n.depth > 1 ? .8 : 1.2,+(n.depth > 1));
+      });
+      gl.activeTexture(gl.TEXTURE0);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,1024,coords.length/2048,0,gl.RG,gl.FLOAT,coords);
+      const color = rgb(s.dark ? '#b9cfc2' : '#3f5f4e');
+      for (const e of s.model.edges) {
+        const bin = e.w == null ? 0 : e.w < .4 ? 1 : e.w < .7 ? 2 : 3;
+        links.add(e.a,e.b,[.7,.8,1.1,1.5][bin],8,color,[.16,.2,.28,.4][bin]);
+      }
+      tree.upload(true);
+      links.upload(true);
+    }
+    function move() {
+      if (!s.moving.size && !displaced.size) return;
+      for (const i of s.moving) displaced.add(i);
+      const rows = new Set();
+      for (const i of displaced) {
+        coords[2*i] = s.hx[i] + s.ox[i];
+        coords[2*i+1] = s.hy[i] + s.oy[i];
+        rows.add(i >> 10);
+      }
+      displaced = new Set(s.moving);
+      gl.activeTexture(gl.TEXTURE0);
+      for (const y of rows) gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,1024,1,gl.RG,gl.FLOAT,coords,y*2048);
+    }
+    function draw(midY, bg, ink) {
+      if (layer.width !== canvas.width || layer.height !== canvas.height) {
+        layer.width = canvas.width; layer.height = canvas.height;
+        gl.viewport(0,0,layer.width,layer.height);
+      }
+      if (palette !== s.tint) install();
+      move();
+      const { x,y,z } = s.cam, dim = s.sel >= 0;
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform2f(screen,s.W,s.H);
+      gl.uniform2f(origin,s.W/2,midY);
+      gl.uniform3f(camera,x,y,z);
+      gl.uniform3fv(paper,rgb(bg));
+      gl.uniform1f(aa,1/s.DPR);
+      tree.draw(Math.min(.3,.1+.16*z) * (dim ? .45 : 1));
+      if (s.showLinks) links.draw((dim ? .4 : 1) * Math.min(1,.5+.5*z));
+      for (const e of s.nbrEdges) {
+        const rel = e.kind === 'rel' && s.model.edges[e.k], w = rel?.w || 0;
+        selected.add(e.a,e.b,rel ? 1+1.2*w : 1.5,rel && rel.kind !== 'verified' ? 9 : 0,
+          rgb(rel ? ink : s.colors[s.model.nodes[s.sel].branch]),rel ? .5+.35*w : .8);
+      }
+      selected.flush();
+      for (const i of s.visible) {
+        const focus = s.nbr.has(i), hollow = s.model.nodes[i].status === 'proposed';
+        const ring = hollow && (focus || z > .42) ? Math.max(.9,Math.min(1.6,1.3*z)) : 0;
+        const r = focus ? Math.max(2,s.rad[i]) + (i === s.sel ? 1.5 : .5) : s.rad[i];
+        nodes.add(s.sx[i],s.sy[i],r,ring,rgb(s.tint[i]),dim && !focus ? .38 : 1);
+        if (i === s.sel) nodes.add(s.sx[i],s.sy[i],r+4.25,-1.5,rgb(ink),1);
+      }
+      nodes.flush();
+      gl.activeTexture(gl.TEXTURE1);
+    }
+
+    // Cache whole shaped lines as blocks, including Thai marks and the paper halo.
+    // Flush pending quads before reusing any texels on shelf overflow.
+    const cache = new Map(), scratch = document.createElement('canvas');
+    const ctx = scratch.getContext('2d');
+    let x = 0, y = 0, row = 0;
+    function label(l, rect, alpha, color, halo) {
+      const d = s.DPR, pad = 5;
+      const key = [d,color,halo,l.font,l.lh,l.al,...l.lines].join('\n');
+      let tile = cache.get(key);
+      if (!tile) {
+        const w = Math.ceil((l.w + 2*pad)*d), h = Math.ceil((l.h + 2*pad)*d);
+        if (w > 2048 || h > 2048) throw Error('Label exceeds atlas size');
+        if (x+w > 2048) { x = 0; y += row; row = 0; }
+        if (y+h > 2048) { names.flush(); cache.clear(); x = y = row = 0; }
+        scratch.width = w; scratch.height = h;
+        ctx.setTransform(d,0,0,d,pad*d,pad*d);
+        ctx.font = l.font; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+        ctx.textAlign = ['left','center','right'][l.al];
+        ctx.lineWidth = l.kind === 2 ? 3 : 3.4;
+        ctx.strokeStyle = halo; ctx.fillStyle = color;
+        const tx = [1,l.w/2,l.w-1][l.al];
+        l.lines.forEach((line,k) => ctx.strokeText(line,tx,(k+.5)*l.lh));
+        l.lines.forEach((line,k) => ctx.fillText(line,tx,(k+.5)*l.lh));
+        gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,scratch);
+        tile = { x,y,w,h };
+        cache.set(key,tile);
+        x += w; row = Math.max(row,h);
+      }
+      names.add(Math.round((rect.x0-pad)*d)/d,Math.round((rect.y0-pad)*d)/d,tile.w/d,tile.h/d,
+        rgb(color),alpha,tile.x/2048,tile.y/2048,tile.w/2048,tile.h/2048);
+    }
+    canvas.after(layer);
+    layer.addEventListener('webglcontextlost', fallback);
+    return { draw, label, finish: names.flush, remove: () => layer.remove(), layer };
+  }
+  root.AtlasGPU = { create };
+})(window);
