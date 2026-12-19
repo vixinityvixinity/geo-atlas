@@ -1,0 +1,185 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A020",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-13.2.1.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 13.2.1, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "f2b4a68ae7c1ddab2ce56853467d24401f22a63a"
+ },
+ "main_concept": "G000811",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "cawston-creek",
+   "label_en": "Cawston Creek",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2927,
+      0.0982
+     ],
+     [
+      0.4896,
+      0.0982
+     ],
+     [
+      0.4896,
+      0.1499
+     ],
+     [
+      0.2927,
+      0.1499
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001246",
+   "caption_en": "A stream is a continuous body of surface water flowing within the bed and banks of a channel.",
+   "status": "accepted"
+  },
+  {
+   "part": "cawston-creek-2",
+   "label_en": "Cawston Creek",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3948,
+      0.4009
+     ],
+     [
+      0.5551,
+      0.4009
+     ],
+     [
+      0.5551,
+      0.4551
+     ],
+     [
+      0.3948,
+      0.4551
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001246",
+   "caption_en": "A stream is a continuous body of surface water flowing within the bed and banks of a channel.",
+   "status": "accepted"
+  },
+  {
+   "part": "drainage-basin",
+   "label_en": "drainage basin",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3948,
+      0.4407
+     ],
+     [
+      0.5513,
+      0.4407
+     ],
+     [
+      0.5513,
+      0.4924
+     ],
+     [
+      0.3948,
+      0.4924
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000811",
+   "caption_en": "A drainage basin is the part of the Earth's surface occupied by a main stream and its tributaries, separated from neighbouring basins by a drainage divide.",
+   "status": "accepted"
+  },
+  {
+   "part": "river",
+   "label_en": "River",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1597,
+      0.5647
+     ],
+     [
+      0.2257,
+      0.5647
+     ],
+     [
+      0.2257,
+      0.6164
+     ],
+     [
+      0.1597,
+      0.6164
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001025",
+   "caption_en": "Rivers are a major factor in shaping the physical landscape.",
+   "status": "accepted"
+  },
+  {
+   "part": "tributary",
+   "label_en": "Tributary",
+   "region": {
+    "norm_polygon": [
+     [
+      0.7801,
+      0.3414
+     ],
+     [
+      0.8653,
+      0.3414
+     ],
+     [
+      0.8653,
+      0.3881
+     ],
+     [
+      0.7801,
+      0.3881
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001071",
+   "caption_en": "A tributary is a stream or river that flows into a mainstem river and does not flow directly into a sea.",
+   "status": "accepted"
+  },
+  {
+   "part": "drainage-basin-2",
+   "label_en": "drainage basin",
+   "region": {
+    "norm_polygon": [
+     [
+      0.7801,
+      0.3737
+     ],
+     [
+      0.9366,
+      0.3737
+     ],
+     [
+      0.9366,
+      0.4229
+     ],
+     [
+      0.7801,
+      0.4229
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000811",
+   "caption_en": "A drainage basin is the part of the Earth's surface occupied by a main stream and its tributaries, separated from neighbouring basins by a drainage divide.",
+   "status": "accepted"
+  }
+ ]
+}

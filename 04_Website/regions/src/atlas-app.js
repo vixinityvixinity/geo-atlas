@@ -168,7 +168,8 @@ async function load(key, { keepFocus = false } = {}) {
     }));
   }
 }
-const statusLabel = n => n.status === 'core' ? 'Core concept' : n.status === 'proposed' ? (n.concept && n.concept.status === 'enrichment_provisional' ? (n.concept.enrichment && n.concept.enrichment.review === 'claude_secondary' ? 'Proposed · Claude secondary review, not independent' : 'Proposed · enrichment, awaiting independent review') : n.concept && n.concept.enrichment ? 'Proposed · pending editorial · enrichment attached (provisional)' : 'Proposed · pending editorial') : n.status === 'record' ? 'Extracted record' : 'Synthetic';
+const isNav = n => n.type === 'navigation category' || /^NAV-/.test(n.id || '');
+const statusLabel = n => isNav(n) ? 'Navigation category' : n.status === 'core' ? 'Core concept' : n.status === 'proposed' ? (n.concept && n.concept.status === 'enrichment_provisional' ? (n.concept.enrichment && n.concept.enrichment.review === 'claude_secondary' ? 'Proposed · Claude secondary review, not independent' : 'Proposed · enrichment, awaiting independent review') : n.concept && n.concept.enrichment ? 'Proposed · pending editorial · enrichment attached (provisional)' : 'Proposed · pending editorial') : n.status === 'record' ? 'Extracted record' : 'Synthetic';
 const colorOf = n => (dark ? BRANCH_DARK : BRANCH_LIGHT)[n.branch % 6];
 const en = n => (lang === 'th' && n.label && n.label.th) || (n.label && n.label.en) || n.id;
 const other = n => n.label ? (lang === 'th' && n.label.th ? n.label.en : n.label.th) : '';
@@ -214,7 +215,7 @@ function loadEvidence() {
   });
 }
 for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
-function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; }
+function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
   const f = focus >= 0 ? model.nodes[focus] : null;
@@ -278,8 +279,16 @@ function setDark(v) {
 }
 // A host page (such as the private phone preview) may set the theme on the root after load; the canvas follows it.
 new MutationObserver(() => { const v = document.documentElement.dataset.theme === 'dark'; if (v !== dark) { dark = v; world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-function inspectorSection(label, open = false) {
-  const s = element('details', '', panelContent, 'inspector-section'); if (open) s.open = true;
+// Every section starts open; opening or closing one applies to that section in every concept, now and later.
+const sectionPrefs = loadPrefSafe('tgeo.sections');
+let sectionHost = null; // a desktop concept window being filled, instead of the panel
+function inspectorSection(label) {
+  const key = label.split(' · ')[0];
+  const s = element('details', '', sectionHost || panelContent, 'inspector-section'); s.dataset.key = key; s.open = sectionPrefs[key] ?? true;
+  s.addEventListener('toggle', () => {
+    if (sectionPrefs[key] === s.open) return; sectionPrefs[key] = s.open; storePref('tgeo.sections', sectionPrefs);
+    for (const o of document.querySelectorAll('details.inspector-section')) if (o !== s && o.dataset.key === key) o.open = s.open;
+  });
   element('summary', label, s); return element('div', '', s, 'inspector-section-content');
 }
 
@@ -346,20 +355,580 @@ function showDefinition(concept, parent) {
   }
 }
 
+// ---------------------------------------------------------------- diagrams (candidate part links, preview builds only)
+const diagramList = original.diagrams || [];
+function diagramsFor(id) { return diagramList.filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
+function fitParts(fig) {
+  const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
+  const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
+  const set = (r, x, y, w, h) => { r.setAttribute('x', x); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); };
+  for (const g of fig.querySelectorAll('.part')) {
+    const t = g.querySelector('text');
+    if (!t || g.querySelector('polygon.hit')) { // a hotspot over a third-party image: the outline is fixed, only the tap target grows
+      const b = g.querySelector('.hit').getBBox(), w = Math.max(b.width + 8, 44 / k), h = Math.max(b.height + 6, 36 / k);
+      set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h); continue;
+    }
+    const b = t.getBBox();
+    set(g.querySelector('.hit'), b.x - 5, b.y - 2, b.width + 10, b.height + 4);
+    const w = Math.max(b.width + 16, 44 / k), h = Math.max(b.height + 12, 36 / k);
+    set(g.querySelector('.tap'), b.x + b.width / 2 - w / 2, b.y + b.height / 2 - h / 2, w, h);
+  }
+}
+function buildDiagram(d, id, parent, opts) {
+  const fig = element('figure', '', parent, 'diagram');
+  fig.innerHTML = d.svg; // generated from our own SVG sources by 08_Tools/diagrams/links.py
+  zoomable(fig, opts);
+  const cap = element('figcaption', d.title + ' · ', fig);
+  if (d.source.origin !== 'original_drawing') { const a = element('a', d.source.attribution.includes(d.source.license) ? d.source.attribution : d.source.attribution + ' · ' + d.source.license, cap); a.href = d.source.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+  else cap.append('original drawing, not to scale');
+  for (const g of fig.querySelectorAll('.part')) {
+    const part = d.parts.find(p => p.part === g.dataset.part); if (!part) continue;
+    if (part.concept === id) g.classList.add('self');
+    g.addEventListener('click', e => { e.stopPropagation(); peek(part, g, id); });
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); peek(part, g, id); } });
+  }
+  requestAnimationFrame(() => fitParts(fig));
+  return fig;
+}
+// Scale a figure: pinch, ctrl/trackpad wheel or the +/− buttons; drag to pan when zoomed; double-tap/click resets.
+function zoomable(fig, opts = {}) {
+  const svg = fig.querySelector('svg'); if (!svg) return;
+  const view = document.createElement('div'); view.className = 'zoom-view'; fig.prepend(view); view.append(svg);
+  const ctl = element('div', '', view, 'zoom-ctl');
+  let s = 1, tx = 0, ty = 0, pts = new Map(), pinch = null, pan = null, moved = false, lastTap = 0, quiet = false;
+  view.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true); // a pan or pinch is not a tap
+  const apply = (anim) => {
+    const w = view.clientWidth, h = view.clientHeight;
+    s = clamp(s, 1, 6); tx = clamp(tx, w - w * s, 0); ty = clamp(ty, h - h * s, 0);
+    svg.style.transition = anim && !reduced.matches ? 'transform .26s cubic-bezier(.23,1,.32,1)' : 'none';
+    svg.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+    view.classList.toggle('zoomed', s > 1.01);
+  };
+  const zoomAt = (f, cx, cy, anim) => { const r = view.getBoundingClientRect(), x = cx - r.left, y = cy - r.top, ns = clamp(s * f, 1, 6); tx = x - (x - tx) * ns / s; ty = y - (y - ty) * ns / s; s = ns; apply(anim); };
+  const reset = () => { s = 1; tx = ty = 0; apply(true); };
+  const center = f => { const r = view.getBoundingClientRect(); zoomAt(f, r.left + r.width / 2, r.top + r.height / 2, true); };
+  button('−', e => { e.stopPropagation(); center(1 / 1.5); }, ctl).setAttribute('aria-label', 'Zoom out of diagram');
+  button('+', e => { e.stopPropagation(); center(1.5); }, ctl).setAttribute('aria-label', 'Zoom into diagram');
+  view.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey) && s <= 1.01) return; e.preventDefault(); if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-clamp(e.deltaY, -40, 40) * 0.012), e.clientX, e.clientY); else { tx -= e.deltaX; ty -= e.deltaY; apply(); } }, { passive: false });
+  view._zoom = { get s() { return s; }, zoomAt, reset }; // a host (the phone card) can drive pinch itself
+  view.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zoom-ctl')) return;
+    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    if (pts.size === 2 && opts.pinch === false) { pan = null; return; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s, cx: (a.x + b.x) / 2, cy: (a.y + b.y) / 2 }; pan = null; try { view.setPointerCapture(e.pointerId); } catch {} }
+    else if (pts.size === 1) pan = { x: e.clientX - tx, y: e.clientY - ty, sx: e.clientX, sy: e.clientY };
+  });
+  view.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size >= 2) { const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); moved = true; zoomAt(pinch.s * d / pinch.d / s, (a.x + b.x) / 2, (a.y + b.y) / 2); }
+    else if (pan && s > 1.01) { if (!moved && Math.hypot(e.clientX - pan.sx, e.clientY - pan.sy) < 5) return; if (!moved) try { view.setPointerCapture(e.pointerId); } catch {} moved = true; tx = e.clientX - pan.x; ty = e.clientY - pan.y; apply(); }
+  });
+  const up = e => {
+    pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) pan = null;
+    if (moved) { quiet = true; return; }
+    if (e.type === 'pointerup' && opts.dblTap !== false && !e.target.closest('.part, .zoom-ctl')) { const t = e.timeStamp; if (t - lastTap < 300) { s > 1.01 ? reset() : zoomAt(2, e.clientX, e.clientY, true); lastTap = 0; } else lastTap = t; }
+  };
+  view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+  new ResizeObserver(() => apply()).observe(view);
+}
+
+function renderDiagrams(id, parent, win) {
+  const list = diagramsFor(id);
+  if (mobile.matches) { // phone: inline under the description; lift one out to float it over the map
+    const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;
+    if (pip && !lifted) pip.hidden = true;
+    if (lifted) showPip([lifted], id, true);
+    for (const d of list) d === lifted ? dockSlot(d, id, parent, clamp(Math.round(parent.clientWidth * aspectOf(d)), 120, 320)) : inlineDiagram(d, id, parent);
+    return;
+  }
+  if (!win) return;
+  sideDiagram(win, list, id, list.length && !loadPref('tgeo.diagram.closed'));
+  for (const d of list) {
+    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
+    const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
+    element('span', d.title, row);
+  }
+}
+
+// ---------------------------------------------------------------- desktop: concept windows
+// Browse stays docked on the left. Each concept opens in its own draggable, resizable window, so several can be read side by side;
+// its diagram opens in a second window beside it. Offsets and sizes are remembered.
+const conceptWins = new Map(), MAX_WINS = 6;
+function freeArea() {
+  const stage = $('stage').getBoundingClientRect(), m = 12;
+  const box = sel => { const e = document.querySelector(sel); if (!e || e.hidden || !e.offsetParent) return null; const r = e.getBoundingClientRect(); return r.width ? r : null; };
+  const tops = [box('.brand'), box('#searchTrigger')].filter(Boolean).map(r => r.bottom), lows = [box('.map-tools'), box('#reset')].filter(Boolean).map(r => r.top);
+  return { stage, m, left: stage.left + m, right: stage.right - m, top: Math.max(stage.top, ...tops) + m, bottom: Math.min(stage.bottom, ...lows) - m };
+}
+function frontWin(w) {
+  for (const o of conceptWins.values()) o.classList.toggle('front', o === w);
+  w.style.zIndex = ++topZ; if (w._diagram && !w._diagram.hidden) w._diagram.style.zIndex = topZ;
+}
+// ---- Smart placement: nothing is hard-coded to a corner. Every new window scores candidate rectangles and takes the best:
+// a heavy penalty for covering the clicked node (plus padding), penalties for overlapping open windows or the docked Browse
+// panel, a penalty for leaving the free area, and a small pull toward where it wants to be (the corner for a concept,
+// beside its concept window for a diagram). Windows the reader has already moved are never touched; only new ones are placed.
+const NODE_PAD = 64;
+let nodeBias = { x: 0, y: 0 };
+function nodeSpot(i) {
+  const S = world.state, st = $('stage').getBoundingClientRect();
+  if (i < 0 || !S) return null;
+  if (!S.anim) { nodeBias = { x: 0, y: 0 }; const p = world.position(i); return { x: st.left + p.x, y: st.top + p.y }; } // camera at rest: the real position
+  return { x: st.left + S.W / 2 + nodeBias.x, y: st.top + (S.top + S.H - S.inset) / 2 + nodeBias.y }; // still flying: it will end at the middle (or where we pan it to)
+}
+// When a window covers the node, slide the map to the nearest spot where the node (plus padding) is clear of every window.
+function panNodeClear(i) {
+  const S = world.state, node = nodeSpot(i); if (!S || !node) return;
+  const a = freeArea(), others = obstacles(null);
+  const clear = (x, y, pad) => others.every(o => !overlapArea({ l: x - pad, r: x + pad, t: y - pad, b: y + pad }, o));
+  let best = null;
+  for (const pad of [NODE_PAD, 40, 22]) { // crowded screen: settle for less breathing room around the node rather than none
+    if (clear(node.x, node.y, pad)) return;
+    for (let x = a.left + pad; x <= a.right - pad; x += 16) for (let y = a.top + pad; y <= a.bottom - pad; y += 16) if (clear(x, y, pad)) { const d = Math.hypot(x - node.x, y - node.y); if (!best || d < best.d) best = { x, y, d }; }
+    if (best) break;
+  }
+  if (!best) return;
+  const z = S.anim ? Math.exp(S.anim.lz) : S.cam.z, c = S.anim ? S.anim : S.cam, sx = best.x - node.x, sy = best.y - node.y;
+  nodeBias = { x: nodeBias.x + sx, y: nodeBias.y + sy };
+  world.flyTo({ x: c.x - sx / z, y: c.y - sy / z, z });
+}
+const overlapArea = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+function layoutRect(e) { // where the window rests, ignoring any entry animation in flight
+  const st = $('stage').getBoundingClientRect(), p = e._pos || { x: 0, y: 0 }, l = st.left + e.offsetLeft + p.x, t = st.top + e.offsetTop + p.y;
+  return { left: l, top: t, right: l + e.offsetWidth, bottom: t + e.offsetHeight };
+}
+function obstacles(except) {
+  const out = [];
+  for (const w of conceptWins.values()) for (const e of [w, w._diagram]) if (e && e !== except && !e.hidden) { const r = layoutRect(e); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  if (!workspace.classList.contains('floating') && inspector.offsetParent) { const r = inspector.getBoundingClientRect(); out.push({ l: r.left, r: r.right, t: r.top, b: r.bottom }); }
+  return out;
+}
+function scoreRect(c, a, node, others, want) {
+  let s = 0;
+  const area = (c.r - c.l) * (c.b - c.t);
+  if (node) s += 1e4 * (overlapArea(c, { l: node.x - NODE_PAD, r: node.x + NODE_PAD, t: node.y - NODE_PAD, b: node.y + NODE_PAD }) > 0 ? 1 : 0);
+  for (const o of others) s += 400 * overlapArea(c, o) / area;
+  const out = Math.max(0, a.left - c.l) + Math.max(0, c.r - a.right) + Math.max(0, a.top - c.t) + Math.max(0, c.b - a.bottom);
+  s += 40 * out;
+  if (want) s += 0.01 * Math.hypot(c.l - want.x, c.t - want.y);
+  return s;
+}
+function bestRect(cands, a, node, others, want) {
+  let best = null;
+  for (const c of cands) { const sc = scoreRect(c, a, node, others, want) + (c.cost || 0); if (!best || sc < best.score) best = { ...c, score: sc }; }
+  return best;
+}
+function placeAt(el, rect, from) { // position in the stage, then ease out from the node
+  const st = $('stage').getBoundingClientRect();
+  Object.assign(el.style, { left: (rect.l - st.left) + 'px', top: (rect.t - st.top) + 'px', right: 'auto' });
+  el._pos = null; el.style.translate = '';
+  if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches || !el.animate) return;
+  const dx = from.x - (rect.l + rect.r) / 2, dy = from.y - (rect.t + rect.b) / 2;
+  el.animate([{ transform: `translate(${dx * 0.35}px, ${dy * 0.35}px) scale(.82)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.23, 1, .32, 1)' });
+}
+function placeConcept(w, i, width, height) {
+  const a = freeArea(), node = nodeSpot(i), others = obstacles(w), cands = [];
+  const wantX = a.right - width, wantY = a.top, want = { x: wantX, y: wantY };
+  for (let x = a.left; x <= a.right - width + 0.5; x += 32) for (let y = a.top; y <= a.bottom - height + 0.5; y += 32) cands.push({ l: x, t: y, r: x + width, b: y + height });
+  for (let k = 0; k < conceptWins.size + 1; k++) cands.push({ l: wantX - k * 30, t: wantY + k * 30, r: wantX - k * 30 + width, b: wantY + k * 30 + height, cost: -3 }); // cascade
+  if (!cands.length) cands.push({ l: a.left, t: a.top, r: a.left + width, b: a.top + height });
+  const b = bestRect(cands, a, node, others, want);
+  w._sized = false; w.style.width = width + 'px'; w.style.height = height + 'px';
+  placeAt(w, b, node);
+}
+function placeDiagram(dw, win, i, width, height) { // adjacent to its concept window (left, else right, else below), clear of the node and of other windows
+  const a = freeArea(), node = nodeSpot(i), r = layoutRect(win), others = obstacles(dw), cands = [], g = 10;
+  const widths = [...new Set([width, Math.max(320, Math.min(width, 560)), 320])].filter(v => v <= a.right - a.left);
+  for (const w of widths) {
+    const h = Math.min(height, a.bottom - a.top), shrink = (width - w) * 0.2;
+    for (const dy of [0, -80, 80, -160, 160]) for (const side of ['l', 'r']) {
+      const l = side === 'l' ? r.left - g - w : r.right + g, t = r.top + dy;
+      cands.push({ l, t, r: l + w, b: t + h, cost: shrink + Math.abs(dy) * 0.05 });
+    }
+    for (const dx of [0, -120, 120]) { const l = r.left + dx; cands.push({ l, t: r.bottom + g, r: l + w, b: r.bottom + g + h, cost: shrink + 30 }); cands.push({ l, t: r.top - g - h, r: l + w, b: r.top - g, cost: shrink + 30 }); }
+  }
+  // anywhere else on the map, so long as it stays near its concept window (the node may sit between the two)
+  const gapTo = (l, t, w, h) => Math.hypot(Math.max(0, r.left - (l + w), l - r.right), Math.max(0, r.top - (t + h), t - r.bottom));
+  for (const w of widths) { const h = Math.min(height, a.bottom - a.top);
+    for (let x = a.left; x <= a.right - w + 0.5; x += 32) for (let y = a.top; y <= a.bottom - h + 0.5; y += 32) cands.push({ l: x, t: y, r: x + w, b: y + h, cost: (width - w) * 0.2 + gapTo(x, y, w, h) * 0.08 }); }
+  return bestRect(cands, a, node, others, null);
+}
+function openConceptWin(i) {
+  let w = conceptWins.get(i);
+  if (!w) {
+    if (conceptWins.size >= MAX_WINS) closeConceptWin(conceptWins.keys().next().value); // the oldest makes way
+    w = element('section', '', $('stage'), 'concept-window glass'); w.setAttribute('role', 'dialog');
+    const bar = element('header', '', w, 'drag-handle'); element('b', '', bar);
+    button('×', () => closeConceptWin(i), bar, 'win-close').setAttribute('aria-label', 'Close concept');
+    w._body = element('div', '', w, 'concept-body'); w._i = i;
+    const a = freeArea(), size = loadPref('tgeo.size.concept');
+    const width = Math.min(size ? size.w : 400, a.right - a.left), height = Math.max(240, Math.min(size ? size.h : 9999, a.bottom - a.top));
+    placeConcept(w, i, width, height);
+    conceptWins.set(i, w);
+    draggable(w, 'concept', bar, null, false);
+    w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); });
+    new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
+    requestAnimationFrame(() => clampInto(w));
+  }
+  w.querySelector('header b').textContent = en(model.nodes[i]); w.setAttribute('aria-label', en(model.nodes[i]));
+  frontWin(w);
+  sectionHost = w._body; try { renderDetail(i, w._body, w); } finally { sectionHost = null; }
+  panNodeClear(i); // after the diagram window has found its place too
+}
+function closeConceptWin(i) {
+  const w = conceptWins.get(i); if (!w) return;
+  closePeek(); w._diagram?.remove(); w.remove(); conceptWins.delete(i);
+  if (world.selected === i) world.select(-1, { silent: true });
+  const last = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0];
+  if (last) frontWin(last);
+}
+// The diagram window sits to the left of its concept window; it opens by itself only where it fits beside it.
+function sideDiagram(win, list, id, open, asked) {
+  let dw = win._diagram;
+  if (!list.length) { dw?.remove(); win._diagram = null; return; }
+  const key = list.map(d => d.id || d.title).join('|');
+  if (!dw) { // the same diagram is already open for another concept: bring that window forward instead of opening a second one
+    for (const o of conceptWins.values()) {
+      const od = o !== win && o._diagram; if (!od || od._dkey !== key) continue;
+      if (open) { od.hidden = false; od.style.zIndex = ++topZ; od.classList.add('nudge'); setTimeout(() => od.classList.remove('nudge'), 500); requestAnimationFrame(() => { clampInto(od); od.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+      return;
+    }
+  }
+  if (!dw) {
+    if (!open) return;
+    const a = freeArea(), r = win.getBoundingClientRect(), size = loadPref('tgeo.size.diagram');
+    const width = Math.min(size ? size.w : 720, a.right - a.left), height = Math.max(220, Math.min(size ? size.h : 560, r.height));
+    const spot = placeDiagram(null, win, win._i, width, height);
+    if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
+    dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
+    const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
+    button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    element('div', '', dw, 'diagram-body');
+    dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
+    placeAt(dw, spot, nodeSpot(win._i));
+    draggable(dw, 'cdiagram', bar, null, false);
+    new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
+  }
+  const body = dw.querySelector('.diagram-body');
+  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) buildDiagram(d, id, body); dw._id = id; }
+  dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
+  if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
+}
+
+// Phone, inline: the diagram sits in the text at full width and pinches in place.
+// Hold it briefly and it lifts (grows a little, the phone ticks) and follows the finger as a card; drop it on its
+// dashed slot to put it back, anywhere else to float it. The corner button does the same without a gesture.
+const HOLD_MS = 240;
+let hapticEl = null;
+function haptic() { // Android vibrates; iOS Safari has no vibrate(), but toggling a native switch control ticks (iOS 18+)
+  if (navigator.vibrate) { navigator.vibrate(8); return; }
+  if (!hapticEl) {
+    hapticEl = element('label', '', document.body, 'haptic'); hapticEl.setAttribute('aria-hidden', 'true');
+    const box = document.createElement('input'); box.type = 'checkbox'; box.setAttribute('switch', ''); box.tabIndex = -1; hapticEl.append(box);
+  }
+  hapticEl.click();
+}
+function inlineDiagram(d, id, parent, before) {
+  const fig = buildDiagram(d, id, parent); if (before) before.replaceWith(fig);
+  fig.classList.add('inline');
+  const view = fig.querySelector('.zoom-view'); if (!view) return fig;
+  const lift = button('', e => { e.stopPropagation(); liftDiagram(d, id, fig); }, view, 'lift');
+  lift.setAttribute('aria-label', 'Float this diagram over the map'); lift.title = 'Float over the map';
+  let hold = 0, at = null, from = null, lifted = false;
+  const cancel = () => { clearTimeout(hold); hold = 0; at = null; view.classList.remove('pressing'); };
+  view.addEventListener('pointerdown', e => {
+    if (e.target.closest('.zoom-ctl, .lift') || !e.isPrimary || (view._zoom?.s || 1) > 1.01) return;
+    at = from = { x: e.clientX, y: e.clientY }; lifted = false; view.classList.add('pressing');
+    hold = setTimeout(() => { hold = 0; view.classList.remove('pressing'); if (!at || !fig.isConnected) return; lifted = true; haptic(); liftDiagram(d, id, fig, e.pointerId, at); }, HOLD_MS);
+  });
+  view.addEventListener('pointermove', e => { if (hold && from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > 10) cancel(); else if (at) at = { x: e.clientX, y: e.clientY }; }); // moving first scrolls the text
+  view.addEventListener('contextmenu', e => { if (at || lifted) e.preventDefault(); }); // no callout menu under a held finger
+  view.addEventListener('pointerup', cancel); view.addEventListener('pointercancel', cancel);
+  view.addEventListener('touchmove', e => { if (lifted) e.preventDefault(); }, { passive: false }); // once lifted, the finger drags the card, not the text
+  view.addEventListener('touchend', () => { lifted = false; });
+  return fig;
+}
+function dockSlot(d, id, parent, height) { // the diagram's place in the text while it floats: drop the card here, or tap Put back
+  const slot = element('div', '', parent, 'diagram-slot');
+  slot.style.height = height + 'px';
+  element('span', 'Drop here to put it back', slot).title = d.title;
+  button('Put back', () => dockDiagram(), slot).setAttribute('aria-label', 'Put the diagram back in the text');
+  slot._diagram = d; slot._id = id;
+  return slot;
+}
+function liftDiagram(d, id, fig, pointerId, at) {
+  closePeek();
+  const r = fig.querySelector('.zoom-view').getBoundingClientRect(), parent = fig.parentNode;
+  fig.replaceWith(dockSlot(d, id, parent, r.height)); // same height, so the text does not jump
+  pipPrefs.tucked = null; pipPrefs.w = clamp(r.width / innerWidth, PIP_MIN, pipMax());
+  showPip([d], id); pipPos.x = r.left - 4; pipPos.y = r.top - 4; placePip();
+  if (pointerId !== undefined && at) pip._grab(pointerId, at); // the finger keeps dragging the card it just lifted
+  else { setPipWidth(pipMax(), true); savePip(); } // it comes out at full size; making it smaller is the reader's call
+}
+function dockDiagram() {
+  if (!pip) return; closePeek(); pip.hidden = true; pip.classList.remove('lifted');
+  const slot = panel.querySelector('.diagram-slot'); if (slot) inlineDiagram(slot._diagram, slot._id, slot.parentNode, slot);
+}
+
+// ---------------------------------------------------------------- phone: floating diagram card
+// One surface, no modes: drag or throw the card to a corner, tuck it off an edge, and pinch it.
+// Pinching out first grows the card to full width, then zooms inside the diagram; pinching in undoes it in reverse.
+let pip = null, pipList = [], pipId = null;
+const pipPrefs = Object.assign({ corner: 'br', w: 0.46, small: 0.46, tucked: null }, loadPrefSafe('tgeo.pip'));
+function loadPrefSafe(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } }
+function savePip() { try { localStorage.setItem('tgeo.pip', JSON.stringify(pipPrefs)); } catch {} }
+function aspectOf(d) { const m = /viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"/.exec(d.svg); return m ? +m[2] / +m[1] : .7; }
+const PIP_MIN = .3, pipMax = () => (innerWidth - 20) / innerWidth;
+const pipZoom = () => pip && pip.querySelector('.zoom-view')?._zoom;
+function showPip(list, id, keep) {
+  pipList = list; pipId = id;
+  if (!list.length) { if (pip) pip.hidden = true; return; }
+  if (!pip) buildPip();
+  const body = pip.querySelector('.pip-body'); body.replaceChildren();
+  buildDiagram(list[0], id, body, { pinch: false, dblTap: false });
+  pip._aspect = aspectOf(list[0]); pip.hidden = false; sizePip(); if (!keep) snapPip(0, 0, true);
+  requestAnimationFrame(() => body.querySelectorAll('figure.diagram').forEach(fitParts));
+}
+function pipRect() { const w = clamp(pipPrefs.w, PIP_MIN, pipMax()) * innerWidth; return { w, h: w * (pip._aspect || .7) + 8 }; }
+function sizePip(anim) {
+  const { w, h } = pipRect(); pip.classList.toggle('full', pipPrefs.w >= pipMax() - .005);
+  pip.style.transition = anim && !reduced.matches ? 'width .3s cubic-bezier(.23,1,.32,1), height .3s cubic-bezier(.23,1,.32,1), scale .18s cubic-bezier(.23,1,.32,1), box-shadow .18s ease-out, opacity .15s ease-out' : ''; // '' keeps the CSS lift transition
+  pip.style.width = w + 'px'; pip.style.height = h + 'px';
+  if (anim) setTimeout(() => pip.querySelectorAll('figure.diagram').forEach(fitParts), 320);
+}
+function pipTarget() {
+  const { w, h } = pipRect(), m = 10, brand = document.querySelector('.brand')?.getBoundingClientRect();
+  const top = (brand ? brand.bottom : 60) + m, bottom = innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock')) || 58) - h - 70;
+  const y = pipPrefs.corner[0] === 't' ? top : Math.max(top, bottom);
+  if (pipPrefs.tucked) return { x: pipPrefs.tucked === 'l' ? -w + 24 : innerWidth - 24, y };
+  return { x: pipPrefs.corner[1] === 'l' ? m : innerWidth - w - m, y };
+}
+const pipPos = { x: 0, y: 0, vx: 0, vy: 0, raf: 0 };
+function placePip() { pip.style.transform = `translate(${pipPos.x}px, ${pipPos.y}px)`; }
+function snapPip(vx, vy, jump) {
+  const t = pipTarget(); cancelAnimationFrame(pipPos.raf); pip.classList.toggle('tucked', Boolean(pipPrefs.tucked));
+  if (jump || reduced.matches) { pipPos.x = t.x; pipPos.y = t.y; placePip(); return; }
+  pipPos.vx = vx; pipPos.vy = vy; const resp = .42, z = Math.hypot(vx, vy) > 400 ? .8 : 1, k = (2 * Math.PI / resp) ** 2, c = 4 * Math.PI * z / resp; let t0 = performance.now();
+  const step = now => { const dt = Math.min((now - t0) / 1e3, .032); t0 = now;
+    for (const [p, v, g] of [['x', 'vx', t.x], ['y', 'vy', t.y]]) { pipPos[v] += (-k * (pipPos[p] - g) - c * pipPos[v]) * dt; pipPos[p] += pipPos[v] * dt; } // independent X and Y springs
+    placePip(); if (Math.abs(pipPos.x - t.x) + Math.abs(pipPos.y - t.y) < .5 && Math.hypot(pipPos.vx, pipPos.vy) < 8) { pipPos.x = t.x; pipPos.y = t.y; placePip(); return; }
+    pipPos.raf = requestAnimationFrame(step); };
+  pipPos.raf = requestAnimationFrame(step);
+}
+function setPipWidth(w, anim) { pipPrefs.w = clamp(w, PIP_MIN, pipMax()); if (pipPrefs.w < .8) pipPrefs.small = pipPrefs.w; sizePip(anim); snapPip(0, 0); }
+function expandPip() { pipPrefs.tucked = null; setPipWidth(pipMax(), true); savePip(); }
+function shrinkPip() { pipZoom()?.reset(); setPipWidth(pipPrefs.small || .46, true); savePip(); }
+function buildPip() {
+  pip = element('div', '', document.body, 'pip'); pip.hidden = true; pip.setAttribute('role', 'group'); pip.setAttribute('aria-label', 'Diagram');
+  element('div', '', pip, 'pip-body');
+  button('', e => { e.stopPropagation(); dockDiagram(); }, pip, 'pip-dock').setAttribute('aria-label', 'Put the diagram back in the text');
+  const pts = new Map(); let start = null, hist = [], pinchD = 0, moved = false, quiet = false, lastTap = 0;
+  pip._grab = (id, at) => { // continue a drag that began on the inline diagram, under the same finger
+    const old = pipRect().w, fx = (at.x - pipPos.x) / old, fy = (at.y - pipPos.y) / (old * (pip._aspect || .7));
+    pipPrefs.w = pipMax(); sizePip(true); const { w, h } = pipRect(); // lifted cards open at full size; pinch or double-tap to shrink
+    pipPos.x = at.x - fx * w; pipPos.y = at.y - fy * (h - 8); placePip();
+    pts.set(id, { x: at.x, y: at.y }); start = { x: at.x - pipPos.x, y: at.y - pipPos.y, sx: at.x, sy: at.y };
+    hist = [[performance.now(), pipPos.x, pipPos.y]]; moved = true; quiet = false;
+    try { pip.setPointerCapture(id); } catch {} pip.classList.add('dragging', 'lifted');
+  };
+  const dropSlot = () => panel.querySelector('.diagram-slot');
+  const overSlot = (slot, x, y) => { const r = slot.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+  pip.addEventListener('click', e => { if (quiet) { quiet = false; e.stopPropagation(); e.preventDefault(); } }, true);
+  pip.addEventListener('pointerdown', e => {
+    quiet = false; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); cancelAnimationFrame(pipPos.raf);
+    if (pts.size === 1) { start = { x: e.clientX - pipPos.x, y: e.clientY - pipPos.y, sx: e.clientX, sy: e.clientY }; hist = [[e.timeStamp, pipPos.x, pipPos.y]]; moved = false; }
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinchD = Math.hypot(a.x - b.x, a.y - b.y); moved = true; start = null; pip.style.transition = 'none'; }
+  });
+  pip.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size >= 2 && pinchD) {
+      const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y); let f = d / pinchD; pinchD = d;
+      const z = pipZoom(), cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2;
+      if (f > 1) { // grow the card first, then zoom inside it
+        const room = pipMax() / pipPrefs.w, g = Math.min(f, room); if (g > 1.0005) { pipPrefs.w *= g; sizePip(); snapPip(0, 0, true); } f /= g; if (f > 1.0005 && z) z.zoomAt(f, cx, cy);
+      } else if (f < 1) { // unzoom first, then shrink the card
+        if (z && z.s > 1.001) { const before = z.s; z.zoomAt(f, cx, cy); f = f * before / z.s; if (f > .9995) return; }
+        pipPrefs.w = Math.max(PIP_MIN, pipPrefs.w * f); sizePip(); snapPip(0, 0, true);
+      }
+      return;
+    }
+    if (!start || (pipZoom()?.s || 1) > 1.01) return; // zoomed: one finger pans the diagram instead
+    if (!moved && Math.hypot(e.clientX - start.sx, e.clientY - start.sy) < 6) return;
+    if (!moved) { try { pip.setPointerCapture(e.pointerId); } catch {} pip.classList.add('dragging'); }
+    moved = true; pipPos.x = e.clientX - start.x; pipPos.y = e.clientY - start.y; placePip(); hist.push([e.timeStamp, pipPos.x, pipPos.y]); if (hist.length > 6) hist.shift();
+    const slot = dropSlot();
+    if (slot) { const over = overSlot(slot, e.clientX, e.clientY); if (over !== slot.classList.contains('over')) { slot.classList.toggle('over', over); pip.classList.toggle('over-slot', over); if (over) haptic(); } }
+  });
+  const end = e => {
+    if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size) return;
+    pip.classList.remove('dragging'); if (moved) quiet = true;
+    if (pinchD) { pinchD = 0; start = null; if (pipPrefs.w < .8) pipPrefs.small = pipPrefs.w; sizePip(); savePip(); snapPip(0, 0); pip.querySelectorAll('figure.diagram').forEach(fitParts); return; }
+    if (!start) return; start = null;
+    const slot = dropSlot(); pip.classList.remove('lifted', 'over-slot'); slot?.classList.remove('over');
+    if (moved && slot && overSlot(slot, e.clientX, e.clientY)) { dockDiagram(); return; } // dropped on its place in the text
+    if (!moved) { // tap: a tucked card comes back; a double-tap on empty space grows or shrinks it
+      if (pipPrefs.tucked) { pipPrefs.tucked = null; savePip(); snapPip(0, 0); quiet = true; return; }
+      if (e.target.closest('.part, .zoom-ctl, .pip-dock')) return;
+      if (e.timeStamp - lastTap < 300) { lastTap = 0; pip.classList.contains('full') ? shrinkPip() : expandPip(); } else lastTap = e.timeStamp;
+      return;
+    }
+    const a = hist[0], b = hist[hist.length - 1], dt = Math.max(1, b[0] - a[0]), vx = (b[1] - a[1]) / dt * 1e3, vy = (b[2] - a[2]) / dt * 1e3;
+    const { w, h } = pipRect(), now = pipPos.x + w / 2, cx = now + vx * .2, py = pipPos.y + vy * .2; // project where the throw is heading
+    if (now < 24) pipPrefs.tucked = 'l'; else if (now > innerWidth - 24) pipPrefs.tucked = 'r'; // tuck only when dragged half off an edge
+    else { pipPrefs.tucked = null; pipPrefs.corner = (py + h / 2 < innerHeight / 2 ? 't' : 'b') + (cx < innerWidth / 2 ? 'l' : 'r'); }
+    savePip(); snapPip(vx, vy);
+  };
+  pip.addEventListener('pointerup', end); pip.addEventListener('pointercancel', end);
+  addEventListener('resize', () => { if (!pip.hidden) { sizePip(); snapPip(0, 0, true); } });
+}
+
+// ---------------------------------------------------------------- draggable floating surfaces (desktop), positions remembered
+const POS_KEY = 'tgeo.pos2.'; // v2: positions saved before Search learned to follow the panel are dropped once
+const loadPref = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const storePref = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+function clampInto(el) {
+  const r = el.getBoundingClientRect(), m = 8; let dx = 0, dy = 0;
+  if (r.right > innerWidth - m) dx = innerWidth - m - r.right; if (r.left + dx < m) dx = m - r.left;
+  if (r.bottom > innerHeight - m) dy = innerHeight - m - r.bottom; if (r.top + dy < m) dy = m - r.top;
+  if (dx || dy) { const p = el._pos || { x: 0, y: 0 }; place(el, p.x + dx, p.y + dy, true); }
+}
+let topZ = 6;
+function place(el, x, y, save) { el._pos = { x, y }; el.style.translate = x + 'px ' + y + 'px'; if (save && el._key) storePref(POS_KEY + el._key, el._pos);  if (el === inspector) followPanel(); }
+function draggable(el, key, handle = el, onFirst, persist = true) {
+  el._key = persist ? key : null; el._dragKey = key; el.classList.add('draggable');
+  const saved = persist ? loadPref(POS_KEY + key) : null;
+  if (saved && !mobile.matches) { onFirst && onFirst(); place(el, saved.x, saved.y); requestAnimationFrame(() => clampInto(el)); }
+  let start = null, moved = false, quiet = false;
+  handle.addEventListener('click', ev => { if (quiet) { quiet = false; ev.stopPropagation(); ev.preventDefault(); } }, true);
+  el.addEventListener('pointerdown', () => { if (el.matches('.inspector, .diagram-window, .concept-window')) el.style.zIndex = ++topZ; });
+  handle.addEventListener('pointerdown', e => {
+    if (mobile.matches || e.button !== 0 || e.target.closest('.win-close, input, a')) return;
+    quiet = false; const p = el._pos || { x: 0, y: 0 }; start = { x: e.clientX - p.x, y: e.clientY - p.y, cx: e.clientX, cy: e.clientY, id: e.pointerId }; moved = false;
+  });
+  addEventListener('pointermove', e => {
+    if (!start || e.pointerId !== start.id) return;
+    if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < 5) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
+    place(el, e.clientX - start.x, e.clientY - start.y);
+  });
+  const end = e => {
+    if (!start || e.pointerId !== start.id) return; start = null;
+    if (!moved) return;
+    el.classList.remove('dragging'); clampInto(el);
+    if (key === 'inspector' && el.getBoundingClientRect().left - workspace.getBoundingClientRect().left < 72) { dockInspector(); quiet = true; return; } // dropped near the left edge: dock it there
+    if (persist) storePref(POS_KEY + key, el._pos);
+    quiet = true; // a drag is not a press
+  };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  handle.addEventListener('dblclick', e => { if (mobile.matches || e.target.closest('button:not(.drag-handle)') && e.target !== handle) return; if (key === 'inspector') return dockInspector(); try { localStorage.removeItem(POS_KEY + key); } catch {} el._pos = null; el.style.translate = ''; });
+}
+function dockInspector() { try { localStorage.removeItem(POS_KEY + 'inspector'); } catch {} inspector._pos = null; inspector.style.translate = ''; workspace.classList.remove('floating'); followPanel(); }
+// Search, the map buttons and the diagram window keep to the left of a floating panel, wherever it is dragged.
+function followPanel() {
+  const ws = workspace.getBoundingClientRect(), left = ws.left + inspector.offsetLeft + (inspector._pos?.x || 0); // layout box plus target offset; the rect lags behind the translate transition
+  if (mobile.matches || !workspace.classList.contains('floating') || left + inspector.offsetWidth / 2 < ws.left + ws.width / 2) { workspace.style.removeProperty('--panel-room'); return; } // only a panel dragged to the right half pushes them aside
+  workspace.style.setProperty('--panel-room', Math.max(16, ws.right - left + 12) + 'px');
+}
+function floatInspector() {
+  if (workspace.classList.contains('floating')) return;
+  const r = inspector.getBoundingClientRect(); workspace.classList.add('floating');
+  const s = inspector.getBoundingClientRect(); const p = inspector._pos || { x: 0, y: 0 };
+  place(inspector, p.x + r.left - s.left, p.y + r.top - s.top);
+}
+if (!mobile.matches) {
+  const grip = document.createElement('div'); grip.className = 'drag-handle inspector-grip'; grip.title = 'Drag to move · double-click to dock on the left'; inspector.prepend(grip);
+  draggable(inspector, 'inspector', grip, floatInspector);
+  new ResizeObserver(followPanel).observe(inspector); addEventListener('resize', followPanel);
+  draggable(document.querySelector('.map-tools'), 'tools');
+  draggable($('reset'), 'reset');
+}
+// Desktop: Search lives at the top of the Browse panel, as a field; the phone keeps it floating over the map.
+function placeSearch() {
+  const t = $('searchTrigger');
+  if (mobile.matches) { if (t.parentNode !== $('stage')) $('stage').append(t); return; }
+  if (t.parentNode !== inspector) inspector.insertBefore(t, $('panel'));
+}
+placeSearch(); mobile.addEventListener('change', placeSearch);
+
+let peekCard = null, peekPart = null;
+// The card appears beside the tapped part (below it, or above where there is no room), kept inside the viewport and clear of the part.
+// On a phone it stays a bottom sheet.
+function placePeek(g) {
+  const near = !mobile.matches && g && g.isConnected; peekCard.classList.toggle('near', near);
+  if (!near) { peekCard.style.left = peekCard.style.top = ''; return; }
+  const r = g.getBoundingClientRect(), w = peekCard.offsetWidth, h = peekCard.offsetHeight, m = 10;
+  const left = clamp(r.left + r.width / 2 - w / 2, m, innerWidth - w - m);
+  let top = r.bottom + 10; if (top + h > innerHeight - m) top = r.top - h - 10;
+  peekCard.style.left = left + 'px'; peekCard.style.top = clamp(top, m, innerHeight - h - m) + 'px';
+}
+// Dev/testing mode (?dev=1, or Alt+D): shows hotspot boxes and outlines and part ids. Normal mode keeps parts tappable but nearly invisible.
+function setDev(on) { document.body.classList.toggle('dev', on); try { localStorage.setItem('tgeo.dev', on ? '1' : ''); } catch {} }
+try { const q = new URLSearchParams(location.search).get('dev'); if (q !== null) setDev(q !== '0'); else if (localStorage.getItem('tgeo.dev')) setDev(true); } catch {}
+addEventListener('keydown', e => { if (e.altKey && (e.key === 'd' || e.key === 'D')) { setDev(!document.body.classList.contains('dev')); e.preventDefault(); } });
+function peek(part, g, here) {
+  if (!peekCard) {
+    peekCard = element('div', '', document.body, 'peek glass'); peekCard.setAttribute('role', 'dialog'); peekCard.tabIndex = -1;
+    peekCard.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); peekCard.click(); } });
+    peekCard.addEventListener('click', () => { if (peekPart && peekPart.concept && peekPart.concept !== peekCard.dataset.here) { const c = peekPart.concept; closePeek(); if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip(); document.querySelectorAll('.diagram-window .zoom-view').forEach(v => v._zoom?.reset()); locate(c, { collapse: true }); } });
+    let y0 = null, dy = 0;
+    peekCard.addEventListener('pointerdown', e => { y0 = e.clientY; dy = 0; peekCard.setPointerCapture(e.pointerId); peekCard.classList.add('drag'); });
+    peekCard.addEventListener('pointermove', e => { if (y0 === null) return; dy = e.clientY - y0; peekCard.style.translate = '0 ' + (dy > 0 ? dy : -12 * (1 - Math.exp(dy / 40))) + 'px'; });
+    const end = e => { if (y0 === null) return; y0 = null; peekCard.classList.remove('drag'); peekCard.style.translate = ''; if (dy > 40) { closePeek(); e.stopPropagation(); peekCard.addEventListener('click', ev => ev.stopImmediatePropagation(), { once: true, capture: true }); } };
+    peekCard.addEventListener('pointerup', end); peekCard.addEventListener('pointercancel', end);
+    document.addEventListener('pointerdown', e => { if (peekCard.classList.contains('open') && !peekCard.contains(e.target) && !e.target.closest('.diagram .part')) closePeek(); }, true);
+  }
+  document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); g.classList.add('active');
+  peekPart = part; peekCard.dataset.here = here;
+  const target = part.concept && model.index ? model.index.get(part.concept) : undefined, n = target !== undefined ? model.nodes[target] : null;
+  const c = n && n.concept || {};
+  const text = (c.description && c.description.en) || (evidenceReady() && (c.description_findings || []).map(f => (original.scientific_findings || []).find(x => x.id === f)?.statement).filter(Boolean).join(' ')) || c.summary || part.caption_en;
+  const go = Boolean(n) && part.concept !== here;
+  peekCard.replaceChildren();
+  const head = element('div', '', peekCard, 'peek-head'); element('b', n ? en(n) : part.label_en, head); if (document.body.classList.contains('dev')) element('small', part.part + ' → ' + (part.concept || 'no concept'), head); if (go) element('span', '›', head, 'peek-go');
+  element('p', text.length > 180 ? text.slice(0, text.lastIndexOf(' ', 176)) + '…' : text, peekCard);
+  if (!n) element('small', 'Not yet a concept in the atlas', peekCard);
+  else if (!go) element('small', 'You are here', peekCard);
+  peekCard.classList.toggle('can-go', go); peekCard.setAttribute('aria-label', (n ? en(n) : part.label_en) + (go ? ', open concept' : ''));
+  peekCard.classList.add('open');
+  placePeek(g);
+}
+// Esc peels one layer at a time: peek card, then the diagram window, then the map's own Esc handling.
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  if (peekCard && peekCard.classList.contains('open')) closePeek();
+  else if (pip && !pip.hidden && pip.classList.contains('full')) shrinkPip();
+  else if (pip && !pip.hidden) dockDiagram();
+  else if (!mobile.matches && conceptWins.size) { const top = [...conceptWins.values()].sort((a, b) => (+b.style.zIndex || 0) - (+a.style.zIndex || 0))[0]; closeConceptWin(top._i); }
+  else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+function closePeek() { if (!peekCard) return; peekCard.classList.remove('open'); peekPart = null; document.querySelectorAll('.diagram .part.active').forEach(x => x.classList.remove('active')); }
+
 function detail(i) {
+  if (!mobile.matches) return openConceptWin(i); // desktop: Browse stays put; the concept opens in its own window
+  renderDetail(i);
+}
+function renderDetail(i, into, win) {
+  const panelContent = into || $('panelContent');
   const n = model.nodes[i]; if (!n) return;
-  setPanel(en(n));
+  if (into) { panelSerial++; into.replaceChildren(); } else setPanel(en(n));
   element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
   const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
-  const actions = element('div', '', panelContent, 'actions');
-  button('Center on map', () => locate(i, { collapse: true }), actions);
-  if (n.parent >= 0 || kids[i]?.length) button('Browse here', () => focusOn(kids[i]?.length ? i : n.parent), actions);
-  for (const a of assetsBy.get(n.id) || []) if (a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file)) button('Open ' + a.caption_en, () => openLab(a), actions);
+  // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
+  const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
+  if (labs.length) { const actions = element('div', '', panelContent, 'actions'); for (const a of labs) button('Open ' + a.caption_en, () => openLab(a), actions); }
   const ov = inspectorSection('Overview', true);
   const c = n.concept || {};
   if (n.status === 'core') {
-    showDefinition(c, ov);
+    if (isNav(n)) { // a folder that organises the map, not a sourced concept
+      panelContent.querySelector('.chip')?.classList.add('nav');
+      const ks = kids[i] || [];
+      element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
+      element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
+    } else {
+      renderDiagrams(n.id, ov, win); // the diagram leads, the description follows
+      showDefinition(c, ov);
+    }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
     if (cats.length) element('p', 'Categories: ' + cats.join(' · '), ov, 'eyebrow');
     if (c.review && c.review.scientific) element('p', 'Scientific review: ' + c.review.scientific, ov, 'eyebrow');
@@ -413,9 +982,11 @@ function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
   if (i === undefined || i < 0) return;
   if (collapse && mobile.matches) { setSheet(false, true); syncInset(); }
+  const fly = () => world.select(i, { fly: true, zoom: Math.max(world.camera.z, 1.25), silent: true });
+  if (!mobile.matches) { nodeBias = { x: 0, y: 0 }; fly(); } // desktop: start the camera first, so the new windows know where the node will end up
   detail(i);
   if (collapse && mobile.matches) { setSheet(false, true); syncInset(); }
-  world.select(i, { fly: true, zoom: Math.max(world.camera.z, 1.25), silent: true });
+  if (mobile.matches) fly();
 }
 world.on('place', chain => { $('mapTitle').textContent = chain.length ? chain.map(v => en(model.nodes[v])).join(' › ') : 'All branches'; });
 world.on('select', i => { if (i >= 0) { const n = model.nodes[i]; if (n) { detail(i); syncInset(); world.flyTo({ x: world.worldPosition(i).x, y: world.worldPosition(i).y, z: Math.max(world.camera.z, 0.9) }); } } else if (mobile.matches) { setSheet(false); syncInset(); } });
@@ -435,6 +1006,7 @@ function openSearch() {
   if (!searchRows) buildSearch();
   if (!$('search')) {
     setPanel('Search'); $('browseBack').hidden = false; panelContent.append($('searchTemplate').content.cloneNode(true));
+    { const sw = panelContent.querySelector('.lang-switch'); syncLangSwitch(sw); sw.onclick = toggleLang; }
     const input = $('search'), list = panelContent.querySelector('.concept-list');
     function update() {
       const q = fold(input.value.trim());
@@ -459,11 +1031,10 @@ function openLab(asset) {
 $('labDialog').addEventListener('close', () => $('labFrame')?.remove());
 
 // ---------------------------------------------------------------- sheet and chrome
-function syncInset() { const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
-{ const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); }; }
+function syncInset() { const px = mobile.matches ? (sheet.open ? Math.round(inspector.offsetHeight - sheet.target) : 66) : 0; workspace.style.setProperty('--inset', px + 'px'); world.setInset(px + (mobile.matches ? 58 : 0)); }
+{ const raw = setSheet; setSheet = function (open, immediate) { raw(open, immediate); syncInset(); syncChrome(); }; }
 $('searchTrigger').onclick = openSearch;
 $('browseBack').onclick = () => { focusOn(-1); setSheet(true); panelContent.querySelector('h2')?.focus(); };
-$('fit').onclick = () => world.fit();
 $('reset').onclick = () => {
   if (!model) return;
   if (location.hash) history.replaceState(history.state, '', location.href.split('#')[0]);
@@ -473,18 +1044,50 @@ $('reset').onclick = () => {
   setSheet(false);
   world.fit();
 };
+// Controls and chrome appear when they can help: Reset once the view has moved off home, the title only while the whole map is in view.
+function syncChrome() {
+  const h = world.homeView(), c = world.camera;
+  const away = world.selected >= 0 || focus >= 0 || !!$('search') || (h && (Math.abs(Math.log(c.z / h.z)) > .1 || Math.hypot(c.x - h.x, c.y - h.y) * c.z > 48));
+  $('reset').classList.toggle('away', !!away);
+  document.querySelector('.brand').classList.toggle('quiet', !!h && (c.z > h.z * 1.4 || (mobile.matches && sheet.open)));
+}
+world.on('camera', syncChrome);
 $('zoomin').onclick = () => world.zoomAt(1.4);
 $('zoomout').onclick = () => world.zoomAt(1 / 1.4);
-$('langToggle').onclick = () => { lang = lang === 'en' ? 'th' : 'en'; world.setLang(lang); $('langToggle').textContent = lang === 'en' ? 'EN' : 'ไทย'; $('langToggle').setAttribute('aria-pressed', lang === 'th'); world.state.place = null; if (world.selected >= 0) { const i = world.selected, open = sheet.open; detail(i); if (!open) setSheet(false, true); } else if (!$('search')) renderBrowse(); };
-canvas.addEventListener('keydown', e => {
-  const k = e.key, step = 80 / world.camera.z, c = world.camera;
-  if (k === '+' || k === '=') { e.preventDefault(); $('zoomin').onclick(); } else if (k === '-') { e.preventDefault(); $('zoomout').onclick(); } else if (k === '0') { e.preventDefault(); world.fit(); }
-  else if (k.startsWith('Arrow')) { e.preventDefault(); world.flyTo({ x: c.x + (k === 'ArrowRight' ? step : k === 'ArrowLeft' ? -step : 0), y: c.y + (k === 'ArrowDown' ? step : k === 'ArrowUp' ? -step : 0), z: c.z }); }
-});
+// The label-language switch lives in search, where language already matters.
+function syncLangSwitch(b) { b.textContent = 'Map labels: ' + (lang === 'en' ? 'English' : 'ไทย'); b.setAttribute('aria-pressed', lang === 'th'); }
+function toggleLang() {
+  lang = lang === 'en' ? 'th' : 'en'; world.setLang(lang); document.querySelectorAll('.lang-switch').forEach(syncLangSwitch); world.state.place = null;
+  if ($('search')) return;
+  if (world.selected >= 0) { const i = world.selected, open = sheet.open; detail(i); if (!open) setSheet(false, true); } else renderBrowse();
+}
+// Keyboard: nothing here animates except the camera spring, which stays interruptible so a held key moves continuously.
+function mapKey(e) {
+  const k = e.key, big = e.shiftKey ? 3 : 1, c = world.camera, step = 80 * big / c.z;
+  if (k === '+' || k === '=') $('zoomin').onclick(); else if (k === '-' || k === '_') $('zoomout').onclick();
+  else if (k === '0') world.fit(); else if (k === 'Home') $('reset').onclick();
+  else if (k.startsWith('Arrow')) world.flyTo({ x: c.x + (k === 'ArrowRight' ? step : k === 'ArrowLeft' ? -step : 0), y: c.y + (k === 'ArrowDown' ? step : k === 'ArrowUp' ? -step : 0), z: c.z });
+  else return false;
+  e.preventDefault(); return true;
+}
+const SHORTCUTS = [['/ or Ctrl+F', 'Search'], ['Esc', 'Close search, panel or this list'], ['+  −', 'Zoom'], ['0', 'Fit the whole map'], ['Home', 'Reset position'], ['Arrows (Shift = faster)', 'Pan'], ['?', 'This list']];
+let shortcutList = null;
+function toggleShortcuts(show = !shortcutList) {
+  if (!show) { shortcutList?.remove(); shortcutList = null; return; }
+  shortcutList = element('div', '', $('stage'), 'shortcuts glass'); shortcutList.setAttribute('role', 'dialog'); shortcutList.setAttribute('aria-label', 'Keyboard shortcuts');
+  element('h2', 'Keyboard shortcuts', shortcutList);
+  for (const [keys, what] of SHORTCUTS) { const row = element('p', '', shortcutList); element('kbd', keys, row); element('span', what, row); }
+}
 document.addEventListener('keydown', e => {
   if ($('labDialog').open) return;
-  if (e.key === 'Escape') { if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); }
-  else if (e.key === '/' && !e.altKey && !e.ctrlKey && !e.metaKey && !e.target.matches('input,textarea,[contenteditable]')) { e.preventDefault(); openSearch(); }
+  const typing = e.target.matches('input,textarea,[contenteditable]');
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && (e.key === 'f' || e.key === 'F')) { e.preventDefault(); toggleShortcuts(false); if ($('search')) { $('search').focus(); $('search').select(); } else openSearch(); return; }
+  if (e.key === 'Escape') { if (shortcutList) toggleShortcuts(false); else if (mobile.matches && sheet.open) setSheet(false); else if ($('search') || world.selected >= 0) renderBrowse(true); return; }
+  if (typing || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === '/') { e.preventDefault(); toggleShortcuts(false); openSearch(); }
+  else if (e.key === '?') { e.preventDefault(); toggleShortcuts(); }
+  else if (shortcutList) toggleShortcuts(false);
+  else if (e.target === canvas || e.target === document.body) mapKey(e);
 });
 mobile.addEventListener('change', () => { world.setTop(mobile.matches ? 64 : 20); setSheet(false, true); world.resize(); });
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);
@@ -514,6 +1117,8 @@ function velocity(list, t) {
   return d >= 5 && t-last.t < 75 ? {x:(last.x-first.x)*1000/d, y:(last.y-first.y)*1000/d} : {x:0,y:0};
 }
 function sheetDistance() { return Math.max(0, inspector.offsetHeight-sheetToggle.offsetHeight-1); }
+// Phone sheet detents: closed, half (the reading height) and full screen; drag the top bar between them.
+function halfOffset() { const h = inspector.offsetHeight; return Math.max(0, h - Math.min(innerHeight*.54, h - 66)); }
 function renderSheet() {
   inspector.style.transform = mobile.matches ? 'translateY(' + sheet.y + 'px)' : '';
   inspector.classList.toggle('closed', !sheet.open && !sheet.frame && !sheet.grab);
@@ -533,10 +1138,13 @@ function setSheet(open, immediate = false) {
   const closing = mobile.matches && !open;
   if (closing && panel.contains(document.activeElement)) sheetToggle.focus({preventScroll:true});
   sheet.open = open;
+  if (!open) sheet.full = false;
+  workspace.classList.toggle('sheet-full', Boolean(mobile.matches && sheet.full));
   sheetToggle.setAttribute('aria-expanded', open);
   panel.inert = closing;
   panel.setAttribute('aria-hidden', String(closing));
-  sheet.target = open ? 0 : sheetDistance();
+  sheet.target = !mobile.matches || (open && sheet.full) ? 0 : open ? halfOffset() : sheetDistance();
+  panel.style.setProperty('--sheet-hidden', (mobile.matches && open ? sheet.target : 0) + 'px');
   if (!mobile.matches || immediate || reduced.matches) {
     cancelAnimationFrame(sheet.frame);
     sheet.y = sheet.target;
@@ -584,7 +1192,10 @@ function releaseSheet(e) {
   if (g.moved && !cancelled) {
     const speed = clamp(velocity(g.samples, e.timeStamp).y,-1500,1500);
     sheet.vy = speed;
-    setSheet(sheet.y + speed*.17 < sheetDistance()/2);
+    const aim = sheet.y + speed*.17, stops = [0, halfOffset(), sheetDistance()];
+    const stop = stops.reduce((a, b) => Math.abs(b-aim) < Math.abs(a-aim) ? b : a);
+    sheet.full = stop === 0;
+    setSheet(stop !== stops[2]);
     suppressSheetClick = true;
     setTimeout(() => { suppressSheetClick = false; }, 0);
   } else setSheet(sheet.open);
