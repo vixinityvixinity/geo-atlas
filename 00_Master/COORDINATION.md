@@ -73,3 +73,20 @@ python -B -X utf8 08_Tools/verification/tgeo.py all --gate
 ```
 
 On the Windows workspace use the bundled `02_OCR/work/python/python.exe`. See `08_Tools/verification/README.md`.
+
+## Paid model runs via GitHub Actions
+
+Paid API scripts run in the `Paid script run` workflow (`.github/workflows/paid-run.yml`) with the repo secret `ANTHROPIC_API_KEY`. Threads trigger it; nobody pastes commands on the PC and nobody handles the key.
+
+```
+gh workflow run paid-run.yml --ref main -f branch=claude/<branch> -f job=descriptions-pick -f cap=1.50
+gh workflow run paid-run.yml --ref main -f branch=claude/<branch> -f job=followup-review -f cap=2 -f arg=<dir under repo>
+gh run list --workflow paid-run.yml --limit 3     # then: gh run view <id> --log
+```
+
+Rules:
+- Manual dispatch only, from `main`, owner only. `cap` is required (> 0, max 10) and passed to the script, which stops at it; the run fails otherwise.
+- `branch` must be `claude/*`; results are committed back to it as `paid-run: <job>`, never to `main`. Commits pushed by Actions do not start CI: push an empty-free follow-up commit or re-run `verify` yourself.
+- Only jobs in `08_Tools/actions/allowlist.json` run (read from `main`). To add one, open a PR; the script must enforce its own cap (`TGEO_CAP` env or `--cap`). Jobs needing files absent from the repo (textbook PDFs, e.g. `followup_paid.py scan`) cannot run here.
+- The job script itself comes from the target branch and sees the key: read the branch diff before dispatching.
+- Results are provisional candidates as usual.

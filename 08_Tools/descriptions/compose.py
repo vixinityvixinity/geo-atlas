@@ -20,7 +20,8 @@ DATA = ROOT / "03_Atlas_Core/data"
 OUT = ROOT / "03_Atlas_Core/proposals/descriptions-fill"
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 PRICES = {HAIKU: (0.10, 0.50), SONNET: (2.0, 10.0)}  # $/M in, out, as in describe.py
-CAP, BATCH, MOST = 3.0, 20, 3
+BATCH, MOST = 20, 3
+CAP = float(os.environ.get("TGEO_CAP", "3.0"))  # the Actions runner passes the caller's cap here
 SYSTEM = """You assemble descriptions for a geography atlas. For each concept you get its name and numbered statements.
 Choose 1 to 3 statement numbers that together best describe the concept, the defining statement first.
 Skip statements that repeat each other, are trivia, or need missing context to be understood.

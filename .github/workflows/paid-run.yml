@@ -1,0 +1,78 @@
+name: Paid script run
+# Manual only: never pull_request, push or fork events, so the API key cannot be reached from untrusted code.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch to run on and commit results to (never main)
+        required: true
+        type: string
+      job:
+        description: Allowlisted job id from 08_Tools/actions/allowlist.json
+        required: true
+        type: string
+      cap:
+        description: Dollar cap, required, greater than 0 and at most 10
+        required: true
+        type: string
+      arg:
+        description: Optional repo-relative path argument if the job takes one
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paid-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    if: github.actor == github.repository_owner || github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Validate inputs
+        env:
+          BRANCH: ${{ inputs.branch }}
+          CAP: ${{ inputs.cap }}
+        run: |
+          [[ "$BRANCH" =~ ^claude/[A-Za-z0-9._/-]+$ ]] || { echo "branch must match claude/*"; exit 1; }
+          [[ "$CAP" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "cap is required and numeric"; exit 1; }
+      # Trusted tooling: the allowlist and wrapper always come from main, never from the target branch.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.branch }}
+          path: work
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run job
+        working-directory: work
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JOB: ${{ inputs.job }}
+          CAP: ${{ inputs.cap }}
+          ARG: ${{ inputs.arg }}
+        run: |
+          python -I -B -X utf8 ../trusted/08_Tools/actions/paid_run.py ../trusted/08_Tools/actions/allowlist.json "$JOB" "$CAP" "$ARG"
+      - name: Commit results to the branch
+        working-directory: work
+        env:
+          BRANCH: ${{ inputs.branch }}
+          JOB: ${{ inputs.job }}
+          CAP: ${{ inputs.cap }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "paid-run: $JOB (cap \$$CAP)"
+          git push origin "HEAD:refs/heads/$BRANCH"
