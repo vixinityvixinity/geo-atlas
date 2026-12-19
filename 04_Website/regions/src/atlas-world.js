@@ -38,6 +38,16 @@
     const on = (n, f) => { S.listeners[n] = f; };
     const emit = (n, a, b) => { if (S.listeners[n]) S.listeners[n](a, b); };
     const reduced = () => reducedQuery.matches;
+    function fallback() {
+      S.gpu?.remove();
+      S.gpu = S.lod = null;
+      S.labelKey = '';
+      invalidate();
+    }
+    if (new URLSearchParams(location.search).get('gpu') === '1') {
+      try { S.gpu = root.AtlasGPU.create(canvas, S, fallback); }
+      catch (error) { console.warn('WebGL initialization failed', error); }
+    }
 
     // ---------- model ----------
     function setModel(model, hx, hy, colors, regions) {
@@ -55,6 +65,7 @@
       for (let i = 0; i < S.N; i++) grow(hx[i], hy[i]);
       for (const r of S.regions) if (r.depth === 0) for (const l of r.coarse) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
       S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 };
+      if (S.gpu) S.lod = root.AtlasLOD.create(S);
       paint(); S.grid.clear(); fit({ instant: true }); invalidate();
     }
     function setRegions(regions) {
@@ -211,6 +222,14 @@
 
     // ---------- hit testing ----------
     function candidatesNear(sx, sy, reach) {
+      if (S.gpu) {
+        const out = [];
+        for (const i of S.visible) {
+          const d = Math.hypot(S.sx[i] - sx, S.sy[i] - sy);
+          if (d <= reach) out.push({ i, d });
+        }
+        return out.sort((a, b) => a.d - b.d);
+      }
       if (!S.grid.size) regrid();
       const w = toWorld(sx, sy), rw = reach / S.cam.z, out = [], seen = new Set();
       const test = i => { if (seen.has(i)) return; seen.add(i); const d = Math.hypot(toScreenX(px(i)) - sx, toScreenY(py(i)) - sy); if (d <= reach) out.push({ i, d }); };
@@ -403,7 +422,7 @@
       const x0 = toScreenX(r.box[0]), x1 = toScreenX(r.box[2]), y0 = toScreenY(r.box[1]), y1 = toScreenY(r.box[3]), w = Math.min(S.W, x1) - Math.max(0, x0), h = Math.min(S.H - S.inset, y1) - Math.max(S.top, y0);
       return w > 90 && h > 60;
     };
-    const onScreen = i => S.sx[i] > -20 && S.sx[i] < S.W + 20 && S.sy[i] > -20 && S.sy[i] < S.H - S.inset + 20;
+    const onScreen = i => (!S.lod || S.lod.visible(i)) && S.sx[i] > -20 && S.sx[i] < S.W + 20 && S.sy[i] > -20 && S.sy[i] < S.H - S.inset + 20;
 
     // ---------- drawing ----------
     // Render the same base layer once in world coordinates for moving cameras. No
@@ -427,6 +446,15 @@
     }
 
     function draw(dt = 1000, now = performance.now()) {
+      if (!S.gpu) return render(dt, now);
+      try { return render(dt, now); }
+      catch (error) {
+        console.warn('Switching map to Canvas', error);
+        fallback();
+        return render(dt, now);
+      }
+    }
+    function render(dt, now) {
       const { W, H, DPR, cam, N } = S, model = S.model, dark = S.dark, ink = dark ? INK.dark : INK.light;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.clearRect(0, 0, W, H);
@@ -435,7 +463,7 @@
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
       let tp1;
-      const cached = busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
+      const cached = !S.gpu && busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
         !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
       if (cached) {
         const { layer, z: scale } = overview();
@@ -470,8 +498,8 @@
           placeLabels(now);
           S.labelKey = stamp;
           locateView();
-        } else if (!cached && prev && z >= cacheZoom && now - S.labelAt >= 110 &&
-          (Math.hypot(cx - prev.x, cy - prev.y) * z > Math.min(W, H) / 3 || z > prev.z * 1.5)) {
+        } else if (!cached && prev && (S.gpu || z >= cacheZoom) && now - S.labelAt >= 110 &&
+          (Math.hypot(cx - prev.x, cy - prev.y) * z > Math.min(W, H) / 3 || z > prev.z * 1.5 || (S.gpu && z < prev.z * 0.75))) {
           placeLabels(now, true);
         }
       }
@@ -488,12 +516,18 @@
         if (!l.on && l.alpha <= 0) { S.labels.delete(i); continue; }
         const r = rectOf(l); if (r.x1 < 0 || r.x0 > W || r.y1 < 0 || r.y0 > H) continue;
         if (l.on) S.labelRects.push(r);
-        ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
+        const alpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
+        if (S.gpu) {
+          S.gpu.label(l, r, alpha, kind < 2 ? S.nodeInk[i] : ink, halo);
+          continue;
+        }
+        ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = alpha;
         ctx.lineWidth = kind === 2 ? 3 : 3.4; ctx.strokeStyle = halo; ctx.fillStyle = kind < 2 ? (S.nodeInk[i] || S.ink[model.nodes[i].branch]) : ink;
         const tx = l.al === 0 ? r.x0 + 1 : l.al === 1 ? (r.x0 + r.x1) / 2 : r.x1 - 1;
         l.lines.forEach((s, k) => ctx.strokeText(s, tx, r.y0 + (k + 0.5) * l.lh)); l.lines.forEach((s, k) => ctx.fillText(s, tx, r.y0 + (k + 0.5) * l.lh));
       }
       ctx.globalAlpha = 1;
+      S.gpu?.finish();
       const tp3 = performance.now(), pr = S.prof || (S.prof = { under: 0, nodes: 0, labels: 0 });
       pr.under = pr.under * 0.9 + (tp1 - tp0) * 0.1; pr.nodes = pr.nodes * 0.9 + (tp2 - tp1) * 0.1; pr.labels = pr.labels * 0.9 + (tp3 - tp2) * 0.1;
       return fading;
@@ -512,7 +546,8 @@
         sx: new Float32Array(N), sy: new Float32Array(N), rad: new Float32Array(N), visible: []
       };
       const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
-      project(view, W, H, cx, cy, z, hh);
+      if (S.gpu) S.lod.project(hh, radius);
+      else project(view, W, H, cx, cy, z, hh);
       const { sx, sy, rad, visible } = view;
       const dim = S.sel >= 0;
       // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
@@ -530,6 +565,12 @@
         ctx.strokeStyle = rc; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
       }
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
+      if (S.gpu) {
+        ctx.globalAlpha = 1;
+        const start = performance.now();
+        S.gpu.draw(hh, paper, ink);
+        return start;
+      }
       // Hierarchy lines, in the branch hue, quiet enough to sit under the territories' reading.
       const off = (a, b) => (sx[a] < -m && sx[b] < -m) || (sx[a] > W + m && sx[b] > W + m) || (sy[a] < -m && sy[b] < -m) || (sy[a] > H + m && sy[b] > H + m);
       const treeA = clamp(0.1 + 0.16 * z, 0.1, 0.3) * (dim ? 0.45 : 1);
@@ -713,7 +754,7 @@
         S.overview = null;
         invalidate();
         // Avoid constructing a large offscreen canvas on the first pointer move.
-        if (S.N >= 1000) window.requestIdleCallback?.(() => {
+        if (!S.gpu && S.N >= 1000) window.requestIdleCallback?.(() => {
           if (!S.moving.size && !S.pointers.size && !S.showLinks && S.sel < 0) overview();
         });
       },

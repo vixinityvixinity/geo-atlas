@@ -1,5 +1,9 @@
 # Changelog
 
+## Opt-in regions GPU renderer
+
+Added WebGL2 instancing, a world quadtree and a shaped text atlas behind `?gpu=1`. Canvas remains the default and handles context loss. No new UI, model or layout changes.
+
 ## Regions benchmark
 
 Added reproducible links-on camera sweeps for Core and three synthetic sizes through 100,000 nodes. The harness reports startup, frame cadence, draw time and retained JS memory on desktop and a throttled phone profile. See [the protocol](04_Website/regions/BENCHMARK.md).
