@@ -44,7 +44,7 @@
       }
       function visit(t) {
         if (t.x > right || t.y > bottom || t.x + t.size < left || t.y + t.size < top) return;
-        if (z < 0.28 && t.size * z < 18) add(t.best);
+        if (z < 0.28 && t.size * z < (W < 600 ? 32 : 25)) add(t.best);
         else if (t.ids) for (const i of t.ids) add(i);
         else for (const child of t.children) visit(child);
       }

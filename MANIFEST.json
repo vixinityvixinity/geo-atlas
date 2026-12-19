@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "regionsBenchmark": "04_Website/regions/BENCHMARK.md",
+  "regionsGpuMotionResults": "04_Website/regions/bench-motion.jsonl",
   "regionsWebGL2": {"source": "04_Website/regions/src/atlas-gpu.js", "optIn": "?gpu=1", "default": "canvas"},
   "headingDecisionsApply": "08_Tools/taxonomy/apply_heading_decisions.py",
   "namingAudit01": {"date": "2026-12-13", "audit": "https://github.com/vixinityvixinity/geo-atlas/pull/79", "renamed": 52, "rejected": 15, "koppenRoot": "G000566", "newConcepts": "G004136-G004165", "terminalClasses": 31, "source": "https://doi.org/10.1127/0941-2948/2006/0130", "thaiReview": "unverified", "concepts": 3931},

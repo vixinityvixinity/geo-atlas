@@ -219,18 +219,22 @@
     // Cache whole shaped lines as blocks, including Thai marks and the paper halo.
     // Flush pending quads before reusing any texels on shelf overflow.
     const cache = new Map(), scratch = document.createElement('canvas');
-    const ctx = scratch.getContext('2d');
+    // CPU raster here avoids a GPU readback when transferring a new glyph block.
+    const ctx = scratch.getContext('2d', { willReadFrequently: true });
     let x = 0, y = 0, row = 0;
     function label(l, rect, alpha, color, halo) {
       const d = s.DPR, pad = 5;
-      const key = [d,color,halo,l.font,l.lh,l.al,...l.lines].join('\n');
+      const key = [d,color,halo,l.kind,l.font,l.lh,l.al,...l.lines].join('\n');
       let tile = cache.get(key);
       if (!tile) {
         const w = Math.ceil((l.w + 2*pad)*d), h = Math.ceil((l.h + 2*pad)*d);
         if (w > 2048 || h > 2048) throw Error('Label exceeds atlas size');
         if (x+w > 2048) { x = 0; y += row; row = 0; }
         if (y+h > 2048) { names.flush(); cache.clear(); x = y = row = 0; }
-        scratch.width = w; scratch.height = h;
+        if (scratch.width < w) scratch.width = Math.max(w, 512);
+        if (scratch.height < h) scratch.height = Math.max(h, 256);
+        ctx.resetTransform();
+        ctx.clearRect(0,0,w,h);
         ctx.setTransform(d,0,0,d,pad*d,pad*d);
         ctx.font = l.font; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
         ctx.textAlign = ['left','center','right'][l.al];
@@ -239,7 +243,8 @@
         const tx = [1,l.w/2,l.w-1][l.al];
         l.lines.forEach((line,k) => ctx.strokeText(line,tx,(k+.5)*l.lh));
         l.lines.forEach((line,k) => ctx.fillText(line,tx,(k+.5)*l.lh));
-        gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,scratch);
+        const pixels = ctx.getImageData(0,0,w,h);
+        gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
         tile = { x,y,w,h };
         cache.set(key,tile);
         x += w; row = Math.max(row,h);

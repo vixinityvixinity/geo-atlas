@@ -40,6 +40,8 @@
     const reduced = () => reducedQuery.matches;
     function fallback() {
       S.gpu?.remove();
+      S.ground?.layer.remove();
+      S.ground = null;
       S.gpu = S.lod = null;
       S.labelKey = '';
       invalidate();
@@ -82,11 +84,40 @@
       }
       return p;
     }
+    // Large territories have thousands of disconnected loops. Keep even-odd
+    // holes together, but build paths only for loops intersecting a padded view.
+    const loopBounds = new WeakMap();
+    function detailPath(region, key, loops, left, top, right, bottom) {
+      if (!S.gpu || S.N < 10000) return region[key] ||= trail(loops);
+      key += 'Viewport';
+      const old = region[key];
+      if (old && old.left <= left && old.top <= top && old.right >= right && old.bottom >= bottom) return old.path;
+      const pad = 128 / S.cam.z;
+      left -= pad; top -= pad; right += pad; bottom += pad;
+      const nearby = [];
+      for (const loop of loops) {
+        let b = loopBounds.get(loop);
+        if (!b) {
+          let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+          for (let k = 0; k < loop.length; k += 2) {
+            x0 = Math.min(x0, loop[k]); x1 = Math.max(x1, loop[k]);
+            y0 = Math.min(y0, loop[k+1]); y1 = Math.max(y1, loop[k+1]);
+          }
+          loopBounds.set(loop, b = { x0, x1, y0, y1 });
+        }
+        if (b.x0 <= right && b.x1 >= left && b.y0 <= bottom && b.y1 >= top) nearby.push(loop);
+      }
+      const path = trail(nearby);
+      region[key] = { path, left, top, right, bottom };
+      return path;
+    }
     function areaOf(loops) { let t = 0; for (const l of loops) { let s = 0; for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) s += l[j] * l[i + 1] - l[i] * l[j + 1]; t = Math.max(t, Math.abs(s / 2)); } return t; }
     function inLoops(loops, x, y) { let c = false; for (const l of loops) for (let i = 0, j = l.length - 2; i < l.length; j = i, i += 2) if ((l[i + 1] > y) !== (l[j + 1] > y) && x < (l[j] - l[i]) * (y - l[i + 1]) / (l[j + 1] - l[i + 1]) + l[i]) c = !c; return c; }
     // Static paint: interdisciplinary concepts lean toward the branches they have assessed links with.
     function paint() {
       if (!S.model) return;
+      S.ground?.layer.remove();
+      S.ground = null;
       S.overview?.layer.remove();
       S.overview = null;
       const map = new Map(); S.tint = [];
@@ -338,7 +369,7 @@
       // the newly exposed gaps. Save polygon scoring for a stationary camera.
       if (moving) {
         for (const [i, label] of S.labels) {
-          if (!label.on) continue;
+          if (!label.on || (S.gpu && label.kind && (!S.lod.visible(i) || z < (label.kind === 1 ? .15 : .28)))) continue;
           const { x0, y0, x1, y1 } = rectOf(label);
           if (x0 < 5 || y0 < 5 || x1 > W - 5 || y1 > bottom - 4 || blocked(x0, y0, x1, y1, 4)) continue;
           occupy(x0, y0, x1, y1);
@@ -406,8 +437,9 @@
       }
       list.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
       const deadline = moving ? performance.now() + 2 : Infinity;
+      const startCount = next.size;
       for (let k = 0; k < list.length && next.size < limit; k++) {
-        if (moving && performance.now() >= deadline) break;
+        if (moving && (performance.now() >= deadline || (S.gpu && next.size >= startCount + 4))) break;
         tryPlace(list[k][1], 2, false);
       }
 
@@ -430,19 +462,21 @@
     // The texture resolution may be much lower than its display zoom. Bake
     // detail through the whole cached range so motion never drops a layer.
     const cacheZoom = 0.65;
-    function overview() {
-      if (S.overview) return S.overview;
+    function overview(ground = false) {
+      const key = ground ? 'ground' : 'overview';
+      if (S[key]) return S[key];
       const b = S.bounds, w = b.maxX - b.minX, h = b.maxY - b.minY;
       const z = Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(w, h));
       const layer = document.createElement('canvas');
       layer.width = Math.ceil(w * z); layer.height = Math.ceil(h * z);
-      baseLayer(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
-        b.minY + layer.height / (2*z), z, layer.height / 2, cacheZoom);
+      const drawBase = ground ? territories : baseLayer;
+      drawBase(layer.getContext('2d'), layer.width, layer.height, 1, b.minX + layer.width / (2*z),
+        b.minY + layer.height / (2*z), z, layer.height / 2, ground ? .34 : cacheZoom);
       layer.className = 'map-overview';
       layer.hidden = true;
       layer.setAttribute('aria-hidden', 'true');
       canvas.before(layer);
-      return S.overview = { layer, z };
+      return S[key] = { layer, z };
     }
 
     function draw(dt = 1000, now = performance.now()) {
@@ -462,23 +496,33 @@
       const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2, hh = midY();
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
       const dim = S.sel >= 0, tp0 = performance.now();
+      const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
       let tp1;
       const cached = !S.gpu && busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
         !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
-      if (cached) {
-        const { layer, z: scale } = overview();
+      // Cache only the territory background across moving frames. All GL layers
+      // still track the live positions, including during a pinch or node drag.
+      const movingGround = S.gpu && busy && dt < 1000 && N >= 1000 &&
+        (S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size ||
+          (S.drag?.moved && (S.heldTimer || (stamp !== S.labelKey && stamp !== S.heldKey))));
+      if (cached || movingGround) {
+        const { layer, z: scale } = overview(!!movingGround);
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
         const left = hw + (S.bounds.minX - cx) * z, top = hh + (S.bounds.minY - cy) * z;
         layer.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0) scale(' + z / scale + ')';
         tp1 = performance.now();
+        if (movingGround) {
+          S.lod.project(hh, radius);
+          S.gpu.draw(hh, dark ? PAPER.dark : PAPER.light, ink);
+        }
       } else {
+        if (S.ground && !S.ground.layer.hidden) S.ground.layer.hidden = true;
         if (S.overview && !S.overview.layer.hidden) S.overview.layer.hidden = true;
         tp1 = baseLayer(ctx, W, H, DPR, cx, cy, z, hh);
       }
       const tp2 = performance.now();
       // Names
-      const stamp = [cam.x.toFixed(2), cam.y.toFixed(2), z.toFixed(4), W, H, S.inset, S.sel, S.lang].join('|');
       // Keep labels attached through motion. A short pause with a finger still
       // down deserves the same full placement as releasing the pointer.
       const held = S.pointers.size && !S.moving.size && stamp !== S.labelKey ? stamp : null;
@@ -540,16 +584,8 @@
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
       }
     }
-    function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z) {
-      const { N, model, dark } = S, hw = W / 2, m = 24;
-      const view = ctx.canvas === canvas ? S : {
-        sx: new Float32Array(N), sy: new Float32Array(N), rad: new Float32Array(N), visible: []
-      };
-      const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
-      if (S.gpu) S.lod.project(hh, radius);
-      else project(view, W, H, cx, cy, z, hh);
-      const { sx, sy, rad, visible } = view;
-      const dim = S.sel >= 0;
+    function territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom) {
+      const { dark } = S, hw = W / 2;
       // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
       // big enough on screen to read, and thins out when the view is deep inside it.
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
@@ -559,11 +595,23 @@
         if (r.depth > 1 && detailZoom < 0.45) continue;
         const px = r.size * detailZoom, show = r.depth === 0 ? smooth(4, 16, px) : r.depth === 1 ? 1 : smooth(54, 120, px); if (show < 0.02) continue;
         const a = show * (1 - 0.4 * smooth(span * 0.9, span * 2.6, px)) * (dark ? 0.8 : 1), path = !r.outer || detailZoom < 0.35 || px < 150
-          ? (r.rough ||= trail(r.coarse)) : (r.fine ||= trail(r.outer));
+          ? (r.rough ||= trail(r.coarse)) : detailPath(r, 'fine', r.outer, vx0, vy0, vx1, vy1);
         const rc = r.depth ? S.subCol.get(r.depth === 1 ? r.v : subOf(r.v)) || S.colors[r.branch] : S.colors[r.branch]; ctx.fillStyle = rc; ctx.globalAlpha = a * [0.13, 0.1, 0.1][r.depth]; ctx.fill(path, 'evenodd');
-        if (r.inner && detailZoom >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(r.soft ||= trail(r.inner), 'evenodd'); }
+        if (r.inner && detailZoom >= 0.35 && (r.depth === 0 || px > 120)) { ctx.globalAlpha = a * [0.06, 0.04, 0.04][r.depth]; ctx.fill(detailPath(r, 'soft', r.inner, vx0, vy0, vx1, vy1), 'evenodd'); }
         ctx.strokeStyle = rc; ctx.lineWidth = (r.depth === 0 ? 1.1 : 0.8) / z; ctx.globalAlpha = a * [0.34, 0.24, 0.2][r.depth]; ctx.stroke(path);
       }
+    }
+    function baseLayer(ctx, W, H, DPR, cx, cy, z, hh, detailZoom = z) {
+      const { N, model, dark } = S, m = 24;
+      const view = ctx.canvas === canvas ? S : {
+        sx: new Float32Array(N), sy: new Float32Array(N), rad: new Float32Array(N), visible: []
+      };
+      const paper = dark ? PAPER.dark : PAPER.light, ink = dark ? INK.dark : INK.light;
+      if (S.gpu) S.lod.project(hh, radius);
+      else project(view, W, H, cx, cy, z, hh);
+      const { sx, sy, rad } = view;
+      const dim = S.sel >= 0;
+      territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom);
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.lineCap = 'round';
       if (S.gpu) {
         ctx.globalAlpha = 1;
@@ -752,6 +800,8 @@
         // An early gesture may have populated the cache before contours arrived.
         S.overview?.layer.remove();
         S.overview = null;
+        S.ground?.layer.remove();
+        S.ground = null;
         invalidate();
         // Avoid constructing a large offscreen canvas on the first pointer move.
         if (!S.gpu && S.N >= 1000) window.requestIdleCallback?.(() => {
