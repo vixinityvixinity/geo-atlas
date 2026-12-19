@@ -1,5 +1,9 @@
 # Changelog
 
+## Core names and Köppen climate classification (rebased onto main, #80)
+
+Re-applied #80 on current main as a data-level three-way merge: 52 Core renames (former names kept as aliases) and 7 Köppen–Geiger descriptions rewritten to the Kottek et al. 2006 scheme (these replace the earlier Wikipedia-based descriptions of G000591, G000643 and G000721). The 30 supplemental Köppen concepts were renumbered from G000806–G000835, which the fill now uses, to G004136–G004165 (five groups, 31 classes under G000566). Core now has 3,931 concepts. Taxonomy overlay and audit stay pinned to the pre-fill fixture, so they were not changed. Rebuilt `05_Renderer/index.html`. No deployment.
+
 ## Descriptions for all 139 concepts that had none (provisional)
 
 - Audit (`08_Tools/descriptions/fill_missing.py audit`, no model): 139 of 3,901 concepts have neither `description` nor `description_findings` (115 night01, 8 fill, 7 viewer demo, 5 follow-up, 3 pilot, 1 reviewed); 122 have a usable textbook claim; 11 have no claim and no summary. All 748 navigation headings lack a scope note.

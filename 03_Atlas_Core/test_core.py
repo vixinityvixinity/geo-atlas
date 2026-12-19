@@ -5,6 +5,35 @@ from validate import load,validate
 class CoreTests(unittest.TestCase):
     def setUp(self):self.d=load(Path(__file__).parent/'data')
     def test_valid(self):self.assertEqual(validate(self.d)["concepts"],len(self.d["concepts"]))
+    def test_koppen(self):
+        rows = [x for x in self.d['concepts'] if 'koppen_code' in x]
+        by_code = {x['koppen_code']: x for x in rows}
+        self.assertEqual(len(rows), len(by_code))
+        families = {
+            'A': 'Af Am As Aw', 'B': 'BW BS', 'BW': 'BWh BWk', 'BS': 'BSh BSk',
+            'C': 'Cs Cfa Cfb Cfc Cwa Cwb Cwc', 'Cs': 'Csa Csb Csc',
+            'D': 'Ds Dw Df', 'Ds': 'Dsa Dsb Dsc Dsd', 'Dw': 'Dwa Dwb Dwc Dwd',
+            'Df': 'Dfa Dfb Dfc Dfd', 'E': 'ET EF',
+        }
+        parents = {code: 'G000566' for code in 'ABCDE'}
+        for family, children in families.items():
+            parents.update({code: by_code[family]['id'] for code in children.split()})
+        self.assertEqual(set(by_code), set(parents))
+        for code, x in by_code.items():
+            self.assertEqual([e['parent'] for e in self.d['navigation'] if e['child'] == x['id']], [parents[code]])
+            self.assertIn(code, x['aliases'])
+            self.assertTrue(x['label']['en'].endswith('(' + code + ')'))
+            if x['record_origin'] == 'koppen_2006':
+                self.assertTrue(x['label']['th'])
+                self.assertEqual(x['label_th_status'], 'unverified')
+                self.assertTrue(x['description']['en'])
+                self.assertTrue(x['description']['sources']['KG06']['url'])
+                self.assertFalse(x['claims'])
+        for code, number, old in [('C', 591, 'Warm temperate climate'), ('D', 721, 'Cold climate'),
+                                  ('E', 594, 'Ice climate'), ('Aw', 735, 'Tropical savanna climate')]:
+            self.assertEqual(by_code[code]['id'], f'G{number:06}')
+            self.assertIn(old, by_code[code]['aliases'])
+
     def test_aliases(self):
         a={r['legacy_id']:r['concept_id'] for r in self.d['id_aliases']};self.assertEqual(a['dunes'],'G000015');self.assertEqual(a['geomorph'],'G000001');self.assertEqual(len(a),47)
     def test_dangling_relation(self):
