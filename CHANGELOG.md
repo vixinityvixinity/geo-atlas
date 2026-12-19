@@ -20,6 +20,7 @@ Re-applied #80 on current main as a data-level three-way merge: 52 Core renames 
 - Desktop: Search sits at the top of the Browse panel as a field (/ and Ctrl+F still open it); the phone keeps the floating Search button.
 - Navigation headings (NAV-) are labelled "Navigation category" and list the topics they group instead of "No description available". Every panel section starts open; opening or closing one applies to that section everywhere and is remembered (`tgeo.sections`).
 - Commons diagrams are labelled with an overlay (owner correction 2026-12-18): the image keeps its exact bytes (`source.file_sha1`, validated) and `links.py build` writes a separate layer of tappable `norm_polygon` regions on top (`linked/VIS-*.overlay.svg`); the preview build inlines the image as a data URI. Pilot VIS-P008: USGS water cycle (public domain), 16 linked regions + 1 gap, hotspots placed by eye, pending review. The PNG is force-added (`*.png` is ignored repo-wide).
+
 ## Descriptions for all 139 concepts that had none (provisional)
 
 - Audit (`08_Tools/descriptions/fill_missing.py audit`, no model): 139 of 3,901 concepts have neither `description` nor `description_findings` (115 night01, 8 fill, 7 viewer demo, 5 follow-up, 3 pilot, 1 reviewed); 122 have a usable textbook claim; 11 have no claim and no summary. All 748 navigation headings lack a scope note.
