@@ -12,9 +12,9 @@ function run(measure) {
   const next = () => new Promise(requestAnimationFrame);
   function report(data) {
     const pre = document.createElement('pre');
-    pre.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;max-height:90vh;overflow:auto';
+    pre.style.cssText = 'position:fixed;inset:0;z-index:2147483647;background:white;color:black;white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;margin:0;overflow:auto';
     pre.textContent = JSON.stringify(data, null, 2);
-    document.body.replaceChildren(pre);
+    document.body.append(pre);
   }
   const timeout = setTimeout(() => report({ error: 'Map or contour timeout' }), 120000);
   window.addEventListener('atlas-loaded', async () => {
