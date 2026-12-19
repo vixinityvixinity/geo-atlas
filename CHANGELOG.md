@@ -1,5 +1,13 @@
 # Changelog
 
+## Diagram-label concepts ingested as provisional (163 concepts)
+
+- `08_Tools/extraction/ingest_label_fill.py` (no network, no model calls; `--apply` writes) ingests the `label-concepts-01` candidate (diagram labels with no Core concept) into Core: 163 concepts G004166–G004328, 567 findings, 219 relationships, all `review_level` "single-model" and `provisional`. Ledger and ID reservations in `03_Atlas_Core/ingestion/label-fill-ingest/`.
+- Sanity check against Core and the article text: dropped Snowmelt, Methane release and South Indian Ocean (claims did not match the label); merged Physical weathering into Mechanical weathering (G000967) and Human migration into Migration (G000047) as aliases; "Africa Plate" is now "African plate", other "Plate" labels use Core's lowercase style. Skipped the 23 no-article labels and the 52 weak-site claims; 13 links held (6 had a dropped endpoint, 4 failed domain/range, 3 duplicates).
+- Placement is a reviewed table in the script: existing parent concepts where they have room, otherwise 17 new headings (geological time units, major/minor plates, ocean current groups, minerals, elements, taxonomic groups and others). No parent has more than 10 children.
+- Descriptions: `description_findings` picked by a plain rule (a statement that says what the thing is, then up to two more that name it); 19 concepts have no definitional statement and stay without one. `compose.py pick` can re-pick them with Haiku from the PC for about a cent.
+- `05_Renderer` data copy and `index.html` rebuilt. Diagram parts are not yet linked to the new concepts.
+
 ## Core names and Köppen climate classification (rebased onto main, #80)
 
 Re-applied #80 on current main as a data-level three-way merge: 52 Core renames (former names kept as aliases) and 7 Köppen–Geiger descriptions rewritten to the Kottek et al. 2006 scheme (these replace the earlier Wikipedia-based descriptions of G000591, G000643 and G000721). The 30 supplemental Köppen concepts were renumbered from G000806–G000835, which the fill now uses, to G004136–G004165 (five groups, 31 classes under G000566). Core now has 3,931 concepts. Taxonomy overlay and audit stay pinned to the pre-fill fixture, so they were not changed. Rebuilt `05_Renderer/index.html`. No deployment.

@@ -1,6 +1,20 @@
 {
   "schemaVersion": 1,
   "namingAudit01": {"date": "2026-12-13", "audit": "https://github.com/vixinityvixinity/geo-atlas/pull/79", "renamed": 52, "rejected": 15, "koppenRoot": "G000566", "newConcepts": "G004136-G004165", "terminalClasses": 31, "source": "https://doi.org/10.1127/0941-2948/2006/0130", "thaiReview": "unverified", "concepts": 3931},
+  "labelFillIngest": {
+    "date": "2026-12-19",
+    "tool": "08_Tools/extraction/ingest_label_fill.py",
+    "test": "08_Tools/extraction/test_ingest_label_fill.py",
+    "candidate": "03_Atlas_Core/proposals/label-concepts-01/batch-01/candidate.json",
+    "output": "03_Atlas_Core/ingestion/label-fill-ingest/",
+    "concepts": 163,
+    "ids": "G004166-G004328",
+    "findings": 567,
+    "relationships": 219,
+    "newHeadings": 17,
+    "reviewLevel": "single-model",
+    "provisional": true
+  },
   "fillDescriptions": {
     "tool": "08_Tools/descriptions/compose.py",
     "report": "03_Atlas_Core/proposals/descriptions-fill/REPORT.md"
