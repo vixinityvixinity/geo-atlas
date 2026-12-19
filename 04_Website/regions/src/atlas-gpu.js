@@ -202,11 +202,16 @@
       gl.uniform3f(camera,x,y,z);
       gl.uniform3fv(paper,rgb(bg));
       gl.uniform1f(aa,1/s.DPR);
-      tree.draw(Math.min(.3,.1+.16*z) * (dim ? .45 : 1));
       if (s.showLinks) {
         if (!linksReady) installLinks();
+        // All relationships use one ink and premultiplied alpha. Take the
+        // strongest contribution per pixel on transparent ground so dense
+        // crossings cannot paint an opaque disc over the territory colors.
+        gl.blendEquation(gl.MAX);
         links.draw((dim ? .4 : 1) * Math.min(1,.5+.5*z));
+        gl.blendEquation(gl.FUNC_ADD);
       }
+      tree.draw(Math.min(.3,.1+.16*z) * (dim ? .45 : 1));
       for (const e of s.nbrEdges) {
         const rel = e.kind === 'rel' && s.model.edges[e.k], w = rel?.w || 0;
         selected.add(e.a,e.b,rel ? 1+1.2*w : 1.5,rel && rel.kind !== 'verified' ? 9 : 0,

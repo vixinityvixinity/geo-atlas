@@ -1,5 +1,9 @@
 # Changelog
 
+## Relationship contrast at high density
+
+The experimental WebGL map keeps the strongest relationship contribution per pixel. Dense crossings no longer obscure territory color. Selection highlights remain independent.
+
 ## Regions motion performance
 
 Reuse a bounded territory canvas while moving the GPU camera, cull disconnected contour loops at rest and limit new label uploads per moving placement. Keep live links, dots and text in WebGL2.
