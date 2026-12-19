@@ -2,6 +2,7 @@
   "_note": "Jobs the paid-run workflow may start. Each cap must be enforced by the script itself: 'env' = script reads TGEO_CAP, 'flag' = script takes --cap. Add an entry only by reviewed PR to main.",
   "jobs": {
     "descriptions-pick": {"script": "08_Tools/descriptions/compose.py", "fixed": ["pick"], "cap": "env", "arg": null},
+    "descriptions-pick-label-fill": {"script": "08_Tools/descriptions/compose.py", "fixed": ["pick", "--origin", "label_fill_provisional_01", "--only-missing", "--out", "03_Atlas_Core/proposals/descriptions-label-fill"], "cap": "env", "arg": null},
     "followup-review": {"script": "08_Tools/local_model/followup_paid.py", "fixed": ["review"], "cap": "flag", "arg": "folder"}
   }
 }
