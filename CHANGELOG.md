@@ -1,5 +1,10 @@
 # Changelog
 
+## Diagram parts linked to the new label concepts (proposed) and description re-pick for 19
+
+- `08_Tools/diagrams/link_new.py propose --since G004166` (no model calls): exact name/alias match of still-unlinked diagram labels to Core concepts. 138 labels in 43 diagrams match; 77 in already accepted diagrams were appended as `proposed` parts (validated, not shown on the site); 61 in diagrams not yet accepted are only listed in `03_Atlas_Core/visuals/annotate/new-concept-links.json`. `promote` turns proposed parts into accepted after owner OK. Idempotent.
+- `08_Tools/descriptions/compose.py` gained `--origin`, `--only-missing`, `--out`, `--cap`; the cost guard now assumes 3x list price and a one-line-per-concept output size. Run on the PC for the 19 diagram-label concepts without a description (about 1 cent).
+
 ## Diagram-label concepts ingested as provisional (163 concepts)
 
 - `08_Tools/extraction/ingest_label_fill.py` (no network, no model calls; `--apply` writes) ingests the `label-concepts-01` candidate (diagram labels with no Core concept) into Core: 163 concepts G004166–G004328, 567 findings, 219 relationships, all `review_level` "single-model" and `provisional`. Ledger and ID reservations in `03_Atlas_Core/ingestion/label-fill-ingest/`.

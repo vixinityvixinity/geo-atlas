@@ -4,6 +4,9 @@
   python compose.py apply   # deterministic: write each concept's description_findings from selections.json (--check: write nothing)
 
 Core stores only the finding ids; the site joins their statements. No model writes any description text, so nothing can enter a description that is not already a finding.
+Options (pick and apply): --origin RECORD_ORIGIN (default fill_provisional_01), --out DIR, --cap DOLLARS, --only-missing
+(only concepts that have no description yet; apply then leaves every other concept untouched). Example, the 19 diagram-label
+concepts without one: --origin label_fill_provisional_01 --only-missing --out 03_Atlas_Core/proposals/descriptions-label-fill --cap 0.10
 `pick` needs ANTHROPIC_API_KEY, is resumable and stops at CAP dollars (usage.jsonl beside the selections).
 """
 import json
@@ -21,6 +24,17 @@ OUT = ROOT / "03_Atlas_Core/proposals/descriptions-fill"
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 PRICES = {HAIKU: (0.10, 0.50), SONNET: (2.0, 10.0)}  # $/M in, out, as in describe.py
 CAP, BATCH, MOST = 3.0, 20, 3
+ORIGIN, ONLY_MISSING = "fill_provisional_01", False
+
+
+def _opt(name, default):
+    return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
+
+
+OUT = ROOT / _opt("--out", str(OUT.relative_to(ROOT)))
+CAP = float(_opt("--cap", CAP))
+ORIGIN = _opt("--origin", ORIGIN)
+ONLY_MISSING = "--only-missing" in sys.argv
 SYSTEM = """You assemble descriptions for a geography atlas. For each concept you get its name and numbered statements.
 Choose 1 to 3 statement numbers that together best describe the concept, the defining statement first.
 Skip statements that repeat each other, are trivia, or need missing context to be understood.
@@ -37,7 +51,10 @@ def read(p):
 def targets():
     findings = {f["id"]: f for f in read(DATA / "scientific_findings.json")}
     concepts = read(DATA / "concepts.json")
-    fill = [c for c in concepts if c.get("record_origin") == "fill_provisional_01"]
+    fill = [c for c in concepts if c.get("record_origin") == ORIGIN
+            and not (ONLY_MISSING and (c.get("description_findings") or c.get("description")))]
+    if not fill and not any(c.get("record_origin") == ORIGIN for c in concepts):
+        raise SystemExit("no concepts with record_origin %s" % ORIGIN)
     return concepts, fill, findings
 
 
@@ -55,11 +72,11 @@ def spent():
     return sum(u["cost"] for u in lines("usage.jsonl"))
 
 
-def ask(model, content):
+def ask(model, content, rows=BATCH):
     pin, pout = PRICES[model]
-    max_out = 4000
-    # ten times the listed price is assumed for the guard, so a wrong price table cannot break the cap
-    if spent() + ((len(content) + len(SYSTEM)) / 1.4 * pin + max_out * pout) / 1e5 > CAP:
+    max_out = min(4000, 60 + 40 * rows)  # one short line per concept
+    # three times the listed price is assumed for the guard, so a wrong price table cannot break the cap
+    if spent() + ((len(content) + len(SYSTEM)) / 1.4 * pin + max_out * pout) / 3e5 > CAP:
         raise SystemExit("API cap reached, spent $%.3f" % spent())
     body = json.dumps({"model": model, "max_tokens": max_out, "system": SYSTEM,
                        "messages": [{"role": "user", "content": content}]}).encode()
@@ -92,7 +109,7 @@ def pick_round(model, todo, findings):
             i, c["label"]["en"], c.get("type"),
             "\n".join("%d. %s" % (k, findings[f]["statement"]) for k, f in enumerate(c["findings"], 1)))
             for i, c in batch.items())
-        for line in ask(model, content).splitlines():
+        for line in ask(model, content, len(batch)).splitlines():
             a = [x.strip(" *`") for x in line.split("|")]
             c = batch.get(a[0]) if a else None
             if not c or len(a) < 2:
@@ -150,7 +167,7 @@ def apply():
     for c in fill:
         if c["id"] in out:
             c["description_findings"] = out[c["id"]]
-        else:
+        elif not ONLY_MISSING:
             c.pop("description_findings", None)
     print("written %d of %d fill concepts" % (len(out), len(fill)))
     if "--check" not in sys.argv:
