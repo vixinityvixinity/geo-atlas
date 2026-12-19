@@ -6,11 +6,17 @@
     const { hx, hy, bounds, model: { nodes } } = s;
     const stamp = new Uint32Array(nodes.length);
     let frame = 0;
-    const rank = n => (n.depth === 0 ? 4 : n.depth === 1 ? 2 : 0) + n.imp;
+    const rank = new Float64Array(nodes.length), anchors = [], all = [];
+    for (let i = 0; i < nodes.length; i++) {
+      const n = nodes[i];
+      all.push(i);
+      if (n.depth <= 1) anchors.push(i);
+      rank[i] = (n.depth === 0 ? 4 : n.depth === 1 ? 2 : 0) + n.imp;
+    }
     function tile(ids, x, y, size) {
       let best = ids[0];
       for (const i of ids) {
-        const delta = rank(nodes[i]) - rank(nodes[best]);
+        const delta = rank[i] - rank[best];
         if (delta > 0 || (!delta && nodes[i].id < nodes[best].id)) best = i;
       }
       if (ids.length <= 12 || size < 1) return { x, y, size, best, ids };
@@ -23,9 +29,8 @@
       return { x, y, size, best, children };
     }
     const { minX, maxX, minY, maxY } = bounds;
-    const tree = tile(nodes.map((_, i) => i), minX, minY, Math.max(maxX - minX, maxY - minY));
+    const tree = tile(all, minX, minY, Math.max(maxX - minX, maxY - minY));
     // Distant views retain landmarks plus a sparse sample of the distribution.
-    const anchors = nodes.flatMap((n, i) => n.depth <= 1 ? [i] : []);
     function project(midY, radius) {
       const { W, H, cam: { x, y, z }, sx, sy, rad, visible } = s;
       const left = x - (W / 2 + 24) / z, top = y - (midY + 24) / z;

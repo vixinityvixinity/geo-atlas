@@ -43,6 +43,7 @@
       S.ground?.layer.remove();
       S.ground = null;
       S.gpu = S.lod = null;
+      paint();
       S.labelKey = '';
       invalidate();
     }
@@ -133,6 +134,7 @@
         if (n.status === 'synthetic') col = blend(col, S.dark ? '#7f9199' : '#8b979c', 0.55);
         else if (n.mix) for (const [b, w] of n.mix) col = blend(col, S.colors[b], 0.34 * w);
         S.tint[i] = col;
+        if (S.gpu) continue;
         const key = col + '|' + (n.status === 'proposed' ? 1 : 0); let m = map.get(key);
         if (!m) map.set(key, m = { col, hollow: n.status === 'proposed', ids: [] }); m.ids.push(i);
       }
