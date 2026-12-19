@@ -1,0 +1,353 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A003",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-3.4.1.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 3.4.1, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "daa32e14b063d39af250e715a456bad9a67fb4b7"
+ },
+ "main_concept": "G000532",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "felsic",
+   "label_en": "FELSIC",
+   "region": {
+    "norm_polygon": [
+     [
+      0.169,
+      0.0157
+     ],
+     [
+      0.242,
+      0.0157
+     ],
+     [
+      0.242,
+      0.0711
+     ],
+     [
+      0.169,
+      0.0711
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001645",
+   "caption_en": "Felsic rocks are usually light in color and have specific gravities less than 3.",
+   "status": "accepted"
+  },
+  {
+   "part": "mafic",
+   "label_en": "MAFIC",
+   "region": {
+    "norm_polygon": [
+     [
+      0.615,
+      0.0157
+     ],
+     [
+      0.688,
+      0.0157
+     ],
+     [
+      0.688,
+      0.0711
+     ],
+     [
+      0.615,
+      0.0711
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001638",
+   "caption_en": "Mafic is a geological term for silicate minerals, magmas, and igneous rocks that are rich in magnesium and iron and relatively low in silica.",
+   "status": "accepted"
+  },
+  {
+   "part": "ultramafic",
+   "label_en": "ULTRAMAFIC",
+   "region": {
+    "norm_polygon": [
+     [
+      0.787,
+      0.0157
+     ],
+     [
+      0.951,
+      0.0157
+     ],
+     [
+      0.951,
+      0.0711
+     ],
+     [
+      0.787,
+      0.0711
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G004081",
+   "caption_en": "Ultramafic rock is an igneous rock with low silica content.",
+   "status": "accepted"
+  },
+  {
+   "part": "albite",
+   "label_en": "Albite",
+   "region": {
+    "norm_polygon": [
+     [
+      0.133,
+      0.2131
+     ],
+     [
+      0.19,
+      0.2131
+     ],
+     [
+      0.19,
+      0.2598
+     ],
+     [
+      0.133,
+      0.2598
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G003446",
+   "caption_en": "Albite is the sodium endmember of the plagioclase solid solution series.",
+   "status": "accepted"
+  },
+  {
+   "part": "olivine",
+   "label_en": "Olivine",
+   "region": {
+    "norm_polygon": [
+     [
+      0.88,
+      0.276
+     ],
+     [
+      0.961,
+      0.276
+     ],
+     [
+      0.961,
+      0.3335
+     ],
+     [
+      0.88,
+      0.3335
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001827",
+   "caption_en": "Olivine is the primary component of the Earth's upper mantle, a common subsurface mineral, but it weathers quickly at the surface.",
+   "status": "accepted"
+  },
+  {
+   "part": "pyroxene",
+   "label_en": "Pyroxene",
+   "region": {
+    "norm_polygon": [
+     [
+      0.664,
+      0.3346
+     ],
+     [
+      0.764,
+      0.3346
+     ],
+     [
+      0.764,
+      0.3899
+     ],
+     [
+      0.664,
+      0.3899
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G003967",
+   "caption_en": "Pyroxenes are important rock-forming inosilicate minerals found in many igneous and metamorphic rocks.",
+   "status": "accepted"
+  },
+  {
+   "part": "granite",
+   "label_en": "Granite",
+   "region": {
+    "norm_polygon": [
+     [
+      0.157,
+      0.853
+     ],
+     [
+      0.24,
+      0.853
+     ],
+     [
+      0.24,
+      0.9062
+     ],
+     [
+      0.157,
+      0.9062
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000644",
+   "caption_en": "Granite is a coarse-grained intrusive igneous rock composed mostly of quartz, alkali feldspar, mica, and plagioclase.",
+   "status": "accepted"
+  },
+  {
+   "part": "rhyolite",
+   "label_en": "Rhyolite",
+   "region": {
+    "norm_polygon": [
+     [
+      0.156,
+      0.9224
+     ],
+     [
+      0.242,
+      0.9224
+     ],
+     [
+      0.242,
+      0.9756
+     ],
+     [
+      0.156,
+      0.9756
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000637",
+   "caption_en": "Rhyolite is the most silica-rich of volcanic rocks and is considered the extrusive equivalent of granite.",
+   "status": "accepted"
+  },
+  {
+   "part": "diorite",
+   "label_en": "Diorite",
+   "region": {
+    "norm_polygon": [
+     [
+      0.391,
+      0.853
+     ],
+     [
+      0.468,
+      0.853
+     ],
+     [
+      0.468,
+      0.9062
+     ],
+     [
+      0.391,
+      0.9062
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000641",
+   "caption_en": "Diorite is an intrusive igneous rock formed by the slow underground cooling of magma with moderate silica and low alkali metal content.",
+   "status": "accepted"
+  },
+  {
+   "part": "andesite",
+   "label_en": "Andesite",
+   "region": {
+    "norm_polygon": [
+     [
+      0.381,
+      0.9224
+     ],
+     [
+      0.462,
+      0.9224
+     ],
+     [
+      0.462,
+      0.9756
+     ],
+     [
+      0.381,
+      0.9756
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001424",
+   "caption_en": "Andesite is the extrusive equivalent of the plutonic rock diorite and is characteristic of subduction zones, where it is the dominant rock type in island arcs.",
+   "status": "accepted"
+  },
+  {
+   "part": "gabbro",
+   "label_en": "Gabbro",
+   "region": {
+    "norm_polygon": [
+     [
+      0.617,
+      0.853
+     ],
+     [
+      0.698,
+      0.853
+     ],
+     [
+      0.698,
+      0.9062
+     ],
+     [
+      0.617,
+      0.9062
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000627",
+   "caption_en": "Gabbro is a phaneritic, mafic, intrusive igneous rock formed from the slow cooling of magma deep beneath the Earth's surface.",
+   "status": "accepted"
+  },
+  {
+   "part": "basalt",
+   "label_en": "Basalt",
+   "region": {
+    "norm_polygon": [
+     [
+      0.625,
+      0.9224
+     ],
+     [
+      0.69,
+      0.9224
+     ],
+     [
+      0.69,
+      0.9756
+     ],
+     [
+      0.625,
+      0.9756
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000649",
+   "caption_en": "Basalt is an aphanitic extrusive igneous rock formed from the rapid cooling of low-viscosity mafic lava at or near the surface of a rocky planet or moon.",
+   "status": "accepted"
+  }
+ ]
+}

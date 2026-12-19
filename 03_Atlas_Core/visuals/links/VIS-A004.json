@@ -1,0 +1,73 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A004",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-4.2.2.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 4.2.2, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "b0ed8703a4571cdc583f97c295466fa85e250881"
+ },
+ "main_concept": "G001638",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "mafic",
+   "label_en": "Mafic",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3061,
+      0.8167
+     ],
+     [
+      0.401,
+      0.8167
+     ],
+     [
+      0.401,
+      0.8596
+     ],
+     [
+      0.3061,
+      0.8596
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001638",
+   "caption_en": "Mafic is a geological term for silicate minerals, magmas, and igneous rocks that are rich in magnesium and iron and relatively low in silica.",
+   "status": "accepted"
+  },
+  {
+   "part": "felsic",
+   "label_en": "Felsic",
+   "region": {
+    "norm_polygon": [
+     [
+      0.7108,
+      0.8167
+     ],
+     [
+      0.8018,
+      0.8167
+     ],
+     [
+      0.8018,
+      0.8596
+     ],
+     [
+      0.7108,
+      0.8596
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001645",
+   "caption_en": "Felsic rocks are usually light in color and have specific gravities less than 3.",
+   "status": "accepted"
+  }
+ ]
+}

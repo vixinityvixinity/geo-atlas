@@ -1,0 +1,213 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A030",
+ "file": "03_Atlas_Core/visuals/pg-figures/PG-18.1.3.png",
+ "source": {
+  "origin": "textbook",
+  "license": "CC BY",
+  "author": "Steven Earle",
+  "source_url": "https://opentextbc.ca/physicalgeology2ed/",
+  "attribution": "Steven Earle, Physical Geology 2nd ed., BCcampus, Figure 18.1.3, CC BY (CC BY 4.0 unless noted)",
+  "file_sha1": "674e9e17a85dec9d81c5eb389ab06794e4324d15"
+ },
+ "main_concept": "G001011",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "neritic-zone",
+   "label_en": "Neritic zone",
+   "region": {
+    "norm_polygon": [
+     [
+      0.41,
+      0.0073
+     ],
+     [
+      0.512,
+      0.0073
+     ],
+     [
+      0.512,
+      0.0547
+     ],
+     [
+      0.41,
+      0.0547
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G002150",
+   "caption_en": "The neritic zone covers the first 200 m of ocean water, including the seashore and most of the continental shelf.",
+   "status": "accepted"
+  },
+  {
+   "part": "oceanic-zone",
+   "label_en": "Oceanic zone",
+   "region": {
+    "norm_polygon": [
+     [
+      0.525,
+      0.0051
+     ],
+     [
+      0.636,
+      0.0051
+     ],
+     [
+      0.636,
+      0.0547
+     ],
+     [
+      0.525,
+      0.0547
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001718",
+   "caption_en": "The oceanic zone is the open sea beyond the edge of the continental shelf, covering about 65% of the ocean's completely open water.",
+   "status": "accepted"
+  },
+  {
+   "part": "photic-zone",
+   "label_en": "Photic zone",
+   "region": {
+    "norm_polygon": [
+     [
+      0.759,
+      0.0825
+     ],
+     [
+      0.854,
+      0.0825
+     ],
+     [
+      0.854,
+      0.1299
+     ],
+     [
+      0.759,
+      0.1299
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G002221",
+   "caption_en": "The photic zone is the uppermost layer of a body of water that receives sunlight, allowing phytoplankton to perform photosynthesis.",
+   "status": "accepted"
+  },
+  {
+   "part": "mesopelagic",
+   "label_en": "Mesopelagic",
+   "region": {
+    "norm_polygon": [
+     [
+      0.88,
+      0.1489
+     ],
+     [
+      0.978,
+      0.1489
+     ],
+     [
+      0.978,
+      0.1963
+     ],
+     [
+      0.88,
+      0.1963
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001502",
+   "caption_en": "The mesopelagic zone spans about 200 to 1000 m depth and forms a large part of the total biosphere.",
+   "status": "accepted"
+  },
+  {
+   "part": "continental-shelf",
+   "label_en": "Continental Shelf",
+   "region": {
+    "norm_polygon": [
+     [
+      0.248,
+      0.1135
+     ],
+     [
+      0.391,
+      0.1135
+     ],
+     [
+      0.391,
+      0.1631
+     ],
+     [
+      0.248,
+      0.1631
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001011",
+   "caption_en": "Much of the shelf was exposed during glacial periods when sea level dropped.",
+   "status": "accepted"
+  },
+  {
+   "part": "bathypelagic",
+   "label_en": "Bathypelagic",
+   "region": {
+    "norm_polygon": [
+     [
+      0.88,
+      0.5028
+     ],
+     [
+      0.978,
+      0.5028
+     ],
+     [
+      0.978,
+      0.5502
+     ],
+     [
+      0.88,
+      0.5502
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002701",
+   "caption_en": "The bathypelagic zone is the part of the open ocean extending from 1,000 to 4,000 m below the surface.",
+   "status": "accepted"
+  },
+  {
+   "part": "abyssal-plain",
+   "label_en": "Abyssal plain",
+   "region": {
+    "norm_polygon": [
+     [
+      0.878,
+      0.7927
+     ],
+     [
+      0.961,
+      0.7927
+     ],
+     [
+      0.961,
+      0.8401
+     ],
+     [
+      0.878,
+      0.8401
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001143",
+   "caption_en": "An abyssal plain is an underwater plain on the deep ocean floor, usually found at depths between 3,000 and 6,000 metres.",
+   "status": "accepted"
+  }
+ ]
+}
