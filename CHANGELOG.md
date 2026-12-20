@@ -16,13 +16,15 @@ Reuse a bounded territory canvas while moving the GPU camera, cull disconnected 
 
 Added WebGL2 instancing, a world quadtree and a shaped text atlas behind `?gpu=1`. Canvas remains the default and handles context loss. No new UI, model or layout changes.
 
+## Navigation-heading review applied to Core (provisional)
+
+`08_Tools/taxonomy/apply_heading_decisions.py` (deterministic, idempotent, no model calls) applies `08_Tools/review/heading-decisions.json` (PR 87) to the 748 Core headings: 39 renames, 3 moves, 44 removals (children promoted to the removed heading's parent), then the editorial pass (21 new headings, 252 placements). Result: 725 headings, 0 parents over 10 children, 0 headings with under 2 children. 12 promoted concepts whose concept parent would have exceeded 10 children were filed under the sibling heading they are most linked to. 594 navigation parents and 127 primary memberships followed the new tree; no concept IDs changed. The 12 identity decisions (TGN- keys) concern proposals that are not in Core and were skipped; 4 placement targets and 1 child not in Core were skipped (listed in `03_Atlas_Core/taxonomy/heading-decisions-applied.json`). Renamed headings keep their Thai label marked `stale_after_rename`. New and changed headings are provisional. `split_headings.py` skips splits whose parent heading was removed. Renderer data and index rebuilt. No merge or deployment.
+
 ## Regions benchmark
 
 Added reproducible links-on camera sweeps for Core and three synthetic sizes through 100,000 nodes. The harness reports startup, frame cadence, draw time and retained JS memory on desktop and a throttled phone profile. See [the protocol](04_Website/regions/BENCHMARK.md).
 
-## Navigation-heading review applied to Core (provisional)
-
-`08_Tools/taxonomy/apply_heading_decisions.py` (deterministic, idempotent, no model calls) applies `08_Tools/review/heading-decisions.json` (PR 87) to the 748 Core headings: 39 renames, 3 moves, 44 removals (children promoted to the removed heading's parent), then the editorial pass (21 new headings, 252 placements). Result: 725 headings, 0 parents over 10 children, 0 headings with under 2 children. 12 promoted concepts whose concept parent would have exceeded 10 children were filed under the sibling heading they are most linked to. 594 navigation parents and 127 primary memberships followed the new tree; no concept IDs changed. The 12 identity decisions (TGN- keys) concern proposals that are not in Core and were skipped; 4 placement targets and 1 child not in Core were skipped (listed in `03_Atlas_Core/taxonomy/heading-decisions-applied.json`). Renamed headings keep their Thai label marked `stale_after_rename`. New and changed headings are provisional. `split_headings.py` skips splits whose parent heading was removed. Renderer data and index rebuilt. No merge or deployment.
+Phone Canvas startup now draws the complete fitted base in a worker while Core decodes. Branch names use the existing placement pass. Browse and the interaction graph initialize after paint or on earlier input.
 
 ## Core names and Köppen climate classification (rebased onto main, #80)
 
