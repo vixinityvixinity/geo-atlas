@@ -71,6 +71,18 @@ Run `node 04_Website/regions/bench-input.cjs .site-build/bench` with ATLAS_RELEA
 
 The WebGL path now constructs compact adjacency arrays at load. The tap still exceeds a frame budget. The [camera sweeps](bench-index.jsonl) use the same release as the second row. On the first 100k phone sweep, startup moved from 5,072 to 5,082 ms and pre-interaction backing storage rose from 92.7 to 94.4 MiB.
 
+## Compact line buffers
+
+The [linked sweeps for ffdbbdd](bench-packed.jsonl) include two extra 100k trials per profile after the first eight rows. The comparison with [9d84f39](bench-index.jsonl) uses the same fixtures and desktop GPU. All six 100k pages in each build measured 60 fps. Median startup on the 4× phone profile rose from 4,976 to 5,303 ms. Its p95 draw times ranged from 7.5 to 10.4 ms after packing. Heap remained 125.8 MiB.
+
+| 100k static line buffers | Instances | Original bytes | Packed bytes |
+|---|---:|---:|---:|
+| Hierarchy | 99,994 | 4,799,712 | 1,599,904 |
+| Relationships | 79,948 | 3,837,504 | 1,279,168 |
+| Total | 179,942 | 8,637,216 | 2,879,072 |
+
+These sizes come from WebGL buffer queries and exclude textures, dynamic selection, and driver overhead. Each static instance now has two float32 node indices, four color bytes and four style bytes. Selected lines retain full precision. After building the preview and running the GPU benchmark, run `node 04_Website/regions/check-gpu.cjs .site-build/bench/100000.html` to read back and check every endpoint, visibility flag, width, dash period and opacity on both Core and 100k. The readback runs separately from timing.
+
 ## Physical device check
 
 With the release and fixtures above, generate a disposable 100k benchmark. This folder contains synthetic data and must stay separate from the release.

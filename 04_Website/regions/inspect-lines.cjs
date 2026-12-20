@@ -21,6 +21,7 @@ module.exports = () => {
     };
     w.setShowLinks(true);
     w.fit({ instant: true });
+    w.metrics(); // force the draw before restoring the hook
   } finally {
     gl.drawArraysInstanced = draw;
     gl.bindBuffer(gl.COPY_READ_BUFFER, null);
