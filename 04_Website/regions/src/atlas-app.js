@@ -951,6 +951,10 @@ function renderDetail(i, into, win) {
   if (into) { panelSerial++; into.replaceChildren(); } else setPanel(en(n));
   element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
+  // The phone sheet has a fixed height. Read its detent and focus the title
+  // before adding lists so the tap handler doesn't force their layout.
+  const earlySheet = world.state.gpu && mobile.matches && !into;
+  if (earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
   const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
   // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
   const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
@@ -1014,7 +1018,7 @@ function renderDetail(i, into, win) {
   }
   if (n.status === 'core') renderReferences(n.id);
   if (!evidenceReady()) { const serial = panelSerial; loadEvidence().then(() => { if (serial === panelSerial && model.nodes[i] === n) detail(i); }).catch(() => {}); }
-  setSheet(true, true); h.focus({ preventScroll: true });
+  if (!earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
 }
 function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
@@ -1027,7 +1031,18 @@ function locate(i, { collapse = false } = {}) {
   if (mobile.matches) fly();
 }
 world.on('place', chain => { $('mapTitle').textContent = chain.length ? chain.map(v => en(model.nodes[v])).join(' › ') : 'All branches'; });
-world.on('select', i => { if (i >= 0) { const n = model.nodes[i]; if (n) { detail(i); syncInset(); world.flyTo({ x: world.worldPosition(i).x, y: world.worldPosition(i).y, z: Math.max(world.camera.z, 0.9) }); } } else if (mobile.matches) { setSheet(false); syncInset(); } });
+// Pointerup already selects the map node. A synthetic click after touchend
+// can hit the newly opened sheet toggle at the same screen coordinates.
+if (world.state.gpu) canvas.addEventListener('touchend', e => {
+  if (world.state.gpu && mobile.matches && sheet.open && e.cancelable) e.preventDefault();
+}, { passive: false });
+world.on('select', i => {
+  if (i >= 0 && model.nodes[i]) {
+    detail(i);
+    if (!world.state.gpu || !mobile.matches) syncInset(); // setSheet already synced the phone inset
+    world.flyTo({ ...world.worldPosition(i), z: Math.max(world.camera.z, 0.9) });
+  } else if (i < 0 && mobile.matches) { setSheet(false); syncInset(); }
+});
 world.on('hover', (i, p) => { const tip = $('tip'); if (i < 0 || !p) { tip.hidden = true; return; } tip.textContent = en(model.nodes[i]); tip.style.left = p.x + 'px'; tip.style.top = p.y + 'px'; tip.hidden = false; });
 
 // ---------------------------------------------------------------- search

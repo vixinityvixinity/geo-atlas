@@ -15,7 +15,7 @@ const evidence = release.match(/data-src="(evidence-[a-f0-9]+\.js)"/)[1];
 fs.copyFileSync(path.join(dist, evidence), path.join(dir, evidence));
 fs.writeFileSync(file, install(release, dir, 100000));
 
-async function trial(browser, drag) {
+async function trial(browser, drag, warm = false) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 },
     hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
   const errors = [];
@@ -39,8 +39,11 @@ async function trial(browser, drag) {
       return !s.raf && !s.anim && !s.moving.size && !s.inertia;
     });
     await idle();
+    if (warm) await page.evaluate(() => __atlas.loadEvidence());
     const { x, y } = await page.evaluate(({ id, drag }) => {
       const canvas = document.querySelector('#map'), box = canvas.getBoundingClientRect();
+      window.sheetClicks = 0;
+      document.querySelector('#sheetToggle').addEventListener('click', () => window.sheetClicks++);
       const type = drag ? 'pointermove' : 'pointerup';
       let start;
       canvas.addEventListener(type, () => { start = performance.now(); }, true);
@@ -63,6 +66,8 @@ async function trial(browser, drag) {
     await page.waitForFunction(() => !document.getElementById('atlas-evidence'));
     await idle();
     if (!drag) {
+      assert.deepEqual(await page.evaluate(() => [window.sheetClicks, __atlas.sheet.open]),
+        [0, true], 'A map tap must open the sheet without activating its toggle');
       const connection = page.locator('#panelContent [data-key="Connections"] .list-button').first();
       await connection.scrollIntoViewIfNeeded();
       await connection.click({ trial: true });
@@ -81,6 +86,12 @@ async function trial(browser, drag) {
       return { gesture: drag ? 'drag' : 'tap', nodes: s.N, links: model.edges.length,
         dispatchMs: +window.dispatchMs.toFixed(2) };
     }, { id, drag });
+    if (warm) {
+      await page.locator('#sheetToggle').tap();
+      await page.waitForFunction(() => !__atlas.sheet.open && !__atlas.sheet.frame);
+      assert.equal(await page.evaluate(() => window.sheetClicks), 1);
+      result.gesture = 'tap-warm';
+    }
     assert.deepEqual(errors, []);
     await cdp.send('HeapProfiler.collectGarbage');
     const heap = await cdp.send('Runtime.getHeapUsage');
@@ -93,5 +104,6 @@ async function trial(browser, drag) {
     ['--enable-gpu', '--use-angle=d3d11'] : ['--enable-gpu'] });
   try {
     for (const drag of [true, false]) await trial(browser, drag);
+    await trial(browser, false, true);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });
