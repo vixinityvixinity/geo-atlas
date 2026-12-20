@@ -152,6 +152,90 @@
    "concept": "G000644",
    "caption_en": "Granite is a coarse-grained intrusive igneous rock composed mostly of quartz, alkali feldspar, mica, and plagioclase.",
    "status": "accepted"
+  },
+  {
+   "part": "unconfined-aquifer",
+   "label_en": "Unconfined aquifer",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6144,
+      0.4827
+     ],
+     [
+      0.823,
+      0.4827
+     ],
+     [
+      0.823,
+      0.558
+     ],
+     [
+      0.6144,
+      0.558
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G004321",
+   "caption_en": "Unconfined aquifers are often found where fine-grained deposits are scarce and are in hydraulic communication with the land surface.",
+   "status": "proposed"
+  },
+  {
+   "part": "confining-layer",
+   "label_en": "Confining layer",
+   "region": {
+    "norm_polygon": [
+     [
+      0.4217,
+      0.546
+     ],
+     [
+      0.5802,
+      0.546
+     ],
+     [
+      0.5802,
+      0.6395
+     ],
+     [
+      0.4217,
+      0.6395
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G004231",
+   "caption_en": "A confining layer lies above a confined aquifer and is made of impenetrable rock or clay.",
+   "status": "proposed"
+  },
+  {
+   "part": "confined-aquifer",
+   "label_en": "Confined aquifer",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2753,
+      0.5279
+     ],
+     [
+      0.4492,
+      0.5279
+     ],
+     [
+      0.4492,
+      0.7255
+     ],
+     [
+      0.2753,
+      0.7255
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G004230",
+   "caption_en": "A confined aquifer is groundwater held under pressure between layers of poorly permeable rock.",
+   "status": "proposed"
   }
  ]
 }
