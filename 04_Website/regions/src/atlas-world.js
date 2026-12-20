@@ -44,7 +44,7 @@
       S.labelKey = '';
       invalidate();
     }
-    if (new URLSearchParams(location.search).get('gpu') === '1') {
+    if (!background && root.AtlasGPU && new URLSearchParams(location.search).get('gpu') === '1') {
       try { S.gpu = root.AtlasGPU.create(canvas, S, fallback); }
       catch (error) { console.warn('WebGL initialization failed', error); }
     }
