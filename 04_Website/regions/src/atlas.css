@@ -211,6 +211,12 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   [aria-expanded="true"] #sheetTitle { opacity: 0; }
   .chevron { display: none; }
   .panel { padding-top: .3rem; }
+  /* Let the sheet open before laying out offscreen lists. Diagram tap
+     targets need their actual SVG bounds on the first animation frame. */
+  #panelContent > .inspector-section[open]:not(:has(.diagram, .diagram-slot)) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 140px;
+  }
   .layout-note { bottom: calc(var(--dock) + 1rem); }
 }
 @media (max-width: 23em) {

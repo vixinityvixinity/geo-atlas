@@ -1,5 +1,9 @@
 # Changelog
 
+## First map gesture
+
+Index tree neighbors, relationships and secondary classifications for the regions renderer. The WebGL path prepares the index before the first tap or drag. Mobile details can defer offscreen layout while keeping diagram bounds available. Added a linked 100k touch benchmark.
+
 ## First zoom on the WebGL map
 
 Reuse the territory overview after contour refinement, measure upcoming headings in browser idle time and draw label halos from the shaped text mask in the fragment shader.

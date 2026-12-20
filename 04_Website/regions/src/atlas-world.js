@@ -59,8 +59,8 @@
       S.sx = new Float32Array(S.N); S.sy = new Float32Array(S.N); S.rad = new Float32Array(S.N);
       S.labelView = null;
       S.moving.clear(); S.tug.clear(); S.sel = -1; S.hover = -1; S.nbr = new Set(); S.nbrEdges = []; S.labels.clear(); S.labelKey = ''; S.place = '';
-      // No selection exists at launch. Build the interaction index once on first use.
-      S.adj = null;
+      // Keep the first drag independent of graph size on the WebGL path.
+      S.adj = S.gpu ? root.AtlasGraph.adjacency(model) : null;
       S.initialLabels = true;
       setRegions(regions);
       let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
@@ -234,20 +234,12 @@
     }
 
     // ---------- selection ----------
-    function neighbors(i) {
-      if (!S.adj) {
-        const model = S.model;
-        S.adj = Array.from({ length: S.N }, () => []);
-        model.nodes.forEach((n, i) => { if (n.parent >= 0) { S.adj[i].push({ to: n.parent, kind: 'tree' }); S.adj[n.parent].push({ to: i, kind: 'tree' }); } });
-        model.edges.forEach((e, k) => { S.adj[e.a].push({ to: e.b, kind: 'rel', k }); S.adj[e.b].push({ to: e.a, kind: 'rel', k }); });
-      }
-      return S.adj[i];
-    }
+    const adjacency = () => S.adj ||= root.AtlasGraph.adjacency(S.model);
     function select(i, { fly = false, zoom = 0, silent = false } = {}) {
       S.sel = i; S.nbr = new Set(); S.nbrEdges = []; S.labelKey = '';
       if (i >= 0) {
         S.nbr.add(i);
-        for (const a of neighbors(i)) { S.nbr.add(a.to); S.nbrEdges.push({ a: i, b: a.to, kind: a.kind, k: a.k }); }
+        for (const a of adjacency().neighbors(i)) { S.nbr.add(a.to); S.nbrEdges.push({ a: i, b: a.to, kind: a.kind, k: a.k }); }
         if (fly) flyTo({ x: px(i), y: py(i), z: Math.min(Math.max(S.cam.z, zoom || 1.35), zMax()) });
       }
       invalidate(); if (!silent) emit('select', i);
@@ -709,7 +701,7 @@
     }
     function startTug(n) {
       S.tug.clear(); S.moving.add(n);
-      for (const a of neighbors(n).slice(0, 40)) { S.tug.set(a.to, a.kind === 'tree' ? 0.22 : 0.06 + 0.2 * (S.model.edges[a.k].w || 0)); S.moving.add(a.to); }
+      for (const a of adjacency().neighbors(n, 40)) { S.tug.set(a.to, a.kind === 'tree' ? 0.22 : 0.06 + 0.2 * (S.model.edges[a.k].w || 0)); S.moving.add(a.to); }
     }
     canvas.addEventListener('pointerdown', e => {
       if (e.button !== 0 || S.pointers.size >= 2) return;
@@ -820,6 +812,7 @@
     }
 
     return {
+      relationships: i => adjacency().relationships(i),
       refine(regions) {
         // Release refinement adds detail paths and deeper regions. The GPU
         // overview depends only on the original branch and subject loops.
