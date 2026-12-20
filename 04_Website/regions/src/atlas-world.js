@@ -586,6 +586,7 @@
       // First paint should show legible names immediately, without redrawing
       // the entire map for an initial fade. Later transitions still animate.
       const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
+      const uploadDeadline = S.gpu && busy && !S.initialLabels && dt < 1000 ? now + 6 : 0;
       if (S.initialLabels) prepareSubjects();
       S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
@@ -596,12 +597,15 @@
         if (Math.abs((l.on ? 1 : 0) - l.alpha) > 0.02) fading = true; else l.alpha = l.on ? 1 : 0;
         if (!l.on && l.alpha <= 0) { S.labels.delete(i); continue; }
         const r = rectOf(l); if (r.x1 < 0 || r.x0 > W || r.y1 < 0 || r.y0 > H) continue;
-        if (l.on) S.labelRects.push(r);
         const alpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
         if (S.gpu) {
-          S.gpu.label(l, r, alpha, kind < 2 ? S.nodeInk[i] : ink);
+          if (!S.gpu.label(l, r, alpha, kind < 2 ? S.nodeInk[i] : ink, uploadDeadline)) {
+            l.alpha = 0;
+            fading = true;
+          } else if (l.on) S.labelRects.push(r);
           continue;
         }
+        if (l.on) S.labelRects.push(r);
         ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = alpha;
         ctx.lineWidth = kind === 2 ? 3 : 3.4; ctx.strokeStyle = halo; ctx.fillStyle = kind < 2 ? (S.nodeInk[i] || S.ink[model.nodes[i].branch]) : ink;
         const tx = l.al === 0 ? r.x0 + 1 : l.al === 1 ? (r.x0 + r.x1) / 2 : r.x1 - 1;
