@@ -947,6 +947,7 @@ function renderDetail(i, into, win) {
     if (isNav(n)) { // a folder that organises the map, not a sourced concept
       panelContent.querySelector('.chip')?.classList.add('nav');
       const ks = kids[i] || [];
+      if (c.scope_note) element('p', c.scope_note, ov, 'definition'); // provisional, model-drafted
       element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
     } else {
