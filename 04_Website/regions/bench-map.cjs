@@ -6,7 +6,8 @@ const { inputs, install } = require('./bench-fixtures.cjs');
 const release = path.resolve(process.env.ATLAS_RELEASE_DIST, 'index.html');
 const html = fs.readFileSync(release, 'utf8'), dir = process.argv[2];
 const { base, payload } = inputs(html);
-const gpu = process.argv.includes('--gpu');
+const gpu = !process.argv.includes('--canvas');
+const query = gpu ? (process.argv.includes('--gpu') ? '?gpu=1' : '') : '?gpu=0';
 if (payload !== fs.readFileSync(path.join(dir, 'source.txt'), 'utf8')) throw Error('Different Core payload');
 const log = value => console.log(JSON.stringify(value));
 const args = ['--enable-gpu'];
@@ -26,7 +27,7 @@ async function sample(browser, file, size, phone) {
       requestAnimationFrame(() => requestAnimationFrame(() => { window.firstMap = performance.now(); }));
     }));
     page.setDefaultTimeout(120000);
-    await page.goto(pathToFileURL(file).href + '?gpu=' + Number(gpu));
+    await page.goto(pathToFileURL(file).href + query);
     await page.waitForFunction(() => window.firstMap && __atlas.world.state.regions.every(r => r.outer && r.inner));
     const result = await page.evaluate(require('./bench-sweep.cjs'), { size, gpu });
     if (errors.length) throw errors[0];
@@ -47,7 +48,7 @@ async function sample(browser, file, size, phone) {
       return gl?.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL);
     });
     await probe.close();
-    log({ gpu, device, browser: browser.version(), os: os.platform(), cpu: os.cpus()[0].model, args });
+    log({ gpu, query, device, browser: browser.version(), os: os.platform(), cpu: os.cpus()[0].model, args });
     const repeat = process.argv.includes('--repeat-100k') ? 100000 :
       process.argv.includes('--repeat-core') ? base.nodes.length : 0;
     for (const n of repeat ? [repeat] : [base.nodes.length, 10000, 50000, 100000]) {

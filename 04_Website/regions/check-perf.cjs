@@ -56,8 +56,8 @@ async function sample(browser, phone, size, sweep) {
         w.flyTo({ ...target, z: 0.1 }, { instant: true });
         w.flyTo({ ...target, z: 0.11 });
         await next();
-        if (location.search.includes('gpu=1')) {
-          if (!w.state.gpu || !w.state.visible.length || w.state.overview) throw Error('GPU overview missing');
+        if (w.state.gpu) {
+          if (!w.state.visible.length || w.state.overview) throw Error('GPU overview missing');
         } else if (!w.state.overview || w.state.overview.layer.hidden) throw Error('Overview cache not exercised');
       }
       w.flyTo({ ...target, z: 1.5 });

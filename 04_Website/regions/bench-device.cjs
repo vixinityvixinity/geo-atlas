@@ -25,7 +25,7 @@ function run(measure, panCenter) {
       window.firstMap = performance.now();
       while (!__atlas.world.state.regions.every(r => r.outer && r.inner)) await next();
       clearTimeout(timeout);
-      const params = new URLSearchParams(location.search), gpu = params.get('gpu') === '1';
+      const params = new URLSearchParams(location.search), gpu = params.get('gpu') !== '0';
       const result = params.get('center') === '1'
         ? { nodes: __atlas.world.state.N, links: __atlas.model.edges.length,
             startupMs: Math.round(window.firstMap), center: await panCenter() }

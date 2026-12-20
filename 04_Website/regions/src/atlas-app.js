@@ -1043,8 +1043,8 @@ function locate(i, { collapse = false } = {}) {
 world.on('place', chain => { $('mapTitle').textContent = chain.length ? chain.map(v => en(model.nodes[v])).join(' › ') : 'All branches'; });
 // Pointerup already selects the map node. A synthetic click after touchend
 // can hit the newly opened sheet toggle at the same screen coordinates.
-if (world.state.gpu) canvas.addEventListener('touchend', e => {
-  if (world.state.gpu && mobile.matches && sheet.open && e.cancelable) e.preventDefault();
+canvas.addEventListener('touchend', e => {
+  if (mobile.matches && sheet.open && e.cancelable) e.preventDefault();
 }, { passive: false });
 world.on('select', i => {
   if (i >= 0 && model.nodes[i]) {

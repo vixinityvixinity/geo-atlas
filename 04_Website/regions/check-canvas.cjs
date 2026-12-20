@@ -16,7 +16,7 @@ async function capture(browser, dist, phone) {
       return original.call(this,kind,...rest);
     };
   });
-  await page.goto(pathToFileURL(path.resolve(dist,'index.html')).href);
+  await page.goto(pathToFileURL(path.resolve(dist,'index.html')).href + '?gpu=0');
   await page.waitForFunction(() => window.__atlas?.model && __atlas.world.state.regions.every(r=>r.outer && r.inner));
   async function snapshot(name) {
     await page.waitForFunction(() => {
@@ -38,7 +38,7 @@ async function capture(browser, dist, phone) {
   const info = await page.evaluate(() => {
     const { world, model } = __atlas;
     if (window.glRequests || window.AtlasGPU || window.AtlasLOD || world.state.gpu ||
-        document.documentElement.hasAttribute('data-atlas-gpu')) throw Error('GPU initialized without opt-in');
+        document.documentElement.hasAttribute('data-atlas-gpu')) throw Error('GPU initialized despite gpu=0');
     if (model.nodes[world.selected].id !== 'G000042') throw Error('Unexpected selection');
     return { ids:model.nodes.map(n=>n.id), edges:world.state.nbrEdges, labels:world.state.labelRects,
       details:(document.querySelector('.concept-window.front .concept-body') || document.querySelector('#panelContent')).innerText,

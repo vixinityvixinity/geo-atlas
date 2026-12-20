@@ -39,7 +39,8 @@
     const emit = (n, a, b) => { if (S.listeners[n]) S.listeners[n](a, b); };
     const reduced = () => reducedQuery.matches;
     function fallback() {
-      S.gpu?.remove();
+      if (!S.gpu) return;
+      S.gpu.remove();
       S.ground?.layer.remove();
       S.ground = null;
       S.gpu = S.lod = null;
@@ -48,7 +49,7 @@
       S.labelKey = '';
       invalidate();
     }
-    if (!background && root.AtlasGPU && new URLSearchParams(location.search).get('gpu') === '1') {
+    if (!background && root.AtlasGPU) {
       try { S.gpu = root.AtlasGPU.create(canvas, S, fallback); }
       catch (error) { console.warn('WebGL initialization failed', error); }
       if (S.gpu) document.documentElement.setAttribute('data-atlas-gpu', '');

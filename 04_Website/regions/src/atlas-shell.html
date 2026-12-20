@@ -34,13 +34,16 @@ function restoreAtlasTag(tag, buffer) {
   Object.defineProperty(tag, 'textContent', { configurable: true, get: () => text ??= new TextDecoder().decode(buffer) });
   tag.type = 'application/json';
 }
+// Only the explicit Canvas override skips the WebGL modules. The renderer
+// also handles a null context, initialization failure or later context loss.
+const preferWebGL = new URLSearchParams(location.search).get('gpu') !== '0';
 let rasterPending = false;
 let launchCache;
 const firstLayer = (async () => {
   const geometry = document.getElementById('atlas-geometry');
   if (!geometry || !globalThis.OffscreenCanvas || !globalThis.Worker || location.hash ||
       !matchMedia('(max-width: 779px)').matches || document.documentElement.dataset.theme === 'dark' ||
-      new URLSearchParams(location.search).get('gpu') === '1') return;
+      preferWebGL) return;
   async function raster({ data: { W, H, DPR, payload } }) {
     try {
       const buffer = await inflate(payload);
