@@ -24,7 +24,7 @@ async function exercise(browser, phone, mode) {
         return context;
       };
     }, mode === 'unavailable');
-    await page.goto(url.href + (mode === 'canvas' ? '?gpu=0' : ''));
+    await page.goto(url.href + (mode === 'canvas' ? '?gpu=0' : '?gpu=1'));
     await page.waitForFunction(() => window.__atlas?.model && __atlas.world.state.regions.every(r=>r.outer && r.inner));
     const idle = () => page.waitForFunction(() => {
       const s = __atlas.world.state;
@@ -42,21 +42,24 @@ async function exercise(browser, phone, mode) {
         sections:[...panel.querySelectorAll('.inspector-section')].map(d=>[d.dataset.key,d.open]),
         neighbors:world.state.nbrEdges.map(e=>[e.kind,e.a,e.b])};
     },phone);
-    await page.evaluate(async () => {
+    // Concepts are located by label so no stable ID is hard-coded here.
+    const idOf = name => page.evaluate(n => __atlas.model.nodes.find(x => x.label?.en === n).id, name);
+    const TAP_ID = await idOf('Remote sensing'), SEARCH_ID = await idOf('Urban geography');
+    await page.evaluate(async TAP_ID => {
       const {world,model,loadEvidence} = __atlas;
       await loadEvidence();
-      world.flyTo({...world.worldPosition(model.index.get('G000057')), z:2}, {instant:true});
-    });
+      world.flyTo({...world.worldPosition(model.index.get(TAP_ID)), z:2}, {instant:true});
+    }, TAP_ID);
     await idle();
-    const {x,y} = await page.evaluate(() => {
+    const {x,y} = await page.evaluate(TAP_ID => {
       const {world,model} = __atlas, r = document.getElementById('map').getBoundingClientRect();
-      const p = world.position(model.index.get('G000057'));
+      const p = world.position(model.index.get(TAP_ID));
       return {x:r.left+p.x,y:r.top+p.y};
-    });
+    }, TAP_ID);
     await (phone ? page.touchscreen.tap(x,y) : page.mouse.click(x,y));
     await idle();
     const tap = await inspect();
-    assert.equal(tap.id,'G000057');
+    assert.equal(tap.id,TAP_ID);
     assert.ok(tap.sections.length && tap.neighbors.length && tap.text.includes(tap.id));
     if (mode === 'lost') {
       const camera = await page.evaluate(() => {
@@ -81,7 +84,7 @@ async function exercise(browser, phone, mode) {
     await press(urban);
     await idle();
     const detail = await inspect();
-    assert.equal(detail.id,'G000042');
+    assert.equal(detail.id,SEARCH_ID);
     assert.ok(detail.text.includes('Urban geography'));
     assert.deepEqual(errors,[]);
     return {tap,search,detail};

@@ -107,6 +107,17 @@
     layer.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
     const gl = layer.getContext('webgl2', { antialias: false, depth: false, premultipliedAlpha: true });
     if (!gl) return null;
+    // Software rasterizers (SwiftShader, llvmpipe) run on the CPU and lose flick inertia; use Canvas there unless ?gpu=1 forces WebGL.
+    let forced = false;
+    try { forced = new URLSearchParams(location.search).get('gpu') === '1'; } catch {}
+    if (!forced) {
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '') + ' ' + String(gl.getParameter(gl.RENDERER));
+      if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) {
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        return null;
+      }
+    }
     const program = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
       const shader = gl.createShader(type);
