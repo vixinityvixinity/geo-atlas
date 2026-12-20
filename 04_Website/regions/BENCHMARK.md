@@ -68,6 +68,23 @@ At 100k the 4× profile used another 92.6 MiB of backing storage. The 8.6 ms p95
 
 The 100k sweep reached 60 fps on both profiles. [Two additional fresh pages per profile](bench-repeat.jsonl) also reached 60 fps. Reproduce them by passing `--gpu --repeat-100k` to bench-map.cjs. Across the three runs phone-profile startup ranged from 5,068 to 5,242 ms. The shared desktop GPU, cold startup, memory overhead, and absence of a physical-device run still limit the conclusion. Keep the WebGL path opt-in.
 
+## First touch at 100k
+
+For Canvas parity, run `node 04_Website/regions/check-canvas.cjs <before-dist> <after-dist>` on two release directories with the same Core. This uses plain URLs, checks for WebGL requests and compares all node IDs, selected links, label rectangles and inspector sections. With the same 4,656-node payload, 28256d4 and 976f31d produced byte-identical desktop and phone screenshots for overview, Browse, urban geography and search, with zero GL requests. This covers settled frames with reduced motion. Use check-touch.cjs for live gestures.
+
+Run `node 04_Website/regions/bench-input.cjs .site-build/bench` with ATLAS_RELEASE_DIST set as above. Each gesture uses a fresh phone 4× page with WebGL and relationships enabled. Center G000057 at zoom 2, then dispatch a touch through CDP. The drag must move the node and settle. The tap must select the right concept, retain all incident links in order and expose a tappable connection after scrolling.
+
+[Gesture results](bench-input.jsonl) measure synchronous processing of the first pointer move past the drag threshold or the tap's pointer up. They exclude subsequent paint and spring animation. Heap and backing storage are sampled after interaction. Each cell below represents one run.
+
+| Release | Drag ms | Tap ms | Heap after tap MiB | Backing after tap MiB |
+|---|---:|---:|---:|---:|
+| 22cbda4 | 146.3 | 360.1 | 157.9 | 92.4 |
+| 9d84f39 | 2.4 | 61.2 | 141.1 | 94.2 |
+
+The WebGL path now constructs compact adjacency arrays at load. The tap still exceeds a frame budget. The [camera sweeps](bench-index.jsonl) use the same release as the second row. On the first 100k phone sweep, startup moved from 5,072 to 5,082 ms and pre-interaction backing storage rose from 92.7 to 94.4 MiB.
+
+On the updated 4,837-node Core, 5504597 and 6b998f3 matched in both test orders across all eight views, including search text and result bounds. Both had zero WebGL requests. With Chromium's default compositor, reversing the order swapped two desktop search image hashes between builds (up to 3/255 in the glass panel). The screenshot test uses software compositing with partial raster disabled for exact PNG comparisons. Performance tests keep their original browser settings.
+
 ## Physical device check
 
 With the release and fixtures above, generate a disposable 100k benchmark. This folder contains synthetic data and must stay separate from the release.
