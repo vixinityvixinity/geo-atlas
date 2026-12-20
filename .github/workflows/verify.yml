@@ -27,6 +27,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Change fragments (CHANGELOG.md and MANIFEST.json are edited only by fold PRs)
+        run: |
+          python -B -X utf8 08_Tools/changelog/fold.py test
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python -B -X utf8 08_Tools/changelog/fold.py check --base HEAD^1
+          else
+            python -B -X utf8 08_Tools/changelog/fold.py check
+          fi
       - name: PR reviewer fixtures
         run: python -B -X utf8 08_Tools/review/test_review_pr.py
       - name: Install browser for regression checks
