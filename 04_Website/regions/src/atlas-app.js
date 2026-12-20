@@ -253,7 +253,11 @@ function loadEvidence() {
     tag.remove();
   });
 }
-for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
+// On WebGL maps, renderDetail requests evidence on demand. Decoding the
+// entire file on the first pointerdown stalls a pinch even without a selection.
+if (!world.state.gpu) {
+  for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
+}
 function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
@@ -383,6 +387,9 @@ function showDefinition(concept, parent) {
       }
       link.append(' · ' + source.license);
     } else if (source.kind === 'core_claim') {
+      // The first inspector renders before the claims arrive. renderDetail
+      // refreshes it after hydration, including the statement and PDF pages.
+      if (!evidenceReady()) continue;
       const claim = original.claims.find(c => c.id === source.claim_id);
       const record = element('details', '', sources);
       element('summary', 'Textbook claim ' + source.claim_id, record);
