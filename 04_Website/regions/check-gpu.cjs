@@ -24,6 +24,25 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.world.state.gpu && __atlas.world.state.N);
     await page.evaluate(require('./inspect-lines.cjs'));
+    // At overview zoom a concept can be drawn and picked without belonging
+    // to the CPU label candidates. Exercise the real pointer path.
+    const pick = await page.evaluate(() => {
+      const w = __atlas.world, s = w.state;
+      const i = s.model.nodes.findIndex(n => n.depth > 1 && n.status === 'core');
+      w.flyTo({ ...w.worldPosition(i), z: .1 }, { instant: true });
+      w.metrics();
+      const rect = document.getElementById('map').getBoundingClientRect();
+      return { i, candidate:s.visible.includes(i), x:rect.left+s.W/2,
+        y:rect.top+(s.top+s.H-s.inset)/2 };
+    });
+    assert.equal(pick.candidate, false);
+    await page.mouse.move(pick.x, pick.y);
+    await page.mouse.down();
+    assert.equal(await page.evaluate(() => __atlas.world.state.drag?.hit), pick.i);
+    await page.mouse.move(pick.x+20, pick.y);
+    await page.mouse.up();
+    await page.reload();
+    await page.waitForFunction(() => window.__atlas?.world.state.gpu && __atlas.world.state.N);
     const result = await page.evaluate(async () => {
       const w = __atlas.world, s = w.state, gl = s.gpu.layer.getContext('webgl2');
       const next = () => new Promise(requestAnimationFrame);

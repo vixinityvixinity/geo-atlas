@@ -12,6 +12,10 @@
 - Descriptions: `description_findings` picked by a plain rule (a statement that says what the thing is, then up to two more that name it); 19 concepts have no definitional statement and stay without one. `compose.py pick` can re-pick them with Haiku from the PC for about a cent.
 - `05_Renderer` data copy and `index.html` rebuilt. Diagram parts are not yet linked to the new concepts.
 
+## Full graph at every WebGL zoom
+
+Draw all nodes and hierarchy links at every zoom. Show provisional relationships by default on the opt-in GPU map and keep the existing toggle. Fade dense crossings and change label detail with zoom. Pick nearby nodes from the quadtree even when their names are absent.
+
 ## First GPU pinch
 
 Defer evidence decoding until a concept opens on WebGL maps. Measure first-pinch frame intervals at 100k nodes and check that a sourced description hydrates after the gesture.

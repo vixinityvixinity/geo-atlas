@@ -1,5 +1,24 @@
 # Regions map benchmark
 
+## Full graph at every WebGL zoom
+
+As of 015d25c the GPU draws every model node in index order. Each 12-byte instance stores importance or a branch marker, provisional styling and color. Positions come from the same texture as the lines, including drag offsets. The quadtree supplies label candidates and pointer hits. Zoom changes radius, opacity and label tiers. Only offscreen geometry is clipped. The existing relationship toggle starts on with WebGL. Canvas keeps its previous behavior.
+
+The GPU submits every hierarchy edge, including long segments. At high density the link layer uses CSS resolution below zoom 0.26 on high-DPI screens. Crossings use maximum blending. Selection, dots and text retain device resolution. This supersedes the earlier representative-node and heading-only experiments below.
+
+Run the linked sweep, center pan and pinch commands below. Then run `node 04_Website/regions/check-gpu.cjs .site-build/bench/100000.html` after building the preview. Readback checks instance data, counts and nonzero opacity at fit and zoom 0.10, 0.20, 0.26, 0.28, 0.35 and 1.65. The 100k fixture has 99,994 hierarchy links at every level, up from 128 at overview, plus 79,934 relationships. The Core test also picks an unlabeled concept.
+
+[Same-fixture results](bench-all-nodes.jsonl) compare ccfbac8 and 015d25c on Chromium 151, Windows, RTX 3060. Each sweep uses one fresh page. Phone 4× uses the same desktop GPU. The physical phone target remains unverified.
+
+| Scene | FPS before / after | Startup ms before / after | CPU draw p95 ms before / after |
+|---|---:|---:|---:|
+| Core 4,837 desktop | 60 / 60 | 593 / 609 | 2.0 / 1.2 |
+| Core 4,837 phone 4× | 59.75 / 59.50 | 1,079 / 1,137 | 8.5 / 7.2 |
+| 100k desktop | 60 / 60 | 1,841 / 1,417 | 3.6 / 1.7 |
+| 100k phone 4× | 60 / 60 | 5,786 / 5,276 | 9.7 / 4.2 |
+
+The 100k pinch reached 60 fps on all three pages in each version. Both center runs had two intervals over 25 ms. Median GPU batch time at 0.09 rose from 5.68 to 8.11 ms. The new center run measured 59.75 fps at 0.20 and 0.35 and 60 fps at the other three levels. The 10k opt-in phone startup rose from 1,226 to 1,314 ms. The separate default Canvas gate retains its existing budget.
+
 ## Default phone startup
 
 Run `node 04_Website/regions/check-perf.cjs` after setting ATLAS_RELEASE_DIST as below. Leave ATLAS_GPU unset. The existing gate includes first map drawing and labels, with five fresh navigations per size and profile. Its 10k phone budget remains 1,200 ms.
