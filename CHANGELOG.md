@@ -1,5 +1,13 @@
 # Changelog
 
+## Diagram-label concepts ingested as provisional (163 concepts)
+
+- `08_Tools/extraction/ingest_label_fill.py` (no network, no model calls; `--apply` writes) ingests the `label-concepts-01` candidate (diagram labels with no Core concept) into Core: 163 concepts G004166–G004328, 567 findings, 219 relationships, all `review_level` "single-model" and `provisional`. Ledger and ID reservations in `03_Atlas_Core/ingestion/label-fill-ingest/`.
+- Sanity check against Core and the article text: dropped Snowmelt, Methane release and South Indian Ocean (claims did not match the label); merged Physical weathering into Mechanical weathering (G000967) and Human migration into Migration (G000047) as aliases; "Africa Plate" is now "African plate", other "Plate" labels use Core's lowercase style. Skipped the 23 no-article labels and the 52 weak-site claims; 13 links held (6 had a dropped endpoint, 4 failed domain/range, 3 duplicates).
+- Placement is a reviewed table in the script: existing parent concepts where they have room, otherwise 17 new headings (geological time units, major/minor plates, ocean current groups, minerals, elements, taxonomic groups and others). No parent has more than 10 children.
+- Descriptions: `description_findings` picked by a plain rule (a statement that says what the thing is, then up to two more that name it); 19 concepts have no definitional statement and stay without one. `compose.py pick` can re-pick them with Haiku from the PC for about a cent.
+- `05_Renderer` data copy and `index.html` rebuilt. Diagram parts are not yet linked to the new concepts.
+
 ## Navigation-heading review applied to Core (provisional)
 
 `08_Tools/taxonomy/apply_heading_decisions.py` (deterministic, idempotent, no model calls) applies `08_Tools/review/heading-decisions.json` (PR 87) to the 748 Core headings: 39 renames, 3 moves, 44 removals (children promoted to the removed heading's parent), then the editorial pass (21 new headings, 252 placements). Result: 725 headings, 0 parents over 10 children, 0 headings with under 2 children. 12 promoted concepts whose concept parent would have exceeded 10 children were filed under the sibling heading they are most linked to. 594 navigation parents and 127 primary memberships followed the new tree; no concept IDs changed. The 12 identity decisions (TGN- keys) concern proposals that are not in Core and were skipped; 4 placement targets and 1 child not in Core were skipped (listed in `03_Atlas_Core/taxonomy/heading-decisions-applied.json`). Renamed headings keep their Thai label marked `stale_after_rename`. New and changed headings are provisional. `split_headings.py` skips splits whose parent heading was removed. Renderer data and index rebuilt. No merge or deployment.
