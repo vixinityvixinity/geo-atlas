@@ -1,5 +1,18 @@
 # Regions map benchmark
 
+## Label uploads during zoom
+
+On a moving WebGL map, new label textures can now span multiple animation frames. Once six milliseconds have elapsed since the start of a frame, uncached names wait for the next frame, with at least one upload allowed to prevent starvation. The renderer retries while work remains. Cached labels, nodes and links continue drawing. Initial and settled views have no upload limit.
+
+Reproduce with the normal GPU sweep followed by `--gpu --repeat-core` and `--gpu --repeat-100k` on bench-map.cjs. Each repeat option runs two extra fresh pages per profile. [Raw timings](bench-labels.jsonl) compare the full graph in 26f5f68 and 8b54fb0 using the same fixtures, Windows, Chromium 151 and RTX 3060 with 4× CPU slowdown. Desktop reached 60 fps in all Core and 100k runs. These runs use a desktop GPU and cannot establish handset performance.
+
+| Phone 4× | FPS before | FPS after | Median startup ms before / after |
+|---|---|---|---:|
+| Core (4,837) | 59.50 / 59.01 / 59.50 | 60 / 60 / 60 | 1,137 / 1,188 |
+| 100k | 60 / 60 / 60 | 60 / 60 / 59.75 | 5,411 / 5,765 |
+
+The 100k center pan had one interval over 25 ms at 0.35 zoom, down from two across the previous run. The 100k pinch replay reached 60 fps in all three trials on both releases. The upload limit targets motion. Startup and individual frame intervals still vary.
+
 ## Full graph at every WebGL zoom
 
 As of 015d25c the GPU draws every model node in index order. Each 12-byte instance stores importance or a branch marker, provisional styling and color. Positions come from the same texture as the lines, including drag offsets. The quadtree supplies label candidates and pointer hits. Zoom changes radius, opacity and label tiers. Only offscreen geometry is clipped. The existing relationship toggle starts on with WebGL. Canvas keeps its previous behavior.
