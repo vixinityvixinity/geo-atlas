@@ -26,7 +26,7 @@ DATA = ROOT / "03_Atlas_Core" / "data"
 OUT = ROOT / "03_Atlas_Core" / "proposals" / "descriptions-missing"
 HAIKU, SONNET = "claude-haiku-5-5", "claude-sonnet-5-5"
 PRICES = {HAIKU: (0.10, 0.50), SONNET: (2.0, 10.0)}  # $/M tokens in, out
-CAP = 2.0
+CAP = float(os.environ.get("TGEO_CAP") or 2.0)
 BATCH = 5
 AGENT = "TGeoAtlas-descriptions/1.0"
 # Passed the sentence check but describes the wrong thing (checked by hand)
