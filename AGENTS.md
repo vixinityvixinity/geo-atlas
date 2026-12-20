@@ -9,3 +9,5 @@ For authorized role-addressed `TGEO-MSG` comments, use the [sender procedure](08
 Follow the taxonomy and branching rules in [TAXONOMY.md](00_Master/TAXONOMY.md) in every extraction, editorial, ontology, ingestion and renderer session.
 
 Before ingesting reviewed extraction output, run the post-editorial ontology enrichment stage described in [ONTOLOGY_ENRICHMENT.md](00_Master/ONTOLOGY_ENRICHMENT.md) (`08_Tools/extraction/enrich.py`). It only proposes; permanent IDs and Core changes stay with ingestion after ontology review.
+
+Changelog and manifest: never edit `CHANGELOG.md` or `MANIFEST.json` in a PR (guaranteed merge conflicts, and CI fails). Add `changes/<date>-<topic>.md` instead (and `changes/<slug>.manifest.json` for new MANIFEST keys); see `changes/README.md`.

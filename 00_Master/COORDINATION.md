@@ -60,7 +60,7 @@ The pilot verified the [TGEO-003 request and claim](https://github.com/vixinityv
 - Keep source claims, OCR verification and scientific verification separate. Unsupported claims never enter the authoritative Core.
 - Preserve stable IDs (`G`, `R`, `C`, `V` prefixes). The gate fails on broken references.
 - Accept a new warning only by running `tgeo.py baseline` and committing the updated `workspace-baseline.json` with the reason in the PR.
-- Update `MANIFEST.json` and `CHANGELOG.md` with substantive changes.
+- Record substantive changes as fragments, not by editing `CHANGELOG.md` or `MANIFEST.json` (those two files are edited only by fold PRs; CI fails a PR that edits them): add `changes/<date>-<topic>.md` (a `## Title` section) and, for new MANIFEST keys, `changes/<same-slug>.manifest.json`. See `changes/README.md`; check with `python -B -X utf8 08_Tools/changelog/fold.py check`. This applies to every writer: Claude, ChatGPT/Codex, paid-run jobs and the nightly pipeline. Fold with the `Fold change fragments` workflow (opens a PR) or `fold.py fold`.
 - Ontology enrichment proposals (`ENR-` ids, `CASE-` questions) are batched into one GitHub issue for the ontology reviewer and never edit Core; see [ONTOLOGY_ENRICHMENT.md](ONTOLOGY_ENRICHMENT.md).
 - Renderer work follows the owner's standing requirements in the handoff brief (one continuous world that grows with the data, progressive labels, organic cluster boundaries, no squeezing new nodes into the old area). Draft PR 34 owns renderer changes; other work must not overwrite it.
 - One canonical Core, one canonical website. Copies in `05_Renderer/data` and `04_Website/src/data` are tracked by `08_Tools/verification/tgeo_tools/copies.json`.
