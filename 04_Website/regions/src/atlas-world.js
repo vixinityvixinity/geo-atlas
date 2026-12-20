@@ -1,8 +1,8 @@
-/* Atlas world renderer (regions): one continuous Canvas 2D space. Recovered from the published preview.
+/* Atlas world renderer (regions): one continuous camera shared by Canvas and WebGL.
  *
  * Positions and territories are computed once per dataset, in world units. Pan, zoom,
- * resize and selection only move the camera. Every concept is drawn at every zoom; zoom
- * decides which names are written. Names wrap, they are never cut short, and the rectangles
+ * resize and selection only move the camera. WebGL projects tile representatives at
+ * overview. Zoom determines label detail. Names wrap and the rectangles
  * that are painted are the rectangles that are hit tested. */
 (function (root) {
   'use strict';

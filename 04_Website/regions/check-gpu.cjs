@@ -23,6 +23,7 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     await page.locator('.peek.open').waitFor({ timeout: 3000 });
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.world.state.gpu && __atlas.world.state.N);
+    await page.evaluate(require('./inspect-lines.cjs'));
     const result = await page.evaluate(async () => {
       const w = __atlas.world, s = w.state, gl = s.gpu.layer.getContext('webgl2');
       const next = () => new Promise(requestAnimationFrame);
@@ -74,6 +75,14 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     await page.waitForFunction(() => window.__atlas?.world.state.labelRects.length);
     assert.equal(await page.evaluate(() => !!__atlas.world.state.gpu), false);
     assert.deepEqual(errors, []);
+    if (process.argv[2]) {
+      const large = await browser.newPage();
+      large.on('pageerror', e => errors.push(e.message));
+      await navigate(large, pathToFileURL(process.argv[2]).href + '?data=core');
+      assert.equal(await large.evaluate(() => __atlas.world.state.N), 100000);
+      console.log('100k line readback', await large.evaluate(require('./inspect-lines.cjs')));
+      assert.deepEqual(errors, []);
+    }
     console.log('GPU layers, Browse, diagram peek, semantic zoom, Thai labels, selection and Canvas fallback passed');
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

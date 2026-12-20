@@ -8,7 +8,7 @@
     layout(location=2) in vec4 extra;
     uniform vec2 screen, origin;
     uniform vec3 camera;
-    uniform sampler2D positions;
+    uniform highp sampler2D positions;
     uniform int mode;
     uniform float opacity;
     out vec4 tint;
@@ -29,11 +29,18 @@
             (extra.x > 0. && (camera.z < .26 || abs(d.x)+abs(d.y) > 230.))) {
           gl_Position = vec4(2,2,0,1); return;
         }
-        float width = box.z == 0. ? clamp(camera.z,.5,1.1) : box.z;
+        // Static lines carry style in bytes. Selected lines retain the
+        // original floating-point strength with extra.w == 0.
+        vec2 style = box.zw;
+        if (extra.w > 0.) {
+          style = vec2(extra.y * .1, extra.z);
+          tint.a = extra.w * .01 * opacity;
+        }
+        float width = style.x == 0. ? clamp(camera.z,.5,1.1) : style.x;
         float len = max(.001,length(d));
         local = vec2(corner.x * len, (corner.y-.5)*(width+1.5));
         p = mix(a,b,corner.x) + vec2(-d.y,d.x) * (local.y/len);
-        params = vec4(width*.5,box.w,0,0);
+        params = vec4(width*.5,style.y,0,0);
       } else if (mode == 1) {
         local = (corner * 2. - 1.) * (box.z + 1.);
         p = box.xy + local;
@@ -115,17 +122,40 @@
       }
       return rgba.get(hex);
     }
-    // Three vec4 attributes per instance. Static links upload once per palette.
-    function batch(type) {
+    function batch(type, fixed = false) {
       const vao = gl.createVertexArray(), buffer = gl.createBuffer();
       gl.bindVertexArray(vao);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      for (let k = 0; k < 3; k++) {
+      function attribute(k, size, format, normalized, stride, offset) {
         gl.enableVertexAttribArray(k);
-        gl.vertexAttribPointer(k, 4, gl.FLOAT, false, 48, k * 16);
+        gl.vertexAttribPointer(k, size, format, normalized, stride, offset);
         gl.vertexAttribDivisor(k, 1);
       }
-      let data = new Float32Array(12 * 256), used = 0, count = 0;
+      if (fixed) {
+        // Preserve both full indices above 65,535. Color and the four style
+        // values fit into the other eight bytes of the same instance.
+        attribute(0, 2, gl.FLOAT, false, 16, 0);
+        attribute(1, 4, gl.UNSIGNED_BYTE, true, 16, 8);
+        attribute(2, 4, gl.UNSIGNED_BYTE, false, 16, 12);
+      } else {
+        for (let k = 0; k < 3; k++) attribute(k, 4, gl.FLOAT, false, 48, k * 16);
+      }
+      let data = fixed ? null : new Float32Array(12 * 256), bytes, used = 0, count = 0;
+      function reserve(lines) {
+        data = new Float32Array(lines * 4);
+        bytes = new Uint8Array(data.buffer);
+      }
+      function line(from, to, width, dash, color, alpha, fine = 0) {
+        data[used] = from; data[used + 1] = to;
+        const offset = used * 4 + 8;
+        for (let k = 0; k < 3; k++) bytes[offset + k] = Math.round(color[k] * 255);
+        bytes[offset + 3] = 255;
+        bytes[offset + 4] = fine;
+        bytes[offset + 5] = Math.round(width * 10);
+        bytes[offset + 6] = dash;
+        bytes[offset + 7] = Math.round(alpha * 100);
+        used += 4;
+      }
       function add(x,y,w,h,c,a,u=0,v=0,r=0,b=0) {
         if (used === data.length) {
           const old = data;
@@ -136,12 +166,15 @@
         data[used++] = c[0]; data[used++] = c[1]; data[used++] = c[2]; data[used++] = a;
         data[used++] = u; data[used++] = v; data[used++] = r; data[used++] = b;
       }
-      function upload(fixed = false) {
-        count = used / 12;
+      function upload() {
+        count = used / (fixed ? 4 : 12);
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-        if (count) gl.bufferData(gl.ARRAY_BUFFER, data, fixed ? gl.STATIC_DRAW : gl.STREAM_DRAW, 0, used);
+        if (fixed) {
+          if (count) gl.bufferData(gl.ARRAY_BUFFER, bytes, gl.STATIC_DRAW, 0, used * 4);
+          else gl.bufferData(gl.ARRAY_BUFFER, 0, gl.STATIC_DRAW);
+          data = bytes = null;
+        } else if (count) gl.bufferData(gl.ARRAY_BUFFER, data, gl.STREAM_DRAW, 0, used);
         used = 0;
-        if (fixed) data = new Float32Array(12 * 256);
       }
       function draw(alpha = 1) {
         if (!count) return;
@@ -150,7 +183,7 @@
         gl.bindVertexArray(vao);
         gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
       }
-      return { add, upload, draw, flush() { upload(); draw(); } };
+      return fixed ? { reserve, line, upload, draw } : { add, draw, flush() { upload(); draw(); } };
     }
     function texture(unit, name, filter) {
       gl.activeTexture(gl.TEXTURE0 + unit);
@@ -163,28 +196,30 @@
     let edge = 1024;
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,edge,edge,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
-    const tree = batch(0), links = batch(0), selected = batch(0), nodes = batch(1), names = batch(2);
+    const tree = batch(0, true), links = batch(0, true), selected = batch(0), nodes = batch(1), names = batch(2);
     let palette, coords, linksReady, displaced = new Set();
     function install() {
       palette = s.tint;
       coords = new Float32Array(Math.ceil(s.N / 1024) * 2048);
       displaced.clear();
+      tree.reserve(s.N);
       s.model.nodes.forEach((n,i) => {
         coords[i*2] = s.hx[i]; coords[i*2+1] = s.hy[i];
-        if (n.parent >= 0) tree.add(i,n.parent,0,0,rgb(s.colors[n.branch]),n.depth > 1 ? .8 : 1.2,+(n.depth > 1));
+        if (n.parent >= 0) tree.line(i,n.parent,0,0,rgb(s.colors[n.branch]),n.depth > 1 ? .8 : 1.2,+(n.depth > 1));
       });
       gl.activeTexture(gl.TEXTURE0);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,1024,coords.length/2048,0,gl.RG,gl.FLOAT,coords);
-      tree.upload(true);
+      tree.upload();
       linksReady = false;
     }
     function installLinks() {
       const color = rgb(s.dark ? '#b9cfc2' : '#3f5f4e');
+      links.reserve(s.model.edges.length);
       for (const e of s.model.edges) {
         const bin = e.w == null ? 0 : e.w < .4 ? 1 : e.w < .7 ? 2 : 3;
-        links.add(e.a,e.b,[.7,.8,1.1,1.5][bin],8,color,[.16,.2,.28,.4][bin]);
+        links.line(e.a,e.b,[.7,.8,1.1,1.5][bin],8,color,[.16,.2,.28,.4][bin]);
       }
-      links.upload(true);
+      links.upload();
       linksReady = true;
     }
     function move() {
