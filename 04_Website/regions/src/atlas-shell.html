@@ -17,7 +17,7 @@ try {
 <style>
 <!-- styles -->
 </style>
-<script id="atlas-data" type="application/json"><!-- data --></script>
+<script id="atlas-world"><!-- world --></script>
 <!-- atlas-geometry -->
 <script>
 // Decode the two independent release payloads while the browser builds the UI.
@@ -28,6 +28,36 @@ async function inflate(payload) {
   const stream = new Response(bytes).body.pipeThrough(new DecompressionStream('gzip'));
   return new Response(stream).arrayBuffer();
 }
+const firstLayer = (async () => {
+  const geometry = document.getElementById('atlas-geometry');
+  if (!geometry || !globalThis.OffscreenCanvas || !globalThis.Worker || location.hash ||
+      !matchMedia('(max-width: 779px)').matches || document.documentElement.dataset.theme === 'dark' ||
+      new URLSearchParams(location.search).get('gpu') === '1') return;
+  async function raster({ data: { W, H, DPR, payload } }) {
+    try {
+      const cache = JSON.parse(new TextDecoder().decode(await inflate(payload)));
+      if (!cache.launch) return postMessage(null);
+      const canvas = new OffscreenCanvas(Math.round(W * DPR), Math.round(H * DPR));
+      const tile = AtlasWorld.create(canvas, { cache, W, H, DPR });
+      postMessage(tile, tile ? [tile.bitmap] : []);
+    } catch { postMessage(null); }
+  }
+  const url = URL.createObjectURL(new Blob([document.getElementById('atlas-world').textContent,
+    '\n', inflate.toString(), '\nonmessage = ', raster.toString()], { type: 'text/javascript' }));
+  let worker;
+  try {
+    worker = new Worker(url);
+    return await new Promise(resolve => {
+      worker.onmessage = e => resolve(e.data);
+      worker.onerror = e => { e.preventDefault(); resolve(null); };
+      worker.postMessage({ W: innerWidth, H: innerHeight, DPR: Math.min(devicePixelRatio, 2),
+        payload: geometry.textContent });
+    });
+  } finally { worker?.terminate(); URL.revokeObjectURL(url); }
+})().catch(() => null);
+</script>
+<script id="atlas-data" type="application/json"><!-- data --></script>
+<script>
 async function unpackAtlas() {
   const tags = [...document.querySelectorAll('script[type="application/gzip"]')];
   if (!tags.length) return;
@@ -63,7 +93,7 @@ async function unpackAtlas() {
     URL.revokeObjectURL(url);
   }
 }
-const atlasReady = unpackAtlas();
+const atlasReady = Promise.all([unpackAtlas(), firstLayer]);
 </script>
 </head>
 <body>
@@ -114,7 +144,7 @@ const atlasReady = unpackAtlas();
 </dialog>
 <script id="layout-src"><!-- layout --></script>
 <script>
-atlasReady.then(() => {
+atlasReady.then(([, firstBase]) => {
 <!-- logic -->
 }).catch(error => {
   const note = document.getElementById('layoutNote');

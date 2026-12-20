@@ -1,5 +1,15 @@
 # Regions map benchmark
 
+## Default phone startup
+
+Run `node 04_Website/regions/check-perf.cjs` after setting ATLAS_RELEASE_DIST as below. Leave ATLAS_GPU unset. The existing gate includes first map drawing and labels, with five fresh navigations per size and profile. Its 10k phone budget remains 1,200 ms.
+
+On Windows with Playwright 1.62.1, Chromium 151.0.7922.34 and the i5-12400, the default 10k phone 4× median on c55e3f1 was 1,401 ms (1,413, 1,406, 1,399, 1,401, 1,397). The original benchmark-only change a91672b used the same renderer. On 6e74922 the median was **777 ms** (718, 783, 732, 783, 777). Desktop 10k took 316 ms on 6e74922. These local results are separate from hosted CI timings.
+
+The plain phone release can paint the exact light-theme fitted Canvas base in a worker while Core inflates. The main thread still positions labels. Below 0.15 zoom only branch names are visible. Complete records, relationship indexes and the closed Browse sheet can wait until after paint. An earlier input or API read synchronously completes hydration. The first-map timing excludes that deferred work. A mismatched camera discards the bitmap. Dark theme, deep links, unsupported workers, the GPU opt-in and local previews use the ordinary loading path.
+
+## Reproduce the linked sweeps
+
 Use the release builder and Playwright version from verify.yml (1.62.1). Run in a clean checkout from the repository root.
 
 ```powershell
