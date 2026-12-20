@@ -66,7 +66,19 @@
         if (params.y > 0.) rgb = mix(rgb,paper,clamp(.5+(dist-params.y)/aa,0.,1.));
         if (params.y < 0.) coverage *= clamp(.5-(dist+params.y)/aa,0.,1.);
       } else {
-        pixel = texture(atlas, local) * tint.a;
+        // Dilate the shaped alpha mask for a paper halo. Rasterizing the
+        // outline of each glyph on the CPU stalls a first zoom into detail.
+        float glyph = texture(atlas, local).a;
+        vec2 stepUV = 1.5 / (aa * vec2(textureSize(atlas, 0)));
+        float outline = glyph;
+        for (int i=0; i<8; i++) {
+          float angle = float(i) * .78539816;
+          vec2 offset = vec2(cos(angle),sin(angle)) * stepUV;
+          outline = max(outline,texture(atlas,local+offset).a);
+          outline = max(outline,texture(atlas,local+offset*.5).a);
+        }
+        float halo = outline * .86 * (1.-glyph);
+        pixel = vec4(tint.rgb*glyph + paper*halo, glyph+halo) * tint.a;
         return;
       }
       float alpha = tint.a * coverage;
@@ -229,15 +241,15 @@
       gl.activeTexture(gl.TEXTURE1);
     }
 
-    // Cache whole shaped lines as blocks, including Thai marks and the paper halo.
+    // Cache whole shaped lines as blocks, including Thai marks.
     // Flush pending quads before reusing any texels on shelf overflow.
     const cache = new Map(), scratch = document.createElement('canvas');
     // CPU raster here avoids a GPU readback when transferring a new glyph block.
     const ctx = scratch.getContext('2d', { willReadFrequently: true });
     let x = 0, y = 0, row = 0;
-    function label(l, rect, alpha, color, halo) {
+    function label(l, rect, alpha, color) {
       const d = s.DPR, pad = 5;
-      const key = [d,color,halo,l.kind,l.font,l.lh,l.al,...l.lines].join('\n');
+      const key = [d,l.font,l.lh,l.al,...l.lines].join('\n');
       let tile = cache.get(key);
       if (!tile) {
         const w = Math.ceil((l.w + 2*pad)*d), h = Math.ceil((l.h + 2*pad)*d);
@@ -259,10 +271,7 @@
         ctx.setTransform(d,0,0,d,pad*d,pad*d);
         ctx.font = l.font; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
         ctx.textAlign = ['left','center','right'][l.al];
-        ctx.lineWidth = l.kind === 2 ? 3 : 3.4;
-        ctx.strokeStyle = halo; ctx.fillStyle = color;
         const tx = [1,l.w/2,l.w-1][l.al];
-        l.lines.forEach((line,k) => ctx.strokeText(line,tx,(k+.5)*l.lh));
         l.lines.forEach((line,k) => ctx.fillText(line,tx,(k+.5)*l.lh));
         const pixels = ctx.getImageData(0,0,w,h);
         gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,pixels);

@@ -55,6 +55,19 @@ At 100k the 4× profile used another 92.6 MiB of backing storage. The 8.6 ms p95
 
 [Contrast run](bench-contrast.jsonl) uses 05aed48. Rendering all 79,948 relationship segments with accumulating opacity obscured the underlying map at overview zoom. The relationship batch now uses maximum blending over transparent pixels, then restores normal blending for the hierarchy, selection, nodes and text. At 100k, desktop cadence changed from 56.52 to 56.27 fps and phone 4× from 56.52 to 56.76 fps. Small differences between single runs do not establish a speedup.
 
+## First zoom
+
+[Overview run](bench-overview.jsonl) uses 22cbda4. Reuse the coarse territory background at branch scale even when the map is still. Loading detailed contours preserves the overview when its source loops are unchanged. Measure headings during idle time and generate the paper halo from cached text alpha in the shader.
+
+| Nodes | Desktop fps | Desktop startup ms | Phone 4× fps | Phone startup ms | Phone p95 frame / draw ms | Phone heap / backing MiB |
+|---:|---:|---:|---:|---:|---:|---:|
+| 4,656 | 60.00 | 581 | 59.75 | 948 | 16.7 / 7.0 | 12.7 / 13.1 |
+| 10,000 | 59.50 | 364 | 59.75 | 1,069 | 16.8 / 9.0 | 17.5 / 15.5 |
+| 50,000 | 60.00 | 753 | 60.00 | 2,748 | 16.8 / 6.8 | 69.9 / 50.0 |
+| 100,000 | 60.00 | 1,362 | 60.00 | 5,072 | 16.7 / 7.2 | 125.8 / 92.7 |
+
+The 100k sweep reached 60 fps on both profiles. [Two additional fresh pages per profile](bench-repeat.jsonl) also reached 60 fps. Reproduce them by passing `--gpu --repeat-100k` to bench-map.cjs. Across the three runs phone-profile startup ranged from 5,068 to 5,242 ms. The shared desktop GPU, cold startup, memory overhead, and absence of a physical-device run still limit the conclusion. Keep the WebGL path opt-in.
+
 ## Physical device check
 
 With the release and fixtures above, generate a disposable 100k benchmark. This folder contains synthetic data and must stay separate from the release.

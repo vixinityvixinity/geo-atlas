@@ -330,6 +330,26 @@
     // ---------- text ----------
     let segTh;
     const textCache = new Map();
+    const subjectFont = () => '400 ' + (S.W < 600 ? 12.5 : 15) + 'px ' + SERIF;
+    // Prepare the next zoom tier in idle slices. First-use font matching and
+    // word measurement are expensive on a cold map, especially on mobile.
+    function prepareSubjects() {
+      if (!S.gpu || S.cam.z >= .15 || !window.requestIdleCallback) return;
+      const model = S.model, lang = S.lang, font = subjectFont();
+      const subjects = S.regions.filter(r => r.depth === 1);
+      let i = 0;
+      function measure(deadline) {
+        if (!S.gpu || S.model !== model || S.lang !== lang || S.cam.z >= .15) return;
+        const end = performance.now() + 3;
+        while (i < subjects.length && deadline.timeRemaining() > 2 && performance.now() < end) {
+          const name = nameOf(subjects[i++].v);
+          wrapText(name, font, 84);
+          wrapText(name, font, 170);
+        }
+        if (i < subjects.length) window.requestIdleCallback(measure);
+      }
+      if (subjects.length) window.requestIdleCallback(measure);
+    }
     const nameOf = i => { const l = S.model.nodes[i].label || {}; return ((S.lang === 'th' && l.th) || l.en || l.th || S.model.nodes[i].id).trim(); };
     // Wraps a full name to lines no wider than max. Thai breaks at word boundaries found by the
     // browser's segmenter; nothing is ever shortened.
@@ -389,7 +409,8 @@
         if (next.has(i)) return true;
         const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
         const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14);
-        const font = kind < 2 ? (kind === 0 ? '600 ' : '400 ') + size + 'px ' + SERIF : (i === S.sel || n.imp > 0.34 ? '600 ' : '500 ') + size + 'px ' + SANS;
+        const font = kind === 0 ? '600 ' + size + 'px ' + SERIF : kind === 1 ? subjectFont() :
+          (i === S.sel || n.imp > 0.34 ? '600 ' : '500 ') + size + 'px ' + SANS;
         const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
         let best = null, options = 0;
         const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
@@ -521,17 +542,19 @@
       }
       // Cache only the territory background across moving frames. All GL layers
       // still track the live positions, including during a pinch or node drag.
-      const movingGround = S.gpu && busy && dt < 1000 && N >= 1000 &&
-        (S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size ||
-          (S.drag?.moved && (S.heldTimer || (stamp !== S.labelKey && stamp !== S.heldKey))));
-      if (tp1 === undefined && (cached || movingGround)) {
-        const { layer, z: scale } = overview(!!movingGround);
+      // At branch scale use the same ground at rest and in motion. A first
+      // gesture should not rasterize a second copy of the entire world.
+      const dragging = S.drag?.moved && (S.heldTimer || (stamp !== S.labelKey && stamp !== S.heldKey));
+      const inMotion = S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size || dragging;
+      const useGround = S.gpu && N >= 1000 && (z < .15 || (inMotion && dt < 1000));
+      if (tp1 === undefined && (cached || useGround)) {
+        const { layer, z: scale } = overview(!!useGround);
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
         const left = hw + (S.bounds.minX - cx) * z, top = hh + (S.bounds.minY - cy) * z;
         layer.style.transform = 'translate3d(' + left + 'px,' + top + 'px,0) scale(' + z / scale + ')';
         tp1 = performance.now();
-        if (movingGround) {
+        if (useGround) {
           S.lod.project(hh, radius);
           S.gpu.draw(hh, dark ? PAPER.dark : PAPER.light, ink);
         }
@@ -569,6 +592,7 @@
       // First paint should show legible names immediately, without redrawing
       // the entire map for an initial fade. Later transitions still animate.
       const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
+      if (S.initialLabels) prepareSubjects();
       S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
       const halo = dark ? 'rgba(17,27,27,.86)' : 'rgba(245,244,238,.86)';
@@ -581,7 +605,7 @@
         if (l.on) S.labelRects.push(r);
         const alpha = l.alpha * (dim && !S.nbr.has(i) ? (kind === 2 ? 0.4 : 0.6) : 1);
         if (S.gpu) {
-          S.gpu.label(l, r, alpha, kind < 2 ? S.nodeInk[i] : ink, halo);
+          S.gpu.label(l, r, alpha, kind < 2 ? S.nodeInk[i] : ink);
           continue;
         }
         ctx.font = l.font; ctx.textAlign = l.al === 0 ? 'left' : l.al === 1 ? 'center' : 'right'; ctx.globalAlpha = alpha;
@@ -826,13 +850,20 @@
 
     return {
       refine(regions) {
+        // Release refinement adds detail paths and deeper regions. The GPU
+        // overview depends only on the original branch and subject loops.
+        const sameGround = S.ground && regions.filter(r => r.depth < 2).length ===
+          S.regions.filter(r => r.depth < 2).length &&
+          regions.every(r => r.depth >= 2 || S.regionOf.get(r.v)?.coarse === r.coarse);
         setRegions(regions);
         S.labelKey = '';
         // An early gesture may have populated the cache before contours arrived.
         S.overview?.layer.remove();
         S.overview = null;
-        S.ground?.layer.remove();
-        S.ground = null;
+        if (!sameGround) {
+          S.ground?.layer.remove();
+          S.ground = null;
+        }
         invalidate();
         // Avoid constructing a large offscreen canvas on the first pointer move.
         if (!S.gpu && S.N >= 1000) window.requestIdleCallback?.(() => {
