@@ -161,7 +161,7 @@ def cmd_scope(a):
     except subprocess.CalledProcessError:
         print("scope-check: base not available, skipped")
         return 0
-    if not any(f.startswith("03_Atlas_Core/articles/") for f in files):
+    if not any(f.startswith("03_Atlas_Core/articles/") and ID_RE.match(Path(f).stem) for f in files):  # tooling PRs add README/GROK/code, not <ID>.md
         print("scope-check: no article changes")
         return 0
     stray = [f for f in files if not f.startswith(ALLOWED_PR_PREFIXES)]
