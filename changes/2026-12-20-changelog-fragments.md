@@ -1,0 +1,2 @@
+## Changelog and manifest fragments (no more CHANGELOG.md conflicts)
+- PRs no longer edit `CHANGELOG.md` or `MANIFEST.json`; they add `changes/<slug>.md` (and optionally `changes/<slug>.manifest.json` for new MANIFEST keys). `08_Tools/changelog/fold.py` validates (`check`, also fails a PR that edits the two files directly) and folds (`fold`) fragments into the files; the `fold-changes` workflow opens the fold PR. Existing entries are untouched. Offline test: `python 08_Tools/changelog/fold.py test`.
