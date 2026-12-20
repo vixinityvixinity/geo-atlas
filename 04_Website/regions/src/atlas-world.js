@@ -590,7 +590,7 @@
       // First paint should show legible names immediately, without redrawing
       // the entire map for an initial fade. Later transitions still animate.
       const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
-      const uploadDeadline = S.gpu && busy && !S.initialLabels && dt < 1000 ? now + 6 : 0;
+      const uploadDeadline = S.gpu && busy && !S.initialLabels && dt < 1000 ? now + 14 : 0;
       if (S.initialLabels) prepareSubjects();
       S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
