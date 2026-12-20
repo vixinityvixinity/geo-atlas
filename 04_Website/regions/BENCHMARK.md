@@ -85,6 +85,12 @@ The WebGL path now constructs compact adjacency arrays at load. The tap still ex
 
 On the updated 4,837-node Core, 5504597 and 6b998f3 matched in both test orders across all eight views, including search text and result bounds. Both had zero WebGL requests. With Chromium's default compositor, reversing the order swapped two desktop search image hashes between builds (up to 3/255 in the glass panel). The screenshot test uses software compositing with partial raster disabled for exact PNG comparisons. Performance tests keep their original browser settings.
 
+### Phone sheet after a map tap
+
+On the 4,837-node Core expanded to 100k nodes and 79,934 relationships, a tap at the map center could send a second, synthetic click to the newly exposed sheet toggle. With evidence preloaded this left the sheet closed. A later evidence refresh could mask the problem by reopening it. The GPU phone path now cancels the map touch's default click while the sheet is open and measures its fixed height before populating the lists.
+
+Use the same bench-input.cjs command as above. It also checks the preloaded case, including a separate intentional tap to close the sheet. The [single-run measurements](bench-input.jsonl) on the same Windows 4× profile compare 45febd0 to 0246395. Cold tap dispatch changed from 72.3 to 52.6 ms, drag from 2.8 to 3.2 ms. The preloaded tap took 65.7 ms on 0246395. These measurements exclude layout after dispatch and presentation. Tap time still exceeds one frame.
+
 ## Compact line buffers
 
 The [linked sweeps for ffdbbdd](bench-packed.jsonl) include two extra 100k trials per profile after the first eight rows. The comparison with [9d84f39](bench-index.jsonl) uses the same fixtures and desktop GPU. All six 100k pages in each build measured 60 fps. Median startup on the 4× phone profile rose from 4,976 to 5,303 ms. Its p95 draw times ranged from 7.5 to 10.4 ms after packing. Heap remained 125.8 MiB.
