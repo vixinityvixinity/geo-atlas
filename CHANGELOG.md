@@ -16,12 +16,6 @@
 
 `08_Tools/taxonomy/apply_heading_decisions.py` (deterministic, idempotent, no model calls) applies `08_Tools/review/heading-decisions.json` (PR 87) to the 748 Core headings: 39 renames, 3 moves, 44 removals (children promoted to the removed heading's parent), then the editorial pass (21 new headings, 252 placements). Result: 725 headings, 0 parents over 10 children, 0 headings with under 2 children. 12 promoted concepts whose concept parent would have exceeded 10 children were filed under the sibling heading they are most linked to. 594 navigation parents and 127 primary memberships followed the new tree; no concept IDs changed. The 12 identity decisions (TGN- keys) concern proposals that are not in Core and were skipped; 4 placement targets and 1 child not in Core were skipped (listed in `03_Atlas_Core/taxonomy/heading-decisions-applied.json`). Renamed headings keep their Thai label marked `stale_after_rename`. New and changed headings are provisional. `split_headings.py` skips splits whose parent heading was removed. Renderer data and index rebuilt. No merge or deployment.
 
-## Regions benchmark
-
-Added reproducible links-on camera sweeps for Core and three synthetic sizes through 100,000 nodes. The harness reports startup, frame cadence, draw time and retained JS memory on desktop and a throttled phone profile. See [the protocol](04_Website/regions/BENCHMARK.md).
-
-Phone Canvas startup now draws the complete fitted base in a worker while Core decodes. Branch names use the existing placement pass. Browse and the interaction graph initialize after paint or on earlier input.
-
 ## Core names and Köppen climate classification (rebased onto main, #80)
 
 Re-applied #80 on current main as a data-level three-way merge: 52 Core renames (former names kept as aliases) and 7 Köppen–Geiger descriptions rewritten to the Kottek et al. 2006 scheme (these replace the earlier Wikipedia-based descriptions of G000591, G000643 and G000721). The 30 supplemental Köppen concepts were renumbered from G000806–G000835, which the fill now uses, to G004136–G004165 (five groups, 31 classes under G000566). Core now has 3,931 concepts. Taxonomy overlay and audit stay pinned to the pre-fill fixture, so they were not changed. Rebuilt `05_Renderer/index.html`. No deployment.
