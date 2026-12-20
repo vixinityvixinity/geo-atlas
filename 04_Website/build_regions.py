@@ -46,10 +46,12 @@ if not args.core_only:
     html = html.replace("<!-- preview-note -->", '<span class="provnote" style="display:block;font-size:11px;color:#8a5a1f;letter-spacing:.02em">Draft build · provisional data · not Core</span>')
 styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 layout = "\n".join((src / n).read_text(encoding="utf-8-sig") for n in ["atlas-layout.js", "atlas-territory.js"])
+world_script = (src / "atlas-world.js").read_text(encoding="utf-8-sig")
 script = "(0,eval)(document.getElementById('layout-src').textContent);\n" + "\n".join(
-    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-world.js", "atlas-app.js"])
+    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-app.js"])
 payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 html = (html.replace("<!-- styles -->", styles).replace("<!-- data -->", payload)
+        .replace("<!-- world -->", world_script.replace("</script", "<\\/script"))
         .replace("<!-- layout -->", layout.replace("</script", "<\\/script")).replace("<!-- logic -->", script.replace("</script", "<\\/script")))
 (output / "index.html").write_bytes(html.encode("utf-8"))
 shutil.copytree(site / "src" / "geolab", output / "geolab", dirs_exist_ok=True)
