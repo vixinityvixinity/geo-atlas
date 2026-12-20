@@ -2159,7 +2159,8 @@
     "members": [
       "G001751",
       "G002005",
-      "G003246"
+      "G003246",
+      "G004232"
     ]
   },
   {
@@ -2852,7 +2853,8 @@
       "G001094",
       "G001322",
       "G001327",
-      "G002118"
+      "G002118",
+      "G004171"
     ]
   },
   {
@@ -4212,7 +4214,8 @@
     "members": [
       "G000979",
       "G001183",
-      "G003996"
+      "G003996",
+      "G004256"
     ]
   },
   {
@@ -5093,7 +5096,9 @@
     "members": [
       "G000532",
       "G001424",
-      "G004081"
+      "G004081",
+      "G004265",
+      "G004287"
     ]
   },
   {
@@ -6110,6 +6115,7 @@
     "label_th_status": "missing",
     "parent": "NAV-772bf8bad8",
     "members": [
+      "G004273",
       "G001638"
     ]
   },
@@ -6466,7 +6472,8 @@
     "members": [
       "G000584",
       "G000607",
-      "G002774"
+      "G002774",
+      "G004289"
     ]
   },
   {
@@ -7303,7 +7310,8 @@
       "G002221",
       "G002357",
       "G002701",
-      "G002734"
+      "G002734",
+      "G004249"
     ]
   },
   {
@@ -9266,7 +9274,8 @@
       "G002605",
       "G003208",
       "G003436",
-      "G004057"
+      "G004057",
+      "G004238"
     ]
   },
   {
@@ -10109,7 +10118,8 @@
       "G002171",
       "G002277",
       "G003558",
-      "G003926"
+      "G003926",
+      "G004240"
     ]
   },
   {
@@ -11634,7 +11644,9 @@
       "G002105",
       "G003244",
       "G003647",
-      "G003820"
+      "G003820",
+      "G004299",
+      "G004300"
     ]
   },
   {
@@ -12139,7 +12151,8 @@
     "parent": "NAV-fill-surface-processes",
     "members": [
       "G000025",
-      "G000026"
+      "G000026",
+      "G004302"
     ]
   },
   {
@@ -12627,5 +12640,341 @@
       "G001043",
       "G003076"
     ]
+  },
+  {
+    "id": "NAV-lbl-time-units",
+    "label": {
+      "en": "Geological time units",
+      "th": null
+    },
+    "parent": "NAV-fill-geological-periods",
+    "members": [
+      "G004167",
+      "G004184",
+      "G004190",
+      "G004212",
+      "G004246",
+      "G004248",
+      "G004254"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-paleozoic",
+    "label": {
+      "en": "Palaeozoic periods",
+      "th": null
+    },
+    "parent": "NAV-fill-geological-periods",
+    "members": [
+      "G004179",
+      "G004182",
+      "G004183",
+      "G004187",
+      "G004189",
+      "G004191"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-meso-ceno",
+    "label": {
+      "en": "Mesozoic and Cenozoic units",
+      "th": null
+    },
+    "parent": "NAV-fill-geological-periods",
+    "members": [
+      "G004166",
+      "G004168",
+      "G004173",
+      "G004188",
+      "G004193",
+      "G004242",
+      "G004247",
+      "G004275",
+      "G004282"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-major-plates",
+    "label": {
+      "en": "Major plates",
+      "th": null
+    },
+    "parent": "G000555",
+    "members": [
+      "G000596",
+      "G004172",
+      "G004196",
+      "G004197",
+      "G004202",
+      "G004213",
+      "G004262",
+      "G004309"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-minor-plates",
+    "label": {
+      "en": "Minor plates",
+      "th": null
+    },
+    "parent": "G000555",
+    "members": [
+      "G004174",
+      "G004211",
+      "G004222",
+      "G004226",
+      "G004280",
+      "G004288",
+      "G004301"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-cur-wbc",
+    "label": {
+      "en": "Western boundary currents",
+      "th": null
+    },
+    "parent": "G000887",
+    "members": [
+      "G004203",
+      "G004218",
+      "G004244",
+      "G004257",
+      "G004266",
+      "G004277"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-cur-cold",
+    "label": {
+      "en": "Cold currents",
+      "th": null
+    },
+    "parent": "G000887",
+    "members": [
+      "G004215",
+      "G004220",
+      "G004286",
+      "G004325"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-cur-eq",
+    "label": {
+      "en": "Equatorial and circumpolar currents",
+      "th": null
+    },
+    "parent": "G000887",
+    "members": [
+      "G004170",
+      "G004177",
+      "G004195"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-strat-units",
+    "label": {
+      "en": "Lithostratigraphic units",
+      "th": null
+    },
+    "parent": "NAV-fill-stratigraphic-methods",
+    "members": [
+      "G004271",
+      "G004279",
+      "G004312",
+      "G004315"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-rockmin",
+    "label": {
+      "en": "Rock-forming minerals",
+      "th": null
+    },
+    "parent": "G000481",
+    "members": [
+      "G004206",
+      "G004208",
+      "G004224",
+      "G004278",
+      "G004290",
+      "G004293",
+      "G004306",
+      "G004316"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-accmin",
+    "label": {
+      "en": "Accessory and gem minerals",
+      "th": null
+    },
+    "parent": "G000481",
+    "members": [
+      "G004176",
+      "G004210",
+      "G004233",
+      "G004237",
+      "G004253",
+      "G004258",
+      "G004317"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-mineral-chemistry",
+    "label": {
+      "en": "Mineral chemistry",
+      "th": null
+    },
+    "parent": "G000481",
+    "members": [],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-elements",
+    "label": {
+      "en": "Chemical elements",
+      "th": null
+    },
+    "parent": "NAV-lbl-mineral-chemistry",
+    "members": [
+      "G004181",
+      "G004204",
+      "G004219",
+      "G004270",
+      "G004285",
+      "G004292",
+      "G004305",
+      "G004308"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-compounds",
+    "label": {
+      "en": "Compounds and ions",
+      "th": null
+    },
+    "parent": "NAV-lbl-mineral-chemistry",
+    "members": [
+      "G004199",
+      "G004207",
+      "G004223",
+      "G004284",
+      "G004304"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-ores",
+    "label": {
+      "en": "Ore minerals and critical elements",
+      "th": null
+    },
+    "parent": "NAV-N-6c08c54cad",
+    "members": [
+      "G004201",
+      "G004283",
+      "G004295",
+      "G004323"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-space",
+    "label": {
+      "en": "Stars and the Universe",
+      "th": null
+    },
+    "parent": "NAV-fill-planetary-geology-and-geophysics",
+    "members": [
+      "G004291",
+      "G004297",
+      "G004311",
+      "G004322",
+      "G004327"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-vert",
+    "label": {
+      "en": "Vertebrate groups",
+      "th": null
+    },
+    "parent": "G000313",
+    "members": [
+      "G004205",
+      "G004217",
+      "G004239",
+      "G004261",
+      "G004272",
+      "G004294",
+      "G004298"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-lbl-invplant",
+    "label": {
+      "en": "Invertebrates and plants",
+      "th": null
+    },
+    "parent": "G000313",
+    "members": [
+      "G004252",
+      "G004264",
+      "G004267",
+      "G004318",
+      "G004320"
+    ],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
   }
 ]
