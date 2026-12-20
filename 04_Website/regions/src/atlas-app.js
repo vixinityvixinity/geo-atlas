@@ -114,7 +114,8 @@ async function buildDataset(key) {
   if (built.has(key)) return built.get(key);
   const geometry = key === 'core' && $('atlas-geometry');
   if (geometry) {
-    const t = performance.now(), cache = JSON.parse(geometry.textContent);
+    const t = performance.now(), cache = launchCache || JSON.parse(geometry.textContent);
+    launchCache = null;
     const { x, y, regions } = cache;
     const m = original ? G.fromGeometry(original, cache) : AtlasWorld.launchModel(cache);
     if (!original) {
