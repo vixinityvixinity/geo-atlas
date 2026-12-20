@@ -97,6 +97,24 @@ The [linked sweeps for ffdbbdd](bench-packed.jsonl) include two extra 100k trial
 
 These sizes come from WebGL buffer queries and exclude textures, dynamic selection, and driver overhead. Each static instance now has two float32 node indices, four color bytes and four style bytes. Selected lines retain full precision. After building the preview and running the GPU benchmark, run `node 04_Website/regions/check-gpu.cjs .site-build/bench/100000.html` to read back and check every endpoint, visibility flag, width, dash period and opacity on both Core and 100k. The readback runs separately from timing.
 
+## Center pans and GPU timing
+
+The four-second sweep moves toward the final node near the boundary of the 100k layout. To stress dense crossings, run `node 04_Website/regions/bench-center.cjs .site-build/bench/100000.html` after bench-map.cjs. The phone 4× profile pans around the map center for four seconds per level, without stopping between levels. Links stay enabled. The zoom steps are instantaneous and include the first rendered frame at each level.
+
+The [center runs](bench-center.jsonl) record FPS, frame p95 and intervals longer than 25 ms. When the driver supports EXT_disjoint_timer_query_webgl2, batch50 and batch95 give elapsed milliseconds for the WebGL clear, relationships, hierarchy, selection and node batches. Text, the Canvas background and browser composition are outside these queries. The runner reads the results after motion ends. Unsupported, disjoint or timed-out GPU timers produce null values. A hidden page, lost backend or missed draw invalidates the run.
+
+At overview zoom below 0.26, the renderer submits the 121 heading links in the 100k fixture and skips the 99,873 hierarchy lines that previously collapsed in the vertex shader. All 79,948 relationships still draw. High-DPI maps with at least 20,000 relationships render that layer at CSS resolution in this zoom range. The same frame uses full resolution for hierarchy, selection, nodes and labels. The temporary color buffer costs about 1.26 MiB for 390 × 844 CSS pixels. Relationships can look slightly softer at overview. Detail renders at device resolution.
+
+| Zoom | Batch median ms before / after | Batch p95 ms before / after | FPS before / after | After frames over 25 ms |
+|---:|---:|---:|---:|---:|
+| 0.0259 | 14.04 / 4.70 | 15.05 / 11.17 | 60.00 / 60.00 | 0 |
+| 0.09 | 15.78 / 5.36 | 17.29 / 7.43 | 60.00 / 60.00 | 0 |
+| 0.20 | 6.61 / 4.90 | 7.18 / 5.43 | 59.50 / 59.75 | 1 |
+| 0.35 | 5.91 / 5.87 | 6.34 / 9.36 | 60.00 / 60.00 | 0 |
+| 1.65 | 3.40 / 3.25 | 3.95 / 3.90 | 59.75 / 59.75 | 1 |
+
+Single center trials on the same RTX 3060 with 4× CPU slowdown compare ffdbbdd to 193441b. At 0.09 the median batch time fell by 66%. At 0.35 p95 increased. The later run still had two intervals longer than 25 ms. The [original sweep repeated on 193441b](bench-fill.jsonl) uses the same hardware. Neither test models a mobile GPU.
+
 ## Physical device check
 
 With the release and fixtures above, generate a disposable 100k benchmark. This folder contains synthetic data and must stay separate from the release.
@@ -109,3 +127,5 @@ python -m http.server 8765 --bind 127.0.0.1 --directory .site-build/device
 On an authorized Android USB test device, forward the loopback port with `adb reverse tcp:8765 tcp:8765`. Open `http://127.0.0.1:8765/?gpu=1` in the phone browser and leave the tab foregrounded. Use `?gpu=0` for Canvas. Save the displayed JSON with model, OS, refresh rate and thermal conditions. Repeat cold and warm. Remove the forwarding with `adb reverse --remove tcp:8765` and stop the server after testing.
 
 The standalone page runs the identical camera sweep without artificial CPU throttling. Its startup includes local transfer. It omits CDP memory measurements. The page displays the result over the map only after the sweep. No device data is sent anywhere.
+
+For the additional 20-second center test, open `http://127.0.0.1:8765/?gpu=1&center=1` in a fresh tab while forwarding is active. Leave that tab in the foreground without interacting. Record the five entries in the center array, including over25ms and the GPU timings when available.

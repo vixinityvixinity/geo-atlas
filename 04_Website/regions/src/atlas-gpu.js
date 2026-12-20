@@ -8,6 +8,7 @@
     layout(location=2) in vec4 extra;
     uniform vec2 screen, origin;
     uniform vec3 camera;
+    uniform float aa;
     uniform highp sampler2D positions;
     uniform int mode;
     uniform float opacity;
@@ -26,7 +27,7 @@
       if (mode == 0) {
         vec2 a = point(int(box.x)), b = point(int(box.y)), d = b - a;
         if (any(lessThan(max(a,b),vec2(-3))) || any(greaterThan(min(a,b),screen+3.)) ||
-            (extra.x > 0. && (camera.z < .26 || abs(d.x)+abs(d.y) > 230.))) {
+            (extra.x > 0. && abs(d.x)+abs(d.y) > 230.)) {
           gl_Position = vec4(2,2,0,1); return;
         }
         // Static lines carry style in bytes. Selected lines retain the
@@ -38,7 +39,7 @@
         }
         float width = style.x == 0. ? clamp(camera.z,.5,1.1) : style.x;
         float len = max(.001,length(d));
-        local = vec2(corner.x * len, (corner.y-.5)*(width+1.5));
+        local = vec2(corner.x * len, (corner.y-.5)*(width+aa));
         p = mix(a,b,corner.x) + vec2(-d.y,d.x) * (local.y/len);
         params = vec4(width*.5,style.y,0,0);
       } else if (mode == 1) {
@@ -176,12 +177,12 @@
         } else if (count) gl.bufferData(gl.ARRAY_BUFFER, data, gl.STREAM_DRAW, 0, used);
         used = 0;
       }
-      function draw(alpha = 1) {
-        if (!count) return;
+      function draw(alpha = 1, limit = count) {
+        if (!limit) return;
         gl.uniform1i(mode, type);
         gl.uniform1f(opacity, alpha);
         gl.bindVertexArray(vao);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, limit);
       }
       return fixed ? { reserve, line, upload, draw } : { add, draw, flush() { upload(); draw(); } };
     }
@@ -197,15 +198,22 @@
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,edge,edge,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     const tree = batch(0, true), links = batch(0, true), selected = batch(0), nodes = batch(1), names = batch(2);
-    let palette, coords, linksReady, displaced = new Set();
+    let palette, coords, linksReady, headings, displaced = new Set();
     function install() {
       palette = s.tint;
       coords = new Float32Array(Math.ceil(s.N / 1024) * 2048);
       displaced.clear();
       tree.reserve(s.N);
+      headings = 0;
       s.model.nodes.forEach((n,i) => {
         coords[i*2] = s.hx[i]; coords[i*2+1] = s.hy[i];
-        if (n.parent >= 0) tree.line(i,n.parent,0,0,rgb(s.colors[n.branch]),n.depth > 1 ? .8 : 1.2,+(n.depth > 1));
+        if (n.parent >= 0 && n.depth <= 1) {
+          tree.line(i,n.parent,0,0,rgb(s.colors[n.branch]),1.2);
+          headings++;
+        }
+      });
+      s.model.nodes.forEach((n,i) => {
+        if (n.parent >= 0 && n.depth > 1) tree.line(i,n.parent,0,0,rgb(s.colors[n.branch]),.8,1);
       });
       gl.activeTexture(gl.TEXTURE0);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,1024,coords.length/2048,0,gl.RG,gl.FLOAT,coords);
@@ -235,6 +243,39 @@
       gl.activeTexture(gl.TEXTURE0);
       for (const y of rows) gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,1024,1,gl.RG,gl.FLOAT,coords,y*2048);
     }
+    // Draw dense relationship crossings at CSS resolution. Blit only this
+    // first pass. Hierarchy, selection, nodes and text stay at device scale.
+    let surface, colorBuffer, width, height;
+    function drawLinks(alpha, compact) {
+      if (compact) {
+        surface ||= gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, surface);
+        if (width !== Math.ceil(s.W) || height !== Math.ceil(s.H)) {
+          width = Math.ceil(s.W); height = Math.ceil(s.H);
+          colorBuffer ||= gl.createRenderbuffer();
+          gl.bindRenderbuffer(gl.RENDERBUFFER, colorBuffer);
+          gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, width, height);
+          gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, colorBuffer);
+          if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+            throw Error('Incomplete relationship surface');
+          }
+        }
+        gl.viewport(0,0,width,height);
+        gl.uniform1f(aa,1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+      }
+      gl.blendEquation(gl.MAX);
+      links.draw(alpha);
+      gl.blendEquation(gl.FUNC_ADD);
+      if (compact) {
+        gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
+        gl.blitFramebuffer(0,0,width,height,0,0,layer.width,layer.height,
+          gl.COLOR_BUFFER_BIT,gl.LINEAR);
+        gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null);
+        gl.viewport(0,0,layer.width,layer.height);
+        gl.uniform1f(aa,1/s.DPR);
+      }
+    }
     function draw(midY, bg, ink) {
       if (layer.width !== canvas.width || layer.height !== canvas.height) {
         layer.width = canvas.width; layer.height = canvas.height;
@@ -254,11 +295,10 @@
         // All relationships use one ink and premultiplied alpha. Take the
         // strongest contribution per pixel on transparent ground so dense
         // crossings cannot paint an opaque disc over the territory colors.
-        gl.blendEquation(gl.MAX);
-        links.draw((dim ? .4 : 1) * Math.min(1,.5+.5*z));
-        gl.blendEquation(gl.FUNC_ADD);
+        drawLinks((dim ? .4 : 1) * Math.min(1,.5+.5*z),
+          z < .26 && s.DPR > 1 && s.model.edges.length >= 20000);
       }
-      tree.draw(Math.min(.3,.1+.16*z) * (dim ? .45 : 1));
+      tree.draw(Math.min(.3,.1+.16*z) * (dim ? .45 : 1), z < .26 ? headings : undefined);
       for (const e of s.nbrEdges) {
         const rel = e.kind === 'rel' && s.model.edges[e.k], w = rel?.w || 0;
         selected.add(e.a,e.b,rel ? 1+1.2*w : 1.5,rel && rel.kind !== 'verified' ? 9 : 0,
