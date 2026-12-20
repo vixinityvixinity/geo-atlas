@@ -1,5 +1,9 @@
 # Changelog
 
+## WebGL line storage
+
+Pack static hierarchy and relationship instances into 16 bytes apiece. Preserve full node indices, sample world positions at high precision and keep selected line strengths in floating point.
+
 ## First map gesture
 
 Index tree neighbors, relationships and secondary classifications for the regions renderer. The WebGL path prepares the index before the first tap or drag. Mobile details can defer offscreen layout while keeping diagram bounds available. Added a linked 100k touch benchmark.

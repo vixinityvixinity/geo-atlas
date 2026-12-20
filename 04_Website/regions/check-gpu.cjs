@@ -23,6 +23,7 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     await page.locator('.peek.open').waitFor({ timeout: 3000 });
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.world.state.gpu && __atlas.world.state.N);
+    await page.evaluate(require('./inspect-lines.cjs'));
     const result = await page.evaluate(async () => {
       const w = __atlas.world, s = w.state, gl = s.gpu.layer.getContext('webgl2');
       const next = () => new Promise(requestAnimationFrame);
