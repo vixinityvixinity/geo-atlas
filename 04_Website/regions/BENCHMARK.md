@@ -51,6 +51,10 @@ Set ATLAS_GPU=1 when running the regions browser checks to require the WebGL bac
 
 At 100k the 4× profile used another 92.6 MiB of backing storage. The 8.6 ms p95 draw and 16.8 ms p95 frame interval coexist with dropped frames. The run did not sustain 60 fps. Core startup and heap usage regressed relative to Canvas. These numbers exclude offline layout, the first activation of links, and settling after the sweep.
 
+## Relationship contrast
+
+[Contrast run](bench-contrast.jsonl) uses 05aed48. Rendering all 79,948 relationship segments with accumulating opacity obscured the underlying map at overview zoom. The relationship batch now uses maximum blending over transparent pixels, then restores normal blending for the hierarchy, selection, nodes and text. At 100k, desktop cadence changed from 56.52 to 56.27 fps and phone 4× from 56.52 to 56.76 fps. Small differences between single runs do not establish a speedup.
+
 ## Physical device check
 
 With the release and fixtures above, generate a disposable 100k benchmark. This folder contains synthetic data and must stay separate from the release.

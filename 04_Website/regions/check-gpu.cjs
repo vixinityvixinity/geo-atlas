@@ -27,9 +27,11 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
       const w = __atlas.world, s = w.state, gl = s.gpu.layer.getContext('webgl2');
       const next = () => new Promise(requestAnimationFrame);
       const calls = new Set(), draw = gl.drawArraysInstanced;
+      let maxLinks = 0;
       gl.drawArraysInstanced = function (...args) {
         const p = gl.getParameter(gl.CURRENT_PROGRAM);
         if (args[3]) calls.add(gl.getUniform(p, gl.getUniformLocation(p, 'mode')));
+        if (gl.getParameter(gl.BLEND_EQUATION_RGB) === gl.MAX) maxLinks = args[3];
         return draw.apply(this, args);
       };
       w.fit({ instant: true });
@@ -45,9 +47,10 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
       w.select(target, { silent: true });
       await next();
       const selected = s.visible.includes(target) && s.nbrEdges.length > 0;
+      const blended = maxLinks === s.model.edges.length && gl.getParameter(gl.BLEND_EQUATION_RGB) === gl.FUNC_ADD;
       const error = gl.getError();
       gl.getExtension('WEBGL_lose_context').loseContext();
-      return { far, middle, detail, selected, error, calls: [...calls] };
+      return { far, middle, detail, selected, blended, error, calls: [...calls] };
     });
     assert.deepEqual(result.calls, [0, 1, 2]);
     assert.equal(result.error, 0);
@@ -55,6 +58,7 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     assert.ok(result.middle.subjectNames);
     assert.ok(result.detail.labels > result.detail.branchNames + result.detail.subjectNames);
     assert.ok(result.selected);
+    assert.ok(result.blended);
     for (const m of [result.far, result.middle, result.detail]) {
       assert.equal(m.labelOverlaps + m.labelsUnderControls + m.labelsOffEdge, 0);
     }
