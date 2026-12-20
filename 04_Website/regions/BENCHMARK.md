@@ -31,3 +31,9 @@ Each JSON line after the environment describes one fresh page. Desktop is 1440 Ã
 [Canvas baseline](bench-canvas.jsonl) uses main at c55e3f1. This harness changes no production code. The release and drawing path are identical before and after adding it.
 
 At 100k, each Canvas run exhausted the four-second window in the first overview frame with relationships enabled. These two rows measure that stall alone. They do not characterize detail motion or the default links-off experience.
+
+## WebGL2 experiment
+
+[First WebGL run](bench-webgl.jsonl) uses 9dd0221. Add `?gpu=1` to the regions URL. The original canvas owns pointer events, territory contours, camera springs, layout and label placement. A transparent WebGL2 canvas above it draws instanced segments, dots and shaped text blocks. The quadtree collapses distant cells to representatives while retaining landmarks, selected and displaced nodes. The position texture lets relationship lines follow dragged nodes. Context loss returns to Canvas.
+
+Set ATLAS_GPU=1 when running the regions browser checks to require the WebGL backend. Run check-gpu.cjs against the preview build for context loss, unavailable WebGL2 and semantic zoom. The separate world build is unchanged. Keep Canvas as default pending the full performance and interaction gates.

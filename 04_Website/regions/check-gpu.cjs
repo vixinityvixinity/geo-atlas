@@ -1,0 +1,65 @@
+'use strict';
+// Run after build_regions.py. Fail closed on a silent fallback during the GPU test.
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require('playwright');
+process.env.ATLAS_GPU = '1';
+const { launch, navigate } = require('./test-backend.cjs');
+const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html')).href;
+(async () => {
+  const browser = await chromium.launch(launch);
+  try {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    const errors = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await navigate(page, file + '?data=core');
+    const result = await page.evaluate(async () => {
+      const w = __atlas.world, s = w.state, gl = s.gpu.layer.getContext('webgl2');
+      const next = () => new Promise(requestAnimationFrame);
+      const calls = new Set(), draw = gl.drawArraysInstanced;
+      gl.drawArraysInstanced = function (...args) {
+        const p = gl.getParameter(gl.CURRENT_PROGRAM);
+        if (args[3]) calls.add(gl.getUniform(p, gl.getUniformLocation(p, 'mode')));
+        return draw.apply(this, args);
+      };
+      w.fit({ instant: true });
+      const far = w.metrics();
+      const target = __atlas.model.index.get('G000057');
+      w.flyTo({ ...w.worldPosition(target), z: .35 }, { instant: true });
+      const middle = w.metrics();
+      w.setShowLinks(true);
+      w.setLang('th');
+      w.setTheme(true);
+      w.flyTo({ ...w.worldPosition(target), z: 1.6 }, { instant: true });
+      const detail = w.metrics();
+      w.select(target, { silent: true });
+      await next();
+      const selected = s.visible.includes(target) && s.nbrEdges.length > 0;
+      const error = gl.getError();
+      gl.getExtension('WEBGL_lose_context').loseContext();
+      return { far, middle, detail, selected, error, calls: [...calls] };
+    });
+    assert.deepEqual(result.calls, [0, 1, 2]);
+    assert.equal(result.error, 0);
+    assert.ok(result.far.visibleNodes < result.far.nodes && result.far.branchNames);
+    assert.ok(result.middle.subjectNames);
+    assert.ok(result.detail.labels > result.detail.branchNames + result.detail.subjectNames);
+    assert.ok(result.selected);
+    for (const m of [result.far, result.middle, result.detail]) {
+      assert.equal(m.labelOverlaps + m.labelsUnderControls + m.labelsOffEdge, 0);
+    }
+    await page.waitForFunction(() => !__atlas.world.state.gpu && !__atlas.world.state.raf);
+    assert.ok(await page.evaluate(() => __atlas.world.selected >= 0 && __atlas.world.metrics().labels > 0));
+    await page.addInitScript(() => {
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind,...args) {
+        return kind === 'webgl2' ? null : original.call(this, kind,...args);
+      };
+    });
+    await page.reload();
+    await page.waitForFunction(() => window.__atlas?.world.state.labelRects.length);
+    assert.equal(await page.evaluate(() => !!__atlas.world.state.gpu), false);
+    assert.deepEqual(errors, []);
+    console.log('GPU layers, semantic zoom, Thai labels, selection and Canvas fallback passed');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

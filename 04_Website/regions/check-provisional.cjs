@@ -1,6 +1,7 @@
 // Checks that single-model (provisional) concepts and findings are marked in the inspector, and reviewed ones are not.
 // node check-provisional.cjs   (needs: python ../build_regions.py --core-only --out dist)
 'use strict';
+const backend = require('./test-backend.cjs');
 const path = require('path'), fs = require('fs'), { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
 const core = process.env.ATLAS_CORE_DIR || path.join(__dirname, '../../03_Atlas_Core/data');
 const rd = f => JSON.parse(fs.readFileSync(path.join(core, f), 'utf8'));
@@ -10,9 +11,9 @@ const prov = concepts.find(c => c.review_level === 'single-model' && withFinding
 const plain = concepts.find(c => c.review_level !== 'single-model');
 if (!prov || !plain) { console.error('FAIL: no provisional/reviewed concept pair in Core'); process.exit(1); }
 (async () => {
-  const browser = await chromium.launch(), page = await browser.newPage({ viewport: { width: 1440, height: 900 } }), fails = [];
+  const browser = await chromium.launch(backend.launch), page = await browser.newPage({ viewport: { width: 1440, height: 900 } }), fails = [];
   page.on('pageerror', e => fails.push(String(e)));
-  await page.goto('file://' + path.join(__dirname, 'dist/index.html') + '?data=core');
+  await backend.navigate(page, 'file://' + path.join(__dirname, 'dist/index.html') + '?data=core');
   await page.waitForFunction(() => window.__atlas && window.__atlas.model, null, { timeout: 120000 });
   for (const [c, expect] of [[prov, true], [plain, false]]) {
     const r = await page.evaluate(async id => {

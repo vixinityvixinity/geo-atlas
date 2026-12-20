@@ -1,16 +1,17 @@
 // Default desktop layout: with nothing dragged, no floating surface may overlap another
 // (title, map buttons, Browse panel with its search field, concept window, diagram window) at common desktop sizes.
+const backend = require('./test-backend.cjs');
 const assert = require('assert');
 const path = require('path');
 const { chromium } = require('playwright');
 const url = 'file://' + path.resolve(__dirname, 'dist/index.html');
 const SIZES = [[800, 700], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [900, 600], [960, 540]];
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(backend.launch);
   const failures = [];
   for (const [w, h] of SIZES) {
     const page = await (await browser.newContext({ viewport: { width: w, height: h } })).newPage();
-    await page.goto(url);
+    await backend.navigate(page, url);
     await page.waitForFunction(() => window.__atlas && __atlas.model, null, { timeout: 30000 });
     const id = await page.evaluate(() => (__atlas.data.diagrams || [])[0]?.main);
     if (!id) { console.log('no diagrams in this build; skipped'); await browser.close(); return; }
@@ -28,7 +29,7 @@ const SIZES = [[800, 700], [1024, 768], [1280, 720], [1366, 768], [1440, 900], [
   }
   { // smart placement: opening concepts one after another never puts a new window over the clicked node, nor on top of its siblings' default spot
     const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
-    await page.goto(url);
+    await backend.navigate(page, url);
     await page.waitForFunction(() => window.__atlas && __atlas.model, null, { timeout: 30000 });
     const ids = await page.evaluate(() => (__atlas.data.diagrams || []).map(d => d.main).slice(0, 3));
     const spots = [];

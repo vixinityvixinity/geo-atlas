@@ -1,18 +1,19 @@
 // Browser comparison of the regions renderer against the existing world renderer, 72 to 5,000 concepts.
 // node check-regions.cjs [out.json]   (needs dist builds: python ../build_regions.py ; python ../build_world.py)
 'use strict';
+const backend = require('./test-backend.cjs');
 const path = require('path'), fs = require('fs'), { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
 const builds = { regions: path.join(__dirname, 'dist/index.html'), world: path.join(__dirname, '../world/dist/index.html') };
 const sets = ['core', 'staged', 'records-664', 'syn-1900', 'syn-5000'];
 const views = { desktop: { viewport: { width: 1440, height: 900 } }, phone: { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } };
 (async () => {
-  const browser = await chromium.launch(), out = {}, fails = [];
+  const browser = await chromium.launch(backend.launch), out = {}, fails = [];
   for (const [name, file] of Object.entries(builds)) for (const [vn, vopt] of Object.entries(views)) for (const key of sets) {
     const ctx = await browser.newContext(vopt), page = await ctx.newPage(), errors = [];
     page.on('pageerror', e => errors.push(String(e))); page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
     const t0 = Date.now();
     try {
-      await page.goto('file://' + file + '?data=' + key); await page.waitForFunction(k => window.__atlas && window.__atlas.dataset === k && window.__atlas.model, key, { timeout: 120000 });
+      await backend.navigate(page, 'file://' + file + '?data=' + key, name === 'regions'); await page.waitForFunction(k => window.__atlas && window.__atlas.dataset === k && window.__atlas.model, key, { timeout: 120000 });
       const readyMs = Date.now() - t0;
       await page.waitForTimeout(400);
       const m = await page.evaluate(async () => { const w = window.__atlas.world; const base = w.metrics(); const bench = await w.benchmark(2); return { base, bench }; });
