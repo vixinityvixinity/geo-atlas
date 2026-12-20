@@ -15,6 +15,41 @@ const evidence = release.match(/data-src="(evidence-[a-f0-9]+\.js)"/)[1];
 fs.copyFileSync(path.join(dist, evidence), path.join(dir, evidence));
 fs.writeFileSync(file, install(release, dir, 100000));
 
+// Real touch start/end provide capture. Replay moves on the page's frame
+// clock to avoid adding CDP round trips to the intervals being measured.
+async function pinch(page, cdp) {
+  await cdp.send('Input.dispatchTouchEvent', { type:'touchStart',
+    touchPoints:[{id:1,x:145,y:350},{id:2,x:245,y:350}] });
+  const result = await page.evaluate(async () => {
+    const s = __atlas.world.state, map = document.querySelector('#map');
+    if (!s.gesture || s.pointers.size !== 2 || s.bench) throw Error('Missing pinch');
+    const ids = [...s.pointers.keys()], next = () => new Promise(requestAnimationFrame);
+    const gaps = [], start = await next(), frames = s.frames, initial = s.cam.z;
+    let last = start, peak = initial;
+    while (last - start < 4000) {
+      const span = 50 + 84 * Math.sin((last - start) * Math.PI / 2000) ** 2;
+      ids.forEach((pointerId, i) => map.dispatchEvent(new PointerEvent('pointermove', {
+        pointerId, pointerType:'touch', clientX:195 + (i ? span : -span), clientY:350
+      })));
+      const now = await next();
+      gaps.push(now - last);
+      peak = Math.max(peak, s.cam.z);
+      last = now;
+    }
+    if (!s.gpu || !s.showLinks || !s.gesture || s.frames - frames < gaps.length - 1 ||
+        peak < initial * 2 || document.hidden) throw Error('Incomplete gesture');
+    gaps.sort((a,b) => a-b);
+    return {gesture:'pinch', nodes:s.N, links:s.model.edges.length,
+      fps:+(1000 * gaps.length / (last - start)).toFixed(2),
+      frame95:+gaps[Math.floor(gaps.length * .95)].toFixed(1),
+      maxMs:+gaps.at(-1).toFixed(1), over25ms:gaps.filter(g => g > 25).length,
+      evidenceLoaded:!document.getElementById('atlas-evidence')};
+  });
+  await cdp.send('Input.dispatchTouchEvent', {type:'touchEnd', touchPoints:[]});
+  await page.waitForFunction(() => !__atlas.world.state.pointers.size && !__atlas.world.state.gesture);
+  return result;
+}
+
 async function trial(browser, drag, warm = false) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 },
     hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
@@ -26,19 +61,26 @@ async function trial(browser, drag, warm = false) {
     await page.goto(pathToFileURL(file).href + '?gpu=1', { timeout: 120000 });
     await page.waitForFunction(() => window.__atlas?.world.state.N &&
       __atlas.world.state.regions.every(r => r.outer && r.inner), null, { timeout: 120000 });
-    const id = await page.evaluate(() => {
+    const replay = process.argv.includes('--pinch');
+    const id = await page.evaluate(replay => {
       const { model, world } = __atlas;
       if (model.nodes.length !== 100000 || !world.state.gpu) throw Error('Wrong scene');
       const i = model.index.get('G000057');
       world.setShowLinks(true);
-      world.flyTo({ ...world.worldPosition(i), z: 2 }, { instant: true });
+      if (!replay) world.flyTo({ ...world.worldPosition(i), z: 2 }, { instant: true });
       return i;
-    });
+    }, replay);
     const idle = () => page.waitForFunction(() => {
       const s = __atlas.world.state;
       return !s.raf && !s.anim && !s.moving.size && !s.inertia;
     });
     await idle();
+    if (replay) {
+      const result = await pinch(page, cdp);
+      assert.deepEqual(errors, []);
+      console.log(JSON.stringify(result));
+      return;
+    }
     if (warm) await page.evaluate(() => __atlas.loadEvidence());
     const { x, y } = await page.evaluate(({ id, drag }) => {
       const canvas = document.querySelector('#map'), box = canvas.getBoundingClientRect();
@@ -63,6 +105,9 @@ async function trial(browser, drag, warm = false) {
     }
     await touch('touchEnd');
     await idle();
+    // Keep the post-gesture memory sample comparable with earlier releases.
+    // A tap must still hydrate its own content without test assistance.
+    if (drag) await page.evaluate(() => __atlas.loadEvidence());
     await page.waitForFunction(() => !document.getElementById('atlas-evidence'));
     await idle();
     if (!drag) {
@@ -103,6 +148,10 @@ async function trial(browser, drag, warm = false) {
   const browser = await chromium.launch({ args: process.platform === 'win32' ?
     ['--enable-gpu', '--use-angle=d3d11'] : ['--enable-gpu'] });
   try {
+    if (process.argv.includes('--pinch')) {
+      for (let i = 0; i < 3; i++) await trial(browser, false);
+      return;
+    }
     for (const drag of [true, false]) await trial(browser, drag);
     await trial(browser, false, true);
   } finally { await browser.close(); }

@@ -253,7 +253,11 @@ function loadEvidence() {
     tag.remove();
   });
 }
-for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
+// On WebGL maps, renderDetail requests evidence on demand. Decoding the
+// entire file on the first pointerdown stalls a pinch even without a selection.
+if (!world.state.gpu) {
+  for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
+}
 function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
