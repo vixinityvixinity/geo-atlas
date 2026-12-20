@@ -256,11 +256,11 @@
     // ---------- hit testing ----------
     function candidatesNear(sx, sy, reach) {
       if (S.gpu) {
-        const out = [];
-        for (const i of S.visible) {
-          const d = Math.hypot(S.sx[i] - sx, S.sy[i] - sy);
+        const out = [], w = toWorld(sx, sy), r = reach / S.cam.z;
+        S.lod.query(w.x-r, w.y-r, w.x+r, w.y+r, i => {
+          const d = Math.hypot(toScreenX(px(i)) - sx, toScreenY(py(i)) - sy);
           if (d <= reach) out.push({ i, d });
-        }
+        });
         return out.sort((a, b) => a.d - b.d);
       }
       if (!S.grid.size) regrid();
@@ -274,7 +274,7 @@
     // A dot under the pointer, then a painted name, then the nearest dot in reach.
     function hitTest(sx, sy, reach) {
       const near = candidatesNear(sx, sy, reach);
-      if (near.length && near[0].d <= Math.max(7, S.rad[near[0].i] + 3)) return { i: near[0].i, dot: near[0].d, many: near.length, label: false };
+      if (near.length && near[0].d <= Math.max(7, radius(S.model.nodes[near[0].i], S.cam.z) + 3)) return { i: near[0].i, dot: near[0].d, many: near.length, label: false };
       for (const l of S.labels.values()) { if (l.alpha < 0.4 || !l.on) continue; const r = rectOf(l); if (sx > r.x0 - 3 && sx < r.x1 + 3 && sy > r.y0 - 4 && sy < r.y1 + 4) return { i: l.i, dot: Infinity, many: 1, label: true }; }
       return near.length ? { i: near[0].i, dot: near[0].d, many: near.length, label: false } : { i: -1, dot: Infinity, many: 0, label: false };
     }
@@ -812,6 +812,16 @@
     function metrics() {
       S.labelKey = ''; draw(1000);
       const vis = S.visible, cell = 24, g = new Map();
+      // Dot-spacing diagnostics use label candidates. Count the rendered
+      // centers separately without a per-frame CPU projection of the graph.
+      let visibleNodes = vis.length;
+      if (S.gpu) {
+        visibleNodes = 0;
+        for (let i = 0; i < S.N; i++) {
+          const x = toScreenX(px(i)), y = toScreenY(py(i));
+          if (x >= 0 && x <= S.W && y >= 0 && y <= S.H) visibleNodes++;
+        }
+      }
       for (const i of vis) { const k = Math.floor(S.sx[i] / cell) + ',' + Math.floor(S.sy[i] / cell); (g.get(k) || g.set(k, []).get(k)).push(i); }
       let close12 = 0, indistinct = 0, overlapDots = 0;
       for (const i of vis) {
@@ -823,7 +833,7 @@
       for (let a = 0; a < L.length; a++) { for (let b = a + 1; b < L.length; b++) if (hits(L[a], L[b])) overlaps++; if (S.reserved.some(r => hits(L[a], r))) under++; if (L[a].x0 < 0 || L[a].x1 > S.W) cut++; }
       for (const r of L) if (r.kind === 2) for (const i of vis) if (i !== r.i && S.sx[i] > r.x0 && S.sx[i] < r.x1 && S.sy[i] > r.y0 && S.sy[i] < r.y1) { covers++; break; }
       const avg = a => a.length ? a.reduce((s, v) => s + v, 0) / a.length : 0, pct = (a, p) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(s.length * p))] : 0; }, f = v => +v.toFixed(2);
-      return { nodes: S.N, visibleNodes: vis.length, labels: L.length, branchNames: L.filter(r => r.kind === 0).length, subjectNames: L.filter(r => r.kind === 1).length, labelOverlaps: overlaps, labelsUnderControls: under, labelsOffEdge: cut, conceptLabelsCoveringDots: covers, closePairs12px: close12, overlappingDots: overlapDots, indistinctTapTargets: indistinct, regions: S.regions.length,
+      return { nodes: S.N, visibleNodes, labelCandidates: vis.length, labels: L.length, branchNames: L.filter(r => r.kind === 0).length, subjectNames: L.filter(r => r.kind === 1).length, labelOverlaps: overlaps, labelsUnderControls: under, labelsOffEdge: cut, conceptLabelsCoveringDots: covers, closePairs12px: close12, overlappingDots: overlapDots, indistinctTapTargets: indistinct, regions: S.regions.length,
         zoom: +S.cam.z.toFixed(3), W: S.W, H: S.H, drawMsAvg: f(avg(S.drawMs)), drawMsP95: f(pct(S.drawMs, 0.95)), frameMsAvg: f(avg(S.frameMs)), frameMsP95: f(pct(S.frameMs, 0.95)), profileMs: S.prof ? { territoriesAndLines: f(S.prof.under), concepts: f(S.prof.nodes), names: f(S.prof.labels) } : null };
     }
     // Scripted camera sweep: pan across the world and zoom in and out, measuring real frames.

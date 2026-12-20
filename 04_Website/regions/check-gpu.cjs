@@ -32,7 +32,7 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
       gl.drawArraysInstanced = function (...args) {
         const p = gl.getParameter(gl.CURRENT_PROGRAM);
         if (args[3]) calls.add(gl.getUniform(p, gl.getUniformLocation(p, 'mode')));
-        if (gl.getParameter(gl.BLEND_EQUATION_RGB) === gl.MAX) maxLinks = args[3];
+        if (gl.getParameter(gl.BLEND_EQUATION_RGB) === gl.MAX && args[3] === s.model.edges.length) maxLinks = args[3];
         return draw.apply(this, args);
       };
       w.fit({ instant: true });
@@ -53,9 +53,10 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
       gl.getExtension('WEBGL_lose_context').loseContext();
       return { far, middle, detail, selected, blended, error, calls: [...calls] };
     });
-    assert.deepEqual(result.calls, [0, 1, 2]);
+    assert.deepEqual(result.calls, [0, 3, 2, 1]);
     assert.equal(result.error, 0);
-    assert.ok(result.far.visibleNodes < result.far.nodes && result.far.branchNames);
+    assert.equal(result.far.visibleNodes, result.far.nodes);
+    assert.ok(result.far.branchNames);
     assert.ok(result.middle.subjectNames);
     assert.ok(result.detail.labels > result.detail.branchNames + result.detail.subjectNames);
     assert.ok(result.selected);

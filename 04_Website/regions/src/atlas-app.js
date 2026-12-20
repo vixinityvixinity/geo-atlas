@@ -75,7 +75,8 @@ const DATASETS = [
   ] : []),
 ];
 const built = new Map();
-let current = null, model = null, dark = document.documentElement.dataset.theme === 'dark', lang = 'en', showLinks = false, focus = -1, kids = [], searchRows = [];
+let current = null, model = null, dark = document.documentElement.dataset.theme === 'dark', lang = 'en', showLinks = !!world.state.gpu, focus = -1, kids = [], searchRows = [];
+if (showLinks) world.setShowLinks(true);
 let layoutSerial = 0;
 
 function loadFixture(name) {
@@ -297,7 +298,9 @@ function renderSettings() {
   const view = inspectorSection('View');
   const wrap = element('div', '', view);
   const mk = (label, hint, pressed, action) => { const b = button(label, () => { const v = action(); b.setAttribute('aria-pressed', v); }, wrap, 'setting-toggle'); element('span', '', b); b.setAttribute('aria-pressed', pressed); if (hint) element('p', hint, wrap, 'setting-hint'); };
-  mk('Relationship lines', 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
+  mk('Relationship lines', world.state.gpu
+    ? 'Draws every recorded relationship. All are provisional until scientifically reviewed. Selecting a concept always shows its own.'
+    : 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
   mk('Dark mode', '', dark, () => { setDark(!dark); return dark; });
   const lg = element('div', '', view, 'legend');
   const row = (cls, text, color) => { const s = element('span', '', lg); const i = element('i', '', s, cls); if (color) i.style.cssText = 'width:.62rem;height:.62rem;border-radius:50%;' + color; s.append(text); };
