@@ -12,6 +12,10 @@
 - Descriptions: `description_findings` picked by a plain rule (a statement that says what the thing is, then up to two more that name it); 19 concepts have no definitional statement and stay without one. `compose.py pick` can re-pick them with Haiku from the PC for about a cent.
 - `05_Renderer` data copy and `index.html` rebuilt. Diagram parts are not yet linked to the new concepts.
 
+## First GPU pinch
+
+Defer evidence decoding until a concept opens on WebGL maps. Measure first-pinch frame intervals at 100k nodes and check that a sourced description hydrates after the gesture.
+
 ## GPU phone selection
 
 Keep the phone inspector open after a map tap, measure its height before laying out lists and test both cold and preloaded evidence on the 100k fixture.

@@ -91,6 +91,19 @@ On the 4,837-node Core expanded to 100k nodes and 79,934 relationships, a tap at
 
 Use the same bench-input.cjs command as above. It also checks the preloaded case, including a separate intentional tap to close the sheet. The [single-run measurements](bench-input.jsonl) on the same Windows 4× profile compare 45febd0 to 0246395. Cold tap dispatch changed from 72.3 to 52.6 ms, drag from 2.8 to 3.2 ms. The preloaded tap took 65.7 ms on 0246395. These measurements exclude layout after dispatch and presentation. Tap time still exceeds one frame.
 
+### Cold pinch on a linked map
+
+Run `node 04_Website/regions/bench-input.cjs .site-build/bench --pinch` with the release and fixtures above. Each run uses three fresh pages on the phone 4× profile. CDP starts and ends a two-finger touch. In between, the page replays pointer moves on each animation frame for four seconds, zooming in and out twice through the normal gesture handler. The links are already enabled. The camera benchmark flag stays off. This measures frame intervals during replay and excludes CDP touch start, release and settling. It cannot measure a handset's input latency or GPU speed.
+
+The first pointerdown previously started inflating inspector evidence during the pinch. WebGL now requests that data when opening a concept. After each replay the test opens Loess and checks the text of claim C000634. The Canvas preload policy is unchanged.
+
+| Release | FPS in three runs | Longest interval per run (ms) | Intervals over 25 ms | Evidence loaded during pinch |
+|---|---|---|---|---|
+| 0246395 | 52.78 / 52.78 / 53.03 | 283.3 / 283.4 / 283.4 | 3 / 3 / 2 | Yes |
+| ccfbac8 | 60 / 60 / 60 | 16.8 / 16.8 / 16.8 | 0 / 0 / 0 | No |
+
+[Input measurements](bench-input.jsonl) use the same 100k fixture and 79,934 relationships. Single cold and preloaded tap dispatch times rose from 52.6 and 65.7 ms to 61.7 and 108.3 ms respectively. Drag dispatch changed from 3.2 to 3.6 ms. The drag test explicitly hydrates evidence after settling to keep memory comparisons consistent.
+
 ## Compact line buffers
 
 The [linked sweeps for ffdbbdd](bench-packed.jsonl) include two extra 100k trials per profile after the first eight rows. The comparison with [9d84f39](bench-index.jsonl) uses the same fixtures and desktop GPU. All six 100k pages in each build measured 60 fps. Median startup on the 4× phone profile rose from 4,976 to 5,303 ms. Its p95 draw times ranged from 7.5 to 10.4 ms after packing. Heap remained 125.8 MiB.
