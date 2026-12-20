@@ -70,6 +70,8 @@ The 100k sweep reached 60 fps on both profiles. [Two additional fresh pages per 
 
 ## First touch at 100k
 
+For Canvas parity, run `node 04_Website/regions/check-canvas.cjs <before-dist> <after-dist>` on two release directories with the same Core. This uses plain URLs, checks for WebGL requests and compares all node IDs, selected links, label rectangles and inspector sections. With the same 4,656-node payload, 28256d4 and 976f31d produced byte-identical desktop and phone screenshots for overview, Browse, urban geography and search, with zero GL requests. This covers settled frames with reduced motion. Use check-touch.cjs for live gestures.
+
 Run `node 04_Website/regions/bench-input.cjs .site-build/bench` with ATLAS_RELEASE_DIST set as above. Each gesture uses a fresh phone 4× page with WebGL and relationships enabled. Center G000057 at zoom 2, then dispatch a touch through CDP. The drag must move the node and settle. The tap must select the right concept, retain all incident links in order and expose a tappable connection after scrolling.
 
 [Gesture results](bench-input.jsonl) measure synchronous processing of the first pointer move past the drag threshold or the tap's pointer up. They exclude subsequent paint and spring animation. Heap and backing storage are sampled after interaction. Each cell below represents one run.

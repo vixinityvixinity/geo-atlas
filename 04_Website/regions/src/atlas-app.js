@@ -114,7 +114,8 @@ async function buildDataset(key) {
   if (built.has(key)) return built.get(key);
   const geometry = key === 'core' && $('atlas-geometry');
   if (geometry) {
-    const t = performance.now(), cache = JSON.parse(geometry.textContent);
+    const t = performance.now(), cache = launchCache || JSON.parse(geometry.textContent);
+    launchCache = null;
     const { x, y, regions } = cache;
     const m = original ? G.fromGeometry(original, cache) : AtlasWorld.launchModel(cache);
     if (!original) {
@@ -153,9 +154,10 @@ async function buildDataset(key) {
 let activate;
 function prepareBrowse() {
   kids = new Array(model.nodes.length).fill(null);
-  secondary.clear();
+  secondary = world.state.gpu ? new Map() : null;
   model.nodes.forEach(n => {
     if (n.parent >= 0) (kids[n.parent] ||= []).push(n.i);
+    if (!secondary) return;
     const note = noteOf(n);
     if (!note) return;
     for (const { parent } of note.views) {
@@ -214,8 +216,9 @@ const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { con
 
 // Contested classifications: a concept record may carry classification_note (see 03_Atlas_Core/README.md).
 const noteOf = n => n && n.concept && n.concept.classification_note;
-const secondary = new Map();
-const alsoUnder = i => Array.from(secondary.get(i) || []);
+let secondary;
+const alsoUnder = i => secondary ? Array.from(secondary.get(i) || []) :
+  model.nodes.filter(n => n.parent !== i && noteOf(n) && noteOf(n).views.some(v => v.parent === model.nodes[i].id)).map(n => n.i);
 const inLang = t => (t && (t[lang] || t.en)) || '';
 function sourceLink(source, parent) { const a = element('a', source.title, parent); a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
 function footnote(note, heading) {
@@ -1004,7 +1007,7 @@ function renderDetail(i, into, win) {
   for (const k of alsoUnder(i)) hier.push({ i: k, role: 'Also classed here †' });
   if (note) for (const v of note.views) { const p = model.index.get(v.parent); if (p !== undefined && p !== n.parent) hier.push({ i: p, role: 'Also classed under †' }); }
   if (hier.length) { const list = element('div', '', inspectorSection('Parent and subtopics · ' + hier.length), 'concept-list'); pageList(list, hier, e => listButton(list, en(model.nodes[e.i]), e.role, () => locate(e.i), { color: colorOf(model.nodes[e.i]), proposed: model.nodes[e.i].status === 'proposed' })); }
-  const rel = world.relationships(i);
+  const rel = world.state.gpu ? world.relationships(i) : model.edges.filter(e => e.a === i || e.b === i);
   if (rel.length) {
     const list = element('div', '', inspectorSection('Connections · ' + rel.length), 'concept-list');
     pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), String(e.type || 'related').replaceAll('_', ' ') + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });

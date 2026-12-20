@@ -213,7 +213,7 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .panel { padding-top: .3rem; }
   /* Let the sheet open before laying out offscreen lists. Diagram tap
      targets need their actual SVG bounds on the first animation frame. */
-  #panelContent > .inspector-section[open]:not(:has(.diagram, .diagram-slot)) {
+  [data-atlas-gpu] #panelContent > .inspector-section[open]:not(:has(.diagram, .diagram-slot)) {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 140px;
   }
