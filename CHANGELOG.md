@@ -1,5 +1,9 @@
 # Changelog
 
+## Dense map overview
+
+Skip hidden hierarchy instances and render the dense relationship layer at CSS resolution on high-DPI overviews. Add a 20-second center pan with optional WebGL timer queries to the phone and headless benchmarks.
+
 ## WebGL line storage
 
 Pack static hierarchy and relationship instances into 16 bytes apiece. Preserve full node indices, sample world positions at high precision and keep selected line strengths in floating point.

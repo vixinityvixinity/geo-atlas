@@ -76,11 +76,15 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     assert.equal(await page.evaluate(() => !!__atlas.world.state.gpu), false);
     assert.deepEqual(errors, []);
     if (process.argv[2]) {
-      const large = await browser.newPage();
+      const large = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
       large.on('pageerror', e => errors.push(e.message));
       await navigate(large, pathToFileURL(process.argv[2]).href + '?data=core');
       assert.equal(await large.evaluate(() => __atlas.world.state.N), 100000);
       console.log('100k line readback', await large.evaluate(require('./inspect-lines.cjs')));
+      const portrait = await large.evaluate(() => __atlas.world.state.W);
+      await large.setViewportSize({ width: 844, height: 390 });
+      await large.waitForFunction(width => __atlas.world.state.W !== width, portrait);
+      await large.evaluate(require('./inspect-lines.cjs'));
       assert.deepEqual(errors, []);
     }
     console.log('GPU layers, Browse, diagram peek, semantic zoom, Thai labels, selection and Canvas fallback passed');
