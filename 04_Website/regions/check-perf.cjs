@@ -1,5 +1,6 @@
 // Benchmark fresh, local navigations through the release shell. Never change dist or Core.
 'use strict';
+const backend = require('./test-backend.cjs');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const { pathToFileURL } = require('node:url');
 // Never silently substitute installed Chrome or an executable-path wrapper.
@@ -32,7 +33,10 @@ async function sample(browser, phone, size, sweep) {
     await page.addInitScript(() => window.addEventListener('atlas-loaded', () => {
       requestAnimationFrame(() => requestAnimationFrame(() => { window.firstMap = performance.now(); }));
     }));
-    await page.goto(pathToFileURL(size === base.nodes.length ? release : file).href, { timeout: 120000 });
+    // Reading __atlas activates deferred Canvas hydration. Verify the requested
+    // backend only after the same first-map timestamp as the unflagged run.
+    await backend.navigate(page, pathToFileURL(size === base.nodes.length ? release : file).href,
+      true, () => window.firstMap);
     await page.waitForFunction(() => window.firstMap, null, { timeout: 120000 });
     if (errors.length) throw errors[0];
     if (!sweep) return await page.evaluate(() => window.firstMap);
@@ -55,14 +59,16 @@ async function sample(browser, phone, size, sweep) {
         w.flyTo({ ...target, z: 0.1 }, { instant: true });
         w.flyTo({ ...target, z: 0.11 });
         await next();
-        if (!w.state.overview || w.state.overview.layer.hidden) throw Error('Overview cache not exercised');
+        if (w.state.gpu) {
+          if (!w.state.visible.length || w.state.overview) throw Error('GPU overview missing');
+        } else if (!w.state.overview || w.state.overview.layer.hidden) throw Error('Overview cache not exercised');
       }
       w.flyTo({ ...target, z: 1.5 });
       await next();
       w.flyTo({ ...target, z: 2 }, { instant: true });
       await next();
       const s = w.state;
-      if (s.anim || (s.N >= 1000 && !s.overview?.layer.hidden) || w.camera.z !== 2 || !s.visible.includes(i) ||
+      if (s.anim || (s.N >= 1000 && !s.gpu && !s.overview?.layer.hidden) || w.camera.z !== 2 || !s.visible.includes(i) ||
           !s.labelRects.some(l => l.kind === 2)) throw Error('Detail did not return after motion');
       __atlas.openSearch();
       if (!document.getElementById('search')) throw Error('Search failed to open');
@@ -73,7 +79,7 @@ async function sample(browser, phone, size, sweep) {
 }
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(backend.launch);
   try {
     console.log({pw, browser: browser.version(), node: process.version, os: os.platform(), cpu: os.cpus()[0].model});
     const failures = [];

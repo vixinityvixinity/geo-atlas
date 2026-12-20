@@ -75,7 +75,8 @@ const DATASETS = [
   ] : []),
 ];
 const built = new Map();
-let current = null, model = null, dark = document.documentElement.dataset.theme === 'dark', lang = 'en', showLinks = false, focus = -1, kids = [], searchRows = [];
+let current = null, model = null, dark = document.documentElement.dataset.theme === 'dark', lang = 'en', showLinks = !!world.state.gpu, focus = -1, kids = [], searchRows = [];
+if (showLinks) world.setShowLinks(true);
 let layoutSerial = 0;
 
 function loadFixture(name) {
@@ -154,7 +155,19 @@ async function buildDataset(key) {
 let activate;
 function prepareBrowse() {
   kids = new Array(model.nodes.length).fill(null);
-  model.nodes.forEach(n => { if (n.parent >= 0) (kids[n.parent] ||= []).push(n.i); });
+  secondary = world.state.gpu ? new Map() : null;
+  model.nodes.forEach(n => {
+    if (n.parent >= 0) (kids[n.parent] ||= []).push(n.i);
+    if (!secondary) return;
+    const note = noteOf(n);
+    if (!note) return;
+    for (const { parent } of note.views) {
+      const i = model.index.get(parent);
+      if (i === undefined || i === n.parent) continue;
+      if (!secondary.has(i)) secondary.set(i, new Set());
+      secondary.get(i).add(n.i);
+    }
+  });
   for (const l of kids) if (l && l.length > 1) l.sort((a, b) => model.nodes[b].imp - model.nodes[a].imp || (model.nodes[a].id < model.nodes[b].id ? -1 : 1));
   searchRows = null; renderBrowse(); syncInset();
 }
@@ -204,7 +217,9 @@ const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { con
 
 // Contested classifications: a concept record may carry classification_note (see 03_Atlas_Core/README.md).
 const noteOf = n => n && n.concept && n.concept.classification_note;
-const alsoUnder = i => model.nodes.filter(n => n.parent !== i && noteOf(n) && noteOf(n).views.some(v => v.parent === model.nodes[i].id)).map(n => n.i);
+let secondary;
+const alsoUnder = i => secondary ? Array.from(secondary.get(i) || []) :
+  model.nodes.filter(n => n.parent !== i && noteOf(n) && noteOf(n).views.some(v => v.parent === model.nodes[i].id)).map(n => n.i);
 const inLang = t => (t && (t[lang] || t.en)) || '';
 function sourceLink(source, parent) { const a = element('a', source.title, parent); a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
 function footnote(note, heading) {
@@ -239,7 +254,11 @@ function loadEvidence() {
     tag.remove();
   });
 }
-for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
+// On WebGL maps, renderDetail requests evidence on demand. Decoding the
+// entire file on the first pointerdown stalls a pinch even without a selection.
+if (!world.state.gpu) {
+  for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
+}
 function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
   world.select(-1, { silent: true });
@@ -279,7 +298,9 @@ function renderSettings() {
   const view = inspectorSection('View');
   const wrap = element('div', '', view);
   const mk = (label, hint, pressed, action) => { const b = button(label, () => { const v = action(); b.setAttribute('aria-pressed', v); }, wrap, 'setting-toggle'); element('span', '', b); b.setAttribute('aria-pressed', pressed); if (hint) element('p', hint, wrap, 'setting-hint'); };
-  mk('Relationship lines', 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
+  mk('Relationship lines', world.state.gpu
+    ? 'Draws every recorded relationship. All are provisional until scientifically reviewed. Selecting a concept always shows its own.'
+    : 'Draws every recorded relationship. All are provisional until scientifically reviewed, so they are off by default. Selecting a concept always shows its own.', showLinks, () => { showLinks = !showLinks; world.setShowLinks(showLinks); return showLinks; });
   mk('Dark mode', '', dark, () => { setDark(!dark); return dark; });
   const lg = element('div', '', view, 'legend');
   const row = (cls, text, color) => { const s = element('span', '', lg); const i = element('i', '', s, cls); if (color) i.style.cssText = 'width:.62rem;height:.62rem;border-radius:50%;' + color; s.append(text); };
@@ -369,6 +390,9 @@ function showDefinition(concept, parent) {
       }
       link.append(' · ' + source.license);
     } else if (source.kind === 'core_claim') {
+      // The first inspector renders before the claims arrive. renderDetail
+      // refreshes it after hydration, including the statement and PDF pages.
+      if (!evidenceReady()) continue;
       const claim = original.claims.find(c => c.id === source.claim_id);
       const record = element('details', '', sources);
       element('summary', 'Textbook claim ' + source.claim_id, record);
@@ -937,6 +961,10 @@ function renderDetail(i, into, win) {
   if (into) { panelSerial++; into.replaceChildren(); } else setPanel(en(n));
   element('p', [other(n), n.type, n.id].filter(Boolean).join(' · '), panelContent, 'eyebrow');
   const h = element('h2', en(n), panelContent); h.tabIndex = -1;
+  // The phone sheet has a fixed height. Read its detent and focus the title
+  // before adding lists so the tap handler doesn't force their layout.
+  const earlySheet = world.state.gpu && mobile.matches && !into;
+  if (earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
   const chip = element('span', statusLabel(n), element('p', '', panelContent, 'eyebrow'), 'chip' + (n.status === 'proposed' ? ' proposed' : '')); chip.style.setProperty('--c', colorOf(n));
   // Selecting a concept already centres the map, and Parent and subtopics leads onward, so only real actions get buttons.
   const labs = (assetsBy.get(n.id) || []).filter(a => a.kind === 'simulation' && a.status === 'integrated' && /^geolab\/[\w-]+\.html$/.test(a.file));
@@ -947,6 +975,7 @@ function renderDetail(i, into, win) {
     if (isNav(n)) { // a folder that organises the map, not a sourced concept
       panelContent.querySelector('.chip')?.classList.add('nav');
       const ks = kids[i] || [];
+      if (c.scope_note) element('p', c.scope_note, ov, 'definition'); // provisional, model-drafted
       element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
     } else {
@@ -993,14 +1022,14 @@ function renderDetail(i, into, win) {
   for (const k of alsoUnder(i)) hier.push({ i: k, role: 'Also classed here †' });
   if (note) for (const v of note.views) { const p = model.index.get(v.parent); if (p !== undefined && p !== n.parent) hier.push({ i: p, role: 'Also classed under †' }); }
   if (hier.length) { const list = element('div', '', inspectorSection('Parent and subtopics · ' + hier.length), 'concept-list'); pageList(list, hier, e => listButton(list, en(model.nodes[e.i]), e.role, () => locate(e.i), { color: colorOf(model.nodes[e.i]), proposed: model.nodes[e.i].status === 'proposed' })); }
-  const rel = model.edges.filter(e => e.a === i || e.b === i);
+  const rel = world.state.gpu ? world.relationships(i) : model.edges.filter(e => e.a === i || e.b === i);
   if (rel.length) {
     const list = element('div', '', inspectorSection('Connections · ' + rel.length), 'concept-list');
     pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), String(e.type || 'related').replaceAll('_', ' ') + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });
   }
   if (n.status === 'core') renderReferences(n.id);
   if (!evidenceReady()) { const serial = panelSerial; loadEvidence().then(() => { if (serial === panelSerial && model.nodes[i] === n) detail(i); }).catch(() => {}); }
-  setSheet(true, true); h.focus({ preventScroll: true });
+  if (!earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
 }
 function locate(i, { collapse = false } = {}) {
   if (typeof i === 'string') { i = aliases.get(i) || i; i = model.index ? model.index.get(i) : model.nodes.findIndex(n => n.id === i); }
@@ -1013,7 +1042,18 @@ function locate(i, { collapse = false } = {}) {
   if (mobile.matches) fly();
 }
 world.on('place', chain => { $('mapTitle').textContent = chain.length ? chain.map(v => en(model.nodes[v])).join(' › ') : 'All branches'; });
-world.on('select', i => { if (i >= 0) { const n = model.nodes[i]; if (n) { detail(i); syncInset(); world.flyTo({ x: world.worldPosition(i).x, y: world.worldPosition(i).y, z: Math.max(world.camera.z, 0.9) }); } } else if (mobile.matches) { setSheet(false); syncInset(); } });
+// Pointerup already selects the map node. A synthetic click after touchend
+// can hit the newly opened sheet toggle at the same screen coordinates.
+canvas.addEventListener('touchend', e => {
+  if (mobile.matches && sheet.open && e.cancelable) e.preventDefault();
+}, { passive: false });
+world.on('select', i => {
+  if (i >= 0 && model.nodes[i]) {
+    detail(i);
+    if (!world.state.gpu || !mobile.matches) syncInset(); // setSheet already synced the phone inset
+    world.flyTo({ ...world.worldPosition(i), z: Math.max(world.camera.z, 0.9) });
+  } else if (i < 0 && mobile.matches) { setSheet(false); syncInset(); }
+});
 world.on('hover', (i, p) => { const tip = $('tip'); if (i < 0 || !p) { tip.hidden = true; return; } tip.textContent = en(model.nodes[i]); tip.style.left = p.x + 'px'; tip.style.top = p.y + 'px'; tip.hidden = false; });
 
 // ---------------------------------------------------------------- search

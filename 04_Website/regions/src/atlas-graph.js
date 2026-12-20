@@ -43,7 +43,7 @@
     const home = id => { while (byId.has(id)) id = byId.get(id).parent; return id; };
     const cluster = new Map(data.spatial_memberships.map(m => [m.concept_id, m.cluster_id]));
     return Object.assign({}, data, {
-      concepts: data.concepts.concat(heads.map(h => ({ id: h.id, label: h.label, type: 'navigation category', evidence: [] }))),
+      concepts: data.concepts.concat(heads.map(h => ({ id: h.id, label: h.label, type: 'navigation category', evidence: [], scope_note: h.scope_note }))),
       navigation: data.navigation.filter(e => !(under.has(e.child) && e.parent === home(under.get(e.child))))
         .concat([...under].map(([child, parent]) => ({ parent, child })), heads.map(h => ({ parent: h.parent, child: h.id }))),
       spatial_memberships: data.spatial_memberships.concat(heads.map(h => ({ concept_id: h.id, cluster_id: cluster.get(home(h.id)), placement: 'primary' })))
@@ -54,8 +54,8 @@
   // metadata are cached. Use the same visibility filter and colour mixing on both paths.
   function fromGeometry(data, { ids, ranks }) {
     const concepts = new Map(data.concepts.map(c => [c.id, c]));
-    for (const { id, label } of data.headings || []) {
-      concepts.set(id, { id, label, type: 'navigation category', evidence: [] });
+    for (const { id, label, scope_note } of data.headings || []) {
+      concepts.set(id, { id, label, type: 'navigation category', evidence: [], scope_note });
     }
     const index = new Map(ids.map((id, i) => [id, i]));
     if (concepts.size !== ids.length || index.size !== ids.length) throw Error('Invalid map index');
@@ -267,6 +267,49 @@
     return finish(g);
   }
 
-  const api = { fromGeometry, fromCore, withRecords, grow, finish, BRANCH_COLORS, mulberry };
+  // Compressed adjacency in the same order as the original traversal. Negative
+  // entries encode the other endpoint of a tree link. Nonnegative entries
+  // index the original relationship, preserving strength, status and identity.
+  function adjacency({ nodes, edges }) {
+    const offsets = new Uint32Array(nodes.length + 1);
+    for (let i = 0; i < nodes.length; i++) {
+      const p = nodes[i].parent;
+      if (p >= 0) { offsets[i + 1]++; offsets[p + 1]++; }
+    }
+    for (const { a, b } of edges) { offsets[a + 1]++; offsets[b + 1]++; }
+    for (let i = 1; i < offsets.length; i++) offsets[i] += offsets[i - 1];
+    const refs = new Int32Array(offsets[nodes.length]), cursor = offsets.slice();
+    for (let i = 0; i < nodes.length; i++) {
+      const p = nodes[i].parent;
+      if (p >= 0) { refs[cursor[i]++] = ~p; refs[cursor[p]++] = ~i; }
+    }
+    for (let k = 0; k < edges.length; k++) {
+      const { a, b } = edges[k];
+      refs[cursor[a]++] = k;
+      refs[cursor[b]++] = k;
+    }
+    function neighbors(i, limit = Infinity) {
+      const out = [], end = Math.min(offsets[i + 1], offsets[i] + limit);
+      for (let j = offsets[i]; j < end; j++) {
+        const k = refs[j];
+        if (k < 0) out.push({ to: ~k, kind: 'tree' });
+        else {
+          const { a, b } = edges[k];
+          out.push({ to: a === i ? b : a, kind: 'rel', k });
+        }
+      }
+      return out;
+    }
+    function relationships(i) {
+      const out = [];
+      for (let j = offsets[i]; j < offsets[i + 1]; j++) {
+        if (refs[j] >= 0) out.push(edges[refs[j]]);
+      }
+      return out;
+    }
+    return { neighbors, relationships };
+  }
+
+  const api = { fromGeometry, fromCore, withRecords, grow, finish, adjacency, BRANCH_COLORS, mulberry };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.AtlasGraph = api;
 })(typeof window !== 'undefined' ? window : globalThis);
