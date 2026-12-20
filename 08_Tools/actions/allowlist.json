@@ -5,6 +5,9 @@
     "descriptions-pick-label-fill": {"script": "08_Tools/descriptions/compose.py", "fixed": ["pick", "--origin", "label_fill_provisional_01", "--only-missing", "--out", "03_Atlas_Core/proposals/descriptions-label-fill"], "cap": "env", "arg": null},
     "nightly-grow": {"script": "08_Tools/nightly/nightly.py", "fixed": [], "cap": "env", "arg": null},
     "nightly-intake": {"script": "08_Tools/nightly/nightly.py", "fixed": ["intake"], "cap": "env", "arg": "path"},
-    "followup-review": {"script": "08_Tools/local_model/followup_paid.py", "fixed": ["review"], "cap": "flag", "arg": "folder"}
+    "followup-review": {"script": "08_Tools/local_model/followup_paid.py", "fixed": ["review"], "cap": "flag", "arg": "folder"},
+    "enrich-links": {"script": "08_Tools/enrichment/links.py", "fixed": ["run"], "cap": "env", "arg": null},
+    "enrich-descriptions": {"script": "08_Tools/enrichment/rich_descriptions.py", "fixed": ["run", "--limit", "450"], "cap": "env", "arg": null},
+    "enrich-scope": {"script": "08_Tools/descriptions/fill_missing.py", "fixed": ["scope"], "cap": "env", "arg": null}
   }
 }
