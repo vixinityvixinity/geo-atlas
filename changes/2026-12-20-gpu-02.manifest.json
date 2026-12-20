@@ -1,8 +1,9 @@
 {
   "regionsWebGL2": {
     "source": "04_Website/regions/src/atlas-gpu.js",
-    "optIn": "?gpu=1",
-    "default": "canvas",
+    "optOut": "?gpu=0",
+    "default": "webgl2",
+    "fallback": "canvas",
     "staticLineBytes": 16,
     "staticNodeBytes": 12,
     "coverage": "04_Website/regions/bench-all-nodes.jsonl"

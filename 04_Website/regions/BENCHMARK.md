@@ -1,5 +1,22 @@
 # Regions map benchmark
 
+## Default WebGL2 and Canvas fallback
+
+The plain Regions URL now prefers WebGL2. Use `?gpu=0` to skip WebGL entirely. If creation fails or the context is lost, Canvas draws the same model using the existing camera. Older opt-in instructions below describe earlier releases.
+
+[Release sweeps](bench-default.jsonl) compare the same 941c884 build and layouts with Canvas forced and with no query string. Each row below uses the first full sweep. Startup runs through the second animation frame after atlas-loaded. Chromium 151 ran on Windows with an RTX 3060. Phone 4× uses a 390 × 844 viewport at DPR 2 and CPU throttling on that same GPU.
+
+| Layout | Profile | Canvas startup ms | WebGL startup ms | Canvas fps | WebGL fps |
+|---|---|---:|---:|---:|---:|
+| Core (4,837) | Desktop | 515 | 601 | 26.8 | 60 |
+| Core (4,837) | Phone 4× | 680 | 1,022 | 8.05 | 60 |
+| 100,000 | Desktop | 1,425 | 1,429 | 0.10 | 60 |
+| 100,000 | Phone 4× | 12,622 | 5,578 | 0.10 | 60 |
+
+Canvas recorded just one interval at 100k (9.90 s desktop and 9.58 s phone), so 0.10 fps describes a stall. Core starts more slowly with WebGL. The 100k layout has 99,994 hierarchy segments and 79,934 relationships. The sweep turns relationships on for both backends. Both additional WebGL runs per layout and profile also reached 60 fps. Repeat with `--repeat-core` and `--repeat-100k`.
+
+Run `node 04_Website/regions/check-backends.cjs` with ATLAS_RELEASE_DIST set. It compares a map click or tap, ordered search results, the selected concept, inspector content and related edges across the plain URL, Canvas override, unavailable WebGL2 and forced context loss. Set ATLAS_GPU to 1 or 0 to require the respective backend in the regular Regions checks.
+
 ## Label uploads during zoom
 
 On a moving WebGL map, new label textures can now span multiple animation frames. Once six milliseconds have elapsed since the start of a frame, uncached names wait for the next frame, with at least one upload allowed to prevent starvation. The renderer retries while work remains. Cached labels, nodes and links continue drawing. Initial and settled views have no upload limit.
@@ -48,10 +65,11 @@ Use the release builder and Playwright version from verify.yml (1.62.1). Run in 
 python -B -X utf8 08_Tools/build_site.py
 $env:ATLAS_RELEASE_DIST = ".site-build/$(git rev-parse HEAD)/dist"
 node 04_Website/regions/bench-fixtures.cjs .site-build/bench
+node 04_Website/regions/bench-map.cjs .site-build/bench --canvas
 node 04_Website/regions/bench-map.cjs .site-build/bench
 ```
 
-For a candidate build set ATLAS_RELEASE_DIST to its dist and reuse the same fixture directory. Pass `--gpu` to bench-map.cjs for the opt-in renderer. Preparation requires a new directory and takes place outside measurement. It grows the release Core using the existing linked generator (seed 13) and precomputes real layouts and contours. Only disposable files under .site-build change. The runner checks Core payload equality, node count, loaded labels, links and backend.
+For a candidate build set ATLAS_RELEASE_DIST to its dist and reuse the same fixture directory. The plain URL requires WebGL2 in this benchmark. Use `--canvas` for `?gpu=0` or `--gpu` for the legacy `?gpu=1` URL. Preparation requires a new directory and takes place outside measurement. It grows the release Core using the existing linked generator (seed 13) and precomputes real layouts and contours. Only disposable files under .site-build change. The runner checks Core payload equality, node count, loaded labels, links and backend.
 
 Each JSON line after the environment describes one fresh page. Desktop is 1440 × 900 at DPR 1. Phone is 390 × 844 with touch, DPR 2 and 4× CPU slowdown. Both use the host GPU. Headless browser frame cadence does not establish physical phone performance.
 
@@ -175,8 +193,8 @@ node 04_Website/regions/bench-device.cjs .site-build/bench .site-build/device
 python -m http.server 8765 --bind 127.0.0.1 --directory .site-build/device
 ```
 
-On an authorized Android USB test device, forward the loopback port with `adb reverse tcp:8765 tcp:8765`. Open `http://127.0.0.1:8765/?gpu=1` in the phone browser and leave the tab foregrounded. Use `?gpu=0` for Canvas. Save the displayed JSON with model, OS, refresh rate and thermal conditions. Repeat cold and warm. Remove the forwarding with `adb reverse --remove tcp:8765` and stop the server after testing.
+On an authorized Android USB test device, forward the loopback port with `adb reverse tcp:8765 tcp:8765`. Open `http://127.0.0.1:8765/` in the phone browser and leave the tab foregrounded. Use `?gpu=0` for Canvas. Save the displayed JSON with model, OS, refresh rate and thermal conditions. Repeat cold and warm. Remove the forwarding with `adb reverse --remove tcp:8765` and stop the server after testing.
 
 The standalone page runs the identical camera sweep without artificial CPU throttling. Its startup includes local transfer. It omits CDP memory measurements. The page displays the result over the map only after the sweep. No device data is sent anywhere.
 
-For the additional 20-second center test, open `http://127.0.0.1:8765/?gpu=1&center=1` in a fresh tab while forwarding is active. Leave that tab in the foreground without interacting. Record the five entries in the center array, including over25ms and the GPU timings when available.
+For the additional 20-second center test, open `http://127.0.0.1:8765/?center=1` in a fresh tab while forwarding is active. Leave that tab in the foreground without interacting. Record the five entries in the center array, including over25ms and the GPU timings when available.
