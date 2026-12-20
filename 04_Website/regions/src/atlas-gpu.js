@@ -84,14 +84,18 @@
       } else {
         // Dilate the shaped alpha mask for a paper halo. Rasterizing the
         // outline of each glyph on the CPU stalls a first zoom into detail.
-        float glyph = texture(atlas, local).a;
-        vec2 stepUV = 1.5 / (aa * vec2(textureSize(atlas, 0)));
+        // Every read is clamped inside this label's own tile, inset half a
+        // texel so bilinear filtering never blends in a neighbouring tile.
+        vec2 texel = 1. / vec2(textureSize(atlas, 0));
+        vec2 lo = params.xy + .5 * texel, hi = params.xy + params.zw - .5 * texel;
+        float glyph = texture(atlas, clamp(local, lo, hi)).a;
+        vec2 stepUV = 1.5 * texel / aa;
         float outline = glyph;
         for (int i=0; i<8; i++) {
           float angle = float(i) * .78539816;
           vec2 offset = vec2(cos(angle),sin(angle)) * stepUV;
-          outline = max(outline,texture(atlas,local+offset).a);
-          outline = max(outline,texture(atlas,local+offset*.5).a);
+          outline = max(outline,texture(atlas,clamp(local+offset,lo,hi)).a);
+          outline = max(outline,texture(atlas,clamp(local+offset*.5,lo,hi)).a);
         }
         float halo = outline * .86 * (1.-glyph);
         pixel = vec4(tint.rgb*glyph + paper*halo, glyph+halo) * tint.a;
@@ -107,6 +111,17 @@
     layer.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none';
     const gl = layer.getContext('webgl2', { antialias: false, depth: false, premultipliedAlpha: true });
     if (!gl) return null;
+    // Software rasterizers (SwiftShader, llvmpipe) run on the CPU and lose flick inertia; use Canvas there unless ?gpu=1 forces WebGL.
+    let forced = false;
+    try { forced = new URLSearchParams(location.search).get('gpu') === '1'; } catch {}
+    if (!forced) {
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      const name = String(info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : '') + ' ' + String(gl.getParameter(gl.RENDERER));
+      if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(name)) {
+        gl.getExtension('WEBGL_lose_context')?.loseContext();
+        return null;
+      }
+    }
     const program = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
       const shader = gl.createShader(type);
@@ -348,9 +363,10 @@
       if (!tile) {
         // A camera step can expose many new names together. Always advance
         // the queue, but keep cached labels drawing when the slice is spent.
-        if (deadline && uploads && performance.now() >= deadline) return false;
+        if (deadline && uploads >= 4 && performance.now() >= deadline) return false;
         uploads++;
-        const w = Math.ceil((l.w + 2*pad)*d), h = Math.ceil((l.h + 2*pad)*d);
+        // A transparent gutter around every tile keeps neighbours apart.
+        const g = 2, w = Math.ceil((l.w + 2*pad)*d) + 2*g, h = Math.ceil((l.h + 2*pad)*d) + 2*g;
         if (w > 2048 || h > 2048) throw Error('Label exceeds atlas size');
         if (x+w > edge) { x = 0; y += row; row = 0; }
         if (w > edge || y+h > edge) {
@@ -366,19 +382,21 @@
         if (scratch.height < h) scratch.height = Math.max(h, 256);
         ctx.resetTransform();
         ctx.clearRect(0,0,w,h);
-        ctx.setTransform(d,0,0,d,pad*d,pad*d);
+        ctx.setTransform(d,0,0,d,pad*d+g,pad*d+g);
         ctx.font = l.font; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
         ctx.textAlign = ['left','center','right'][l.al];
         const tx = [1,l.w/2,l.w-1][l.al];
         l.lines.forEach((line,k) => ctx.fillText(line,tx,(k+.5)*l.lh));
-        const pixels = ctx.getImageData(0,0,w,h);
-        gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+        // Upload straight from the raster canvas: no ImageData copy, and no
+        // unpremultiply/premultiply round trip on the alpha edges.
+        gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,w,h,gl.RGBA,gl.UNSIGNED_BYTE,scratch);
         tile = { x,y,w,h };
         cache.set(key,tile);
         x += w; row = Math.max(row,h);
       }
-      names.add(Math.round((rect.x0-pad)*d)/d,Math.round((rect.y0-pad)*d)/d,tile.w/d,tile.h/d,
-        rgb(color),alpha,tile.x/edge,tile.y/edge,tile.w/edge,tile.h/edge);
+      const g = 2, iw = tile.w - 2*g, ih = tile.h - 2*g;
+      names.add(Math.round((rect.x0-pad)*d)/d,Math.round((rect.y0-pad)*d)/d,iw/d,ih/d,
+        rgb(color),alpha,(tile.x+g)/edge,(tile.y+g)/edge,iw/edge,ih/edge);
       return true;
     }
     canvas.after(layer);

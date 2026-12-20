@@ -33,7 +33,10 @@ async function sample(browser, phone, size, sweep) {
     await page.addInitScript(() => window.addEventListener('atlas-loaded', () => {
       requestAnimationFrame(() => requestAnimationFrame(() => { window.firstMap = performance.now(); }));
     }));
-    await backend.navigate(page, pathToFileURL(size === base.nodes.length ? release : file).href);
+    // Reading __atlas activates deferred Canvas hydration. Verify the requested
+    // backend only after the same first-map timestamp as the unflagged run.
+    await backend.navigate(page, pathToFileURL(size === base.nodes.length ? release : file).href,
+      true, () => window.firstMap);
     await page.waitForFunction(() => window.firstMap, null, { timeout: 120000 });
     if (errors.length) throw errors[0];
     if (!sweep) return await page.evaluate(() => window.firstMap);
@@ -56,8 +59,8 @@ async function sample(browser, phone, size, sweep) {
         w.flyTo({ ...target, z: 0.1 }, { instant: true });
         w.flyTo({ ...target, z: 0.11 });
         await next();
-        if (location.search.includes('gpu=1')) {
-          if (!w.state.gpu || !w.state.visible.length || w.state.overview) throw Error('GPU overview missing');
+        if (w.state.gpu) {
+          if (!w.state.visible.length || w.state.overview) throw Error('GPU overview missing');
         } else if (!w.state.overview || w.state.overview.layer.hidden) throw Error('Overview cache not exercised');
       }
       w.flyTo({ ...target, z: 1.5 });

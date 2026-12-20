@@ -50,7 +50,7 @@ world_script = (src / "atlas-world.js").read_text(encoding="utf-8-sig")
 script = "(0,eval)(document.getElementById('layout-src').textContent);\n" + "\n".join(
     (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-app.js"])
 gpu = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in ["atlas-lod.js", "atlas-gpu.js"])
-script = "if (new URLSearchParams(location.search).get('gpu') === '1') {\n" + gpu + "\n}\n" + script
+script = "if (preferWebGL) {\n" + gpu + "\n}\n" + script
 payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 html = (html.replace("<!-- styles -->", styles).replace("<!-- data -->", payload)
         .replace("<!-- world -->", world_script.replace("</script", "<\\/script"))

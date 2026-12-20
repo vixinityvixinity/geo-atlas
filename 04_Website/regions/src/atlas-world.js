@@ -39,7 +39,8 @@
     const emit = (n, a, b) => { if (S.listeners[n]) S.listeners[n](a, b); };
     const reduced = () => reducedQuery.matches;
     function fallback() {
-      S.gpu?.remove();
+      if (!S.gpu) return;
+      S.gpu.remove();
       S.ground?.layer.remove();
       S.ground = null;
       S.gpu = S.lod = null;
@@ -48,7 +49,7 @@
       S.labelKey = '';
       invalidate();
     }
-    if (!background && root.AtlasGPU && new URLSearchParams(location.search).get('gpu') === '1') {
+    if (!background && root.AtlasGPU) {
       try { S.gpu = root.AtlasGPU.create(canvas, S, fallback); }
       catch (error) { console.warn('WebGL initialization failed', error); }
       if (S.gpu) document.documentElement.setAttribute('data-atlas-gpu', '');
@@ -225,7 +226,7 @@
 
     // ---------- sizing ----------
     function resize() {
-      const r = canvas.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height), DPR = Math.min(window.devicePixelRatio || 1, 2);
+      const r = canvas.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height), DPR = Math.min(window.devicePixelRatio || 1, S.gpu ? 3 : 2);
       if (W === S.W && H === S.H && DPR === S.DPR && canvas.width === Math.round(W * DPR)) return;
       const atFit = S.W === 1 || Math.abs(S.cam.z / S.fitZ - 1) < 0.02;
       S.W = W; S.H = H; S.DPR = DPR; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); S.reservedAt = -1e9;
@@ -540,7 +541,10 @@
       // gesture should not rasterize a second copy of the entire world.
       const dragging = S.drag?.moved && (S.heldTimer || (stamp !== S.labelKey && stamp !== S.heldKey));
       const inMotion = S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size || dragging;
-      const useGround = S.gpu && N >= 1000 && (z < .15 || (inMotion && dt < 1000));
+      // The cached ground is a low-resolution bitmap; past a 2.5x upscale its outlines turn to blur,
+      // so deeper moving views draw the cached territory paths directly at device resolution.
+      const sharp = S.bounds && z / Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(S.bounds.maxX - S.bounds.minX, S.bounds.maxY - S.bounds.minY)) <= 2.5;
+      const useGround = S.gpu && N >= 1000 && (z < .15 || (inMotion && dt < 1000 && sharp));
       if (tp1 === undefined && (cached || useGround)) {
         const { layer, z: scale } = overview(!!useGround);
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
@@ -586,7 +590,7 @@
       // First paint should show legible names immediately, without redrawing
       // the entire map for an initial fade. Later transitions still animate.
       const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
-      const uploadDeadline = S.gpu && busy && !S.initialLabels && dt < 1000 ? now + 6 : 0;
+      const uploadDeadline = S.gpu && busy && !S.initialLabels && dt < 1000 ? now + 14 : 0;
       if (S.initialLabels) prepareSubjects();
       S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
