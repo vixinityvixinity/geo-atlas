@@ -43,13 +43,15 @@
       S.ground?.layer.remove();
       S.ground = null;
       S.gpu = S.lod = null;
+      document.documentElement.removeAttribute('data-atlas-gpu');
       paint();
       S.labelKey = '';
       invalidate();
     }
-    if (new URLSearchParams(location.search).get('gpu') === '1') {
+    if (!background && root.AtlasGPU && new URLSearchParams(location.search).get('gpu') === '1') {
       try { S.gpu = root.AtlasGPU.create(canvas, S, fallback); }
       catch (error) { console.warn('WebGL initialization failed', error); }
+      if (S.gpu) document.documentElement.setAttribute('data-atlas-gpu', '');
     }
 
     // ---------- model ----------
