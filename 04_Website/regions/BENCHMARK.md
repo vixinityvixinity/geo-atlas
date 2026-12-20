@@ -83,6 +83,8 @@ Run `node 04_Website/regions/bench-input.cjs .site-build/bench` with ATLAS_RELEA
 
 The WebGL path now constructs compact adjacency arrays at load. The tap still exceeds a frame budget. The [camera sweeps](bench-index.jsonl) use the same release as the second row. On the first 100k phone sweep, startup moved from 5,072 to 5,082 ms and pre-interaction backing storage rose from 92.7 to 94.4 MiB.
 
+On the updated 4,837-node Core, 5504597 and 6b998f3 matched in both test orders across all eight views, including search text and result bounds. Both had zero WebGL requests. With Chromium's default compositor, reversing the order swapped two desktop search image hashes between builds (up to 3/255 in the glass panel). The screenshot test uses software compositing with partial raster disabled for exact PNG comparisons. Performance tests keep their original browser settings.
+
 ## Physical device check
 
 With the release and fixtures above, generate a disposable 100k benchmark. This folder contains synthetic data and must stay separate from the release.
