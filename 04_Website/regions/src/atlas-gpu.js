@@ -26,8 +26,7 @@
       vec2 p;
       if (mode == 0) {
         vec2 a = point(int(box.x)), b = point(int(box.y)), d = b - a;
-        if (any(lessThan(max(a,b),vec2(-3))) || any(greaterThan(min(a,b),screen+3.)) ||
-            (extra.x > 0. && abs(d.x)+abs(d.y) > 230.)) {
+        if (any(lessThan(max(a,b),vec2(-3))) || any(greaterThan(min(a,b),screen+3.))) {
           gl_Position = vec4(2,2,0,1); return;
         }
         // Static lines carry style in bytes. Selected lines retain the
@@ -42,6 +41,15 @@
         local = vec2(corner.x * len, (corner.y-.5)*(width+aa));
         p = mix(a,b,corner.x) + vec2(-d.y,d.x) * (local.y/len);
         params = vec4(width*.5,style.y,0,0);
+      } else if (mode == 3) {
+        // One immutable instance per model index. The position texture also
+        // tracks displaced nodes. Keep subpixel dots above the sampling floor.
+        float z = camera.z;
+        float size = box.x < 0. ? 5.4 : 2.2 + box.x * (3. + min(2.,z));
+        float r = max(.65 * aa, min(size * clamp(.46+.56*z,.5,1.25),11.8*z));
+        local = (corner * 2. - 1.) * (r + .5 * aa);
+        p = point(gl_InstanceID) + local;
+        params = vec4(r,box.y > 0. && z > .42 ? clamp(1.3*z,.9,1.6) : 0.,0,0);
       } else if (mode == 1) {
         local = (corner * 2. - 1.) * (box.z + 1.);
         p = box.xy + local;
@@ -68,7 +76,7 @@
       if (mode == 0) {
         if (params.y > 0. && mod(local.x,params.y) >= params.y-4.) discard;
         coverage = clamp(.5 + (params.x-abs(local.y))/aa, 0., 1.);
-      } else if (mode == 1) {
+      } else if (mode == 1 || mode == 3) {
         float dist = params.x - length(local);
         coverage = clamp(.5 + dist/aa,0.,1.);
         if (params.y > 0.) rgb = mix(rgb,paper,clamp(.5+(dist-params.y)/aa,0.,1.));
@@ -132,7 +140,11 @@
         gl.vertexAttribPointer(k, size, format, normalized, stride, offset);
         gl.vertexAttribDivisor(k, 1);
       }
-      if (fixed) {
+      const stride = type === 3 ? 12 : fixed ? 16 : 48;
+      if (type === 3) {
+        attribute(0, 2, gl.FLOAT, false, stride, 0);
+        attribute(1, 4, gl.UNSIGNED_BYTE, true, stride, 8);
+      } else if (fixed) {
         // Preserve both full indices above 65,535. Color and the four style
         // values fit into the other eight bytes of the same instance.
         attribute(0, 2, gl.FLOAT, false, 16, 0);
@@ -142,20 +154,24 @@
         for (let k = 0; k < 3; k++) attribute(k, 4, gl.FLOAT, false, 48, k * 16);
       }
       let data = fixed ? null : new Float32Array(12 * 256), bytes, used = 0, count = 0;
-      function reserve(lines) {
-        data = new Float32Array(lines * 4);
+      function reserve(instances) {
+        data = new Float32Array(instances * stride / 4);
         bytes = new Uint8Array(data.buffer);
       }
-      function line(from, to, width, dash, color, alpha, fine = 0) {
-        data[used] = from; data[used + 1] = to;
+      function instance(a, b, color) {
+        data[used] = a; data[used + 1] = b;
         const offset = used * 4 + 8;
         for (let k = 0; k < 3; k++) bytes[offset + k] = Math.round(color[k] * 255);
         bytes[offset + 3] = 255;
-        bytes[offset + 4] = fine;
-        bytes[offset + 5] = Math.round(width * 10);
-        bytes[offset + 6] = dash;
-        bytes[offset + 7] = Math.round(alpha * 100);
-        used += 4;
+        used += 3;
+      }
+      function line(from, to, width, dash, color, alpha, fine = 0) {
+        instance(from, to, color);
+        const offset = used++ * 4;
+        bytes[offset] = fine;
+        bytes[offset + 1] = Math.round(width * 10);
+        bytes[offset + 2] = dash;
+        bytes[offset + 3] = Math.round(alpha * 100);
       }
       function add(x,y,w,h,c,a,u=0,v=0,r=0,b=0) {
         if (used === data.length) {
@@ -168,7 +184,7 @@
         data[used++] = u; data[used++] = v; data[used++] = r; data[used++] = b;
       }
       function upload() {
-        count = used / (fixed ? 4 : 12);
+        count = used * 4 / stride;
         gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
         if (fixed) {
           if (count) gl.bufferData(gl.ARRAY_BUFFER, bytes, gl.STATIC_DRAW, 0, used * 4);
@@ -177,14 +193,14 @@
         } else if (count) gl.bufferData(gl.ARRAY_BUFFER, data, gl.STREAM_DRAW, 0, used);
         used = 0;
       }
-      function draw(alpha = 1, limit = count) {
-        if (!limit) return;
+      function draw(alpha = 1) {
+        if (!count) return;
         gl.uniform1i(mode, type);
         gl.uniform1f(opacity, alpha);
         gl.bindVertexArray(vao);
-        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, limit);
+        gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, count);
       }
-      return fixed ? { reserve, line, upload, draw } : { add, draw, flush() { upload(); draw(); } };
+      return fixed ? { reserve, line, instance, upload, draw } : { add, draw, flush() { upload(); draw(); } };
     }
     function texture(unit, name, filter) {
       gl.activeTexture(gl.TEXTURE0 + unit);
@@ -198,18 +214,19 @@
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,edge,edge,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     const tree = batch(0, true), links = batch(0, true), selected = batch(0), nodes = batch(1), names = batch(2);
-    let palette, coords, linksReady, headings, displaced = new Set();
+    const dots = batch(3, true);
+    let palette, coords, linksReady, displaced = new Set();
     function install() {
       palette = s.tint;
       coords = new Float32Array(Math.ceil(s.N / 1024) * 2048);
       displaced.clear();
       tree.reserve(s.N);
-      headings = 0;
+      dots.reserve(s.N);
       s.model.nodes.forEach((n,i) => {
         coords[i*2] = s.hx[i]; coords[i*2+1] = s.hy[i];
+        dots.instance(n.depth ? n.imp : -1, +(n.status === 'proposed'), rgb(s.tint[i]));
         if (n.parent >= 0 && n.depth <= 1) {
           tree.line(i,n.parent,0,0,rgb(s.colors[n.branch]),1.2);
-          headings++;
         }
       });
       s.model.nodes.forEach((n,i) => {
@@ -218,6 +235,7 @@
       gl.activeTexture(gl.TEXTURE0);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,1024,coords.length/2048,0,gl.RG,gl.FLOAT,coords);
       tree.upload();
+      dots.upload();
       linksReady = false;
     }
     function installLinks() {
@@ -243,10 +261,11 @@
       gl.activeTexture(gl.TEXTURE0);
       for (const y of rows) gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,1024,1,gl.RG,gl.FLOAT,coords,y*2048);
     }
-    // Draw dense relationship crossings at CSS resolution. Blit only this
-    // first pass. Hierarchy, selection, nodes and text stay at device scale.
+    // Rasterize dense crossings at CSS resolution. Selection, nodes and text
+    // stay at device scale, including the smallest overview dots.
     let surface, colorBuffer, width, height;
-    function drawLinks(alpha, compact) {
+    function drawLinks(z, dim) {
+      const compact = z < .26 && s.DPR > 1 && (s.N >= 20000 || s.model.edges.length >= 20000);
       if (compact) {
         surface ||= gl.createFramebuffer();
         gl.bindFramebuffer(gl.FRAMEBUFFER, surface);
@@ -264,8 +283,13 @@
         gl.uniform1f(aa,1);
         gl.clear(gl.COLOR_BUFFER_BIT);
       }
+      // Cap the contribution of all overlapping links before drawing dots.
       gl.blendEquation(gl.MAX);
-      links.draw(alpha);
+      if (s.showLinks) {
+        if (!linksReady) installLinks();
+        links.draw((dim ? .4 : 1) * Math.min(1,.4+.6*z));
+      }
+      tree.draw(Math.min(.3,.08+.2*z) * (dim ? .45 : 1));
       gl.blendEquation(gl.FUNC_ADD);
       if (compact) {
         gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
@@ -290,26 +314,19 @@
       gl.uniform3f(camera,x,y,z);
       gl.uniform3fv(paper,rgb(bg));
       gl.uniform1f(aa,1/s.DPR);
-      if (s.showLinks) {
-        if (!linksReady) installLinks();
-        // All relationships use one ink and premultiplied alpha. Take the
-        // strongest contribution per pixel on transparent ground so dense
-        // crossings cannot paint an opaque disc over the territory colors.
-        drawLinks((dim ? .4 : 1) * Math.min(1,.5+.5*z),
-          z < .26 && s.DPR > 1 && s.model.edges.length >= 20000);
-      }
-      tree.draw(Math.min(.3,.1+.16*z) * (dim ? .45 : 1), z < .26 ? headings : undefined);
+      drawLinks(z, dim);
       for (const e of s.nbrEdges) {
         const rel = e.kind === 'rel' && s.model.edges[e.k], w = rel?.w || 0;
         selected.add(e.a,e.b,rel ? 1+1.2*w : 1.5,rel && rel.kind !== 'verified' ? 9 : 0,
           rgb(rel ? ink : s.colors[s.model.nodes[s.sel].branch]),rel ? .5+.35*w : .8);
       }
       selected.flush();
-      for (const i of s.visible) {
-        const focus = s.nbr.has(i), hollow = s.model.nodes[i].status === 'proposed';
-        const ring = hollow && (focus || z > .42) ? Math.max(.9,Math.min(1.6,1.3*z)) : 0;
-        const r = focus ? Math.max(2,s.rad[i]) + (i === s.sel ? 1.5 : .5) : s.rad[i];
-        nodes.add(s.sx[i],s.sy[i],r,ring,rgb(s.tint[i]),dim && !focus ? .38 : 1);
+      dots.draw((dim ? .38 : 1) * Math.min(1,.65+z*2));
+      for (const i of s.nbr) {
+        if (!s.lod.visible(i)) continue;
+        const ring = s.model.nodes[i].status === 'proposed' ? Math.max(.9,Math.min(1.6,1.3*z)) : 0;
+        const r = Math.max(2,s.rad[i]) + (i === s.sel ? 1.5 : .5);
+        nodes.add(s.sx[i],s.sy[i],r,ring,rgb(s.tint[i]),1);
         if (i === s.sel) nodes.add(s.sx[i],s.sy[i],r+4.25,-1.5,rgb(ink),1);
       }
       nodes.flush();

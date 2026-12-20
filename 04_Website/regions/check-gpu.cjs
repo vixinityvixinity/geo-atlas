@@ -24,6 +24,25 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
     await page.reload();
     await page.waitForFunction(() => window.__atlas?.world.state.gpu && __atlas.world.state.N);
     await page.evaluate(require('./inspect-lines.cjs'));
+    // At overview zoom a concept can be drawn and picked without belonging
+    // to the CPU label candidates. Exercise the real pointer path.
+    const pick = await page.evaluate(() => {
+      const w = __atlas.world, s = w.state;
+      const i = s.model.nodes.findIndex(n => n.depth > 1 && n.status === 'core');
+      w.flyTo({ ...w.worldPosition(i), z: .1 }, { instant: true });
+      w.metrics();
+      const rect = document.getElementById('map').getBoundingClientRect();
+      return { i, candidate:s.visible.includes(i), x:rect.left+s.W/2,
+        y:rect.top+(s.top+s.H-s.inset)/2 };
+    });
+    assert.equal(pick.candidate, false);
+    await page.mouse.move(pick.x, pick.y);
+    await page.mouse.down();
+    assert.equal(await page.evaluate(() => __atlas.world.state.drag?.hit), pick.i);
+    await page.mouse.move(pick.x+20, pick.y);
+    await page.mouse.up();
+    await page.reload();
+    await page.waitForFunction(() => window.__atlas?.world.state.gpu && __atlas.world.state.N);
     const result = await page.evaluate(async () => {
       const w = __atlas.world, s = w.state, gl = s.gpu.layer.getContext('webgl2');
       const next = () => new Promise(requestAnimationFrame);
@@ -32,7 +51,7 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
       gl.drawArraysInstanced = function (...args) {
         const p = gl.getParameter(gl.CURRENT_PROGRAM);
         if (args[3]) calls.add(gl.getUniform(p, gl.getUniformLocation(p, 'mode')));
-        if (gl.getParameter(gl.BLEND_EQUATION_RGB) === gl.MAX) maxLinks = args[3];
+        if (gl.getParameter(gl.BLEND_EQUATION_RGB) === gl.MAX && args[3] === s.model.edges.length) maxLinks = args[3];
         return draw.apply(this, args);
       };
       w.fit({ instant: true });
@@ -53,9 +72,10 @@ const file = pathToFileURL(require('node:path').join(__dirname, 'dist/index.html
       gl.getExtension('WEBGL_lose_context').loseContext();
       return { far, middle, detail, selected, blended, error, calls: [...calls] };
     });
-    assert.deepEqual(result.calls, [0, 1, 2]);
+    assert.deepEqual(result.calls, [0, 3, 2, 1]);
     assert.equal(result.error, 0);
-    assert.ok(result.far.visibleNodes < result.far.nodes && result.far.branchNames);
+    assert.equal(result.far.visibleNodes, result.far.nodes);
+    assert.ok(result.far.branchNames);
     assert.ok(result.middle.subjectNames);
     assert.ok(result.detail.labels > result.detail.branchNames + result.detail.subjectNames);
     assert.ok(result.selected);
