@@ -77,6 +77,14 @@ async function trial(browser, drag, warm = false) {
     await idle();
     if (replay) {
       const result = await pinch(page, cdp);
+      // Exercise a real sourced concept immediately after the cold gesture.
+      // The first render must survive the missing sidecar and then hydrate.
+      await page.evaluate(() => __atlas.locate('G000016'));
+      await page.waitForFunction(() => {
+        const text = document.querySelector('#panelContent').textContent;
+        const claim = __atlas.data.claims?.find(c => c.id === 'C000634');
+        return claim && text.includes('Textbook claim ' + claim.id) && text.includes(claim.statement);
+      });
       assert.deepEqual(errors, []);
       console.log(JSON.stringify(result));
       return;

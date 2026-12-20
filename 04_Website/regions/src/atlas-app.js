@@ -387,6 +387,9 @@ function showDefinition(concept, parent) {
       }
       link.append(' · ' + source.license);
     } else if (source.kind === 'core_claim') {
+      // The first inspector renders before the claims arrive. renderDetail
+      // refreshes it after hydration, including the statement and PDF pages.
+      if (!evidenceReady()) continue;
       const claim = original.claims.find(c => c.id === source.claim_id);
       const record = element('details', '', sources);
       element('summary', 'Textbook claim ' + source.claim_id, record);
