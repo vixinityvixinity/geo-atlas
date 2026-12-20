@@ -12,55 +12,9 @@
 - Descriptions: `description_findings` picked by a plain rule (a statement that says what the thing is, then up to two more that name it); 19 concepts have no definitional statement and stay without one. `compose.py pick` can re-pick them with Haiku from the PC for about a cent.
 - `05_Renderer` data copy and `index.html` rebuilt. Diagram parts are not yet linked to the new concepts.
 
-## Full graph at every WebGL zoom
-
-Draw all nodes and hierarchy links at every zoom. Show provisional relationships by default on the opt-in GPU map and keep the existing toggle. Fade dense crossings and change label detail with zoom. Pick nearby nodes from the quadtree even when their names are absent.
-
-## First GPU pinch
-
-Defer evidence decoding until a concept opens on WebGL maps. Measure first-pinch frame intervals at 100k nodes and check that a sourced description hydrates after the gesture.
-
-## GPU phone selection
-
-Keep the phone inspector open after a map tap, measure its height before laying out lists and test both cold and preloaded evidence on the 100k fixture.
-
-## Dense map overview
-
-Skip hidden hierarchy instances and render the dense relationship layer at CSS resolution on high-DPI overviews. Add a 20-second center pan with optional WebGL timer queries to the phone and headless benchmarks.
-
-## WebGL line storage
-
-Pack static hierarchy and relationship instances into 16 bytes apiece. Preserve full node indices, sample world positions at high precision and keep selected line strengths in floating point.
-
-## First map gesture
-
-Index tree neighbors, relationships and secondary classifications for the regions renderer. The WebGL path prepares the index before the first tap or drag. Mobile details can defer offscreen layout while keeping diagram bounds available. Added a linked 100k touch benchmark.
-
-## First zoom on the WebGL map
-
-Reuse the territory overview after contour refinement, measure upcoming headings in browser idle time and draw label halos from the shaped text mask in the fragment shader.
-
-## Relationship contrast at high density
-
-The experimental WebGL map keeps the strongest relationship contribution per pixel. Dense crossings no longer obscure territory color. Selection highlights remain independent.
-
-## Regions motion performance
-
-Reuse a bounded territory canvas while moving the GPU camera, cull disconnected contour loops at rest and limit new label uploads per moving placement. Keep live links, dots and text in WebGL2.
-
-## Opt-in regions GPU renderer
-
-Added WebGL2 instancing, a world quadtree and a shaped text atlas behind `?gpu=1`. Canvas remains the default and handles context loss. No new UI, model or layout changes.
-
 ## Navigation-heading review applied to Core (provisional)
 
 `08_Tools/taxonomy/apply_heading_decisions.py` (deterministic, idempotent, no model calls) applies `08_Tools/review/heading-decisions.json` (PR 87) to the 748 Core headings: 39 renames, 3 moves, 44 removals (children promoted to the removed heading's parent), then the editorial pass (21 new headings, 252 placements). Result: 725 headings, 0 parents over 10 children, 0 headings with under 2 children. 12 promoted concepts whose concept parent would have exceeded 10 children were filed under the sibling heading they are most linked to. 594 navigation parents and 127 primary memberships followed the new tree; no concept IDs changed. The 12 identity decisions (TGN- keys) concern proposals that are not in Core and were skipped; 4 placement targets and 1 child not in Core were skipped (listed in `03_Atlas_Core/taxonomy/heading-decisions-applied.json`). Renamed headings keep their Thai label marked `stale_after_rename`. New and changed headings are provisional. `split_headings.py` skips splits whose parent heading was removed. Renderer data and index rebuilt. No merge or deployment.
-
-## Regions benchmark
-
-Added reproducible links-on camera sweeps for Core and three synthetic sizes through 100,000 nodes. The harness reports startup, frame cadence, draw time and retained JS memory on desktop and a throttled phone profile. See [the protocol](04_Website/regions/BENCHMARK.md).
-
-Phone Canvas startup now draws the complete fitted base in a worker while Core decodes. Branch names use the existing placement pass. Browse and the interaction graph initialize after paint or on earlier input.
 
 ## Core names and Köppen climate classification (rebased onto main, #80)
 
@@ -264,3 +218,4 @@ Build the site directly from Core, reject tracked website data copies and show E
 
 - `08_Tools/local_model/build_candidate.py` matches the 2,399 kept prose records to known concepts and classifies the rest in Sonnet batches.
 - 121 matched by label; all 16 batches classified ($0.84): 696 candidate concepts. Nothing ingested, no IDs.
+
