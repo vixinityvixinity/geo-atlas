@@ -148,10 +148,11 @@
     }
     texture(0, 'positions', gl.NEAREST);
     texture(1, 'atlas', gl.LINEAR);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,2048,2048,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+    let edge = 1024;
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,edge,edge,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     const tree = batch(0), links = batch(0), selected = batch(0), nodes = batch(1), names = batch(2);
-    let palette, coords, displaced = new Set();
+    let palette, coords, linksReady, displaced = new Set();
     function install() {
       palette = s.tint;
       coords = new Float32Array(Math.ceil(s.N / 1024) * 2048);
@@ -162,13 +163,17 @@
       });
       gl.activeTexture(gl.TEXTURE0);
       gl.texImage2D(gl.TEXTURE_2D,0,gl.RG32F,1024,coords.length/2048,0,gl.RG,gl.FLOAT,coords);
+      tree.upload(true);
+      linksReady = false;
+    }
+    function installLinks() {
       const color = rgb(s.dark ? '#b9cfc2' : '#3f5f4e');
       for (const e of s.model.edges) {
         const bin = e.w == null ? 0 : e.w < .4 ? 1 : e.w < .7 ? 2 : 3;
         links.add(e.a,e.b,[.7,.8,1.1,1.5][bin],8,color,[.16,.2,.28,.4][bin]);
       }
-      tree.upload(true);
       links.upload(true);
+      linksReady = true;
     }
     function move() {
       if (!s.moving.size && !displaced.size) return;
@@ -198,7 +203,10 @@
       gl.uniform3fv(paper,rgb(bg));
       gl.uniform1f(aa,1/s.DPR);
       tree.draw(Math.min(.3,.1+.16*z) * (dim ? .45 : 1));
-      if (s.showLinks) links.draw((dim ? .4 : 1) * Math.min(1,.5+.5*z));
+      if (s.showLinks) {
+        if (!linksReady) installLinks();
+        links.draw((dim ? .4 : 1) * Math.min(1,.5+.5*z));
+      }
       for (const e of s.nbrEdges) {
         const rel = e.kind === 'rel' && s.model.edges[e.k], w = rel?.w || 0;
         selected.add(e.a,e.b,rel ? 1+1.2*w : 1.5,rel && rel.kind !== 'verified' ? 9 : 0,
@@ -219,18 +227,30 @@
     // Cache whole shaped lines as blocks, including Thai marks and the paper halo.
     // Flush pending quads before reusing any texels on shelf overflow.
     const cache = new Map(), scratch = document.createElement('canvas');
-    const ctx = scratch.getContext('2d');
+    // CPU raster here avoids a GPU readback when transferring a new glyph block.
+    const ctx = scratch.getContext('2d', { willReadFrequently: true });
     let x = 0, y = 0, row = 0;
     function label(l, rect, alpha, color, halo) {
       const d = s.DPR, pad = 5;
-      const key = [d,color,halo,l.font,l.lh,l.al,...l.lines].join('\n');
+      const key = [d,color,halo,l.kind,l.font,l.lh,l.al,...l.lines].join('\n');
       let tile = cache.get(key);
       if (!tile) {
         const w = Math.ceil((l.w + 2*pad)*d), h = Math.ceil((l.h + 2*pad)*d);
         if (w > 2048 || h > 2048) throw Error('Label exceeds atlas size');
-        if (x+w > 2048) { x = 0; y += row; row = 0; }
-        if (y+h > 2048) { names.flush(); cache.clear(); x = y = row = 0; }
-        scratch.width = w; scratch.height = h;
+        if (x+w > edge) { x = 0; y += row; row = 0; }
+        if (w > edge || y+h > edge) {
+          names.flush();
+          cache.clear();
+          x = y = row = 0;
+          if (edge < 2048) {
+            edge = 2048;
+            gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,edge,edge,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+          }
+        }
+        if (scratch.width < w) scratch.width = Math.max(w, 512);
+        if (scratch.height < h) scratch.height = Math.max(h, 256);
+        ctx.resetTransform();
+        ctx.clearRect(0,0,w,h);
         ctx.setTransform(d,0,0,d,pad*d,pad*d);
         ctx.font = l.font; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
         ctx.textAlign = ['left','center','right'][l.al];
@@ -239,13 +259,14 @@
         const tx = [1,l.w/2,l.w-1][l.al];
         l.lines.forEach((line,k) => ctx.strokeText(line,tx,(k+.5)*l.lh));
         l.lines.forEach((line,k) => ctx.fillText(line,tx,(k+.5)*l.lh));
-        gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,scratch);
+        const pixels = ctx.getImageData(0,0,w,h);
+        gl.texSubImage2D(gl.TEXTURE_2D,0,x,y,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
         tile = { x,y,w,h };
         cache.set(key,tile);
         x += w; row = Math.max(row,h);
       }
       names.add(Math.round((rect.x0-pad)*d)/d,Math.round((rect.y0-pad)*d)/d,tile.w/d,tile.h/d,
-        rgb(color),alpha,tile.x/2048,tile.y/2048,tile.w/2048,tile.h/2048);
+        rgb(color),alpha,tile.x/edge,tile.y/edge,tile.w/edge,tile.h/edge);
     }
     canvas.after(layer);
     layer.addEventListener('webglcontextlost', fallback);

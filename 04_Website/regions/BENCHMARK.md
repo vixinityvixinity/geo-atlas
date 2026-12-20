@@ -37,3 +37,29 @@ At 100k, each Canvas run exhausted the four-second window in the first overview 
 [First WebGL run](bench-webgl.jsonl) uses 9dd0221. Add `?gpu=1` to the regions URL. The original canvas owns pointer events, territory contours, camera springs, layout and label placement. A transparent WebGL2 canvas above it draws instanced segments, dots and shaped text blocks. The quadtree collapses distant cells to representatives while retaining landmarks, selected and displaced nodes. The position texture lets relationship lines follow dragged nodes. Context loss returns to Canvas.
 
 Set ATLAS_GPU=1 when running the regions browser checks to require the WebGL backend. Run check-gpu.cjs against the preview build for context loss, unavailable WebGL2 and semantic zoom. The separate world build is unchanged. Keep Canvas as default pending the full performance and interaction gates.
+
+## Motion optimization
+
+[Motion run](bench-motion.jsonl) uses edeb77f. The moving background uses a bounded world bitmap of coarse territory contours. It can look softer than the vector contours that return when motion settles. Nodes, relationship and hierarchy links, selected neighborhoods and label quads stay live. The world index filters fine contour loops on large maps. Links upload on demand, and the label texture starts at 4 MiB and grows to 16 MiB on overflow.
+
+| Nodes | Links | Desktop fps | Phone 4× fps | Phone startup ms | Phone heap MiB |
+|---:|---:|---:|---:|---:|---:|
+| 4,656 | 2,870 | 60.00 | 57.76 | 1,018 | 12.7 |
+| 10,000 | 7,978 | 60.00 | 58.76 | 1,119 | 17.5 |
+| 50,000 | 39,961 | 57.76 | 57.76 | 2,624 | 69.9 |
+| 100,000 | 79,948 | 56.52 | 56.52 | 4,999 | 125.8 |
+
+At 100k the 4× profile used another 92.6 MiB of backing storage. The 8.6 ms p95 draw and 16.8 ms p95 frame interval coexist with dropped frames. The run did not sustain 60 fps. Core startup and heap usage regressed relative to Canvas. These numbers exclude offline layout, the first activation of links, and settling after the sweep.
+
+## Physical device check
+
+With the release and fixtures above, generate a disposable 100k benchmark. This folder contains synthetic data and must stay separate from the release.
+
+```powershell
+node 04_Website/regions/bench-device.cjs .site-build/bench .site-build/device
+python -m http.server 8765 --bind 127.0.0.1 --directory .site-build/device
+```
+
+On an authorized Android USB test device, forward the loopback port with `adb reverse tcp:8765 tcp:8765`. Open `http://127.0.0.1:8765/?gpu=1` in the phone browser and leave the tab foregrounded. Use `?gpu=0` for Canvas. Save the displayed JSON with model, OS, refresh rate and thermal conditions. Repeat cold and warm. Remove the forwarding with `adb reverse --remove tcp:8765` and stop the server after testing.
+
+The standalone page runs the identical camera sweep without artificial CPU throttling. Its startup includes local transfer. It omits CDP memory measurements. The page displays the result over the map only after the sweep. No device data is sent anywhere.
