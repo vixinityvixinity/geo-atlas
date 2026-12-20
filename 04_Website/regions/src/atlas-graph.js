@@ -43,7 +43,7 @@
     const home = id => { while (byId.has(id)) id = byId.get(id).parent; return id; };
     const cluster = new Map(data.spatial_memberships.map(m => [m.concept_id, m.cluster_id]));
     return Object.assign({}, data, {
-      concepts: data.concepts.concat(heads.map(h => ({ id: h.id, label: h.label, type: 'navigation category', evidence: [] }))),
+      concepts: data.concepts.concat(heads.map(h => ({ id: h.id, label: h.label, type: 'navigation category', evidence: [], scope_note: h.scope_note }))),
       navigation: data.navigation.filter(e => !(under.has(e.child) && e.parent === home(under.get(e.child))))
         .concat([...under].map(([child, parent]) => ({ parent, child })), heads.map(h => ({ parent: h.parent, child: h.id }))),
       spatial_memberships: data.spatial_memberships.concat(heads.map(h => ({ concept_id: h.id, cluster_id: cluster.get(home(h.id)), placement: 'primary' })))
@@ -54,8 +54,8 @@
   // metadata are cached. Use the same visibility filter and colour mixing on both paths.
   function fromGeometry(data, { ids, ranks }) {
     const concepts = new Map(data.concepts.map(c => [c.id, c]));
-    for (const { id, label } of data.headings || []) {
-      concepts.set(id, { id, label, type: 'navigation category', evidence: [] });
+    for (const { id, label, scope_note } of data.headings || []) {
+      concepts.set(id, { id, label, type: 'navigation category', evidence: [], scope_note });
     }
     const index = new Map(ids.map((id, i) => [id, i]));
     if (concepts.size !== ids.length || index.size !== ids.length) throw Error('Invalid map index');
