@@ -83,6 +83,8 @@ Run `node 04_Website/regions/bench-input.cjs .site-build/bench` with ATLAS_RELEA
 
 The WebGL path now constructs compact adjacency arrays at load. The tap still exceeds a frame budget. The [camera sweeps](bench-index.jsonl) use the same release as the second row. On the first 100k phone sweep, startup moved from 5,072 to 5,082 ms and pre-interaction backing storage rose from 92.7 to 94.4 MiB.
 
+On the updated 4,837-node Core, 5504597 and 6b998f3 matched in both test orders across all eight views, including search text and result bounds. Both had zero WebGL requests. With Chromium's default compositor, reversing the order swapped two desktop search image hashes between builds (up to 3/255 in the glass panel). The screenshot test uses software compositing with partial raster disabled for exact PNG comparisons. Performance tests keep their original browser settings.
+
 ## Compact line buffers
 
 The [linked sweeps for ffdbbdd](bench-packed.jsonl) include two extra 100k trials per profile after the first eight rows. The comparison with [9d84f39](bench-index.jsonl) uses the same fixtures and desktop GPU. All six 100k pages in each build measured 60 fps. Median startup on the 4× phone profile rose from 4,976 to 5,303 ms. Its p95 draw times ranged from 7.5 to 10.4 ms after packing. Heap remained 125.8 MiB.
