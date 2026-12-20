@@ -12854,12 +12854,24 @@
     "label_th_status": "missing"
   },
   {
+    "id": "NAV-lbl-mineral-chemistry",
+    "label": {
+      "en": "Mineral chemistry",
+      "th": null
+    },
+    "parent": "G000481",
+    "members": [],
+    "origin": "label_fill_ingestion",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
     "id": "NAV-lbl-elements",
     "label": {
       "en": "Chemical elements",
       "th": null
     },
-    "parent": "G000481",
+    "parent": "NAV-lbl-mineral-chemistry",
     "members": [
       "G004181",
       "G004204",
@@ -12880,7 +12892,7 @@
       "en": "Compounds and ions",
       "th": null
     },
-    "parent": "G000481",
+    "parent": "NAV-lbl-mineral-chemistry",
     "members": [
       "G004199",
       "G004207",
