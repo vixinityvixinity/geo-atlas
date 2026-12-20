@@ -1,5 +1,9 @@
 # Changelog
 
+
+## 2026-12-19 Nightly self-growing pipeline (disabled schedule)
+- Added `08_Tools/nightly/nightly.py` + README, `.github/workflows/nightly-grow.yml` (workflow_dispatch only, cron commented out) and allowlist jobs `nightly-grow`, `nightly-intake`. One category per run, cap <= $2 (default $1), serial Wikipedia, quote-verbatim and support gates, provisional candidate in a draft PR, never merges, no permanent IDs. Provider-neutral model layer and an `intake` route for drafts from outside bots. Offline test: `python 08_Tools/nightly/nightly.py test`. No paid run has been made.
+
 ## Diagram-label concepts ingested as provisional (163 concepts)
 
 - `08_Tools/extraction/ingest_label_fill.py` (no network, no model calls; `--apply` writes) ingests the `label-concepts-01` candidate (diagram labels with no Core concept) into Core: 163 concepts G004166–G004328, 567 findings, 219 relationships, all `review_level` "single-model" and `provisional`. Ledger and ID reservations in `03_Atlas_Core/ingestion/label-fill-ingest/`.

@@ -1,0 +1,165 @@
+name: Nightly atlas growth
+# Manual only for now. The schedule below is DISABLED on purpose: the owner enables it by uncommenting the cron lines
+# in a reviewed PR. Never pull_request, push or fork events. Never merges, never writes main, never allocates IDs.
+#
+# Jobs: `prepare` (no key) makes a fresh claude/nightly-<date> branch from main. `run` (key, read-only) executes
+# 08_Tools/nightly/nightly.py FROM MAIN through the same cap-enforcing wrapper as paid-run.yml. `commit` (no key) copies
+# plain data files into the branch. `pr` (no key) opens a DRAFT candidate PR for the owner to review.
+on:
+  workflow_dispatch:
+    inputs:
+      cap:
+        description: Dollar cap for tonight, greater than 0 and at most 2 (default 1)
+        required: false
+        default: "1"
+        type: string
+      category:
+        description: One category id to grow (cat-physical, cat-human, cat-integrated, cat-technical, cat-regional, cat-core); empty rotates
+        required: false
+        default: ""
+        type: string
+      seed_categories:
+        description: Optional comma-separated Wikipedia category names to narrow the night to one topic
+        required: false
+        default: ""
+        type: string
+  # schedule:
+  #   - cron: "17 19 * * *"   # 19:17 UTC = 02:17 Bangkok. Uncomment ONLY with the owner's approval.
+
+permissions: {}
+
+concurrency:
+  group: paid-run
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.actor == github.repository_owner || github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      branch: ${{ steps.b.outputs.branch }}
+      cap: ${{ steps.b.outputs.cap }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - id: b
+        env:
+          CAP_IN: ${{ inputs.cap }}
+        run: |
+          CAP="${CAP_IN:-1}"
+          [[ "$CAP" =~ ^[0-9]+(\.[0-9]+)?$ ]] || { echo "cap must be numeric"; exit 1; }
+          awk -v c="$CAP" 'BEGIN{exit !(c>0 && c<=2)}' || { echo "nightly cap must be > 0 and <= 2"; exit 1; }
+          BRANCH="claude/nightly-$(date -u +%Y%m%d)"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            echo "branch $BRANCH already exists: one nightly run per day"; exit 1
+          fi
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
+          echo "cap=$CAP" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.branch }}
+          path: data
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Offline self-test (no network, no key)
+        working-directory: trusted
+        run: python -I -B -X utf8 08_Tools/nightly/nightly.py test
+      - name: Run nightly growth (workflow-enforced cap, script from main)
+        working-directory: trusted
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CAP: ${{ needs.prepare.outputs.cap }}
+          NIGHTLY_CATEGORY: ${{ inputs.category }}
+          NIGHTLY_SEED_CATEGORIES: ${{ inputs.seed_categories }}
+        run: |
+          python -I -B -X utf8 08_Tools/actions/paid_run.py 08_Tools/actions/allowlist.json nightly-grow "$CAP" "$GITHUB_WORKSPACE/data" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-results
+          path: ${{ runner.temp }}/results
+          if-no-files-found: ignore
+          retention-days: 7
+
+  commit:
+    needs: [prepare, run]
+    # A failed gate exits non-zero but partial results and the report are still committed. Not when cancelled.
+    if: ${{ always() && needs.run.result != 'skipped' && needs.run.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.c.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: trusted
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.branch }}
+          path: work
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: nightly-results
+          path: ${{ runner.temp }}/results
+        continue-on-error: true
+      - id: c
+        name: Apply data-only results and push
+        working-directory: work
+        env:
+          BRANCH: ${{ needs.prepare.outputs.branch }}
+          CAP: ${{ needs.prepare.outputs.cap }}
+        run: |
+          [[ "$BRANCH" =~ ^claude/nightly-[0-9]{8}$ ]] || exit 1
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          [ -d "$RUNNER_TEMP/results" ] || { echo "no results"; exit 0; }
+          python -I -B -X utf8 ../trusted/08_Tools/actions/apply_results.py "$RUNNER_TEMP/results" "$PWD"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "nightly-grow: provisional candidate (cap \$$CAP)"
+          git push origin "HEAD:refs/heads/$BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  pr:
+    needs: [prepare, commit]
+    if: ${{ needs.commit.outputs.changed == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Open draft candidate PR (never merged here)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ needs.prepare.outputs.branch }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          DAY="${BRANCH#claude/nightly-}"
+          BODY=$'<!-- claude-projects-attribution: {"github_login":"'"$OWNER"$'"} -->\n_Automated nightly run (workflow `Nightly atlas growth`)._\n\n**PROVISIONAL CANDIDATE.** New concepts proposed from Wikipedia revisions, quote-verified by script and checked by one Claude model (single-model, not independent review). Core is unchanged; no permanent IDs allocated; nothing merged automatically. Read `03_Atlas_Core/proposals/nightly/*/REPORT.md` for spend, gate result and each concept. Close the PR to discard.'
+          gh pr create --repo "$GITHUB_REPOSITORY" --draft --base main --head "$BRANCH" \
+            --title "Nightly candidate $DAY (provisional)" --body "$BODY" || echo "PR creation failed (check Settings > Actions > Allow Actions to create PRs)"
