@@ -48,8 +48,9 @@ async function sample(browser, file, size, phone) {
     });
     await probe.close();
     log({ gpu, device, browser: browser.version(), os: os.platform(), cpu: os.cpus()[0].model, args });
-    const repeat = process.argv.includes('--repeat-100k');
-    for (const n of repeat ? [100000] : [base.nodes.length, 10000, 50000, 100000]) {
+    const repeat = process.argv.includes('--repeat-100k') ? 100000 :
+      process.argv.includes('--repeat-core') ? base.nodes.length : 0;
+    for (const n of repeat ? [repeat] : [base.nodes.length, 10000, 50000, 100000]) {
       const file = n === base.nodes.length ? release : path.resolve(dir, n + '.html');
       if (file !== release) fs.writeFileSync(file, install(html, dir, n));
       for (let trial = 0; trial < (repeat ? 2 : 1); trial++) {

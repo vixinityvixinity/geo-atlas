@@ -300,7 +300,9 @@
         gl.uniform1f(aa,1/s.DPR);
       }
     }
+    let uploads = 0;
     function draw(midY, bg, ink) {
+      uploads = 0;
       if (layer.width !== canvas.width || layer.height !== canvas.height) {
         layer.width = canvas.width; layer.height = canvas.height;
         gl.viewport(0,0,layer.width,layer.height);
@@ -339,11 +341,15 @@
     // CPU raster here avoids a GPU readback when transferring a new glyph block.
     const ctx = scratch.getContext('2d', { willReadFrequently: true });
     let x = 0, y = 0, row = 0;
-    function label(l, rect, alpha, color) {
+    function label(l, rect, alpha, color, deadline) {
       const d = s.DPR, pad = 5;
       const key = [d,l.font,l.lh,l.al,...l.lines].join('\n');
       let tile = cache.get(key);
       if (!tile) {
+        // A camera step can expose many new names together. Always advance
+        // the queue, but keep cached labels drawing when the slice is spent.
+        if (deadline && uploads && performance.now() >= deadline) return false;
+        uploads++;
         const w = Math.ceil((l.w + 2*pad)*d), h = Math.ceil((l.h + 2*pad)*d);
         if (w > 2048 || h > 2048) throw Error('Label exceeds atlas size');
         if (x+w > edge) { x = 0; y += row; row = 0; }
@@ -373,6 +379,7 @@
       }
       names.add(Math.round((rect.x0-pad)*d)/d,Math.round((rect.y0-pad)*d)/d,tile.w/d,tile.h/d,
         rgb(color),alpha,tile.x/edge,tile.y/edge,tile.w/edge,tile.h/edge);
+      return true;
     }
     canvas.after(layer);
     layer.addEventListener('webglcontextlost', fallback);
