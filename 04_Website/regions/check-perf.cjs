@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright');
 const pw = require('playwright/package.json').version;
 if (pw !== '1.62.1') throw Error('Match verify.yml: playwright@1.62.1');
-const G = require('./src/atlas-graph.js'), growLinked = require('./grow-linked.cjs');
+const G = require('./src/atlas-graph.js'), synthetic = require('./synthetic-core.cjs');
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'atlas-perf-'));
 const file = path.join(dir, 'index.html');
 const release = path.resolve(process.argv[2] || path.join(process.env.ATLAS_RELEASE_DIST, 'index.html'));
@@ -19,18 +19,6 @@ if (core.staged || !html.includes('id="atlas-geometry"')) throw Error('Expected 
 const base = G.fromCore(core, null);
 
 // Measure parsing, hydration and the first rendered map, including labels.
-function synthetic(size) {
-  const g = growLinked(base, size, 13);
-  const extra = g.nodes.slice(base.nodes.length);
-  return { ...core,
-    concepts: core.concepts.concat(extra.map(({ id, label, type }) => ({ id, label, type }))),
-    navigation: core.navigation.concat(extra.map(n => ({ parent: g.nodes[n.parent].id, child: n.id }))),
-    spatial_memberships: core.spatial_memberships.concat(extra.map(n => ({ concept_id: n.id, cluster_id: n.cluster, placement: 'primary' }))),
-    relationships: g.edges.map(e => ({ from: g.nodes[e.a].id, to: g.nodes[e.b].id,
-      strength: e.w, visibility: 'provisional', type: e.type || 'associated_with' }))
-  };
-}
-
 async function sample(browser, phone, size, sweep) {
   const page = await browser.newPage(phone ?
     { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2 } :
@@ -91,7 +79,7 @@ async function sample(browser, phone, size, sweep) {
     const failures = [];
     for (const size of new Set([base.nodes.length, 1000, 5000, 10000].map(n => Math.max(n, base.nodes.length)))) {
       if (size !== base.nodes.length) {
-        const data = synthetic(size);
+        const data = synthetic(core, base, size);
         const { overview, detail } = require('./precompute.cjs')(data);
         fs.writeFileSync(path.join(dir, 'test-contours.js'), 'window.atlasContours(' + JSON.stringify(detail) + ');\n');
         const page = html.replace(/(<script id="atlas-geometry" [^>]+>).*?<\/script>/s,

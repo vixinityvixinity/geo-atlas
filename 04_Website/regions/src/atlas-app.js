@@ -2,9 +2,10 @@ function visual(id){if(id==='delta')return `<div class="visual"><svg viewBox="0 
 
 /* Atlas app shell: datasets, browse, search, inspector, sheet, theme. */
 const $ = id => document.getElementById(id);
-const original = JSON.parse($('atlas-data').textContent);
-const preview = Boolean(original.staged);
-const knowledge = original.staged?.knowledge || [];
+const readCore = () => JSON.parse($('atlas-data').textContent);
+let original = firstBase ? null : readCore();
+const preview = Boolean(original?.staged);
+const knowledge = original?.staged?.knowledge || [];
 const mobile = matchMedia('(max-width: 779px)');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const workspace = $('workspace'), inspector = $('inspector'), sheetToggle = $('sheetToggle'), panel = $('panel'), panelContent = $('panelContent');
@@ -44,23 +45,27 @@ const G = AtlasGraph;
 const BRANCH_LIGHT = G.BRANCH_COLORS, BRANCH_DARK = ['#8bc0a9', '#d3aa74', '#cc8e91', '#8db8da', '#b3a0dc', '#a9bd84'];
 const knowledgeBy = new Map();
 for (const k of knowledge) { if (!knowledgeBy.has(k.concept)) knowledgeBy.set(k.concept, []); knowledgeBy.get(k.concept).push(k); }
-const assetsBy = new Map();
-const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}');
-for (const asset of original.assets || []) {
-  const file = packagedLabs[asset.id];
-  const a = file ? { ...asset, file, status: 'integrated' } : asset;
-  for (const id of a.nodes) {
-    if (!assetsBy.has(id)) assetsBy.set(id, []);
-    assetsBy.get(id).push(a);
+const assetsBy = new Map(), aliases = new Map(), legacyIds = new Map();
+let sources, categories;
+function prepareInspector() {
+  const packagedLabs = JSON.parse($('atlas-labs')?.textContent || '{}');
+  for (const asset of original.assets || []) {
+    const file = packagedLabs[asset.id];
+    const a = file ? { ...asset, file, status: 'integrated' } : asset;
+    for (const id of a.nodes) {
+      if (!assetsBy.has(id)) assetsBy.set(id, []);
+      assetsBy.get(id).push(a);
+    }
   }
+  for (const a of original.id_aliases || []) if (a.namespace === 'viewer-v01') { aliases.set(a.legacy_id, a.concept_id); legacyIds.set(a.concept_id, a.legacy_id); }
+  sources = new Map((original.sources || []).map(s => [s.id, s]));
+  categories = new Map((original.categories || []).map(c => [c.id, c]));
 }
-const aliases = new Map(), legacyIds = new Map();
-for (const a of original.id_aliases || []) if (a.namespace === 'viewer-v01') { aliases.set(a.legacy_id, a.concept_id); legacyIds.set(a.concept_id, a.legacy_id); }
-const sources = new Map((original.sources || []).map(s => [s.id, s]));
-const PREVIEW_NOTE = (original.preview && original.preview.note) || '';
+if (original) prepareInspector();
+const PREVIEW_NOTE = original?.preview?.note || '';
 
 const DATASETS = [
-  { key: 'core', title: 'Core concepts', note: original.concepts.length + ' concepts · production', real: true },
+  { key: 'core', title: 'Core concepts', note: (original?.concepts.length ?? firstBase.count) + ' concepts · production', real: true },
   ...(preview ? [
   { key: 'staged', title: 'Core + staged proposals', note: (original.concepts.length + original.staged.concepts.length) + ' concepts · real, ' + original.staged.concepts.length + ' pending editorial approval', real: true },
   { key: 'records-664', title: 'Extracted records', note: 'every approved extracted record as a node · reference, not production', real: true, fixture: true },
@@ -109,9 +114,25 @@ async function buildDataset(key) {
   if (built.has(key)) return built.get(key);
   const geometry = key === 'core' && $('atlas-geometry');
   if (geometry) {
-    const t = performance.now(), cache = JSON.parse(geometry.textContent);
+    const t = performance.now(), cache = launchCache || JSON.parse(geometry.textContent);
+    launchCache = null;
     const { x, y, regions } = cache;
-    const m = G.fromGeometry(original, cache);
+    const m = original ? G.fromGeometry(original, cache) : AtlasWorld.launchModel(cache);
+    if (!original) {
+      world.state.firstBase = firstBase;
+      firstBase = null;
+      activate = () => {
+        if (original) return;
+        original = readCore();
+        prepareInspector();
+        Object.assign(m, G.fromGeometry(original, cache));
+        activate = null;
+        if (model === m) {
+          world.setColors(dark ? BRANCH_DARK : BRANCH_LIGHT);
+          prepareBrowse();
+        }
+      };
+    }
     const entry = { model: m, x: Float32Array.from(x), y: Float32Array.from(y), regions,
       precomputed: true, layoutMs: performance.now() - t };
     built.set(key, entry);
@@ -130,6 +151,13 @@ async function buildDataset(key) {
   const entry = { model: m, x: r.x, y: r.y, regions: r.regions, layoutMs: performance.now() - t0 };
   built.set(key, entry); return entry;
 }
+let activate;
+function prepareBrowse() {
+  kids = new Array(model.nodes.length).fill(null);
+  model.nodes.forEach(n => { if (n.parent >= 0) (kids[n.parent] ||= []).push(n.i); });
+  for (const l of kids) if (l && l.length > 1) l.sort((a, b) => model.nodes[b].imp - model.nodes[a].imp || (model.nodes[a].id < model.nodes[b].id ? -1 : 1));
+  searchRows = null; renderBrowse(); syncInset();
+}
 async function load(key, { keepFocus = false } = {}) {
   const serial = ++layoutSerial, def = DATASETS.find(d => d.key === key); if (!def) return;
   const note = $('layoutNote');
@@ -139,9 +167,6 @@ async function load(key, { keepFocus = false } = {}) {
   try { entry = await buildDataset(key); } catch (err) { note.textContent = String(err.message || err); note.hidden = false; return; }
   if (serial !== layoutSerial) return;
   note.hidden = true; current = def; model = entry.model; focus = -1;
-  kids = new Array(model.nodes.length).fill(null);
-  model.nodes.forEach(n => { if (n.parent >= 0) (kids[n.parent] ||= []).push(n.i); });
-  for (const l of kids) if (l && l.length > 1) l.sort((a, b) => model.nodes[b].imp - model.nodes[a].imp || (model.nodes[a].id < model.nodes[b].id ? -1 : 1));
   world.setTheme(dark); world.setModel(model, entry.x, entry.y, dark ? BRANCH_DARK : BRANCH_LIGHT, entry.regions);
   const counts = { core: 0, proposed: 0, record: 0, synthetic: 0 }; for (const n of model.nodes) counts[n.status]++;
   $('count').textContent = [counts.core + ' concepts', counts.proposed && counts.proposed + ' proposed', counts.record && counts.record + ' records', counts.synthetic && counts.synthetic.toLocaleString() + ' synthetic'].filter(Boolean).join(' · ');
@@ -149,9 +174,10 @@ async function load(key, { keepFocus = false } = {}) {
   if (def.synthetic) { banner.textContent = 'Synthetic performance fixture · ' + model.nodes.length.toLocaleString() + ' generated nodes · not Atlas data'; banner.hidden = false; }
   else if (def.fixture) { banner.textContent = 'Reference view · every approved extracted record drawn as a node · not production'; banner.hidden = false; }
   else banner.hidden = true;
-  searchRows = null; renderBrowse(); syncInset();
+  if (!activate) prepareBrowse();
   try { const u = new URL(location.href); u.searchParams.set('data', key); history.replaceState(null, '', u); } catch {}
   window.dispatchEvent(new CustomEvent('atlas-loaded', { detail: key }));
+  if (activate) requestAnimationFrame(() => requestAnimationFrame(() => activate?.()));
   if (entry.precomputed && !entry.requested) {
     entry.requested = true;
     // Keep the overview usable offline if only index.html was copied. Loading
@@ -173,7 +199,6 @@ const statusLabel = n => isNav(n) ? 'Navigation category' : n.status === 'core' 
 const colorOf = n => (dark ? BRANCH_DARK : BRANCH_LIGHT)[n.branch % 6];
 const en = n => (lang === 'th' && n.label && n.label.th) || (n.label && n.label.en) || n.id;
 const other = n => n.label ? (lang === 'th' && n.label.th ? n.label.en : n.label.th) : '';
-const categories = new Map((original.categories || []).map(c => [c.id, c]));
 const categoryPath = id => { const out = []; let c = categories.get(id), k = 0; while (c && k++ < 6) { out.unshift(c.label); c = categories.get((c.parents || [])[0]); } return out.join(' › '); };
 const subtreeOf = i => { const out = [], stack = [i]; while (stack.length) { const v = stack.pop(); out.push(v); for (const c of kids[v] || []) stack.push(c); } return out; };
 
@@ -356,8 +381,7 @@ function showDefinition(concept, parent) {
 }
 
 // ---------------------------------------------------------------- diagrams (candidate part links, preview builds only)
-const diagramList = original.diagrams || [];
-function diagramsFor(id) { return diagramList.filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
+function diagramsFor(id) { return (original.diagrams || []).filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
   const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
@@ -1093,8 +1117,15 @@ mobile.addEventListener('change', () => { world.setTop(mobile.matches ? 64 : 20)
 window.visualViewport && window.visualViewport.addEventListener('resize', resizeSheet);
 new ResizeObserver(() => { world.resize(); syncInset(); }).observe(canvas);
 function followAtlasLink() { const id = location.hash.slice(1); if (id && model && (model.index.has(id) || aliases.has(id))) locate(id); }
+// A touch, keyboard command, rotation or API call can precede the idle frame.
+// Finish the same graph in place before any handler can consume the records.
+if (!original) for (const type of ['pointerdown','wheel','keydown','click','hashchange','resize']) {
+  window.addEventListener(type, () => activate?.(), { capture: true, once: true, passive: true });
+}
 window.addEventListener('hashchange', followAtlasLink);
-window.__atlas = { world, load, loadEvidence, get data() { return original; }, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
+const api = { world, load, loadEvidence, get data() { return original; }, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
+if (original) window.__atlas = api;
+else Object.defineProperty(window, '__atlas', { configurable: true, get() { activate?.(); return api; } });
 (async () => {
   let q = null; try { q = new URLSearchParams(location.search).get('data'); } catch {}
   world.setTop(mobile.matches ? 64 : 20); world.resize(); setSheet(false, true); syncInset();
