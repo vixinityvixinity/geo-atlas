@@ -368,6 +368,42 @@ function renderReferences(id) {
 function sourceLine(k) { return [k.volume, 'PDF p.' + k.pdf_page, k.printed_page ? 'printed p.' + k.printed_page : '', k.page_id].filter(Boolean).join(' · '); }
 const KIND_PLURAL = { concept: 'Definitions', example: 'Examples', figure: 'Figures', classification: 'Classifications', terminology: 'Terms', formula: 'Formulas' };
 const KIND_LABEL = { concept: 'Definition', example: 'Example', figure: 'Figure', classification: 'Classification', terminology: 'Term', formula: 'Formula' };
+function renderMarkdown(md, parent) { // small safe subset: ## headings, lists, paragraphs, **bold**, *italic*, [text](https://link); built with DOM nodes, never innerHTML
+  const inline = (text, into) => {
+    const re = /\*\*([^*]+)\*\*|\*([^*]+)\*|\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g;
+    let last = 0, m;
+    while ((m = re.exec(text))) {
+      into.append(text.slice(last, m.index));
+      if (m[1]) element('strong', m[1], into); else if (m[2]) element('em', m[2], into);
+      else { const a = element('a', m[3], into); a.href = m[4]; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      last = re.lastIndex;
+    }
+    into.append(text.slice(last));
+  };
+  let list = null, para = [];
+  const flush = () => { if (para.length) inline(para.join(' '), element('p', '', parent)); para = []; };
+  for (const line of md.split('\n')) {
+    const h = /^(#{1,4})\s+(.*)$/.exec(line), li = /^\s*[-*]\s+(.*)$/.exec(line);
+    if (li) { flush(); if (!list) list = element('ul', '', parent); inline(li[1], element('li', '', list)); continue; }
+    list = null;
+    if (h) { flush(); element('h4', h[2], parent); } else if (!line.trim()) flush(); else para.push(line.trim());
+  }
+  flush();
+}
+function showArticle(id, parent) { // owner-authored article: its own layer, always labelled, never merged into findings
+  const a = (original.owner_articles || {})[id];
+  if (!a) return false;
+  const box = element('section', '', parent, 'owner-article');
+  element('p', a.status === 'reviewed' ? 'Owner article · reviewed' : 'Owner article · draft', box, 'owner-article-badge');
+  renderMarkdown(a.body, box);
+  const refs = element('div', '', box, 'description-sources');
+  element('p', 'By ' + (a.author === 'grok-assisted' ? 'the owner, drafted with Grok' : 'the owner') + (a.updated ? ' · ' + a.updated : ''), refs);
+  for (const s of a.sources) {
+    if (/^https:\/\//.test(s.url)) { const l = element('a', s.title, refs); l.href = s.url; l.target = '_blank'; l.rel = 'noopener noreferrer'; } else element('p', s.title, refs);
+    if (s.locator) refs.lastChild.append(' · ' + s.locator);
+  }
+  return true;
+}
 function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
@@ -975,11 +1011,13 @@ function renderDetail(i, into, win) {
     if (isNav(n)) { // a folder that organises the map, not a sourced concept
       panelContent.querySelector('.chip')?.classList.add('nav');
       const ks = kids[i] || [];
+      showArticle(n.id, ov);
       if (c.scope_note) element('p', c.scope_note, ov, 'definition'); // provisional, model-drafted
       element('p', 'Groups ' + ks.length + ' topic' + (ks.length === 1 ? '' : 's') + ': ' + ks.slice(0, 8).map(k => en(model.nodes[k])).join(', ') + (ks.length > 8 ? ', …' : '') + '.', ov, 'definition');
       element('p', 'A navigation category groups related topics on the map. It is not a concept itself, so it has no sourced description.', ov, 'eyebrow');
     } else {
       renderDiagrams(n.id, ov, win); // the diagram leads, the description follows
+      showArticle(n.id, ov);
       showDefinition(c, ov);
     }
     const cats = (original.memberships || []).filter(x => x.concept_id === n.id).sort((a, b) => (b.role === 'primary') - (a.role === 'primary')).map(x => categoryPath(x.category_id)).filter(Boolean);
