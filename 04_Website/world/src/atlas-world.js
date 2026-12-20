@@ -257,6 +257,10 @@
         }
         const alphas = [0.13, 0.2, 0.3, 0.46], widths = [0.6, 0.8, 1.1, 1.5];
         ctx.strokeStyle = P.link;
+        // While the map is moving, draw the strongest links first up to a budget (600): thousands of long strokes
+        // stall a software-rendered canvas and starve touch input. Everything returns when the map settles.
+        let budget = (S.drag || S.gesture || S.inertia || S.anim) ? 600 : Infinity;
+        for (let b = 3; b >= 0; b--) if (bins[b].length > budget) bins[b].length = Math.max(budget, 0), budget = 0; else budget -= bins[b].length;
         for (let b = 0; b < 4; b++) {
           if (!bins[b].length) continue;
           ctx.beginPath(); ctx.lineWidth = widths[b]; ctx.globalAlpha = (dim ? 0.4 : 1) * alphas[b];
