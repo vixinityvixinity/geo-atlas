@@ -27,6 +27,15 @@ function precompute(data) {
   };
   for (const r of shallow) { delete r.outer; delete r.inner; }
   const overview = { ranks, ids: nodes.map(n => n.id), x: Array.from(x), y: Array.from(y), regions: shallow };
+  // Enough to paint the branch view while Core is decoding. Keep the full
+  // labels, records, relationships and indexes in the original payload.
+  const graph = G.fromGeometry(data, overview);
+  overview.launch = {
+    count: data.concepts.length,
+    names: Object.fromEntries(graph.nodes.filter(n => n.depth <= 1).map(n => [n.id, n.label])),
+    mix: graph.nodes.map(n => n.mix ? [...n.mix] : null),
+    colors: G.BRANCH_COLORS
+  };
   return { overview, detail };
 }
 module.exports = precompute;

@@ -22,9 +22,9 @@
   const fromHsl = (h, s, l) => { const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return hex([f(0), f(8), f(4)].map(v => v * 255)); };
   const shade = (base, k, m) => { if (m < 2) return base; const [h, s, l] = toHsl(base), t = k / (m - 1) - 0.5; return fromHsl((h + t * 30 + 360) % 360, clamp(s * 1.08, 0, 1), clamp(l + ([0.08, -0.06, 0.03, -0.1][k % 4]) , 0.3, 0.8)); };
 
-  function create(canvas) {
+  function create(canvas, background) {
     const ctx = canvas.getContext('2d');
-    const reducedQuery = matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedQuery = !background && matchMedia('(prefers-reduced-motion: reduce)');
     const S = {
       model: null, N: 0, hx: null, hy: null, ox: null, oy: null, ovx: null, ovy: null,
       W: 1, H: 1, DPR: 1, cam: { x: 0, y: 0, z: 1 }, vel: { x: 0, y: 0, z: 0 }, anim: null, inset: 0, top: 60,
@@ -69,7 +69,13 @@
       for (const r of S.regions) if (r.depth === 0) for (const l of r.coarse) for (let k = 0; k < l.length; k += 2) grow(l[k], l[k + 1]);
       S.bounds = { minX: a - 8, maxX: c + 8, minY: b - 8, maxY: d + 8 };
       if (S.gpu) S.lod = root.AtlasLOD.create(S);
-      paint(); S.grid.clear(); fit({ instant: true }); invalidate();
+      if (S.firstBase) {
+        // The bitmap already contains every dot. Branch labels only need
+        // branch ink until the complete interactive palette is prepared.
+        S.nodeInk = [];
+        S.ink = S.colors.map(c => blend(c, INK.light, .58));
+      } else paint();
+      S.grid.clear(); fit({ instant: true }); invalidate();
     }
     function setRegions(regions) {
       S.regions = (regions || []).map(r => ({ ...r, size: Math.sqrt(Math.max(1, areaOf(r.coarse))) }))
@@ -280,7 +286,7 @@
     }
 
     // ---------- frame ----------
-    function invalidate() { if (!S.raf) S.raf = requestAnimationFrame(frame); }
+    function invalidate() { if (!background && !S.raf) S.raf = requestAnimationFrame(frame); }
     function physics(dt) {
       const sdt = dt / 1000;
       if (S.anim) {
@@ -502,12 +508,23 @@
       let tp1;
       const cached = !S.gpu && busy && dt < 1000 && z < cacheZoom && N >= 1000 &&
         !dim && !S.showLinks && !S.moving.size && !(S.drag?.n >= 0);
+      if (S.firstBase) {
+        const tile = S.firstBase;
+        S.firstBase = null;
+        if (tile.W === W && tile.H === H && tile.DPR === DPR && tile.z === z &&
+            tile.x === cx && tile.y === cy && tile.midY === hh && !dim && !S.showLinks && !dark) {
+          project(S, W, H, cx, cy, z, hh);
+          ctx.save(); ctx.resetTransform(); ctx.drawImage(tile.bitmap, 0, 0); ctx.restore();
+          tp1 = performance.now();
+        } else paint();
+        tile.bitmap.close();
+      }
       // Cache only the territory background across moving frames. All GL layers
       // still track the live positions, including during a pinch or node drag.
       const movingGround = S.gpu && busy && dt < 1000 && N >= 1000 &&
         (S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size ||
           (S.drag?.moved && (S.heldTimer || (stamp !== S.labelKey && stamp !== S.heldKey))));
-      if (cached || movingGround) {
+      if (tp1 === undefined && (cached || movingGround)) {
         const { layer, z: scale } = overview(!!movingGround);
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
@@ -518,7 +535,7 @@
           S.lod.project(hh, radius);
           S.gpu.draw(hh, dark ? PAPER.dark : PAPER.light, ink);
         }
-      } else {
+      } else if (tp1 === undefined) {
         if (S.ground && !S.ground.layer.hidden) S.ground.layer.hidden = true;
         if (S.overview && !S.overview.layer.hidden) S.overview.layer.hidden = true;
         tp1 = baseLayer(ctx, W, H, DPR, cx, cy, z, hh);
@@ -675,6 +692,18 @@
       const key = chain.join('>'); if (key !== S.place) { S.place = key; emit('place', chain.filter(v => v !== undefined)); }
     }
 
+    // A release can rasterize the exact same Canvas base on a worker. Only
+    // the matching fit camera can consume it, once, before the first input.
+    if (background) {
+      const { cache, W, H, DPR } = background;
+      Object.assign(S, { W, H, DPR, top: 64, inset: 124 });
+      setModel(launchModel(cache), Float32Array.from(cache.x), Float32Array.from(cache.y),
+        cache.launch.colors, cache.regions);
+      const { x, y, z } = S.cam;
+      if (z >= .15) return null;
+      baseLayer(ctx, W, H, DPR, x, y, z, midY());
+      return { W, H, DPR, x, y, z, midY: midY(), count: cache.launch.count, bitmap: canvas.transferToImageBitmap() };
+    }
     // ---------- pointer interaction ----------
     function pos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     const samples = (list, x, y, t) => { list.push({ x, y, t }); if (list.length > 8) list.shift(); };
@@ -815,5 +844,14 @@
       get camera() { return S.cam; }, get selected() { return S.sel; }, get state() { return S; }, position: i => ({ x: toScreenX(px(i)), y: toScreenY(py(i)) }), worldPosition: i => ({ x: px(i), y: py(i) }),
     };
   }
-  root.AtlasWorld = { create };
-})(window);
+  function launchModel({ ids, ranks, launch }) {
+    const nodes = new Array(ids.length);
+    for (let i = 0; i < ids.length; i++) {
+      const row = ranks[i];
+      nodes[i] = { id: ids[i], i, parent: row[0], branch: row[1], depth: row[4], imp: row[6],
+        mix: launch.mix[i], label: row[4] <= 1 ? launch.names[ids[i]] : null, status: 'core' };
+    }
+    return { nodes, edges: [] };
+  }
+  root.AtlasWorld = { create, launchModel };
+})(globalThis);
