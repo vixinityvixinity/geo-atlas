@@ -141,7 +141,9 @@ def build():
         core = records.pop("manifest")
         html = (dist / "index.html").read_text(encoding="utf-8")
         payload = html.split('<script id="atlas-data" type="application/json">', 1)[1].split("</script>", 1)[0]
-        if json.loads(payload) != dict(records, manifest=core):
+        embedded = json.loads(payload)
+        embedded.pop("owner_articles", None)  # owner article layer is separate from Core data (03_Atlas_Core/articles)
+        if embedded != dict(records, manifest=core):
             raise ValueError("Embedded data differs from Core")
         # Run the release renderer's own graph, layout and contour code in the clean snapshot.
         geometry = subprocess.check_output(

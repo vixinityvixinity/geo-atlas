@@ -35,6 +35,13 @@ jobs:
           else
             python -B -X utf8 08_Tools/changelog/fold.py check
           fi
+      - name: Owner articles (format, IDs, sources; article PRs touch only articles/)
+        run: |
+          python -B -X utf8 08_Tools/articles/test_articles.py
+          python -B -X utf8 08_Tools/articles/articles.py validate
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            python -B -X utf8 08_Tools/articles/articles.py scope-check --base HEAD^1
+          fi
       - name: PR reviewer fixtures
         run: python -B -X utf8 08_Tools/review/test_review_pr.py
       - name: Install browser for regression checks

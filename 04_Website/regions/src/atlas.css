@@ -362,3 +362,8 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .diagram-slot button { flex: none; white-space: nowrap; min-height: 40px; padding: 0 .85rem; border-radius: 11px; background: var(--surface); color: var(--ink); font-weight: 600; font-size: .84rem; }
 @media (min-width: 780px) { .lift { display: none; } }
 @media (prefers-reduced-motion: reduce) { .diagram.inline .zoom-view, .pip { transition: none; } .diagram.inline .zoom-view.pressing, .pip.lifted { scale: 1; } }
+
+.owner-article { border-left: 3px solid var(--accent, #3a6ea5); padding: .1rem 0 .1rem .8rem; margin: .4rem 0 1rem; }
+.owner-article-badge { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
+.owner-article h4 { margin: .9rem 0 .25rem; }
+.owner-article p, .owner-article li { line-height: 1.55; }
