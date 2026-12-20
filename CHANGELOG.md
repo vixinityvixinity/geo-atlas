@@ -1,5 +1,17 @@
 # Changelog
 
+
+## 2026-12-19 Nightly self-growing pipeline (disabled schedule)
+- Added `08_Tools/nightly/nightly.py` + README, `.github/workflows/nightly-grow.yml` (workflow_dispatch only, cron commented out) and allowlist jobs `nightly-grow`, `nightly-intake`. One category per run, cap <= $2 (default $1), serial Wikipedia, quote-verbatim and support gates, provisional candidate in a draft PR, never merges, no permanent IDs. Provider-neutral model layer and an `intake` route for drafts from outside bots. Offline test: `python 08_Tools/nightly/nightly.py test`. No paid run has been made.
+
+## Diagram-label concepts ingested as provisional (163 concepts)
+
+- `08_Tools/extraction/ingest_label_fill.py` (no network, no model calls; `--apply` writes) ingests the `label-concepts-01` candidate (diagram labels with no Core concept) into Core: 163 concepts G004166–G004328, 567 findings, 219 relationships, all `review_level` "single-model" and `provisional`. Ledger and ID reservations in `03_Atlas_Core/ingestion/label-fill-ingest/`.
+- Sanity check against Core and the article text: dropped Snowmelt, Methane release and South Indian Ocean (claims did not match the label); merged Physical weathering into Mechanical weathering (G000967) and Human migration into Migration (G000047) as aliases; "Africa Plate" is now "African plate", other "Plate" labels use Core's lowercase style. Skipped the 23 no-article labels and the 52 weak-site claims; 13 links held (6 had a dropped endpoint, 4 failed domain/range, 3 duplicates).
+- Placement is a reviewed table in the script: existing parent concepts where they have room, otherwise 17 new headings (geological time units, major/minor plates, ocean current groups, minerals, elements, taxonomic groups and others). No parent has more than 10 children.
+- Descriptions: `description_findings` picked by a plain rule (a statement that says what the thing is, then up to two more that name it); 19 concepts have no definitional statement and stay without one. `compose.py pick` can re-pick them with Haiku from the PC for about a cent.
+- `05_Renderer` data copy and `index.html` rebuilt. Diagram parts are not yet linked to the new concepts.
+
 ## Relationship contrast at high density
 
 The experimental WebGL map keeps the strongest relationship contribution per pixel. Dense crossings no longer obscure territory color. Selection highlights remain independent.
@@ -224,4 +236,3 @@ Build the site directly from Core, reject tracked website data copies and show E
 
 - `08_Tools/local_model/build_candidate.py` matches the 2,399 kept prose records to known concepts and classifies the rest in Sonnet batches.
 - 121 matched by label; all 16 batches classified ($0.84): 696 candidate concepts. Nothing ingested, no IDs.
-
