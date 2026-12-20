@@ -20,7 +20,11 @@
   const toHsl = h => { const [r, g, b] = rgb(h).map(v => v / 255), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; let hh = 0, ss = 0;
     if (d) { ss = d / (1 - Math.abs(2 * l - 1)); hh = mx === r ? ((g - b) / d + 6) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; } return [hh * 60, ss, l]; };
   const fromHsl = (h, s, l) => { const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return hex([f(0), f(8), f(4)].map(v => v * 255)); };
-  const shade = (base, k, m) => { if (m < 2) return base; const [h, s, l] = toHsl(base), t = k / (m - 1) - 0.5; return fromHsl((h + t * 30 + 360) % 360, clamp(s * 1.08, 0, 1), clamp(l + ([0.08, -0.06, 0.03, -0.1][k % 4]) , 0.3, 0.8)); };
+  // Sibling headings spread through the field's hue family on two independent low-discrepancy sequences (hue span +/-26 deg,
+  // lightness +/-0.13), so neighbours in any order differ in both hue and lightness (the latter keeps them apart for colour-blind readers).
+  const frac = x => x - Math.floor(x);
+  const shade = (base, k, m) => { if (m < 2) return base; const [h, s, l] = toHsl(base), ph = frac(0.5 + k * 0.6180339887), pl = frac(0.25 + k * 0.7548776662);
+    return fromHsl((h + (ph - 0.5) * 52 + 360) % 360, clamp(s * 1.12, 0, 0.82), clamp(l + (pl - 0.5) * 0.26, l - 0.14, l + 0.14)); };
 
   function create(canvas, background) {
     const ctx = canvas.getContext('2d');
