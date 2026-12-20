@@ -48,12 +48,18 @@ async function capture(browser, dist, phone) {
   await page.locator('#search').fill('urban');
   await page.locator('#search').blur();
   await snapshot('search');
+  info.search = await page.evaluate(() => ({
+    text: document.body.innerText,
+    bounds: [...document.querySelectorAll('#panelContent *, #search')].map(e => e.getBoundingClientRect().toJSON())
+  }));
   assert.deepEqual(errors,[]);
   await page.close();
   return {shots,info};
 }
 (async()=>{
-  const browser = await chromium.launch();
+  // Keep exact pixel checks independent of GPU tile reuse and blur rounding.
+  // getContext above still rejects any attempt to initialize WebGL.
+  const browser = await chromium.launch({args:['--disable-partial-raster','--disable-gpu-compositing']});
   try {
     for (const phone of [false,true]) {
       const left = await capture(browser,process.argv[2],phone);
