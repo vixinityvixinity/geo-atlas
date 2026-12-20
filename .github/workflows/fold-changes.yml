@@ -1,0 +1,35 @@
+name: Fold change fragments
+
+# Manual only. Folds changes/*.md and changes/*.manifest.json into CHANGELOG.md and
+# MANIFEST.json on a new claude/fold-changes-* branch and opens a PR. Never touches main.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  fold:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fold and open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -B -X utf8 08_Tools/changelog/fold.py fold
+          if git diff --quiet && [ -z "$(git status --porcelain)" ]; then echo "nothing to fold" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          b="claude/fold-changes-$(date -u +%Y%m%d%H%M%S)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$b"
+          git add -A CHANGELOG.md MANIFEST.json changes
+          git commit -m "Fold change fragments into CHANGELOG.md and MANIFEST.json"
+          git push origin "$b"
+          gh pr create --base main --head "$b" --title "Fold change fragments" --body "Automated fold of changes/ fragments (08_Tools/changelog/fold.py). No other edits. Commits pushed by Actions do not start CI: push an empty-free follow-up or re-run verify if needed."
