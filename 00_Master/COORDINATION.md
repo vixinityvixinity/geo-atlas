@@ -73,3 +73,22 @@ python -B -X utf8 08_Tools/verification/tgeo.py all --gate
 ```
 
 On the Windows workspace use the bundled `02_OCR/work/python/python.exe`. See `08_Tools/verification/README.md`.
+
+## Paid model runs via GitHub Actions
+
+Paid API scripts run in the `Paid script run` workflow (`.github/workflows/paid-run.yml`) with the repo secret `ANTHROPIC_API_KEY`. Threads trigger it; nobody pastes commands on the PC and nobody handles the key.
+
+```
+gh workflow run paid-run.yml --ref main -f branch=claude/<branch> -f job=descriptions-pick -f cap=1.50
+gh workflow run paid-run.yml --ref main -f branch=claude/<branch> -f job=followup-review -f cap=2 -f arg=<dir under repo>
+gh run list --workflow paid-run.yml --limit 3     # then: gh run view <id> --log
+```
+
+Rules:
+- Manual dispatch only, from `main`, owner only. `cap` is required (> 0, max 10).
+- Two jobs. `run` has the API key and `contents: read`: it checks out `main` as code and the target branch as DATA only. Branch files that are not code (no .py/.js/.sh/.yml etc., nothing under `.github/` or `08_Tools/actions/`, no symlinks) are overlaid on the main tree; branch code is never copied or run. `commit` has `contents: write` but no key: it takes the result artifact, refuses code, symlinks or paths outside the repo (`apply_results.py`), and pushes `paid-run: <job>` to the `claude/*` branch, never `main`.
+- The cap is enforced by the workflow wrapper (`paid_run.py`, from main), not by the job script: it watches every `usage.jsonl` for new spend (`cost`/`usd`) and kills the job at the cap. Scripts keep their own cap as a second guard. Overshoot is at most one API call. Also set a monthly spend limit on the key in the Anthropic console.
+- Commits pushed by Actions do not start CI: push a follow-up commit or re-run `verify` yourself.
+- Only jobs in `08_Tools/actions/allowlist.json` on `main` run. To add one, open a PR; the script must write spend to `usage.jsonl`. Jobs needing files absent from the repo (textbook PDFs, e.g. `followup_paid.py scan`) cannot run here.
+- A job's script must be merged to `main` before it can run; changes to scripts on a branch have no effect on a paid run. Data (inputs under the branch) is taken from the branch.
+- Results are provisional candidates as usual.

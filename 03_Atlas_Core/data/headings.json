@@ -1,27 +1,11 @@
 [
   {
-    "id": "NAV-0b7c962554",
-    "label": {
-      "en": "Mineral properties and deposits",
-      "th": "สมบัติและแหล่งสะสมของแร่"
-    },
-    "parent": "G000048",
-    "members": [
-      "G001638",
-      "G003546",
-      "G003840"
-    ],
-    "origin": "night01_resolve",
-    "status": "provisional",
-    "label_th_status": "unverified"
-  },
-  {
     "id": "NAV-0e9971f861",
     "label": {
       "en": "Satellites and orbits",
       "th": "ดาวเทียมและวงโคจร"
     },
-    "parent": "G000057",
+    "parent": "G000672",
     "members": [
       "G000799",
       "G001563"
@@ -54,24 +38,9 @@
       "en": "Coastal processes and landforms",
       "th": "กระบวนการและภูมิลักษณ์ชายฝั่ง"
     },
-    "parent": "G000001",
+    "parent": "G003052",
     "members": [
       "G001032"
-    ],
-    "origin": "night01_resolve",
-    "status": "provisional",
-    "label_th_status": "unverified"
-  },
-  {
-    "id": "NAV-5d7b4465e4",
-    "label": {
-      "en": "Radiation and the atmosphere",
-      "th": "การแผ่รังสีและบรรยากาศ"
-    },
-    "parent": "G000057",
-    "members": [
-      "G001886",
-      "G003973"
     ],
     "origin": "night01_resolve",
     "status": "provisional",
@@ -83,7 +52,7 @@
       "en": "Clouds and precipitation",
       "th": "เมฆและหยาดน้ำฟ้า"
     },
-    "parent": "G000029",
+    "parent": "G000333",
     "members": [
       "G000308",
       "G000786",
@@ -101,8 +70,7 @@
     },
     "parent": "G000034",
     "members": [
-      "G000663",
-      "G001100"
+      "G000663"
     ],
     "origin": "night01_resolve",
     "status": "provisional",
@@ -111,7 +79,7 @@
   {
     "id": "NAV-N-0f29823189",
     "label": {
-      "en": "Data consolidation tools",
+      "en": "GIS overlay and merge tools",
       "th": "เครื่องมือรวมข้อมูล"
     },
     "parent": "G000325",
@@ -121,33 +89,7 @@
     ],
     "origin": "night01_cleanup",
     "status": "provisional",
-    "label_th_status": "unverified"
-  },
-  {
-    "id": "NAV-N-3a35828875",
-    "label": {
-      "en": "Water quality and pollution",
-      "th": "คุณภาพน้ำและมลพิษทางน้ำ"
-    },
-    "parent": "G000030",
-    "members": [],
-    "origin": "night01_cleanup",
-    "status": "provisional",
-    "label_th_status": "unverified"
-  },
-  {
-    "id": "NAV-N-411432ab38",
-    "label": {
-      "en": "Environmental management instruments",
-      "th": "เครื่องมือการจัดการสิ่งแวดล้อม"
-    },
-    "parent": "G000048",
-    "members": [
-      "G000942"
-    ],
-    "origin": "night01_cleanup",
-    "status": "provisional",
-    "label_th_status": "unverified"
+    "label_th_status": "stale_after_rename"
   },
   {
     "id": "NAV-N-6287b86599",
@@ -155,7 +97,7 @@
       "en": "Earthquakes and their measurement",
       "th": "แผ่นดินไหวและการวัดขนาด"
     },
-    "parent": "NAV-N-a00a7b001d",
+    "parent": "NAV-review-structural-geology-and-tectonics",
     "members": [
       "G000571",
       "G000770",
@@ -171,7 +113,7 @@
       "en": "Geological resources",
       "th": "ทรัพยากรธรณี"
     },
-    "parent": "G000034",
+    "parent": "NAV-review-applied-geology",
     "members": [
       "G000690",
       "G002048"
@@ -186,53 +128,10 @@
       "en": "Energy and heat",
       "th": "พลังงานและความร้อน"
     },
-    "parent": "NAV-fill-earth-systems-and-hazards",
+    "parent": "NAV-fill-energy-and-resources",
     "members": [
       "G000857",
       "G003215"
-    ],
-    "origin": "night01_cleanup",
-    "status": "provisional",
-    "label_th_status": "unverified"
-  },
-  {
-    "id": "NAV-N-8edd1c2484",
-    "label": {
-      "en": "Plate tectonics and plate boundaries",
-      "th": "การแปรสัณฐานของแผ่นเปลือกโลกและรอยต่อแผ่นเปลือกโลก"
-    },
-    "parent": "NAV-N-a00a7b001d",
-    "members": [],
-    "origin": "split_headings",
-    "status": "provisional",
-    "label_th_status": "unverified"
-  },
-  {
-    "id": "NAV-N-91eb85885a",
-    "label": {
-      "en": "Volcanism and volcanic products",
-      "th": "ภูเขาไฟและผลผลิตจากภูเขาไฟ"
-    },
-    "parent": "NAV-N-a00a7b001d",
-    "members": [
-      "G000759",
-      "G001008"
-    ],
-    "origin": "split_headings",
-    "status": "provisional",
-    "label_th_status": "unverified"
-  },
-  {
-    "id": "NAV-N-a00a7b001d",
-    "label": {
-      "en": "Endogenic hazards and processes",
-      "th": "กระบวนการภายในโลกและธรณีพิบัติภัย"
-    },
-    "parent": "G000034",
-    "members": [
-      "G001419",
-      "G002680",
-      "G002815"
     ],
     "origin": "night01_cleanup",
     "status": "provisional",
@@ -306,30 +205,15 @@
   {
     "id": "NAV-agr-land-use",
     "label": {
-      "en": "Agricultural land use and location",
+      "en": "Land tenure and use",
       "th": "การใช้ที่ดินและทำเลที่ตั้งทางการเกษตร"
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "unverified",
+    "label_th_status": "stale_after_rename",
     "parent": "G000045",
     "members": [
       "G002441"
-    ]
-  },
-  {
-    "id": "NAV-clim-circulation",
-    "label": {
-      "en": "Atmospheric circulation",
-      "th": "การหมุนเวียนของบรรยากาศ"
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "unverified",
-    "parent": "G000028",
-    "members": [
-      "G000504",
-      "G000831"
     ]
   },
   {
@@ -350,7 +234,7 @@
       "en": "Earth spheres",
       "th": "ภาคของโลก"
     },
-    "parent": "G000048",
+    "parent": "NAV-review-earth-system-science",
     "members": [
       "G000310",
       "G000323",
@@ -407,27 +291,6 @@
     "label_th_status": "unverified"
   },
   {
-    "id": "NAV-cul-change",
-    "label": {
-      "en": "Cultural diffusion and change",
-      "th": "การแพร่กระจายและการเปลี่ยนแปลงทางวัฒนธรรม"
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "unverified",
-    "parent": "G000040",
-    "members": [
-      "G001101",
-      "G001546",
-      "G001822",
-      "G001840",
-      "G003294",
-      "G003383",
-      "G003459",
-      "G004109"
-    ]
-  },
-  {
     "id": "NAV-cul-religion",
     "label": {
       "en": "Geography of religion",
@@ -459,46 +322,8 @@
     "parent": "G000044",
     "members": [
       "G000760",
-      "G002809"
-    ]
-  },
-  {
-    "id": "NAV-dev-poverty",
-    "label": {
-      "en": "Poverty and inequality",
-      "th": "ความยากจนและความเหลื่อมล้ำ"
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "unverified",
-    "parent": "G000044",
-    "members": [
-      "G000316",
-      "G001623",
-      "G001629",
-      "G002007",
-      "G002749"
-    ]
-  },
-  {
-    "id": "NAV-dev-sustainability",
-    "label": {
-      "en": "Sustainable development policy and goals",
-      "th": "นโยบายและเป้าหมายการพัฒนาที่ยั่งยืน"
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "unverified",
-    "parent": "G000044",
-    "members": [
-      "G000352",
-      "G000369",
-      "G001556",
-      "G001692",
-      "G002040",
-      "G002477",
-      "G003038",
-      "G003410"
+      "G002809",
+      "G003038"
     ]
   },
   {
@@ -511,7 +336,12 @@
     "status": "provisional",
     "label_th_status": "unverified",
     "parent": "G000044",
-    "members": []
+    "members": [
+      "G000316",
+      "G000369",
+      "G001692",
+      "G003410"
+    ]
   },
   {
     "id": "NAV-e6b5856f92",
@@ -519,7 +349,7 @@
       "en": "Storms and cyclones",
       "th": "พายุและพายุหมุน"
     },
-    "parent": "G000029",
+    "parent": "G000333",
     "members": [
       "G003150"
     ],
@@ -715,7 +545,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-pollution-sources-and-types",
+    "parent": "NAV-core-pollution",
     "members": [
       "G001019",
       "G001789",
@@ -765,12 +595,12 @@
   {
     "id": "NAV-fill-aluminosilicate-minerals",
     "label": {
-      "en": "Aluminosilicate minerals",
+      "en": "Phyllosilicates and feldspars",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-silicate-groups",
     "members": [
       "G001581",
@@ -816,33 +646,14 @@
     ]
   },
   {
-    "id": "NAV-fill-applied-geology",
-    "label": {
-      "en": "Applied geology",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000034",
-    "members": [
-      "G001774",
-      "G002156",
-      "G002346",
-      "G002865",
-      "G003281",
-      "G003531"
-    ]
-  },
-  {
     "id": "NAV-fill-applied-spatial-models",
     "label": {
-      "en": "Applied spatial models",
+      "en": "Specialized spatial models",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G001216",
     "members": [
       "G002502",
@@ -861,7 +672,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-livestock-and-fisheries",
+    "parent": "G000858",
     "members": [
       "G000900",
       "G002645",
@@ -927,7 +738,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000028",
+    "parent": "NAV-review-climate-variability-and-extremes",
     "members": [
       "G000819",
       "G000880",
@@ -940,12 +751,12 @@
   {
     "id": "NAV-fill-atmosphere-and-composition",
     "label": {
-      "en": "Atmosphere and composition",
+      "en": "Upper atmosphere and aerosols",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000029",
     "members": [
       "G001437",
@@ -978,7 +789,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-climate-variability",
+    "parent": "NAV-review-climate-variability-and-extremes",
     "members": [
       "G001205",
       "G001963",
@@ -1013,7 +824,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-clim-circulation",
+    "parent": "NAV-review-atmospheric-sciences",
     "members": [
       "G001364",
       "G002072",
@@ -1066,7 +877,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-pollution-sources-and-types",
+    "parent": "NAV-fill-air-quality",
     "members": [
       "G000440",
       "G001616",
@@ -1153,7 +964,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "G000867",
     "members": [
       "G001740",
       "G002708"
@@ -1185,7 +996,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "NAV-review-species-distributions",
     "members": [
       "G001712",
       "G001761",
@@ -1201,7 +1012,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-system-processes",
+    "parent": "NAV-review-earth-system-science",
     "members": [
       "G002706",
       "G002711",
@@ -1217,7 +1028,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "G000032",
     "members": [
       "G001159",
       "G002991",
@@ -1237,7 +1048,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "NAV-review-species-distributions",
     "members": [
       "G002655",
       "G002685",
@@ -1313,7 +1124,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-seabed-morphology-and-deposits",
+    "parent": "NAV-review-marine-geology",
     "members": [
       "G001505",
       "G002370",
@@ -1350,7 +1161,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-economic-activity-and-institutions",
+    "parent": "NAV-review-economic-organization",
     "members": [
       "G000881",
       "G000949",
@@ -1435,7 +1246,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-catchment-processes",
+    "parent": "G003557",
     "members": [
       "G000811",
       "G000914",
@@ -1458,22 +1269,7 @@
       "G002902",
       "G003054",
       "G003406",
-      "G003557",
       "G003882"
-    ]
-  },
-  {
-    "id": "NAV-fill-catchment-processes",
-    "label": {
-      "en": "Catchment processes",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000030",
-    "members": [
-      "G001106"
     ]
   },
   {
@@ -1573,7 +1369,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-clim-circulation",
+    "parent": "G000831",
     "members": [
       "G001053",
       "G002353",
@@ -1634,22 +1430,6 @@
     ]
   },
   {
-    "id": "NAV-fill-clay-and-density",
-    "label": {
-      "en": "Clay and density",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-fill-soil-physics",
-    "members": [
-      "G001680",
-      "G002535",
-      "G004012"
-    ]
-  },
-  {
     "id": "NAV-fill-climate-analysis",
     "label": {
       "en": "Climate analysis",
@@ -1707,7 +1487,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-climate-variability",
+    "parent": "NAV-review-climate-variability-and-extremes",
     "members": [
       "G002177",
       "G002732",
@@ -1794,8 +1574,9 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-clim-circulation",
+    "parent": "NAV-review-climate-variability-and-extremes",
     "members": [
+      "G000752",
       "G001366",
       "G001497",
       "G001507",
@@ -1818,20 +1599,6 @@
       "G001528",
       "G001628",
       "G002938"
-    ]
-  },
-  {
-    "id": "NAV-fill-climate-variability",
-    "label": {
-      "en": "Climate variability",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000028",
-    "members": [
-      "G000752"
     ]
   },
   {
@@ -1992,7 +1759,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-ice-and-frozen-ground",
+    "parent": "NAV-review-plant-geography",
     "members": [
       "G003043",
       "G003684",
@@ -2008,7 +1775,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-catchment-processes",
+    "parent": "G000030",
     "members": [
       "G001522",
       "G001757",
@@ -2183,7 +1950,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "NAV-review-historical-geology",
     "members": [
       "G001329",
       "G001587",
@@ -2425,7 +2192,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000034",
+    "parent": "NAV-review-structural-geology-and-tectonics",
     "members": [
       "G002347"
     ]
@@ -2439,7 +2206,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-ice-and-frozen-ground",
+    "parent": "NAV-review-glacial-and-periglacial-geomorphology",
     "members": [
       "G000931",
       "G002268",
@@ -2455,7 +2222,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-cul-change",
+    "parent": "G000040",
     "members": [
       "G001686",
       "G002656",
@@ -2540,12 +2307,12 @@
   {
     "id": "NAV-fill-data-classification",
     "label": {
-      "en": "Data classification",
+      "en": "Classification and dimension reduction",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-quantitative-methods",
     "members": [
       "G001554",
@@ -2633,7 +2400,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-seabed-morphology-and-deposits",
+    "parent": "NAV-review-marine-geology",
     "members": [
       "G001143",
       "G001199",
@@ -2731,12 +2498,12 @@
   {
     "id": "NAV-fill-development-disparities",
     "label": {
-      "en": "Development disparities",
+      "en": "Poverty and displacement",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-economic-and-social-development",
     "members": [
       "G000872",
@@ -2793,8 +2560,10 @@
     "label_th_status": "missing",
     "parent": "G000044",
     "members": [
+      "G001623",
       "G001911",
       "G001969",
+      "G002040",
       "G003105"
     ]
   },
@@ -2876,7 +2645,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "NAV-review-species-distributions",
     "members": [
       "G001904",
       "G002217",
@@ -2953,7 +2722,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "NAV-review-species-distributions",
     "members": [
       "G001305",
       "G001307",
@@ -2971,7 +2740,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-catchment-processes",
+    "parent": "G003557",
     "members": [
       "G001552",
       "G001669",
@@ -3043,26 +2812,12 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-tou-types",
+    "parent": "NAV-review-forms-of-tourism",
     "members": [
       "G001501",
       "G002620",
       "G003146",
       "G003482"
-    ]
-  },
-  {
-    "id": "NAV-fill-earth-history-and-dating",
-    "label": {
-      "en": "Earth history and dating",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000034",
-    "members": [
-      "G001192"
     ]
   },
   {
@@ -3074,7 +2829,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-system-processes",
+    "parent": "NAV-review-earth-system-science",
     "members": [
       "G000991",
       "G001073",
@@ -3103,41 +2858,14 @@
     ]
   },
   {
-    "id": "NAV-fill-earth-system-processes",
-    "label": {
-      "en": "Earth system processes",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-fill-earth-systems-and-hazards",
-    "members": [
-      "G003040",
-      "G003659"
-    ]
-  },
-  {
-    "id": "NAV-fill-earth-systems-and-hazards",
-    "label": {
-      "en": "Earth systems and hazards",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000027",
-    "members": []
-  },
-  {
     "id": "NAV-fill-earthquake-hazards",
     "label": {
-      "en": "Earthquake hazards",
+      "en": "Earthquake-related hazards",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-N-6287b86599",
     "members": [
       "G001987",
@@ -3174,7 +2902,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-impacts-and-control",
+    "parent": "NAV-core-pollution",
     "members": [
       "G001331",
       "G001884",
@@ -3221,20 +2949,6 @@
     ]
   },
   {
-    "id": "NAV-fill-economic-activity-and-institutions",
-    "label": {
-      "en": "Economic activity and institutions",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000041",
-    "members": [
-      "G000356"
-    ]
-  },
-  {
     "id": "NAV-fill-economic-and-social-development",
     "label": {
       "en": "Economic and social development",
@@ -3245,8 +2959,10 @@
     "label_th_status": "missing",
     "parent": "G000044",
     "members": [
+      "G000352",
       "G000873",
       "G000933",
+      "G001556",
       "G003673"
     ]
   },
@@ -3259,7 +2975,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-411432ab38",
+    "parent": "G001731",
     "members": [
       "G001348",
       "G002522",
@@ -3275,8 +2991,9 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-economic-activity-and-institutions",
+    "parent": "NAV-review-economic-organization",
     "members": [
+      "G000356",
       "G001764",
       "G001864",
       "G001913",
@@ -3293,7 +3010,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-economic-activity-and-institutions",
+    "parent": "NAV-review-economic-organization",
     "members": [
       "G000982",
       "G001119",
@@ -3301,22 +3018,6 @@
       "G002621",
       "G003161",
       "G003629"
-    ]
-  },
-  {
-    "id": "NAV-fill-economies-and-development",
-    "label": {
-      "en": "Economies and development",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000038",
-    "members": [
-      "G000041",
-      "G000044",
-      "G000045"
     ]
   },
   {
@@ -3431,7 +3132,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-pollution-sources-and-types",
+    "parent": "NAV-fill-air-quality",
     "members": [
       "G001981",
       "G002055",
@@ -3460,12 +3161,12 @@
   {
     "id": "NAV-fill-energy-and-resources",
     "label": {
-      "en": "Energy and resources",
+      "en": "Energy and resource economics",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000041",
     "members": [
       "G001314",
@@ -3583,7 +3284,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-411432ab38",
+    "parent": "G001731",
     "members": [
       "G000336",
       "G000338",
@@ -3604,7 +3305,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-systems-and-hazards",
+    "parent": "NAV-fill-environmental-change-and-risk",
     "members": [
       "G000840",
       "G000901",
@@ -3689,7 +3390,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-impacts-and-control",
+    "parent": "NAV-core-pollution",
     "members": [
       "G000326",
       "G000468",
@@ -3731,6 +3432,7 @@
       "G001594",
       "G002201",
       "G003524",
+      "G003565",
       "G003665"
     ]
   },
@@ -3772,24 +3474,6 @@
     ]
   },
   {
-    "id": "NAV-fill-eruption-styles",
-    "label": {
-      "en": "Eruption styles",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-N-91eb85885a",
-    "members": [
-      "G000462",
-      "G000725",
-      "G001905",
-      "G003259",
-      "G003372"
-    ]
-  },
-  {
     "id": "NAV-fill-evaporation-and-interception",
     "label": {
       "en": "Evaporation and interception",
@@ -3798,7 +3482,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-catchment-processes",
+    "parent": "G000339",
     "members": [
       "G001746",
       "G002052",
@@ -3853,7 +3537,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-0b7c962554",
+    "parent": "NAV-N-6c08c54cad",
     "members": [
       "G001642",
       "G001928",
@@ -4024,7 +3708,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-economic-activity-and-institutions",
+    "parent": "NAV-review-economic-organization",
     "members": [
       "G000870",
       "G001095",
@@ -4153,16 +3837,22 @@
   {
     "id": "NAV-fill-food-and-distribution",
     "label": {
-      "en": "Food and distribution",
+      "en": "Food systems and alternatives",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000045",
     "members": [
+      "G001520",
+      "G001849",
+      "G002197",
+      "G002273",
       "G002390",
-      "G002572"
+      "G002529",
+      "G002572",
+      "G002720"
     ]
   },
   {
@@ -4181,25 +3871,6 @@
       "G003168",
       "G003172",
       "G003923"
-    ]
-  },
-  {
-    "id": "NAV-fill-food-systems",
-    "label": {
-      "en": "Food systems",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-fill-food-and-distribution",
-    "members": [
-      "G001520",
-      "G001849",
-      "G002197",
-      "G002273",
-      "G002529",
-      "G002720"
     ]
   },
   {
@@ -4229,7 +3900,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-history-and-dating",
+    "parent": "NAV-review-historical-geology",
     "members": [
       "G001565",
       "G001865",
@@ -4267,7 +3938,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-ice-and-frozen-ground",
+    "parent": "NAV-review-glacial-and-periglacial-geomorphology",
     "members": [
       "G001277",
       "G001379",
@@ -4453,7 +4124,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-history-and-dating",
+    "parent": "G001192",
     "members": [
       "G001866",
       "G003312"
@@ -4468,7 +4139,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-history-and-dating",
+    "parent": "G001192",
     "members": [
       "G001058",
       "G001188",
@@ -4482,13 +4153,13 @@
   {
     "id": "NAV-fill-geological-principles",
     "label": {
-      "en": "Geological principles",
+      "en": "Historical geology concepts",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-fill-earth-history-and-dating",
+    "label_th_status": "stale_after_rename",
+    "parent": "NAV-review-historical-geology",
     "members": [
       "G001444",
       "G002751"
@@ -4590,7 +4261,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-91eb85885a",
+    "parent": "G002004",
     "members": [
       "G000426",
       "G000709",
@@ -4610,8 +4281,7 @@
     "parent": "NAV-fill-energy-sources-and-generation",
     "members": [
       "G001231",
-      "G001495",
-      "G002004"
+      "G001495"
     ]
   },
   {
@@ -4702,38 +4372,6 @@
     ]
   },
   {
-    "id": "NAV-fill-glacier-types",
-    "label": {
-      "en": "Glacier types",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000503",
-    "members": [
-      "G003325",
-      "G003379"
-    ]
-  },
-  {
-    "id": "NAV-fill-global-and-social-change",
-    "label": {
-      "en": "Global and social change",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000038",
-    "members": [
-      "G000912",
-      "G000954",
-      "G002352",
-      "G002359"
-    ]
-  },
-  {
     "id": "NAV-fill-global-coordinates",
     "label": {
       "en": "Global coordinates",
@@ -4760,7 +4398,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-system-processes",
+    "parent": "G001133",
     "members": [
       "G001421",
       "G003045",
@@ -4792,7 +4430,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-global-and-social-change",
+    "parent": "G000038",
     "members": [
       "G000479",
       "G000815",
@@ -4809,7 +4447,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-vegetation-geography",
+    "parent": "G000755",
     "members": [
       "G001184",
       "G001294",
@@ -5109,7 +4747,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-6fb41e0ac2",
+    "parent": "NAV-review-earth-system-science",
     "members": [
       "G000659",
       "G000667",
@@ -5192,7 +4830,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000042",
+    "parent": "NAV-review-settlement-geography",
     "members": [
       "G002818",
       "G003543",
@@ -5409,29 +5047,14 @@
     ]
   },
   {
-    "id": "NAV-fill-ice-and-frozen-ground",
-    "label": {
-      "en": "Ice and frozen ground",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000001",
-    "members": [
-      "G000503",
-      "G001675"
-    ]
-  },
-  {
     "id": "NAV-fill-ice-margins-and-lakes",
     "label": {
-      "en": "Ice margins and lakes",
+      "en": "Glacial lakes and meltwater features",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G001675",
     "members": [
       "G001293",
@@ -5606,23 +5229,11 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-origins-and-measurement",
+    "parent": "NAV-fill-planetary-geology-and-geophysics",
     "members": [
       "G003562",
       "G003583"
     ]
-  },
-  {
-    "id": "NAV-fill-impacts-and-control",
-    "label": {
-      "en": "Impacts and control",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-core-pollution",
-    "members": []
   },
   {
     "id": "NAV-fill-impacts-and-ejecta",
@@ -5633,7 +5244,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-history-and-dating",
+    "parent": "NAV-fill-planetary-geology-and-geophysics",
     "members": [
       "G001420",
       "G003709",
@@ -5652,6 +5263,7 @@
     "parent": "NAV-dev-indicators",
     "members": [
       "G001070",
+      "G001629",
       "G001967",
       "G003249",
       "G003418"
@@ -5660,12 +5272,12 @@
   {
     "id": "NAV-fill-indurated-layers",
     "label": {
-      "en": "Indurated layers",
+      "en": "Soil hardpans and duricrusts",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-profile-development",
     "members": [
       "G002125",
@@ -5770,7 +5382,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-411432ab38",
+    "parent": "G001731",
     "members": [
       "G000370",
       "G000530",
@@ -5851,12 +5463,12 @@
   {
     "id": "NAV-fill-intrusive-rock-types",
     "label": {
-      "en": "Intrusive rock types",
+      "en": "Plutonic and related igneous rocks",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-magmatism-and-igneous-rocks",
     "members": [
       "G003171",
@@ -5911,27 +5523,11 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "NAV-review-species-distributions",
     "members": [
       "G001654",
       "G002426",
       "G003301"
-    ]
-  },
-  {
-    "id": "NAV-fill-karst-and-caves",
-    "label": {
-      "en": "Karst and caves",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-geo-landforms",
-    "members": [
-      "G000682",
-      "G001037",
-      "G001228"
     ]
   },
   {
@@ -5981,7 +5577,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-economic-activity-and-institutions",
+    "parent": "NAV-review-economic-organization",
     "members": [
       "G000513",
       "G001805",
@@ -6008,12 +5604,12 @@
   {
     "id": "NAV-fill-lake-types",
     "label": {
-      "en": "Lake types",
+      "en": "Lake classification",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-inland-waters",
     "members": [
       "G002408",
@@ -6083,7 +5679,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-system-processes",
+    "parent": "NAV-review-glacial-and-periglacial-geomorphology",
     "members": [
       "G000882",
       "G000883",
@@ -6128,12 +5724,12 @@
   {
     "id": "NAV-fill-land-stewardship",
     "label": {
-      "en": "Land stewardship",
+      "en": "Agroforestry and land conservation practices",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-agr-land-use",
     "members": [
       "G002170",
@@ -6203,10 +5799,11 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-geo-landforms",
+    "parent": "G000001",
     "members": [
       "G001226",
-      "G001575"
+      "G001575",
+      "G003052"
     ]
   },
   {
@@ -6235,8 +5832,11 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-geo-landforms",
+    "parent": "G000001",
     "members": [
+      "G000874",
+      "G001284",
+      "G002290",
       "G002537",
       "G002985",
       "G003422"
@@ -6317,12 +5917,12 @@
   {
     "id": "NAV-fill-latitudinal-zones",
     "label": {
-      "en": "Latitudinal zones",
+      "en": "Climate zones",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000668",
     "members": [
       "G000984",
@@ -6341,7 +5941,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-91eb85885a",
+    "parent": "G000725",
     "members": [
       "G001030",
       "G001365",
@@ -6359,7 +5959,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-5d7b4465e4",
+    "parent": "NAV-review-physics-of-remote-sensing",
     "members": [
       "G001812",
       "G001900",
@@ -6405,22 +6005,6 @@
     ]
   },
   {
-    "id": "NAV-fill-livestock-and-fisheries",
-    "label": {
-      "en": "Livestock and fisheries",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000045",
-    "members": [
-      "G001295",
-      "G003951",
-      "G003952"
-    ]
-  },
-  {
     "id": "NAV-fill-livestock-and-grazing",
     "label": {
       "en": "Livestock and grazing",
@@ -6429,7 +6013,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-livestock-and-fisheries",
+    "parent": "G001295",
     "members": [
       "G000846",
       "G002138",
@@ -6460,12 +6044,12 @@
   {
     "id": "NAV-fill-location-and-markets",
     "label": {
-      "en": "Location and markets",
+      "en": "Agricultural location theory",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-agr-land-use",
     "members": [
       "G000073",
@@ -6511,7 +6095,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-91eb85885a",
+    "parent": "NAV-review-volcanology",
     "members": [
       "G001459",
       "G001465",
@@ -6531,7 +6115,8 @@
     "label_th_status": "missing",
     "parent": "NAV-772bf8bad8",
     "members": [
-      "G004273"
+      "G004273",
+      "G001638"
     ]
   },
   {
@@ -6612,7 +6197,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "G000867",
     "members": [
       "G001699",
       "G002475",
@@ -6646,8 +6231,12 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000031",
-    "members": []
+    "parent": "NAV-review-physical-oceanography",
+    "members": [
+      "G002525",
+      "G003024",
+      "G003026"
+    ]
   },
   {
     "id": "NAV-fill-marine-ecology",
@@ -6673,7 +6262,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-rocky-shores",
+    "parent": "NAV-review-rocky-coasts",
     "members": [
       "G000618",
       "G000726",
@@ -6681,18 +6270,6 @@
       "G001492",
       "G002249"
     ]
-  },
-  {
-    "id": "NAV-fill-marine-observations",
-    "label": {
-      "en": "Marine observations",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000031",
-    "members": []
   },
   {
     "id": "NAV-fill-marine-organisms",
@@ -6811,23 +6388,6 @@
     ]
   },
   {
-    "id": "NAV-fill-maritime-jurisdiction",
-    "label": {
-      "en": "Maritime jurisdiction",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000043",
-    "members": [
-      "G001310",
-      "G001588",
-      "G001903",
-      "G003371"
-    ]
-  },
-  {
     "id": "NAV-fill-market-geography",
     "label": {
       "en": "Market geography",
@@ -6836,7 +6396,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-economic-activity-and-institutions",
+    "parent": "G000041",
     "members": [
       "G001470",
       "G002139",
@@ -6849,12 +6409,12 @@
   {
     "id": "NAV-fill-market-orientation",
     "label": {
-      "en": "Market orientation",
+      "en": "Commercial and subsistence farming",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-farm-organization-and-production",
     "members": [
       "G000363",
@@ -6908,32 +6468,12 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000663",
+    "parent": "G000680",
     "members": [
       "G000584",
       "G000607",
       "G002774",
       "G004289"
-    ]
-  },
-  {
-    "id": "NAV-fill-metamorphic-rocks",
-    "label": {
-      "en": "Metamorphic rocks",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-772bf8bad8",
-    "members": [
-      "G002719",
-      "G003181",
-      "G003192",
-      "G003641",
-      "G003740",
-      "G003863",
-      "G003958"
     ]
   },
   {
@@ -6992,13 +6532,13 @@
   {
     "id": "NAV-fill-mineral-economics",
     "label": {
-      "en": "Mineral economics",
+      "en": "Metallic ore resources",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-0b7c962554",
+    "label_th_status": "stale_after_rename",
+    "parent": "G000690",
     "members": [
       "G001860",
       "G003899",
@@ -7123,7 +6663,8 @@
     "members": [
       "G001068",
       "G001448",
-      "G001571"
+      "G001571",
+      "G002477"
     ]
   },
   {
@@ -7283,12 +6824,12 @@
   {
     "id": "NAV-fill-observation-methods",
     "label": {
-      "en": "Observation methods",
+      "en": "Remote sensing platforms and geometry",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000057",
     "members": [
       "G001155",
@@ -7334,22 +6875,6 @@
     ]
   },
   {
-    "id": "NAV-fill-ocean-fronts",
-    "label": {
-      "en": "Ocean fronts",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-fill-marine-dynamics",
-    "members": [
-      "G002525",
-      "G003024",
-      "G003026"
-    ]
-  },
-  {
     "id": "NAV-fill-ocean-mixing",
     "label": {
       "en": "Ocean mixing",
@@ -7374,7 +6899,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-marine-observations",
+    "parent": "G000031",
     "members": [
       "G001160",
       "G001203",
@@ -7425,12 +6950,12 @@
   {
     "id": "NAV-fill-optical-measurements",
     "label": {
-      "en": "Optical measurements",
+      "en": "Optical and particulate water measures",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-water-assessment",
     "members": [
       "G001467",
@@ -7462,7 +6987,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-5d7b4465e4",
+    "parent": "NAV-review-physics-of-remote-sensing",
     "members": [
       "G000422",
       "G000453",
@@ -7515,7 +7040,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-0b7c962554",
+    "parent": "G000690",
     "members": [
       "G000359",
       "G001534",
@@ -7539,23 +7064,6 @@
       "G003416",
       "G003516",
       "G003542"
-    ]
-  },
-  {
-    "id": "NAV-fill-origins-and-measurement",
-    "label": {
-      "en": "Origins and measurement",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000001",
-    "members": [
-      "G000511",
-      "G002046",
-      "G002290",
-      "G003052"
     ]
   },
   {
@@ -7601,7 +7109,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-climate-variability",
+    "parent": "NAV-fill-climate-oscillations",
     "members": [
       "G001169",
       "G002174",
@@ -7815,7 +7323,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-ice-and-frozen-ground",
+    "parent": "NAV-review-glacial-and-periglacial-geomorphology",
     "members": [
       "G001354",
       "G001393",
@@ -7871,7 +7379,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-0b7c962554",
+    "parent": "G000481",
     "members": [
       "G000345",
       "G000498",
@@ -7947,7 +7455,8 @@
     "label_th_status": "missing",
     "parent": "G000034",
     "members": [
-      "G000491"
+      "G000491",
+      "G000511"
     ]
   },
   {
@@ -7979,11 +7488,10 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-411432ab38",
+    "parent": "G001731",
     "members": [
       "G001657",
       "G001694",
-      "G001731",
       "G001890",
       "G001999"
     ]
@@ -8051,7 +7559,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-history-and-dating",
+    "parent": "NAV-review-structural-geology-and-tectonics",
     "members": [
       "G001092",
       "G001189",
@@ -8069,7 +7577,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "G000867",
     "members": [
       "G001498",
       "G001558",
@@ -8085,7 +7593,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "G000867",
     "members": [
       "G000410",
       "G000435",
@@ -8152,12 +7660,12 @@
   {
     "id": "NAV-fill-political-institutions",
     "label": {
-      "en": "Political institutions",
+      "en": "Governance and political geography",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-political-institutions-and-identities",
     "members": [
       "G002623",
@@ -8191,7 +7699,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-impacts-and-control",
+    "parent": "NAV-core-pollution",
     "members": [
       "G001084",
       "G001940",
@@ -8207,26 +7715,13 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-impacts-and-control",
+    "parent": "NAV-review-pollution-control",
     "members": [
       "G001367",
-      "G001531",
       "G001955",
       "G003852",
       "G003920"
     ]
-  },
-  {
-    "id": "NAV-fill-pollution-sources-and-types",
-    "label": {
-      "en": "Pollution sources and types",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-core-pollution",
-    "members": []
   },
   {
     "id": "NAV-fill-population-and-health",
@@ -8237,29 +7732,12 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000038",
+    "parent": "NAV-review-social-geography",
     "members": [
       "G000039",
       "G000922",
       "G000978",
       "G002224"
-    ]
-  },
-  {
-    "id": "NAV-fill-population-distribution",
-    "label": {
-      "en": "Population distribution",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000039",
-    "members": [
-      "G001399",
-      "G001574",
-      "G001614",
-      "G002779"
     ]
   },
   {
@@ -8317,12 +7795,12 @@
   {
     "id": "NAV-fill-population-studies",
     "label": {
-      "en": "Population studies",
+      "en": "Population economics and history",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-health-and-society",
     "members": [
       "G001687",
@@ -8410,7 +7888,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-weather-observations-and-prediction",
+    "parent": "NAV-review-observational-meteorology",
     "members": [
       "G002206",
       "G002540",
@@ -8427,7 +7905,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-clim-circulation",
+    "parent": "G000831",
     "members": [
       "G001081",
       "G001214",
@@ -8459,12 +7937,12 @@
   {
     "id": "NAV-fill-production-economics",
     "label": {
-      "en": "Production economics",
+      "en": "Agricultural economics",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G001026",
     "members": [
       "G001361",
@@ -8483,7 +7961,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000033",
+    "parent": "G000670",
     "members": []
   },
   {
@@ -8548,7 +8026,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-411432ab38",
+    "parent": "G001731",
     "members": [
       "G001233",
       "G001568",
@@ -8584,7 +8062,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-91eb85885a",
+    "parent": "G000725",
     "members": [
       "G000645",
       "G001242",
@@ -8619,7 +8097,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-weather-observations-and-prediction",
+    "parent": "NAV-review-observational-meteorology",
     "members": [
       "G002459",
       "G002468",
@@ -8659,7 +8137,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-5d7b4465e4",
+    "parent": "G003973",
     "members": [
       "G002675",
       "G003222",
@@ -8675,7 +8153,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-5d7b4465e4",
+    "parent": "G003973",
     "members": [
       "G001456",
       "G001483",
@@ -8822,7 +8300,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-climate-variability",
+    "parent": "NAV-fill-climate-oscillations",
     "members": [
       "G002555",
       "G002590",
@@ -8838,7 +8316,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "NAV-review-species-distributions",
     "members": [
       "G001932",
       "G002633",
@@ -8858,7 +8336,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-climate-variability",
+    "parent": "G000333",
     "members": [
       "G002619",
       "G003761",
@@ -8901,13 +8379,13 @@
   {
     "id": "NAV-fill-relief-and-rock-structure",
     "label": {
-      "en": "Relief and rock structure",
+      "en": "Residual and structural landforms",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-geo-landforms",
+    "label_th_status": "stale_after_rename",
+    "parent": "G000001",
     "members": [
       "G000021",
       "G001176",
@@ -8973,7 +8451,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-impacts-and-control",
+    "parent": "NAV-review-pollution-control",
     "members": [
       "G000331",
       "G001500",
@@ -9002,12 +8480,12 @@
   {
     "id": "NAV-fill-reproduction-measures",
     "label": {
-      "en": "Reproduction measures",
+      "en": "Fertility measures",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-demographic-change",
     "members": [
       "G001074",
@@ -9115,12 +8593,12 @@
   {
     "id": "NAV-fill-resource-planning-and-supply",
     "label": {
-      "en": "Resource planning and supply",
+      "en": "Water resources supply",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000030",
     "members": []
   },
@@ -9211,7 +8689,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "G000867",
     "members": [
       "G000796",
       "G001271",
@@ -9326,7 +8804,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000001",
+    "parent": "G003052",
     "members": [
       "G000320"
     ]
@@ -9340,7 +8818,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000030",
+    "parent": "G003557",
     "members": []
   },
   {
@@ -9362,12 +8840,12 @@
   {
     "id": "NAV-fill-rock-alteration",
     "label": {
-      "en": "Rock alteration",
+      "en": "Weathering and alteration",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-772bf8bad8",
     "members": [
       "G002853",
@@ -9397,12 +8875,12 @@
   {
     "id": "NAV-fill-rock-exposures-and-textures",
     "label": {
-      "en": "Rock exposures and textures",
+      "en": "Rock outcrops and lithology",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-772bf8bad8",
     "members": [
       "G001620",
@@ -9425,27 +8903,9 @@
     "parent": "NAV-772bf8bad8",
     "members": [
       "G000321",
+      "G001100",
       "G001926",
       "G003252"
-    ]
-  },
-  {
-    "id": "NAV-fill-rocky-shores",
-    "label": {
-      "en": "Rocky shores",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G001032",
-    "members": [
-      "G001129",
-      "G001736",
-      "G002296",
-      "G002876",
-      "G002954",
-      "G004063"
     ]
   },
   {
@@ -9457,7 +8917,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-clim-circulation",
+    "parent": "NAV-fill-atmospheric-dynamics-NAV-clim-circulation",
     "members": [
       "G000751",
       "G001347",
@@ -9475,7 +8935,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-settlement-and-land-use",
+    "parent": "NAV-review-settlement-geography",
     "members": [
       "G001301",
       "G001415",
@@ -9559,12 +9019,12 @@
   {
     "id": "NAV-fill-scale-and-regional-systems",
     "label": {
-      "en": "Scale and regional systems",
+      "en": "Meteorological scales and subfields",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-weather-dynamics",
     "members": [
       "G001353",
@@ -9616,7 +9076,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-marine-observations",
+    "parent": "NAV-review-physical-oceanography",
     "members": [
       "G000850",
       "G001135",
@@ -9644,31 +9104,14 @@
     ]
   },
   {
-    "id": "NAV-fill-seabed-morphology-and-deposits",
-    "label": {
-      "en": "Seabed morphology and deposits",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000031",
-    "members": [
-      "G001442",
-      "G001478",
-      "G002223",
-      "G003671"
-    ]
-  },
-  {
     "id": "NAV-fill-seasonal-climate",
     "label": {
-      "en": "Seasonal climate",
+      "en": "Seasonal climate phenomena",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000668",
     "members": [
       "G001355",
@@ -9685,7 +9128,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-species-geography",
+    "parent": "NAV-review-species-distributions",
     "members": [
       "G001833",
       "G003328",
@@ -9721,7 +9164,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000031",
+    "parent": "NAV-review-physical-oceanography",
     "members": [
       "G002472",
       "G003101"
@@ -9862,7 +9305,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-pollution-sources-and-types",
+    "parent": "NAV-core-pollution",
     "members": [
       "G001238",
       "G001425",
@@ -9870,21 +9313,6 @@
       "G002900",
       "G003014",
       "G003898"
-    ]
-  },
-  {
-    "id": "NAV-fill-settlement-and-land-use",
-    "label": {
-      "en": "Settlement and land use",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000038",
-    "members": [
-      "G000042",
-      "G000885"
     ]
   },
   {
@@ -9948,7 +9376,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-vegetation-geography",
+    "parent": "G000755",
     "members": [
       "G001878",
       "G002199",
@@ -9984,7 +9412,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-0b7c962554",
+    "parent": "G000481",
     "members": [
       "G001825",
       "G001827",
@@ -10014,12 +9442,12 @@
   {
     "id": "NAV-fill-slope-and-river-engineering",
     "label": {
-      "en": "Slope and river engineering",
+      "en": "Erosion control engineering",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-fill-surface-processes",
     "members": [
       "G002269",
@@ -10067,12 +9495,12 @@
   {
     "id": "NAV-fill-social-identity",
     "label": {
-      "en": "Social identity",
+      "en": "Ethnicity and social groups",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G001056",
     "members": [
       "G000959",
@@ -10123,22 +9551,6 @@
     ]
   },
   {
-    "id": "NAV-fill-soil-assessment",
-    "label": {
-      "en": "Soil assessment",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000033",
-    "members": [
-      "G002445",
-      "G003071",
-      "G004013"
-    ]
-  },
-  {
     "id": "NAV-fill-soil-biota",
     "label": {
       "en": "Soil biota",
@@ -10186,7 +9598,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000033",
+    "parent": "G000670",
     "members": []
   },
   {
@@ -10198,7 +9610,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-soil-assessment",
+    "parent": "G000033",
     "members": [
       "G001506",
       "G003021",
@@ -10217,7 +9629,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-soil-assessment",
+    "parent": "G000670",
     "members": [
       "G000986",
       "G001259",
@@ -10303,12 +9715,15 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000033",
+    "parent": "G000670",
     "members": [
+      "G001680",
+      "G002535",
       "G002563",
       "G002923",
       "G002949",
-      "G002982"
+      "G002982",
+      "G004012"
     ]
   },
   {
@@ -10320,12 +9735,15 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-soil-assessment",
+    "parent": "G000033",
     "members": [
       "G002306",
+      "G002445",
       "G002567",
       "G002968",
-      "G003310"
+      "G003071",
+      "G003310",
+      "G004013"
     ]
   },
   {
@@ -10538,18 +9956,6 @@
     ]
   },
   {
-    "id": "NAV-fill-species-geography",
-    "label": {
-      "en": "Species geography",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000032",
-    "members": []
-  },
-  {
     "id": "NAV-fill-spectral-imaging",
     "label": {
       "en": "Spectral imaging",
@@ -10592,7 +9998,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-5d7b4465e4",
+    "parent": "G003973",
     "members": [
       "G000448",
       "G000451",
@@ -10611,6 +10017,7 @@
     "label_th_status": "missing",
     "parent": "G001056",
     "members": [
+      "G000974",
       "G001808",
       "G003162"
     ]
@@ -10704,7 +10111,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000030",
+    "parent": "G003557",
     "members": [
       "G001517",
       "G002115",
@@ -10724,7 +10131,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-earth-history-and-dating",
+    "parent": "NAV-review-historical-geology",
     "members": [
       "G001303",
       "G001536",
@@ -10779,7 +10186,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "G000867",
     "members": [
       "G001039",
       "G001098",
@@ -10838,7 +10245,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-3a35828875",
+    "parent": "NAV-review-water-quality",
     "members": [
       "G002196",
       "G003950"
@@ -10884,7 +10291,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-catchment-processes",
+    "parent": "G003557",
     "members": [
       "G001553",
       "G001560",
@@ -10894,12 +10301,12 @@
   {
     "id": "NAV-fill-surface-water-erosion",
     "label": {
-      "en": "Surface water erosion",
+      "en": "Erosion processes",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000035",
     "members": [
       "G001315",
@@ -11044,7 +10451,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-origins-and-measurement",
+    "parent": "G000001",
     "members": [
       "G001023",
       "G001137",
@@ -11138,7 +10545,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-5d7b4465e4",
+    "parent": "G003973",
     "members": [
       "G001704",
       "G001818",
@@ -11281,7 +10688,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-tou-types",
+    "parent": "NAV-review-forms-of-tourism",
     "members": [
       "G003656",
       "G003699"
@@ -11290,12 +10697,12 @@
   {
     "id": "NAV-fill-tourism-settings",
     "label": {
-      "en": "Tourism settings",
+      "en": "Rural and niche tourism",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-tou-setting",
     "members": [
       "G002208",
@@ -11329,7 +10736,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-pollution-sources-and-types",
+    "parent": "NAV-core-pollution",
     "members": [
       "G001299",
       "G001462",
@@ -11470,13 +10877,13 @@
   {
     "id": "NAV-fill-travel-experiences",
     "label": {
-      "en": "Travel experiences",
+      "en": "Nature and urban tourism",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "NAV-tou-types",
+    "label_th_status": "stale_after_rename",
+    "parent": "NAV-review-forms-of-tourism",
     "members": [
       "G000830",
       "G000898",
@@ -11525,7 +10932,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-tou-types",
+    "parent": "NAV-review-forms-of-tourism",
     "members": [
       "G001921",
       "G003488"
@@ -11540,7 +10947,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-3a35828875",
+    "parent": "NAV-fill-water-treatment",
     "members": [
       "G000414",
       "G003568",
@@ -11753,12 +11160,12 @@
   {
     "id": "NAV-fill-usda-soil-orders",
     "label": {
-      "en": "USDA soil orders",
+      "en": "Soil orders",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "G000671",
     "members": [
       "G000512",
@@ -11784,23 +11191,6 @@
     ]
   },
   {
-    "id": "NAV-fill-vegetation-geography",
-    "label": {
-      "en": "Vegetation geography",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000032",
-    "members": [
-      "G001286",
-      "G003179",
-      "G003565",
-      "G003700"
-    ]
-  },
-  {
     "id": "NAV-fill-vegetation-metrics",
     "label": {
       "en": "Vegetation metrics",
@@ -11809,7 +11199,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-vegetation-geography",
+    "parent": "NAV-review-plant-geography",
     "members": [
       "G000013",
       "G002267",
@@ -11899,7 +11289,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-a00a7b001d",
+    "parent": "NAV-review-volcanology",
     "members": [
       "G000957",
       "G000997",
@@ -11915,7 +11305,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-8edd1c2484",
+    "parent": "G000867",
     "members": [
       "G001041",
       "G001346",
@@ -11972,7 +11362,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-91eb85885a",
+    "parent": "NAV-review-volcanology",
     "members": [
       "G001211",
       "G001557",
@@ -11991,7 +11381,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-core-pollution",
+    "parent": "NAV-review-pollution-control",
     "members": [
       "G002259",
       "G003632",
@@ -12060,7 +11450,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-3a35828875",
+    "parent": "NAV-review-water-quality",
     "members": []
   },
   {
@@ -12072,7 +11462,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-3a35828875",
+    "parent": "NAV-review-water-quality",
     "members": [
       "G003936",
       "G004033",
@@ -12248,7 +11638,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-N-3a35828875",
+    "parent": "NAV-review-water-quality",
     "members": [
       "G000879",
       "G002105",
@@ -12356,7 +11746,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000031",
+    "parent": "NAV-review-physical-oceanography",
     "members": [
       "G000896",
       "G001417",
@@ -12372,7 +11762,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-weather-observations-and-prediction",
+    "parent": "NAV-review-observational-meteorology",
     "members": [
       "G002888",
       "G002889",
@@ -12399,12 +11789,12 @@
   {
     "id": "NAV-fill-weather-hazards",
     "label": {
-      "en": "Weather hazards",
+      "en": "Temperature and wind extremes",
       "th": null
     },
     "origin": "fill_ingestion",
     "status": "provisional",
-    "label_th_status": "missing",
+    "label_th_status": "stale_after_rename",
     "parent": "NAV-e6b5856f92",
     "members": [
       "G002219",
@@ -12421,7 +11811,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-weather-observations-and-prediction",
+    "parent": "NAV-review-observational-meteorology",
     "members": [
       "G001298",
       "G001313",
@@ -12433,20 +11823,6 @@
     ]
   },
   {
-    "id": "NAV-fill-weather-observations-and-prediction",
-    "label": {
-      "en": "Weather observations and prediction",
-      "th": null
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "missing",
-    "parent": "G000029",
-    "members": [
-      "G000322"
-    ]
-  },
-  {
     "id": "NAV-fill-weather-prediction",
     "label": {
       "en": "Weather prediction",
@@ -12455,7 +11831,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-weather-observations-and-prediction",
+    "parent": "G000029",
     "members": [
       "G000999",
       "G002148",
@@ -12549,7 +11925,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-fill-vegetation-geography",
+    "parent": "NAV-review-plant-geography",
     "members": [
       "G002838",
       "G003018",
@@ -12687,7 +12063,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "NAV-clim-circulation",
+    "parent": "G000831",
     "members": [
       "G000037",
       "G000389",
@@ -12705,7 +12081,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "missing",
-    "parent": "G000029",
+    "parent": "NAV-review-observational-meteorology",
     "members": [
       "G000020"
     ]
@@ -12764,21 +12140,6 @@
     ]
   },
   {
-    "id": "NAV-geo-landforms",
-    "label": {
-      "en": "Landforms and landscapes",
-      "th": "ภูมิลักษณ์และภูมิประเทศ"
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "unverified",
-    "parent": "G000001",
-    "members": [
-      "G000874",
-      "G001284"
-    ]
-  },
-  {
     "id": "NAV-geo-sediment",
     "label": {
       "en": "Sediments and their properties",
@@ -12787,7 +12148,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "unverified",
-    "parent": "G000001",
+    "parent": "NAV-fill-surface-processes",
     "members": [
       "G000025",
       "G000026",
@@ -12803,7 +12164,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "unverified",
-    "parent": "G000048",
+    "parent": "NAV-fill-geographical-perspectives",
     "members": [
       "G000483",
       "G001015",
@@ -12817,6 +12178,319 @@
     ]
   },
   {
+    "id": "NAV-review-applied-geology",
+    "label": {
+      "en": "Applied geology",
+      "th": null
+    },
+    "parent": "G000034",
+    "members": [
+      "G002156",
+      "G002346",
+      "G002865",
+      "G003531"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-atmospheric-sciences",
+    "label": {
+      "en": "Atmospheric sciences",
+      "th": null
+    },
+    "parent": "G000027",
+    "members": [
+      "G000028",
+      "G000029",
+      "G000831"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-climate-variability-and-extremes",
+    "label": {
+      "en": "Climate variability and extremes",
+      "th": null
+    },
+    "parent": "G000028",
+    "members": [],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-earth-system-science",
+    "label": {
+      "en": "Earth system science",
+      "th": null
+    },
+    "parent": "G000027",
+    "members": [
+      "G003040",
+      "G003659"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-economic-organization",
+    "label": {
+      "en": "Economic organization",
+      "th": null
+    },
+    "parent": "G000041",
+    "members": [],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-forms-of-tourism",
+    "label": {
+      "en": "Forms of tourism",
+      "th": null
+    },
+    "parent": "G000046",
+    "members": [
+      "G001974"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-glacial-and-periglacial-geomorphology",
+    "label": {
+      "en": "Glacial and periglacial geomorphology",
+      "th": null
+    },
+    "parent": "G000001",
+    "members": [
+      "G000503",
+      "G001675"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-historical-geology",
+    "label": {
+      "en": "Historical geology",
+      "th": null
+    },
+    "parent": "G000034",
+    "members": [
+      "G001192"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-marine-geology",
+    "label": {
+      "en": "Marine geology",
+      "th": null
+    },
+    "parent": "G000031",
+    "members": [
+      "G001478",
+      "G002223",
+      "G003671"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-observational-meteorology",
+    "label": {
+      "en": "Observational meteorology",
+      "th": null
+    },
+    "parent": "G000029",
+    "members": [
+      "G000322"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-physical-oceanography",
+    "label": {
+      "en": "Physical oceanography",
+      "th": null
+    },
+    "parent": "G000031",
+    "members": [
+      "G000934"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-physics-of-remote-sensing",
+    "label": {
+      "en": "Physics of remote sensing",
+      "th": null
+    },
+    "parent": "G000057",
+    "members": [
+      "G000699",
+      "G000701",
+      "G003973"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-plant-geography",
+    "label": {
+      "en": "Plant geography",
+      "th": null
+    },
+    "parent": "G000032",
+    "members": [
+      "G001286",
+      "G003179",
+      "G003700"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-pollution-control",
+    "label": {
+      "en": "Pollution control",
+      "th": null
+    },
+    "parent": "NAV-core-pollution",
+    "members": [
+      "G001531"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-rocky-coasts",
+    "label": {
+      "en": "Rocky coasts",
+      "th": null
+    },
+    "parent": "G001032",
+    "members": [
+      "G001129",
+      "G001736",
+      "G002296",
+      "G002876",
+      "G002954",
+      "G004063"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-settlement-geography",
+    "label": {
+      "en": "Settlement geography",
+      "th": null
+    },
+    "parent": "G000038",
+    "members": [
+      "G000042",
+      "G000885"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-social-geography",
+    "label": {
+      "en": "Social geography",
+      "th": null
+    },
+    "parent": "G000038",
+    "members": [
+      "G000912",
+      "G002352",
+      "G002359"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-species-distributions",
+    "label": {
+      "en": "Species distributions",
+      "th": null
+    },
+    "parent": "G000032",
+    "members": [],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-structural-geology-and-tectonics",
+    "label": {
+      "en": "Structural geology and tectonics",
+      "th": null
+    },
+    "parent": "G000034",
+    "members": [
+      "G000867"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-volcanology",
+    "label": {
+      "en": "Volcanology",
+      "th": null
+    },
+    "parent": "G000034",
+    "members": [
+      "G000725",
+      "G000759",
+      "G001008",
+      "G002815"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
+    "id": "NAV-review-water-quality",
+    "label": {
+      "en": "Water quality",
+      "th": null
+    },
+    "parent": "G000030",
+    "members": [
+      "G000687",
+      "G000697"
+    ],
+    "origin": "heading_review",
+    "status": "provisional",
+    "label_th_status": "missing"
+  },
+  {
     "id": "NAV-tou-development",
     "label": {
       "en": "Tourism development",
@@ -12827,6 +12501,7 @@
     "label_th_status": "unverified",
     "parent": "G000046",
     "members": [
+      "G000766",
       "G002922",
       "G003618"
     ]
@@ -12840,7 +12515,7 @@
     "origin": "fill_ingestion",
     "status": "provisional",
     "label_th_status": "unverified",
-    "parent": "NAV-tou-types",
+    "parent": "NAV-review-forms-of-tourism",
     "members": [
       "G001656",
       "G002530",
@@ -12881,20 +12556,6 @@
       "G002654",
       "G003534",
       "G004069"
-    ]
-  },
-  {
-    "id": "NAV-tou-types",
-    "label": {
-      "en": "Types of tourism",
-      "th": "ประเภทการท่องเที่ยว"
-    },
-    "origin": "fill_ingestion",
-    "status": "provisional",
-    "label_th_status": "unverified",
-    "parent": "G000046",
-    "members": [
-      "G001974"
     ]
   },
   {
