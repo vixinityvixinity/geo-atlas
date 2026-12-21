@@ -1,0 +1,3 @@
+## 1,872 richer descriptions for thin concepts (provisional, single-model)
+
+Paid runs `enrich-descriptions` ($9.95 over 9 runs; Wikipedia fetched serially; Sonnet drafted 3-5 sentences from the concept's Wikipedia article, Haiku checked every sentence against its sources) processed 2,380 of the 2,656 concepts under 300 characters; 1,900 passed (80%). `rich_descriptions.py apply` replaced the short description of 1,872 concepts with the checked text (status model_drafted_source_checked_provisional; the old text is kept under `supersedes`). 276 concepts were not reached (spend cap) and 480 did not pass; they keep their short description. Glossary regenerated. Not independently reviewed.
