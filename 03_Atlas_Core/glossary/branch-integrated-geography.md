@@ -7,39 +7,47 @@
 
 Integrated geography is a branch of geography that describes and interprets spatial facts based on interactions between human individuals or societies and the natural environment. This field involves the overlap of human geography and physical geography to explain the coupled human–environment system.
 
-Links: associated_with System (G000071)
+Links: overlaps Human geography (G000038); studied_by Coupled human–environment system (G002025); associated_with System (G000071); overlaps Physical geography (G000027); studied_by Natural environment (G000805)
 
 ## Agricultural pollution · `G001481` · P
 *concept · phenomenon* · Integrated geography
 
 Agricultural pollution includes pollutants from farming and ranching such as sediment, nutrients, pathogens, pesticides, metals, and salts. Poor farm practices such as overgrazing, improper plowing, and excessive or poorly timed application of pesticides, irrigation water, and fertilizer cause nonpoint source agricultural pollution.
 
+Links: contributes_to Water pollution (G000790); contributes_to Irrigation (G000816); contributes_to Overgrazing (G000846); contributes_to Fertilizer (G001172); is_type_of Nonpoint source pollution (G001708)
+
 ## Air pollution dispersion modeling · `G003440` · P
 *concept · technique* · Integrated geography
 
-Atmospheric dispersion modeling is the mathematical simulation of how air pollutants disperse in the ambient atmosphere. Dispersion models estimate downwind ambient concentrations of pollutants emitted from sources such as industrial plants and vehicular traffic.
+Atmospheric dispersion modeling is the mathematical simulation of how air pollutants disperse in the ambient atmosphere. It is performed with computer programs whose algorithms solve the mathematical equations governing pollutant dispersion, and it estimates downwind ambient concentrations of pollutants from sources such as industrial plants, vehicular traffic or accidental chemical releases. Governmental agencies use the models to judge whether existing or proposed industrial facilities comply with standards such as the National Ambient Air Quality Standards (NAAQS) in the United States and other nations, and to help design control strategies that reduce harmful emissions. The models are most useful for pollutants dispersed over large distances that may react in the atmosphere, whereas for pollutants with very steep decay with distance from the source, such as black carbon, and for epidemiological studies, statistical land-use regression models are also used.
+
+Links: studied_by Atmosphere (G000334)
 
 ## Air pollution measurement · `G003441` · P
 *concept · technique* · Integrated geography
 
 Passive samplers are becoming an effective alternative to active samplers in exposure and health effects studies because of their simplicity and low cost. Satellite instruments can estimate gas and particle levels relevant to human health, including pollutants invisible to the human eye.
 
-Links: measures Particulate matter (G000602)
+Links: observed_using Satellite (G001563); measures Particulate matter (G000602)
 
 ## Airshed · `G001789` · P
 *concept · region* · Integrated geography
 
-An airshed is a geographical area in which local topography and meteorology limit the dispersion of pollutants away from the area. Airsheds are difficult to define precisely because they are spatially variable and can change over time.
+An airshed is a geographical area where local topography and meteorology limit the dispersion of pollutants away from the area. Airsheds are formed by air masses moving across a landscape, which influences the atmospheric composition of that area. Their boundaries are loosely defined but can be quantified. Airborne chemicals disperse throughout an airshed and enter bodies of water in the area.
+
+Links: studied_by Meteorology (G000029)
 
 ## Ammonia pollution · `G003455` · P
 *concept · phenomenon* · Integrated geography
 
 Ammonia pollution decreases biodiversity in terrestrial and aquatic ecosystems and forms atmospheric aerosols that can harm human health when inhaled. Fertilizer nitrogen is a major source of ammonia loss to the air, with up to half of applied ammonium-based and urea fertilizer lost as ammonia.
 
+Links: contributes_to Biodiversity (G000313); contributes_to Fertilizer (G001172)
+
 ## Area source pollution · `G002055` · P
 *concept · phenomenon* · Integrated geography
 
-Typical area sources include gas stations, dry cleaners, print shops, autobody shops, furniture manufacturers, and household sources such as wood stoves, pesticides, and cleaners.
+Area sources are sources of pollution made up of many smaller emitters distributed across a geographic area, such as gas stations, dry cleaners, print shops, autobody shops, furniture manufacturers, and household sources like wood stoves, pesticides and cleaners. Individually they emit small quantities, but because they are spread across regions and found in large numbers, they make a substantial contribution to air pollution. Under the Environmental Protection Agency definition, an area source emits less than 10 tons of a single hazardous air pollutant per year, or less than 25 tons cumulatively for several, and area sources account for about 26 percent of man-made air toxic emissions by EPA estimates. They differ from major point sources, which are single identifiable emitters such as power plants and refineries and which exceed those thresholds.
 
 ## Assimilative capacity · `G002001` · P
 *concept · concept* · Integrated geography
@@ -51,21 +59,21 @@ Links: occurs_in Atmosphere (G000334); studied_by Meteorology (G000029)
 ## Avalanche · `G000901` · P
 *concept · phenomenon* · Integrated geography
 
-An avalanche is a large mass of snow moving quickly down a mountain slope, typically on slopes of 30 to 45 degrees.
+An avalanche is a rapid flow of snow down a slope such as a hill or mountain, made up mainly of flowing snow and air. It can start spontaneously through increased precipitation or snowpack weakening, or be set off externally by human activity, other animals or earthquakes. Once released, it usually accelerates rapidly and grows as it picks up more snow. Avalanches occur in two general forms or combinations of them: slab avalanches, in which a weak underlying snow layer collapses beneath tightly packed snow, and loose snow avalanches. A fast-moving avalanche may mix snow with air to form a powder snow avalanche. They can occur in any mountain range with an enduring snowpack, most often in winter or spring, and are among the most serious natural hazards to life and property in mountain areas. They are distinct from slush flows, mudslides, rock slides, serac collapses and large-scale ice movements.
 
 Links: is_type_of Hazard (G000318); contributes_to Solar radiation (G000772); contributes_to Earthquake (G000770)
 
 ## Behavioral geography · `G001274` · P
 *concept · discipline* · Integrated geography
 
-Behavioral geographers focus on the cognitive processes underlying spatial reasoning, decision making, and behavior. The cognitive processes studied include environmental perception, wayfinding, and the construction of cognitive maps.
+Behavioral geography is an approach to human geography that examines human behavior by separating it into different parts. It uses the methods and assumptions of behaviorism to determine the cognitive processes involved in an individual's perception of, and response to, their environment. Behavioral geographers focus on the cognitive processes underlying spatial reasoning, decision making and behavior, including environmental perception, wayfinding and the construction of cognitive maps. It is described as a branch of human science that studies cognitive processes and their response to the environment through behaviorism.
 
 Links: is_type_of Human geography (G000038)
 
 ## Bioaccumulation · `G001331` · P
 *concept · phenomenon* · Integrated geography
 
-Bioaccumulation occurs when an organism absorbs a substance faster than it can be lost or eliminated by catabolism and excretion. Bioaccumulation is a key toxicokinetic process that modifies the toxicity of chemicals and the sensitivity of organisms.
+Bioaccumulation is the gradual accumulation of substances, such as pesticides or other chemicals, in an organism. It occurs when an organism absorbs a substance faster than it can lose or eliminate it by catabolism and excretion, so a longer biological half-life of a toxic substance means a greater risk of chronic poisoning even when environmental levels are low. Organisms can take up chemicals by breathing, absorbing through the skin or swallowing, and metal toxicity is associated with bioaccumulation when a metal is taken up faster than it is metabolized and excreted. It is closely related to bioconcentration, where the concentration inside the organism exceeds that in its surroundings, and to biomagnification, where concentrations increase from one trophic level to the next; ecotoxicology studies these effects.
 
 ## Bioconcentration · `G003506` · P
 *concept · process* · Integrated geography
@@ -80,45 +88,49 @@ Biodegradation is one of four mechanisms by which plastics degrade in the enviro
 ## Biological hazard · `G002672` · P
 *concept · entity* · Integrated geography
 
-A biological hazard is a biological substance that poses a threat to the health of living organisms, primarily humans. The biohazard term and symbol are generally used as a warning so that potentially exposed people know to take precautions.
+A biological hazard, or biohazard, is a biological substance that poses a threat to the health of living organisms, primarily humans. It could include a sample of a microorganism, virus or toxin that can adversely affect human health, or a substance harmful to other living beings. The term and its symbol are generally used as a warning so that those potentially exposed will know to take precautions. The biohazard symbol was developed in 1966 by Charles Baldwin and is used to label biological materials carrying a significant health risk, including viral samples and used hypodermic needles.
 
 ## Biological pollution · `G003513` · P
 *concept · phenomenon* · Integrated geography
 
 Biological pollution is the introduction of non-indigenous and invasive species, also called Invasive Alien Species (IAS). Biopollution may cause decline in the naturalness of nature conservation areas, adverse economic consequences, and impacts on human health. When biological pollution enters an aquatic environment, it contributes to water pollution.
 
-Links: contributes_to Water pollution (G000790)
+Links: is_type_of Invasive species (G001156); contributes_to Water pollution (G000790)
 
 ## Biomagnification · `G001884` · P
 *concept · process* · Integrated geography
 
 Biomagnification is the increase in a substance's concentration in organism tissues at successively higher levels of a food chain. A TMF above 1 indicates biomagnification, while a TMF below 1 indicates trophic dilution. Biomagnification raises contaminant concentrations at each successive trophic level; for PFAS, concentrations roughly double with each level.
 
-Links: occurs_in Food chain (G000428); occurs_in Food web (G000445)
+Links: contributes_to Trophic level (G001870); contributes_to Persistent organic pollutant (G001462); occurs_in Food chain (G000428); occurs_in Food web (G000445)
 
 ## Biomedical waste · `G003514` · P
 *concept · material* · Integrated geography
 
 Biomedical waste is any waste containing infectious or potentially infectious materials generated during treatment of humans or animals or during research involving biologics. Hospitals generate large amounts of waste that causes a hazard to the environment of the population. IV bags and tubing constitute 20–25% of hospital waste.
 
+Links: includes Waste (G001410); exemplifies Hazard (G000318)
+
 ## Bioremediation · `G002205` · P
 *concept · process* · Integrated geography
 
-Bioremediation is an engineered technology that modifies environmental conditions so that microorganisms destroy or detoxify contaminants. Anaerobic bioremediation takes place without oxygen and relies on other electron acceptors such as nitrate or sulfate.
+Bioremediation is any process in which a biological system, typically bacteria, microalgae, fungi or plants, living or dead, is used to remove pollutants from air, water, soil, fuel gases, industrial effluents and similar media. It works by using the natural ability of organisms to absorb, accumulate and degrade pollutants; organic pollutants are degraded by oxidations that increase water-solubility and ultimately convert hydrocarbons to carbon dioxide and water, whereas heavy metals cannot be degraded, only oxidized or reduced. Most bioremediation is inadvertent and involves native organisms, while research focuses on stimulating it by inoculating a site with organisms or supplying nutrients, and its main challenge is that the processes are slow. Compared with conventional physicochemical treatment it may be more sustainable, eco-friendly, cheap and scalable, and its techniques are classed as in situ, treating sites directly, or ex situ, applied to excavated materials.
 
-Links: occurs_in Soil (G000670); occurs_in Groundwater (G000563); includes Oxidation (G000750)
+Links: depends_on Biotechnology (G003520); occurs_in Soil (G000670); occurs_in Groundwater (G000563); includes Oxidation (G000750)
 
 ## Black carbon · `G001923` · P
 *concept · material* · Integrated geography
 
-Black carbon is a type of carbonaceous material with a unique combination of physical properties. Black carbon's predominant sources are combustion related, including fossil fuels for transportation, solid fuels for industrial and residential uses, and open burning of biomass.
+Black carbon is the light-absorbing refractory form of elemental carbon that remains after pyrolysis (e.g. charcoal) or is produced by incomplete combustion (e.g. soot). It forms through incomplete combustion of fossil fuels, biofuel, and biomass, and is one of the main types of soot particle in both anthropogenic and natural soot. As soot it causes disease and premature death, which has led many countries to work to reduce emissions. In climatology it is a climate forcing agent that warms the Earth by absorbing sunlight, by lowering albedo when deposited on snow and ice, and by interacting with clouds, with a total forcing of 1.1 W/m2. It stays in the atmosphere only days to weeks, unlike carbon dioxide with a lifetime of more than 100 years, so reducing it is considered one of the easiest ways to slow short-term warming.
 
-Links: part_of Particulate matter (G000602)
+Links: is_type_of Aerosol (G001304); composes Asian brown cloud (G003477); contributes_to Climate (G001009); part_of Particulate matter (G000602)
 
 ## Carbon dioxide removal · `G002776` · P
 *concept · process* · Integrated geography
 
-CDR is a process that removes carbon dioxide from Earth's atmosphere through deliberate human activity and stores it durably. DACCS is currently more costly than most other forms of mitigation.
+Carbon dioxide removal (CDR) is a process in which CO2 is removed from Earth's atmosphere by deliberate human activities and durably stored in geological, terrestrial or marine reservoirs, or in products. It includes land-based methods such as afforestation, reforestation, carbon farming, bioenergy with carbon capture and storage, and direct air capture with storage, as well as ocean-based methods such as ocean fertilization, ocean alkalinity enhancement, wetland restoration and blue carbon approaches. CDR is increasingly integrated into climate policy as part of mitigation strategies, since reaching net zero requires deep emission cuts first and then CDR to counterbalance hard-to-eliminate emissions such as some agricultural and industrial ones; as of 2023 it removes around 2 gigatons of CO2 per year, about 4% of annual human greenhouse gas emissions. Carbon capture and storage is not regarded as CDR because it does not reduce the amount of carbon dioxide already in the atmosphere.
+
+Links: associated_with Carbon dioxide (G001403); includes Geoengineering (G002209)
 
 ## Chlorinated hydrocarbon · `G003566` · P
 *concept · classification* · Integrated geography
@@ -130,34 +142,40 @@ Chlorinated hydrocarbons are organic compounds containing one or more carbon-chl
 
 Cleaner production is a preventive, company-specific environmental protection initiative. Its aim is to minimize waste and emissions while maximizing product output. It works by analysing the flow of materials and energy in a company to find options that reduce waste and emissions through source reduction.
 
+Links: contributes_to Waste (G001410)
+
 ## Coupled human–environment system · `G002025` · P
 *concept · system* · Integrated geography
 
-Coupled human and natural systems are integrated systems in which humans and nature interact, such as social-ecological systems or human-environment systems. Coupled human and natural systems show nonlinear dynamics, including thresholds, reciprocal feedback loops, and time lags.
+A coupled human–environment system, also known as a coupled human and natural system (CHANS), characterizes the dynamical two-way interactions between human systems (economic, social, cultural) and natural systems (hydrologic, atmospheric, biological, geological). The coupling expresses the idea that human and environmental systems may no longer be treated as isolated systems. Because CHANS often show highly nonlinear dynamics, traditional methods from the social and natural sciences are not sufficient to quantify them. The complexity revealed by CHANS research is useful for informing policy decisions about environmental sustainability. CHANS research is a broad field. Some programs build on interdisciplinary fields such as human ecology, ecological anthropology, and environmental geography, while others, such as Critical Zone science, aim for a more quantitative framework based on analytical and numerical models.
+
+Links: studied_by Integrated geography (G000048)
 
 ## Critical geography · `G001273` · P
 *concept · discipline* · Integrated geography
 
-Critical geography has become the preferred label for Left geographical inquiry, replacing 'radical geography'. Critical geography is also used as an umbrella term covering several strands of geography.
+Critical geography is theoretically informed geographical scholarship that promotes social justice, liberation and leftist politics. It is one variant of critical social science and the humanities, which adopts Marx's thesis to interpret and change the world by understanding oppression in society and using that understanding to promote change and liberation. Features of critical social theory in fields like geography include a rejection of positivism, a belief in the possibility of progress, a claim that domination has structural dynamics, and a rejection of determinism. The term is also an umbrella for Marxist, feminist, postmodern, poststructural, queer, left-wing and activist geography, and it has become the preferred label for Left geographical inquiry in place of 'radical geography'.
+
+Links: includes Marxist geography (G001732)
 
 ## Critical load · `G003597` · P
 *concept · concept* · Integrated geography
 
-The deposition level is called the critical load, and the difference between current deposition and the critical load is called exceedance. Sulfur and nitrogen deposition from air pollution can acidify surface waters and soils.
+In the study of air pollution, a critical load is a quantitative estimate of exposure to one or more pollutants below which significant harmful effects on specified sensitive elements of the environment do not occur, according to present knowledge. Research on critical loads has focused on nitrogen and sulfur pollutants, which are emitted into the atmosphere and then deposited into ecosystems, where they can acidify surface waters and soils. Acidification harms fish and invertebrates and can change soil nutrients by removing calcium and releasing toxic aluminum, while nitrogen deposition can also act as a fertilizer that alters plant competition and species composition. When deposition exceeds the critical load at a location this is called a critical load exceedance, meaning the biota are at increased risk of ecological harm, and critical loads can be developed for different ecosystem components and responses.
 
 ## Deforestation · `G000806` · P
 *concept · process* · Integrated geography
 
 Deforestation means permanent conversion of forest to another land use, which is distinct from temporary forest loss caused by forestry or wildfire. Deforestation is driven by agricultural expansion and wood demand, and is a major contributor to climate change. Forest loss harms biodiversity and reduces the land's capacity to absorb and store carbon.
 
-Links: contributes_to Climate change (G000052); occurs_in Southeast Asia (G000064)
+Links: contributes_to Forest (G001286); maps Change detection (GIS) (G001559); contributes_to Climate change (G000052); occurs_in Southeast Asia (G000064)
 
 ## Desertification · `G000326`
 *concept · process* · Integrated geography
 
 Desertification is a type of gradual land degradation of fertile land into arid desert due to a combination of natural processes and human activities. The immediate cause of desertification is the loss of most vegetation, which is driven by factors such as drought, climatic shifts, and overgrazing. Unprotected, dry soil surfaces blow away with the wind or are washed away by flash floods, leaving infertile lower soil layers that become an unproductive hardpan. Effects of desertification include sand and dust storms, food insecurity, and poverty.
 
-Links: contrasts_with Desert (G000021); contributes_to Soil degradation (G000674); contributes_to Food availability (G000500); contributes_to Vegetation cover (G000013); includes Agenda 21 (G000369)
+Links: contrasts_with Desert (G000021); contributes_to Soil degradation (G000674); contributes_to Food availability (G000500); is_type_of Land degradation (G000807); occurs_in Drylands (G001528)
 
 ## Disaster risk · `G000049`
 *concept · concept* · Integrated geography
@@ -176,36 +194,40 @@ Disaster risk reduction shifts countries from reactive emergency response to pro
 
 Downcycling is the recycling of waste in which the recycled material has lower quality and functionality than the original material. Downcycling often occurs because tramp elements accumulate in secondary metals, which can exclude those metals from high-quality applications. Downcycling can help keep materials in use, reduce raw material consumption, and avoid the environmental costs of primary production and resource extraction.
 
+Links: associated_with Waste (G001410); includes Recycling (G002102)
+
 ## Early warning system · `G001954` · P
 *concept · system* · Integrated geography
 
 An early warning system is an adaptive measure for climate change that uses integrated communication systems to help communities prepare for hazardous climate-related events. A complete and effective early warning system supports four main functions: risk analysis, monitoring and warning, dissemination and communication, and a response capability.
 
+Links: depends_on Climate change (G000052)
+
 ## Ecological light pollution · `G003014` · P
 *concept · phenomenon* · Integrated geography
 
-Artificial light at night has strong environmental effects on behavior, populations and communities, and on ecosystems. Light pollution can alter the behavior, foraging areas and breeding cycles of wildlife, including in rural areas.
+Ecological light pollution is the effect of artificial light on individual organisms and on the structure of ecosystems as a whole. Its effects on organisms are highly variable, ranging from beneficial, such as predators seeing prey more easily, to immediately fatal, such as moths killed by the heat of incandescent lanterns. Where two species occupy an identical niche, artificial light can change their relative frequencies if they are unequally affected, as with spiders that tolerate lamp posts gaining an advantage over those that avoid light. Such changes alter species interactions and food webs, and the ripple effects can eventually reach diurnal plants and animals, for instance through changes in the survival of night-blooming plants.
 
-Links: modulates Wavelength (G000451)
+Links: is_type_of Light pollution (G001425); modulates Wavelength (G000451)
 
 ## Electronic waste · `G001434` · P
 *concept · entity* · Integrated geography
 
 E-waste is waste from end-of-life electrical and electronic equipment and is a rapidly growing global problem. The rapid growth of e-waste is driven by frequent new-model releases, short innovation cycles, low recycling rates and shorter computer lifespans. Poor end-of-life management of e-waste releases hazardous substances and heavy metals such as lead into air, soil and water, posing health risks.
 
-Links: contributes_to Environmental pollution (G000486)
+Links: includes Waste (G001410); includes Heavy metals (G001834); contributes_to Environmental pollution (G000486)
 
 ## Embedded emissions · `G003648` · P
 *concept · phenomenon* · Integrated geography
 
 Embodied emissions arise from fossil fuel combustion during transportation, raw material extraction, material manufacturing, and on-site construction machinery operation. Embodied carbon emissions in buildings come mainly from manufacturing building envelope materials such as concrete, steel, lumber, and glass.
 
-Links: observed_using Life cycle assessment (G000338); contributes_to Incineration (G000784)
+Links: contributes_to Carbon footprint (G000906); observed_using Life cycle assessment (G000338); contributes_to Incineration (G000784)
 
 ## Emission standard · `G001955` · P
 *concept · classification* · Integrated geography
 
-Emission standards are legal requirements that limit air pollutants released into the atmosphere. Emission standards set quantitative limits on how much of specific air pollutants specific sources may release over specific timeframes.
+Emission standards are the legal requirements governing air pollutants released into the atmosphere. They set quantitative limits on the permissible amount of specific air pollutants that may be released from specific sources over specific timeframes. They are generally designed to achieve air quality standards and to protect human life. Different regions and countries have different standards for vehicle emissions.
 
 ## Emissions intensity · `G003649` · P
 *concept · index* · Integrated geography
@@ -225,7 +247,9 @@ Concepts on environmental change, disaster risk, risk reduction, and early warni
 ## Environmental determinism · `G001015` · P
 *concept · theory* · Integrated geography
 
-Archaic forms of the geographic interpretation were used to support colonialism and Eurocentrism, whereas modern versions reject racism.
+Environmental determinism, also called climatic or geographical determinism, is the study of how the physical environment predisposes societies and states towards particular economic, social or cultural trajectories. Archaic versions of this geographic interpretation were used to encourage colonialism and Eurocentrism. A revival in the late twentieth and early twenty-first centuries, led by Jared Diamond, Jeffrey Herbst, Ian Morris and others, is called 'neo-environmental determinism' and examines how geographic and ecological forces influence state-building, economic development and institutions. Modern figures such as Diamond use the approach to reject racism, arguing that European colonization rested on advantages given by the environment rather than on any inherent superiority.
+
+Links: contrasts_with Possibilism (geography) (G001054)
 
 ## Environmental governance · `G001731` · P
 *concept · process* · Integrated geography
@@ -258,10 +282,14 @@ Links: contributes_to Cultural tourism (G001461); contributes_to Energy poverty 
 
 Environmental remediation is the cleanup of hazardous substances, covering the removal, treatment and containment of pollution or contaminants from environmental media. When remediation is done by removal, the waste materials are transported off-site for disposal at another location. Waste material can also be contained on site by physical barriers such as slurry walls.
 
+Links: is_type_of Stabilization and solidification (G000656); depends_on Waste (G001410)
+
 ## Environmental self-recovery · `G000331`
 *concept · process* · Integrated geography
 
 Environmental self-recovery is defined as the resilience of an ecosystem to respond to a perturbation or disturbance by resisting damage and subsequently recovering. Disturbances can include stochastic events like fires and flooding or human activities such as deforestation and the introduction of exotic species. If a disturbance is of sufficient magnitude, it may force an ecosystem to reach a threshold where a different regime of processes and structures predominates.
+
+Links: depends_on Ecosystem (G001006); depends_on Disturbance (ecology) (G001924)
 
 ## Feminist geography · `G001508` · P
 *concept · discipline* · Integrated geography
@@ -273,14 +301,14 @@ Links: is_type_of Human geography (G000038)
 ## Flood risk assessment · `G003695` · P
 *concept · process* · Integrated geography
 
-A flood risk assessment assesses flooding from all flooding mechanisms, identifies mitigation measures, and advises on actions before and during a flood. Strategic flood risk assessments cover all sources of flood risk, both current and future.
+A flood risk assessment is an assessment of the risk of flooding from all flooding mechanisms, together with the identification of flood mitigation measures and advice on actions to take before and during a flood. The sources of flood water include groundwater, surface water, artificial water such as burst mains, canals or reservoirs, sewers and drains, and seawater, each with different hydraulic intensities, and floods can result from a combination of sources. The assessment should evaluate the flood risk, its consequences, impact and vulnerability, taking into account the topography, hydrogeology and physical attributes of the existing or proposed development. In the UK such assessments are written by Civil Engineering Consultants, can cover a single building or a whole region, and in England and Wales may be required as independent evidence for a planning application.
 
-Links: includes Vulnerability (G000312)
+Links: associated_with Flood (G000505); includes Vulnerability (G000312)
 
 ## Fugitive emissions · `G003708` · P
 *concept · phenomenon* · Integrated geography
 
-Fugitive emissions are leaks and other irregular releases of gases or vapors from pressurized equipment, mostly from industrial activities. Most fugitive emissions from oil and gas wells result from loss of well integrity through poorly sealed well casings.
+Fugitive emissions are leaks and other irregular releases of gases or vapors from pressurized containment such as appliances, storage tanks, pipelines, wells or other equipment, mostly from industrial activities. Most occurrences are small, of no immediate impact and hard to detect, yet they carry economic costs, add to local air pollution and may cause further environmental harm. They matter globally because they are poorly understood pathways by which long-lived ozone-depleting substances and greenhouse gases, including refrigerants, natural gas and halogenated gases, enter the atmosphere. Man-made halogenated gases contribute more than 10% of the radiative forcing driving climate change as of 2020, and fugitive CFC and HCFC emissions from legacy equipment have hindered recovery of the stratospheric ozone layer despite the Montreal Protocol.
 
 ## Gaia hypothesis · `G002617` · P
 *concept · theory* · Integrated geography
@@ -294,6 +322,8 @@ Links: includes Biosphere (G000323); includes Atmosphere (G000334); includes Hyd
 
 Geochores are relatively large landscape areas with similar characteristics that are not fully uniform because of their size. A geochore consists of a tapestry of smaller landscape units that can be grouped hierarchically.
 
+Links: includes Landscape (G001036)
+
 ## Geographical perspectives · `NAV-fill-geographical-perspectives` · P
 *heading* · Integrated geography
 
@@ -302,7 +332,9 @@ Groups geographical perspectives and approaches, including landscape, historical
 ## Global change · `G001697` · P
 *concept · phenomenon* · Integrated geography
 
-Global change treats the Earth system as a whole, with interacting physicochemical and biological components and with the impact human societies have on them. Global change includes substantial modification of the carbon, nitrogen, and phosphorus cycles.
+Global change broadly refers to planetary-scale changes in the Earth system, treated in its entirety with interacting physicochemical and biological components. The term is most commonly used for the variety of changes connected to the rapid increase in human activities that began around the mid-20th century, known as the Great Acceleration. Human societies both affect the components of the Earth system and are affected by them, and one example of human impact is substantial modification of the carbon, nitrogen, and phosphorus cycles. The concept stems from research on climate change but takes a more holistic view of the observed changes, which are studied through Earth system science.
+
+Links: exemplifies System (G000071)
 
 ## Greco-Roman geography · `G000483`
 *concept · concept* · Integrated geography
@@ -312,7 +344,7 @@ Classical Period geography is the beginning of systematic geography in the Greek
 ## Ground-level ozone · `G001950` · P
 *concept · material* · Integrated geography
 
-Ground-level ozone is not emitted directly; it forms from NOx and VOC reacting in sunlight. Ground-level ozone is created in the troposphere by reactions between pollutants from vehicle exhaust, gasoline vapors, and other emissions.
+Ground-level ozone (O3), also called surface-level or tropospheric ozone, is a trace gas in the lowest level of the atmosphere, averaging 20–30 ppbv and reaching close to 100 ppbv in polluted areas. It is not emitted directly but is created by reactions between NOx gases from combustion and volatile organic compounds in the presence of sunlight. At abnormally high concentrations, the largest source being fossil fuel combustion, it is a pollutant and a constituent of smog, and it is of concern because of its health effects. It is also the third most important greenhouse gas after CO2 and CH4, so it contributes to global warming. About 90% of atmospheric ozone lies in the stratosphere and 10% in the troposphere, where it is least concentrated in the ground layer (planetary boundary layer).
 
 Links: occurs_in Troposphere (G000795); contributes_to Nitrogen oxides (G000440); contributes_to Carbon monoxide (G000713); part_of Smog (G000590); contributes_to Climate change (G000052)
 
@@ -326,29 +358,37 @@ Links: associated_with Basel Convention (G000677); contributes_to Secondary econ
 ## Heavy metals · `G001834` · P
 *concept · classification* · Integrated geography
 
-Heavy metals are naturally occurring elements with a high atomic weight and a density at least 5 times that of water. The term is often used as a group name for metals and metalloids associated with contamination and potential toxicity in the environment.
+Heavy metals is a controversial and ambiguous term for metallic elements with relatively high densities, atomic weights or atomic numbers, and the criteria and the inclusion of metalloids vary with author and context. A heavy metal may be defined by density, atomic number or chemical behaviour, and a density of more than 5 g/cm3 is sometimes quoted as a commonly used criterion. Some heavy metals, such as iron, cobalt, copper and zinc, are essential nutrients but can be toxic in larger amounts or certain forms, while others, such as arsenic, cadmium, mercury and lead, are highly poisonous. Potential sources of heavy-metal poisoning include mining, tailings, smelting, industrial waste, agricultural runoff, occupational exposure, paints and treated timber.
+
+Links: associated_with Soil pollution (G000763); includes Electronic waste (G001434); contributes_to Effluent (G001730)
 
 ## Historical geography · `G001323` · P
 *concept · discipline* · Integrated geography
 
-Historical geography studies the ways in which geographic phenomena have changed over time. Historical geography seeks to explain how cultural features of societies emerged and evolved through their interaction with the local environment.
+Historical geography is the branch of geography that studies the ways in which geographic phenomena have changed over time. In its modern form it is a synthesizing discipline that shares topical and methodological similarities with history, anthropology, ecology, geology, environmental studies, literary studies and other fields. Most work in it is considered human geography, but it also encompasses studies of geographic change that are not primarily anthropogenic. It is often a major component of school and university curricula in geography and social studies, and scholars in more than forty countries carry out research in it.
 
-Links: is_type_of Human geography (G000038)
+Links: studied_by Landscape (G001036); overlaps Palaeogeography (G001189); is_type_of Human geography (G000038)
 
 ## Hypoxia (environmental) · `G002113` · P
 *concept · phenomenon* · Integrated geography
 
 In marine water, hypoxia is generally defined as dissolved oxygen below about 1.4 mL/L, the threshold considered hypoxic for most marine life.
 
+Links: measures Dissolved oxygen (G000612)
+
 ## Intergenerational equity · `G002374` · P
 *concept · concept* · Integrated geography
 
-Intergenerational justice asks whether present generations owe duties of justice to past and future people.
+Intergenerational equity is the notion of fairness or justice between generations, discussed in economic, psychological and sociological contexts. It can apply to fairness between children, youth, adults and seniors, and also between generations currently living and future generations. It is often discussed in public economics, such as social policy and government budget-making, where the growing U.S. national debt is cited as an example of inequity because future generations will bear its consequences. It is also explored in environmental concerns such as sustainable development and climate change, where the depletion of natural resources is likely to burden future generations. Related issues arise in standards of living, elderly care, social justice and housing affordability.
+
+Links: depends_on Sustainability (G000053)
 
 ## Land degradation · `G000807` · P
 *concept · process* · Integrated geography
 
 Up to 40 per cent of the world's land is degraded, meaning its biological or economic productivity has been reduced. Land degradation harms the livelihoods and food security of the global population. Degradation of land threatens the world economy: about half of global GDP, estimated at $23 trillion, is at risk.
+
+Links: is_type_of Desertification (G000326); is_type_of Soil pollution (G000763); contributes_to Water security (G000838); contributes_to Productivity (ecology) (G001373); includes Soil sealing (G001400)
 
 ## Land-use change · `G000051`
 *concept · process* · Integrated geography
@@ -362,21 +402,21 @@ Links: modulates Surface runoff (G000567); contributes_to Infiltration (G000573)
 
 A landscape is the visible features of an area of land, including its landforms and how they integrate with natural or human-made features. Landscape was traditionally a core topic of geography, seen as a synthesis of the natural and cultural characteristics of a region. Landscape research is multidisciplinary, so many different systems and methods exist for identifying and classifying landscapes.
 
-Links: observed_using Remote sensing (G000057); studied_by Geomorphology (G000001)
+Links: exemplifies Bocage (G002232); contrasts_with Taskscape (G004052); studied_by Historical geography (G001323); includes Geochore (G003723); studied_by Regional geography (G000062)
 
 ## Leachate · `G001940` · P
 *concept · material* · Integrated geography
 
-Leachate is defined as any liquid that passes through matter and extracts dissolved or suspended components from the material it passed through. Landfill leachate is generated principally when precipitation percolates through deposited waste and becomes contaminated.
+A leachate is any liquid that passes through matter and extracts soluble or suspended solids or other components of the material it passed through. In environmental science the term has a narrower meaning: a liquid containing environmentally harmful substances that can enter the environment. It is commonly used in the context of landfilling of decomposable or industrial waste. In this narrow sense, leachate is any liquid draining from land or stockpiled material that carries significantly elevated concentrations of undesirable material from what it passed through.
 
-Links: contributes_to Composting (G000622)
+Links: depends_on Precipitation (G001018); composes Waste (G001410); measures Lysimeter (G002763); contributes_to Composting (G000622)
 
 ## Light pollution · `G001425` · P
 *concept · phenomenon* · Integrated geography
 
-Light pollution is artificial outdoor lighting that is inefficient, annoying, and unnecessary. The spread of artificial light erodes the natural night-time environment.
+Light pollution is the alteration of the natural patterns of light and dark in ecosystems, resulting from the unnecessary and inefficient use of artificial lighting. It includes light trespass, over-illumination, glare, light clutter and skyglow, and a single offending light source often falls into more than one of these categories. It is a major side effect of urbanization and is blamed for compromising health, disrupting ecosystems and spoiling aesthetic environments, with urban areas most at risk. An estimated 83% of the world's people live under light-polluted skies, and globally it increased by at least 49% from 1992 to 2017. Solutions include adjusting light fixtures or using more appropriate bulbs, backed by public education and legislative change, though as a man-made phenomenon it involves political, social and economic considerations.
 
-Links: is_type_of Environmental pollution (G000486); observed_using Remote sensing (G000057)
+Links: is_type_of Ecological light pollution (G003014); is_type_of Environmental pollution (G000486); observed_using Remote sensing (G000057)
 
 ## Line source · `G003823` · P
 *concept · concept* · Integrated geography
@@ -386,12 +426,14 @@ A line source is a source of air, noise, water contamination or electromagnetic 
 ## Marxist geography · `G001732` · P
 *concept · discipline* · Integrated geography
 
-Marxist geography is a strand of critical geography that uses the theories and philosophy of Marxism to examine the spatial relations of human geography. The politicisation of space, dialectics of social change and politics of emancipation remain central to any Marxian project.
+Marxist geography is a strand of critical geography that uses the theories and philosophy of Marxism to examine the spatial relations of human geography. It reviews the natural environment and spatial relations, which geography has traditionally analyzed, as outcomes of the mode of material production. To fully understand geographical relations, this approach holds that the social structure must also be examined. The politicisation of space, the dialectics of social change and the politics of emancipation remain central to any Marxian project, and Marxist geography attempts to change the basic structure of society.
+
+Links: includes Critical geography (G001273); includes Human geography (G000038)
 
 ## Maximum sustainable yield · `G002006` · P
 *concept · concept* · Integrated geography
 
-Maximum sustainable yield is theoretically the largest yield that can be taken from a species' stock over an indefinite period.
+Maximum sustainable yield (MSY) is, in theory, the largest yield or catch that can be taken from a species' stock over an indefinite period, and it is used in population ecology and economics. It aims to hold the population at its point of maximum growth rate by harvesting the individuals that would normally be added, so the population stays productive indefinitely. Under logistic growth the maximum occurs at intermediate density, at half the carrying capacity, whereas at small populations the yield is small and at carrying capacity there are no surplus individuals and yield drops to zero. MSY is extensively used in fisheries management, where modern models place it at around 30% of the unexploited population size, and it is usually higher than the optimum sustainable yield and maximum economic yield.
 
 Links: depends_on Renewable resource (G000544)
 
@@ -405,29 +447,33 @@ The Medical Waste Tracking Act of 1988 expired in 1991, after which the EPA no l
 
 Municipal solid waste is defined as total waste excluding industrial, agricultural, and sewage sludge waste. The municipal solid waste industry has four components: recycling, composting, landfilling, and waste-to-energy via incineration. Waste management strategies are ranked in a hierarchy from most preferred to least preferred methods based on environmental soundness.
 
-Links: includes Composting (G000622); includes Incineration (G000784)
+Links: includes Waste (G001410); associated_with Waste-to-energy (G002259); includes Composting (G000622); includes Incineration (G000784)
 
 ## Nitrogen oxides · `G000440`
 *concept · material* · Integrated geography
 
 Nitrogen oxides (NOx) are gases composed of nitrogen and oxygen in different ratios that are primarily relevant to air pollution. These gases are typically produced by the reaction between nitrogen and oxygen during high-temperature fuel combustion, such as in car engines, or naturally by lightning. NOx contributes to the formation of smog and acid rain and affects tropospheric ozone. Nitrogen oxides do not include nitrous oxide (N2O), which is a relatively inert oxide of nitrogen.
 
-Links: contributes_to Acid rain (G000537); contributes_to Smog (G000590); contributes_to Ground-level ozone (G001950)
+Links: contributes_to Acid rain (G000537); contributes_to Smog (G000590); contributes_to Flaring (G003690); contributes_to Ground-level ozone (G001950)
 
 ## Noise (environmental) · `G003898` · P
 *concept · phenomenon* · Integrated geography
 
-Noise is generally unwanted sound; in the stricter sense it describes sound that is not rhythmic or pure.
+Environmental noise, treated as noise pollution, is sound with potential harmful effects on humans and animals. It arises mainly from machines, transportation and propagation systems, and poor urban planning can add to it, for example when industrial and residential zones sit side by side. In residential areas typical sources include loud music, traffic, rail and air transport, lawn care, construction, electrical generators, wind turbines and explosions, and problems with urban noise date back to ancient Rome. High noise levels can contribute to cardiovascular effects and coronary artery disease in humans, while in animals they can alter predator or prey detection, interfere with reproduction and navigation, and cause permanent hearing loss.
+
+Links: overlaps Noise pollution (G001238)
 
 ## Noise pollution · `G001238` · P
 *concept · phenomenon* · Integrated geography
 
 Noise pollution is sound with potential harmful effects on humans and animals. Noise exposure is associated with higher prevalence of hypertension, elevated cholesterol, and hearing difficulty among workers.
 
+Links: overlaps Noise (environmental) (G003898)
+
 ## Ocean dumping · `G000468`
 *concept · technique* · Integrated geography
 
-Ocean dumping is the deliberate disposal of wastes at sea. Human influence has increased marine debris issues because many types of plastics do not biodegrade quickly like natural materials. Waterborne plastic poses a serious threat to marine life, boats, and coasts.
+Ocean dumping is the deliberate disposal of wastes at sea, and it is one part of the wider problem of marine debris, which is human-created solid material released deliberately or accidentally into seas or the ocean. Human influence has become an issue with the increasing use of plastic, because many types of petrochemical plastics do not biodegrade quickly as natural or organic materials would. Waterborne plastic poses a serious threat to fish, seabirds, marine reptiles and marine mammals, as well as to boats and coasts. Besides dumping, container spillages, litter washed into storm drains and waterways, and wind-blown landfill waste all contribute to the problem, and debris tends to accumulate at the center of gyres and on coastlines.
 
 Links: contributes_to Water pollution (G000790)
 
@@ -436,22 +482,26 @@ Links: contributes_to Water pollution (G000790)
 
 Ozone depletion means that ozone loss exceeds ozone creation, beyond the natural destruction of ozone. Ozone depletion increases the amount of UVB reaching the surface and the risk of health effects.
 
-Links: occurs_in Atmosphere (G000334)
+Links: drives Chlorofluorocarbon (G001312); drives Polar stratospheric cloud (G002659); contributes_to Ozone (G001230); occurs_in Atmosphere (G000334)
 
 ## Pay as you throw · `G003920` · P
 *concept · mechanism* · Integrated geography
 
-Pay as you throw (PAYT) is a system in which residents pay for each unit of waste discarded instead of a fixed fee per household. Charging per unit of waste can lead to illegal dumping, as people turn to unauthorized disposal to save money.
+Pay as you throw (PAYT), also called trash metering, unit pricing, variable rate pricing or user-pay, is a usage-pricing model for disposing of municipal solid waste. Users are charged according to how much waste they present for collection, measured by weight, size or unit counts using bags, tags, containers or even RFID. There are three main types: full-unit pricing, partial-unit pricing with a tax-funded maximum number of bags or containers, and variable-rate pricing in which users rent containers of different sizes. Recycling and composting services are often provided free where PAYT is used, but charging per unit of waste can lead to illegal dumping as people seek to save money.
 
 ## Persistent organic pollutant · `G001462` · P
 *concept · classification* · Integrated geography
 
 Persistent organic pollutants are lipophilic, man-made chemicals that are highly resistant to degradation. Persistent organic pollutants resist degradation, bioaccumulate, and are transported over long distances through air, water and migratory species, depositing far from their place of release.
 
+Links: contributes_to Biomagnification (G001884)
+
 ## Pesticide · `G001299` · P
 *concept · material* · Integrated geography
 
-A pesticide product contains at least one active ingredient plus other intentionally added inert ingredients. Active ingredients are the chemicals in a pesticide product that act to control pests.
+Pesticides are substances used to control pests, and they include herbicides, insecticides, nematicides, fungicides and many others. A pesticide is a chemical or biological agent, such as a virus, bacterium or fungus, that deters, incapacitates, kills or otherwise discourages pests. Target pests include insects, plant pathogens, weeds, molluscs, birds, mammals, fish, nematodes and microbes that destroy property, cause nuisance, spread disease or act as disease vectors. Most pesticides are used as plant protection products, and herbicides, the most common type, account for about 50% of global pesticide use. Pesticides increase agricultural yields, but they also have drawbacks such as potential toxicity to humans and other species.
+
+Links: exemplifies Plasticulture (G002851)
 
 ## Planetary boundaries · `G001204` · P
 *concept · model* · Integrated geography
@@ -475,7 +525,7 @@ Links: contributes_to Environmental pollution (G000486)
 ## Polluter pays principle · `G001367` · P
 *concept · concept* · Integrated geography
 
-The polluter pays principle requires that any agent compensates all other agents for the damages caused by its pollution emissions. The Canada Energy Regulator enforces the polluter-pay principle, which protects the public from having to pay for clean-up.
+In environmental law, the polluter pays principle makes the party responsible for producing pollution responsible for paying for the damage done to the natural environment. The principle has also been used to put the costs of pollution prevention on the polluter. It is regarded as a regional custom because of strong support in most OECD and European Union countries, and it has a strong scientific basis in economics. It is a fundamental principle in US environmental law.
 
 ## Pollution and environmental degradation · `NAV-core-pollution` · P
 *heading* · Integrated geography
@@ -487,7 +537,7 @@ Groups concepts on pollution and environmental degradation.
 
 Possibilism in cultural geography holds that the environment sets certain constraints or limitations, while culture is otherwise determined by social conditions. Possibilism is considered a distinct approach to geographical knowledge that is directly opposed to geographical determinism. Marshall Sahlins used the possibilism concept in cultural ecology to develop alternatives to the environmental determinism dominant in ecological studies at that time.
 
-Links: studied_by Cultural geography (G000040)
+Links: contrasts_with Environmental determinism (G001015); studied_by Cultural geography (G000040)
 
 ## Quantitative revolution · `G001683` · P
 *concept · event* · Integrated geography
@@ -509,66 +559,70 @@ Links: contributes_to Hazard (G000318); occurs_in Soil (G000670)
 ## Radioactive waste · `G003972` · P
 *concept · material* · Integrated geography
 
-Radioactive waste is a byproduct from nuclear reactors, fuel processing plants, hospitals and research facilities. High-level radioactive waste is primarily spent fuel removed from reactors after producing electricity.
+Radioactive waste is a type of hazardous waste that contains radioactive material. It arises from activities such as nuclear medicine, nuclear research, nuclear power generation, nuclear decommissioning, rare-earth mining and nuclear weapons reprocessing. It is broadly classified as low-level, intermediate-level or high-level waste, and high-level waste is highly radioactive and hot from decay heat, so it needs cooling and shielding. High-level waste is primarily spent fuel removed from reactors after producing electricity, and its storage and disposal are regulated by government agencies to protect human health and the environment.
 
-Links: is_type_of Hazardous waste (G000416)
+Links: exemplifies Basel Convention (G000677); is_type_of Hazardous waste (G000416)
 
 ## Resources · `G000050`
 *concept · concept* · Integrated geography
 
 Resources are materials available in the environment that are technologically accessible, economically feasible, and culturally sustainable to satisfy human needs and wants. Resources can be classified by various parameters, such as their availability as renewable or non-renewable resources, and can be transformed into resources through technology. The utilization of resources can lead to increased wealth, proper system functioning, and enhanced well-being.
 
-Links: associated_with Economic geography (G000041)
+Links: includes Mutable resource (G000543); includes Immutable resource (G000551); maps McKelvey diagram (G000927); contributes_to Resource war (G002009); measures Resource intensity (G003062)
 
 ## Rhizofiltration · `G003983` · P
 *concept · process* · Integrated geography
 
 Rhizofiltration is one of four subsets of phytoremediation. Rhizofiltration treats pollutants in aquatic environments, whereas phytoextraction deals with soil remediation.
 
-Links: occurs_in Groundwater (G000563)
+Links: drives Wastewater (G001431); occurs_in Groundwater (G000563)
 
 ## Skyglow · `G002500` · P
 *concept · phenomenon* · Integrated geography
 
-Artificial light raises night-sky luminance, which is the most visible effect of light pollution, namely artificial skyglow. Skyglow is a prime problem for astronomers because it reduces night-sky contrast, possibly making all but the brightest stars impossible to see.
+Skyglow is the diffuse luminance of the night sky, apart from discrete light sources such as the Moon and visible individual stars, and is a commonly noticed aspect of light pollution. In light pollution it arises from artificial sources such as electrical lighting for illumination and advertisement, and from gas flares. Light sent into the atmosphere directly from upward-directed or incompletely shielded sources, or after reflection from the ground or other surfaces, is partially scattered back toward the ground, producing a diffuse glow visible from great distances. It is most often noticed as a glowing dome of light over cities and towns, yet is pervasive throughout the developed world, and while usually artificial it may also involve natural scattered light such as starlight, zodiacal light and airglow.
 
 Links: modulates Cloud (G000308); modulates Wavelength (G000451)
 
 ## Sulfur dioxide · `G001813` · P
 *concept · material* · Integrated geography
 
-Sulfur dioxide has both natural and human-caused sources. In the United States, the EPA sets national ambient air quality standards for sulfur dioxide under the Clean Air Act to protect public health and the environment.
+Sulfur dioxide is the chemical compound with the formula SO2, a colorless gas with a pungent smell responsible for the odor of burnt matches. It is released naturally by volcanic activity and is produced anthropogenically as a by-product of metals refining and the burning of fossil fuels for energy. It is somewhat toxic to humans, although only when inhaled in relatively large quantities for several minutes or more.
 
-Links: occurs_in Atmosphere (G000334)
+Links: contributes_to Acid rain (G000537); composes Volcanic aerosol (G000996); contributes_to Flaring (G003690); contributes_to Vog (G004093); occurs_in Atmosphere (G000334)
 
 ## Sustainability · `G000053`
 *concept · concept* · Integrated geography
 
 Sustainability is the ability to continue a state or process over a long period of time. In modern usage, it refers to a state where the environment, economy, and society continue to exist, often involving the integration of ecology, economics, politics, and culture. A key goal is to decouple economic growth from environmental harm by using fewer resources per unit of output to reduce impacts like pollution.
 
-Links: contributes_to Natural resource management (G000382)
+Links: contributes_to Natural resource management (G000382); includes Weak and strong sustainability (G002040); measures Sustainability metrics and indices (G002541); includes Urban sustainability (G000814); includes Sustainable transport (G000817)
 
 ## Telecoupling · `G003143` · P
 *concept · concept* · Integrated geography
 
 Telecoupling is an umbrella concept for socioeconomic and environmental interactions over distances. A telecoupling is a process that connects distant systems, with trade, migration and tourism among its examples. Telecouplings have five major components: systems, agents, flows, causes, and effects.
 
+Links: exemplifies Trade (G001799); exemplifies Migration (G000047)
+
 ## Time geography · `G001370` · P
 *concept · theory* · Integrated geography
 
-In Hägerstrand's time-geography, the sequential and geographical order of events is especially fundamental. Time geography was created by Torsten Hägerstrand in the mid-1960s. A time-geographic model traces where and when grizzly bears are likely to wield a geomorphic impact.
+Time geography, or time-space geography, is an evolving transdisciplinary perspective on spatial and temporal processes and events such as social interaction, ecological interaction, social and environmental change, and individual biographies. It is not a subject area in itself but an integrative ontological framework and visual language in which space and time are the fundamental dimensions for analysing dynamic processes. Torsten Hägerstrand created it in the mid-1960s, and human geographers originally developed it. It is now applied in fields including transportation, regional planning, anthropology, time-use research, ecology, environmental science and public health, and, in Bo Lenntorp's words, every researcher can connect it to their own theoretical considerations.
 
 ## Transfer station (waste management) · `G004072` · P
 *concept · entity* · Integrated geography
 
 Waste transfer stations link solid waste collection programs with community recycling centres and waste disposal facilities. Transfer stations play an important role in a community's waste management system by consolidating and managing recyclables and waste. Transfer stations vary widely in size, from small regional sites to large sites handling very large annual tonnages.
 
+Links: part_of Waste (G001410)
+
 ## Vog · `G004093` · P
 *concept · phenomenon* · Integrated geography
 
 Vog is a visible haze of gas, tiny particles and acidic droplets formed when volcanic sulfur dioxide and other gases chemically interact with sunlight, oxygen, moisture and dust. Vog exposure is associated with physical complaints such as breathing difficulties, respiratory ailments and sore throat. Vog can impact plants, and therefore island agriculture and infrastructure such as water systems.
 
-Links: contributes_to Volcanic gas (G000709); contributes_to Acid rain (G000537); contrasts_with Smog (G000590)
+Links: contributes_to Sulfur dioxide (G001813); contributes_to Volcanic gas (G000709); contributes_to Acid rain (G000537); contrasts_with Smog (G000590)
 
 ## Volatile organic compound · `G001616` · P
 *concept · material* · Integrated geography
@@ -582,33 +636,35 @@ Links: occurs_in Atmosphere (G000334); modulates Temperature (G000319)
 
 Waste is unwanted or unusable material, meaning any substance discarded after primary use or that is worthless, defective and of no use. The most effective way to protect human health and the environment from waste dangers is to reduce waste generation to a minimum in quantity and/or hazard potential.
 
-Links: exemplifies Hazardous waste (G000416)
+Links: includes Electronic waste (G001434); includes Municipal solid waste (G001615); includes Biomedical waste (G003514); associated_with Physical and chemical treatment (G000654); associated_with Waste hierarchy (G001657)
 
 ## Waste-to-energy · `G002259` · P
 *concept · process* · Integrated geography
 
-Waste-to-energy converts non-recyclable waste into usable heat, electricity, or fuel. Combustion in waste-to-energy can decrease the volume of solid waste sent to landfills while recovering energy.
+Waste-to-energy (WtE), or energy-from-waste, refers to processes that convert waste materials into usable forms of energy, typically electricity or heat, in waste-to-energy plants. The most common method is direct combustion of waste to produce heat, which can generate electricity via steam turbines, while other methods include gasification and pyrolysis producing syngas, and anaerobic digestion producing biogas. As a form of energy recovery, WtE matters for waste management and energy production because it reduces the volume of waste in landfills and provides an alternative energy source. It contributes to circular economy principles by turning waste into resources, reducing dependency on fossil fuels and mitigating greenhouse gas emissions, though challenges remain.
 
-Links: includes Incineration (G000784)
+Links: associated_with Waste (G001410); associated_with Municipal solid waste (G001615); includes Incineration (G000784)
 
 ## Water, energy and food security nexus · `G002096` · P
 *concept · concept* · Integrated geography
 
 The water-energy-food nexus has attracted global attention because the interdependency of these resources is crucial for developing conceptual tools for environmental sustainability. Nexus governance addresses water, energy and food security as interlinked sustainability concerns, offering an alternative to fragmented governance. Rising food costs and commodity price volatility indicate that global food systems are now driven by demand rather than supply.
 
+Links: depends_on Governance (G002623); contributes_to Resources (G000050); includes Water (G004194)
+
 ## Wildfire · `G000840` · P
 *concept · phenomenon* · Integrated geography
 
 Wildfire has long been a natural process shaping the Earth's surface and atmosphere, and human societies have always coexisted with fire. Destructive wildfire risk in a region depends on topography, local weather, and the health and density of the forests. In western US forests, large wildfire activity rose sharply in the mid-1980s, with more frequent fires, longer fire durations and longer fire seasons.
 
-Links: is_type_of Hazard (G000318); contributes_to Climate change (G000052)
+Links: occurs_in Wildland–urban interface (G002557); is_type_of Hazard (G000318); contributes_to Climate change (G000052)
 
 ## Disaster · `G000327`
 *concept · concept* · Integrated geography › Disaster risk
 
 A disaster is an event that causes serious harm to people, buildings, economies, or the environment such that the affected community cannot manage without external assistance. Disasters are categorized into natural disasters, such as earthquakes and floods, and human-made disasters caused by human actions like oil spills or excessive groundwater extraction. Human actions can exacerbate natural disasters, and climate change affects the frequency of disasters caused by extreme weather hazards. Developing countries often experience higher economic losses and death tolls from disasters due to a lack of well-built infrastructure and emergency plans.
 
-Links: contrasts_with Hazard (G000318); modulates Vulnerability (G000312); contributes_to Economic recession (G000949); drives Ecological succession (G001077); contributes_to Pioneer species (G001644)
+Links: contrasts_with Hazard (G000318); modulates Vulnerability (G000312); observed_using Unmanned aerial vehicle (G001803); contributes_to Economic recession (G000949); drives Ecological succession (G001077)
 
 ## Disaster management · `G000485`
 *concept · process* · Integrated geography › Disaster risk
@@ -620,9 +676,9 @@ Links: modulates Speed of onset (G000545); modulates Duration (G000525); exempli
 ## Hazard · `G000318`
 *concept · concept* · Integrated geography › Disaster risk
 
-A hazard is a potential source of harm that can cause damage to health, life, property, or other interests of value. Hazards can be classified by their causing actor, physical nature, or type of damage, and they can combine to result in compound event losses.
+A hazard is a potential source of harm, and substances, events, or circumstances can constitute hazards when their nature would potentially allow them to cause damage to health, life, property, or any other interest of value. A hazard only exists if there is a pathway to exposure, and the probability of harm in a specific incident combined with the magnitude of potential harm make up its risk. Hazards can be classified by causing actor (natural or anthropogenic), by physical nature (for example biological or chemical), or by type of damage (for example health or environmental hazard), and these classes are not mutually exclusive. Climate hazards such as wildfires, floods, droughts and sea level rise stem from climate-related events and can combine with other hazards, as when heat combines with poor air quality, to result in compound event losses. A hazard differs from a disaster: an earthquake is the hazard, whereas the 1906 San Francisco earthquake disaster was the highly harmful impact on a society that followed it.
 
-Links: contrasts_with Disaster (G000327); is_type_of Wildfire (G000840); is_type_of Drought (G000880); is_type_of Avalanche (G000901); contributes_to Gentrification (G000658)
+Links: contrasts_with Disaster (G000327); includes Regularity of hazard occurrence (G000516); includes Speed of onset (G000545); includes Seismic hazard (G001987); measures Intensity-duration-frequency curve (G003054)
 
 ## Landslide · `G000332`
 *concept · event* · Integrated geography › Disaster risk
@@ -643,33 +699,35 @@ Links: drives Earthquake (G000770); drives Landslide (G000332); drives Volcanic 
 
 Vulnerability refers to the quality or state of being exposed to the possibility of being attacked or harmed, either physically or emotionally. In the context of hazards and disasters, it expresses the multi-dimensionality of disasters by focusing on the totality of relationships in a social situation that, combined with environmental forces, produces a disaster. Factors such as high population density can expand the area and community vulnerability.
 
-Links: modulates Disaster (G000327); drives Poverty (G000316); exemplifies Levee (G001136); contributes_to Climate risk (G001527); includes Flood risk assessment (G003695)
+Links: modulates Disaster (G000327); contributes_to One-commodity country (G003909); contributes_to Undernourishment (G000826); contrasts_with Adaptive capacity (G001744); depends_on Key Biodiversity Area (G001745)
 
 ## Areal extent · `G000519`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
-Area is the measure of a region's size on a surface. It is the two-dimensional analogue of the length of a curve or the volume of a solid. Surface area refers to the area of an open surface or the boundary of a three-dimensional object.
+Area is the measure of a region's size on a surface, and it is the two-dimensional analogue of the length of a curve or the volume of a solid. The area of a plane region refers to a flat shape, while surface area refers to the area of an open surface or the boundary of a three-dimensional object. Area is measured by comparing a shape to squares of a fixed size, and the standard SI unit is the square metre (m2), the area of a square with sides one metre long. Simple shapes such as triangles, rectangles and circles have well-known area formulas, polygons can be divided into triangles, and shapes with curved boundaries usually require calculus.
 
-Links: contrasts_with Spatial dispersion (G000523)
+Links: measures Large igneous province (G001211); contrasts_with Spatial dispersion (G000523)
 
 ## Duration · `G000525`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
 Duration is how long a hazard lasts in the environment. It ranges from a few hours, such as smog, to centuries.
 
-Links: associated_with Heat wave (G000552); modulates Disaster management (G000485); modulates Irrigation (G000816); modulates Flash flood (G001454)
+Links: associated_with Heat wave (G000552); modulates Disaster management (G000485); includes Intensity-duration-frequency curve (G003054); modulates Irrigation (G000816); modulates Flash flood (G001454)
 
 ## Hazard magnitude · `G000565`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
 Hazard magnitude is the size of the energy or of the event, for example wind intensity on the Beaufort scale.
 
-Links: measures Discharge (G000404)
+Links: measures Discharge (G000404); measures Beaufort scale (G001583)
 
 ## Regularity of hazard occurrence · `G000516`
 *concept · property* · Integrated geography › Disaster risk › Hazard
 
 Regularity of hazard occurrence is the degree to which a hazard occurs in a consistent, fairly fixed pattern. For example, North Atlantic tropical cyclones occur every year in the June 1 to November 30 hurricane season.
+
+Links: includes Hazard (G000318)
 
 ## Return period · `G000542`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
@@ -683,21 +741,21 @@ Links: measures Flood (G000505)
 
 Spatial dispersion refers to the arrangement of a phenomenon across the Earth's surface. A graphical display of this distribution serves as an important tool in geographical and environmental statistics to summarize raw data or reflect complex data analysis. Different aspects of a phenomenon can be shown in a single display by using various colors to represent differences.
 
-Links: contrasts_with Areal extent (G000519)
+Links: studied_by Environmental statistics (G002502); contrasts_with Areal extent (G000519)
 
 ## Speed of onset · `G000545`
 *concept · variable* · Integrated geography › Disaster risk › Hazard
 
 Speed of onset is the time from the start of a hazard event until it reaches its peak intensity.
 
-Links: modulates Disaster management (G000485)
+Links: modulates Disaster management (G000485); includes Hazard (G000318)
 
 ## Mudflow · `G000378`
 *concept · event* · Integrated geography › Disaster risk › Landslide
 
 A mudflow is a form of mass wasting involving the fast-moving flow of debris and dirt that has become liquified by the addition of water. These flows contain a significant proportion of clay, which makes them more fluid than debris flows and allows them to travel farther and across lower slope angles. Mudflows can start as slides and become flows as water is entrained along the flow path.
 
-Links: exemplifies Mass movement (G000866)
+Links: associated_with Earth flow (G000863); depends_on Water (G004194); exemplifies Mass movement (G000866)
 
 ## Environmental hazards · `NAV-fill-environmental-hazards` · P
 *heading* · Integrated geography › Environmental change and risk
@@ -712,49 +770,63 @@ Groups concepts on pressures on land and natural resources, including land-use c
 ## Adaptive management · `G001999` · P
 *concept · process* · Integrated geography › Environmental governance
 
-Adaptive management is a structured, iterative process of decision making under uncertainty that aims to reduce uncertainty over time through system monitoring. Because adaptive management is based on a learning process, it improves long-run management outcomes.
+Adaptive management, also called adaptive resource management, is a structured, iterative process of robust decision making in the face of uncertainty, aiming to reduce uncertainty over time through system monitoring. Decision making under it simultaneously meets resource management objectives and, passively or actively, gathers the information needed to improve future management. Because it rests on a learning process it improves long-run management outcomes, and it is a tool used both to change a system and to learn about it. The main challenge is balancing the gain of knowledge for future management against achieving the best short-term outcome from current knowledge, and the approach has recently been used in implementing international development programs.
+
+Links: part_of Ecosystem management (G002295); drives Land restoration (G004268)
 
 ## Basel Convention · `G000677`
 *concept · concept* · Integrated geography › Environmental governance
 
 The Basel Convention is an international treaty designed to reduce the movements of hazardous waste between nations and specifically to restrict the transfer of hazardous waste from developed to less developed countries. The convention aims to minimize the rate and toxicity of wastes generated while ensuring their environmentally sound management as closely as possible to the source of generation. It also assists developing countries in the environmentally sound management of the hazardous and other wastes they generate. The convention does not address the movement of radioactive waste, which is controlled by the International Atomic Energy Agency.
 
-Links: associated_with Hazardous waste (G000416)
+Links: associated_with Hazardous waste (G000416); exemplifies Radioactive waste (G003972)
 
 ## Biodiversity offsetting · `G003507` · P
 *concept · mechanism* · Integrated geography › Environmental governance
 
 Biodiversity offsetting is a policy mechanism for reconciling trade-offs between development and biodiversity loss, but there is little robust evidence of its effectiveness. Offsetting is popular because it promises to meet biodiversity conservation and economic development goals together. Biodiversity offsets are an increasingly popular but controversial tool in conservation.
 
+Links: contributes_to Biodiversity loss (G001457)
+
 ## Carbon leakage · `G002806` · P
 *concept · phenomenon* · Integrated geography › Environmental governance
 
 Carbon leakage is defined as the increase in CO2 emissions outside the countries taking mitigation action, divided by the reduction in emissions of those countries. Higher local fossil fuel prices from mitigation policies may lead to production being reallocated to regions with less stringent mitigation rules.
 
+Links: associated_with Carbon tax (G001340); drives Carbon tariff (G003551); contributes_to Fossil fuel (G000822)
+
 ## Carbon offsets and credits · `G001357` · P
 *concept · mechanism* · Integrated geography › Environmental governance
 
-Carbon markets incentivize climate action by letting parties trade credits generated by reducing or removing GHGs from the atmosphere.
+A carbon credit is a tradable instrument, typically a virtual certificate, that represents a claim to have avoided greenhouse gas emissions or enhanced their removal from the atmosphere, with one credit equal to one metric ton of CO2 or CO2e. Crediting programs let project developers implement mitigation projects, such as tree planting, mangrove restoration or early retirement of coal power plants, and receive credits that can be sold to buyers. Buyers may use the credits for carbon offsetting, meaning countering their inventory emissions to meet reporting programs or institutional targets, or may contribute toward global net zero goals. Credits permitted as compliance instruments in regulatory markets such as the EU Emission Trading Scheme or California Cap-and-Trade can let regulated entities report lower emissions, subject to limits that vary by program.
 
 ## Carbon tariff · `G003551` · P
 *concept · mechanism* · Integrated geography › Environmental governance
 
 A carbon tariff, also called a border carbon adjustment, is a fee or tariff on imported goods based on the greenhouse gases emitted during their production. Carbon tariffs respond to concern that manufacturing emissions relocate to places with weak climate regulation (carbon leakage).
 
+Links: is_type_of Tariff (G001584); drives Carbon leakage (G002806)
+
 ## Carbon tax · `G001340` · P
 *concept · mechanism* · Integrated geography › Environmental governance
 
-A carbon tax is regressive, hitting poorer households proportionally harder than richer ones. Insufficient global cooperation on carbon pricing creates a risk of carbon leakage that can raise global carbon emissions.
+A carbon tax is a tax levied on the carbon emissions from producing goods and services, intended to make visible the hidden social costs of those emissions. It works by raising the price of fossil fuels, which lowers demand for high-emission goods and services and gives an incentive to make them less carbon-intensive; since burning coal, petroleum or natural gas converts most or all of their carbon to CO2, the tax can be applied to carbon content at any point in the product cycle. As of 2019, carbon taxes had been implemented or scheduled in 25 countries, and 46 countries priced carbon through taxes or emission trading schemes; research shows such taxes often reduce emissions, and many economists regard them as the lowest-cost way to tackle climate change. Some experts note that a carbon tax can hit low- and middle-income households hardest by making necessities such as petrol and electricity more expensive. A carbon tax belongs to the wider carbon price concept alongside emission trading, and tradable permits with carbon credits and subsidies are two common economic alternatives.
+
+Links: associated_with Carbon leakage (G002806)
 
 ## Cartagena Protocol on Biosafety · `G001934` · P
 *concept · entity* · Integrated geography › Environmental governance
 
 The Protocol is an international agreement on biosafety that supplements the Convention on Biological Diversity and has been in effect since 2003. The Protocol focuses specifically on transboundary movement of living modified organisms that may have adverse effects on the conservation and sustainable use of biological diversity.
 
+Links: depends_on Convention on Biological Diversity (G000530)
+
 ## Catchment management · `G000942` · P
 *concept · process* · Integrated geography › Environmental governance
 
 Integrated catchment management is a subset of environmental planning that approaches sustainable resource management from a catchment perspective, rather than separating land management from water management. Integration in catchment management occurs across science disciplines, across spatial and temporal scales, from science through policy and management, and among knowledge providers and users.
+
+Links: includes Resource management (G000494); part_of Environmental planning (G002165)
 
 ## Certified Emission Reduction · `G003563` · P
 *concept · classification* · Integrated geography › Environmental governance
@@ -765,6 +837,8 @@ A certified emission reduction (CER) is a type of emission unit, also called a c
 *concept · concept* · Integrated geography › Environmental governance
 
 Community forestry is forest management that treats ecological sustainability and local community benefits as central goals, with some degree of responsibility and authority for forest management formally vested in the community. Community forestry holds promise as a viable approach to forest conservation and community development. Land tenure is a fundamental aspect of community forestry because it affects whether communities have the rights and security to invest in sustainable practices.
+
+Links: contributes_to Sustainability (G000053); is_type_of Forest (G001286)
 
 ## Community-based conservation · `G003581` · P
 *concept · concept* · Integrated geography › Environmental governance
@@ -778,14 +852,14 @@ Links: contributes_to Biodiversity (G000313)
 
 The Convention on Biological Diversity (CBD) is a multilateral treaty known informally as the Biodiversity Convention. It aims to conserve biological diversity, ensure the sustainable use of its components, and promote the fair and equitable sharing of benefits from genetic resources. The Convention serves as a key document for sustainable development by helping nations develop strategies for the conservation and sustainable use of biodiversity. It includes two supplementary agreements, the Cartagena Protocol and the Nagoya Protocol, which govern the movement of living modified organisms and the sharing of benefits from genetic resources.
 
-Links: associated_with Biodiversity (G000313); contrasts_with Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITES) (G000558)
+Links: associated_with Biodiversity (G000313); depends_on Cartagena Protocol on Biosafety (G001934); contrasts_with Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITES) (G000558)
 
 ## Convention on International Trade in Endangered Species of Wild Fauna and Flora (CITES) · `G000558`
 *concept · concept* · Integrated geography › Environmental governance
 
 CITES is a multilateral treaty designed to protect endangered plants and animals from the threats of international trade. The convention ensures that international trade in these species does not threaten their survival in the wild through a system of permits and certificates. It provides varying degrees of protection to more than 40,900 species and does not control domestic trade for native species.
 
-Links: contrasts_with Convention on Biological Diversity (G000530)
+Links: associated_with International trade (G000835); contrasts_with Convention on Biological Diversity (G000530)
 
 ## DPSIR · `G002026` · P
 *concept · model* · Integrated geography › Environmental governance
@@ -802,7 +876,7 @@ Debt-for-nature swaps could protect forests both directly, through conservation 
 
 EIO-LCA estimates the materials and energy resources needed for, and the environmental emissions from, activities in an economy. The EIO-LCA website turns the method into an online tool for quickly evaluating a commodity or service and its supply chain. EIO-LCA relies on sector-level averages, which may not represent the specific part of a sector relevant to a given product.
 
-Links: is_type_of Life cycle assessment (G000338)
+Links: measures Supply chain (G001604); is_type_of Life cycle assessment (G000338)
 
 ## Economic instruments · `NAV-fill-economic-instruments` · P
 *heading* · Integrated geography › Environmental governance
@@ -817,7 +891,7 @@ Emissions trading is one of several market-based mechanisms that use economic in
 ## Environmental audit · `G001688` · P
 *concept · process* · Integrated geography › Environmental governance
 
-An environmental audit is an evaluation that identifies gaps in environmental compliance and management system implementation and the corrective actions needed to close them. Environmental audits are generally of two types: compliance audits and management systems audits.
+An environmental audit is a type of evaluation intended to identify environmental compliance and management system implementation gaps, along with related corrective actions. In this way it performs a function analogous to that of a financial audit. There are generally two types of environmental audit: compliance audits and management systems audits. Compliance audits tend to be the primary type in the US or within US-based multinationals.
 
 ## Environmental evaluation · `NAV-fill-environmental-evaluation` · P
 *heading* · Integrated geography › Environmental governance
@@ -839,9 +913,9 @@ Environmental labelling is a voluntary environmental management measure that lab
 ## Environmental monitoring · `G003657` · P
 *concept · process* · Integrated geography › Environmental governance
 
-Environmental monitoring is the set of processes and activities used to characterize and describe the state of the environment. Satellite data provide estimates of gas and particle levels relevant to human health, including pollutants not visible to the eye.
+Environmental monitoring is the set of processes and activities carried out to characterize and describe the state of the environment. Monitoring programmes are designed around the intended use of the data before monitoring starts, to establish the current status of an environment or a baseline and trends in environmental parameters, and the results are usually reviewed, analyzed statistically and published. It is used in preparing environmental impact assessments and where human activities may harm the natural environment, and it covers air quality, soils and water quality. Many programmes also aim to predict future conditions, sometimes using data about the distant past such as gases trapped in ancient glacier ice.
 
-Links: includes Soil (G000670)
+Links: measures Earth observation satellite (G001453); includes Soil (G000670)
 
 ## Environmental performance evaluation · `G000336`
 *concept · technique* · Integrated geography › Environmental governance
@@ -853,7 +927,7 @@ Environmental performance evaluation is a technique used by organizations to ass
 
 Environmental planning is a process of facilitating decision making for land development that considers the natural environment, social, political, economic and governance factors. Principal-agent dynamics are a key challenge for implementing federal environmental policies, as goal incongruence and information asymmetries lead to conflict.
 
-Links: includes Flood (G000505); includes Erosion (G000035)
+Links: part_of Catchment management (G000942); includes Flood (G000505); includes Erosion (G000035)
 
 ## Environmental policy · `G001890` · P
 *concept · concept* · Integrated geography › Environmental governance
@@ -863,7 +937,7 @@ Environmental policy is a pledge by governments or organizations to adopt laws, 
 ## Environmental standard · `G001716` · P
 *concept · concept* · Integrated geography › Environmental governance
 
-ISO 14001 is the worldwide accepted and applied standard for environmental management systems.
+Environmental standards are administrative regulations, practices or legal rules implemented for the treatment and maintenance of the environment. They are typically set by government and can prohibit specific activities, mandate the frequency and methods of monitoring, and require permits for the use of land or water. Their basis is determined by scientific opinions from varying disciplines, the views of the general population and social context, so setting and implementing them is complex and usually takes place within legal, administrative or private contexts. They are meant to preserve nature, protect against damage and repair past damage caused by human activity, within a human environment that includes culture, communication, co-operation and institutions as well as air, water and soil.
 
 ## Extended producer responsibility · `G001694` · P
 *concept · concept* · Integrated geography › Environmental governance
@@ -873,12 +947,14 @@ EPR is a policy approach under which producers bear significant financial and/or
 ## Fuel tax · `G003707` · P
 *concept · classification* · Integrated geography › Environmental governance
 
-Fuel excise taxes act as an implicit form of carbon pricing. Fuel taxes are often considered regressive taxes by government agencies.
+A fuel tax, also called a gas tax or fuel duty, is an excise tax imposed on the sale of fuel, and in most countries it is imposed on fuels intended for transportation. Its receipts are often hypothecated to transportation projects, in which case it can be seen as a user fee, whereas in other countries it is a source of general revenue. Sometimes a fuel tax is used as an ecotax to promote ecological sustainability, and government agencies such as the Internal Revenue Service often consider fuel taxes regressive. Rates vary by fuel and location: agricultural fuels and home heating oil are usually taxed lower, aviation fuel is charged differently and is tax free commercially in places such as the United States and the European Union, and sales tax or VAT may be added on top.
 
 ## Integrated coastal zone management · `G001280` · P
 *concept · process* · Integrated geography › Environmental governance
 
 ICZM is a coastal management process that considers geographical and political boundaries and focuses on sustainability. The concept was developed in 1992 at the Earth Summit and outlined in Agenda 21, Chapter 17.
+
+Links: depends_on Agenda 21 (G000369)
 
 ## International agreements · `NAV-fill-international-agreements` · P
 *heading* · Integrated geography › Environmental governance
@@ -888,14 +964,16 @@ Groups international environmental agreements and conventions, such as Ramsar, C
 ## International environmental agreement · `G001717` · P
 *concept · classification* · Integrated geography › Environmental governance
 
-Because national sovereignty is maintained, no country can be forced to join an environmental agreement, only urged to do so. Countries may refuse to follow environmental agreements while others comply, creating a free-rider problem.
+An international environmental agreement is a type of treaty among countries seeking to reach an environmental goal, described as an intergovernmental document intended as legally binding whose primary stated purpose is preventing or managing human impacts on natural resources. An agreement between two nations is called a bilateral environmental agreement, while one among three or more nations is called a multilateral environmental agreement (MEA). Such agreements, primarily produced by the United Nations, cover atmospheric policies, freshwater policies, hazardous waste and substance policies, the marine environment, nature conservation, noise pollution and nuclear safety.
+
+Links: contrasts_with Sovereignty (G001804)
 
 ## Life cycle assessment · `G000338`
 *concept · technique* · Integrated geography › Environmental governance
 
 Life cycle assessment (LCA) is a methodology for assessing the impacts associated with all stages of the life cycle of a commercial product, process, or service. It involves a thorough inventory of energy and materials required across the supply chain to calculate corresponding emissions and cumulative potential environmental impacts. The aim is to document and improve the overall environmental profile of a product by serving as a holistic baseline for comparing carbon footprints.
 
-Links: contrasts_with Environmental impact assessment (G000487); depends_on Type III environmental declaration (ISO 14025) (G000361); is_type_of EIO-LCA (G003640); observed_using Embedded emissions (G003648)
+Links: contrasts_with Environmental impact assessment (G000487); depends_on Type III environmental declaration (ISO 14025) (G000361); depends_on Supply chain (G001604); is_type_of EIO-LCA (G003640); observed_using Embedded emissions (G003648)
 
 ## Marine spatial planning · `G001752` · P
 *concept · process* · Integrated geography › Environmental governance
@@ -915,22 +993,26 @@ A national park is a nature park designated for conservation because of unparall
 ## Nationally determined contribution · `G001690` · P
 *concept · concept* · Integrated geography › Environmental governance
 
-NDCs are commitments by countries to reduce greenhouse gas emissions as part of climate change mitigation. Under the Paris Agreement, countries are obliged to submit pledges called nationally determined contributions (NDCs) on a regular basis.
+Nationally determined contributions (NDCs) are commitments that countries make to reduce their greenhouse gas emissions as part of climate change mitigation. They include the policies and measures needed to achieve the Paris Agreement's global targets, which aim to keep the rise in global surface temperature well below 2 °C above pre-industrial levels and preferably to 1.5 °C. The Paris Agreement requires each of the 195 Parties to prepare, communicate and maintain NDCs, which must be updated every five years, with those due before the 2025 UN Climate Change Conference called NDC 3.0. Before 2015 they were called intended nationally determined contributions (INDCs), which were initial, voluntary and non-binding pledges, whereas NDCs are more committed but also not legally binding.
+
+Links: includes Climate change mitigation (G000861); drives Greenhouse gas emissions (G001067)
 
 ## Natural capital · `G001348` · P
 *concept · concept* · Integrated geography › Environmental governance
 
-Natural capital accounting is a tool for measuring changes in the stock and condition of natural capital. Unpriced natural capital refers to companies or people not paying for their abuse or misuse of nature.
+Natural capital is the world's stock of natural resources, including geology, soils, air, water and all living organisms. It extends the economic notion of capital to goods and services provided by the natural environment, so that a well-maintained forest or river can give a sustainable flow of trees or fish, while over-use can cause a permanent decline. Natural capital also supplies services such as water catchment, erosion control and crop pollination, and because these depend on a healthy, functioning environment, the structure and diversity of habitats and ecosystems are important components of it. Methods called 'natural capital asset checks' help decision-makers understand how changes in natural capital assets will affect human well-being and the economy, while unpriced natural capital refers to nature being exploited or abused without accountability.
 
 ## Nature reserve · `G001233` · P
 *concept · classification* · Integrated geography › Environmental governance
 
-Nature reserves fall into different IUCN categories depending on the level of protection afforded by local laws.
+A nature reserve is a protected area of importance for flora, fauna, funga, or features of geological or other special interest, reserved and managed for conservation and to provide opportunities for study or research. Reserves may be designated by government institutions in some countries, or by private landowners such as charities and research institutions. They fall into different IUCN categories depending on the level of protection afforded by local laws. A nature reserve is normally more strictly protected than a nature park, and various jurisdictions use other terms such as ecological protection area or private protected area.
 
 ## Pigouvian tax · `G001898` · P
 *concept · mechanism* · Integrated geography › Environmental governance
 
 A Pigouvian tax is a tax on a market transaction that creates a negative externality, an additional cost borne by individuals not directly involved in the transaction. Under the Pigouvian concept, the excise tax should be set equal to the cost of the negative externality in order to correct inefficient market outcomes.
+
+Links: associated_with Externality (G002198)
 
 ## Planning and regulation · `NAV-fill-planning-and-regulation` · P
 *heading* · Integrated geography › Environmental governance
@@ -952,22 +1034,26 @@ Groups headings on protected areas and stewardship, including nature reserves, n
 
 The Ramsar Convention is an international treaty for the conservation and sustainable use of wetlands, also known as the Convention on Wetlands. It aims to prevent and halt the encroachment and degradation of wetlands while recognizing their ecological, economic, cultural, scientific, and recreational values. Contracting parties meet every three years at the Conference of the Contracting Parties to adopt decisions and improve the implementation of the convention's objectives.
 
+Links: includes Wetland classification (G003110)
+
 ## Strategic environmental assessment · `G001279` · P
 *concept · process* · Integrated geography › Environmental governance
 
-SEA assesses the likely environmental effects of plans and programmes. The SEA Directive applies to plans and programmes rather than to policies.
+Strategic environmental assessment (SEA) is a systematic decision support process that aims to ensure environmental and possibly other sustainability aspects are considered effectively in policy, plan and program making. It works within a structured and tiered decision framework and is an evidence-based instrument that adds scientific rigor by using suitable assessment methods and techniques. Applied particularly to plans and programs, it can be a structured, participative, open and transparent process based on environmental impact assessment (EIA), prepared by public planning authorities and at times private bodies. For policies it may be applied more flexibly as a possibly non-EIA-based process, and for legislative proposals in political or cabinet decision-making it is a flexible non-EIA-based process.
 
 ## Vienna Convention and Montreal Protocol · `G000553`
 *concept · concept* · Integrated geography › Environmental governance
 
 The Vienna Convention was established in 1985 to protect the ozone layer, and the Montreal Protocol followed it to reduce ozone-depleting substances.
 
+Links: associated_with Ozone layer (G001047)
+
 ## Waste hierarchy · `G001657` · P
 *concept · classification* · Integrated geography › Environmental governance
 
-The hierarchy indicates an order of preference for action to reduce and manage waste, and is usually presented as a pyramid. Source reduction/reuse is the most preferred waste management method, followed by recycling/composting, and lastly combustion and landfilling.
+The waste hierarchy is a tool for evaluating processes that protect the environment alongside resource and energy consumption, ranking actions from most to least favourable, and it is usually shown as a pyramid. It sets preferred program priorities based on sustainability and follows a material or product through successive stages of waste management, representing the latter part of each product's life-cycle. Its aim is to extract the maximum practical benefit from products while generating the minimum amount of waste. Applied properly, it can help prevent greenhouse gas emissions, reduce pollutants, save energy, conserve resources, create jobs and stimulate green technologies, and it shows that sustainable waste management needs an integrated approach rather than only end-of-pipe technical solutions.
 
-Links: includes Composting (G000622)
+Links: contributes_to Refuse disposal (G000600); associated_with Waste (G001410); includes Recycling (G002102); includes Composting (G000622)
 
 ## Carbon markets · `NAV-fill-carbon-markets` · P
 *heading* · Integrated geography › Environmental governance › Economic instruments
@@ -1003,7 +1089,7 @@ Links: contrasts_with Type I environmental label (ecolabel, ISO 14024) (G000376)
 
 Environmental label type 3 is a classification of environmental label that uses life cycle assessment (LCA) calculations, as in carbon labels, organic agriculture and carbon footprint.
 
-Links: contrasts_with Type II environmental label (self-declared environmental claim, ISO 14021) (G000366); contrasts_with Type I environmental label (ecolabel, ISO 14024) (G000376); depends_on Life cycle assessment (G000338)
+Links: contrasts_with Type II environmental label (self-declared environmental claim, ISO 14021) (G000366); contrasts_with Type I environmental label (ecolabel, ISO 14024) (G000376); depends_on Life cycle assessment (G000338); is_type_of Carbon footprint (G000906)
 
 ## Land and marine planning · `NAV-fill-land-and-marine-planning` · P
 *heading* · Integrated geography › Environmental governance › Planning and regulation
@@ -1041,7 +1127,7 @@ Links: modulates Particulate matter (G000602)
 
 Carbon monoxide (CO) is a poisonous, flammable gas that is colorless, odorless, and flavorless. It is primarily produced by the partial combustion of carbon-containing compounds, such as in internal combustion engines or malfunctioning fuel-burning stoves. While it is a highly toxic contaminant that affects indoor air quality and blood circulation, it is also used as a key ingredient in industrial chemistry to produce drugs, fragrances, and fuels.
 
-Links: contributes_to Ground-level ozone (G001950)
+Links: associated_with Flaring (G003690); composes Carbon (G004181); contributes_to Ground-level ozone (G001950)
 
 ## Garbage patch · `G000533`
 *concept · phenomenon* · Integrated geography › Environmental problem › Environmental pollution
@@ -1055,21 +1141,21 @@ Links: exemplifies Water pollution (G000790); contributes_to Marine pollution (G
 
 Waste management or waste disposal includes the processes and actions required to manage waste from its inception to its final disposal. This includes the collection, transport, treatment, and disposal of waste, together with monitoring and regulation of the waste management process and waste-related laws, technologies, and economic mechanisms. Waste itself and poor waste management methods can pose human health harm and environmental harm by polluting air, water, soil, and food.
 
-Links: modulates Water pollution (G000790); includes Sanitary landfill (G000648); includes Incineration (G000784)
+Links: contributes_to Waste hierarchy (G001657); modulates Water pollution (G000790); includes Sanitary landfill (G000648); includes Incineration (G000784)
 
 ## Smog · `G000590`
 *concept · phenomenon* · Integrated geography › Environmental problem › Environmental pollution
 
 Smog is a type of intense air pollution that combines the characteristics of smoke and fog due to its opacity and odor. This visible air pollution is composed of nitrogen oxides, sulfur oxide, ozone, smoke, and other particulates derived from combustion emissions and photochemical reactions. Smog can be categorized as summer smog, which is primarily associated with the photochemical formation of ozone, or winter smog, which is characterized by fossil fuel combustion and atmospheric inversions.
 
-Links: contributes_to Nitrogen oxides (G000440); contributes_to Particulate matter (G000602); modulates Wind (G000003); contributes_to Environmental impact of transport (G000821); composes Ozone (G001230)
+Links: contributes_to Nitrogen oxides (G000440); contributes_to Particulate matter (G000602); modulates Wind (G000003); contributes_to Fossil fuel (G000822); contributes_to Environmental impact of transport (G000821)
 
 ## Soil pollution · `G000763`
 *concept · concept* · Integrated geography › Environmental problem › Environmental pollution
 
 Soil pollution is a form of land degradation caused by the presence of human-made chemicals or other alterations in the natural soil environment. It is typically caused by industrial activity, agricultural chemicals, or improper waste disposal, involving substances such as petroleum hydrocarbons, pesticides, and heavy metals. Concerns regarding soil contamination stem from health risks through direct contact, consumption of plants, or secondary contamination of groundwater.
 
-Links: contributes_to Open dumping (G000636); contributes_to Water pollution (G000790); contributes_to Environmental impact of mining (G000499); contributes_to Hazardous waste (G000416)
+Links: contributes_to Open dumping (G000636); contributes_to Water pollution (G000790); contributes_to Environmental impact of mining (G000499); contributes_to Hazardous waste (G000416); is_type_of Land degradation (G000807)
 
 ## Water pollution · `G000790`
 *concept · phenomenon* · Integrated geography › Environmental problem › Environmental pollution
@@ -1083,7 +1169,7 @@ Links: contributes_to Acid rain (G000537); modulates Dissolved oxygen (G000612);
 
 Composting is the decomposition of easily decomposable organic waste such as fruit, vegetables and food scraps, either naturally or with help to speed it up. It turns plant and food waste into compost, a mixture used as fertilizer and to improve soil's physical, chemical and biological properties.
 
-Links: contrasts_with Incineration (G000784); contrasts_with Sanitary landfill (G000648); contributes_to Nutrient cycle (G000673); includes Municipal solid waste (G001615); includes Waste hierarchy (G001657)
+Links: contributes_to Fertilizer (G001172); measures Carbon-to-nitrogen ratio (G002823); contrasts_with Incineration (G000784); contrasts_with Sanitary landfill (G000648); contributes_to Nutrient cycle (G000673)
 
 ## Incineration · `G000784`
 *concept · technique* · Integrated geography › Environmental problem › Environmental pollution › Refuse disposal
@@ -1121,15 +1207,21 @@ Concepts linking human activity and natural systems, such as planetary boundarie
 
 Hazardous waste treatment covers physical and chemical treatment, biological treatment in which microbes decompose organic matter, and stabilization/solidification. It deals with hazardous waste, which is waste that can damage human health or the environment, for example because it is toxic, reactive or corrosive.
 
+Links: includes Physical and chemical treatment (G000654)
+
 ## Physical and chemical treatment · `G000654`
 *concept · technique* · Integrated geography › Hazardous waste › Hazardous waste treatment
 
 Physical and chemical treatment is a process that changes the physical and chemical characteristics of waste or of the toxic substances contained in it.
 
+Links: includes Hazardous waste treatment (G000634); associated_with Waste (G001410)
+
 ## Stabilization and solidification · `G000656`
 *concept · technique* · Integrated geography › Hazardous waste › Hazardous waste treatment
 
 Stabilization and solidification is a common method for the safe environmental remediation of contaminated land using cement. The cement solidifies the contaminated soil and prevents pollutants from moving into groundwater or streams caused by rain or snowmelt. This technology treats and contains contaminated soil on site, providing an economically viable means of remediation that reduces the need for landfills.
+
+Links: is_type_of Environmental remediation (G001500)
 
 ## Air quality · `NAV-fill-air-quality` · P
 *heading* · Integrated geography › Pollution and environmental degradation
@@ -1149,7 +1241,7 @@ Human-caused and natural pressures on the environment, including desertification
 ## Pollution control · `NAV-review-pollution-control` · P
 *heading* · Integrated geography › Pollution and environmental degradation
 
-_No description yet._
+Groups pollution control topics, including cleaner production.
 
 ## Pollution pathways · `NAV-fill-pollution-pathways` · P
 *heading* · Integrated geography › Pollution and environmental degradation
@@ -1208,71 +1300,77 @@ Links: contributes_to Renewable energy (G000497); contributes_to Nonrenewable re
 
 The multiple use concept holds that forest management should have several purposes, since forests serve as wildlife habitat, recreation areas and water sources, and help maintain soil fertility.
 
+Links: contributes_to Habitat (G001154); contributes_to Soil fertility (G001259)
+
 ## Natural resource · `G000662`
 *concept · concept* · Integrated geography › Resources
 
 Natural resources are materials and components found within the environment that are drawn from nature and used with few modifications. These resources can exist as separate entities like freshwater and air, or as materials that must be processed by industries into economically useful forms such as metal ores and petroleum. Natural resources are classified as renewable if they can be restored by natural processes, while non-renewable resources can only be extracted once. The allocation of these resources often leads to economic and political confrontations due to increasing scarcity and their role as a basis for many national economies.
 
-Links: is_type_of Fossil fuel (G000822); contrasts_with Knowledge economy (G001864); occurs_in Camping (G002616); contributes_to Economic rent (G003642)
+Links: associated_with Resource curse (G000933); is_type_of Fossil fuel (G000822); contrasts_with Knowledge economy (G001864); occurs_in Camping (G002616); contributes_to Economic rent (G003642)
 
 ## Renewable energy · `G000497`
 *concept · concept* · Integrated geography › Resources
 
 Renewable energy is energy made from renewable natural resources, such as water, wind, sunlight and geothermal heat, that are replenished on a human timescale. The most widely used types are solar energy, wind power, bioenergy and hydropower; nuclear power is not considered renewable because it relies on non-renewable fuel.
 
-Links: depends_on Renewable resource (G000544); contributes_to Energy security (G000315); drives Wind (G000003); drives Solar radiation (G000772); exemplifies Wind (G000003)
+Links: depends_on Renewable resource (G000544); contributes_to Energy security (G000315); drives Wind (G000003); drives Solar radiation (G000772); contributes_to Climate change mitigation (G000861)
 
 ## Resource management · `G000494`
 *concept · concept* · Integrated geography › Resources
 
 Natural resource management is the management of natural resources such as land, water, soil, plants, and animals with a focus on stewardship for present and future generations. It integrates land use planning, biodiversity conservation, and the sustainability of industries like agriculture and forestry by managing the interaction between people and natural landscapes. This approach utilizes a scientific and technical understanding of ecology and resource life-supporting capacity to ensure the health and productivity of landscapes.
 
-Links: contrasts_with Domestication (G001567); exemplifies Acequia (G003434)
+Links: includes Catchment management (G000942); contrasts_with Domestication (G001567); exemplifies Acequia (G003434)
 
 ## Immutable resource · `G000551`
 *concept · concept* · Integrated geography › Resources › Natural resource
 
 Immutable resources are renewable, cycling resources whose quality does not change after use, such as sunlight, wind and air.
 
+Links: includes Resources (G000050)
+
 ## Mutable resource · `G000543`
 *concept · concept* · Integrated geography › Resources › Natural resource
 
 Mutable resources are renewable resources that cycle but change physically, in quantity and in quality, after use.
+
+Links: includes Resources (G000050)
 
 ## Natural resource crisis · `G000538`
 *concept · concept* · Integrated geography › Resources › Natural resource
 
 Natural resource crises are problems involving resources, such as degradation, scarcity or change of existing resources, mostly caused by population increase.
 
-Links: contributes_to Natural resource degradation (G000496)
+Links: contributes_to Natural resource degradation (G000496); contributes_to Resources (G000050)
 
 ## Nonrenewable resource · `G000520`
 *concept · concept* · Integrated geography › Resources › Natural resource
 
 A nonrenewable resource, also known as a finite resource, is a natural resource that cannot be replaced by natural means at a pace quick enough to keep up with consumption. Examples include carbon-based fossil fuels like coal, petroleum, and natural gas, as well as earth minerals, metal ores, and groundwater in certain aquifers. These resources are considered nonrenewable because nature cannot recreate them to replace what is consumed.
 
-Links: contrasts_with Renewable resource (G000544); overlaps Recyclable resource (G000556); exemplifies Crude oil (G000730); contributes_to Energy security (G000315)
+Links: contrasts_with Renewable resource (G000544); overlaps Recyclable resource (G000556); exemplifies Crude oil (G000730); contributes_to Energy security (G000315); exemplifies Natural gas (G001291)
 
 ## Recyclable resource · `G000556`
 *concept · concept* · Integrated geography › Resources › Natural resource
 
 Recyclable resource refers to waste materials that can be converted into new materials and objects through a transformation process. This process serves as an alternative to conventional waste disposal by saving materials and reducing the consumption of fresh raw materials. Recycling helps lower greenhouse gas emissions and reduces energy use, air pollution from incineration, and water pollution from landfilling.
 
-Links: overlaps Nonrenewable resource (G000520); contrasts_with Renewable resource (G000544)
+Links: overlaps Nonrenewable resource (G000520); contrasts_with Renewable resource (G000544); associated_with Recycling (G002102); contributes_to Greenhouse gas emissions (G001067)
 
 ## Renewable resource · `G000544`
 *concept · concept* · Integrated geography › Resources › Natural resource
 
 A renewable resource, also known as a flow resource, is a natural resource that replenishes to replace the portion depleted by usage and consumption within a human time scale. These resources are part of Earth's natural environment and comprise the largest components of its ecosphere. Examples of renewable resources include fresh water, agricultural products, and renewable energy sources such as solar, geothermal, and wind power.
 
-Links: contrasts_with Nonrenewable resource (G000520); contrasts_with Recyclable resource (G000556); depends_on Renewable energy (G000497); depends_on Maximum sustainable yield (G002006)
+Links: contrasts_with Nonrenewable resource (G000520); contrasts_with Recyclable resource (G000556); depends_on Renewable energy (G000497); exemplifies Osmotic power (G002688); depends_on Maximum sustainable yield (G002006)
 
 ## Natural resource management · `G000382`
 *concept · concept* · Integrated geography › Resources › Resource management
 
 Natural resource management is the management of natural resources such as land, water, soil, plants, and animals with a focus on how management affects the quality of life for present and future generations. It involves managing the interaction between people and natural landscapes by integrating land use planning, biodiversity conservation, and the sustainability of industries like agriculture and forestry. The practice relies on a scientific and technical understanding of resources and ecology to maintain the health and productivity of landscapes that support human livelihoods.
 
-Links: contributes_to Sustainability (G000053); is_type_of Ecosystem management (G002295)
+Links: contributes_to Sustainability (G000053); contributes_to Geodesy (G001133); is_type_of Ecosystem management (G002295)
 
 ## Private property regime · `G000577`
 *concept · concept* · Integrated geography › Resources › Resource management › Natural resource management
@@ -1291,12 +1389,14 @@ Links: contrasts_with Private property regime (G000577)
 ## Bioplastic · `G000903` · P
 *concept · material* · Integrated geography › Sustainability
 
-Bioplastics are typically plastics manufactured from bio-based polymers. Bioplastics are bio-based polymers with two sustainability concepts: biodegradability and renewability.
+Bioplastics, or bio-based plastics, are plastic materials produced from renewable biomass sources rather than petrochemical sources. This definition distinguishes them from biodegradable plastics, which degrade through the natural action of microorganisms such as algae or bacteria. Four main classes are described: natural biopolymers, chemically synthesized bioplastics from sugar derivatives and lipids, microbially synthesized bioplastics such as PHA, and non-biodegradable drop-in bioplastics such as Bio-PE and Bio-PET. The first three classes are biodegradable and the last is durable, because whether a plastic degrades depends on its molecular structure rather than on whether its raw material is fossilized. Bioplastics remain topical in the context of the bioeconomy and the circular economy.
 
 ## Ecological footprint · `G000947` · P
 *concept · index* · Integrated geography › Sustainability
 
-Ecological footprint assesses human pressure on the environment and natural resources. Footprint accounts compare the biologically productive area occupied by consumption with the productive area available.
+The ecological footprint measures human demand on natural capital, meaning the quantity of nature needed to support people and their economies. It works through an ecological accounting system that contrasts the biologically productive area people use for their consumption with the biologically productive area available in a region, nation or the world, called biocapacity. Footprint and biocapacity can be compared at individual, regional, national or global scale, and both change every year with population, per-person consumption, production efficiency and ecosystem productivity. Global Footprint Network estimates that by 2022 humanity was using natural capital 71% faster than Earth can renew it, equal to 1.71 planet Earths, and this overuse is called ecological overshoot. Because the accounts show whether human activities operate within the planet's means, the metric is a central measure of sustainability and is widely used in sustainability assessments.
+
+Links: associated_with Biocapacity (G000940); measures Sustainability measurement (G002288); measures Resources (G000050)
 
 ## Environmental indicator · `G001979` · P
 *concept · index* · Integrated geography › Sustainability
@@ -1315,18 +1415,18 @@ Indicators and metrics for measuring environmental condition and sustainability,
 
 Recycling is the process of converting waste materials into new materials and objects. Waste management regulators encourage industries to reduce, reuse and recycle waste due to environmental and socioeconomic concerns. Unsound e-waste recycling can release up to 1000 different chemical substances, including known neurotoxicants such as lead.
 
-Links: is_type_of Composting (G000622)
+Links: associated_with Recyclable resource (G000556); includes Waste hierarchy (G001657); includes Downcycling (G003632); part_of Biogeochemical cycle (G001079); is_type_of Composting (G000622)
 
 ## Sustainability measurement · `G002288` · P
 *concept · concept* · Integrated geography › Sustainability
 
 Sustainability measurement is a set of frameworks or indicators used to measure how sustainable something is. Ecological footprint measures the total land area required to maintain food, water, energy and waste-disposal demands per person, product or city.
 
-Links: includes Human Development Index (G000760)
+Links: measures Ecological footprint (G000947); includes Human Development Index (G000760)
 
 ## Sustainability metrics and indices · `G002541` · P
 *concept · index* · Integrated geography › Sustainability
 
-Sustainability metrics are invented measures and are often arbitrary approximations. Aggregate sustainability indices give a more nuanced view of development than economic aggregates such as GDP.
+Sustainability metrics and indices are measures that use numbers to quantify the environmental, social and economic aspects of the world. Because there is no universal standard, there are multiple perspectives on how to measure sustainability, and different disciplines and international organizations have offered their own measures or indicators. Sustainability indicators, indices and reporting systems have become increasingly popular in both the public and private sectors, but their effectiveness in influencing actual policy and practice often remains limited.
 
-Links: exemplified_by Human Development Index (G000760)
+Links: measures Sustainability (G000053); measures Development (G000044); exemplified_by Human Development Index (G000760)

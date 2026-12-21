@@ -5,7 +5,9 @@
 ## Regional geography · `G000062`
 *concept · discipline* · top level
 
-Regional geography is one of the major traditions of geography. It focuses on the interaction of different cultural and natural geofactors in a specific land or landscape. In contrast, systematic geography concentrates on a specific geofactor at the global level.
+Regional geography is one of the major traditions of geography, focused on the interaction of different cultural and natural geofactors in a specific land or landscape. It pays attention to the unique characteristics of a region and to regionalization, the techniques of delineating space into regions; it is rooted in German-speaking countries and rests on the study of Länder (spatial individuals) and Landschaften (spatial types). It was the central paradigm in geography from the second half of the 19th century to the first half of the 20th century, but was criticised for being descriptive and lacking theory, especially during the 1950s and the quantitative revolution. Its counterpart, systematic geography, concentrates on a specific geofactor at the global level, and regional geography has influenced economic geography and geomorphology while still being taught in some universities as a study of the major world regions.
+
+Links: studied_by Landscape (G001036)
 
 ## Chorology · `G002415` · P
 *concept · discipline* · Regional geography
@@ -17,6 +19,8 @@ Chorology aims to comprehend the earth's surface as a whole in its actual arrang
 
 Historical regions are geographical regions that had cultural, ethnic, linguistic, or political significance as distinct entities at some point in recorded history, regardless of later borders. Some historical regions remain 'active', being both a recognized contemporary region and a historical one, as with Moravia in the Czech Republic.
 
+Links: exemplifies Region (G001046)
+
 ## Macroregion · `G002479` · P
 *concept · region* · Regional geography
 
@@ -27,19 +31,21 @@ A macroregion is a geopolitical subdivision that encompasses several traditional
 
 The Mekong basin is the drainage area of the Mekong River, a transboundary river in East and Southeast Asia. The river originates from the Tibetan Plateau and flows through China, Myanmar, Laos, Thailand, Cambodia, and Vietnam. The basin's ecosystem faces serious problems, including exacerbated droughts, due to the construction of hydroelectric dams.
 
-Links: contributes_to Delta (G000036); exemplified_by Hydrology (G000030); overlaps Thailand (G000063)
+Links: contributes_to Delta (G000036); exemplified_by Hydrology (G000030); overlaps Thailand (G000063); includes Drainage (G001318)
 
 ## Microregion · `G003861` · P
 *concept · region* · Regional geography
 
 A microregion is a geographic region. A microregion's size lies between that of a community and that of a district.
 
+Links: exemplifies Region (G001046)
+
 ## Region · `G001046` · P
 *concept · region* · Regional geography
 
 Geographical regions are mostly described by imprecisely defined and sometimes transitory boundaries, except in human geography, where boundaries such as national borders are defined in law. Regions are held to objectively exist, although perceptions can make their concept blurry.
 
-Links: includes North America (G004175)
+Links: is_type_of Homosphere (G000529); exemplifies European culture area (G000539); is_type_of Biodiversity hotspot (G001336); is_type_of Free trade area (G001474); depends_on Species–area relationship (G001712)
 
 ## Regional case studies · `NAV-fill-regional-case-studies` · P
 *heading* · Regional geography
@@ -70,16 +76,16 @@ Links: exemplifies Desert (G000021); occurs_in Dune (G000015); occurs_in Inselbe
 
 Southeast Asia is the south-eastern subregion of Asia, lying south of China, east of the Indian subcontinent and northwest of mainland Australia. It is bordered by East Asia to the north, South Asia and the Bay of Bengal to the west, Oceania and the Pacific Ocean to the east, and Australia and the Indian Ocean to the south. The region lies near the intersection of geological plates and has heavy seismic and volcanic activity, especially in the Philippines and Indonesia.
 
-Links: occurs_in Monsoon (G000037); occurs_in Deforestation (G000806); occurs_in Rice (G001797); includes Rimland theory (G002089); occurs_in Haze (G002140)
+Links: occurs_in Monsoon (G000037); exemplifies Domino theory (G003630); occurs_in Deforestation (G000806); occurs_in Rice (G001797); includes Rimland theory (G002089)
 
 ## Thailand · `G000063`
 *concept · region* · Regional geography
 
 Thailand, officially the Kingdom of Thailand, is a country located in Mainland Southeast Asia. It shares land borders with Myanmar, Laos, Cambodia, and Malaysia, while its maritime boundaries include the Gulf of Thailand and the Andaman Sea. The country has a population of nearly 66 million people and its capital is Bangkok.
 
-Links: overlaps Mekong basin (G000065); exemplified_by Demographic transition model (G000910); occurs_in Demographic transition (G001001); occurs_in Paddy field (G001186); occurs_in Offshoring (G001632)
+Links: part_of Indonesia–Malaysia–Thailand Growth Triangle (G003786); overlaps Mekong basin (G000065); exemplified_by Demographic transition model (G000910); occurs_in Demographic transition (G001001); occurs_in Paddy field (G001186)
 
 ## Vernacular geography · `G002039` · P
 *concept · concept* · Regional geography
 
-Vernacular geography is about people's own definitions of places.
+Vernacular geography is the sense of place that is revealed in ordinary people's language. The descriptive terms people commonly use do not necessarily follow official or current names, and the places they describe often lack clear, rigid boundaries, so the same name may refer to more than one feature or one feature may carry several names. Research by the Ordnance Survey is trying to understand the landmarks, streets, open spaces, water bodies, landforms, fields and woods that people refer to in this way. When people refer to geographical regions in vernacular form, these are called imprecise regions, such as the American Midwest, the British Midlands, Silicon Valley, New York's Upper East Side or the Latin Quarter of Paris.
