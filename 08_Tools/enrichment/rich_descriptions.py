@@ -106,7 +106,15 @@ def run():
                 p["WEN"] = w
             packs[c["id"]] = p
         ask_ids = [c for c in group if "WEN" in packs[c["id"]]]
-        draft = fm.parse_json(fm.ask(fm.SONNET, DRAFT, "\n".join(fm.block(c, packs[c["id"]], parents) for c in ask_ids))) if ask_ids else {}
+        draft = {}
+        for attempt in range(2):  # a reply that is not valid JSON is retried once, then the group is recorded as failed
+            if not ask_ids:
+                break
+            try:
+                draft = fm.parse_json(fm.ask(fm.SONNET, DRAFT, "\n".join(fm.block(c, packs[c["id"]], parents) for c in ask_ids)))
+                break
+            except ValueError:
+                draft = {}
         checks, items = {}, []
         for c in group:
             for n, s in enumerate(draft.get(c["id"]) or []):
