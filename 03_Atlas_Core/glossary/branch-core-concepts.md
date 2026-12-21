@@ -95,7 +95,7 @@ Groups headings on position and reference systems for time and sky, including ti
 ## Prime meridian · `G001021` · P
 *concept · concept* · Core concepts
 
-A prime meridian is the meridian chosen to be zero degrees longitude, serving as the line from which all locations east and west are measured. The prime meridian divides the Earth into eastern and western hemispheres, in the same way the equator divides northern and southern hemispheres.
+A prime meridian is a meridian, or line of longitude, in a geographic coordinate system at which longitude is defined to be 0°. Together with its anti-meridian, the 180th meridian, it forms a great ellipse on a spheroid and divides the body into the Eastern Hemisphere and the Western Hemisphere. Unlike the equator, the prime meridian is astronomically arbitrary, and none of Earth's historic prime meridians has a basis in physical geography. Earth's current international standard is the IERS Reference Meridian, which is derived from the Greenwich Meridian, the previous standard, but differs slightly from it. Longitudes on Earth are measured from it to 180° east and west.
 
 Links: exemplifies Meridian (geography) (G001012); associated_with Longitude (G001017); contrasts_with Equator (G000771); part_of Geographic coordinate system (G000521)
 

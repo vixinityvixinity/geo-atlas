@@ -163,7 +163,7 @@ Links: depends_on Inclined orbit (G000614); measures Axial tilt (G000407)
 ## Endosphere · `G003651` · P
 *concept · environment* · Physical geography
 
-Endosphere refers to the inside of plant tissues, where some microbes live as opposed to outside on the plant surface (episphere). Endophytes penetrate and occupy internal plant tissues, forming the endospheric microbiome, and fungi such as arbuscular mycorrhizae are its dominant colonizers.
+The endosphere is the internal tissue of plants, which some microorganisms such as endophytes penetrate and occupy, forming the endospheric microbiome. Arbuscular mycorrhizal and other endophytic fungi are the dominant colonizers, while bacteria and to some degree archaea are also important members of endosphere communities. Some of these endophytic microbes interact with their host and give plants obvious benefits. Unlike the rhizosphere and the rhizoplane, the endosphere harbors highly specific microbial communities, whose diversity is generally lower than that of the microbial community outside the plant and may differ between above- and below-ground tissues.
 
 ## Energy carrier · `G003652` · P
 *concept · concept* · Physical geography
@@ -302,7 +302,7 @@ Links: part_of Lithosphere (G000310); part_of Biosphere (G000323); part_of Hydro
 ## Nutation · `G002918` · P
 *concept · phenomenon* · Physical geography
 
-Nutation occurs because the gravitational forces are not constant, varying as the Earth revolves around the Sun and the Moon revolves around the Earth. Precession and nutation are caused principally by the gravitational forces of the Moon and Sun acting on the non-spherical figure of the Earth.
+Nutation is a rocking, swaying or nodding motion in the axis of rotation of a largely axially symmetric object such as a gyroscope, planet or bullet in flight. In an appropriate reference frame it is defined as a change in the second Euler angle, and if not caused by external forces it is called free nutation or Euler nutation. Astronomers distinguish precession, a steady long-term change in the axis of rotation, from nutation, the combined effect of similar shorter-term variations, though in spacecraft dynamics precession is sometimes called nutation.
 
 Links: contrasts_with Precession (G000609)
 
@@ -358,7 +358,7 @@ Links: modulates Agricultural geography (G000045); includes Soil taxonomy (G0006
 ## Specific heat capacity · `G002603` · P
 *concept · property* · Physical geography
 
-Specific heat capacity is the amount of heat needed to raise the temperature of one unit of mass of a substance by one unit of temperature. Specific heat capacity is typically determined by measuring the heat capacity of a sample with a calorimeter and dividing by the sample's mass.
+Specific heat capacity (symbol c) is the amount of heat that must be added to one unit of mass of a substance to raise its temperature by one unit, or more formally the heat capacity of a sample divided by its mass. Its SI unit is joule per kilogram per kelvin, and it often varies with temperature and differs for each state of matter, while during a phase transition it is technically undefined because the heat changes the state rather than the temperature. Liquid water has one of the highest values among common substances, about 4184 J⋅kg−1⋅K−1 at 20 °C, compared with about 2093 for ice just below 0 °C, 449 for iron and 790 for granite. For gases the value is significantly higher when expansion is allowed during heating (constant pressure, cp) than in a closed vessel (constant volume, cV), and their quotient is the heat capacity ratio.
 
 Links: associated_with Heat capacity (G003159); modulates Temperature (G000319); exemplifies Granite (G000644)
 
@@ -550,7 +550,7 @@ Links: is_type_of Antitropical distribution (G003463); drives Geodispersal (G003
 ## Ecological island · `G003301` · P
 *concept · environment* · Physical geography › Biogeography
 
-Ecological islands are small, isolated habitat patches formed by landscape features such as sinkholes and bedrock outcrops. The term ecological island is used in New Zealand, and increasingly in Australia, for an area of land isolated from surrounding land, not necessarily an actual island.
+An ecological island is a term used in New Zealand, and increasingly in Australia, for an area of land, not necessarily an actual island, that is isolated from the surrounding land. The isolation may be natural or artificial, and a natural micro-habitat exists within a larger, differing ecosystem. In New Zealand the term refers to one of several types of nationally protected areas, including artificial ecological islands (mainland islands), where non-native predator species have been eradicated, native species are reintroduced, and a border is maintained to keep non-native species out. Their ultimate goal is to recreate a microcosm of the country as it was before human arrival, usually with controlled public access and scientific study, and fences built only to protect farm animals or a single species from specific predators do not count.
 
 Links: exemplifies Island (G001225); contributes_to Sinkhole (G000682)
 
@@ -969,7 +969,7 @@ Links: exemplifies Holocene extinction (G001200); exemplifies Extinction (G00129
 ## Flowering plant · `G004252` · P
 *concept · classification* · Physical geography › Biogeography › Biodiversity
 
-Flowering plants are the most successful plant group in terms of diversity. Flowering plants have vessel elements in their xylem, which are very efficient water-conducting cells, in addition to tracheids. Many flowering plants are threatened by habitat destruction and by climate change.
+Flowering plants, or angiosperms, are plants that bear flowers and fruits, and they form the clade Angiospermae (Magnoliophyta), with seeds enclosed within a fruit. They are distinguished from gymnosperms, the other major seed plant clade, by having flowers, xylem made of vessel elements instead of tracheids, endosperm within the seeds, and fruits that completely envelop the seeds. Their ancestors diverged from the ancestor of living gymnosperms over 300 million years ago, and angiosperms diversified explosively in the Cretaceous to become the dominant plants on the planet, with about 300,000 known species. Agriculture depends almost entirely on them, since cereals of the grass family Poaceae such as rice, maize and wheat provide half of the world's staple calorie intake.
 
 Links: exemplifies Plietesials (G003938); depends_on Agriculture (G001026); is_type_of Forb (G003700)
 
@@ -1035,7 +1035,7 @@ Links: drives Extinction debt (G003672); contributes_to Biodiversity (G000313)
 ## Holocene extinction · `G001200` · P
 *concept · phenomenon* · Physical geography › Biogeography › Biodiversity
 
-The Holocene extinction is described as an ongoing sixth mass extinction event affecting Earth's biota. Holocene extinctions were greater than Pleistocene extinctions, especially for large terrestrial vertebrates; climate played an important role, but humans may have had compounding effects.
+The Holocene or Anthropocene extinction is an ongoing extinction event caused by human activity in the current geological epoch, affecting plants and animals on land and in the sea. It is sometimes called the sixth extinction, though that name can also describe the Capitanian. It is driven by anthropogenic climate change, destruction of wetlands, deforestation, overfishing, ocean acidification, population and economic growth, and rising consumption, along with pollution and overexploitation of resources. Current extinction rates are estimated at 100 to 1,000 times natural background rates, and major extinctions have been recorded on all continents and various islands. It was preceded by the Late Pleistocene extinctions at the end of the last ice age, to which human activity also likely contributed.
 
 Links: is_type_of Extinction (G001292); exemplifies Extinction event (G001428); contributes_to Biodiversity (G000313); contributes_to Climate (G001009); occurs_in Holocene (G001411)
 
@@ -1092,7 +1092,7 @@ Links: associated_with Metapopulation (G003233)
 ## Mammal · `G004272` · P
 *concept · classification* · Physical geography › Biogeography › Biodiversity
 
-Mammals are characterized by milk-producing mammary glands for feeding their young, a broad neocortex, fur or hair, and three middle ear bones. The number of recognized mammal species has increased through time. The IUCN Red List has assessed the conservation status of 5,488 mammal species.
+A mammal is a vertebrate animal of the class Mammalia, characterized by milk-producing mammary glands for feeding young, a broad neocortex, fur or hair, and three middle ear bones. These characteristics distinguish mammals from reptiles and birds, from which their ancestors diverged in the Carboniferous period over 300 million years ago. Mammals originated from cynodonts, an advanced group of therapsids, during the Late Triassic to Early Jurassic, and achieved their modern diversity in the Paleogene and Neogene after the extinction of non-avian dinosaurs. Around 6,640 extant species are divided into 27 orders, the largest being rodents, bats and eulipotyphlans, followed by primates, even-toed ungulates and Carnivora. Mammals are the only living members of Synapsida, which together with Sauropsida (reptiles and birds) forms the larger Amniota clade.
 
 Links: exemplifies Bergmann's rule (G002655)
 
@@ -1233,7 +1233,7 @@ Links: contributes_to Overgrazing (G000846); contributes_to Grassland (G001184)
 ## Land restoration · `G004268` · P
 *concept · process* · Physical geography › Biogeography › Biodiversity › Ecological restoration
 
-Land restoration is the process of returning land to a different or previous state for an intended purpose. Ecological degradation, which land restoration addresses, is usually a consequence of human influence. Adaptive management is the primary method used in managing land restoration projects.
+Land restoration, which may include renaturalisation or rewilding, is the process of restoring land to a different or previous state with an intended purpose. That purpose can be making land safe for humans, plants and animals, stabilizing ecological communities, cleaning up pollution, creating novel ecosystems, or restoring a historical condition such as how indigenous people managed the land. It serves as an antidote to ecological destruction or degradation, which is usually a consequence of human influence such as pollution, deforestation, salination or species endangerment. Land restoration is not the same as land reclamation, where existing ecosystems are altered or destroyed to make way for cultivation or construction, and it can enhance the supply of valuable ecosystem services.
 
 Links: drives Adaptive management (G001999)
 
@@ -1450,7 +1450,7 @@ Links: measures Temperature (G000319)
 ## Holdridge life zones · `G002458` · P
 *concept · classification* · Physical geography › Biogeography › Biome › Life zone
 
-The Holdridge life zone system is a global bioclimatic scheme for classifying land areas. Life zones are determined from climatic inputs, including annual precipitation and biotemperature. The system assumes that soil and climax vegetation can be mapped once the climate is known.
+The Holdridge life zones system is a global bioclimatic scheme for the classification of land areas. A basic assumption is that both soil and the climax vegetation can be mapped once the climate is known. It was first published by Leslie Holdridge in 1947 and updated in 1967. It is a relatively simple system, based on few empirical data, that gives objective criteria.
 
 Links: depends_on Climate (G001009); depends_on Precipitation (G001018)
 
@@ -1644,7 +1644,7 @@ Links: associated_with Limiting similarity (G003821)
 ## Cyclic succession · `G003607` · P
 *concept · phenomenon* · Physical geography › Biogeography › Ecology
 
-Cyclic succession is a pattern of vegetation change in which a small number of species replace each other over time without large-scale disturbance. Observations of cyclic replacement provided evidence against the traditional Clementsian view of a stable end-state climax community.
+Cyclic succession is a pattern of vegetation change in which a small number of species tend to replace each other over time in the absence of large-scale disturbance. Used narrowly, the term refers to processes not initiated by wholesale exogenous disturbances or long-term physical changes in the environment. Observations of cyclic replacement have provided evidence against the traditional Clementsian view of an end-state climax community with stable species compositions. It is one of several kinds of ecological succession, a concept in community ecology, and differs from broader cyclic processes such as insect outbreaks resetting a community in secondary succession, where entire species groups rather than single species are exchanged. On geologic time scales, climate cycles can also produce cyclic vegetation changes by directly altering the physical environment.
 
 Links: contrasts_with Climax community (G001631)
 
@@ -1735,7 +1735,7 @@ Feeding relationships within ecosystems, including trophic levels, food chains, 
 ## Feral cat · `G003686` · P
 *concept · entity* · Physical geography › Biogeography › Ecology
 
-Free-ranging cats include feral cats, which are unowned and completely independent of humans, and semi-feral cats, which humans feed or shelter. Feral cats are devastating to wildlife, especially birds, and conservation biologists consider them to be one of the worst invasive species.
+A feral cat is an unowned domestic cat (Felis catus) that lives freely outdoors, avoids human contact and usually remains hidden from humans. Feral cats may breed over dozens of generations and become a mesopredator or even a local apex predator in urban, savannah and bushland environments, especially on islands where native animals did not evolve alongside natural predators. Of the 700 million cats in the world, an estimated 480 million are feral, and they are devastating to wildlife, especially birds, so conservation biologists consider them one of the worst invasive species and the IUCN lists them among the 100 worst invasive alien species. Control attempts are widespread but have greatest impact within purpose-fenced reserves, and scientific evidence shows that trap-neuter-return programs are not effective at controlling populations. Feral cats are often differentiated from stray cats, which live near humans, rely indirectly on them and may be more open to human contact, though the distinction varies between countries.
 
 Links: exemplifies Invasive species (G001156)
 
@@ -1794,7 +1794,7 @@ Links: associated_with Extinction (G001292); contributes_to Population size (G00
 ## Niche construction · `G003894` · P
 *concept · process* · Physical geography › Biogeography › Ecology
 
-Niche construction is the modification of environmental components through an organism's activities. Niche construction theory posits that organism-mediated modifications to the environment can change selection pressures and influence the evolutionary trajectories of natural populations.
+Niche construction is the ecological process by which an organism alters its own or another species' local environment. The alterations can be physical changes to the environment, or the active movement of an organism from one habitat to another where it experiences different environmental pressures. Examples include the building of nests and burrows by animals, the creation of shade, the influencing of wind speed, and alterations to nutrient cycling by plants. The modifications are often beneficial to the constructor but not always, as when organisms dump detritus and degrade their own local environments. Within some evolutionary frameworks, niche construction can give rise to ecological inheritance, in which the organism constructs new environments characterized by specific selective pressures.
 
 ## Omnivore · `G003155` · P
 *concept · classification* · Physical geography › Biogeography › Ecology
@@ -1858,7 +1858,7 @@ Concepts about biological species and the ecological communities and groupings t
 ## Species pool · `G004022` · P
 *concept · concept* · Physical geography › Biogeography › Ecology
 
-A regional species pool comprises all species available to colonize a focal site. The species pool concept holds that local variation in community patterns depends mainly on species availability, which is driven by historical diversification and dispersal at continental and landscape scales.
+The species pool is the ecological and biogeographical concept describing all species available that could potentially colonize and inhabit a focal habitat area. It stresses that local communities are not closed systems, since the species at a local site typically came from elsewhere, and it derives from MacArthur and Wilson's Island Biogeography Theory. It helps explain the composition and richness of local communities and how they are influenced by biogeographic and evolutionary processes acting at large spatial and temporal scales. Most local communities hold only a fraction of their species pool, and the absent portion, called dark diversity, is used to understand processes influencing local communities.
 
 Links: depends_on Dark diversity (G003609); contributes_to Community (ecology) (G001482)
 
@@ -2716,12 +2716,12 @@ Links: includes Azores High (G001634); includes Icelandic Low (G001650)
 ## North Pacific Oscillation · `G003902` · P
 *concept · phenomenon* · Physical geography › Climatology
 
-NPO/WP variability is a large-scale north-south dipole in sea level pressure and geopotential height over the Pacific. The NPO has two opposing modes, Aleutians below normal temperature and Aleutians above normal temperature, with Edmonton temperature anomalies of the opposite sign.
+The North Pacific Oscillation (NPO) is a teleconnection pattern first described by Walker and Bliss, characterized by a north–south seesaw in sea-level pressure over the North Pacific Ocean. Rogers used surface air temperature from St. Paul, Alaska, and Edmonton to identify two phases: an Aleutian below (AB) phase with a deepened, eastward-shifted Aleutian Low, and an Aleutian above (AA) phase that is the opposite. In the positive (AB) phase, sea-level pressure is enhanced over a large subtropical region reaching poleward to 40°N and reduced at higher latitudes, and westerlies strengthen over the central Pacific. In that phase, winters are mild along much of the North American west coast but cooler than usual over Eastern Siberia and the US South-West, and precipitation is higher than usual over Alaska and the Great Plains. The NPO's effects propagate into the subtropics and tropics through another climate mode, the Pacific Meridional Mode, and the North Pacific Gyre Oscillation (NPGO) is its oceanic expression.
 
 ## Pacific Centennial Oscillation · `G003915` · P
 *concept · phenomenon* · Physical geography › Climatology
 
-The Pacific Centennial Oscillation is centennial-scale internal climate variability in the equatorial Pacific that appears in coupled climate models without external forcing. Several climate models show a centennial-scale cycle in Pacific Ocean temperatures, with fluctuations of about 0.5 °C.
+The Pacific Centennial Oscillation is a climate oscillation predicted by some climate models, which show a centennial-scale cycle in Pacific Ocean temperatures with fluctuations of about 0.5 °C, mostly concentrated below the surface of the Western Pacific. Pacific sea surface temperature variability matters because it influences precipitation regimes in the Americas, and observational data make it hard to determine long-term trends and patterns. Its predicted effects resemble the El Niño Southern Oscillation, it may be responsible for recent La Niña-like trends and changes in the east–west Pacific temperature gradient since 1900, and in one model it drives long droughts in the Southwestern United States such as the 2011–2017 California drought. The cycle might be a model artifact, since later research suggests centennial cycles can result from an overly long Pacific cold tongue, though genuine centennial cycles cannot be ruled out.
 
 Links: exemplifies Climate (G001009)
 
@@ -2742,7 +2742,7 @@ Links: overlaps Interdecadal Pacific oscillation (G002174); modulates Drought (G
 ## Pacific–North American teleconnection pattern · `G002539` · P
 *concept · phenomenon* · Physical geography › Climatology
 
-The PNA reflects a quadripole pattern of 500 millibar height anomalies, with anomalies of similar sign located south of the Aleutian Islands and over the southeastern United States. The PNA is one of the most prominent modes of low-frequency variability in the Northern Hemisphere extratropics.
+The Pacific–North American teleconnection pattern (PNA) is a large-scale weather pattern with positive and negative modes that relates the atmospheric circulation over the North Pacific Ocean to that over the North American continent. It can be diagnosed from the arrangement of anomalous geopotential heights or air pressures over the North Pacific and North America, and it is the second leading mode of natural climate variability in the higher latitudes of the Northern Hemisphere, behind the Arctic Oscillation or North Atlantic Oscillation. The positive phase has anomalously low geopotential heights south of the Aleutian Islands and over the southeastern U.S., straddling high heights from Hawaii to the U.S. Intermountain West, which amplifies the average western ridge and eastern trough over North America. The negative phase shows the opposite pattern over the same regions and damps the long-term average conditions.
 
 Links: occurs_in North America (G004175); modulates Weather (G000333)
 
@@ -2784,7 +2784,7 @@ Links: drives Milankovitch cycles (G000365); measures Global warming potential (
 ## Representative Concentration Pathway · `G001691` · P
 *concept · model* · Physical geography › Climatology
 
-RCPs provide projected greenhouse gas concentrations that include all major anthropogenic greenhouse gases, produced for climate change research. Four RCPs were developed spanning a broad range of radiative forcing in 2100 (2.6, 4.5, 6.0 and 8.5 W/m²), without socioeconomic narratives.
+Representative Concentration Pathways (RCPs) are climate change scenarios that project future greenhouse gas concentrations, not emissions, and have been formally adopted by the IPCC. The four original RCPs (RCP2.6, 4.5, 6 and 8.5) are labelled after the expected radiative forcing change from 1750 to 2100, of 2.6, 4.5, 6 and 8.5 W/m2. Each pathway was considered possible depending on future greenhouse gas emissions. Higher values mean higher emissions, higher global surface temperatures and more pronounced climate effects, while lower values would require more stringent mitigation. The IPCC's Fifth Assessment Report began using these pathways for climate modeling in 2014. The Sixth Assessment Report considers them together with Shared Socioeconomic Pathways and adds RCP1.9, RCP3.4 and RCP7.
 
 Links: maps Climate change (G000052); maps Greenhouse gas (G000833); maps Climate (G001009); measures Radiative forcing (G001162)
 
@@ -3009,7 +3009,7 @@ Links: measures Greenhouse gas (G000833); measures Radiative forcing (G001162); 
 ## Greenhouse gas emissions · `G001067` · P
 *concept · process* · Physical geography › Climatology › Climate change
 
-Greenhouse gases cause Earth to absorb more energy than it radiates to space, which raises average surface temperature. Human activities, mainly through greenhouse gas emissions, have caused global warming. Carbon dioxide from burning fossil fuels is the main cause of climate change.
+Greenhouse gas emissions from human activities intensify the greenhouse effect, which contributes to climate change. Carbon dioxide from burning fossil fuels such as coal, oil and natural gas is the main cause of climate change, and human emissions have raised atmospheric carbon dioxide by about 50% over pre-industrial levels. Of cumulative emissions over 1870–2022, land-use change such as deforestation caused about 31%, coal 32%, oil 24% and gas 10%, and over 60 billion tons were emitted in 2025, more than in any earlier year. Energy, including electricity generation, heat and transport, accounts for around 73% of emissions, while China has the largest annual emissions followed by the United States, which has higher emissions per capita. Carbon dioxide accounts for more than half of warming, methane has almost the same short-term impact, and nitrous oxide and fluorinated gases play a lesser role.
 
 Links: contributes_to Temperature (G000319); depends_on Climate change mitigation (G000861); contributes_to Flaring (G003690); contributes_to Recyclable resource (G000556); contrasts_with Carbon capture and storage (G001452)
 
@@ -3099,7 +3099,7 @@ Links: contributes_to Latitude (G001027); depends_on Temperature (G000319)
 ## Humid continental climate · `G001628` · P
 *concept · classification* · Physical geography › Climatology › Climate classification
 
-Humid continental climate is typified by four distinct seasons and large seasonal temperature differences, with warm to hot summers and freezing cold winters. The climate is defined by the mean temperature of the coldest month and by at least four months with mean temperatures at or above 10 °C.
+A humid continental climate is a climatic region defined by Wladimir Köppen in 1900, typified by four distinct seasons and large seasonal temperature differences, with warm to hot summers and cold, snowy winters. It is defined by temperature: the coldest month must have a mean below 0 °C or −3 °C depending on the isotherm, at least four months must have means at or above 10 °C, and the location must not be semi-arid or arid. Humid continental climates are generally found between latitudes 40° N and 60° N in the central and northeastern parts of North America, Europe and Asia, and occasionally at higher elevations above more temperate climate types. They are rare in the Southern Hemisphere and limited to isolated high-altitude locations, because of the larger ocean area, smaller land mass and greater maritime moderation at those latitudes. The cooler Dfb, Dwb and Dsb subtypes are also known as hemiboreal climates, and snow in winter is almost a guarantee even though snowfall is not part of the definition.
 
 Links: occurs_in Thunderstorm (G000724); occurs_in Tropical cyclone (G000454)
 
@@ -3188,7 +3188,7 @@ Links: is_type_of Climate classification (G000668); includes Tundra (G000758)
 ## Torrid zone · `G003144` · P
 *concept · region* · Physical geography › Climatology › Climate classification
 
-The torrid zone was the name given by ancient Greek and Roman geographers to the equatorial area, which was thought to be too hot for sailors or explorers to enter. Later observation and exploration in the sixteenth century disproved the idea that the torrid zone was uninhabitable.
+The torrid zone was the name ancient Greek and Roman geographers gave to the equatorial area of the Earth. They thought it so hot that it was impenetrable to sailors or explorers. That notion deterred European explorers until the 15th century, and the idea that the torrid zone was uninhabitable was disproved by the 16th century.
 
 Links: overlaps Tropics (G001409); includes Climate (G001009); occurs_in Equator (G000771)
 
@@ -3708,7 +3708,7 @@ An agglomerate is a coarse accumulation of large blocks of volcanic material tha
 ## Aggregate (geology) · `G002925` · P
 *concept · material* · Physical geography › Geology
 
-In mineralogy and petrology, an aggregate is a mass of mineral crystals, mineraloid particles or rock particles. Dolomite is an example of an aggregate: it is a mass of crystals of the mineral dolomite. Lapis lazuli is a type of rock composed of an aggregate of crystals of many minerals.
+In mineralogy and petrology, an aggregate is a mass of mineral crystals, mineraloid particles or rock particles. Dolomite is an aggregate of crystals of the mineral dolomite, and rock gypsum is an aggregate of crystals of the mineral gypsum. Lapis lazuli is a rock composed of an aggregate of crystals of many minerals, including lazurite, pyrite, phlogopite, calcite, potassium feldspar, wollastonite and some sodalite group minerals. The term has a second meaning in pedology, where an aggregate is a mass of soil particles, called a ped if it formed naturally and a clod if it formed artificially.
 
 Links: composes Mineral (G000481); composes Soil (G000670)
 
@@ -3779,7 +3779,7 @@ Links: is_type_of Sandstone (G000621); is_type_of Sedimentary rock (G000681); co
 ## Associated petroleum gas · `G003481` · P
 *concept · material* · Physical geography › Geology
 
-Associated petroleum gas is a form of natural gas found with petroleum deposits, either dissolved in the oil or as a free gas cap above the oil in the reservoir. Flaring of associated petroleum gas is controversial because it pollutes, contributes to global warming, and wastes a finite fuel.
+Associated petroleum gas (APG), or associated gas, is a form of natural gas found with petroleum deposits, either dissolved in the oil or as a free gas cap above the oil in the reservoir. After processing, the gas can be sold into natural-gas distribution networks, used for on-site electricity generation with engines or turbines, or reinjected for secondary recovery and enhanced oil recovery. It can also be converted from gas to liquids to make synthetic fuels, or used as feedstock for the petrochemical industry. Despite these uses, much associated gas worldwide is flared.
 
 Links: includes Natural gas (G001291); contributes_to Global warming (G004169)
 
@@ -4156,7 +4156,7 @@ Eugeosyncline is a type of geosyncline. Eugeosyncline was characterized by produ
 ## Evaporite · `G001333` · P
 *concept · deposit* · Physical geography › Geology
 
-An evaporite is a water-soluble sedimentary mineral deposit formed when enough of the water solvent evaporates from an aqueous solution, causing concentration and crystallization. Evaporites occur as two types: marine deposits and non-marine deposits found in standing bodies of water such as lakes.
+An evaporite is a water-soluble sedimentary mineral deposit. It forms by concentration and crystallization (chemical precipitation) when enough of the water solvent evaporates from an aqueous solution. Evaporite deposits are of two types: marine (ocean) deposits, and non-marine deposits found in standing bodies of water such as lakes. Evaporites are considered sedimentary rocks and are formed by chemical sediments.
 
 Links: is_type_of Sedimentary rock (G000681); drives evaporation (G000400)
 
@@ -4299,7 +4299,7 @@ Links: drives Lightning (G000738); composes Sand (G000022); composes Soil (G0006
 ## Geobotanical prospecting · `G003722` · P
 *concept · technique* · Physical geography › Geology
 
-Plants growing near ore bodies and mineral outcrops are direct indicators of mineral occurrence, which makes them useful for geobotanical prospecting. Certain plants prefer certain soil mineral concentrations and are more plentiful in areas with higher concentrations of their preferred mineral.
+Geobotanical prospecting is prospecting based on the composition and health of surrounding botanical life to identify potential resource deposits. It uses techniques such as indicator plant identification, remote sensing, and determining the physical and chemical condition of the vegetation in an area, and can be used to discover different minerals. Its advantages are that it is relatively non-invasive and cost efficient, and there is evidence that it is a valid scientific method, especially when used together with other prospecting methods. However, because commercial mines are invariably identified under geological principles and confirmed by chemical assays, it is unclear whether it is a valid standalone method or an outdated one.
 
 ## Geochronology · `G001192` · P
 *concept · discipline* · Physical geography › Geology
@@ -4428,7 +4428,7 @@ Links: observed_using Contour line (G000489)
 ## Hotspot (geology) · `G000957` · P
 *concept · phenomenon* · Physical geography › Geology
 
-A hotspot is an area of anomalously high temperatures and some melting within Earth's upper mantle. In the classic plume model, the hotspot is fixed within the mantle while tectonic plates move over it, so eruptive centers form a track that gets younger in the direction of plate motion.
+Hotspots are volcanic locales thought to be fed by underlying mantle that is anomalously hot compared with the surrounding mantle, and the Hawaii, Iceland and Yellowstone hotspots are examples. A hotspot's position on Earth's surface is independent of tectonic plate boundaries, so hotspots may create a chain of volcanoes as the plates move above them. One hypothesis explains hotspots by mantle plumes that rise as thermal diapirs from the core–mantle boundary. The alternative plate theory holds that the mantle source is not anomalously hot, but that the crust above is unusually weak or thin, so lithospheric extension lets melt rise passively from shallow depths.
 
 Links: exemplifies Hawaii hotspot (G001962); composes Magma (G001031); is_type_of Intraplate volcanism (G001557)
 
@@ -4440,14 +4440,14 @@ The Hubbert peak theory states that, for any geographical area from a single oil
 ## Hyaloclastite · `G003776` · P
 *concept · deposit* · Physical geography › Geology
 
-Hyaloclastite is a volcanoclastic accumulation of glass fragments formed by quench fragmentation of lava flow surfaces during submarine or subglacial extrusion. Hyaloclastites form when lava erupts under water, under ice, or where subaerial flows reach the sea or other bodies of water.
+Hyaloclastite is a volcanoclastic accumulation of glass fragments formed by quench fragmentation of lava flow surfaces during submarine or subglacial extrusion. Fragmentation occurs through the force of a volcanic explosion or through thermal shock and spallation during rapid cooling, and it forms when lava erupts under water, under ice, or where subaerial flows reach the sea or other water bodies. Hyaloclastite ridges formed by subglacial eruptions in the last glacial period are prominent landscape features of Iceland and British Columbia, and the material is usually found at subglacial volcanoes such as tuyas. It contains glasses such as sideromelane, a transparent basalt glass quenched in water, whose fragments are usually surrounded by a yellow waxy layer of palagonite, and in lava deltas it forms the main constituent of the foresets.
 
 Links: depends_on Water (G004194)
 
 ## Hydraulic fracturing · `G000958` · P
 *concept · technique* · Physical geography › Geology
 
-Hydraulic fracturing is a method of enhancing oil and gas recovery by injecting fluid under very high pressure to fracture rock and release trapped hydrocarbons. The practice has raised environmental concerns, particularly suspected contamination of groundwater and surface water in certain areas.
+Hydraulic fracturing, or fracking, is a well stimulation technique that fractures bedrock formations with a pressurized liquid. Fracking fluid, primarily water containing sand or other proppants suspended by thickening agents, is injected at high pressure into a wellbore to create cracks through which natural gas, petroleum and brine flow more freely, and when pressure is removed the proppants hold the fractures open. Fracking by hydraulic pressure or acid is the most common method of well stimulation, helping to increase the overall production of a well. Both methods are classed as unconventional because they permanently increase the permeability of the formation, so the source rock becomes the reservoir after treatment. Hydraulic fracking is the predominant method in hydrocarbon exploitation and is more familiar to the public, although acid fracking has a much longer history.
 
 Links: depends_on Shale gas (G000981); occurs_in Shale (G000642); occurs_in Sandstone (G000621)
 
@@ -4569,7 +4569,7 @@ Links: includes Cementation (geology) (G001935); includes Compaction (geology) (
 ## Lithology · `G003187` · P
 *concept · concept* · Physical geography › Geology
 
-Lithology describes the physical characteristics of a rock unit that are visible at outcrop, in hand or core samples, or under low-magnification microscopy. Lithology is the basis for subdividing rock sequences into lithostratigraphic units for mapping and correlation between areas.
+The lithology of a rock unit is a description of its physical characteristics visible at outcrop, in hand or core samples, or with low magnification microscopy. These characteristics include colour, texture, grain size, and composition. Lithology may refer either to a detailed description of these characteristics or to a summary of the gross physical character of a rock, such as sandstone, slate, basalt, or limestone. It is the basis of subdividing rock sequences into lithostratigraphic units for mapping and correlation between areas, and in applications such as site investigations it is described using standard terminology such as Eurocode 7.
 
 Links: exemplified_by Sandstone (G000621); exemplified_by Slate (G000628); exemplified_by Basalt (G000649)
 
@@ -4852,7 +4852,7 @@ Links: depends_on Paleomagnetism (G002630); overlaps Historical geography (G0013
 ## Paleomagnetism · `G002630` · P
 *concept · discipline* · Physical geography › Geology
 
-Iron-titanium oxide minerals in basalt and other igneous rocks may preserve Earth's magnetic field direction as rocks cool through their Curie temperatures. Paleomagnetic evidence led to the revival of the continental drift hypothesis and its development into the theory of plate tectonics.
+Paleomagnetism is the study of prehistoric Earth's magnetic fields recorded in rocks, sediment, or archeological materials, and its specialists are called paleomagnetists. Certain magnetic minerals in rocks record the direction and intensity of Earth's magnetic field at the time they formed, which gives information on the past behavior of the geomagnetic field and the past location of tectonic plates. The record of geomagnetic reversals in volcanic and sedimentary rock sequences (magnetostratigraphy) provides a time-scale used as a geochronologic tool. Paleomagnetic evidence revived the continental drift hypothesis and transformed it into plate tectonics, with apparent polar wander paths giving the first clear geophysical evidence for continental drift and marine magnetic anomalies doing the same for seafloor spreading. The field relies on rock magnetism, overlaps with biomagnetism, magnetic fabrics and environmental magnetism, and also covers samples from other Solar System bodies such as Moon rocks and meteorites.
 
 Links: studied_by Earth's magnetic field (G001183); depends_on Palaeogeography (G001189); drives Plate reconstruction (G003389); studied_by Basalt (G000649); studied_by Plate tectonics (G000867)
 
@@ -5052,7 +5052,7 @@ Links: depends_on Hydraulic fracturing (G000958); depends_on Permeability (porou
 ## Shear zone · `G003291` · P
 *concept · phenomenon* · Physical geography › Geology
 
-A shear zone is a thin zone in the Earth's crust or upper mantle that has been strongly deformed as the rock walls on either side slip past each other. Shear zones form a continuum of structures ranging from brittle shear zones to ductile shear zones, with semibrittle types in between.
+A shear zone is a thin zone within the Earth's crust or upper mantle that has been strongly deformed because the rock walls on either side slip past each other. In the brittle upper crust the shear zone takes the form of a fracture called a fault, whereas in the lower crust and mantle the extreme pressure and temperature make the rock ductile. There the shear zone is a wider zone in which ductile rock has slowly flowed, without fracture, to accommodate the relative motion of the rock walls. Because shear zones occur across a wide range of depths, a great variety of rock types and characteristic structures are associated with them.
 
 Links: part_of Earth's crust (G000518); includes African plate (G004202)
 
@@ -5197,7 +5197,7 @@ Links: contributes_to Mining (G000929); contributes_to Gangue (G001902); occurs_
 ## Tectonic subsidence · `G002038` · P
 *concept · process* · Physical geography › Geology
 
-Tectonic subsidence is driven by three common mechanisms in tectonic environments: extension, cooling and loading. Tectonic subsidence by lithospheric stretching is the major mechanism of the syn-rift phase, while thermal subsidence by thermal contraction drives the post-rift phase.
+Tectonic subsidence is the large-scale sinking of the Earth's crust, relative to crustal-scale features or the geoid. It arises from the movement of crustal plates and from accommodation spaces produced by faulting, and three mechanisms are common in the tectonic settings where it occurs: extension, cooling and loading. It occurs in environments such as passive margins, aulacogens, fore-arc basins, foreland basins, intercontinental basins and pull-apart basins.
 
 Links: drives Pull-apart basin (G001740); includes Thermal subsidence (G003103); occurs_in Earth's crust (G000518); contributes_to Sedimentation (G000588)
 
@@ -5223,7 +5223,7 @@ Links: contributes_to Storm (G003150)
 ## Terrane · `G002731` · P
 *concept · entity* · Physical geography › Geology
 
-A tectonostratigraphic terrane is a fault-bounded package of rocks with a geologic history that differs from neighboring terranes. When the plate carrying a terrane subducts, the terrane fails to subduct, detaches, and accretes onto the overriding plate, transferring between plates.
+A terrane, in full a tectonostratigraphic terrane, is a crust fragment formed on a tectonic plate or broken off from it and accreted or sutured to crust lying on another plate. The block preserves a distinctive geologic history different from the surrounding areas, which is why it is called an exotic terrane. The suture zone between a terrane and the crust it attaches to is usually identifiable as a fault. A sedimentary overlap formation can bury the contact with adjacent rock, and an igneous stitching pluton can intrude and obscure it.
 
 Links: is_type_of Cache Creek terrane (G004178); includes Intermontane Belt (G004186); is_type_of Stikine terrane (G004192)
 
@@ -5244,7 +5244,7 @@ Links: is_type_of Basalt (G000649); occurs_in Mid-ocean ridge (G000796)
 ## Thorium · `G004201` · P
 *concept · material* · Physical geography › Geology
 
-Thorium is a soft, very ductile, silver-gray, heavy metallic element of the actinide series. Thorium occurs in several minerals, and monazite is its predominant commercial source. Thorium can be converted into uranium-233, a fissile material capable of sustaining nuclear reactions.
+Thorium is a chemical element with symbol Th and atomic number 90, a weakly radioactive, moderately soft, malleable silver metal that tarnishes olive grey in air, forming thorium dioxide. It is an electropositive actinide whose chemistry is dominated by the +4 oxidation state, and finely divided thorium can ignite in air. All known isotopes are unstable, and 232Th, with a half-life of 14.0 billion years, decays by alpha decay through the thorium series to stable 208Pb. Thorium is estimated to be over three times as abundant as uranium in the Earth's crust, and is chiefly refined from monazite sands as a by-product of extracting rare-earth elements. Along with uranium, it is one of the only elements without stable or nearly stable isotopes that still occurs naturally in large quantities as a primordial element.
 
 Links: composes Monazite (G004176); occurs_in Mineral (G000481); occurs_in Earth's crust (G000518)
 
@@ -5328,7 +5328,7 @@ Links: contributes_to Volcanic rock (G000423); contributes_to Pyroclastic materi
 ## Volcanic eruption forecasting · `G000997` · P
 *concept · process* · Physical geography › Geology
 
-Increasing CO2/SO2 ratios can signal the pre-eruptive degassing of rising magmas. Increasing numbers of long-period events indicate that an eruption is getting nearer. Quantitative prediction of volcanic eruptions from volcanic gas data is generally accepted but not experimentally proven.
+Prediction of volcanic activity and volcanic eruption forecasting is an interdisciplinary monitoring and research effort to predict the time and severity of a volcano's eruption. It is particularly important for hazardous eruptions that could cause catastrophic loss of life and property and disrupt human activities. Both forecasting and prediction rely on processes based on past and present data, and risk and uncertainty are central to them. Forecasting and prediction are not necessarily the same in the context of volcanoes, since prediction in time for an individual volcano differs from predicting eruption characteristics for apparently similar volcanoes.
 
 Links: drives Volcanic gas (G000709)
 
@@ -5879,7 +5879,7 @@ Inner core super-rotation is a hypothesized eastward rotation of Earth's inner c
 ## Lithosphere–asthenosphere boundary · `G001751` · P
 *concept · concept* · Physical geography › Geology › Internal structure of the Earth
 
-The lithosphere-asthenosphere boundary separates the rigid lid of the lithosphere from the weaker underlying mantle, and it is fundamental to plate tectonics. The boundary is not explained by temperature alone; its sharp seismic signal suggests a change in composition, melting, or anisotropy.
+The lithosphere–asthenosphere boundary (LAB) is the mechanical boundary between Earth's cooler, rigid lithosphere and the warmer, ductile asthenosphere. It reflects a mechanical difference between layers rather than a chemical one, since Earth's inner structure can be described both chemically (crust, mantle, core) and mechanically. Its depth is still debated, although it is known to vary with the environment.
 
 Links: includes Lithosphere (G000310); depends_on Plate tectonics (G000867); part_of Asthenosphere (G001051)
 
@@ -5907,7 +5907,7 @@ Links: drives Crust (geology) (G002118)
 ## Mohorovičić discontinuity · `G000364`
 *concept · property* · Physical geography › Geology › Internal structure of the Earth
 
-The Mohorovicic discontinuity is the boundary between the Earth's crust and the mantle. It is defined by a distinct change in the velocity of seismic waves as they pass through rocks of different densities. This boundary separates both oceanic and continental crust from the underlying mantle.
+The Mohorovičić discontinuity, usually called the Moho, is the boundary between the Earth's crust and mantle, defined by a distinct change in the velocity of seismic waves as they pass through changing densities of rock. P-wave velocities rise by about 1 km/s across it, from values consistent with basalt above to values similar to peridotite or dunite below, which is commonly accepted as the lower limit of the crust. It lies 5 to 10 km below the ocean floor and 20 to 90 km beneath typical continental crust, averaging 35 km, and was first identified in 1909 by Andrija Mohorovičić from two sets of P- and S-waves in earthquake seismograms. It lies almost entirely within the lithosphere, defining the lithosphere–asthenosphere boundary only beneath mid-ocean ridges, and it does not always coincide with the compositional crust-mantle boundary.
 
 Links: associated_with Earth's crust (G000518); observed_using Earthquake (G000770)
 
@@ -6001,7 +6001,7 @@ Groups minor tectonic plates, such as the Juan de Fuca, Nazca, and Scotia plates
 ## Nazca plate · `G004280` · P
 *concept · entity* · Physical geography › Geology › Internal structure of the Earth › Lithospheric plate
 
-The Nazca plate is a candidate for flat slab subduction, a low-angle subduction style. The Nazca plate is among the fastest-moving plates on Earth, moving at up to 15 cm per year. Subduction of the Nazca plate under the South American plate is largely responsible for the Andean orogeny.
+The Nazca plate is an oceanic tectonic plate in the eastern Pacific Ocean basin off the west coast of South America, named after the Nazca region of southern Peru. Its ongoing subduction beneath the South American plate along the Peru–Chile Trench is largely responsible for the Andean orogeny, and it moves at up to 15 cm per year. It is bounded on the west by the Pacific plate and on the south by the Antarctic plate, along the East Pacific Rise and the Chile Rise respectively. The plate formed from the breakup of the Farallon plate about 23 million years ago, its oldest rocks are about 50 million years old, and its movement over several hotspots has created volcanic islands and seamount chains.
 
 Links: contributes_to Orogeny (G001040); exemplifies Flat slab subduction (G003419)
 
@@ -6116,7 +6116,7 @@ Links: occurs_in Pegmatite (G003174); occurs_in Marble (G000624); occurs_in Gnei
 ## Biotite · `G003525` · P
 *concept · material* · Physical geography › Geology › Mineral
 
-Biotite is a common phyllosilicate mineral group within the mica group. Biotite dissolves in both acid and alkaline solutions, with the highest dissolution rates at low pH. Biotite releases its elements non-stoichiometrically during dissolution, following the general trend Fe, Mg > Al > Si.
+Biotite is a common group of phyllosilicate minerals within the mica group, with the approximate formula K(Mg,Fe)3AlSi3O10(OH,F)2. It is mainly a solid-solution series between the iron end-member annite and the magnesium end-member phlogopite, with siderophyllite and eastonite as more aluminous end-members. Its structure is made of sheets of iron, magnesium, aluminium, silicon, oxygen and hydrogen that are weakly bound together by potassium ions. Biotite was treated as a mineral species until 1998, when the International Mineralogical Association made it a group. In the field the term still describes unanalysed dark micas, and it is also called "black mica" in contrast to "white mica" (muscovite), which can form in the same rocks.
 
 Links: exemplifies Mineral (G000481); contrasts_with Muscovite (G004278)
 
@@ -6170,7 +6170,7 @@ Links: exemplified_by Chert (G000781); exemplified_by Quartzite (G000638)
 ## Corundum · `G004233` · P
 *concept · material* · Physical geography › Geology › Mineral
 
-Corundum is a high-temperature mineral that forms naturally by metamorphism of alumina-rich rocks. Corundum's gem varieties are ruby and sapphire. Because corundum can be cheaply synthesized in a laboratory, the geological origin of natural sapphires is what makes them most valuable.
+Corundum is a crystalline form of aluminium oxide (Al2O3), a rock-forming mineral that typically contains traces of iron, titanium, vanadium, and chromium. It is naturally transparent but takes on different colors depending on transition metal impurities in its crystal structure; rubies are red because of chromium, while sapphires show a range of colors. Its two primary gem varieties are ruby and sapphire, and the variety emery, a black granular mix with magnetite, hematite, or hercynite, is used as an abrasive because corundum is defined as 9.0 on the Mohs scale. Besides hardness, corundum has a density of 4.02 g/cm3, unusually high for a transparent mineral made of low-atomic-mass aluminium and oxygen.
 
 Links: is_type_of Mineral (G000481); occurs_in Gneiss (G000646); occurs_in Syenite (G004047); occurs_in Beach (G000860)
 
@@ -6369,7 +6369,7 @@ Silicate minerals and their named groups, such as olivine, amphibole, biotite, g
 ## Silicate mineral · `G001825` · P
 *concept · classification* · Physical geography › Geology › Mineral
 
-The fundamental unit of all silicate structures is the silicon-oxygen (SiO4) tetrahedron. Silicate minerals are the most important mineral class, owing to their abundance on Earth. Igneous rocks, which make up more than 90 percent of Earth's crust, are composed of virtually all silicates.
+Silicate minerals are rock-forming minerals made up of silicate groups, and the fundamental unit of all silicate structures is the silicon-oxygen (SiO4) tetrahedron. They form a wide variety of combinations through processes that have been forming and re-working the crust for billions of years, including partial melting, crystallization, fractionation, metamorphism, weathering and diagenesis. They are the largest and most important mineral class and make up approximately 90 percent of Earth's crust, so virtually all igneous rocks are composed of silicates. Living organisms also take part in this cycle, since diatoms build their frustules from silica extracted from seawater, and dead frustules are a major constituent of deep ocean sediment and diatomaceous earth. The crystalline forms of silica (SiO2) are usually treated as tectosilicates in the Dana classification, but the Nickel–Strunz system categorizes them as oxide minerals.
 
 Links: is_type_of Mineral (G000481); composes Igneous rock (G000532); is_type_of Talc (G004316); is_type_of Topaz (G004317)
 
@@ -6707,7 +6707,7 @@ Links: occurs_in Earth's crust (G000518); modulates Temperature (G000319)
 ## Island arc · `G001041` · P
 *concept · landform* · Physical geography › Geology › Plate tectonics
 
-Modern active island arcs consist of two main physiographic zones: a volcanic ridge or arc and a submarine trench. Island arcs form where plates converge and surficial lithospheric materials descend. Subduction of oceanic lithosphere releases H2O from the slab as pressure and temperature increase.
+Island arcs are long chains of active volcanoes with intense seismic activity found along convergent tectonic plate boundaries. Most originate on oceanic crust and result from the descent of the lithosphere into the mantle along a subduction zone, which makes them the principal way continental growth is achieved. Active arcs are ridges of recent volcanoes with an associated deep seismic zone, and they have a distinct curved form, a deep-sea trench and a large negative Bouguer anomaly on the convex side of the arc, whereas inactive arcs are island chains containing older volcanic and volcaniclastic rocks. The curved shape of many volcanic chains is related to the angle of the descending lithosphere, with the deflected part of the plate coinciding approximately with the Benioff zone beneath most arcs.
 
 Links: drives Subduction (G001039); includes Active volcano (G000610)
 
@@ -6785,7 +6785,7 @@ Links: contributes_to Fault (geology) (G001038); drives Tectonic subsidence (G00
 ## Rift valley · `G001271` · P
 *concept · landform* · Physical geography › Geology › Plate tectonics
 
-A rift valley is a linear valley whose floor has dropped along a series of parallel faults, with parallel, almost vertical sides. Typical rift valleys have a valley floor 30 to 100 km wide, separated from surrounding plateaus by scarps several hundred to several thousand meters high.
+A rift valley is a linear lowland between highlands or mountain ranges, produced by the action of a geologic rift. Rifts form when extensional tectonics pull the lithosphere apart, and the resulting depression may later be deepened by erosion or filled with sediment from the rift flanks and surrounding areas, often forming rift lakes. Rifts can occur at all elevations, from the sea floor to plateaus and mountain ranges, in continental or oceanic crust, and the East African Rift is one of the best-known examples. They are often associated with adjoining subsidiary or co-extensive valleys that are geologically considered part of the principal rift valley.
 
 Links: occurs_in Mid-ocean ridge (G000796); exemplified_by Mid-Atlantic Ridge (G000757); contributes_to Erosion (G000035)
 
@@ -6816,7 +6816,7 @@ Links: associated_with Wadati–Benioff zone (G002694); part_of Mantle wedge (G0
 ## Subduction erosion · `G003409` · P
 *concept · process* · Physical geography › Geology › Plate tectonics
 
-Subduction erosion is the loss of crust from an overriding tectonic plate due to subduction. Subduction erosion occurs in two types: frontal erosion at the outer margin of a plate and basal erosion at the base of the plate's crust. Basal subduction erosion thins the overriding plate.
+Subduction erosion, also called tectonic erosion, is the loss of crust from an overriding tectonic plate due to subduction. It occurs in two types: frontal erosion at the outer margin of a plate, and basal erosion at the base of the plate's crust, which thins the overriding plate. It is believed to be enhanced by high convergence rates and low sediment supply to the trench, and frontal erosion consuming a crustal block may cause remaining blocks to fault and tilt to fill the gap. Associated features include extensional tectonics in northern Chile, regional subsidence and transgression such as the Miocene transgression of southern Chile, and eastward migration of magmatic belts in Chile during the Andean orogeny.
 
 Links: associated_with Subduction (G001039); is_type_of Erosion (G000035); drives Crust (geology) (G002118); includes Crustal recycling (G003380)
 
@@ -7100,7 +7100,7 @@ Links: depends_on Temperature (G000319); exemplifies Metamorphism (G001100); com
 ## Eclogite · `G003192` · P
 *concept · material* · Physical geography › Geology › Rock types › Metamorphic rock
 
-Eclogites typically result from high to ultrahigh pressure metamorphism of mafic rock at low thermal gradients as it is subducted to the lower crust to upper mantle depths in a subduction zone. The compositions of eclogites range from olivine basalt in Group A to tholeiitic basalt in Group C.
+Eclogite is a metamorphic rock containing garnet (almandine-pyrope) hosted in a matrix of sodium-rich pyroxene (omphacite). Accessory minerals include kyanite, rutile, quartz, lawsonite, coesite and, rarely, diamond, and the chemistry of primary and accessory minerals is used to classify three types of eclogite (A, B and C). The broad range of eclogitic compositions has led to a longstanding debate on the origin of eclogite xenoliths as subducted, altered oceanic crust.
 
 Links: associated_with Eclogitization (G003641); composes Basalt (G000649); exemplifies Metamorphism (G001100); is_type_of Metamorphic rock (G000680)
 
@@ -7644,7 +7644,7 @@ Links: contrasts_with Pyroclastic surge (G003308); drives Volcanic eruption (G00
 ## Pyroclastic surge · `G003308` · P
 *concept · phenomenon* · Physical geography › Geology › Volcano
 
-A pyroclastic surge is a fluidised mass of turbulent gas and rock fragments that is ejected during some volcanic eruptions. Compared with a pyroclastic flow, a pyroclastic surge has lower density and a higher gas-to-rock ratio, which makes it more turbulent and lets it rise over ridges and hills.
+A pyroclastic surge is a fluidised mass of turbulent gas and rock fragments that is ejected during some volcanic eruptions. It is similar to a pyroclastic flow but has a lower density and a much higher ratio of gas to rock, which makes it more turbulent and allows it to rise over ridges and hills rather than always travel downhill as flows do. Pyroclastic flows may generate surges, and the city of Saint-Pierre in Martinique was overcome by one in 1902. Pyroclastic surges include three types: base surge, ash-cloud surge and ground surge.
 
 Links: contrasts_with Pyroclastic flow (G001076)
 
@@ -7765,7 +7765,7 @@ Groups concepts describing large regions of volcanism, such as igneous provinces
 ## Active layer · `G001393` · P
 *concept · entity* · Physical geography › Geomorphology
 
-In permafrost environments, the active layer is the top soil layer that thaws in summer and refreezes in autumn. Active layers in coarse sandy or gravelly parent material can be much deeper than in loam- or clay-rich material, because coarser material conducts heat deeper into the soil.
+The active layer is the top layer of soil in permafrost environments that thaws during the summer and freezes again in the autumn. Soil temperature deeper down stays more stable than at the surface, and a frost front forms when winter temperatures fall below freezing, then thaws from the top down in spring and summer. If summer heating exceeds winter cooling the soil thaws completely and there is no permafrost, which happens when the mean annual temperature is above 0 °C, or slightly below 0 °C on sun-exposed sites with coarse-textured parent materials. Where heat is insufficient to thaw the soil fully, permafrost forms below the active layer, and since liquid water cannot flow below the active layer these environments tend to be poorly drained and boggy.
 
 Links: part_of Soil (G000670); modulates Temperature (G000319)
 
@@ -7889,14 +7889,14 @@ Biopitting can be caused by dematiaceous yeast-like fungi that actively penetrat
 ## Blockfield · `G002404` · P
 *concept · landform* · Physical geography › Geomorphology
 
-Block production in blockfields is increasingly attributed to azonal weathering processes such as chemical weathering and thermal stress fatigue, with frost action not the sole cause. Felsenmeers only form on slopes of 25° or lower, because steeper angles cause gravity to transport the blocks.
+A blockfield, also called a felsenmeer, boulder field or stone field, is a surface covered by boulder- or block-sized rocks, usually associated with a history of alpine and subpolar climates and periglaciation. Blockfields are believed to form by frost weathering below the surface, where water trapped in microcracks expands and contracts as temperatures fluctuate above and below freezing, breaking the top layer of rock into jagged, angular boulders. An alternative theory holds that modern blockfields originated from chemical weathering in the relatively warm Neogene and were later reworked by periglacial action. Most known blockfields are in the northern hemisphere, for example in Abisko in Sweden, Snowdonia in Wales and the Appalachians in the United States, and most lie outside present subpolar climates, so they are traditionally seen as relict periglacial landforms. Blockfields differ from screes and talus slopes because they do not appear to originate from mass wasting, and felsenmeers form in situ rather than being transported.
 
 Links: exemplifies Azonal (G003070); contributes_to Weathering (G000592); occurs_in Plateau (G000797)
 
 ## Bolson · `G002907` · P
 *concept · landform* · Physical geography › Geomorphology
 
-A bolson is a desert valley or depression, usually draining into a playa or salt pan, and entirely surrounded by recently uplifted hills or mountains. Bolsons are sites of active deposition of sediments and are a type of endorheic basin characteristic of basin and range topography.
+A bolson is a desert valley or depression, usually draining into a playa or salt pan and entirely surrounded by recently uplifted hills or mountains. Bolsons are sites of active deposition of sediments (aggradation), and water can accumulate over millennia in the deep sediments to form a bolson aquifer that many have tapped for human use. Examples include the Hueco Bolson in the western Trans-Pecos of Texas and the Mesilla Bolson in southern New Mexico and northeastern Chihuahua, Mexico. The term arose in the 1830s and 1840s during explorations of the far west of North America and comes from the Spanish bolsón, meaning large purse. A bolson is a type of endorheic basin characteristic of basin and range topography.
 
 Links: occurs_in Desert (G000021); is_type_of Endorheic basin (G000914); occurs_in Deposition (geology) (G001003); exemplifies Basin and range topography (G003366)
 
@@ -8020,7 +8020,7 @@ Links: part_of Mountain (G001044); studied_by Geomorphology (G000001)
 ## Colluvium · `G001499` · P
 *concept · deposit* · Physical geography › Geomorphology
 
-Colluvium is deposited at the base of hillslopes by rainwash, sheetwash, slow continuous downslope creep, or a combination of these processes. Under the Wikipedia definition, colluvium is produced by downslope creep in addition to rainwash and sheetwash, which shifts the main driver toward gravity.
+Colluvium, also called colluvial material or colluvial soil, is a general name for loose, unconsolidated terrigenous sediments (diamicton) deposited at the base of hillslopes. It is deposited by rainwash, sheetwash, slow continuous downslope creep, or a variable combination of these processes. Colluvium is typically a heterogeneous mix of rock types and sediments, ranging from silt to rock fragments of various sizes. The term is also used more narrowly for sediment deposited at the base of a hillslope by unconcentrated surface runoff or sheet erosion.
 
 Links: contrasts_with Scree (G001260); composes Silt (G000023); composes Rock types (G000663); contributes_to Surface runoff (G000567)
 
@@ -8041,7 +8041,7 @@ Links: depends_on Apparent polar wander (G003465); is_type_of North America (G00
 ## Coral sand · `G003595` · P
 *concept · material* · Physical geography › Geomorphology
 
-Coral sand is aragonite sand formed mainly from the bioerosion of limestone skeletal material of marine organisms in tropical and sub-tropical marine environments. Coral sand is a mix of coral and/or remnant skeletal fragments of foraminifera, calcareous algae, molluscs, and crustaceans.
+Coral sand is a form of aragonite sand originating in tropical and sub-tropical marine environments, primarily from bioerosion of limestone skeletal material of marine organisms. Often this arises from corallivores such as parrotfish, which excrete sand after digestion. The term "coral" is used loosely to mean limestone of recent biological origin, since corals are not the dominant contributors of sand particles to most such deposits. Coral sand is instead a mix of coral and/or remnant skeletal fragments of foraminifera, calcareous algae, molluscs, and crustaceans, and because it is composed of limestone it is acid-soluble.
 
 Links: composes Coral (G002594); composes Bioerosion (G002841); is_type_of Sand (G000022)
 
@@ -8144,7 +8144,7 @@ A diapir is a type of intrusion in which a more mobile, ductilely deformable mat
 ## Dip slope · `G002844` · P
 *concept · landform* · Physical geography › Geomorphology
 
-A dip slope is a topographic or geomorphic surface that slopes in the same direction, and often by the same angle, as the true dip or apparent dip of the underlying strata. Dip slopes form through differential erosion of strata of varying resistance that dip uniformly in one direction.
+A dip slope is a topographic or geomorphic surface that slopes in the same direction, and often by the same angle, as the true or apparent dip of the underlying strata. Dip slopes result from differential erosion: less resistant strata such as shale, mudstone, and marl erode preferentially, leaving more resistant strata such as sandstone, limestone, and dolomite as a caprock that forms the slope. They form the backslopes of cuestas, homoclinal ridges, hogbacks, and flatirons, whose frontslopes are an escarpment, a steep slope, or a line of cliffs. In cuestas and homoclinal ridges the dip slope is less steep than the escarpment, but in hogbacks and flatirons the rock dips so steeply that the dip slope approaches the escarpment in steepness.
 
 Links: part_of Homoclinal ridge (G003050); drives Erosion (G000035)
 
@@ -8355,7 +8355,7 @@ Links: measures Shingle beach (G000469); modulates Aeolian deposition (G000014);
 ## Granite dome · `G002973` · P
 *concept · landform* · Physical geography › Geomorphology
 
-Granite domes are domical hills composed of granite with bare rock exposed over most of the surface. Bornhardts can form in any type of plutonic rock but are typically composed of granite and granitic gneiss. One theory holds that isolated bornhardts remain after long-distance scarp recession.
+Granite domes are domical hills composed of granite with bare rock exposed over most of the surface, and such features are generally known as bornhardts. Bornhardts can form in any plutonic rock but are typically composed of granite and granitic gneiss. One explanation is that as erosion brings a pluton closer to the surface the pressure from above decreases, so the rock fractures into exfoliation joints, or sheet fractures, parallel to the land surface; these sheets peel off and in certain conditions develop domical structures. Additional theories on their origin involve scarp retreat and tectonic uplift.
 
 Links: composes Plutonic rock (G000436); composes Gneiss (G000646); composes Granite (G000644)
 
@@ -8766,7 +8766,7 @@ Pingos are intrapermafrost ice-cored hills, typically conical, 3–70 m high and
 ## Plain · `G001028` · P
 *concept · landform* · Physical geography › Geomorphology
 
-A plain is a flat expanse of land with few rapid or steep changes in elevation. Plains are one of the major landforms on Earth and cover more than one-third of the world's land area. Plains can form through lava flows, sediment deposition by water, ice, or wind, or erosion of hills or mountains.
+A plain, commonly known as flatland, is a flat expanse of land that generally has few rapid or steep changes in elevation. Natural vegetation on plains can include prairies/grasslands, forests, savanah, tundra, and desert biomes, among others. Plains occur as lowlands along valleys or at the base of mountains, as coastal plains, and as plateaus or uplands. They are one of the major landforms on Earth, present on all continents and covering more than one-third of the world's land area, and in many areas they are important for agriculture.
 
 Links: includes Lacustrine plain (G002537); includes Etchplain (G002588); contributes_to Erosion (G000035); includes Tundra (G000758)
 
@@ -8794,7 +8794,7 @@ Links: associated_with Waterfall (G001287); drives Erosion (G000035)
 ## Pyramidal peak · `G001916` · P
 *concept · landform* · Physical geography › Geomorphology
 
-A pyramidal peak is an angular, sharply pointed mountain peak that results from cirque erosion caused by multiple glaciers diverging from a central point. A pyramidal peak forms when three or more cirques converge on a central point, producing a pyramid-shaped peak with steep walls.
+A pyramidal peak, sometimes called a glacial horn in extreme cases, is an angular, sharply pointed mountain peak. It results from cirque erosion caused by multiple glaciers diverging from a central point, forming where three or more cirques converge and producing a pyramid-shaped peak with steep walls. Pyramidal peaks are often examples of nunataks.
 
 Links: contributes_to Erosion (G000035); contributes_to Glacier (G000503)
 
@@ -8985,7 +8985,7 @@ Links: is_type_of Dissected plateau (G002945); is_type_of Plateau (G000797)
 ## Tafoni · `G002427` · P
 *concept · landform* · Physical geography › Geomorphology
 
-Tafoni are cavities that develop in granular rock. Tafoni are currently considered polygenetic, resulting from interaction of physical and chemical weathering processes. Tafoni typically develop in siliceous coarse-grained or coarsely crystalline rock types such as sandstone and granite.
+Tafoni are cavities that develop in granular rock such as granite or sandstone. They range from small (less than 1 cm) to large (greater than 1 meter) and form in natural or manmade, vertical to steeply sloping rock exposures, with smooth concave walls and often round rims and openings. Current research suggests they are polygenic in origin, with some form of haloclastic control. Recognized subcategories include honeycomb, stonelace, alveolar, sidewall, basal, nested and relic tafoni.
 
 Links: occurs_in Desert (G000021); contributes_to Weathering (G000592)
 
@@ -9145,7 +9145,7 @@ A nabkha (also nebkha or nebka) is a type of sand dune that forms around vegetat
 ## Transverse aeolian ridges · `G004074` · P
 *concept · landform* · Physical geography › Geomorphology › Aeolian geomorphology
 
-TARs are small bright windblown deposits that stand a few meters tall and are spaced a few tens of meters apart. 92% of the images with transverse aeolian ridges are located between ±50° latitude, and very few occur in the middle to upper latitudes or polar regions of either hemisphere.
+Transverse aeolian ridges (TARs) are visually bright, small-scale, relict bedforms found commonly in topographic depressions on Mars. They were first seen in narrow-angle Mars Orbiter Camera images and were called "ridges" so as to keep both dunes and ripples open as possible formative mechanisms. Although TARs are widespread on Mars, their formation, age, composition and role in past Martian sediment cycles remain poorly constrained.
 
 Links: occurs_in Latitude (G001027)
 
@@ -9291,7 +9291,7 @@ Links: associated_with Desert pavement (G000008); contributes_to Deflation (G000
 ## Deflation · `G000010`
 *concept · process* · Physical geography › Geomorphology › Aeolian geomorphology › Wind erosion and deposition › Aeolian erosion
 
-Deflation is the lifting and removal of loose, fine-grained material from the surface by the turbulent action of the wind. It takes place by traction or surface creep, saltation, and suspension, and it is one of the two ways wind erodes the Earth's surface, the other being abrasion.
+Deflation is the lifting and removal of loose, fine-grained material from the surface by the turbulent action of the wind. It takes place by three mechanisms: traction or surface creep, saltation, and suspension, with saltation likely accounting for 50–70% of deflation, suspension 30–40% and surface creep 5–25%. Regions of intense and sustained erosion are called deflation zones, most of which are desert pavement, a surface of rock fragments left after wind and water remove fine particles and which protects the underlying material from further deflation. Deflation can also form hollows called blowouts, which range from small dimples to features such as the Mongolian blowout hollows up to 8 kilometers across. It is one of two ways wind erodes the Earth's surface, the other being abrasion, and wind erosion matters most in semiarid and arid regions.
 
 Links: includes Aeolian erosion (G000009); contributes_to Desert pavement (G000008); contributes_to Blowout (G000012); modulates Sediment cohesion (G000018); contributes_to Suspension (G000005)
 
@@ -9366,7 +9366,7 @@ Forms and processes of erosion caused by surface water, such as sheet erosion, r
 ## Groundwater sapping · `G003128` · P
 *concept · process* · Physical geography › Geomorphology › Erosion
 
-Groundwater sapping is a geomorphic erosion process in which channels extend headward at a fixed point under near-constant water discharge. Where underlying aquifers dip toward main canyons, tributaries exhibit sapping morphology because ground-water outflow can contribute to valley erosion.
+Groundwater sapping is a geomorphic erosion process that makes channels migrate headward in response to near-constant fluid discharge at a fixed point. The steady flow of water displaces fine sediments, which physically and chemically weathers the rocks. Valleys that look as if sapping created them occur in England, Colorado, Hawai'i and New Zealand, but few landforms can be attributed to sapping alone because pluvial runoff, plunge-pool undercutting, water-table changes and inconsistent groundwater flow also act. Sapping tends to produce steep-sided U-shaped valleys of fairly uniform width with box-like, theater-shaped headwalls, in contrast to the branching, dendritic V-shaped valleys of overland flow, and it is one of the processes that form gullies such as lavaka.
 
 Links: depends_on Lavaka (G002914); drives Valley (G001045); drives Water (G004194); is_type_of Erosion (G000035)
 
@@ -9506,7 +9506,7 @@ Links: is_type_of Weathering (G000592); drives Temperature (G000319); contrasts_
 ## Oxidation · `G000750`
 *concept · process* · Physical geography › Geomorphology › Exogenic process › Weathering
 
-Oxidation is a type of chemical reaction characterized by the loss of electrons or an increase in the oxidation state of the reactants. This process occurs simultaneously with reduction, which is the gain of electrons, and is observed in natural phenomena such as the corrosion of metals.
+Oxidation is the loss of electrons or an increase in the oxidation state, and it is one half of a redox reaction, a chemical reaction in which the oxidation states of the reactants change. Oxidation cannot occur independently of reduction, which is the gain of electrons: the reductant transfers electrons to the oxidant, so the reductant is oxidized while the oxidant is reduced. The term originally meant a reaction with oxygen to form an oxide, but it was later generalized to cover all processes involving electron loss or an increased oxidation state. Oxidation matters in nature and industry, for example in the rusting of iron, where the iron atoms' oxidation state increases as oxygen is reduced, and also in cellular respiration, combustion, batteries and the smelting of metals from ores.
 
 Links: part_of Sulfate-methane transition zone (G003101); contributes_to Banded iron formation (G003223); contributes_to Soil (G000670); is_type_of Nitrification (G001873); includes Bioremediation (G002205)
 
@@ -9724,7 +9724,7 @@ A cirque glacier is a glacier formed in a cirque, a bowl-shaped depression on th
 ## Deglaciation · `G001959` · P
 *concept · process* · Physical geography › Geomorphology › Glacier
 
-Deglaciation occurs when glaciers and ice sheets retreat as a result of net negative mass balance over time. Deglaciation is the transition from full glacial conditions to warm interglacials, characterized by global warming and sea level rise due to change in continental ice volume.
+Deglaciation is the transition from full glacial conditions during ice ages to warm interglacials, marked by global warming and sea level rise from changing continental ice volume. It refers to the retreat of a glacier, an ice sheet or a frozen surface layer, and the resulting exposure of the Earth's surface, and the decline of the cryosphere through ablation can occur at any scale from global to a single glacier. The last deglaciation began after the Last Glacial Maximum about 21,000 years ago and lasted until the early Holocene, with global mean temperature rising by roughly 5 °C and sea level rising roughly 120 metres as the Eurasian, North American and some Antarctic ice sheets melted. These processes were neither steady nor simultaneous, and over the last 100 years deglaciation around much of the Earth has been accelerating due to climate change, partly driven by anthropogenic greenhouse gas changes.
 
 Links: depends_on Post-glacial rebound (G001206); drives Milankovitch cycles (G000365); drives Climate change (G000052)
 
@@ -10012,7 +10012,7 @@ Links: part_of Strand plain (G002955); includes Beach ridge (G002281); composes 
 ## Coast · `G001032` · P
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology
 
-Coastlines can be grouped into two categories: high energy coasts and low energy coasts. Coasts are shaped by surrounding topography and by aquatic erosion, especially wave erosion. Most ocean life is found in coastal habitats on the continental shelf, which covers a small share of the ocean area.
+A coast, also called the coastline, shoreline or seashore, is the land next to the sea or the line that forms the boundary between land and ocean. Coasts are influenced by the topography of the surrounding landscape and by aquatic erosion such as that caused by waves, and the geological composition of rock and soil dictates the type of shore that is created. Coasts are important natural ecosystems with wide biodiversity, including salt marshes, mangroves and seagrasses in wave-protected areas, rocky shores on exposed coasts, and coral reefs along tropical coasts. According to a United Nations atlas, about 44% of the human population lived within 150 km of the sea as of 2013, so coasts matter for the global food and economic system, port cities and many ecosystem services. In physical oceanography a shore is the wider fringe modified by the action of the water, and the beach lies at the edge of the shore, including the intertidal zone where there is one.
 
 Links: drives Erosion (G000035); occurs_in Coastal wave erosion (G000651); is_type_of Emergent shoreline (G000620); includes Headland (G001152); includes Bight (geography) (G002127)
 
@@ -10076,7 +10076,7 @@ Links: includes Dune (G000015); includes Spit (G000737); drives Wind (G000003)
 ## Groyne · `G002409` · P
 *concept · entity* · Physical geography › Geomorphology › Hydrogeomorphology
 
-A groyne is a rigid structure built perpendicular to a shore or river bank that interrupts water flow and limits sediment movement. A groyne builds up a beach on its updrift side by trapping suspended sediment. By reducing wave energy on the downdrift side, a groyne reduces erosion there.
+A groyne (or groin) is a rigid aquatic structure built perpendicularly from an ocean shore or a river bank, interrupting water flow and limiting the movement of sediment. It is usually made of wood, concrete or stone, may be straight or of other plan shapes, and may be permeable or impermeable. On the coast, a groyne builds up a beach on its updrift side by trapping sediment and reduces erosion on the downdrift side by reducing wave energy. It prevents beach erosion caused by longshore drift where this is the dominant process, although cross-shore movement longer than the groyne limits its effectiveness. In a river, groynes slow erosion and prevent ice-jamming, which aids navigation. Groynes are often used together with seawalls and other coastal engineering features, though they may make a shoreline look unnatural.
 
 Links: associated_with Beach (G000860); contributes_to Accretion (G000515)
 
@@ -10132,7 +10132,7 @@ Links: composes Dolomite (rock) (G002366); occurs_in Subterranean river (G002379
 ## Knickpoint · `G001547` · P
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology
 
-Knickpoints are breaks in the longitudinal slope of a channel, resembling terrestrial fluvial features termed knickpoints. Knickpoints can form from more resistant bedrock or from base-level changes, such as tectonic uplift or sea level change, that initiate upstream-migrating erosion.
+A knickpoint is a part of a river or channel where the channel bed slope changes sharply, such as a waterfall or lake. Knickpoints can form from more resistant bedrock or from base-level changes, such as tectonic uplift or sea level change, that start upstream-migrating erosion. They are also attributed to earlier erosion from glaciation or variance in lithology. In the cycle of erosion model, knickpoints advance one cycle upstream, replacing an older cycle. They also occur on Mars and Titan, where Martian knickpoints share a common elevation suggesting a common sea level for a former ocean. A knickpoint at the head of a channel is called a headcut. Headcuts cause headward erosion and mark unstable, expanding drainage features such as actively eroding gullies.
 
 Links: depends_on Base level (G001665); drives Erosion (G000035); depends_on Sea level (G001135)
 
@@ -10317,7 +10317,7 @@ Links: part_of Coral (G002594)
 ## Strand plain · `G002955` · P
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology
 
-A strand plain is a broad belt of sand along a shoreline with a surface of well-defined parallel or semi-parallel sand ridges separated by shallow swales. Strand plains are typically created by waves and longshore currents redistributing coarse sediment on either side of a river mouth.
+A strand plain is a broad belt of sand along a shoreline whose surface has well-defined parallel or semi-parallel sand ridges separated by shallow swales. Strand plains typically form when waves and longshore currents redistribute coarse sediment on either side of a river mouth, so they are part of one type of wave-dominated delta. Examples include western Louisiana, eastern Texas, the west coast of Namibia, the Kustvlakte of Suriname, Letea and Caraorman in the Danube Delta, and Cayo Costa in Florida. A strand plain differs from a barrier island because it is directly attached to the shoreline and lacks the lagoons, tidal marshes, tidal channels and inlets associated with barrier islands.
 
 Links: part_of Chenier (G003378); is_type_of Delta (G000036); composes Sand (G000022)
 
@@ -10338,7 +10338,7 @@ Links: contrasts_with Emergent shoreline (G000620)
 ## Supralittoral zone · `G003292` · P
 *concept · environment* · Physical geography › Geomorphology › Hydrogeomorphology
 
-The supralittoral zone is the area above the spring high tide line on coastlines and estuaries that is regularly splashed by ocean water but not submerged. Organisms in the supralittoral zone must tolerate exposure to air, rainwater, cold, heat, and predation by land animals and seabirds.
+The supralittoral zone, also called the splash, spray or supratidal zone, is the area above the spring high tide line on coastlines and estuaries that is regularly splashed but not submerged by ocean water. Seawater reaches these elevated areas only during storms with high tides. Organisms here must cope with exposure to air, fresh water from rain, cold, heat, and predation by land animals and seabirds. Dark lichens can form crusts on rocks at the top of the zone, while some periwinkles, Neritidae and detritus-feeding Isopoda commonly live in the lower supralittoral.
 
 Links: part_of Ocean (G001128)
 
@@ -10733,7 +10733,7 @@ Links: composes Soil (G000670); composes Sand (G000022); composes Gravel (G00181
 ## Sandy beach · `G000465`
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology › Coast › Beach
 
-A sand beach is a beach that forms when most of the deposited sediment consists of sand grains. A beach is a landform alongside a body of water made of loose particles such as sand, gravel or pebbles, and most beaches lie in coastal areas where wave or current action deposits and reworks sediments.
+A sandy beach is a beach in which the loose particles making up the landform alongside a body of water are mostly sand. Sediments settle in different densities and structures depending on local wave action and weather, and most beaches lie in coastal areas where wave or current action deposits and reworks sediments. Sandy beaches occupy about 31% of global coastlines, with Africa having the most, up to 67% of its coast, and they are important for recreation, tourism and local economies. Where wind conditions are right, beaches can be backed by coastal dunes that protect and regenerate them, but climate-driven sea level rise could remove as much as 50 percent of sandy beaches by 2100.
 
 Links: contributes_to Constructive wave (G000460); contrasts_with Shingle beach (G000469); composes Sand (G000022); modulates Sediment transport (G000004); modulates Grain size (G000019)
 
@@ -10754,7 +10754,7 @@ Links: part_of Beach (G000860); occurs_in Erosion (G000035); occurs_in Infiltrat
 ## Feeder bluff · `G003682` · P
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology › Coast › Cliffed coast
 
-A feeder bluff is an eroding coastal bluff that supplies sand and gravel to a beach over time. Feeder bluffs add to the sediment on the beach below them. A bluff is more susceptible to weathering and erosion when it contains unconsolidated sediment, softer rock, or fissures and fractures.
+A feeder bluff is a coastal cliff or headland that, through erosion and weathering, supplies sediment to down-current beaches by littoral drift. A bluff erodes more easily if it contains unconsolidated sediment such as silt or sand, softer or more erodible rock, or fissures and fractures, and wave activity and power also affect the rate of erosion. As erosion continues, the bluff retreats away from the ocean. The term is used mainly for eroding bluffs in the Puget Sound region of the United States, where a 2013 mapping by the Washington State Department of Ecology found feeder bluffs make up about 426 miles (17%) of the shoreline. Feeder bluffs are an important source of sediment for building and maintaining nearby beaches, so armoring beaches and bluffs against erosion cuts the supply of sand and gravel and lets beaches and habitats erode away.
 
 Links: depends_on Beach (G000860); contributes_to Weathering (G000592); composes Gravel (G001810)
 
@@ -10944,7 +10944,7 @@ Links: contrasts_with Tombolo (G000640); composes Sand (G000022); contributes_to
 ## Tombolo · `G000640`
 *concept · landform* · Physical geography › Geomorphology › Hydrogeomorphology › Marine depositional landform
 
-A tombolo is a sandy or shingle isthmus that serves as a deposition landform. It forms when sand or sediment is transported by waves and currents to create a narrow piece of land that attaches an island to the mainland. When an island is attached in this manner, it is referred to as a tied island.
+A tombolo is a sandy or shingle isthmus and a deposition landform by which an island becomes attached to the mainland by a narrow piece of land such as a spit or bar, after which the island is called a tied island. True tombolos form by wave refraction and diffraction: waves slowed by the shallow water around an island bend around it, so longshore drift converges on the far side, where sediment accumulates until a spit connects with the island. Where oblique longshore drift carries material along the coast, as at Chesil Beach or Spurn Head, the strip joining the island is technically a tombolo but is better understood as a spit, because the ridge runs parallel rather than at right angles to the coast. Tombolos show how sensitive shorelines are, and tidal and weather events make their profile and area fluctuate more than a normal beach, so they are sometimes strengthened with roads or parking lots. Several islands tied together by bars form a tombolo cluster, and two or more tombolos may enclose a lagoon that can eventually fill with sediment.
 
 Links: contrasts_with Spit (G000737); contributes_to Sedimentation (G000588); contributes_to Wave refraction (G000800); is_type_of Isthmus (G001575)
 
@@ -11108,7 +11108,7 @@ Links: drives Earthquake (G000770); modulates Sediment cohesion (G000018)
 ## Soil creep · `G000985` · P
 *concept · process* · Physical geography › Geomorphology › Mass movement
 
-Soil creep is the slow downward progression of rock and soil down a low grade slope. Creep appears continuous but is the sum of many small, discrete movements of slope material caused by gravity. Water-saturated pores between grains can cause the ground to slide along a slip plane, promoting creep.
+Soil creep, also called downhill creep or simply creep, is the slow downward progression of rock and soil down a low grade slope, and the term can also refer to slow deformation of such materials under prolonged pressure and stress. It may look continuous to an observer, but it is actually the sum of numerous minute, discrete movements of slope material caused by gravity. Friction is the main force resisting gravity, and as a slope steepens the gravitational force perpendicular to it decreases, so there is less friction to hold the material in place.
 
 Links: is_type_of Earth flow (G000863); occurs_in Hillslope (G002074); depends_on Grade (slope) (G002692)
 
@@ -11397,7 +11397,7 @@ Links: overlaps Subtropical high pressure belt (G000630); drives Westerlies (G00
 ## Icelandic Low · `G001650` · P
 *concept · phenomenon* · Physical geography › Global atmospheric circulation
 
-The Icelandic Low is a semi-permanent centre of low atmospheric pressure located between Iceland and southern Greenland, extending into the Barents Sea in Northern Hemisphere winter. The Icelandic Low forms one pole of the North Atlantic oscillation, the other pole being the Azores High.
+The Icelandic Low is a semi-permanent centre of low atmospheric pressure found between Iceland and southern Greenland, extending into the Barents Sea during Northern Hemisphere winter. In summer it weakens and splits into two centres, one near Davis Strait, Labrador, and the other west of Iceland. It is a principal centre of action in Northern Hemisphere atmospheric circulation and is associated with frequent cyclone activity. It forms one pole of the North Atlantic oscillation, the other pole being the Azores High.
 
 Links: includes North Atlantic oscillation (G001205); contrasts_with Azores High (G001634); measures Atmospheric pressure (G000504)
 
@@ -11531,7 +11531,7 @@ Mine flooding after abandonment, when pumping stops, is the initial step in most
 ## Adsorption · `G002599` · P
 *concept · process* · Physical geography › Hydrology
 
-Adsorption is distinctly a surface phenomenon, in which the adsorbate does not penetrate through the material surface into the bulk of the adsorbent. Adsorption is generally classified as physisorption, linked to weak van der Waals forces, or chemisorption, linked to covalent bonding.
+Adsorption is the adhesion of atoms, ions, or molecules from a gas, liquid, or dissolved solid to a surface, creating a film of the adsorbate on the surface of the adsorbent. It is a consequence of surface energy: atoms in the bulk have their bonding requirements fulfilled by neighbouring atoms, whereas surface atoms are not wholly surrounded by adsorbent atoms and can therefore attract adsorbates. It is generally classified as physisorption, characteristic of weak van der Waals forces, or chemisorption, characteristic of covalent bonding, and it may also occur through electrostatic attraction. Adsorption is present in many natural, physical, biological and chemical systems and is used in industrial applications such as heterogeneous catalysts and activated charcoal. It differs from absorption, in which a fluid is dissolved by or permeates a liquid or solid; adsorption is distinctly a surface phenomenon, though it often precedes absorption, and the term sorption covers both, with desorption as the reverse.
 
 Links: contributes_to Bioretention (G002115)
 
@@ -11780,7 +11780,7 @@ Links: contrasts_with Hypolimnion (G003250)
 ## Eutrophication · `G000915` · P
 *concept · process* · Physical geography › Hydrology
 
-Eutrophication is an overabundance of nutrients in a body of water that results in harmful algal blooms. The process is triggered mainly by excess nitrogen and phosphorus in water. Human activities can accelerate eutrophication by increasing the rate at which nutrients enter the water.
+Eutrophication is a process in which nutrients accumulate in a body of water, increasing the growth of organisms that may deplete the oxygen in the water. It may occur naturally or result from human actions, as when sewage, industrial wastewater, fertilizer runoff and other nutrient sources are released into the environment. Such nutrient pollution usually causes algal blooms and bacterial growth, which deplete dissolved oxygen and cause substantial environmental degradation. Prevention and reversal approaches include minimizing point-source pollution from sewage and agriculture and other nonpoint sources. Introducing shellfish and seaweed can also reduce nitrogen pollution, which controls cyanobacteria, the main source of harmful algal blooms.
 
 Links: drives Dead zone (ecology) (G001218); contributes_to Riparian buffer (G002134); drives Phosphate (G004199); observed_using Water remote sensing (G002182); contributes_to Ocean deoxygenation (G002538)
 
@@ -12168,7 +12168,7 @@ Links: depends_on Reverse osmosis (G004299)
 ## Rosgen Stream Classification · `G003986` · P
 *concept · classification* · Physical geography › Hydrology
 
-The Rosgen classification is a widely used method that classifies streams and rivers by common patterns of channel morphology. Level I of the classification sorts stream types into letters A to G based on geomorphic characteristics from basin relief, landform, and valley morphology.
+The Rosgen Stream Classification is a system that organizes the morphological characteristics of streams into relatively homogeneous stream types, and it is a widely used method for classifying streams and rivers by common patterns of channel morphology. It was developed by David L. Rosgen and presented in his 1994 "A Classification of Natural Rivers". Its objectives are to predict a river's behavior from its appearance, to develop hydrologic and sediment relationships for a given stream type and state, to extrapolate site-specific data to similar reaches, and to give a consistent frame of reference for communicating about stream morphology and condition across disciplines. These objectives are met through four hierarchical levels (I–IV) of river morphology, with Level I sorting stream types into letters A to G based on geomorphic characteristics such as basin relief, landform and valley morphology.
 
 Links: maps Stream (G001246); measures Valley (G001045)
 
@@ -12208,7 +12208,7 @@ Links: is_type_of Slow sand filter (G003299); part_of Water purification (G00219
 ## Secondary treatment · `G002021` · P
 *concept · process* · Physical geography › Hydrology
 
-Secondary treatment is mostly biological wastewater treatment that removes biodegradable organic matter from sewage or similar wastewater. In secondary treatment, biological processes remove dissolved and suspended organic matter that is measured as biochemical oxygen demand (BOD).
+Secondary treatment is mostly biological wastewater treatment that removes biodegradable organic matter, in solution or suspension, from sewage or similar wastewater. It relies on microorganisms in a managed aerobic or anaerobic process. Bacteria and protozoa consume biodegradable soluble organic contaminants while reproducing to form cells of biological solids, and the removal of dissolved and suspended organic matter is measured as biochemical oxygen demand (BOD). It aims to reach an effluent quality suitable for the intended disposal or reuse option, and is widely used in sewage treatment. It is also applicable to many agricultural and industrial wastewaters. A primary treatment step, which physically removes settleable solids, often comes before it. Secondary systems are classed as fixed-film (such as trickling filters and constructed wetlands) or suspended-growth (such as activated sludge), and as aerobic or anaerobic.
 
 Links: part_of Wastewater (G001431); depends_on Organic matter (G001855)
 
@@ -12332,7 +12332,7 @@ Links: includes Physical properties of water (G000687); measures Formazine (G003
 ## Ultrafiltration · `G004080` · P
 *concept · process* · Physical geography › Hydrology
 
-Ultrafiltration is a variety of membrane filtration in which pressure or concentration gradients drive separation through a semipermeable membrane. Suspended solids and high molecular weight solutes are retained in the retentate, while water and low molecular weight solutes pass into the permeate.
+Ultrafiltration (UF) is a variety of membrane filtration in which forces such as pressure or concentration gradients lead to separation through a semipermeable membrane. Suspended solids and high molecular weight solutes are retained in the retentate, while water and low molecular weight solutes pass through the membrane in the permeate (filtrate). It is used in industry and research for purifying and concentrating macromolecular solutions, especially protein solutions, and is applied in cross-flow or dead-end mode. It is not fundamentally different from microfiltration, since both separate by size exclusion or particle capture, but it differs from membrane gas separation, which relies on different absorption and diffusion rates; ultrafiltration membranes are defined by their molecular weight cut-off (MWCO).
 
 ## Virtual water · `G001377` · P
 *concept · concept* · Physical geography › Hydrology
@@ -12432,7 +12432,7 @@ Water stress is closely related to water scarcity, which is the lack of local or
 ## Water supply · `G001447` · P
 *concept · system* · Physical geography › Hydrology
 
-A water supply system is provided by public utilities, commercial organisations, community groups or individuals, usually through pumps and pipes. Safe and readily available water is important for public health, whether used for drinking, domestic use, food production or recreation.
+Water supply is the provision of water by public utilities, commercial organisations, community endeavors or individuals, usually via a system of pumps and pipes. Its service quality includes continuity of supply, water quality and water pressure, and institutional responsibility for it is arranged differently across countries and regions, urban versus rural. Public water supply systems are crucial to properly functioning societies because they supply drinking water to populations around the globe. Its costs are mostly fixed capital and personnel costs, with a smaller variable part for energy and chemicals, and almost all providers charge tariffs to recover part of the costs. It is a separate topic from irrigation, which is water supply on a larger scale for a wider variety of purposes, primarily agriculture.
 
 Links: depends_on Groundwater (G000563)
 
@@ -12446,7 +12446,7 @@ Links: associated_with Groundwater (G000563); depends_on Irrigation (G000816); d
 ## Wetland · `G001013` · P
 *concept · environment* · Physical geography › Hydrology
 
-Wetlands are areas where water covers the soil or is present at or near the soil surface for all or part of the year, including during the growing season. Water saturation (hydrology) largely determines how wetland soils develop and which plant and animal communities live in them.
+A wetland is a distinct semi-aquatic ecosystem whose groundcovers are flooded or saturated with water, either permanently or only seasonally. Flooding causes oxygen-poor (anoxic) processes, especially in the soils, and wetland vegetation differs from other ecosystems because its roots are adapted to waterlogged, oxygen-poor soils. Wetlands exist on every continent except Antarctica, and their water may be fresh, brackish or salt. They are considered among the most biologically diverse ecosystems, hosting many aquatic and semi-aquatic plants and animals, and plants often improve water quality by removing excess nutrients such as nitrates and phosphorus. Wetlands form a transitional zone between waterbodies and dry lands, and are classified by dominant plants (marshes, swamps, mangrove forests) or by water source (tidal wetlands, estuaries, floodplains, bogs and vernal ponds).
 
 Links: includes Bog (G001236); includes Fen (G002213); includes Mallín (G003018); includes Bayhead (G003496); drives Hydrology (G000030)
 
@@ -12563,7 +12563,7 @@ Links: includes River (G001025); studied_by Hydrology (G000030); contributes_to 
 ## Continental divide · `G001947` · P
 *concept · landform* · Physical geography › Hydrology › Catchment hydrology
 
-A continental divide is a drainage divide on a continent. The basin on one side drains to one ocean or sea, while the basin on the other side drains to a different ocean or sea or is endorheic. Where a continental divide meets an endorheic basin, the divide splits and encircles that basin.
+A continental divide is a boundary between drainage basins that drain into different oceans or seas, and the boundaries of some endorheic basins, which drain to no ocean, are also considered continental divides. Every continent except Antarctica has at least one continental drainage divide, and even islands may host part of one or have their own island-spanning divide. Where a divide meets an endorheic basin, such as the Great Divide Basin of Wyoming, it splits and encircles the basin, and the Great Basin Divide forms a closed loop around an endorheic basin. The endpoints of a divide may be coastlines, the boundary of an endorheic basin, or another continental divide, and where two divides intersect they form a triple divide, a junction where three watersheds meet. Whether a divide counts as a continental divide depends on whether the associated seas or oceans are considered separate; for example, the Gulf of Mexico is considered separate from the Atlantic, so the Eastern Continental Divide separates their watersheds.
 
 Links: includes Drainage divide (G001180)
 
@@ -12645,7 +12645,7 @@ Links: measures Return period (G000542); contributes_to Discharge (G000404); con
 ## Flood pulse concept · `G003694` · P
 *concept · theory* · Physical geography › Hydrology › Catchment hydrology
 
-The flood pulse concept explains how periodic inundation and drought control the lateral exchange of water, nutrients and organisms between the main river channel (or lake) and the connected floodplain. The flood pulse concept is one of three primary models describing large river ecosystems.
+The flood pulse concept explains how periodic inundation and drought, called the flood pulse, control the lateral exchange of water, nutrients and organisms between the main river channel (or lake) and the connected floodplain. It describes the movement, distribution and quality of water in river ecosystems and the dynamic interaction in the aquatic/terrestrial transition zones (ATTZ). The annual flood pulse is considered the most important aspect and the most biologically productive feature of a river's ecosystem. The concept contrasts with earlier ecological theories that treated floods as catastrophic events.
 
 Links: drives Flood (G000505); associated_with Floodplain (G000689); modulates Drought (G000880); exemplifies Ecosystem (G001006); contributes_to Species diversity (G000385)
 
@@ -12680,7 +12680,7 @@ Links: contributes_to River engineering (G002265)
 ## Hydraulic roughness · `G002976` · P
 *concept · property* · Physical geography › Hydrology › Catchment hydrology
 
-Hydraulic roughness measures the frictional resistance water experiences when passing over land and channel features. An increase in roughness (Manning's n) reduces the velocity of flowing water. Biological factors have the greatest overall effect on Manning's n, the measure of hydraulic roughness.
+Hydraulic roughness is the measure of the frictional resistance water experiences when passing over land and channel features, quantifying the impact of surface irregularities and obstructions on flow. Flow velocity depends strongly on resistance to flow, so a higher roughness value causes a decrease in the velocity of water flowing across a surface. One roughness coefficient, Manning's n, is used extensively around the world to predict the degree of roughness in channels. The coefficient is critical in hydraulic engineering, floodplain management and sediment transport studies.
 
 Links: modulates Grain size (G000019)
 
@@ -12795,7 +12795,7 @@ Links: includes River (G001025); includes Mouth bar (G003876); contributes_to De
 ## River source · `G003175` · P
 *concept · concept* · Physical geography › Hydrology › Catchment hydrology
 
-A river source is the point where surface runoff begins to accumulate into a flowing channel. A river's source is defined as the most distant point in the drainage basin from which water runs year-round, or alternatively the furthest point from which water could possibly flow into the ocean.
+The source or headwater of a river or stream is the geographical point where it begins, specifically where surface runoff begins to accumulate into a flowing channel. Rainwater, meltwater or spring water runoff accumulates into a more substantial and consistent flow, which becomes a first-order tributary of the river or stream. A river with tributaries has many headwaters, namely the individual headwaters of all its tributaries, and each one is a source of that river. The tributary with the longest channel, measured from its headwater to its mouth, is the main stem of the river in question.
 
 Links: includes River (G001025); part_of Drainage basin (G000811); depends_on Surface runoff (G000567)
 
@@ -12812,7 +12812,7 @@ Pathways by which water moves over or near the land surface, such as Horton over
 ## Secondary circulation · `G003064` · P
 *concept · process* · Physical geography › Hydrology › Catchment hydrology
 
-Secondary circulation is a weak circulation that helps maintain a stronger primary circulation, which carries most of a flow's kinetic energy and momentum. In a tropical cyclone, the secondary circulation maintains the storm against friction and is also important to its clouds and rain.
+A secondary circulation, or secondary flow, is a weak circulation in fluid dynamics that plays a key maintenance role in sustaining a stronger primary circulation, which holds most of the flow's kinetic energy and momentum. In a tropical cyclone the primary winds are tangential (horizontally swirling), while an in-up-out secondary circulation maintains the storm against friction. That secondary flow is also important to the cyclone's clouds and rain. On a planetary scale, Earth's winds are mostly east–west (zonal), and this flow is maintained against friction by the Coriolis force acting on a small north–south (meridional) secondary circulation.
 
 Links: part_of Tropical cyclone (G000454)
 
@@ -13208,7 +13208,7 @@ Links: studied_by Hydrology (G000030)
 ## Hydraulic conductivity · `G002254` · P
 *concept · property* · Physical geography › Hydrology › Hydrogeology
 
-Hydraulic conductivity is a property of porous materials that describes how easily a fluid, usually water, moves through pore space or fracture networks. The study evaluates a few established empirical equations that calculate hydraulic conductivity of aquifer materials from grain size parameters.
+Hydraulic conductivity (K, in SI units of meters per second) is a property of porous materials, soils and rocks that describes the ease with which a fluid, usually water, can move through the pore space or fracture network. It depends on the intrinsic permeability (k, in m2) of the material, the degree of saturation, and the density and viscosity of the fluid. By definition it is the ratio of volume flux to hydraulic gradient, giving a quantitative measure of a saturated soil's ability to transmit water under a hydraulic gradient. Saturated hydraulic conductivity, Ksat, specifically describes water movement through saturated media.
 
 Links: contributes_to Transmissivity (G004073); measures Aquifer (G000720); measures Aquifer test (G003342); depends_on Hydraulic head (G002715); measures Lugeon (G003836)
 
@@ -13267,7 +13267,7 @@ Groups headings on properties of pores in porous media, including permeability, 
 ## Porosity · `G001326` · P
 *concept · property* · Physical geography › Hydrology › Hydrogeology
 
-Porosity is the fraction of a material's total volume that is void space, expressed between 0 and 1 or as a percentage. In geology and related fields, porosity describes the fraction of void space in a porous medium such as rock or sediment, and the voids may contain air or water.
+Porosity, or void fraction, is a measure of the empty spaces in a material, given as the fraction of the volume of voids over the total volume, between 0 and 1 or as a percentage. Strictly speaking, some tests measure only the accessible void, meaning the void space reachable from the surface, and there are many ways to test porosity, such as industrial CT scanning. The term is used in many fields, including petrophysics, hydrology, earth sciences, soil mechanics and rock mechanics, as well as pharmaceutics, ceramics, metallurgy and engineering.
 
 Links: includes Effective porosity (G003357); exemplified_by Granite (G000644); exemplified_by Peat (G000732)
 
@@ -13373,7 +13373,7 @@ Links: is_type_of Salinity (G001052); measures Seawater (G001185); measures Ocea
 ## Staff gauge · `G003394` · P
 *concept · technique* · Physical geography › Hydrology › Stream gauge
 
-A staff gauge is a calibrated scale that gives a visual indication of liquid level. Staff gauges are commonly installed at stream gauging stations to show water stage or water level. In open channel primary devices such as flumes or weirs, a staff gauge's level reading also indicates flow rate.
+A staff gauge, or head gauge, is a calibrated scale that provides a visual indication of liquid level. When installed perpendicular to an inclined or sloped surface, it is usually calibrated so that the indicated level is the true vertical level. Staff gauges are commonly installed at stream gauging stations to indicate water stage or water level. They are also used in open channel primary devices such as flumes or weirs, where the level reading also indicates flow rate.
 
 Links: measures Stream (G001246); measures Water level (G002252); measures Water (G004194); measures Discharge (G000404)
 
@@ -13631,7 +13631,7 @@ Links: modulates Surface runoff (G000567); contributes_to Histosols (G000512); a
 ## Confined aquifer · `G004230` · P
 *concept · deposit* · Physical geography › Hydrosphere › Groundwater › Aquifer
 
-A confined aquifer is groundwater held under pressure between layers of poorly permeable rock. A confined aquifer has an impenetrable rock or clay layer above it, unlike an unconfined aquifer. Water in a confined aquifer is under artesian pressure, so a well drilled into it can flow without a pump.
+A confined aquifer is groundwater held under pressure between layers of poorly permeable rock, and it is one kind of aquifer, an underground layer of water-bearing permeable, porous or fractured rock or unconsolidated material. The source describes an aquiclude (or aquifuge), a solid impermeable region above or below an aquifer, as one whose pressure could lead to the formation of a confined aquifer, and it lists confined versus unconfined as one way of classifying aquifers. Water in a confined aquifer is under artesian pressure, so a well drilled into it can flow without a pump, and aquifer groundwater in general is harvested through wells for drinking water and for agricultural and industrial use.
 
 Links: contrasts_with Unconfined aquifer (G004321); is_type_of Groundwater (G000563); depends_on Artesian well (G001585); is_type_of Aquifer (G000720)
 
@@ -13673,7 +13673,7 @@ Links: includes Moisture advection (G003872); part_of Convection (G000395); stud
 ## Aerosol · `G001304` · P
 *concept · system* · Physical geography › Meteorology
 
-Aerosols are ubiquitous specks of matter found in the air over oceans, deserts, mountains, forests, ice, and every ecosystem. Aerosols are classified by origin: primary aerosols are introduced directly into the gas, while secondary aerosols form through chemical gas-to-particle conversion.
+An aerosol is a suspension of fine solid particles or liquid droplets in air or another gas, with falling velocities generally below 0.25 m/s according to ISO 16972. The term refers to the whole system of particles in gas rather than to the particulate matter alone, and the particles typically have diameters under 10 μm; larger particles with significant settling speed make the mixture an unstable suspension, although the distinction is somewhat arbitrary. Aerosols arise from natural causes such as sea spray, windblown dust, wildfire smoke, volcanic emissions, fog, mist and clouds, and from human causes such as combustion smoke, photochemical smog, dust from disturbed soils, industrial dust and sprayed pesticides. Secondary aerosols are those in which the particles form through chemical reactions in air, in contrast to smoke particles emitted directly from combustion sources. The word is also commonly used for spray-can dispensing systems, which deliver a consumer product in aerosol form, as with perfume atomizers and medical treatments for respiratory illnesses.
 
 Links: is_type_of Black carbon (G001923); measures Optical depth (G002693); occurs_in Atmosphere (G000334)
 
@@ -13928,7 +13928,7 @@ Links: observed_using Radar (G001408); observed_using Supercell (G002207); occur
 ## Dew point · `G001060` · P
 *concept · property* · Physical geography › Meteorology
 
-The dew point is the temperature air must be cooled to, at constant pressure, to reach 100% relative humidity. Cooling air below the dew point forces water vapor to condense into liquid water, usually as fog or precipitation. A higher dew point indicates a greater amount of moisture in the air.
+The dew point is the temperature to which air of constant absolute humidity and pressure must be cooled for its relative humidity to rise to 100%. It is a thermodynamic property that depends on the pressure and water content of the air, and the more moisture the air contains, the higher its dew point. When air cools below the dew point its moisture capacity is reduced and water vapor condenses into liquid water; if this happens through contact with a colder surface, the deposit is dew. Below the freezing point of water the dew point is called the frost point, because frost forms by deposition rather than condensation, and in liquids the analog is the cloud point.
 
 Links: measures Humidity (G001069); drives Cloud (G000308); depends_on Steam fog (G000463); measures Water vapor (G001175); maps Skew-T log-P diagram (G002888)
 
@@ -14059,7 +14059,7 @@ Links: drives Atmospheric refraction (G000775)
 ## Haboob · `G001359` · P
 *concept · phenomenon* · Physical geography › Meteorology
 
-Haboobs are dust storms produced when evaporatively cooled air spreads from thunderstorms over dusty surfaces, and they are a major dust uplift process in the Sahara. Haboobs occur as a result of thunderstorm outflow winds. Haboobs in Sudan were shown to be associated with thunder squalls.
+A haboob is an atmospheric density current that forms an intense dust storm, generated by strong winds from thunderstorm downdrafts or, less commonly, weather fronts. It typically forms when cold air from a thunderstorm rushes downward, producing high surface winds that lift dust into the air. Haboobs occur in arid and semi-arid regions worldwide, including West Asia, North Africa, Australia and North America, and have also been observed on Mars and Titan. In Khartoum, Sudan, haboobs have been documented as reaching up to 2,000 m high, advancing at up to 70 km/h and lasting as long as 6.5 hours, and they can occasionally span up to 1,000 km.
 
 Links: drives Thunder (G000741); drives Thunderstorm (G000724); occurs_in Sahara (G000066); contributes_to evaporation (G000400)
 
@@ -14094,14 +14094,14 @@ Links: associated_with Bounded weak echo region (G002558); observed_using Tornad
 ## Humidex · `G003775` · P
 *concept · index* · Physical geography › Meteorology
 
-Humidex is an index that indicates how hot or humid the weather feels to the average person. Humidex is calculated as air temperature plus a humidity term based on vapour pressure. Humidex is derived by combining temperature and humidity into one number that reflects perceived temperature.
+The humidex, short for humidity index, is an index number used by Canadian meteorologists to describe how hot the weather feels to the average person by combining the effect of heat and humidity. It is based on the dew point and is nominally dimensionless, though the public generally recognizes it as equivalent to the degree Celsius; the term was coined in 1965. On its comfort scale, 20 to 29 means little to no discomfort, 30 to 39 some discomfort, and 40 to 45 great discomfort with exertion to be avoided. Values above 45 are considered dangerous, with heat stroke quite possible.
 
 Links: contributes_to Humidity (G001069); measures Weather (G000333); depends_on Temperature (G000319)
 
 ## Humidity · `G001069` · P
 *concept · variable* · Physical geography › Meteorology
 
-Absolute humidity measures the actual amount of water vapor in air, regardless of the air's temperature. Relative humidity measures water vapor relative to the temperature of the air. With the same absolute or specific humidity, cooler air has a higher relative humidity than warmer air.
+Humidity is the concentration of water vapor present in the air; the vapor is generally invisible to the naked eye and indicates the likelihood of precipitation, dew or fog. Humidity depends on the temperature and pressure of the system, because the amount of water vapor needed for saturation increases as temperature rises, so the same amount of vapor gives a higher relative humidity in cool air than in warm air. Three primary measurements are used: absolute humidity is the mass of water vapor per volume of air, relative humidity compares the present state with the maximum possible at the same temperature, and specific humidity is the ratio of water vapor mass to total moist air mass. Humidity matters for surface life, since high humidity impairs heat exchange in animals that sweat by reducing evaporation from the skin, an effect that can be calculated with a heat index table or the humidex; the dew point is a related parameter.
 
 Links: measures Dew point (G001060); includes Meteorological element (G000322); contributes_to Humidex (G003775); measures Water vapor (G001175); measures Dew point depression (G002523)
 
@@ -14148,7 +14148,7 @@ Links: associated_with Tropopause (G001437); modulates Southern Oscillation (G00
 ## Katabatic wind · `G000961` · P
 *concept · phenomenon* · Physical geography › Meteorology
 
-Katabatic winds flow down the topographic gradient as a result of surface cooling and act as a major transport and dispersion mechanism in mountainous regions. Katabatic winds arise when slope surfaces cool radiatively after sunset, cooling the near-surface air, which then flows down the slope.
+A katabatic wind is a downslope wind caused by the flow of an elevated, high-density air mass into a lower-density air mass below. Because air density depends strongly on temperature, the dense air mass is usually cooler, so katabatic winds are relatively cool or cold. Examples include downslope valley and mountain breezes, the piteraq winds of Greenland, the Bora in the Adriatic, the Santa Ana winds in southern California, the oroshi in Japan and the Barber in New Zealand. Not all downslope winds are katabatic: the föhn and chinook are rain shadow winds in which air driven upslope on the windward side loses its moisture and descends leeward drier and warmer.
 
 Links: drives Temperature (G000319); depends_on Air mass (G000493)
 
@@ -14340,7 +14340,7 @@ Links: composes Ozone layer (G001047); contributes_to Ozone depletion (G001019);
 ## Ozone layer · `G001047` · P
 *concept · region* · Physical geography › Meteorology
 
-About 90% of atmospheric ozone lies in the stratosphere, forming the ozone layer. The ozone layer protects life on Earth by absorbing most of the Sun's biologically damaging UV-B radiation. Absorption of UV radiation by ozone heats the stratosphere, which shapes its temperature structure.
+The ozone layer is a region of Earth's stratosphere that absorbs most of the Sun's ultraviolet radiation, and it holds a high concentration of ozone (O3) compared with other parts of the atmosphere. Its ozone peaks at 8 to 15 parts per million, against an atmospheric average of about 0.3 parts per million, and about 90% of atmospheric ozone lies in the stratosphere. The layer is mainly in the lower stratosphere, roughly 15 to 35 km above Earth, and its thickness varies seasonally and geographically. It matters because it absorbs most of the Sun's biologically damaging UV-B radiation, which protects life, and this absorption heats the stratosphere and shapes its temperature structure. The layer was discovered in 1913 when the solar spectrum at the ground was found to lack radiation below about 310 nm, and the missing radiation was eventually matched to ozone. Ground-based measurement of it later led to the Dobson unit.
 
 Links: composes Ozone (G001230); associated_with Radiation (G000392); associated_with Vienna Convention and Montreal Protocol (G000553)
 
@@ -14366,7 +14366,7 @@ Links: associated_with Arctic oscillation (G001366)
 ## Potential temperature · `G002244` · P
 *concept · property* · Physical geography › Meteorology
 
-Potential temperature of a parcel is the temperature it would reach if brought adiabatically to a standard reference pressure, usually 1,000 hPa. Under almost all circumstances, potential temperature increases upward in the atmosphere, unlike actual temperature, which may increase or decrease.
+Potential temperature is the temperature a parcel of fluid at pressure P would attain if brought adiabatically to a standard reference pressure P0, usually 1,000 hPa. It is denoted θ and, for a gas approximated as ideal, is given by θ = T(P0/P)^(R/cp), where T is the current absolute temperature, R is the specific gas constant of air and cp is the specific heat capacity at constant pressure. In meteorology R/cp is 0.286 for air, while in the ocean the reference level is usually the surface, at a water pressure of 0 dbar. Ocean potential temperature ignores the varying heat capacities of seawater, so it is not a conservative measure of heat content, and on a temperature versus depth graph it plots at or below the actual temperature line.
 
 Links: maps Tephigram (G002889); depends_on Temperature–salinity diagram (G003027); contrasts_with Temperature (G000319)
 
@@ -14441,7 +14441,7 @@ Links: measures Wind speed (G000020); contrasts_with Moment magnitude (G000706)
 ## Saharan air layer · `G003290` · P
 *concept · phenomenon* · Physical geography › Meteorology
 
-The Saharan air layer forms when the air mass over the Sahara advances westward and is undercut by cooler, moist low-level air over the Atlantic. The SAL is associated with warm, dry air that raises the lifting condensation level and level of free convection, which reduces deep convection.
+The Saharan air layer (SAL) is an extremely hot, dry and sometimes dust-laden layer of the atmosphere that often overlies the cooler, more humid surface air of the Atlantic Ocean. It carries upwards of 60 million tons of dust annually over the ocean and the Americas, and this annual phenomenon sometimes cools the ocean and suppresses Atlantic tropical cyclogenesis. The SAL is still a subject of ongoing study, and its existence was first postulated in 1972.
 
 Links: composes Dry air (G000534); modulates Tropical cyclone (G000454)
 
@@ -14509,7 +14509,7 @@ Links: part_of water cycle (G000339); contributes_to Zone of accumulation (G0006
 ## Sunshine duration · `G002781` · P
 *concept · index* · Physical geography › Meteorology
 
-Sunshine duration is defined as the period when direct solar irradiance exceeds a threshold, so it counts only bright sunshine rather than all visible daylight. Sunshine duration is a general indicator of cloudiness at a location and differs from insolation, which measures total solar energy.
+Sunshine duration, or sunshine hours, is a climatological indicator measuring how long sunshine lasts in a given period, usually a day or a year, at a given location, typically averaged over several years. It is usually expressed in hours per year, which compares the sunniness of different places, or in average hours per day, which compares seasons at the same location; another common measure is the percentage ratio of bright sunshine to daylight duration. It is a general indicator of cloudiness and differs from insolation, which measures the total energy delivered by sunlight, and it is used to characterize the climate of sites such as health resorts and to promote tourist destinations.
 
 Links: measures Solar energy (G001290); depends_on Irradiance (G001483)
 
@@ -14565,7 +14565,7 @@ Links: associated_with Troposphere (G000795); associated_with Jet stream (G00088
 ## Trough (meteorology) · `G001345` · P
 *concept · phenomenon* · Physical geography › Meteorology
 
-A trough is an elongated region of relatively low atmospheric pressure that has no closed isobaric contour defining it as a low pressure area. Upper-level troughs induce wind divergence that lifts and cools the air ahead of the trough, helping to produce cloudy and rain conditions there.
+A trough is an elongated region of relatively low atmospheric pressure that has no closed isobaric contour that would define it as a low pressure area. Because low pressure implies a low height on a pressure surface, troughs and ridges correspond to the same kinds of features as on a topographic map. Near-surface troughs sometimes mark a weather front with clouds, showers and a wind shift, while upper-level troughs in the jet stream induce divergence that lifts and cools the air ahead of them, helping to produce cloudy and rainy conditions. Unlike fronts, troughs have no universal chart symbol, so they are marked by differing lines in different countries or identified as an extension of isobars away from a low pressure center.
 
 Links: part_of Atmosphere (G000334); associated_with Atmospheric pressure (G000504); exemplifies Asiatic Low (G003478)
 
@@ -14690,7 +14690,7 @@ Links: measures Wind speed (G000020); occurs_in Atmosphere (G000334)
 ## Wind gust · `G002796` · P
 *concept · phenomenon* · Physical geography › Meteorology
 
-A wind gust is a sudden, brief increase in the wind speed, followed by a lull. Gusts at the ground are caused by turbulence from friction, wind shear, or solar heating of the ground. Winds are least gusty over large water surfaces and most gusty over rough land and near high buildings.
+A wind gust is a brief, sudden increase in wind speed, and it is followed by a lull, or slackening, in the wind speed. It usually lasts less than 20 seconds, which makes it briefer than a squall, which lasts minutes. Generally, winds are least gusty over large water surfaces and most gusty over rough land and near high buildings.
 
 Links: contributes_to Wind shear (G001463); drives Turbulence (G002608); includes Wind speed (G000020)
 
@@ -14718,7 +14718,7 @@ Links: measures Wind speed (G000020); maps Wind (G000003)
 ## Wind run · `G004115` · P
 *concept · index* · Physical geography › Meteorology
 
-Wind run is a meteorological term for the total distance (or amount) of wind that has traveled over a period of time. Wind run can help determine the rate of evaporation of moisture over a particular area. Wind run readings are collected with an anemometer, usually part of a weather station.
+Wind run is a meteorological term for the total distance or amount of wind travelling over a period of time. Its readings are collected with an anemometer, usually part of a weather station. It can help determine the rate of evaporation of moisture over a particular area, and the height of waves that might be met on large bodies of water, since longer wind runs generate higher waves on open water. It can also be used to help in the placement of wind turbines.
 
 Links: measures Anemometer (G001308); measures Wind (G000003); contributes_to Wave (G000605)
 
@@ -14984,7 +14984,7 @@ Links: maps Nephanalysis (G003888); contributes_to Cold-air damming (G003417); m
 ## Cloud physics · `G002807` · P
 *concept · discipline* · Physical geography › Meteorology › Weather
 
-Cloud physics is the study of the physical processes that lead to the formation, evolution and impacts of clouds, including precipitation and cloud radiative effects. Cloud condensation nuclei are needed for cloud droplets to form at the supersaturation values observed in the atmosphere.
+Cloud physics is the study of the physical processes that lead to the formation, evolution and impacts of atmospheric clouds, including precipitation and cloud radiative effects. Clouds consist of particles such as liquid droplets, raindrops, ice crystals, aggregates, graupel and hail, and can be warm (liquid only), cold (ice only) or mixed-phase. Cloud condensation nuclei are necessary for droplet formation at observed supersaturation values, through the combined effects of the Kelvin effect and Raoult's law. Cloud drops can freeze at temperatures as high as -5 °C if suitable ice nucleating particles are present, and ice particles grow at lower temperatures where the Bergeron process dominates.
 
 Links: studied_by Precipitation (G001018); depends_on Cloud condensation nuclei (G002690); studied_by Atmosphere (G000334); studied_by Cloud (G000308)
 
@@ -15017,7 +15017,7 @@ Links: drives Condensation (G000756)
 ## Cyclogenesis · `G001510` · P
 *concept · process* · Physical geography › Meteorology › Weather
 
-Cyclogenesis refers both to the development of cyclonic circulation where none existed before and to the intensification of existing cyclonic flow. Cyclogenesis is an umbrella term for at least three different processes, all of which result in the development of some sort of cyclone.
+Cyclogenesis is the development or strengthening of cyclonic circulation in the atmosphere, that is, of a low-pressure area. It is an umbrella term for at least three different processes that each produce a kind of cyclone, at any size from the microscale to the synoptic scale. Tropical cyclones form from latent heat driven by significant thunderstorm activity and develop a warm core. Extratropical cyclones form as waves along weather fronts and later occlude into cold core cyclones. Mesocyclones form as warm core cyclones over land and can lead to tornado formation. When an extratropical cyclone's pressure drops by 24 millibars or more in 24 hours, the process is called explosive cyclogenesis, which is usually present when a nor'easter forms. Its anticyclonic equivalent is anticyclogenesis, the formation of high-pressure areas, and its opposite is cyclolysis.
 
 Links: contributes_to Occluded front (G001466); drives Atmospheric pressure (G000504)
 
@@ -15136,7 +15136,7 @@ Links: occurs_in Mountain range (G001288)
 ## Ice storm · `G002400` · P
 *concept · event* · Physical geography › Meteorology › Weather
 
-Ice storm formation begins with a layer of above-freezing air lying over sub-freezing air near the surface. Ice storms are dangerous and costly precipitation episodes. The U.S. National Weather Service defines an ice storm by an accumulation of at least 0.25 inch of ice on exposed surfaces.
+An ice storm, also called a glaze event or silver storm, is a type of winter storm characterized by freezing rain. The U.S. National Weather Service defines it as a storm that results in the accumulation of at least 0.25 inch (6.4 mm) of ice on exposed surfaces. Ice storms are generally not violent storms and are commonly perceived as gentle rains falling at temperatures just below freezing.
 
 Links: exemplifies Weather (G000333); includes Precipitation (G001018)
 
@@ -15213,7 +15213,7 @@ Links: contributes_to Orographic rainfall (G000676); contributes_to Desert clima
 ## Rapid intensification · `G002833` · P
 *concept · process* · Physical geography › Meteorology › Weather
 
-Rapid intensification is commonly defined as an increase in a tropical cyclone's maximum sustained surface wind speed beyond a threshold within 24 hours. Rapid intensification is the dramatic strengthening of a tropical cyclone in a short time and is notoriously difficult to forecast or simulate.
+Rapid intensification is any process in which a tropical cyclone strengthens very dramatically in a short period of time. The most widely used definition requires an increase in maximum sustained winds of at least 30 knots (55 km/h) in 24 hours, and about 20–30% of all tropical cyclones undergo it, including a majority of those with peak winds above 51 m/s. It is typically associated with warm sea surface temperatures, moist and potentially unstable air, and hot towers and convective bursts in the core, although wind shear can either enable or prevent it and the exact mechanisms remain unclear. Rapid intensification is a major source of error in tropical cyclone forecasting, and its frequency has increased over the last four decades both over open waters and near coastlines.
 
 Links: exemplifies Tropical cyclone (G000454)
 
@@ -15384,7 +15384,7 @@ Links: associated_with Cumulonimbus (Cb) (G000777); drives Thunder (G000741); dr
 ## Thunder · `G000741`
 *concept · phenomenon* · Physical geography › Meteorology › Weather › Adverse weather › Thunderstorm
 
-Thunder is the sound caused by lightning. The sudden increase in temperature and pressure from lightning causes the air to expand rapidly, creating a sonic shock wave. Depending on the distance and nature of the lightning, the sound can range from a long, low rumble to a sudden, loud crack.
+Thunder is the sound caused by lightning, ranging from a long, low rumble to a sudden, loud crack depending on the distance from and nature of the lightning. The lightning channel's sudden heating, to roughly 20,000–30,000 K during its 50 μs existence, makes the air expand rapidly and produces a shock wave that is the thunder. Near the source its sound pressure level is usually 165 to 180 dB and can exceed 200 dB, enough to cause property damage, injury, ruptured eardrums or temporary deafness. Thunder sounds are categorized as claps, peals, rolls and rumbles according to loudness, duration and pitch, and its scientific study is called brontology.
 
 Links: drives Lightning (G000738); drives Thunderstorm (G000724); drives Haboob (G001359)
 
@@ -15790,14 +15790,14 @@ Links: is_type_of Thunderstorm (G000724)
 ## Nor'easter · `G002442` · P
 *concept · phenomenon* · Physical geography › Meteorology › Weather › Storm
 
-A nor'easter is a cyclonic storm that moves along the east coast of North America. Nor'easters can produce rough seas, coastal flooding and beach erosion in addition to heavy snow and rain. Nor'easters are born in the area where warm air over the water meets cold Arctic air over the land.
+A nor'easter is a large-scale extratropical cyclone in the western North Atlantic Ocean, named for the northeast direction of its winds. Such storms typically start as a low-pressure area forming within 100 miles (160 km) of the shore between North Carolina and Massachusetts. They develop most often and most powerfully from November to March, because of the temperature difference between cold polar air coming down from central Canada and the warm ocean waters off the upper East Coast. Their precipitation resembles that of other extratropical storms, but nor'easters usually bring heavy rain or snow and can cause severe coastal flooding, coastal erosion, hurricane-force winds or blizzard conditions. The upper north Atlantic coast of the United States and the Atlantic Provinces of Canada are generally hit by nor'easters a few times each winter.
 
 Links: is_type_of Extratropical cyclone (G000443); contributes_to Coriolis force (G000751); drives Air mass (G000493)
 
 ## Rear-inflow jet · `G002987` · P
 *concept · process* · Physical geography › Meteorology › Weather › Storm
 
-The rear-inflow jet is a component of bow echoes in a mesoscale convective system and helps create a stronger cold pool and downdraft. The jet descends to the surface before reaching the leading edge of the storm, where it becomes a strong downdraft that produces straight-line winds.
+The rear-inflow jet is a component of bow echoes in a mesoscale convective system that helps create a stronger cold pool and downdraft. It forms as a response to a convective circulation with upshear tilt and horizontal pressure gradients: the cold pool outflow makes a surface high, and with warmer temperatures aloft from convection a mid-level mesolow forms behind the storm's leading edge. This low draws air in under the trailing stratiform precipitation region, and the air descends as it approaches the front line of cells, reaching the surface before the leading edge as a strong downdraft that creates straight-line winds. Any mature mesoscale convective system can develop its own rear-inflow jet, and its strength can be greatly increased by line-end (book-end) vortices that reinforce the rear inflow toward the center of the line, while diabatic effects of sublimation, melting and evaporation are responsible for the jet subsiding behind the leading edge.
 
 Links: part_of Mesoscale convective system (G002263); contributes_to Cold pool (G003576); depends_on Pressure gradient (G000536)
 
@@ -16031,7 +16031,7 @@ Links: part_of Ocean (G001128); contrasts_with Primary production (G001633)
 ## Bathythermograph · `G003495` · P
 *concept · technique* · Physical geography › Oceanography
 
-A bathythermograph records pressure and temperature changes on a coated glass slide as it falls through the water after being lowered from a ship. Temperature measured by a bathythermograph can be correlated to depth because pressure is roughly proportional to depth according to Pascal's law.
+A bathythermograph (BT), also called a mechanical bathythermograph, is a device that holds a temperature sensor and a transducer to detect changes in water temperature versus depth down to about 285 meters (935 feet). It is lowered by a small winch from a ship and records pressure and temperature changes on a coated glass slide as it is dropped nearly freely through the water. The wire is payed out until a predetermined depth is reached, then a brake is applied and the instrument is drawn back to the surface. Because pressure is roughly proportional to depth according to Pascal's law, the temperature measurements can be correlated to the depths at which they were recorded.
 
 Links: observed_using Ocean (G001128); observed_using Thermocline (G001161); measures Temperature (G000319)
 
@@ -16547,7 +16547,7 @@ Links: includes Thermohaline circulation (G000664); exemplifies West Australian 
 ## Ocean deoxygenation · `G002538` · P
 *concept · phenomenon* · Physical geography › Oceanography
 
-Ocean deoxygenation is a measurable loss of oxygen from the ocean: since the mid-20th century, 1%–2% of the global ocean oxygen inventory has been lost. Declining oxygen in the ocean has consequences for ecosystems, because mobile macroorganisms avoid or cannot survive in hypoxic zones.
+Ocean deoxygenation is the reduction of oxygen content in parts of the ocean due to human activities. It occurs in coastal zones, where eutrophication has driven rapid declines in oxygen to very low levels (dead zones), and in the open ocean, where naturally occurring oxygen minimum zones are slowly expanding as a consequence of human-caused climate change. Warming increases ocean stratification and reduces oxygen solubility, which explains about 50% of oxygen loss in the upper ocean (>1000 m), and warmer, more buoyant water reduces mixing of oxygenated surface water with deeper water. The decrease threatens marine life and the people who depend on it, and affects ocean productivity, the movement of nutrients and carbon, and the functioning of marine habitats.
 
 Links: contributes_to Eutrophication (G000915)
 
@@ -16637,7 +16637,7 @@ Groups physical oceanography topics, including sea ice.
 ## Phytoplankton · `G001240` · P
 *concept · entity* · Physical geography › Oceanography
 
-Phytoplankton are autotrophic components of the plankton community that obtain energy through photosynthesis and must live in the well-lit surface layer (euphotic zone). Marine phytoplankton are believed to account for more than 45% of photosynthetic net primary production on Earth.
+Phytoplankton are the autotrophic, self-feeding components of the plankton community and a key part of ocean and freshwater ecosystems. They obtain energy through photosynthesis as land plants do, so they must receive sunlight and live in the well-lit surface layers (euphotic zone) of oceans and lakes. Compared with terrestrial plants they are spread over a larger surface area, show less seasonal variation and turn over much faster (days versus decades), so they respond rapidly on a global scale to climate variations. They form the base of marine and freshwater food webs and are key players in the global carbon cycle, accounting for about half of global photosynthetic activity and at least half of oxygen production despite being only about 1% of global plant biomass. They are diverse, comprising photosynthesizing cyanobacteria and various unicellular protists, notably the diatoms.
 
 Links: is_type_of Plankton (G001296); part_of Food web (G000445); contributes_to Carbon cycle (G000398)
 
@@ -16672,7 +16672,7 @@ Links: drives Discharge (G000404); drives Coriolis force (G000751); modulates Wi
 ## Rogue wave · `G002147` · P
 *concept · phenomenon* · Physical geography › Oceanography
 
-One theory holds that in unstable conditions a wave can steal energy from neighbouring waves and grow enormous. Rogue waves do not appear to have a single distinct cause; they occur where physical factors such as high winds and strong currents make waves merge into one large wave.
+Rogue waves, also called freak, monster or killer waves, are large and unpredictable surface waves, usually in oceans or large seas, that can be extremely dangerous to ships and isolated structures such as lighthouses. They are commonly defined as waves with a height of more than twice the significant wave height, or a crest height above sea level of more than 1.25 times that value. They do not appear to have a single distinct cause, but occur where factors such as high winds and strong currents make waves merge into one large wave. Modulational instability can also create a sea state in which a normal wave draws energy from nearby waves and briefly becomes very large. Rogue waves are distinct from tsunamis, which are long-wavelength waves caused by water displacement from events such as earthquakes. A rogue wave at the shore is sometimes called a sneaker wave.
 
 Links: drives Wind (G000003); contrasts_with Tsunami (G000324); is_type_of Wave (G000605)
 
@@ -16721,7 +16721,7 @@ Links: measures Significant wave height (G002466); measures Wave height (G001759
 ## Sea surface microlayer · `G003994` · P
 *concept · environment* · Physical geography › Oceanography
 
-The sea surface microlayer is the boundary interface between the atmosphere and the ocean, covering about 70% of the Earth's surface. With an operationally defined thickness of 1 to 1000 µm, the SML has physicochemical and biological properties that are measurably distinct from underlying waters.
+The sea surface microlayer (SML) is the boundary interface between the atmosphere and the ocean, covering about 70% of Earth's surface, with an operationally defined thickness of 1 to 1,000 μm. Its physicochemical and biological properties are measurably distinct from the underlying waters, and evidence shows it is an aggregate-enriched biofilm environment with distinct microbial communities. It is the interface where heat, momentum and mass exchange between the ocean and the atmosphere takes place. Through it, large-scale ocean changes such as warming, acidification, deoxygenation and eutrophication potentially influence cloud formation, precipitation and the global radiation balance, so understanding it could help reduce uncertainties in ocean-climate feedbacks.
 
 Links: part_of Ocean (G001128); occurs_in Biofilm (G003510)
 
@@ -17136,7 +17136,7 @@ Links: is_type_of Boundary current (G001714); is_type_of Ocean current (G000887)
 ## South Equatorial Current · `G004177` · P
 *concept · phenomenon* · Physical geography › Oceanography › Ocean current
 
-On the equator, the South Equatorial Current is driven directly by the trade winds. The South Equatorial Current flows east-to-west between the equator and about 20 degrees south. The South Equatorial Current is the westward limb of the very large-scale subtropical gyres in the southern hemisphere.
+The South Equatorial Current consists of ocean currents in the Pacific, Atlantic and Indian Oceans that flow east-to-west between the equator and about 20 degrees south, extending to about 5 degrees north across the equator in the Pacific and Atlantic. On the equator it is driven directly by the trade winds blowing from east to west. In the Indian Ocean it is well developed only south of the equator, because on the equator the winds reverse twice a year with the monsoons, so the surface current can be either eastward or westward. In the southern hemisphere it forms the westward limb of the very large-scale subtropical gyres, which are driven by the trade winds and the westerlies through a complicated process that includes western boundary current intensification.
 
 Links: drives Brazil Current (G004218); is_type_of Ocean current (G000887); drives Trade wind (G000761); modulates Monsoon (G000037)
 
@@ -17548,7 +17548,7 @@ Links: includes Soil (G000670)
 ## Cation-exchange capacity · `G001372` · P
 *concept · property* · Physical geography › Soil geography › Soil
 
-CEC is a measure of how many cations soil particle surfaces can retain. CEC is typically higher near the soil surface, where organic matter content is highest, and declines with depth. Increasing pH increases variable charge and therefore also increases the cation-exchange capacity.
+Cation-exchange capacity (CEC) is a measure of how many cations can be retained on soil particle surfaces. Negative charges on soil particle surfaces bind positively charged cations but allow them to exchange with other positively charged particles in the surrounding soil water, which is one way solid materials alter soil chemistry. CEC is used as a measure of soil fertility because it indicates the soil's capacity to retain nutrients such as K+, NH4+ and Ca2+ in plant-available form, and also its capacity to retain pollutant cations such as Pb2+.
 
 ## Cheluviation · `G003564` · P
 *concept · process* · Physical geography › Soil geography › Soil
@@ -17572,7 +17572,7 @@ Links: modulates Infiltration (G000573); contributes_to Water table (G000583)
 ## Consolidation (soil) · `G003592` · P
 *concept · process* · Physical geography › Soil geography › Soil
 
-Consolidation is the mechanical process by which soil changes volume gradually in response to a change in pressure. Consolidation proceeds as excess pore water pressure dissipates: water diffuses away and the soil matrix gradually takes up the pressure change, shrinking in volume.
+Soil consolidation is the mechanical process by which soil changes volume gradually in response to a change in pressure. It arises because soil is a three-phase material of grains, void (air) and fluid such as groundwater, and in saturated soil the water is far stiffer in volume than the soil matrix, so it first absorbs the whole pressure increase without changing volume and creates excess pore water pressure. As water diffuses away from high-pressure regions by seepage, the soil matrix gradually takes up the pressure change and shrinks in volume. The theory is closely tied to effective stress and hydraulic conductivity, and Terzaghi's diffusion-equation model, proposed alongside Paul Fillunger's approach, is the most used in engineering practice. In the narrow sense consolidation means only this delayed, water-driven response, whereas a broader usage covers compaction, subsidence and heave, and organic-rich soils may also show creep at constant effective stress.
 
 Links: depends_on Effective stress (G003646)
 
@@ -17605,7 +17605,7 @@ Links: depends_on Capillary action (G003170); contributes_to evaporation (G00040
 ## Eluvium · `G002403` · P
 *concept · deposit* · Physical geography › Soil geography › Soil
 
-Eluvium is geological deposits and soils formed by in situ weathering, or by weathering plus gravitational movement or accumulation. In geology, the eluvial deposit is the material that remains after removed material is carried away. Eluviation occurs when precipitation exceeds evaporation.
+Eluvium, or eluvial deposits, are geological deposits and soils derived by in situ weathering, or by weathering plus gravitational movement or accumulation. They are linked to eluviation, the removal of materials from geological or soil horizons, which occurs when precipitation exceeds evaporation. In a soil profile the eluvial horizon is a light-colored zone, either in the lower A horizon (Ae) or in a distinct E horizon below the A, that is typically light gray, clay-depleted, low in organic matter and rich in silt and sand of quartz and other resistant minerals. Eluvial ore deposits such as tungsten and gold placers are formed by settling and enrichment as lower-density materials are winnowed away, and cassiterite and columbite-tantalite deposits also occur in this way. Usage differs by field: in geology the removed material is irrelevant and the eluvium is what remains, while in soil science eluviation is the downward transport of material between horizons, which accumulates lower down as an illuvial deposit through illuviation.
 
 Links: contributes_to Weathering (G000592); studied_by Geology (G000034)
 
@@ -17694,7 +17694,7 @@ Links: is_type_of Soil (G000670); contributes_to Erosion (G000035)
 ## Illuvium · `G001681` · P
 *concept · material* · Physical geography › Soil geography › Soil
 
-Illuvium is material moved within a soil profile from one layer to another by rainwater. Illuvium includes organic matter, silicate clay, and hydrous oxides of iron and aluminum. Illuviation is a water-assisted transport that moves material mainly vertically, in contrast to horizontal alluviation.
+Illuvium is material displaced across a soil profile, from one layer to another, by the action of rainwater, and it includes organic matter, silicate clay, and hydrous oxides of iron and aluminum. The material is removed from a layer by eluviation, and the transport may be either mechanical or chemical; its deposition is termed illuviation. Illuviation is a water-assisted transport in a basically vertical direction, as compared to alluviation, the horizontal running water transfer. Illuvial deposits of clays, oxides and organics accumulate in the subsoil as distinctive soil horizons classified as B horizons, or zones of illuviation, and cutans are one type of illuvial deposit.
 
 Links: is_type_of Organic matter (G001855); depends_on Water (G004194)
 
@@ -17907,7 +17907,7 @@ Concepts describing the roles soils perform and how their quality is judged, inc
 ## Soil horizon · `G001066` · P
 *concept · concept* · Physical geography › Soil geography › Soil
 
-A soil horizon is a soil layer parallel to the soil surface whose physical, chemical and biological characteristics differ from the layers above and beneath. Soil horizons can serve as an observable unit that integrates suites of soil properties to track modifications within soil profiles.
+A soil horizon is a layer parallel to the soil surface whose physical, chemical and biological characteristics differ from the layers above and below it. Horizons are often defined by obvious physical features, mainly colour and texture, described either in absolute terms such as particle size distribution or relative to neighbouring material, for example "coarser", "sandier" or "darker". Identified horizons are given symbols used hierarchically, with capital letters for master horizons and lowercase letters and figures as suffixes. Many different symbol systems exist, none is more correct than the others, and because their definitions differ they cannot be mixed. Most soil classification systems use horizons to define soil types: the German system uses whole horizon sequences, while the World Reference Base, USDA soil taxonomy and Australian Soil Classification pick out diagnostic horizons such as the cambic or spodic horizon. Some soils, called Entisols in USDA soil taxonomy, show no clear development of horizons.
 
 Links: studied_by Soil morphology (G002482)
 

@@ -88,7 +88,7 @@ Glocalization is defined as the simultaneous occurrence of universalizing and pa
 ## Hagenhufendorf · `G003752` · P
 *concept · classification* · Human geography
 
-A Hagenhufendorf is an elongated settlement laid out along a road running parallel to a stream, with houses on only one side of the road. Hagenhufendörfer arose mainly from the planned settlement of forested areas, predominantly in the 13th century, to clear and cultivate the land.
+A Hagenhufendorf is an elongated settlement, similar to a Reihendorf, laid out along a road running parallel to a stream. Only one side of the road has houses, while on the opposite side lie the hides (Hufen), the handkerchief-shaped farmer's fields of medieval origin. These fields measure about 20 to 40 morgens in area. The settlement form is also known as Bachhufendorf, Hagenhufensiedlung or Hägerhufensiedlung.
 
 ## Health geography · `G002224` · P
 *concept · discipline* · Human geography
@@ -103,7 +103,7 @@ Human ecology is the interdisciplinary study of the relationships between humans
 ## Human settlement · `G001301` · P
 *concept · entity* · Human geography
 
-A human settlement is a place where people live and carry out social, economic, political, and cultural activities. Human settlements are created by human activity rather than natural processes and typically involve built infrastructure and modification of the surrounding environment.
+A human settlement, also called a locality or populated place, is a place where people live and carry out social, economic, political, and cultural activities. Settlements are created through human activity rather than natural processes, typically involving infrastructure and modification of the surrounding environment, and they develop over long periods through the cumulative actions of many individuals. Permanent settlements developed independently in several regions between roughly 10,000 and 5,000 years ago, and some grew into cities with specialized economies and formal governance, with industrialization later accelerating urban growth and the rise of metropolitan areas and megacities. The term covers hamlets, villages, towns, cities and larger settlement systems, which may be classified by function, scale, form, or administrative status into urban, suburban, rural, and temporary settlements.
 
 Links: associated_with Hinterland (G001470); includes City (G001043); exemplifies Ribbon development (G001786)
 
@@ -184,7 +184,7 @@ Groups social geography topics such as the digital divide, human ecology, and en
 ## Time-space compression · `G000897` · P
 *concept · concept* · Human geography
 
-Time-space compression is a Marxist concept describing the narrowing of the relationship between space and time as a consequence of the expansion of capital. The concept is rooted in Karl Marx's notion of the annihilation of space by time and was later articulated by David Harvey.
+Time–space compression, also called space–time compression or time–space distanciation, is a Marxist concept describing the narrowing of the relationship between space and time as a consequence of the expansion of capital. It occurs because technological innovations driven by the global expansion of capital condense or elide spatial and temporal distances, as capital seeks to overcome spatial barriers, open new markets, speed up production cycles and reduce its turnover time. The affected technologies include communication technologies such as the telegraph, telephones, fax machines and the Internet, and travel technologies such as rail, cars, trains and jets. The concept is rooted in Karl Marx's notion of the 'annihilation of space by time' from the Grundrisse and was later articulated by the Marxist geographer David Harvey in The Condition of Postmodernity, with a similar idea proposed by Elmar Altvater in 1987.
 
 ## Tourism geography · `G000046`
 *concept · discipline* · Human geography
@@ -220,7 +220,7 @@ Links: studied_by Cultural geography (G000040)
 ## Cultural ecology · `G002430` · P
 *concept · discipline* · Human geography › Cultural geography
 
-Cultural ecology is the study of human adaptations to social and physical environments. Cultural ecology explains culture as an ecosystemically organized product of overall evolutionary processes. Cultural ecology, as developed by Steward, is a major subdiscipline of anthropology.
+Cultural ecology is the study of human adaptations to social and physical environments. Human adaptation means the biological and cultural processes that enable a population to survive and reproduce in a given or changing environment, and it can be studied diachronically across epochs or synchronically in a present system. Its central argument is that the natural environment is a major contributor to social organization and other human institutions in small-scale or subsistence societies that depend partly on it. When combined with the study of political economy it becomes political ecology, another academic subfield, and it also helps interrogate historical events such as the Easter Island Syndrome.
 
 ## Cultural exchange · `NAV-fill-cultural-exchange` · P
 *heading* · Human geography › Cultural geography
@@ -230,7 +230,7 @@ Concepts describing the flow, spread, and mixing of cultures across places, incl
 ## Cultural globalization · `G001686` · P
 *concept · phenomenon* · Human geography › Cultural geography
 
-Cultural globalization is the accelerating transnational circulation of ideas, meanings, values, and cultural practices that reshape collective identities and social relations across boundaries. Cultural globalization is one facet of globalization, alongside economic and political globalization.
+Cultural globalization is the accelerating transnational circulation of ideas, meanings, values and cultural practices that reshape collective identities and social relations across geographic, linguistic and political boundaries. It is characterized by the common consumption of cultures disseminated by the Internet, popular culture media and international travel, and it involves the formation of shared norms and knowledge with which people associate their cultural identities. This process has contributed to commodity exchange and colonization, both of which have a longer history of carrying cultural meaning around the globe. The idea emerged in the late 1980s and spread widely through Western academics in the 1990s and early 2000s, and for some researchers it is a reaction to the cultural imperialism claims of the 1970s and 1980s. Some academics argue that local cultures are being erased in favor of western thought or American values, while others see it as a natural progression following advances in technology and commerce.
 
 ## Cultural imperialism · `G002656` · P
 *concept · phenomenon* · Human geography › Cultural geography
@@ -412,7 +412,7 @@ Links: contributes_to Identity (G000754)
 ## Cultural assimilation · `G001822` · P
 *concept · process* · Human geography › Cultural geography › Cultural diffusion
 
-Cultural assimilation is the process in which a minority group comes to resemble the majority group or adopts its values, behaviors, and beliefs. Cultural assimilation can occur spontaneously or forcibly, with forced assimilation occurring when dominant cultures use various means to impose it.
+Cultural assimilation is the process in which a minority group or culture comes to resemble a society's majority group, or fully adopts the values, behaviors, and beliefs of another group. It can be full, which is common because it occurs spontaneously, or forced, and it can also be additive, where people expand their existing cultural repertoire rather than replacing their ancestral culture. When used as a political ideology, assimilationism refers to governmental policies of deliberately assimilating ethnic groups into a national culture, covering both voluntary and involuntary assimilation. The melting pot model is based on the concept, and assimilation is opposed to multiculturalism (a 'cultural mosaic'), which promotes the coexistence and preservation of multiple cultures. It differs from cultural integration, in which people become economically and socially integrated while retaining elements of their original culture, and from acculturation, which involves changes in the cultural patterns of one or both groups that still keep distinct characteristics.
 
 Links: exemplifies Anglicisation (linguistics) (G003459)
 
@@ -502,7 +502,7 @@ Links: associated_with Ancestral domain (G003458)
 ## Intangible cultural heritage · `G001823` · P
 *concept · concept* · Human geography › Cultural geography › Culture
 
-Safeguarding intangible cultural heritage means adopting measures to ensure its viability, including identification, documentation, protection, promotion, transmission and revitalization. Tangible and intangible heritage form a crucial part of cultural capital and need to be safeguarded.
+Intangible cultural heritage comprises manifestations of intellectual wealth such as customs, beliefs, traditions, folklore, language and knowledge, expressed especially through craftsmanship and performance. It is defined in contrast to tangible cultural heritage, which covers cultural properties such as historic sites, monuments and artifacts. UNESCO took up the issue in response to the perceived over-representation of Western Europe among World Heritage Sites and to help valorize cultural diversity, following earlier measures in Japan (1950) and South Korea (1962). After a 2001 survey of states and NGOs aimed at agreeing a definition, the Convention for the Safeguarding of the Intangible Cultural Heritage was drafted in 2003 for its protection and promotion.
 
 Links: includes Cultural heritage (G000944)
 
@@ -626,7 +626,7 @@ Links: contrasts_with Lingua franca (G000314); includes Language (G001795)
 ## Endonym and exonym · `G002386` · P
 *concept · classification* · Human geography › Cultural geography › Language
 
-Endonyms are local official names, whereas exonyms seldom have official status. Most exonyms arise from adapting a name to another language. Exonyms are created by translating the endonym, by adapting its morphology or phonetics to the receiver language, or by defining a new word.
+An endonym is a common, self-chosen, native name for a group of people, a person, a place, a language or a dialect, used by the community itself to designate itself, its place of origin or its language. An exonym is a foreign-established, non-native name for the same kinds of things, used primarily outside the place inhabited by the group or linguistic community. Exonyms exist for historico-geographical reasons, because of difficulties in pronouncing foreign words, and from non-systematic or failed attempts to transcribe and translate local names into other writing systems. For example, Deutschland is the endonym of the country known by the exonyms Germany in English, Allemagne in French and Niemcy in Polish.
 
 ## Language and place · `NAV-fill-language-and-place` · P
 *heading* · Human geography › Cultural geography › Language
@@ -684,7 +684,7 @@ An official language is the language, or one of the languages, that a country's 
 ## Pidgin · `G003935` · P
 *concept · concept* · Human geography › Cultural geography › Language
 
-Pidgins are reduced in structure and specialized in function, typically for trade. Pidgins do not have native speakers and are mainly used for communication among people who do not share a common language. Pidgins typically emerged in trade colonies, around trade forts or along trade routes.
+A pidgin is a grammatically simplified contact language that develops between two or more groups who share no common language, with a limited vocabulary and grammar often drawn from several languages. It is built impromptu or by convention, and may draw on words, sounds, body language and onomatopoeia from many languages, so that words can take on new or additional meanings in the pidgin. It is most commonly used in trade, or where both groups speak languages different from that of the country in which they live. A pidgin is not the native language of any speech community but can be learned as a second language, and it differs from a creole, which is the first language of native speakers and arose from a pidgin through nativization when children learned it.
 
 Links: exemplifies Language (G001795); contributes_to Trade (G001799); is_type_of Lingua franca (G000314)
 
@@ -729,7 +729,7 @@ A still-developing country can take advantage of the technology/industry gap wit
 ## Big push model · `G001984` · P
 *concept · theory* · Human geography › Development
 
-The Big Push Model is a concept in development economics or welfare economics. A firm's decision to industrialize depends on what it expects other firms to do. The big-push approach relies on external economies gained by installing many technically interdependent industries at the same time.
+The Big Push Model is a concept in development economics or welfare economics which stresses that a firm's decision to industrialize depends on what it expects other firms to do. It assumes economies of scale and an oligopolistic market structure, and its analysis usually involves game theory. Its hallmark is reaping external economies by installing many technically interdependent industries at the same time, which first requires overcoming economic indivisibilities by taking a certain "minimum indivisible step" through an initial large dose of investment. The concept was developed mainly by Paul Rosenstein-Rodan in 1943 and by Murphy, Shleifer and Vishny in 1989, with contributions from Matsuyama, Krugman and Romer.
 
 Links: exemplifies Development (G000044)
 
@@ -934,7 +934,7 @@ Links: is_type_of Governance (G002623)
 ## Green gross domestic product · `G002477` · P
 *concept · index* · Human geography › Development
 
-Conventional GDP does not reflect depletion of natural capital and may even contribute to it. Green national accounting publicises how environment-related costs of economic activity reduce actual GDP. Green GDP monetizes the loss of biodiversity and accounts for costs caused by climate change.
+Green gross domestic product (green GDP or GGDP) is an index of economic growth that factors the environmental consequences of that growth into a country's conventional GDP. It works by monetizing the loss of biodiversity and accounting for costs caused by climate change. Some environmental experts prefer physical indicators such as waste per capita or carbon dioxide emissions per year, which may be aggregated into indices such as the Sustainable Development Index.
 
 ## Gross domestic product · `G001068` · P
 *concept · index* · Human geography › Development
@@ -946,7 +946,7 @@ Links: measures Development (G000044); contributes_to Immigration (G000787)
 ## Gross enrolment ratio · `G003748` · P
 *concept · index* · Human geography › Development
 
-Gross enrolment ratio counts students of all ages in a level of education, including those older or younger than the official age group. Gross enrolment ratio can exceed 100 percent because late enrolment, early enrolment, or repetition push total enrolment above the official age-group population.
+Gross enrolment ratio (GER) is a statistical measure used in education, formerly used by the UN in its Education Index, that relates the number of students enrolled at a level of education to the number of people who qualify for that level. UNESCO describes it as total enrolment in a specific level of education, regardless of age, expressed as a percentage of the population in the official age group corresponding to that level. The GER can exceed 100% because it includes students older or younger than the official age group, such as those repeating a grade, those who enrolled late, and those who advanced quickly. As a result, total enrolment can exceed the population that corresponds to that level of education.
 
 Links: contributes_to Human Development Index (G000760)
 
@@ -1022,7 +1022,7 @@ The least developed countries (LDCs) are developing countries listed by the Unit
 ## Lewis turning point · `G003373` · P
 *concept · phenomenon* · Human geography › Development
 
-The Lewis turning point is the time when labor reallocation has outstripped population growth long enough for dualism to atrophy and the economy to become fully commercialized. The turning point is when an economy moves from a vast supply of low-cost workers to a labor shortage economy.
+The Lewis turning point is a situation in economic development where surplus rural labor is fully absorbed into the manufacturing sector, and it is named after the economist W. Arthur Lewis. Reaching it typically pushes agricultural and unskilled industrial real wages up, increases the wage bill and shifts the functional distribution toward labor, and soon afterwards the economy requires balanced growth policies. The pattern is not universal: in Japan from 1870 to 1920, agricultural labor productivity rose significantly and produced a labor surplus that dampened the rise in real wages. Zhang and Yang found that China reached the Lewis point in 2010, when cheap labor decreased rapidly and real wages nearly doubled from 2003, but other studies dispute this and a 2013 IMF working paper predicted it would emerge between 2020 and 2025.
 
 ## Lorenz curve · `G001629` · P
 *concept · model* · Human geography › Development
@@ -1098,7 +1098,7 @@ Links: contrasts_with Import substitution industrialization (G001487); contribut
 ## Newly industrialized country · `G001602` · P
 *concept · classification* · Human geography › Development
 
-Newly industrialized countries are a subgroup of less developed countries that have experienced particularly rapid industrialization of their economies. Newly industrialized countries are a subset of developing countries whose economic growth is much higher than that of other developing countries.
+A newly industrialized country (NIC), also called a newly industrialized economy (NIE) or middle-income country, is a socioeconomic classification applied by political scientists and economists to several countries around the world. These countries form a subset of developing countries whose economic growth is much higher than that of other developing countries. In them, the social consequences of industrialization, such as urbanization, are reorganizing society.
 
 ## People-centered development · `G002568` · P
 *concept · concept* · Human geography › Development
@@ -1165,7 +1165,7 @@ Links: associated_with Natural resource (G000662)
 ## Rural development · `G001911` · P
 *concept · process* · Human geography › Development
 
-Rural development is the process of improving the quality of life and economic well-being of people living in rural areas. Governance and development discourse embraces citizen participation as a fundamental mechanism for building local capacity towards poverty reduction and rural development.
+Rural development is the process of improving the quality of life and economic well-being of people living in rural areas, which are often relatively isolated and sparsely populated. Rural regions have often experienced poverty greater than urban or suburban regions, owing to a lack of access to economic activities and a lack of investment in key infrastructure such as education. Development has traditionally centered on land-intensive resources such as agriculture and forestry, but global production networks and urbanization have changed rural areas, with rural tourism, niche manufacturers, and recreation increasingly replacing resource extraction and agriculture as economic drivers. Education, entrepreneurship, physical infrastructure, and social infrastructure all play important roles, and because rural areas are highly distinctive from one another, a large variety of locally oriented approaches are used globally.
 
 Links: exemplifies Development (G000044)
 
@@ -1179,7 +1179,7 @@ Links: includes World-systems theory (G001351); contrasts_with Periphery countri
 ## Solow–Swan model · `G004016` · P
 *concept · model* · Human geography › Development
 
-The model attempts to explain long-run economic growth through capital accumulation, labor or population growth, and productivity increases largely driven by technological progress. The Solow–Swan model is one of the most widely used models in economics for explaining economic growth.
+The Solow–Swan model, also called the exogenous growth model, is an economic model of long-run economic growth. It explains growth through capital accumulation, labor or population growth, and productivity increases largely driven by technological progress. At its core is an aggregate production function, often of Cobb–Douglas type. Mathematically it is a nonlinear system with a single ordinary differential equation describing the evolution of the per capita stock of capital. Robert Solow and Trevor Swan developed it independently in 1956, and it superseded the Keynesian Harrod–Domar model. Because of its convenient mathematics it became a starting point for extensions, such as the Ramsey–Cass–Koopmans model, which added Ramsey's consumer optimization to endogenize the saving rate.
 
 Links: contributes_to Population growth (G000847); measures Economic growth (G000881); depends_on Human capital (G001601)
 
@@ -1191,7 +1191,7 @@ Structural adjustment programs consist of loans provided by the IMF and the Worl
 ## Substitution principle (sustainability) · `G003410` · P
 *concept · concept* · Human geography › Development
 
-The substitution principle holds that processes, services, and products should be replaced with alternatives that have lower environmental impact. Replacing a chemical can backfire when the substitute has an unknown or unforeseen hazard, a result known as regrettable substitution.
+The substitution principle in sustainability is the maxim that processes, services, and products should be replaced with alternatives that have a lower environmental impact. It is particularly relevant to hazardous chemicals, where substances may be replaced with alternatives that have fewer known hazards. The principle is used in areas such as green chemistry, environmental policy, and chemical regulation, and its use involves considering the hazards of alternatives, environmental effects, technical performance, and economic feasibility. Because an alternative may reduce one concern while creating another, potential substitutions must be compared before the best is chosen, and a substitute with an unforeseen hazard produces what is known as regrettable substitution.
 
 ## Sustainable Development Goals · `G000352`
 *concept · concept* · Human geography › Development
@@ -1210,7 +1210,7 @@ Links: contributes_to Development (G000044); includes Sustainability (G000053); 
 ## Sustainable transport · `G000817` · P
 *concept · concept* · Human geography › Development
 
-There is no standard definition of transport sustainability; it is largely defined through the system's impacts on the economy, environment and social well-being. Transport sustainability is measured by system effectiveness and efficiency and by impacts on the natural environment.
+Sustainable transport is transportation that is sustainable in terms of its social and environmental impacts. It is evaluated through the vehicles used, the source of energy, and the infrastructure that accommodates transport (streets and roads, railways, airways, waterways and canals), and it is largely measured by system effectiveness, efficiency and environmental and climate impacts. It matters because transport contributed around 20% of global CO2 emissions in 2018, its greenhouse gas emissions are rising faster than those of any other energy-using sector, and road transport is a major source of local air pollution and smog. Sustainable transport systems aim to contribute to the environmental, social and economic sustainability of their communities by providing social and economic connections, and the benefits of mobility must be weighed against its costs. Short-term efforts tend to improve fuel efficiency and emissions controls, while long-term goals include moving transport from fossil-based energy to alternatives.
 
 Links: includes Sustainability (G000053); measures Modal split (G000886)
 
@@ -1234,12 +1234,12 @@ Links: contrasts_with Untied aid (G004089)
 ## Triple bottom line · `G001692` · P
 *concept · concept* · Human geography › Development
 
-The triple bottom line is an accounting framework that extends traditional financial measures to include environmental and social dimensions. The triple bottom line is a business concept under which firms measure their social and environmental impact in addition to their financial performance.
+The triple bottom line (TBL or 3BL) is an accounting framework with three parts: social, environmental (or ecological) and economic. Some organizations have adopted the TBL framework to evaluate their performance in a broader perspective and so create greater business value. Business writer John Elkington claims to have coined the phrase in 1994.
 
 ## Underdevelopment · `G001958` · P
 *concept · concept* · Human geography › Development
 
-Underdevelopment is a broad condition in international development, defined and critiqued by theorists in economics, development studies, and postcolonial studies. Walter Rodney framed underdevelopment as having a comparative aspect and a relationship of exploitation between countries.
+Underdevelopment, in the context of international development, is a broad condition or phenomenon defined and critiqued by theorists in economics, development studies, and postcolonial studies. It is used mainly to distinguish states along human development benchmarks such as macro-economic growth, health, education, and standards of living, with an underdeveloped state framed as the antithesis of a developed, modern, or industrialized state. Popular images of underdeveloped states include less stable economies, less democratic political regimes, greater poverty, malnutrition, and poorer public health and education systems. Walter Rodney saw underdevelopment as made up of two components: a comparative aspect and a relationship of exploitation, namely the exploitation of one country by another.
 
 Links: contrasts_with Maldevelopment (G003841); contrasts_with Development (G000044)
 
@@ -1281,14 +1281,14 @@ Links: includes Semi-periphery countries (G001742)
 ## Youth literacy rate · `G000357`
 *concept · index* · Human geography › Development
 
-The youth literacy rate is the share of the population aged 15 to 24 who can read and write with basic understanding for daily life. Literacy is traditionally the ability to read and write, and UNESCO estimates that global youth literacy rose from 75% to 93% between 1975 and 2024.
+The youth literacy rate is the share of the population aged 15–24 who can both read and write with understanding a short simple statement on everyday life, as the United Nations Statistics Division defined it in 2015. Literacy is traditionally the ability to read and write, but since the mid-twentieth century it has also been used more broadly for identifying, understanding, interpreting, creating, communicating and using written information, so its definition and measurement remain debated. The UNESCO Institute of Statistics noted that from 1975 to 2024 global youth literacy rose from 75% to 93%, while adult literacy rose from 65% to 88%. Despite these gains, significant disparities remain between countries, regions and demographic groups, particularly in gender and access to education, and about 739 million adults and young people still lacked basic literacy skills.
 
 Links: contributes_to Child labour (G000513)
 
 ## development geography and spatial inequality · `G000872` · P
 *concept · discipline* · Human geography › Development
 
-Development geography studies spatial patterns in development, measuring it through economic, political and social factors. Development geography compares More Economically Developed Countries with Less Economically Developed Countries, and also examines variations within countries.
+Development geography is a branch of geography concerned with the standard of living and quality of life of human inhabitants, where development is a process of change that affects people's lives. Geographers study spatial patterns in development and look for characteristics that can measure it through economic, political and social factors, seeking both the geographical causes and the consequences of varying development. Development is not always positive, as Gunder Frank's dependency theory addresses global economic forces that lead to the development of underdevelopment. Studies compare More Economically Developed Countries with Less Economically Developed Countries, and also look at variations within countries, such as the differences between northern and southern Italy (the Mezzogiorno).
 
 Links: overlaps Development (G000044)
 
@@ -1545,7 +1545,7 @@ Links: includes Economic union (G001659); includes Customs and monetary union (G
 ## Deindustrialisation · `G000945` · P
 *concept · process* · Human geography › Economic geography
 
-Deindustrialisation is a process of social and economic change caused by the removal or reduction of industrial capacity or activity, especially of heavy or manufacturing industry. Deindustrialisation has been debated across several disciplines since 1960, mainly at the general or aggregate level.
+Deindustrialisation is a process of social and economic change caused by the removal or reduction of industrial capacity or activity in a country or region, especially of heavy industry or manufacturing industry. Cairncross and Lever give four possible definitions: a long-term decline in manufacturing output or employment, or a shift from manufacturing to services so that manufacturing has a lower share of total employment, even if manufacturing employment is growing in absolute terms. The other two definitions concern external trade: manufactured goods make up a declining share of trade, and a continuing balance-of-trade deficit accumulates until a country or region cannot pay for the imports needed to sustain production, setting off a downward spiral of economic decline. Research has also pointed to investment in patents rather than in new capital equipment as a contributing factor.
 
 Links: drives Brownfield land (G001369)
 
@@ -1603,7 +1603,7 @@ Links: is_type_of Region (G001046); contributes_to Development (G000044)
 ## Economic globalization · `G001464` · P
 *concept · process* · Human geography › Economic geography
 
-Economic globalization is the widespread international movement of goods, capital, services, technology and information. Economic globalization primarily comprises the globalization of production, finance, markets, technology, organizational regimes, institutions, corporations, and people.
+Economic globalization is one of the three main dimensions of globalization, alongside political and cultural globalization, and refers to the widespread international movement of goods, capital, services, technology and information. It is the increasing economic integration and interdependence of national, regional and local economies through intensified cross-border movement of goods, services, technologies and capital, and it primarily comprises the globalization of production, finance, markets, technology, organizational regimes, institutions, corporations and people. It has grown faster because of more efficient long-distance transportation, advances in telecommunication, the greater importance of information over physical capital, and developments in science and technology. Its pace also rose under the GATT and the World Trade Organization, as countries gradually cut trade barriers and opened their current and capital accounts, with the recent boom supported by developed economies integrating with developing countries through foreign direct investment, lower costs of doing business and cross-border migration.
 
 Links: is_type_of Anti-globalization movement (G000479); drives Migration (G000047)
 
@@ -1629,14 +1629,14 @@ Groups topics on economic organization.
 ## Economic recession · `G000949` · P
 *concept · phenomenon* · Human geography › Economic geography
 
-A recession is a significant decline in economic activity spread across the economy, lasting more than a few months, as defined by the NBER. A recession is a self-reinforcing downturn in which falling spending leads to cutbacks in production and jobs, which in turn feed back into further declines.
+A recession is a business cycle contraction in which there is a period of broad decline in economic activity. Recessions generally occur when there is a widespread drop in spending (an adverse demand shock), which may be triggered by a financial crisis, an external trade shock, an adverse supply shock, the bursting of an economic bubble, or a large-scale disaster such as a pandemic. The International Monetary Fund says there is no official definition, but the US National Bureau of Economic Research describes a significant decline in economic activity spread across the market, lasting more than a few months and visible in real GDP, real income, employment, industrial production and wholesale-retail sales, while a common rule of thumb is two consecutive quarters of falling GDP. Governments usually respond with expansionary macroeconomic policies, such as increasing the money supply and lowering interest rates, or raising government spending and cutting taxes.
 
 Links: contributes_to Disaster (G000327)
 
 ## Economic rent · `G003642` · P
 *concept · concept* · Human geography › Economic geography
 
-Economic rent is payment for use of any resource whose supply is fixed. Economic rent serves a social purpose by signalling which uses of fixed resources are most highly valued. For most production, including agriculture and extraction, economic rent arises from scarcity of natural resources.
+Economic rent is any payment to the owner of a factor of production in excess of the costs needed to bring that factor into production. In classical economics it is any payment or benefit received for non-produced inputs such as location (land), and for assets formed by creating official privilege over natural opportunities, such as patents. In the neoclassical view, which treats the market as natural rather than a product of state and social contrivance, economic rent also includes income from labor, state beneficiaries, or other contrived exclusivity such as labor guilds and unofficial corruption.
 
 Links: contributes_to Natural resource (G000662)
 
@@ -1657,7 +1657,7 @@ Links: includes Trade bloc (G001637); includes Customs union (G002335)
 ## Efficient energy use · `G002107` · P
 *concept · process* · Human geography › Economic geography
 
-Transforming energy efficiency into a mechanism to reduce energy demand supports the EU's security of supply, climate change and competitiveness objectives. Energy efficiency and energy saving help address energy price spikes, strengthen energy security and tackle climate change.
+Efficient energy use, or energy efficiency, is the process of reducing the amount of energy required to provide products and services. It works through technologies and methods that are more efficient than conventional systems; insulating a building, for example, lets it use less heating and cooling energy while keeping a comfortable temperature. There are two main motivations: cost savings during operation, weighed against the upfront capital cost via life-cycle assessment, and reducing greenhouse gas emissions to work towards climate action. It also has a national security benefit because it can reduce the energy that must be imported, and improved efficiency in buildings, industry and transport could cut the world's energy needs in 2050 by one third. Energy efficiency goes hand in hand with renewable energy in sustainable energy policies, and both are high priority actions in the energy hierarchy.
 
 Links: contributes_to Energy security (G000315); contributes_to Climate change (G000052)
 
@@ -1686,7 +1686,7 @@ Efficiency is defined as the percentage ratio of output energy to input energy. 
 ## Energy demand management · `G002893` · P
 *concept · process* · Human geography › Economic geography
 
-Energy demand management, also called demand-side management (DSM), is a portfolio of measures to improve the energy system at the side of consumption. DSM measures range from improving energy efficiency to smart tariffs with incentives and real-time control of distributed energy resources.
+Energy demand management, also known as demand-side management (DSM) or demand-side response (DSR), is the modification of consumer demand for energy through methods such as education and financial incentives that induce behavioral change. Its usual goal is to encourage consumers to use less energy during peak hours or to shift use to off-peak times such as nighttime and weekends, for example by storing energy off-peak and discharging it at peak. Peak demand management does not necessarily reduce total consumption, but it can reduce grid congestion and the need for investment in networks and power plants. A newer use is helping grid operators balance variable wind and solar generation, and minimizing the use of peak-period generators, often fossil fuel units, reduces emissions and energy costs. The term DSM was coined after the 1973 and 1979 energy crises, when many governments mandated demand management programs, and it was introduced publicly by EPRI in the 1980s.
 
 Links: includes Energy system (G002846)
 
@@ -1724,7 +1724,7 @@ An energy transition, or energy system transformation, is a major structural cha
 ## Entrepôt · `G003257` · P
 *concept · entity* · Human geography › Economic geography
 
-An entrepôt is a transshipment port, city, or trading post where goods may be imported, stored, or traded, usually for re-export. Entrepôts were typically located on crossroads, rivers, canals, or maritime trade routes, and they played a critical role in trade during the age of sail.
+An entrepôt is a transshipment port, city, or trading post where merchandise may be imported, stored, or traded, usually to be exported again. Entrepôts were typically located on a crossroads, river, canal, or maritime trade route, and before the Industrial Revolution they worked by stockpiling great reserves of commodities in central storehouses because the flow of goods was irregular and unpredictable. These trade hubs played a critical role in trade during the age of sail, and had an important role in the early modern period when mercantile shipping flourished between Europe and its colonial empires in the Americas and Asia. Railways, container ships, air freight, telecommunications, modern logistics and border controls have largely made entrepôts obsolete or reduced their number, though the term is still used for duty-free ports or those with high re-export trade.
 
 ## Externality · `G002198` · P
 *concept · concept* · Human geography › Economic geography
@@ -1753,7 +1753,7 @@ Financialization is a term used to describe the development of financial capital
 ## Fishery · `G003689` · P
 *concept · process* · Human geography › Economic geography
 
-Fishery can refer to the enterprise of raising or harvesting fish and other aquatic life, or more commonly to the site where that enterprise takes place. The fishing industry that harvests fish from fisheries is divided into three main sectors: commercial, recreational, or subsistence.
+A fishery is either the enterprise of raising or harvesting fish and other aquatic life or, more commonly, the site where that enterprise takes place, also called fishing grounds. Commercial fisheries include wild fisheries and fish farms, in freshwater (about 10% of catch) and the oceans (about 90%), and about 500 million people worldwide depend on them economically. Because of their economic and social importance, fisheries are governed by management practices and legal regimes, shaped by international treaties and local laws, that have become more regulated as overfishing and environmental problems have grown. Declining fish populations, marine pollution, destruction of coastal ecosystems and climate change create uncertainty for fisheries, threatening economic and food security in many regions.
 
 Links: contributes_to Oyashio Current (G004286)
 
@@ -1779,7 +1779,7 @@ Links: depends_on Water (G004194)
 ## Footloose industry · `G002027` · P
 *concept · classification* · Human geography › Economic geography
 
-A footloose industry can be located at any place without being affected by factors of production such as resources, land, labour, and capital. Footloose industries have weak location preferences because the resources they need are available in many places, which makes them prone to relocation.
+A footloose industry can be located at any place without effect from factors of production such as resources, land, labour, and capital. Because the necessary resources can be found in multiple locations, these industries have no strong location preferences and are prone to relocation. They are generally industries whose products do not undergo large weight change during production and transportation, as with honey, where raw honey and wax weigh the same as the finished product, so transport costs are the same wherever it is processed. Quaternary industries such as software development are also usually footloose, since they are not bound by a supply of raw materials and can operate anywhere the required technologies exist.
 
 Links: contrasts_with Resources (G000050)
 
@@ -1902,7 +1902,7 @@ Countries export goods that use their relatively abundant and cheap factors of p
 ## Herfindahl–Hirschman index · `G003765` · P
 *concept · index* · Human geography › Economic geography
 
-The Herfindahl–Hirschman index is a measure of market concentration. The index is calculated by squaring the market share of each firm in a market and summing the results. The index is used by the Department of Justice and Federal Reserve in analysing the competitive effects of mergers.
+The Herfindahl–Hirschman index (HHI) measures the size of firms relative to their industry and indicates how much competition exists among them. It is calculated by squaring the market share of each competing firm and summing the results, which gives a value from 0 (a huge number of very small firms) to 1.0 (a single monopolistic producer), or equivalently up to 10,000 points. Rising HHI values generally indicate less competition and more market power, so antitrust authorities mainly use it to assess how mergers will affect their markets. Unlike the concentration ratio, it gives more weight to larger firms, and its formula matches the Simpson diversity index in ecology, the inverse participation ratio in physics, and the inverse of the effective number of parties index in political science.
 
 ## Hinterland · `G001470` · P
 *concept · concept* · Human geography › Economic geography
@@ -1933,7 +1933,7 @@ Links: depends_on Potential energy (G000667); depends_on Kinetic energy (G000659
 ## Indonesia–Malaysia–Thailand Growth Triangle · `G003786` · P
 *concept · region* · Human geography › Economic geography
 
-The IMT-GT is a subregional program that aims to stimulate economic development in 32 less-developed states and provinces of the three countries, which are home to over 54 million people. The IMT-GT was formally endorsed by the leaders of Indonesia, Malaysia and Thailand in 1993.
+The Indonesia–Malaysia–Thailand Growth Triangle (IMT-GT) is a subregional program that began as an early attempt at economic liberalisation and integration in ASEAN, formally endorsed in 1993 by Suharto, Mahathir Mohamad and Chuan Leekpai. It aims to stimulate economic development in 32 less-developed states and provinces of the three countries, which are home to over 54 million people. It comprises 14 provinces of southern Thailand, 8 states of northern Peninsular Malaysia and 10 provinces of Sumatra, Indonesia. After an Asian Development Bank feasibility study framed the cooperation, it was judged to have great potential for cross-border integration in six priority areas: infrastructure, agriculture and fisheries, trade, tourism, human resource development and professional services.
 
 Links: part_of Thailand (G000063); exemplifies Economic integration (G001858)
 
@@ -1983,7 +1983,7 @@ Links: studied_by Economic geography (G000041)
 ## Labor market area · `G003089` · P
 *concept · region* · Human geography › Economic geography
 
-A labor market area is an economically integrated region in which residents can find jobs within a reasonable commuting distance or change jobs without changing their residence. Because settlement and land use change over time, labor market area boundaries must be revised regularly.
+A labor market area is a geographic area or region defined for compiling, reporting, and evaluating employment, unemployment, workforce availability, and related topics. It can be defined as an economically integrated region within which residents can find jobs within a reasonable commuting distance or change employment without changing their place of residence. Commuting flows are a primary consideration in delineating these areas, because the extent to which workers are willing and able to commute between two places indicates the degree of economic integration between them. The division of a country into labor market areas is widely used in statistical analyses and cartographic representations, so that spatial and temporal comparisons are possible between units that are as similar as possible.
 
 Links: includes Region (G001046)
 
@@ -2026,7 +2026,7 @@ Low-energy buildings are expected to have very low operational energy demand. A 
 ## Low-head hydro power · `G003832` · P
 *concept · technique* · Human geography › Economic geography
 
-Low-head hydro power is hydroelectric development where the head is typically less than 20 metres, although precise definitions vary. Because generated power is a function of head, low-head systems are typically classed as small-scale hydropower with installed capacity below 5 MW.
+Low-head hydro power is hydroelectric development where the head is typically less than 20 metres, although precise definitions vary. Head is the vertical height between the hydro intake water level and the water level at the point of discharge, and power is calculated as in general hydropower, as a function of head. Using only a low head drop in a river or tidal flows may provide a renewable energy source with minimal environmental impact. Because power depends on head, such systems are typically classed as small-scale hydropower with an installed capacity below 5 MW.
 
 Links: is_type_of Renewable energy (G000497); contributes_to Sediment transport (G000004)
 
@@ -2146,19 +2146,19 @@ Links: contrasts_with Trade (G001799); contributes_to Common external tariff (G0
 ## Proto-globalization · `G003957` · P
 *concept · phenomenon* · Human geography › Economic geography
 
-Proto-globalization is a period in the history of globalization, roughly 1500 to 1800, that follows archaic globalization. Proto-globalization trade and communications involved merchants from Europe, the Middle East, India, Southeast Asia, and China, particularly in the Indian Ocean region.
+Proto-globalization, also called early modern globalization, is a period in the history of globalization roughly spanning 1500 to 1800, following archaic globalization. The term was introduced by historians A. G. Hopkins and Christopher Bayly to describe a phase of increasing trade links and cultural exchange just before the 19th-century advent of modern globalization. It was marked by a shift of hegemony to Western Europe, larger-scale conflicts such as the Thirty Years' War, demand for commodities (especially slaves), the triangular trade, and the Columbian exchange of crops, animals and diseases. Its trade and communications involved European, Middle Eastern, Indian, Southeast Asian and Chinese merchants, particularly in the Indian Ocean region. It differed from modern globalization in expansionism, the method of managing global trade and the level of information exchange, and the transition to the modern phase brought a more complex capitalist and technological network but a significant collapse in cultural exchange.
 
 ## Pumped-storage hydroelectricity · `G003189` · P
 *concept · system* · Human geography › Economic geography
 
-Pumped hydro energy storage is the dominant form of global electricity storage, comprising about 96% of global storage power capacity. The round-trip efficiency of pumped-storage hydroelectricity is about 70% to 80%, and pumping losses make the plant a net energy consumer overall.
+Pumped-storage hydroelectricity (PSH) is a type of hydroelectric energy storage that electric power systems use for load balancing, storing energy as gravitational potential energy of water pumped from a lower reservoir to a higher one. Low-cost surplus off-peak electricity typically runs the pumps, and during periods of high demand the stored water is released through turbines to generate power. Its round-trip efficiency is 70% to 80%, so pumping losses make the plant a net energy consumer overall, but it still raises revenue by selling more electricity at peak times when prices are highest. Pumped storage is by far the largest-capacity form of grid energy storage, accounting for around 95% of active storage installations worldwide in 2020, with over 181 GW of installed throughput capacity. It lets energy from intermittent sources such as solar and wind, or excess output from base-load sources such as coal or nuclear, be saved for higher demand, and its reservoirs can be much smaller than those of conventional hydroelectric plants of similar capacity.
 
 Links: exemplifies Energy storage (G002647); depends_on Potential energy (G000667)
 
 ## Rebound effect (conservation) · `G002887` · P
 *concept · phenomenon* · Human geography › Economic geography
 
-The rebound effect is a phenomenon in which carbon reductions estimated from simple engineering calculations are often not realised in practice. Rebound effects from energy efficiency improvements are significant and limit the potential for decoupling energy consumption from economic growth.
+In energy conservation and energy economics, the rebound effect (or take-back effect) is the reduction in expected gains from new technologies that increase the efficiency of resource use, because of behavioral or other systemic responses. It arises because efficiency improvements often cut costs, making it possible to buy more of the improved product or of other products or services; for example, a driver with a fuel-efficient vehicle may commute longer and more often because of lower operating costs. It is generally expressed as a ratio of the lost benefit compared to the expected environmental benefit when holding consumption constant, and is measured by changes in consumption and/or production. Literature usually focuses on technological improvements and energy consumption, but the theory can apply to any natural resource or other input such as labor, and economists generally agree that the effect exists but disagree about its size and importance.
 
 Links: modulates Energy consumption (G001992)
 
@@ -2241,12 +2241,12 @@ Links: depends_on Heat transfer (G000510)
 ## Spatial inequality · `G000853` · P
 *concept · phenomenon* · Human geography › Economic geography
 
-Spatial inequality is a dimension of overall inequality, and it gains added significance when spatial and regional divisions align with political and ethnic tensions. Spatial inequality of industry location is argued to be a primary cause of spatial income inequality in developing nations.
+Spatial inequality is the unequal distribution of resources and income across geographical regions. It is attributed to local differences in infrastructure, geographical features such as mountains, coastlines and particular climates, and economies of agglomeration, and it remains central to public policy discussions on economic inequality. Urban jobs tend to have higher nominal wages than rural ones, but differences in cost of living and availability of skilled work produce regional divergences in real income and output. The location of public infrastructure also affects access to healthcare and education, which shape human capital and worker productivity. Differences in natural resources and infrastructure motivate migration between cities and rural areas, which shapes where industries concentrate and where local governments invest, so spatial disparities persist. Measuring them is hard because of missing region-specific data, the fine geographical disaggregation needed, and differing incomes and living costs between communities.
 
 ## Special economic zone · `G001445` · P
 *concept · classification* · Human geography › Economic geography
 
-An SEZ is an area within a country where business and trade laws differ from those in the rest of the country. Special economic zones are a popular policy tool for promoting economic development. Fiscal incentives have only a limited influence on investors' decisions to invest in SEZs.
+A special economic zone (SEZ) is an area within a country's national borders in which business and trade laws differ from those in the rest of the country. To attract businesses, SEZs introduce financial policies covering investing, taxation, trading, quotas, customs and labour regulations. Companies may also be offered tax holidays, or a period of lower taxation after they establish themselves in the zone. A host country may create SEZs to attract foreign direct investment, and the benefits may let firms produce and trade goods at lower prices to be globally competitive. Their aims include improving the trade balance, employment, investment and administration. Some zones have been criticized as little more than labor camps with workers denied fundamental rights. In parts of Southeast Asia, some have been repurposed to house illicit activities such as illegal online gambling and cyber-enabled fraud.
 
 Links: is_type_of Free-trade zone (G001846); contributes_to Development (G000044); includes Trade (G001799)
 
@@ -2331,7 +2331,7 @@ Links: is_type_of Freight transport (G000843); includes Transport network (G0008
 ## Underemployment · `G004085` · P
 *concept · phenomenon* · Human geography › Economic geography
 
-Underemployment is conceptualized as multidimensional, covering education, work duties, field of employment, wages, and job permanence. Hypothesized antecedents of underemployment include economic factors, job characteristics, career history, job search strategies, and demographics.
+Underemployment is the underuse of a worker because the job does not use their skills, offers too few hours, or leaves the worker idle. It is contrasted with unemployment, where a person lacks a job at all despite wanting one, and the International Labour Organization defines time-related underemployment as working fewer hours than a threshold while wanting and being available to work more. Examples include part-time workers who wish to work full-time and overqualified workers whose education, experience or skills exceed their role's requirements. It has been studied in economics, management, psychology and sociology, and is conceptualized as multidimensional, covering education, work duties, field of employment, wages and job permanence. In economics it has three distinct meanings, overqualification or overeducation, under hours or involuntary part-time work, and overstaffing or hidden unemployment, which policy-makers may under-research by focusing on unemployment instead.
 
 Links: contributes_to Poverty (G000316); contributes_to Immigrant (G000802)
 
@@ -2369,7 +2369,7 @@ Links: is_type_of Renewable energy (G000497); modulates Wind speed (G000020)
 ## Wood industry · `G002747` · P
 *concept · system* · Human geography › Economic geography
 
-The wood industry is the industry concerned with forestry, logging, timber trade, and the production of primary forest products and wood products. Softwood and hardwood are used for different products: softwood mainly for wood fuel and pulp and paper, hardwood mainly for furniture and floors.
+The wood industry, also called the timber industry, is the industry concerned with forestry, logging, timber trade, and the production of primary forest products and wood products. It produces items such as furniture and secondary products like wood pulp for the pulp and paper industry. Some of the largest producers are also among the biggest owners of forest, and the industry has historically been and remains an important sector in many economies.
 
 Links: depends_on Forest (G001286)
 
@@ -2551,7 +2551,7 @@ Links: is_type_of Fiber crop (G003687)
 ## Floriculture · `G003696` · P
 *concept · discipline* · Human geography › Economic geography › Agricultural geography
 
-Floriculture is the study of the efficient production of plants grown for showy, colourful, or edible flowers and foliage. Lighting treatments that extend the day and black cloth treatments that shorten the day are used in floriculture to increase the efficiency of plant production.
+Floriculture is the study of the efficient production of plants that produce showy, colourful and even edible flowers and foliage. It is a commercially successful branch of horticulture and agriculture found throughout the world. Efficient production practices have been developed over the years for the hundreds of plant taxa used in the floral industry, increasing the overall knowledge of whole plant biology. Plant breeding and selection within the field have produced tens of thousands of new genotypes for human use.
 
 Links: includes Horticulture (G002322); includes Agriculture (G001026)
 
@@ -2577,12 +2577,12 @@ Groups concepts on food security, including food availability, insecurity, famin
 ## Food sovereignty · `G002720` · P
 *concept · concept* · Human geography › Economic geography › Agricultural geography
 
-Food sovereignty is the idea that people should have control over their own food systems, including production, distribution and consumption. Compared with traditional approaches to food systems, food sovereignty emphasizes local decision-making, environmental sustainability and cultural relevance.
+Food sovereignty is the idea that people should have control over their own food systems, including how food is produced, distributed and consumed. It focuses on local control, sustainability and culturally appropriate food practices, especially for small-scale farmers and Indigenous communities, and it challenges corporate control over agriculture while promoting more equitable distribution of resources. Indigenous communities are especially affected because colonization disrupted their food systems, leading to long-term health and economic consequences, and food sovereignty has been adopted into policies in several countries. It is often compared to food security, but food security focuses on access to enough food whereas food sovereignty focuses on who controls the food system and how food is produced.
 
 ## Food system · `G001520` · P
 *concept · system* · Human geography › Economic geography › Agricultural geography
 
-A food system is made up of all the interconnected people, institutions, policies and infrastructure involved in feeding a population. It covers every stage from food production through processing, packaging, distribution, marketing and consumption to the disposal of food-related waste.
+A food system is made up of all the interconnected people, institutions, policies and infrastructure involved in feeding a population, covering every stage from production through processing, packaging, distribution, marketing and consumption to the disposal of food-related waste. The inputs and outputs at each step are part of the system, which operates within cultural, social, political, economic, technological and environmental contexts and depends on ecosystem services such as soil formation, nutrient cycling, natural pest regulation and pollinators. The global food system matters for climate because it is responsible for more than a third (34%) of greenhouse gas emissions, while 30–40% of food produced is wasted, and climate change in turn threatens food security. Food systems fall within the broader category of agri-food systems and are often divided into conventional systems, which operate on economies of scale, and alternative ones, depending on how food is produced, reaches the plate and how sustainable it is.
 
 Links: includes Sustainable food system (G002273); contributes_to Food availability (G000500)
 
@@ -2623,7 +2623,7 @@ Weeds are evolving resistance to herbicides faster than new effective chemicals 
 ## High-yielding variety · `G001124` · P
 *concept · entity* · Human geography › Economic geography › Agricultural geography
 
-High-yielding varieties are normally used as part of a technological package that includes water, fertilizers, pesticides and often mechanical inputs. HYV crops need large amounts of inputs such as fertilizers and pesticides, which raises costs and contributes to environmental pollution.
+High-yielding varieties (HYVs) are crop varieties usually characterized by higher yield per unit area, higher quality, improved response to fertilizers, early maturation, dwarfness and resistance to many diseases and insects. They need plenty of water, chemical fertilizers and pesticides to give the best results, and they depend heavily on irrigation and fertilizers, as in intensive farming. The most popular HYVs are found among wheat, corn, soybean, rice, potato and cotton, and they are heavily used in commercial and plantation farms. The Green Revolution of the second half of the 20th century introduced farmers to HYV seeds, which let the same land produce much more grain than traditional seeds.
 
 Links: contributes_to Environmental pollution (G000486)
 
@@ -2644,7 +2644,7 @@ Links: depends_on Water (G004194); depends_on Oxygen (G004285); contrasts_with S
 ## Land Suitability classification · `G003090` · P
 *concept · classification* · Human geography › Economic geography › Agricultural geography
 
-Land suitability classification is the appraisal and grouping of specific areas of land by their suitability for defined uses. Land suitability is the fitness of a given type of land for a defined use. Separate suitability classifications are made for each kind of land use relevant to an area.
+The Land Suitability Classification is a soil evaluation method developed by FAO. FAO defined land suitability as the fitness of a given type of land for a defined use. The land may be considered in its present condition or after improvements. The classification process is the appraisal and grouping of specific areas of land in terms of their suitability for defined uses.
 
 Links: maps Land use (G000885)
 
@@ -2693,12 +2693,12 @@ Links: associated_with Hacienda (G003751); exemplifies Agriculture (G001026)
 ## Market garden · `G002737` · P
 *concept · entity* · Human geography › Economic geography › Agricultural geography
 
-A market garden is a small farm that grows diverse crops and sells them directly to local consumers or restaurants. Compared with large industrial farms, market gardens grow many crops and varieties using more manual labour and gardening techniques rather than monoculture and mechanization.
+A market garden is a small farm that grows diverse crops such as fruits, vegetables or flowers and sells them directly to local consumers or restaurants. Its diversity of crops and small size distinguish it from other kinds of farms, and in the United States it is sometimes called a truck farm. It provides a wide range and steady supply of fresh produce through the local growing season, using many crops and varieties with more manual labour and gardening techniques. Unlike large industrial farms that practice monoculture and mechanization, its small output is sold through on-farm stands, farmers' markets, community-supported agriculture subscriptions, restaurants and independent produce stores.
 
 ## Milkshed · `G003423` · P
 *concept · region* · Human geography › Economic geography › Agricultural geography
 
-A milkshed is an area geographically demarcated for the collection of milk or milk products. A milkshed is a region that produces milk that can be supplied to the area of demand without spoiling. Milksheds developed because railroads were used to transport milk around the country.
+A milkshed is a region producing milk that can be supplied to the area of demand without spoiling, and it is an area geographically demarcated for the collection of milk or milk products. With technological advances the milkshed has grown from a 30-mile radius to over 300 miles. As a result, nearly every farm in the Northeastern United States and Northwest Europe lies in at least one milkshed.
 
 Links: exemplifies Region (G001046); depends_on Transport (G003147)
 
@@ -2710,7 +2710,7 @@ Minifundios are numerous small properties, each under 5 hectares, within the Lat
 ## Mulch · `G002342` · P
 *concept · material* · Human geography › Economic geography › Agricultural geography
 
-Mulch is a layer of material placed on the soil surface. Mulch is applied to conserve soil moisture, improve soil fertility and health, reduce weeds, and enhance appearance. Early in the growing season, mulch warms the soil by helping it retain heat otherwise lost during the night.
+A mulch is a layer of material applied to the surface of soil. It is applied to conserve soil moisture, improve soil fertility and health, reduce weed growth and enhance the visual appeal of an area. The practice is used in both commercial crop production and gardening, and when applied correctly it can improve soil productivity. Mulch is usually but not always organic, and it may be permanent, such as plastic sheeting, or temporary, such as bark chips. Manure and compost mulches are incorporated into the soil by worms and other organisms, and living mulches include moss lawns and other ground covers.
 
 Links: contributes_to Soil fertility (G001259); modulates Soil moisture (G001392)
 
@@ -2803,7 +2803,7 @@ Sharecropping is a legal arrangement in which a landowner lets a tenant, the sha
 ## Silviculture · `G002343` · P
 *concept · discipline* · Human geography › Economic geography › Agricultural geography
 
-Silviculture is the practice of controlling the growth, composition and quality of forests, specifically for timber production. Silviculture is applied at the stand level, while forestry is a broader concept. Natural regeneration renews forests through self-sown seeds, root suckers, or coppicing.
+Silviculture is the practice of controlling the growth, composition or structure, and quality of forests to meet values and needs, specifically timber production. It rests on silvics, the study of the life history and characteristics of forest trees and stands in relation to local and regional factors, and it treats forest stands to conserve and improve their productivity. It is generally the commercial business of growing and cultivating forest crops, and the professional who practises it is called a silviculturist. Silviculture differs from forestry because it is applied at the stand level, whereas forestry is a broader concept that can include natural or conserved land with no stand-level treatments, and adaptive management is common in silviculture.
 
 Links: studied_by Forest (G001286); includes Coppicing (G002371)
 
@@ -2867,7 +2867,7 @@ Links: contributes_to Soil compaction (G000893); contrasts_with No-till farming 
 ## Transhumance · `G001253` · P
 *concept · process* · Human geography › Economic geography › Agricultural geography
 
-Transhumance involves pastoralists moving livestock seasonally between lower valleys and higher alpine pastures, returning as autumn begins. The age-old practice is under threat from changes in socioeconomic, policy and environmental conditions, which may erode the associated traditional knowledge.
+Transhumance is a type of mobile pastoralism in which grazing livestock are driven in herds seasonally between several fixed pastures. In mountain regions it takes the form of vertical or alpine transhumance, with herds moving between high-altitude alpine steppes in summer and lowland valley grasslands in winter. Horizontal transhumance is the seasonal movement across the same plains or plateaus, done because a single pasture yields limited forage or to avoid overgrazing, and it is more susceptible to disruption by climatic, economic or political change. Generally only the livestock and a small number of herders travel, while most of the people involved live in permanent settlements. It differs from sedentary pastoralism, where livestock stay on one fenced area all year, and from nomadic pastoralism, where whole communities move irregularly with their herds in portable shelters.
 
 Links: includes Alpine transhumance (G001976)
 
@@ -2945,7 +2945,7 @@ Methods of producing food from water, including fish and shellfish culture, inte
 ## Blue revolution · `G003529` · P
 *concept · process* · Human geography › Economic geography › Agricultural geography › Agricultural systems
 
-The Blue Revolution allowed human fish consumption to keep rising even after global capture fisheries peaked, because aquaculture filled the gap. Most developed countries have played a limited role in the Blue Revolution, even though they were leading aquaculture producers as late as the 1970s.
+The Blue Revolution is the significant growth and intensification of global aquaculture, meaning the domestication and farming of fish, shellfish and aquatic plants, from the middle of the 20th century to the present, particularly in underdeveloped countries. The peak and subsequent stagnation of capture fishery production in the late 1980s spurred technological innovation and improved efficiency in aquaculture production. Since then aquaculture has grown exponentially and is now the main source of global fish supply for direct human consumption and other purposes, which makes it a critical part of the global food system. The expansion of aquaculture is expected to continue, increasing by approximately 30% by 2030 from current levels.
 
 Links: drives Aquaculture (G000900)
 
@@ -3051,7 +3051,7 @@ In agriculture, holistic management is an approach to managing resources that wa
 ## Industrial agriculture · `G002349` · P
 *concept · system* · Human geography › Economic geography › Agricultural geography › Agricultural systems
 
-Industrial agriculture's high yields depend on external inputs such as machinery, fertilizers and pesticides, which makes it vulnerable to disruptions in production and trade. Nitrogen compounds from the Midwest, for example, travel down the Mississippi and degrade Gulf of Mexico coastal fisheries.
+Industrial agriculture is a form of modern farming based on the industrialized production of crops, animals and animal products such as eggs or milk. Its methods include innovation in agricultural machinery and farming methods, genetic technology, techniques for achieving economies of scale, the creation of new markets for consumption, patent protection of genetic information, and global trade. These methods are widespread in developed nations and increasingly prevalent worldwide, and most of the meat, dairy, eggs, fruits and vegetables in supermarkets are produced this way.
 
 ## Integrated farming · `G002471` · P
 *concept · system* · Human geography › Economic geography › Agricultural geography › Agricultural systems
@@ -3448,7 +3448,7 @@ Links: includes Agriculture (G001026)
 ## Biological pest control · `G002203` · P
 *concept · technique* · Human geography › Economic geography › Agricultural geography › Agriculture
 
-Biological control is a component of integrated pest management and is defined as the reduction of pest populations by natural enemies, typically with an active human role. Natural enemies used as biological control agents of insect pests include predators, parasitoids, and pathogens.
+Biological control, or biocontrol, is a method of controlling pests, whether animals, weeds, or pathogens, by using other organisms. It relies on predation, parasitism, and herbivory but typically involves an active human management role, and it can be a component of integrated pest management programs. There are three basic strategies: classical (importation) of a natural enemy, inductive (augmentation) with large releases of natural enemies, and inoculative (conservation) through measures that maintain natural enemies. Agents include predators, parasitoids, pathogens, and competitors for insects, antagonists for plant diseases, and seed predators, herbivores and plant pathogens for weeds, though introductions made without thorough understanding can harm non-target species and biodiversity.
 
 Links: part_of Organic farming (G001178)
 
@@ -4036,7 +4036,7 @@ Links: depends_on Edge city (G001387)
 ## Decolonization · `G001816` · P
 *concept · process* · Human geography › Political geography
 
-Decolonization is the ending of colonialism, which is the process by which imperial nations establish and dominate foreign territories, often overseas. A hegemonic power, anticolonial discourse, and diffusion within and across empires help explain shifts in the rate of decolonization.
+Decolonization is the ending of colonialism, the process whereby imperial nations establish and dominate foreign territories, often overseas, though the meanings and applications of the term are disputed. As a movement to establish independence for colonized territories from their metropoles, it began in 1775 with the American Revolution against the British Empire. Later waves followed the Napoleonic Wars, in which the Haitian Revolution, the Spanish American wars of independence and Brazil's independence occurred, then the First World War and the Second World War, and finally the end of the Cold War with the collapse of the Soviet Union and the handovers of Hong Kong and Macau. Some scholars focus especially on colonial independence movements and the collapse of empires, and seventeen territories remain classified by the United Nations as non-self-governing.
 
 Links: contrasts_with Colonialism (G000943)
 
@@ -4117,7 +4117,7 @@ Links: includes Resources (G000050); contrasts_with Extended continental shelf (
 ## Extraterritoriality · `G003674` · P
 *concept · concept* · Human geography › Political geography
 
-Extraterritoriality emerges from the interaction of personal and territorial jurisdiction, when laws apply based on who a person is rather than where they are. Diplomatic missions do not necessarily enjoy full extraterritorial status and are not sovereign territory of the represented state.
+Extraterritoriality is a doctrine in law, particularly international law, describing the state of being exempt from "foreign" laws or of having foreign laws applied to an entity outside their jurisdiction. Exemption usually results from diplomatic negotiations, whereas the application of foreign law outside a jurisdiction concerns notions of hard power. Historically it applied mainly to individuals, because jurisdiction was usually claimed over peoples rather than lands. It can also be partly applied to places, as in the immunity granted to diplomatic missions, foreign military bases and United Nations offices, and the three most common cases recognised today concern heads of state and government, diplomats, and ships in international waters.
 
 ## Facts on the ground · `G002970` · P
 *concept · concept* · Human geography › Political geography
@@ -4221,7 +4221,7 @@ A land grant is a gift of real estate, meaning land or its use privileges, made 
 ## Lebensraum · `G002612` · P
 *concept · concept* · Human geography › Political geography
 
-Lebensraum is a German concept of expansionism and Völkisch nationalism. Under Nazism, Lebensraum became an ideological principle that justified German territorial expansion into Central and Eastern Europe. The term Lebensraum was coined by the German geographer Friedrich Ratzel (1844-1904).
+Lebensraum (German for 'living space') is a German concept of expansionism and Völkisch nationalism, common in German politics from the 1890s to the 1940s. First popularized around 1901, it became a geopolitical goal of the German Empire in World War I as the core element of the Septemberprogramm of territorial expansion. Under Nazism it became an ideological principle that justified German territorial expansion into Central and Eastern Europe, and it was a leading motivation for starting World War II. The Nazi policy Generalplan Ost was based on it, stipulating that Germany required Lebensraum for its survival and that most of the populations of Central and Eastern Europe be removed and replaced by Germanic colonists.
 
 Links: associated_with Geopolitik (G002016)
 
@@ -4709,7 +4709,7 @@ Concepts describing changes in population size, structure, and composition over 
 ## Demographic dividend · `G001687` · P
 *concept · phenomenon* · Human geography › Population geography
 
-A demographic dividend arises when declining fertility shifts the age structure toward more working-age adults and fewer young dependents. In East Asia, the demographic transition contributed to economic growth because the working-age population grew faster than the dependent population.
+A demographic dividend is the economic growth potential that can result from shifts in a population's age structure, mainly when the working-age share (15 to 64) is larger than the non-working-age share. It arises when fertility falls but not immediately, because the lag produces a generational population bulge that first raises the dependency ratio and later enters the labor force. With fertility continuing to fall and older generations living longer, the dependency ratio declines dramatically, which initiates the dividend as fewer young dependents remain. UNFPA says that a country with increasing numbers of young people and declining fertility can reap a dividend, but only if young people have access to quality education, adequate nutrition and health care.
 
 Links: contributes_to Economic growth (G000881); drives Demographic transition (G001001); studied_by Population geography (G000039)
 
@@ -4930,7 +4930,7 @@ Links: contributes_to Demographic transition (G001001); studied_by Demographic t
 ## Population momentum · `G001772` · P
 *concept · phenomenon* · Human geography › Population geography
 
-Momentum arises in the window after survival has improved but before fertility has fallen to or below replacement level, when births substantially exceed deaths. Population momentum occurs when an initially growing population experiences a reduction in fertility to replacement level.
+Population momentum, or demographic inertia, is the tendency of the raw birth rate to rise as a result of past high fertility rates even after fertility has fallen, or vice versa. It occurs because population growth depends on the number of women of reproductive age as well as on the number of children per woman, so a change in fertility shows up in births roughly twenty to forty years later. Examples include the Echo Boom and Chinese population growth during the one-child policy era from 1979 to 2021. It ends when fertility reaches the replacement rate and the number of women of reproductive age stabilizes, and it is defined as the ratio of the population at that new equilibrium to the initial population.
 
 Links: studied_by Population geography (G000039)
 
@@ -5106,7 +5106,7 @@ An asylum seeker is a person who leaves their country of residence, enters anoth
 ## Brain circulation · `G003536` · P
 *concept · phenomenon* · Human geography › Population geography › Migration
 
-Brain circulation is distinct from brain drain, which describes skilled labour emigrating to other countries in search of better opportunities. Outflow of high-skilled labour can form a diaspora abroad, which promotes trade between the sending countries and countries that have the diaspora.
+Brain circulation is the circular movement of skilled labour across nations. It differs from brain drain, in which skilled labour emigrates from certain countries to others in search of better opportunities. India illustrates the contrast: engineers emigrated in large numbers from its premier institutes in the sixties, seventies and eighties, and many returned from the late nineties onward as prospects improved after the economic reforms begun in the early nineties.
 
 Links: contrasts_with Emigration (G000789)
 
@@ -5163,7 +5163,7 @@ Links: contributes_to Disaster (G000327); contributes_to Climate change (G000052
 ## Human capital flight · `G001838` · P
 *concept · phenomenon* · Human geography › Population geography › Migration
 
-Human capital flight is the emigration or immigration of people with advanced training, especially higher education, from their home country. Push factors including lack of opportunities, political instability or oppression, economic depression and health risks contribute to human capital flight.
+Human capital flight is the emigration or immigration of individuals who have received advanced training, especially higher education, in their home country. The net benefit to the receiving country is sometimes called a "brain gain", while the net loss to the sending country is called a "brain drain". The effect depends on local labour conditions: where graduates are in surplus, emigration can improve opportunities for those who remain, but where trained people are scarce, emigration can cause problems for the home country. Research shows significant economic benefits for migrants and receiving countries, and positive or mixed consequences for the country of origin, where emigration, remittances and return migration may also improve democratization and political institutions.
 
 Links: is_type_of Emigration (G000789); is_type_of Immigration (G000787)
 
@@ -5260,7 +5260,7 @@ Links: associated_with Refugee (G001093)
 ## Remittance · `G001630` · P
 *concept · phenomenon* · Human geography › Population geography › Migration
 
-Remittances are money sent back or brought back by migrants. In many countries, remittances are large relative to the size of the national economy. The study finds remittances help potential migrants ease the migration process, serving as a resource rather than a contractual tool.
+A remittance is a non-commercial transfer of money by a foreign worker, a member of a diaspora community, or a citizen with familial ties abroad, for household income in their home country. Research suggests remittances are motivated primarily by altruism, self-interest in exchange, and repayment of past expense, and these motives may coexist. Money sent home by migrants competes with international aid as one of the largest financial inflows to developing countries, and in 2021 $780 billion in remittances compared with $200 billion in foreign aid. Most remittance flows from high-income to lower-income countries, and banks and money-transfer companies take a substantial share through fees, so governments can help by reducing transaction costs. Scholars link remittance flows to improved health and education in low-income countries, since the money pays for food, medicine, health treatments and education.
 
 Links: part_of MIRAB (G003837); contributes_to Development (G000044)
 
@@ -5329,7 +5329,7 @@ Scope note: population size, movement and migration, and the links between popul
 ## Accessible tourism · `G002855` · P
 *concept · concept* · Human geography › Tourism geography
 
-Accessible tourism aims to make tourist destinations, products, and services usable by all people regardless of physical or intellectual limitations, disabilities, or age. It has been estimated that 30% of a population will have access requirements at some stage during their life.
+Accessible tourism is the ongoing endeavor to ensure that tourist destinations, products and services are accessible to all people, regardless of physical or intellectual limitations, disabilities or age. It covers publicly and privately owned and operated tourist locations. Its goal is inclusivity for everyone, including people travelling with children, people with disabilities and seniors. This lets people with access requirements function independently, using products that follow the universal design principle, a variety of services and different environments.
 
 ## Adventure travel · `G003210` · P
 *concept · concept* · Human geography › Tourism geography
@@ -5500,7 +5500,7 @@ Halal tourism is a subcategory of tourism geared towards Muslim families who abi
 ## Heritage tourism · `G001516` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
-Heritage tourism links the conservation of heritage to sustainable development through tourism management, with heritage and tourism stakeholders sharing responsibility for both. Authenticity is a recurring concern in heritage tourism, both for visitors who seek it and for sites that present it.
+Heritage tourism is a specific type of tourism that focuses on exploring and appreciating a region's cultural, historical, and environmental heritage, including tangible elements such as sites, monuments, and artifacts and intangible aspects such as traditions, customs, and practices. It can involve visiting historically significant locations, engaging with local traditions, and gaining insights into the historical and contemporary aspects of a community, culture or religion. Because of this it underscores the importance of preserving cultural and historical resources, which can help preserve vital customs and culture and contribute to the economic development and sustainability of an area. Cultural heritage tourism is a subset that emphasises the human dimension, focusing on the traditions, practices, and values connected to heritage sites.
 
 Links: is_type_of Literary tourism (G002848)
 
@@ -5512,7 +5512,7 @@ Hiking is a long, vigorous walk, usually on trails or footpaths in the countrysi
 ## Holiday home · `G003770` · P
 *concept · entity* · Human geography › Tourism geography
 
-A holiday home is accommodation used for holiday vacations, corporate travel, and temporary housing, often for less than 30 days. Holiday homes may be owned by the people who use them for holidays, in which case they are called second homes, or rented out to holidaymakers through an agency.
+A holiday home, also called a holiday cottage, vacation home or vacation property, is accommodation used for holiday vacations, corporate travel and temporary housing, often for less than 30 days. Unlike hotels, vacation homes are usually rented as private residential units and commonly include kitchens and living areas, so travellers can use them as if they were their own home. The properties may be owned by those who use them for a vacation, in which case the term second home applies, or rented out to holidaymakers through an agency. Terminology varies by country: holiday home or holiday cottage in the United Kingdom, holiday house/home or weekender in Australia, and bach or crib in New Zealand.
 
 ## Homestay · `G003773` · P
 *concept · entity* · Human geography › Tourism geography
@@ -5547,7 +5547,7 @@ Kosher tourism is tourism geared mostly towards Orthodox Jews. Its destinations 
 ## Leisure · `G003817` · P
 *concept · concept* · Human geography › Tourism geography
 
-Leisure has often been defined as a quality of experience or as free time. Leisure time acquires psychological, economic, and social value only when it has become scarce enough to require economizing allocation. Family leisure was found to play a central role in developing close family bonds.
+Leisure has often been defined as a quality of experience or as free time. Free time is time spent away from business, work, job hunting, domestic chores, education, and necessary activities such as eating and sleeping, while leisure as an experience emphasizes perceived freedom and choice and is done for its own sake. Different disciplines define it differently, for example sociology focusing on social forces and contexts and psychology on mental and emotional states, and economists consider leisure time valuable to a person like wages. Recreation differs from leisure in being a purposeful activity that includes the experience of leisure, and related concepts include social leisure and family leisure.
 
 ## Literary tourism · `G002848` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5566,7 +5566,7 @@ Links: is_type_of Cruise tourism (G000909); contributes_to Overtourism (G001639)
 ## Medical tourism · `G002350` · P
 *concept · phenomenon* · Human geography › Tourism geography
 
-Medical tourism is a trend in which citizens of highly developed countries travel to less developed areas to receive medical services they could otherwise get at home. Medical tourism is driven by marketplace forces and occurs outside the view and control of the organized healthcare system.
+Medical tourism is the practice of traveling abroad to obtain medical treatment. It once usually meant people from less-developed countries traveling to major medical centers in highly developed countries for treatment unavailable at home, but it may now equally mean people from developed countries going to developing countries for lower-priced treatment. Differences between regulators such as the FDA or the EMA, which decide whether a drug is approved in a region, can also motivate travel for services that are unavailable or unlicensed at home. It most often involves surgeries, cosmetic or otherwise, along with dental and fertility tourism, and people with rare conditions may travel to countries where the treatment is better understood. Health tourism is a wider term covering preventive to rehabilitational and curative travel, and wellness tourism is a related field.
 
 ## Music tourism · `G002917` · P
 *concept · phenomenon* · Human geography › Tourism geography
@@ -5650,7 +5650,7 @@ Links: is_type_of Resort (G002641); contributes_to Erosion (G000035)
 ## Slow tourism · `G004010` · P
 *concept · concept* · Human geography › Tourism geography
 
-Slow tourism motivation has been modelled as a set of six motivations, including relaxation, self-reflection, escape, novelty-seeking, engagement, and discovery. One study's authors find goal-driven consumption theory has compelling explanatory power for slow behavior in tourism.
+Slow tourism is an alternative tourism choice in contrast to mass tourism, and is part of the sustainable tourism family. It is characterized by reducing mobility and taking time to explore local history and culture while supporting the environment, and it emphasizes the tourist's greater personal awareness. The concept emerged from the Italian Slow Food movement and the Cittaslow movement.
 
 Links: contrasts_with Mass tourism (G000399)
 
@@ -5664,7 +5664,7 @@ Links: occurs_in Urban area (G000517)
 ## Smart tourism · `G002922` · P
 *concept · concept* · Human geography › Tourism geography
 
-Smart tourism describes tourism destinations, their industries and their tourists becoming increasingly reliant on emerging forms of ICT that turn massive amounts of data into value propositions. Smart tourism remains ill-defined as a concept, which hinders its theoretical development.
+Smart tourism is the application of information and communication technology, similar to that of smart cities, to develop innovative tools and approaches that improve tourism, and it is an important component of a smart city. It relies on core technologies such as ICT, mobile communication, cloud computing, artificial intelligence, and virtual reality, and it supports efforts at a destination to collect and use data from physical infrastructure, social connectedness, organizational sources, and users. Its principles are to enhance tourism experiences, improve the efficiency of resource management, and maximize destination competitiveness with an emphasis on sustainability. Smart tourism is observed to be effective in technologically advanced destinations such as smart cities.
 
 ## Spa town · `G002683` · P
 *concept · entity* · Human geography › Tourism geography
@@ -6169,7 +6169,7 @@ Leapfrog development is a process in which developers skip over land to obtain c
 ## Manhattanization · `G003842` · P
 *concept · phenomenon* · Human geography › Urban geography
 
-Manhattanization refers to a vertical urbanism in which the entire city serves as a bedroom for a dominant urban core rich in cultural attractions. In a successfully Manhattanized city, density is treated as a premium value that produces economies of scale and concentrations of skills.
+Manhattanization is a neologism for the construction of many tall or densely situated buildings, which changes a city's appearance and character to resemble Manhattan, the most densely populated borough of New York City. The word began as a pejorative used by critics of the highrises built in San Francisco in the 1960s and 1970s, who claimed the skyscrapers would block views of the bay and the surrounding hills. With careful urban planning the phenomenon became more accepted over time, and the term was later used as a buzzword for high-density development in Las Vegas, Los Angeles, Dubai and Miami, and for Toronto's highrise growth since 2007. It has also been applied to the rapid skyscraper development in Hong Kong and Tokyo since the 1970s, which eventually gave Hong Kong more skyscrapers than New York, and to smaller US cities with a surge of downtown highrise rental buildings in the 21st century.
 
 ## Mansionization · `G003843` · P
 *concept · process* · Human geography › Urban geography
@@ -6329,7 +6329,7 @@ The principle of urban-rural gradients can reveal spatial variations of ecosyste
 ## Shanty town · `G001087` · P
 *concept · entity* · Human geography › Urban geography
 
-A shanty town is a settlement of improvised buildings, typically made of mud, wood, or cheap materials such as corrugated iron. Shanty towns usually begin as squatted settlements lacking adequate infrastructure, and over time some may develop and become middle-class neighbourhoods.
+A shanty town is a settlement of improvised buildings, known as shanties or shacks, typically made of mud and wood or cheap materials such as corrugated iron sheets. A typical shanty town is squatted and at least initially lacks adequate infrastructure such as sanitation, safe water, electricity and street drainage, though over time it may develop its infrastructure and even become a middle-class neighbourhood. Shanty towns range from small informal settlements to places housing millions, with large examples including Ciudad Neza, Orangi and Dharavi, and are mostly found in developing nations but also in cities such as Athens and Madrid. They go by local names such as favela in Brazil, villa miseria in Argentina and gecekondu in Turkey, and may occupy sites like railway sidings, swampland or disputed building projects. In South Africa, squatter camps often start and grow rapidly on vacant land near cities where work opportunities exist without transport costs.
 
 ## Shophouse · `G004004` · P
 *concept · entity* · Human geography › Urban geography
@@ -6431,7 +6431,7 @@ A tenement is a building shared by multiple dwellings, typically with apartments
 ## Threshold population · `G002051` · P
 *concept · concept* · Human geography › Urban geography
 
-In economic geography, a threshold population is the minimum number of people needed before a particular good or service can be provided in an area. The threshold depends on the spatial distribution of population and on how far consumers are willing to travel to buy a good or service.
+In economic geography, a threshold population is the minimum number of people necessary before a particular good or service can be provided in an area. It depends on the spatial distribution of population and on the willingness of consumers to travel a given distance to purchase particular goods or services, and it may also be linked to customers' spending power, as in periodic markets in poor countries where goods can only be bought once in a while. A low-order shop such as a grocer may need only about 800 customers, whereas a higher-order store may need 70,000 and a university 350,000. The concept is equivalent to the "range" in central place theory and retailing, which delineates the market area of a central place for a particular good or service.
 
 Links: studied_by Economic geography (G000041)
 
@@ -6586,7 +6586,7 @@ WSUD is an integrated water management system that encompasses low-impact design
 ## White flight · `G002432` · P
 *concept · phenomenon* · Human geography › Urban geography
 
-White flight is a phenomenon in which white people leave areas that are becoming more diverse. Whites responded to a black influx by leaving cities, according to the study's finding. South Africa is estimated to have lost more than 800,000 whites since 1995, many disillusioned by violent crime.
+White flight, also called white exodus, is the sudden or gradual large-scale migration of white people from areas becoming more racially or ethnoculturally diverse to more racially homogenous suburban or exurban regions. Some historians suggest it occurred in response to population pressures, both from the Great Migration of blacks from the rural Southern United States to cities of the Northeast, Midwest and West and from waves of new immigrants, while in the 1970s attempts at desegregation by busing led more families to move out. The terms became popular starting in the 1950s and 1960s, especially in the United States, where middle-class white populations were observed leaving cities such as Baltimore, Cleveland, Detroit, Kansas City and Oakland. The term has also been applied to migrations from inner suburbs to rural areas, from the American Northeast and Midwest to the South and West, and to post-colonial white emigration from Africa driven by violent crime and anti-colonial or anti-white state policies, although other historians challenge the phrase as a misnomer.
 
 Links: is_type_of Migration (G000047)
 
@@ -6607,7 +6607,7 @@ Links: exemplifies Street (G002595)
 ## Xeriscaping · `G002467` · P
 *concept · technique* · Human geography › Urban geography
 
-Xeriscaping is a water-prudent landscaping method, first created by the Denver Water Department in 1978. Xeriscaping uses plants suited to the native climate of a region, combined with other water-saving design ideas. Xeriscaping reduces water demand while still providing an attractive landscape.
+Xeriscaping is a form of landscaping or gardening that reduces or eliminates the need for irrigation. It works by emphasizing plants whose natural requirements suit the local climate and by avoiding water loss to evaporation and runoff, so the plants chosen vary with the climate. It is promoted in regions without plentiful or reliable fresh water and has gained acceptance elsewhere as irrigation water has become limited, producing low-maintenance greenspaces that promote biodiversity. It differs from natural landscaping because it selects plants for water conservation, not necessarily native plants, and public perception of it is often negative, though education about its benefits can improve that perception.
 
 Links: contributes_to Biodiversity (G000313)
 
@@ -6781,7 +6781,7 @@ Links: contrasts_with Sector model (G000615); includes Commercial area (G000415)
 ## Sector model · `G000615`
 *concept · model* · Human geography › Urban geography › Urban land-use model
 
-The sector model, also known as the Hoyt model, is a model of urban land use. It is a modification of the concentric zone model of city development that allows for an outward progression of growth. The validity of this model is limited due to the complexity of the phenomena it describes.
+The sector model, also known as the Hoyt model, is a model of urban land use proposed in 1939 by land economist Homer Hoyt. It modifies the concentric zone model of city development and allows for an outward progression of growth, with physical features able to restrict or direct growth along certain wedges. It applies to numerous British cities, and older cities, whose growth depended on transportation, generally follow the Hoyt model while more recent cities follow the Burgess concentric zone model. Its validity is limited because it rests on early twentieth-century rail transport and ignores private cars, edge cities, boomburbs, suburbanisation of the central business district and land topography.
 
 Links: contrasts_with Concentric zone model (G000613); maps Urban land use (G000938); associated_with Industrial area (G000575)
 
@@ -6869,7 +6869,7 @@ Links: is_type_of Zoning (G000461); contributes_to Poverty (G000316)
 ## Functional zoning · `G002971` · P
 *concept · technique* · Human geography › Urban geography › Urban planning
 
-Functional zoning is a method of dividing land use by its function. Functional zoning designates zones based on function, such as industrial, recreational, and residential zones. Functional zoning tends to create or increase car dependency, whereas mixed-use zoning tends to enable walking.
+Functional zoning, also called functional city zoning or use-based zoning, is a method of dividing land use by its function. It designates zones based on a function, such as an industrial zone, a recreational zone and a residential zone, whereas zoning by physical characteristics uses measures such as development density, minimum lot size, and building coverage, placement and height. Functional zoning tends to create or increase car dependency, while mixed-use zoning tends to enable walking, making it more sustainable. It has been criticized for causing the squandering of land, energy, and time.
 
 Links: contributes_to Car dependency (G001514); is_type_of Zoning (G000461)
 
@@ -7051,7 +7051,7 @@ Models and practices of city management, including business improvement district
 ## Urban growth boundary · `G001778` · P
 *concept · concept* · Human geography › Urban geography › Urban planning
 
-An urban growth boundary is a land use planning boundary that protects farms and forests and helps ensure the efficient use of land. Land inside the urban growth boundary receives urban services such as roads, water and sewer systems, parks, schools, and fire and police protection.
+An urban growth boundary (UGB) is a regional boundary set to control urban sprawl, in its simplest form by requiring that the area inside be used for urban development and the area outside be kept natural or used for agriculture. It circumscribes an entire urbanized area, and local governments use it as a guide to zoning and land use decisions. Utilities and other infrastructure providers also use it for long-term planning, for example in optimising sewerage catchments and school districts, which improves efficiency. If the boundary covers several jurisdictions, a special planning agency may be created to manage it. Other names for the area inside, such as urban growth area or urban service area, describe the same concept, and in rural settings terms like village envelope apply the same principle.
 
 ## Urban rehabilitation · `G000408`
 *concept · concept* · Human geography › Urban geography › Urban planning
@@ -7094,7 +7094,7 @@ Links: drives Institutional area (G000603); includes Residential area (G001121);
 ## Arcology · `G002671` · P
 *concept · concept* · Human geography › Urban geography › Urban planning › Urban design
 
-Arcologies are conceived as megastructures housing a million or more people in a self-contained environment with its own economy and agriculture. An arcology is designed to lessen the impact of human habitation on the ecosystem it occupies, which distinguishes it from a merely large building.
+An arcology, or vertical city, is a hypothetical mixed-use megastructure with high population density, designed for autarky from the outside environment. The architect Paolo Soleri coined the term in 1969 as a portmanteau of "architecture" and "ecology". Soleri believed a completed arcology would hold residential, commercial and agricultural facilities while minimizing individual human environmental impact, which distinguishes it from a merely large building. The concept has been promoted by science fiction writers such as Larry Niven and Jerry Pournelle, William Gibson, Peter Hamilton and Paolo Bacigalupi, who often portray arcologies as self-contained or economically self-sufficient.
 
 ## Defensible space theory · `G003612` · P
 *concept · theory* · Human geography › Urban geography › Urban planning › Urban design

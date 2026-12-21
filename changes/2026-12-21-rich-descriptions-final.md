@@ -1,0 +1,3 @@
+## 235 more richer descriptions: the last 276 thin concepts (provisional, single-model)
+
+A final `enrich-descriptions` paid run ($1.26, Wikipedia fetched serially; Sonnet drafted, Haiku checked every sentence) covered the 276 concepts the earlier runs did not reach. 240 passed the sentence check; `rich_descriptions.py apply` replaced the short description of 235 (5 were not longer than the existing text). Total now: 2,656 of 2,656 thin concepts processed, 2,107 richer descriptions applied, 516 kept their short description. Status model_drafted_source_checked_provisional; old text kept under `supersedes`. Glossary and 05_Renderer data regenerated. Not independently reviewed.

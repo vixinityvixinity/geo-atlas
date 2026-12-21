@@ -43,7 +43,7 @@ Links: exemplifies Region (G001046)
 ## Region · `G001046` · P
 *concept · region* · Regional geography
 
-Geographical regions are mostly described by imprecisely defined and sometimes transitory boundaries, except in human geography, where boundaries such as national borders are defined in law. Regions are held to objectively exist, although perceptions can make their concept blurry.
+In geography, regions (also called areas, zones, lands or territories) are portions of the Earth's surface divided by physical characteristics, human impact characteristics, or the interaction of humanity and the environment. Their boundaries are mostly imprecisely defined and sometimes transitory, except in human geography, where jurisdiction areas such as national borders are defined in law. Region is a widely used way of describing spatial areas across the branches of geography, and the areal extent of a region is often expressed in square kilometres or hectares. Each branch has its own regional term, such as ecoregion in integrated geography, cultural region in cultural geography and bioregion in biogeography, while more confined or well bounded portions are called locations or places. The field that studies regions themselves is called regional geography.
 
 Links: is_type_of Homosphere (G000529); exemplifies European culture area (G000539); is_type_of Biodiversity hotspot (G001336); is_type_of Free trade area (G001474); depends_on Species–area relationship (G001712)
 

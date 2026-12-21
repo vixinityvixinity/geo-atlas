@@ -26,7 +26,7 @@ Links: studied_by Atmosphere (G000334)
 ## Air pollution measurement · `G003441` · P
 *concept · technique* · Integrated geography
 
-Passive samplers are becoming an effective alternative to active samplers in exposure and health effects studies because of their simplicity and low cost. Satellite instruments can estimate gas and particle levels relevant to human health, including pollutants invisible to the human eye.
+Air pollution measurement is the process of collecting and measuring the components of air pollution, notably gases and particulates. It can be carried out with many devices and techniques, from simple absorbent test tubes known as diffusion tubes to sophisticated chemical and physical sensors that give near real-time measurements used to generate air quality indexes. Modern techniques characterize ambient air quality using three main sources: direct measurements of on-site sources, computer models, and remote sensing platforms such as satellites. The earliest devices included rain gauges for studies of acid rain, Ringelmann charts for measuring smoke, and simple soot and dust collectors known as deposit gauges.
 
 Links: observed_using Satellite (G001563); measures Particulate matter (G000602)
 
@@ -40,7 +40,7 @@ Links: studied_by Meteorology (G000029)
 ## Ammonia pollution · `G003455` · P
 *concept · phenomenon* · Integrated geography
 
-Ammonia pollution decreases biodiversity in terrestrial and aquatic ecosystems and forms atmospheric aerosols that can harm human health when inhaled. Fertilizer nitrogen is a major source of ammonia loss to the air, with up to half of applied ammonium-based and urea fertilizer lost as ammonia.
+Ammonia pollution is pollution by the chemical ammonia (NH3), a compound of nitrogen and hydrogen that is a byproduct of agriculture and industry. Common forms include ammonia gas emitted by rotting agricultural slurry and fertilizer factories, while natural sources include the burning coal mines of Jharia, Lake Natron and seabird guano; the gas reacts with other air pollutants to form fine ammonium salt particles that affect human breathing. In aquatic ecosystems ammonia is toxic to life, causing fish deaths and eutrophication, and it decreases biodiversity, while on land it alters soil chemistry and degrades conditions needed by sphagnum moss and heathers of peatland. Atmospheric ammonia was more than twice as high in 2010 as in 1940, and it is detected using filter packs, fabric denuders, satellite imaging and rainwater analysis.
 
 Links: contributes_to Biodiversity (G000313); contributes_to Fertilizer (G001172)
 
@@ -52,7 +52,7 @@ Area sources are sources of pollution made up of many smaller emitters distribut
 ## Assimilative capacity · `G002001` · P
 *concept · concept* · Integrated geography
 
-Assimilative capacity is the ability of an environment to absorb pollutants without detrimental effects on the environment or on those who use it. Natural absorption of pollutants into an environment occurs through dilution, dispersion, and removal by chemical or biological processes.
+Assimilative capacity is the ability of an environment to absorb pollutants without detrimental effects to the environment or to those who use it. Natural absorption is achieved through dilution, dispersion, and removal by chemical or biological processes. It is used as a measurement parameter in hydrology, meteorology and pedology for environments such as lakes, rivers, oceans, cities and soils, and governments and institutions such as the EPA quantify it into guidelines that help allocate resources while reducing impacts on organisms. The concept is paired with carrying capacity to support sustainable development of city regions, but it has been critiqued for ambiguous definition and for the false assumption that small amounts of pollutants cause no harm.
 
 Links: occurs_in Atmosphere (G000334); studied_by Meteorology (G000029)
 
@@ -78,12 +78,12 @@ Bioaccumulation is the gradual accumulation of substances, such as pesticides or
 ## Bioconcentration · `G003506` · P
 *concept · process* · Integrated geography
 
-In aquatic toxicology, bioconcentration is the accumulation of a water-borne chemical substance in an organism exposed to the water. Hydrophobic or lipophilic chemicals with high lipid affinity concentrate in tissues with high lipid content rather than in the aqueous environment.
+Bioconcentration is, in aquatic toxicology, the accumulation of a water-borne chemical substance in an organism exposed to the water. It is quantified by the bioconcentration factor (BCF), the ratio of a chemical's concentration in an organism to its concentration in the surrounding environment, which measures the extent of chemical sharing between the two. In surface water the BCF is the ratio of the chemical's concentration in the organism to its aqueous concentration, often expressed in liters per kilogram. A BCF can be a simply observed ratio or the prediction of a partitioning model that assumes chemicals partition between water and aquatic organisms and that chemical equilibrium exists between them. Bioconcentration is assessed alongside related measures such as octanol-water partition coefficients (KOW), bioaccumulation factors (BAF) and biota-sediment accumulation factors (BSAF), which can come from empirical data or mathematical models such as Don Mackay's fugacity-based BCF model.
 
 ## Biodegradation · `G002626` · P
 *concept · process* · Integrated geography
 
-Biodegradation is one of four mechanisms by which plastics degrade in the environment, carried out by microorganisms. Biodegradation proceeds in three stages: biodeterioration, biofragmentation, and assimilation. The rate of biodegradation depends on the environment in which a material ends up.
+Biodegradation is the breakdown of organic matter by microorganisms such as bacteria and fungi. Almost all chemical compounds and materials are subject to it, with time being the limiting element: vegetables may degrade within days, whereas some plastics require much longer. A European Union standard for biodegradability requires more than 90% of the original material to be converted into CO2, water and minerals by biological processes within six months. It differs from phytodegradation, which relies on green plants, and it does not apply to elements, so heavy metal pollutants do not biodegrade.
 
 ## Biological hazard · `G002672` · P
 *concept · entity* · Integrated geography
@@ -313,7 +313,7 @@ Fugitive emissions are leaks and other irregular releases of gases or vapors fro
 ## Gaia hypothesis · `G002617` · P
 *concept · theory* · Integrated geography
 
-The Gaia hypothesis proposes that living organisms interact with their inorganic surroundings to form a self-regulating complex system that helps maintain conditions for life. Today many scientists consider the Gaia hypothesis to be only weakly supported by, or at odds with, the available evidence.
+The Gaia hypothesis proposes that living organisms interact with their inorganic surroundings on Earth to form a synergistic, self-regulating complex system that helps maintain and perpetuate the conditions for life. It was formulated by the chemist James Lovelock and co-developed by the microbiologist Lynn Margulis in the 1970s, and was named after Gaia, the primordial Greek deity sometimes personified as the Earth. Related topics include how the biosphere and the evolution of organisms affect global temperature stability, the salinity of seawater, atmospheric oxygen levels and the maintenance of the hydrosphere. It was initially criticized as teleological, implying the Earth purposefully maintains an atmosphere suitable for life, an interpretation Lovelock rejected, and today many scientists consider it only weakly supported by, or at odds with, the evidence.
 
 Links: includes Biosphere (G000323); includes Atmosphere (G000334); includes Hydrosphere (G000329)
 
@@ -492,7 +492,7 @@ Pay as you throw (PAYT), also called trash metering, unit pricing, variable rate
 ## Persistent organic pollutant · `G001462` · P
 *concept · classification* · Integrated geography
 
-Persistent organic pollutants are lipophilic, man-made chemicals that are highly resistant to degradation. Persistent organic pollutants resist degradation, bioaccumulate, and are transported over long distances through air, water and migratory species, depositing far from their place of release.
+Persistent organic pollutants (POPs) are organic compounds that resist degradation through chemical, biological and photolytic processes, and they are toxic to human health and the environment. Most POPs are man-made, and they are mainly pesticides or insecticides, though some are solvents, pharmaceuticals or industrial chemicals; a few arise naturally, for example from volcanoes and forest fires. Because wind and water can carry them, most POPs generated in one country can affect people and wildlife far from where they were used and released. The international community discussed eliminating or severely restricting POP production at the Stockholm Convention in 2001, whose "dirty dozen" includes aldrin, DDT, PCBs and dioxins, and further substances such as PFOS have since been added.
 
 Links: contributes_to Biomagnification (G001884)
 
@@ -803,7 +803,7 @@ A carbon credit is a tradable instrument, typically a virtual certificate, that 
 ## Carbon tariff · `G003551` · P
 *concept · mechanism* · Integrated geography › Environmental governance
 
-A carbon tariff, also called a border carbon adjustment, is a fee or tariff on imported goods based on the greenhouse gases emitted during their production. Carbon tariffs respond to concern that manufacturing emissions relocate to places with weak climate regulation (carbon leakage).
+A carbon tariff, or border carbon adjustment (BCA), is an eco-tariff on embedded carbon. Its aim is generally to prevent carbon leakage from states without a carbon price. Imports that are high in carbon and may be subject to it include electricity from coal-fired power stations, iron and steel from blast furnaces, and fertilizer from the Haber process. Currently only California applies a BCA, for electricity, while the European Union and the United Kingdom will apply BCAs from 2026 and 2027 respectively, and several other countries and territories with emissions pricing are considering them.
 
 Links: is_type_of Tariff (G001584); drives Carbon leakage (G002806)
 
@@ -831,7 +831,7 @@ Links: includes Resource management (G000494); part_of Environmental planning (G
 ## Certified Emission Reduction · `G003563` · P
 *concept · classification* · Integrated geography › Environmental governance
 
-A certified emission reduction (CER) is a type of emission unit, also called a carbon credit, issued by the Clean Development Mechanism Executive Board. CERs can be bought either from the primary market, directly from the party that made the reduction, or from the secondary market, by resale.
+Certified emission reductions (CERs) are a type of emission unit, or carbon credit, issued by the Clean Development Mechanism (CDM) Executive Board for reductions achieved by CDM projects and verified by a Designated Operational Entity under the Kyoto Protocol rules. Annex 1 countries can use CERs to comply with their emission limitation targets and with obligations to surrender CERs or emission reduction units (ERUs) for installations' CO2 emissions. CERs can be bought on the primary market, from an original party that made the reduction, or on the secondary market, where they are resold. A CER can be monetized through trading only when it sits in an operator's trading account, whereas most approved CERs are at present recorded only in CDM Registry accounts. Temporary CERs and long-term CERs are special types issued for afforestation or reforestation projects to account for non-permanence, expiring at the end of the following commitment period or at the end of the crediting period respectively.
 
 ## Community forestry · `G003579` · P
 *concept · concept* · Integrated geography › Environmental governance
@@ -864,7 +864,7 @@ Links: associated_with International trade (G000835); contrasts_with Convention 
 ## DPSIR · `G002026` · P
 *concept · model* · Integrated geography › Environmental governance
 
-DPSIR is a causal chain in which drivers put pressures on the state of a system, which results in impacts that lead to responses. DPSIR is a framework devised in the late 1990s as a tool for reporting and analyzing environmental problems at scales from global systems to localized watersheds.
+DPSIR (drivers, pressures, state, impact, response) is a causal framework used to describe the interactions between society and the environment. Indicators are categorized into drivers that put pressures on the state of the system, which results in impacts that lead to responses meant to maintain or recover the system; available data are then organized and procedures suggested to collect missing data. Since its formulation in the late 1990s it has been widely adopted by international organizations for ecosystem-based study of issues such as biodiversity, soil erosion, and groundwater depletion and contamination. It is used to evaluate environmental changes, identify social and economic pressures on a system, and improve management practices, and it is sometimes combined with other methods to compensate for its shortcomings.
 
 ## Debt-for-nature swap · `G002522` · P
 *concept · mechanism* · Integrated geography › Environmental governance
@@ -932,7 +932,7 @@ Links: part_of Catchment management (G000942); includes Flood (G000505); include
 ## Environmental policy · `G001890` · P
 *concept · concept* · Integrated geography › Environmental governance
 
-Environmental policy is a pledge by governments or organizations to adopt laws, regulations, and other mechanisms concerning environmental issues. Governmental involvement in the environment is often attributed to market failure, including the free rider problem and the tragedy of the commons.
+Environmental policy is the pledge by governments or organizations to adopt laws, regulations, and other mechanisms concerning environmental issues. It can be deliberately taken to influence human activities, preventing undesirable effects on the biophysical environment and natural resources and ensuring that environmental changes do not have unacceptable effects on humans. Typical topics include air and water pollution, waste management, ecosystem management, biodiversity conservation, natural resource management, and the safeguarding of wildlife and endangered species. Policies on energy and on the regulation of toxic substances, including pesticides and many types of industrial waste, also belong to the topic, and a global eco-energy-oriented policy to address climate change is one example.
 
 ## Environmental standard · `G001716` · P
 *concept · concept* · Integrated geography › Environmental governance
@@ -1167,7 +1167,7 @@ Links: contributes_to Acid rain (G000537); modulates Dissolved oxygen (G000612);
 ## Composting · `G000622`
 *concept · technique* · Integrated geography › Environmental problem › Environmental pollution › Refuse disposal
 
-Composting is the decomposition of easily decomposable organic waste such as fruit, vegetables and food scraps, either naturally or with help to speed it up. It turns plant and food waste into compost, a mixture used as fertilizer and to improve soil's physical, chemical and biological properties.
+Composting is the preparation of compost, a mixture used as plant fertilizer and to improve soil's physical, chemical and biological properties, commonly by decomposing plant and food waste and manure. It is an aerobic process in which bacteria, fungi and other detritivores break organic material down into humus, and it needs carbon, nitrogen, oxygen and water in suitable balance, with a carbon-to-nitrogen ratio of about 25:1 being most efficient. Composting is an important part of waste management because food and other compostable materials make up about 20% of landfill waste, and composting reduces the methane emissions caused by anaerobic conditions in landfills. The resulting compost improves soil fertility in gardens, horticulture and organic farming, reducing dependency on chemical fertilizers, and can also be used for land and stream reclamation, wetland construction and landfill cover.
 
 Links: contributes_to Fertilizer (G001172); measures Carbon-to-nitrogen ratio (G002823); contrasts_with Incineration (G000784); contrasts_with Sanitary landfill (G000648); contributes_to Nutrient cycle (G000673)
 

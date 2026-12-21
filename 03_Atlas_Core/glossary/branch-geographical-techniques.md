@@ -101,7 +101,7 @@ Links: depends_on Azimuth angle (G000377)
 ## Coastline paradox · `G002121` · P
 *concept · phenomenon* · Geographical techniques › Cartography
 
-The coastline paradox is the observation that a coastline has no well-defined length or perimeter. Increasing the measuring resolution makes the measured coastline longer. The measured coastline length depends on the measuring method and the degree of cartographic generalization.
+The coastline paradox is the counterintuitive observation that the coastline of a landmass does not have a well-defined length or perimeter. It results from the fractal-like properties of coastlines, since a landmass has features at all scales and there is no obvious smallest feature size to consider when measuring. The measured length therefore depends on the measurement method and the degree of cartographic generalization, and finer measurement merely adds to the total rather than improving accuracy. This differs from measuring a simple edge such as an idealized metal bar, where more precise instruments approach the true length; the paradox was noted by Steinhaus, first studied systematically by Richardson, and expanded by Mandelbrot.
 
 Links: contributes_to Cartographic generalization (G001384)
 
@@ -132,7 +132,7 @@ Concepts on measuring direction, including azimuth, bearings, north reference sy
 ## Earth ellipsoid · `G001207` · P
 *concept · model* · Geographical techniques › Cartography
 
-An Earth ellipsoid is a mathematical figure approximating the Earth's shape and size, used as a reference frame for coordinates and computations in geodesy, astronomy, and the geosciences. Newton proposed that the Earth is an oblate spheroid, squashed at the poles and swollen at the equator.
+An Earth ellipsoid, or Earth spheroid, is a mathematical figure approximating the Earth's shape and size, used in reference frames for coordinates and computations in geodesy, astronomy and the geosciences. It is an oblate spheroid whose minor (polar) axis is approximately aligned with the Earth's rotation axis, and the equatorial axis exceeds it by slightly more than 21 km, or 0.335%. Its axes can be determined by methods ranging from meridian arcs to satellite geodesy or the interconnection of continental geodetic networks. Various reference ellipsoids have been used as approximations, including the Bessel ellipsoid of 1841, the international Hayford ellipsoid of 1924, and the WGS84 ellipsoid used for GPS positioning.
 
 Links: depends_on Coordinate reference system (G000328); associated_with Equatorial bulge (G002829)
 
@@ -445,7 +445,7 @@ Crisis mapping, also known as disaster mapping, is the real-time gathering, disp
 ## Dasymetric map · `G003011` · P
 *concept · technique* · Geographical techniques › Cartography › Map
 
-Dasymetric mapping is an areal interpolation method that uses ancillary information to delineate areas of homogeneous values. Dasymetric maps can be preferable to choropleth maps because dasymetric zones more accurately represent underlying data distributions than enumeration zones.
+A dasymetric map is a type of thematic map that uses areal symbols to visualize a geographic field by refining a choropleth map with ancillary information about the distribution of the variable. Its name refers to the fact that the most common variable mapped with this technique has generally been population density. Dasymetric maps are used instead of choropleth maps because they represent underlying data distributions more accurately. They differ from choropleth maps in that their zones are generated from ancillary data rather than general-purpose units such as U.S. county boundaries, and they are designed to be internally homogeneous. The dasymetric map is a hybrid product combining the strengths and weaknesses of choropleth and isarithmic maps, and its methods are under-researched compared with the standardized choropleth methods.
 
 Links: is_type_of Interpolation (G001596); is_type_of Thematic map (G000330); contrasts_with Choropleth map (G000547); maps Population geography (G000039)
 
@@ -529,7 +529,7 @@ Concepts naming kinds of maps and map-like representations, including globes, ge
 ## Multivariate map · `G003878` · P
 *concept · technique* · Geographical techniques › Cartography › Map
 
-A multivariate map displays two or more variables on a single map by combining different sets of symbols. Multivariate maps can reveal relationships between variables more effectively than side-by-side univariate maps, but risk cognitive overload when symbols and patterns are too complex.
+A multivariate map, also called a bivariate map, is a type of thematic map that displays two or more variables on a single map by combining different sets of symbols. Each variable is shown with a standard thematic map technique such as choropleth, cartogram, or proportional symbols. The techniques may be the same or different, and they may sit on separate map layers or be combined into a single multivariate symbol. The usual aim is to visualize any statistical or geographic relationship between the variables, which such a map can reveal more effectively than a side-by-side comparison of the corresponding univariate maps. The risk is cognitive overload when the symbols and patterns become too complex to understand easily.
 
 Links: is_type_of Thematic map (G000330)
 
@@ -610,7 +610,7 @@ The Albers equal-area conic projection, or Albers projection, is a conic, equal-
 ## American polyconic projection · `G003003` · P
 *concept · technique* · Geographical techniques › Cartography › Map projection
 
-The American polyconic projection is a map projection used for maps of the United States and its regions beginning early in the 19th century. Each parallel becomes a circular arc having true scale, in contrast with a conic projection, which can only have one or two parallels at true scale.
+The American polyconic projection is a map projection used for maps of the United States and its regions beginning early in the 19th century. It belongs to the polyconic class, whose parallels are non-concentric circular arcs except for the equator, which is straight; it is often simply called the polyconic projection. It was probably invented by Ferdinand Rudolph Hassler around 1825 and was commonly used by United States map-making agencies until the middle of the 20th century. It is little used today, having been replaced by conformal projections in the State Plane Coordinate System.
 
 ## Armadillo projection · `G003472` · P
 *concept · technique* · Geographical techniques › Cartography › Map projection
@@ -714,7 +714,7 @@ Links: includes Map projection (G001020); associated_with Rhumb line (G002142); 
 ## Mollweide projection · `G002745` · P
 *concept · technique* · Geographical techniques › Cartography › Map projection
 
-The Mollweide projection is a map projection, also called the elliptical projection or homolographic equal-area projection. The projection trades accuracy of angle and shape for accuracy of area proportions, so it is used where equal area is needed, such as maps of global distributions.
+The Mollweide projection is an equal-area, pseudocylindrical map projection generally used for maps of the world or celestial sphere, also known as the Babinet, homalographic, homolographic or elliptical projection. It trades accuracy of angle and shape for accuracy of proportions in area. For this reason it is used where equal area is needed, such as maps depicting global distributions. It was first published by Karl Brandan Mollweide of Leipzig in 1805, then reinvented and popularized in 1857 by Jacques Babinet, with the variant name homolographic arising from nineteenth-century use in star atlases.
 
 Links: exemplifies Equal-area projection (G001525); contrasts_with Sinusoidal projection (G001943); maps Equator (G000771)
 
@@ -813,7 +813,7 @@ The Waterman "Butterfly" World Map is a map projection created by Steve Waterman
 ## Winkel projection · `G004118` · P
 *concept · technique* · Geographical techniques › Cartography › Map projection
 
-Winkel I is a pseudo cylindrical projection that averages the coordinates of the equirectangular and sinusoidal projections, and it is often used for world maps. Winkel II is a pseudo cylindrical projection that averages the coordinates of the equirectangular and Mollweide projections.
+The Winkel projection is a group of three map projections proposed in 1921 by the German cartographer Oswald Winkel. Each variant takes the arithmetic mean of the equirectangular projection and one other projection: the sinusoidal for Winkel I, the Mollweide for Winkel II, and the Aitoff for Winkel Tripel (Winkel III). Winkel I and II are pseudocylindrical projections, while Winkel III is an azimuthal projection. Of the three variants the Winkel tripel is the most widely known.
 
 ## Winkel tripel projection · `G002805` · P
 *concept · technique* · Geographical techniques › Cartography › Map projection
@@ -1015,7 +1015,7 @@ The graphometer, also called the semicircle or semicircumferentor, is a surveyin
 ## Groma (surveying) · `G002777` · P
 *concept · technique* · Geographical techniques › Fieldwork
 
-The groma was a surveying instrument used in the Roman Empire. The groma allowed surveyors to project right angles and straight lines, which enabled centuriation (laying out a rectangular grid). The groma is the only Roman surveying tool with examples that survive to the present day.
+The groma was a surveying instrument used in the Roman Empire. It allowed surveyors to project right angles and straight lines, which made centuriation, the setting up of a rectangular grid, possible. It is the only Roman surveying tool with examples that survive to the present day.
 
 Links: associated_with Centuriation (G002818)
 
@@ -1090,7 +1090,7 @@ Links: includes Sampling (statistics) (G001118); measures Population size (G0027
 ## Purposive sampling · `G003963` · P
 *concept · technique* · Geographical techniques › Fieldwork
 
-Purposive sampling is a type of non-random sample in which the researcher or expert selects participants based on who they believe would be most useful or appropriate for the study. Purposive sampling is a non-probability sampling method, grouped with convenience and snowball sampling.
+A purposive sample, also called a judgment or expert sample, is a type of non-random sample in which a researcher or expert selects the sample according to who they believe would be most useful or appropriate for the study. Because the selection rests on the judgment of the researcher or expert, the chosen sample may not represent the larger population. Its results are therefore subject to some degree of bias and may be hard to generalize, and the method is limited by the expert's ability to choose a good sample and by the statistical methods available. A random sample would provide less bias but potentially less raw information, which is the trade-off against purposive sampling.
 
 Links: includes Sampling (statistics) (G001118)
 
@@ -1217,7 +1217,7 @@ GNSS jamming is communications interference that overwhelms satellite navigation
 ## GNSS reflectometry · `G002536` · P
 *concept · technique* · Geographical techniques › GNSS
 
-GNSS-R operates as a bistatic radar, in which the transmitter (a GNSS satellite) and the receiver are separated. Reflected GPS signals have potential to provide information on the presence and condition of sea and freshwater ice, as well as the freeze/thaw state of frozen ground.
+GNSS reflectometry (GNSS-R) involves making measurements from the reflections off the Earth of navigation signals from Global Navigation Satellite Systems such as GPS. The idea of using reflected GNSS signals for earth observation was first proposed in 1993 by Martin-Neira, and it was also investigated by researchers at NASA Langley Research Center. Research applications of space-based GNSS-R focus on altimetry, oceanography (wave height and wind speed), cryosphere monitoring and soil moisture monitoring. The technique is also known as GPS reflectometry.
 
 Links: is_type_of Radar (G001408); depends_on Satellite (G001563)
 
@@ -1280,7 +1280,7 @@ A pseudolite, short for "pseudo-satellite", is something that is not a satellite
 ## Pseudorange · `G001539` · P
 *concept · property* · Geographical techniques › GNSS
 
-Pseudorange is almost like range, but it includes clock errors because receiver clocks are imperfect. A pseudorange is obtained by multiplying the speed of light by the signal travel time from the satellite to the receiver. GPS point positioning requires pseudoranges to four satellites.
+A pseudorange is the pseudo distance between a satellite and a navigation satellite receiver, such as a GPS receiver. It is obtained by multiplying the speed of light by the time the signal has taken to travel from the satellite to the receiver. Because there are accuracy errors in the measured time, the term pseudorange is used rather than range. To determine its position, a receiver determines the ranges to at least four satellites and their positions at the time of transmission, which can be calculated from the satellites' orbital parameters.
 
 Links: depends_on Satellite (G001563)
 
@@ -1389,7 +1389,7 @@ Groups global reference lines, including polar circles, geomagnetic latitude, an
 ## Land and water hemispheres · `G003287` · P
 *concept · classification* · Geographical techniques › Geodesy
 
-The land hemisphere and the water hemisphere are defined as the hemispheres containing the largest possible total areas of land and ocean, respectively. By definition, assuming the entire surface is classified as either land or ocean, the land and water hemispheres do not overlap.
+The land hemisphere and the water hemisphere are the hemispheres of Earth that contain the largest possible total areas of land and ocean, respectively. By definition, and assuming the entire surface can be classified as either land or ocean, the two hemispheres do not overlap. The land hemisphere is centered in Metropolitan France, while the water hemisphere is centered southeast of New Zealand. The land hemisphere holds 80% of the planet's land yet is itself only 47% land, whereas the water hemisphere is 89% ocean.
 
 Links: includes Ocean (G001128)
 
@@ -1448,7 +1448,7 @@ Links: depends_on Viewshed analysis (G001794); measures Topography (G001137); ma
 ## Discrete global grid · `G003039` · P
 *concept · system* · Geographical techniques › Geographic information system (GIS)
 
-A discrete global grid system (DGGS) is a spatial reference system that uses a hierarchical tessellation of cells to partition and address the globe. DGGS are characterized by the properties of their cell structure, geo-encoding, quantization strategy and associated mathematical functions.
+A discrete global grid (DGG) is a mosaic covering the entire Earth's surface, mathematically a space partitioning into non-empty regions called cells, each of which may be represented by a single point. When each cell is recursively partitioned into a series of grids with progressively finer resolution, the result is a hierarchical DGG, also called a DGG system. Discrete global grids serve as the geometric basis for geospatial data structures, with each cell related to data objects or values and, in the hierarchical case, possibly to other cells. They have been proposed for vector and raster location representation, data fusion and spatial databases, and most often represent horizontal position using a standard datum such as WGS84. As a spatial index, a DGG can assign unique identifiers to cells for use in geodatabases or geocoding standardization.
 
 Links: contrasts_with Coordinate reference system (G000328)
 
@@ -2158,7 +2158,7 @@ Links: measures Leaf area index (G002267); observed_using Solar radiation (G0007
 ## Hyperspectral imaging · `G001512` · P
 *concept · technique* · Geographical techniques › Remote sensing
 
-Hyperspectral imaging acquires a three-dimensional dataset, the hypercube, with two spatial dimensions and one spectral dimension. The goal of hyperspectral imaging is to obtain the spectrum for each pixel in an image of a scene, in order to find objects, identify materials, or detect processes.
+Hyperspectral imaging collects and processes information from across the electromagnetic spectrum, with the goal of obtaining the spectrum for each pixel in the image of a scene in order to find objects, identify materials, or detect processes. Whereas the human eye sees visible light in mostly three bands, spectral imaging divides the spectrum into many more bands, and hyperspectral imaging records spectra with fine wavelength resolution over a wide range of wavelengths. There are three general types of spectral imagers: push broom and whisk broom scanners (spatial scanning), band sequential scanners (spectral scanning), and snapshot hyperspectral imagers that use a staring array. It measures continuous spectral bands, as opposed to multiband imaging, which measures spaced spectral bands, and it is applied in astronomy, agriculture, molecular biology, biomedical imaging, geosciences, physics, and surveillance.
 
 Links: contrasts_with Multispectral imaging (G001397)
 
@@ -2307,7 +2307,7 @@ A panchromatic emulsion is a photographic emulsion sensitive to all wavelengths 
 ## Pansharpening · `G002566` · P
 *concept · technique* · Geographical techniques › Remote sensing
 
-Pansharpening merges high-resolution panchromatic imagery with lower-resolution multispectral imagery to create a single high-resolution color image. Pansharpening uses spatial information from the high-resolution grayscale band and color information from the multispectral bands.
+Pansharpening is a process of merging high-resolution panchromatic and lower-resolution multispectral imagery to create a single high-resolution color image. It uses spatial information from the high-resolution grayscale band and color information from the multispectral bands, essentially raising the resolution of the color information to match the panchromatic band. Satellite data sets such as Landsat 7, SPOT, GeoEye and Maxar commonly bundle such band combinations, partly because configuring sensors this way keeps satellite weight, cost, bandwidth and complexity down. One common class of algorithms is component substitution, whose steps include up-sampling the color bands to the panchromatic resolution and aligning the bands to reduce artifacts.
 
 ## Passive remote sensing · `G000524`
 *concept · technique* · Geographical techniques › Remote sensing
@@ -2326,7 +2326,7 @@ Links: maps Remote sensing (G000057)
 ## Photogrammetry · `G001250` · P
 *concept · technique* · Geographical techniques › Remote sensing
 
-3D spatial data obtained by photogrammetry from aerial and remote sensing images is among the most accurate and economical data sources for GIS, map production and spatial data updating. Close-range photogrammetry can be used to document environment-induced deformation of architectural heritage.
+Photogrammetry is the science and technology of obtaining reliable information about physical objects and the environment by recording, measuring and interpreting photographic images and patterns of electromagnetic radiant imagery and other phenomena. One variant extracts three-dimensional measurements from two-dimensional images; for example, the distance between two points on a plane parallel to the image plane can be found by measuring their distance on the image if the image scale is known. Close-range photogrammetry collects photography from a lesser distance than traditional aerial or orbital photogrammetry. Beginning with stereoplotters used to plot contour lines on topographic maps, it now has a very wide range of uses, such as sonar, radar, and lidar.
 
 Links: depends_on Aerial photography (G001600); is_type_of Structure from motion (G004039); depends_on Digital elevation model (G001016); contributes_to Spatial data (G000704)
 
@@ -2352,7 +2352,7 @@ Links: is_type_of Synthetic-aperture radar (G001626); drives Backscatter (G00194
 ## Radar cross section · `G003969` · P
 *concept · property* · Geographical techniques › Remote sensing
 
-Radar cross section is a measure of how detectable an object is by radar. As a rule, a larger object has a stronger radar reflection and therefore a greater RCS. RCS is an abstraction: an object's radar cross-sectional area does not necessarily equal its physical cross-sectional area.
+Radar cross section (RCS), denoted σ and also called radar signature, is a measure of how detectable an object is by radar, with a larger RCS meaning the object is more easily detected. An object reflects a limited amount of radar energy back to the source, depending on its material, its size relative to the radar wavelength, its absolute size, the incident and reflected angles, and the polarization. Emitter strength and distance do not affect the calculation of RCS because RCS is a property of the target's reflectivity. A stealth aircraft has a low RCS through features such as absorbent paint, flat surfaces and surfaces angled to reflect the signal away from the source, whereas a passenger airliner with bare metal, rounded surfaces and many protrusions has a high RCS. RCS is integral to the development of radar stealth technology, particularly for aircraft and ballistic missiles, and RCS data for current military aircraft is mostly highly classified.
 
 Links: measures Radar (G001408)
 
@@ -2420,7 +2420,7 @@ Techniques and viewing references for observing Earth and the atmosphere, from s
 ## Satellite geodesy · `G003275` · P
 *concept · discipline* · Geographical techniques › Remote sensing
 
-Satellite geodesy covers observation methods including satellite laser ranging, satellite altimetry, gravity field missions, very long baseline interferometry, Doppler techniques, and GNSS. Satellite geodesy places particular emphasis on positioning techniques such as GPS and on its applications.
+Satellite geodesy is geodesy carried out by means of artificial satellites, measuring the form and dimensions of Earth, the location of objects on its surface and the figure of its gravity field. It relies heavily on orbital mechanics, and its main goals are the figure of the Earth, positioning and navigation (geometric satellite geodesy), the geoid and gravity field with its temporal variations (dynamical satellite geodesy), and geodynamical phenomena such as crustal dynamics and polar motion. Its data and methods can be applied to diverse fields such as navigation, hydrography, oceanography and geophysics. It belongs to the broader field of space geodesy, while traditional astronomical geodesy is not commonly considered part of it, although the techniques overlap considerably.
 
 Links: depends_on Satellite (G001563)
 
@@ -2488,7 +2488,7 @@ Links: observed_using Ocean (G001128)
 ## Synthetic-aperture radar · `G001626` · P
 *concept · technique* · Geographical techniques › Remote sensing
 
-SAR uses the motion of the radar antenna over a target region to provide finer spatial resolution than conventional stationary beam-scanning radars. SAR provides high-resolution images that are day-and-night and weather-independent, which makes it useful for many Earth observation applications.
+Synthetic-aperture radar (SAR) is a form of radar used to create two-dimensional images or three-dimensional reconstructions of objects such as landscapes. It uses the motion of the radar antenna over a target region, typically on an aircraft or spacecraft, to provide finer spatial resolution than conventional stationary beam-scanning radars. The distance the device travels while the scene is illuminated creates a large synthetic aperture, and since a larger aperture gives higher resolution, SAR achieves high-resolution images with comparatively small physical antennas. Successive radio pulses are transmitted and their echoes recorded, and signal processing combines the recordings from the multiple antenna positions; SAR has its origins in side looking airborne radar (SLAR).
 
 Links: is_type_of Radar (G001408); measures Spatial resolution (G001125); observed_using Flood (G000505); observed_using Glacier (G000503)
 
@@ -2573,7 +2573,7 @@ Wide-area motion imagery (WAMI) is an approach to surveillance, reconnaissance a
 ## X band · `G002768` · P
 *concept · classification* · Geographical techniques › Remote sensing
 
-X band is a designated range of frequencies in the microwave radio region of the electromagnetic spectrum. In radar engineering, the X band is specified by the IEEE as 8.0–12.0 GHz. X-band frequency is used to power particle accelerators, such as the CLIC accelerator design at 11.9942 GHz.
+The X band is a band of frequencies in the microwave radio region of the electromagnetic spectrum. Its range is defined differently by field: in communication engineering it is set at approximately 7.0–11.2 GHz, while in radar engineering the IEEE specifies 8.0–12.0 GHz. The X band is used for radar, satellite communication, and wireless computer networks.
 
 Links: includes Microwave (G001809); includes Radar (G001408)
 
@@ -2783,7 +2783,7 @@ Links: measures Irradiance (G001483); measures Solar radiation (G000772)
 ## Pyrgeometer · `G003318` · P
 *concept · entity* · Geographical techniques › Remote sensing › Radiometry
 
-A pyrgeometer is a device that measures near-surface infrared radiation, approximately from 4.5 μm to 100 μm, thereby excluding solar radiation. A pyrgeometer measures changes in a material that is sensitive to the net radiative energy transfer between the instrument and its surroundings.
+A pyrgeometer is a device that measures near-surface infrared radiation, approximately from 4.5 μm to 100 μm, which excludes solar radiation. It works by measuring resistance or voltage changes in a material that is sensitive to the net radiative energy transfer, in or out, between the instrument and its surroundings. By also measuring its own temperature and making assumptions about its surroundings, it can infer the temperature of the local atmosphere with which it exchanges radiation. Since the mean free path of infrared radiation in the atmosphere is about 25 meters, the device typically measures infrared flux in the nearest 25 meter layer.
 
 Links: measures Radiation (G000392)
 
@@ -2814,7 +2814,7 @@ Groups headings on radiation quantities, including the solar constant, irradianc
 ## Radiative cooling · `G001704` · P
 *concept · process* · Geographical techniques › Remote sensing › Radiometry
 
-Radiative cooling works by maximizing infrared thermal emission through the atmospheric window while minimizing absorption of incoming atmospheric radiation. The simultaneous emission and reduced absorption can lead to a device temperature substantially below the ambient temperature.
+Radiative cooling is the process by which a body loses heat by thermal radiation. It works because, as Planck's law describes, every physical body spontaneously and continuously emits electromagnetic radiation. It has been applied throughout history in ice making in India and Iran, spacecraft heat shields and architecture. Photonic metamaterials made daytime radiative cooling possible in 2014, and passive daytime radiative cooling has since been proposed to mitigate local and global warming caused by greenhouse gas emissions.
 
 Links: depends_on Atmospheric window (G000422); is_type_of Heat transfer (G000510)
 
@@ -3252,7 +3252,7 @@ Links: maps Geology (G000034)
 ## Variogram · `G003278` · P
 *concept · concept* · Geographical techniques › Spatial statistics
 
-A variogram function describes the degree of spatial dependence. A variogram can be defined as the variance of the difference between field values at two locations. The variogram is the key function in geostatistics for fitting a model of the spatial correlation of an observed phenomenon.
+A variogram is a graphical representation of the spatial dependence between pairs of data points, commonly used in geostatistics and spatial statistics. The values it shows are whole variances of observations at a given spatial separation (lag), so the term semivariogram, which some authors use for half a variogram, should be avoided as a synonym. The experimental variogram visualizes a possible spatial or temporal correlation, whereas the variogram model is fitted to it and then used to define the weights of the kriging function. Because the experimental variogram is an empirical estimate that may not be positive definite, it cannot always be used directly in kriging, so only a few models are commonly used: linear, spherical, Gaussian and exponential. In gold mining, for example, a variogram measures how much the gold percentage of two samples varies with the distance between them, with samples farther apart varying more.
 
 Links: associated_with Semivariogram (G003997)
 
@@ -3273,7 +3273,7 @@ Links: contrasts_with Ordinal scale (G000569); exemplifies Land use and land cov
 ## Ordinal scale · `G000569`
 *concept · classification* · Geographical techniques › Spatial statistics › Level of measurement
 
-Ordinal data is a categorical, statistical data type where variables have natural, ordered categories. The ordinal scale is distinguished from the nominal scale by having a ranking, but it differs from interval and ratio scales because the distances between categories are not known.
+Ordinal data is a categorical, statistical data type with natural, ordered categories where the distances between categories are not known, existing on the ordinal scale, one of four levels of measurement described by S. S. Stevens in 1946. The ordinal scale is distinguished from the nominal scale by having a ranking, and differs from interval and ratio scales because category widths do not represent equal increments of the underlying attribute. Examples include Likert scales, questionnaire answers such as poor to excellent health, socioeconomic status, military ranks, and letter grades, and interval or ratio data are sometimes grouped into ordinal categories such as income bands. Because equal distances cannot be assumed, computing the mean is discouraged and the median, percentiles or mode are generally more appropriate, with nonparametric methods such as Spearman's rank correlation and Kendall's W favoured for inference.
 
 Links: contrasts_with Nominal scale (G000401); contrasts_with Interval scale (G000396); exemplifies Earthquake intensity (G000433); is_type_of Mohs scale (G004276)
 
@@ -3372,7 +3372,7 @@ In the Getis-Ord approach, a value above the mean (or a positive standardized z-
 ## Isolation index · `G003798` · P
 *concept · index* · Geographical techniques › Spatial statistics › Spatial analysis
 
-The isolation index is calculated for one group at a time and measures the concentration or isolation of that group, not a comparison between two groups. The isolation index reports the percentage of population white in the geographic unit for the typical or average white person.
+The isolation index measures the degree to which people inhabit geographic units inhabited primarily by members of their own group, and is usually denoted I. It is defined as the proportion of own-group members in the unit of the average person and varies from 0 to 1.0; for black isolation, a score of 1.0 means the average black person lives in a neighborhood that is 100 percent black, while a score near 0 means the person is nearly the only black resident. It is calculated for one group at a time, measuring that group's concentration or isolation rather than a comparison between two groups, and it is not invariant to the relative size of the group. It has been used in studies of racial and ideological segregation, with examples including Lieberson's and Bell's isolation indices.
 
 ## Join count statistic · `G003801` · P
 *concept · index* · Geographical techniques › Spatial statistics › Spatial analysis
