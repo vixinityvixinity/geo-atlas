@@ -24,6 +24,9 @@ output = Path(args.out) if args.out else root / "dist"
 output.mkdir(parents=True, exist_ok=True)
 data = site.parent / "03_Atlas_Core/data"
 packed = load_core(data) if args.core_only else load_preview(site, data)
+sys.path.insert(0, str(site.parent / "08_Tools/articles"))
+import articles  # owner-authored article layer (03_Atlas_Core/articles): separate from Core data, embedded when present
+packed["owner_articles"] = articles.article_index()
 if not args.core_only:
     staged = Path(args.preview) if args.preview else world / "data" / "staged"
     packed["staged"] = json.loads((staged / "staged.json").read_text(encoding="utf-8"))

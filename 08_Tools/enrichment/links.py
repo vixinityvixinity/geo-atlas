@@ -234,7 +234,8 @@ def apply():
     for row in lines("verdicts.jsonl"):
         for v in row["verdicts"]:
             k = frozenset((v.get("from"), v.get("to")))
-            if not v["ok"] or k in seen or not (v["from"] in ids and v["to"] in ids and v["from"] != v["to"]):
+            weak = v.get("conf") == "L" or (v.get("type") == "associated_with" and v.get("conf") != "H")  # vague ties stay out
+            if not v["ok"] or weak or k in seen or not (v["from"] in ids and v["to"] in ids and v["from"] != v["to"]):
                 continue
             seen.add(k)
             new.append({"id": "R%06d" % (nxt + len(new)), "from": v["from"], "to": v["to"], "type": v["type"], "evidence": [],
