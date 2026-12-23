@@ -99,6 +99,7 @@ jobs:
           python -B -X utf8 04_Website/build_regions.py
           node 04_Website/regions/check-regions.cjs
           node 04_Website/regions/check-provisional.cjs
+          node 04_Website/regions/check-theme.cjs
           node 04_Website/regions/check-diagram-layout.cjs
           if [ "$GITHUB_EVENT_NAME" != pull_request ]; then node 04_Website/regions/check-touch.cjs; fi
       - name: Ingestion pilot preview (reviewed enrichment overlay on Atlas World)

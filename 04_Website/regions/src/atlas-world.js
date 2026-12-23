@@ -329,7 +329,7 @@
     let segTh;
     const textCache = new Map();
     let measured = 0;
-    const subjectFont = () => '400 ' + (S.W < 600 ? 12.5 : 15) + 'px ' + SERIF;
+    const subjectFont = () => '400 ' + (S.W < 600 ? 11 : 15) + 'px ' + SERIF;
     // Prepare the next zoom tier in idle slices. First-use font matching and
     // word measurement are expensive on a cold map, especially on mobile.
     function prepareSubjects() {
@@ -394,7 +394,7 @@
 
       // Half-pixel steps. A size that follows the zoom continuously makes every
       // zoom a new font, so each name is measured, drawn and uploaded again.
-      const conceptSize = n => Math.round(2 * clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14)) / 2;
+      const conceptSize = n => Math.round(2 * clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14) * (phone ? 0.92 : 1)) / 2;
       const conceptFont = i => (i === S.sel || nodes[i].imp > 0.34 ? '600 ' : '500 ') + conceptSize(nodes[i]) + 'px ' + SANS;
       // Concepts: hierarchy and importance first, then nearness to the middle of the view.
       const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
@@ -434,11 +434,11 @@
       const tryPlace = (i, kind, must) => {
         if (next.has(i)) return true;
         const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
-        const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : conceptSize(n);
+        const size = kind === 0 ? (phone ? 13.5 : 20) : kind === 1 ? (phone ? 11 : 15) : conceptSize(n);
         const font = kind === 0 ? '600 ' + size + 'px ' + SERIF : kind === 1 ? subjectFont() : conceptFont(i);
         const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
         let best = null, options = 0;
-        const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
+        const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 94 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
         const seen = new Set(), here = onScreen(i);
         for (const max of widths) {
           const t = wrapText(name, font, max), sig = t.lines.length + '|' + t.w; if (seen.has(sig)) continue; seen.add(sig);
