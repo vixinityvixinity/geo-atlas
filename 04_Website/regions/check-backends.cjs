@@ -63,18 +63,29 @@ async function exercise(browser, phone, mode) {
     assert.ok(tap.sections.length && tap.neighbors.length && tap.text.includes(tap.id));
     if (mode === 'lost') {
       const camera = await page.evaluate(() => {
-        const w = __atlas.world;
-        window.mapGL.getExtension('WEBGL_lose_context').loseContext();
-        return {...w.camera};
+        __atlas.world.state.regainHold = 1200;
+        return {...__atlas.world.camera};
       });
-      await page.waitForFunction(() => !__atlas.world.state.gpu);
-      await idle();
-      // Graphics memory comes back: the map returns to WebGL on a fresh layer, in the same place.
-      await page.waitForFunction(() => __atlas.world.state.gpu, null, {timeout:15000});
-      await idle();
-      assert.deepEqual(await backend(), [true,true,2]);
-      assert.equal(await page.evaluate(() => document.querySelectorAll('canvas[aria-hidden]').length), 1);
-      assert.deepEqual(await inspect(),tap);
+      // Six losses in one visit, each after a layer that held: every one recovers.
+      for (let n = 1; n <= 6; n++) {
+        await page.evaluate(() => window.mapGL.getExtension('WEBGL_lose_context').loseContext());
+        await page.waitForFunction(() => !__atlas.world.state.gpu);
+        // Graphics memory comes back: the map returns to WebGL on a fresh layer, in the same place.
+        await page.waitForFunction(() => __atlas.world.state.gpu, null, {timeout:15000});
+        await idle();
+        assert.deepEqual(await backend(), [true,true,n + 1]);
+        assert.equal(await page.evaluate(() => document.querySelectorAll('canvas[aria-hidden]').length), 1);
+        await page.waitForTimeout(1300);
+      }
+      // A context that keeps dying at once stops retrying after four tries in all and stays on Canvas.
+      await page.evaluate(() => { __atlas.world.state.regainHold = 1e9; });
+      for (let n = 1; n <= 4; n++) {
+        await page.evaluate(() => window.mapGL.getExtension('WEBGL_lose_context').loseContext());
+        await page.waitForFunction(() => !__atlas.world.state.gpu);
+        if (n < 4) await page.waitForFunction(() => __atlas.world.state.gpu, null, {timeout:15000});
+      }
+      await page.waitForTimeout(10000);
+      assert.equal(await page.evaluate(() => !!__atlas.world.state.gpu), false);
       assert.deepEqual(await page.evaluate(() => ({...__atlas.world.camera})),camera);
       await page.waitForFunction(() => __atlas.world.state.labelRects.length > 0);
     }

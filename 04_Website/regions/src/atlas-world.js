@@ -41,8 +41,12 @@
     // A phone can take graphics memory away at any time. Draw with Canvas at
     // once, then build a fresh WebGL layer; camera, selection and labels live
     // in S, so the user keeps their place.
-    let regain = 0, regainTries = 0;
-    function lost() { fallback(); scheduleRegain(); }
+    let regain = 0, regainTries = 0, gpuSince = performance.now();
+    S.regainHold = 30000; // a layer that lived this long was a real recovery: forgive earlier losses
+    function lost() {
+      if (performance.now() - gpuSince >= S.regainHold) regainTries = 0;
+      fallback(); scheduleRegain();
+    }
     function scheduleRegain() {
       if (background || !root.AtlasGPU || regain || regainTries >= 4) return;
       regain = setTimeout(function again() {
@@ -53,7 +57,7 @@
         let g = null;
         try { g = root.AtlasGPU.create(canvas, S, lost); } catch (error) { console.warn('WebGL recovery failed', error); }
         if (!g) { scheduleRegain(); return; }
-        S.gpu = g;
+        S.gpu = g; gpuSince = performance.now();
         S.inked = '';
         document.documentElement.setAttribute('data-atlas-gpu', '');
         if (S.model) { S.adj = root.AtlasGraph.adjacency(S.model); S.lod = root.AtlasLOD.create(S); }
