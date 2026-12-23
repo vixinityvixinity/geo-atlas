@@ -317,10 +317,20 @@ function renderSettings() {
   element('p', report.routing['index-only, no concept'] + ' approved records have no concept yet and stay index-only. ' + (report.routing['held: ontology review open'] || 0) + ' wait on an open ontology question.', box);
   for (const o of q.ontology_questions) { const d = element('details', '', box); element('summary', o.label.en + (o.label.th ? ' · ' + o.label.th : ''), d); element('p', o.question || 'Open question.', d); }
 }
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+// Only a choice that differs from the device is remembered; otherwise the atlas keeps following the device.
 function setDark(v) {
+  try { if (v === systemDark.matches) localStorage.removeItem('geography-atlas-appearance'); else localStorage.setItem('geography-atlas-appearance', v ? 'dark' : 'light'); } catch {}
+  applyDark(v);
+}
+systemDark.addEventListener('change', e => {
+  let choice = null;
+  try { choice = localStorage.getItem('geography-atlas-appearance'); } catch {}
+  if (!choice) applyDark(e.matches);
+});
+function applyDark(v) {
   dark = v; document.documentElement.dataset.theme = v ? 'dark' : 'light';
   document.querySelector('meta[name="theme-color"]').content = v ? '#111b1b' : '#f5f4ee';
-  try { localStorage.setItem('geography-atlas-theme', v ? 'dark' : 'light'); } catch {}
   world.setTheme(v); world.setColors(v ? BRANCH_DARK : BRANCH_LIGHT);
 }
 // A host page (such as the private phone preview) may set the theme on the root after load; the canvas follows it.

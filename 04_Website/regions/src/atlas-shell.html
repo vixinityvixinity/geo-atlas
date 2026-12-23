@@ -4,15 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f4ee">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
 <meta name="description" content="An interactive atlas of geography concepts: one continuous space where related ideas sit close together.">
 <title>Geography Atlas<!-- preview-title --></title>
 <script>
-try {
-  if (localStorage.getItem('geography-atlas-theme') === 'dark') {
+// Follow the device's light or dark setting unless the reader chose otherwise in Settings. A page that is
+// already dark leaves browser "auto dark" features nothing to recolour.
+{
+  let choice = null;
+  try { choice = localStorage.getItem('geography-atlas-appearance'); } catch {}
+  if (choice ? choice === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches) {
     document.documentElement.dataset.theme = 'dark';
     document.querySelector('meta[name="theme-color"]').content = '#111b1b';
   }
-} catch {}
+}
 </script>
 <style>
 <!-- styles -->

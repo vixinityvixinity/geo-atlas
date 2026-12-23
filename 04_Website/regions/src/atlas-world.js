@@ -325,7 +325,7 @@
     // ---------- text ----------
     let segTh;
     const textCache = new Map();
-    const subjectFont = () => '400 ' + (S.W < 600 ? 12.5 : 15) + 'px ' + SERIF;
+    const subjectFont = () => '400 ' + (S.W < 600 ? 11 : 15) + 'px ' + SERIF;
     // Prepare the next zoom tier in idle slices. First-use font matching and
     // word measurement are expensive on a cold map, especially on mobile.
     function prepareSubjects() {
@@ -403,12 +403,12 @@
       const tryPlace = (i, kind, must) => {
         if (next.has(i)) return true;
         const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
-        const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14);
+        const size = kind === 0 ? (phone ? 13.5 : 20) : kind === 1 ? (phone ? 11 : 15) : clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14) * (phone ? 0.92 : 1);
         const font = kind === 0 ? '600 ' + size + 'px ' + SERIF : kind === 1 ? subjectFont() :
           (i === S.sel || n.imp > 0.34 ? '600 ' : '500 ') + size + 'px ' + SANS;
         const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
         let best = null, options = 0;
-        const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
+        const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 94 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
         const seen = new Set(), here = onScreen(i);
         for (const max of widths) {
           const t = wrapText(name, font, max), sig = t.lines.length + '|' + t.w; if (seen.has(sig)) continue; seen.add(sig);
