@@ -19,7 +19,7 @@ for (const n of nodes) {
   const p = prior[n.id];
   if (!p) missing.push(n.id);
   else if (Math.hypot(p[0] - x[n.i], p[1] - y[n.i]) > 0.01) moved.push(n.id);
-  out[n.id] = p || [Math.round(x[n.i] * 100) / 100, Math.round(y[n.i] * 100) / 100];
+  out[n.id] = p || [+x[n.i].toPrecision(9), +y[n.i].toPrecision(9)]  // 9 digits round-trip a float32 exactly;
 }
 if (check) {
   console.log(JSON.stringify({ nodes: nodes.length, locked: nodes.length - missing.length, missing: missing.length, moved: moved.length }));
