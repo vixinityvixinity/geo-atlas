@@ -180,7 +180,7 @@ def build():
         (dist / evidence_name).write_bytes(f'window.atlasEvidence("{evidence_text}");\n'.encode())
         # Diagram links carry their figure images, so they get their own lazy file, loaded only for a concept that has one.
         diagrams = full.pop("diagrams", [])
-        diagram_ids = sorted({d["main"] for d in diagrams} | {p["concept"] for d in diagrams for p in d["parts"]})
+        diagram_ids = sorted(({d.get("main") for d in diagrams} | {p.get("concept") for d in diagrams for p in d["parts"]}) - {None})
         diagrams_text = pack(dump(diagrams))
         diagrams_name = "diagrams-" + hashlib.sha256(diagrams_text.encode()).hexdigest()[:20] + ".js"
         (dist / diagrams_name).write_bytes(f'window.atlasDiagrams("{diagrams_text}");\n'.encode())
