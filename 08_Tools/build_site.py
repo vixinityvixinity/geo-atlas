@@ -142,7 +142,6 @@ def build():
         html = (dist / "index.html").read_text(encoding="utf-8")
         payload = html.split('<script id="atlas-data" type="application/json">', 1)[1].split("</script>", 1)[0]
         embedded = json.loads(payload)
-        embedded.pop("diagrams", None)  # diagram links are a separate layer (03_Atlas_Core/visuals/links), validated by 08_Tools/diagrams/links.py
         embedded.pop("owner_articles", None)  # owner article layer is separate from Core data (03_Atlas_Core/articles)
         if embedded != dict(records, manifest=core):
             raise ValueError("Embedded data differs from Core")

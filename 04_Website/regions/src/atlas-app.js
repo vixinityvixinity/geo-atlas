@@ -441,7 +441,8 @@ function showDefinition(concept, parent) {
 }
 
 // ---------------------------------------------------------------- diagrams (candidate part links, preview builds only)
-function diagramsFor(id) { return (original.diagrams || []).filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
+let diagramData = null; // separate lazily parsed script: figure images never slow startup
+function diagramsFor(id) { return (diagramData ||= JSON.parse(document.getElementById('atlas-diagrams')?.textContent || '[]')).filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
   const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width; if (!k) return;
