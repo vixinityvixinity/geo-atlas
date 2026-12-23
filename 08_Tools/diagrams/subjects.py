@@ -64,3 +64,59 @@ def subject_cluster(graph, main, concepts):
     keep = mc if len(mc) > 1 or len(mc) >= len(best) else best
     new_main = main if main in keep else max(sorted(keep), key=lambda c: len(adj[c] & keep))
     return sorted(keep), new_main
+
+
+# ---- section vote (a detector, not the display rule) -------------------------------------------------------------
+# Section = a taxonomy ancestor directly under a root. A concept's vector is its own sections (weight 1/(1+distance)) plus
+# half of its semantic neighbours' sections. A label's score is the cosine between its vector and the summed vector of the
+# diagram's OTHER labels. Low scores flag labels linked to a concept from another section (Big push model on a plate figure).
+# Known limits (see test_subjects): unreliable with fewer than MIN_LABELS other labels, and legitimate cross-section parts
+# (Volcano on an atoll figure, Ocean on a water-cycle figure) score as low as real mislinks, so it only warns.
+import math
+
+MIN_LABELS, WARN_BELOW = 4, 0.15
+
+
+def _v0(g, c):
+    out, dist, q = collections.Counter(), {c: 0}, [c]
+    roots_child = lambda p: g.par.get(p) and all(not g.par.get(r) for r in g.par[p])
+    while q:
+        x = q.pop(0)
+        for p in g.par.get(x, ()):
+            if p not in dist:
+                dist[p] = dist[x] + 1; q.append(p)
+                if roots_child(p):
+                    out[p] += 1 / (1 + dist[p])
+    return out
+
+
+def section_vector(g, c):
+    out = collections.Counter(_v0(g, c))
+    nb = g.rel.get(c, ())
+    for n in nb:
+        for s, w in _v0(g, n).items():
+            out[s] += 0.5 * w / max(1, len(nb)) ** 0.5
+    t = sum(out.values()) or 1
+    return {s: w / t for s, w in out.items()}
+
+
+def _cos(a, b):
+    na, nb = math.sqrt(sum(x * x for x in a.values())), math.sqrt(sum(x * x for x in b.values()))
+    return sum(w * b.get(k, 0) for k, w in a.items()) / (na * nb) if na and nb else 0.0
+
+
+def vote_scores(graph, concepts):
+    """{concept: score or None}; None when fewer than MIN_LABELS other distinct concepts (too little evidence)."""
+    cs = sorted(set(concepts))
+    vs = {c: section_vector(graph, c) for c in cs}
+    out = {}
+    for c in cs:
+        others = [d for d in cs if d != c]
+        if len(others) < MIN_LABELS:
+            out[c] = None; continue
+        tot = collections.Counter()
+        for d in others:
+            for s, w in vs[d].items():
+                tot[s] += w
+        out[c] = round(_cos(vs[c], tot), 3)
+    return out

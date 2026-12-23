@@ -270,6 +270,12 @@ def main():
         print("ERROR", e)
     for g in gaps:
         print("gap  ", g)
+    graph = S.Graph()  # section-vote warnings: advisory, never an error
+    for d in lists:
+        live_c = {p["concept"] for p in d["parts"] if live(p) and p["concept"]} | {d["main_concept"]}
+        for c, sc in S.vote_scores(graph, live_c).items():
+            if sc is not None and sc < S.WARN_BELOW:
+                print(f"warn  {d['diagram']}: {concepts[c]['label']['en']} ({c}) scores {sc} against the other labels' sections; check the link")
     print(f"{len(lists)} diagrams, {len(errors)} errors, {len(gaps)} gaps")
     if errors:
         sys.exit(1)
