@@ -1155,6 +1155,9 @@ function buildSearch() {
   const idx = model.index;
   searchRows = model.nodes.map(n => ({ i: n.i, text: [n.label.en, n.label.th, n.id, ...((n.concept && n.concept.aliases) || []), legacyIds.get(n.id)].filter(Boolean).join(' ') }));
   for (const r of searchRows) r.text = fold(r.text);
+  // Result order is importance first, then catalogue order. Sorting once here (stable) lets every key press filter in order and only split off the prefix matches, instead of sorting all matches each time.
+  searchRows.byImp = searchRows.slice().sort((a, b) => model.nodes[b.i].imp - model.nodes[a.i].imp);
+  searchRows.last = null;
   const via = [];
   if (current.key === 'staged' || current.key === 'core') for (const k of knowledge) if (idx.has(k.concept)) via.push({ i: idx.get(k.concept), text: fold([k.label, k.gloss].filter(Boolean).join(' ')), via: k.label });
   searchRows.via = via;
@@ -1167,9 +1170,20 @@ function openSearch() {
     const input = $('search'), list = panelContent.querySelector('.concept-list');
     function update() {
       const q = fold(input.value.trim());
-      let rows = q ? searchRows.filter(r => r.text.includes(q)).map(r => ({ i: r.i })) : searchRows.slice(0, 400).map(r => ({ i: r.i }));
+      let rows;
+      if (!q) rows = searchRows.slice(0, 400).sort((a, b) => model.nodes[b.i].imp - model.nodes[a.i].imp);
+      else {
+        // Typing on narrows the previous matches, so only the first letter scans everything.
+        const last = searchRows.last, pool = last && last.lang === lang && last.q && q.startsWith(last.q) ? last.rows : searchRows.byImp;
+        const hits = pool.filter(r => r.text.includes(q)), head = [], tail = [];
+        searchRows.last = { q, lang, rows: hits };
+        for (const r of hits) {
+          if (r.lang !== lang) { r.lang = lang; r.lo = en(model.nodes[r.i]).toLocaleLowerCase(); }
+          (r.lo.startsWith(q) ? head : tail).push(r);
+        }
+        rows = head.concat(tail);
+      }
       const seen = new Set(rows.map(r => r.i));
-      rows.sort((a, b) => Number(en(model.nodes[b.i]).toLocaleLowerCase().startsWith(q)) - Number(en(model.nodes[a.i]).toLocaleLowerCase().startsWith(q)) || model.nodes[b.i].imp - model.nodes[a.i].imp);
       if (q) for (const r of searchRows.via) if (r.text.includes(q) && !seen.has(r.i)) { seen.add(r.i); rows.push({ i: r.i, via: r.via }); }
       $('resultStatus').textContent = rows.length ? rows.length.toLocaleString() + (rows.length === 1 ? ' result' : ' results') : 'No matches';
       pageList(list, rows, r => { const n = model.nodes[r.i]; listButton(list, en(n), r.via ? 'In textbook records: ' + r.via : (other(n) || n.type), () => locate(r.i), { color: colorOf(n), proposed: n.status === 'proposed', badge: n.status === 'proposed' ? 'Proposed' : '' }); });
