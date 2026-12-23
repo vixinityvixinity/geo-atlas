@@ -38,6 +38,29 @@
     const on = (n, f) => { S.listeners[n] = f; };
     const emit = (n, a, b) => { if (S.listeners[n]) S.listeners[n](a, b); };
     const reduced = () => reducedQuery.matches;
+    // A phone can take graphics memory away at any time. Draw with Canvas at
+    // once, then build a fresh WebGL layer; camera, selection and labels live
+    // in S, so the user keeps their place.
+    let regain = 0, regainTries = 0;
+    function lost() { fallback(); scheduleRegain(); }
+    function scheduleRegain() {
+      if (background || !root.AtlasGPU || regain || regainTries >= 4) return;
+      regain = setTimeout(function again() {
+        regain = 0;
+        if (S.gpu) return;
+        if (document.hidden) { regain = setTimeout(again, 1000); return; }
+        regainTries++;
+        let g = null;
+        try { g = root.AtlasGPU.create(canvas, S, lost); } catch (error) { console.warn('WebGL recovery failed', error); }
+        if (!g) { scheduleRegain(); return; }
+        S.gpu = g;
+        S.inked = '';
+        document.documentElement.setAttribute('data-atlas-gpu', '');
+        if (S.model) { S.adj = root.AtlasGraph.adjacency(S.model); S.lod = root.AtlasLOD.create(S); }
+        S.labelKey = '';
+        invalidate();
+      }, 300 * Math.pow(3, regainTries));
+    }
     function fallback() {
       if (!S.gpu) return;
       S.gpu.remove();
@@ -52,7 +75,7 @@
       invalidate();
     }
     if (!background && root.AtlasGPU) {
-      try { S.gpu = root.AtlasGPU.create(canvas, S, fallback); }
+      try { S.gpu = root.AtlasGPU.create(canvas, S, lost); }
       catch (error) { console.warn('WebGL initialization failed', error); }
       if (S.gpu) document.documentElement.setAttribute('data-atlas-gpu', '');
     }

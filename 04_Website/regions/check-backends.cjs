@@ -69,10 +69,14 @@ async function exercise(browser, phone, mode) {
       });
       await page.waitForFunction(() => !__atlas.world.state.gpu);
       await idle();
-      assert.deepEqual(await backend(), [false,false,1]);
+      // Graphics memory comes back: the map returns to WebGL on a fresh layer, in the same place.
+      await page.waitForFunction(() => __atlas.world.state.gpu, null, {timeout:15000});
+      await idle();
+      assert.deepEqual(await backend(), [true,true,2]);
+      assert.equal(await page.evaluate(() => document.querySelectorAll('canvas[aria-hidden]').length), 1);
       assert.deepEqual(await inspect(),tap);
       assert.deepEqual(await page.evaluate(() => ({...__atlas.world.camera})),camera);
-      assert.ok(await page.evaluate(() => __atlas.world.state.labelRects.length > 0));
+      await page.waitForFunction(() => __atlas.world.state.labelRects.length > 0);
     }
     const press = locator => phone ? locator.tap() : locator.click();
     await press(page.locator('#searchTrigger'));
