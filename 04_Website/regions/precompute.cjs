@@ -4,9 +4,16 @@ const G = require('./src/atlas-graph.js');
 const Layout = require('./src/atlas-layout.js');
 const Territory = require('./src/atlas-territory.js');
 
-function precompute(data) {
+// layout-lock.json holds the position every released concept has. The layout only places
+// concepts it does not know, so an added link or concept never moves one that readers have seen.
+// Update it with `node lock-positions.cjs` after Core changes.
+const fs = require('node:fs'), path = require('node:path');
+const LOCK = path.join(__dirname, 'layout-lock.json');
+const readLock = () => fs.existsSync(LOCK) ? JSON.parse(fs.readFileSync(LOCK, 'utf8')).positions : null;
+
+function precompute(data, prior = readLock()) {
   const { nodes, edges } = G.fromCore(data, null);
-  const { x, y } = Layout.layout(nodes, edges);
+  const { x, y } = Layout.layout(nodes, edges, prior ? { prior } : {});
   const regions = Territory.build(nodes, edges, x, y);
   // Contours are Float32Arrays. Quantize only paths (0.05 world unit maximum error).
   for (const r of regions) {
@@ -39,8 +46,9 @@ function precompute(data) {
   return { overview, detail };
 }
 module.exports = precompute;
+module.exports.readLock = readLock;
+module.exports.LOCK = LOCK;
 
 if (require.main === module) {
-  const fs = require('node:fs');
   process.stdout.write(JSON.stringify(precompute(JSON.parse(fs.readFileSync(0, 'utf8')))));
 }
