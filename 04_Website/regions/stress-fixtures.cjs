@@ -9,7 +9,7 @@ const precompute = require('./precompute.cjs');
 
 const DATA = /(<script id="atlas-data" type="application\/gzip">)(.*?)<\/script>/s;
 const GEOMETRY = /(<script id="atlas-geometry" [^>]+>).*?<\/script>/s;
-const EVIDENCE = /<script id="atlas-evidence"[^>]*data-src="([^"]+)"[^>]*><\/script>/;
+const EVIDENCE = /<script id="atlas-evidence"[^>]*data-first="([^"]*)"[^>]*data-files="([^"]*)"[^>]*><\/script>/;
 const DIAGRAMS = /<script id="atlas-diagrams"[^>]*><\/script>/;
 const pack = text => gzipSync(text).toString('base64');
 const unpack = text => gunzipSync(Buffer.from(text, 'base64')).toString('utf8');
@@ -28,17 +28,15 @@ const SCENARIOS = {
 function readRelease(dist) {
   const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
   if (!DATA.test(html) || !GEOMETRY.test(html)) throw Error('Build the release with 08_Tools/build_site.py first');
-  const core = JSON.parse(unpack(html.match(DATA)[2])), details = new Map(), findings = new Map(), other = [];
-  const file = html.match(EVIDENCE)?.[1];
-  // Older releases store one JSON object, newer ones a [key, first row, rows] list per line.
-  const text = file ? unpack(fs.readFileSync(path.join(dist, file), 'utf8').match(/"([^"]*)"/)[1]) : '';
-  if (text.startsWith('[')) for (const line of text.split('\n')) {
-    const [key, start, rows] = JSON.parse(line);
-    if (key === 'concepts') rows.forEach((row, i) => details.set(core.concepts[start + i].id, row));
+  const core = JSON.parse(unpack(html.match(DATA)[2])), details = new Map(), findings = new Map();
+  const tag = html.match(EVIDENCE), first = tag ? tag[1].split(',') : [], files = tag ? tag[2].split(',') : [];
+  // A release ships concept text as files of [key, rows] lines grouped by concept id. Each file's rows are copied as they are.
+  for (const file of files) for (const line of unpack(fs.readFileSync(path.join(dist, file), 'utf8').match(/"[^"]*","([^"]*)"/)[1]).split('\n')) {
+    const [key, rows] = JSON.parse(line);
+    if (key === 'concepts') for (const row of rows) details.set(row.id, row);
     else if (key === 'scientific_findings') for (const row of rows) (findings.get(row.subject) || findings.set(row.subject, []).get(row.subject)).push(row);
-    else other.push(line);
   }
-  return { html, core, details, findings, other };
+  return { html, core, details, findings, dist, first, files };
 }
 
 const LONG = ['Convention for the protection of transboundary mountain watersheds and associated high-altitude wetland ecosystems of Southeast Asia (revised)',
@@ -99,20 +97,21 @@ function grow(core, s, seed = 13) {
 }
 
 // Each new concept carries the description and findings of a real one, so the download grows as it really would.
-function evidence({ details, findings, other }, data, like) {
-  const lines = other.slice(); let batch = [], from = 0, size = 0;
-  const flush = (key, next) => { if (batch.length) lines.push(`["${key}",${from},[${batch.join(',')}]]`); batch = []; size = 0; from = next; };
-  const push = (key, text, i) => { if (size + text.length > 65536) flush(key, i); batch.push(text); size += text.length; };
+// Returns concept-grouped files for the new concepts only, in the release's own format (08_Tools/build_site.py).
+function evidence({ details, findings }, data, like, name) {
+  const files = [], SHARD = 768 * 1024;
   // Vary every copy, or gzip would remove the repetition and flatter the numbers.
-  const vary = (text, id, k) => text.replace(/[0-9a-f]{64}/g, h => { let r = ''; const rnd = mulberry(k * 7919 + h.charCodeAt(0)); for (let i = 0; i < 8; i++) r += ((rnd() * 2 ** 32) >>> 0).toString(16).padStart(8, '0'); return r; });
-  data.concepts.forEach((c, i) => push('concepts', vary(JSON.stringify(details.get(like.get(c.id) || c.id) || {}), c.id, i), i));
-  flush('concepts', 0);
-  let n = 0;
-  for (const c of data.concepts) for (const f of findings.get(like.get(c.id) || c.id) || []) {
-    push('scientific_findings', vary(JSON.stringify(like.has(c.id) ? { ...f, id: 'FT-' + n, subject: c.id } : f), c.id, n), n); n++;
-  }
-  flush('scientific_findings', 0);
-  return lines.join('\n');
+  const vary = (text, k) => text.replace(/[0-9a-f]{64}/g, h => { let r = ''; const rnd = mulberry(k * 7919 + h.charCodeAt(0)); for (let i = 0; i < 8; i++) r += ((rnd() * 2 ** 32) >>> 0).toString(16).padStart(8, '0'); return r; });
+  let lines = [], size = 0, first = null, n = 0;
+  const close = () => { if (!lines.length) return; files.push({ first, text: lines.join('\n') }); lines = []; size = 0; first = null; };
+  const push = (id, key, text) => { if (size + text.length > SHARD) close(); first = first || id; lines.push(`["${key}",[${text}]]`); size += text.length; };
+  data.concepts.filter(c => like.has(c.id)).sort((a, b) => a.id < b.id ? -1 : 1).forEach((c, i) => {
+    const model = like.get(c.id);
+    push(c.id, 'concepts', vary(JSON.stringify({ ...(details.get(model) || {}), id: c.id }), i));
+    for (const f of findings.get(model) || []) push(c.id, 'scientific_findings', vary(JSON.stringify({ ...f, id: 'FT-' + n, subject: c.id }), n++));
+  });
+  close();
+  return files.map((f, i) => ({ ...f, name: `${name}-evidence-${i}.js` }));
 }
 
 function write(release, name, out) {
@@ -121,17 +120,19 @@ function write(release, name, out) {
   const { data, like, picks } = grow(release.core, s), grownMs = performance.now() - t;
   t = performance.now();
   const { overview, detail } = precompute(data), layoutMs = Math.round(performance.now() - t);
-  const extra = evidence(release, data, like);
-  const files = { contours: name + '-contours.js', evidence: name + '-evidence.js' };
+  const extra = evidence(release, data, like, name);
+  const files = { contours: name + '-contours.js' };
   fs.writeFileSync(path.join(out, files.contours), 'window.atlasContours(' + JSON.stringify(detail) + ');\n');
-  if (extra) fs.writeFileSync(path.join(out, files.evidence), 'window.atlasEvidence("' + pack(extra) + '");\n');
-  const html = release.html.replace(DIAGRAMS, '').replace(EVIDENCE, tag => extra ? tag.replace(/data-src="[^"]+"/, `data-src="${files.evidence}"`) : tag)
+  for (const f of release.files) fs.copyFileSync(path.join(release.dist, f), path.join(out, f));
+  for (const f of extra) fs.writeFileSync(path.join(out, f.name), `window.atlasEvidence("${f.name}","${pack(f.text)}");\n`);
+  const first = release.first.concat(extra.map(f => f.first)), names = release.files.concat(extra.map(f => f.name));
+  const html = release.html.replace(DIAGRAMS, '').replace(EVIDENCE, tag => tag.replace(/data-first="[^"]*"/, `data-first="${first}"`).replace(/data-files="[^"]*"/, `data-files="${names}"`))
     .replace(GEOMETRY, (_, tag) => tag.replace(/data-detail="[^"]+"/, `data-detail="${files.contours}"`) + pack(JSON.stringify(overview)) + '</script>')
     .replace(DATA, (_, tag) => tag + pack(JSON.stringify(data).replace(/</g, '\\u003c')) + '</script>');
   fs.writeFileSync(path.join(out, name + '.html'), html);
   const size = f => fs.existsSync(path.join(out, f)) ? fs.statSync(path.join(out, f)).size : 0;
   return { name, note: s.note, nodes: overview.ids.length, links: data.relationships.length, picks, buildMs: layoutMs, growMs: Math.round(grownMs),
-    pageBytes: size(name + '.html'), contourBytes: size(files.contours), evidenceBytes: size(files.evidence) };
+    pageBytes: size(name + '.html'), contourBytes: size(files.contours), evidenceBytes: names.reduce((sum, f) => sum + size(f), 0), evidenceFiles: names.length };
 }
 
 if (require.main === module) {

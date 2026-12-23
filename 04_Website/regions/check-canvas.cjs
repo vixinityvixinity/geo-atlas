@@ -32,7 +32,7 @@ async function capture(browser, dist, phone) {
   await page.evaluate(() => __atlas.focusOn(__atlas.model.nodes.find(n=>n.parent<0).i));
   await snapshot('browse');
   await page.evaluate(() => __atlas.locate('G000042'));
-  await page.waitForFunction(() => !document.getElementById('atlas-evidence'));
+  await page.waitForFunction(() => __atlas.evidenceReady('G000042'));
   await page.getByText('Urban geography',{exact:true}).first().waitFor({state:'attached'});
   await snapshot('concept');
   const info = await page.evaluate(() => {

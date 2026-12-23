@@ -14,8 +14,6 @@ const profiles = flag('phone') ? [true] : flag('desktop') ? [false] : [true, fal
 function watch() {
   window.long = [];
   new PerformanceObserver(l => { for (const e of l.getEntries()) window.long.push([Math.round(e.startTime), Math.round(e.duration)]); }).observe({ type: 'longtask', buffered: true });
-  // Hold the inspector's data back so the first map and the data behind it are measured apart.
-  window.requestIdleCallback = (f => (g, o) => /loadEvidence/.test(String(g)) ? (window.loadLater = g, 0) : f.call(window, g, o))(window.requestIdleCallback);
   window.addEventListener('atlas-loaded', () => requestAnimationFrame(() => requestAnimationFrame(() => { window.firstMap = performance.now(); })));
 }
 
@@ -66,11 +64,10 @@ async function measure(browser, f, phone) {
     const start = await page.evaluate(() => ({ firstMap: Math.round(firstMap), longest: Math.max(0, ...long.map(l => l[1])), gpu: !!__atlas.world.state.gpu }));
     const row = { name: f.name, phone, canvas, ...start, heapMiB: await heap() };
     if (start.gpu === canvas) errors.push('unexpected backend');
-    // The inspector's data comes next: a release fetches it by itself shortly after the first map.
+    // Concept text arrives per concept: time the file for the last concept, the one the tests open first.
     if (await page.evaluate(() => !!document.getElementById('atlas-evidence'))) {
-      await page.waitForFunction(() => window.loadLater);
-      const at = await page.evaluate(() => { const t = performance.now(); loadLater(); return t; });
-      await page.waitForFunction(() => !document.getElementById('atlas-evidence'));
+      const at = await page.evaluate(() => performance.now());
+      await page.evaluate(id => __atlas.loadEvidence(id), f.picks.last);
       row.details = await page.evaluate(t => ({ ms: Math.round(performance.now() - t), longest: Math.max(0, ...long.filter(l => l[0] >= t).map(l => l[1])) }), at);
     }
     row.heapAllMiB = await heap();
