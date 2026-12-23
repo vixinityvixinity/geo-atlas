@@ -441,6 +441,19 @@ function showDefinition(concept, parent) {
 }
 
 // ---------------------------------------------------------------- diagrams (part links; in a release they arrive with the lazy evidence file)
+// A release keeps diagrams (with their figure images) in their own file, fetched only when a concept that has one is opened.
+let diagramsPromise = null;
+function diagramsPending(id) { const tag = $('atlas-diagrams'); return Boolean(tag && tag.dataset.ids.split(',').includes(id)); }
+function loadDiagrams() {
+  const tag = $('atlas-diagrams');
+  if (!tag) return Promise.resolve();
+  return diagramsPromise ||= new Promise((resolve, reject) => {
+    window.atlasDiagrams = resolve;
+    const script = document.createElement('script');
+    script.src = tag.dataset.src; script.onerror = () => reject(new Error('Could not load ' + tag.dataset.src));
+    document.head.append(script);
+  }).then(inflate).then(buffer => { original.diagrams = JSON.parse(new TextDecoder().decode(buffer)); tag.remove(); });
+}
 function diagramsFor(id) { return (original.diagrams || []).filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
@@ -517,6 +530,7 @@ function zoomable(fig, opts = {}) {
 }
 
 function renderDiagrams(id, parent, win) {
+  if (!original.diagrams && diagramsPending(id)) { const serial = panelSerial; loadDiagrams().then(() => { if (serial === panelSerial && parent.isConnected) renderDiagrams(id, parent, win); }).catch(() => {}); return; }
   const list = diagramsFor(id);
   if (mobile.matches) { // phone: inline under the description; lift one out to float it over the map
     const lifted = pip && !pip.hidden ? list.find(d => d === pipList[0]) : null;

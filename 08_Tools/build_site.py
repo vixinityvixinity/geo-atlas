@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE_KEYS = ("scientific_findings", "finding_sources", "claims", "diagrams")
+EVIDENCE_KEYS = ("scientific_findings", "finding_sources", "claims")
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
 
 
@@ -178,9 +178,17 @@ def build():
         evidence_text = pack(dump(heavy))
         evidence_name = "evidence-" + hashlib.sha256(evidence_text.encode()).hexdigest()[:20] + ".js"
         (dist / evidence_name).write_bytes(f'window.atlasEvidence("{evidence_text}");\n'.encode())
+        # Diagram links carry their figure images, so they get their own lazy file, loaded only for a concept that has one.
+        diagrams = full.pop("diagrams", [])
+        diagram_ids = sorted({d["main"] for d in diagrams} | {p["concept"] for d in diagrams for p in d["parts"]})
+        diagrams_text = pack(dump(diagrams))
+        diagrams_name = "diagrams-" + hashlib.sha256(diagrams_text.encode()).hexdigest()[:20] + ".js"
+        (dist / diagrams_name).write_bytes(f'window.atlasDiagrams("{diagrams_text}");\n'.encode())
+        evidence_tag = (f'<script id="atlas-diagrams" type="application/gzip-lazy" data-src="{diagrams_name}" '
+                        f'data-ids="{",".join(diagram_ids)}"></script>') if diagrams else ""
         evidence = f'<script id="atlas-evidence" type="application/gzip-lazy" data-src="{evidence_name}"></script>'
         html = html.replace('<script id="atlas-data" type="application/json">' + payload,
-                            evidence + '<script id="atlas-data" type="application/gzip">' + pack(dump(full)))
+                            evidence + evidence_tag + '<script id="atlas-data" type="application/gzip">' + pack(dump(full)))
         overview = pack(overview)
         slot = f'<script id="atlas-geometry" type="application/gzip" data-detail="{name}">'
         html = html.replace(marker, packaged_labs(snapshot, dist, records) + slot + overview + "</script>")
