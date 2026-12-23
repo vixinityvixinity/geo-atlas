@@ -25,6 +25,10 @@ STATUSES = {"proposed", "accepted", "rejected", "gap"}
 TEXT_RE = re.compile(r"<text\b([^>]*)>([^<]*)</text>")
 
 
+sys.path.insert(0, str(Path(__file__).parent))
+import subjects as S  # noqa: E402
+
+
 def load_core():
     concepts = {c["id"]: c for c in json.loads((CORE / "concepts.json").read_text("utf-8"))}
     try:
@@ -207,6 +211,7 @@ def build(lists, concepts):
     out.mkdir(exist_ok=True)
     specs = {i["id"]: i for i in json.loads((VIS / "diagrams/specs.json").read_text("utf-8"))["items"]}
     reverse, bundle = {}, []
+    graph = S.Graph()
     for d in lists:
         src = ROOT / d["file"]
         if overlaid(d, src):
@@ -218,11 +223,13 @@ def build(lists, concepts):
         else:
             name = src.name
             (out / name).write_text(tag_svg(src.read_text("utf-8"), d["parts"]), "utf-8")
-        for p in d["parts"]:
-            if live(p) and p["concept"]:
+        subjects, d["_main"] = S.subject_cluster(graph, d["main_concept"], {p["concept"] for p in d["parts"] if live(p) and p["concept"]})
+        d["_subjects"] = subjects
+        for p in d["parts"]:  # a concept lists the diagram only when it is part of its subject cluster; every part stays tappable
+            if live(p) and p["concept"] in subjects:
                 reverse.setdefault(p["concept"], []).append({"diagram": d["diagram"], "part": p["part"]})
-        if d.get("main_concept"):
-            reverse.setdefault(d["main_concept"], []).append({"diagram": d["diagram"], "part": None})
+        if d["_main"] not in {p["concept"] for p in d["parts"] if live(p)}:
+            reverse.setdefault(d["_main"], []).append({"diagram": d["diagram"], "part": None})
         svg_out = (out / name).read_text("utf-8")
         if d.get("_image"):
             svg_out = re.sub(r'<image href="[^"]*"', f'<image href="{IMAGE_SLOT}"', svg_out, count=1)
@@ -242,7 +249,8 @@ def build(lists, concepts):
         return dict(b, svg=b["svg"].replace(IMAGE_SLOT, Path(os.path.relpath(ROOT / b["image"], LINKS)).as_posix()))
     data = json.dumps({"diagrams": [inline(b) for b in bundle], "concepts": cinfo, "reverse": reverse}, ensure_ascii=False).replace("</", "<\\/")
     compact = [{"id": b["id"], "title": b["title"], "svg": b["svg"], "source": b["source"], **({"image": b["image"]} if b.get("image") else {}),
-                "main": next(d["main_concept"] for d in lists if d["diagram"] == b["id"]),
+                "main": next(d["_main"] for d in lists if d["diagram"] == b["id"]),
+                "subjects": next(d["_subjects"] for d in lists if d["diagram"] == b["id"]),
                 "parts": [{k: p[k] for k in ("part", "label_en", "concept", "caption_en")} for p in b["parts"]]}
                for b in bundle]
     (LINKS / "diagrams.json").write_text(json.dumps({"schema": "tgeo-diagram-bundle-0.1", "diagrams": compact},

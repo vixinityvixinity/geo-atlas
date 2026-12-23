@@ -1,0 +1,1 @@
+Diagrams now appear in a concept's panel only when the concept belongs to the diagram's subject cluster (taxonomy and semantic links among its labelled parts), computed deterministically by 08_Tools/diagrams/subjects.py during `links.py build`. Labels stay tappable. Fixes Equator showing the tectonic plates map: 12 concept-diagram listings removed, 0 added.
