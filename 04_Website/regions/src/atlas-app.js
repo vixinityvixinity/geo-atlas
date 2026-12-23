@@ -234,8 +234,8 @@ function footnote(note, heading) {
 }
 
 // ---------------------------------------------------------------- browse
-// Findings, claims and their sources are only needed by the inspector (about 70% of the Core JSON).
-// A release ships them as a separate payload that is inflated and parsed on first interaction, not at startup.
+// Findings, claims, descriptions and link justifications are only needed by the inspector (most of the Core JSON).
+// A release ships them as a separate payload, unpacked in short slices once the map is idle or a concept is opened.
 let panelSerial = 0, evidencePromise = null;
 const evidenceReady = () => !$('atlas-evidence');
 function loadEvidence() {
@@ -249,13 +249,44 @@ function loadEvidence() {
       script.src = tag.dataset.src; script.onerror = () => reject(new Error('Could not load ' + tag.dataset.src));
       document.head.append(script);
     }) : Promise.resolve(tag.textContent);
-  })().then(inflate).then(buffer => {
-    Object.assign(original, JSON.parse(new TextDecoder().decode(buffer)));
-    tag.remove();
-  });
+  })().then(inflateAside).then(unpackEvidence).then(() => tag.remove());
 }
-// On WebGL maps, renderDetail requests evidence on demand. Decoding the
-// entire file on the first pointerdown stalls a pinch even without a selection.
+// Decode base64 and gzip in a worker. Hosts that disallow blob workers use the same decoder here.
+function inflateAside(payload) {
+  return new Promise((resolve, reject) => {
+    const source = inflate.toString() + ';onmessage = async ({data}) => { try { const buffer = await inflate(data); postMessage(buffer, [buffer]); } catch { postMessage(null); } }';
+    const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+    const worker = new Worker(url);
+    const done = buffer => { worker.terminate(); URL.revokeObjectURL(url); buffer ? resolve(buffer) : reject(new Error('Worker could not unpack')); };
+    worker.onmessage = e => done(e.data);
+    worker.onerror = e => { e.preventDefault(); done(null); };
+    worker.postMessage(payload);
+  }).catch(() => inflate(payload));
+}
+// One JSON row block per line (08_Tools/build_site.py). Parsing it whole stalls a phone for several frames, right
+// while the camera flies to the first tapped concept, so parse for a few milliseconds and let the map draw between.
+async function unpackEvidence(buffer) {
+  activate?.();
+  const bytes = new Uint8Array(buffer), utf8 = new TextDecoder(), lists = {};
+  let end = performance.now() + 4;
+  for (let from = 0, to; from < bytes.length; from = to + 1) {
+    to = bytes.indexOf(10, from);
+    if (to < 0) to = bytes.length;
+    const [key, start, rows] = JSON.parse(utf8.decode(bytes.subarray(from, to)));
+    // Concepts and relationships are already on the map: complete those records in place.
+    if (original[key]) rows.forEach((row, i) => Object.assign(original[key][start + i], row));
+    else (lists[key] ||= []).push(...rows);
+    if (performance.now() > end) {
+      await new Promise(resolve => setTimeout(resolve));
+      end = performance.now() + 4;
+    }
+  }
+  Object.assign(original, lists);
+}
+// Fetch it early, so the first concept opens complete, unless the reader asked to save data.
+if ($('atlas-evidence') && !navigator.connection?.saveData) addEventListener('atlas-loaded', () => setTimeout(() => {
+  (window.requestIdleCallback || setTimeout)(() => loadEvidence().catch(() => {}));
+}, 1500), { once: true });
 if (!world.state.gpu) {
   for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
 }
@@ -417,7 +448,7 @@ function showArticle(id, parent) { // owner-authored article: its own layer, alw
 function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
-  const pending = !evidenceReady() && !description?.en && concept.description_findings?.length;
+  const pending = !evidenceReady() && !description?.en;
   element('p', description?.en || composed || (pending ? 'Loading description…' : concept.summary) || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
