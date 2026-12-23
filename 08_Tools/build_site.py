@@ -94,7 +94,7 @@ def description_claims(concept):
     return {source["claim_id"] for source in sources.values() if source.get("kind") == "core_claim"}
 
 
-def evidence_shards(heavy, concepts, dump):
+def evidence_shards(heavy, concepts, startup_links, dump):
     """Group the inspector data by concept. Returns [(first concept id, text)]; each text holds JSON lines
     [key, rows]. A row sits in the shard of every concept that shows it (a claim cited by two concepts is in two)."""
     ids = sorted(row["id"] for row in concepts)
@@ -110,8 +110,8 @@ def evidence_shards(heavy, concepts, dump):
     claims = {row["id"]: row for row in heavy.get("claims", [])}
     for row in heavy["concepts"]:
         put(row["id"], "concepts", row)
-    for row in heavy["relationships"]:
-        put(row["from"], "relationships", row)
+    for link, row in zip(startup_links, heavy["relationships"], strict=True):
+        put(link["from"], "relationships", row)
     for row in findings.values():
         for owner in {row.get("subject"), row.get("related")} - {None}:
             put(owner, "scientific_findings", row)
@@ -268,7 +268,7 @@ def build():
         def dump(value):
             return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         shard_files = []
-        for first, text in evidence_shards(heavy, records["concepts"], dump):
+        for first, text in evidence_shards(heavy, records["concepts"], full["relationships"], dump):
             packed = pack(text)
             name_ = "evidence-" + hashlib.sha256(packed.encode()).hexdigest()[:20] + ".js"
             (dist / name_).write_bytes(f'window.atlasEvidence("{name_}","{packed}");\n'.encode())
