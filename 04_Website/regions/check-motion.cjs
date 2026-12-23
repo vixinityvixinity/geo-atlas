@@ -77,7 +77,9 @@ const core = name => require('../../03_Atlas_Core/data/' + name + '.json');
       assert.equal(r.blur, 0, 'a panel over the map blurs its backdrop');
       // The split payload must give the inspector the complete Core records.
       const data = await page.evaluate(() => JSON.stringify([__atlas.data.concepts, __atlas.data.relationships, __atlas.data.claims, __atlas.data.scientific_findings]));
-      assert.deepEqual(JSON.parse(data), [core('concepts'), core('relationships'), core('claims'), core('scientific_findings')]);
+      // Concept text arrives grouped by concept, so claims and findings may be ordered differently from Core.
+      const byId = rows => rows.slice().sort((a, b) => a.id < b.id ? -1 : 1);
+      assert.deepEqual(JSON.parse(data).map(byId), ['concepts', 'relationships', 'claims', 'scientific_findings'].map(name => byId(core(name))));
       assert.deepEqual(errors, []);
       console.log(phone ? 'phone' : 'desktop', JSON.stringify(r));
       await page.close();
