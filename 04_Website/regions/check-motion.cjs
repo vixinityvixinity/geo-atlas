@@ -35,6 +35,9 @@ const core = name => require('../../03_Atlas_Core/data/' + name + '.json');
         const settle = async () => { do await next(); while (s.raf || s.anim); };
         const pixels = () => { const c = document.createElement('canvas'); c.width = layer.width; c.height = layer.height; const x = c.getContext('2d'); x.drawImage(layer, 0, 0); return x.getImageData(0, 0, c.width, c.height).data; };
         const out = {};
+        // Names fade by the clock, so on a slow machine two captures differ in them. Compare lines and dots alone.
+        const label = s.gpu.label;
+        s.gpu.label = () => true;
         for (const z of [s.fitZ * 1.3, 0.5, 1.4]) {
           s.bench = true;
           w.flyTo({ ...at, z }, { instant: true }); await next(); await next();
@@ -52,6 +55,7 @@ const core = name => require('../../03_Atlas_Core/data/' + name + '.json');
           out[z.toFixed(2)] = { ...seen, different: different / (moved.length / 4) };
           s.bench = false; w.invalidate(); await settle();
         }
+        s.gpu.label = label;
         // Names fading in over a resting camera leave the territories alone.
         w.flyTo({ ...at, z: 1.4 }, { instant: true }); await settle();
         work.fills = 0; s.labels.clear(); s.labelKey = ''; w.invalidate(); await settle();
@@ -66,7 +70,7 @@ const core = name => require('../../03_Atlas_Core/data/' + name + '.json');
       for (const [z, v] of Object.entries(r.out)) {
         assert.ok(v.lines <= 4, `zoom ${z}: lines were drawn ${v.lines} times during a 20 frame pan`);
         assert.ok(v.fills <= 400, `zoom ${z}: territories were filled ${v.fills} times during a 20 frame pan`);
-        assert.ok(v.different < 0.002, `zoom ${z}: copied lines differ from drawn lines in ${(v.different * 100).toFixed(2)}% of pixels`);
+        assert.ok(v.different < 0.001, `zoom ${z}: copied lines differ from drawn lines in ${(v.different * 100).toFixed(2)}% of pixels`);
       }
       assert.equal(r.fade, 0, 'a resting map filled its territories again');
       assert.ok(r.names > 5 && r.tiles <= r.names / 3, `a 1% zoom drew ${r.tiles} of ${r.names} names again`);
