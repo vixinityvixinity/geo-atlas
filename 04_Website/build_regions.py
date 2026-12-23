@@ -34,11 +34,10 @@ if not args.core_only:
     packed["report"] = json.loads((staged / "stage_report.json").read_text(encoding="utf-8"))
     if (staged / "positions.json").exists():
         packed["positions"] = json.loads((staged / "positions.json").read_text(encoding="utf-8"))
-diagram_list = []  # kept out of the Core payload: parsed lazily by the panel, so startup stays unchanged
 diagrams = site.parent / "03_Atlas_Core/visuals/links/diagrams.json"
 if diagrams.exists():  # owner-accepted diagram links ship in every build, release included
-    diagram_list = json.loads(diagrams.read_text(encoding="utf-8"))["diagrams"]
-    for d in diagram_list:  # a third-party image travels unmodified as a data URI under its overlay
+    packed["diagrams"] = json.loads(diagrams.read_text(encoding="utf-8"))["diagrams"]
+    for d in packed["diagrams"]:  # a third-party image travels unmodified as a data URI under its overlay
         if d.get("image"):
             ext = d["image"].lower().rsplit(".", 1)[-1]
             kind = {"png": "png", "gif": "gif", "svg": "svg+xml"}.get(ext, "jpeg")
@@ -56,7 +55,7 @@ script = "(0,eval)(document.getElementById('layout-src').textContent);\n" + "\n"
 gpu = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in ["atlas-lod.js", "atlas-gpu.js"])
 script = "if (preferWebGL) {\n" + gpu + "\n}\n" + script
 payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-html = (html.replace("<!-- styles -->", styles).replace("<!-- data -->", payload + ('</script><script id="atlas-diagrams" type="application/json">' + json.dumps(diagram_list, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") if diagram_list else ""))
+html = (html.replace("<!-- styles -->", styles).replace("<!-- data -->", payload)
         .replace("<!-- world -->", world_script.replace("</script", "<\\/script"))
         .replace("<!-- layout -->", layout.replace("</script", "<\\/script")).replace("<!-- logic -->", script.replace("</script", "<\\/script")))
 (output / "index.html").write_bytes(html.encode("utf-8"))
