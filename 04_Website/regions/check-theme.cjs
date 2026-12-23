@@ -8,6 +8,8 @@ const backend = require('./test-backend.cjs');
 const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(__dirname, 'dist'), 'index.html')).href;
 const theme = page => page.evaluate(() => ({ root: document.documentElement.dataset.theme === 'dark', map: __atlas.world.state.dark,
   scheme: getComputedStyle(document.documentElement).colorScheme, bar: document.querySelector('meta[name="theme-color"]').content }));
+// The browser reports a changed device setting on its next frame.
+const device = async (page, colorScheme) => { await page.emulateMedia({ colorScheme }); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))); };
 const both = async (page, dark, note) => assert.deepEqual(await theme(page),
   { root: dark, map: dark, scheme: dark ? 'dark' : 'light', bar: dark ? '#111b1b' : '#f5f4ee' }, note);
 const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.length && !__atlas.world.state.raf);
@@ -33,11 +35,11 @@ const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.le
   }
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' }), page = await context.newPage();
   await page.goto(url); await ready(page); await both(page, false, 'light device');
-  await page.emulateMedia({ colorScheme: 'dark' }); await both(page, true, 'follows a live change');
+  await device(page, 'dark'); await both(page, true, 'follows a live change');
   const toggle = page.getByRole('button', { name: 'Dark mode' });
   await toggle.click(); await both(page, false, 'explicit light');
   await page.reload(); await ready(page); await both(page, false, 'explicit choice survives reload');
   await page.getByRole('button', { name: 'Dark mode' }).click(); await both(page, true, 'back to the device setting');
-  await page.emulateMedia({ colorScheme: 'light' }); await both(page, false, 'and follows it again');
+  await device(page, 'light'); await both(page, false, 'and follows it again');
   await browser.close(); console.log('PASS theme and phone start view');
 })().catch(e => { console.error(e); process.exit(1); });
