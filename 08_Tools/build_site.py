@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-EVIDENCE_KEYS = ("scientific_findings", "finding_sources", "claims")
+EVIDENCE_KEYS = ("scientific_findings", "finding_sources", "claims", "diagrams")
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
 
 

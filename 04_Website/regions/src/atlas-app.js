@@ -440,7 +440,7 @@ function showDefinition(concept, parent) {
   }
 }
 
-// ---------------------------------------------------------------- diagrams (candidate part links, preview builds only)
+// ---------------------------------------------------------------- diagrams (part links; in a release they arrive with the lazy evidence file)
 function diagramsFor(id) { return (original.diagrams || []).filter(d => d.main === id || d.parts.some(p => p.concept === id)); }
 function fitParts(fig) {
   const svg = fig.querySelector('svg'); if (!svg || !svg.viewBox.baseVal.width) return;
