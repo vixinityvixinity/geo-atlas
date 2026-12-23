@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import links as L
 
 MODEL = "claude-sonnet-5-6"
-PRICE_IN, PRICE_OUT = float(os.environ.get("PRICE_IN", 3)), float(os.environ.get("PRICE_OUT", 15))  # $/M tokens, conservative
+PRICE_IN, PRICE_OUT = float(os.environ.get("PRICE_IN", 2)), float(os.environ.get("PRICE_OUT", 10))  # $/M tokens, Sonnet 5.6 list price
 OUT = L.LINKS / "audit/subject-check.json"
 
 
@@ -43,17 +43,18 @@ def prompts():
 
 def call(text):
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", method="POST", data=json.dumps(
-        {"model": MODEL, "max_tokens": 700, "messages": [{"role": "user", "content": text}]}).encode(),
+        {"model": MODEL, "max_tokens": 2500, "thinking": {"type": "adaptive"}, "output_config": {"effort": "low"}, "messages": [{"role": "user", "content": text}]}).encode(),
         headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"})
     r = json.load(urllib.request.urlopen(req, timeout=90))
-    return r["content"][0]["text"], r["usage"]["input_tokens"], r["usage"]["output_tokens"]
+    text = "".join(b["text"] for b in r["content"] if b.get("type") == "text")  # thinking blocks are skipped; they bill as output
+    return text, r["usage"]["input_tokens"], r["usage"]["output_tokens"]
 
 
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else "estimate"
     cap = float(sys.argv[sys.argv.index("--cap") + 1]) if "--cap" in sys.argv else 0.80
     ps = list(prompts())
-    tin = sum(len(t) // 3 for _, t, _, _ in ps); tout = 350 * len(ps)
+    tin = sum(len(t) // 3 for _, t, _, _ in ps); tout = 1200 * len(ps)
     est = (tin * PRICE_IN + tout * PRICE_OUT) / 1e6
     print(f"{len(ps)} diagrams, ~{tin} input + ~{tout} output tokens, estimated ${est:.3f} (cap ${cap:.2f}, model {MODEL})")
     if cmd == "estimate":
