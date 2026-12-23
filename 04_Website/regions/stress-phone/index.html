@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas map size test</title>
+<meta name="claude:search" content="A speed test for the TGeo Atlas map at five sizes, from 5,000 to 50,000 topics. Open any size to pan, zoom and search it, or run a timed test of all five on this device and see the results in a table. The extra topics are made up for testing.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f4ee,#111b1b);--ink:light-dark(#202d24,#e4ece4);--soft:light-dark(#5b695f,#a3b3a8);--line:light-dark(#d5d8cc,#2c3b39);--go:light-dark(#2f6f55,#8bc0a9);--on:light-dark(#fff,#111b1b);--bad:light-dark(#a8323a,#ef9a9f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:auto;padding:28px 18px 60px}
+h1{font:600 34px/1.05 Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h2{font:600 21px/1.2 Georgia,serif;margin:36px 0 4px}
+p{margin:0 0 12px;max-width:62ch}.soft{color:var(--soft);font-size:15px}
+button{font:inherit;min-height:46px;border-radius:12px;border:1px solid var(--line);background:none;color:inherit;padding:8px 16px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#all{background:var(--go);border-color:var(--go);color:var(--on);font-weight:600;width:100%;min-height:54px;margin:10px 0 6px}
+#sizes button{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;width:100%;border:0;border-top:1px solid var(--line);border-radius:0;padding:13px 2px;text-align:start}
+#sizes b{font:600 20px/1.2 Georgia,serif}#sizes small{color:var(--soft);font-size:14px;text-align:end}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:9px 4px;border-top:1px solid var(--line);text-align:end;font-weight:400}th:first-child,td:first-child{text-align:start}thead th{color:var(--soft);font-size:13px;border:0}
+.bad{color:var(--bad);font-weight:600}
+#view{position:fixed;inset:0;display:none;flex-direction:column;background:var(--bg)}#view.on{display:flex}
+#bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:4px 8px 4px 16px;border-bottom:1px solid var(--line);font-size:15px}
+#bar button{min-height:44px;border:0;color:var(--go);font-weight:600}iframe{flex:1;border:0;width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>How big can the map get?</h1>
+<p>Open the map at any size and use it as usual, or let the page time all five sizes on this device.</p>
+<button id="all">Time all five sizes</button>
+<p class="soft">Takes about two minutes and downloads about 100 MB, so use Wi-Fi. Keep the screen on and don't touch the map while it runs. The timings, screen size and browser version are saved to this private page so Claude can read them.</p>
+<p id="note" role="status"></p>
+<h2>Open a map</h2>
+<p class="soft">The real atlas has about 4,800 items on the map. Everything above that is made up for testing.</p>
+<div id="sizes"></div>
+<section id="results" hidden>
+<h2>Results on this device</h2>
+<table><thead><tr><th>Items</th><th>Map appears</th><th>Smoothness</th><th>Worst stall</th></tr></thead><tbody></tbody></table>
+<p class="soft">Smoothness is frames per second in the slowest of the moving tests. Your screen's best is usually 60. A worst stall over 100 ms is one you can feel.</p>
+<button id="copy">Copy full results</button>
+</section>
+</main>
+<div id="view"><div id="bar"><span id="where"></span><button id="close">Close</button></div></div>
+<script>
+{
+  const SIZES = [['5k', 5000], ['10k', 10000], ['20k', 20000], ['35k', 35000], ['50k', 50000]].map(([name, n]) => ({ name, n }));
+  const $ = id => document.getElementById(id), KEY = 'atlas-size-test';
+  const store = { get() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } }, set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch {} } };
+  let frame = null, now = null, queue = [], giveUp = 0, run = '', results = store.get().results || [], db = null;
+  const shared = window.claude?.use?.('db').then(v => db = v).catch(() => null);
+
+  async function save(row) {
+    results = results.filter(r => r.name !== row.name).concat(row); show();
+    store.set({ ...store.get(), results });
+    await Promise.race([shared, new Promise(r => setTimeout(r, 8000))]);
+    try { await db?.doc('runs/' + row.run + '-' + row.name).set(row); $('note').dataset.saved = db ? 'yes' : 'no'; } catch { $('note').dataset.saved = 'no'; }
+  }
+  function show() {
+    const body = document.querySelector('tbody'); body.replaceChildren(); $('results').hidden = !results.length;
+    for (const { name, n } of SIZES) {
+      const r = results.find(x => x.name === name); if (!r) continue;
+      const tr = body.insertRow(), cell = (text, bad) => { const td = tr.insertCell(); td.textContent = text; if (bad) td.className = 'bad'; };
+      cell(n.toLocaleString());
+      if (r.failed) { cell(r.failed, true); tr.lastChild.colSpan = 3; continue; }
+      const moves = [r.whileLoading, r.overview, r.middle, r.close, r.zoom].filter(Boolean), fps = Math.min(...moves.map(x => x.fps)), worst = Math.max(r.settling.worst, ...moves.map(x => x.worst)), best = Math.max(r.still.fps, ...moves.map(x => x.fps));
+      cell((r.firstMap / 1000).toFixed(1) + ' s', r.firstMap > 3000); cell(Math.round(fps) + ' fps', fps < .8 * best); cell(Math.round(worst) + ' ms', worst > 100);
+    }
+  }
+  function open(size, timed) {
+    close(); now = { ...size, timed };
+    frame = document.createElement('iframe'); frame.title = 'Map with ' + size.n.toLocaleString() + ' items'; frame.src = size.name + '.html';
+    $('view').append(frame); $('view').classList.add('on');
+    $('where').textContent = size.n.toLocaleString() + ' items, test data';
+    // If the browser kills this page for using too much memory, this mark is still here on the next visit.
+    store.set({ ...store.get(), open: { name: size.name, timed, run } });
+    if (timed) giveUp = setTimeout(() => finish({ name: size.name, failed: 'No answer after 3 minutes' }), 180000);
+  }
+  function close() { clearTimeout(giveUp); frame?.remove(); frame = null; now = null; $('view').classList.remove('on'); store.set({ ...store.get(), open: null }); }
+  function finish(row) {
+    close(); save({ ...row, run, when: new Date().toISOString() });
+    if (queue.length) setTimeout(() => open(queue.shift(), true), 1200); else $('note').textContent = 'Finished. The results are below and Claude can read them.';
+  }
+  addEventListener('message', e => {
+    const d = e.data; if (!frame || e.source !== frame.contentWindow || !d?.stress) return;
+    if (d.kind === 'ready') { if (now.timed) frame.contentWindow.postMessage({ stress: 1, kind: 'run', name: now.name }, '*'); else $('where').textContent = now.n.toLocaleString() + ' items, appeared in ' + (d.firstMap / 1000).toFixed(1) + ' s'; }
+    if (d.kind === 'step' && now.timed) $('where').textContent = now.n.toLocaleString() + ' items: ' + d.text;
+    if (d.kind === 'graphics-lost') $('where').textContent = 'The phone took the graphics away: map is on the slow path';
+    if (d.kind === 'result' && now.timed) { const { stress, kind, ...row } = d; finish(row); }
+  });
+  for (const s of SIZES) {
+    const b = document.createElement('button'), t = document.createElement('b'), d = document.createElement('small');
+    t.textContent = s.n.toLocaleString(); d.textContent = s.name === '5k' ? "today's size" : (s.n / 4837).toFixed(0) + ' times today'; b.append(t, d); b.id = 'open-' + s.name;
+    b.addEventListener('click', () => open(s, false)); $('sizes').append(b);
+  }
+  $('all').addEventListener('click', () => { run = Date.now().toString(36); results = []; show(); $('note').textContent = ''; queue = SIZES.slice(); open(queue.shift(), true); });
+  $('close').addEventListener('click', () => { queue = []; close(); });
+  $('copy').addEventListener('click', () => navigator.clipboard.writeText(JSON.stringify(results)).then(() => { $('copy').textContent = 'Copied'; }).catch(() => { $('copy').textContent = 'Copy was refused'; }));
+  const left = store.get().open;
+  if (left) {
+    const size = SIZES.find(s => s.name === left.name); store.set({ ...store.get(), open: null });
+    $('note').textContent = 'Last time this page closed while the ' + (size?.n.toLocaleString() || '') + ' map was open. If you did not close it, the phone ran out of memory.';
+    if (left.timed) save({ name: left.name, run: left.run || 'unknown', when: new Date().toISOString(), failed: 'Page closed during this size' });
+  }
+  show();
+}
+</script>
+</body>
+</html>
