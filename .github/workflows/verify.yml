@@ -116,6 +116,7 @@ jobs:
           export ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist"
           if [ "$GITHUB_EVENT_NAME" != pull_request ]; then node 04_Website/regions/check-touch.cjs; fi
           node 08_Tools/sync/check-release.cjs
+          node 04_Website/regions/check-motion.cjs
       - name: Regions startup and pan/zoom budgets
         if: github.event_name != 'pull_request' || steps.review.outputs.visual == 'true'
         run: ATLAS_RELEASE_DIST=".site-build/$GITHUB_SHA/dist" node 04_Website/regions/check-perf.cjs

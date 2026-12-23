@@ -43,6 +43,8 @@
       S.gpu.remove();
       S.ground?.layer.remove();
       S.ground = null;
+      dropNearby();
+      conceal(false);
       S.gpu = S.lod = null;
       document.documentElement.removeAttribute('data-atlas-gpu');
       paint();
@@ -126,6 +128,7 @@
     // Static paint: interdisciplinary concepts lean toward the branches they have assessed links with.
     function paint() {
       if (!S.model) return;
+      dropNearby();
       S.ground?.layer.remove();
       S.ground = null;
       S.overview?.layer.remove();
@@ -229,7 +232,7 @@
       const r = canvas.getBoundingClientRect(), W = Math.max(1, r.width), H = Math.max(1, r.height), DPR = Math.min(window.devicePixelRatio || 1, S.gpu ? 3 : 2);
       if (W === S.W && H === S.H && DPR === S.DPR && canvas.width === Math.round(W * DPR)) return;
       const atFit = S.W === 1 || Math.abs(S.cam.z / S.fitZ - 1) < 0.02;
-      S.W = W; S.H = H; S.DPR = DPR; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); S.reservedAt = -1e9;
+      S.W = W; S.H = H; S.DPR = DPR; canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR); S.inked = ''; S.reservedAt = -1e9;
       if (S.model) { if (atFit) fit({ instant: true }); else S.fitZ = clamp(viewFor(S.bounds).z, 0.02, 2); }
       invalidate();
     }
@@ -325,6 +328,7 @@
     // ---------- text ----------
     let segTh;
     const textCache = new Map();
+    let measured = 0;
     const subjectFont = () => '400 ' + (S.W < 600 ? 12.5 : 15) + 'px ' + SERIF;
     // Prepare the next zoom tier in idle slices. First-use font matching and
     // word measurement are expensive on a cold map, especially on mobile.
@@ -349,7 +353,7 @@
     // Wraps a full name to lines no wider than max. Thai breaks at word boundaries found by the
     // browser's segmenter; nothing is ever shortened.
     function wrapText(text, font, max) {
-      const key = font + '|' + max + '|' + text, hit = textCache.get(key); if (hit) return hit;
+      const key = font + '|' + max + '|' + text, hit = textCache.get(key); if (hit) return hit; measured++;
       ctx.font = font;
       const width = s => ctx.measureText(s).width, out = [];
       const parts = [];
@@ -376,7 +380,8 @@
       for (const q of ['.map-tools', '.reset-position', '.brand', '.search-pill', '.banner']) { const el = document.querySelector(q); if (!el || el.hidden) continue; const b = el.getBoundingClientRect(); if (b.width) S.reserved.push({ x0: b.left - c.left - 4, y0: b.top - c.top - 4, x1: b.right - c.left + 4, y1: b.bottom - c.top + 4 }); }
       return S.reserved;
     }
-    function placeLabels(now, moving = false) {
+    // Returns false when a time budget (ms) ran out before the names were measured.
+    function placeLabels(now, moving = false, budget = 0) {
       const { W, H, sx, sy, rad } = S, z = S.cam.z, nodes = S.model.nodes, phone = W < 600, bottom = H - S.inset, dim = S.sel >= 0;
       const cell = 64, taken = new Map(), dots = new Map(), DC = 32;
       const key = (a, b) => a * 4099 + b;
@@ -386,6 +391,32 @@
       for (const i of S.visible) { const k = key(Math.floor(sx[i] / DC), Math.floor(sy[i] / DC)); let l = dots.get(k); if (!l) dots.set(k, l = []); l.push(i); }
       const covered = (x0, y0, x1, y1, self, cap) => { let c = 0; eachCell(DC, x0 - 8, y0 - 8, x1 + 8, y1 + 8, k => { const l = dots.get(k); if (l) for (const j of l) { if (j === self) continue; const r = rad[j] + 1; if (sx[j] > x0 - r && sx[j] < x1 + r && sy[j] > y0 - r && sy[j] < y1 + r && ++c > cap) return true; } return false; }); return c; };
       for (const r of reservedRects(now)) occupy(r.x0, r.y0, r.x1, r.y1);
+
+      // Half-pixel steps. A size that follows the zoom continuously makes every
+      // zoom a new font, so each name is measured, drawn and uploaded again.
+      const conceptSize = n => Math.round(2 * clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14)) / 2;
+      const conceptFont = i => (i === S.sel || nodes[i].imp > 0.34 ? '600 ' : '500 ') + conceptSize(nodes[i]) + 'px ' + SANS;
+      // Concepts: hierarchy and importance first, then nearness to the middle of the view.
+      const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
+      // Below every eligible zoom threshold only region names can appear.
+      if (z >= 0.28) for (const i of S.visible) {
+        const n = nodes[i];
+        const need = n.depth === 1 && n.status === 'core' ? 0.36 : n.status === 'core' ? 0.5 : 0.78 - 0.5 * n.imp;
+        if (z < need || (z < need + 0.04 && !S.labels.get(i)?.on)) continue;
+        const o = S.labels.get(i);
+        list.push([n.imp + 0.14 * (1 - Math.hypot(sx[i] - cx, sy[i] - cy) / far) + (o && o.on ? 0.1 : 0), i]);
+      }
+      list.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
+      // Measuring many new names at once drops frames. Spread it over frames and
+      // place them together once the likely ones are known.
+      if (budget && !moving) {
+        const from = performance.now(), known = measured;
+        for (let k = 0; k < list.length && k < limit * 3 && (measured === known || performance.now() < from + budget); k++) {
+          for (const max of [104, 150]) wrapText(nameOf(list[k][1]), conceptFont(list[k][1]), max);
+        }
+        // Wait only after real progress, so a slow device always reaches placement.
+        if (measured !== known && performance.now() > from + budget / 2) return false;
+      }
 
       const next = new Map();
       // On a long pan, keep valid names fixed to their nodes and fill only
@@ -403,9 +434,8 @@
       const tryPlace = (i, kind, must) => {
         if (next.has(i)) return true;
         const x = sx[i], y = sy[i], n = nodes[i], old = S.labels.get(i), r = rad[i];
-        const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : clamp(11.5 + 1.2 * Math.log2(Math.max(0.5, z)) + (n.imp > 0.3 ? 0.5 : 0), 11.5, 14);
-        const font = kind === 0 ? '600 ' + size + 'px ' + SERIF : kind === 1 ? subjectFont() :
-          (i === S.sel || n.imp > 0.34 ? '600 ' : '500 ') + size + 'px ' + SANS;
+        const size = kind === 0 ? (phone ? 16 : 20) : kind === 1 ? (phone ? 12.5 : 15) : conceptSize(n);
+        const font = kind === 0 ? '600 ' + size + 'px ' + SERIF : kind === 1 ? subjectFont() : conceptFont(i);
         const lh = size * (S.lang === 'th' ? 1.42 : 1.16), gap = r + (kind === 0 ? 6 : 4), name = nameOf(i);
         let best = null, options = 0;
         const region = !moving && kind < 2 ? S.regionOf.get(i) : null, widths = kind === 0 ? [phone ? 110 : 190, 400] : kind === 1 ? [84, 170] : [104, 150];
@@ -449,17 +479,6 @@
       for (const r of S.regions) if (r.depth === 0 && inSight(r)) tryPlace(r.v, 0, true);
       const subjects = z < 0.15 ? [] : S.regions.filter(r => r.depth > 0 && (r.depth === 1 ? inSight(r) && r.size * z > 34 : onScreen(r.v) && r.size * z > 80)).sort((a, b) => a.depth - b.depth || b.count - a.count || a.v - b.v);
       for (const r of subjects.slice(0, phone ? 16 : 40)) tryPlace(r.v, r.depth === 1 ? 1 : 2, false);
-      // Concepts: hierarchy and importance first, then nearness to the middle of the view.
-      const limit = Math.round(W * (bottom - S.top) / (phone ? 4200 : 5600)), cx = W / 2, cy = midY(), far = Math.hypot(W, H) / 2, list = [];
-      // Below every eligible zoom threshold only region names can appear.
-      if (z >= 0.28) for (const i of S.visible) {
-        if (next.has(i)) continue; const n = nodes[i];
-        const need = n.depth === 1 && n.status === 'core' ? 0.36 : n.status === 'core' ? 0.5 : 0.78 - 0.5 * n.imp;
-        if (z < need || (z < need + 0.04 && !S.labels.get(i)?.on)) continue;
-        const o = S.labels.get(i);
-        list.push([n.imp + 0.14 * (1 - Math.hypot(sx[i] - cx, sy[i] - cy) / far) + (o && o.on ? 0.1 : 0), i]);
-      }
-      list.sort((a, b) => b[0] - a[0] || a[1] - b[1]);
       const deadline = moving ? performance.now() + 2 : Infinity;
       const startCount = next.size;
       for (let k = 0; k < list.length && next.size < limit; k++) {
@@ -503,6 +522,42 @@
       return S[key] = { layer, z };
     }
 
+    // Deep in the map, filling the territory outlines again on every frame is the
+    // largest cost of a pan or pinch. Fill them once for the screen plus a margin,
+    // let the compositor move that bitmap, and refill only when the view leaves it
+    // or the zoom has changed enough to show. A resting view still draws the
+    // outlines straight to the map at full device resolution.
+    function moveNearby(cx, cy, z, hh) {
+      const { W, H } = S;
+      let t = S.nearby;
+      const left = cx - W / 2 / z, top = cy - hh / z, right = left + W / z, bottom = top + H / z;
+      if (!t || t.W !== W || t.H !== H || z > t.z * 1.6 || z < t.z / 1.6 ||
+          left < t.left || top < t.top || right > t.right || bottom > t.bottom) {
+        const res = Math.min(S.DPR, 2), w = W * 1.6, h = H * 1.6;
+        if (!t) {
+          const layer = document.createElement('canvas');
+          layer.className = 'map-overview';
+          layer.setAttribute('aria-hidden', 'true');
+          canvas.before(layer);
+          t = S.nearby = { layer, ctx: layer.getContext('2d'), x: cx, y: cy };
+        }
+        const pw = Math.ceil(w * res), ph = Math.ceil(h * res);
+        if (t.layer.width !== pw || t.layer.height !== ph) { t.layer.width = pw; t.layer.height = ph; }
+        else { t.ctx.resetTransform(); t.ctx.clearRect(0, 0, pw, ph); }
+        t.ctx.globalAlpha = 1;
+        // Keep most of the margin on the side the camera is heading for.
+        const lead = (d, size) => Math.sign(d) * Math.min(Math.abs(d) * z, size * 0.2) / z;
+        const mx = left + W / 2 / z + lead(cx - t.x, W), my = top + H / 2 / z + lead(cy - t.y, H);
+        Object.assign(t, { W, H, z, left: mx - w / 2 / z, right: mx + w / 2 / z, top: my - h / 2 / z, bottom: my + h / 2 / z, x: cx, y: cy });
+        t.layer.style.width = w + 'px'; t.layer.style.height = h + 'px';
+        territories(t.ctx, w, h, res, mx, my, z, h / 2, z, Math.min(W, H));
+      }
+      if (t.layer.hidden) t.layer.hidden = false;
+      t.layer.style.transform = 'translate3d(' + (t.left - left) * z + 'px,' + (t.top - top) * z + 'px,0) scale(' + z / t.z + ')';
+    }
+    function conceal(v) { const o = v ? '0' : ''; if (canvas.style.opacity !== o) canvas.style.opacity = o; }
+    function dropNearby() { S.nearby?.layer.remove(); S.nearby = null; S.inked &&= 'stale'; }
+
     function draw(dt = 1000, now = performance.now()) {
       if (!S.gpu) return render(dt, now);
       try { return render(dt, now); }
@@ -515,7 +570,17 @@
     function render(dt, now) {
       const { W, H, DPR, cam, N } = S, model = S.model, dark = S.dark, ink = dark ? INK.dark : INK.light;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      ctx.clearRect(0, 0, W, H);
+      // Under WebGL this canvas holds only the territories. Leave it alone while the
+      // camera rests (names fading in, a dragged concept) and while it is empty under
+      // a moving bitmap: touching it makes the browser present a full-screen layer.
+      const view = [cam.x, cam.y, cam.z, W, H, DPR, S.inset, S.top].join('|');
+      const still = !!S.gpu && S.inked === view;
+      if (!still) {
+        if (!S.gpu || S.inked) ctx.clearRect(0, 0, W, H);
+        S.inked = '';
+      }
+      // An empty canvas still costs a full-screen blend. Zero opacity skips it and keeps its input.
+      const bare = !!S.gpu && !still && !canvas.matches(':focus-visible');
       if (!model) return false;
       const z = cam.z, cx = cam.x, cy = cam.y, hw = W / 2, hh = midY();
       const busy = S.bench || S.anim || S.inertia || S.pointers.size || S.moving.size || S.wheeling;
@@ -540,12 +605,25 @@
       // At branch scale use the same ground at rest and in motion. A first
       // gesture should not rasterize a second copy of the entire world.
       const dragging = S.drag?.moved && (S.heldTimer || (stamp !== S.labelKey && stamp !== S.heldKey));
-      const inMotion = S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size || dragging;
+      const inMotion = S.inMotion = !!(S.bench || S.anim || S.inertia || S.wheeling || S.gesture || S.moving.size || dragging) && !still;
       // The cached ground is a low-resolution bitmap; past a 2.5x upscale its outlines turn to blur,
-      // so deeper moving views draw the cached territory paths directly at device resolution.
+      // so deeper moving views use a sharp bitmap of the area around the screen instead.
       const sharp = S.bounds && z / Math.min(cacheZoom, (S.W < 600 ? 1280 : 2048) / Math.max(S.bounds.maxX - S.bounds.minX, S.bounds.maxY - S.bounds.minY)) <= 2.5;
       const useGround = S.gpu && N >= 1000 && (z < .15 || (inMotion && dt < 1000 && sharp));
-      if (tp1 === undefined && (cached || useGround)) {
+      const useNearby = S.gpu && !useGround && !still && N >= 1000 && inMotion && dt < 1000;
+      if (S.nearby && !useNearby && !S.nearby.layer.hidden) S.nearby.layer.hidden = true;
+      if (still) {
+        tp1 = performance.now();
+        S.lod.project(hh, radius);
+        S.gpu.draw(hh, dark ? PAPER.dark : PAPER.light, ink);
+      } else if (tp1 === undefined && useNearby) {
+        if (S.ground && !S.ground.layer.hidden) S.ground.layer.hidden = true;
+        moveNearby(cx, cy, z, hh);
+        tp1 = performance.now();
+        S.lod.project(hh, radius);
+        S.gpu.draw(hh, dark ? PAPER.dark : PAPER.light, ink);
+        conceal(bare);
+      } else if (tp1 === undefined && (cached || useGround)) {
         const { layer, z: scale } = overview(!!useGround);
         // Let the compositor pan the cached bitmap. Keep names at screen resolution.
         if (layer.hidden) layer.hidden = false;
@@ -555,13 +633,17 @@
         if (useGround) {
           S.lod.project(hh, radius);
           S.gpu.draw(hh, dark ? PAPER.dark : PAPER.light, ink);
+          conceal(bare);
         }
       } else if (tp1 === undefined) {
         if (S.ground && !S.ground.layer.hidden) S.ground.layer.hidden = true;
         if (S.overview && !S.overview.layer.hidden) S.overview.layer.hidden = true;
+        conceal(false);
         tp1 = baseLayer(ctx, W, H, DPR, cx, cy, z, hh);
+        if (S.gpu) S.inked = view;
       }
       const tp2 = performance.now();
+      let waiting = false;
       // Names
       // Keep labels attached through motion. A short pause with a finger still
       // down deserves the same full placement as releasing the pointer.
@@ -579,9 +661,11 @@
         const prev = S.labelView;
         if (full) {
           if (cached) project(S, W, H, cx, cy, z, hh);
-          placeLabels(now);
-          S.labelKey = stamp;
-          locateView();
+          waiting = placeLabels(now, false, S.gpu && !S.initialLabels && dt < 1000 ? 6 : 0) === false;
+          if (!waiting) {
+            S.labelKey = stamp;
+            locateView();
+          }
         } else if (!cached && prev && (S.gpu || z >= cacheZoom) && now - S.labelAt >= 110 &&
           (Math.hypot(cx - prev.x, cy - prev.y) * z > Math.min(W, H) / 3 || z > prev.z * 1.5 || (S.gpu && z < prev.z * 0.75))) {
           placeLabels(now, true);
@@ -589,8 +673,8 @@
       }
       // First paint should show legible names immediately, without redrawing
       // the entire map for an initial fade. Later transitions still animate.
-      const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = false;
-      const uploadDeadline = S.gpu && busy && !S.initialLabels && dt < 1000 ? now + 14 : 0;
+      const ease = S.initialLabels || dt >= 1000 ? 1 : 1 - Math.exp(-dt / 70); let fading = waiting;
+      const uploadDeadline = S.gpu && !S.initialLabels && dt < 1000 ? now + (busy ? 14 : 10) : 0;
       if (S.initialLabels) prepareSubjects();
       S.initialLabels = false;
       S.labelRects.length = 0; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
@@ -629,12 +713,12 @@
         if (x > -m && x < W + m && y > -m && y < H + m) { visible.push(i); rad[i] = radius(model.nodes[i], z); }
       }
     }
-    function territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom) {
+    function territories(ctx, W, H, DPR, cx, cy, z, hh, detailZoom, span = Math.min(W, H)) {
       const { dark } = S, hw = W / 2;
       // Territories: cached world-space outlines, only the transform changes. A region fades in once it is
       // big enough on screen to read, and thins out when the view is deep inside it.
       ctx.setTransform(DPR * z, 0, 0, DPR * z, DPR * (hw - cx * z), DPR * (hh - cy * z));
-      const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z, span = Math.min(W, H);
+      const vx0 = cx - hw / z, vx1 = cx + (W - hw) / z, vy0 = cy - hh / z, vy1 = cy + (H - hh) / z;
       for (const r of S.regions) {
         const b = r.box; if (b[2] < vx0 || b[0] > vx1 || b[3] < vy0 || b[1] > vy1) continue;
         if (r.depth > 1 && detailZoom < 0.45) continue;
@@ -869,6 +953,7 @@
           S.regions.filter(r => r.depth < 2).length &&
           regions.every(r => r.depth >= 2 || S.regionOf.get(r.v)?.coarse === r.coarse);
         setRegions(regions);
+        dropNearby();
         S.labelKey = '';
         // An early gesture may have populated the cache before contours arrived.
         S.overview?.layer.remove();

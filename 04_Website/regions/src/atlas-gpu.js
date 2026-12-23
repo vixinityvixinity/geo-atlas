@@ -279,7 +279,69 @@
     // Rasterize dense crossings at CSS resolution. Selection, nodes and text
     // stay at device scale, including the smallest overview dots.
     let surface, colorBuffer, width, height;
-    function drawLinks(z, dim) {
+    function strokeLinks(z, dim) {
+      // Cap the contribution of all overlapping links before drawing dots.
+      gl.blendEquation(gl.MAX);
+      if (s.showLinks) {
+        if (!linksReady) installLinks();
+        links.draw((dim ? .4 : 1) * Math.min(1,.4+.6*z));
+      }
+      tree.draw(Math.min(.3,.08+.2*z) * (dim ? .45 : 1));
+      gl.blendEquation(gl.FUNC_ADD);
+    }
+    // A pan at a fixed zoom moves every line by the same amount. Draw the lines once
+    // for the screen plus a margin, then copy the visible part, aligned to device
+    // pixels so nothing softens. Zooming and dragged concepts take the direct path.
+    const strip = { size: 1.5, key: '' };
+    let lastZ = 0;
+    function panLinks(midY, z, dim) {
+      if (strip.failed || !s.inMotion || z !== lastZ || s.moving.size) return false;
+      const { W, H, DPR: d, cam } = s, LW = layer.width, LH = layer.height;
+      const w = Math.ceil(LW * strip.size), h = Math.ceil(LH * strip.size);
+      const key = [z, w, h, d, dim, s.showLinks].join('|');
+      // Offset of the screen inside the strip, in device pixels from its top left.
+      const at = () => [Math.round(((cam.x - strip.x) * z - W / 2) * d + w / 2), Math.round(((cam.y - strip.y) * z - midY) * d + h / 2)];
+      let [left, top] = strip.key === key ? at() : [-1, -1];
+      if (left < 0 || top < 0 || left + LW > w || top + LH > h) {
+        strip.target ||= gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, strip.target);
+        if (strip.w !== w || strip.h !== h) {
+          strip.buffer ||= gl.createRenderbuffer();
+          gl.bindRenderbuffer(gl.RENDERBUFFER, strip.buffer);
+          gl.renderbufferStorage(gl.RENDERBUFFER, gl.RGBA8, w, h);
+          gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, strip.buffer);
+          if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
+            strip.failed = true;
+            gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+            return false;
+          }
+          strip.w = w; strip.h = h;
+        }
+        // Keep most of the margin on the side the camera is heading for.
+        const lead = (from, to, size) => { const v = (to - from) * z; return strip.key === key ? Math.sign(v) * Math.min(Math.abs(v), size * .15) / z : 0; };
+        const centerY = cam.y + (H / 2 - midY) / z;
+        const x = cam.x + lead(strip.camX, cam.x, W), y = centerY + lead(strip.camY, cam.y, H);
+        Object.assign(strip, { key, x, y, camX: cam.x, camY: cam.y });
+        gl.viewport(0, 0, w, h);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(screen, w / d, h / d);
+        gl.uniform2f(origin, w / 2 / d, h / 2 / d);
+        gl.uniform3f(camera, x, y, z);
+        strokeLinks(z, dim);
+        gl.uniform2f(screen, W, H);
+        gl.uniform2f(origin, W / 2, midY);
+        gl.uniform3f(camera, cam.x, cam.y, z);
+        gl.viewport(0, 0, LW, LH);
+        [left, top] = at();
+      }
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, strip.target);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+      const bottom = h - top - LH;
+      gl.blitFramebuffer(left, bottom, left + LW, bottom + LH, 0, 0, LW, LH, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+      return true;
+    }
+    function drawLinks(midY, z, dim) {
       const compact = z < .26 && s.DPR > 1 && (s.N >= 20000 || s.model.edges.length >= 20000);
       if (compact) {
         surface ||= gl.createFramebuffer();
@@ -298,14 +360,8 @@
         gl.uniform1f(aa,1);
         gl.clear(gl.COLOR_BUFFER_BIT);
       }
-      // Cap the contribution of all overlapping links before drawing dots.
-      gl.blendEquation(gl.MAX);
-      if (s.showLinks) {
-        if (!linksReady) installLinks();
-        links.draw((dim ? .4 : 1) * Math.min(1,.4+.6*z));
-      }
-      tree.draw(Math.min(.3,.08+.2*z) * (dim ? .45 : 1));
-      gl.blendEquation(gl.FUNC_ADD);
+      if (compact || !panLinks(midY, z, dim)) strokeLinks(z, dim);
+      lastZ = z;
       if (compact) {
         gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
         gl.blitFramebuffer(0,0,width,height,0,0,layer.width,layer.height,
@@ -322,7 +378,7 @@
         layer.width = canvas.width; layer.height = canvas.height;
         gl.viewport(0,0,layer.width,layer.height);
       }
-      if (palette !== s.tint) install();
+      if (palette !== s.tint) { install(); strip.key = ''; }
       move();
       const { x,y,z } = s.cam, dim = s.sel >= 0;
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -331,7 +387,7 @@
       gl.uniform3f(camera,x,y,z);
       gl.uniform3fv(paper,rgb(bg));
       gl.uniform1f(aa,1/s.DPR);
-      drawLinks(z, dim);
+      drawLinks(midY, z, dim);
       for (const e of s.nbrEdges) {
         const rel = e.kind === 'rel' && s.model.edges[e.k], w = rel?.w || 0;
         selected.add(e.a,e.b,rel ? 1+1.2*w : 1.5,rel && rel.kind !== 'verified' ? 9 : 0,

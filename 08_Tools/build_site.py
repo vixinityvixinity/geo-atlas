@@ -14,6 +14,14 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE_KEYS = ("scientific_findings", "finding_sources", "claims")
+# The map, Browse and search read only these fields before the inspector opens. Everything else about a concept
+# or relationship (descriptions, sources, review trail) travels with the evidence, so it never delays the first map.
+STARTUP_FIELDS = {
+    "concepts": {"id", "label", "type", "aliases", "summary", "scope_note", "classification_note", "review_level",
+                 "status", "preview_status"},
+    "relationships": {"id", "from", "to", "type", "strength", "visibility", "scientific_status"},
+}
+EVIDENCE_CHUNK = 64 * 1024  # characters of JSON per line: small enough to parse inside one frame on a phone
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
 
 
@@ -67,6 +75,32 @@ def revision():
     if git("status", "--porcelain", "--untracked-files=no"):
         raise ValueError("Commit tracked changes or build in a clean checkout")
     return git("rev-parse", "HEAD")
+
+
+def split_startup(full):
+    """Move inspector-only data out of `full`. Returns [key, value] rows for evidence_lines."""
+    heavy = [[key, full.pop(key)] for key in EVIDENCE_KEYS if key in full]
+    for key, fields in STARTUP_FIELDS.items():
+        details = [{name: value for name, value in row.items() if name not in fields} for row in full[key]]
+        full[key] = [{name: value for name, value in row.items() if name in fields} for row in full[key]]
+        heavy.append([key, details])
+    return heavy
+
+
+def evidence_lines(heavy, dump):
+    """One JSON document per line: [key, index of the first row, rows]. The page parses a few lines per frame."""
+    lines = []
+    for key, rows in heavy:
+        start, batch, size = 0, [], 0
+        for i, row in enumerate(rows):
+            text = dump(row)
+            if batch and size + len(text) > EVIDENCE_CHUNK:
+                lines.append(f'["{key}",{start},[{",".join(batch)}]]')
+                start, batch, size = i, [], 0
+            batch.append(text)
+            size += len(text)
+        lines.append(f'["{key}",{start},[{",".join(batch)}]]')
+    return "\n".join(lines)
 
 
 def load_core(data):
@@ -167,14 +201,17 @@ def build():
         def pack(text):
             return base64.b64encode(gzip.compress(text.encode("utf-8"), mtime=0)).decode("ascii")
 
-        # Findings, claims and their sources only feed the inspector. Ship them as a separate lazy payload so
-        # startup parses about 30% of the Core JSON. The type is not application/gzip: the shell inflates it on demand.
+        # Findings, claims, descriptions and link justifications only feed the inspector. Ship them as a separate lazy
+        # payload so startup parses about a fifth of the Core JSON. The type is not application/gzip: the shell inflates it on demand.
         full = json.loads(payload)
-        heavy = {key: full.pop(key) for key in EVIDENCE_KEYS if key in full}
+        heavy = split_startup(full)
+        for key, rows in heavy:
+            if key in STARTUP_FIELDS and [dict(a, **b) for a, b in zip(full[key], rows, strict=True)] != records[key]:
+                raise ValueError(f"Startup split lost {key} data")
         def dump(value):
             return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         # Even inline, scanning ~3 MB of text delays first paint on phones, so it lives in a hashed script file.
-        evidence_text = pack(dump(heavy))
+        evidence_text = pack(evidence_lines(heavy, dump))
         evidence_name = "evidence-" + hashlib.sha256(evidence_text.encode()).hexdigest()[:20] + ".js"
         (dist / evidence_name).write_bytes(f'window.atlasEvidence("{evidence_text}");\n'.encode())
         evidence = f'<script id="atlas-evidence" type="application/gzip-lazy" data-src="{evidence_name}"></script>'
