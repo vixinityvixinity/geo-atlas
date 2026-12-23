@@ -16,6 +16,7 @@ One file per diagram, `VIS-*.json`, ties each labelled part to a Core concept. C
               "caption_en": "...",                      // fallback when the concept has no description
               "status": "proposed|accepted|rejected|gap", "method": "label_match|model|manual" }]}
 ```
+- A diagram is listed in a concept's panel only for concepts in its subject cluster (`08_Tools/diagrams/subjects.py`: taxonomy + semantic links among its parts). `"listed": true` on an accepted part is a reviewed override that always lists it. Every part stays tappable regardless.
 - `gap` = part with `concept: null` (no Core concept yet); shown in the card with its caption, no Go button, listed in the gap report.
 - Only `accepted` and `gap` parts go live. `proposed`/`rejected` are ignored by the build.
 - Pilot VIS-P008: USGS water cycle (public domain, Commons), 16 linked regions + 1 gap, hotspots placed by eye.

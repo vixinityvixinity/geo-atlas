@@ -123,6 +123,8 @@ def validate(lists, concepts):
             if p.get("part") in seen:
                 errors.append(f"{w}: duplicate part id")
             seen.add(p.get("part"))
+            if p.get("listed") and not (p.get("concept") and p.get("status") == "accepted"):
+                errors.append(f"{w}: listed:true needs an accepted part with a concept")
             st = p.get("status")
             if st not in STATUSES:
                 errors.append(f"{w}: bad status {st}")
@@ -224,6 +226,7 @@ def build(lists, concepts):
             name = src.name
             (out / name).write_text(tag_svg(src.read_text("utf-8"), d["parts"]), "utf-8")
         subjects, d["_main"] = S.subject_cluster(graph, d["main_concept"], {p["concept"] for p in d["parts"] if live(p) and p["concept"]})
+        subjects = sorted(set(subjects) | {p["concept"] for p in d["parts"] if p.get("listed") and live(p) and p["concept"]})  # reviewed overrides
         d["_subjects"] = subjects
         for p in d["parts"]:  # a concept lists the diagram only when it is part of its subject cluster; every part stays tappable
             if live(p) and p["concept"] in subjects:
