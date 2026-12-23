@@ -1,16 +1,21 @@
 // Does the map stay put when the atlas grows? Compares every existing concept's position before and after.
-//   ATLAS_RELEASE_DIST=<dist> node stress-growth.cjs [size ...]
+//   ATLAS_RELEASE_DIST=<dist> [ATLAS_LOCKED=0] node stress-growth.cjs [size ...]
 // layout-check.cjs asks the same with IDs that sort after everything else. Real new concepts (G…) sort before
 // the headings (NAV-…), and real growth also adds links between concepts that were already there.
 'use strict';
 const G = require('./src/atlas-graph.js'), Layout = require('./src/atlas-layout.js');
 const { readRelease, grow } = require('./stress-fixtures.cjs');
 const { core } = readRelease(process.env.ATLAS_RELEASE_DIST);
-const place = data => { const g = G.fromCore(data, null), { x, y } = Layout.layout(g.nodes, g.edges); return { g, x, y }; };
+// ATLAS_LOCKED=0 lays the grown atlas from scratch (the old behaviour). Otherwise concepts keep the positions
+// they had, as the release build does with layout-lock.json.
+const locked = process.env.ATLAS_LOCKED !== '0';
+let prior = {};
+const place = (data, opts = {}) => { const g = G.fromCore(data, null), { x, y } = Layout.layout(g.nodes, g.edges, opts); return { g, x, y }; };
 const before = place(core), old = new Set(before.g.nodes.map(n => n.id));
+if (locked) before.g.nodes.forEach(n => { prior[n.id] = [before.x[n.i], before.y[n.i]]; });
 
 function compare(label, data) {
-  const after = place(data), moved = [];
+  const after = place(data, locked ? { prior } : {}), moved = [];
   for (const n of before.g.nodes) {
     const j = after.g.index.get(n.id);
     moved.push([Math.hypot(before.x[n.i] - after.x[j], before.y[n.i] - after.y[j]), n]);
