@@ -1,0 +1,43 @@
+// Light/dark setting and phone start view, on the built page.   node check-theme.cjs   (build first)
+'use strict';
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require(process.env.ATLAS_PLAYWRIGHT || 'playwright');
+const backend = require('./test-backend.cjs');
+const url = pathToFileURL(path.join(process.env.ATLAS_RELEASE_DIST || path.join(__dirname, 'dist'), 'index.html')).href;
+const theme = page => page.evaluate(() => ({ root: document.documentElement.dataset.theme === 'dark', map: __atlas.world.state.dark,
+  scheme: getComputedStyle(document.documentElement).colorScheme, bar: document.querySelector('meta[name="theme-color"]').content }));
+const both = async (page, dark, note) => assert.deepEqual(await theme(page),
+  { root: dark, map: dark, scheme: dark ? 'dark' : 'light', bar: dark ? '#111b1b' : '#f5f4ee' }, note);
+const ready = page => page.waitForFunction(() => window.__atlas?.model?.nodes.length && !__atlas.world.state.raf);
+
+(async () => {
+  const browser = await chromium.launch(backend.launch);
+  // Real iPhone Safari sizes with the browser bars showing: the whole atlas and every branch name must fit.
+  for (const [width, height] of [[375, 548], [390, 664], [430, 739]]) {
+    const page = await browser.newPage({ viewport: { width, height }, isMobile: true, hasTouch: true, colorScheme: 'dark' });
+    await page.goto(url); await ready(page);
+    await both(page, true, 'a dark phone starts dark');
+    const v = await page.evaluate(() => {
+      const w = __atlas.world, s = w.state, xs = [], ys = [];
+      for (let i = 0; i < s.N; i++) { const p = w.position(i); xs.push(p.x); ys.push(p.y); }
+      const names = [...s.labels.values()].filter(l => l.on && l.kind === 0), hit = document.getElementById('searchTrigger').getBoundingClientRect();
+      return { x: [xs.reduce((a, b) => Math.min(a, b)), xs.reduce((a, b) => Math.max(a, b))], y: [ys.reduce((a, b) => Math.min(a, b)), ys.reduce((a, b) => Math.max(a, b))],
+        limit: s.H - s.inset, W: s.W, names: names.length, size: Math.max(...names.map(l => l.size)),
+        search: [hit.top - 2, hit.bottom + 2].every(y => document.elementFromPoint(hit.left + hit.width / 2, y)?.closest('#searchTrigger')) };
+    });
+    assert.ok(v.x[0] >= 0 && v.x[1] <= v.W && v.y[0] >= 0 && v.y[1] <= v.limit, 'whole atlas in view ' + JSON.stringify(v));
+    assert.equal(v.names, 6); assert.ok(v.size <= 14, 'phone branch names stay small'); assert.ok(v.search, 'Search keeps a full touch area');
+    await page.close();
+  }
+  const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light' }), page = await context.newPage();
+  await page.goto(url); await ready(page); await both(page, false, 'light device');
+  await page.emulateMedia({ colorScheme: 'dark' }); await both(page, true, 'follows a live change');
+  const toggle = page.getByRole('button', { name: 'Dark mode' });
+  await toggle.click(); await both(page, false, 'explicit light');
+  await page.reload(); await ready(page); await both(page, false, 'explicit choice survives reload');
+  await page.getByRole('button', { name: 'Dark mode' }).click(); await both(page, true, 'back to the device setting');
+  await page.emulateMedia({ colorScheme: 'light' }); await both(page, false, 'and follows it again');
+  await browser.close(); console.log('PASS theme and phone start view');
+})().catch(e => { console.error(e); process.exit(1); });

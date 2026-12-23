@@ -17,6 +17,12 @@
   --panel-w: 392px;
   --dock: 58px;
   --surface-bottom: 0px;
+  /* A static wash behind the transparent map: barely lighter where the eye lands, a breath of green and warmth
+     at the edges. It never moves with the camera, so panning does not repaint it. */
+  --wash:
+    radial-gradient(75% 55% at 34% 42%, #fdfcf8 0%, #fdfcf800 100%),
+    radial-gradient(85% 60% at 100% 100%, #dfe9e2 0%, #dfe9e200 100%),
+    radial-gradient(75% 50% at 0% 100%, #f0ebdf 0%, #f0ebdf00 100%);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -29,11 +35,15 @@
   --surface: #1f2d2b;
   --surface-active: #293a37;
   --shadow: 0 1px 2px #0006, 0 8px 28px #0007;
+  --wash:
+    radial-gradient(75% 55% at 34% 42%, #182625 0%, #18262500 100%),
+    radial-gradient(85% 60% at 100% 100%, #14252b 0%, #14252b00 100%),
+    radial-gradient(75% 50% at 0% 100%, #1b2119 0%, #1b211900 100%);
 }
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
-  margin: 0; overscroll-behavior: none; color: var(--ink); background: var(--paper); overflow: hidden;
+  margin: 0; overscroll-behavior: none; color: var(--ink); background: var(--wash), var(--paper); overflow: hidden;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   -webkit-text-size-adjust: 100%;
 }
@@ -194,7 +204,11 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
   .workspace { display: block; }
   .stage { position: absolute; inset: 0; }
   .banner { top: 4.1rem; }
-  .search-pill { top: .6rem; right: .7rem; }
+  /* Phone chrome matches the smaller map names. The pill draws 38px tall; its touch area stays 44px. */
+  .brand b { font-size: 1.12rem; }
+  .brand span { font-size: .72rem; }
+  .search-pill { top: .6rem; right: .7rem; min-height: 38px; padding: 0 .8rem 0 .85rem; gap: .5rem; border-radius: 19px; font-size: .8rem; }
+  .search-pill::after { content: ""; position: absolute; inset: -4px; }
   .search-pill kbd { display: none; }
   .zoom-controls { flex-direction: row-reverse; }
   .zoom-controls .tool + .tool { border-top: 0; border-right: 1px solid var(--border); }
@@ -222,7 +236,7 @@ blockquote { margin: .4rem 0; padding-left: .7rem; border-left: 3px solid var(--
 @media (max-width: 23em) {
   .reset-position { padding: 0; }
   .reset-position span { display: none; }
-  .brand b { font-size: 1.1rem; }
+  .brand b { font-size: 1.05rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .reset-position:active, .search-pill:active, .tool:active { scale: 1; }
