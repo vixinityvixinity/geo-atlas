@@ -22,6 +22,7 @@ VIS = ROOT / "03_Atlas_Core/visuals"
 LINKS = VIS / "links"
 CORE = ROOT / "03_Atlas_Core/data"
 STATUSES = {"proposed", "accepted", "rejected", "gap"}
+ROLES = ("subject", "mention")
 TEXT_RE = re.compile(r"<text\b([^>]*)>([^<]*)</text>")
 
 
@@ -123,8 +124,12 @@ def validate(lists, concepts):
             if p.get("part") in seen:
                 errors.append(f"{w}: duplicate part id")
             seen.add(p.get("part"))
-            if p.get("listed") and not (p.get("concept") and p.get("status") == "accepted"):
-                errors.append(f"{w}: listed:true needs an accepted part with a concept")
+            if p.get("listed"):
+                errors.append(f"{w}: 'listed' is replaced by role + reviewed (see links/README.md)")
+            if p.get("status") == "accepted" and p.get("concept") and p.get("role") not in ROLES:
+                errors.append(f"{w}: accepted part needs role 'subject' (the diagram is about it) or 'mention' (it only appears in it)")
+            if p.get("reviewed") and p.get("role") != "subject":
+                errors.append(f"{w}: reviewed:true only applies to role 'subject'")
             st = p.get("status")
             if st not in STATUSES:
                 errors.append(f"{w}: bad status {st}")
@@ -150,7 +155,17 @@ def validate(lists, concepts):
                     errors.append(f"{w}: norm_polygon needs >=3 points in 0..1")
             else:
                 errors.append(f"{w}: region needs svg_text or norm_polygon")
+        subj = {p["concept"] for p in d.get("parts", []) if p.get("role") == "subject" and p.get("status") == "accepted" and p.get("concept")}
+        if subj and d.get("main_concept") in concepts:
+            keep, _ = S.subject_cluster(S.Graph(), d["main_concept"], subj)
+            for p in d["parts"]:  # a subject part unrelated to the others in the Atlas is the signature of a mislink: needs a human reviewed flag
+                if p.get("role") == "subject" and p.get("status") == "accepted" and p["concept"] not in keep and not p.get("reviewed"):
+                    errors.append(f"{vid}/{p['part']}: subject {p['concept']} is unconnected to the diagram's other subjects; fix the link, mark role 'mention', or set reviewed:true")
     return errors, gaps
+
+
+def is_subject(p):
+    return p["status"] == "accepted" and bool(p.get("concept")) and p.get("role") == "subject"
 
 
 def live(p):
@@ -225,13 +240,17 @@ def build(lists, concepts):
         else:
             name = src.name
             (out / name).write_text(tag_svg(src.read_text("utf-8"), d["parts"]), "utf-8")
-        subjects, d["_main"] = S.subject_cluster(graph, d["main_concept"], {p["concept"] for p in d["parts"] if live(p) and p["concept"]})
-        subjects = sorted(set(subjects) | {p["concept"] for p in d["parts"] if p.get("listed") and live(p) and p["concept"]})  # reviewed overrides
+        subjects = {p["concept"] for p in d["parts"] if is_subject(p)}  # what the diagram is about; mentions stay tappable only
+        if subjects and d["main_concept"] not in {p["concept"] for p in d["parts"] if live(p)} \
+                and d["main_concept"] in S.subject_cluster(graph, d["main_concept"], subjects | {d["main_concept"]})[0]:
+            subjects.add(d["main_concept"])  # an unlabelled main concept counts only when the Atlas connects it to the subject labels
+        subjects = sorted(subjects)
         d["_subjects"] = subjects
-        for p in d["parts"]:  # a concept lists the diagram only when it is part of its subject cluster; every part stays tappable
-            if live(p) and p["concept"] in subjects:
+        d["_main"] = d["main_concept"] if d["main_concept"] in subjects else (S.subject_cluster(graph, subjects[0], set(subjects))[1] if subjects else d["main_concept"])
+        for p in d["parts"]:  # a concept lists the diagram only through a subject part; every part stays tappable
+            if is_subject(p):
                 reverse.setdefault(p["concept"], []).append({"diagram": d["diagram"], "part": p["part"]})
-        if d["_main"] not in {p["concept"] for p in d["parts"] if live(p)}:
+        if d["_main"] in subjects and d["_main"] not in {p["concept"] for p in d["parts"] if live(p)}:
             reverse.setdefault(d["_main"], []).append({"diagram": d["diagram"], "part": None})
         svg_out = (out / name).read_text("utf-8")
         if d.get("_image"):
@@ -276,6 +295,8 @@ def main():
         for c, sc in S.vote_scores(graph, live_c).items():
             if sc is not None and sc < S.WARN_BELOW:
                 print(f"warn  {d['diagram']}: {concepts[c]['label']['en']} ({c}) scores {sc} against the other labels' sections; check the link")
+        if not any(is_subject(p) for p in d["parts"]):
+            print(f"warn  {d['diagram']}: no subject part, so it is listed on no concept's panel")
     print(f"{len(lists)} diagrams, {len(errors)} errors, {len(gaps)} gaps")
     if errors:
         sys.exit(1)

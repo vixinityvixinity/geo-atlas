@@ -26,8 +26,7 @@ def prompts():
     for d in lists:
         live = [p for p in d["parts"] if L.live(p) and p["concept"]]
         cs = sorted({p["concept"] for p in live} | {d["main_concept"]})
-        keep, main = L.S.subject_cluster(graph, d["main_concept"], {p["concept"] for p in live})
-        keep = set(keep) | {p["concept"] for p in live if p.get("listed")}
+        keep = {p["concept"] for p in live if L.is_subject(p)}  # what the site shows today: the subject-role parts
         items = []
         for c in cs:
             desc = ((core[c].get("description") or {}).get("en") or "").split(". ")[0][:200]
