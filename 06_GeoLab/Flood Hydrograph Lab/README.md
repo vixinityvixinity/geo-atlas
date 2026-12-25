@@ -7,4 +7,4 @@ Checks (from this folder):
     node work/sim-check.cjs      # model: volume conservation, CN hand value, 484 formula, monotonic effects
     NODE_PATH=<global node_modules> node work/check.cjs   # phone/small/desktop in Chromium via Playwright
 
-Simulation manifest: outputs/simulation-assets.json. conceptRefs are proposed Core links (hydrograph g000919, drainage basin g000811, surface runoff g000567, impervious surface g000834, runoff curve number g002902); the permanent asset ID needs owner approval. Not yet adapted to the shared GeoLab layout shell, which was not pushed when this was built.
+Simulation manifest: outputs/simulation-assets.json. conceptRefs are proposed Core links (hydrograph g000919, drainage basin g000811, surface runoff g000567, impervious surface g000834, runoff curve number g002902); the permanent asset ID needs owner approval. Uses the shared GeoLab shell (06_GeoLab/Shell); re-inline it with `python3 work/inline.py`.
