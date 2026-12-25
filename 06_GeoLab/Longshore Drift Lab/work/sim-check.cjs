@@ -1,7 +1,7 @@
 // Model checks: node work/sim-check.cjs
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 const html=fs.readFileSync(__dirname+'/../outputs/longshore-drift-lab.html','utf8');
-const src=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const src=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).find(x=>x.includes('class LongshoreModel'));
 const w={};w.window=w;vm.runInNewContext(src,w);const M=w.LongshoreModel;
 function run(o,groynes,years){const m=new M(o);for(const g of groynes)m.addGroyne(g[0],g[1]);const dt=0.05;for(let t=0;t<years;t+=dt)m.step(dt);return m}
 // straight beach under oblique waves stays straight, flux = Q0 sin2a
