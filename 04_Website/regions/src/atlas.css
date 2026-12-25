@@ -326,7 +326,7 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 @supports (corner-shape: squircle) { .diagram-window, .diagram-thumb { corner-shape: squircle; } .diagram-window { border-radius: 30px; } }
 @media (max-width: 779px) { .diagram-window, .inspector-grip { display: none; } .workspace { overflow: clip; } .inspector { height: calc(100% - var(--surface-bottom) - 4.4rem); } .panel { padding-bottom: calc(1.6rem + var(--sheet-hidden, 0px)); } .sheet-full .map-tools, .sheet-full .reset-position { opacity: 0; pointer-events: none; } } /* the full-height sheet slides below the screen; nothing may scroll the page */
 @media (prefers-reduced-motion: reduce) { .draggable { transition: none; } }
-.workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
+.workspace.floating .diagram-window, .workspace.floating .search-pill, .workspace.floating .labs-tool, .workspace.floating .labs-menu, .workspace.floating .map-tools { right: var(--panel-room, calc(var(--panel-w) + 1.5rem)); }
 
 /* Desktop: Browse docked on the left; concepts open in their own windows on the map, diagrams beside them. */
 .inspector > .search-pill { position: static; flex: none; margin: .25rem 1rem .1rem; justify-content: flex-start; border-radius: 12px; background: var(--surface); color: var(--muted); box-shadow: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
@@ -383,3 +383,17 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .owner-article-badge { font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 .4rem; }
 .owner-article h4 { margin: .9rem 0 .25rem; }
 .owner-article p, .owner-article li { line-height: 1.55; }
+/* GeoLab hosted in the atlas: the lab window is a diagram window, so it inherits dragging, resizing and clamping */
+.lab-window .lab-body, .lab-card .lab-body { flex: 1; min-height: 0; display: flex; }
+.lab-frame { flex: 1; width: 100%; border: 0; background: #fff; border-radius: 0 0 inherit inherit; }
+.lab-open { margin-right: .4rem; }
+.labs-tool { position: absolute; z-index: 3; right: .9rem; top: .9rem; min-height: 40px; padding: 0 .9rem; border-radius: 999px; font-weight: 600; border: 0; color: inherit; cursor: pointer; }
+.labs-menu { position: absolute; right: .9rem; top: 3.5rem; display: flex; flex-direction: column; min-width: 220px; padding: .35rem; border-radius: 16px; z-index: 12; animation: nudge .3s cubic-bezier(.23, 1, .32, 1); }
+.labs-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: .55rem .75rem; border: 0; background: none; color: inherit; border-radius: 10px; text-align: left; cursor: pointer; }
+.labs-item:hover, .labs-item:focus-visible { background: #8883; } .labs-item span { font-size: .75rem; opacity: .65; }
+.lab-card { position: fixed; left: 0; right: 0; bottom: 0; height: 58dvh; display: flex; flex-direction: column; border-radius: 22px 22px 0 0; overflow: hidden; transition: height .32s cubic-bezier(.23, 1, .32, 1); }
+.lab-card.full { height: 100dvh; border-radius: 0; }
+.lab-card > header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .3rem .5rem .3rem 1rem; position: relative; }
+.lab-grab { position: absolute; left: 50%; top: 6px; width: 40px; height: 5px; margin-left: -20px; border: 0; border-radius: 3px; background: #8886; padding: 0; }
+.lab-card > header b { margin-top: .6rem; }
+@media (max-width: 779px) { .lab-window { display: none; } .labs-tool { top: 4.2rem; } .labs-menu { top: 7.3rem; } }

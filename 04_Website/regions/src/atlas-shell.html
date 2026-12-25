@@ -138,6 +138,7 @@ const atlasReady = unpackAtlas();
       </svg>
       <span>Reset position</span>
     </button>
+    <button class="glass labs-tool" id="labsTool" type="button" aria-haspopup="true" aria-expanded="false" hidden>Labs</button>
     <div class="map-tools">
       <div class="glass zoom-controls" role="group" aria-label="Map view">
         <button class="tool" id="zoomout" type="button" aria-label="Zoom out">−</button>
@@ -166,9 +167,7 @@ const atlasReady = unpackAtlas();
   <p id="resultStatus" class="result-status" role="status"></p>
   <div class="concept-list"></div>
 </template>
-<dialog id="labDialog" aria-labelledby="labTitle">
-  <header class="lab-bar"><h2 id="labTitle">Dune Wind Lab</h2><form method="dialog"><button type="submit">Back to atlas</button></form></header>
-</dialog>
+<script type="application/json" id="atlas-labs"><!-- labs --></script>
 <script id="layout-src"><!-- layout --></script>
 <script>
 atlasReady.then(firstBase => {

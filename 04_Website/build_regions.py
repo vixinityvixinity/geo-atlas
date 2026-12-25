@@ -51,11 +51,16 @@ styles = (src / "atlas.css").read_text(encoding="utf-8-sig")
 layout = "\n".join((src / n).read_text(encoding="utf-8-sig") for n in ["atlas-layout.js", "atlas-territory.js"])
 world_script = (src / "atlas-world.js").read_text(encoding="utf-8-sig")
 script = "(0,eval)(document.getElementById('layout-src').textContent);\n" + "\n".join(
-    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-app.js"])
+    (src / name).read_text(encoding="utf-8-sig") for name in ["atlas-graph.js", "atlas-app.js", "atlas-labs.js"])
 gpu = "\n".join((src / name).read_text(encoding="utf-8-sig") for name in ["atlas-lod.js", "atlas-gpu.js"])
 script = "if (preferWebGL) {\n" + gpu + "\n}\n" + script
 payload = json.dumps(packed, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-html = (html.replace("<!-- styles -->", styles).replace("<!-- data -->", payload)
+labs = {}
+for a in packed.get("assets", []):  # lab pages travel as inert text and are only parsed when a lab is opened
+    f = a.get("file") or ""
+    if a.get("kind") == "simulation" and a.get("status") == "integrated" and f.startswith("geolab/") and (site / "src" / f).exists():
+        labs[f] = (site / "src" / f).read_text(encoding="utf-8-sig")
+html = (html.replace("<!-- labs -->", json.dumps(labs, ensure_ascii=False).replace("<", "\\u003c")).replace("<!-- styles -->", styles).replace("<!-- data -->", payload)
         .replace("<!-- world -->", world_script.replace("</script", "<\\/script"))
         .replace("<!-- layout -->", layout.replace("</script", "<\\/script")).replace("<!-- logic -->", script.replace("</script", "<\\/script")))
 (output / "index.html").write_bytes(html.encode("utf-8"))
