@@ -1,0 +1,365 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A039",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/20200118_Global_warming_and_climate_change_-_vertical_block_diagram_-_causes_effects_feedback.svg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 4.0",
+  "author": "RCraig09",
+  "source_url": "https://commons.wikimedia.org/wiki/File:20200118_Global_warming_and_climate_change_-_vertical_block_diagram_-_causes_effects_feedback.svg",
+  "attribution": "RCraig09, CC BY-SA 4.0, via Wikimedia Commons",
+  "file_sha1": "e2596cf357467648d83340a1dfe272e6dbb5428f"
+ },
+ "main_concept": "G001175",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "agriculture",
+   "label_en": "Agriculture",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1232,
+      0.1314
+     ],
+     [
+      0.2435,
+      0.1314
+     ],
+     [
+      0.2435,
+      0.1633
+     ],
+     [
+      0.1232,
+      0.1633
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001026",
+   "caption_en": "Cultivation and tillage play a central role in agriculture.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "fossil-fuels",
+   "label_en": "Fossil fuels",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3815,
+      0.1295
+     ],
+     [
+      0.5487,
+      0.1295
+     ],
+     [
+      0.5487,
+      0.1652
+     ],
+     [
+      0.3815,
+      0.1652
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000822",
+   "caption_en": "Burning fossil fuels releases carbon dioxide, a greenhouse gas and a leading cause of global warming.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "deforestation",
+   "label_en": "Deforestation",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6732,
+      0.1314
+     ],
+     [
+      0.8195,
+      0.1314
+     ],
+     [
+      0.8195,
+      0.1633
+     ],
+     [
+      0.6732,
+      0.1633
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000806",
+   "caption_en": "Deforestation means permanent conversion of forest to another land use, which is distinct from temporary forest loss caused by forestry or wildfire.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "water-vapor",
+   "label_en": "Water vapor,",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1523,
+      0.2433
+     ],
+     [
+      0.2602,
+      0.2433
+     ],
+     [
+      0.2602,
+      0.2705
+     ],
+     [
+      0.1523,
+      0.2705
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001175",
+   "caption_en": "Water vapor is a strong feedback contributor to the greenhouse effect, exceeding the core radiative forcing of non-condensing greenhouse gases by about a factor of three.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "methane",
+   "label_en": "methane",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1815,
+      0.2613
+     ],
+     [
+      0.2602,
+      0.2613
+     ],
+     [
+      0.2602,
+      0.2875
+     ],
+     [
+      0.1815,
+      0.2875
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001405",
+   "caption_en": "Methane is the simplest alkane and the main constituent of natural gas.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "ocean",
+   "label_en": "Ocean",
+   "region": {
+    "norm_polygon": [
+     [
+      0.7773,
+      0.2158
+     ],
+     [
+      0.857,
+      0.2158
+     ],
+     [
+      0.857,
+      0.2477
+     ],
+     [
+      0.7773,
+      0.2477
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001128",
+   "caption_en": "Oceans cover the majority of Earth's surface and drive the water cycle that dominates land and atmosphere.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "habitat-destruction",
+   "label_en": "Habitat destruction",
+   "region": {
+    "norm_polygon": [
+     [
+      0.5336,
+      0.4376
+     ],
+     [
+      0.7341,
+      0.4376
+     ],
+     [
+      0.7341,
+      0.4714
+     ],
+     [
+      0.5336,
+      0.4714
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001344",
+   "caption_en": "Habitat destruction occurs when a natural habitat can no longer support its native species.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "water-vapor-2",
+   "label_en": "Water vapor",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1305,
+      0.5239
+     ],
+     [
+      0.2643,
+      0.5239
+     ],
+     [
+      0.2643,
+      0.5558
+     ],
+     [
+      0.1305,
+      0.5558
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001175",
+   "caption_en": "Water vapor is a strong feedback contributor to the greenhouse effect, exceeding the core radiative forcing of non-condensing greenhouse gases by about a factor of three.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "biodiversity-loss",
+   "label_en": "Biodiversity loss,",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6846,
+      0.4983
+     ],
+     [
+      0.8633,
+      0.4983
+     ],
+     [
+      0.8633,
+      0.5302
+     ],
+     [
+      0.6846,
+      0.5302
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001457",
+   "caption_en": "Biodiversity loss happens when species disappear completely from Earth (extinction) or when species decrease or disappear in a specific area.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "desertification",
+   "label_en": "desertification",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6992,
+      0.6622
+     ],
+     [
+      0.8518,
+      0.6622
+     ],
+     [
+      0.8518,
+      0.6942
+     ],
+     [
+      0.6992,
+      0.6942
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000326",
+   "caption_en": "Desertification is a type of gradual land degradation of fertile land into arid desert due to a combination of natural processes and human activities.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "coral-bleaching",
+   "label_en": "Coral bleaching,",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3919,
+      0.704
+     ],
+     [
+      0.5675,
+      0.704
+     ],
+     [
+      0.5675,
+      0.7359
+     ],
+     [
+      0.3919,
+      0.7359
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000878",
+   "caption_en": "Coral bleaching occurs when warm water causes corals to expel the zooxanthellae living in their tissues, so the coral turns white.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "sea-level-rise",
+   "label_en": "Sea level rise,",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6982,
+      0.704
+     ],
+     [
+      0.7945,
+      0.704
+     ],
+     [
+      0.7945,
+      0.7359
+     ],
+     [
+      0.6982,
+      0.7359
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000850",
+   "caption_en": "Sea level rise is driven mainly by thermal expansion of the oceans and by loss of glaciers and ice caps as warming is sustained.",
+   "status": "accepted",
+   "role": "mention"
+  }
+ ]
+}

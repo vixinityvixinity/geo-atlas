@@ -1,0 +1,104 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A062",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Deforestation-emissions-in-trade-_-Sankey-01.png",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Hannah Ritchie and Max Roser",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Deforestation-emissions-in-trade-%E2%80%93-Sankey-01.png",
+  "attribution": "Hannah Ritchie and Max Roser, CC BY-SA 4.0, via Wikimedia Commons",
+  "file_sha1": "0ccc0d6966aa3fdc6ced78ce823256662fbe32fe"
+ },
+ "main_concept": "G000806",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "latin-america",
+   "label_en": "Latin America",
+   "region": {
+    "norm_polygon": [
+     [
+      0,
+      0.2808
+     ],
+     [
+      0.1685,
+      0.2808
+     ],
+     [
+      0.1685,
+      0.3127
+     ],
+     [
+      0,
+      0.3127
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000393",
+   "caption_en": "The Latin American culture area is a geographical region characterized by the lifestyles and traditions of its inhabitants.",
+   "status": "accepted",
+   "role": "mention"
+  },
+  {
+   "part": "producer",
+   "label_en": "Producer",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1159,
+      0.1047
+     ],
+     [
+      0.2508,
+      0.1047
+     ],
+     [
+      0.2508,
+      0.1412
+     ],
+     [
+      0.1159,
+      0.1412
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000350",
+   "caption_en": "A producer is an autotroph that converts abiotic energy sources into stored energy in organic compounds for use by other organisms.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "consumer",
+   "label_en": "Consumer",
+   "region": {
+    "norm_polygon": [
+     [
+      0.6565,
+      0.1047
+     ],
+     [
+      0.8039,
+      0.1047
+     ],
+     [
+      0.8039,
+      0.1412
+     ],
+     [
+      0.6565,
+      0.1412
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000383",
+   "caption_en": "A consumer is an organism that cannot make its own food and must eat producers; consumers are also called heterotrophs, such as elephants or butterflies.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

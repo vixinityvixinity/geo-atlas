@@ -1,0 +1,75 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A046",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Global_Consumptive_Water_Use_1951-2002_By_WaterGAP.jpg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 3.0",
+  "author": "Petra Döll - uploaded by Hpdoell",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Global_Consumptive_Water_Use_1951-2002_By_WaterGAP.jpg",
+  "attribution": "Petra Döll - uploaded by Hpdoell, CC BY-SA 3.0, via Wikimedia Commons",
+  "file_sha1": "ba18cb92b926a263535b7f4d23597558fd3a095b"
+ },
+ "main_concept": "G000856",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "livestock",
+   "label_en": "livestock",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1733,
+      0.2562
+     ],
+     [
+      0.2423,
+      0.2562
+     ],
+     [
+      0.2423,
+      0.29
+     ],
+     [
+      0.1733,
+      0.29
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001295",
+   "caption_en": "Mini-livestock refers to small vertebrates and invertebrates used as human food, animal feed, or for other beneficial purposes.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "irrigation",
+   "label_en": "irrigation",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1733,
+      0.2999
+     ],
+     [
+      0.2423,
+      0.2999
+     ],
+     [
+      0.2423,
+      0.3354
+     ],
+     [
+      0.1733,
+      0.3354
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G000816",
+   "caption_en": "Irrigating about 20% of farmland produces about 40% of the world's food.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

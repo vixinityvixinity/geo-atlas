@@ -1,0 +1,75 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A055",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Ice_albedo_feedback.jpg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 4.0",
+  "author": "Tovarg",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Ice_albedo_feedback.jpg",
+  "attribution": "Tovarg, CC BY-SA 4.0, via Wikimedia Commons",
+  "file_sha1": "60a3f60ff33f05af4f6050e96b28b2ab4b35388f"
+ },
+ "main_concept": "G000813",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "melting-of-sea-ice",
+   "label_en": "Melting of sea ice",
+   "region": {
+    "norm_polygon": [
+     [
+      0.1532,
+      0.4471
+     ],
+     [
+      0.3458,
+      0.4471
+     ],
+     [
+      0.3458,
+      0.5112
+     ],
+     [
+      0.1532,
+      0.5112
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000934",
+   "caption_en": "Sea ice forms when the surface of seawater freezes.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "ocean-exposed-lower-albedo",
+   "label_en": "Ocean exposed (lower albedo)",
+   "region": {
+    "norm_polygon": [
+     [
+      0.3407,
+      0.6216
+     ],
+     [
+      0.5206,
+      0.6216
+     ],
+     [
+      0.5206,
+      0.7195
+     ],
+     [
+      0.3407,
+      0.7195
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001128",
+   "caption_en": "Oceans cover the majority of Earth's surface and drive the water cycle that dominates land and atmosphere.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

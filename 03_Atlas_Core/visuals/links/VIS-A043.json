@@ -1,0 +1,75 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A043",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Soil_Salinization_Grayscale.png",
+ "source": {
+  "origin": "commons",
+  "license": "CC0",
+  "author": "Dreamcabbage",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Soil_Salinization_Grayscale.png",
+  "attribution": "Dreamcabbage, CC0, via Wikimedia Commons",
+  "file_sha1": "28542325dcce3a73895720e2d15c4d8ddcfb0db7"
+ },
+ "main_concept": "G000825",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "in-the-soil",
+   "label_en": "in the soil.",
+   "region": {
+    "norm_polygon": [
+     [
+      0.8049,
+      0.4188
+     ],
+     [
+      0.9208,
+      0.4188
+     ],
+     [
+      0.9208,
+      0.4652
+     ],
+     [
+      0.8049,
+      0.4652
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000670",
+   "caption_en": "Soil is a mixture of organic matter, minerals, gases, water, and organisms that forms the substrate supporting life in terrestrial and freshwater ecosystems.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "groundwater-contains-trace-amounts-of-sa",
+   "label_en": "Groundwater contains trace amounts of salt.",
+   "region": {
+    "norm_polygon": [
+     [
+      0.2627,
+      0.8861
+     ],
+     [
+      0.7435,
+      0.8861
+     ],
+     [
+      0.7435,
+      0.9371
+     ],
+     [
+      0.2627,
+      0.9371
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G000563",
+   "caption_en": "Groundwater is the water present beneath Earth's surface in rock and soil pore spaces and in the fractures of rock formations.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}

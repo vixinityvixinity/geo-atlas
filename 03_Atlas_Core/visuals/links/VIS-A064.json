@@ -1,0 +1,162 @@
+{
+ "schema": "tgeo-diagram-links-0.1",
+ "diagram": "VIS-A064",
+ "file": "03_Atlas_Core/visuals/diagrams/commons/Shield_volcano_2.svg",
+ "source": {
+  "origin": "commons",
+  "license": "CC BY-SA 3.0",
+  "author": "Niamh O'C",
+  "source_url": "https://commons.wikimedia.org/wiki/File:Shield_volcano_2.svg",
+  "attribution": "Niamh O'C, CC BY-SA 3.0, via Wikimedia Commons",
+  "file_sha1": "18e42f06f388aa2d91c0d9c5c81665915e51c63b"
+ },
+ "main_concept": "G000983",
+ "authored_by": "annotate.py: labels and boxes read by claude-haiku-5-5, matched by name or by claude-haiku-5-5; accepted by the owner on review.html",
+ "parts": [
+  {
+   "part": "caldera",
+   "label_en": "Caldera",
+   "region": {
+    "norm_polygon": [
+     [
+      0.768,
+      0.1854
+     ],
+     [
+      0.922,
+      0.1854
+     ],
+     [
+      0.922,
+      0.2517
+     ],
+     [
+      0.768,
+      0.2517
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001035",
+   "caption_en": "A caldera forms when rapid withdrawal of magma from the subsurface causes the ground above to collapse.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "crust",
+   "label_en": "Crust",
+   "region": {
+    "norm_polygon": [
+     [
+      0.124,
+      0.1426
+     ],
+     [
+      0.232,
+      0.1426
+     ],
+     [
+      0.232,
+      0.2089
+     ],
+     [
+      0.124,
+      0.2089
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G002118",
+   "caption_en": "Earth's crust is the least dense layer, and layers formed inside the Earth as denser material sank.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "magma-plume",
+   "label_en": "Magma Plume",
+   "region": {
+    "norm_polygon": [
+     [
+      0.816,
+      0.7911
+     ],
+     [
+      0.962,
+      0.7911
+     ],
+     [
+      0.962,
+      0.9003
+     ],
+     [
+      0.816,
+      0.9003
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001465",
+   "caption_en": "A mantle plume is a proposed convective mechanism in Earth's mantle, invoked to explain anomalous volcanism such as hotspots.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "magma",
+   "label_en": "Magma",
+   "region": {
+    "norm_polygon": [
+     [
+      0.53,
+      0.8511
+     ],
+     [
+      0.66,
+      0.8511
+     ],
+     [
+      0.66,
+      0.9146
+     ],
+     [
+      0.53,
+      0.9146
+     ]
+    ]
+   },
+   "method": "label_match",
+   "concept": "G001031",
+   "caption_en": "Magma consists of liquid rock that usually contains suspended solid crystals, and dissolved gases bubble out as it approaches the surface.",
+   "status": "accepted",
+   "role": "subject"
+  },
+  {
+   "part": "chamber",
+   "label_en": "Chamber",
+   "region": {
+    "norm_polygon": [
+     [
+      0.52,
+      0.9026
+     ],
+     [
+      0.696,
+      0.9026
+     ],
+     [
+      0.696,
+      0.9689
+     ],
+     [
+      0.52,
+      0.9689
+     ]
+    ]
+   },
+   "method": "model",
+   "concept": "G001459",
+   "caption_en": "A magma chamber is a large pool of liquid rock beneath the Earth's surface.",
+   "status": "accepted",
+   "role": "subject"
+  }
+ ]
+}
