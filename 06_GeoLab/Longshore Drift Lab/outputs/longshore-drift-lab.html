@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Longshore Drift Lab</title>
+<style>
+:root{font:16px/1.45 system-ui,sans-serif;color:#24372e;background:#f7f5ec;--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357;--gain:#2f7fb8;--loss:#c4561a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;min-height:100dvh}
+header{padding:.6rem .9rem .2rem}
+.brand{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:750}
+h1{font:clamp(1.5rem,5vw,2.4rem)/1.05 Georgia,serif;letter-spacing:-.03em;color:var(--ink);margin:.1rem 0 .3rem}
+.story{color:var(--muted);font-size:.93rem;max-width:60rem;margin:0}
+.story b{color:var(--ink)}
+main{flex:1;display:flex;flex-direction:column;padding:.3rem .9rem .9rem;gap:.5rem;min-height:0}
+.stage{position:relative;flex:1;min-height:260px;border:1px solid var(--line);border-radius:1rem;overflow:hidden;background:var(--paper)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+canvas:focus-visible{outline:3px solid #9c4c13;outline-offset:-3px}
+.hud{position:absolute;right:.6rem;top:.5rem;font-size:.8rem;color:var(--ink);background:#fffdf6dd;padding:.2rem .5rem;border-radius:.5rem;pointer-events:none;font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+button,summary{min-height:44px;font:inherit}
+button{border:1px solid #8b9d90;border-radius:.6rem;padding:.3rem .85rem;background:white;color:var(--ink);cursor:pointer}
+button.primary{background:var(--ink);color:white}
+.speed{display:flex;align-items:center;gap:.4rem;font-size:.85rem;flex:1;min-width:150px}
+.speed input{flex:1;height:44px;accent-color:var(--teal);touch-action:pan-y}
+dl{display:flex;gap:1rem;margin:0;flex-wrap:wrap}
+dt{font-size:.72rem;color:var(--muted)} dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.gain{color:var(--gain)} .loss{color:var(--loss)}
+summary{cursor:pointer;display:list-item;color:var(--teal);font-weight:650;padding:.5rem 0}
+details p,details li{font-size:.86rem;color:var(--muted)}
+details{max-height:40vh;overflow:auto}
+:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+@media (max-height:620px){.story{display:none}}
+@media (prefers-reduced-motion:reduce){}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">TGeo GeoLab</div>
+<h1>Longshore Drift Lab</h1>
+<p class="story">Waves that hit a beach at an angle push sand <b>along</b> the coast. Drag the wave arrow to change the angle, then tap the shore to build a groyne. Sand piles up on the <b class="gain">updrift</b> side and the <b class="loss">downdrift</b> side loses it.</p>
+</header>
+<main>
+<div class="stage">
+<canvas id="c" tabindex="0" role="application" aria-label="Shoreline simulation. Arrow keys rotate the wave angle. G adds a groyne. Delete removes the last groyne."></canvas>
+<div class="hud" id="hud" aria-live="polite"></div>
+</div>
+<div class="bar">
+<button id="play" class="primary" type="button">Pause</button>
+<button id="reset" type="button">Reset</button>
+<button id="clear" type="button">Clear groynes</button>
+<label class="speed">Speed <input id="speed" type="range" min="0.2" max="4" step="0.1" value="0.5" aria-label="Simulation speed"></label>
+<dl><div><dt>Years</dt><dd id="m-t">0</dd></div><div><dt>Sand gained</dt><dd class="gain" id="m-gain">0</dd></div><div><dt>Sand lost</dt><dd class="loss" id="m-loss">0</dd></div><div><dt>Budget error</dt><dd id="m-err">0</dd></div></dl>
+</div>
+<details><summary>Method and limits</summary>
+<p>One-line shoreline model (Pelnard-Considère, 1956): the whole beach profile moves seaward or landward together, so the shoreline position y(x) is enough. Sand volume is conserved: dy/dt = &minus;(1/D) dQ/dx, with D = berm height + closure depth = 10 m and Q the longshore transport. Transport follows the CERC-type form Q = Q<sub>0</sub> sin 2(&alpha; &minus; &theta;), where &alpha; is the breaking wave angle to the coast trend and &theta; the local shoreline angle. Q<sub>0</sub> = 200 000 m&sup3;/yr is an illustrative value, not calibrated to any beach.</p>
+<ul>
+<li>A groyne blocks Q on its face until the shoreline on its updrift side reaches the groyne tip; then sand bypasses it in full.</li>
+<li>Waves are held constant: no refraction or diffraction behind groynes, no wave-height change along the coast, no tides, storms, seasons, cross-shore transport or sea-level change.</li>
+<li>Angles are limited to &plusmn;40&deg; at breaking. Above about 45&deg; the sin 2&alpha; model breaks down.</li>
+<li>Updrift boundary is fed with the sand a straight beach would carry; the downdrift end lets sand leave. Gains and losses are measured against the starting shoreline.</li>
+<li>The drawing exaggerates the seaward direction (stated on screen). Time is in model years.</li>
+</ul>
+<p>Controls: drag the arrow to rotate waves; tap the beach to add a groyne (max 3); drag a groyne to move it, drag its tip to change length, tap it to remove it. Keyboard: arrows rotate waves, G adds a groyne, Delete removes the last one.</p>
+</details>
+</main>
+<script>
+// ---- model (no DOM) ----
+class LongshoreModel{
+  constructor(o={}){
+    this.L=o.length||2000;this.n=o.cells||200;this.dx=this.L/this.n;
+    this.D=o.depth||10;this.Q0=o.Q0||2e5;this.angle=o.angle==null?20:o.angle;   // degrees, + = drift toward +x
+    this.groynes=[];this.reset();
+  }
+  reset(){this.y=new Float64Array(this.n).fill(0);this.y0=new Float64Array(this.n);this.t=0;this.inflow=0;this.outflow=0;this.gainVol=0;this.lossVol=0}
+  addGroyne(x,len){if(this.groynes.length>=3)return null;const g={x:Math.min(this.L-this.dx*2,Math.max(this.dx*2,x)),len:len||60};this.groynes.push(g);return g}
+  faceOf(g){return Math.min(this.n-1,Math.max(1,Math.round(g.x/this.dx)))}   // face i sits between cell i-1 and i
+  transport(i,Qf){ // returns Q at faces 0..n
+    const n=this.n,y=this.y,a=this.angle*Math.PI/180,dx=this.dx;
+    for(let f=0;f<=n;f++){
+      let th;
+      const fedEnd=this.angle>=0?0:n; // updrift boundary is fed by a straight beach; the other end is open
+      if(f===fedEnd)th=0;else if(f===0)th=Math.atan((y[1]-y[0])/dx);else if(f===n)th=Math.atan((y[n-1]-y[n-2])/dx);else th=Math.atan((y[f]-y[f-1])/dx);
+      const d=Math.max(-Math.PI/4,Math.min(Math.PI/4,a-th)); // clamp at 45 deg so transport never reverses with growing angle
+      Qf[f]=this.Q0*Math.sin(2*d);
+    }
+    for(const g of this.groynes){
+      const f=this.faceOf(g),up=this.angle>=0?f-1:f; // cell on the updrift side
+      if(this.y[up]-this.y0[up]<g.len)Qf[f]=0;
+    }
+  }
+  maxStep(){return 0.25*this.dx*this.dx*this.D/(2*this.Q0)}
+  step(dt){
+    const n=this.n,y=this.y,Qf=this._q||(this._q=new Float64Array(n+1));
+    const lim=this.maxStep();let left=dt;
+    while(left>1e-12){
+      const h=Math.min(left,lim);this.transport(0,Qf);
+      for(let i=0;i<n;i++)y[i]+=h*(Qf[i]-Qf[i+1])/(this.D*this.dx);
+      this.inflow+=Qf[0]*h;this.outflow+=Qf[n]*h;this.t+=h;left-=h;
+    }
+  }
+  // volume change relative to start, m3 (positive part, negative part), and budget error
+  stats(){
+    let g=0,l=0,net=0;for(let i=0;i<this.n;i++){const d=(this.y[i]-this.y0[i])*this.D*this.dx;net+=d;if(d>0)g+=d;else l-=d}
+    const expect=this.inflow-this.outflow;
+    return{gain:g,loss:l,net,expect,err:Math.abs(net-expect)/Math.max(1,g+l,Math.abs(expect))};
+  }
+}
+if(typeof window!=='undefined')window.LongshoreModel=LongshoreModel;
+</script>
+<script>
+(function(){
+const cv=document.getElementById('c');if(!cv||!cv.getContext)return;
+const ctx=cv.getContext('2d');const m=new LongshoreModel({angle:20});
+let W=0,H=0,dpr=1,playing=true,drag=null,phase=0,last=0;const MAXA=40;
+const $=id=>document.getElementById(id);
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+// geometry: x metres -> px; y metres seaward (exaggerated) up from baseY
+let vyS=0;
+function geo(){const px=(W-24)/m.L;let hi=40,lo=15;for(let i=0;i<m.n;i++){hi=Math.max(hi,m.y[i]);lo=Math.max(lo,-m.y[i])}for(const g of m.groynes)hi=Math.max(hi,g.len);
+ const tgt=Math.min(px*8,Math.max(px*1.5,Math.min((H*0.62-70)/hi,(H*0.36-24)/lo)));vyS=vyS?vyS+(tgt-vyS)*0.08:tgt;const vy=vyS;return{px,vy,x0:12,base:H*0.62,ex:vy/px}}
+const X=(g,x)=>g.x0+x*g.px, Y=(g,y)=>g.base-y*g.vy;
+function handlePos(){const a=m.angle*Math.PI/180,R=Math.min(H*0.26,90),cx=W/2,cy=Math.max(H*0.22,50);
+ // arrow points in direction of wave travel: down-ish and toward +x by angle. handle at arrow tail
+ const dxv=Math.sin(a),dyv=Math.cos(a);return{cx,cy,R,tx:cx-dxv*R/2,ty:cy-dyv*R/2,hx:cx+dxv*R/2,hy:cy+dyv*R/2,dxv,dyv}}
+function draw(){
+ const g=geo();ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ // sea
+ const sea=ctx.createLinearGradient(0,0,0,g.base);sea.addColorStop(0,'#cfe6ee');sea.addColorStop(1,'#a9d1de');
+ ctx.fillStyle=sea;ctx.fillRect(0,0,W,H);
+ // wave crests
+ const a=m.angle*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
+ ctx.strokeStyle='#ffffffb0';ctx.lineWidth=2;const sp=34;
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W,g.base);ctx.clip();
+ for(let k=-30;k<40;k++){const d=k*sp+phase%sp,ox=W/2+sn*d,oy=cs*d-W*0.4,L=W*1.5;ctx.beginPath();ctx.moveTo(ox-cs*L,oy+sn*L);ctx.lineTo(ox+cs*L,oy-sn*L);ctx.stroke()}
+ ctx.restore();
+ // land
+ ctx.fillStyle='#e8dfc1';ctx.beginPath();ctx.moveTo(0,H);
+ const n=m.n;ctx.lineTo(X(g,0),H);
+ for(let i=0;i<n;i++)ctx.lineTo(X(g,(i+0.5)*m.dx),Y(g,m.y[i]));
+ ctx.lineTo(X(g,m.L),H);ctx.closePath();ctx.fill();
+ for(let i=0;i<n;i++){const d=m.y[i];if(Math.abs(d)<0.05)continue;ctx.fillStyle=d>0?'#2f7fb877':'#c4561a88';
+  const x=X(g,i*m.dx),w=m.dx*g.px+0.6;ctx.fillRect(x,Math.min(Y(g,0),Y(g,d)),w,Math.abs(d)*g.vy)}
+ // initial shoreline
+ ctx.setLineDash([5,5]);ctx.strokeStyle='#17392e88';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(g.x0,Y(g,0));ctx.lineTo(g.x0+m.L*g.px,Y(g,0));ctx.stroke();ctx.setLineDash([]);
+ // shoreline
+ ctx.strokeStyle='#17392e';ctx.lineWidth=2.2;ctx.beginPath();
+ for(let i=0;i<n;i++){const x=X(g,(i+0.5)*m.dx);i?ctx.lineTo(x,Y(g,m.y[i])):ctx.moveTo(x,Y(g,m.y[i]))}ctx.stroke();
+ // groynes
+ for(const gr of m.groynes){const x=X(g,gr.x),f=m.faceOf(gr),y0=Y(g,m.y0[f]);
+  ctx.strokeStyle='#5b3a1e';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y0+14);ctx.lineTo(x,y0-gr.len*g.vy);ctx.stroke();
+  ctx.fillStyle='#fff';ctx.strokeStyle='#5b3a1e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y0-gr.len*g.vy,8,0,7);ctx.fill();ctx.stroke()}
+ // updrift / downdrift labels
+ ctx.font='600 12px system-ui';ctx.fillStyle='#17392e';ctx.textAlign='left';
+ const right=m.angle>=0;ctx.fillText(right?'updrift':'downdrift',g.x0+4,H-8);ctx.textAlign='right';ctx.fillText(right?'downdrift':'updrift',W-g.x0-4,H-8);
+ ctx.textAlign='center';ctx.fillStyle='#17392e99';ctx.fillText('drift \u2192'.replace('\u2192',right?'\u2192':'\u2190'),W/2,H-8);
+ // wave handle
+ const h=handlePos();ctx.strokeStyle='#0b6357';ctx.fillStyle='#0b6357';ctx.lineWidth=4;ctx.lineCap='round';
+ ctx.beginPath();ctx.moveTo(h.tx,h.ty);ctx.lineTo(h.hx,h.hy);ctx.stroke();
+ const ah=11;ctx.beginPath();ctx.moveTo(h.hx+h.dxv*ah,h.hy+h.dyv*ah);ctx.lineTo(h.hx-h.dyv*ah*.7-h.dxv*2,h.hy+h.dxv*ah*.7-h.dyv*2);ctx.lineTo(h.hx+h.dyv*ah*.7-h.dxv*2,h.hy-h.dxv*ah*.7-h.dyv*2);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fff';ctx.strokeStyle='#0b6357';ctx.lineWidth=3;ctx.beginPath();ctx.arc(h.tx,h.ty,14,0,7);ctx.fill();ctx.stroke();
+ ctx.fillStyle='#0b6357';ctx.font='600 12px system-ui';ctx.textAlign='center';ctx.fillText('drag',h.tx,h.ty+4);
+ ctx.fillStyle='#17392e';ctx.textAlign='left';ctx.textAlign='center';ctx.fillText('waves at '+Math.abs(m.angle).toFixed(0)+'\u00b0',h.cx,h.cy+h.R/2+26);
+ $('hud').textContent='2 km of coast \u00b7 seaward direction drawn \u00d7'+g.ex.toFixed(0);
+}
+function metrics(){const s=m.stats(),f=v=>(v>=1e4?(v/1e3).toFixed(0)+'k':v.toFixed(0))+' m\u00b3';
+ $('m-t').textContent=m.t.toFixed(1);$('m-gain').textContent=f(s.gain);$('m-loss').textContent=f(s.loss);$('m-err').textContent=(s.err*100).toExponential(0)+'%'}
+function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+function hit(p){const g=geo(),h=handlePos();
+ if(Math.hypot(p.x-h.tx,p.y-h.ty)<26)return{k:'wave'};
+ for(let i=m.groynes.length-1;i>=0;i--){const gr=m.groynes[i],x=X(g,gr.x),f=m.faceOf(gr),y0=Y(g,m.y0[f]),ty=y0-gr.len*g.vy;
+  if(Math.hypot(p.x-x,p.y-ty)<22)return{k:'tip',i};
+  if(Math.abs(p.x-x)<18&&p.y<=y0+16&&p.y>=ty)return{k:'body',i}}
+ return null}
+cv.addEventListener('pointerdown',e=>{cv.focus({preventScroll:true});const p=pt(e),h=hit(p);cv.setPointerCapture(e.pointerId);drag={h,p0:p,moved:false,x0:h&&h.k==='body'?m.groynes[h.i].x:0}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e),g=geo();if(Math.hypot(p.x-drag.p0.x,p.y-drag.p0.y)>5)drag.moved=true;if(!drag.h)return;
+ if(drag.h.k==='wave'){const h=handlePos();m.angle=Math.max(-MAXA,Math.min(MAXA,Math.round(Math.atan2(-(p.x-h.cx),Math.max(8,h.cy-p.y))*180/Math.PI)))}
+ else if(drag.h.k==='body'){m.groynes[drag.h.i].x=Math.max(2*m.dx,Math.min(m.L-2*m.dx,(p.x-g.x0)/g.px))}
+ else if(drag.h.k==='tip'){const gr=m.groynes[drag.h.i],f=m.faceOf(gr);gr.len=Math.max(15,Math.min(140,(Y(g,m.y0[f])-p.y)/g.vy))}
+ draw()});
+function end(e){if(!drag)return;const d=drag;drag=null;if(d.moved)return;const p=pt(e),g=geo();
+ if(d.h&&(d.h.k==='body'||d.h.k==='tip'))m.groynes.splice(d.h.i,1);
+ else if(!d.h&&p.y>g.base-60&&p.y<H-18){if(!m.addGroyne((p.x-g.x0)/g.px))announce('Three groynes is the maximum')}
+ draw()}
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',()=>{drag=null});
+function announce(t){$('hud').textContent=t}
+cv.addEventListener('keydown',e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowDown')m.angle=Math.max(-MAXA,m.angle-2);
+ else if(e.key==='ArrowRight'||e.key==='ArrowUp')m.angle=Math.min(MAXA,m.angle+2);
+ else if(e.key==='g'||e.key==='G')m.addGroyne(m.L*(0.3+0.15*m.groynes.length));
+ else if(e.key==='Delete'||e.key==='Backspace')m.groynes.pop();else return;
+ e.preventDefault();draw()});
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Play'};
+$('reset').onclick=()=>{m.reset();draw();metrics()};
+$('clear').onclick=()=>{m.groynes.length=0;draw()};
+function loop(t){const dt=Math.min(0.05,(t-last)/1000||0);last=t;
+ if(playing){m.step(dt*+$('speed').value*(rm?0.5:1));phase+=dt*30*(m.angle===0?0:1)*(rm?0:1)}
+ else if(!rm)phase+=dt*30;
+ draw();metrics();requestAnimationFrame(loop)}
+new ResizeObserver(()=>{resize();draw()}).observe(cv);resize();draw();
+window.LongshoreLab={m,draw,setPlaying:v=>{playing=v}};
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
