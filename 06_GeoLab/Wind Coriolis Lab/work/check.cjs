@@ -6,6 +6,7 @@ for(const [n,v] of [['desktop',{width:1200,height:760}],['phone',{width:390,heig
  await p.goto('file://'+path.join(__dirname,'../outputs/wind-coriolis-lab.html'));await p.waitForTimeout(600);
  await p.click('#chips button:nth-child(3)');await p.waitForTimeout(1500);
  const ov=await p.evaluate(()=>({sw:document.documentElement.scrollWidth,cw:innerWidth,S:window.__lab.S.fric}));
+ await p.locator('canvas').scrollIntoViewIfNeeded();await p.waitForTimeout(100);
  const box=await p.locator('canvas').boundingBox();
  // drag latitude handle below equator
  const lx=box.x+box.width-62/2-8, ly=box.y+8+(box.height-54-16)*(1-(45+90)/180);
