@@ -376,8 +376,42 @@ def proposals(out, core=None):
                                                       [round(x1, 4), round(y1, 4)], [round(x0, 4), round(y1, 4)]]},
                           "caption_en": core.caption(cid) if cid else p["meaning"][:240],
                           "status": "proposed" if cid else "gap", "method": p["method"] or "model"})
+        triage(core, it, parts)
         items.append(dict(it, parts=parts))
     return items
+
+
+def triage(core, it, parts):
+    """Free rules that pre-fill the review page: obvious junk starts rejected, doubtful matches sort first, and every
+    linked part gets a role (subject if the Atlas connects it to the diagram's other labels, else mention)."""
+    import subjects as S
+    linked = [p for p in parts if p["concept"]]
+    for p in linked:
+        m, name = norm(p["label_en"]), norm(core.name(p["concept"]))
+        words = [w for w in m.split() if sum(c.isalpha() for c in w) >= 3]
+        p["doubt"] = ""
+        if not words:
+            p["auto"], p["doubt"] = "single letter, number or symbol", "junk"
+        elif m != name and p["method"] != "label_match":
+            near = difflib.SequenceMatcher(None, m, name).ratio() >= 0.75 or set(m.split()) <= set(name.split()) or set(name.split()) <= set(m.split())
+            if not near:
+                p["doubt"] = "model pick"
+        if p["method"] == "label_match" and m != name and not p.get("auto"):
+            nw, mw = set(name.split()) - STOP, set(m.split()) - STOP
+            if nw < mw:  # the concept name is only a part of the label ("Zone" for "Zone of aeration")
+                p["auto"], p["doubt"] = "concept matches only part of the label", "partial"
+    live = {p["concept"] for p in linked if not p.get("auto")}
+    main = collections.Counter(list(it.get("hints") or []) + [p["concept"] for p in linked if not p.get("auto")]).most_common(1)
+    keep = S.subject_cluster(S.Graph(), main[0][0], live)[0] if live and main else set()
+    for p in linked:
+        if p.get("auto"):
+            p["role"] = "mention"
+        elif p["concept"] in keep:
+            p["role"] = "subject"
+        else:
+            p["role"], p["doubt"] = "mention", p["doubt"] or "unconnected"
+    for p in parts:
+        p.setdefault("doubt", ""); p.setdefault("auto", ""); p.setdefault("role", "")
 
 
 REVIEW = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Review diagram labels</title>
@@ -390,17 +424,23 @@ main{padding:1rem;display:grid;gap:1.2rem}.card{background:#fff;border:1px solid
 rect{fill:rgba(40,120,220,.12);stroke:#2878dc;stroke-width:.003;cursor:pointer}rect.gap{stroke:#d08000;fill:rgba(208,128,0,.12)}rect.off{stroke:#999;fill:none;stroke-dasharray:.01}rect.hl{stroke-width:.008}
 table{border-collapse:collapse;width:100%}td{padding:.2rem .3rem;border-top:1px solid #eee;vertical-align:top}tr.hl{background:#eef5ff}tr.unl{background:#fff8ec}
 input.cid{width:6.5rem;font:12px ui-monospace,monospace}.nm{color:#555;font-size:12px}.src{color:#666;font-size:12px}h2{font-size:15px;margin:0 0 .2rem}
+@media(max-width:760px){.card{grid-template-columns:1fr}header{position:static;flex-wrap:wrap;gap:.4rem}main{padding:.5rem}td{padding:.35rem .3rem}}
 </style></head><body>
 <header><b>Diagram labels to review</b><span id="count"></span><span class="src">Linked labels are accepted unless you tick <b>reject</b>. You can also type another concept ID. Unlinked labels (no concept) are hidden; the toggle shows them, where a tick keeps one as a plain label.</span>
 <label><input type="checkbox" id="unl"> show unlinked</label>
 <button id="save">Download decisions.json</button></header><main id="list"></main>
 <script>
-const DATA = /*DATA*/null, NAMES = /*NAMES*/null, KEY = 'tgeo.annotate.decisions';
+const DATA = /*DATA*/null, NAMES = /*NAMES*/null, KEY = 'tgeo.annotate.decisions.v2';
+const doubts = it => it.parts.filter(p => p.concept && p.doubt).length;
+DATA.sort((a, b) => doubts(b) - doubts(a));
 let showUnl = false; const repaints = [];
 const dec = JSON.parse(localStorage.getItem(KEY) || '{}');
 const list = document.getElementById('list'), NS = 'http://www.w3.org/2000/svg';
-function state(it, p) { const d = (dec[it.key] = dec[it.key] || {skip: false, parts: {}}); return (d.parts[p.part] = d.parts[p.part] || {ok: !!p.concept, concept: p.concept}); }
-function persist() { localStorage.setItem(KEY, JSON.stringify(dec)); count(); }
+function state(it, p) { const d = (dec[it.key] = dec[it.key] || {skip: false, parts: {}}); return (d.parts[p.part] = d.parts[p.part] || {ok: !!p.concept && !p.auto, concept: p.concept, role: p.role || 'mention'}); }
+let remote = null, tmr = 0; const note = document.createElement('span'); note.className = 'src';
+function persist() { try { localStorage.setItem(KEY, JSON.stringify(dec)); } catch (e) {} count(); clearTimeout(tmr); tmr = setTimeout(remoteSave, 1500); }
+async function remoteSave() { if (!remote) return; try { await remote.doc('review/decisions').set({json: JSON.stringify({schema: 'tgeo-annotate-decisions-0.1', items: dec}), at: new Date().toISOString()}); note.textContent = 'saved for Claude'; } catch (e) { note.textContent = 'not saved for Claude'; } }
+(async () => { try { remote = await window.claude?.use?.('db'); } catch (e) {} if (remote) { document.querySelector('header').append(note); remoteSave(); } })();
 function count() { let n = 0, t = 0; for (const it of DATA) for (const p of it.parts) { t++; if (!dec[it.key]?.skip && state(it, p).ok) n++; } document.getElementById('count').textContent = n + ' of ' + t + ' labels accepted (ticked = rejected)'; }
 for (const it of DATA) {
   const card = document.createElement('section'); card.className = 'card';
@@ -408,22 +448,23 @@ for (const it of DATA) {
   const img = document.createElement('img'); img.src = it.src; img.alt = it.title; fig.append(img);
   const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 1 1'); svg.setAttribute('preserveAspectRatio', 'none'); fig.append(svg);
   const side = document.createElement('div');
-  const h = document.createElement('h2'); h.textContent = it.key + ' · ' + it.title; side.append(h);
+  const h = document.createElement('h2'); h.textContent = it.key + ' · ' + it.title + (doubts(it) ? ' · ' + doubts(it) + ' to check' : ' · looks fine'); side.append(h);
   const src = document.createElement('div'); src.className = 'src'; src.textContent = it.attribution; side.append(src);
   const skip = document.createElement('label'); const sk = document.createElement('input'); sk.type = 'checkbox';
   sk.checked = !!dec[it.key]?.skip; skip.append(sk, ' skip this image'); side.append(skip);
   const tb = document.createElement('table'); side.append(tb);
   const sync = () => card.classList.toggle('skip', sk.checked);
   sk.addEventListener('change', () => { (dec[it.key] = dec[it.key] || {skip: false, parts: {}}).skip = sk.checked; sync(); persist(); }); sync();
-  for (const p of it.parts) {
+  const order = [...it.parts].sort((a, b) => (!!b.concept && !!b.doubt) - (!!a.concept && !!a.doubt));
+  for (const p of order) {
     const s = state(it, p), [[x0, y0], , [x1, y1]] = p.region.norm_polygon;
     const r = document.createElementNS(NS, 'rect');
     r.setAttribute('x', x0); r.setAttribute('y', y0); r.setAttribute('width', x1 - x0); r.setAttribute('height', y1 - y0);
     svg.append(r);
     const tr = document.createElement('tr'), ok = document.createElement('input'), cid = document.createElement('input'), nm = document.createElement('div');
-    ok.type = 'checkbox'; const linked = () => !!s.concept; const sh = () => { ok.checked = linked() ? !s.ok : s.ok; ok.title = linked() ? 'tick = reject' : 'tick = keep as plain label'; tr.className = linked() ? '' : 'unl'; r.style.display = tr.style.display = (linked() || showUnl) ? '' : 'none'; }; cid.className = 'cid'; cid.value = s.concept || ''; cid.placeholder = 'no concept'; nm.className = 'nm';
+    ok.type = 'checkbox'; const linked = () => !!s.concept; const sh = () => { ok.checked = linked() ? !s.ok : s.ok; ok.title = linked() ? 'tick = reject' : 'tick = keep as plain label'; tr.className = linked() ? '' : 'unl'; role.style.display = linked() ? '' : 'none'; r.style.display = tr.style.display = (linked() || showUnl) ? '' : 'none'; }; cid.className = 'cid'; cid.value = s.concept || ''; cid.placeholder = 'no concept'; nm.className = 'nm';
     const td1 = document.createElement('td'), td2 = document.createElement('td'), td3 = document.createElement('td');
-    td1.append(ok); td2.textContent = p.label_en + (p.label_text !== p.label_en ? ' [' + p.label_text + ']' : ''); td3.append(cid, nm);
+    td1.append(ok); if (p.concept && p.doubt) tr.style.background = '#fff4e0'; td2.textContent = p.label_en + (p.label_text !== p.label_en ? ' [' + p.label_text + ']' : ''); const role = document.createElement('select'); for (const v of ['subject', 'mention']) role.add(new Option(v, v)); role.value = s.role || 'mention'; role.title = 'subject: the diagram is about this concept; mention: the label only appears in it'; role.addEventListener('change', () => { s.role = role.value; persist(); }); const why = document.createElement('div'); why.className = 'nm'; why.textContent = p.auto ? 'auto-rejected: ' + p.auto : p.doubt ? 'check: ' + p.doubt : ''; if (p.doubt) why.style.color = '#b45f00'; td3.append(cid, ' ', role, nm, why);
     tr.append(td1, td2, td3); tb.append(tr);
     const paint = () => { sh(); nm.textContent = s.concept ? (NAMES[s.concept] || 'not in Core') + ' · ' + (s.concept === p.concept ? p.method.replace('_', ' ') : 'your pick') : ''; r.setAttribute('class', !s.ok ? 'off' : s.concept ? '' : 'gap'); };
     ok.addEventListener('change', () => { s.ok = linked() ? !ok.checked : ok.checked; paint(); persist(); });
@@ -437,11 +478,18 @@ for (const it of DATA) {
 }
 count();
 document.getElementById('unl').addEventListener('change', e => { showUnl = e.target.checked; repaints.forEach(f => f()); });
-document.getElementById('save').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify({schema: 'tgeo-annotate-decisions-0.1', items: dec}, null, 1)], {type: 'application/json'});
+document.getElementById('save').addEventListener('click', async () => {
+  const text = JSON.stringify({schema: 'tgeo-annotate-decisions-0.1', items: dec}, null, 1);
+  try { const dl = await window.claude?.use?.('downloads'); if (dl) { await dl.save({filename: 'decisions.json', data: text}); return; } } catch (e) { if (e && e.code === 'declined') return; }
+  const blob = new Blob([text], {type: 'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'decisions.json'; a.click();
 });
 </script></body></html>"""
+
+
+def data_uri(path):
+    mime = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".svg": "image/svg+xml", ".webp": "image/webp"}[Path(path).suffix.lower()]
+    return "data:%s;base64,%s" % (mime, base64.b64encode(Path(path).read_bytes()).decode())
 
 
 def review(a):
@@ -449,11 +497,14 @@ def review(a):
     items = proposals(a.out, core)
     (a.out / "proposed.json").write_text(json.dumps({"schema": "tgeo-annotate-proposed-0.1", "items": items}, indent=1,
                                                      ensure_ascii=False), "utf-8")
+    done = set(read_json(a.out / "accepted.json")) if (a.out / "accepted.json").exists() else set()
+    for f in a.out.glob("decisions*.json"):  # images already reviewed in an earlier round are not shown again
+        done |= set(read_json(f)["items"])
     page = [dict({k: it[k] for k in ("key", "title", "attribution", "parts")},
-                 src=Path(os.path.relpath(ROOT / it["file"], a.out)).as_posix()) for it in items]
+                 src=data_uri(ROOT / it["file"]) if a.embed else Path(os.path.relpath(ROOT / it["file"], a.out)).as_posix()) for it in items if it["key"] not in done and (ROOT / it["file"]).exists()]
     names = {cid: core.name(cid) for cid in core.concepts}
     js = lambda v: json.dumps(v, ensure_ascii=False).replace("</", "<\\/")
-    (a.out / "review.html").write_text(REVIEW.replace("/*DATA*/null", js(page)).replace("/*NAMES*/null", js(names)), "utf-8")
+    (a.out / ("review-embedded.html" if a.embed else "review.html")).write_text(REVIEW.replace("/*DATA*/null", js(page)).replace("/*NAMES*/null", js(names)), "utf-8")
     n = sum(len(i["parts"]) for i in items)
     linked = sum(p["concept"] is not None for i in items for p in i["parts"])
     print("review.html: %d images, %d labels, %d linked to a concept, %d without" % (len(items), n, linked, n - linked))
@@ -487,6 +538,8 @@ def accept(a):
             q.update(concept=cid, caption_en=core.caption(cid) if cid else p["caption_en"], status="accepted" if cid else "gap")
             if cid != p["concept"]:
                 q["method"] = "manual"
+            if cid:
+                q["role"] = s.get("role") or p.get("role") or "mention"
             parts.append(q)
         if not any(p["concept"] for p in parts):
             continue
@@ -536,6 +589,7 @@ def main():
     ap.add_argument("--skip-commons", action="store_true", help="fetch: textbook figures only (if Wikimedia is refusing)")
     ap.add_argument("--per-concept", type=int, default=2, help="Commons candidates kept per concept, best score first")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--embed", action="store_true", help="review: put the images inside review.html (one file, e.g. for an artifact)")
     ap.add_argument("--out", type=Path, default=VIS / "annotate")
     a = ap.parse_args()
     a.out = a.out.resolve()
