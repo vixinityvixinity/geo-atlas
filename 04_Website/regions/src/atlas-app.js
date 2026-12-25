@@ -982,6 +982,7 @@ function draggable(el, key, handle = el, onFirst, persist = true) {
   });
   addEventListener('pointermove', e => {
     if (!start || e.pointerId !== start.id) return;
+    if (e.buttons === 0) { start = null; el.classList.remove('dragging'); return; }
     if (!moved) { if (Math.hypot(e.clientX - start.cx, e.clientY - start.cy) < 5) return; moved = true; el.classList.add('dragging'); handle.setPointerCapture?.(e.pointerId); if (onFirst) { onFirst(); const p = el._pos || { x: 0, y: 0 }; start.x = e.clientX - p.x; start.y = e.clientY - p.y; } }
     place(el, e.clientX - start.x, e.clientY - start.y);
   });
