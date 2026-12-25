@@ -808,7 +808,7 @@ function sideDiagram(win, list, id, open, asked) {
     new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { dw.querySelectorAll('figure.diagram').forEach(fitParts); fitDiagramHeight(dw); if (dw._sized && dw._manual) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');
-  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) buildDiagram(d, id, body); dw._id = id; }
+  if (dw._id !== id) { closePeek(); body.replaceChildren(); for (const d of list) { const fig = buildDiagram(d, id, body), ctl = fig.querySelector('.zoom-ctl'); if (ctl) { fig.classList.add('ctl-out'); fig.append(ctl); } } dw._id = id; /* zoom buttons sit beside the caption, never over a label */ }
   dw.querySelector('header b').textContent = list.length === 1 ? list[0].title : list.length + ' diagrams';
   if (open) { dw.hidden = false; dw.style.zIndex = ++topZ; requestAnimationFrame(() => { fitDiagramHeight(dw); clampInto(dw); body.querySelectorAll('figure.diagram').forEach(fitParts); }); }
 }

@@ -318,6 +318,9 @@ details.provisional > summary::after { content: " ◦"; color: var(--muted, #8a5
 .win-close:hover { background: var(--surface); }
 .diagram-body { flex: 1; overflow: auto; padding: 0 .9rem .9rem; overscroll-behavior: contain; }
 .diagram-body .diagram { margin: 0 0 1rem; }
+.diagram.ctl-out { position: relative; }
+.diagram.ctl-out .zoom-ctl { right: 0; bottom: 0; opacity: .85; }
+.diagram.ctl-out figcaption { padding-right: 84px; min-height: 40px; }
 .diagram-thumb { display: flex; align-items: center; gap: .7rem; width: 100%; text-align: left; padding: .4rem; margin: .4rem 0; border-radius: 14px; background: var(--surface); font-weight: 600; font-size: .86rem; transition: scale .12s ease-out; }
 .diagram-thumb:active { scale: .98; }
 .thumb-svg { flex: none; width: 92px; pointer-events: none; }
