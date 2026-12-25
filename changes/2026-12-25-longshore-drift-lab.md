@@ -1,0 +1,3 @@
+## Longshore Drift Lab (GeoLab simulation, candidate)
+
+Added 06_GeoLab/Longshore Drift Lab: standalone one-line shoreline model. The reader drags the wave arrow to set the angle and taps the shore to place, move and lengthen groynes; sand accretes updrift and erodes downdrift with the sediment budget conserved. Copied to 04_Website/src/geolab with an entry in simulation-assets.json. Concept links proposed, no asset ID allocated. Sources are those actually opened (Hanson GENESIS, CoastalWiki); Pelnard-Considere is cited second-hand. Model and phone/desktop/small-window checks under work/. Uses the shared GeoLab shell (story, stage, dock); work/inline.py inlines it.
