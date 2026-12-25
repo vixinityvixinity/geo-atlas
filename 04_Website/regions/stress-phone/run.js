@@ -30,10 +30,11 @@
     out.still = await film(700, () => {}); // the display's own rate: 60, 120, or 30 in Low Power Mode
     const at = w.worldPosition(m.nodes.length - 1), go = c => w.flyTo(c, { instant: true });
     const pan = z => (t, k) => go({ x: at.x + 420 * Math.sin(t * 2.2) / z, y: at.y + 300 * Math.cos(t * 1.7) / z, z });
-    const hadDetails = !!document.getElementById('atlas-evidence'), ready = () => !document.getElementById('atlas-evidence');
+    const hadDetails = !!document.getElementById('atlas-evidence'), ready = () => __atlas.evidenceReady(m.nodes.at(-1).id);
     s.bench = true;
     const from = performance.now();
     if (hadDetails) {
+      __atlas.loadEvidence(m.nodes.at(-1).id).catch(() => {});
       say({ kind: 'step', text: 'Moving while details load' }); out.whileLoading = await film(3000, pan(.6));
       out.details = await until(ready, 60000) ? Math.round(performance.now() - from) : 'timeout';
     }

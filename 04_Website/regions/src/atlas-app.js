@@ -235,21 +235,55 @@ function footnote(note, heading) {
 
 // ---------------------------------------------------------------- browse
 // Findings, claims, descriptions and link justifications are only needed by the inspector (most of the Core JSON).
-// A release ships them as a separate payload, unpacked in short slices once the map is idle or a concept is opened.
-let panelSerial = 0, evidencePromise = null;
-const evidenceReady = () => !$('atlas-evidence');
-function loadEvidence() {
+// A release ships them in files grouped by concept id (08_Tools/build_site.py); a concept's file is fetched when it opens.
+let panelSerial = 0;
+const shardState = new Map(); // file name -> Promise while loading, true once merged
+let shardIndex = null;
+function shards() {
   const tag = $('atlas-evidence');
-  if (!tag) return Promise.resolve();
-  return evidencePromise ||= (() => {
-    // A release keeps the payload in a hashed script file (data-src) so startup never scans it. Local previews inline it.
-    return tag.dataset.src ? new Promise((resolve, reject) => {
-      window.atlasEvidence = resolve;
-      const script = document.createElement('script');
-      script.src = tag.dataset.src; script.onerror = () => reject(new Error('Could not load ' + tag.dataset.src));
-      document.head.append(script);
-    }) : Promise.resolve(tag.textContent);
-  })().then(inflateAside).then(unpackEvidence).then(() => tag.remove());
+  if (!tag) return null;
+  return shardIndex ||= { first: tag.dataset.first.split(','), files: tag.dataset.files.split(',') };
+}
+function shardOf(id) {
+  const index = shards();
+  if (!index || !original) return null;
+  if (!conceptRows().has(id)) return null; // staged records have no text file
+  let lo = 0, hi = index.first.length - 1;
+  while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (index.first[mid] <= id) lo = mid; else hi = mid - 1; }
+  return index.files[lo];
+}
+let rowsFor = null, conceptMap = null, relationMap = null, seen = {};
+function rowMaps() {
+  if (rowsFor !== original) { rowsFor = original; conceptMap = new Map(original.concepts.map(c => [c.id, c])); relationMap = new Map(original.relationships.map(r => [r.id, r])); seen = {}; }
+}
+function conceptRows() { rowMaps(); return conceptMap; }
+// With no argument: is every concept's text here? With an id: is that concept's text here?
+function evidenceReady(id) {
+  const index = shards();
+  if (!index) return true;
+  if (id === undefined) return index.files.every(f => shardState.get(f) === true);
+  const file = shardOf(id);
+  return !file || shardState.get(file) === true;
+}
+function loadShard(file) {
+  if (shardState.has(file)) return shardState.get(file) === true ? Promise.resolve() : shardState.get(file);
+  const pending = new Promise((resolve, reject) => {
+    // The shard script reports itself by name, so any number may be in flight.
+    (window.atlasEvidenceWaiters ||= new Map()).set(file, resolve);
+    if (!window.atlasEvidence) window.atlasEvidence = (name, payload) => window.atlasEvidenceWaiters.get(name)?.(payload);
+    const script = document.createElement('script');
+    script.src = file; script.onerror = () => { shardState.delete(file); reject(new Error('Could not load ' + file)); };
+    document.head.append(script);
+  }).then(inflateAside).then(unpackEvidence).then(() => { shardState.set(file, true); });
+  shardState.set(file, pending);
+  return pending;
+}
+// loadEvidence(id): that concept's text. loadEvidence(): everything (tests, saved-for-offline use).
+function loadEvidence(id) {
+  const index = shards();
+  if (!index) return Promise.resolve();
+  if (id !== undefined) { const file = shardOf(id); return file ? loadShard(file) : Promise.resolve(); }
+  return index.files.reduce((chain, file) => chain.then(() => loadShard(file)), Promise.resolve()).then(() => { $('atlas-evidence')?.remove(); });
 }
 // Decode base64 and gzip in a worker. Hosts that disallow blob workers use the same decoder here.
 function inflateAside(payload) {
@@ -263,32 +297,31 @@ function inflateAside(payload) {
     worker.postMessage(payload);
   }).catch(() => inflate(payload));
 }
-// One JSON row block per line (08_Tools/build_site.py). Parsing it whole stalls a phone for several frames, right
-// while the camera flies to the first tapped concept, so parse for a few milliseconds and let the map draw between.
+// One JSON row block per line (08_Tools/build_site.py): [key, rows]. Parsing a file whole stalls a phone for several frames,
+// right while the camera flies to the tapped concept, so parse for a few milliseconds and let the map draw between.
 async function unpackEvidence(buffer) {
   activate?.();
-  const bytes = new Uint8Array(buffer), utf8 = new TextDecoder(), lists = {};
+  const bytes = new Uint8Array(buffer), utf8 = new TextDecoder();
+  rowMaps();
+  const rows = { concepts: conceptMap, relationships: relationMap };
   let end = performance.now() + 4;
   for (let from = 0, to; from < bytes.length; from = to + 1) {
     to = bytes.indexOf(10, from);
     if (to < 0) to = bytes.length;
-    const [key, start, rows] = JSON.parse(utf8.decode(bytes.subarray(from, to)));
-    // Concepts and relationships are already on the map: complete those records in place.
-    if (original[key]) rows.forEach((row, i) => Object.assign(original[key][start + i], row));
-    else (lists[key] ||= []).push(...rows);
+    const [key, batch] = JSON.parse(utf8.decode(bytes.subarray(from, to)));
+    if (rows[key]) {
+      // Concepts and relationships are already on the map: complete those records in place.
+      for (const row of batch) { const target = rows[key].get(row.id); if (target) Object.assign(target, row); }
+    } else {
+      // A claim cited by two concepts arrives in two files: keep one copy.
+      const have = (seen[key] ||= new Set((original[key] ||= []).map(r => r.id)));
+      for (const row of batch) if (!have.has(row.id)) { have.add(row.id); original[key].push(row); }
+    }
     if (performance.now() > end) {
       await new Promise(resolve => setTimeout(resolve));
       end = performance.now() + 4;
     }
   }
-  Object.assign(original, lists);
-}
-// Fetch it early, so the first concept opens complete, unless the reader asked to save data.
-if ($('atlas-evidence') && !navigator.connection?.saveData) addEventListener('atlas-loaded', () => setTimeout(() => {
-  (window.requestIdleCallback || setTimeout)(() => loadEvidence().catch(() => {}));
-}, 1500), { once: true });
-if (!world.state.gpu) {
-  for (const type of ['pointerdown', 'keydown', 'wheel']) addEventListener(type, () => { loadEvidence().catch(() => {}); }, { once: true, passive: true });
 }
 function setPanel(title) { panelSerial++; panelContent.replaceChildren(); $('sheetTitle').textContent = title; $('browseBack').hidden = focus < 0 && world.selected < 0; syncChrome(); }
 function renderBrowse(open = false, headingFocus = false) {
@@ -448,7 +481,7 @@ function showArticle(id, parent) { // owner-authored article: its own layer, alw
 function showDefinition(concept, parent) {
   const description = concept.description;
   const composed = !description?.en && (concept.description_findings || []).map(id => (original.scientific_findings || []).find(f => f.id === id)?.statement).filter(Boolean).join(' ');
-  const pending = !evidenceReady() && !description?.en;
+  const pending = !evidenceReady(concept.id) && !description?.en;
   element('p', description?.en || composed || (pending ? 'Loading description…' : concept.summary) || 'No description available.', parent, 'definition');
   if (composed) element('p', 'provisional · composed from single-model-checked findings (see References)', element('div', '', parent, 'description-sources'));
   else if (isProvisional(concept)) element('p', PROVISIONAL_NOTE, parent, 'provisional-note').title = 'Checked once by a single model against its cited source; not yet independently reviewed.';
@@ -469,8 +502,9 @@ function showDefinition(concept, parent) {
     } else if (source.kind === 'core_claim') {
       // The first inspector renders before the claims arrive. renderDetail
       // refreshes it after hydration, including the statement and PDF pages.
-      if (!evidenceReady()) continue;
-      const claim = original.claims.find(c => c.id === source.claim_id);
+      if (!evidenceReady(concept.id)) continue;
+      const claim = (original.claims || []).find(c => c.id === source.claim_id);
+      if (!claim) continue;
       const record = element('details', '', sources);
       element('summary', 'Textbook claim ' + source.claim_id, record);
       element('p', claim.statement, record);
@@ -1019,7 +1053,8 @@ function peek(part, g, here) {
   peekPart = part; peekCard.dataset.here = here;
   const target = part.concept && model.index ? model.index.get(part.concept) : undefined, n = target !== undefined ? model.nodes[target] : null;
   const c = n && n.concept || {};
-  const text = (c.description && c.description.en) || (evidenceReady() && (c.description_findings || []).map(f => (original.scientific_findings || []).find(x => x.id === f)?.statement).filter(Boolean).join(' ')) || c.summary || part.caption_en;
+  const text = (c.description && c.description.en) || (evidenceReady(n && n.id) && (c.description_findings || []).map(f => (original.scientific_findings || []).find(x => x.id === f)?.statement).filter(Boolean).join(' ')) || c.summary || part.caption_en;
+  if (n && !(c.description && c.description.en) && !evidenceReady(n.id)) loadEvidence(n.id).then(() => { if (peekPart === part) peek(part, g, here); }).catch(() => {});
   const go = Boolean(n) && part.concept !== here;
   peekCard.replaceChildren();
   const head = element('div', '', peekCard, 'peek-head'); element('b', n ? en(n) : part.label_en, head); if (document.body.classList.contains('dev')) element('small', part.part + ' → ' + (part.concept || 'no concept'), head); if (go) element('span', '›', head, 'peek-go');
@@ -1121,7 +1156,7 @@ function renderDetail(i, into, win) {
     pageList(list, rel, e => { const o = e.a === i ? e.b : e.a; listButton(list, en(model.nodes[o]), String(e.type || 'related').replaceAll('_', ' ') + ' · provisional' + (e.w != null ? ' · strength ' + e.w.toFixed(2) : ''), () => locate(o), { color: colorOf(model.nodes[o]), proposed: model.nodes[o].status === 'proposed' }); });
   }
   if (n.status === 'core') renderReferences(n.id);
-  if (!evidenceReady()) { const serial = panelSerial; loadEvidence().then(() => { if (serial === panelSerial && model.nodes[i] === n) detail(i); }).catch(() => {}); }
+  if (!evidenceReady(n.id)) { const serial = panelSerial; loadEvidence(n.id).then(() => { if (serial === panelSerial && model.nodes[i] === n) detail(i); }).catch(() => {}); }
   if (!earlySheet) { setSheet(true, true); h.focus({ preventScroll: true }); }
 }
 function locate(i, { collapse = false } = {}) {
@@ -1270,7 +1305,7 @@ if (!original) for (const type of ['pointerdown','wheel','keydown','click','hash
   window.addEventListener(type, () => activate?.(), { capture: true, once: true, passive: true });
 }
 window.addEventListener('hashchange', followAtlasLink);
-const api = { world, load, loadEvidence, get data() { return original; }, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
+const api = { world, load, loadEvidence, evidenceReady, get data() { return original; }, get model() { return model; }, get dataset() { return current && current.key; }, locate, focusOn, openSearch, setDark, get sheet() { return sheet; }, built };
 if (original) window.__atlas = api;
 else Object.defineProperty(window, '__atlas', { configurable: true, get() { activate?.(); return api; } });
 (async () => {

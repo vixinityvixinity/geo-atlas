@@ -22,6 +22,7 @@ STARTUP_FIELDS = {
     "relationships": {"id", "from", "to", "type", "strength", "visibility", "scientific_status"},
 }
 EVIDENCE_CHUNK = 64 * 1024  # characters of JSON per line: small enough to parse inside one frame on a phone
+SHARD_CHARS = 768 * 1024  # characters of JSON per concept-text file: about 40 files today, one fetch per opened concept
 PYTHON = [sys.executable, "-B", "-X", "utf8"]
 
 
@@ -78,29 +79,83 @@ def revision():
 
 
 def split_startup(full):
-    """Move inspector-only data out of `full`. Returns [key, value] rows for evidence_lines."""
-    heavy = [[key, full.pop(key)] for key in EVIDENCE_KEYS if key in full]
+    """Move inspector-only data out of `full`. Returns {key: rows}; concept and relationship rows keep their id."""
+    heavy = {key: full.pop(key) for key in EVIDENCE_KEYS if key in full}
     for key, fields in STARTUP_FIELDS.items():
-        details = [{name: value for name, value in row.items() if name not in fields} for row in full[key]]
+        details = [{"id": row["id"], **{name: value for name, value in row.items() if name not in fields | {"id"}}}
+                   for row in full[key]]
         full[key] = [{name: value for name, value in row.items() if name in fields} for row in full[key]]
-        heavy.append([key, details])
+        heavy[key] = details
     return heavy
 
 
-def evidence_lines(heavy, dump):
-    """One JSON document per line: [key, index of the first row, rows]. The page parses a few lines per frame."""
-    lines = []
-    for key, rows in heavy:
-        start, batch, size = 0, [], 0
-        for i, row in enumerate(rows):
-            text = dump(row)
-            if batch and size + len(text) > EVIDENCE_CHUNK:
-                lines.append(f'["{key}",{start},[{",".join(batch)}]]')
-                start, batch, size = i, [], 0
-            batch.append(text)
-            size += len(text)
-        lines.append(f'["{key}",{start},[{",".join(batch)}]]')
-    return "\n".join(lines)
+def description_claims(concept):
+    sources = (concept.get("description") or {}).get("sources") or {}
+    return {source["claim_id"] for source in sources.values() if source.get("kind") == "core_claim"}
+
+
+def evidence_shards(heavy, concepts, startup_links, dump):
+    """Group the inspector data by concept. Returns [(first concept id, text)]; each text holds JSON lines
+    [key, rows]. A row sits in the shard of every concept that shows it (a claim cited by two concepts is in two)."""
+    ids = sorted(row["id"] for row in concepts)
+    known = set(ids)
+    pieces = {i: {} for i in ids}  # concept id -> key -> {row id: row}
+
+    def put(concept_id, key, row):
+        if concept_id in known:
+            pieces[concept_id].setdefault(key, {})[row["id"]] = row
+
+    findings = {row["id"]: row for row in heavy.get("scientific_findings", [])}
+    sources = {row["id"]: row for row in heavy.get("finding_sources", [])}
+    claims = {row["id"]: row for row in heavy.get("claims", [])}
+    for row in heavy["concepts"]:
+        put(row["id"], "concepts", row)
+    for link, row in zip(startup_links, heavy["relationships"], strict=True):
+        put(link["from"], "relationships", row)
+    for row in findings.values():
+        for owner in {row.get("subject"), row.get("related")} - {None}:
+            put(owner, "scientific_findings", row)
+            if row["id"] in sources:
+                put(owner, "finding_sources", sources[row["id"]])
+    for row in claims.values():
+        for owner in {row.get("subject"), row.get("related")} - {None}:
+            put(owner, "claims", row)
+    for concept in concepts:
+        for claim_id in description_claims(concept):
+            put(concept["id"], "claims", claims[claim_id])
+    # Every row must reach at least one shard, or the page would silently lose it.
+    for key, rows in (("scientific_findings", findings), ("finding_sources", sources), ("claims", claims)):
+        lost = {rid for rid in rows if not any(rid in p.get(key, {}) for p in pieces.values())}
+        if lost:
+            raise ValueError(f"{len(lost)} {key} rows belong to no concept, e.g. {sorted(lost)[:3]}")
+    shards, current, size, first = [], [], 0, None
+
+    def close():
+        lines = []
+        for key in ("concepts", "relationships", "scientific_findings", "finding_sources", "claims"):
+            rows = [dump(row) for part in current for row in part.get(key, {}).values()]
+            batch, chars = [], 0
+            for text in rows:
+                if batch and chars + len(text) > EVIDENCE_CHUNK:
+                    lines.append(f'["{key}",[{",".join(batch)}]]')
+                    batch, chars = [], 0
+                batch.append(text)
+                chars += len(text)
+            if batch:
+                lines.append(f'["{key}",[{",".join(batch)}]]')
+        shards.append((first, "\n".join(lines)))
+
+    for concept_id in ids:
+        cost = sum(len(dump(row)) for rows in pieces[concept_id].values() for row in rows.values())
+        if current and size + cost > SHARD_CHARS:
+            close()
+            current, size, first = [], 0, None
+        first = first or concept_id
+        current.append(pieces[concept_id])
+        size += cost
+    if current:
+        close()
+    return shards
 
 
 def load_core(data):
@@ -202,19 +257,22 @@ def build():
         def pack(text):
             return base64.b64encode(gzip.compress(text.encode("utf-8"), mtime=0)).decode("ascii")
 
-        # Findings, claims, descriptions and link justifications only feed the inspector. Ship them as a separate lazy
-        # payload so startup parses about a fifth of the Core JSON. The type is not application/gzip: the shell inflates it on demand.
+        # Findings, claims, descriptions and link justifications only feed the inspector. They ship as concept-grouped
+        # files (sorted by concept id), fetched only for the concept being opened. The type is not application/gzip:
+        # the shell inflates a file on demand.
         full = json.loads(payload)
         heavy = split_startup(full)
-        for key, rows in heavy:
-            if key in STARTUP_FIELDS and [dict(a, **b) for a, b in zip(full[key], rows, strict=True)] != records[key]:
+        for key, fields in STARTUP_FIELDS.items():
+            if [dict(a, **b) for a, b in zip(full[key], heavy[key], strict=True)] != records[key]:
                 raise ValueError(f"Startup split lost {key} data")
         def dump(value):
             return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        # Even inline, scanning ~3 MB of text delays first paint on phones, so it lives in a hashed script file.
-        evidence_text = pack(evidence_lines(heavy, dump))
-        evidence_name = "evidence-" + hashlib.sha256(evidence_text.encode()).hexdigest()[:20] + ".js"
-        (dist / evidence_name).write_bytes(f'window.atlasEvidence("{evidence_text}");\n'.encode())
+        shard_files = []
+        for first, text in evidence_shards(heavy, records["concepts"], full["relationships"], dump):
+            packed = pack(text)
+            name_ = "evidence-" + hashlib.sha256(packed.encode()).hexdigest()[:20] + ".js"
+            (dist / name_).write_bytes(f'window.atlasEvidence("{name_}","{packed}");\n'.encode())
+            shard_files.append((first, name_))
         # Diagram links carry their figure images, so they get their own lazy file, loaded only for a concept that has one.
         diagrams = full.pop("diagrams", [])
         diagram_ids = sorted(({d.get("main") for d in diagrams} | {p.get("concept") for d in diagrams for p in d["parts"]}) - {None})
@@ -223,7 +281,8 @@ def build():
         (dist / diagrams_name).write_bytes(f'window.atlasDiagrams("{diagrams_text}");\n'.encode())
         evidence_tag = (f'<script id="atlas-diagrams" type="application/gzip-lazy" data-src="{diagrams_name}" '
                         f'data-ids="{",".join(diagram_ids)}"></script>') if diagrams else ""
-        evidence = f'<script id="atlas-evidence" type="application/gzip-lazy" data-src="{evidence_name}"></script>'
+        evidence = (f'<script id="atlas-evidence" type="application/gzip-lazy" data-first="{",".join(f for f, _ in shard_files)}" '
+                    f'data-files="{",".join(n for _, n in shard_files)}"></script>')
         html = html.replace('<script id="atlas-data" type="application/json">' + payload,
                             evidence + evidence_tag + '<script id="atlas-data" type="application/gzip">' + pack(dump(full)))
         overview = pack(overview)

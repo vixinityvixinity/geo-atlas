@@ -116,7 +116,7 @@ async function trial(browser, drag, warm = false) {
     // Keep the post-gesture memory sample comparable with earlier releases.
     // A tap must still hydrate its own content without test assistance.
     if (drag) await page.evaluate(() => __atlas.loadEvidence());
-    await page.waitForFunction(() => !document.getElementById('atlas-evidence'));
+    await page.waitForFunction(id => __atlas.evidenceReady(id), id);
     await idle();
     if (!drag) {
       assert.deepEqual(await page.evaluate(() => [window.sheetClicks, __atlas.sheet.open]),
