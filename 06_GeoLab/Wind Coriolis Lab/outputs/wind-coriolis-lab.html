@@ -5,53 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wind and Coriolis Lab · TGeo Atlas</title>
 <style>
-:root{font:15px/1.45 system-ui,sans-serif;color:#24372e;background:#f7f5ec;--ink:#17392e;--muted:#52655a;--teal:#0b6357;--line:#dadfd2}
+/*GL-CSS*/
+/* GeoLab shell 0.1: one layout for every lab. Stage, story, dock. Responds to its own width, so it fits a page, a window or a phone sheet. */
+:root{--gl-ease:cubic-bezier(.23,1,.32,1);--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{display:grid;grid-template-columns:minmax(15rem,22rem) minmax(0,1fr);height:100dvh;overflow:hidden}
-aside{padding:1rem 1.1rem;overflow:auto;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:.6rem}
-.brand{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:750}
-h1{font:2rem/1.05 Georgia,serif;letter-spacing:-.04em;color:var(--ink);margin:0}
-p{margin:0}aside>*{flex-shrink:0}
-#story{min-height:7.5rem}
-#story h2{font-size:1rem;margin:0 0 .25rem;color:var(--ink)}
-#story p{color:#2c4439}
-.chips{display:flex;flex-wrap:wrap;gap:.35rem}
-button{font:inherit;min-height:44px;border:1px solid #8b9d90;border-radius:.6rem;padding:.2rem .7rem;background:#fff;color:var(--ink);cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:#fff}
-details{color:var(--muted);font-size:.86rem}
-summary{min-height:44px;display:flex;align-items:center;color:var(--teal);font-weight:650;cursor:pointer}
-details ul{margin:.2rem 0 .5rem;padding-left:1.1rem}
-a{color:var(--teal)}
-#stage{position:relative;min-width:0;min-height:0}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+body{container:gl/inline-size}
+html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 system-ui,sans-serif;color:#24372e;background:#f1f0e2}
+.gl{position:relative;height:100dvh;display:grid;grid-template-rows:minmax(10rem,46%) minmax(0,1fr);overflow:hidden}
+.gl-stage{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:.6rem .75rem;background:#e9ecd8;overflow:auto}
+.gl-stage figure{margin:0;min-width:0}
+.gl-stage canvas{display:block;width:100%;height:auto;max-height:100%;border-radius:.6rem;touch-action:pan-y}
+.gl-stage figcaption{font-size:.84rem;color:var(--muted);padding:.2rem .2rem 0;min-height:2.6em}
+.gl-stage h3{font:700 .72rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .2rem}
+.gl-visuals{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.gl-read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .8rem;margin:0}
+.gl-read div{min-width:0}.gl-read dt{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-read dd{margin:0;font:700 1.15rem/1.2 system-ui;font-variant-numeric:tabular-nums;color:var(--ink)}.gl-read small{font-size:.7rem;font-weight:500}
+.gl-story{overflow:auto;padding:1rem 1.1rem calc(5.5rem + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.gl-story .brand{font:750 .72rem system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.gl-story h1{font:clamp(1.9rem,6cqw,3rem)/1.05 Georgia,serif;letter-spacing:-.04em;color:var(--ink);margin:.2rem 0 .5rem}
+.gl-story h2{font-size:1.05rem;margin:1.1rem 0 .3rem}.gl-story p{margin:.4rem 0 .8rem;max-width:36rem}
+.gl-story .intro,.gl-story .note{color:var(--muted)}.gl-story .note{font-size:.88rem}
+.gl-story details{border-top:1px solid var(--line);margin-top:.5rem}.gl-story ul{padding-left:1.2rem;max-width:36rem}
+.gl-scrub{display:inline-block;padding:0 .3em;border-radius:.4em;background:#0b635714;color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;border-bottom:2px dotted var(--teal);cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.gl-dock{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:70%;display:flex;flex-direction:column;border-radius:1.1rem 1.1rem 0 0;background:rgba(255,253,246,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 -6px 28px #0a2a2226,0 0 0 1px #17392e14;padding:0 1rem env(safe-area-inset-bottom)}
+.gl-grip{flex:none;width:100%;height:2.75rem;min-height:44px;margin-bottom:-.9rem;border:0;background:none;cursor:grab;padding:0;position:relative;touch-action:none}
+.gl-grip::after{content:"";position:absolute;left:50%;top:.7rem;width:2.5rem;height:.3rem;margin-left:-1.25rem;border-radius:9px;background:#17392e33}
+.gl-bar{flex:none;display:flex;align-items:center;gap:.6rem;padding-bottom:.6rem}.gl-bar .grow{flex:1}
+.gl-more{overflow:auto;min-height:0;max-height:0;transition:max-height .45s var(--gl-ease)}
+.gl-dock.open .gl-more{max-height:60dvh;padding-bottom:1rem}
+.gl-more label{display:block;font-size:.9rem;font-weight:620}.gl-more .sliders{display:grid;gap:.15rem}
+.gl-more .sliders label{display:flex;justify-content:space-between;gap:.5rem}
+.value{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
+.gl-more .card,.gl-more fieldset{border:0;padding:0;margin:0 0 .8rem;background:none;min-width:0}
+.gl-more h2,.gl-more h3{font-size:1rem;margin:.2rem 0 .3rem}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);touch-action:pan-y}
+select,button,summary{min-height:44px;font:inherit}
+select,button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .8rem;background:#fff;color:var(--ink);cursor:pointer;transition:transform .14s var(--gl-ease),background-color .14s,color .14s}
+select{width:100%;margin:.2rem 0 .6rem}button:active{transform:scale(.97)}
+button.primary,button[aria-pressed=true].tog,.wind-picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gl-dock .gl-grip{border:0;background:none}
+summary{cursor:pointer;display:list-item;padding:.5rem 0;color:var(--teal);font-weight:650}
+.row,.wind-picker{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.winds{display:grid;gap:.4rem}
+.check{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:620}.check input{width:1.4rem;height:1.4rem;accent-color:var(--teal)}
+.note{font-size:.86rem;color:var(--muted)}
 :focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
-@media(max-width:46rem){
- body{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
- aside{border-right:0;border-bottom:1px solid var(--line);padding:.55rem .8rem;max-height:42dvh;gap:.3rem}
- h1{font-size:1.3rem}.brand{display:none}
- #story{min-height:0}#story p{font-size:.9rem}
+[hidden]{display:none!important}a{color:var(--teal)}
+canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.gl-more{transition:none}button{transition:none}button:active{transform:none}}
+/* wide container: stage left, story right, dock floats on the stage and can be dragged */
+@container gl (min-width:46rem){
+ .gl{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(17rem,25rem)}
+ .gl-stage{padding:1rem 1.2rem 5.2rem}.gl-read dd{font-size:1.35rem}
+ .gl-story{padding:2.4rem 1.6rem 2rem}
+ .gl-dock{left:1rem;right:auto;bottom:1rem;width:min(23rem,calc(100% - 25.5rem - 2rem));max-height:calc(100% - 2rem);border-radius:1.1rem;padding-bottom:0}
+ .gl-grip{cursor:grab}
 }
+/* short window (a small floating window): shrink chrome */
+@container gl (max-width:30rem){.gl-read{gap:.3rem .5rem}.gl-read dd{font-size:.98rem}.gl-read dt{font-size:.66rem}.gl-story h1{font-size:1.7rem}}
+/*END-GL-CSS*/
+#story h2{font-size:1rem;margin:.6rem 0 .25rem;color:var(--ink)}
+.gl-stage{padding:0;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;max-height:none;border-radius:0;touch-action:none}
+@container gl (min-width:46rem){#c{bottom:5.2rem}}
+.gl-bar .chips{display:flex;gap:.35rem;flex-wrap:wrap}
+.gl-bar button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gl-story{padding-bottom:6rem}
 </style>
 </head>
 <body>
-<aside>
- <div><div class="brand">TGeo Atlas / GeoLab</div><h1>Wind and Coriolis</h1></div>
+<div class="gl">
+<section class="gl-stage" aria-label="Simulation"><canvas id="c" role="img" aria-label="Map of wind around a high and a low pressure centre. Drag the H, L, probe, latitude bar or friction bar."></canvas></section>
+<aside class="gl-story">
+ <div class="brand">TGeo Atlas / GeoLab</div><h1>Wind and Coriolis</h1>
  <div id="story" aria-live="polite"></div>
- <div class="chips" id="chips" role="group" aria-label="Story steps"></div>
  <details><summary>Method and limits</summary>
-  <p>Steady, horizontal balance per unit mass: pressure-gradient force (−∇p/ρ), Coriolis force (f = 2Ω sin φ) and linear surface drag (−k·wind). Solving the three-way balance gives the wind at each point; particles are carried along that fixed field.</p>
-  <ul>
+  <p class="note">Steady, horizontal balance per unit mass: pressure-gradient force (&minus;&nabla;p/&rho;), Coriolis force (f = 2&Omega; sin &phi;) and linear surface drag (&minus;k&middot;wind). Solving the three-way balance gives the wind at each point; particles are carried along that fixed field.</p>
+  <ul class="note">
    <li>Linear drag stands in for boundary-layer friction. Real friction depends on roughness, height and stability.</li>
-   <li>f is held constant over the map (an f-plane), and the map is flat, about 3000 km wide.</li>
+   <li>f is held constant over the map (an f-plane); the map is flat, about 3000 km wide.</li>
    <li>Steady state only: no acceleration, no curvature (gradient-wind) term, no moving pressure systems.</li>
-   <li>Near the equator f is almost zero, so geostrophic balance does not exist. The model then lets the wind run down the gradient, limited only by drag; actual tropical winds are set by other terms this lab omits, so speeds there are exaggerated and the speed colour is capped.</li>
-   <li>Pressure centres are Gaussian bumps with fixed width. Strengths, ρ = 1.2 kg/m³ and the drag scale are chosen values.</li>
+   <li>Near the equator f is almost zero, so geostrophic balance does not exist. The model then lets the wind run down the gradient, limited only by drag; real tropical winds are set by terms this lab omits, so speeds there are exaggerated.</li>
+   <li>Pressure centres are Gaussian bumps of fixed width. Strengths, &rho; = 1.2 kg/m&sup3; and the drag scale are chosen values.</li>
   </ul>
-  <p>Sources: <a href="https://shop.elsevier.com/books/an-introduction-to-dynamic-meteorology/holton/978-0-12-384866-6">Holton and Hakim, An Introduction to Dynamic Meteorology, 5th ed. (2012)</a>; <a href="https://glossarystaging.ametsoc.net/wiki/Coriolis_parameter">AMS Glossary, Coriolis parameter</a>; <a href="https://en.wikipedia.org/wiki/Geostrophic_wind">Geostrophic wind (Wikipedia)</a>.</p>
+  <p class="note">Sources: <a href="https://shop.elsevier.com/books/an-introduction-to-dynamic-meteorology/holton/978-0-12-384866-6">Holton and Hakim, An Introduction to Dynamic Meteorology, 5th ed. (2012)</a>; <a href="https://glossarystaging.ametsoc.net/wiki/Coriolis_parameter">AMS Glossary, Coriolis parameter</a>; <a href="https://en.wikipedia.org/wiki/Geostrophic_wind">Geostrophic wind (Wikipedia)</a>.</p>
  </details>
 </aside>
-<div id="stage"><canvas id="c" role="img" aria-label="Map of wind around a high and a low pressure centre. Drag the H, L, probe, latitude bar or friction bar."></canvas></div>
+<section class="gl-dock" aria-label="Story steps"><button type="button" class="gl-grip"></button>
+<div class="gl-bar"><div class="chips" id="chips" role="group" aria-label="Story steps"></div></div>
+<div class="gl-more"><p class="note">Drag H, L and the white probe on the map. The bar on the right edge sets latitude (cross the equator to switch hemisphere); the bar along the bottom sets friction. Arrow keys on the map nudge latitude and friction.</p></div>
+</section>
+</div>
+<script>
+/*GL-JS*/
+/* GeoLab shell 0.1. Dock open/close and drag, inline scrubbers. Labs keep their own simulation code and element ids. */
+(function(){'use strict';
+var dock=document.querySelector('.gl-dock');if(!dock)return;
+var grip=dock.querySelector('.gl-grip'),root=document.querySelector('.gl');
+function wide(){return root.getBoundingClientRect().width>=46*16}
+function setOpen(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))}
+grip.setAttribute('aria-label','Controls');grip.setAttribute('aria-expanded','false');
+var start=null;
+grip.addEventListener('pointerdown',function(e){start={x:e.clientX,y:e.clientY,l:dock.offsetLeft,t:dock.offsetTop,moved:false};grip.setPointerCapture(e.pointerId)});
+grip.addEventListener('pointermove',function(e){if(!start)return;var dx=e.clientX-start.x,dy=e.clientY-start.y;
+ if(Math.abs(dx)+Math.abs(dy)>6)start.moved=true;
+ if(wide()&&start.moved){var r=root.getBoundingClientRect();dock.style.left=Math.max(0,Math.min(r.width-dock.offsetWidth,start.l+dx))+'px';dock.style.top=Math.max(0,Math.min(r.height-dock.offsetHeight,start.t+dy))+'px';dock.style.bottom='auto'}});
+grip.addEventListener('pointerup',function(e){if(!start)return;var dy=e.clientY-start.y;
+ if(!start.moved)setOpen(!dock.classList.contains('open'));
+ else if(!wide()){if(dy<-24)setOpen(true);else if(dy>24)setOpen(false)}
+ start=null});
+grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!dock.classList.contains('open'))}});
+
+/* Inline scrubbers: <span class="gl-scrub" data-for="inputId" data-unit=" W"></span> follows and drives a range input. */
+document.querySelectorAll('.gl-scrub').forEach(function(s){
+ var inp=document.getElementById(s.dataset.for);if(!inp)return;var u=s.dataset.unit||'';
+ s.tabIndex=0;s.setAttribute('role','slider');s.setAttribute('aria-valuemin',inp.min);s.setAttribute('aria-valuemax',inp.max);
+ function show(){s.textContent=(+inp.value).toString()+u;s.setAttribute('aria-valuenow',inp.value)}
+ function set(v,commit){var st=+inp.step||1,mn=+inp.min,mx=+inp.max;v=Math.round(v/st)*st;v=Math.max(mn,Math.min(mx,+v.toFixed(4)));inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));if(commit)inp.dispatchEvent(new Event('change',{bubbles:true}));show()}
+ var x0=null,v0=0;
+ s.addEventListener('pointerdown',function(e){x0=e.clientX;v0=+inp.value;s.setPointerCapture(e.pointerId)});
+ s.addEventListener('pointermove',function(e){if(x0==null)return;var span=(+inp.max-+inp.min);set(v0+(e.clientX-x0)/200*span,false)});
+ s.addEventListener('pointerup',function(){if(x0!=null){x0=null;inp.dispatchEvent(new Event('change',{bubbles:true}))}});
+ s.addEventListener('keydown',function(e){var st=+inp.step||1,d=e.key==='ArrowRight'||e.key==='ArrowUp'?st:e.key==='ArrowLeft'||e.key==='ArrowDown'?-st:0;if(d){e.preventDefault();set(+inp.value+d,true)}});
+ inp.addEventListener('input',show);show()});
+})();
+/*END-GL-JS*/
+</script>
 <script>
 /*PHYS*/
 const OMEGA=7.292e-5, RHO=1.2, W_KM=3000, K_UNIT=1.5e-4, K_MIN=4e-6;
@@ -155,14 +234,17 @@ function frame(){
  // readout
  const G=Math.hypot(pw.Gx,pw.Gy),crossAng=G>1e-9&&sp>1e-9?Math.asin(Math.max(-1,Math.min(1,(pw.u*pw.Gx+pw.v*pw.Gy)/(G*sp))))*180/Math.PI:0;
  const geo=Math.abs(f)>1.5e-5?G/Math.abs(f):null;
- const rx=m.x0+10,ry=m.y0+m.h-60;c.fillStyle='rgba(255,253,246,.88)';c.fillRect(rx-6,ry-14,190,70);
+ const rx=m.x0+10,ry=m.y0+44;c.fillStyle='rgba(255,253,246,.88)';c.fillRect(rx-6,ry-14,190,70);
  label(c,'Probe wind '+sp.toFixed(1)+' m/s'+(Math.abs(S.lat)<8&&S.spin>0?' (exaggerated)':''),rx,ry);
  label(c,'Angle to isobars '+Math.abs(crossAng).toFixed(0)+'\u00b0 toward low',rx,ry+16);
  label(c,geo===null?'Geostrophic wind: undefined (f \u2248 0)':'Geostrophic wind '+geo.toFixed(1)+' m/s',rx,ry+32);
  label(c,'f = '+(f*1e4).toFixed(2)+'\u00d710\u207b\u2074 s\u207b\u00b9',rx,ry+48);
  // legend
- const lx=m.x0+m.w-150,ly=m.y0+16;c.fillStyle='rgba(255,253,246,.88)';c.fillRect(lx-8,ly-14,158,76);
- [['Pressure force','#c0392b'],['Coriolis','#2b6cb0'],['Friction','#7a5a99'],['Wind','#17392e']].forEach((r,i)=>{c.fillStyle=r[1];c.fillRect(lx,ly+i*17-8,14,4);label(c,r[0],lx+20,ly+i*17-2,'#17392e');});
+ const items=[['Pressure force','#c0392b'],['Coriolis','#2b6cb0'],['Friction','#7a5a99'],['Wind','#17392e']];
+ if(m.w>480){const lx=m.x0+m.w-150,ly=m.y0+16;c.fillStyle='rgba(255,253,246,.88)';c.fillRect(lx-8,ly-14,158,76);
+  items.forEach((r,i)=>{c.fillStyle=r[1];c.fillRect(lx,ly+i*17-8,14,4);label(c,r[0],lx+20,ly+i*17-2,'#17392e');});}
+ else{c.font='10px system-ui';let lx=m.x0+4;const ly=m.y0+m.h-6;c.fillStyle='rgba(255,253,246,.88)';c.fillRect(m.x0,ly-12,m.w,16);
+  items.forEach(r=>{c.fillStyle=r[1];c.fillRect(lx,ly-5,10,3);c.fillStyle='#17392e';c.textAlign='left';c.fillText(r[0],lx+13,ly);lx+=c.measureText(r[0]).width+28;});}
  // latitude bar
  const bx=m.x0+m.w+8+RB/2-8;c.strokeStyle='#8b9d90';c.lineWidth=3;c.beginPath();c.moveTo(bx,m.y0);c.lineTo(bx,m.y0+m.h);c.stroke();
  [[90,'90\u00b0N'],[0,'Eq'],[-90,'90\u00b0S']].forEach(t=>{const y=m.y0+m.h*(1-(t[0]+90)/180);c.beginPath();c.moveTo(bx-8,y);c.lineTo(bx+8,y);c.stroke();label(c,t[1],bx,y+(t[0]===90?14:t[0]===-90?-6:-6),'#52655a','center');});

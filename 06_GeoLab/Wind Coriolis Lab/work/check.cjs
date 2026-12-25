@@ -1,7 +1,7 @@
 // Browser check: node work/check.cjs  (needs playwright; NODE_PATH may be required)
 const {chromium}=require('playwright'),path=require('path');
 (async()=>{const b=await chromium.launch();let bad=0;
-for(const [n,v] of [['desktop',{width:1200,height:760}],['phone',{width:390,height:780}],['small',{width:620,height:420}]]){
+for(const [n,v] of [['desktop',{width:1200,height:760}],['phone',{width:390,height:780}],['small',{width:620,height:420}],['sq',{width:420,height:420}]]){
  const p=await b.newPage({viewport:v,deviceScaleFactor:1});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>m.type()==='error'&&errs.push(m.text()));
  await p.goto('file://'+path.join(__dirname,'../outputs/wind-coriolis-lab.html'));await p.waitForTimeout(600);
  await p.click('#chips button:nth-child(3)');await p.waitForTimeout(1500);
