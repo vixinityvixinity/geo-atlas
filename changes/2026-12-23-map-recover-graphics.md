@@ -1,0 +1,2 @@
+## Map returns to fast drawing after graphics memory loss
+- When the phone takes WebGL memory away, the map still falls back to Canvas at once, then builds a fresh WebGL layer (retries at 0.3, 0.9, 2.7 and 8.1 s, waiting while the page is hidden). A layer that lived 30 s resets the count, so later losses recover too; a context that keeps dying at once stops after four tries. Camera, selection and labels are kept. `check-backends.cjs` "lost" mode now asserts six losses in one visit all recover in the same place, and that rapid repeated loss stops at four tries.
