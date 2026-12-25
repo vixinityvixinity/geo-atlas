@@ -615,9 +615,9 @@ function renderDiagrams(id, parent, win) {
     return;
   }
   if (!win) return;
-  sideDiagram(win, list, id, list.length && !loadPref('tgeo.diagram.closed'));
+  sideDiagram(win, list, id, list.length > 0);
   for (const d of list) {
-    const row = button('', () => { try { localStorage.removeItem('tgeo.diagram.closed'); } catch {} sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
+    const row = button('', () => { sideDiagram(win, list, id, true, true); }, parent, 'diagram-thumb');
     const t = element('span', '', row, 'thumb-svg'); t.innerHTML = d.svg; t.querySelectorAll('[tabindex]').forEach(x => x.removeAttribute('tabindex'));
     element('span', d.title, row); element('span', 'Diagram', row, 'media-tag');
   }
@@ -788,7 +788,7 @@ function sideDiagram(win, list, id, open, asked) {
     if (spot.score > 250 && !asked) return; // nowhere good beside it: the thumbnail in the text opens it on request
     dw = win._diagram = element('section', '', $('stage'), 'diagram-window glass'); dw.setAttribute('aria-label', 'Diagram'); dw._dkey = key;
     const bar = element('header', '', dw, 'drag-handle'); element('b', '', bar);
-    button('×', () => { dw.hidden = true; storePref('tgeo.diagram.closed', 1); closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
+    button('×', () => { dw.hidden = true; closePeek(); }, bar, 'win-close').setAttribute('aria-label', 'Close diagram');
     element('div', '', dw, 'diagram-body');
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
