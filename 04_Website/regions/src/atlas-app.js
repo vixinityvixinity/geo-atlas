@@ -739,6 +739,7 @@ function openConceptWin(i) {
     placeConcept(w, i, width, height);
     conceptWins.set(i, w);
     draggable(w, 'concept', bar, null, false);
+    makeResizable(w, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
     w.addEventListener('pointerdown', () => { frontWin(w); if (world.selected !== i) world.select(i, { silent: true }); });
     new ResizeObserver(() => { if (w.isConnected && w.offsetWidth && w._sized) storePref('tgeo.size.concept', { w: w.offsetWidth, h: w.offsetHeight }); w._sized = true; }).observe(w);
     requestAnimationFrame(() => clampInto(w));
@@ -780,6 +781,7 @@ function sideDiagram(win, list, id, open, asked) {
     dw.style.width = (spot.r - spot.l) + 'px'; dw.style.height = (spot.b - spot.t) + 'px';
     placeAt(dw, spot, nodeSpot(win._i));
     draggable(dw, 'cdiagram', bar, null, false);
+    makeResizable(dw, { place: (el, x, y) => place(el, x, y), onEnd: clampInto, enabled: () => !mobile.matches });
     new ResizeObserver(() => { if (!dw.hidden && dw.offsetWidth) { if (dw._sized) storePref('tgeo.size.diagram', { w: dw.offsetWidth, h: dw.offsetHeight }); dw._sized = true; dw.querySelectorAll('figure.diagram').forEach(fitParts); } }).observe(dw);
   }
   const body = dw.querySelector('.diagram-body');
