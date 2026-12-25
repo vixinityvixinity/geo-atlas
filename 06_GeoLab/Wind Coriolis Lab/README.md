@@ -7,4 +7,4 @@ Checks (from this folder):
     node work/sim-check.cjs                                  # physics only
     NODE_PATH=<playwright modules> node work/check.cjs       # desktop, phone, small window
 
-Simplifications are in the lab's "Method and limits" panel, in outputs/simulation-assets.json and SCIENTIFIC-REFERENCES.md. Not yet linked to Core assets.json: that needs an owner-approved asset ID. Candidate concept links are proposed in simulation-assets.json only as search terms (no IDs invented) — see below.
+Simplifications are in the lab's "Method and limits" panel, in outputs/simulation-assets.json and SCIENTIFIC-REFERENCES.md. Not yet linked to Core assets.json: that needs an owner-approved asset ID.
