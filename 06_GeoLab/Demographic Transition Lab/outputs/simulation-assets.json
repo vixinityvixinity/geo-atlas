@@ -1,0 +1,92 @@
+{
+  "$schema": "./simulation-assets.schema.json",
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "geolab.demographic-transition",
+      "kind": "simulation",
+      "title": "Demographic Transition Lab",
+      "version": "1.0.0",
+      "entry": "demographic-transition-lab.html",
+      "placement": "adjacent",
+      "conceptRefs": [
+        {
+          "namespace": "tgeo.core",
+          "id": "g001001"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000910"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001772"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000975"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001080"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001074"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001061"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000804"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g000847"
+        },
+        {
+          "namespace": "tgeo.core",
+          "id": "g001677"
+        }
+      ],
+      "model": "numerical-process",
+      "challenges": true,
+      "limitations": [
+        "Cohort-component (Leslie matrix) projection in 5-year steps and age groups; no migration.",
+        "The five stages are a generalisation from many countries, not a law; stage labels follow this lab's own rule on ramp timing and growth.",
+        "Mortality is a one-parameter model life table (same for both sexes), not a fitted life table. The age pattern of fertility and the sex ratio at birth are fixed.",
+        "Years are model years and population is relative to year 0; the lab does not represent any particular country.",
+        "Momentum is computed by projecting the current age structure with replacement-level fertility for that mortality until it settles."
+      ],
+      "sources": [
+        {
+          "title": "Lee (2003), The Demographic Transition: Three Centuries of Fundamental Change",
+          "url": "https://doi.org/10.1257/089533003772034943",
+          "supports": "Mortality fell first and fertility later, beginning around 1800 in Europe and spreading worldwide."
+        },
+        {
+          "title": "Roser, Demographic transition: Why is rapid population growth a temporary phenomenon? (Our World in Data)",
+          "url": "https://ourworldindata.org/demographic-transition",
+          "supports": "Five-stage description; deaths fall before births; the population boom is temporary. No numeric stage thresholds are given."
+        },
+        {
+          "title": "Leslie (1945), On the use of matrices in certain population mathematics",
+          "url": "https://doi.org/10.1093/biomet/33.3.183",
+          "supports": "Matrix projection of an age-structured population."
+        },
+        {
+          "title": "Keyfitz (1971), On the momentum of population growth",
+          "url": "https://doi.org/10.2307/2060339",
+          "supports": "Concept of population momentum. Paper not read; formula check uses the Princeton lecture notes."
+        },
+        {
+          "title": "Princeton POP 502 lecture unit, Population Momentum (2017)",
+          "url": "https://grodri.github.io/demography/PopulationMomentum.pdf",
+          "supports": "Momentum as ratio of settled to current population; Frauenthal's approximation b*e0/sqrt(NRR), which the lab's test compares against its exact projection."
+        }
+      ]
+    }
+  ]
+}

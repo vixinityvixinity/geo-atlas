@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Demographic Transition Lab · TGeo Atlas</title>
+<style>
+/*GL-CSS*/
+/* GeoLab shell 0.1: one layout for every lab. Stage, story, dock. Responds to its own width, so it fits a page, a window or a phone sheet. */
+:root{--gl-ease:cubic-bezier(.23,1,.32,1);--ink:#17392e;--muted:#52655a;--line:#dadfd2;--paper:#fffdf6;--teal:#0b6357}
+*{box-sizing:border-box}
+body{container:gl/inline-size}
+html,body{height:100%;margin:0;overflow:hidden;font:16px/1.5 system-ui,sans-serif;color:#24372e;background:#f1f0e2}
+.gl{position:relative;height:100dvh;display:grid;grid-template-rows:minmax(10rem,46%) minmax(0,1fr);overflow:hidden}
+.gl-stage{position:relative;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:.6rem .75rem;background:#e9ecd8;overflow:auto}
+.gl-stage figure{margin:0;min-width:0}
+.gl-stage canvas{display:block;width:100%;height:auto;max-height:100%;border-radius:.6rem;touch-action:pan-y}
+.gl-stage figcaption{font-size:.84rem;color:var(--muted);padding:.2rem .2rem 0;min-height:2.6em}
+.gl-stage h3{font:700 .72rem system-ui;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin:0 0 .2rem}
+.gl-visuals{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.gl-read{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .8rem;margin:0}
+.gl-read div{min-width:0}.gl-read dt{font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-read dd{margin:0;font:700 1.15rem/1.2 system-ui;font-variant-numeric:tabular-nums;color:var(--ink)}.gl-read small{font-size:.7rem;font-weight:500}
+.gl-story{overflow:auto;padding:1rem 1.1rem calc(5.5rem + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+.gl-story .brand{font:750 .72rem system-ui;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)}
+.gl-story h1{font:clamp(1.9rem,6cqw,3rem)/1.05 Georgia,serif;letter-spacing:-.04em;color:var(--ink);margin:.2rem 0 .5rem}
+.gl-story h2{font-size:1.05rem;margin:1.1rem 0 .3rem}.gl-story p{margin:.4rem 0 .8rem;max-width:36rem}
+.gl-story .intro,.gl-story .note{color:var(--muted)}.gl-story .note{font-size:.88rem}
+.gl-story details{border-top:1px solid var(--line);margin-top:.5rem}.gl-story ul{padding-left:1.2rem;max-width:36rem}
+.gl-scrub{display:inline-block;padding:0 .3em;border-radius:.4em;background:#0b635714;color:var(--teal);font-weight:700;font-variant-numeric:tabular-nums;border-bottom:2px dotted var(--teal);cursor:ew-resize;touch-action:none;-webkit-user-select:none;user-select:none}
+.gl-dock{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:70%;display:flex;flex-direction:column;border-radius:1.1rem 1.1rem 0 0;background:rgba(255,253,246,.92);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 -6px 28px #0a2a2226,0 0 0 1px #17392e14;padding:0 1rem env(safe-area-inset-bottom)}
+.gl-grip{flex:none;width:100%;height:2.75rem;min-height:44px;margin-bottom:-.9rem;border:0;background:none;cursor:grab;padding:0;position:relative;touch-action:none}
+.gl-grip::after{content:"";position:absolute;left:50%;top:.7rem;width:2.5rem;height:.3rem;margin-left:-1.25rem;border-radius:9px;background:#17392e33}
+.gl-bar{flex:none;display:flex;align-items:center;gap:.6rem;padding-bottom:.6rem}.gl-bar .grow{flex:1}
+.gl-more{overflow:auto;min-height:0;max-height:0;transition:max-height .45s var(--gl-ease)}
+.gl-dock.open .gl-more{max-height:60dvh;padding-bottom:1rem}
+.gl-more label{display:block;font-size:.9rem;font-weight:620}.gl-more .sliders{display:grid;gap:.15rem}
+.gl-more .sliders label{display:flex;justify-content:space-between;gap:.5rem}
+.value{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--teal)}
+.gl-more .card,.gl-more fieldset{border:0;padding:0;margin:0 0 .8rem;background:none;min-width:0}
+.gl-more h2,.gl-more h3{font-size:1rem;margin:.2rem 0 .3rem}
+input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);touch-action:pan-y}
+select,button,summary{min-height:44px;font:inherit}
+select,button{border:1px solid #8b9d90;border-radius:.6rem;padding:.4rem .8rem;background:#fff;color:var(--ink);cursor:pointer;transition:transform .14s var(--gl-ease),background-color .14s,color .14s}
+select{width:100%;margin:.2rem 0 .6rem}button:active{transform:scale(.97)}
+button.primary,button[aria-pressed=true].tog,.wind-picker button[aria-pressed=true]{background:var(--ink);color:#fff}
+.gl-dock .gl-grip{border:0;background:none}
+summary{cursor:pointer;display:list-item;padding:.5rem 0;color:var(--teal);font-weight:650}
+.row,.wind-picker{display:flex;flex-wrap:wrap;gap:.4rem;margin:.3rem 0}.winds{display:grid;gap:.4rem}
+.check{display:flex;gap:.6rem;align-items:center;min-height:44px;font-weight:620}.check input{width:1.4rem;height:1.4rem;accent-color:var(--teal)}
+.note{font-size:.86rem;color:var(--muted)}
+:focus-visible{outline:3px solid #9c4c13;outline-offset:2px}
+[hidden]{display:none!important}a{color:var(--teal)}
+canvas.grab{cursor:grab}canvas.grabbing{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.gl-more{transition:none}button{transition:none}button:active{transform:none}}
+/* wide container: stage left, story right, dock floats on the stage and can be dragged */
+@container gl (min-width:46rem){
+ .gl{grid-template-rows:none;grid-template-columns:minmax(0,1fr) minmax(17rem,25rem)}
+ .gl-stage{padding:1rem 1.2rem 5.2rem}.gl-read dd{font-size:1.35rem}
+ .gl-story{padding:2.4rem 1.6rem 2rem}
+ .gl-dock{left:1rem;right:auto;bottom:1rem;width:min(23rem,calc(100% - 25.5rem - 2rem));max-height:calc(100% - 2rem);border-radius:1.1rem;padding-bottom:0}
+ .gl-grip{cursor:grab}
+}
+/* short window (a small floating window): shrink chrome */
+@container gl (max-width:30rem){.gl-read{gap:.3rem .5rem}.gl-read dd{font-size:.98rem}.gl-read dt{font-size:.66rem}.gl-story h1{font-size:1.7rem}}
+/*END-GL-CSS*/
+.stages{display:flex;gap:.35rem;overflow-x:auto;padding:.1rem 0 .3rem}
+.stages button{flex:0 0 auto;min-width:44px;padding:.3rem .65rem}
+.stages button[aria-current=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl{position:relative}
+.tl canvas{touch-action:none;cursor:ew-resize}
+.h{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;touch-action:none;cursor:grab;border-radius:50%;min-height:0}
+.h::after{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff;border:3px solid var(--c);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.h:active{cursor:grabbing;transform:none}.h:active::after{inset:11px}
+.legend{display:flex;flex-wrap:wrap;gap:.1rem .8rem;font-size:.74rem;color:var(--muted)}
+.sw{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+.gl-story .stage-h{font-size:1.25rem;margin:.6rem 0 .3rem}
+.gl-bar button{padding:.4rem .6rem}.gl-bar .row{flex-wrap:wrap}
+#yr{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="gl" id="lab">
+<section class="gl-stage" aria-label="Simulation">
+  <div class="gl-visuals">
+    <figure>
+      <canvas id="pyr" role="img" aria-label="Population pyramid: males left, females right, by age."></canvas>
+      <figcaption id="pyr-cap">Bars are scaled to the current frame. Dashed outline: where this age structure would settle if fertility fell to replacement now.</figcaption>
+    </figure>
+    <figure>
+      <div class="tl" id="tl">
+        <canvas id="time" tabindex="0" role="slider" aria-label="Playhead year" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0"></canvas>
+      </div>
+      <div class="legend"><span><span class="sw" style="background:#b4623a"></span>Children per woman</span><span><span class="sw" style="background:#0b6357"></span>Life expectancy</span><span>Lower panel: births and deaths per 1000 a year</span></div>
+      <figcaption>Drag the four round handles to reshape the two curves. Drag anywhere else to move the playhead.</figcaption>
+    </figure>
+  </div>
+  <dl class="gl-read">
+    <div><dt>Population (year 0 = 1)</dt><dd id="m-pop"></dd></div>
+    <div><dt>Growth per year</dt><dd id="m-r"></dd></div>
+    <div><dt>Births / deaths per 1000</dt><dd id="m-bd"></dd></div>
+    <div><dt>Median age</dt><dd id="m-age"></dd></div>
+  </dl>
+</section>
+<aside class="gl-story">
+<div class="brand">TGeo Atlas / GeoLab</div><h1>Demographic Transition Lab</h1>
+<div class="stages" id="stages" role="group" aria-label="Jump to stage"></div>
+<h2 class="stage-h" id="stage-title">Stage 1</h2>
+<p id="stage-text"></p>
+<p class="note" id="momentum" role="status" aria-live="polite"></p>
+<p class="note">The five stages are a generalisation drawn from many countries. They are not a law, and real countries differ in timing, speed and path.</p>
+<h2>Challenge</h2>
+<p>Make fertility fall to replacement level while the population still grows by at least 25% afterwards.</p>
+<p id="chal" role="status" aria-live="polite"></p>
+<details class="methods"><summary>Methods and limits</summary>
+      <p>Each five years the population moves through 20 age groups (0&ndash;4 to 95&ndash;99) with a Leslie-matrix cohort-component projection (Leslie 1945). Survivors move up one group; births come from the women of each age group multiplied by age-specific fertility. The age pattern of fertility is fixed and only its level (the total fertility rate, TFR) changes. Mortality uses a one-parameter model life table: a Siler-type hazard whose level is solved to give the chosen life expectancy at birth. It is an illustrative family, not a fitted life table, and the same schedule is used for both sexes.</p>
+      <p>The two curves on the timeline are the drivers. Each is a smooth ramp between a starting level and an ending level; drag its two handles to set when the change starts and ends and how far it goes. The starting population is the stable age structure of the starting rates. The crude rates, growth and pyramid are computed from the cohort projection.</p>
+      <p><b>Momentum.</b> At the playhead year the lab finds the TFR that makes the projection matrix's growth factor exactly 1 (replacement level for that mortality) and projects the current age structure forward until it settles. The ratio of the final to the current population is the momentum factor in the sense of Keyfitz (1971). The dashed outline on the pyramid is the settled population.</p>
+      <ul>
+        <li>No migration, no change in the age pattern of fertility or the sex ratio at birth (1.05 boys per girl).</li>
+        <li>Years are model years, not calendar years; population is relative to year 0 (= 1.00).</li>
+        <li>Stage labels follow the timing of the two ramps and the growth rate: they are a classification rule of this lab, not an observed fact.</li>
+        <li>Ages beyond 100 are dropped.</li>
+      </ul>
+      <p>See <a href="SCIENTIFIC-REFERENCES.md">SCIENTIFIC-REFERENCES.md</a>.</p>
+    </details>
+</aside>
+<section class="gl-dock" aria-label="Controls"><button type="button" class="gl-grip"></button>
+<div class="gl-bar"><div class="row grow">
+  <button id="play" class="primary">Play</button>
+  <button id="reset">Restart</button>
+  <span id="yr"></span>
+</div></div>
+<div class="gl-more"><p class="note" style="margin:0 0 .3rem">Starting points for the two curves:</p>
+<div class="row">
+  <button data-preset="europe">Slow, Europe-like</button>
+  <button data-preset="fast">Fast fertility fall</button>
+  <button data-preset="stuck">Fertility stays high</button>
+</div></div></section>
+</div>
+<script id="model">
+(function(root){
+'use strict';
+/* Cohort-component (Leslie matrix) projection, 5-year age groups, 5-year steps. */
+var NG = 20, STEP = 5, YEARS = 250, NS = YEARS / STEP;      // 20 groups: 0-4 ... 95-99
+var SRB = 1.05, FFAB = 1 / (1 + SRB);                       // sex ratio at birth (M per F) and female share of births
+var W = [0,0,0, .07,.22,.26,.21,.14,.07,.03, 0,0,0,0,0,0,0,0,0,0]; // share of TFR by age group, ages 15-49 (fixed, illustrative)
+/* One-parameter model mortality: Siler-type hazard (infant decay + constant + Gompertz), level set by k.
+   Bisection on k gives the life expectancy at birth asked for. Illustrative family, not a fitted life table. */
+function hazard(x, k){ return 0.22 * Math.pow(k, 1.5) * Math.exp(-x) + 0.0035 * k + 3e-5 * Math.pow(k, 0.35) * Math.exp(0.1 * x); }
+function table(k){
+  var h = 0.1, S = 1, e = 0, L = new Array(NG).fill(0), x, i;
+  for (x = 0; x < 100 - 1e-9; x += h) {
+    var S2 = S * Math.exp(-hazard(x + h / 2, k) * h), a = (S + S2) / 2 * h;
+    L[Math.min(NG - 1, Math.floor((x + 1e-9) / STEP))] += a; S = S2;
+  }
+  for (x = 100, e = 0; x < 130; x += h) { var S3 = S * Math.exp(-hazard(x + h / 2, k) * h); e += (S + S3) / 2 * h; S = S3; }
+  for (i = 0; i < NG; i++) e += L[i];
+  return {L: L, e0: e};
+}
+var cache = {};
+function life(e0){
+  e0 = Math.max(25, Math.min(85, e0)); var key = Math.round(e0 * 4) / 4;
+  if (cache[key]) return cache[key];
+  var lo = Math.log(0.02), hi = Math.log(4), t, m;
+  for (var it = 0; it < 40; it++) { m = (lo + hi) / 2; t = table(Math.exp(m)); if (t.e0 > key) lo = m; else hi = m; }
+  t = table(Math.exp(m)); var S = [];
+  for (var i = 0; i < NG - 1; i++) S.push(t.L[i + 1] / t.L[i]);
+  S.push(0);
+  return cache[key] = {e0: t.e0, L: t.L, S: S, L0: t.L[0], q5: 1 - t.L[0] / 5 > 0 ? 1 - t.L[0] / (5) : 0};
+}
+/* NRR per unit TFR ->  replacement TFR (continuous approximation) */
+function repTFR(lt){ var s = 0; for (var i = 0; i < NG; i++) s += W[i] * lt.L[i] / STEP; return 1 / (FFAB * s); }
+function stepState(st, tfr, lt){
+  var F = st.F, M = st.M, nF = new Array(NG), nM = new Array(NG), i, b = 0;
+  nF[0] = nM[0] = 0;
+  for (i = 1; i < NG; i++) { nF[i] = lt.S[i - 1] * F[i - 1]; nM[i] = lt.S[i - 1] * M[i - 1]; }
+  for (i = 0; i < NG; i++) if (W[i]) b += STEP * (tfr * W[i] / STEP) * (F[i] + nF[i]) / 2;
+  var n0 = b * lt.L0 / STEP;
+  nF[0] = FFAB * n0; nM[0] = (1 - FFAB) * n0;
+  var p0 = sum(F) + sum(M), p1 = sum(nF) + sum(nM);
+  return {F: nF, M: nM, births: b, deaths: p0 + b - p1, p0: p0, p1: p1};
+}
+function sum(a){ var s = 0; for (var i = 0; i < a.length; i++) s += a[i]; return s; }
+function stable(tfr, e0){
+  var lt = life(e0), F = new Array(NG).fill(1 / (2 * NG)), M = F.slice(), st = {F: F, M: M}, r;
+  for (var it = 0; it < 120; it++) { r = stepState(st, tfr, lt); var p = r.p1; st = {F: r.F.map(function(v){return v / p;}), M: r.M.map(function(v){return v / p;})}; }
+  return st;
+}
+function ease(t, ts, te){ return t <= ts ? 0 : t >= te ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * (t - ts) / (te - ts)); }
+function ramp(t, r){ return r.a + (r.b - r.a) * ease(t, r.ts, r.te); }
+/* Run a scenario: sc = {tfr:{ts,te,a,b}, e0:{ts,te,a,b}}. State j is at year 5j; step j covers years 5j..5j+5 using mid-step drivers. */
+function run(sc){
+  var s0 = stable(sc.tfr.a, sc.e0.a), states = [s0], out = {cbr: [], cdr: [], r: [], tfr: [], e0: [], pop: [1]}, j;
+  for (j = 0; j < NS; j++) {
+    var t = j * STEP + STEP / 2, tfr = ramp(t, sc.tfr), e0 = ramp(t, sc.e0), lt = life(e0);
+    var r = stepState(states[j], tfr, lt), avg = (r.p0 + r.p1) / 2;
+    states.push({F: r.F, M: r.M});
+    out.cbr.push(1000 * r.births / (STEP * avg)); out.cdr.push(1000 * r.deaths / (STEP * avg));
+    out.r.push(Math.log(r.p1 / r.p0) / STEP); out.tfr.push(tfr); out.e0.push(e0);
+    out.pop.push(out.pop[j] * r.p1 / r.p0);
+  }
+  // states are normalised to 1 at j=0 by construction (stable() returns total 1)
+  out.states = states;
+  return out;
+}
+/* Population momentum at state st with mortality of life expectancy e0: set TFR to the value that makes the
+   projection matrix's growth factor exactly 1 (found by bisection), project to the stationary state. */
+function momentum(st, e0){
+  var lt = life(e0), lo = 0.3, hi = 5, mid, it, k;
+  function lam(tfr){ var s = {F: new Array(NG).fill(1 / (2 * NG)), M: new Array(NG).fill(1 / (2 * NG))}, r, g = 1;
+    for (var n = 0; n < 40; n++) { r = stepState(s, tfr, lt); g = r.p1 / r.p0; var p = r.p1; s = {F: r.F.map(function(v){return v / p;}), M: r.M.map(function(v){return v / p;})}; } return g; }
+  for (it = 0; it < 24; it++) { mid = (lo + hi) / 2; if (lam(mid) > 1) hi = mid; else lo = mid; }
+  var tfr = (lo + hi) / 2, cur = {F: st.F.slice(), M: st.M.slice()}, p0 = sum(cur.F) + sum(cur.M), r2;
+  for (k = 0; k < 70; k++) { r2 = stepState(cur, tfr, lt); cur = {F: r2.F, M: r2.M}; }
+  return {M: (sum(cur.F) + sum(cur.M)) / p0, tfr: tfr, final: cur};
+}
+function medianAge(st){
+  var tot = sum(st.F) + sum(st.M), c = 0;
+  for (var i = 0; i < NG; i++) { var g = st.F[i] + st.M[i]; if (c + g >= tot / 2) return i * STEP + STEP * (tot / 2 - c) / g; c += g; }
+  return NG * STEP;
+}
+function stage(sc, j, r){
+  var t = j * STEP, pm = ease(t, sc.e0.ts, sc.e0.te), pf = ease(t, sc.tfr.ts, sc.tfr.te);
+  if (pf < 0.05 && pm < 0.05) return 1;
+  if (pf < 0.2) return 2;
+  if (pf < 0.9) return 3;
+  if (r < -0.003) return 5;
+  if (r > 0.003) return 3;
+  return 4;
+}
+root.DTModel = {NG: NG, STEP: STEP, YEARS: YEARS, NS: NS, life: life, repTFR: repTFR, stepState: stepState, stable: stable, run: run, momentum: momentum, medianAge: medianAge, stage: stage, ramp: ramp, ease: ease, sum: sum, FFAB: FFAB};
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script id="ui">
+(function(){
+'use strict';
+var D = window.DTModel, NS = D.NS, STEP = D.STEP, NG = D.NG, T = D.YEARS;
+var PRESETS = {
+  europe: {tfr: {ts: 80, te: 170, a: 5, b: 1.7}, e0: {ts: 20, te: 120, a: 32, b: 80}},
+  fast:   {tfr: {ts: 70, te: 100, a: 5, b: 1.7}, e0: {ts: 20, te: 90, a: 32, b: 80}},
+  stuck:  {tfr: {ts: 200, te: 240, a: 5, b: 4.5}, e0: {ts: 20, te: 120, a: 32, b: 80}}
+};
+var sc = JSON.parse(JSON.stringify(PRESETS.europe)), res, mom = null, j = 0, playing = false, last = 0;
+var $ = function(id){ return document.getElementById(id); };
+var pyr = $('pyr'), tm = $('time'), tl = $('tl');
+var TFRMAX = 7, TFRMIN = 0.8, E0MIN = 25, E0MAX = 85;
+var CT = '#b4623a', CE = '#0b6357';
+var STAGES = [
+  ['Stage 1: high births, high deaths', 'Many children are born, and many die young, so births and deaths roughly cancel and the population hardly grows. The pyramid is wide at the bottom but narrows fast because mortality removes people at every age.'],
+  ['Stage 2: deaths fall first', 'Better food, sanitation and medicine cut deaths, children especially, while births stay high. The gap between births and deaths opens and growth speeds up. The base of the pyramid widens as more children survive.'],
+  ['Stage 3: births start to fall', 'Fertility declines, so growth slows. But the large young cohorts are now becoming parents, so the number of births stays high for a while even though each woman has fewer children. This lag is population momentum.'],
+  ['Stage 4: low births, low deaths', 'Births and deaths are both low and close together, so growth is small. The pyramid is now column-shaped: similar numbers at most ages, with the large cohorts moving up toward old age.'],
+  ['Stage 5: births below deaths', 'Fertility stays below replacement. Once the momentum from earlier large cohorts is spent, deaths exceed births and the population shrinks, unless migration offsets it. Not every country gets here.']
+];
+function recompute(){ res = D.run(sc); mom = null; }
+function jx(){ return Math.round(j); }
+function fmt(v, d){ return (v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(d); }
+
+/* ---------- timeline geometry ---------- */
+var G = {};
+function geo(){
+  var w = tl.clientWidth, h = Math.max(190, Math.min(320, Math.round(w * 0.5)));
+  G.w = w; G.h = h; G.l = 34; G.r = 34; G.top = 8; G.bot = 20;
+  var ph = h - G.top - G.bot; G.y1a = G.top; G.y1b = G.top + ph * 0.5 - 6; G.y2a = G.top + ph * 0.5 + 6; G.y2b = h - G.bot;
+}
+function X(t){ return G.l + (G.w - G.l - G.r) * t / T; }
+function tOf(px){ return (px - G.l) / (G.w - G.l - G.r) * T; }
+function yTfr(v){ return G.y1b - (v - 0) / TFRMAX * (G.y1b - G.y1a); }
+function vTfr(y){ return (G.y1b - y) / (G.y1b - G.y1a) * TFRMAX; }
+function yE0(v){ return G.y1b - (v - 20) / 70 * (G.y1b - G.y1a); }
+function vE0(y){ return 20 + (G.y1b - y) / (G.y1b - G.y1a) * 70; }
+function yRate(v){ return G.y2b - v / 60 * (G.y2b - G.y2a); }
+function setup(c, w, h){ var d = Math.min(2, window.devicePixelRatio || 1); c.width = Math.round(w * d); c.height = Math.round(h * d); c.style.height = h + 'px'; var x = c.getContext('2d'); x.setTransform(d, 0, 0, d, 0, 0); return x; }
+
+function drawTime(){
+  geo(); var x = setup(tm, G.w, G.h), i;
+  x.clearRect(0, 0, G.w, G.h); x.font = '11px system-ui,sans-serif'; x.textBaseline = 'middle';
+  // grid and axes
+  x.strokeStyle = '#e4e7da'; x.lineWidth = 1; x.fillStyle = '#52655a';
+  for (i = 0; i <= 5; i++) { var tt = i * 50; x.beginPath(); x.moveTo(X(tt), G.y1a); x.lineTo(X(tt), G.y2b); x.stroke(); x.textAlign = 'center'; x.fillText(tt, X(tt), G.h - 8); }
+  x.textAlign = 'right'; x.fillStyle = CT; [2, 4, 6].forEach(function(v){ x.fillText(v, G.l - 5, yTfr(v)); });
+  x.textAlign = 'left'; x.fillStyle = CE; [30, 50, 70].forEach(function(v){ x.fillText(v, G.w - G.r + 5, yE0(v)); });
+  x.textAlign = 'right'; x.fillStyle = '#52655a'; [0, 20, 40, 60].forEach(function(v){ x.fillText(v, G.l - 5, yRate(v)); });
+  // replacement-level reference
+  x.setLineDash([3, 4]); x.strokeStyle = CT; x.globalAlpha = 0.5; x.beginPath(); x.moveTo(G.l, yTfr(2.1)); x.lineTo(G.w - G.r, yTfr(2.1)); x.stroke(); x.setLineDash([]); x.globalAlpha = 1;
+  // driver curves
+  function curve(r, f, col){ x.strokeStyle = col; x.lineWidth = 2.5; x.beginPath(); for (var t = 0; t <= T; t += 2.5) { var px = X(t), py = f(D.ramp(t, r)); if (t === 0) x.moveTo(px, py); else x.lineTo(px, py); } x.stroke(); }
+  curve(sc.tfr, yTfr, CT); curve(sc.e0, yE0, CE);
+  // crude rates with natural-increase fill
+  var pts = res.cbr.map(function(v, k){ return [X(k * STEP + STEP / 2), v, res.cdr[k]]; });
+  x.beginPath(); pts.forEach(function(p, k){ k ? x.lineTo(p[0], yRate(p[1])) : x.moveTo(p[0], yRate(p[1])); });
+  for (i = pts.length - 1; i >= 0; i--) x.lineTo(pts[i][0], yRate(pts[i][2]));
+  x.closePath(); x.fillStyle = 'rgba(180,98,58,.18)'; x.fill();
+  function line(idx, col){ x.strokeStyle = col; x.lineWidth = 2; x.beginPath(); pts.forEach(function(p, k){ k ? x.lineTo(p[0], yRate(p[idx])) : x.moveTo(p[0], yRate(p[idx])); }); x.stroke(); }
+  line(1, CT); line(2, CE);
+  x.textAlign = 'left'; x.fillStyle = CT; x.fillText('births', G.l + 4, yRate(res.cbr[0]) - 9);
+  x.fillStyle = CE; x.fillText('deaths', G.l + 4, yRate(res.cdr[0]) + 10);
+  // playhead
+  var px = X(j * STEP); x.strokeStyle = '#17392e'; x.lineWidth = 1.5; x.beginPath(); x.moveTo(px, G.top); x.lineTo(px, G.y2b); x.stroke();
+  x.fillStyle = '#17392e'; x.beginPath(); x.moveTo(px - 6, G.top); x.lineTo(px + 6, G.top); x.lineTo(px, G.top + 8); x.fill();
+  placeHandles();
+}
+var HANDLES = [
+  {id: 'tfrA', r: 'tfr', end: 'a', col: CT, label: 'Fertility ramp start'},
+  {id: 'tfrB', r: 'tfr', end: 'b', col: CT, label: 'Fertility ramp end'},
+  {id: 'e0A', r: 'e0', end: 'a', col: CE, label: 'Life expectancy ramp start'},
+  {id: 'e0B', r: 'e0', end: 'b', col: CE, label: 'Life expectancy ramp end'}
+];
+HANDLES.forEach(function(h){
+  var b = document.createElement('button'); b.className = 'h'; b.id = 'h-' + h.id; b.style.setProperty('--c', h.col);
+  b.setAttribute('role', 'slider'); b.setAttribute('aria-label', h.label); b.type = 'button'; tl.appendChild(b); h.el = b;
+  b.addEventListener('pointerdown', function(e){ e.preventDefault(); b.setPointerCapture(e.pointerId); h.drag = true; });
+  b.addEventListener('pointermove', function(e){ if (!h.drag) return; var r = tl.getBoundingClientRect(); moveHandle(h, tOf(e.clientX - r.left), e.clientY - r.top); });
+  b.addEventListener('pointerup', function(){ h.drag = false; }); b.addEventListener('pointercancel', function(){ h.drag = false; });
+  b.addEventListener('keydown', function(e){
+    var dt = 0, dv = 0, isT = h.r === 'tfr';
+    if (e.key === 'ArrowLeft') dt = -5; else if (e.key === 'ArrowRight') dt = 5; else if (e.key === 'ArrowUp') dv = isT ? 0.1 : 1; else if (e.key === 'ArrowDown') dv = isT ? -0.1 : -1; else return;
+    e.preventDefault(); var rr = sc[h.r], t = h.end === 'a' ? rr.ts : rr.te, v = rr[h.end];
+    moveHandle(h, t + dt, isT ? yTfr(v + dv) : yE0(v + dv));
+  });
+});
+function moveHandle(h, t, py){
+  var rr = sc[h.r], isT = h.r === 'tfr', v = isT ? vTfr(py) : vE0(py);
+  t = Math.round(t / 5) * 5; v = isT ? Math.round(v * 10) / 10 : Math.round(v);
+  v = Math.max(isT ? TFRMIN : E0MIN, Math.min(isT ? TFRMAX : E0MAX, v));
+  if (h.end === 'a') rr.ts = Math.max(0, Math.min(t, rr.te - 10)); else rr.te = Math.min(T, Math.max(t, rr.ts + 10));
+  rr[h.end] = v; changed();
+}
+function placeHandles(){
+  HANDLES.forEach(function(h){
+    var rr = sc[h.r], t = h.end === 'a' ? rr.ts : rr.te, v = rr[h.end], isT = h.r === 'tfr';
+    h.el.style.left = X(t) + 'px'; h.el.style.top = (isT ? yTfr(v) : yE0(v)) + 'px';
+    h.el.setAttribute('aria-valuemin', isT ? TFRMIN : E0MIN); h.el.setAttribute('aria-valuemax', isT ? TFRMAX : E0MAX); h.el.setAttribute('aria-valuenow', v);
+    h.el.setAttribute('aria-valuetext', h.label + ': year ' + t + ', ' + (isT ? v.toFixed(1) + ' children per woman' : v + ' years'));
+  });
+}
+/* playhead drag on the canvas */
+var scrub = false;
+tm.addEventListener('pointerdown', function(e){ scrub = true; tm.setPointerCapture(e.pointerId); stop(); seek(e); });
+tm.addEventListener('pointermove', function(e){ if (scrub) seek(e); });
+tm.addEventListener('pointerup', function(){ scrub = false; }); tm.addEventListener('pointercancel', function(){ scrub = false; });
+tm.addEventListener('keydown', function(e){ var d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0; if (!d) return; e.preventDefault(); stop(); j = Math.max(0, Math.min(NS, jx() + d)); render(); });
+function seek(e){ var r = tm.getBoundingClientRect(); j = Math.max(0, Math.min(NS, Math.round(tOf(e.clientX - r.left) / STEP))); render(); }
+
+/* ---------- pyramid ---------- */
+var pmax = 0;
+function drawPyr(){
+  var w = pyr.parentNode.clientWidth, h = Math.max(170, Math.min(320, Math.round(w * 0.75)));
+  var x = setup(pyr, w, h), st = res.states[jx()]; x.clearRect(0, 0, w, h);
+  pmax = 0; for (var q = 0; q < NG; q++) pmax = Math.max(pmax, st.M[q], st.F[q], mom ? mom.final.M[q] : 0, mom ? mom.final.F[q] : 0); pmax *= 1.1;
+  var mid = w / 2, bw = (w / 2 - 30), rowH = (h - 34) / NG;
+  function sx(v){ return v / pmax * bw; }
+  x.font = '11px system-ui,sans-serif'; x.textBaseline = 'middle';
+  for (var i = 0; i < NG; i++) {
+    var y = h - 18 - (i + 1) * rowH;
+    x.fillStyle = '#2f6f8f'; x.fillRect(mid - sx(st.M[i]), y + 1, sx(st.M[i]), rowH - 2);
+    x.fillStyle = '#b4623a'; x.fillRect(mid, y + 1, sx(st.F[i]), rowH - 2);
+  }
+  if (mom) { // dashed outline of the settled population
+    x.setLineDash([4, 3]); x.strokeStyle = '#17392e'; x.lineWidth = 1.5;
+    [[mom.final.M, -1], [mom.final.F, 1]].forEach(function(s){
+      x.beginPath(); x.moveTo(mid, h - 18);
+      for (var i = 0; i < NG; i++) { var y1 = h - 18 - i * rowH, y2 = y1 - rowH, px = mid + s[1] * sx(s[0][i]); x.lineTo(px, y1); x.lineTo(px, y2); }
+      x.lineTo(mid, h - 18 - NG * rowH); x.stroke();
+    });
+    x.setLineDash([]);
+  }
+  x.strokeStyle = '#17392e'; x.lineWidth = 1; x.beginPath(); x.moveTo(mid, 0); x.lineTo(mid, h - 18); x.stroke();
+  x.fillStyle = '#52655a'; x.textAlign = 'right'; x.fillText('Male', mid - 6, 8); x.textAlign = 'left'; x.fillText('Female', mid + 6, 8);
+  x.textAlign = 'center'; [0, 25, 50, 75].forEach(function(a){ var yy = h - 18 - (a / STEP + 0.5) * rowH; x.fillText(a, mid, yy); });
+  x.fillText('age', mid, h - 6);
+}
+
+/* ---------- state, text, metrics ---------- */
+function stageNow(){ var k = Math.min(NS - 1, jx()); return D.stage(sc, jx(), res.r[k]); }
+function render(){
+  var k = Math.min(NS - 1, jx()), st = res.states[jx()];
+  if (!mom || mom.j !== jx()) { var e0 = D.ramp(jx() * STEP, sc.e0); mom = D.momentum(st, e0); mom.j = jx(); }
+  drawPyr(); drawTime();
+  var s = stageNow();
+  $('stage-title').textContent = STAGES[s - 1][0]; $('stage-text').textContent = STAGES[s - 1][1];
+  Array.prototype.forEach.call($('stages').children, function(b, i){ b.setAttribute('aria-current', i + 1 === s ? 'true' : 'false'); });
+  $('yr').textContent = 'Model year ' + jx() * STEP;
+  $('m-pop').textContent = res.pop[jx()].toFixed(2); $('m-r').textContent = fmt(res.r[k] * 100, 2) + '%';
+  $('m-age').textContent = D.medianAge(st).toFixed(0); $('m-bd').textContent = res.cbr[k].toFixed(0) + ' / ' + res.cdr[k].toFixed(0);
+  $('momentum').textContent = 'Momentum now: if every woman had ' + mom.tfr.toFixed(2) + ' children (replacement for this mortality) from this year on, the population would still change by a factor of ' + mom.M.toFixed(2) + ' before settling.';
+  tm.setAttribute('aria-valuenow', jx() * STEP); tm.setAttribute('aria-valuetext', 'Model year ' + jx() * STEP + ', ' + STAGES[s - 1][0]);
+  challenge();
+}
+function challenge(){
+  var m = 0;
+  for (var q = 0; q < NS; q++) { var lt = D.life(res.e0[q]); if (res.tfr[q] <= D.repTFR(lt) + 0.05) { m = q; break; } }
+  var hit = m > 0 || res.tfr[0] <= D.repTFR(D.life(res.e0[0])) + 0.05;
+  var m1 = Math.min(NS, m + 1), pk = 0; for (var q2 = m1; q2 <= NS; q2++) pk = Math.max(pk, res.pop[q2]);
+  var ratio = hit ? pk / res.pop[m1] : 0;
+  var ok = hit && ratio >= 1.25;
+  $('chal').textContent = !hit ? 'Fertility never reaches replacement level in this run.' : (ok ? 'Done: ' : 'Not yet: ') + 'after fertility reaches replacement (year ' + (m * STEP + STEP) + '), the population grows a further ' + Math.round((ratio - 1) * 100) + '% before it peaks.';
+  window.__challengeOk = ok;
+}
+function changed(){ recompute(); render(); }
+
+/* ---------- controls ---------- */
+function stop(){ playing = false; $('play').textContent = 'Play'; }
+function tick(ts){ if (!playing) return; if (ts - last > 110) { last = ts; if (j >= NS) { stop(); return; } j++; render(); } requestAnimationFrame(tick); }
+$('play').addEventListener('click', function(){ if (playing) { stop(); return; } if (j >= NS) j = 0; playing = true; this.textContent = 'Pause'; last = 0; requestAnimationFrame(tick); });
+$('reset').addEventListener('click', function(){ stop(); j = 0; render(); });
+Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function(b){ b.addEventListener('click', function(){ sc = JSON.parse(JSON.stringify(PRESETS[b.getAttribute('data-preset')])); changed(); }); });
+STAGES.forEach(function(s, i){
+  var b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1; b.setAttribute('aria-label', s[0]);
+  b.addEventListener('click', function(){ stop(); for (var q = 0; q <= NS; q++) { if (D.stage(sc, q, res.r[Math.min(NS - 1, q)]) === i + 1) { j = q; render(); return; } } $('momentum').textContent = 'This scenario never reaches stage ' + (i + 1) + '.'; });
+  $('stages').appendChild(b);
+});
+var rz; window.addEventListener('resize', function(){ cancelAnimationFrame(rz); rz = requestAnimationFrame(render); });
+recompute(); render();
+})();
+</script>
+<script>
+/*GL-JS*/
+/* GeoLab shell 0.1. Dock open/close and drag, inline scrubbers. Labs keep their own simulation code and element ids. */
+(function(){'use strict';
+var dock=document.querySelector('.gl-dock');if(!dock)return;
+var grip=dock.querySelector('.gl-grip'),root=document.querySelector('.gl');
+function wide(){return root.getBoundingClientRect().width>=46*16}
+function setOpen(v){dock.classList.toggle('open',v);grip.setAttribute('aria-expanded',String(v))}
+grip.setAttribute('aria-label','Controls');grip.setAttribute('aria-expanded','false');
+var start=null;
+grip.addEventListener('pointerdown',function(e){start={x:e.clientX,y:e.clientY,l:dock.offsetLeft,t:dock.offsetTop,moved:false};grip.setPointerCapture(e.pointerId)});
+grip.addEventListener('pointermove',function(e){if(!start)return;var dx=e.clientX-start.x,dy=e.clientY-start.y;
+ if(Math.abs(dx)+Math.abs(dy)>6)start.moved=true;
+ if(wide()&&start.moved){var r=root.getBoundingClientRect();dock.style.left=Math.max(0,Math.min(r.width-dock.offsetWidth,start.l+dx))+'px';dock.style.top=Math.max(0,Math.min(r.height-dock.offsetHeight,start.t+dy))+'px';dock.style.bottom='auto'}});
+grip.addEventListener('pointerup',function(e){if(!start)return;var dy=e.clientY-start.y;
+ if(!start.moved)setOpen(!dock.classList.contains('open'));
+ else if(!wide()){if(dy<-24)setOpen(true);else if(dy>24)setOpen(false)}
+ start=null});
+grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!dock.classList.contains('open'))}});
+
+/* Inline scrubbers: <span class="gl-scrub" data-for="inputId" data-unit=" W"></span> follows and drives a range input. */
+document.querySelectorAll('.gl-scrub').forEach(function(s){
+ var inp=document.getElementById(s.dataset.for);if(!inp)return;var u=s.dataset.unit||'';
+ s.tabIndex=0;s.setAttribute('role','slider');s.setAttribute('aria-valuemin',inp.min);s.setAttribute('aria-valuemax',inp.max);
+ function show(){s.textContent=(+inp.value).toString()+u;s.setAttribute('aria-valuenow',inp.value)}
+ function set(v,commit){var st=+inp.step||1,mn=+inp.min,mx=+inp.max;v=Math.round(v/st)*st;v=Math.max(mn,Math.min(mx,+v.toFixed(4)));inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));if(commit)inp.dispatchEvent(new Event('change',{bubbles:true}));show()}
+ var x0=null,v0=0;
+ s.addEventListener('pointerdown',function(e){x0=e.clientX;v0=+inp.value;s.setPointerCapture(e.pointerId)});
+ s.addEventListener('pointermove',function(e){if(x0==null)return;var span=(+inp.max-+inp.min);set(v0+(e.clientX-x0)/200*span,false)});
+ s.addEventListener('pointerup',function(){if(x0!=null){x0=null;inp.dispatchEvent(new Event('change',{bubbles:true}))}});
+ s.addEventListener('keydown',function(e){var st=+inp.step||1,d=e.key==='ArrowRight'||e.key==='ArrowUp'?st:e.key==='ArrowLeft'||e.key==='ArrowDown'?-st:0;if(d){e.preventDefault();set(+inp.value+d,true)}});
+ inp.addEventListener('input',show);show()});
+})();
+/*END-GL-JS*/
+</script>
+</body>
+</html>
